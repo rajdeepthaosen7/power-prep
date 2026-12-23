@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 225">
+<line x1="74.0" y1="111.0" x2="313.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="315.0,111.0 309.0,108.0 309.0,114.0" fill="currentColor"/>
+<line x1="74.0" y1="178.0" x2="74.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="74.0,36.0 71.0,42.0 77.0,42.0" fill="currentColor"/>
+<text x="321.0" y="111.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="127.6" y1="108.0" x2="127.6" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="127.6" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="181.1" y1="108.0" x2="181.1" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="181.1" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="71.0" y1="84.8" x2="77.0" y2="84.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="84.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/2</text>
+<line x1="71.0" y1="137.2" x2="77.0" y2="137.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="137.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc/2</text>
+<polyline points="74.0,84.8 127.6,84.8 127.6,137.2 181.1,137.2 181.1,84.8 234.7,84.8 234.7,137.2 288.3,137.2" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="400.0" y1="111.0" x2="653.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="655.0,111.0 649.0,108.0 649.0,114.0" fill="currentColor"/>
+<line x1="400.0" y1="178.0" x2="400.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,36.0 397.0,42.0 403.0,42.0" fill="currentColor"/>
+<text x="661.0" y="111.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="456.9" y1="108.0" x2="456.9" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="456.9" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="513.8" y1="108.0" x2="513.8" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="513.8" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="397.0" y1="58.5" x2="403.0" y2="58.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="394.0" y="58.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<line x1="397.0" y1="163.5" x2="403.0" y2="163.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="394.0" y="163.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc</text>
+<polyline points="400.0,58.5 456.9,58.5 456.9,163.5 513.8,163.5 513.8,58.5 570.7,58.5 570.7,163.5 627.6,163.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="175.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">half bridge: vAO</text>
+<text x="515.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">full bridge: vAB</text>
+<text x="100.8" y="74.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">S1</text>
+<text x="154.4" y="149.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">S2</text>
+<text x="428.5" y="48.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">S1 S2</text>
+<text x="485.4" y="175.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">S3 S4</text>
+<text x="345.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same switching, but the full bridge puts the whole Vdc across the load: twice the voltage</text>
+</svg>

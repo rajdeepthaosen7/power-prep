@@ -273,7 +273,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: pe5-single-phase
+    topic: pe5-csi-ups
     status: REVIEWED
     stem: |
       Resonant converters are basically used to

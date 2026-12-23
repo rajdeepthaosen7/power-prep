@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" viewBox="0 0 510 240">
+<line x1="50.0" y1="40.0" x2="280.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="220.0" x2="280.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="72.0" x2="134.0" y2="98.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="128.0" y1="75.0" x2="128.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="128.0" y1="85.0" x2="112.0" y2="85.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="79.0" x2="150.0" y2="69.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="69.0" x2="150.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="91.0" x2="150.0" y2="101.0" stroke="currentColor" stroke-width="1.3"/><polygon points="150.0,101.0 144.1,100.2 146.7,96.0" fill="currentColor"/>
+<line x1="150.0" y1="101.0" x2="150.0" y2="113.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="40.0" x2="150.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="113.0" x2="150.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="63.0" x2="176.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="107.0" x2="176.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="79.0" x2="176.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="183.0,91.0 169.0,91.0 176.0,79.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="183.0" y1="79.0" x2="169.0" y2="79.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="107.0" x2="150.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="63.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="107.0" r="3" fill="currentColor"/>
+<text x="92.6" y="85.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="134.0" y1="162.0" x2="134.0" y2="188.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="128.0" y1="165.0" x2="128.0" y2="185.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="128.0" y1="175.0" x2="112.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="169.0" x2="150.0" y2="159.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="159.0" x2="150.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="181.0" x2="150.0" y2="191.0" stroke="currentColor" stroke-width="1.3"/><polygon points="150.0,191.0 144.1,190.2 146.7,186.0" fill="currentColor"/>
+<line x1="150.0" y1="191.0" x2="150.0" y2="203.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="130.0" x2="150.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="203.0" x2="150.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="153.0" x2="176.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="197.0" x2="176.0" y2="181.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="169.0" x2="176.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="183.0,181.0 169.0,181.0 176.0,169.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="183.0" y1="169.0" x2="169.0" y2="169.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="197.0" x2="150.0" y2="197.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="153.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="197.0" r="3" fill="currentColor"/>
+<text x="92.6" y="175.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<circle cx="150.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="220.0" r="3" fill="currentColor"/>
+<line x1="264.0" y1="72.0" x2="264.0" y2="98.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="258.0" y1="75.0" x2="258.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="85.0" x2="242.0" y2="85.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="79.0" x2="280.0" y2="69.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="69.0" x2="280.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="91.0" x2="280.0" y2="101.0" stroke="currentColor" stroke-width="1.3"/><polygon points="280.0,101.0 274.1,100.2 276.7,96.0" fill="currentColor"/>
+<line x1="280.0" y1="101.0" x2="280.0" y2="113.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="40.0" x2="280.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="113.0" x2="280.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="63.0" x2="306.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="107.0" x2="306.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="79.0" x2="306.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="313.0,91.0 299.0,91.0 306.0,79.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="313.0" y1="79.0" x2="299.0" y2="79.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="107.0" x2="280.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="63.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="107.0" r="3" fill="currentColor"/>
+<text x="222.6" y="85.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<line x1="264.0" y1="162.0" x2="264.0" y2="188.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="258.0" y1="165.0" x2="258.0" y2="185.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="175.0" x2="242.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="169.0" x2="280.0" y2="159.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="159.0" x2="280.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="181.0" x2="280.0" y2="191.0" stroke="currentColor" stroke-width="1.3"/><polygon points="280.0,191.0 274.1,190.2 276.7,186.0" fill="currentColor"/>
+<line x1="280.0" y1="191.0" x2="280.0" y2="203.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="130.0" x2="280.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="203.0" x2="280.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="153.0" x2="306.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="197.0" x2="306.0" y2="181.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="169.0" x2="306.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="313.0,181.0 299.0,181.0 306.0,169.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="313.0" y1="169.0" x2="299.0" y2="169.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="197.0" x2="280.0" y2="197.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="153.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="197.0" r="3" fill="currentColor"/>
+<text x="222.6" y="175.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="280.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="220.0" r="3" fill="currentColor"/>
+<circle cx="50" cy="130.0" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="50.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="50.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="40.0" x2="50.0" y2="114.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="146.0" x2="50.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="6.2" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">dc</tspan></text>
+<text x="190.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="320.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="190.0" y="166.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<text x="320.0" y="166.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="150.0" cy="118.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="118.0" x2="275.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 275 118 A 5 5 0 0 1 285 118" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="285.0" y1="118.0" x2="370.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="144.0" r="3" fill="currentColor"/>
+<line x1="280.0" y1="144.0" x2="460.0" y2="144.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="118.0" x2="370.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="70.0" x2="380.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 380 70 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="405.0" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="430.0" y1="70.0" x2="460.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="460.0,70.0 460.0,88.5 455.0,91.6 465.0,97.8 455.0,103.9 465.0,110.1 455.0,116.2 465.0,122.4 460.0,125.5 460.0,144.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="472.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<line x1="384.0" y1="86.0" x2="420.0" y2="86.0" stroke="currentColor" stroke-width="1.3"/><polygon points="420.0,86.0 414.5,88.4 414.5,83.6" fill="currentColor"/><text x="395.6" y="98.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+<text x="352.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="352.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="388.5" y="131.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+</svg>

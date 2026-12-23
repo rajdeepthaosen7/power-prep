@@ -2022,6 +2022,473 @@ def g1995_3_5():
     save("q-gate1995-3-5", svg(840, 350, *g))
 
 
+# ---------------------------------------------------------------- Power Electronics Chapter 5: inverters
+PE5 = "power-electronics/05-inverters"
+
+
+def _c5_cell(x, yt, yb, name=None, kind="igbt", diode_=True, name_left=True):
+    """One inverter switch between (x, yt) and (x, yb): an IGBT (or MOSFET, or a plain switch) with an anti-parallel
+    diode drawn to its right (anode at the bottom, so it conducts upward, back to the + rail)."""
+    m = (yt + yb) / 2
+    g = []
+    if kind == "igbt":
+        a, _ = igbt(x - 16, m)
+        g += [a, ln(x, yt, x, m - 28), ln(x, m + 28, x, yb)]
+    elif kind == "mos":
+        a, _ = nmos(x - 16, m)
+        g += [a, ln(x, yt, x, m - 26), ln(x, m + 26, x, yb)]
+    elif kind == "npn":
+        a, _ = npn(x - 16, m)
+        g += [a, ln(x, yt, x, m - 28), ln(x, m + 28, x, yb)]
+    else:  # a plain switch: a blade that has opened to the right, with an arrow head
+        g += [ln(x, yt, x, m - 16), ln(x, m + 16, x, yb), arrowto(x, m - 16, x + 14, m + 12, size=6)]
+    if diode_:
+        g += [ln(x, m - 22, x + 26, m - 22), diode(x + 26, m + 22, x + 26, m - 22, size=10), ln(x + 26, m + 22, x, m + 22),
+              dot(x, m - 22), dot(x, m + 22)]
+    if name:
+        if name_left:
+            g.append(_lab(x - (44 if kind in ("igbt", "mos", "npn") else 12), m, name, size=12, anchor="end", italic=True))
+        else:
+            g.append(_lab(x + (34 if diode_ else 18), m, name, size=12, anchor="start", italic=True))
+    return "\n".join(g)
+
+
+def _c5_bridge(ox, t, b, xl, xr, names, kind="igbt", diode_=True, src=None, name_left=True):
+    """Single-phase full bridge: dc source at x = ox (from t to b), legs at xl and xr.
+    names = (upper-left, lower-left, upper-right, lower-right). Returns (svg list, y of the leg midpoints)."""
+    m = (t + b) / 2
+    g = [ln(ox, t, xr, t), ln(ox, b, xr, b)]
+    if src:
+        g += [_vbatt(ox, m - 15, m + 15, src), ln(ox, t, ox, m - 15), ln(ox, m + 15, ox, b)]
+    for x, (up, lo) in ((xl, names[:2]), (xr, names[2:])):
+        g += [_c5_cell(x, t, m, up, kind, diode_, name_left), _c5_cell(x, m, b, lo, kind, diode_, name_left), dot(x, m), dot(x, t), dot(x, b)]
+    return g, m
+
+
+def _c5_wave(ox, oy, sx, sy, pts, w=2.2):
+    """A waveform: pts in (x, y) data units, x scaled by sx from ox and y by sy up from oy."""
+    return poly([(ox + a * sx, oy - v * sy) for a, v in pts], w=w)
+
+
+def _c5_tick(x, y, s, below=True, size=11):
+    return ln(x, y - 3, x, y + 3, w=1.2) + _lab(x, y + (13 if below else -11), s, size=size)
+
+
+def _c5_steps(levels, x0=0.0):
+    """[(width, level), ...] -> polyline points of a stepped wave starting at x0."""
+    pts, x = [], x0
+    for wdt, v in levels:
+        pts += [(x, v), (x + wdt, v)]
+        x += wdt
+    return pts
+
+
+def _c5_hline(x1, x2, y, hops=(), r=5):
+    """Horizontal wire from x1 to x2 that hops (a small half circle upward) over the vertical wires at the given x."""
+    g, x = [], x1
+    for h in sorted(hops):
+        g += [ln(x, y, h - r, y), path(f"M {h - r} {y} A {r} {r} 0 0 1 {h + r} {y}", w=1.5)]
+        x = h + r
+    g.append(ln(x, y, x2, y))
+    return "\n".join(g)
+
+
+def _c5_star(xs, m, nx=520, rlab=("R", "R", "R"), gap=30, rl=70):
+    """Wires from the three leg midpoints (xs, all at height m) to a star load: three horizontal resistors whose right
+    ends meet on a vertical bar at x = nx (the star point). Leg 3 feeds the top resistor, leg 2 the middle, leg 1 the
+    bottom one. Returns (svg list, heights of the three resistors)."""
+    x1, x2, x3 = xs
+    xa = nx - rl
+    ht, hm, hb = m - 40, m + 8, m + 60
+    g = [ln(x1, m, x1 + gap, m), ln(x1 + gap, m, x1 + gap, m + 16), _c5_hline(x1 + gap, xa - 20, m + 16, (x2, x3)),
+         ln(xa - 20, m + 16, xa - 20, hb), ln(xa - 20, hb, xa, hb),
+         ln(x2, m, x2 + gap, m), ln(x2 + gap, m, x2 + gap, hm), _c5_hline(x2 + gap, xa, hm, (x3,)),
+         ln(x3, m, xa - 40, m), ln(xa - 40, m, xa - 40, ht), ln(xa - 40, ht, xa, ht)]
+    for k, (h, lab) in enumerate(zip((ht, hm, hb), rlab)):
+        g += [zig(xa, h, nx, h), _lab((xa + nx) / 2, h - 15 if k == 0 else h + 16, lab, size=12)]
+    g += [ln(nx, ht, nx, hb), dot(nx, hm), dot(nx, ht), dot(nx, hb)]
+    return g, (ht, hm, hb)
+
+
+@fig("q-gate2012-48", PE5)
+def g2012_48():
+    """Three-phase bridge of six switches S1 S3 S5 (top) and S4 S6 S2 (bottom), source Vd (+ at the top); the three leg
+    midpoints feed a balanced star of R = 20 ohm per phase; vph marked across one resistor."""
+    t, b = 40, 230
+    xs = [140, 220, 300]
+    g, m = _c5_3ph(60, t, b, xs, kind="sw", diode_=False)
+    g += [_vbatt(60, m - 15, m + 15, "V_d"), ln(60, t, 60, m - 15), ln(60, m + 15, 60, b)]
+    for x, up, lo in zip(xs, ("S_1", "S_3", "S_5"), ("S_4", "S_6", "S_2")):
+        g += [_lab(x - 8, (t + m) / 2, up, size=12, anchor="end", italic=True), _lab(x - 8, (m + b) / 2, lo, size=12, anchor="end", italic=True)]
+    nx = 520
+    st, (ht, hm, hb) = _c5_star(xs, m, nx, ("R = 20 Ω", "R", "R"))
+    g += st + [arrowto(nx - 50, ht + 14, nx - 20, ht + 14, size=5), _lab(nx - 35, ht + 27, "v_ph", size=12, italic=True),
+               box(462, m + 10, 140, 150, dash=True), _lab(462, b + 22, "3-phase balanced load", size=12), _lab(200, b + 22, "3-phase inverter", size=12)]
+    save("q-gate2012-48", svg(560, 265, *g))
+
+
+@fig("q-gate2013-54", PE5)
+def g2013_54():
+    """Full bridge: Vdc source; Q1 with D1 (upper left), Q4 with D4 (lower left), Q3 with D3 (upper right), Q2 with D2
+    (lower right). From the left midpoint a wire goes right to a series L and R; the R returns to the right midpoint.
+    vo is + at the left midpoint; io flows from the left midpoint through L."""
+    t, b = 40, 220
+    g, m = _c5_bridge(50, t, b, 150, 280, ("Q_1", "Q_4", "Q_3", "Q_2"), "igbt", True, None)
+    g += [circ(50, m, 16), _lab(50, m - 6, "+", size=12), _lab(50, m + 8, "−", size=12), ln(50, t, 50, m - 16), ln(50, m + 16, 50, b),
+          _lab(28, m, "V_dc", anchor="end", italic=True),
+          _lab(190, 72, "D_1", size=12, anchor="start"), _lab(320, 72, "D_3", size=12, anchor="start"),
+          _lab(190, 166, "D_4", size=12, anchor="start"), _lab(320, 166, "D_2", size=12, anchor="start")]
+    yl, yr = 118, 144
+    g += [dot(150, yl), _c5_hline(150, 370, yl, (280,)), dot(280, yr), ln(280, yr, 460, yr),
+          ln(370, yl, 370, 70), ln(370, 70, 380, 70), bumps(380, 70, 430, n=4), _lab(405, 52, "L", italic=True), ln(430, 70, 460, 70),
+          zig(460, 70, 460, yr), _lab(472, 108, "R", italic=True, anchor="start"), _cur(384, 86, 420, 86, "i_o", 402, 98),
+          _lab(352, yl - 10, "+", size=13), _lab(352, yr + 12, "−", size=13), _lab(395, 131, "v_o", italic=True, size=12)]
+    save("q-gate2013-54", svg(510, 240, *g))
+
+@fig("q-gate2014-s1-55", PE5)
+def g2014_s1_55():
+    """One period: +100 V from 0 to alpha, -100 V from alpha to 180 - alpha, +100 V from 180 - alpha to 180,
+    -100 V from 180 to 180 + alpha, +100 V from 180 + alpha to 360 - alpha, -100 V from 360 - alpha to 360."""
+    ox, oy, sx, sy = 50, 110, 1.4, 0.6
+    a = 70
+    lv = [(a, 100), (180 - 2 * a, -100), (a, 100), (a, -100), (180 - 2 * a, 100), (a, -100)]
+    pts = [(0, 0)] + _c5_steps(lv) + [(360, 0)]
+    g = [ln(ox, oy, ox + 380 * sx, oy, w=1.2), arrowto(ox + 360 * sx, oy, ox + 384 * sx, oy, size=7), ln(ox, oy - 80, ox, oy + 80, w=1.2),
+         _c5_wave(ox, oy, sx, sy, pts), _lab(ox + 390 * sx, oy, "ωt (degree)", size=12, anchor="start")]
+    for x, s in [(0, "0"), (a, "α"), (180 - a, "180−α"), (180, "180"), (180 + a, "180+α"), (360 - a, "360−α"), (360, "360")]:
+        g.append(_c5_tick(ox + x * sx, oy, s, below=True))
+    g += [_lab(ox + a / 2 * sx, oy - 100 * sy - 12, "100 V", size=12), _lab(ox + 90 * sx, oy + 100 * sy + 14, "−100 V", size=12),
+          _lab(ox + (180 - a / 2) * sx, oy - 100 * sy - 12, "100 V", size=12), _lab(ox + 270 * sx, oy - 100 * sy - 12, "100 V", size=12),
+          _lab(ox + (180 + a / 2) * sx, oy + 100 * sy + 14, "−100 V", size=12), _lab(ox + (360 - a / 2) * sx, oy + 100 * sy + 14, "−100 V", size=12)]
+    save("q-gate2014-s1-55", svg(660, 200, *g))
+
+
+@fig("q-gate2014-s3-55", PE5)
+def g2014_s3_55():
+    """VDC with two equal capacitors C in series (midpoint O); leg S1 (top) / S3 (bottom) with midpoint A, leg S2 (top) /
+    S4 (bottom) with midpoint B; each switch has an anti-parallel diode; the load is between A and B with iL from A to B.
+    Gate pulses: S1, S4 from theta to pi - theta; S2, S3 from pi + theta to 2 pi - theta."""
+    t, b = 30, 210
+    m = (t + b) / 2
+    g = [ln(30, t, 370, t), ln(30, b, 370, b), _vbatt(30, m - 15, m + 15, "V_DC", signs=False), ln(30, t, 30, m - 15), ln(30, m + 15, 30, b),
+         dot(90, t), dot(90, b), cap_v(90, t, m - 8), cap_v(90, m + 8, b), ln(90, m - 8, 90, m + 8), dot(90, m), _lab(80, m, "O", anchor="end", size=12),
+         _lab(104, m - 40, "C", italic=True, anchor="start", size=12), _lab(104, m + 44, "C", italic=True, anchor="start", size=12)]
+    for x, up, lo in ((180, "S_1", "S_3"), (340, "S_2", "S_4")):
+        g += [_c5_cell(x, t, m, up, "sw", True), _c5_cell(x, m, b, lo, "sw", True), dot(x, m), dot(x, t), dot(x, b)]
+    g += [_lab(172, m + 2, "A", anchor="end", size=12), _lab(350, m + 2, "B", anchor="start", size=12),
+          ln(180, m, 235, m), box(260, m, 50, 22), _lab(260, m, "Load", size=11), ln(285, m, 340, m), _cur(190, m + 10, 222, m + 10), _lab(228, m + 13, "i_L", size=12, anchor="start", italic=True)]
+    # gate pulse graphs
+    ox, sx = 470, 50
+    for y0, a1, a2, nm in ((80, 0.3, math.pi - 0.3, "S_1, S_4"), (180, math.pi + 0.3, 2 * math.pi - 0.3, "S_2, S_3")):
+        g += [ln(ox, y0, ox + 2 * math.pi * sx + 20, y0, w=1.2), ln(ox, y0 + 12, ox, y0 - 50, w=1.2), _lab(ox - 6, y0 - 15, nm, size=12, anchor="end"),
+              poly([(ox + a1 * sx, y0), (ox + a1 * sx, y0 - 26), (ox + a2 * sx, y0 - 26), (ox + a2 * sx, y0)], w=2)]
+        g += [ln(ox + math.pi * sx, y0 - 40, ox + math.pi * sx, y0 + 4, dash=True), ln(ox + 2 * math.pi * sx, y0 - 40, ox + 2 * math.pi * sx, y0 + 4, dash=True)]
+    g += [_lab(ox + 0.3 * 50, 94, "θ", size=11), _lab(ox + (math.pi - 0.3) * 50, 94, "π−θ", size=11), _lab(ox + math.pi * 50 + 8, 94, "π", size=11),
+          _lab(ox + 2 * math.pi * 50, 94, "2π", size=11), _lab(ox + (math.pi + 0.3) * 50, 194, "π+θ", size=11),
+          _lab(ox + (2 * math.pi - 0.3) * 50, 194, "2π−θ", size=11)]
+    save("q-gate2014-s3-55", svg(850, 225, '<g transform="translate(30,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2015-s1-43", PE5)
+def g2015_s1_43():
+    """Vin (dc source) feeds a box 'Full-bridge VSI'; its output VR goes through a series L to a capacitor C in parallel with
+    R; Vo is across R."""
+    t, b = 50, 130
+    g = [circ(50, 90, 14), _lab(50, 84, "+", size=11), _lab(50, 97, "−", size=11), ln(50, t, 50, 76), ln(50, 104, 50, b), _lab(30, 90, "V_in", anchor="end", italic=True),
+         ln(50, t, 110, t), ln(50, b, 110, b), box(150, 90, 80, 90), _lab(150, 80, "Full-bridge", size=12), _lab(150, 100, "VSI", size=12),
+         ln(190, t, 240, t), ln(190, b, 360, b), _lab(205, 68, "+", size=12), _lab(206, 90, "V_R", italic=True, anchor="start", size=12), _lab(205, 114, "−", size=12),
+         bumps(240, t, 290, n=4), _lab(265, t - 20, "L", italic=True), ln(290, t, 360, t), dot(310, t), dot(310, b), cap_v(310, t, b),
+         _lab(296, 90, "C", italic=True, anchor="end"), zig(360, t, 360, b), _lab(348, 90, "R", italic=True, anchor="end"),
+         _lab(378, 68, "+", size=12), _lab(380, 90, "V_o", italic=True, anchor="start", size=12), _lab(378, 114, "−", size=12)]
+    save("q-gate2015-s1-43", svg(420, 150, *g))
+
+
+@fig("q-gate2017-2-39", PE5)
+def g2017_2_39():
+    """Two sources VDC in series (each + at the top); their midpoint connects through R and L to the midpoint of switch
+    S1 (top) and switch S2 (bottom), which sit between the outer ends of the two sources."""
+    g = [circ(60, 80, 16), _lab(60, 72, "+", size=11), _lab(60, 90, "−", size=11), circ(60, 200, 16), _lab(60, 192, "+", size=11), _lab(60, 210, "−", size=11),
+         _lab(36, 80, "V_DC", anchor="end", italic=True), _lab(36, 200, "V_DC", anchor="end", italic=True),
+         ln(60, 20, 60, 64), ln(60, 96, 60, 184), ln(60, 216, 60, 260), ln(60, 20, 260, 20), ln(60, 260, 260, 260),
+         ln(260, 20, 260, 60), arrowto(260, 60, 278, 90, size=6), ln(260, 100, 260, 180), dot(260, 140), _lab(272, 50, "S_1", anchor="start", italic=True),
+         arrowto(260, 180, 278, 210, size=6), ln(260, 220, 260, 260), _lab(272, 232, "S_2", anchor="start", italic=True),
+         dot(60, 140), ln(60, 140, 120, 140), zig(120, 140, 170, 140), _lab(145, 124, "R", italic=True), bumps(180, 140, 230, n=4),
+         ln(170, 140, 180, 140), _lab(205, 122, "L", italic=True), ln(230, 140, 260, 140)]
+    save("q-gate2017-2-39", svg(320, 275, *g))
+
+
+@fig("q-gate2022-58", PE5)
+def g2022_58():
+    """v(t): a square wave, positive from 0 to 0.5T, negative from 0.5T to T, positive again after T."""
+    ox, oy, sx = 60, 90, 300
+    g = [ln(ox - 20, oy, ox + 1.25 * sx, oy, w=1.2), arrowto(ox + 1.2 * sx, oy, ox + 1.28 * sx, oy, size=7), arrowto(ox, oy + 60, ox, oy - 75, size=7),
+         poly([(ox - 20, oy + 40), (ox, oy + 40), (ox, oy - 40), (ox + 0.5 * sx, oy - 40), (ox + 0.5 * sx, oy + 40), (ox + sx, oy + 40), (ox + sx, oy - 40),
+               (ox + 1.12 * sx, oy - 40)], w=2.2),
+         _lab(ox - 6, oy + 12, "0", anchor="end", size=12), _lab(ox + 0.5 * sx - 18, oy + 14, "0.5T", size=12), _lab(ox + sx - 14, oy + 14, "T", size=12),
+         _lab(ox + 1.3 * sx, oy, "t (sec)", anchor="start", size=12), _lab(ox - 8, oy - 76, "v(t)", anchor="end", italic=True, size=12)]
+    save("q-gate2022-58", svg(520, 160, *g))
+
+
+@fig("q-gate2026-47", PE5)
+def g2026_47():
+    """Full bridge of four MOSFETs with anti-parallel diodes: S1 (upper left), S4 (lower left), S3 (upper right), S2 (lower
+    right); Vdc on the left; an inductor L between the two leg midpoints, iL leaving the left midpoint. Right: iL is a
+    triangle between -5 A and +5 A: -5 at t = 0, +5 at 10 us, -5 at 20 us, +5 at 30 us, -5 at 40 us."""
+    t, b = 30, 200
+    g, m = _c5_bridge(50, t, b, 140, 250, ("S_1", "S_4", "S_3", "S_2"), "mos", True, None)
+    g += [circ(50, m, 16), _lab(50, m - 6, "+", size=12), _lab(50, m + 8, "−", size=12), ln(50, t, 50, m - 16), ln(50, m + 16, 50, b),
+          _lab(28, m, "V_dc", anchor="end", italic=True)]
+    yl, yr = 106, 126
+    g += [dot(140, yl), _c5_hline(140, 320, yl, (250,)), ln(320, yl, 320, 40), ln(320, 40, 380, 40), ln(380, 40, 380, 60),
+          coil(380, 60, 120, turns=4, side=1), ln(380, 120, 380, 150), ln(380, 150, 340, 150), ln(340, 150, 340, yr), ln(340, yr, 250, yr), dot(250, yr),
+          _lab(398, 90, "L", italic=True, anchor="start"), _cur(330, 28, 366, 28, "i_L", 348, 16)]
+    ox, oy, sx, sy = 470, 115, 5.2, 9
+    g += [ln(ox, oy, ox + 46 * sx, oy, w=1.2), arrowto(ox + 44 * sx, oy, ox + 47 * sx, oy, size=7), arrowto(ox, oy + 60, ox, oy - 70, size=7),
+          _c5_wave(ox, oy, sx, sy, [(0, -5), (10, 5), (20, -5), (30, 5), (40, -5), (44, -3)], w=2),
+          ln(ox, oy - 5 * sy, ox + 42 * sx, oy - 5 * sy, dash=True), ln(ox, oy + 5 * sy, ox + 42 * sx, oy + 5 * sy, dash=True),
+          _lab(ox - 6, oy - 5 * sy, "5", anchor="end", size=12), _lab(ox - 6, oy + 5 * sy, "−5", anchor="end", size=12), _lab(ox - 6, oy, "0", anchor="end", size=12),
+          _lab(ox + 10 * sx, oy + 14, "10", size=11), _lab(ox + 20 * sx, oy - 12, "20", size=11), _lab(ox + 30 * sx, oy + 14, "30", size=11),
+          _lab(ox + 40 * sx, oy - 12, "40", size=11), _lab(ox + 48 * sx, oy, "t (μs)", anchor="start", size=12), _lab(ox + 8, oy - 72, "i_L (A)", anchor="start", italic=True, size=12)]
+    save("q-gate2026-47", svg(760, 220, *g))
+
+@fig("q-gate2008-59", PE5)
+def g2008_59():
+    """Full bridge of four switches, each with an anti-parallel diode, fed by a 200 V dc source; a 0.1 H inductor between
+    the two leg midpoints, current io from left to right."""
+    t, b = 30, 200
+    g, m = _c5_bridge(50, t, b, 160, 300, (None, None, None, None), "sw", True, "200 V")
+    g += [ln(160, m, 190, m), bumps(195, m, 255, n=5), ln(190, m, 195, m), ln(255, m, 300, m), _lab(225, m - 22, "0.1 H", size=12),
+          _cur(198, m + 16, 232, m + 16, "i_o", 215, m + 30)]
+    save("q-gate2008-59", svg(400, 220, '<g transform="translate(30,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2009-44", PE5)
+def g2009_44():
+    """Current source inverter: a 10 A current source on the right feeds the top rail. Left leg: T1 (top), then node P,
+    diode D1 down to the load node X, diode D4 down to node Q, T4 to the bottom rail. Right leg: T3, node P', D3 to load
+    node Y, D2 to node Q', T2 to the bottom rail. A 0.1 uF capacitor between P and P' (+ at P'); a 0.1 uF capacitor between
+    Q and Q' (+ at Q'); a 10 ohm load between X and Y."""
+    t, b = 30, 290
+    xl, xr = 90, 290
+    yP, yX, yQ = 90, 160, 230
+    g = [ln(xl, t, 380, t), ln(xl, b, 380, b), csrc(380, 160, 16, up=True), ln(380, t, 380, 144), ln(380, 176, 380, b), _lab(402, 160, "10 A", anchor="start")]
+    for x, top, d_up, d_lo, bot in ((xl, "T_1", "D_1", "D_4", "T_4"), (xr, "T_3", "D_3", "D_2", "T_2")):
+        g += [scr(x, t, x, yP - 10, size=12), ln(x, yP - 10, x, yP), dot(x, yP), diode(x, yP, x, yX, size=12), dot(x, yX),
+              diode(x, yX, x, yQ, size=12), dot(x, yQ), scr(x, yQ + 10, x, b, size=12), ln(x, yQ, x, yQ + 10),
+              _lab(x - 20, (t + yP) / 2, top, anchor="end", italic=True, size=12), _lab(x - 20, (yP + yX) / 2, d_up, anchor="end", italic=True, size=12),
+              _lab(x - 20, (yX + yQ) / 2, d_lo, anchor="end", italic=True, size=12), _lab(x - 20, (yQ + b) / 2, bot, anchor="end", italic=True, size=12)]
+    g += [cap_h(xl, xr, yP), _lab(190, yP - 22, "0.1 μF", size=12), _lab(204, yP + 18, "+", size=12),
+          cap_h(xl, xr, yQ), _lab(190, yQ + 22, "0.1 μF", size=12), _lab(176, yQ - 16, "−", size=12), _lab(204, yQ - 16, "+", size=12),
+          ln(xl, yX, 160, yX), box(190, yX, 60, 22), _lab(190, yX, "10 Ω", size=12), ln(220, yX, xr, yX)]
+    save("q-gate2009-44", svg(460, 310, *g))
+
+
+@fig("q-gate2021-55", PE5)
+def g2021_55():
+    """Left: a 325 V battery feeds a full bridge of four switches; the load resistor is between the leg midpoints a and b.
+    Right: v_ab is 0 up to theta, +325 V from theta to pi - theta (centred on pi/2), 0 to pi + theta, -325 V from
+    pi + theta to 2 pi - theta, then 0."""
+    t, b = 30, 200
+    g, m = _c5_bridge(60, t, b, 150, 230, (None, None, None, None), "sw", False, "325V")
+    ya, yb = 105, 128
+    g += [dot(150, ya), _lab(142, ya - 2, "a", size=12, anchor="end"), _c5_hline(150, 280, ya, (230,)), ln(280, ya, 280, 50), ln(280, 50, 310, 50),
+          ln(310, 50, 310, 80), box(310, 105, 14, 50), ln(310, 130, 310, 175), ln(310, 175, 260, 175), ln(260, 175, 260, yb), ln(260, yb, 230, yb),
+          dot(230, yb), _lab(222, yb + 12, "b", size=12, anchor="end")]
+    ox, oy, sx, sy = 400, 115, 42, 0.17
+    th = 0.45
+    pts = [(0, 0), (th, 0), (th, 325), (math.pi - th, 325), (math.pi - th, 0), (math.pi + th, 0), (math.pi + th, -325), (2 * math.pi - th, -325),
+           (2 * math.pi - th, 0), (2 * math.pi, 0)]
+    g += [ln(ox - 10, oy, ox + 2 * math.pi * sx + 30, oy, w=1.2), arrowto(ox + 2 * math.pi * sx + 20, oy, ox + 2 * math.pi * sx + 34, oy, size=7),
+          arrowto(ox, oy + 75, ox, oy - 80, size=7), _c5_wave(ox, oy, sx, sy, pts),
+          ln(ox, oy - 325 * sy, ox + th * sx, oy - 325 * sy, dash=True), ln(ox, oy + 325 * sy, ox + (math.pi + th) * sx, oy + 325 * sy, dash=True),
+          ln(ox + math.pi / 2 * sx, oy - 75, ox + math.pi / 2 * sx, oy + 5, dash=True), ln(ox + math.pi * sx, oy - 75, ox + math.pi * sx, oy + 5, dash=True),
+          _lab(ox - 4, oy - 325 * sy, "325V", anchor="end", size=11), _lab(ox - 4, oy + 325 * sy, "−325V", anchor="end", size=11), _lab(ox - 4, oy - 8, "0", anchor="end", size=11),
+          _lab(ox + th * sx, oy + 14, "θ", size=12), _lab(ox + math.pi / 2 * sx, oy + 16, "π/2", size=11), _lab(ox + math.pi * sx + 6, oy - 10, "π", size=12),
+          _lab(ox + 2 * math.pi * sx, oy - 10, "2π", size=12), _lab(ox + 2 * math.pi * sx + 40, oy, "ωt", anchor="start", italic=True, size=12),
+          _lab(ox + 8, oy - 82, "v_ab", anchor="start", italic=True, size=12)]
+    save("q-gate2021-55", svg(740, 220, *g))
+
+@fig("q-gate2002-2-23", PE5)
+def g2002_2_23():
+    """Fig. 2.23 (a): dc source Vs (+ at the top) feeding two legs of transistors with anti-parallel diodes; leg midpoints
+    1 and 2 give pole voltages v1 and v2 measured from the negative rail 0. Fig. 2.23 (b): v10 is Vs from 0 to pi, 0 from
+    pi to 2 pi, and so on; v20 is the same wave delayed by phi."""
+    t, b = 30, 200
+    g, m = _c5_bridge(40, t, b, 130, 250, (None, None, None, None), "npn", True, "V_s")
+    g += [odot(178, m), ln(130, m, 174, m), _lab(178, m - 14, "1", size=12),
+          odot(298, m), ln(250, m, 294, m), _lab(298, m - 14, "2", size=12),
+          _lab(190, b + 14, "0", size=12), dot(190, b)]
+    ox, sx, sy = 400, 34, 46
+    ph = 0.7
+    for y0, d, nm in ((80, 0.0, "v_10"), (190, ph, "v_20")):
+        pts = [(0, 0)] if d else []
+        pts += [(d, 0), (d, 1), (d + math.pi, 1), (d + math.pi, 0), (d + 2 * math.pi, 0), (d + 2 * math.pi, 1), (d + 3 * math.pi, 1), (d + 3 * math.pi, 0)]
+        g += [ln(ox, y0, ox + 3.6 * math.pi * sx, y0, w=1.2), arrowto(ox + 3.5 * math.pi * sx, y0, ox + 3.65 * math.pi * sx, y0, size=7),
+              ln(ox, y0 + 10, ox, y0 - 62, w=1.2), _c5_wave(ox, y0, sx, sy, [p for p in pts if p[0] <= 3.4 * math.pi]),
+              _lab(ox - 6, y0 - sy, "V_s", anchor="end", size=11), _lab(ox - 6, y0 - 10, nm, anchor="end", size=11, italic=True),
+              _lab(ox + 3.7 * math.pi * sx, y0, "θ", anchor="start", italic=True, size=12)]
+    g += [_lab(ox + 6, 94, "0", size=11), _lab(ox + math.pi * sx, 94, "π", size=11), _lab(ox + 2 * math.pi * sx, 94, "2π", size=11),
+          ln(ox + ph * sx, 196, ox + ph * sx, 30, dash=True), ln(ox, 205, ox + ph * sx, 205, w=1.2), _lab(ox + ph * sx / 2, 218, "Tφ", size=11),
+          ln(ox + 2 * math.pi * sx, 84, ox + 2 * math.pi * sx, 190, dash=True)]
+    save("q-gate2002-2-23", svg(860, 230, *g))
+
+
+@fig("q-gate2017-1-24", PE5)
+def g2017_1_24():
+    """Full bridge of four switches S1 (upper left), S4 (lower left), S3 (upper right), S2 (lower right) fed by 220 V;
+    a LOAD between the two leg midpoints, with v_o(t) + on the left."""
+    t, b = 30, 200
+    g, m = _c5_bridge(50, t, b, 150, 290, ("S_1", "S_4", "S_3", "S_2"), "sw", False, None, name_left=True)
+    g += [circ(50, m, 16), _lab(50, m - 6, "+", size=12), _lab(50, m + 8, "−", size=12), ln(50, t, 50, m - 16), ln(50, m + 16, 50, b),
+          _lab(28, m, "220 V", anchor="end"), ln(150, m, 185, m), box(220, m, 70, 26), _lab(220, m, "LOAD", size=12), ln(255, m, 290, m),
+          _lab(175, m + 26, "+", size=13), _lab(220, m + 28, "v_o(t)", italic=True, size=12), _lab(265, m + 26, "−", size=13)]
+    save("q-gate2017-1-24", svg(370, 220, '<g transform="translate(30,0)">' + "\n".join(g) + "</g>"))
+
+
+def _c5_3ph(ox, t, b, xs, names=None, kind="igbt", diode_=True):
+    m = (t + b) / 2
+    g = [ln(ox, t, xs[-1], t), ln(ox, b, xs[-1], b)]
+    for i, x in enumerate(xs):
+        up, lo = (names[i] if names else (None, None))
+        g += [_c5_cell(x, t, m, up, kind, diode_), _c5_cell(x, m, b, lo, kind, diode_), dot(x, m), dot(x, t), dot(x, b)]
+    return g, m
+
+
+@fig("q-gate2017-1-25", PE5)
+def g2017_1_25():
+    """Three-phase bridge of six IGBTs with anti-parallel diodes fed by a 600 V dc source; the three leg midpoints feed a
+    star of three 20 ohm resistors."""
+    t, b = 30, 230
+    xs = [120, 220, 320]
+    g, m = _c5_3ph(40, t, b, xs)
+    g += [circ(40, m, 16), _lab(40, m - 6, "+", size=12), _lab(40, m + 8, "−", size=12), ln(40, t, 40, m - 16), ln(40, m + 16, 40, b),
+          _lab(18, m, "600 V", anchor="end")]
+    st, _ = _c5_star(xs, m, 530, ("20 Ω", "20 Ω", "20 Ω"), gap=34)
+    g += st
+    save("q-gate2017-1-25", svg(590, 250, '<g transform="translate(30,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2020-22", PE5)
+def g2020_22():
+    """v(t) over two cycles: +100 V from sigma to pi - sigma (centred on pi/2), -100 V from pi + sigma to 2 pi - sigma
+    (centred on 3 pi/2), and the same again from 2 pi to 4 pi; zero for sigma on each side of every zero crossing."""
+    ox, oy, sx, sy = 70, 112, 50, 0.55
+    sg = 0.45
+    P = math.pi
+    pts = [(0, 0)]
+    for k in range(2):
+        b = 2 * P * k
+        pts += [(b + sg, 0), (b + sg, 100), (b + P - sg, 100), (b + P - sg, 0), (b + P + sg, 0), (b + P + sg, -100), (b + 2 * P - sg, -100), (b + 2 * P - sg, 0)]
+    pts.append((4 * P, 0))
+    g = [ln(ox - 10, oy, ox + 4 * P * sx + 20, oy, w=1.2), arrowto(ox + 4 * P * sx + 10, oy, ox + 4 * P * sx + 26, oy, size=7),
+         arrowto(ox, oy + 80, ox, oy - 80, size=7), _c5_wave(ox, oy, sx, sy, pts),
+         _lab(ox - 6, oy - 100 * sy, "100 V", anchor="end", size=11), _lab(ox - 6, oy + 100 * sy, "−100 V", anchor="end", size=11),
+         _lab(ox - 6, oy + 2, "0", anchor="end", size=11), _lab(ox + 4 * P * sx + 30, oy, "ωt", anchor="start", italic=True, size=12),
+         _lab(ox + 8, oy - 96, "v(t)", anchor="start", italic=True, size=12)]
+    for x, s_ in [(P / 2, "π/2"), (P, "π"), (1.5 * P, "3π/2"), (2 * P, "2π"), (2.5 * P, "5π/2"), (3 * P, "3π"), (3.5 * P, "7π/2"), (4 * P, "4π")]:
+        below = s_ in ("π/2", "5π/2")
+        g.append(_lab(ox + x * sx, oy + (14 if below else -12) if s_ not in ("π", "2π", "3π", "4π") else oy + (14 if s_ in ("π", "3π") else -12), s_, size=11))
+    for z in (0, P, 2 * P, 3 * P, 4 * P):
+        for side in ((1,) if z == 0 else (-1,) if z == 4 * P else (-1, 1)):
+            x = ox + (z + side * sg) * sx
+            g += [ln(x, oy - 70, x, oy + 70, dash=True), _lab(ox + (z + side * sg / 2) * sx, oy - 76, "σ", size=12)]
+    save("q-gate2020-22", svg(760, 205, *g))
+
+
+@fig("pe5-hb-ckt", PE5)
+def pe5_hb_ckt():
+    """Lesson figure: the half-bridge inverter. Two equal sources Vdc/2 in series (midpoint O); switch S1 with diode D1
+    from the + rail to A, switch S2 with diode D2 from A to the - rail; the load is between A and O."""
+    t, b = 30, 230
+    m = (t + b) / 2
+    g = [ln(60, t, 220, t), ln(60, b, 220, b), _vbatt(60, 65, 95, "V_dc / 2"), ln(60, t, 60, 65), ln(60, 95, 60, m),
+         _vbatt(60, 165, 195, "V_dc / 2"), ln(60, m, 60, 165), ln(60, 195, 60, b), dot(60, m), _lab(48, m, "O", size=12, anchor="end"),
+         _c5_cell(220, t, m, "S_1", "igbt", True), _c5_cell(220, m, b, "S_2", "igbt", True), dot(220, m), dot(220, t), dot(220, b),
+         _lab(256, 80, "D_1", size=12, anchor="start"), _lab(256, 180, "D_2", size=12, anchor="start"),
+         ln(220, m, 300, m), ln(300, m, 300, 100), box(330, 100, 50, 22) if False else "", ln(300, 100, 420, 100), box(420, m, 30, 60),
+         ln(420, 100, 420, m - 30), ln(420, m + 30, 420, 165), ln(420, 165, 120, 165) if False else "",
+         _lab(442, m, "load", size=12, anchor="start"), dot(220, m), _lab(232, m + 14, "A", size=12, anchor="start")]
+    # return wire from the load back to O, drawn below the bridge
+    g += [ln(420, m + 30, 420, 250), ln(420, 250, 30, 250), ln(30, 250, 30, m), ln(30, m, 60, m)]
+    g = [x for x in g if x]
+    g += [_lab(60, 272, "S_1 on: v_AO = +V_dc /2", size=12, anchor="start"), _lab(270, 272, "S_2 on: v_AO = −V_dc /2", size=12, anchor="start")]
+    save("pe5-hb-ckt", svg(540, 285, '<g transform="translate(40,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe5-fb-ckt", PE5)
+def pe5_fb_ckt():
+    """Lesson figure: the full-bridge inverter. S1 (upper left), S4 (lower left), S3 (upper right), S2 (lower right), each
+    with an anti-parallel diode of the same number; the load is between the leg midpoints A and B."""
+    t, b = 30, 230
+    g, m = _c5_bridge(60, t, b, 170, 330, ("S_1", "S_4", "S_3", "S_2"), "igbt", True, "V_dc")
+    g += [_lab(206, 80, "D_1", size=12, anchor="start"), _lab(366, 80, "D_3", size=12, anchor="start"),
+          _lab(206, 180, "D_4", size=12, anchor="start"), _lab(366, 180, "D_2", size=12, anchor="start"),
+          _lab(162, m + 14, "A", size=12, anchor="end"), _lab(340, m + 14, "B", size=12, anchor="start"),
+          ln(170, m, 220, m), box(250, m, 60, 24), _lab(250, m, "load", size=12), ln(280, m, 330, m),
+          _lab(205, m - 14, "+", size=13), _lab(250, m - 22, "v_AB", size=12, italic=True), _lab(295, m - 14, "−", size=13),
+          _lab(40, 262, "S_1 and S_2 on: v_AB = +V_dc", size=12, anchor="start"), _lab(250, 262, "S_3 and S_4 on: v_AB = −V_dc", size=12, anchor="start")]
+    save("pe5-fb-ckt", svg(470, 280, '<g transform="translate(40,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe5-3ph-ckt", PE5)
+def pe5_3ph_ckt():
+    """Lesson figure: the three-phase bridge inverter. Legs a, b, c: S1/S4, S3/S6, S5/S2; a star load with neutral N;
+    the dc midpoint O drawn with two half sources."""
+    t, b = 30, 230
+    xs = [150, 260, 370]
+    g, m = _c5_3ph(60, t, b, xs, names=[("S_1", "S_4"), ("S_3", "S_6"), ("S_5", "S_2")])
+    g += [_vbatt(60, 65, 95, "V_dc / 2"), ln(60, t, 60, 65), ln(60, 95, 60, m), _vbatt(60, 165, 195, "V_dc / 2"), ln(60, m, 60, 165),
+          ln(60, 195, 60, b), dot(60, m), _lab(48, m, "O", size=12, anchor="end")]
+    for x, nm in zip(xs, "abc"):
+        g.append(_lab(x + 6, m - 10, nm, size=12, anchor="start", italic=True))
+    st, (ht, hm, hb) = _c5_star(xs, m, 600, ("R (phase c)", "R (phase b)", "R (phase a)"), gap=34, rl=90)
+    g += st + [_lab(612, hm, "N", size=12, anchor="start")]
+    g += [_lab(20, 262, "each leg's midpoint is a pole: its upper switch on gives +V_dc /2 from O, its lower switch on gives −V_dc /2", size=12, anchor="start")]
+    save("pe5-3ph-ckt", svg(720, 280, '<g transform="translate(40,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe5-csi-ckt", PE5)
+def pe5_csi_ckt():
+    """Lesson figure: the capacitor-commutated (auto-sequential) current source inverter. A dc source with a large series
+    inductor Ld makes a steady current Id. Thyristors T1, T3 (top) and T4, T2 (bottom); isolating diodes D1, D3, D4, D2;
+    commutating capacitors C1 (between the top thyristors' cathodes) and C2 (between the bottom thyristors' anodes);
+    the load between X and Y."""
+    t, b = 30, 290
+    xl, xr = 170, 370
+    yP, yX, yQ = 90, 160, 230
+    g = [_vbatt(40, 145, 175, "V_dc"), ln(40, t, 40, 145), ln(40, 175, 40, b), ln(40, t, 60, t), bumps(60, t, 120, n=4), _lab(90, t - 20, "L_d (large)", size=12),
+         ln(120, t, xr, t), ln(40, b, xr, b), _cur(66, t + 16, 110, t + 16, "I_d", 88, t + 30)]
+    for x, top, d_up, d_lo, bot in ((xl, "T_1", "D_1", "D_4", "T_4"), (xr, "T_3", "D_3", "D_2", "T_2")):
+        side = -1 if x == xl else 1
+        anc = "end" if x == xl else "start"
+        g += [scr(x, t, x, yP - 10, size=12), ln(x, yP - 10, x, yP), dot(x, yP), diode(x, yP, x, yX, size=12), dot(x, yX),
+              diode(x, yX, x, yQ, size=12), dot(x, yQ), scr(x, yQ + 10, x, b, size=12), ln(x, yQ, x, yQ + 10),
+              _lab(x + side * 20, (t + yP) / 2, top, anchor=anc, italic=True, size=12), _lab(x + side * 20, (yP + yX) / 2, d_up, anchor=anc, italic=True, size=12),
+              _lab(x + side * 20, (yX + yQ) / 2, d_lo, anchor=anc, italic=True, size=12), _lab(x + side * 20, (yQ + b) / 2, bot, anchor=anc, italic=True, size=12)]
+    g += [cap_h(xl, xr, yP), _lab(270, yP - 22, "C_1", size=12, italic=True), cap_h(xl, xr, yQ), _lab(270, yQ + 22, "C_2", size=12, italic=True),
+          ln(xl, yX, 240, yX), box(270, yX, 60, 22), _lab(270, yX, "load", size=12), ln(300, yX, xr, yX),
+          _lab(xl - 4, yX + 14, "X", size=12, anchor="end"), _lab(xr + 4, yX + 14, "Y", size=12, anchor="start")]
+    save("pe5-csi-ckt", svg(460, 305, '<g transform="translate(20,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe5-ups", PE5)
+def pe5_ups():
+    """Lesson figure: an on-line UPS. AC mains -> rectifier (charger) -> dc link with the battery -> inverter -> load;
+    a static bypass switch joins the mains to the load directly."""
+    y = 110
+    g = [box(80, y, 100, 50), _lab(80, y, "AC mains", size=12), arrowto(130, y, 180, y, size=7),
+         box(240, y, 120, 50), _lab(240, y - 8, "rectifier", size=12), _lab(240, y + 10, "(charger)", size=12), arrowto(300, y, 350, y, size=7),
+         dot(365, y), ln(350, y, 380, y), ln(365, y, 365, 170), battery_v(365, 170, 200), ln(365, 200, 365, 215), _lab(390, 188, "battery", size=12, anchor="start"),
+         arrowto(380, y, 420, y, size=7), box(480, y, 120, 50), _lab(480, y, "inverter", size=12), arrowto(540, y, 590, y, size=7),
+         box(640, y, 100, 50), _lab(640, y, "load", size=12),
+         ln(80, y - 25, 80, 30), ln(80, 30, 290, 30), ln(430, 30, 640, 30), arrowto(640, 30, 640, y - 25, size=7), box(360, 30, 140, 24), gnd(365, 215), _lab(360, 30, "static bypass switch", size=11),
+         _lab(360, 245, "mains present: rectifier feeds the inverter and charges the battery; mains fail: the battery feeds the inverter", size=12),
+         _lab(360, 263, "with no break, because the inverter was already running", size=12)]
+    g = [x.replace('<rect x="290.0" y="18.0"', '<rect x="290.0" y="18.0"') for x in g]
+    save("pe5-ups", svg(720, 280, *g))
+
+
+
 if __name__ == "__main__":
     keys = sys.argv[1:] or list(FIGS)
     for k in keys:

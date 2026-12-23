@@ -161,7 +161,7 @@ fixes:
      summary: "Balanced delta R-C load (15 ohm, 212.21 uF) fed at 415 V, 50 Hz through 31.83 mH line inductance"}
   - {source: GATE-2023, q: "65", subject: engineering-maths, topic: vector-calculus-gradient-directional-derivative-342,
      summary: "Maximum rate of change of f(x1,x2) = x1^2 + 2x2^2 + 3x1 + 3x2 + x1x2 + 1 at (1,1): magnitude of gradient"}
-  - {source: GATE-2024, q: "63", subject: power-electronics, topic: inverters-21,
+  - {source: GATE-2024, q: "63", subject: power-electronics, topic: pe5-single-phase,
      summary: "1-phase full-bridge VSI, 100 V DC, square wave at 50 Hz, purely inductive 20 mH load: peak-to-peak load current"}
   - {source: GATE-2024, q: "64", subject: power-electronics, topic: pe4-boost,
      summary: "DC-DC converter, continuous inductor current, 500 Hz switching, ripple-free Vo: peak inductor current"}
@@ -175,6 +175,6 @@ fixes:
      summary: "E(X)=1, E(Y)=2, E(X^2)=4, E(Y^2)=9, E(XY)=0.9: alpha that minimises E((X - alpha Y)^2)"}
   - {source: GATE-2026, q: "65", subject: engineering-maths, topic: calculus-definite-integral-25,
      summary: "(1/pi) integral 0 to infinity of x^2026 / ((1 + x^2026)(1 + x^2)) dx"}
-  - {source: GATE-2014, q: "S3-Q55", subject: power-electronics, topic: inverters-21,
+  - {source: GATE-2014, q: "S3-Q55", subject: power-electronics, topic: pe5-pwm,
      summary: "1-phase VSI with phase-shifted gate pulses (theta), sinusoidal load current zero at 0, pi: waveform of node voltage VAO"}
 delete_empty_topics: ["-373", "-344", "-355"]

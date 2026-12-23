@@ -72,12 +72,15 @@ chapters:
   - slug: inverters
     dir: 05-inverters
     topics:
-      - {slug: pe5-single-phase, name: "Single-phase inverters and pulse-width control", note: 01-single-phase.md}
-      - {slug: pe5-three-phase, name: "Three-phase inverters", note: 02-three-phase.md}
+      - {slug: pe5-single-phase, name: "Single-phase square-wave inverters", note: 01-single-phase.md}
+      - {slug: pe5-pwm, name: "Controlling the output voltage: pulse width and PWM", note: 02-pwm.md}
+      - {slug: pe5-three-phase, name: "Three-phase inverters", note: 03-three-phase.md}
+      - {slug: pe5-csi-ups, name: "Current source inverters, resonant converters and UPS", note: 04-csi-ups.md}
     name: Inverters
     sort: 5
-    description: Single-phase and three-phase voltage source inverters, square wave and PWM, harmonics, current source inverters.
-    legacy_topics: [inverters-21]
+    description: Half-bridge and full-bridge voltage source inverters, square-wave harmonics, inductive loads and feedback diodes, single-pulse and sinusoidal PWM, three-phase 180 and 120 degree conduction, grid-connected converters, current source inverters, resonant converters and UPS.
+    # this earlier topic is fully replaced by the topics above; its questions are re-tagged by the content files
+    retire_legacy_topics: [inverters-21]
 
   - slug: ac-controllers-svc
     dir: 06-ac-controllers-svc

@@ -586,7 +586,10 @@ sections:
     - pe2-single-phase
   - text: Single-phase and three-phase voltage and current source inverters, sinusoidal pulse width modulation
     topics:
-    - inverters-21
+    - pe5-single-phase
+    - pe5-pwm
+    - pe5-three-phase
+    - pe5-csi-ups
 - code: X
   subject: 8085-microprocessor
   text: Outside the GATE syllabus but asked by APSC

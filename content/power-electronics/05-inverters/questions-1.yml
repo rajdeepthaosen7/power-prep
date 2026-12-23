@@ -1,0 +1,222 @@
+# Power Electronics Chapter 5 PYQs, part 1: single-phase square-wave inverters.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+
+- key: apdcl-2023-23
+  topic: pe5-single-phase
+  sources: [{code: APDCL-2023, q: "23", marks: 1.5, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.
+  options:
+    - {label: A, md: "90 V"}
+    - {label: B, md: "207 V", correct: true}
+    - {label: C, md: "196 V"}
+    - {label: D, md: "325 V"}
+  solution: |
+    **Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 3, which is this question.
+
+    1. A full bridge gives a square wave of $\pm V_{dc}$; its fundamental has peak $\dfrac{4V_{dc}}{\pi}$ and rms $\dfrac{2\sqrt2}{\pi}V_{dc} = 0.9V_{dc}$.
+    2. $0.9 \times 230 = 207$ V.
+
+    **Asked before:** HPCL Engineer (Electrical) 2022, the same question.
+
+    **Trap:** a half bridge would give $0.45V_{dc}$ (option A is close to it); 230 V is the rms of the whole square wave.
+
+    **Answer: (B) 207 V.** *(APDCL 2023 key.)*
+
+- key: gate-2017-1-24
+  topic: pe5-single-phase
+  sources: [{code: GATE-2017_1, q: "24", marks: 1, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In the converter circuit shown below, the switches are controlled such that the load voltage $v_o(t)$ is a 400 Hz square wave.
+
+    ![A full bridge fed by 220 V dc: switches S1 (upper left) and S4 (lower left) form one leg, S3 (upper right) and S2 (lower right) the other; a LOAD sits between the two leg midpoints, with v_o(t) positive on the left.](fig:q-gate2017-1-24)
+
+    The RMS value of the fundamental component of $v_o(t)$ in volts is ________.
+  nat: {min: 196, max: 200}
+  options:
+    - {label: A, md: "99"}
+    - {label: B, md: "155.6"}
+    - {label: C, md: "198", correct: true}
+    - {label: D, md: "220"}
+  solution: |
+    **Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 4, which is this question.
+
+    1. The full bridge switches the load between $+220$ V and $-220$ V: a square wave.
+    2. Fundamental rms $= 0.9 \times 220 = 198$ V. The 400 Hz does not change the size.
+
+    **Trap:** 220 V is the rms of the whole square wave, not of its fundamental.
+
+    **Answer: 198.** *(Official GATE 2017 key: 196 to 200.)*
+
+- key: gate-2013-54
+  topic: pe5-single-phase
+  sources: [{code: GATE-2013, q: "54", marks: 2, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Statement for Linked Answer Questions 54 and 55:
+    The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac output voltage ($v_o$) across an R-L load. Reference polarity of $v_o$ and reference direction of the output current $i_o$ are indicated in the figure. It is given that $R = 3\ \Omega$, $L = 9.55$ mH.
+
+    ![A full-bridge VSI fed by Vdc: IGBT Q1 with diode D1 (upper left) and Q4 with D4 (lower left) form the left leg; Q3 with D3 (upper right) and Q2 with D2 (lower right) the right leg. The left midpoint feeds L and R in series to the right midpoint; v_o is positive at the left midpoint and i_o flows from the left midpoint through L.](fig:q-gate2013-54)
+
+    In the interval when $v_o < 0$ and $i_o > 0$ the pair of devices which conducts the load current is
+  options:
+    - {label: A, md: "Q1, Q2"}
+    - {label: B, md: "Q3, Q4"}
+    - {label: C, md: "D1, D2"}
+    - {label: D, md: "D3, D4", correct: true}
+  solution: |
+    **Idea used:** see *Single-phase square-wave inverters → Why every switch needs a feedback diode*, Worked example 1, which is this question.
+
+    1. $v_o < 0$: Q3 and Q4 are the switches turned on.
+    2. $i_o > 0$ still flows from the left pole into the load: the inductor has not let it reverse. Q3 and Q4 cannot carry current in that direction.
+    3. The current comes up through D4 into the left pole and goes up through D3 into the + rail, returning energy to the source.
+
+    **Trap:** "the switches that are on conduct": not when voltage and current have opposite signs.
+
+    **Answer: (D) D3, D4.** *(Our solution.)*
+
+- key: gate-2013-55
+  topic: pe5-single-phase
+  sources: [{code: GATE-2013, q: "55", marks: 2, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    (Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.)
+
+    Appropriate transition i.e., Zero Voltage Switching (ZVS)/Zero Current Switching (ZCS) of the IGBTs during turn-on/turn-off is
+  options:
+    - {label: A, md: "ZVS during turn-off"}
+    - {label: B, md: "ZVS during turn-on", correct: true}
+    - {label: C, md: "ZCS during turn-off"}
+    - {label: D, md: "ZCS during turn-on"}
+  solution: |
+    **Idea used:** see *Single-phase square-wave inverters → Why every switch needs a feedback diode*, Worked example 2, which is this question.
+
+    1. The load current lags ($X = 3\ \Omega = R$, so 45°). When an IGBT gets its gate signal, its own anti-parallel diode is still carrying the old current, so the voltage across the IGBT is about zero.
+    2. The IGBT takes over the current when it passes through zero: a zero-voltage turn-on.
+    3. At turn-off the IGBT carries a large current, so turn-off is neither ZVS nor ZCS.
+
+    **Answer: (B) ZVS during turn-on.** *(Our solution.)*
+
+- key: gate-2008-59
+  topic: pe5-single-phase
+  sources: [{code: GATE-2008, q: "59", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A single phase voltage source inverter is feeding a purely inductive load as shown in the figure.
+
+    ![A full bridge of four switches, each with an anti-parallel diode, fed by a 200 V dc source; a 0.1 H inductor between the two leg midpoints, with current i_o from left to right.](fig:q-gate2008-59)
+
+    The inverter is operated at 50 Hz in 180° square wave mode. Assume that the load current does not have any dc component. The peak value of the inductor current $i_o$ will be
+  options:
+    - {label: A, md: "6.37 A"}
+    - {label: B, md: "10 A", correct: true}
+    - {label: C, md: "20 A"}
+    - {label: D, md: "40 A"}
+  solution: |
+    **Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 7, which is this question.
+
+    1. With $+200$ V across 0.1 H for half a period (10 ms) the current rises in a straight line by $\dfrac{200 \times 0.01}{0.1} = 20$ A.
+    2. No dc part: the triangle runs from $-10$ A to $+10$ A.
+
+    **Trap:** 20 A is the peak-to-peak value.
+
+    **Answer: (B) 10 A.** *(Our solution.)*
+
+- key: gate-2024-63
+  topic: pe5-single-phase
+  sources: [{code: GATE-2024, q: "63", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase full bridge voltage source inverter (VSI) feeds a purely inductive load. The inverter output voltage is a square wave in 180° conduction mode. The fundamental frequency of the output voltage is 50 Hz. If the DC input voltage of the inverter is 100 V and the value of the load inductance is 20 mH, the peak-to-peak load current in amperes is _________ (rounded off to the nearest integer).
+  nat: {min: 50, max: 50}
+  options:
+    - {label: A, md: "25"}
+    - {label: B, md: "50", correct: true}
+    - {label: C, md: "100"}
+    - {label: D, md: "16"}
+  solution: |
+    **Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 8, which is this question.
+
+    1. In one half period (10 ms) the inductor has $+100$ V across it, so $\Delta i = \dfrac{100}{0.02} \times 0.01 = 50$ A.
+    2. That rise, from the negative peak to the positive peak, is the peak-to-peak value.
+
+    **Trap:** 25 A is the peak.
+
+    **Answer: 50.** *(Our solution.)*
+
+- key: gate-2026-47
+  topic: pe5-single-phase
+  sources: [{code: GATE-2026, q: "47", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the single-phase voltage source inverter circuit feeding an inductive load (L). Assume that the power MOSFET switches are ideal. $S_1$ and $S_2$ are switched on during the first 10 µs, and $S_3$ and $S_4$ are switched on during the next 10 µs in a switching cycle. The switches in the same leg are thus switched in a complementary fashion. Neglect the dead time. The waveform of the inductor current ($i_L$) in the steady state is triangular with a peak value of 5 A as shown.
+
+    ![Left: a full bridge of four MOSFETs with anti-parallel diodes, S1 (upper left), S4 (lower left), S3 (upper right), S2 (lower right), fed by Vdc, with an inductor L between the leg midpoints and i_L leaving the left midpoint. Right: i_L is a triangle between -5 A and +5 A: -5 A at t = 0, +5 A at 10 us, -5 A at 20 us, +5 A at 30 us, -5 A at 40 us.](fig:q-gate2026-47)
+
+    The rms value of the current through the switch $S_1$ is:
+  options:
+    - {label: A, md: "2.88 A"}
+    - {label: B, md: "2.04 A", correct: true}
+    - {label: C, md: "3.54 A"}
+    - {label: D, md: "2.50 A"}
+  solution: |
+    **Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 10, which is this question.
+
+    1. S1 carries the inductor current for its 10 µs on time, while the current ramps from $-5$ A to $+5$ A; for the other 10 µs it carries nothing.
+    2. The mean square of a ramp from $-5$ to $+5$ is $25/3$ A²; over the full 20 µs it is $\dfrac{25}{3} \times \dfrac12 = \dfrac{25}{6}$.
+    3. rms $= \sqrt{25/6} = 2.04$ A.
+
+    **Trap:** 2.88 A ($5/\sqrt3$) is the rms of the inductor current itself.
+
+    **Answer: (B) 2.04 A.** *(Our solution.)*
+
+- key: gate-2022-58
+  topic: pe5-single-phase
+  sources: [{code: GATE-2022, q: "58", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider an ideal full-bridge single-phase DC-AC inverter with a DC bus voltage magnitude of 1000 V. The inverter output voltage $v(t)$ shown below, is obtained when diagonal switches of the inverter are switched with 50 % duty cycle. The inverter feeds a load with a sinusoidal current given by, $i(t) = 10\sin\left(\omega t - \dfrac{\pi}{3}\right)$ A, where $\omega = \dfrac{2\pi}{T}$. The active power, in watts, delivered to the load is _________. (round off to nearest integer)
+
+    ![v(t): a square wave, positive from 0 to 0.5T, negative from 0.5T to T, positive again after T.](fig:q-gate2022-58)
+  nat: {min: 3180, max: 3186}
+  options:
+    - {label: A, md: "2500"}
+    - {label: B, md: "3183", correct: true}
+    - {label: C, md: "5513"}
+    - {label: D, md: "6366"}
+  solution: |
+    **Idea used:** see *Single-phase square-wave inverters → Power delivered by an inverter*, Worked example 12, which is this question.
+
+    1. The square wave of $\pm1000$ V has a fundamental of peak $\dfrac{4000}{\pi} = 1273.2$ V, in phase with $\sin\omega t$.
+    2. The current is a pure sine, so only the fundamental voltage delivers power.
+    3. $P = \dfrac12 \times 1273.2 \times 10 \times \cos60° = 3183$ W.
+
+    **Trap:** using the square wave's rms (1000 V) gives $1000 \times 7.07 \times 0.5 = 3536$ W; forgetting the $\cos60°$ gives 6366 W.
+
+    **Answer: 3183.** *(Our solution.)*

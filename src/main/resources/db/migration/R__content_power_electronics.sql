@@ -63,7 +63,7 @@ INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SE
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Diode rectifiers', 'diode-rectifiers', 2, 'Single-phase and three-phase diode rectifiers with R, L and battery loads, input power factor, overlap, diode circuit states.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Controlled rectifiers', 'controlled-rectifiers', 3, 'Single-phase and three-phase phase-controlled converters, inversion, overlap, input power factor and harmonics, dual converters.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'DC-DC converters (choppers)', 'dc-dc-converters', 4, 'Buck, boost and buck-boost converters, ripple and the boundary of continuous conduction, chopper classes, thyristor choppers and their commutation.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
-INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Inverters', 'inverters', 5, 'Single-phase and three-phase voltage source inverters, square wave and PWM, harmonics, current source inverters.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
+INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Inverters', 'inverters', 5, 'Half-bridge and full-bridge voltage source inverters, square-wave harmonics, inductive loads and feedback diodes, single-pulse and sinusoidal PWM, three-phase 180 and 120 degree conduction, grid-connected converters, current source inverters, resonant converters and UPS.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'AC voltage controllers and static VAR compensation', 'ac-controllers-svc', 6, 'Single-phase and three-phase ac voltage controllers, integral cycle control, TCR and TSC.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Electric drives', 'drives', 7, 'Motor-load dynamics and stability, converter-fed dc drives, induction motor drives.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 -- topics
@@ -88,9 +88,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-converters'), 'Buck-boost converter', 'pe4-buck-boost', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-converters'), 'Chopper classes (quadrants)', 'pe4-quadrants', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-converters'), 'Thyristor choppers and their commutation', 'pe4-commutation', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Single-phase inverters and pulse-width control', 'pe5-single-phase', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Three-phase inverters', 'pe5-three-phase', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('inverters-21');
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Single-phase square-wave inverters', 'pe5-single-phase', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Controlling the output voltage: pulse width and PWM', 'pe5-pwm', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Three-phase inverters', 'pe5-three-phase', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Current source inverters, resonant converters and UPS', 'pe5-csi-ups', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'AC voltage controllers', 'pe6-ac-controllers', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'Static VAR compensators', 'pe6-svc', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('ac-voltage-controllers-202', 'static-var-compensation-tcr-tsc-22');
@@ -6933,218 +6934,2154 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="430.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">auxiliary thyristor fired at t = 0; the constant load current I discharges C at the rate I / C</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-single-phase'), 1, 'Single-phase inverters and pulse-width control', '## What an inverter does
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-single-phase'), 1, 'Single-phase square-wave inverters', 'A battery, a solar panel or a rectified dc link gives **dc**. But a fan, a pump motor or the grid needs **ac**. A circuit that turns dc into ac is an **inverter**. It has no moving parts: it uses switches to connect the dc source to the load first one way round, then the other way round, again and again. This note builds the two basic single-phase inverters from that one idea, then works out what their square-wave output contains and what it does to an inductive load.
+
+## What an inverter does
+<!-- exam: apsc -->
+
+Take a battery, a lamp and a **double-pole change-over switch**. Throw the switch one way: current goes through the lamp from left to right. Throw it the other way: the battery is reversed, and current goes from right to left. Flip the switch 50 times a second and the lamp gets an alternating voltage at 50 Hz. That hand-flipped switch is an inverter.
+
+A real inverter does the same with semiconductor switches (IGBTs, MOSFETs, or thyristors in older designs), flipped by a control circuit at exactly the frequency we want.
 
 ```definition
-An **inverter** converts **DC into AC** of the desired voltage and frequency, by switching a DC source across the load in alternate directions.
-- **Voltage source inverter (VSI):** fed from a stiff DC **voltage** (large capacitor); the output voltage waveform is fixed by switching, the current depends on the load.
-- **Current source inverter (CSI):** fed from a stiff DC **current** (large series inductor); the output current waveform is fixed.
+An **inverter** converts **dc into ac** of the wanted frequency (and, with the methods of the next note, the wanted voltage). It is the reverse of a rectifier.
+- **Voltage source inverter (VSI):** the dc side is a stiff **voltage** (a battery or a big capacitor). The switches decide the output **voltage** wave; the load decides the current.
+- **Current source inverter (CSI):** the dc side is a stiff **current** (a source with a big series inductor). The switches decide the output **current** wave; the load decides the voltage. (The fourth note of this chapter covers it.)
 ```
 
-```remember
-- A VSI needs **anti-parallel (freewheeling) diodes** across the switches, to return reactive/inductive current to the DC side.
-- A CSI needs switches that **block reverse voltage**. MOSFETs and IGBT modules have built-in anti-parallel diodes, so a bridge made only of MOSFETs **must** work as a VSI.
-- A thyristor CSI uses **capacitors** for forced commutation; a CSI is naturally short-circuit proof.
-```
+Why is the frequency so easy to set? Because the output frequency is simply how often the control circuit flips the switches. Flip them 400 times a second and you get 400 Hz. Nothing in the circuit depends on a supply frequency, because there is no ac supply.
 
-## Half-bridge and full-bridge (square-wave operation)
+## The half-bridge inverter
 
-- **Half bridge**: two switches and a split DC supply; output switches between $+V_{dc}/2$ and $-V_{dc}/2$.
-- **Full bridge**: four switches (two legs); output switches between $+V_{dc}$ and $-V_{dc}$.
+**How it is connected.** Split the dc supply into two equal halves, $V_{dc}/2$ each, with a midpoint O (in practice two equal capacitors across one source make this midpoint). Put two switches in series across the whole supply: S1 from the + rail down to a point A, and S2 from A down to the − rail. This pair of switches is called a **leg**, and A is its **pole**. The load goes between A and O.
 
-A square wave of amplitude $V$ has Fourier series $\dfrac{4V}{\pi}\left(\sin\omega t + \tfrac13\sin3\omega t + \tfrac15\sin5\omega t + \cdots\right)$:
+![The half-bridge inverter: two half supplies with midpoint O, one leg S1 and S2 with their diodes, the load between A and O](fig:pe5-hb-ckt)
 
-```formula
-| | Output levels | Fundamental rms | Total rms |
+**How it works, step by step.**
+- **S1 on, S2 off:** A is joined to the + rail. The top half supply drives current through the load. $v_{AO} = +V_{dc}/2$.
+- **S2 on, S1 off:** A is joined to the − rail. Now the bottom half supply is across the load, the other way round. $v_{AO} = -V_{dc}/2$.
+- Turn S1 on for half a period and S2 for the other half. The load sees a **square wave** between $+V_{dc}/2$ and $-V_{dc}/2$.
+
+**The one rule of every leg.** S1 and S2 must **never** be on together. If they were, they would join the + rail to the − rail through almost zero resistance: a dead short across the supply, called **shoot-through**, which destroys the switches. So the control leaves a tiny gap, the **dead time** (a few microseconds), between turning one switch off and turning the other on.
+
+## The full-bridge inverter
+
+**How it is connected.** Use one whole supply $V_{dc}$ and **two** legs. Left leg: S1 (top) and S4 (bottom), pole A. Right leg: S3 (top) and S2 (bottom), pole B. The load goes between the two poles, A and B. (Each switch has a diode across it; the next section explains why.)
+
+![The full-bridge inverter: two legs, S1/S4 and S3/S2, the load between their poles A and B](fig:pe5-fb-ckt)
+
+**How it works.** The switches work in **diagonal pairs**:
+- **S1 and S2 on:** A is on the + rail and B on the − rail. Current flows from A through the load to B. $v_{AB} = +V_{dc}$.
+- **S3 and S4 on:** now B is on the + rail and A on the − rail. Current is pushed the other way. $v_{AB} = -V_{dc}$.
+
+So the full bridge gives a square wave between $+V_{dc}$ and $-V_{dc}$: **twice** the swing of the half bridge from the same supply, with no need to split the supply. That is why most single-phase inverters are full bridges.
+
+![The square-wave output of the half bridge (plus and minus Vdc/2) and of the full bridge (plus and minus Vdc)](fig:pe5-hbfb)
+
+| | Half bridge | Full bridge | Why |
 |---|---|---|---|
-| Half bridge | $\pm V_{dc}/2$ | $\dfrac{4}{\pi\sqrt2}\cdot\dfrac{V_{dc}}{2} = 0.45V_{dc}$ | $V_{dc}/2$ |
-| Full bridge | $\pm V_{dc}$ | $\dfrac{4V_{dc}}{\pi\sqrt2} = 0.9V_{dc}$ | $V_{dc}$ |
+| Switches | 2 (one leg) | 4 (two legs) | the full bridge needs a second pole for the other end of the load |
+| Supply | split into two halves (midpoint O) | one supply | the half bridge''s load returns to the midpoint |
+| Output levels | $\pm V_{dc}/2$ | $\pm V_{dc}$ | the two poles of the full bridge move in opposite directions |
+| Peak voltage on each switch | $V_{dc}$ | $V_{dc}$ | an off switch has the whole supply across it, its partner being on |
+
+## Why every switch needs a feedback diode
+
+Look again at the circuits: each switch has a diode across it, pointing **up**, back towards the + rail. Why?
+
+Almost every real load has inductance (a motor winding, a transformer, a filter inductor). **The current in an inductor cannot change suddenly.** So think about the moment the bridge reverses the voltage:
+- Just before, S1 and S2 were on and the current flowed from A to B (positive).
+- Now S1 and S2 turn off and S3, S4 are told to turn on. The voltage across the load reverses to $-V_{dc}$.
+- But the inductor keeps the current flowing from A to B for a while. S3 and S4 cannot carry it: a transistor carries current only downward, from its top to its bottom, and this current would have to flow the wrong way through them.
+- So the current finds the diodes **D3 and D4**: up through D4 from the − rail into A, through the load, out of B, up through D3 into the + rail. The current is now flowing **into** the + terminal of the source: the load''s stored energy is being **fed back** to the supply. That is why these are called **feedback diodes**.
+- The current falls (the voltage opposes it), reaches zero, and then reverses. Only now do S3 and S4 actually carry it.
+
+![Square-wave voltage on an R-L load: the current lags, and in each half cycle the diodes conduct first, then the switches](fig:pe5-rl)
+
+So each half cycle has two parts:
+
+| Part of the cycle | Voltage | Current | Devices carrying the current | Energy |
+|---|---|---|---|---|
+| Just after S1, S2 are turned on | $+V_{dc}$ | still negative | D1 and D2 | load gives energy back to the supply |
+| After the current crosses zero | $+V_{dc}$ | positive | S1 and S2 | supply gives energy to the load |
+| Just after S3, S4 are turned on | $-V_{dc}$ | still positive | D3 and D4 | given back |
+| After the next zero crossing | $-V_{dc}$ | negative | S3 and S4 | taken from the supply |
+
+The rule to remember: **voltage and current of the same sign: switches carry it. Opposite signs: diodes carry it.**
+
+A bonus: when S1 is given its gate signal, its own diode D1 is still conducting, so the voltage across S1 is only a diode drop, nearly zero. S1 then takes over the current as it passes through zero. So with a lagging load the switches turn **on at zero voltage** (zero voltage switching, ZVS), with almost no turn-on loss. They still turn **off** while carrying full current, so turn-off is the lossy event.
+
+```remember
+- With an inductive load the current lags the voltage, so after every reversal the **feedback diodes** conduct first and return energy to the dc source.
+- Same sign of $v_o$ and $i_o$: the switches conduct. Opposite signs: the diodes conduct.
+- With a lagging load the switches turn on at zero voltage (their diode was conducting) but turn off with full current.
 ```
 
-```example Fundamental of a full bridge
+```example Worked example 1: who carries the current when vo < 0 and io > 0
 :::given
-Full bridge from 230 V DC, square-wave output.
+A full-bridge VSI (Q1, Q4 on the left leg, Q3, Q2 on the right leg, each with its diode D1 to D4) gives a 50 Hz square wave to an R-L load. The current $i_o$ is taken positive from the left pole through the load.
 :::find
-Fundamental rms.
-:::step $0.9\times230$
-$207$ V
+The devices that carry the current while $v_o < 0$ and $i_o > 0$.
+:::step The voltage is negative
+Q3 and Q4 have been turned on (Q1 and Q2 are off)
+:::step The current is still positive
+it flows the old way, from the left pole through L and R to the right pole: the inductor has not let it reverse yet
+:::step That direction is impossible for Q3 and Q4
+in the right leg it must go up into the + rail (through D3), in the left leg it comes up from the − rail (through D4)
 :::answer
-207 V.
+**D3 and D4**. (The voltage and current have opposite signs, so the diodes conduct and energy flows back to the source.)
 ```
 
-## Controlling the output voltage: single-pulse (quasi-square) modulation
+```example Worked example 2: how the IGBTs switch
+:::given
+The same square-wave VSI with a lagging R-L load.
+:::find
+Whether the IGBTs turn on or off at zero voltage (ZVS) or zero current (ZCS).
+:::step Turn-on
+each IGBT gets its gate signal while its own anti-parallel diode is conducting, so the voltage across it is about zero; it takes the current when the current reverses
+:::step Turn-off
+the IGBT is switched off at the end of its half cycle while carrying the full load current; the current is not zero then
+:::answer
+**ZVS during turn-on.** (Not ZCS at turn-off: the current at that instant is near its peak.)
+```
 
-Instead of a full 180° block, apply $\pm V_{dc}$ for a pulse of width $2d$ (centred in each half cycle), and 0 V otherwise (unipolar). Then:
+## The square wave and its harmonics
+
+A square wave is not a sine wave, so the load does not get a pure sine. To know how good the output is, break the square wave into sine waves (a **Fourier series**).
+
+**Setting it up.** Take a square wave that is $+V$ from 0 to $\pi$ and $-V$ from $\pi$ to $2\pi$ (for the full bridge $V = V_{dc}$; for the half bridge $V = V_{dc}/2$).
+- Its average is zero: no dc term.
+- It is an **odd** function (the part just before 0 is the negative of the part just after), so it has only **sine** terms.
+- The second half cycle is the first one turned upside down (**half-wave symmetry**). Such a wave has only **odd** harmonics: 1, 3, 5, 7 ...
+
+**The size of each harmonic.** The coefficient of $\sin n\omega t$ is
+$$b_n = \frac{2}{\pi}\int_0^{\pi} V\sin n\theta\,d\theta = \frac{2V}{n\pi}\Big[-\cos n\theta\Big]_0^{\pi} = \frac{2V}{n\pi}(1 - \cos n\pi)$$
+For odd $n$, $\cos n\pi = -1$, so $1 - \cos n\pi = 2$ and $b_n = \dfrac{4V}{n\pi}$. For even $n$, $\cos n\pi = +1$ and $b_n = 0$. (We doubled the integral from 0 to $\pi$ because, with half-wave symmetry, the second half cycle gives the same amount as the first.)
+
+$$v_o = \frac{4V}{\pi}\left(\sin\omega t + \frac13\sin3\omega t + \frac15\sin5\omega t + \cdots\right)$$
+
+![A square wave, its fundamental (peak 4V/π, a little taller than the square wave) and its third harmonic; the harmonic peaks fall as 1, 1/3, 1/5 ...](fig:pe5-harm)
+
+Notice that the fundamental''s peak, $4V/\pi = 1.27V$, is **taller** than the square wave itself. That is not a mistake: the square wave is "fuller" than a sine of the same height, so its fundamental must be taller to carry the same area.
+
+**The numbers to keep.** The rms of a sine is its peak $/\sqrt2$:
+$$V_{1,rms} = \frac{4V}{\pi\sqrt2} = \frac{2\sqrt2}{\pi}V = 0.9V$$
+- Full bridge ($V = V_{dc}$): $V_{1,rms} = 0.9V_{dc}$, $V_{1,peak} = \dfrac{4V_{dc}}{\pi}$.
+- Half bridge ($V = V_{dc}/2$): $V_{1,rms} = 0.45V_{dc}$, $V_{1,peak} = \dfrac{2V_{dc}}{\pi}$.
+- The rms of the whole square wave is just $V$ (its square is $V^2$ all the time).
+- The $n$th harmonic is $\dfrac1n$ of the fundamental: 3rd = 33.3 %, 5th = 20 %, 7th = 14.3 %.
+
+**Total harmonic distortion (THD)** measures how far the wave is from a sine: the rms of all the harmonics together, divided by the fundamental rms. Since $V_{rms}^2 = V_1^2 + (\text{all the harmonics})^2$:
+$$\text{THD} = \frac{\sqrt{V_{rms}^2 - V_1^2}}{V_1}$$
 
 ```formula
-$$V_{n,rms} = \frac{4V_{dc}}{n\pi\sqrt2}\sin(nd) \qquad\Rightarrow\qquad V_{1,rms} = 0.9V_{dc}\sin d$$
+| | Full bridge (square wave) | Half bridge (square wave) |
+|---|---|---|
+| Output levels | $\pm V_{dc}$ | $\pm V_{dc}/2$ |
+| Fundamental peak | $\dfrac{4V_{dc}}{\pi} = 1.27V_{dc}$ | $\dfrac{2V_{dc}}{\pi} = 0.637V_{dc}$ |
+| Fundamental rms | $0.9V_{dc}$ | $0.45V_{dc}$ |
+| Total rms | $V_{dc}$ | $V_{dc}/2$ |
+| Harmonic $n$ (odd only) | $\dfrac1n$ of the fundamental | $\dfrac1n$ of the fundamental |
+| THD | 48.3 % | 48.3 % |
 ```
 
-```example 120° pulse
+```example Worked example 3: fundamental of a full bridge from 230 V
 :::given
-300 V DC, pulse width 120° ($d = 60^\circ$).
+A single-phase full-bridge inverter has a dc input of 230 V (square-wave output).
 :::find
-Fundamental rms.
-:::step $\sin60^\circ$
-$0.866$
-:::step $0.9\times300\times0.866$
-$233.8$ V
+The rms value of the fundamental component of the output voltage.
+:::step Fundamental peak
+$\dfrac{4 \times 230}{\pi}$
+:::step rms
+$0.9 \times 230 = 207$ V
 :::answer
-About 234 V. Also, $\sin(3\times60^\circ) = 0$: a 120° pulse removes the 3rd harmonic.
+**207 V.** (A half bridge would give $0.45 \times 230 = 103.5$ V. The 230 V itself is the rms of the whole square wave, not of its fundamental.)
 ```
 
-```example Pulse width for a required output
+```example Worked example 4: a 400 Hz square wave from 220 V
 :::given
-Fundamental rms must be 75 % of $V_{dc}$.
+A full bridge fed from 220 V dc gives a 400 Hz square wave across the load.
 :::find
-Pulse width $2d$.
-:::step $0.9\sin d = 0.75$
-$\sin d = 0.833$
-:::step $d$
-$56.4^\circ$
+The rms value of the fundamental of the load voltage.
+:::step The frequency
+does not change the size: only the levels $\pm 220$ V matter
+:::step rms of the fundamental
+$0.9 \times 220 = 198$ V
 :::answer
-$2d \approx 112.9^\circ$.
+**198 V** (the official range is 196 to 200).
 ```
 
-```remember
-- A harmonic $n$ is removed when $\sin(nd) = 0$, i.e. pulse width $2d = 360^\circ/n$ (3rd → 120°, 5th → 72°).
-- **Multiple-pulse** and **sinusoidal PWM** push the harmonics to high frequencies (near the carrier), where a small filter removes them.
-```
-
-![Quasi-square output and its fundamental](fig:pe5-quasi)
-
-## How the exam asks it
-
-```remember
-- VSI: voltage stiff, anti-parallel diodes; CSI: current stiff, reverse-blocking switches, capacitor commutation.
-- Full bridge square wave: $V_1 = 0.9V_{dc}$; half bridge: $0.45V_{dc}$.
-- Single pulse: $V_1 = 0.9V_{dc}\sin d$; harmonic $n$ vanishes when $nd = 180^\circ$.
-```
-
-```watchout
-- 0.9 is for the **full** bridge; the half bridge gives half of it.
-```
-
-**Typical GATE-style question:** The peak of the fundamental of a square-wave output of a single-phase full-bridge inverter fed from Vdc is (A) Vdc (B) 4Vdc/π (C) 2Vdc/π (D) Vdc/√2. Answer: (B)
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-single-phase') AND cs.slug = 'main'), 'pe5-quasi', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 282">
-<line x1="50.0" y1="119.3" x2="543.0" y2="119.3" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="545.0,119.3 539.0,116.3 539.0,122.3" fill="currentColor"/>
-<line x1="50.0" y1="208.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
-<text x="551.0" y="119.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
-<line x1="289.5" y1="116.3" x2="289.5" y2="122.3" stroke="currentColor" stroke-width="1.2"/>
-<text x="289.5" y="132.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
-<line x1="529.0" y1="116.3" x2="529.0" y2="122.3" stroke="currentColor" stroke-width="1.2"/>
-<text x="529.0" y="132.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
-<line x1="47.0" y1="54.1" x2="53.0" y2="54.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="44.0" y="54.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
-<polyline points="50.0,119.3 52.4,117.0 54.8,114.7 57.2,112.5 59.6,110.3 62.0,108.0 64.4,105.8 66.8,103.6 69.2,101.4 71.6,99.2 74.0,97.0 76.3,94.9 78.7,92.8 81.1,90.7 83.5,88.7 85.9,86.6 88.3,84.6 90.7,82.7 93.1,80.7 95.5,78.9 97.9,77.0 100.3,75.2 102.7,73.4 105.1,71.7 107.5,70.1 109.9,68.4 112.3,66.9 114.7,65.3 117.1,63.9 119.5,62.5 121.8,61.1 124.2,59.8 126.6,58.6 129.0,57.4 131.4,56.3 133.8,55.2 136.2,54.2 138.6,53.3 141.0,52.4 143.4,51.6 145.8,50.9 148.2,50.2 150.6,49.6 153.0,49.1 155.4,48.7 157.8,48.3 160.2,47.9 162.6,47.7 165.0,47.5 167.4,47.4 169.8,47.4 172.1,47.4 174.5,47.5 176.9,47.7 179.3,47.9 181.7,48.3 184.1,48.7 186.5,49.1 188.9,49.6 191.3,50.2 193.7,50.9 196.1,51.6 198.5,52.4 200.9,53.3 203.3,54.2 205.7,55.2 208.1,56.3 210.5,57.4 212.9,58.6 215.3,59.8 217.6,61.1 220.0,62.5 222.4,63.9 224.8,65.3 227.2,66.9 229.6,68.4 232.0,70.1 234.4,71.7 236.8,73.4 239.2,75.2 241.6,77.0 244.0,78.9 246.4,80.7 248.8,82.7 251.2,84.6 253.6,86.6 256.0,88.7 258.4,90.7 260.8,92.8 263.2,94.9 265.6,97.0 267.9,99.2 270.3,101.4 272.7,103.6 275.1,105.8 277.5,108.0 279.9,110.3 282.3,112.5 284.7,114.7 287.1,117.0 289.5,119.3 291.9,121.5 294.3,123.8 296.7,126.0 299.1,128.3 301.5,130.5 303.9,132.7 306.3,134.9 308.7,137.1 311.1,139.3 313.5,141.5 315.8,143.6 318.2,145.7 320.6,147.8 323.0,149.9 325.4,151.9 327.8,153.9 330.2,155.8 332.6,157.8 335.0,159.7 337.4,161.5 339.8,163.3 342.2,165.1 344.6,166.8 347.0,168.5 349.4,170.1 351.8,171.7 354.2,173.2 356.6,174.6 359.0,176.1 361.4,177.4 363.7,178.7 366.1,179.9 368.5,181.1 370.9,182.2 373.3,183.3 375.7,184.3 378.1,185.2 380.5,186.1 382.9,186.9 385.3,187.6 387.7,188.3 390.1,188.9 392.5,189.4 394.9,189.9 397.3,190.3 399.7,190.6 402.1,190.8 404.5,191.0 406.9,191.1 409.2,191.1 411.6,191.1 414.0,191.0 416.4,190.8 418.8,190.6 421.2,190.3 423.6,189.9 426.0,189.4 428.4,188.9 430.8,188.3 433.2,187.6 435.6,186.9 438.0,186.1 440.4,185.2 442.8,184.3 445.2,183.3 447.6,182.2 450.0,181.1 452.4,179.9 454.8,178.7 457.1,177.4 459.5,176.1 461.9,174.6 464.3,173.2 466.7,171.7 469.1,170.1 471.5,168.5 473.9,166.8 476.3,165.1 478.7,163.3 481.1,161.5 483.5,159.7 485.9,157.8 488.3,155.8 490.7,153.9 493.1,151.9 495.5,149.9 497.9,147.8 500.3,145.7 502.7,143.6 505.0,141.5 507.4,139.3 509.8,137.1 512.2,134.9 514.6,132.7 517.0,130.5 519.4,128.3 521.8,126.0 524.2,123.8 526.6,121.5 529.0,119.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="50.0,119.3 89.9,119.3 89.9,54.1 249.6,54.1 249.6,119.3 329.4,119.3 329.4,184.4 489.1,184.4 489.1,119.3 529.0,119.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<line x1="89.9" y1="41.0" x2="242.6" y2="41.0" stroke="#d9822b" stroke-width="1.4"/><polygon points="249.6,41.0 242.6,44.2 242.6,37.9" fill="#d9822b"/>
-<text x="169.8" y="35.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">pulse width 2d</text>
-<text x="300.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">quasi-square (single-pulse) output; dashed: its fundamental</text>
-<text x="300.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Vrms = Vdc √(2d / π); making 2d = 120° removes the third harmonic</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-three-phase'), 1, 'Three-phase inverters', '## The three-phase bridge inverter
-
-Six switches in three legs, fed from $V_{dc}$. Each leg''s midpoint is a **pole** (a, b, c). The switches are fired in sequence every 60°. Two common modes:
-
-## 180° conduction mode
-
-Each switch conducts for **180°**; at any instant **three** switches are on (one in each leg).
-
-- **Pole voltage** (pole to DC midpoint): a square wave $\pm V_{dc}/2$, all odd harmonics.
-- **Line voltage** $v_{ab} = v_a - v_b$: a quasi-square wave of height $V_{dc}$, 120° wide.
-- **Phase voltage** (star load, isolated neutral): a **six-step** wave with levels $\pm V_{dc}/3$ and $\pm2V_{dc}/3$.
-
-```formula
-$$V_{ph1,peak} = \frac{2V_{dc}}{\pi}, \qquad V_{L1,peak} = \frac{2\sqrt3V_{dc}}{\pi} = 1.1V_{dc}, \qquad V_{L1,rms} = 0.78V_{dc}$$
-$$V_{ph,rms}(\text{total}) = \frac{\sqrt2}{3}V_{dc} = 0.471V_{dc}, \qquad V_{L,rms}(\text{total}) = \sqrt{\frac23}V_{dc} = 0.816V_{dc}$$
-```
-
-### Why the line voltage has no triplen harmonics
-
-The 3rd harmonic of the three pole voltages: each pole is shifted by 120°, so its 3rd harmonic is shifted by $3\times120^\circ = 360^\circ$ — all three are **in phase**. Subtracting two equal in-phase components gives zero. So:
-
-```remember
-- **Pole voltages contain the 3rd harmonic; line voltages do not.** The star-load phase voltages (isolated neutral) do not either.
-- The remaining harmonics are $6k \pm 1$: 5th, 7th, 11th, 13th…
-- All outputs have half-wave symmetry → only odd harmonics.
-```
-
-![180° conduction: the phase voltage is a six-step wave](fig:pe5-six)
-
-## 120° conduction mode
-
-Each switch conducts for **120°**; at any instant only **two** switches are on (one upper, one lower, in different legs). So two load phases are in series across $V_{dc}$ and the third is open.
-
-```example 120° mode power
+```example Worked example 5: size of the 5th harmonic
 :::given
-600 V DC; star resistive load, 20 Ω per phase.
+A single-phase inverter with a square-wave output.
 :::find
-Load power.
-:::step Two phases in series
-$R = 40\ \Omega$
-:::step Current
-$600/40 = 15$ A
+The 5th harmonic as a percentage of the fundamental.
+:::step From the series
+$b_5/b_1 = \dfrac{4V/5\pi}{4V/\pi} = \dfrac15$
+:::answer
+**20 %.** (3rd: 33.3 %, 7th: 14.3 %.)
+```
+
+```example Worked example 6: THD of a square wave
+:::given
+A full-bridge square wave of height $V$.
+:::find
+Its total harmonic distortion.
+:::step Squares
+$V_{rms}^2 = V^2$; $V_1^2 = (0.9V)^2 = 0.81V^2$
+:::step Harmonics
+$\sqrt{V^2 - 0.81V^2} = \sqrt{0.19}\,V = 0.436V$
+:::step THD
+$0.436V/0.9V = 0.484$
+:::answer
+About **48 %.** (A sine has 0 %. This large distortion is why the next note shapes the wave.)
+```
+
+## A square wave across a pure inductor
+
+A large motor winding is close to a pure inductor. What current does a square wave push through it?
+
+The inductor rule is $v = L\,\dfrac{di}{dt}$, so $\dfrac{di}{dt} = \dfrac{v}{L}$.
+- While $v = +V_{dc}$ (a constant), the current rises at a **constant** rate $V_{dc}/L$: a straight line up.
+- While $v = -V_{dc}$, it falls at the same rate: a straight line down.
+
+So the current is a **triangle**. In steady state it has no dc part (if it had one, nothing would ever remove it), so the triangle sits symmetrically between $-I_p$ and $+I_p$.
+
+**The peak.** In one half period $T/2$ the current rises from $-I_p$ to $+I_p$, a change of $2I_p$:
+$$2I_p = \frac{V_{dc}}{L}\cdot\frac{T}{2} \qquad\Rightarrow\qquad I_p = \frac{V_{dc}T}{4L}, \qquad \text{peak-to-peak} = \frac{V_{dc}T}{2L}$$
+
+![Square-wave voltage across a pure inductor: a triangular current; the diodes carry the first quarter of each half cycle, the switches the second](fig:pe5-lcur)
+
+**Who carries the current?** The current crosses zero exactly in the middle of each half cycle (a quarter period after the switching). So in each half cycle the **diodes conduct for the first quarter period** (voltage and current of opposite sign), and the switches for the second quarter. The average power is zero: what the inductor takes in one quarter, it gives back in the next.
+
+```example Worked example 7: peak current of a 0.1 H load
+:::given
+A single-phase VSI from 200 V dc feeds a pure inductance of 0.1 H in 180° square-wave mode at 50 Hz. The load current has no dc component.
+:::find
+The peak inductor current $i_o$.
+:::step Half period
+$T/2 = 10$ ms
+:::step Rise in a half period
+$\Delta i = \dfrac{200 \times 0.01}{0.1} = 20$ A (from $-I_p$ to $+I_p$)
+:::step No dc part
+$I_p = 20/2$
+:::answer
+**10 A.**
+```
+
+```example Worked example 8: peak-to-peak current of a 20 mH load
+:::given
+A single-phase full-bridge VSI, 100 V dc, square wave in 180° mode at 50 Hz, purely inductive load of 20 mH.
+:::find
+The peak-to-peak load current.
+:::step Rise in one half period
+$\dfrac{V_{dc}}{L}\cdot\dfrac{T}{2} = \dfrac{100}{0.02} \times 0.01$
+:::answer
+**50 A** peak to peak ($\pm 25$ A).
+```
+
+```example Worked example 9: how long each feedback diode conducts
+:::given
+A full-bridge VSI with transistors T1 to T4 and feedback diodes D1 to D4 feeds a purely inductive load in square-wave mode at 50 Hz. The average load current is zero.
+:::find
+The time each feedback diode conducts in one cycle.
+:::step Where the current is zero
+in the middle of each half cycle, a quarter period after the switching
+:::step Diode interval
+from the switching to that zero: $T/4 = 20/4 = 5$ ms; each diode pair does this once per cycle
+:::answer
+**5 ms** (and each transistor pair also 5 ms).
+```
+
+```example Worked example 10: rms current of one switch
+:::given
+A full-bridge VSI made of ideal MOSFETs feeds an inductor. S1 and S2 are on for the first 10 µs, S3 and S4 for the next 10 µs. The inductor current is a triangle between −5 A and +5 A, rising while S1 and S2 are on.
+:::find
+The rms current of S1.
+:::step What S1 carries
+while it is on (0 to 10 µs) it carries the inductor current, which ramps from −5 A to +5 A (an ideal MOSFET channel conducts both ways, so we count all of it); for the other 10 µs, nothing
+:::step Mean square of a ramp from −5 to +5
+$\dfrac{5^2}{3} = \dfrac{25}{3}$ A², over its 10 µs
+:::step Over the whole 20 µs
+$\dfrac{25}{3} \times \dfrac{10}{20} = \dfrac{25}{6}$
+:::answer
+$\sqrt{25/6} = $ **2.04 A**.
+```
+
+## A square wave across an R-L load
+
+With a resistor in series, the current no longer rises in a straight line. In each half cycle it rises towards $V_{dc}/R$ along an **exponential** with time constant $\tau = L/R$, but is reversed before it gets there.
+
+**The peak current (time method).** Let the current start each positive half cycle at $-I_{max}$. During that half cycle
+$$i(t) = \frac{V_{dc}}{R} - \left(\frac{V_{dc}}{R} + I_{max}\right)e^{-t/\tau}$$
+At the end of the half cycle ($t = T/2$) it must reach $+I_{max}$ (steady state, by symmetry). Put $x = e^{-T/2\tau}$:
+$$I_{max} = \frac{V_{dc}}{R} - \left(\frac{V_{dc}}{R} + I_{max}\right)x \;\Rightarrow\; I_{max}(1 + x) = \frac{V_{dc}}{R}(1 - x) \;\Rightarrow\; I_{max} = \frac{V_{dc}}{R}\cdot\frac{1 - e^{-T/2\tau}}{1 + e^{-T/2\tau}}$$
+- Big $\tau$ (mostly inductive): $x$ is close to 1 and the current is nearly a triangle.
+- Small $\tau$ (mostly resistive): $x$ is close to 0 and the current is nearly a square wave of height $V_{dc}/R$.
+
+**The harmonic method** is often quicker. Each voltage harmonic drives its own sine current through the impedance at its own frequency: $I_n = \dfrac{V_n}{|R + jn\omega L|}$. Because $|Z_n|$ grows with $n$, the inductance **filters** the harmonics: the 3rd harmonic voltage is $\frac13$ of the fundamental, but its current is close to $\frac13 \times \frac13 = \frac19$ of the fundamental current when the load is mostly inductive. That is why the current looks much more like a sine than the voltage does.
+
+```example Worked example 11: fundamental current in an R-L load
+:::given
+A full-bridge square-wave VSI from 100 V dc at 50 Hz feeds $R = 3\ \Omega$ in series with $L = 9.55$ mH.
+:::find
+The rms value of the fundamental load current.
+:::step Reactance at 50 Hz
+$X = 2\pi \times 50 \times 9.55\times10^{-3} = 3.0\ \Omega$
+:::step Impedance
+$|Z_1| = \sqrt{3^2 + 3^2} = 4.24\ \Omega$, lagging by 45°
+:::step Voltage
+$V_1 = 0.9 \times 100 = 90$ V
+:::answer
+$I_1 = 90/4.24 = $ **21.2 A**, lagging the fundamental voltage by 45°. (The 3rd harmonic current is only $30/|3 + j9| = 30/9.49 = 3.2$ A.)
+```
+
+## Power delivered by an inverter
+
+Power is voltage times current, averaged. A useful fact from Fourier series: **a voltage harmonic and a current harmonic of different frequencies give zero average power.** So if the load current is a pure sine at the fundamental frequency, only the **fundamental** of the voltage delivers power, however many harmonics the voltage has:
+$$P = V_{1,rms}I_{1,rms}\cos\phi_1 = \frac12V_{1,peak}I_{1,peak}\cos\phi_1$$
+where $\phi_1$ is the angle between the fundamental voltage and the current.
+
+```example Worked example 12: active power with a sinusoidal current
+:::given
+An ideal full-bridge inverter on a 1000 V dc bus makes a square wave ($+1000$ V for the first half period, $-1000$ V for the second) by switching diagonal pairs with 50 % duty. The load current is $i(t) = 10\sin(\omega t - \pi/3)$ A.
+:::find
+The active power delivered to the load.
+:::step Fundamental of the voltage
+peak $\dfrac{4 \times 1000}{\pi} = 1273.2$ V, in phase with $\sin\omega t$
+:::step Only the fundamental counts
+the current is a pure sine, so the harmonics give no average power
 :::step Power
-$600\times15 = 9$ kW
+$P = \dfrac12 \times 1273.2 \times 10 \times \cos60^\circ = \dfrac12 \times 1273.2 \times 10 \times 0.5$
 :::answer
-9 kW, constant (it is always two phases in series).
-```
-
-```remember
-- In 180° mode, a resistive star load sees $R + R/2 = 1.5R$ across $V_{dc}$ at every instant → power $= V_{dc}^2/1.5R$. Same load: $600^2/30 = 12$ kW.
-- 120° mode needs a dead band but removes the risk of shoot-through (both switches of a leg on).
-```
-
-## PWM in three-phase inverters
-
-With sinusoidal PWM (triangular carrier compared with sine references):
-
-```remember
-- The output voltage is controlled by the **modulation index** $m$ (ratio of sine to carrier peaks).
-- Harmonics move to **high orders** around the carrier frequency on the **AC side**, which are easy to filter. (On the DC side, the current has high-frequency ripple.)
-- Fundamental line voltage rms $= 0.612\,mV_{dc}$ for $m \le 1$.
+**3183 W.** (Quick check: $\dfrac{4000}{\pi} \times 2.5 = \dfrac{10000}{\pi}$.)
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+<!-- exam: apsc -->
+
+APSC asks the two numbers of the square wave and the meaning of the parts:
+- fundamental rms of a full bridge $= 0.9V_{dc}$ (APDCL 2023: 207 V from 230 V);
+- what a VSI is fed from, and why it needs feedback diodes;
+- full bridge versus half bridge (twice the voltage).
+
 ```remember
-- 180°: three switches on; pole has 3rd harmonic, line does not; phase fundamental peak $2V_{dc}/\pi$.
-- 120°: two switches on; two phases in series.
-- Square-wave 3-phase outputs: only odd, non-triplen harmonics in the line voltage.
+- Full bridge square wave: $V_1 = 0.9V_{dc}$ rms, $4V_{dc}/\pi$ peak. Half bridge: $0.45V_{dc}$ rms.
+- Only odd harmonics; the $n$th is $\frac1n$ of the fundamental (5th = 20 %).
+- The rms of the whole square wave is $V_{dc}$ (not $0.9V_{dc}$).
+```
+
+### What GATE asks
+<!-- exam: gate -->
+
+GATE asks what happens with an inductive load:
+- which devices conduct in a given interval (opposite signs of $v$ and $i$: the diodes);
+- ZVS turn-on of the switches with a lagging load;
+- the triangular current through a pure inductor: peak $V_{dc}T/4L$, diodes for a quarter period;
+- the rms current of a switch from the triangular current;
+- power from the fundamental only, $\frac12V_{1m}I_m\cos\phi$.
+
+```remember
+- Pure L: $\Delta i_{pp} = V_{dc}(T/2)/L$; no dc means $\pm\Delta i/2$.
+- R-L: $I_{max} = \dfrac{V_{dc}}{R}\cdot\dfrac{1 - e^{-T/2\tau}}{1 + e^{-T/2\tau}}$; or use $I_n = V_n/|Z_n|$.
 ```
 
 ```watchout
-- The phase fundamental ($2V_{dc}/\pi$) is the same as the pole fundamental; the line fundamental is $\sqrt3$ times larger.
+- 0.9 is for the full bridge. The half bridge gives 0.45.
+- The frequency does not change the fundamental''s size; it changes the current through an inductor.
 ```
-
-**Typical GATE-style question:** In a three-phase inverter with 180° conduction, the rms line voltage is (A) 0.471 Vdc (B) 0.816 Vdc (C) 0.707 Vdc (D) Vdc. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-three-phase') AND cs.slug = 'main'), 'pe5-six', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 262">
-<line x1="80.0" y1="106.0" x2="543.0" y2="106.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="545.0,106.0 539.0,103.0 539.0,109.0" fill="currentColor"/>
-<line x1="80.0" y1="188.0" x2="80.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="80.0,16.0 77.0,22.0 83.0,22.0" fill="currentColor"/>
-<text x="551.0" y="106.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
-<line x1="154.8" y1="103.0" x2="154.8" y2="109.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="154.8" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60°</text>
-<line x1="304.5" y1="103.0" x2="304.5" y2="109.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="304.5" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
-<line x1="529.0" y1="103.0" x2="529.0" y2="109.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="529.0" y="119.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
-<line x1="77.0" y1="77.1" x2="83.0" y2="77.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="74.0" y="77.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/3</text>
-<line x1="77.0" y1="48.2" x2="83.0" y2="48.2" stroke="currentColor" stroke-width="1.2"/>
-<text x="74.0" y="48.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2Vdc/3</text>
-<polyline points="80.0,77.1 154.8,77.1 154.8,48.2 229.7,48.2 229.7,77.1 304.5,77.1 304.5,134.9 379.3,134.9 379.3,163.8 454.2,163.8 454.2,134.9 529.0,134.9" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
-<text x="300.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180° mode: phase (line-to-neutral) voltage is a six-step wave</text>
-<text x="300.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line voltage: 120° blocks of height Vdc; each switch conducts 180°, three switches on at a time</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-single-phase') AND cs.slug = 'main'), 'pe5-hb-ckt', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 285">
+<g transform="translate(40,0)"><line x1="60.0" y1="30.0" x2="220.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="230.0" x2="220.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="65.0" x2="60.0" y2="76.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="84.0" x2="60.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="76.0" x2="73.0" y2="76.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="84.0" x2="67.0" y2="84.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="94.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="-13.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">dc</tspan> / 2</text>
+<line x1="60.0" y1="30.0" x2="60.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="95.0" x2="60.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="165.0" x2="60.0" y2="176.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="184.0" x2="60.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="176.0" x2="73.0" y2="176.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="184.0" x2="67.0" y2="184.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="194.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="-13.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">dc</tspan> / 2</text>
+<line x1="60.0" y1="130.0" x2="60.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="195.0" x2="60.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60.0" cy="130.0" r="3" fill="currentColor"/>
+<text x="48.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">O</text>
+<line x1="204.0" y1="67.0" x2="204.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="198.0" y1="70.0" x2="198.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="198.0" y1="80.0" x2="182.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="74.0" x2="220.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="64.0" x2="220.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="86.0" x2="220.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="220.0,96.0 214.1,95.2 216.7,91.0" fill="currentColor"/>
+<line x1="220.0" y1="96.0" x2="220.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="30.0" x2="220.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="108.0" x2="220.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="58.0" x2="246.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="246.0" y1="102.0" x2="246.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="246.0" y1="74.0" x2="246.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="253.0,86.0 239.0,86.0 246.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="253.0" y1="74.0" x2="239.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="246.0" y1="102.0" x2="220.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="58.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="102.0" r="3" fill="currentColor"/>
+<text x="162.6" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="204.0" y1="167.0" x2="204.0" y2="193.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="198.0" y1="170.0" x2="198.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="198.0" y1="180.0" x2="182.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="174.0" x2="220.0" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="164.0" x2="220.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="186.0" x2="220.0" y2="196.0" stroke="currentColor" stroke-width="1.3"/><polygon points="220.0,196.0 214.1,195.2 216.7,191.0" fill="currentColor"/>
+<line x1="220.0" y1="196.0" x2="220.0" y2="208.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="130.0" x2="220.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="208.0" x2="220.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="158.0" x2="246.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="246.0" y1="202.0" x2="246.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="246.0" y1="174.0" x2="246.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="253.0,186.0 239.0,186.0 246.0,174.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="253.0" y1="174.0" x2="239.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="246.0" y1="202.0" x2="220.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="158.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="202.0" r="3" fill="currentColor"/>
+<text x="162.6" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="220.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="230.0" r="3" fill="currentColor"/>
+<text x="256.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="256.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<line x1="220.0" y1="130.0" x2="300.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="130.0" x2="300.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="100.0" x2="420.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="405.0" y="100.0" width="30.0" height="60.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="100.0" x2="420.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="160.0" x2="420.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="442.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
+<circle cx="220.0" cy="130.0" r="3" fill="currentColor"/>
+<text x="232.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="420.0" y1="160.0" x2="420.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="250.0" x2="30.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="250.0" x2="30.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="130.0" x2="60.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="60.0" y="272.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">S<tspan baseline-shift="sub" font-size="9">1</tspan> on: v<tspan baseline-shift="sub" font-size="9">AO</tspan> = +V<tspan baseline-shift="sub" font-size="9">dc</tspan> /2</text>
+<text x="270.0" y="272.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">S<tspan baseline-shift="sub" font-size="9">2</tspan> on: v<tspan baseline-shift="sub" font-size="9">AO</tspan> = −V<tspan baseline-shift="sub" font-size="9">dc</tspan> /2</text></g>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-single-phase') AND cs.slug = 'main'), 'pe5-fb-ckt', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 280">
+<g transform="translate(40,0)"><line x1="60.0" y1="30.0" x2="330.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="230.0" x2="330.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="115.0" x2="60.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="134.0" x2="60.0" y2="145.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="126.0" x2="73.0" y2="126.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="134.0" x2="67.0" y2="134.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="16.2" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">dc</tspan></text>
+<line x1="60.0" y1="30.0" x2="60.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="145.0" x2="60.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="154.0" y1="67.0" x2="154.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="148.0" y1="70.0" x2="148.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="148.0" y1="80.0" x2="132.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="154.0" y1="74.0" x2="170.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="64.0" x2="170.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="154.0" y1="86.0" x2="170.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="170.0,96.0 164.1,95.2 166.7,91.0" fill="currentColor"/>
+<line x1="170.0" y1="96.0" x2="170.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="30.0" x2="170.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="108.0" x2="170.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="58.0" x2="196.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="196.0" y1="102.0" x2="196.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="196.0" y1="74.0" x2="196.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="203.0,86.0 189.0,86.0 196.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="203.0" y1="74.0" x2="189.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="196.0" y1="102.0" x2="170.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="170.0" cy="58.0" r="3" fill="currentColor"/>
+<circle cx="170.0" cy="102.0" r="3" fill="currentColor"/>
+<text x="112.6" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="154.0" y1="167.0" x2="154.0" y2="193.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="148.0" y1="170.0" x2="148.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="148.0" y1="180.0" x2="132.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="154.0" y1="174.0" x2="170.0" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="164.0" x2="170.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="154.0" y1="186.0" x2="170.0" y2="196.0" stroke="currentColor" stroke-width="1.3"/><polygon points="170.0,196.0 164.1,195.2 166.7,191.0" fill="currentColor"/>
+<line x1="170.0" y1="196.0" x2="170.0" y2="208.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="130.0" x2="170.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="208.0" x2="170.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="158.0" x2="196.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="196.0" y1="202.0" x2="196.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="196.0" y1="174.0" x2="196.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="203.0,186.0 189.0,186.0 196.0,174.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="203.0" y1="174.0" x2="189.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="196.0" y1="202.0" x2="170.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="170.0" cy="158.0" r="3" fill="currentColor"/>
+<circle cx="170.0" cy="202.0" r="3" fill="currentColor"/>
+<text x="112.6" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<circle cx="170.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="170.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="170.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="314.0" y1="67.0" x2="314.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="308.0" y1="70.0" x2="308.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="308.0" y1="80.0" x2="292.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="314.0" y1="74.0" x2="330.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="64.0" x2="330.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="314.0" y1="86.0" x2="330.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="330.0,96.0 324.1,95.2 326.7,91.0" fill="currentColor"/>
+<line x1="330.0" y1="96.0" x2="330.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="30.0" x2="330.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="108.0" x2="330.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="58.0" x2="356.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="356.0" y1="102.0" x2="356.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="356.0" y1="74.0" x2="356.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="363.0,86.0 349.0,86.0 356.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="363.0" y1="74.0" x2="349.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="356.0" y1="102.0" x2="330.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="330.0" cy="58.0" r="3" fill="currentColor"/>
+<circle cx="330.0" cy="102.0" r="3" fill="currentColor"/>
+<text x="272.6" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<line x1="314.0" y1="167.0" x2="314.0" y2="193.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="308.0" y1="170.0" x2="308.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="308.0" y1="180.0" x2="292.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="314.0" y1="174.0" x2="330.0" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="164.0" x2="330.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="314.0" y1="186.0" x2="330.0" y2="196.0" stroke="currentColor" stroke-width="1.3"/><polygon points="330.0,196.0 324.1,195.2 326.7,191.0" fill="currentColor"/>
+<line x1="330.0" y1="196.0" x2="330.0" y2="208.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="130.0" x2="330.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="208.0" x2="330.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="158.0" x2="356.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="356.0" y1="202.0" x2="356.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="356.0" y1="174.0" x2="356.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="363.0,186.0 349.0,186.0 356.0,174.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="363.0" y1="174.0" x2="349.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="356.0" y1="202.0" x2="330.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="330.0" cy="158.0" r="3" fill="currentColor"/>
+<circle cx="330.0" cy="202.0" r="3" fill="currentColor"/>
+<text x="272.6" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="330.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="330.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="330.0" cy="230.0" r="3" fill="currentColor"/>
+<text x="206.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="366.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="206.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<text x="366.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<text x="162.0" y="144.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="340.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="170.0" y1="130.0" x2="220.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="220.0" y="118.0" width="60.0" height="24.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="250.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<line x1="280.0" y1="130.0" x2="330.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="205.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="240.3" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">AB</tspan></text>
+<text x="295.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="40.0" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">S<tspan baseline-shift="sub" font-size="9">1</tspan> and S<tspan baseline-shift="sub" font-size="9">2</tspan> on: v<tspan baseline-shift="sub" font-size="9">AB</tspan> = +V<tspan baseline-shift="sub" font-size="9">dc</tspan></text>
+<text x="250.0" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">S<tspan baseline-shift="sub" font-size="9">3</tspan> and S<tspan baseline-shift="sub" font-size="9">4</tspan> on: v<tspan baseline-shift="sub" font-size="9">AB</tspan> = −V<tspan baseline-shift="sub" font-size="9">dc</tspan></text></g>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-single-phase') AND cs.slug = 'main'), 'pe5-hbfb', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 225">
+<line x1="74.0" y1="111.0" x2="313.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="315.0,111.0 309.0,108.0 309.0,114.0" fill="currentColor"/>
+<line x1="74.0" y1="178.0" x2="74.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="74.0,36.0 71.0,42.0 77.0,42.0" fill="currentColor"/>
+<text x="321.0" y="111.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="127.6" y1="108.0" x2="127.6" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="127.6" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="181.1" y1="108.0" x2="181.1" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="181.1" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="71.0" y1="84.8" x2="77.0" y2="84.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="84.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/2</text>
+<line x1="71.0" y1="137.2" x2="77.0" y2="137.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="137.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc/2</text>
+<polyline points="74.0,84.8 127.6,84.8 127.6,137.2 181.1,137.2 181.1,84.8 234.7,84.8 234.7,137.2 288.3,137.2" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="400.0" y1="111.0" x2="653.0" y2="111.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="655.0,111.0 649.0,108.0 649.0,114.0" fill="currentColor"/>
+<line x1="400.0" y1="178.0" x2="400.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="400.0,36.0 397.0,42.0 403.0,42.0" fill="currentColor"/>
+<text x="661.0" y="111.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="456.9" y1="108.0" x2="456.9" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="456.9" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="513.8" y1="108.0" x2="513.8" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="513.8" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="397.0" y1="58.5" x2="403.0" y2="58.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="394.0" y="58.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<line x1="397.0" y1="163.5" x2="403.0" y2="163.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="394.0" y="163.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc</text>
+<polyline points="400.0,58.5 456.9,58.5 456.9,163.5 513.8,163.5 513.8,58.5 570.7,58.5 570.7,163.5 627.6,163.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="175.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">half bridge: vAO</text>
+<text x="515.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">full bridge: vAB</text>
+<text x="100.8" y="74.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">S1</text>
+<text x="154.4" y="149.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">S2</text>
+<text x="428.5" y="48.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">S1 S2</text>
+<text x="485.4" y="175.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">S3 S4</text>
+<text x="345.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same switching, but the full bridge puts the whole Vdc across the load: twice the voltage</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-single-phase') AND cs.slug = 'main'), 'pe5-rl', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 265">
+<line x1="60.0" y1="141.0" x2="623.0" y2="141.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,141.0 619.0,138.0 619.0,144.0" fill="currentColor"/>
+<line x1="60.0" y1="238.0" x2="60.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,36.0 57.0,42.0 63.0,42.0" fill="currentColor"/>
+<text x="631.0" y="141.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="193.9" y1="138.0" x2="193.9" y2="144.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="193.9" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="327.8" y1="138.0" x2="327.8" y2="144.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="327.8" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="461.7" y1="138.0" x2="461.7" y2="144.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="461.7" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
+<line x1="595.6" y1="138.0" x2="595.6" y2="144.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="595.6" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
+<line x1="57.0" y1="69.5" x2="63.0" y2="69.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="69.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<line x1="57.0" y1="212.5" x2="63.0" y2="212.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="212.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc</text>
+<polyline points="60.0,69.5 193.9,69.5 193.9,212.5 327.8,212.5 327.8,69.5 461.7,69.5 461.7,212.5 595.6,212.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,196.5 63.3,185.3 66.7,175.3 70.0,166.2 73.4,158.1 76.7,150.7 80.1,144.1 83.4,138.1 86.8,132.8 90.1,127.9 93.5,123.5 96.8,119.6 100.2,116.1 103.5,112.9 106.9,110.0 110.2,107.4 113.6,105.1 116.9,103.0 120.3,101.1 123.6,99.3 127.0,97.8 130.3,96.4 133.6,95.2 137.0,94.0 140.3,93.0 143.7,92.1 147.0,91.3 150.4,90.5 153.7,89.9 157.1,89.3 160.4,88.7 163.8,88.2 167.1,87.8 170.5,87.4 173.8,87.0 177.2,86.7 180.5,86.4 183.9,86.2 187.2,85.9 190.6,85.7 193.9,85.5 193.9,85.5 197.2,96.7 200.6,106.7 203.9,115.8 207.3,123.9 210.6,131.3 214.0,137.9 217.3,143.9 220.7,149.2 224.0,154.1 227.4,158.5 230.7,162.4 234.1,165.9 237.4,169.1 240.8,172.0 244.1,174.6 247.5,176.9 250.8,179.0 254.2,180.9 257.5,182.7 260.9,184.2 264.2,185.6 267.5,186.8 270.9,188.0 274.2,189.0 277.6,189.9 280.9,190.7 284.3,191.5 287.6,192.1 291.0,192.7 294.3,193.3 297.7,193.8 301.0,194.2 304.4,194.6 307.7,195.0 311.1,195.3 314.4,195.6 317.8,195.8 321.1,196.1 324.5,196.3 327.8,196.5 327.8,196.5 331.2,185.3 334.5,175.3 337.8,166.2 341.2,158.1 344.5,150.7 347.9,144.1 351.2,138.1 354.6,132.8 357.9,127.9 361.3,123.5 364.6,119.6 368.0,116.1 371.3,112.9 374.7,110.0 378.0,107.4 381.4,105.1 384.7,103.0 388.1,101.1 391.4,99.3 394.8,97.8 398.1,96.4 401.5,95.2 404.8,94.0 408.1,93.0 411.5,92.1 414.8,91.3 418.2,90.5 421.5,89.9 424.9,89.3 428.2,88.7 431.6,88.2 434.9,87.8 438.3,87.4 441.6,87.0 445.0,86.7 448.3,86.4 451.7,86.2 455.0,85.9 458.4,85.7 461.7,85.5 461.7,85.5 465.1,96.7 468.4,106.7 471.8,115.8 475.1,123.9 478.4,131.3 481.8,137.9 485.1,143.9 488.5,149.2 491.8,154.1 495.2,158.5 498.5,162.4 501.9,165.9 505.2,169.1 508.6,172.0 511.9,174.6 515.3,176.9 518.6,179.0 522.0,180.9 525.3,182.7 528.7,184.2 532.0,185.6 535.4,186.8 538.7,188.0 542.0,189.0 545.4,189.9 548.7,190.7 552.1,191.5 555.4,192.1 558.8,192.7 562.1,193.3 565.5,193.8 568.8,194.2 572.2,194.6 575.5,195.0 578.9,195.3 582.2,195.6 585.6,195.8 588.9,196.1 592.3,196.3 595.6,196.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="60.0" y="51.6" width="21.8" height="178.8" fill="#d9822b" opacity="0.13"/>
+<text x="70.9" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">D1 D2</text>
+<text x="137.8" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S1 S2</text>
+<rect x="193.9" y="51.6" width="21.8" height="178.8" fill="#d9822b" opacity="0.13"/>
+<text x="204.8" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">D3 D4</text>
+<text x="271.7" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S3 S4</text>
+<rect x="327.8" y="51.6" width="21.8" height="178.8" fill="#d9822b" opacity="0.13"/>
+<text x="338.7" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">D1 D2</text>
+<text x="405.6" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S1 S2</text>
+<rect x="461.7" y="51.6" width="21.8" height="178.8" fill="#d9822b" opacity="0.13"/>
+<text x="472.6" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">D3 D4</text>
+<text x="539.5" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S3 S4</text>
+<text x="140.3" y="108.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">vo</text>
+<text x="172.5" y="73.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">io</text>
+<text x="330.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shaded: the voltage has reversed but the current has not yet; it flows back to the supply through the diodes</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-single-phase') AND cs.slug = 'main'), 'pe5-harm', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 250">
+<line x1="60.0" y1="126.0" x2="383.0" y2="126.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="385.0,126.0 379.0,123.0 379.0,129.0" fill="currentColor"/>
+<line x1="60.0" y1="218.0" x2="60.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,26.0 57.0,32.0 63.0,32.0" fill="currentColor"/>
+<text x="391.0" y="126.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="207.1" y1="123.0" x2="207.1" y2="129.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="207.1" y="139.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="354.3" y1="123.0" x2="354.3" y2="129.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="354.3" y="139.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="57.0" y1="65.3" x2="63.0" y2="65.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="65.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="57.0" y1="48.7" x2="63.0" y2="48.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="48.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">4V/π</text>
+<polyline points="60.0,65.3 60.7,65.3 61.5,65.3 62.2,65.3 62.9,65.3 63.7,65.3 64.4,65.3 65.2,65.3 65.9,65.3 66.6,65.3 67.4,65.3 68.1,65.3 68.8,65.3 69.6,65.3 70.3,65.3 71.0,65.3 71.8,65.3 72.5,65.3 73.2,65.3 74.0,65.3 74.7,65.3 75.5,65.3 76.2,65.3 76.9,65.3 77.7,65.3 78.4,65.3 79.1,65.3 79.9,65.3 80.6,65.3 81.3,65.3 82.1,65.3 82.8,65.3 83.5,65.3 84.3,65.3 85.0,65.3 85.8,65.3 86.5,65.3 87.2,65.3 88.0,65.3 88.7,65.3 89.4,65.3 90.2,65.3 90.9,65.3 91.6,65.3 92.4,65.3 93.1,65.3 93.8,65.3 94.6,65.3 95.3,65.3 96.0,65.3 96.8,65.3 97.5,65.3 98.3,65.3 99.0,65.3 99.7,65.3 100.5,65.3 101.2,65.3 101.9,65.3 102.7,65.3 103.4,65.3 104.1,65.3 104.9,65.3 105.6,65.3 106.3,65.3 107.1,65.3 107.8,65.3 108.6,65.3 109.3,65.3 110.0,65.3 110.8,65.3 111.5,65.3 112.2,65.3 113.0,65.3 113.7,65.3 114.4,65.3 115.2,65.3 115.9,65.3 116.7,65.3 117.4,65.3 118.1,65.3 118.9,65.3 119.6,65.3 120.3,65.3 121.1,65.3 121.8,65.3 122.5,65.3 123.3,65.3 124.0,65.3 124.7,65.3 125.5,65.3 126.2,65.3 127.0,65.3 127.7,65.3 128.4,65.3 129.2,65.3 129.9,65.3 130.6,65.3 131.4,65.3 132.1,65.3 132.8,65.3 133.6,65.3 134.3,65.3 135.0,65.3 135.8,65.3 136.5,65.3 137.2,65.3 138.0,65.3 138.7,65.3 139.5,65.3 140.2,65.3 140.9,65.3 141.7,65.3 142.4,65.3 143.1,65.3 143.9,65.3 144.6,65.3 145.3,65.3 146.1,65.3 146.8,65.3 147.6,65.3 148.3,65.3 149.0,65.3 149.8,65.3 150.5,65.3 151.2,65.3 152.0,65.3 152.7,65.3 153.4,65.3 154.2,65.3 154.9,65.3 155.6,65.3 156.4,65.3 157.1,65.3 157.8,65.3 158.6,65.3 159.3,65.3 160.1,65.3 160.8,65.3 161.5,65.3 162.3,65.3 163.0,65.3 163.7,65.3 164.5,65.3 165.2,65.3 165.9,65.3 166.7,65.3 167.4,65.3 168.1,65.3 168.9,65.3 169.6,65.3 170.4,65.3 171.1,65.3 171.8,65.3 172.6,65.3 173.3,65.3 174.0,65.3 174.8,65.3 175.5,65.3 176.2,65.3 177.0,65.3 177.7,65.3 178.4,65.3 179.2,65.3 179.9,65.3 180.7,65.3 181.4,65.3 182.1,65.3 182.9,65.3 183.6,65.3 184.3,65.3 185.1,65.3 185.8,65.3 186.5,65.3 187.3,65.3 188.0,65.3 188.8,65.3 189.5,65.3 190.2,65.3 191.0,65.3 191.7,65.3 192.4,65.3 193.2,65.3 193.9,65.3 194.6,65.3 195.4,65.3 196.1,65.3 196.8,65.3 197.6,65.3 198.3,65.3 199.0,65.3 199.8,65.3 200.5,65.3 201.3,65.3 202.0,65.3 202.7,65.3 203.5,65.3 204.2,65.3 204.9,65.3 205.7,65.3 206.4,65.3 207.1,186.7 207.9,186.7 208.6,186.7 209.3,186.7 210.1,186.7 210.8,186.7 211.6,186.7 212.3,186.7 213.0,186.7 213.8,186.7 214.5,186.7 215.2,186.7 216.0,186.7 216.7,186.7 217.4,186.7 218.2,186.7 218.9,186.7 219.6,186.7 220.4,186.7 221.1,186.7 221.9,186.7 222.6,186.7 223.3,186.7 224.1,186.7 224.8,186.7 225.5,186.7 226.3,186.7 227.0,186.7 227.7,186.7 228.5,186.7 229.2,186.7 230.0,186.7 230.7,186.7 231.4,186.7 232.2,186.7 232.9,186.7 233.6,186.7 234.4,186.7 235.1,186.7 235.8,186.7 236.6,186.7 237.3,186.7 238.0,186.7 238.8,186.7 239.5,186.7 240.2,186.7 241.0,186.7 241.7,186.7 242.5,186.7 243.2,186.7 243.9,186.7 244.7,186.7 245.4,186.7 246.1,186.7 246.9,186.7 247.6,186.7 248.3,186.7 249.1,186.7 249.8,186.7 250.5,186.7 251.3,186.7 252.0,186.7 252.8,186.7 253.5,186.7 254.2,186.7 255.0,186.7 255.7,186.7 256.4,186.7 257.2,186.7 257.9,186.7 258.6,186.7 259.4,186.7 260.1,186.7 260.9,186.7 261.6,186.7 262.3,186.7 263.1,186.7 263.8,186.7 264.5,186.7 265.3,186.7 266.0,186.7 266.7,186.7 267.5,186.7 268.2,186.7 268.9,186.7 269.7,186.7 270.4,186.7 271.1,186.7 271.9,186.7 272.6,186.7 273.4,186.7 274.1,186.7 274.8,186.7 275.6,186.7 276.3,186.7 277.0,186.7 277.8,186.7 278.5,186.7 279.2,186.7 280.0,186.7 280.7,186.7 281.4,186.7 282.2,186.7 282.9,186.7 283.7,186.7 284.4,186.7 285.1,186.7 285.9,186.7 286.6,186.7 287.3,186.7 288.1,186.7 288.8,186.7 289.5,186.7 290.3,186.7 291.0,186.7 291.8,186.7 292.5,186.7 293.2,186.7 294.0,186.7 294.7,186.7 295.4,186.7 296.2,186.7 296.9,186.7 297.6,186.7 298.4,186.7 299.1,186.7 299.8,186.7 300.6,186.7 301.3,186.7 302.1,186.7 302.8,186.7 303.5,186.7 304.3,186.7 305.0,186.7 305.7,186.7 306.5,186.7 307.2,186.7 307.9,186.7 308.7,186.7 309.4,186.7 310.1,186.7 310.9,186.7 311.6,186.7 312.4,186.7 313.1,186.7 313.8,186.7 314.6,186.7 315.3,186.7 316.0,186.7 316.8,186.7 317.5,186.7 318.2,186.7 319.0,186.7 319.7,186.7 320.4,186.7 321.2,186.7 321.9,186.7 322.6,186.7 323.4,186.7 324.1,186.7 324.9,186.7 325.6,186.7 326.3,186.7 327.1,186.7 327.8,186.7 328.5,186.7 329.3,186.7 330.0,186.7 330.7,186.7 331.5,186.7 332.2,186.7 332.9,186.7 333.7,186.7 334.4,186.7 335.2,186.7 335.9,186.7 336.6,186.7 337.4,186.7 338.1,186.7 338.8,186.7 339.6,186.7 340.3,186.7 341.0,186.7 341.8,186.7 342.5,186.7 343.2,186.7 344.0,186.7 344.7,186.7 345.5,186.7 346.2,186.7 346.9,186.7 347.7,186.7 348.4,186.7 349.1,186.7 349.9,186.7 350.6,186.7 351.3,186.7 352.1,186.7 352.8,186.7 353.6,186.7 354.3,186.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,126.0 60.7,124.8 61.5,123.6 62.2,122.4 62.9,121.1 63.7,119.9 64.4,118.7 65.2,117.5 65.9,116.3 66.6,115.1 67.4,113.9 68.1,112.7 68.8,111.5 69.6,110.3 70.3,109.1 71.0,108.0 71.8,106.8 72.5,105.6 73.2,104.4 74.0,103.3 74.7,102.1 75.5,101.0 76.2,99.8 76.9,98.7 77.7,97.6 78.4,96.4 79.1,95.3 79.9,94.2 80.6,93.1 81.3,92.0 82.1,90.9 82.8,89.8 83.5,88.8 84.3,87.7 85.0,86.7 85.8,85.6 86.5,84.6 87.2,83.6 88.0,82.6 88.7,81.6 89.4,80.6 90.2,79.6 90.9,78.6 91.6,77.7 92.4,76.7 93.1,75.8 93.8,74.9 94.6,74.0 95.3,73.1 96.0,72.2 96.8,71.4 97.5,70.5 98.3,69.7 99.0,68.8 99.7,68.0 100.5,67.2 101.2,66.5 101.9,65.7 102.7,64.9 103.4,64.2 104.1,63.5 104.9,62.8 105.6,62.1 106.3,61.4 107.1,60.8 107.8,60.1 108.6,59.5 109.3,58.9 110.0,58.3 110.8,57.7 111.5,57.1 112.2,56.6 113.0,56.1 113.7,55.6 114.4,55.1 115.2,54.6 115.9,54.2 116.7,53.7 117.4,53.3 118.1,52.9 118.9,52.5 119.6,52.1 120.3,51.8 121.1,51.5 121.8,51.2 122.5,50.9 123.3,50.6 124.0,50.3 124.7,50.1 125.5,49.9 126.2,49.7 127.0,49.5 127.7,49.3 128.4,49.2 129.2,49.1 129.9,49.0 130.6,48.9 131.4,48.8 132.1,48.8 132.8,48.7 133.6,48.7 134.3,48.7 135.0,48.8 135.8,48.8 136.5,48.9 137.2,49.0 138.0,49.1 138.7,49.2 139.5,49.3 140.2,49.5 140.9,49.7 141.7,49.9 142.4,50.1 143.1,50.3 143.9,50.6 144.6,50.9 145.3,51.2 146.1,51.5 146.8,51.8 147.6,52.1 148.3,52.5 149.0,52.9 149.8,53.3 150.5,53.7 151.2,54.2 152.0,54.6 152.7,55.1 153.4,55.6 154.2,56.1 154.9,56.6 155.6,57.1 156.4,57.7 157.1,58.3 157.8,58.9 158.6,59.5 159.3,60.1 160.1,60.8 160.8,61.4 161.5,62.1 162.3,62.8 163.0,63.5 163.7,64.2 164.5,64.9 165.2,65.7 165.9,66.5 166.7,67.2 167.4,68.0 168.1,68.8 168.9,69.7 169.6,70.5 170.4,71.4 171.1,72.2 171.8,73.1 172.6,74.0 173.3,74.9 174.0,75.8 174.8,76.7 175.5,77.7 176.2,78.6 177.0,79.6 177.7,80.6 178.4,81.6 179.2,82.6 179.9,83.6 180.7,84.6 181.4,85.6 182.1,86.7 182.9,87.7 183.6,88.8 184.3,89.8 185.1,90.9 185.8,92.0 186.5,93.1 187.3,94.2 188.0,95.3 188.8,96.4 189.5,97.6 190.2,98.7 191.0,99.8 191.7,101.0 192.4,102.1 193.2,103.3 193.9,104.4 194.6,105.6 195.4,106.8 196.1,108.0 196.8,109.1 197.6,110.3 198.3,111.5 199.0,112.7 199.8,113.9 200.5,115.1 201.3,116.3 202.0,117.5 202.7,118.7 203.5,119.9 204.2,121.1 204.9,122.4 205.7,123.6 206.4,124.8 207.1,126.0 207.9,127.2 208.6,128.4 209.3,129.6 210.1,130.9 210.8,132.1 211.6,133.3 212.3,134.5 213.0,135.7 213.8,136.9 214.5,138.1 215.2,139.3 216.0,140.5 216.7,141.7 217.4,142.9 218.2,144.0 218.9,145.2 219.6,146.4 220.4,147.6 221.1,148.7 221.9,149.9 222.6,151.0 223.3,152.2 224.1,153.3 224.8,154.4 225.5,155.6 226.3,156.7 227.0,157.8 227.7,158.9 228.5,160.0 229.2,161.1 230.0,162.2 230.7,163.2 231.4,164.3 232.2,165.3 232.9,166.4 233.6,167.4 234.4,168.4 235.1,169.4 235.8,170.4 236.6,171.4 237.3,172.4 238.0,173.4 238.8,174.3 239.5,175.3 240.2,176.2 241.0,177.1 241.7,178.0 242.5,178.9 243.2,179.8 243.9,180.6 244.7,181.5 245.4,182.3 246.1,183.2 246.9,184.0 247.6,184.8 248.3,185.5 249.1,186.3 249.8,187.1 250.5,187.8 251.3,188.5 252.0,189.2 252.8,189.9 253.5,190.6 254.2,191.2 255.0,191.9 255.7,192.5 256.4,193.1 257.2,193.7 257.9,194.3 258.6,194.9 259.4,195.4 260.1,195.9 260.9,196.4 261.6,196.9 262.3,197.4 263.1,197.8 263.8,198.3 264.5,198.7 265.3,199.1 266.0,199.5 266.7,199.9 267.5,200.2 268.2,200.5 268.9,200.8 269.7,201.1 270.4,201.4 271.1,201.7 271.9,201.9 272.6,202.1 273.4,202.3 274.1,202.5 274.8,202.7 275.6,202.8 276.3,202.9 277.0,203.0 277.8,203.1 278.5,203.2 279.2,203.2 280.0,203.3 280.7,203.3 281.4,203.3 282.2,203.2 282.9,203.2 283.7,203.1 284.4,203.0 285.1,202.9 285.9,202.8 286.6,202.7 287.3,202.5 288.1,202.3 288.8,202.1 289.5,201.9 290.3,201.7 291.0,201.4 291.8,201.1 292.5,200.8 293.2,200.5 294.0,200.2 294.7,199.9 295.4,199.5 296.2,199.1 296.9,198.7 297.6,198.3 298.4,197.8 299.1,197.4 299.8,196.9 300.6,196.4 301.3,195.9 302.1,195.4 302.8,194.9 303.5,194.3 304.3,193.7 305.0,193.1 305.7,192.5 306.5,191.9 307.2,191.2 307.9,190.6 308.7,189.9 309.4,189.2 310.1,188.5 310.9,187.8 311.6,187.1 312.4,186.3 313.1,185.5 313.8,184.8 314.6,184.0 315.3,183.2 316.0,182.3 316.8,181.5 317.5,180.6 318.2,179.8 319.0,178.9 319.7,178.0 320.4,177.1 321.2,176.2 321.9,175.3 322.6,174.3 323.4,173.4 324.1,172.4 324.9,171.4 325.6,170.4 326.3,169.4 327.1,168.4 327.8,167.4 328.5,166.4 329.3,165.3 330.0,164.3 330.7,163.2 331.5,162.2 332.2,161.1 332.9,160.0 333.7,158.9 334.4,157.8 335.2,156.7 335.9,155.6 336.6,154.4 337.4,153.3 338.1,152.2 338.8,151.0 339.6,149.9 340.3,148.7 341.0,147.6 341.8,146.4 342.5,145.2 343.2,144.0 344.0,142.9 344.7,141.7 345.5,140.5 346.2,139.3 346.9,138.1 347.7,136.9 348.4,135.7 349.1,134.5 349.9,133.3 350.6,132.1 351.3,130.9 352.1,129.6 352.8,128.4 353.6,127.2 354.3,126.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,126.0 60.7,124.8 61.5,123.6 62.2,122.4 62.9,121.2 63.7,120.0 64.4,118.8 65.2,117.7 65.9,116.5 66.6,115.4 67.4,114.3 68.1,113.2 68.8,112.2 69.6,111.2 70.3,110.2 71.0,109.3 71.8,108.4 72.5,107.5 73.2,106.7 74.0,105.9 74.7,105.2 75.5,104.5 76.2,103.8 76.9,103.2 77.7,102.7 78.4,102.2 79.1,101.8 79.9,101.4 80.6,101.1 81.3,100.8 82.1,100.6 82.8,100.4 83.5,100.3 84.3,100.2 85.0,100.3 85.8,100.3 86.5,100.4 87.2,100.6 88.0,100.9 88.7,101.2 89.4,101.5 90.2,101.9 90.9,102.4 91.6,102.9 92.4,103.4 93.1,104.0 93.8,104.7 94.6,105.4 95.3,106.2 96.0,106.9 96.8,107.8 97.5,108.7 98.3,109.6 99.0,110.5 99.7,111.5 100.5,112.5 101.2,113.6 101.9,114.7 102.7,115.8 103.4,116.9 104.1,118.0 104.9,119.2 105.6,120.4 106.3,121.6 107.1,122.8 107.8,124.0 108.6,125.2 109.3,126.4 110.0,127.6 110.8,128.8 111.5,130.0 112.2,131.2 113.0,132.4 113.7,133.6 114.4,134.7 115.2,135.9 115.9,137.0 116.7,138.1 117.4,139.1 118.1,140.1 118.9,141.1 119.6,142.1 120.3,143.0 121.1,143.9 121.8,144.8 122.5,145.6 123.3,146.4 124.0,147.1 124.7,147.7 125.5,148.4 126.2,149.0 127.0,149.5 127.7,149.9 128.4,150.4 129.2,150.7 129.9,151.0 130.6,151.3 131.4,151.5 132.1,151.6 132.8,151.7 133.6,151.8 134.3,151.7 135.0,151.6 135.8,151.5 136.5,151.3 137.2,151.0 138.0,150.7 138.7,150.4 139.5,149.9 140.2,149.5 140.9,149.0 141.7,148.4 142.4,147.7 143.1,147.1 143.9,146.4 144.6,145.6 145.3,144.8 146.1,143.9 146.8,143.0 147.6,142.1 148.3,141.1 149.0,140.1 149.8,139.1 150.5,138.1 151.2,137.0 152.0,135.9 152.7,134.7 153.4,133.6 154.2,132.4 154.9,131.2 155.6,130.0 156.4,128.8 157.1,127.6 157.8,126.4 158.6,125.2 159.3,124.0 160.1,122.8 160.8,121.6 161.5,120.4 162.3,119.2 163.0,118.0 163.7,116.9 164.5,115.8 165.2,114.7 165.9,113.6 166.7,112.5 167.4,111.5 168.1,110.5 168.9,109.6 169.6,108.7 170.4,107.8 171.1,106.9 171.8,106.2 172.6,105.4 173.3,104.7 174.0,104.0 174.8,103.4 175.5,102.9 176.2,102.4 177.0,101.9 177.7,101.5 178.4,101.2 179.2,100.9 179.9,100.6 180.7,100.4 181.4,100.3 182.1,100.3 182.9,100.2 183.6,100.3 184.3,100.4 185.1,100.6 185.8,100.8 186.5,101.1 187.3,101.4 188.0,101.8 188.8,102.2 189.5,102.7 190.2,103.2 191.0,103.8 191.7,104.5 192.4,105.2 193.2,105.9 193.9,106.7 194.6,107.5 195.4,108.4 196.1,109.3 196.8,110.2 197.6,111.2 198.3,112.2 199.0,113.2 199.8,114.3 200.5,115.4 201.3,116.5 202.0,117.7 202.7,118.8 203.5,120.0 204.2,121.2 204.9,122.4 205.7,123.6 206.4,124.8 207.1,126.0 207.9,127.2 208.6,128.4 209.3,129.6 210.1,130.8 210.8,132.0 211.6,133.2 212.3,134.3 213.0,135.5 213.8,136.6 214.5,137.7 215.2,138.8 216.0,139.8 216.7,140.8 217.4,141.8 218.2,142.7 218.9,143.6 219.6,144.5 220.4,145.3 221.1,146.1 221.9,146.8 222.6,147.5 223.3,148.2 224.1,148.8 224.8,149.3 225.5,149.8 226.3,150.2 227.0,150.6 227.7,150.9 228.5,151.2 229.2,151.4 230.0,151.6 230.7,151.7 231.4,151.8 232.2,151.7 232.9,151.7 233.6,151.6 234.4,151.4 235.1,151.1 235.8,150.8 236.6,150.5 237.3,150.1 238.0,149.6 238.8,149.1 239.5,148.6 240.2,148.0 241.0,147.3 241.7,146.6 242.5,145.8 243.2,145.1 243.9,144.2 244.7,143.3 245.4,142.4 246.1,141.5 246.9,140.5 247.6,139.5 248.3,138.4 249.1,137.3 249.8,136.2 250.5,135.1 251.3,134.0 252.0,132.8 252.8,131.6 253.5,130.4 254.2,129.2 255.0,128.0 255.7,126.8 256.4,125.6 257.2,124.4 257.9,123.2 258.6,122.0 259.4,120.8 260.1,119.6 260.9,118.4 261.6,117.3 262.3,116.1 263.1,115.0 263.8,113.9 264.5,112.9 265.3,111.9 266.0,110.9 266.7,109.9 267.5,109.0 268.2,108.1 268.9,107.2 269.7,106.4 270.4,105.6 271.1,104.9 271.9,104.3 272.6,103.6 273.4,103.0 274.1,102.5 274.8,102.1 275.6,101.6 276.3,101.3 277.0,101.0 277.8,100.7 278.5,100.5 279.2,100.4 280.0,100.3 280.7,100.2 281.4,100.3 282.2,100.4 282.9,100.5 283.7,100.7 284.4,101.0 285.1,101.3 285.9,101.6 286.6,102.1 287.3,102.5 288.1,103.0 288.8,103.6 289.5,104.3 290.3,104.9 291.0,105.6 291.8,106.4 292.5,107.2 293.2,108.1 294.0,109.0 294.7,109.9 295.4,110.9 296.2,111.9 296.9,112.9 297.6,113.9 298.4,115.0 299.1,116.1 299.8,117.3 300.6,118.4 301.3,119.6 302.1,120.8 302.8,122.0 303.5,123.2 304.3,124.4 305.0,125.6 305.7,126.8 306.5,128.0 307.2,129.2 307.9,130.4 308.7,131.6 309.4,132.8 310.1,134.0 310.9,135.1 311.6,136.2 312.4,137.3 313.1,138.4 313.8,139.5 314.6,140.5 315.3,141.5 316.0,142.4 316.8,143.3 317.5,144.2 318.2,145.1 319.0,145.8 319.7,146.6 320.4,147.3 321.2,148.0 321.9,148.6 322.6,149.1 323.4,149.6 324.1,150.1 324.9,150.5 325.6,150.8 326.3,151.1 327.1,151.4 327.8,151.6 328.5,151.7 329.3,151.7 330.0,151.8 330.7,151.7 331.5,151.6 332.2,151.4 332.9,151.2 333.7,150.9 334.4,150.6 335.2,150.2 335.9,149.8 336.6,149.3 337.4,148.8 338.1,148.2 338.8,147.5 339.6,146.8 340.3,146.1 341.0,145.3 341.8,144.5 342.5,143.6 343.2,142.7 344.0,141.8 344.7,140.8 345.5,139.8 346.2,138.8 346.9,137.7 347.7,136.6 348.4,135.5 349.1,134.3 349.9,133.2 350.6,132.0 351.3,130.8 352.1,129.6 352.8,128.4 353.6,127.2 354.3,126.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="242.5" y="53.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">fundamental, peak 4V/π</text>
+<text x="304.3" y="88.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">3rd: 1/3 of it</text>
+<line x1="470.0" y1="200.0" x2="690.0" y2="200.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="479.0" y="60.0" width="12" height="140.0" fill="#2f6bff" opacity="0.8"/>
+<text x="485.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<rect x="498.0" y="153.3" width="12" height="46.7" fill="#2f6bff" opacity="0.8"/>
+<text x="504.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<rect x="517.0" y="172.0" width="12" height="28.0" fill="#2f6bff" opacity="0.8"/>
+<text x="523.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<rect x="536.0" y="180.0" width="12" height="20.0" fill="#2f6bff" opacity="0.8"/>
+<text x="542.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
+<rect x="555.0" y="184.4" width="12" height="15.6" fill="#2f6bff" opacity="0.8"/>
+<text x="561.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">9</text>
+<rect x="574.0" y="187.3" width="12" height="12.7" fill="#2f6bff" opacity="0.8"/>
+<text x="580.0" y="213.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11</text>
+<text x="580.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">harmonic peaks: 1, 1/3, 1/5, 1/7 ...</text>
+<text x="580.0" y="230.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">order n (only odd n)</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-single-phase') AND cs.slug = 'main'), 'pe5-lcur', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 255">
+<line x1="60.0" y1="132.0" x2="623.0" y2="132.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,132.0 619.0,129.0 619.0,135.0" fill="currentColor"/>
+<line x1="60.0" y1="224.0" x2="60.0" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,32.0 57.0,38.0 63.0,38.0" fill="currentColor"/>
+<text x="631.0" y="132.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="127.0" y1="129.0" x2="127.0" y2="135.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="127.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π/2</text>
+<line x1="193.9" y1="129.0" x2="193.9" y2="135.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="193.9" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="327.8" y1="129.0" x2="327.8" y2="135.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="327.8" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="57.0" y1="64.3" x2="63.0" y2="64.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="64.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<line x1="57.0" y1="199.7" x2="63.0" y2="199.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="199.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc</text>
+<line x1="57.0" y1="77.8" x2="63.0" y2="77.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="77.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Ip</text>
+<polyline points="60.0,64.3 193.9,64.3 193.9,199.7 327.8,199.7 327.8,64.3 461.7,64.3 461.7,199.7 595.6,199.7" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,186.2 193.9,77.8 327.8,186.2 461.7,77.8 595.6,186.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="60.0" y="47.4" width="67.0" height="169.2" fill="#d9822b" opacity="0.13"/>
+<text x="93.5" y="54.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">diodes</text>
+<text x="160.4" y="54.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">switches</text>
+<rect x="193.9" y="47.4" width="67.0" height="169.2" fill="#d9822b" opacity="0.13"/>
+<text x="227.4" y="54.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">diodes</text>
+<text x="294.3" y="54.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">switches</text>
+<rect x="327.8" y="47.4" width="67.0" height="169.2" fill="#d9822b" opacity="0.13"/>
+<text x="361.3" y="54.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">diodes</text>
+<text x="428.2" y="54.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">switches</text>
+<rect x="461.7" y="47.4" width="67.0" height="169.2" fill="#d9822b" opacity="0.13"/>
+<text x="495.2" y="54.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">diodes</text>
+<text x="562.1" y="54.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">switches</text>
+<text x="92.1" y="94.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">v</text>
+<text x="175.2" y="104.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i</text>
+<text x="330.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v = L di/dt: +Vdc makes i rise in a straight line, −Vdc makes it fall; rise in half a period = Vdc(T/2)/L = 2Ip</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-pwm'), 1, 'Controlling the output voltage: pulse width and PWM', 'A square-wave inverter has two faults. Its output voltage is fixed by the dc supply ($0.9V_{dc}$ for a full bridge), and its harmonics are large (the 3rd is a third of the fundamental). This note shows how the **same four switches**, switched in a smarter pattern, fix both: first with one pulse per half cycle, then by moving two legs against each other, and finally with **sinusoidal pulse-width modulation (PWM)**, the method almost every modern inverter uses.
+
+## Why the voltage must be controlled
+<!-- exam: apsc -->
+
+Three everyday reasons:
+- **The battery voltage changes.** A UPS battery drops from about 13 V to 10.5 V per 12 V block as it discharges, but the load still wants 230 V.
+- **A motor needs voltage in step with frequency.** To run an induction motor slower, we lower the frequency; then the voltage must fall in proportion (constant $V/f$), or the motor''s iron saturates.
+- **The load wants a sine wave.** Harmonics heat motors, make noise and upset other equipment.
+
+We could control the dc voltage before the inverter (a controlled rectifier or a chopper), but that needs a second converter. It is neater to control the voltage **inside** the inverter, by choosing **how long** each pulse lasts. That is pulse-width control.
+
+## Single-pulse modulation
+
+### How the bridge makes the zero level
+
+A full bridge can give three output levels, not just two:
+- S1 and S2 on: $v_{AB} = +V_{dc}$.
+- S3 and S4 on: $v_{AB} = -V_{dc}$.
+- **S1 and S3 on** (both top switches): A and B are both on the + rail, so $v_{AB} = 0$. (S4 and S2, both bottom switches, also give 0.)
+
+So in each half cycle we can apply $+V_{dc}$ for only part of the time and **zero** for the rest. If the pulse is placed in the **middle** of the half cycle, with width $2d$, we get the **quasi-square** (single-pulse) wave. (With an inductive load, during the zero interval the current keeps circulating through one switch and the diode of the other switch on the same rail; the supply is simply bypassed.)
+
+![Quasi-square output: a pulse of width 2d centred in each half cycle, zero elsewhere; dashed, its fundamental](fig:pe5-quasi)
+
+### The harmonics of a single pulse
+
+**Fourier series.** The wave is $+V$ from $\frac\pi2 - d$ to $\frac\pi2 + d$, zero elsewhere in the first half cycle, and the mirror image below in the second. It is odd and has half-wave symmetry, so again only odd sine terms:
+$$b_n = \frac2\pi\int_{\pi/2 - d}^{\pi/2 + d}V\sin n\theta\,d\theta = \frac{2V}{n\pi}\left[\cos n\left(\tfrac\pi2 - d\right) - \cos n\left(\tfrac\pi2 + d\right)\right]$$
+Using $\cos(A - B) - \cos(A + B) = 2\sin A\sin B$ with $A = n\pi/2$, $B = nd$:
+$$b_n = \frac{4V}{n\pi}\sin\frac{n\pi}{2}\sin nd$$
+For odd $n$, $\sin\frac{n\pi}{2} = \pm1$, so the size of the $n$th harmonic is
+$$V_{n,peak} = \frac{4V}{n\pi}\sin nd, \qquad V_{1,rms} = \frac{4V}{\pi\sqrt2}\sin d = 0.9V\sin d$$
+
+Check the ends: $d = 90°$ (pulse width 180°) gives $\sin d = 1$, the square wave again; $d = 0$ gives nothing. In between, **the width sets the voltage.**
+
+**rms of the whole wave.** The wave is at $\pm V$ for $2d$ out of every $\pi$:
+$$V_{rms} = V\sqrt{\frac{2d}{\pi}}$$
+
+Many papers describe the same pulse another way:
+- by the **zero gap** $\theta$ (or $\sigma$) at the start and end of each half cycle: the pulse runs from $\theta$ to $\pi - \theta$, so $d = 90° - \theta$ and $\sin d = \cos\theta$, giving $V_{1,peak} = \dfrac{4V}{\pi}\cos\theta$;
+- by the **conduction angle** $\alpha = 2d$: $V_{1,peak} = \dfrac{4V}{\pi}\sin\dfrac\alpha2$.
+
+```formula
+$$V_{n,peak} = \frac{4V_{dc}}{n\pi}\sin nd \qquad V_{1,rms} = 0.9V_{dc}\sin d \qquad V_{rms} = V_{dc}\sqrt{\frac{2d}{\pi}}$$
+- Pulse width $2d$, centred in the half cycle. Zero gap $\theta$ at each end: $d = 90° - \theta$.
+- Harmonic $n$ is **removed** when $\sin nd = 0$, that is $nd = 180°$: pulse width $2d = \dfrac{360°}{n}$.
+- 3rd removed at $2d = 120°$; 5th removed at $2d = 72°$ (or $144°$).
+```
+
+```example Worked example 1: a 120° pulse from 300 V
+:::given
+A single-phase full-bridge VSI is fed from a 300 V battery. A pulse of 120° duration is used in each half cycle.
+:::find
+The rms value of the fundamental component of the output voltage.
+:::step Half width
+$2d = 120°$, so $d = 60°$, $\sin60° = 0.866$
+:::step Fundamental rms
+$0.9 \times 300 \times 0.866 = 270 \times 0.866$
+:::answer
+**234 V.** (The full square wave would give 270 V. As a bonus, $\sin(3 \times 60°) = 0$: a 120° pulse has no 3rd harmonic.)
+```
+
+```example Worked example 2: pulse width for a 75 % fundamental
+:::given
+A single-phase full-bridge VSI is controlled by unipolar PWM with one pulse per half cycle. The fundamental rms must be 75 % of the dc voltage.
+:::find
+The pulse width in degrees.
+:::step Equation
+$0.9\sin d = 0.75$, so $\sin d = 0.833$
+:::step Angle
+$d = 56.4°$
+:::answer
+Pulse width $2d = $ **112.8°** (official range 111 to 115). Forgetting to double $d$ gives the trap 56.4°.
+```
+
+```example Worked example 3: conduction angle 120° on a 1 V wave
+:::given
+An inverter''s output is $+1$ V for a conduction angle $\alpha$ centred in the positive half cycle, $-1$ V for $\alpha$ centred in the negative half cycle, zero elsewhere. $\alpha = 120°$.
+:::find
+The rms fundamental of the output.
+:::step Peak
+$\dfrac{4}{\pi}\sin\dfrac{120°}{2} = 1.273 \times 0.866 = 1.10$ V
+:::step rms
+$1.10/\sqrt2$
+:::answer
+**0.78 V.** (1.10 V is the peak, a trap option.)
+```
+
+```example Worked example 4: zero gap for a modulation index of 0.8
+:::given
+A full bridge fed by 325 V dc makes a symmetric quasi-square wave: zero up to $\theta$, $+325$ V from $\theta$ to $\pi - \theta$, zero to $\pi + \theta$, $-325$ V to $2\pi - \theta$. The modulation index is defined as (peak of the fundamental of $v_{ab}$) ÷ (dc voltage).
+:::find
+$\theta$ for a modulation index of 0.8.
+:::step Fundamental peak with a zero gap
+$\dfrac{4V}{\pi}\cos\theta$
+:::step Set the ratio
+$\dfrac4\pi\cos\theta = 0.8$, so $\cos\theta = 0.2\pi = 0.628$
+:::answer
+$\theta = $ **51.07°** (official range 50 to 52). The 325 V does not matter: only the ratio does.
+```
+
+```example Worked example 5: THD of a 150° pulse
+:::given
+A single-phase VSI in single-pulse mode with a pulse width of 150° in each half cycle. THD $= \dfrac{\sqrt{V_{rms}^2 - V_1^2}}{V_1}$, with $V_1$ the fundamental rms.
+:::find
+The THD of the output.
+:::step Whole rms
+$V_{rms}^2 = V^2 \times \dfrac{150}{180} = 0.833V^2$
+:::step Fundamental
+$V_1 = 0.9V\sin75° = 0.9 \times 0.966 V = 0.870V$, so $V_1^2 = 0.756V^2$
+:::step THD
+$\dfrac{\sqrt{0.833 - 0.756}}{0.870} = \dfrac{0.278}{0.870} = 0.319$
+:::answer
+About **32 %**, the option **31.83 %**. (Less than the square wave''s 48 %: the gaps take out some harmonics.)
+```
+
+### Removing a chosen harmonic
+
+Since harmonic $n$ is proportional to $\sin nd$, we can **kill** any one harmonic by choosing $nd = 180°$. The everyday picture: the pulse then contains a whole number of full cycles of that harmonic, so its positive and negative halves cancel inside the pulse.
+
+```example Worked example 6: pulse width with no 5th harmonic
+:::given
+The quasi-square output of Worked example 3, with conduction angle $\alpha$.
+:::find
+The $\alpha$ for which there is no 5th harmonic.
+:::step Condition
+$\sin\dfrac{5\alpha}{2} = 0$, so $\dfrac{5\alpha}{2} = 180°$
+:::answer
+$\alpha = $ **72°**. (Also $\dfrac{5\alpha}{2} = 360°$, $\alpha = 144°$, works; 120° removes the 3rd instead.)
+```
+
+```example Worked example 7: 3rd harmonic when the 5th is removed by 144°
+:::given
+A single-phase inverter in single-pulse PWM, pulse width $2d$ centred in each half cycle. The 5th harmonic is absent with a pulse width of 144°.
+:::find
+$V_{o3}/V_{o1\,max}$, where $V_{o1\,max}$ is the largest possible fundamental (full square wave).
+:::step Check
+$d = 72°$; $\sin(5 \times 72°) = \sin360° = 0$
+:::step Third harmonic
+$V_{o3} = \dfrac{4V}{3\pi}|\sin216°| = \dfrac{4V}{\pi} \times \dfrac{0.588}{3}$
+:::step Ratio
+$\dfrac{V_{o3}}{4V/\pi} = \dfrac{0.588}{3} = 0.196$
+:::answer
+**19.6 %.** (Dividing by the fundamental at this width, $\sin72° = 0.951$, gives 20.6 %: read which fundamental the question means.)
+```
+
+```example Worked example 8: 5th harmonic when the 3rd is removed
+:::given
+A single-phase inverter from 100 V dc is controlled by a quasi-square scheme: the output is zero for an angle $\sigma$ on each side of every zero crossing and $\pm100$ V in between. $\sigma$ is set to remove the 3rd harmonic entirely.
+:::find
+The 5th harmonic as a percentage of the fundamental.
+:::step With a zero gap
+$d = 90° - \sigma$, and for odd $n$ the size of harmonic $n$ is proportional to $\dfrac{|\cos n\sigma|}{n}$
+:::step Remove the 3rd
+$\cos3\sigma = 0$: $\sigma = 30°$ (a 120° pulse)
+:::step Ratio
+$\dfrac{|\cos150°|/5}{\cos30°} = \dfrac{0.866/5}{0.866} = \dfrac15$
+:::answer
+**20.00 %.** (Same as a square wave''s 5th: with a 120° pulse $\sin5d = \sin300°$ has the same size as $\sin d = \sin60°$.)
+```
+
+## Phase-shift control of the two legs
+
+There is another way to make the same quasi-square wave, and it is how many full bridges are actually run. Let **each leg** make its own square wave: S1 on for half a period, then S4; S3 on for half a period, then S2. Measured from the − rail (call it 0), pole A is at $V_{dc}$ for half a period and at 0 for the other half; so is pole B. Now **delay leg B** by an angle $\varphi$.
+
+![Two pole voltages, each a square wave between 0 and Vdc, leg B delayed by φ; their difference is a pulse of width φ in each half cycle](fig:pe5-phase)
+
+The load voltage is the difference, $v_{AB} = v_{A0} - v_{B0}$:
+- where both poles are high, or both low: 0;
+- where A is high and B is still low (a stretch of width $\varphi$): $+V_{dc}$;
+- half a period later, where B is high and A is already low: $-V_{dc}$.
+
+So $v_{AB}$ is a quasi-square wave with pulse width $2d = \varphi$. Turning the phase shift from 0 to 180° turns the output from zero to the full square wave. Each switch still conducts for exactly half a period, which keeps the gate drive simple.
+
+$$V_{AB,rms} = V_{dc}\sqrt{\frac{\varphi}{\pi}} \qquad V_{1,peak} = \frac{4V_{dc}}{\pi}\sin\frac{\varphi}{2}$$
+
+```example Worked example 9: rms of the pole-to-pole voltage
+:::given
+An inverter from a dc source $V_s$: pole voltage $v_{10}$ is $V_s$ from 0 to $\pi$ and 0 from $\pi$ to $2\pi$; $v_{20}$ is the same wave delayed by $\varphi$.
+:::find
+The rms value of $v_{12}$.
+:::step The difference
+$v_{12} = +V_s$ for $\varphi$, 0 for $\pi - \varphi$, $-V_s$ for $\varphi$, 0 for $\pi - \varphi$
+:::step Mean square
+$\dfrac{V_s^2 \times 2\varphi}{2\pi} = V_s^2\dfrac{\varphi}{\pi}$
+:::answer
+$V_{12,rms} = V_s\sqrt{\dfrac{\varphi}{\pi}}$, option **(b)**.
+```
+
+The same reasoning tells you the pole voltage when the switches of one leg are both off and only a diode can carry the current. A pole connects to whichever rail its conducting device (switch or diode) leads to, and **the current direction decides which diode conducts**.
+
+```example Worked example 10: the node voltage of one leg with a sinusoidal current
+:::given
+A single-phase VSI with a split supply (two capacitors C, midpoint O). Leg A: S1 (top) and S3 (bottom); leg B: S2 (top) and S4 (bottom); each switch has an anti-parallel diode. Gate pulses: S1 and S4 from $\theta$ to $\pi - \theta$; S2 and S3 from $\pi + \theta$ to $2\pi - \theta$. The load current $i_L$ (out of A into the load) is sinusoidal and zero at $0, \pi, 2\pi$: positive from 0 to $\pi$.
+:::find
+The waveform of $v_{AO}$.
+:::step 0 to θ (no gate signal on leg A, $i_L > 0$)
+the current leaves A, so it must come up through the diode of S3 from the − rail: $v_{AO} = -V_{DC}/2$
+:::step θ to π − θ
+S1 is on: $v_{AO} = +V_{DC}/2$
+:::step π − θ to π
+S1 off, $i_L$ still positive: the diode of S3 again, $-V_{DC}/2$
+:::step π to π + θ ($i_L < 0$, flowing into A)
+it goes up through the diode of S1 to the + rail: $+V_{DC}/2$
+:::step π + θ to 2π − θ, then to 2π
+S3 on: $-V_{DC}/2$; then the diode of S1: $+V_{DC}/2$
+:::answer
+$v_{AO}$ is never zero: $-V_{DC}/2$, then $+V_{DC}/2$ from $\theta$ to $\pi - \theta$, $-V_{DC}/2$ to $\pi$, $+V_{DC}/2$ to $\pi + \theta$, $-V_{DC}/2$ to $2\pi - \theta$, $+V_{DC}/2$ to $2\pi$: option **(D)**. (A single leg has no zero level; only a pair of legs can make a zero.)
+```
+
+## Notches inside the half cycle
+
+Instead of a gap at each end of the half cycle, the switches can cut a **notch** (a short reversed pulse) inside it. With two notches placed symmetrically, there are two angles to choose, so we can set the fundamental **and** remove a harmonic at the same time. This idea, **selective harmonic elimination**, is used in large drives.
+
+For any wave with quarter-wave symmetry, the fundamental peak is
+$$b_1 = \frac4\pi\int_0^{\pi/2}v(\theta)\sin\theta\,d\theta$$
+so we add up each flat piece: a level $V$ between angles $a$ and $b$ gives $\frac{4V}{\pi}(\cos a - \cos b)$.
+
+```example Worked example 11: angle of the reversed pulse
+:::given
+One period of an inverter output: $+100$ V from 0 to $\alpha$, $-100$ V from $\alpha$ to $180° - \alpha$, $+100$ V from $180° - \alpha$ to $180°$, and the mirror image below in the second half. $60° < \alpha < 90°$. The rms fundamental is 50 V.
+:::find
+$\alpha$.
+:::step Quarter wave (0 to 90°)
+$+100$ V from 0 to $\alpha$, $-100$ V from $\alpha$ to 90°
+:::step Fundamental peak
+$\dfrac{400}{\pi}\left[(1 - \cos\alpha) - (\cos\alpha - 0)\right] = \dfrac{400}{\pi}(1 - 2\cos\alpha)$
+:::step Set it to $50\sqrt2 = 70.7$ V
+$1 - 2\cos\alpha = \dfrac{70.7\pi}{400} = 0.555$, so $\cos\alpha = 0.222$
+:::answer
+$\alpha = $ **77.2°** (official range 76.5 to 78.0).
+```
+
+## Multiple-pulse modulation
+<!-- exam: apsc -->
+
+Cut each half cycle into **several** equal pulses instead of one, all of the same width. A triangular carrier compared with a flat (dc) reference makes this pattern: wherever the reference is above the carrier, the switch is on.
+- More pulses, each narrower: the output voltage is set by the total width.
+- The lowest harmonics become smaller and the main harmonics move up to around (number of pulses × 2) times the output frequency.
+
+It is a step towards the real answer: make the pulses **unequal**, wide where a sine wave is high and narrow where it is low.
+
+## Sinusoidal pulse-width modulation
+
+### How the switches are told when to turn on
+
+In **sinusoidal PWM (SPWM)** the control circuit compares two signals:
+- a **reference** (modulating) sine wave $v_r$ at the output frequency we want (say 50 Hz), and
+- a **carrier**, a triangle wave at a much higher frequency (say 5 kHz), swinging between $+V_c$ and $-V_c$.
+
+The rule for one leg: **when the sine is above the triangle, the upper switch is on; when it is below, the lower switch is on.** Near the peak of the sine, the sine is above the triangle most of the time: the pulses are wide. Near zero, they are half and half. In the negative half, the pulses are mostly negative.
+
+![Sine-triangle PWM: the reference sine, the triangular carrier, and the pole voltage made of pulses whose width follows the sine](fig:pe5-spwm)
+
+### Modulation index and the fundamental
+
+**What the pole voltage is on average.** Look at one carrier period, so short that the sine is almost constant at a value $v_r$ during it. The triangle rises from $-V_c$ to $+V_c$ and falls back, so the fraction of the period for which $v_r$ is above it is
+$$D = \frac{v_r + V_c}{2V_c}$$
+(at $v_r = V_c$ it is 1, at $v_r = 0$ it is $\frac12$, at $v_r = -V_c$ it is 0). The pole is at $+V_{dc}/2$ for $D$ of the time and $-V_{dc}/2$ for the rest, so its average over the carrier period is
+$$\frac{V_{dc}}{2}D - \frac{V_{dc}}{2}(1 - D) = \frac{V_{dc}}{2}(2D - 1) = \frac{V_{dc}}{2}\cdot\frac{v_r}{V_c}$$
+So the local average of the pole voltage **follows the reference sine**, scaled by $V_{dc}/(2V_c)$. That local average is the fundamental (the carrier-frequency ripple is the harmonics).
+
+```definition
+**Amplitude modulation index** $m_a = \dfrac{\hat V_r}{\hat V_c}$ = peak of the reference ÷ peak of the carrier.
+**Frequency modulation ratio** $m_f = \dfrac{f_c}{f_r}$ = carrier frequency ÷ output frequency.
+```
+
+With $v_r = m_a V_c\sin\omega t$, the pole voltage''s fundamental is $m_a\dfrac{V_{dc}}{2}\sin\omega t$:
+
+```formula
+$$\text{Half bridge (pole to midpoint): } V_{1,peak} = m_a\frac{V_{dc}}{2} \qquad \text{Full bridge (bipolar or unipolar): } V_{1,peak} = m_aV_{dc}$$
+- Valid for $m_a \le 1$ (**linear range**): the fundamental is proportional to $m_a$.
+- $m_a > 1$ (**overmodulation**): some carrier crossings are lost, the output moves towards the square wave, and the fundamental grows more slowly, up to $\frac4\pi\frac{V_{dc}}{2}$ (half bridge) at most.
+- The output frequency is the **reference** frequency; the carrier frequency only sets where the harmonics are.
+- Careful with "$V_{dc}$": in a half bridge drawn with two sources of $V_{DC}$ each, the pole swings between $\pm V_{DC}$, so then $V_{1,peak} = m_aV_{DC}$.
+```
+
+```example Worked example 12: the 100 Hz current of a half bridge
+:::given
+A half bridge with two 250 V halves ($\pm250$ V at the pole). T1 and T2 switch in a complementary way by sinusoidal PWM; modulating voltage $0.8\sin(200\pi t)$ V; triangular carrier of peak 1 V at 5 kHz. Load: $R = 12\ \Omega$ in series with an inductance of 16 Ω reactance at 100 Hz.
+:::find
+The peak of the 100 Hz component of the load current.
+:::step Modulation index
+$m_a = 0.8/1 = 0.8$
+:::step Fundamental at 100 Hz
+$200\pi t = 2\pi \times 100t$; peak $0.8 \times 250 = 200$ V
+:::step Impedance at 100 Hz
+$|12 + j16| = 20\ \Omega$
+:::answer
+$200/20 = $ **10 A**.
+```
+
+```example Worked example 13: dc voltage of a half bridge feeding R-L
+:::given
+A half-bridge VSI drawn with two sources $V_{DC}$ in series (the pole swings between $+V_{DC}$ and $-V_{DC}$) supplies $R = 40\ \Omega$ in series with $L = \dfrac{0.3}{\pi}$ H at 50 Hz, by sinusoidal PWM with $M = 0.6$. The load takes 1.44 kW at 50 Hz.
+:::find
+$V_{DC}$.
+:::step Reactance
+$X = 2\pi \times 50 \times \dfrac{0.3}{\pi} = 30\ \Omega$; $|Z| = \sqrt{40^2 + 30^2} = 50\ \Omega$
+:::step Current from the power
+$I^2 \times 40 = 1440$, so $I = 6$ A rms
+:::step Fundamental voltage
+$6 \times 50 = 300$ V rms, peak $300\sqrt2$ V
+:::step Modulation
+$300\sqrt2 = 0.6V_{DC}$
+:::answer
+$V_{DC} = 500\sqrt2$ V, option **(C)**. (Taking the swing as $\pm V_{DC}/2$ gives $1000\sqrt2$, the trap.)
+```
+
+### Where the harmonics go
+
+The pulses still make harmonics, but they now sit in groups **around the carrier frequency and its multiples**: at $m_f$, $m_f \pm 2$, $2m_f \pm 1$, and so on. With $m_f = 100$ the first big harmonic is near the 100th. Two good results follow:
+- the low-order harmonics (3rd, 5th, 7th) are almost gone, so the motor sees a near-sine current;
+- the high-frequency harmonics are removed by a **small** inductor or LC filter, because an inductor''s reactance is $100$ times larger at the 100th harmonic.
+
+The price is more switching per second, hence more switching loss. $m_f$ is usually chosen an **odd** integer so that the output keeps half-wave symmetry (no even harmonics).
+
+### Bipolar and unipolar switching
+
+In a full bridge, the two legs can be driven in two ways:
+- **Bipolar:** compare one sine with the carrier; S1, S2 switch together and S3, S4 together. The output jumps between $+V_{dc}$ and $-V_{dc}$.
+- **Unipolar:** leg A compares $+v_r$ with the carrier and leg B compares $-v_r$. The output goes between $+V_{dc}$ and 0 in the positive half, and between $-V_{dc}$ and 0 in the negative half.
+
+![Bipolar PWM jumps between plus and minus Vdc; unipolar PWM uses plus Vdc and zero, then minus Vdc and zero](fig:pe5-uni)
+
+| | Bipolar | Unipolar | Why |
+|---|---|---|---|
+| Output levels | $+V_{dc}, -V_{dc}$ | $+V_{dc}, 0, -V_{dc}$ | unipolar uses the zero level (both top or both bottom switches on) |
+| Fundamental peak | $m_aV_{dc}$ | $m_aV_{dc}$ | in both, the average follows the sine |
+| First harmonic group | near $f_c$ | near $2f_c$ | the two legs'' carrier harmonics cancel in unipolar |
+| Filtering | harder | easier | smaller steps, higher ripple frequency |
+
+```example Worked example 14: output of an LC filter after a unipolar PWM bridge
+:::given
+A single-phase full-bridge VSI at 50 Hz output uses unipolar PWM with switching frequency 50 kHz and modulation index 0.7. $V_{in} = 100$ V dc. The bridge output $V_R$ feeds a series $L = 9.55$ mH, then $C = 63.66$ µF in parallel with $R = 5\ \Omega$.
+:::find
+The amplitude of the fundamental of $V_o$ (across R).
+:::step Bridge output
+$V_{R1,peak} = 0.7 \times 100 = 70$ V
+:::step Reactances at 50 Hz
+$X_L = 3.0\ \Omega$, $X_C = 50\ \Omega$
+:::step R parallel with C
+$\dfrac{5(-j50)}{5 - j50} = 4.95 - j0.495\ \Omega$, size 4.975 Ω
+:::step Whole impedance
+$4.95 + j(3.0 - 0.495) = 4.95 + j2.505$, size 5.548 Ω
+:::step Divider
+$70 \times \dfrac{4.975}{5.548}$
+:::answer
+About **62.8 V** (official range 60 to 64). The 50 kHz ripple is removed by the filter; only the 50 Hz part reaches R.
+```
+
+## How the exam asks it
+
+### What APSC asks
+<!-- exam: apsc -->
+
+- Single pulse of 120°: $0.9V_{dc}\sin60°$ (APGCL 2023: 234 V from 300 V, a copy of GATE 2016).
+- Why PWM: to control the voltage inside the inverter and to push the harmonics to high frequency, where a small filter removes them.
+- Which harmonic a pulse width removes ($2d = 360°/n$).
+
+```remember
+- Single pulse: $V_1 = 0.9V_{dc}\sin d$ (width $2d$); with a zero gap $\theta$: $\frac{4V}{\pi}\cos\theta$ peak.
+- 120° pulse: no 3rd harmonic. 72° (or 144°): no 5th.
+- SPWM: $m_a = \hat V_r/\hat V_c$; half bridge $V_{1m} = m_aV_{dc}/2$, full bridge $m_aV_{dc}$.
+```
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Pulse width or zero angle for a given fundamental (always double $d$ at the end).
+- Harmonic ratios with one harmonic removed (keep the $\frac1n$; read which fundamental is in the ratio).
+- THD from $V_{rms}^2 - V_1^2$.
+- Phase-shifted legs and the pole voltage set by the current direction.
+- SPWM with a load or a filter: modulation index → fundamental → impedance at that frequency.
+
+```watchout
+- In a half bridge drawn as "two sources $V_{DC}$", the pole swings $\pm V_{DC}$, not $\pm V_{DC}/2$.
+- PWM puts **high-order** harmonics on the **ac** side (around the carrier frequency), not low-order ones; the dc side sees ripple at the switching frequency.
+- PWM is used to cut the low-order harmonics so that only **modest filtering** is needed.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-pwm') AND cs.slug = 'main'), 'pe5-quasi', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 292">
+<line x1="50.0" y1="126.1" x2="583.0" y2="126.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="585.0,126.1 579.0,123.1 579.0,129.1" fill="currentColor"/>
+<line x1="50.0" y1="218.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
+<text x="591.0" y="126.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="179.8" y1="123.1" x2="179.8" y2="129.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="179.8" y="139.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π/2</text>
+<line x1="309.5" y1="123.1" x2="309.5" y2="129.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="309.5" y="139.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="569.0" y1="123.1" x2="569.0" y2="129.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="569.0" y="139.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="47.0" y1="58.4" x2="53.0" y2="58.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="58.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<polyline points="50.0,126.1 52.6,123.7 55.2,121.4 57.8,119.1 60.4,116.7 63.0,114.4 65.6,112.1 68.2,109.8 70.8,107.5 73.4,105.3 76.0,103.0 78.5,100.8 81.1,98.6 83.7,96.5 86.3,94.3 88.9,92.2 91.5,90.1 94.1,88.1 96.7,86.1 99.3,84.2 101.9,82.2 104.5,80.4 107.1,78.5 109.7,76.8 112.3,75.0 114.9,73.3 117.5,71.7 120.1,70.1 122.7,68.6 125.3,67.1 127.8,65.7 130.4,64.4 133.0,63.1 135.6,61.9 138.2,60.7 140.8,59.6 143.4,58.6 146.0,57.6 148.6,56.7 151.2,55.9 153.8,55.1 156.4,54.5 159.0,53.8 161.6,53.3 164.2,52.8 166.8,52.4 169.4,52.1 172.0,51.8 174.6,51.6 177.2,51.5 179.8,51.5 182.3,51.5 184.9,51.6 187.5,51.8 190.1,52.1 192.7,52.4 195.3,52.8 197.9,53.3 200.5,53.8 203.1,54.5 205.7,55.1 208.3,55.9 210.9,56.7 213.5,57.6 216.1,58.6 218.7,59.6 221.3,60.7 223.9,61.9 226.5,63.1 229.1,64.4 231.6,65.7 234.2,67.1 236.8,68.6 239.4,70.1 242.0,71.7 244.6,73.3 247.2,75.0 249.8,76.8 252.4,78.5 255.0,80.4 257.6,82.2 260.2,84.2 262.8,86.1 265.4,88.1 268.0,90.1 270.6,92.2 273.2,94.3 275.8,96.5 278.4,98.6 281.0,100.8 283.6,103.0 286.1,105.3 288.7,107.5 291.3,109.8 293.9,112.1 296.5,114.4 299.1,116.7 301.7,119.1 304.3,121.4 306.9,123.7 309.5,126.1 312.1,128.4 314.7,130.8 317.3,133.1 319.9,135.4 322.5,137.7 325.1,140.0 327.7,142.3 330.3,144.6 332.9,146.9 335.5,149.1 338.0,151.3 340.6,153.5 343.2,155.7 345.8,157.8 348.4,159.9 351.0,162.0 353.6,164.0 356.2,166.0 358.8,168.0 361.4,169.9 364.0,171.8 366.6,173.6 369.2,175.4 371.8,177.1 374.4,178.8 377.0,180.4 379.6,182.0 382.2,183.5 384.8,185.0 387.4,186.4 389.9,187.8 392.5,189.0 395.1,190.3 397.7,191.4 400.3,192.5 402.9,193.6 405.5,194.5 408.1,195.4 410.7,196.2 413.3,197.0 415.9,197.7 418.5,198.3 421.1,198.9 423.7,199.3 426.3,199.7 428.9,200.1 431.5,200.3 434.1,200.5 436.7,200.6 439.2,200.7 441.8,200.6 444.4,200.5 447.0,200.3 449.6,200.1 452.2,199.7 454.8,199.3 457.4,198.9 460.0,198.3 462.6,197.7 465.2,197.0 467.8,196.2 470.4,195.4 473.0,194.5 475.6,193.6 478.2,192.5 480.8,191.4 483.4,190.3 486.0,189.0 488.6,187.8 491.1,186.4 493.7,185.0 496.3,183.5 498.9,182.0 501.5,180.4 504.1,178.8 506.7,177.1 509.3,175.4 511.9,173.6 514.5,171.8 517.1,169.9 519.7,168.0 522.3,166.0 524.9,164.0 527.5,162.0 530.1,159.9 532.7,157.8 535.3,155.7 537.9,153.5 540.5,151.3 543.0,149.1 545.6,146.9 548.2,144.6 550.8,142.3 553.4,140.0 556.0,137.7 558.6,135.4 561.2,133.1 563.8,130.8 566.4,128.4 569.0,126.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="50.0,126.1 93.2,126.1 93.2,58.4 266.2,58.4 266.2,126.1 352.8,126.1 352.8,193.7 525.8,193.7 525.8,126.1 569.0,126.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="93.2" y1="41.5" x2="259.2" y2="41.5" stroke="#d9822b" stroke-width="1.4"/><polygon points="266.2,41.5 259.2,44.7 259.2,38.4" fill="#d9822b"/>
+<line x1="266.2" y1="41.5" x2="100.2" y2="41.5" stroke="#d9822b" stroke-width="1.4"/><polygon points="93.2,41.5 100.2,38.4 100.2,44.7" fill="#d9822b"/>
+<text x="179.8" y="32.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">pulse width 2d (centred)</text>
+<text x="179.8" y="92.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">S1 S2</text>
+<text x="309.5" y="116.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">zero: S1 S3 (or S4 S2) on</text>
+<text x="439.2" y="159.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">S3 S4</text>
+<text x="320.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">quasi-square (single-pulse) output; dashed: its fundamental, peak (4Vdc/π) sin d</text>
+<text x="320.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rms of the wave = Vdc √(2d/π); harmonic n disappears when sin(nd) = 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-pwm') AND cs.slug = 'main'), 'pe5-phase', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 412">
+<line x1="60.0" y1="81.6" x2="623.0" y2="81.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,81.6 619.0,78.6 619.0,84.6" fill="currentColor"/>
+<line x1="60.0" y1="98.0" x2="60.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,16.0 57.0,22.0 63.0,22.0" fill="currentColor"/>
+<text x="631.0" y="81.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="57.0" y1="40.4" x2="63.0" y2="40.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="40.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<polyline points="60.0,40.4 60.7,40.4 61.3,40.4 62.0,40.4 62.7,40.4 63.3,40.4 64.0,40.4 64.7,40.4 65.4,40.4 66.0,40.4 66.7,40.4 67.4,40.4 68.0,40.4 68.7,40.4 69.4,40.4 70.0,40.4 70.7,40.4 71.4,40.4 72.1,40.4 72.7,40.4 73.4,40.4 74.1,40.4 74.7,40.4 75.4,40.4 76.1,40.4 76.7,40.4 77.4,40.4 78.1,40.4 78.7,40.4 79.4,40.4 80.1,40.4 80.8,40.4 81.4,40.4 82.1,40.4 82.8,40.4 83.4,40.4 84.1,40.4 84.8,40.4 85.4,40.4 86.1,40.4 86.8,40.4 87.5,40.4 88.1,40.4 88.8,40.4 89.5,40.4 90.1,40.4 90.8,40.4 91.5,40.4 92.1,40.4 92.8,40.4 93.5,40.4 94.1,40.4 94.8,40.4 95.5,40.4 96.2,40.4 96.8,40.4 97.5,40.4 98.2,40.4 98.8,40.4 99.5,40.4 100.2,40.4 100.8,40.4 101.5,40.4 102.2,40.4 102.8,40.4 103.5,40.4 104.2,40.4 104.9,40.4 105.5,40.4 106.2,40.4 106.9,40.4 107.5,40.4 108.2,40.4 108.9,40.4 109.5,40.4 110.2,40.4 110.9,40.4 111.6,40.4 112.2,40.4 112.9,40.4 113.6,40.4 114.2,40.4 114.9,40.4 115.6,40.4 116.2,40.4 116.9,40.4 117.6,40.4 118.2,40.4 118.9,40.4 119.6,40.4 120.3,40.4 120.9,40.4 121.6,40.4 122.3,40.4 122.9,40.4 123.6,40.4 124.3,40.4 124.9,40.4 125.6,40.4 126.3,40.4 127.0,40.4 127.6,40.4 128.3,40.4 129.0,40.4 129.6,40.4 130.3,40.4 131.0,40.4 131.6,40.4 132.3,40.4 133.0,40.4 133.6,40.4 134.3,40.4 135.0,40.4 135.7,40.4 136.3,40.4 137.0,40.4 137.7,40.4 138.3,40.4 139.0,40.4 139.7,40.4 140.3,40.4 141.0,40.4 141.7,40.4 142.4,40.4 143.0,40.4 143.7,40.4 144.4,40.4 145.0,40.4 145.7,40.4 146.4,40.4 147.0,40.4 147.7,40.4 148.4,40.4 149.0,40.4 149.7,40.4 150.4,40.4 151.1,40.4 151.7,40.4 152.4,40.4 153.1,40.4 153.7,40.4 154.4,40.4 155.1,40.4 155.7,40.4 156.4,40.4 157.1,40.4 157.7,40.4 158.4,40.4 159.1,40.4 159.8,40.4 160.4,40.4 161.1,40.4 161.8,40.4 162.4,40.4 163.1,40.4 163.8,40.4 164.4,40.4 165.1,40.4 165.8,40.4 166.5,40.4 167.1,40.4 167.8,40.4 168.5,40.4 169.1,40.4 169.8,40.4 170.5,40.4 171.1,40.4 171.8,40.4 172.5,40.4 173.1,40.4 173.8,40.4 174.5,40.4 175.2,40.4 175.8,40.4 176.5,40.4 177.2,40.4 177.8,40.4 178.5,40.4 179.2,40.4 179.8,40.4 180.5,40.4 181.2,40.4 181.9,40.4 182.5,40.4 183.2,40.4 183.9,40.4 184.5,40.4 185.2,40.4 185.9,40.4 186.5,40.4 187.2,40.4 187.9,40.4 188.5,40.4 189.2,40.4 189.9,40.4 190.6,40.4 191.2,40.4 191.9,40.4 192.6,40.4 193.2,40.4 193.9,81.6 194.6,81.6 195.2,81.6 195.9,81.6 196.6,81.6 197.2,81.6 197.9,81.6 198.6,81.6 199.3,81.6 199.9,81.6 200.6,81.6 201.3,81.6 201.9,81.6 202.6,81.6 203.3,81.6 203.9,81.6 204.6,81.6 205.3,81.6 206.0,81.6 206.6,81.6 207.3,81.6 208.0,81.6 208.6,81.6 209.3,81.6 210.0,81.6 210.6,81.6 211.3,81.6 212.0,81.6 212.6,81.6 213.3,81.6 214.0,81.6 214.7,81.6 215.3,81.6 216.0,81.6 216.7,81.6 217.3,81.6 218.0,81.6 218.7,81.6 219.3,81.6 220.0,81.6 220.7,81.6 221.4,81.6 222.0,81.6 222.7,81.6 223.4,81.6 224.0,81.6 224.7,81.6 225.4,81.6 226.0,81.6 226.7,81.6 227.4,81.6 228.0,81.6 228.7,81.6 229.4,81.6 230.1,81.6 230.7,81.6 231.4,81.6 232.1,81.6 232.7,81.6 233.4,81.6 234.1,81.6 234.7,81.6 235.4,81.6 236.1,81.6 236.8,81.6 237.4,81.6 238.1,81.6 238.8,81.6 239.4,81.6 240.1,81.6 240.8,81.6 241.4,81.6 242.1,81.6 242.8,81.6 243.4,81.6 244.1,81.6 244.8,81.6 245.5,81.6 246.1,81.6 246.8,81.6 247.5,81.6 248.1,81.6 248.8,81.6 249.5,81.6 250.1,81.6 250.8,81.6 251.5,81.6 252.2,81.6 252.8,81.6 253.5,81.6 254.2,81.6 254.8,81.6 255.5,81.6 256.2,81.6 256.8,81.6 257.5,81.6 258.2,81.6 258.8,81.6 259.5,81.6 260.2,81.6 260.9,81.6 261.5,81.6 262.2,81.6 262.9,81.6 263.5,81.6 264.2,81.6 264.9,81.6 265.5,81.6 266.2,81.6 266.9,81.6 267.5,81.6 268.2,81.6 268.9,81.6 269.6,81.6 270.2,81.6 270.9,81.6 271.6,81.6 272.2,81.6 272.9,81.6 273.6,81.6 274.2,81.6 274.9,81.6 275.6,81.6 276.3,81.6 276.9,81.6 277.6,81.6 278.3,81.6 278.9,81.6 279.6,81.6 280.3,81.6 280.9,81.6 281.6,81.6 282.3,81.6 282.9,81.6 283.6,81.6 284.3,81.6 285.0,81.6 285.6,81.6 286.3,81.6 287.0,81.6 287.6,81.6 288.3,81.6 289.0,81.6 289.6,81.6 290.3,81.6 291.0,81.6 291.7,81.6 292.3,81.6 293.0,81.6 293.7,81.6 294.3,81.6 295.0,81.6 295.7,81.6 296.3,81.6 297.0,81.6 297.7,81.6 298.3,81.6 299.0,81.6 299.7,81.6 300.4,81.6 301.0,81.6 301.7,81.6 302.4,81.6 303.0,81.6 303.7,81.6 304.4,81.6 305.0,81.6 305.7,81.6 306.4,81.6 307.1,81.6 307.7,81.6 308.4,81.6 309.1,81.6 309.7,81.6 310.4,81.6 311.1,81.6 311.7,81.6 312.4,81.6 313.1,81.6 313.7,81.6 314.4,81.6 315.1,81.6 315.8,81.6 316.4,81.6 317.1,81.6 317.8,81.6 318.4,81.6 319.1,81.6 319.8,81.6 320.4,81.6 321.1,81.6 321.8,81.6 322.4,81.6 323.1,81.6 323.8,81.6 324.5,81.6 325.1,81.6 325.8,81.6 326.5,81.6 327.1,81.6 327.8,40.4 328.5,40.4 329.1,40.4 329.8,40.4 330.5,40.4 331.2,40.4 331.8,40.4 332.5,40.4 333.2,40.4 333.8,40.4 334.5,40.4 335.2,40.4 335.8,40.4 336.5,40.4 337.2,40.4 337.8,40.4 338.5,40.4 339.2,40.4 339.9,40.4 340.5,40.4 341.2,40.4 341.9,40.4 342.5,40.4 343.2,40.4 343.9,40.4 344.5,40.4 345.2,40.4 345.9,40.4 346.6,40.4 347.2,40.4 347.9,40.4 348.6,40.4 349.2,40.4 349.9,40.4 350.6,40.4 351.2,40.4 351.9,40.4 352.6,40.4 353.2,40.4 353.9,40.4 354.6,40.4 355.3,40.4 355.9,40.4 356.6,40.4 357.3,40.4 357.9,40.4 358.6,40.4 359.3,40.4 359.9,40.4 360.6,40.4 361.3,40.4 362.0,40.4 362.6,40.4 363.3,40.4 364.0,40.4 364.6,40.4 365.3,40.4 366.0,40.4 366.6,40.4 367.3,40.4 368.0,40.4 368.6,40.4 369.3,40.4 370.0,40.4 370.7,40.4 371.3,40.4 372.0,40.4 372.7,40.4 373.3,40.4 374.0,40.4 374.7,40.4 375.3,40.4 376.0,40.4 376.7,40.4 377.3,40.4 378.0,40.4 378.7,40.4 379.4,40.4 380.0,40.4 380.7,40.4 381.4,40.4 382.0,40.4 382.7,40.4 383.4,40.4 384.0,40.4 384.7,40.4 385.4,40.4 386.1,40.4 386.7,40.4 387.4,40.4 388.1,40.4 388.7,40.4 389.4,40.4 390.1,40.4 390.7,40.4 391.4,40.4 392.1,40.4 392.7,40.4 393.4,40.4 394.1,40.4 394.8,40.4 395.4,40.4 396.1,40.4 396.8,40.4 397.4,40.4 398.1,40.4 398.8,40.4 399.4,40.4 400.1,40.4 400.8,40.4 401.5,40.4 402.1,40.4 402.8,40.4 403.5,40.4 404.1,40.4 404.8,40.4 405.5,40.4 406.1,40.4 406.8,40.4 407.5,40.4 408.1,40.4 408.8,40.4 409.5,40.4 410.2,40.4 410.8,40.4 411.5,40.4 412.2,40.4 412.8,40.4 413.5,40.4 414.2,40.4 414.8,40.4 415.5,40.4 416.2,40.4 416.9,40.4 417.5,40.4 418.2,40.4 418.9,40.4 419.5,40.4 420.2,40.4 420.9,40.4 421.5,40.4 422.2,40.4 422.9,40.4 423.5,40.4 424.2,40.4 424.9,40.4 425.6,40.4 426.2,40.4 426.9,40.4 427.6,40.4 428.2,40.4 428.9,40.4 429.6,40.4 430.2,40.4 430.9,40.4 431.6,40.4 432.2,40.4 432.9,40.4 433.6,40.4 434.3,40.4 434.9,40.4 435.6,40.4 436.3,40.4 436.9,40.4 437.6,40.4 438.3,40.4 438.9,40.4 439.6,40.4 440.3,40.4 441.0,40.4 441.6,40.4 442.3,40.4 443.0,40.4 443.6,40.4 444.3,40.4 445.0,40.4 445.6,40.4 446.3,40.4 447.0,40.4 447.6,40.4 448.3,40.4 449.0,40.4 449.7,40.4 450.3,40.4 451.0,40.4 451.7,40.4 452.3,40.4 453.0,40.4 453.7,40.4 454.3,40.4 455.0,40.4 455.7,40.4 456.4,40.4 457.0,40.4 457.7,40.4 458.4,40.4 459.0,40.4 459.7,40.4 460.4,40.4 461.0,40.4 461.7,81.6 462.4,81.6 463.0,81.6 463.7,81.6 464.4,81.6 465.1,81.6 465.7,81.6 466.4,81.6 467.1,81.6 467.7,81.6 468.4,81.6 469.1,81.6 469.7,81.6 470.4,81.6 471.1,81.6 471.8,81.6 472.4,81.6 473.1,81.6 473.8,81.6 474.4,81.6 475.1,81.6 475.8,81.6 476.4,81.6 477.1,81.6 477.8,81.6 478.4,81.6 479.1,81.6 479.8,81.6 480.5,81.6 481.1,81.6 481.8,81.6 482.5,81.6 483.1,81.6 483.8,81.6 484.5,81.6 485.1,81.6 485.8,81.6 486.5,81.6 487.1,81.6 487.8,81.6 488.5,81.6 489.2,81.6 489.8,81.6 490.5,81.6 491.2,81.6 491.8,81.6 492.5,81.6 493.2,81.6 493.8,81.6 494.5,81.6 495.2,81.6 495.9,81.6 496.5,81.6 497.2,81.6 497.9,81.6 498.5,81.6 499.2,81.6 499.9,81.6 500.5,81.6 501.2,81.6 501.9,81.6 502.5,81.6 503.2,81.6 503.9,81.6 504.6,81.6 505.2,81.6 505.9,81.6 506.6,81.6 507.2,81.6 507.9,81.6 508.6,81.6 509.2,81.6 509.9,81.6 510.6,81.6 511.3,81.6 511.9,81.6 512.6,81.6 513.3,81.6 513.9,81.6 514.6,81.6 515.3,81.6 515.9,81.6 516.6,81.6 517.3,81.6 517.9,81.6 518.6,81.6 519.3,81.6 520.0,81.6 520.6,81.6 521.3,81.6 522.0,81.6 522.6,81.6 523.3,81.6 524.0,81.6 524.6,81.6 525.3,81.6 526.0,81.6 526.7,81.6 527.3,81.6 528.0,81.6 528.7,81.6 529.3,81.6 530.0,81.6 530.7,81.6 531.3,81.6 532.0,81.6 532.7,81.6 533.3,81.6 534.0,81.6 534.7,81.6 535.4,81.6 536.0,81.6 536.7,81.6 537.4,81.6 538.0,81.6 538.7,81.6 539.4,81.6 540.0,81.6 540.7,81.6 541.4,81.6 542.0,81.6 542.7,81.6 543.4,81.6 544.1,81.6 544.7,81.6 545.4,81.6 546.1,81.6 546.7,81.6 547.4,81.6 548.1,81.6 548.7,81.6 549.4,81.6 550.1,81.6 550.8,81.6 551.4,81.6 552.1,81.6 552.8,81.6 553.4,81.6 554.1,81.6 554.8,81.6 555.4,81.6 556.1,81.6 556.8,81.6 557.4,81.6 558.1,81.6 558.8,81.6 559.5,81.6 560.1,81.6 560.8,81.6 561.5,81.6 562.1,81.6 562.8,81.6 563.5,81.6 564.1,81.6 564.8,81.6 565.5,81.6 566.2,81.6 566.8,81.6 567.5,81.6 568.2,81.6 568.8,81.6 569.5,81.6 570.2,81.6 570.8,81.6 571.5,81.6 572.2,81.6 572.8,81.6 573.5,81.6 574.2,81.6 574.9,81.6 575.5,81.6 576.2,81.6 576.9,81.6 577.5,81.6 578.2,81.6 578.9,81.6 579.5,81.6 580.2,81.6 580.9,81.6 581.6,81.6 582.2,81.6 582.9,81.6 583.6,81.6 584.2,81.6 584.9,81.6 585.6,81.6 586.2,81.6 586.9,81.6 587.6,81.6 588.2,81.6 588.9,81.6 589.6,81.6 590.3,81.6 590.9,81.6 591.6,81.6 592.3,81.6 592.9,81.6 593.6,81.6 594.3,81.6 594.9,81.6 595.6,40.4" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="600.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">vAO</text>
+<line x1="60.0" y1="193.6" x2="623.0" y2="193.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,193.6 619.0,190.6 619.0,196.6" fill="currentColor"/>
+<line x1="60.0" y1="210.0" x2="60.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,128.0 57.0,134.0 63.0,134.0" fill="currentColor"/>
+<text x="631.0" y="193.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="57.0" y1="152.4" x2="63.0" y2="152.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="152.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<polyline points="60.0,193.6 60.7,193.6 61.3,193.6 62.0,193.6 62.7,193.6 63.3,193.6 64.0,193.6 64.7,193.6 65.4,193.6 66.0,193.6 66.7,193.6 67.4,193.6 68.0,193.6 68.7,193.6 69.4,193.6 70.0,193.6 70.7,193.6 71.4,193.6 72.1,193.6 72.7,193.6 73.4,193.6 74.1,193.6 74.7,193.6 75.4,193.6 76.1,193.6 76.7,193.6 77.4,193.6 78.1,193.6 78.7,193.6 79.4,193.6 80.1,193.6 80.8,193.6 81.4,193.6 82.1,193.6 82.8,193.6 83.4,193.6 84.1,193.6 84.8,193.6 85.4,193.6 86.1,193.6 86.8,193.6 87.5,193.6 88.1,193.6 88.8,193.6 89.5,193.6 90.1,193.6 90.8,193.6 91.5,193.6 92.1,193.6 92.8,193.6 93.5,193.6 94.1,193.6 94.8,193.6 95.5,193.6 96.2,193.6 96.8,193.6 97.5,193.6 98.2,193.6 98.8,193.6 99.5,193.6 100.2,152.4 100.8,152.4 101.5,152.4 102.2,152.4 102.8,152.4 103.5,152.4 104.2,152.4 104.9,152.4 105.5,152.4 106.2,152.4 106.9,152.4 107.5,152.4 108.2,152.4 108.9,152.4 109.5,152.4 110.2,152.4 110.9,152.4 111.6,152.4 112.2,152.4 112.9,152.4 113.6,152.4 114.2,152.4 114.9,152.4 115.6,152.4 116.2,152.4 116.9,152.4 117.6,152.4 118.2,152.4 118.9,152.4 119.6,152.4 120.3,152.4 120.9,152.4 121.6,152.4 122.3,152.4 122.9,152.4 123.6,152.4 124.3,152.4 124.9,152.4 125.6,152.4 126.3,152.4 127.0,152.4 127.6,152.4 128.3,152.4 129.0,152.4 129.6,152.4 130.3,152.4 131.0,152.4 131.6,152.4 132.3,152.4 133.0,152.4 133.6,152.4 134.3,152.4 135.0,152.4 135.7,152.4 136.3,152.4 137.0,152.4 137.7,152.4 138.3,152.4 139.0,152.4 139.7,152.4 140.3,152.4 141.0,152.4 141.7,152.4 142.4,152.4 143.0,152.4 143.7,152.4 144.4,152.4 145.0,152.4 145.7,152.4 146.4,152.4 147.0,152.4 147.7,152.4 148.4,152.4 149.0,152.4 149.7,152.4 150.4,152.4 151.1,152.4 151.7,152.4 152.4,152.4 153.1,152.4 153.7,152.4 154.4,152.4 155.1,152.4 155.7,152.4 156.4,152.4 157.1,152.4 157.7,152.4 158.4,152.4 159.1,152.4 159.8,152.4 160.4,152.4 161.1,152.4 161.8,152.4 162.4,152.4 163.1,152.4 163.8,152.4 164.4,152.4 165.1,152.4 165.8,152.4 166.5,152.4 167.1,152.4 167.8,152.4 168.5,152.4 169.1,152.4 169.8,152.4 170.5,152.4 171.1,152.4 171.8,152.4 172.5,152.4 173.1,152.4 173.8,152.4 174.5,152.4 175.2,152.4 175.8,152.4 176.5,152.4 177.2,152.4 177.8,152.4 178.5,152.4 179.2,152.4 179.8,152.4 180.5,152.4 181.2,152.4 181.9,152.4 182.5,152.4 183.2,152.4 183.9,152.4 184.5,152.4 185.2,152.4 185.9,152.4 186.5,152.4 187.2,152.4 187.9,152.4 188.5,152.4 189.2,152.4 189.9,152.4 190.6,152.4 191.2,152.4 191.9,152.4 192.6,152.4 193.2,152.4 193.9,152.4 194.6,152.4 195.2,152.4 195.9,152.4 196.6,152.4 197.2,152.4 197.9,152.4 198.6,152.4 199.3,152.4 199.9,152.4 200.6,152.4 201.3,152.4 201.9,152.4 202.6,152.4 203.3,152.4 203.9,152.4 204.6,152.4 205.3,152.4 206.0,152.4 206.6,152.4 207.3,152.4 208.0,152.4 208.6,152.4 209.3,152.4 210.0,152.4 210.6,152.4 211.3,152.4 212.0,152.4 212.6,152.4 213.3,152.4 214.0,152.4 214.7,152.4 215.3,152.4 216.0,152.4 216.7,152.4 217.3,152.4 218.0,152.4 218.7,152.4 219.3,152.4 220.0,152.4 220.7,152.4 221.4,152.4 222.0,152.4 222.7,152.4 223.4,152.4 224.0,152.4 224.7,152.4 225.4,152.4 226.0,152.4 226.7,152.4 227.4,152.4 228.0,152.4 228.7,152.4 229.4,152.4 230.1,152.4 230.7,152.4 231.4,152.4 232.1,152.4 232.7,152.4 233.4,152.4 234.1,193.6 234.7,193.6 235.4,193.6 236.1,193.6 236.8,193.6 237.4,193.6 238.1,193.6 238.8,193.6 239.4,193.6 240.1,193.6 240.8,193.6 241.4,193.6 242.1,193.6 242.8,193.6 243.4,193.6 244.1,193.6 244.8,193.6 245.5,193.6 246.1,193.6 246.8,193.6 247.5,193.6 248.1,193.6 248.8,193.6 249.5,193.6 250.1,193.6 250.8,193.6 251.5,193.6 252.2,193.6 252.8,193.6 253.5,193.6 254.2,193.6 254.8,193.6 255.5,193.6 256.2,193.6 256.8,193.6 257.5,193.6 258.2,193.6 258.8,193.6 259.5,193.6 260.2,193.6 260.9,193.6 261.5,193.6 262.2,193.6 262.9,193.6 263.5,193.6 264.2,193.6 264.9,193.6 265.5,193.6 266.2,193.6 266.9,193.6 267.5,193.6 268.2,193.6 268.9,193.6 269.6,193.6 270.2,193.6 270.9,193.6 271.6,193.6 272.2,193.6 272.9,193.6 273.6,193.6 274.2,193.6 274.9,193.6 275.6,193.6 276.3,193.6 276.9,193.6 277.6,193.6 278.3,193.6 278.9,193.6 279.6,193.6 280.3,193.6 280.9,193.6 281.6,193.6 282.3,193.6 282.9,193.6 283.6,193.6 284.3,193.6 285.0,193.6 285.6,193.6 286.3,193.6 287.0,193.6 287.6,193.6 288.3,193.6 289.0,193.6 289.6,193.6 290.3,193.6 291.0,193.6 291.7,193.6 292.3,193.6 293.0,193.6 293.7,193.6 294.3,193.6 295.0,193.6 295.7,193.6 296.3,193.6 297.0,193.6 297.7,193.6 298.3,193.6 299.0,193.6 299.7,193.6 300.4,193.6 301.0,193.6 301.7,193.6 302.4,193.6 303.0,193.6 303.7,193.6 304.4,193.6 305.0,193.6 305.7,193.6 306.4,193.6 307.1,193.6 307.7,193.6 308.4,193.6 309.1,193.6 309.7,193.6 310.4,193.6 311.1,193.6 311.7,193.6 312.4,193.6 313.1,193.6 313.7,193.6 314.4,193.6 315.1,193.6 315.8,193.6 316.4,193.6 317.1,193.6 317.8,193.6 318.4,193.6 319.1,193.6 319.8,193.6 320.4,193.6 321.1,193.6 321.8,193.6 322.4,193.6 323.1,193.6 323.8,193.6 324.5,193.6 325.1,193.6 325.8,193.6 326.5,193.6 327.1,193.6 327.8,193.6 328.5,193.6 329.1,193.6 329.8,193.6 330.5,193.6 331.2,193.6 331.8,193.6 332.5,193.6 333.2,193.6 333.8,193.6 334.5,193.6 335.2,193.6 335.8,193.6 336.5,193.6 337.2,193.6 337.8,193.6 338.5,193.6 339.2,193.6 339.9,193.6 340.5,193.6 341.2,193.6 341.9,193.6 342.5,193.6 343.2,193.6 343.9,193.6 344.5,193.6 345.2,193.6 345.9,193.6 346.6,193.6 347.2,193.6 347.9,193.6 348.6,193.6 349.2,193.6 349.9,193.6 350.6,193.6 351.2,193.6 351.9,193.6 352.6,193.6 353.2,193.6 353.9,193.6 354.6,193.6 355.3,193.6 355.9,193.6 356.6,193.6 357.3,193.6 357.9,193.6 358.6,193.6 359.3,193.6 359.9,193.6 360.6,193.6 361.3,193.6 362.0,193.6 362.6,193.6 363.3,193.6 364.0,193.6 364.6,193.6 365.3,193.6 366.0,193.6 366.6,193.6 367.3,193.6 368.0,193.6 368.6,152.4 369.3,152.4 370.0,152.4 370.7,152.4 371.3,152.4 372.0,152.4 372.7,152.4 373.3,152.4 374.0,152.4 374.7,152.4 375.3,152.4 376.0,152.4 376.7,152.4 377.3,152.4 378.0,152.4 378.7,152.4 379.4,152.4 380.0,152.4 380.7,152.4 381.4,152.4 382.0,152.4 382.7,152.4 383.4,152.4 384.0,152.4 384.7,152.4 385.4,152.4 386.1,152.4 386.7,152.4 387.4,152.4 388.1,152.4 388.7,152.4 389.4,152.4 390.1,152.4 390.7,152.4 391.4,152.4 392.1,152.4 392.7,152.4 393.4,152.4 394.1,152.4 394.8,152.4 395.4,152.4 396.1,152.4 396.8,152.4 397.4,152.4 398.1,152.4 398.8,152.4 399.4,152.4 400.1,152.4 400.8,152.4 401.5,152.4 402.1,152.4 402.8,152.4 403.5,152.4 404.1,152.4 404.8,152.4 405.5,152.4 406.1,152.4 406.8,152.4 407.5,152.4 408.1,152.4 408.8,152.4 409.5,152.4 410.2,152.4 410.8,152.4 411.5,152.4 412.2,152.4 412.8,152.4 413.5,152.4 414.2,152.4 414.8,152.4 415.5,152.4 416.2,152.4 416.9,152.4 417.5,152.4 418.2,152.4 418.9,152.4 419.5,152.4 420.2,152.4 420.9,152.4 421.5,152.4 422.2,152.4 422.9,152.4 423.5,152.4 424.2,152.4 424.9,152.4 425.6,152.4 426.2,152.4 426.9,152.4 427.6,152.4 428.2,152.4 428.9,152.4 429.6,152.4 430.2,152.4 430.9,152.4 431.6,152.4 432.2,152.4 432.9,152.4 433.6,152.4 434.3,152.4 434.9,152.4 435.6,152.4 436.3,152.4 436.9,152.4 437.6,152.4 438.3,152.4 438.9,152.4 439.6,152.4 440.3,152.4 441.0,152.4 441.6,152.4 442.3,152.4 443.0,152.4 443.6,152.4 444.3,152.4 445.0,152.4 445.6,152.4 446.3,152.4 447.0,152.4 447.6,152.4 448.3,152.4 449.0,152.4 449.7,152.4 450.3,152.4 451.0,152.4 451.7,152.4 452.3,152.4 453.0,152.4 453.7,152.4 454.3,152.4 455.0,152.4 455.7,152.4 456.4,152.4 457.0,152.4 457.7,152.4 458.4,152.4 459.0,152.4 459.7,152.4 460.4,152.4 461.0,152.4 461.7,152.4 462.4,152.4 463.0,152.4 463.7,152.4 464.4,152.4 465.1,152.4 465.7,152.4 466.4,152.4 467.1,152.4 467.7,152.4 468.4,152.4 469.1,152.4 469.7,152.4 470.4,152.4 471.1,152.4 471.8,152.4 472.4,152.4 473.1,152.4 473.8,152.4 474.4,152.4 475.1,152.4 475.8,152.4 476.4,152.4 477.1,152.4 477.8,152.4 478.4,152.4 479.1,152.4 479.8,152.4 480.5,152.4 481.1,152.4 481.8,152.4 482.5,152.4 483.1,152.4 483.8,152.4 484.5,152.4 485.1,152.4 485.8,152.4 486.5,152.4 487.1,152.4 487.8,152.4 488.5,152.4 489.2,152.4 489.8,152.4 490.5,152.4 491.2,152.4 491.8,152.4 492.5,152.4 493.2,152.4 493.8,152.4 494.5,152.4 495.2,152.4 495.9,152.4 496.5,152.4 497.2,152.4 497.9,152.4 498.5,152.4 499.2,152.4 499.9,152.4 500.5,152.4 501.2,152.4 501.9,193.6 502.5,193.6 503.2,193.6 503.9,193.6 504.6,193.6 505.2,193.6 505.9,193.6 506.6,193.6 507.2,193.6 507.9,193.6 508.6,193.6 509.2,193.6 509.9,193.6 510.6,193.6 511.3,193.6 511.9,193.6 512.6,193.6 513.3,193.6 513.9,193.6 514.6,193.6 515.3,193.6 515.9,193.6 516.6,193.6 517.3,193.6 517.9,193.6 518.6,193.6 519.3,193.6 520.0,193.6 520.6,193.6 521.3,193.6 522.0,193.6 522.6,193.6 523.3,193.6 524.0,193.6 524.6,193.6 525.3,193.6 526.0,193.6 526.7,193.6 527.3,193.6 528.0,193.6 528.7,193.6 529.3,193.6 530.0,193.6 530.7,193.6 531.3,193.6 532.0,193.6 532.7,193.6 533.3,193.6 534.0,193.6 534.7,193.6 535.4,193.6 536.0,193.6 536.7,193.6 537.4,193.6 538.0,193.6 538.7,193.6 539.4,193.6 540.0,193.6 540.7,193.6 541.4,193.6 542.0,193.6 542.7,193.6 543.4,193.6 544.1,193.6 544.7,193.6 545.4,193.6 546.1,193.6 546.7,193.6 547.4,193.6 548.1,193.6 548.7,193.6 549.4,193.6 550.1,193.6 550.8,193.6 551.4,193.6 552.1,193.6 552.8,193.6 553.4,193.6 554.1,193.6 554.8,193.6 555.4,193.6 556.1,193.6 556.8,193.6 557.4,193.6 558.1,193.6 558.8,193.6 559.5,193.6 560.1,193.6 560.8,193.6 561.5,193.6 562.1,193.6 562.8,193.6 563.5,193.6 564.1,193.6 564.8,193.6 565.5,193.6 566.2,193.6 566.8,193.6 567.5,193.6 568.2,193.6 568.8,193.6 569.5,193.6 570.2,193.6 570.8,193.6 571.5,193.6 572.2,193.6 572.8,193.6 573.5,193.6 574.2,193.6 574.9,193.6 575.5,193.6 576.2,193.6 576.9,193.6 577.5,193.6 578.2,193.6 578.9,193.6 579.5,193.6 580.2,193.6 580.9,193.6 581.6,193.6 582.2,193.6 582.9,193.6 583.6,193.6 584.2,193.6 584.9,193.6 585.6,193.6 586.2,193.6 586.9,193.6 587.6,193.6 588.2,193.6 588.9,193.6 589.6,193.6 590.3,193.6 590.9,193.6 591.6,193.6 592.3,193.6 592.9,193.6 593.6,193.6 594.3,193.6 594.9,193.6 595.6,193.6" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="600.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">vBO</text>
+<text x="80.1" y="144.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-style="italic">φ</text>
+<line x1="60.0" y1="148.2" x2="94.2" y2="148.2" stroke="#d9822b" stroke-width="1.2"/><polygon points="100.2,148.2 94.2,150.9 94.2,145.6" fill="#d9822b"/>
+<line x1="60.0" y1="305.0" x2="623.0" y2="305.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,305.0 619.0,302.0 619.0,308.0" fill="currentColor"/>
+<line x1="60.0" y1="362.0" x2="60.0" y2="242.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,240.0 57.0,246.0 63.0,246.0" fill="currentColor"/>
+<text x="631.0" y="305.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="193.9" y1="302.0" x2="193.9" y2="308.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="193.9" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="327.8" y1="302.0" x2="327.8" y2="308.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="327.8" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="57.0" y1="264.2" x2="63.0" y2="264.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="264.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<line x1="57.0" y1="345.8" x2="63.0" y2="345.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="345.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc</text>
+<polyline points="60.0,264.2 60.7,264.2 61.3,264.2 62.0,264.2 62.7,264.2 63.3,264.2 64.0,264.2 64.7,264.2 65.4,264.2 66.0,264.2 66.7,264.2 67.4,264.2 68.0,264.2 68.7,264.2 69.4,264.2 70.0,264.2 70.7,264.2 71.4,264.2 72.1,264.2 72.7,264.2 73.4,264.2 74.1,264.2 74.7,264.2 75.4,264.2 76.1,264.2 76.7,264.2 77.4,264.2 78.1,264.2 78.7,264.2 79.4,264.2 80.1,264.2 80.8,264.2 81.4,264.2 82.1,264.2 82.8,264.2 83.4,264.2 84.1,264.2 84.8,264.2 85.4,264.2 86.1,264.2 86.8,264.2 87.5,264.2 88.1,264.2 88.8,264.2 89.5,264.2 90.1,264.2 90.8,264.2 91.5,264.2 92.1,264.2 92.8,264.2 93.5,264.2 94.1,264.2 94.8,264.2 95.5,264.2 96.2,264.2 96.8,264.2 97.5,264.2 98.2,264.2 98.8,264.2 99.5,264.2 100.2,305.0 100.8,305.0 101.5,305.0 102.2,305.0 102.8,305.0 103.5,305.0 104.2,305.0 104.9,305.0 105.5,305.0 106.2,305.0 106.9,305.0 107.5,305.0 108.2,305.0 108.9,305.0 109.5,305.0 110.2,305.0 110.9,305.0 111.6,305.0 112.2,305.0 112.9,305.0 113.6,305.0 114.2,305.0 114.9,305.0 115.6,305.0 116.2,305.0 116.9,305.0 117.6,305.0 118.2,305.0 118.9,305.0 119.6,305.0 120.3,305.0 120.9,305.0 121.6,305.0 122.3,305.0 122.9,305.0 123.6,305.0 124.3,305.0 124.9,305.0 125.6,305.0 126.3,305.0 127.0,305.0 127.6,305.0 128.3,305.0 129.0,305.0 129.6,305.0 130.3,305.0 131.0,305.0 131.6,305.0 132.3,305.0 133.0,305.0 133.6,305.0 134.3,305.0 135.0,305.0 135.7,305.0 136.3,305.0 137.0,305.0 137.7,305.0 138.3,305.0 139.0,305.0 139.7,305.0 140.3,305.0 141.0,305.0 141.7,305.0 142.4,305.0 143.0,305.0 143.7,305.0 144.4,305.0 145.0,305.0 145.7,305.0 146.4,305.0 147.0,305.0 147.7,305.0 148.4,305.0 149.0,305.0 149.7,305.0 150.4,305.0 151.1,305.0 151.7,305.0 152.4,305.0 153.1,305.0 153.7,305.0 154.4,305.0 155.1,305.0 155.7,305.0 156.4,305.0 157.1,305.0 157.7,305.0 158.4,305.0 159.1,305.0 159.8,305.0 160.4,305.0 161.1,305.0 161.8,305.0 162.4,305.0 163.1,305.0 163.8,305.0 164.4,305.0 165.1,305.0 165.8,305.0 166.5,305.0 167.1,305.0 167.8,305.0 168.5,305.0 169.1,305.0 169.8,305.0 170.5,305.0 171.1,305.0 171.8,305.0 172.5,305.0 173.1,305.0 173.8,305.0 174.5,305.0 175.2,305.0 175.8,305.0 176.5,305.0 177.2,305.0 177.8,305.0 178.5,305.0 179.2,305.0 179.8,305.0 180.5,305.0 181.2,305.0 181.9,305.0 182.5,305.0 183.2,305.0 183.9,305.0 184.5,305.0 185.2,305.0 185.9,305.0 186.5,305.0 187.2,305.0 187.9,305.0 188.5,305.0 189.2,305.0 189.9,305.0 190.6,305.0 191.2,305.0 191.9,305.0 192.6,305.0 193.2,305.0 193.9,345.8 194.6,345.8 195.2,345.8 195.9,345.8 196.6,345.8 197.2,345.8 197.9,345.8 198.6,345.8 199.3,345.8 199.9,345.8 200.6,345.8 201.3,345.8 201.9,345.8 202.6,345.8 203.3,345.8 203.9,345.8 204.6,345.8 205.3,345.8 206.0,345.8 206.6,345.8 207.3,345.8 208.0,345.8 208.6,345.8 209.3,345.8 210.0,345.8 210.6,345.8 211.3,345.8 212.0,345.8 212.6,345.8 213.3,345.8 214.0,345.8 214.7,345.8 215.3,345.8 216.0,345.8 216.7,345.8 217.3,345.8 218.0,345.8 218.7,345.8 219.3,345.8 220.0,345.8 220.7,345.8 221.4,345.8 222.0,345.8 222.7,345.8 223.4,345.8 224.0,345.8 224.7,345.8 225.4,345.8 226.0,345.8 226.7,345.8 227.4,345.8 228.0,345.8 228.7,345.8 229.4,345.8 230.1,345.8 230.7,345.8 231.4,345.8 232.1,345.8 232.7,345.8 233.4,345.8 234.1,305.0 234.7,305.0 235.4,305.0 236.1,305.0 236.8,305.0 237.4,305.0 238.1,305.0 238.8,305.0 239.4,305.0 240.1,305.0 240.8,305.0 241.4,305.0 242.1,305.0 242.8,305.0 243.4,305.0 244.1,305.0 244.8,305.0 245.5,305.0 246.1,305.0 246.8,305.0 247.5,305.0 248.1,305.0 248.8,305.0 249.5,305.0 250.1,305.0 250.8,305.0 251.5,305.0 252.2,305.0 252.8,305.0 253.5,305.0 254.2,305.0 254.8,305.0 255.5,305.0 256.2,305.0 256.8,305.0 257.5,305.0 258.2,305.0 258.8,305.0 259.5,305.0 260.2,305.0 260.9,305.0 261.5,305.0 262.2,305.0 262.9,305.0 263.5,305.0 264.2,305.0 264.9,305.0 265.5,305.0 266.2,305.0 266.9,305.0 267.5,305.0 268.2,305.0 268.9,305.0 269.6,305.0 270.2,305.0 270.9,305.0 271.6,305.0 272.2,305.0 272.9,305.0 273.6,305.0 274.2,305.0 274.9,305.0 275.6,305.0 276.3,305.0 276.9,305.0 277.6,305.0 278.3,305.0 278.9,305.0 279.6,305.0 280.3,305.0 280.9,305.0 281.6,305.0 282.3,305.0 282.9,305.0 283.6,305.0 284.3,305.0 285.0,305.0 285.6,305.0 286.3,305.0 287.0,305.0 287.6,305.0 288.3,305.0 289.0,305.0 289.6,305.0 290.3,305.0 291.0,305.0 291.7,305.0 292.3,305.0 293.0,305.0 293.7,305.0 294.3,305.0 295.0,305.0 295.7,305.0 296.3,305.0 297.0,305.0 297.7,305.0 298.3,305.0 299.0,305.0 299.7,305.0 300.4,305.0 301.0,305.0 301.7,305.0 302.4,305.0 303.0,305.0 303.7,305.0 304.4,305.0 305.0,305.0 305.7,305.0 306.4,305.0 307.1,305.0 307.7,305.0 308.4,305.0 309.1,305.0 309.7,305.0 310.4,305.0 311.1,305.0 311.7,305.0 312.4,305.0 313.1,305.0 313.7,305.0 314.4,305.0 315.1,305.0 315.8,305.0 316.4,305.0 317.1,305.0 317.8,305.0 318.4,305.0 319.1,305.0 319.8,305.0 320.4,305.0 321.1,305.0 321.8,305.0 322.4,305.0 323.1,305.0 323.8,305.0 324.5,305.0 325.1,305.0 325.8,305.0 326.5,305.0 327.1,305.0 327.8,264.2 328.5,264.2 329.1,264.2 329.8,264.2 330.5,264.2 331.2,264.2 331.8,264.2 332.5,264.2 333.2,264.2 333.8,264.2 334.5,264.2 335.2,264.2 335.8,264.2 336.5,264.2 337.2,264.2 337.8,264.2 338.5,264.2 339.2,264.2 339.9,264.2 340.5,264.2 341.2,264.2 341.9,264.2 342.5,264.2 343.2,264.2 343.9,264.2 344.5,264.2 345.2,264.2 345.9,264.2 346.6,264.2 347.2,264.2 347.9,264.2 348.6,264.2 349.2,264.2 349.9,264.2 350.6,264.2 351.2,264.2 351.9,264.2 352.6,264.2 353.2,264.2 353.9,264.2 354.6,264.2 355.3,264.2 355.9,264.2 356.6,264.2 357.3,264.2 357.9,264.2 358.6,264.2 359.3,264.2 359.9,264.2 360.6,264.2 361.3,264.2 362.0,264.2 362.6,264.2 363.3,264.2 364.0,264.2 364.6,264.2 365.3,264.2 366.0,264.2 366.6,264.2 367.3,264.2 368.0,264.2 368.6,305.0 369.3,305.0 370.0,305.0 370.7,305.0 371.3,305.0 372.0,305.0 372.7,305.0 373.3,305.0 374.0,305.0 374.7,305.0 375.3,305.0 376.0,305.0 376.7,305.0 377.3,305.0 378.0,305.0 378.7,305.0 379.4,305.0 380.0,305.0 380.7,305.0 381.4,305.0 382.0,305.0 382.7,305.0 383.4,305.0 384.0,305.0 384.7,305.0 385.4,305.0 386.1,305.0 386.7,305.0 387.4,305.0 388.1,305.0 388.7,305.0 389.4,305.0 390.1,305.0 390.7,305.0 391.4,305.0 392.1,305.0 392.7,305.0 393.4,305.0 394.1,305.0 394.8,305.0 395.4,305.0 396.1,305.0 396.8,305.0 397.4,305.0 398.1,305.0 398.8,305.0 399.4,305.0 400.1,305.0 400.8,305.0 401.5,305.0 402.1,305.0 402.8,305.0 403.5,305.0 404.1,305.0 404.8,305.0 405.5,305.0 406.1,305.0 406.8,305.0 407.5,305.0 408.1,305.0 408.8,305.0 409.5,305.0 410.2,305.0 410.8,305.0 411.5,305.0 412.2,305.0 412.8,305.0 413.5,305.0 414.2,305.0 414.8,305.0 415.5,305.0 416.2,305.0 416.9,305.0 417.5,305.0 418.2,305.0 418.9,305.0 419.5,305.0 420.2,305.0 420.9,305.0 421.5,305.0 422.2,305.0 422.9,305.0 423.5,305.0 424.2,305.0 424.9,305.0 425.6,305.0 426.2,305.0 426.9,305.0 427.6,305.0 428.2,305.0 428.9,305.0 429.6,305.0 430.2,305.0 430.9,305.0 431.6,305.0 432.2,305.0 432.9,305.0 433.6,305.0 434.3,305.0 434.9,305.0 435.6,305.0 436.3,305.0 436.9,305.0 437.6,305.0 438.3,305.0 438.9,305.0 439.6,305.0 440.3,305.0 441.0,305.0 441.6,305.0 442.3,305.0 443.0,305.0 443.6,305.0 444.3,305.0 445.0,305.0 445.6,305.0 446.3,305.0 447.0,305.0 447.6,305.0 448.3,305.0 449.0,305.0 449.7,305.0 450.3,305.0 451.0,305.0 451.7,305.0 452.3,305.0 453.0,305.0 453.7,305.0 454.3,305.0 455.0,305.0 455.7,305.0 456.4,305.0 457.0,305.0 457.7,305.0 458.4,305.0 459.0,305.0 459.7,305.0 460.4,305.0 461.0,305.0 461.7,345.8 462.4,345.8 463.0,345.8 463.7,345.8 464.4,345.8 465.1,345.8 465.7,345.8 466.4,345.8 467.1,345.8 467.7,345.8 468.4,345.8 469.1,345.8 469.7,345.8 470.4,345.8 471.1,345.8 471.8,345.8 472.4,345.8 473.1,345.8 473.8,345.8 474.4,345.8 475.1,345.8 475.8,345.8 476.4,345.8 477.1,345.8 477.8,345.8 478.4,345.8 479.1,345.8 479.8,345.8 480.5,345.8 481.1,345.8 481.8,345.8 482.5,345.8 483.1,345.8 483.8,345.8 484.5,345.8 485.1,345.8 485.8,345.8 486.5,345.8 487.1,345.8 487.8,345.8 488.5,345.8 489.2,345.8 489.8,345.8 490.5,345.8 491.2,345.8 491.8,345.8 492.5,345.8 493.2,345.8 493.8,345.8 494.5,345.8 495.2,345.8 495.9,345.8 496.5,345.8 497.2,345.8 497.9,345.8 498.5,345.8 499.2,345.8 499.9,345.8 500.5,345.8 501.2,345.8 501.9,305.0 502.5,305.0 503.2,305.0 503.9,305.0 504.6,305.0 505.2,305.0 505.9,305.0 506.6,305.0 507.2,305.0 507.9,305.0 508.6,305.0 509.2,305.0 509.9,305.0 510.6,305.0 511.3,305.0 511.9,305.0 512.6,305.0 513.3,305.0 513.9,305.0 514.6,305.0 515.3,305.0 515.9,305.0 516.6,305.0 517.3,305.0 517.9,305.0 518.6,305.0 519.3,305.0 520.0,305.0 520.6,305.0 521.3,305.0 522.0,305.0 522.6,305.0 523.3,305.0 524.0,305.0 524.6,305.0 525.3,305.0 526.0,305.0 526.7,305.0 527.3,305.0 528.0,305.0 528.7,305.0 529.3,305.0 530.0,305.0 530.7,305.0 531.3,305.0 532.0,305.0 532.7,305.0 533.3,305.0 534.0,305.0 534.7,305.0 535.4,305.0 536.0,305.0 536.7,305.0 537.4,305.0 538.0,305.0 538.7,305.0 539.4,305.0 540.0,305.0 540.7,305.0 541.4,305.0 542.0,305.0 542.7,305.0 543.4,305.0 544.1,305.0 544.7,305.0 545.4,305.0 546.1,305.0 546.7,305.0 547.4,305.0 548.1,305.0 548.7,305.0 549.4,305.0 550.1,305.0 550.8,305.0 551.4,305.0 552.1,305.0 552.8,305.0 553.4,305.0 554.1,305.0 554.8,305.0 555.4,305.0 556.1,305.0 556.8,305.0 557.4,305.0 558.1,305.0 558.8,305.0 559.5,305.0 560.1,305.0 560.8,305.0 561.5,305.0 562.1,305.0 562.8,305.0 563.5,305.0 564.1,305.0 564.8,305.0 565.5,305.0 566.2,305.0 566.8,305.0 567.5,305.0 568.2,305.0 568.8,305.0 569.5,305.0 570.2,305.0 570.8,305.0 571.5,305.0 572.2,305.0 572.8,305.0 573.5,305.0 574.2,305.0 574.9,305.0 575.5,305.0 576.2,305.0 576.9,305.0 577.5,305.0 578.2,305.0 578.9,305.0 579.5,305.0 580.2,305.0 580.9,305.0 581.6,305.0 582.2,305.0 582.9,305.0 583.6,305.0 584.2,305.0 584.9,305.0 585.6,305.0 586.2,305.0 586.9,305.0 587.6,305.0 588.2,305.0 588.9,305.0 589.6,305.0 590.3,305.0 590.9,305.0 591.6,305.0 592.3,305.0 592.9,305.0 593.6,305.0 594.3,305.0 594.9,305.0 595.6,264.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="600.0" y="246.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">vAB = vAO − vBO</text>
+<text x="330.0" y="400.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each leg alone is a square wave; delaying leg B by φ leaves a pulse of width φ in vAB: change φ, change the voltage</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-pwm') AND cs.slug = 'main'), 'pe5-spwm', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 385">
+<line x1="60.0" y1="91.0" x2="623.0" y2="91.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,91.0 619.0,88.0 619.0,94.0" fill="currentColor"/>
+<line x1="60.0" y1="158.0" x2="60.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,16.0 57.0,22.0 63.0,22.0" fill="currentColor"/>
+<text x="631.0" y="91.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="57.0" y1="36.2" x2="63.0" y2="36.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="36.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="57.0" y1="47.2" x2="63.0" y2="47.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="47.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">m</text>
+<line x1="57.0" y1="145.8" x2="63.0" y2="145.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="145.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<polyline points="60.0,36.2 60.3,37.2 60.5,38.2 60.8,39.2 61.1,40.2 61.3,41.1 61.6,42.1 61.9,43.1 62.1,44.1 62.4,45.1 62.7,46.1 62.9,47.1 63.2,48.1 63.5,49.0 63.7,50.0 64.0,51.0 64.3,52.0 64.5,53.0 64.8,54.0 65.1,55.0 65.3,55.9 65.6,56.9 65.9,57.9 66.1,58.9 66.4,59.9 66.7,60.9 66.9,61.9 67.2,62.8 67.5,63.8 67.7,64.8 68.0,65.8 68.3,66.8 68.5,67.8 68.8,68.8 69.1,69.7 69.3,70.7 69.6,71.7 69.9,72.7 70.1,73.7 70.4,74.7 70.7,75.7 70.9,76.6 71.2,77.6 71.5,78.6 71.7,79.6 72.0,80.6 72.3,81.6 72.5,82.6 72.8,83.5 73.1,84.5 73.3,85.5 73.6,86.5 73.9,87.5 74.1,88.5 74.4,89.5 74.7,90.5 74.9,91.4 75.2,92.4 75.5,93.4 75.7,94.4 76.0,95.4 76.3,96.4 76.5,97.4 76.8,98.3 77.1,99.3 77.3,100.3 77.6,101.3 77.9,102.3 78.1,103.3 78.4,104.3 78.7,105.2 78.9,106.2 79.2,107.2 79.5,108.2 79.7,109.2 80.0,110.2 80.3,111.2 80.5,112.1 80.8,113.1 81.1,114.1 81.3,115.1 81.6,116.1 81.9,117.1 82.1,118.1 82.4,119.0 82.7,120.0 82.9,121.0 83.2,122.0 83.5,123.0 83.7,124.0 84.0,125.0 84.3,126.0 84.5,126.9 84.8,127.9 85.1,128.9 85.3,129.9 85.6,130.9 85.9,131.9 86.1,132.9 86.4,133.8 86.7,134.8 86.9,135.8 87.2,136.8 87.5,137.8 87.7,138.8 88.0,139.8 88.2,140.7 88.5,141.7 88.8,142.7 89.0,143.7 89.3,144.7 89.6,145.7 89.8,144.9 90.1,143.9 90.4,142.9 90.6,141.9 90.9,141.0 91.2,140.0 91.4,139.0 91.7,138.0 92.0,137.0 92.2,136.0 92.5,135.0 92.8,134.1 93.0,133.1 93.3,132.1 93.6,131.1 93.8,130.1 94.1,129.1 94.4,128.1 94.6,127.2 94.9,126.2 95.2,125.2 95.4,124.2 95.7,123.2 96.0,122.2 96.2,121.2 96.5,120.3 96.8,119.3 97.0,118.3 97.3,117.3 97.6,116.3 97.8,115.3 98.1,114.3 98.4,113.4 98.6,112.4 98.9,111.4 99.2,110.4 99.4,109.4 99.7,108.4 100.0,107.4 100.2,106.4 100.5,105.5 100.8,104.5 101.0,103.5 101.3,102.5 101.6,101.5 101.8,100.5 102.1,99.5 102.4,98.6 102.6,97.6 102.9,96.6 103.2,95.6 103.4,94.6 103.7,93.6 104.0,92.6 104.2,91.7 104.5,90.7 104.8,89.7 105.0,88.7 105.3,87.7 105.6,86.7 105.8,85.7 106.1,84.8 106.4,83.8 106.6,82.8 106.9,81.8 107.2,80.8 107.4,79.8 107.7,78.8 108.0,77.9 108.2,76.9 108.5,75.9 108.8,74.9 109.0,73.9 109.3,72.9 109.6,71.9 109.8,70.9 110.1,70.0 110.4,69.0 110.6,68.0 110.9,67.0 111.2,66.0 111.4,65.0 111.7,64.0 112.0,63.1 112.2,62.1 112.5,61.1 112.8,60.1 113.0,59.1 113.3,58.1 113.6,57.1 113.8,56.2 114.1,55.2 114.4,54.2 114.6,53.2 114.9,52.2 115.2,51.2 115.4,50.2 115.7,49.3 116.0,48.3 116.2,47.3 116.5,46.3 116.8,45.3 117.0,44.3 117.3,43.3 117.6,42.4 117.8,41.4 118.1,40.4 118.4,39.4 118.6,38.4 118.9,37.4 119.2,36.4 119.4,37.0 119.7,38.0 120.0,39.0 120.2,39.9 120.5,40.9 120.8,41.9 121.0,42.9 121.3,43.9 121.6,44.9 121.8,45.9 122.1,46.8 122.4,47.8 122.6,48.8 122.9,49.8 123.2,50.8 123.4,51.8 123.7,52.8 124.0,53.7 124.2,54.7 124.5,55.7 124.8,56.7 125.0,57.7 125.3,58.7 125.6,59.7 125.8,60.7 126.1,61.6 126.4,62.6 126.6,63.6 126.9,64.6 127.2,65.6 127.4,66.6 127.7,67.6 128.0,68.5 128.2,69.5 128.5,70.5 128.8,71.5 129.0,72.5 129.3,73.5 129.6,74.5 129.8,75.4 130.1,76.4 130.4,77.4 130.6,78.4 130.9,79.4 131.2,80.4 131.4,81.4 131.7,82.3 132.0,83.3 132.2,84.3 132.5,85.3 132.8,86.3 133.0,87.3 133.3,88.3 133.6,89.2 133.8,90.2 134.1,91.2 134.4,92.2 134.6,93.2 134.9,94.2 135.2,95.2 135.4,96.1 135.7,97.1 136.0,98.1 136.2,99.1 136.5,100.1 136.8,101.1 137.0,102.1 137.3,103.1 137.6,104.0 137.8,105.0 138.1,106.0 138.4,107.0 138.6,108.0 138.9,109.0 139.2,110.0 139.4,110.9 139.7,111.9 140.0,112.9 140.2,113.9 140.5,114.9 140.8,115.9 141.0,116.9 141.3,117.8 141.6,118.8 141.8,119.8 142.1,120.8 142.3,121.8 142.6,122.8 142.9,123.8 143.1,124.7 143.4,125.7 143.7,126.7 143.9,127.7 144.2,128.7 144.5,129.7 144.7,130.7 145.0,131.6 145.3,132.6 145.5,133.6 145.8,134.6 146.1,135.6 146.3,136.6 146.6,137.6 146.9,138.6 147.1,139.5 147.4,140.5 147.7,141.5 147.9,142.5 148.2,143.5 148.5,144.5 148.7,145.5 149.0,145.1 149.3,144.1 149.5,143.2 149.8,142.2 150.1,141.2 150.3,140.2 150.6,139.2 150.9,138.2 151.1,137.2 151.4,136.3 151.7,135.3 151.9,134.3 152.2,133.3 152.5,132.3 152.7,131.3 153.0,130.3 153.3,129.3 153.5,128.4 153.8,127.4 154.1,126.4 154.3,125.4 154.6,124.4 154.9,123.4 155.1,122.4 155.4,121.5 155.7,120.5 155.9,119.5 156.2,118.5 156.5,117.5 156.7,116.5 157.0,115.5 157.3,114.6 157.5,113.6 157.8,112.6 158.1,111.6 158.3,110.6 158.6,109.6 158.9,108.6 159.1,107.7 159.4,106.7 159.7,105.7 159.9,104.7 160.2,103.7 160.5,102.7 160.7,101.7 161.0,100.8 161.3,99.8 161.5,98.8 161.8,97.8 162.1,96.8 162.3,95.8 162.6,94.8 162.9,93.8 163.1,92.9 163.4,91.9 163.7,90.9 163.9,89.9 164.2,88.9 164.5,87.9 164.7,86.9 165.0,86.0 165.3,85.0 165.5,84.0 165.8,83.0 166.1,82.0 166.3,81.0 166.6,80.0 166.9,79.1 167.1,78.1 167.4,77.1 167.7,76.1 167.9,75.1 168.2,74.1 168.5,73.1 168.7,72.2 169.0,71.2 169.3,70.2 169.5,69.2 169.8,68.2 170.1,67.2 170.3,66.2 170.6,65.3 170.9,64.3 171.1,63.3 171.4,62.3 171.7,61.3 171.9,60.3 172.2,59.3 172.5,58.3 172.7,57.4 173.0,56.4 173.3,55.4 173.5,54.4 173.8,53.4 174.1,52.4 174.3,51.4 174.6,50.5 174.9,49.5 175.1,48.5 175.4,47.5 175.7,46.5 175.9,45.5 176.2,44.5 176.5,43.6 176.7,42.6 177.0,41.6 177.3,40.6 177.5,39.6 177.8,38.6 178.1,37.6 178.3,36.7 178.6,36.8 178.9,37.8 179.1,38.7 179.4,39.7 179.7,40.7 179.9,41.7 180.2,42.7 180.5,43.7 180.7,44.7 181.0,45.6 181.3,46.6 181.5,47.6 181.8,48.6 182.1,49.6 182.3,50.6 182.6,51.6 182.9,52.5 183.1,53.5 183.4,54.5 183.7,55.5 183.9,56.5 184.2,57.5 184.5,58.5 184.7,59.4 185.0,60.4 185.3,61.4 185.5,62.4 185.8,63.4 186.1,64.4 186.3,65.4 186.6,66.3 186.9,67.3 187.1,68.3 187.4,69.3 187.7,70.3 187.9,71.3 188.2,72.3 188.5,73.3 188.7,74.2 189.0,75.2 189.3,76.2 189.5,77.2 189.8,78.2 190.1,79.2 190.3,80.2 190.6,81.1 190.9,82.1 191.1,83.1 191.4,84.1 191.7,85.1 191.9,86.1 192.2,87.1 192.5,88.0 192.7,89.0 193.0,90.0 193.3,91.0 193.5,92.0 193.8,93.0 194.1,94.0 194.3,94.9 194.6,95.9 194.9,96.9 195.1,97.9 195.4,98.9 195.7,99.9 195.9,100.9 196.2,101.8 196.5,102.8 196.7,103.8 197.0,104.8 197.2,105.8 197.5,106.8 197.8,107.8 198.0,108.7 198.3,109.7 198.6,110.7 198.8,111.7 199.1,112.7 199.4,113.7 199.6,114.7 199.9,115.7 200.2,116.6 200.4,117.6 200.7,118.6 201.0,119.6 201.2,120.6 201.5,121.6 201.8,122.6 202.0,123.5 202.3,124.5 202.6,125.5 202.8,126.5 203.1,127.5 203.4,128.5 203.6,129.5 203.9,130.4 204.2,131.4 204.4,132.4 204.7,133.4 205.0,134.4 205.2,135.4 205.5,136.4 205.8,137.3 206.0,138.3 206.3,139.3 206.6,140.3 206.8,141.3 207.1,142.3 207.4,143.3 207.6,144.2 207.9,145.2 208.2,145.3 208.4,144.4 208.7,143.4 209.0,142.4 209.2,141.4 209.5,140.4 209.8,139.4 210.0,138.4 210.3,137.5 210.6,136.5 210.8,135.5 211.1,134.5 211.4,133.5 211.6,132.5 211.9,131.5 212.2,130.6 212.4,129.6 212.7,128.6 213.0,127.6 213.2,126.6 213.5,125.6 213.8,124.6 214.0,123.7 214.3,122.7 214.6,121.7 214.8,120.7 215.1,119.7 215.4,118.7 215.6,117.7 215.9,116.7 216.2,115.8 216.4,114.8 216.7,113.8 217.0,112.8 217.2,111.8 217.5,110.8 217.8,109.8 218.0,108.9 218.3,107.9 218.6,106.9 218.8,105.9 219.1,104.9 219.4,103.9 219.6,102.9 219.9,102.0 220.2,101.0 220.4,100.0 220.7,99.0 221.0,98.0 221.2,97.0 221.5,96.0 221.8,95.1 222.0,94.1 222.3,93.1 222.6,92.1 222.8,91.1 223.1,90.1 223.4,89.1 223.6,88.2 223.9,87.2 224.2,86.2 224.4,85.2 224.7,84.2 225.0,83.2 225.2,82.2 225.5,81.2 225.8,80.3 226.0,79.3 226.3,78.3 226.6,77.3 226.8,76.3 227.1,75.3 227.4,74.3 227.6,73.4 227.9,72.4 228.2,71.4 228.4,70.4 228.7,69.4 229.0,68.4 229.2,67.4 229.5,66.5 229.8,65.5 230.0,64.5 230.3,63.5 230.6,62.5 230.8,61.5 231.1,60.5 231.4,59.6 231.6,58.6 231.9,57.6 232.2,56.6 232.4,55.6 232.7,54.6 233.0,53.6 233.2,52.7 233.5,51.7 233.8,50.7 234.0,49.7 234.3,48.7 234.6,47.7 234.8,46.7 235.1,45.7 235.4,44.8 235.6,43.8 235.9,42.8 236.2,41.8 236.4,40.8 236.7,39.8 237.0,38.8 237.2,37.9 237.5,36.9 237.8,36.5 238.0,37.5 238.3,38.5 238.6,39.5 238.8,40.5 239.1,41.5 239.4,42.5 239.6,43.4 239.9,44.4 240.2,45.4 240.4,46.4 240.7,47.4 241.0,48.4 241.2,49.4 241.5,50.4 241.8,51.3 242.0,52.3 242.3,53.3 242.6,54.3 242.8,55.3 243.1,56.3 243.4,57.3 243.6,58.2 243.9,59.2 244.2,60.2 244.4,61.2 244.7,62.2 245.0,63.2 245.2,64.2 245.5,65.1 245.8,66.1 246.0,67.1 246.3,68.1 246.6,69.1 246.8,70.1 247.1,71.1 247.4,72.0 247.6,73.0 247.9,74.0 248.2,75.0 248.4,76.0 248.7,77.0 249.0,78.0 249.2,78.9 249.5,79.9 249.8,80.9 250.0,81.9 250.3,82.9 250.6,83.9 250.8,84.9 251.1,85.9 251.4,86.8 251.6,87.8 251.9,88.8 252.1,89.8 252.4,90.8 252.7,91.8 252.9,92.8 253.2,93.7 253.5,94.7 253.7,95.7 254.0,96.7 254.3,97.7 254.5,98.7 254.8,99.7 255.1,100.6 255.3,101.6 255.6,102.6 255.9,103.6 256.1,104.6 256.4,105.6 256.7,106.6 256.9,107.5 257.2,108.5 257.5,109.5 257.7,110.5 258.0,111.5 258.3,112.5 258.5,113.5 258.8,114.4 259.1,115.4 259.3,116.4 259.6,117.4 259.9,118.4 260.1,119.4 260.4,120.4 260.7,121.3 260.9,122.3 261.2,123.3 261.5,124.3 261.7,125.3 262.0,126.3 262.3,127.3 262.5,128.3 262.8,129.2 263.1,130.2 263.3,131.2 263.6,132.2 263.9,133.2 264.1,134.2 264.4,135.2 264.7,136.1 264.9,137.1 265.2,138.1 265.5,139.1 265.7,140.1 266.0,141.1 266.3,142.1 266.5,143.0 266.8,144.0 267.1,145.0 267.3,145.6 267.6,144.6 267.9,143.6 268.1,142.6 268.4,141.6 268.7,140.6 268.9,139.6 269.2,138.7 269.5,137.7 269.7,136.7 270.0,135.7 270.3,134.7 270.5,133.7 270.8,132.7 271.1,131.8 271.3,130.8 271.6,129.8 271.9,128.8 272.1,127.8 272.4,126.8 272.7,125.8 272.9,124.9 273.2,123.9 273.5,122.9 273.7,121.9 274.0,120.9 274.3,119.9 274.5,118.9 274.8,118.0 275.1,117.0 275.3,116.0 275.6,115.0 275.9,114.0 276.1,113.0 276.4,112.0 276.7,111.1 276.9,110.1 277.2,109.1 277.5,108.1 277.7,107.1 278.0,106.1 278.3,105.1 278.5,104.1 278.8,103.2 279.1,102.2 279.3,101.2 279.6,100.2 279.9,99.2 280.1,98.2 280.4,97.2 280.7,96.3 280.9,95.3 281.2,94.3 281.5,93.3 281.7,92.3 282.0,91.3 282.3,90.3 282.5,89.4 282.8,88.4 283.1,87.4 283.3,86.4 283.6,85.4 283.9,84.4 284.1,83.4 284.4,82.5 284.7,81.5 284.9,80.5 285.2,79.5 285.5,78.5 285.7,77.5 286.0,76.5 286.3,75.6 286.5,74.6 286.8,73.6 287.1,72.6 287.3,71.6 287.6,70.6 287.9,69.6 288.1,68.6 288.4,67.7 288.7,66.7 288.9,65.7 289.2,64.7 289.5,63.7 289.7,62.7 290.0,61.7 290.3,60.8 290.5,59.8 290.8,58.8 291.1,57.8 291.3,56.8 291.6,55.8 291.9,54.8 292.1,53.9 292.4,52.9 292.7,51.9 292.9,50.9 293.2,49.9 293.5,48.9 293.7,47.9 294.0,47.0 294.3,46.0 294.5,45.0 294.8,44.0 295.1,43.0 295.3,42.0 295.6,41.0 295.9,40.1 296.1,39.1 296.4,38.1 296.7,37.1 296.9,36.3 297.2,37.3 297.5,38.3 297.7,39.3 298.0,40.3 298.3,41.3 298.5,42.2 298.8,43.2 299.1,44.2 299.3,45.2 299.6,46.2 299.9,47.2 300.1,48.2 300.4,49.1 300.7,50.1 300.9,51.1 301.2,52.1 301.5,53.1 301.7,54.1 302.0,55.1 302.3,56.0 302.5,57.0 302.8,58.0 303.1,59.0 303.3,60.0 303.6,61.0 303.9,62.0 304.1,63.0 304.4,63.9 304.7,64.9 304.9,65.9 305.2,66.9 305.5,67.9 305.7,68.9 306.0,69.9 306.3,70.8 306.5,71.8 306.8,72.8 307.1,73.8 307.3,74.8 307.6,75.8 307.8,76.8 308.1,77.7 308.4,78.7 308.6,79.7 308.9,80.7 309.2,81.7 309.4,82.7 309.7,83.7 310.0,84.6 310.2,85.6 310.5,86.6 310.8,87.6 311.0,88.6 311.3,89.6 311.6,90.6 311.8,91.5 312.1,92.5 312.4,93.5 312.6,94.5 312.9,95.5 313.2,96.5 313.4,97.5 313.7,98.5 314.0,99.4 314.2,100.4 314.5,101.4 314.8,102.4 315.0,103.4 315.3,104.4 315.6,105.4 315.8,106.3 316.1,107.3 316.4,108.3 316.6,109.3 316.9,110.3 317.2,111.3 317.4,112.3 317.7,113.2 318.0,114.2 318.2,115.2 318.5,116.2 318.8,117.2 319.0,118.2 319.3,119.2 319.6,120.1 319.8,121.1 320.1,122.1 320.4,123.1 320.6,124.1 320.9,125.1 321.2,126.1 321.4,127.0 321.7,128.0 322.0,129.0 322.2,130.0 322.5,131.0 322.8,132.0 323.0,133.0 323.3,133.9 323.6,134.9 323.8,135.9 324.1,136.9 324.4,137.9 324.6,138.9 324.9,139.9 325.2,140.9 325.4,141.8 325.7,142.8 326.0,143.8 326.2,144.8 326.5,145.8 326.8,144.8 327.0,143.8 327.3,142.8 327.6,141.8 327.8,140.9 328.1,139.9 328.4,138.9 328.6,137.9 328.9,136.9 329.2,135.9 329.4,134.9 329.7,133.9 330.0,133.0 330.2,132.0 330.5,131.0 330.8,130.0 331.0,129.0 331.3,128.0 331.6,127.0 331.8,126.1 332.1,125.1 332.4,124.1 332.6,123.1 332.9,122.1 333.2,121.1 333.4,120.1 333.7,119.2 334.0,118.2 334.2,117.2 334.5,116.2 334.8,115.2 335.0,114.2 335.3,113.2 335.6,112.3 335.8,111.3 336.1,110.3 336.4,109.3 336.6,108.3 336.9,107.3 337.2,106.3 337.4,105.4 337.7,104.4 338.0,103.4 338.2,102.4 338.5,101.4 338.8,100.4 339.0,99.4 339.3,98.5 339.6,97.5 339.8,96.5 340.1,95.5 340.4,94.5 340.6,93.5 340.9,92.5 341.2,91.5 341.4,90.6 341.7,89.6 342.0,88.6 342.2,87.6 342.5,86.6 342.8,85.6 343.0,84.6 343.3,83.7 343.6,82.7 343.8,81.7 344.1,80.7 344.4,79.7 344.6,78.7 344.9,77.7 345.2,76.8 345.4,75.8 345.7,74.8 346.0,73.8 346.2,72.8 346.5,71.8 346.8,70.8 347.0,69.9 347.3,68.9 347.6,67.9 347.8,66.9 348.1,65.9 348.4,64.9 348.6,63.9 348.9,63.0 349.2,62.0 349.4,61.0 349.7,60.0 350.0,59.0 350.2,58.0 350.5,57.0 350.8,56.0 351.0,55.1 351.3,54.1 351.6,53.1 351.8,52.1 352.1,51.1 352.4,50.1 352.6,49.1 352.9,48.2 353.2,47.2 353.4,46.2 353.7,45.2 354.0,44.2 354.2,43.2 354.5,42.2 354.8,41.3 355.0,40.3 355.3,39.3 355.6,38.3 355.8,37.3 356.1,36.3 356.4,37.1 356.6,38.1 356.9,39.1 357.2,40.1 357.4,41.0 357.7,42.0 358.0,43.0 358.2,44.0 358.5,45.0 358.8,46.0 359.0,47.0 359.3,47.9 359.6,48.9 359.8,49.9 360.1,50.9 360.4,51.9 360.6,52.9 360.9,53.9 361.2,54.8 361.4,55.8 361.7,56.8 362.0,57.8 362.2,58.8 362.5,59.8 362.7,60.8 363.0,61.7 363.3,62.7 363.5,63.7 363.8,64.7 364.1,65.7 364.3,66.7 364.6,67.7 364.9,68.6 365.1,69.6 365.4,70.6 365.7,71.6 365.9,72.6 366.2,73.6 366.5,74.6 366.7,75.6 367.0,76.5 367.3,77.5 367.5,78.5 367.8,79.5 368.1,80.5 368.3,81.5 368.6,82.5 368.9,83.4 369.1,84.4 369.4,85.4 369.7,86.4 369.9,87.4 370.2,88.4 370.5,89.4 370.7,90.3 371.0,91.3 371.3,92.3 371.5,93.3 371.8,94.3 372.1,95.3 372.3,96.3 372.6,97.2 372.9,98.2 373.1,99.2 373.4,100.2 373.7,101.2 373.9,102.2 374.2,103.2 374.5,104.1 374.7,105.1 375.0,106.1 375.3,107.1 375.5,108.1 375.8,109.1 376.1,110.1 376.3,111.1 376.6,112.0 376.9,113.0 377.1,114.0 377.4,115.0 377.7,116.0 377.9,117.0 378.2,118.0 378.5,118.9 378.7,119.9 379.0,120.9 379.3,121.9 379.5,122.9 379.8,123.9 380.1,124.9 380.3,125.8 380.6,126.8 380.9,127.8 381.1,128.8 381.4,129.8 381.7,130.8 381.9,131.8 382.2,132.7 382.5,133.7 382.7,134.7 383.0,135.7 383.3,136.7 383.5,137.7 383.8,138.7 384.1,139.6 384.3,140.6 384.6,141.6 384.9,142.6 385.1,143.6 385.4,144.6 385.7,145.6 385.9,145.0 386.2,144.0 386.5,143.0 386.7,142.1 387.0,141.1 387.3,140.1 387.5,139.1 387.8,138.1 388.1,137.1 388.3,136.1 388.6,135.2 388.9,134.2 389.1,133.2 389.4,132.2 389.7,131.2 389.9,130.2 390.2,129.2 390.5,128.3 390.7,127.3 391.0,126.3 391.3,125.3 391.5,124.3 391.8,123.3 392.1,122.3 392.3,121.3 392.6,120.4 392.9,119.4 393.1,118.4 393.4,117.4 393.7,116.4 393.9,115.4 394.2,114.4 394.5,113.5 394.7,112.5 395.0,111.5 395.3,110.5 395.5,109.5 395.8,108.5 396.1,107.5 396.3,106.6 396.6,105.6 396.9,104.6 397.1,103.6 397.4,102.6 397.7,101.6 397.9,100.6 398.2,99.7 398.5,98.7 398.7,97.7 399.0,96.7 399.3,95.7 399.5,94.7 399.8,93.7 400.1,92.8 400.3,91.8 400.6,90.8 400.9,89.8 401.1,88.8 401.4,87.8 401.7,86.8 401.9,85.9 402.2,84.9 402.5,83.9 402.7,82.9 403.0,81.9 403.3,80.9 403.5,79.9 403.8,78.9 404.1,78.0 404.3,77.0 404.6,76.0 404.9,75.0 405.1,74.0 405.4,73.0 405.7,72.0 405.9,71.1 406.2,70.1 406.5,69.1 406.7,68.1 407.0,67.1 407.3,66.1 407.5,65.1 407.8,64.2 408.1,63.2 408.3,62.2 408.6,61.2 408.9,60.2 409.1,59.2 409.4,58.2 409.7,57.3 409.9,56.3 410.2,55.3 410.5,54.3 410.7,53.3 411.0,52.3 411.3,51.3 411.5,50.4 411.8,49.4 412.1,48.4 412.3,47.4 412.6,46.4 412.9,45.4 413.1,44.4 413.4,43.4 413.7,42.5 413.9,41.5 414.2,40.5 414.5,39.5 414.7,38.5 415.0,37.5 415.3,36.5 415.5,36.9 415.8,37.9 416.1,38.8 416.3,39.8 416.6,40.8 416.9,41.8 417.1,42.8 417.4,43.8 417.6,44.8 417.9,45.7 418.2,46.7 418.4,47.7 418.7,48.7 419.0,49.7 419.2,50.7 419.5,51.7 419.8,52.7 420.0,53.6 420.3,54.6 420.6,55.6 420.8,56.6 421.1,57.6 421.4,58.6 421.6,59.6 421.9,60.5 422.2,61.5 422.4,62.5 422.7,63.5 423.0,64.5 423.2,65.5 423.5,66.5 423.8,67.4 424.0,68.4 424.3,69.4 424.6,70.4 424.8,71.4 425.1,72.4 425.4,73.4 425.6,74.3 425.9,75.3 426.2,76.3 426.4,77.3 426.7,78.3 427.0,79.3 427.2,80.3 427.5,81.2 427.8,82.2 428.0,83.2 428.3,84.2 428.6,85.2 428.8,86.2 429.1,87.2 429.4,88.2 429.6,89.1 429.9,90.1 430.2,91.1 430.4,92.1 430.7,93.1 431.0,94.1 431.2,95.1 431.5,96.0 431.8,97.0 432.0,98.0 432.3,99.0 432.6,100.0 432.8,101.0 433.1,102.0 433.4,102.9 433.6,103.9 433.9,104.9 434.2,105.9 434.4,106.9 434.7,107.9 435.0,108.9 435.2,109.8 435.5,110.8 435.8,111.8 436.0,112.8 436.3,113.8 436.6,114.8 436.8,115.8 437.1,116.7 437.4,117.7 437.6,118.7 437.9,119.7 438.2,120.7 438.4,121.7 438.7,122.7 439.0,123.7 439.2,124.6 439.5,125.6 439.8,126.6 440.0,127.6 440.3,128.6 440.6,129.6 440.8,130.6 441.1,131.5 441.4,132.5 441.6,133.5 441.9,134.5 442.2,135.5 442.4,136.5 442.7,137.5 443.0,138.4 443.2,139.4 443.5,140.4 443.8,141.4 444.0,142.4 444.3,143.4 444.6,144.4 444.8,145.3 445.1,145.2 445.4,144.2 445.6,143.3 445.9,142.3 446.2,141.3 446.4,140.3 446.7,139.3 447.0,138.3 447.2,137.3 447.5,136.4 447.8,135.4 448.0,134.4 448.3,133.4 448.6,132.4 448.8,131.4 449.1,130.4 449.4,129.5 449.6,128.5 449.9,127.5 450.2,126.5 450.4,125.5 450.7,124.5 451.0,123.5 451.2,122.6 451.5,121.6 451.8,120.6 452.0,119.6 452.3,118.6 452.6,117.6 452.8,116.6 453.1,115.7 453.4,114.7 453.6,113.7 453.9,112.7 454.2,111.7 454.4,110.7 454.7,109.7 455.0,108.7 455.2,107.8 455.5,106.8 455.8,105.8 456.0,104.8 456.3,103.8 456.6,102.8 456.8,101.8 457.1,100.9 457.4,99.9 457.6,98.9 457.9,97.9 458.2,96.9 458.4,95.9 458.7,94.9 459.0,94.0 459.2,93.0 459.5,92.0 459.8,91.0 460.0,90.0 460.3,89.0 460.6,88.0 460.8,87.1 461.1,86.1 461.4,85.1 461.6,84.1 461.9,83.1 462.2,82.1 462.4,81.1 462.7,80.2 463.0,79.2 463.2,78.2 463.5,77.2 463.8,76.2 464.0,75.2 464.3,74.2 464.6,73.3 464.8,72.3 465.1,71.3 465.4,70.3 465.6,69.3 465.9,68.3 466.2,67.3 466.4,66.3 466.7,65.4 467.0,64.4 467.2,63.4 467.5,62.4 467.8,61.4 468.0,60.4 468.3,59.4 468.6,58.5 468.8,57.5 469.1,56.5 469.4,55.5 469.6,54.5 469.9,53.5 470.2,52.5 470.4,51.6 470.7,50.6 471.0,49.6 471.2,48.6 471.5,47.6 471.8,46.6 472.0,45.6 472.3,44.7 472.5,43.7 472.8,42.7 473.1,41.7 473.3,40.7 473.6,39.7 473.9,38.7 474.1,37.8 474.4,36.8 474.7,36.7 474.9,37.6 475.2,38.6 475.5,39.6 475.7,40.6 476.0,41.6 476.3,42.6 476.5,43.6 476.8,44.5 477.1,45.5 477.3,46.5 477.6,47.5 477.9,48.5 478.1,49.5 478.4,50.5 478.7,51.4 478.9,52.4 479.2,53.4 479.5,54.4 479.7,55.4 480.0,56.4 480.3,57.4 480.5,58.3 480.8,59.3 481.1,60.3 481.3,61.3 481.6,62.3 481.9,63.3 482.1,64.3 482.4,65.3 482.7,66.2 482.9,67.2 483.2,68.2 483.5,69.2 483.7,70.2 484.0,71.2 484.3,72.2 484.5,73.1 484.8,74.1 485.1,75.1 485.3,76.1 485.6,77.1 485.9,78.1 486.1,79.1 486.4,80.0 486.7,81.0 486.9,82.0 487.2,83.0 487.5,84.0 487.7,85.0 488.0,86.0 488.3,86.9 488.5,87.9 488.8,88.9 489.1,89.9 489.3,90.9 489.6,91.9 489.9,92.9 490.1,93.8 490.4,94.8 490.7,95.8 490.9,96.8 491.2,97.8 491.5,98.8 491.7,99.8 492.0,100.8 492.3,101.7 492.5,102.7 492.8,103.7 493.1,104.7 493.3,105.7 493.6,106.7 493.9,107.7 494.1,108.6 494.4,109.6 494.7,110.6 494.9,111.6 495.2,112.6 495.5,113.6 495.7,114.6 496.0,115.5 496.3,116.5 496.5,117.5 496.8,118.5 497.1,119.5 497.3,120.5 497.6,121.5 497.9,122.4 498.1,123.4 498.4,124.4 498.7,125.4 498.9,126.4 499.2,127.4 499.5,128.4 499.7,129.3 500.0,130.3 500.3,131.3 500.5,132.3 500.8,133.3 501.1,134.3 501.3,135.3 501.6,136.3 501.9,137.2 502.1,138.2 502.4,139.2 502.7,140.2 502.9,141.2 503.2,142.2 503.5,143.2 503.7,144.1 504.0,145.1 504.3,145.5 504.5,144.5 504.8,143.5 505.1,142.5 505.3,141.5 505.6,140.5 505.9,139.5 506.1,138.6 506.4,137.6 506.7,136.6 506.9,135.6 507.2,134.6 507.5,133.6 507.7,132.6 508.0,131.6 508.3,130.7 508.5,129.7 508.8,128.7 509.1,127.7 509.3,126.7 509.6,125.7 509.9,124.7 510.1,123.8 510.4,122.8 510.7,121.8 510.9,120.8 511.2,119.8 511.5,118.8 511.7,117.8 512.0,116.9 512.3,115.9 512.5,114.9 512.8,113.9 513.1,112.9 513.3,111.9 513.6,110.9 513.9,110.0 514.1,109.0 514.4,108.0 514.7,107.0 514.9,106.0 515.2,105.0 515.5,104.0 515.7,103.1 516.0,102.1 516.3,101.1 516.5,100.1 516.8,99.1 517.1,98.1 517.3,97.1 517.6,96.1 517.9,95.2 518.1,94.2 518.4,93.2 518.7,92.2 518.9,91.2 519.2,90.2 519.5,89.2 519.7,88.3 520.0,87.3 520.3,86.3 520.5,85.3 520.8,84.3 521.1,83.3 521.3,82.3 521.6,81.4 521.9,80.4 522.1,79.4 522.4,78.4 522.7,77.4 522.9,76.4 523.2,75.4 523.5,74.5 523.7,73.5 524.0,72.5 524.3,71.5 524.5,70.5 524.8,69.5 525.1,68.5 525.3,67.6 525.6,66.6 525.9,65.6 526.1,64.6 526.4,63.6 526.6,62.6 526.9,61.6 527.2,60.7 527.4,59.7 527.7,58.7 528.0,57.7 528.2,56.7 528.5,55.7 528.8,54.7 529.0,53.7 529.3,52.8 529.6,51.8 529.8,50.8 530.1,49.8 530.4,48.8 530.6,47.8 530.9,46.8 531.2,45.9 531.4,44.9 531.7,43.9 532.0,42.9 532.2,41.9 532.5,40.9 532.8,39.9 533.0,39.0 533.3,38.0 533.6,37.0 533.8,36.4 534.1,37.4 534.4,38.4 534.6,39.4 534.9,40.4 535.2,41.4 535.4,42.4 535.7,43.3 536.0,44.3 536.2,45.3 536.5,46.3 536.8,47.3 537.0,48.3 537.3,49.3 537.6,50.2 537.8,51.2 538.1,52.2 538.4,53.2 538.6,54.2 538.9,55.2 539.2,56.2 539.4,57.1 539.7,58.1 540.0,59.1 540.2,60.1 540.5,61.1 540.8,62.1 541.0,63.1 541.3,64.0 541.6,65.0 541.8,66.0 542.1,67.0 542.4,68.0 542.6,69.0 542.9,70.0 543.2,70.9 543.4,71.9 543.7,72.9 544.0,73.9 544.2,74.9 544.5,75.9 544.8,76.9 545.0,77.9 545.3,78.8 545.6,79.8 545.8,80.8 546.1,81.8 546.4,82.8 546.6,83.8 546.9,84.8 547.2,85.7 547.4,86.7 547.7,87.7 548.0,88.7 548.2,89.7 548.5,90.7 548.8,91.7 549.0,92.6 549.3,93.6 549.6,94.6 549.8,95.6 550.1,96.6 550.4,97.6 550.6,98.6 550.9,99.5 551.2,100.5 551.4,101.5 551.7,102.5 552.0,103.5 552.2,104.5 552.5,105.5 552.8,106.4 553.0,107.4 553.3,108.4 553.6,109.4 553.8,110.4 554.1,111.4 554.4,112.4 554.6,113.4 554.9,114.3 555.2,115.3 555.4,116.3 555.7,117.3 556.0,118.3 556.2,119.3 556.5,120.3 556.8,121.2 557.0,122.2 557.3,123.2 557.6,124.2 557.8,125.2 558.1,126.2 558.4,127.2 558.6,128.1 558.9,129.1 559.2,130.1 559.4,131.1 559.7,132.1 560.0,133.1 560.2,134.1 560.5,135.0 560.8,136.0 561.0,137.0 561.3,138.0 561.6,139.0 561.8,140.0 562.1,141.0 562.4,141.9 562.6,142.9 562.9,143.9 563.2,144.9 563.4,145.7 563.7,144.7 564.0,143.7 564.2,142.7 564.5,141.7 564.8,140.7 565.0,139.8 565.3,138.8 565.6,137.8 565.8,136.8 566.1,135.8 566.4,134.8 566.6,133.8 566.9,132.9 567.2,131.9 567.4,130.9 567.7,129.9 568.0,128.9 568.2,127.9 568.5,126.9 568.8,126.0 569.0,125.0 569.3,124.0 569.6,123.0 569.8,122.0 570.1,121.0 570.4,120.0 570.6,119.0 570.9,118.1 571.2,117.1 571.4,116.1 571.7,115.1 572.0,114.1 572.2,113.1 572.5,112.1 572.8,111.2 573.0,110.2 573.3,109.2 573.6,108.2 573.8,107.2 574.1,106.2 574.4,105.2 574.6,104.3 574.9,103.3 575.2,102.3 575.4,101.3 575.7,100.3 576.0,99.3 576.2,98.3 576.5,97.4 576.8,96.4 577.0,95.4 577.3,94.4 577.6,93.4 577.8,92.4 578.1,91.4 578.4,90.5 578.6,89.5 578.9,88.5 579.2,87.5 579.4,86.5 579.7,85.5 580.0,84.5 580.2,83.5 580.5,82.6 580.8,81.6 581.0,80.6 581.3,79.6 581.5,78.6 581.8,77.6 582.1,76.6 582.3,75.7 582.6,74.7 582.9,73.7 583.1,72.7 583.4,71.7 583.7,70.7 583.9,69.7 584.2,68.8 584.5,67.8 584.7,66.8 585.0,65.8 585.3,64.8 585.5,63.8 585.8,62.8 586.1,61.9 586.3,60.9 586.6,59.9 586.9,58.9 587.1,57.9 587.4,56.9 587.7,55.9 587.9,55.0 588.2,54.0 588.5,53.0 588.7,52.0 589.0,51.0 589.3,50.0 589.5,49.0 589.8,48.1 590.1,47.1 590.3,46.1 590.6,45.1 590.9,44.1 591.1,43.1 591.4,42.1 591.7,41.1 591.9,40.2 592.2,39.2 592.5,38.2 592.7,37.2 593.0,36.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="60.0,91.0 60.3,90.9 60.5,90.7 60.8,90.6 61.1,90.4 61.3,90.3 61.6,90.2 61.9,90.0 62.1,89.9 62.4,89.8 62.7,89.6 62.9,89.5 63.2,89.3 63.5,89.2 63.7,89.1 64.0,88.9 64.3,88.8 64.5,88.7 64.8,88.5 65.1,88.4 65.3,88.2 65.6,88.1 65.9,88.0 66.1,87.8 66.4,87.7 66.7,87.6 66.9,87.4 67.2,87.3 67.5,87.1 67.7,87.0 68.0,86.9 68.3,86.7 68.5,86.6 68.8,86.5 69.1,86.3 69.3,86.2 69.6,86.1 69.9,85.9 70.1,85.8 70.4,85.6 70.7,85.5 70.9,85.4 71.2,85.2 71.5,85.1 71.7,85.0 72.0,84.8 72.3,84.7 72.5,84.6 72.8,84.4 73.1,84.3 73.3,84.1 73.6,84.0 73.9,83.9 74.1,83.7 74.4,83.6 74.7,83.5 74.9,83.3 75.2,83.2 75.5,83.1 75.7,82.9 76.0,82.8 76.3,82.7 76.5,82.5 76.8,82.4 77.1,82.2 77.3,82.1 77.6,82.0 77.9,81.8 78.1,81.7 78.4,81.6 78.7,81.4 78.9,81.3 79.2,81.2 79.5,81.0 79.7,80.9 80.0,80.8 80.3,80.6 80.5,80.5 80.8,80.4 81.1,80.2 81.3,80.1 81.6,80.0 81.9,79.8 82.1,79.7 82.4,79.6 82.7,79.4 82.9,79.3 83.2,79.2 83.5,79.0 83.7,78.9 84.0,78.8 84.3,78.6 84.5,78.5 84.8,78.4 85.1,78.2 85.3,78.1 85.6,78.0 85.9,77.9 86.1,77.7 86.4,77.6 86.7,77.5 86.9,77.3 87.2,77.2 87.5,77.1 87.7,76.9 88.0,76.8 88.2,76.7 88.5,76.5 88.8,76.4 89.0,76.3 89.3,76.2 89.6,76.0 89.8,75.9 90.1,75.8 90.4,75.6 90.6,75.5 90.9,75.4 91.2,75.3 91.4,75.1 91.7,75.0 92.0,74.9 92.2,74.7 92.5,74.6 92.8,74.5 93.0,74.4 93.3,74.2 93.6,74.1 93.8,74.0 94.1,73.8 94.4,73.7 94.6,73.6 94.9,73.5 95.2,73.3 95.4,73.2 95.7,73.1 96.0,73.0 96.2,72.8 96.5,72.7 96.8,72.6 97.0,72.5 97.3,72.3 97.6,72.2 97.8,72.1 98.1,72.0 98.4,71.8 98.6,71.7 98.9,71.6 99.2,71.5 99.4,71.3 99.7,71.2 100.0,71.1 100.2,71.0 100.5,70.9 100.8,70.7 101.0,70.6 101.3,70.5 101.6,70.4 101.8,70.2 102.1,70.1 102.4,70.0 102.6,69.9 102.9,69.8 103.2,69.6 103.4,69.5 103.7,69.4 104.0,69.3 104.2,69.2 104.5,69.0 104.8,68.9 105.0,68.8 105.3,68.7 105.6,68.6 105.8,68.5 106.1,68.3 106.4,68.2 106.6,68.1 106.9,68.0 107.2,67.9 107.4,67.7 107.7,67.6 108.0,67.5 108.2,67.4 108.5,67.3 108.8,67.2 109.0,67.1 109.3,66.9 109.6,66.8 109.8,66.7 110.1,66.6 110.4,66.5 110.6,66.4 110.9,66.3 111.2,66.1 111.4,66.0 111.7,65.9 112.0,65.8 112.2,65.7 112.5,65.6 112.8,65.5 113.0,65.4 113.3,65.2 113.6,65.1 113.8,65.0 114.1,64.9 114.4,64.8 114.6,64.7 114.9,64.6 115.2,64.5 115.4,64.4 115.7,64.2 116.0,64.1 116.2,64.0 116.5,63.9 116.8,63.8 117.0,63.7 117.3,63.6 117.6,63.5 117.8,63.4 118.1,63.3 118.4,63.2 118.6,63.1 118.9,63.0 119.2,62.9 119.4,62.7 119.7,62.6 120.0,62.5 120.2,62.4 120.5,62.3 120.8,62.2 121.0,62.1 121.3,62.0 121.6,61.9 121.8,61.8 122.1,61.7 122.4,61.6 122.6,61.5 122.9,61.4 123.2,61.3 123.4,61.2 123.7,61.1 124.0,61.0 124.2,60.9 124.5,60.8 124.8,60.7 125.0,60.6 125.3,60.5 125.6,60.4 125.8,60.3 126.1,60.2 126.4,60.1 126.6,60.0 126.9,59.9 127.2,59.8 127.4,59.7 127.7,59.6 128.0,59.5 128.2,59.4 128.5,59.3 128.8,59.2 129.0,59.1 129.3,59.1 129.6,59.0 129.8,58.9 130.1,58.8 130.4,58.7 130.6,58.6 130.9,58.5 131.2,58.4 131.4,58.3 131.7,58.2 132.0,58.1 132.2,58.0 132.5,57.9 132.8,57.9 133.0,57.8 133.3,57.7 133.6,57.6 133.8,57.5 134.1,57.4 134.4,57.3 134.6,57.2 134.9,57.1 135.2,57.1 135.4,57.0 135.7,56.9 136.0,56.8 136.2,56.7 136.5,56.6 136.8,56.5 137.0,56.5 137.3,56.4 137.6,56.3 137.8,56.2 138.1,56.1 138.4,56.0 138.6,56.0 138.9,55.9 139.2,55.8 139.4,55.7 139.7,55.6 140.0,55.5 140.2,55.5 140.5,55.4 140.8,55.3 141.0,55.2 141.3,55.1 141.6,55.1 141.8,55.0 142.1,54.9 142.3,54.8 142.6,54.8 142.9,54.7 143.1,54.6 143.4,54.5 143.7,54.4 143.9,54.4 144.2,54.3 144.5,54.2 144.7,54.1 145.0,54.1 145.3,54.0 145.5,53.9 145.8,53.8 146.1,53.8 146.3,53.7 146.6,53.6 146.9,53.6 147.1,53.5 147.4,53.4 147.7,53.3 147.9,53.3 148.2,53.2 148.5,53.1 148.7,53.1 149.0,53.0 149.3,52.9 149.5,52.9 149.8,52.8 150.1,52.7 150.3,52.7 150.6,52.6 150.9,52.5 151.1,52.5 151.4,52.4 151.7,52.3 151.9,52.3 152.2,52.2 152.5,52.1 152.7,52.1 153.0,52.0 153.3,52.0 153.5,51.9 153.8,51.8 154.1,51.8 154.3,51.7 154.6,51.6 154.9,51.6 155.1,51.5 155.4,51.5 155.7,51.4 155.9,51.3 156.2,51.3 156.5,51.2 156.7,51.2 157.0,51.1 157.3,51.1 157.5,51.0 157.8,50.9 158.1,50.9 158.3,50.8 158.6,50.8 158.9,50.7 159.1,50.7 159.4,50.6 159.7,50.6 159.9,50.5 160.2,50.5 160.5,50.4 160.7,50.4 161.0,50.3 161.3,50.3 161.5,50.2 161.8,50.2 162.1,50.1 162.3,50.1 162.6,50.0 162.9,50.0 163.1,49.9 163.4,49.9 163.7,49.8 163.9,49.8 164.2,49.7 164.5,49.7 164.7,49.6 165.0,49.6 165.3,49.5 165.5,49.5 165.8,49.4 166.1,49.4 166.3,49.4 166.6,49.3 166.9,49.3 167.1,49.2 167.4,49.2 167.7,49.2 167.9,49.1 168.2,49.1 168.5,49.0 168.7,49.0 169.0,49.0 169.3,48.9 169.5,48.9 169.8,48.8 170.1,48.8 170.3,48.8 170.6,48.7 170.9,48.7 171.1,48.7 171.4,48.6 171.7,48.6 171.9,48.6 172.2,48.5 172.5,48.5 172.7,48.4 173.0,48.4 173.3,48.4 173.5,48.4 173.8,48.3 174.1,48.3 174.3,48.3 174.6,48.2 174.9,48.2 175.1,48.2 175.4,48.1 175.7,48.1 175.9,48.1 176.2,48.1 176.5,48.0 176.7,48.0 177.0,48.0 177.3,48.0 177.5,47.9 177.8,47.9 178.1,47.9 178.3,47.9 178.6,47.8 178.9,47.8 179.1,47.8 179.4,47.8 179.7,47.7 179.9,47.7 180.2,47.7 180.5,47.7 180.7,47.7 181.0,47.6 181.3,47.6 181.5,47.6 181.8,47.6 182.1,47.6 182.3,47.5 182.6,47.5 182.9,47.5 183.1,47.5 183.4,47.5 183.7,47.5 183.9,47.4 184.2,47.4 184.5,47.4 184.7,47.4 185.0,47.4 185.3,47.4 185.5,47.4 185.8,47.3 186.1,47.3 186.3,47.3 186.6,47.3 186.9,47.3 187.1,47.3 187.4,47.3 187.7,47.3 187.9,47.3 188.2,47.3 188.5,47.2 188.7,47.2 189.0,47.2 189.3,47.2 189.5,47.2 189.8,47.2 190.1,47.2 190.3,47.2 190.6,47.2 190.9,47.2 191.1,47.2 191.4,47.2 191.7,47.2 191.9,47.2 192.2,47.2 192.5,47.2 192.7,47.2 193.0,47.2 193.3,47.2 193.5,47.2 193.8,47.2 194.1,47.2 194.3,47.2 194.6,47.2 194.9,47.2 195.1,47.2 195.4,47.2 195.7,47.2 195.9,47.2 196.2,47.2 196.5,47.2 196.7,47.2 197.0,47.2 197.2,47.2 197.5,47.2 197.8,47.2 198.0,47.2 198.3,47.3 198.6,47.3 198.8,47.3 199.1,47.3 199.4,47.3 199.6,47.3 199.9,47.3 200.2,47.3 200.4,47.3 200.7,47.3 201.0,47.4 201.2,47.4 201.5,47.4 201.8,47.4 202.0,47.4 202.3,47.4 202.6,47.4 202.8,47.5 203.1,47.5 203.4,47.5 203.6,47.5 203.9,47.5 204.2,47.5 204.4,47.6 204.7,47.6 205.0,47.6 205.2,47.6 205.5,47.6 205.8,47.7 206.0,47.7 206.3,47.7 206.6,47.7 206.8,47.7 207.1,47.8 207.4,47.8 207.6,47.8 207.9,47.8 208.2,47.9 208.4,47.9 208.7,47.9 209.0,47.9 209.2,48.0 209.5,48.0 209.8,48.0 210.0,48.0 210.3,48.1 210.6,48.1 210.8,48.1 211.1,48.1 211.4,48.2 211.6,48.2 211.9,48.2 212.2,48.3 212.4,48.3 212.7,48.3 213.0,48.4 213.2,48.4 213.5,48.4 213.8,48.4 214.0,48.5 214.3,48.5 214.6,48.6 214.8,48.6 215.1,48.6 215.4,48.7 215.6,48.7 215.9,48.7 216.2,48.8 216.4,48.8 216.7,48.8 217.0,48.9 217.2,48.9 217.5,49.0 217.8,49.0 218.0,49.0 218.3,49.1 218.6,49.1 218.8,49.2 219.1,49.2 219.4,49.2 219.6,49.3 219.9,49.3 220.2,49.4 220.4,49.4 220.7,49.4 221.0,49.5 221.2,49.5 221.5,49.6 221.8,49.6 222.0,49.7 222.3,49.7 222.6,49.8 222.8,49.8 223.1,49.9 223.4,49.9 223.6,50.0 223.9,50.0 224.2,50.1 224.4,50.1 224.7,50.2 225.0,50.2 225.2,50.3 225.5,50.3 225.8,50.4 226.0,50.4 226.3,50.5 226.6,50.5 226.8,50.6 227.1,50.6 227.4,50.7 227.6,50.7 227.9,50.8 228.2,50.8 228.4,50.9 228.7,50.9 229.0,51.0 229.2,51.1 229.5,51.1 229.8,51.2 230.0,51.2 230.3,51.3 230.6,51.3 230.8,51.4 231.1,51.5 231.4,51.5 231.6,51.6 231.9,51.6 232.2,51.7 232.4,51.8 232.7,51.8 233.0,51.9 233.2,52.0 233.5,52.0 233.8,52.1 234.0,52.1 234.3,52.2 234.6,52.3 234.8,52.3 235.1,52.4 235.4,52.5 235.6,52.5 235.9,52.6 236.2,52.7 236.4,52.7 236.7,52.8 237.0,52.9 237.2,52.9 237.5,53.0 237.8,53.1 238.0,53.1 238.3,53.2 238.6,53.3 238.8,53.3 239.1,53.4 239.4,53.5 239.6,53.6 239.9,53.6 240.2,53.7 240.4,53.8 240.7,53.8 241.0,53.9 241.2,54.0 241.5,54.1 241.8,54.1 242.0,54.2 242.3,54.3 242.6,54.4 242.8,54.4 243.1,54.5 243.4,54.6 243.6,54.7 243.9,54.8 244.2,54.8 244.4,54.9 244.7,55.0 245.0,55.1 245.2,55.1 245.5,55.2 245.8,55.3 246.0,55.4 246.3,55.5 246.6,55.5 246.8,55.6 247.1,55.7 247.4,55.8 247.6,55.9 247.9,56.0 248.2,56.0 248.4,56.1 248.7,56.2 249.0,56.3 249.2,56.4 249.5,56.5 249.8,56.5 250.0,56.6 250.3,56.7 250.6,56.8 250.8,56.9 251.1,57.0 251.4,57.1 251.6,57.1 251.9,57.2 252.1,57.3 252.4,57.4 252.7,57.5 252.9,57.6 253.2,57.7 253.5,57.8 253.7,57.9 254.0,57.9 254.3,58.0 254.5,58.1 254.8,58.2 255.1,58.3 255.3,58.4 255.6,58.5 255.9,58.6 256.1,58.7 256.4,58.8 256.7,58.9 256.9,59.0 257.2,59.1 257.5,59.1 257.7,59.2 258.0,59.3 258.3,59.4 258.5,59.5 258.8,59.6 259.1,59.7 259.3,59.8 259.6,59.9 259.9,60.0 260.1,60.1 260.4,60.2 260.7,60.3 260.9,60.4 261.2,60.5 261.5,60.6 261.7,60.7 262.0,60.8 262.3,60.9 262.5,61.0 262.8,61.1 263.1,61.2 263.3,61.3 263.6,61.4 263.9,61.5 264.1,61.6 264.4,61.7 264.7,61.8 264.9,61.9 265.2,62.0 265.5,62.1 265.7,62.2 266.0,62.3 266.3,62.4 266.5,62.5 266.8,62.6 267.1,62.7 267.3,62.9 267.6,63.0 267.9,63.1 268.1,63.2 268.4,63.3 268.7,63.4 268.9,63.5 269.2,63.6 269.5,63.7 269.7,63.8 270.0,63.9 270.3,64.0 270.5,64.1 270.8,64.2 271.1,64.4 271.3,64.5 271.6,64.6 271.9,64.7 272.1,64.8 272.4,64.9 272.7,65.0 272.9,65.1 273.2,65.2 273.5,65.4 273.7,65.5 274.0,65.6 274.3,65.7 274.5,65.8 274.8,65.9 275.1,66.0 275.3,66.1 275.6,66.3 275.9,66.4 276.1,66.5 276.4,66.6 276.7,66.7 276.9,66.8 277.2,66.9 277.5,67.1 277.7,67.2 278.0,67.3 278.3,67.4 278.5,67.5 278.8,67.6 279.1,67.7 279.3,67.9 279.6,68.0 279.9,68.1 280.1,68.2 280.4,68.3 280.7,68.5 280.9,68.6 281.2,68.7 281.5,68.8 281.7,68.9 282.0,69.0 282.3,69.2 282.5,69.3 282.8,69.4 283.1,69.5 283.3,69.6 283.6,69.8 283.9,69.9 284.1,70.0 284.4,70.1 284.7,70.2 284.9,70.4 285.2,70.5 285.5,70.6 285.7,70.7 286.0,70.9 286.3,71.0 286.5,71.1 286.8,71.2 287.1,71.3 287.3,71.5 287.6,71.6 287.9,71.7 288.1,71.8 288.4,72.0 288.7,72.1 288.9,72.2 289.2,72.3 289.5,72.5 289.7,72.6 290.0,72.7 290.3,72.8 290.5,73.0 290.8,73.1 291.1,73.2 291.3,73.3 291.6,73.5 291.9,73.6 292.1,73.7 292.4,73.8 292.7,74.0 292.9,74.1 293.2,74.2 293.5,74.4 293.7,74.5 294.0,74.6 294.3,74.7 294.5,74.9 294.8,75.0 295.1,75.1 295.3,75.3 295.6,75.4 295.9,75.5 296.1,75.6 296.4,75.8 296.7,75.9 296.9,76.0 297.2,76.2 297.5,76.3 297.7,76.4 298.0,76.5 298.3,76.7 298.5,76.8 298.8,76.9 299.1,77.1 299.3,77.2 299.6,77.3 299.9,77.5 300.1,77.6 300.4,77.7 300.7,77.9 300.9,78.0 301.2,78.1 301.5,78.2 301.7,78.4 302.0,78.5 302.3,78.6 302.5,78.8 302.8,78.9 303.1,79.0 303.3,79.2 303.6,79.3 303.9,79.4 304.1,79.6 304.4,79.7 304.7,79.8 304.9,80.0 305.2,80.1 305.5,80.2 305.7,80.4 306.0,80.5 306.3,80.6 306.5,80.8 306.8,80.9 307.1,81.0 307.3,81.2 307.6,81.3 307.8,81.4 308.1,81.6 308.4,81.7 308.6,81.8 308.9,82.0 309.2,82.1 309.4,82.2 309.7,82.4 310.0,82.5 310.2,82.7 310.5,82.8 310.8,82.9 311.0,83.1 311.3,83.2 311.6,83.3 311.8,83.5 312.1,83.6 312.4,83.7 312.6,83.9 312.9,84.0 313.2,84.1 313.4,84.3 313.7,84.4 314.0,84.6 314.2,84.7 314.5,84.8 314.8,85.0 315.0,85.1 315.3,85.2 315.6,85.4 315.8,85.5 316.1,85.6 316.4,85.8 316.6,85.9 316.9,86.1 317.2,86.2 317.4,86.3 317.7,86.5 318.0,86.6 318.2,86.7 318.5,86.9 318.8,87.0 319.0,87.1 319.3,87.3 319.6,87.4 319.8,87.6 320.1,87.7 320.4,87.8 320.6,88.0 320.9,88.1 321.2,88.2 321.4,88.4 321.7,88.5 322.0,88.7 322.2,88.8 322.5,88.9 322.8,89.1 323.0,89.2 323.3,89.3 323.6,89.5 323.8,89.6 324.1,89.8 324.4,89.9 324.6,90.0 324.9,90.2 325.2,90.3 325.4,90.4 325.7,90.6 326.0,90.7 326.2,90.9 326.5,91.0 326.8,91.1 327.0,91.3 327.3,91.4 327.6,91.6 327.8,91.7 328.1,91.8 328.4,92.0 328.6,92.1 328.9,92.2 329.2,92.4 329.4,92.5 329.7,92.7 330.0,92.8 330.2,92.9 330.5,93.1 330.8,93.2 331.0,93.3 331.3,93.5 331.6,93.6 331.8,93.8 332.1,93.9 332.4,94.0 332.6,94.2 332.9,94.3 333.2,94.4 333.4,94.6 333.7,94.7 334.0,94.9 334.2,95.0 334.5,95.1 334.8,95.3 335.0,95.4 335.3,95.5 335.6,95.7 335.8,95.8 336.1,95.9 336.4,96.1 336.6,96.2 336.9,96.4 337.2,96.5 337.4,96.6 337.7,96.8 338.0,96.9 338.2,97.0 338.5,97.2 338.8,97.3 339.0,97.4 339.3,97.6 339.6,97.7 339.8,97.9 340.1,98.0 340.4,98.1 340.6,98.3 340.9,98.4 341.2,98.5 341.4,98.7 341.7,98.8 342.0,98.9 342.2,99.1 342.5,99.2 342.8,99.3 343.0,99.5 343.3,99.6 343.6,99.8 343.8,99.9 344.1,100.0 344.4,100.2 344.6,100.3 344.9,100.4 345.2,100.6 345.4,100.7 345.7,100.8 346.0,101.0 346.2,101.1 346.5,101.2 346.8,101.4 347.0,101.5 347.3,101.6 347.6,101.8 347.8,101.9 348.1,102.0 348.4,102.2 348.6,102.3 348.9,102.4 349.2,102.6 349.4,102.7 349.7,102.8 350.0,103.0 350.2,103.1 350.5,103.2 350.8,103.4 351.0,103.5 351.3,103.6 351.6,103.8 351.8,103.9 352.1,104.0 352.4,104.1 352.6,104.3 352.9,104.4 353.2,104.5 353.4,104.7 353.7,104.8 354.0,104.9 354.2,105.1 354.5,105.2 354.8,105.3 355.0,105.5 355.3,105.6 355.6,105.7 355.8,105.8 356.1,106.0 356.4,106.1 356.6,106.2 356.9,106.4 357.2,106.5 357.4,106.6 357.7,106.7 358.0,106.9 358.2,107.0 358.5,107.1 358.8,107.3 359.0,107.4 359.3,107.5 359.6,107.6 359.8,107.8 360.1,107.9 360.4,108.0 360.6,108.2 360.9,108.3 361.2,108.4 361.4,108.5 361.7,108.7 362.0,108.8 362.2,108.9 362.5,109.0 362.7,109.2 363.0,109.3 363.3,109.4 363.5,109.5 363.8,109.7 364.1,109.8 364.3,109.9 364.6,110.0 364.9,110.2 365.1,110.3 365.4,110.4 365.7,110.5 365.9,110.7 366.2,110.8 366.5,110.9 366.7,111.0 367.0,111.1 367.3,111.3 367.5,111.4 367.8,111.5 368.1,111.6 368.3,111.8 368.6,111.9 368.9,112.0 369.1,112.1 369.4,112.2 369.7,112.4 369.9,112.5 370.2,112.6 370.5,112.7 370.7,112.8 371.0,113.0 371.3,113.1 371.5,113.2 371.8,113.3 372.1,113.4 372.3,113.5 372.6,113.7 372.9,113.8 373.1,113.9 373.4,114.0 373.7,114.1 373.9,114.3 374.2,114.4 374.5,114.5 374.7,114.6 375.0,114.7 375.3,114.8 375.5,114.9 375.8,115.1 376.1,115.2 376.3,115.3 376.6,115.4 376.9,115.5 377.1,115.6 377.4,115.7 377.7,115.9 377.9,116.0 378.2,116.1 378.5,116.2 378.7,116.3 379.0,116.4 379.3,116.5 379.5,116.6 379.8,116.8 380.1,116.9 380.3,117.0 380.6,117.1 380.9,117.2 381.1,117.3 381.4,117.4 381.7,117.5 381.9,117.6 382.2,117.8 382.5,117.9 382.7,118.0 383.0,118.1 383.3,118.2 383.5,118.3 383.8,118.4 384.1,118.5 384.3,118.6 384.6,118.7 384.9,118.8 385.1,118.9 385.4,119.0 385.7,119.1 385.9,119.3 386.2,119.4 386.5,119.5 386.7,119.6 387.0,119.7 387.3,119.8 387.5,119.9 387.8,120.0 388.1,120.1 388.3,120.2 388.6,120.3 388.9,120.4 389.1,120.5 389.4,120.6 389.7,120.7 389.9,120.8 390.2,120.9 390.5,121.0 390.7,121.1 391.0,121.2 391.3,121.3 391.5,121.4 391.8,121.5 392.1,121.6 392.3,121.7 392.6,121.8 392.9,121.9 393.1,122.0 393.4,122.1 393.7,122.2 393.9,122.3 394.2,122.4 394.5,122.5 394.7,122.6 395.0,122.7 395.3,122.8 395.5,122.9 395.8,122.9 396.1,123.0 396.3,123.1 396.6,123.2 396.9,123.3 397.1,123.4 397.4,123.5 397.7,123.6 397.9,123.7 398.2,123.8 398.5,123.9 398.7,124.0 399.0,124.1 399.3,124.1 399.5,124.2 399.8,124.3 400.1,124.4 400.3,124.5 400.6,124.6 400.9,124.7 401.1,124.8 401.4,124.9 401.7,124.9 401.9,125.0 402.2,125.1 402.5,125.2 402.7,125.3 403.0,125.4 403.3,125.5 403.5,125.5 403.8,125.6 404.1,125.7 404.3,125.8 404.6,125.9 404.9,126.0 405.1,126.0 405.4,126.1 405.7,126.2 405.9,126.3 406.2,126.4 406.5,126.5 406.7,126.5 407.0,126.6 407.3,126.7 407.5,126.8 407.8,126.9 408.1,126.9 408.3,127.0 408.6,127.1 408.9,127.2 409.1,127.2 409.4,127.3 409.7,127.4 409.9,127.5 410.2,127.6 410.5,127.6 410.7,127.7 411.0,127.8 411.3,127.9 411.5,127.9 411.8,128.0 412.1,128.1 412.3,128.2 412.6,128.2 412.9,128.3 413.1,128.4 413.4,128.4 413.7,128.5 413.9,128.6 414.2,128.7 414.5,128.7 414.7,128.8 415.0,128.9 415.3,128.9 415.5,129.0 415.8,129.1 416.1,129.1 416.3,129.2 416.6,129.3 416.9,129.3 417.1,129.4 417.4,129.5 417.6,129.5 417.9,129.6 418.2,129.7 418.4,129.7 418.7,129.8 419.0,129.9 419.2,129.9 419.5,130.0 419.8,130.0 420.0,130.1 420.3,130.2 420.6,130.2 420.8,130.3 421.1,130.4 421.4,130.4 421.6,130.5 421.9,130.5 422.2,130.6 422.4,130.7 422.7,130.7 423.0,130.8 423.2,130.8 423.5,130.9 423.8,130.9 424.0,131.0 424.3,131.1 424.6,131.1 424.8,131.2 425.1,131.2 425.4,131.3 425.6,131.3 425.9,131.4 426.2,131.4 426.4,131.5 426.7,131.5 427.0,131.6 427.2,131.6 427.5,131.7 427.8,131.7 428.0,131.8 428.3,131.8 428.6,131.9 428.8,131.9 429.1,132.0 429.4,132.0 429.6,132.1 429.9,132.1 430.2,132.2 430.4,132.2 430.7,132.3 431.0,132.3 431.2,132.4 431.5,132.4 431.8,132.5 432.0,132.5 432.3,132.6 432.6,132.6 432.8,132.6 433.1,132.7 433.4,132.7 433.6,132.8 433.9,132.8 434.2,132.8 434.4,132.9 434.7,132.9 435.0,133.0 435.2,133.0 435.5,133.0 435.8,133.1 436.0,133.1 436.3,133.2 436.6,133.2 436.8,133.2 437.1,133.3 437.4,133.3 437.6,133.3 437.9,133.4 438.2,133.4 438.4,133.4 438.7,133.5 439.0,133.5 439.2,133.6 439.5,133.6 439.8,133.6 440.0,133.6 440.3,133.7 440.6,133.7 440.8,133.7 441.1,133.8 441.4,133.8 441.6,133.8 441.9,133.9 442.2,133.9 442.4,133.9 442.7,133.9 443.0,134.0 443.2,134.0 443.5,134.0 443.8,134.0 444.0,134.1 444.3,134.1 444.6,134.1 444.8,134.1 445.1,134.2 445.4,134.2 445.6,134.2 445.9,134.2 446.2,134.3 446.4,134.3 446.7,134.3 447.0,134.3 447.2,134.3 447.5,134.4 447.8,134.4 448.0,134.4 448.3,134.4 448.6,134.4 448.8,134.5 449.1,134.5 449.4,134.5 449.6,134.5 449.9,134.5 450.2,134.5 450.4,134.6 450.7,134.6 451.0,134.6 451.2,134.6 451.5,134.6 451.8,134.6 452.0,134.6 452.3,134.7 452.6,134.7 452.8,134.7 453.1,134.7 453.4,134.7 453.6,134.7 453.9,134.7 454.2,134.7 454.4,134.7 454.7,134.7 455.0,134.8 455.2,134.8 455.5,134.8 455.8,134.8 456.0,134.8 456.3,134.8 456.6,134.8 456.8,134.8 457.1,134.8 457.4,134.8 457.6,134.8 457.9,134.8 458.2,134.8 458.4,134.8 458.7,134.8 459.0,134.8 459.2,134.8 459.5,134.8 459.8,134.8 460.0,134.8 460.3,134.8 460.6,134.8 460.8,134.8 461.1,134.8 461.4,134.8 461.6,134.8 461.9,134.8 462.2,134.8 462.4,134.8 462.7,134.8 463.0,134.8 463.2,134.8 463.5,134.8 463.8,134.8 464.0,134.8 464.3,134.8 464.6,134.8 464.8,134.7 465.1,134.7 465.4,134.7 465.6,134.7 465.9,134.7 466.2,134.7 466.4,134.7 466.7,134.7 467.0,134.7 467.2,134.7 467.5,134.6 467.8,134.6 468.0,134.6 468.3,134.6 468.6,134.6 468.8,134.6 469.1,134.6 469.4,134.5 469.6,134.5 469.9,134.5 470.2,134.5 470.4,134.5 470.7,134.5 471.0,134.4 471.2,134.4 471.5,134.4 471.8,134.4 472.0,134.4 472.3,134.3 472.5,134.3 472.8,134.3 473.1,134.3 473.3,134.3 473.6,134.2 473.9,134.2 474.1,134.2 474.4,134.2 474.7,134.1 474.9,134.1 475.2,134.1 475.5,134.1 475.7,134.0 476.0,134.0 476.3,134.0 476.5,134.0 476.8,133.9 477.1,133.9 477.3,133.9 477.6,133.9 477.9,133.8 478.1,133.8 478.4,133.8 478.7,133.7 478.9,133.7 479.2,133.7 479.5,133.6 479.7,133.6 480.0,133.6 480.3,133.6 480.5,133.5 480.8,133.5 481.1,133.4 481.3,133.4 481.6,133.4 481.9,133.3 482.1,133.3 482.4,133.3 482.7,133.2 482.9,133.2 483.2,133.2 483.5,133.1 483.7,133.1 484.0,133.0 484.3,133.0 484.5,133.0 484.8,132.9 485.1,132.9 485.3,132.8 485.6,132.8 485.9,132.8 486.1,132.7 486.4,132.7 486.7,132.6 486.9,132.6 487.2,132.6 487.5,132.5 487.7,132.5 488.0,132.4 488.3,132.4 488.5,132.3 488.8,132.3 489.1,132.2 489.3,132.2 489.6,132.1 489.9,132.1 490.1,132.0 490.4,132.0 490.7,131.9 490.9,131.9 491.2,131.8 491.5,131.8 491.7,131.7 492.0,131.7 492.3,131.6 492.5,131.6 492.8,131.5 493.1,131.5 493.3,131.4 493.6,131.4 493.9,131.3 494.1,131.3 494.4,131.2 494.7,131.2 494.9,131.1 495.2,131.1 495.5,131.0 495.7,130.9 496.0,130.9 496.3,130.8 496.5,130.8 496.8,130.7 497.1,130.7 497.3,130.6 497.6,130.5 497.9,130.5 498.1,130.4 498.4,130.4 498.7,130.3 498.9,130.2 499.2,130.2 499.5,130.1 499.7,130.0 500.0,130.0 500.3,129.9 500.5,129.9 500.8,129.8 501.1,129.7 501.3,129.7 501.6,129.6 501.9,129.5 502.1,129.5 502.4,129.4 502.7,129.3 502.9,129.3 503.2,129.2 503.5,129.1 503.7,129.1 504.0,129.0 504.3,128.9 504.5,128.9 504.8,128.8 505.1,128.7 505.3,128.7 505.6,128.6 505.9,128.5 506.1,128.4 506.4,128.4 506.7,128.3 506.9,128.2 507.2,128.2 507.5,128.1 507.7,128.0 508.0,127.9 508.3,127.9 508.5,127.8 508.8,127.7 509.1,127.6 509.3,127.6 509.6,127.5 509.9,127.4 510.1,127.3 510.4,127.2 510.7,127.2 510.9,127.1 511.2,127.0 511.5,126.9 511.7,126.9 512.0,126.8 512.3,126.7 512.5,126.6 512.8,126.5 513.1,126.5 513.3,126.4 513.6,126.3 513.9,126.2 514.1,126.1 514.4,126.0 514.7,126.0 514.9,125.9 515.2,125.8 515.5,125.7 515.7,125.6 516.0,125.5 516.3,125.5 516.5,125.4 516.8,125.3 517.1,125.2 517.3,125.1 517.6,125.0 517.9,124.9 518.1,124.9 518.4,124.8 518.7,124.7 518.9,124.6 519.2,124.5 519.5,124.4 519.7,124.3 520.0,124.2 520.3,124.1 520.5,124.1 520.8,124.0 521.1,123.9 521.3,123.8 521.6,123.7 521.9,123.6 522.1,123.5 522.4,123.4 522.7,123.3 522.9,123.2 523.2,123.1 523.5,123.0 523.7,122.9 524.0,122.9 524.3,122.8 524.5,122.7 524.8,122.6 525.1,122.5 525.3,122.4 525.6,122.3 525.9,122.2 526.1,122.1 526.4,122.0 526.6,121.9 526.9,121.8 527.2,121.7 527.4,121.6 527.7,121.5 528.0,121.4 528.2,121.3 528.5,121.2 528.8,121.1 529.0,121.0 529.3,120.9 529.6,120.8 529.8,120.7 530.1,120.6 530.4,120.5 530.6,120.4 530.9,120.3 531.2,120.2 531.4,120.1 531.7,120.0 532.0,119.9 532.2,119.8 532.5,119.7 532.8,119.6 533.0,119.5 533.3,119.4 533.6,119.3 533.8,119.1 534.1,119.0 534.4,118.9 534.6,118.8 534.9,118.7 535.2,118.6 535.4,118.5 535.7,118.4 536.0,118.3 536.2,118.2 536.5,118.1 536.8,118.0 537.0,117.9 537.3,117.8 537.6,117.6 537.8,117.5 538.1,117.4 538.4,117.3 538.6,117.2 538.9,117.1 539.2,117.0 539.4,116.9 539.7,116.8 540.0,116.6 540.2,116.5 540.5,116.4 540.8,116.3 541.0,116.2 541.3,116.1 541.6,116.0 541.8,115.9 542.1,115.7 542.4,115.6 542.6,115.5 542.9,115.4 543.2,115.3 543.4,115.2 543.7,115.1 544.0,114.9 544.2,114.8 544.5,114.7 544.8,114.6 545.0,114.5 545.3,114.4 545.6,114.3 545.8,114.1 546.1,114.0 546.4,113.9 546.6,113.8 546.9,113.7 547.2,113.5 547.4,113.4 547.7,113.3 548.0,113.2 548.2,113.1 548.5,113.0 548.8,112.8 549.0,112.7 549.3,112.6 549.6,112.5 549.8,112.4 550.1,112.2 550.4,112.1 550.6,112.0 550.9,111.9 551.2,111.8 551.4,111.6 551.7,111.5 552.0,111.4 552.2,111.3 552.5,111.1 552.8,111.0 553.0,110.9 553.3,110.8 553.6,110.7 553.8,110.5 554.1,110.4 554.4,110.3 554.6,110.2 554.9,110.0 555.2,109.9 555.4,109.8 555.7,109.7 556.0,109.5 556.2,109.4 556.5,109.3 556.8,109.2 557.0,109.0 557.3,108.9 557.6,108.8 557.8,108.7 558.1,108.5 558.4,108.4 558.6,108.3 558.9,108.2 559.2,108.0 559.4,107.9 559.7,107.8 560.0,107.6 560.2,107.5 560.5,107.4 560.8,107.3 561.0,107.1 561.3,107.0 561.6,106.9 561.8,106.7 562.1,106.6 562.4,106.5 562.6,106.4 562.9,106.2 563.2,106.1 563.4,106.0 563.7,105.8 564.0,105.7 564.2,105.6 564.5,105.5 564.8,105.3 565.0,105.2 565.3,105.1 565.6,104.9 565.8,104.8 566.1,104.7 566.4,104.5 566.6,104.4 566.9,104.3 567.2,104.1 567.4,104.0 567.7,103.9 568.0,103.8 568.2,103.6 568.5,103.5 568.8,103.4 569.0,103.2 569.3,103.1 569.6,103.0 569.8,102.8 570.1,102.7 570.4,102.6 570.6,102.4 570.9,102.3 571.2,102.2 571.4,102.0 571.7,101.9 572.0,101.8 572.2,101.6 572.5,101.5 572.8,101.4 573.0,101.2 573.3,101.1 573.6,101.0 573.8,100.8 574.1,100.7 574.4,100.6 574.6,100.4 574.9,100.3 575.2,100.2 575.4,100.0 575.7,99.9 576.0,99.8 576.2,99.6 576.5,99.5 576.8,99.3 577.0,99.2 577.3,99.1 577.6,98.9 577.8,98.8 578.1,98.7 578.4,98.5 578.6,98.4 578.9,98.3 579.2,98.1 579.4,98.0 579.7,97.9 580.0,97.7 580.2,97.6 580.5,97.4 580.8,97.3 581.0,97.2 581.3,97.0 581.5,96.9 581.8,96.8 582.1,96.6 582.3,96.5 582.6,96.4 582.9,96.2 583.1,96.1 583.4,95.9 583.7,95.8 583.9,95.7 584.2,95.5 584.5,95.4 584.7,95.3 585.0,95.1 585.3,95.0 585.5,94.9 585.8,94.7 586.1,94.6 586.3,94.4 586.6,94.3 586.9,94.2 587.1,94.0 587.4,93.9 587.7,93.8 587.9,93.6 588.2,93.5 588.5,93.3 588.7,93.2 589.0,93.1 589.3,92.9 589.5,92.8 589.8,92.7 590.1,92.5 590.3,92.4 590.6,92.2 590.9,92.1 591.1,92.0 591.4,91.8 591.7,91.7 591.9,91.6 592.2,91.4 592.5,91.3 592.7,91.1 593.0,91.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="74.0" y1="266.0" x2="623.0" y2="266.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,266.0 619.0,263.0 619.0,269.0" fill="currentColor"/>
+<line x1="74.0" y1="333.0" x2="74.0" y2="193.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="74.0,191.0 71.0,197.0 77.0,197.0" fill="currentColor"/>
+<text x="631.0" y="266.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="333.7" y1="263.0" x2="333.7" y2="269.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="333.7" y="279.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="593.4" y1="263.0" x2="593.4" y2="269.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="593.4" y="279.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="71.0" y1="217.5" x2="77.0" y2="217.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="217.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/2</text>
+<line x1="71.0" y1="314.5" x2="77.0" y2="314.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="314.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc/2</text>
+<polyline points="74.0,314.5 74.3,314.5 74.5,314.5 74.8,314.5 75.0,314.5 75.3,314.5 75.6,314.5 75.8,314.5 76.1,314.5 76.3,314.5 76.6,314.5 76.9,314.5 77.1,314.5 77.4,314.5 77.6,314.5 77.9,314.5 78.2,314.5 78.4,314.5 78.7,314.5 78.9,314.5 79.2,314.5 79.5,314.5 79.7,314.5 80.0,314.5 80.2,314.5 80.5,314.5 80.8,314.5 81.0,314.5 81.3,314.5 81.5,314.5 81.8,314.5 82.1,314.5 82.3,314.5 82.6,314.5 82.8,314.5 83.1,314.5 83.3,314.5 83.6,314.5 83.9,314.5 84.1,314.5 84.4,314.5 84.6,314.5 84.9,314.5 85.2,314.5 85.4,314.5 85.7,314.5 85.9,314.5 86.2,314.5 86.5,314.5 86.7,217.5 87.0,217.5 87.2,217.5 87.5,217.5 87.8,217.5 88.0,217.5 88.3,217.5 88.5,217.5 88.8,217.5 89.1,217.5 89.3,217.5 89.6,217.5 89.8,217.5 90.1,217.5 90.4,217.5 90.6,217.5 90.9,217.5 91.1,217.5 91.4,217.5 91.7,217.5 91.9,217.5 92.2,217.5 92.4,217.5 92.7,217.5 93.0,217.5 93.2,217.5 93.5,217.5 93.7,217.5 94.0,217.5 94.3,217.5 94.5,217.5 94.8,217.5 95.0,217.5 95.3,217.5 95.6,217.5 95.8,217.5 96.1,217.5 96.3,217.5 96.6,217.5 96.9,217.5 97.1,217.5 97.4,217.5 97.6,217.5 97.9,217.5 98.2,217.5 98.4,217.5 98.7,217.5 98.9,217.5 99.2,217.5 99.5,217.5 99.7,217.5 100.0,217.5 100.2,217.5 100.5,217.5 100.8,217.5 101.0,217.5 101.3,217.5 101.5,217.5 101.8,217.5 102.0,217.5 102.3,217.5 102.6,217.5 102.8,217.5 103.1,217.5 103.3,217.5 103.6,217.5 103.9,217.5 104.1,217.5 104.4,217.5 104.6,217.5 104.9,217.5 105.2,217.5 105.4,217.5 105.7,217.5 105.9,217.5 106.2,217.5 106.5,217.5 106.7,217.5 107.0,217.5 107.2,217.5 107.5,217.5 107.8,217.5 108.0,217.5 108.3,217.5 108.5,217.5 108.8,217.5 109.1,217.5 109.3,217.5 109.6,217.5 109.8,217.5 110.1,217.5 110.4,217.5 110.6,217.5 110.9,217.5 111.1,217.5 111.4,217.5 111.7,217.5 111.9,217.5 112.2,217.5 112.4,217.5 112.7,217.5 113.0,217.5 113.2,217.5 113.5,217.5 113.7,217.5 114.0,217.5 114.3,217.5 114.5,217.5 114.8,217.5 115.0,217.5 115.3,217.5 115.6,217.5 115.8,217.5 116.1,217.5 116.3,217.5 116.6,217.5 116.9,217.5 117.1,217.5 117.4,217.5 117.6,217.5 117.9,217.5 118.2,217.5 118.4,217.5 118.7,217.5 118.9,217.5 119.2,217.5 119.4,217.5 119.7,217.5 120.0,217.5 120.2,217.5 120.5,217.5 120.7,217.5 121.0,217.5 121.3,217.5 121.5,217.5 121.8,217.5 122.0,217.5 122.3,217.5 122.6,217.5 122.8,217.5 123.1,217.5 123.3,217.5 123.6,217.5 123.9,314.5 124.1,314.5 124.4,314.5 124.6,314.5 124.9,314.5 125.2,314.5 125.4,314.5 125.7,314.5 125.9,314.5 126.2,314.5 126.5,314.5 126.7,314.5 127.0,314.5 127.2,314.5 127.5,314.5 127.8,314.5 128.0,314.5 128.3,314.5 128.5,314.5 128.8,314.5 129.1,314.5 129.3,314.5 129.6,314.5 129.8,314.5 130.1,314.5 130.4,314.5 130.6,314.5 130.9,314.5 131.1,314.5 131.4,314.5 131.7,314.5 131.9,314.5 132.2,314.5 132.4,314.5 132.7,314.5 133.0,314.5 133.2,314.5 133.5,314.5 133.7,314.5 134.0,314.5 134.3,314.5 134.5,314.5 134.8,314.5 135.0,314.5 135.3,314.5 135.6,314.5 135.8,314.5 136.1,314.5 136.3,314.5 136.6,314.5 136.8,314.5 137.1,314.5 137.4,314.5 137.6,314.5 137.9,314.5 138.1,217.5 138.4,217.5 138.7,217.5 138.9,217.5 139.2,217.5 139.4,217.5 139.7,217.5 140.0,217.5 140.2,217.5 140.5,217.5 140.7,217.5 141.0,217.5 141.3,217.5 141.5,217.5 141.8,217.5 142.0,217.5 142.3,217.5 142.6,217.5 142.8,217.5 143.1,217.5 143.3,217.5 143.6,217.5 143.9,217.5 144.1,217.5 144.4,217.5 144.6,217.5 144.9,217.5 145.2,217.5 145.4,217.5 145.7,217.5 145.9,217.5 146.2,217.5 146.5,217.5 146.7,217.5 147.0,217.5 147.2,217.5 147.5,217.5 147.8,217.5 148.0,217.5 148.3,217.5 148.5,217.5 148.8,217.5 149.1,217.5 149.3,217.5 149.6,217.5 149.8,217.5 150.1,217.5 150.4,217.5 150.6,217.5 150.9,217.5 151.1,217.5 151.4,217.5 151.7,217.5 151.9,217.5 152.2,217.5 152.4,217.5 152.7,217.5 153.0,217.5 153.2,217.5 153.5,217.5 153.7,217.5 154.0,217.5 154.2,217.5 154.5,217.5 154.8,217.5 155.0,217.5 155.3,217.5 155.5,217.5 155.8,217.5 156.1,217.5 156.3,217.5 156.6,217.5 156.8,217.5 157.1,217.5 157.4,217.5 157.6,217.5 157.9,217.5 158.1,217.5 158.4,217.5 158.7,217.5 158.9,217.5 159.2,217.5 159.4,217.5 159.7,217.5 160.0,217.5 160.2,217.5 160.5,217.5 160.7,217.5 161.0,217.5 161.3,217.5 161.5,217.5 161.8,217.5 162.0,217.5 162.3,217.5 162.6,217.5 162.8,217.5 163.1,217.5 163.3,217.5 163.6,217.5 163.9,217.5 164.1,217.5 164.4,217.5 164.6,217.5 164.9,217.5 165.2,217.5 165.4,217.5 165.7,217.5 165.9,217.5 166.2,217.5 166.5,217.5 166.7,217.5 167.0,217.5 167.2,217.5 167.5,217.5 167.8,217.5 168.0,217.5 168.3,217.5 168.5,217.5 168.8,217.5 169.1,217.5 169.3,217.5 169.6,217.5 169.8,217.5 170.1,217.5 170.4,217.5 170.6,217.5 170.9,217.5 171.1,217.5 171.4,217.5 171.7,217.5 171.9,217.5 172.2,217.5 172.4,217.5 172.7,217.5 172.9,217.5 173.2,217.5 173.5,217.5 173.7,217.5 174.0,217.5 174.2,217.5 174.5,217.5 174.8,217.5 175.0,217.5 175.3,217.5 175.5,217.5 175.8,217.5 176.1,217.5 176.3,217.5 176.6,217.5 176.8,217.5 177.1,217.5 177.4,217.5 177.6,217.5 177.9,217.5 178.1,217.5 178.4,217.5 178.7,217.5 178.9,217.5 179.2,217.5 179.4,217.5 179.7,217.5 180.0,217.5 180.2,217.5 180.5,217.5 180.7,217.5 181.0,217.5 181.3,217.5 181.5,217.5 181.8,217.5 182.0,217.5 182.3,217.5 182.6,217.5 182.8,217.5 183.1,217.5 183.3,217.5 183.6,217.5 183.9,217.5 184.1,217.5 184.4,217.5 184.6,217.5 184.9,217.5 185.2,217.5 185.4,217.5 185.7,217.5 185.9,217.5 186.2,217.5 186.5,314.5 186.7,314.5 187.0,314.5 187.2,314.5 187.5,314.5 187.8,314.5 188.0,314.5 188.3,314.5 188.5,314.5 188.8,314.5 189.1,314.5 189.3,314.5 189.6,314.5 189.8,314.5 190.1,314.5 190.3,314.5 190.6,314.5 190.9,314.5 191.1,314.5 191.4,314.5 191.6,314.5 191.9,314.5 192.2,314.5 192.4,217.5 192.7,217.5 192.9,217.5 193.2,217.5 193.5,217.5 193.7,217.5 194.0,217.5 194.2,217.5 194.5,217.5 194.8,217.5 195.0,217.5 195.3,217.5 195.5,217.5 195.8,217.5 196.1,217.5 196.3,217.5 196.6,217.5 196.8,217.5 197.1,217.5 197.4,217.5 197.6,217.5 197.9,217.5 198.1,217.5 198.4,217.5 198.7,217.5 198.9,217.5 199.2,217.5 199.4,217.5 199.7,217.5 200.0,217.5 200.2,217.5 200.5,217.5 200.7,217.5 201.0,217.5 201.3,217.5 201.5,217.5 201.8,217.5 202.0,217.5 202.3,217.5 202.6,217.5 202.8,217.5 203.1,217.5 203.3,217.5 203.6,217.5 203.9,217.5 204.1,217.5 204.4,217.5 204.6,217.5 204.9,217.5 205.2,217.5 205.4,217.5 205.7,217.5 205.9,217.5 206.2,217.5 206.5,217.5 206.7,217.5 207.0,217.5 207.2,217.5 207.5,217.5 207.8,217.5 208.0,217.5 208.3,217.5 208.5,217.5 208.8,217.5 209.0,217.5 209.3,217.5 209.6,217.5 209.8,217.5 210.1,217.5 210.3,217.5 210.6,217.5 210.9,217.5 211.1,217.5 211.4,217.5 211.6,217.5 211.9,217.5 212.2,217.5 212.4,217.5 212.7,217.5 212.9,217.5 213.2,217.5 213.5,217.5 213.7,217.5 214.0,217.5 214.2,217.5 214.5,217.5 214.8,217.5 215.0,217.5 215.3,217.5 215.5,217.5 215.8,217.5 216.1,217.5 216.3,217.5 216.6,217.5 216.8,217.5 217.1,217.5 217.4,217.5 217.6,217.5 217.9,217.5 218.1,217.5 218.4,217.5 218.7,217.5 218.9,217.5 219.2,217.5 219.4,217.5 219.7,217.5 220.0,217.5 220.2,217.5 220.5,217.5 220.7,217.5 221.0,217.5 221.3,217.5 221.5,217.5 221.8,217.5 222.0,217.5 222.3,217.5 222.6,217.5 222.8,217.5 223.1,217.5 223.3,217.5 223.6,217.5 223.9,217.5 224.1,217.5 224.4,217.5 224.6,217.5 224.9,217.5 225.2,217.5 225.4,217.5 225.7,217.5 225.9,217.5 226.2,217.5 226.4,217.5 226.7,217.5 227.0,217.5 227.2,217.5 227.5,217.5 227.7,217.5 228.0,217.5 228.3,217.5 228.5,217.5 228.8,217.5 229.0,217.5 229.3,217.5 229.6,217.5 229.8,217.5 230.1,217.5 230.3,217.5 230.6,217.5 230.9,217.5 231.1,217.5 231.4,217.5 231.6,217.5 231.9,217.5 232.2,217.5 232.4,217.5 232.7,217.5 232.9,217.5 233.2,217.5 233.5,217.5 233.7,217.5 234.0,217.5 234.2,217.5 234.5,217.5 234.8,217.5 235.0,217.5 235.3,217.5 235.5,217.5 235.8,217.5 236.1,217.5 236.3,217.5 236.6,217.5 236.8,217.5 237.1,217.5 237.4,217.5 237.6,217.5 237.9,217.5 238.1,217.5 238.4,217.5 238.7,217.5 238.9,217.5 239.2,217.5 239.4,217.5 239.7,217.5 240.0,217.5 240.2,217.5 240.5,217.5 240.7,217.5 241.0,217.5 241.3,217.5 241.5,217.5 241.8,217.5 242.0,217.5 242.3,217.5 242.6,217.5 242.8,217.5 243.1,314.5 243.3,314.5 243.6,314.5 243.8,314.5 244.1,314.5 244.4,314.5 244.6,314.5 244.9,314.5 245.1,314.5 245.4,314.5 245.7,314.5 245.9,314.5 246.2,314.5 246.4,314.5 246.7,314.5 247.0,314.5 247.2,314.5 247.5,314.5 247.7,314.5 248.0,314.5 248.3,314.5 248.5,314.5 248.8,314.5 249.0,314.5 249.3,314.5 249.6,314.5 249.8,314.5 250.1,314.5 250.3,314.5 250.6,314.5 250.9,314.5 251.1,314.5 251.4,314.5 251.6,314.5 251.9,314.5 252.2,217.5 252.4,217.5 252.7,217.5 252.9,217.5 253.2,217.5 253.5,217.5 253.7,217.5 254.0,217.5 254.2,217.5 254.5,217.5 254.8,217.5 255.0,217.5 255.3,217.5 255.5,217.5 255.8,217.5 256.1,217.5 256.3,217.5 256.6,217.5 256.8,217.5 257.1,217.5 257.4,217.5 257.6,217.5 257.9,217.5 258.1,217.5 258.4,217.5 258.7,217.5 258.9,217.5 259.2,217.5 259.4,217.5 259.7,217.5 260.0,217.5 260.2,217.5 260.5,217.5 260.7,217.5 261.0,217.5 261.2,217.5 261.5,217.5 261.8,217.5 262.0,217.5 262.3,217.5 262.5,217.5 262.8,217.5 263.1,217.5 263.3,217.5 263.6,217.5 263.8,217.5 264.1,217.5 264.4,217.5 264.6,217.5 264.9,217.5 265.1,217.5 265.4,217.5 265.7,217.5 265.9,217.5 266.2,217.5 266.4,217.5 266.7,217.5 267.0,217.5 267.2,217.5 267.5,217.5 267.7,217.5 268.0,217.5 268.3,217.5 268.5,217.5 268.8,217.5 269.0,217.5 269.3,217.5 269.6,217.5 269.8,217.5 270.1,217.5 270.3,217.5 270.6,217.5 270.9,217.5 271.1,217.5 271.4,217.5 271.6,217.5 271.9,217.5 272.2,217.5 272.4,217.5 272.7,217.5 272.9,217.5 273.2,217.5 273.5,217.5 273.7,217.5 274.0,217.5 274.2,217.5 274.5,217.5 274.8,217.5 275.0,217.5 275.3,217.5 275.5,217.5 275.8,217.5 276.1,217.5 276.3,217.5 276.6,217.5 276.8,217.5 277.1,217.5 277.4,217.5 277.6,217.5 277.9,217.5 278.1,217.5 278.4,217.5 278.7,217.5 278.9,217.5 279.2,217.5 279.4,217.5 279.7,217.5 279.9,217.5 280.2,217.5 280.5,217.5 280.7,217.5 281.0,217.5 281.2,217.5 281.5,217.5 281.8,217.5 282.0,217.5 282.3,217.5 282.5,217.5 282.8,217.5 283.1,217.5 283.3,217.5 283.6,217.5 283.8,217.5 284.1,217.5 284.4,217.5 284.6,217.5 284.9,217.5 285.1,217.5 285.4,217.5 285.7,217.5 285.9,217.5 286.2,217.5 286.4,217.5 286.7,217.5 287.0,217.5 287.2,217.5 287.5,217.5 287.7,217.5 288.0,217.5 288.3,217.5 288.5,217.5 288.8,217.5 289.0,217.5 289.3,217.5 289.6,217.5 289.8,217.5 290.1,217.5 290.3,217.5 290.6,217.5 290.9,217.5 291.1,217.5 291.4,217.5 291.6,217.5 291.9,217.5 292.2,217.5 292.4,217.5 292.7,217.5 292.9,217.5 293.2,217.5 293.5,217.5 293.7,217.5 294.0,217.5 294.2,217.5 294.5,217.5 294.8,217.5 295.0,217.5 295.3,217.5 295.5,217.5 295.8,314.5 296.1,314.5 296.3,314.5 296.6,314.5 296.8,314.5 297.1,314.5 297.3,314.5 297.6,314.5 297.9,314.5 298.1,314.5 298.4,314.5 298.6,314.5 298.9,314.5 299.2,314.5 299.4,314.5 299.7,314.5 299.9,314.5 300.2,314.5 300.5,314.5 300.7,314.5 301.0,314.5 301.2,314.5 301.5,314.5 301.8,314.5 302.0,314.5 302.3,314.5 302.5,314.5 302.8,314.5 303.1,314.5 303.3,314.5 303.6,314.5 303.8,314.5 304.1,314.5 304.4,314.5 304.6,314.5 304.9,314.5 305.1,314.5 305.4,314.5 305.7,314.5 305.9,314.5 306.2,314.5 306.4,314.5 306.7,314.5 307.0,314.5 307.2,314.5 307.5,314.5 307.7,314.5 308.0,314.5 308.3,314.5 308.5,314.5 308.8,314.5 309.0,314.5 309.3,314.5 309.6,314.5 309.8,314.5 310.1,314.5 310.3,314.5 310.6,314.5 310.9,314.5 311.1,314.5 311.4,314.5 311.6,314.5 311.9,314.5 312.2,314.5 312.4,314.5 312.7,314.5 312.9,314.5 313.2,314.5 313.5,314.5 313.7,314.5 314.0,314.5 314.2,314.5 314.5,314.5 314.8,314.5 315.0,314.5 315.3,314.5 315.5,314.5 315.8,314.5 316.0,314.5 316.3,314.5 316.6,314.5 316.8,314.5 317.1,217.5 317.3,217.5 317.6,217.5 317.9,217.5 318.1,217.5 318.4,217.5 318.6,217.5 318.9,217.5 319.2,217.5 319.4,217.5 319.7,217.5 319.9,217.5 320.2,217.5 320.5,217.5 320.7,217.5 321.0,217.5 321.2,217.5 321.5,217.5 321.8,217.5 322.0,217.5 322.3,217.5 322.5,217.5 322.8,217.5 323.1,217.5 323.3,217.5 323.6,217.5 323.8,217.5 324.1,217.5 324.4,217.5 324.6,217.5 324.9,217.5 325.1,217.5 325.4,217.5 325.7,217.5 325.9,217.5 326.2,217.5 326.4,217.5 326.7,217.5 327.0,217.5 327.2,217.5 327.5,217.5 327.7,217.5 328.0,217.5 328.3,217.5 328.5,217.5 328.8,217.5 329.0,217.5 329.3,217.5 329.6,217.5 329.8,217.5 330.1,217.5 330.3,217.5 330.6,217.5 330.9,217.5 331.1,217.5 331.4,217.5 331.6,217.5 331.9,217.5 332.2,217.5 332.4,217.5 332.7,217.5 332.9,217.5 333.2,217.5 333.4,217.5 333.7,217.5 334.0,217.5 334.2,217.5 334.5,217.5 334.7,217.5 335.0,217.5 335.3,217.5 335.5,217.5 335.8,217.5 336.0,217.5 336.3,217.5 336.6,217.5 336.8,217.5 337.1,217.5 337.3,217.5 337.6,217.5 337.9,217.5 338.1,217.5 338.4,217.5 338.6,217.5 338.9,217.5 339.2,217.5 339.4,217.5 339.7,217.5 339.9,217.5 340.2,217.5 340.5,217.5 340.7,217.5 341.0,217.5 341.2,217.5 341.5,217.5 341.8,217.5 342.0,217.5 342.3,217.5 342.5,217.5 342.8,217.5 343.1,217.5 343.3,217.5 343.6,217.5 343.8,217.5 344.1,217.5 344.4,217.5 344.6,217.5 344.9,217.5 345.1,217.5 345.4,217.5 345.7,217.5 345.9,217.5 346.2,217.5 346.4,314.5 346.7,314.5 347.0,314.5 347.2,314.5 347.5,314.5 347.7,314.5 348.0,314.5 348.3,314.5 348.5,314.5 348.8,314.5 349.0,314.5 349.3,314.5 349.6,314.5 349.8,314.5 350.1,314.5 350.3,314.5 350.6,314.5 350.8,314.5 351.1,314.5 351.4,314.5 351.6,314.5 351.9,314.5 352.1,314.5 352.4,314.5 352.7,314.5 352.9,314.5 353.2,314.5 353.4,314.5 353.7,314.5 354.0,314.5 354.2,314.5 354.5,314.5 354.7,314.5 355.0,314.5 355.3,314.5 355.5,314.5 355.8,314.5 356.0,314.5 356.3,314.5 356.6,314.5 356.8,314.5 357.1,314.5 357.3,314.5 357.6,314.5 357.9,314.5 358.1,314.5 358.4,314.5 358.6,314.5 358.9,314.5 359.2,314.5 359.4,314.5 359.7,314.5 359.9,314.5 360.2,314.5 360.5,314.5 360.7,314.5 361.0,314.5 361.2,314.5 361.5,314.5 361.8,314.5 362.0,314.5 362.3,314.5 362.5,314.5 362.8,314.5 363.1,314.5 363.3,314.5 363.6,314.5 363.8,314.5 364.1,314.5 364.4,314.5 364.6,314.5 364.9,314.5 365.1,314.5 365.4,314.5 365.7,314.5 365.9,314.5 366.2,314.5 366.4,314.5 366.7,314.5 367.0,314.5 367.2,314.5 367.5,314.5 367.7,314.5 368.0,314.5 368.2,314.5 368.5,314.5 368.8,314.5 369.0,314.5 369.3,314.5 369.5,314.5 369.8,314.5 370.1,314.5 370.3,314.5 370.6,314.5 370.8,314.5 371.1,314.5 371.4,314.5 371.6,314.5 371.9,314.5 372.1,314.5 372.4,314.5 372.7,314.5 372.9,314.5 373.2,314.5 373.4,314.5 373.7,314.5 374.0,314.5 374.2,314.5 374.5,314.5 374.7,314.5 375.0,314.5 375.3,314.5 375.5,314.5 375.8,314.5 376.0,314.5 376.3,314.5 376.6,314.5 376.8,314.5 377.1,314.5 377.3,314.5 377.6,314.5 377.9,314.5 378.1,314.5 378.4,314.5 378.6,314.5 378.9,314.5 379.2,314.5 379.4,314.5 379.7,314.5 379.9,314.5 380.2,314.5 380.5,314.5 380.7,314.5 381.0,314.5 381.2,314.5 381.5,314.5 381.8,314.5 382.0,314.5 382.3,314.5 382.5,314.5 382.8,314.5 383.1,314.5 383.3,314.5 383.6,217.5 383.8,217.5 384.1,217.5 384.4,217.5 384.6,217.5 384.9,217.5 385.1,217.5 385.4,217.5 385.7,217.5 385.9,217.5 386.2,217.5 386.4,217.5 386.7,217.5 386.9,217.5 387.2,217.5 387.5,217.5 387.7,217.5 388.0,217.5 388.2,217.5 388.5,217.5 388.8,217.5 389.0,217.5 389.3,217.5 389.5,217.5 389.8,217.5 390.1,217.5 390.3,217.5 390.6,217.5 390.8,217.5 391.1,217.5 391.4,217.5 391.6,217.5 391.9,217.5 392.1,217.5 392.4,217.5 392.7,217.5 392.9,217.5 393.2,217.5 393.4,217.5 393.7,217.5 394.0,217.5 394.2,217.5 394.5,217.5 394.7,217.5 395.0,217.5 395.3,217.5 395.5,217.5 395.8,217.5 396.0,217.5 396.3,217.5 396.6,217.5 396.8,217.5 397.1,217.5 397.3,217.5 397.6,217.5 397.9,314.5 398.1,314.5 398.4,314.5 398.6,314.5 398.9,314.5 399.2,314.5 399.4,314.5 399.7,314.5 399.9,314.5 400.2,314.5 400.5,314.5 400.7,314.5 401.0,314.5 401.2,314.5 401.5,314.5 401.8,314.5 402.0,314.5 402.3,314.5 402.5,314.5 402.8,314.5 403.1,314.5 403.3,314.5 403.6,314.5 403.8,314.5 404.1,314.5 404.3,314.5 404.6,314.5 404.9,314.5 405.1,314.5 405.4,314.5 405.6,314.5 405.9,314.5 406.2,314.5 406.4,314.5 406.7,314.5 406.9,314.5 407.2,314.5 407.5,314.5 407.7,314.5 408.0,314.5 408.2,314.5 408.5,314.5 408.8,314.5 409.0,314.5 409.3,314.5 409.5,314.5 409.8,314.5 410.1,314.5 410.3,314.5 410.6,314.5 410.8,314.5 411.1,314.5 411.4,314.5 411.6,314.5 411.9,314.5 412.1,314.5 412.4,314.5 412.7,314.5 412.9,314.5 413.2,314.5 413.4,314.5 413.7,314.5 414.0,314.5 414.2,314.5 414.5,314.5 414.7,314.5 415.0,314.5 415.3,314.5 415.5,314.5 415.8,314.5 416.0,314.5 416.3,314.5 416.6,314.5 416.8,314.5 417.1,314.5 417.3,314.5 417.6,314.5 417.9,314.5 418.1,314.5 418.4,314.5 418.6,314.5 418.9,314.5 419.2,314.5 419.4,314.5 419.7,314.5 419.9,314.5 420.2,314.5 420.5,314.5 420.7,314.5 421.0,314.5 421.2,314.5 421.5,314.5 421.8,314.5 422.0,314.5 422.3,314.5 422.5,314.5 422.8,314.5 423.0,314.5 423.3,314.5 423.6,314.5 423.8,314.5 424.1,314.5 424.3,314.5 424.6,314.5 424.9,314.5 425.1,314.5 425.4,314.5 425.6,314.5 425.9,314.5 426.2,314.5 426.4,314.5 426.7,314.5 426.9,314.5 427.2,314.5 427.5,314.5 427.7,314.5 428.0,314.5 428.2,314.5 428.5,314.5 428.8,314.5 429.0,314.5 429.3,314.5 429.5,314.5 429.8,314.5 430.1,314.5 430.3,314.5 430.6,314.5 430.8,314.5 431.1,314.5 431.4,314.5 431.6,314.5 431.9,314.5 432.1,314.5 432.4,314.5 432.7,314.5 432.9,314.5 433.2,314.5 433.4,314.5 433.7,314.5 434.0,314.5 434.2,314.5 434.5,314.5 434.7,314.5 435.0,314.5 435.3,314.5 435.5,314.5 435.8,314.5 436.0,314.5 436.3,314.5 436.6,314.5 436.8,314.5 437.1,314.5 437.3,314.5 437.6,314.5 437.9,314.5 438.1,314.5 438.4,314.5 438.6,314.5 438.9,314.5 439.2,314.5 439.4,314.5 439.7,314.5 439.9,314.5 440.2,314.5 440.4,314.5 440.7,314.5 441.0,314.5 441.2,314.5 441.5,314.5 441.7,314.5 442.0,314.5 442.3,314.5 442.5,314.5 442.8,314.5 443.0,314.5 443.3,314.5 443.6,314.5 443.8,314.5 444.1,314.5 444.3,314.5 444.6,314.5 444.9,314.5 445.1,314.5 445.4,314.5 445.6,314.5 445.9,314.5 446.2,217.5 446.4,217.5 446.7,217.5 446.9,217.5 447.2,217.5 447.5,217.5 447.7,217.5 448.0,217.5 448.2,217.5 448.5,217.5 448.8,217.5 449.0,217.5 449.3,217.5 449.5,217.5 449.8,217.5 450.1,217.5 450.3,217.5 450.6,217.5 450.8,217.5 451.1,217.5 451.4,217.5 451.6,217.5 451.9,217.5 452.1,314.5 452.4,314.5 452.7,314.5 452.9,314.5 453.2,314.5 453.4,314.5 453.7,314.5 454.0,314.5 454.2,314.5 454.5,314.5 454.7,314.5 455.0,314.5 455.3,314.5 455.5,314.5 455.8,314.5 456.0,314.5 456.3,314.5 456.6,314.5 456.8,314.5 457.1,314.5 457.3,314.5 457.6,314.5 457.8,314.5 458.1,314.5 458.4,314.5 458.6,314.5 458.9,314.5 459.1,314.5 459.4,314.5 459.7,314.5 459.9,314.5 460.2,314.5 460.4,314.5 460.7,314.5 461.0,314.5 461.2,314.5 461.5,314.5 461.7,314.5 462.0,314.5 462.3,314.5 462.5,314.5 462.8,314.5 463.0,314.5 463.3,314.5 463.6,314.5 463.8,314.5 464.1,314.5 464.3,314.5 464.6,314.5 464.9,314.5 465.1,314.5 465.4,314.5 465.6,314.5 465.9,314.5 466.2,314.5 466.4,314.5 466.7,314.5 466.9,314.5 467.2,314.5 467.5,314.5 467.7,314.5 468.0,314.5 468.2,314.5 468.5,314.5 468.8,314.5 469.0,314.5 469.3,314.5 469.5,314.5 469.8,314.5 470.1,314.5 470.3,314.5 470.6,314.5 470.8,314.5 471.1,314.5 471.4,314.5 471.6,314.5 471.9,314.5 472.1,314.5 472.4,314.5 472.7,314.5 472.9,314.5 473.2,314.5 473.4,314.5 473.7,314.5 474.0,314.5 474.2,314.5 474.5,314.5 474.7,314.5 475.0,314.5 475.2,314.5 475.5,314.5 475.8,314.5 476.0,314.5 476.3,314.5 476.5,314.5 476.8,314.5 477.1,314.5 477.3,314.5 477.6,314.5 477.8,314.5 478.1,314.5 478.4,314.5 478.6,314.5 478.9,314.5 479.1,314.5 479.4,314.5 479.7,314.5 479.9,314.5 480.2,314.5 480.4,314.5 480.7,314.5 481.0,314.5 481.2,314.5 481.5,314.5 481.7,314.5 482.0,314.5 482.3,314.5 482.5,314.5 482.8,314.5 483.0,314.5 483.3,314.5 483.6,314.5 483.8,314.5 484.1,314.5 484.3,314.5 484.6,314.5 484.9,314.5 485.1,314.5 485.4,314.5 485.6,314.5 485.9,314.5 486.2,314.5 486.4,314.5 486.7,314.5 486.9,314.5 487.2,314.5 487.5,314.5 487.7,314.5 488.0,314.5 488.2,314.5 488.5,314.5 488.8,314.5 489.0,314.5 489.3,314.5 489.5,314.5 489.8,314.5 490.1,314.5 490.3,314.5 490.6,314.5 490.8,314.5 491.1,314.5 491.4,314.5 491.6,314.5 491.9,314.5 492.1,314.5 492.4,314.5 492.7,314.5 492.9,314.5 493.2,314.5 493.4,314.5 493.7,314.5 493.9,314.5 494.2,314.5 494.5,314.5 494.7,314.5 495.0,314.5 495.2,314.5 495.5,314.5 495.8,314.5 496.0,314.5 496.3,314.5 496.5,314.5 496.8,314.5 497.1,314.5 497.3,314.5 497.6,314.5 497.8,314.5 498.1,314.5 498.4,314.5 498.6,314.5 498.9,314.5 499.1,314.5 499.4,314.5 499.7,314.5 499.9,314.5 500.2,314.5 500.4,314.5 500.7,314.5 501.0,314.5 501.2,314.5 501.5,314.5 501.7,314.5 502.0,314.5 502.3,314.5 502.5,314.5 502.8,217.5 503.0,217.5 503.3,217.5 503.6,217.5 503.8,217.5 504.1,217.5 504.3,217.5 504.6,217.5 504.9,217.5 505.1,217.5 505.4,217.5 505.6,217.5 505.9,217.5 506.2,217.5 506.4,217.5 506.7,217.5 506.9,217.5 507.2,217.5 507.5,217.5 507.7,217.5 508.0,217.5 508.2,217.5 508.5,217.5 508.8,217.5 509.0,217.5 509.3,217.5 509.5,217.5 509.8,217.5 510.1,217.5 510.3,217.5 510.6,217.5 510.8,217.5 511.1,217.5 511.3,217.5 511.6,217.5 511.9,314.5 512.1,314.5 512.4,314.5 512.6,314.5 512.9,314.5 513.2,314.5 513.4,314.5 513.7,314.5 513.9,314.5 514.2,314.5 514.5,314.5 514.7,314.5 515.0,314.5 515.2,314.5 515.5,314.5 515.8,314.5 516.0,314.5 516.3,314.5 516.5,314.5 516.8,314.5 517.1,314.5 517.3,314.5 517.6,314.5 517.8,314.5 518.1,314.5 518.4,314.5 518.6,314.5 518.9,314.5 519.1,314.5 519.4,314.5 519.7,314.5 519.9,314.5 520.2,314.5 520.4,314.5 520.7,314.5 521.0,314.5 521.2,314.5 521.5,314.5 521.7,314.5 522.0,314.5 522.3,314.5 522.5,314.5 522.8,314.5 523.0,314.5 523.3,314.5 523.6,314.5 523.8,314.5 524.1,314.5 524.3,314.5 524.6,314.5 524.9,314.5 525.1,314.5 525.4,314.5 525.6,314.5 525.9,314.5 526.2,314.5 526.4,314.5 526.7,314.5 526.9,314.5 527.2,314.5 527.5,314.5 527.7,314.5 528.0,314.5 528.2,314.5 528.5,314.5 528.8,314.5 529.0,314.5 529.3,314.5 529.5,314.5 529.8,314.5 530.0,314.5 530.3,314.5 530.6,314.5 530.8,314.5 531.1,314.5 531.3,314.5 531.6,314.5 531.9,314.5 532.1,314.5 532.4,314.5 532.6,314.5 532.9,314.5 533.2,314.5 533.4,314.5 533.7,314.5 533.9,314.5 534.2,314.5 534.5,314.5 534.7,314.5 535.0,314.5 535.2,314.5 535.5,314.5 535.8,314.5 536.0,314.5 536.3,314.5 536.5,314.5 536.8,314.5 537.1,314.5 537.3,314.5 537.6,314.5 537.8,314.5 538.1,314.5 538.4,314.5 538.6,314.5 538.9,314.5 539.1,314.5 539.4,314.5 539.7,314.5 539.9,314.5 540.2,314.5 540.4,314.5 540.7,314.5 541.0,314.5 541.2,314.5 541.5,314.5 541.7,314.5 542.0,314.5 542.3,314.5 542.5,314.5 542.8,314.5 543.0,314.5 543.3,314.5 543.6,314.5 543.8,314.5 544.1,314.5 544.3,314.5 544.6,314.5 544.9,314.5 545.1,314.5 545.4,314.5 545.6,314.5 545.9,314.5 546.2,314.5 546.4,314.5 546.7,314.5 546.9,314.5 547.2,314.5 547.4,314.5 547.7,314.5 548.0,314.5 548.2,314.5 548.5,314.5 548.7,314.5 549.0,314.5 549.3,314.5 549.5,314.5 549.8,314.5 550.0,314.5 550.3,314.5 550.6,314.5 550.8,314.5 551.1,314.5 551.3,314.5 551.6,314.5 551.9,314.5 552.1,314.5 552.4,314.5 552.6,314.5 552.9,314.5 553.2,314.5 553.4,314.5 553.7,314.5 553.9,314.5 554.2,314.5 554.5,314.5 554.7,314.5 555.0,314.5 555.2,314.5 555.5,217.5 555.8,217.5 556.0,217.5 556.3,217.5 556.5,217.5 556.8,217.5 557.1,217.5 557.3,217.5 557.6,217.5 557.8,217.5 558.1,217.5 558.4,217.5 558.6,217.5 558.9,217.5 559.1,217.5 559.4,217.5 559.7,217.5 559.9,217.5 560.2,217.5 560.4,217.5 560.7,217.5 561.0,217.5 561.2,217.5 561.5,217.5 561.7,217.5 562.0,217.5 562.3,217.5 562.5,217.5 562.8,217.5 563.0,217.5 563.3,217.5 563.6,217.5 563.8,217.5 564.1,217.5 564.3,217.5 564.6,217.5 564.8,217.5 565.1,217.5 565.4,217.5 565.6,217.5 565.9,217.5 566.1,217.5 566.4,217.5 566.7,217.5 566.9,217.5 567.2,217.5 567.4,217.5 567.7,217.5 568.0,217.5 568.2,217.5 568.5,217.5 568.7,217.5 569.0,217.5 569.3,217.5 569.5,217.5 569.8,217.5 570.0,217.5 570.3,217.5 570.6,217.5 570.8,217.5 571.1,217.5 571.3,217.5 571.6,217.5 571.9,217.5 572.1,217.5 572.4,217.5 572.6,217.5 572.9,217.5 573.2,217.5 573.4,217.5 573.7,217.5 573.9,217.5 574.2,217.5 574.5,217.5 574.7,217.5 575.0,217.5 575.2,217.5 575.5,217.5 575.8,217.5 576.0,217.5 576.3,217.5 576.5,217.5 576.8,314.5 577.1,314.5 577.3,314.5 577.6,314.5 577.8,314.5 578.1,314.5 578.4,314.5 578.6,314.5 578.9,314.5 579.1,314.5 579.4,314.5 579.7,314.5 579.9,314.5 580.2,314.5 580.4,314.5 580.7,314.5 581.0,314.5 581.2,314.5 581.5,314.5 581.7,314.5 582.0,314.5 582.2,314.5 582.5,314.5 582.8,314.5 583.0,314.5 583.3,314.5 583.5,314.5 583.8,314.5 584.1,314.5 584.3,314.5 584.6,314.5 584.8,314.5 585.1,314.5 585.4,314.5 585.6,314.5 585.9,314.5 586.1,314.5 586.4,314.5 586.7,314.5 586.9,314.5 587.2,314.5 587.4,314.5 587.7,314.5 588.0,314.5 588.2,314.5 588.5,314.5 588.7,314.5 589.0,314.5 589.3,314.5 589.5,314.5 589.8,314.5 590.0,314.5 590.3,314.5 590.6,314.5 590.8,314.5 591.1,314.5 591.3,314.5 591.6,314.5 591.9,314.5 592.1,314.5 592.4,314.5 592.6,314.5 592.9,314.5 593.2,314.5 593.4,314.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="74.0,266.0 74.3,265.9 74.5,265.8 74.8,265.6 75.0,265.5 75.3,265.4 75.6,265.3 75.8,265.1 76.1,265.0 76.3,264.9 76.6,264.8 76.9,264.7 77.1,264.5 77.4,264.4 77.6,264.3 77.9,264.2 78.2,264.1 78.4,263.9 78.7,263.8 78.9,263.7 79.2,263.6 79.5,263.4 79.7,263.3 80.0,263.2 80.2,263.1 80.5,263.0 80.8,262.8 81.0,262.7 81.3,262.6 81.5,262.5 81.8,262.4 82.1,262.2 82.3,262.1 82.6,262.0 82.8,261.9 83.1,261.7 83.3,261.6 83.6,261.5 83.9,261.4 84.1,261.3 84.4,261.1 84.6,261.0 84.9,260.9 85.2,260.8 85.4,260.7 85.7,260.5 85.9,260.4 86.2,260.3 86.5,260.2 86.7,260.1 87.0,259.9 87.2,259.8 87.5,259.7 87.8,259.6 88.0,259.5 88.3,259.3 88.5,259.2 88.8,259.1 89.1,259.0 89.3,258.9 89.6,258.7 89.8,258.6 90.1,258.5 90.4,258.4 90.6,258.3 90.9,258.1 91.1,258.0 91.4,257.9 91.7,257.8 91.9,257.7 92.2,257.5 92.4,257.4 92.7,257.3 93.0,257.2 93.2,257.1 93.5,256.9 93.7,256.8 94.0,256.7 94.3,256.6 94.5,256.5 94.8,256.4 95.0,256.2 95.3,256.1 95.6,256.0 95.8,255.9 96.1,255.8 96.3,255.7 96.6,255.5 96.9,255.4 97.1,255.3 97.4,255.2 97.6,255.1 97.9,255.0 98.2,254.8 98.4,254.7 98.7,254.6 98.9,254.5 99.2,254.4 99.5,254.3 99.7,254.1 100.0,254.0 100.2,253.9 100.5,253.8 100.8,253.7 101.0,253.6 101.3,253.4 101.5,253.3 101.8,253.2 102.0,253.1 102.3,253.0 102.6,252.9 102.8,252.8 103.1,252.6 103.3,252.5 103.6,252.4 103.9,252.3 104.1,252.2 104.4,252.1 104.6,252.0 104.9,251.8 105.2,251.7 105.4,251.6 105.7,251.5 105.9,251.4 106.2,251.3 106.5,251.2 106.7,251.1 107.0,250.9 107.2,250.8 107.5,250.7 107.8,250.6 108.0,250.5 108.3,250.4 108.5,250.3 108.8,250.2 109.1,250.0 109.3,249.9 109.6,249.8 109.8,249.7 110.1,249.6 110.4,249.5 110.6,249.4 110.9,249.3 111.1,249.2 111.4,249.1 111.7,248.9 111.9,248.8 112.2,248.7 112.4,248.6 112.7,248.5 113.0,248.4 113.2,248.3 113.5,248.2 113.7,248.1 114.0,248.0 114.3,247.9 114.5,247.8 114.8,247.6 115.0,247.5 115.3,247.4 115.6,247.3 115.8,247.2 116.1,247.1 116.3,247.0 116.6,246.9 116.9,246.8 117.1,246.7 117.4,246.6 117.6,246.5 117.9,246.4 118.2,246.3 118.4,246.2 118.7,246.1 118.9,246.0 119.2,245.8 119.4,245.7 119.7,245.6 120.0,245.5 120.2,245.4 120.5,245.3 120.7,245.2 121.0,245.1 121.3,245.0 121.5,244.9 121.8,244.8 122.0,244.7 122.3,244.6 122.6,244.5 122.8,244.4 123.1,244.3 123.3,244.2 123.6,244.1 123.9,244.0 124.1,243.9 124.4,243.8 124.6,243.7 124.9,243.6 125.2,243.5 125.4,243.4 125.7,243.3 125.9,243.2 126.2,243.1 126.5,243.0 126.7,242.9 127.0,242.8 127.2,242.7 127.5,242.6 127.8,242.5 128.0,242.4 128.3,242.3 128.5,242.2 128.8,242.1 129.1,242.0 129.3,242.0 129.6,241.9 129.8,241.8 130.1,241.7 130.4,241.6 130.6,241.5 130.9,241.4 131.1,241.3 131.4,241.2 131.7,241.1 131.9,241.0 132.2,240.9 132.4,240.8 132.7,240.7 133.0,240.6 133.2,240.5 133.5,240.5 133.7,240.4 134.0,240.3 134.3,240.2 134.5,240.1 134.8,240.0 135.0,239.9 135.3,239.8 135.6,239.7 135.8,239.6 136.1,239.5 136.3,239.5 136.6,239.4 136.8,239.3 137.1,239.2 137.4,239.1 137.6,239.0 137.9,238.9 138.1,238.8 138.4,238.8 138.7,238.7 138.9,238.6 139.2,238.5 139.4,238.4 139.7,238.3 140.0,238.2 140.2,238.2 140.5,238.1 140.7,238.0 141.0,237.9 141.3,237.8 141.5,237.7 141.8,237.7 142.0,237.6 142.3,237.5 142.6,237.4 142.8,237.3 143.1,237.2 143.3,237.2 143.6,237.1 143.9,237.0 144.1,236.9 144.4,236.8 144.6,236.8 144.9,236.7 145.2,236.6 145.4,236.5 145.7,236.4 145.9,236.4 146.2,236.3 146.5,236.2 146.7,236.1 147.0,236.1 147.2,236.0 147.5,235.9 147.8,235.8 148.0,235.7 148.3,235.7 148.5,235.6 148.8,235.5 149.1,235.4 149.3,235.4 149.6,235.3 149.8,235.2 150.1,235.1 150.4,235.1 150.6,235.0 150.9,234.9 151.1,234.9 151.4,234.8 151.7,234.7 151.9,234.6 152.2,234.6 152.4,234.5 152.7,234.4 153.0,234.4 153.2,234.3 153.5,234.2 153.7,234.1 154.0,234.1 154.2,234.0 154.5,233.9 154.8,233.9 155.0,233.8 155.3,233.7 155.5,233.7 155.8,233.6 156.1,233.5 156.3,233.5 156.6,233.4 156.8,233.3 157.1,233.3 157.4,233.2 157.6,233.1 157.9,233.1 158.1,233.0 158.4,232.9 158.7,232.9 158.9,232.8 159.2,232.8 159.4,232.7 159.7,232.6 160.0,232.6 160.2,232.5 160.5,232.4 160.7,232.4 161.0,232.3 161.3,232.3 161.5,232.2 161.8,232.1 162.0,232.1 162.3,232.0 162.6,232.0 162.8,231.9 163.1,231.9 163.3,231.8 163.6,231.7 163.9,231.7 164.1,231.6 164.4,231.6 164.6,231.5 164.9,231.5 165.2,231.4 165.4,231.3 165.7,231.3 165.9,231.2 166.2,231.2 166.5,231.1 166.7,231.1 167.0,231.0 167.2,231.0 167.5,230.9 167.8,230.9 168.0,230.8 168.3,230.8 168.5,230.7 168.8,230.7 169.1,230.6 169.3,230.6 169.6,230.5 169.8,230.5 170.1,230.4 170.4,230.4 170.6,230.3 170.9,230.3 171.1,230.2 171.4,230.2 171.7,230.1 171.9,230.1 172.2,230.0 172.4,230.0 172.7,230.0 172.9,229.9 173.2,229.9 173.5,229.8 173.7,229.8 174.0,229.7 174.2,229.7 174.5,229.6 174.8,229.6 175.0,229.6 175.3,229.5 175.5,229.5 175.8,229.4 176.1,229.4 176.3,229.4 176.6,229.3 176.8,229.3 177.1,229.2 177.4,229.2 177.6,229.2 177.9,229.1 178.1,229.1 178.4,229.1 178.7,229.0 178.9,229.0 179.2,228.9 179.4,228.9 179.7,228.9 180.0,228.8 180.2,228.8 180.5,228.8 180.7,228.7 181.0,228.7 181.3,228.7 181.5,228.6 181.8,228.6 182.0,228.6 182.3,228.5 182.6,228.5 182.8,228.5 183.1,228.4 183.3,228.4 183.6,228.4 183.9,228.4 184.1,228.3 184.4,228.3 184.6,228.3 184.9,228.2 185.2,228.2 185.4,228.2 185.7,228.2 185.9,228.1 186.2,228.1 186.5,228.1 186.7,228.1 187.0,228.0 187.2,228.0 187.5,228.0 187.8,228.0 188.0,227.9 188.3,227.9 188.5,227.9 188.8,227.9 189.1,227.9 189.3,227.8 189.6,227.8 189.8,227.8 190.1,227.8 190.3,227.7 190.6,227.7 190.9,227.7 191.1,227.7 191.4,227.7 191.6,227.7 191.9,227.6 192.2,227.6 192.4,227.6 192.7,227.6 192.9,227.6 193.2,227.6 193.5,227.5 193.7,227.5 194.0,227.5 194.2,227.5 194.5,227.5 194.8,227.5 195.0,227.5 195.3,227.4 195.5,227.4 195.8,227.4 196.1,227.4 196.3,227.4 196.6,227.4 196.8,227.4 197.1,227.4 197.4,227.4 197.6,227.3 197.9,227.3 198.1,227.3 198.4,227.3 198.7,227.3 198.9,227.3 199.2,227.3 199.4,227.3 199.7,227.3 200.0,227.3 200.2,227.3 200.5,227.3 200.7,227.3 201.0,227.3 201.3,227.2 201.5,227.2 201.8,227.2 202.0,227.2 202.3,227.2 202.6,227.2 202.8,227.2 203.1,227.2 203.3,227.2 203.6,227.2 203.9,227.2 204.1,227.2 204.4,227.2 204.6,227.2 204.9,227.2 205.2,227.2 205.4,227.2 205.7,227.2 205.9,227.2 206.2,227.2 206.5,227.2 206.7,227.3 207.0,227.3 207.2,227.3 207.5,227.3 207.8,227.3 208.0,227.3 208.3,227.3 208.5,227.3 208.8,227.3 209.0,227.3 209.3,227.3 209.6,227.3 209.8,227.3 210.1,227.3 210.3,227.4 210.6,227.4 210.9,227.4 211.1,227.4 211.4,227.4 211.6,227.4 211.9,227.4 212.2,227.4 212.4,227.4 212.7,227.5 212.9,227.5 213.2,227.5 213.5,227.5 213.7,227.5 214.0,227.5 214.2,227.5 214.5,227.6 214.8,227.6 215.0,227.6 215.3,227.6 215.5,227.6 215.8,227.6 216.1,227.7 216.3,227.7 216.6,227.7 216.8,227.7 217.1,227.7 217.4,227.7 217.6,227.8 217.9,227.8 218.1,227.8 218.4,227.8 218.7,227.9 218.9,227.9 219.2,227.9 219.4,227.9 219.7,227.9 220.0,228.0 220.2,228.0 220.5,228.0 220.7,228.0 221.0,228.1 221.3,228.1 221.5,228.1 221.8,228.1 222.0,228.2 222.3,228.2 222.6,228.2 222.8,228.2 223.1,228.3 223.3,228.3 223.6,228.3 223.9,228.4 224.1,228.4 224.4,228.4 224.6,228.4 224.9,228.5 225.2,228.5 225.4,228.5 225.7,228.6 225.9,228.6 226.2,228.6 226.4,228.7 226.7,228.7 227.0,228.7 227.2,228.8 227.5,228.8 227.7,228.8 228.0,228.9 228.3,228.9 228.5,228.9 228.8,229.0 229.0,229.0 229.3,229.1 229.6,229.1 229.8,229.1 230.1,229.2 230.3,229.2 230.6,229.2 230.9,229.3 231.1,229.3 231.4,229.4 231.6,229.4 231.9,229.4 232.2,229.5 232.4,229.5 232.7,229.6 232.9,229.6 233.2,229.6 233.5,229.7 233.7,229.7 234.0,229.8 234.2,229.8 234.5,229.9 234.8,229.9 235.0,230.0 235.3,230.0 235.5,230.0 235.8,230.1 236.1,230.1 236.3,230.2 236.6,230.2 236.8,230.3 237.1,230.3 237.4,230.4 237.6,230.4 237.9,230.5 238.1,230.5 238.4,230.6 238.7,230.6 238.9,230.7 239.2,230.7 239.4,230.8 239.7,230.8 240.0,230.9 240.2,230.9 240.5,231.0 240.7,231.0 241.0,231.1 241.3,231.1 241.5,231.2 241.8,231.2 242.0,231.3 242.3,231.3 242.6,231.4 242.8,231.5 243.1,231.5 243.3,231.6 243.6,231.6 243.8,231.7 244.1,231.7 244.4,231.8 244.6,231.9 244.9,231.9 245.1,232.0 245.4,232.0 245.7,232.1 245.9,232.1 246.2,232.2 246.4,232.3 246.7,232.3 247.0,232.4 247.2,232.4 247.5,232.5 247.7,232.6 248.0,232.6 248.3,232.7 248.5,232.8 248.8,232.8 249.0,232.9 249.3,232.9 249.6,233.0 249.8,233.1 250.1,233.1 250.3,233.2 250.6,233.3 250.9,233.3 251.1,233.4 251.4,233.5 251.6,233.5 251.9,233.6 252.2,233.7 252.4,233.7 252.7,233.8 252.9,233.9 253.2,233.9 253.5,234.0 253.7,234.1 254.0,234.1 254.2,234.2 254.5,234.3 254.8,234.4 255.0,234.4 255.3,234.5 255.5,234.6 255.8,234.6 256.1,234.7 256.3,234.8 256.6,234.9 256.8,234.9 257.1,235.0 257.4,235.1 257.6,235.1 257.9,235.2 258.1,235.3 258.4,235.4 258.7,235.4 258.9,235.5 259.2,235.6 259.4,235.7 259.7,235.7 260.0,235.8 260.2,235.9 260.5,236.0 260.7,236.1 261.0,236.1 261.2,236.2 261.5,236.3 261.8,236.4 262.0,236.4 262.3,236.5 262.5,236.6 262.8,236.7 263.1,236.8 263.3,236.8 263.6,236.9 263.8,237.0 264.1,237.1 264.4,237.2 264.6,237.2 264.9,237.3 265.1,237.4 265.4,237.5 265.7,237.6 265.9,237.7 266.2,237.7 266.4,237.8 266.7,237.9 267.0,238.0 267.2,238.1 267.5,238.2 267.7,238.2 268.0,238.3 268.3,238.4 268.5,238.5 268.8,238.6 269.0,238.7 269.3,238.8 269.6,238.8 269.8,238.9 270.1,239.0 270.3,239.1 270.6,239.2 270.9,239.3 271.1,239.4 271.4,239.5 271.6,239.5 271.9,239.6 272.2,239.7 272.4,239.8 272.7,239.9 272.9,240.0 273.2,240.1 273.5,240.2 273.7,240.3 274.0,240.4 274.2,240.5 274.5,240.5 274.8,240.6 275.0,240.7 275.3,240.8 275.5,240.9 275.8,241.0 276.1,241.1 276.3,241.2 276.6,241.3 276.8,241.4 277.1,241.5 277.4,241.6 277.6,241.7 277.9,241.8 278.1,241.9 278.4,242.0 278.7,242.0 278.9,242.1 279.2,242.2 279.4,242.3 279.7,242.4 279.9,242.5 280.2,242.6 280.5,242.7 280.7,242.8 281.0,242.9 281.2,243.0 281.5,243.1 281.8,243.2 282.0,243.3 282.3,243.4 282.5,243.5 282.8,243.6 283.1,243.7 283.3,243.8 283.6,243.9 283.8,244.0 284.1,244.1 284.4,244.2 284.6,244.3 284.9,244.4 285.1,244.5 285.4,244.6 285.7,244.7 285.9,244.8 286.2,244.9 286.4,245.0 286.7,245.1 287.0,245.2 287.2,245.3 287.5,245.4 287.7,245.5 288.0,245.6 288.3,245.7 288.5,245.8 288.8,246.0 289.0,246.1 289.3,246.2 289.6,246.3 289.8,246.4 290.1,246.5 290.3,246.6 290.6,246.7 290.9,246.8 291.1,246.9 291.4,247.0 291.6,247.1 291.9,247.2 292.2,247.3 292.4,247.4 292.7,247.5 292.9,247.6 293.2,247.8 293.5,247.9 293.7,248.0 294.0,248.1 294.2,248.2 294.5,248.3 294.8,248.4 295.0,248.5 295.3,248.6 295.5,248.7 295.8,248.8 296.1,248.9 296.3,249.1 296.6,249.2 296.8,249.3 297.1,249.4 297.3,249.5 297.6,249.6 297.9,249.7 298.1,249.8 298.4,249.9 298.6,250.0 298.9,250.2 299.2,250.3 299.4,250.4 299.7,250.5 299.9,250.6 300.2,250.7 300.5,250.8 300.7,250.9 301.0,251.1 301.2,251.2 301.5,251.3 301.8,251.4 302.0,251.5 302.3,251.6 302.5,251.7 302.8,251.8 303.1,252.0 303.3,252.1 303.6,252.2 303.8,252.3 304.1,252.4 304.4,252.5 304.6,252.6 304.9,252.8 305.1,252.9 305.4,253.0 305.7,253.1 305.9,253.2 306.2,253.3 306.4,253.4 306.7,253.6 307.0,253.7 307.2,253.8 307.5,253.9 307.7,254.0 308.0,254.1 308.3,254.3 308.5,254.4 308.8,254.5 309.0,254.6 309.3,254.7 309.6,254.8 309.8,255.0 310.1,255.1 310.3,255.2 310.6,255.3 310.9,255.4 311.1,255.5 311.4,255.7 311.6,255.8 311.9,255.9 312.2,256.0 312.4,256.1 312.7,256.2 312.9,256.4 313.2,256.5 313.5,256.6 313.7,256.7 314.0,256.8 314.2,256.9 314.5,257.1 314.8,257.2 315.0,257.3 315.3,257.4 315.5,257.5 315.8,257.7 316.0,257.8 316.3,257.9 316.6,258.0 316.8,258.1 317.1,258.3 317.3,258.4 317.6,258.5 317.9,258.6 318.1,258.7 318.4,258.9 318.6,259.0 318.9,259.1 319.2,259.2 319.4,259.3 319.7,259.5 319.9,259.6 320.2,259.7 320.5,259.8 320.7,259.9 321.0,260.1 321.2,260.2 321.5,260.3 321.8,260.4 322.0,260.5 322.3,260.7 322.5,260.8 322.8,260.9 323.1,261.0 323.3,261.1 323.6,261.3 323.8,261.4 324.1,261.5 324.4,261.6 324.6,261.7 324.9,261.9 325.1,262.0 325.4,262.1 325.7,262.2 325.9,262.4 326.2,262.5 326.4,262.6 326.7,262.7 327.0,262.8 327.2,263.0 327.5,263.1 327.7,263.2 328.0,263.3 328.3,263.4 328.5,263.6 328.8,263.7 329.0,263.8 329.3,263.9 329.6,264.1 329.8,264.2 330.1,264.3 330.3,264.4 330.6,264.5 330.9,264.7 331.1,264.8 331.4,264.9 331.6,265.0 331.9,265.1 332.2,265.3 332.4,265.4 332.7,265.5 332.9,265.6 333.2,265.8 333.4,265.9 333.7,266.0 334.0,266.1 334.2,266.2 334.5,266.4 334.7,266.5 335.0,266.6 335.3,266.7 335.5,266.9 335.8,267.0 336.0,267.1 336.3,267.2 336.6,267.3 336.8,267.5 337.1,267.6 337.3,267.7 337.6,267.8 337.9,267.9 338.1,268.1 338.4,268.2 338.6,268.3 338.9,268.4 339.2,268.6 339.4,268.7 339.7,268.8 339.9,268.9 340.2,269.0 340.5,269.2 340.7,269.3 341.0,269.4 341.2,269.5 341.5,269.6 341.8,269.8 342.0,269.9 342.3,270.0 342.5,270.1 342.8,270.3 343.1,270.4 343.3,270.5 343.6,270.6 343.8,270.7 344.1,270.9 344.4,271.0 344.6,271.1 344.9,271.2 345.1,271.3 345.4,271.5 345.7,271.6 345.9,271.7 346.2,271.8 346.4,271.9 346.7,272.1 347.0,272.2 347.2,272.3 347.5,272.4 347.7,272.5 348.0,272.7 348.3,272.8 348.5,272.9 348.8,273.0 349.0,273.1 349.3,273.3 349.6,273.4 349.8,273.5 350.1,273.6 350.3,273.7 350.6,273.9 350.8,274.0 351.1,274.1 351.4,274.2 351.6,274.3 351.9,274.5 352.1,274.6 352.4,274.7 352.7,274.8 352.9,274.9 353.2,275.1 353.4,275.2 353.7,275.3 354.0,275.4 354.2,275.5 354.5,275.6 354.7,275.8 355.0,275.9 355.3,276.0 355.5,276.1 355.8,276.2 356.0,276.3 356.3,276.5 356.6,276.6 356.8,276.7 357.1,276.8 357.3,276.9 357.6,277.0 357.9,277.2 358.1,277.3 358.4,277.4 358.6,277.5 358.9,277.6 359.2,277.7 359.4,277.9 359.7,278.0 359.9,278.1 360.2,278.2 360.5,278.3 360.7,278.4 361.0,278.6 361.2,278.7 361.5,278.8 361.8,278.9 362.0,279.0 362.3,279.1 362.5,279.2 362.8,279.4 363.1,279.5 363.3,279.6 363.6,279.7 363.8,279.8 364.1,279.9 364.4,280.0 364.6,280.2 364.9,280.3 365.1,280.4 365.4,280.5 365.7,280.6 365.9,280.7 366.2,280.8 366.4,280.9 366.7,281.1 367.0,281.2 367.2,281.3 367.5,281.4 367.7,281.5 368.0,281.6 368.2,281.7 368.5,281.8 368.8,282.0 369.0,282.1 369.3,282.2 369.5,282.3 369.8,282.4 370.1,282.5 370.3,282.6 370.6,282.7 370.8,282.8 371.1,282.9 371.4,283.1 371.6,283.2 371.9,283.3 372.1,283.4 372.4,283.5 372.7,283.6 372.9,283.7 373.2,283.8 373.4,283.9 373.7,284.0 374.0,284.1 374.2,284.2 374.5,284.4 374.7,284.5 375.0,284.6 375.3,284.7 375.5,284.8 375.8,284.9 376.0,285.0 376.3,285.1 376.6,285.2 376.8,285.3 377.1,285.4 377.3,285.5 377.6,285.6 377.9,285.7 378.1,285.8 378.4,285.9 378.6,286.0 378.9,286.2 379.2,286.3 379.4,286.4 379.7,286.5 379.9,286.6 380.2,286.7 380.5,286.8 380.7,286.9 381.0,287.0 381.2,287.1 381.5,287.2 381.8,287.3 382.0,287.4 382.3,287.5 382.5,287.6 382.8,287.7 383.1,287.8 383.3,287.9 383.6,288.0 383.8,288.1 384.1,288.2 384.4,288.3 384.6,288.4 384.9,288.5 385.1,288.6 385.4,288.7 385.7,288.8 385.9,288.9 386.2,289.0 386.4,289.1 386.7,289.2 386.9,289.3 387.2,289.4 387.5,289.5 387.7,289.6 388.0,289.7 388.2,289.8 388.5,289.9 388.8,290.0 389.0,290.0 389.3,290.1 389.5,290.2 389.8,290.3 390.1,290.4 390.3,290.5 390.6,290.6 390.8,290.7 391.1,290.8 391.4,290.9 391.6,291.0 391.9,291.1 392.1,291.2 392.4,291.3 392.7,291.4 392.9,291.5 393.2,291.5 393.4,291.6 393.7,291.7 394.0,291.8 394.2,291.9 394.5,292.0 394.7,292.1 395.0,292.2 395.3,292.3 395.5,292.4 395.8,292.5 396.0,292.5 396.3,292.6 396.6,292.7 396.8,292.8 397.1,292.9 397.3,293.0 397.6,293.1 397.9,293.2 398.1,293.2 398.4,293.3 398.6,293.4 398.9,293.5 399.2,293.6 399.4,293.7 399.7,293.8 399.9,293.8 400.2,293.9 400.5,294.0 400.7,294.1 401.0,294.2 401.2,294.3 401.5,294.3 401.8,294.4 402.0,294.5 402.3,294.6 402.5,294.7 402.8,294.8 403.1,294.8 403.3,294.9 403.6,295.0 403.8,295.1 404.1,295.2 404.3,295.2 404.6,295.3 404.9,295.4 405.1,295.5 405.4,295.6 405.6,295.6 405.9,295.7 406.2,295.8 406.4,295.9 406.7,295.9 406.9,296.0 407.2,296.1 407.5,296.2 407.7,296.3 408.0,296.3 408.2,296.4 408.5,296.5 408.8,296.6 409.0,296.6 409.3,296.7 409.5,296.8 409.8,296.9 410.1,296.9 410.3,297.0 410.6,297.1 410.8,297.1 411.1,297.2 411.4,297.3 411.6,297.4 411.9,297.4 412.1,297.5 412.4,297.6 412.7,297.6 412.9,297.7 413.2,297.8 413.4,297.9 413.7,297.9 414.0,298.0 414.2,298.1 414.5,298.1 414.7,298.2 415.0,298.3 415.3,298.3 415.5,298.4 415.8,298.5 416.0,298.5 416.3,298.6 416.6,298.7 416.8,298.7 417.1,298.8 417.3,298.9 417.6,298.9 417.9,299.0 418.1,299.1 418.4,299.1 418.6,299.2 418.9,299.2 419.2,299.3 419.4,299.4 419.7,299.4 419.9,299.5 420.2,299.6 420.5,299.6 420.7,299.7 421.0,299.7 421.2,299.8 421.5,299.9 421.8,299.9 422.0,300.0 422.3,300.0 422.5,300.1 422.8,300.1 423.0,300.2 423.3,300.3 423.6,300.3 423.8,300.4 424.1,300.4 424.3,300.5 424.6,300.5 424.9,300.6 425.1,300.7 425.4,300.7 425.6,300.8 425.9,300.8 426.2,300.9 426.4,300.9 426.7,301.0 426.9,301.0 427.2,301.1 427.5,301.1 427.7,301.2 428.0,301.2 428.2,301.3 428.5,301.3 428.8,301.4 429.0,301.4 429.3,301.5 429.5,301.5 429.8,301.6 430.1,301.6 430.3,301.7 430.6,301.7 430.8,301.8 431.1,301.8 431.4,301.9 431.6,301.9 431.9,302.0 432.1,302.0 432.4,302.0 432.7,302.1 432.9,302.1 433.2,302.2 433.4,302.2 433.7,302.3 434.0,302.3 434.2,302.4 434.5,302.4 434.7,302.4 435.0,302.5 435.3,302.5 435.5,302.6 435.8,302.6 436.0,302.6 436.3,302.7 436.6,302.7 436.8,302.8 437.1,302.8 437.3,302.8 437.6,302.9 437.9,302.9 438.1,302.9 438.4,303.0 438.6,303.0 438.9,303.1 439.2,303.1 439.4,303.1 439.7,303.2 439.9,303.2 440.2,303.2 440.4,303.3 440.7,303.3 441.0,303.3 441.2,303.4 441.5,303.4 441.7,303.4 442.0,303.5 442.3,303.5 442.5,303.5 442.8,303.6 443.0,303.6 443.3,303.6 443.6,303.6 443.8,303.7 444.1,303.7 444.3,303.7 444.6,303.8 444.9,303.8 445.1,303.8 445.4,303.8 445.6,303.9 445.9,303.9 446.2,303.9 446.4,303.9 446.7,304.0 446.9,304.0 447.2,304.0 447.5,304.0 447.7,304.1 448.0,304.1 448.2,304.1 448.5,304.1 448.8,304.1 449.0,304.2 449.3,304.2 449.5,304.2 449.8,304.2 450.1,304.3 450.3,304.3 450.6,304.3 450.8,304.3 451.1,304.3 451.4,304.3 451.6,304.4 451.9,304.4 452.1,304.4 452.4,304.4 452.7,304.4 452.9,304.4 453.2,304.5 453.4,304.5 453.7,304.5 454.0,304.5 454.2,304.5 454.5,304.5 454.7,304.5 455.0,304.6 455.3,304.6 455.5,304.6 455.8,304.6 456.0,304.6 456.3,304.6 456.6,304.6 456.8,304.6 457.1,304.6 457.3,304.7 457.6,304.7 457.8,304.7 458.1,304.7 458.4,304.7 458.6,304.7 458.9,304.7 459.1,304.7 459.4,304.7 459.7,304.7 459.9,304.7 460.2,304.7 460.4,304.7 460.7,304.7 461.0,304.8 461.2,304.8 461.5,304.8 461.7,304.8 462.0,304.8 462.3,304.8 462.5,304.8 462.8,304.8 463.0,304.8 463.3,304.8 463.6,304.8 463.8,304.8 464.1,304.8 464.3,304.8 464.6,304.8 464.9,304.8 465.1,304.8 465.4,304.8 465.6,304.8 465.9,304.8 466.2,304.8 466.4,304.7 466.7,304.7 466.9,304.7 467.2,304.7 467.5,304.7 467.7,304.7 468.0,304.7 468.2,304.7 468.5,304.7 468.8,304.7 469.0,304.7 469.3,304.7 469.5,304.7 469.8,304.7 470.1,304.6 470.3,304.6 470.6,304.6 470.8,304.6 471.1,304.6 471.4,304.6 471.6,304.6 471.9,304.6 472.1,304.6 472.4,304.5 472.7,304.5 472.9,304.5 473.2,304.5 473.4,304.5 473.7,304.5 474.0,304.5 474.2,304.4 474.5,304.4 474.7,304.4 475.0,304.4 475.2,304.4 475.5,304.4 475.8,304.3 476.0,304.3 476.3,304.3 476.5,304.3 476.8,304.3 477.1,304.3 477.3,304.2 477.6,304.2 477.8,304.2 478.1,304.2 478.4,304.1 478.6,304.1 478.9,304.1 479.1,304.1 479.4,304.1 479.7,304.0 479.9,304.0 480.2,304.0 480.4,304.0 480.7,303.9 481.0,303.9 481.2,303.9 481.5,303.9 481.7,303.8 482.0,303.8 482.3,303.8 482.5,303.8 482.8,303.7 483.0,303.7 483.3,303.7 483.6,303.6 483.8,303.6 484.1,303.6 484.3,303.6 484.6,303.5 484.9,303.5 485.1,303.5 485.4,303.4 485.6,303.4 485.9,303.4 486.2,303.3 486.4,303.3 486.7,303.3 486.9,303.2 487.2,303.2 487.5,303.2 487.7,303.1 488.0,303.1 488.2,303.1 488.5,303.0 488.8,303.0 489.0,302.9 489.3,302.9 489.5,302.9 489.8,302.8 490.1,302.8 490.3,302.8 490.6,302.7 490.8,302.7 491.1,302.6 491.4,302.6 491.6,302.6 491.9,302.5 492.1,302.5 492.4,302.4 492.7,302.4 492.9,302.4 493.2,302.3 493.4,302.3 493.7,302.2 493.9,302.2 494.2,302.1 494.5,302.1 494.7,302.0 495.0,302.0 495.2,302.0 495.5,301.9 495.8,301.9 496.0,301.8 496.3,301.8 496.5,301.7 496.8,301.7 497.1,301.6 497.3,301.6 497.6,301.5 497.8,301.5 498.1,301.4 498.4,301.4 498.6,301.3 498.9,301.3 499.1,301.2 499.4,301.2 499.7,301.1 499.9,301.1 500.2,301.0 500.4,301.0 500.7,300.9 501.0,300.9 501.2,300.8 501.5,300.8 501.7,300.7 502.0,300.7 502.3,300.6 502.5,300.5 502.8,300.5 503.0,300.4 503.3,300.4 503.6,300.3 503.8,300.3 504.1,300.2 504.3,300.1 504.6,300.1 504.9,300.0 505.1,300.0 505.4,299.9 505.6,299.9 505.9,299.8 506.2,299.7 506.4,299.7 506.7,299.6 506.9,299.6 507.2,299.5 507.5,299.4 507.7,299.4 508.0,299.3 508.2,299.2 508.5,299.2 508.8,299.1 509.0,299.1 509.3,299.0 509.5,298.9 509.8,298.9 510.1,298.8 510.3,298.7 510.6,298.7 510.8,298.6 511.1,298.5 511.3,298.5 511.6,298.4 511.9,298.3 512.1,298.3 512.4,298.2 512.6,298.1 512.9,298.1 513.2,298.0 513.4,297.9 513.7,297.9 513.9,297.8 514.2,297.7 514.5,297.6 514.7,297.6 515.0,297.5 515.2,297.4 515.5,297.4 515.8,297.3 516.0,297.2 516.3,297.1 516.5,297.1 516.8,297.0 517.1,296.9 517.3,296.9 517.6,296.8 517.8,296.7 518.1,296.6 518.4,296.6 518.6,296.5 518.9,296.4 519.1,296.3 519.4,296.3 519.7,296.2 519.9,296.1 520.2,296.0 520.4,295.9 520.7,295.9 521.0,295.8 521.2,295.7 521.5,295.6 521.7,295.6 522.0,295.5 522.3,295.4 522.5,295.3 522.8,295.2 523.0,295.2 523.3,295.1 523.6,295.0 523.8,294.9 524.1,294.8 524.3,294.8 524.6,294.7 524.9,294.6 525.1,294.5 525.4,294.4 525.6,294.3 525.9,294.3 526.2,294.2 526.4,294.1 526.7,294.0 526.9,293.9 527.2,293.8 527.5,293.8 527.7,293.7 528.0,293.6 528.2,293.5 528.5,293.4 528.8,293.3 529.0,293.2 529.3,293.2 529.5,293.1 529.8,293.0 530.0,292.9 530.3,292.8 530.6,292.7 530.8,292.6 531.1,292.5 531.3,292.5 531.6,292.4 531.9,292.3 532.1,292.2 532.4,292.1 532.6,292.0 532.9,291.9 533.2,291.8 533.4,291.7 533.7,291.6 533.9,291.5 534.2,291.5 534.5,291.4 534.7,291.3 535.0,291.2 535.2,291.1 535.5,291.0 535.8,290.9 536.0,290.8 536.3,290.7 536.5,290.6 536.8,290.5 537.1,290.4 537.3,290.3 537.6,290.2 537.8,290.1 538.1,290.0 538.4,290.0 538.6,289.9 538.9,289.8 539.1,289.7 539.4,289.6 539.7,289.5 539.9,289.4 540.2,289.3 540.4,289.2 540.7,289.1 541.0,289.0 541.2,288.9 541.5,288.8 541.7,288.7 542.0,288.6 542.3,288.5 542.5,288.4 542.8,288.3 543.0,288.2 543.3,288.1 543.6,288.0 543.8,287.9 544.1,287.8 544.3,287.7 544.6,287.6 544.9,287.5 545.1,287.4 545.4,287.3 545.6,287.2 545.9,287.1 546.2,287.0 546.4,286.9 546.7,286.8 546.9,286.7 547.2,286.6 547.4,286.5 547.7,286.4 548.0,286.3 548.2,286.2 548.5,286.0 548.7,285.9 549.0,285.8 549.3,285.7 549.5,285.6 549.8,285.5 550.0,285.4 550.3,285.3 550.6,285.2 550.8,285.1 551.1,285.0 551.3,284.9 551.6,284.8 551.9,284.7 552.1,284.6 552.4,284.5 552.6,284.4 552.9,284.2 553.2,284.1 553.4,284.0 553.7,283.9 553.9,283.8 554.2,283.7 554.5,283.6 554.7,283.5 555.0,283.4 555.2,283.3 555.5,283.2 555.8,283.1 556.0,282.9 556.3,282.8 556.5,282.7 556.8,282.6 557.1,282.5 557.3,282.4 557.6,282.3 557.8,282.2 558.1,282.1 558.4,282.0 558.6,281.8 558.9,281.7 559.1,281.6 559.4,281.5 559.7,281.4 559.9,281.3 560.2,281.2 560.4,281.1 560.7,280.9 561.0,280.8 561.2,280.7 561.5,280.6 561.7,280.5 562.0,280.4 562.3,280.3 562.5,280.2 562.8,280.0 563.0,279.9 563.3,279.8 563.6,279.7 563.8,279.6 564.1,279.5 564.3,279.4 564.6,279.2 564.8,279.1 565.1,279.0 565.4,278.9 565.6,278.8 565.9,278.7 566.1,278.6 566.4,278.4 566.7,278.3 566.9,278.2 567.2,278.1 567.4,278.0 567.7,277.9 568.0,277.7 568.2,277.6 568.5,277.5 568.7,277.4 569.0,277.3 569.3,277.2 569.5,277.0 569.8,276.9 570.0,276.8 570.3,276.7 570.6,276.6 570.8,276.5 571.1,276.3 571.3,276.2 571.6,276.1 571.9,276.0 572.1,275.9 572.4,275.8 572.6,275.6 572.9,275.5 573.2,275.4 573.4,275.3 573.7,275.2 573.9,275.1 574.2,274.9 574.5,274.8 574.7,274.7 575.0,274.6 575.2,274.5 575.5,274.3 575.8,274.2 576.0,274.1 576.3,274.0 576.5,273.9 576.8,273.7 577.1,273.6 577.3,273.5 577.6,273.4 577.8,273.3 578.1,273.1 578.4,273.0 578.6,272.9 578.9,272.8 579.1,272.7 579.4,272.5 579.7,272.4 579.9,272.3 580.2,272.2 580.4,272.1 580.7,271.9 581.0,271.8 581.2,271.7 581.5,271.6 581.7,271.5 582.0,271.3 582.2,271.2 582.5,271.1 582.8,271.0 583.0,270.9 583.3,270.7 583.5,270.6 583.8,270.5 584.1,270.4 584.3,270.3 584.6,270.1 584.8,270.0 585.1,269.9 585.4,269.8 585.6,269.6 585.9,269.5 586.1,269.4 586.4,269.3 586.7,269.2 586.9,269.0 587.2,268.9 587.4,268.8 587.7,268.7 588.0,268.6 588.2,268.4 588.5,268.3 588.7,268.2 589.0,268.1 589.3,267.9 589.5,267.8 589.8,267.7 590.0,267.6 590.3,267.5 590.6,267.3 590.8,267.2 591.1,267.1 591.3,267.0 591.6,266.9 591.9,266.7 592.1,266.6 592.4,266.5 592.6,266.4 592.9,266.2 593.2,266.1 593.4,266.0" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<text x="560.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dashed: carrier; blue: sine reference</text>
+<text x="540.0" y="197.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">red: pole voltage vAO; dashed blue: its fundamental</text>
+<text x="330.0" y="372.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">upper switch on whenever the sine is above the triangle: the pulses are wide near the sine''s peak, narrow near zero</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-pwm') AND cs.slug = 'main'), 'pe5-uni', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 345">
+<line x1="60.0" y1="81.0" x2="623.0" y2="81.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,81.0 619.0,78.0 619.0,84.0" fill="currentColor"/>
+<line x1="60.0" y1="138.0" x2="60.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,16.0 57.0,22.0 63.0,22.0" fill="currentColor"/>
+<text x="631.0" y="81.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="326.5" y1="78.0" x2="326.5" y2="84.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="326.5" y="94.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="593.0" y1="78.0" x2="593.0" y2="84.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="593.0" y="94.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="57.0" y1="40.2" x2="63.0" y2="40.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="40.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<line x1="57.0" y1="121.8" x2="63.0" y2="121.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="121.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc</text>
+<polyline points="60.0,121.8 60.3,121.8 60.5,121.8 60.8,121.8 61.1,121.8 61.3,121.8 61.6,121.8 61.9,121.8 62.1,121.8 62.4,121.8 62.7,121.8 62.9,121.8 63.2,121.8 63.5,121.8 63.7,121.8 64.0,121.8 64.3,121.8 64.5,121.8 64.8,121.8 65.1,121.8 65.3,121.8 65.6,121.8 65.9,121.8 66.1,121.8 66.4,121.8 66.7,121.8 66.9,121.8 67.2,121.8 67.5,121.8 67.7,121.8 68.0,121.8 68.3,121.8 68.5,121.8 68.8,121.8 69.1,121.8 69.3,121.8 69.6,121.8 69.9,121.8 70.1,121.8 70.4,121.8 70.7,121.8 70.9,121.8 71.2,121.8 71.5,121.8 71.7,121.8 72.0,121.8 72.3,121.8 72.5,121.8 72.8,121.8 73.1,40.2 73.3,40.2 73.6,40.2 73.9,40.2 74.1,40.2 74.4,40.2 74.7,40.2 74.9,40.2 75.2,40.2 75.5,40.2 75.7,40.2 76.0,40.2 76.3,40.2 76.5,40.2 76.8,40.2 77.1,40.2 77.3,40.2 77.6,40.2 77.9,40.2 78.1,40.2 78.4,40.2 78.7,40.2 78.9,40.2 79.2,40.2 79.5,40.2 79.7,40.2 80.0,40.2 80.3,40.2 80.5,40.2 80.8,40.2 81.1,40.2 81.3,40.2 81.6,40.2 81.9,40.2 82.1,40.2 82.4,40.2 82.7,40.2 82.9,40.2 83.2,40.2 83.5,40.2 83.7,40.2 84.0,40.2 84.3,40.2 84.5,40.2 84.8,40.2 85.1,40.2 85.3,40.2 85.6,40.2 85.9,40.2 86.1,40.2 86.4,40.2 86.7,40.2 86.9,40.2 87.2,40.2 87.5,40.2 87.7,40.2 88.0,40.2 88.2,40.2 88.5,40.2 88.8,40.2 89.0,40.2 89.3,40.2 89.6,40.2 89.8,40.2 90.1,40.2 90.4,40.2 90.6,40.2 90.9,40.2 91.2,40.2 91.4,40.2 91.7,40.2 92.0,40.2 92.2,40.2 92.5,40.2 92.8,40.2 93.0,40.2 93.3,40.2 93.6,40.2 93.8,40.2 94.1,40.2 94.4,40.2 94.6,40.2 94.9,40.2 95.2,40.2 95.4,40.2 95.7,40.2 96.0,40.2 96.2,40.2 96.5,40.2 96.8,40.2 97.0,40.2 97.3,40.2 97.6,40.2 97.8,40.2 98.1,40.2 98.4,40.2 98.6,40.2 98.9,40.2 99.2,40.2 99.4,40.2 99.7,40.2 100.0,40.2 100.2,40.2 100.5,40.2 100.8,40.2 101.0,40.2 101.3,40.2 101.6,40.2 101.8,40.2 102.1,40.2 102.4,40.2 102.6,40.2 102.9,40.2 103.2,40.2 103.4,40.2 103.7,40.2 104.0,40.2 104.2,40.2 104.5,40.2 104.8,40.2 105.0,40.2 105.3,40.2 105.6,40.2 105.8,40.2 106.1,40.2 106.4,40.2 106.6,40.2 106.9,40.2 107.2,40.2 107.4,40.2 107.7,40.2 108.0,40.2 108.2,40.2 108.5,40.2 108.8,40.2 109.0,40.2 109.3,40.2 109.6,40.2 109.8,40.2 110.1,40.2 110.4,40.2 110.6,40.2 110.9,40.2 111.2,121.8 111.4,121.8 111.7,121.8 112.0,121.8 112.2,121.8 112.5,121.8 112.8,121.8 113.0,121.8 113.3,121.8 113.6,121.8 113.8,121.8 114.1,121.8 114.4,121.8 114.6,121.8 114.9,121.8 115.2,121.8 115.4,121.8 115.7,121.8 116.0,121.8 116.2,121.8 116.5,121.8 116.8,121.8 117.0,121.8 117.3,121.8 117.6,121.8 117.8,121.8 118.1,121.8 118.4,121.8 118.6,121.8 118.9,121.8 119.2,121.8 119.4,121.8 119.7,121.8 120.0,121.8 120.2,121.8 120.5,121.8 120.8,121.8 121.0,121.8 121.3,121.8 121.6,121.8 121.8,121.8 122.1,121.8 122.4,121.8 122.6,121.8 122.9,121.8 123.2,121.8 123.4,121.8 123.7,121.8 124.0,121.8 124.2,121.8 124.5,121.8 124.8,121.8 125.0,121.8 125.3,121.8 125.6,121.8 125.8,40.2 126.1,40.2 126.4,40.2 126.6,40.2 126.9,40.2 127.2,40.2 127.4,40.2 127.7,40.2 128.0,40.2 128.2,40.2 128.5,40.2 128.8,40.2 129.0,40.2 129.3,40.2 129.6,40.2 129.8,40.2 130.1,40.2 130.4,40.2 130.6,40.2 130.9,40.2 131.2,40.2 131.4,40.2 131.7,40.2 132.0,40.2 132.2,40.2 132.5,40.2 132.8,40.2 133.0,40.2 133.3,40.2 133.6,40.2 133.8,40.2 134.1,40.2 134.4,40.2 134.6,40.2 134.9,40.2 135.2,40.2 135.4,40.2 135.7,40.2 136.0,40.2 136.2,40.2 136.5,40.2 136.8,40.2 137.0,40.2 137.3,40.2 137.6,40.2 137.8,40.2 138.1,40.2 138.4,40.2 138.6,40.2 138.9,40.2 139.2,40.2 139.4,40.2 139.7,40.2 140.0,40.2 140.2,40.2 140.5,40.2 140.8,40.2 141.0,40.2 141.3,40.2 141.6,40.2 141.8,40.2 142.1,40.2 142.3,40.2 142.6,40.2 142.9,40.2 143.1,40.2 143.4,40.2 143.7,40.2 143.9,40.2 144.2,40.2 144.5,40.2 144.7,40.2 145.0,40.2 145.3,40.2 145.5,40.2 145.8,40.2 146.1,40.2 146.3,40.2 146.6,40.2 146.9,40.2 147.1,40.2 147.4,40.2 147.7,40.2 147.9,40.2 148.2,40.2 148.5,40.2 148.7,40.2 149.0,40.2 149.3,40.2 149.5,40.2 149.8,40.2 150.1,40.2 150.3,40.2 150.6,40.2 150.9,40.2 151.1,40.2 151.4,40.2 151.7,40.2 151.9,40.2 152.2,40.2 152.5,40.2 152.7,40.2 153.0,40.2 153.3,40.2 153.5,40.2 153.8,40.2 154.1,40.2 154.3,40.2 154.6,40.2 154.9,40.2 155.1,40.2 155.4,40.2 155.7,40.2 155.9,40.2 156.2,40.2 156.5,40.2 156.7,40.2 157.0,40.2 157.3,40.2 157.5,40.2 157.8,40.2 158.1,40.2 158.3,40.2 158.6,40.2 158.9,40.2 159.1,40.2 159.4,40.2 159.7,40.2 159.9,40.2 160.2,40.2 160.5,40.2 160.7,40.2 161.0,40.2 161.3,40.2 161.5,40.2 161.8,40.2 162.1,40.2 162.3,40.2 162.6,40.2 162.9,40.2 163.1,40.2 163.4,40.2 163.7,40.2 163.9,40.2 164.2,40.2 164.5,40.2 164.7,40.2 165.0,40.2 165.3,40.2 165.5,40.2 165.8,40.2 166.1,40.2 166.3,40.2 166.6,40.2 166.9,40.2 167.1,40.2 167.4,40.2 167.7,40.2 167.9,40.2 168.2,40.2 168.5,40.2 168.7,40.2 169.0,40.2 169.3,40.2 169.5,40.2 169.8,40.2 170.1,40.2 170.3,40.2 170.6,40.2 170.9,40.2 171.1,40.2 171.4,40.2 171.7,40.2 171.9,40.2 172.2,40.2 172.5,40.2 172.7,40.2 173.0,40.2 173.3,40.2 173.5,40.2 173.8,40.2 174.1,40.2 174.3,40.2 174.6,40.2 174.9,40.2 175.1,40.2 175.4,121.8 175.7,121.8 175.9,121.8 176.2,121.8 176.5,121.8 176.7,121.8 177.0,121.8 177.3,121.8 177.5,121.8 177.8,121.8 178.1,121.8 178.3,121.8 178.6,121.8 178.9,121.8 179.1,121.8 179.4,121.8 179.7,121.8 179.9,121.8 180.2,121.8 180.5,121.8 180.7,121.8 181.0,121.8 181.3,121.8 181.5,40.2 181.8,40.2 182.1,40.2 182.3,40.2 182.6,40.2 182.9,40.2 183.1,40.2 183.4,40.2 183.7,40.2 183.9,40.2 184.2,40.2 184.5,40.2 184.7,40.2 185.0,40.2 185.3,40.2 185.5,40.2 185.8,40.2 186.1,40.2 186.3,40.2 186.6,40.2 186.9,40.2 187.1,40.2 187.4,40.2 187.7,40.2 187.9,40.2 188.2,40.2 188.5,40.2 188.7,40.2 189.0,40.2 189.3,40.2 189.5,40.2 189.8,40.2 190.1,40.2 190.3,40.2 190.6,40.2 190.9,40.2 191.1,40.2 191.4,40.2 191.7,40.2 191.9,40.2 192.2,40.2 192.5,40.2 192.7,40.2 193.0,40.2 193.3,40.2 193.5,40.2 193.8,40.2 194.1,40.2 194.3,40.2 194.6,40.2 194.9,40.2 195.1,40.2 195.4,40.2 195.7,40.2 195.9,40.2 196.2,40.2 196.5,40.2 196.7,40.2 197.0,40.2 197.2,40.2 197.5,40.2 197.8,40.2 198.0,40.2 198.3,40.2 198.6,40.2 198.8,40.2 199.1,40.2 199.4,40.2 199.6,40.2 199.9,40.2 200.2,40.2 200.4,40.2 200.7,40.2 201.0,40.2 201.2,40.2 201.5,40.2 201.8,40.2 202.0,40.2 202.3,40.2 202.6,40.2 202.8,40.2 203.1,40.2 203.4,40.2 203.6,40.2 203.9,40.2 204.2,40.2 204.4,40.2 204.7,40.2 205.0,40.2 205.2,40.2 205.5,40.2 205.8,40.2 206.0,40.2 206.3,40.2 206.6,40.2 206.8,40.2 207.1,40.2 207.4,40.2 207.6,40.2 207.9,40.2 208.2,40.2 208.4,40.2 208.7,40.2 209.0,40.2 209.2,40.2 209.5,40.2 209.8,40.2 210.0,40.2 210.3,40.2 210.6,40.2 210.8,40.2 211.1,40.2 211.4,40.2 211.6,40.2 211.9,40.2 212.2,40.2 212.4,40.2 212.7,40.2 213.0,40.2 213.2,40.2 213.5,40.2 213.8,40.2 214.0,40.2 214.3,40.2 214.6,40.2 214.8,40.2 215.1,40.2 215.4,40.2 215.6,40.2 215.9,40.2 216.2,40.2 216.4,40.2 216.7,40.2 217.0,40.2 217.2,40.2 217.5,40.2 217.8,40.2 218.0,40.2 218.3,40.2 218.6,40.2 218.8,40.2 219.1,40.2 219.4,40.2 219.6,40.2 219.9,40.2 220.2,40.2 220.4,40.2 220.7,40.2 221.0,40.2 221.2,40.2 221.5,40.2 221.8,40.2 222.0,40.2 222.3,40.2 222.6,40.2 222.8,40.2 223.1,40.2 223.4,40.2 223.6,40.2 223.9,40.2 224.2,40.2 224.4,40.2 224.7,40.2 225.0,40.2 225.2,40.2 225.5,40.2 225.8,40.2 226.0,40.2 226.3,40.2 226.6,40.2 226.8,40.2 227.1,40.2 227.4,40.2 227.6,40.2 227.9,40.2 228.2,40.2 228.4,40.2 228.7,40.2 229.0,40.2 229.2,40.2 229.5,40.2 229.8,40.2 230.0,40.2 230.3,40.2 230.6,40.2 230.8,40.2 231.1,40.2 231.4,40.2 231.6,40.2 231.9,40.2 232.2,40.2 232.4,40.2 232.7,40.2 233.0,40.2 233.2,40.2 233.5,121.8 233.8,121.8 234.0,121.8 234.3,121.8 234.6,121.8 234.8,121.8 235.1,121.8 235.4,121.8 235.6,121.8 235.9,121.8 236.2,121.8 236.4,121.8 236.7,121.8 237.0,121.8 237.2,121.8 237.5,121.8 237.8,121.8 238.0,121.8 238.3,121.8 238.6,121.8 238.8,121.8 239.1,121.8 239.4,121.8 239.6,121.8 239.9,121.8 240.2,121.8 240.4,121.8 240.7,121.8 241.0,121.8 241.2,121.8 241.5,121.8 241.8,121.8 242.0,121.8 242.3,121.8 242.6,121.8 242.8,40.2 243.1,40.2 243.4,40.2 243.6,40.2 243.9,40.2 244.2,40.2 244.4,40.2 244.7,40.2 245.0,40.2 245.2,40.2 245.5,40.2 245.8,40.2 246.0,40.2 246.3,40.2 246.6,40.2 246.8,40.2 247.1,40.2 247.4,40.2 247.6,40.2 247.9,40.2 248.2,40.2 248.4,40.2 248.7,40.2 249.0,40.2 249.2,40.2 249.5,40.2 249.8,40.2 250.0,40.2 250.3,40.2 250.6,40.2 250.8,40.2 251.1,40.2 251.4,40.2 251.6,40.2 251.9,40.2 252.1,40.2 252.4,40.2 252.7,40.2 252.9,40.2 253.2,40.2 253.5,40.2 253.7,40.2 254.0,40.2 254.3,40.2 254.5,40.2 254.8,40.2 255.1,40.2 255.3,40.2 255.6,40.2 255.9,40.2 256.1,40.2 256.4,40.2 256.7,40.2 256.9,40.2 257.2,40.2 257.5,40.2 257.7,40.2 258.0,40.2 258.3,40.2 258.5,40.2 258.8,40.2 259.1,40.2 259.3,40.2 259.6,40.2 259.9,40.2 260.1,40.2 260.4,40.2 260.7,40.2 260.9,40.2 261.2,40.2 261.5,40.2 261.7,40.2 262.0,40.2 262.3,40.2 262.5,40.2 262.8,40.2 263.1,40.2 263.3,40.2 263.6,40.2 263.9,40.2 264.1,40.2 264.4,40.2 264.7,40.2 264.9,40.2 265.2,40.2 265.5,40.2 265.7,40.2 266.0,40.2 266.3,40.2 266.5,40.2 266.8,40.2 267.1,40.2 267.3,40.2 267.6,40.2 267.9,40.2 268.1,40.2 268.4,40.2 268.7,40.2 268.9,40.2 269.2,40.2 269.5,40.2 269.7,40.2 270.0,40.2 270.3,40.2 270.5,40.2 270.8,40.2 271.1,40.2 271.3,40.2 271.6,40.2 271.9,40.2 272.1,40.2 272.4,40.2 272.7,40.2 272.9,40.2 273.2,40.2 273.5,40.2 273.7,40.2 274.0,40.2 274.3,40.2 274.5,40.2 274.8,40.2 275.1,40.2 275.3,40.2 275.6,40.2 275.9,40.2 276.1,40.2 276.4,40.2 276.7,40.2 276.9,40.2 277.2,40.2 277.5,40.2 277.7,40.2 278.0,40.2 278.3,40.2 278.5,40.2 278.8,40.2 279.1,40.2 279.3,40.2 279.6,40.2 279.9,40.2 280.1,40.2 280.4,40.2 280.7,40.2 280.9,40.2 281.2,40.2 281.5,40.2 281.7,40.2 282.0,40.2 282.3,40.2 282.5,40.2 282.8,40.2 283.1,40.2 283.3,40.2 283.6,40.2 283.9,40.2 284.1,40.2 284.4,40.2 284.7,40.2 284.9,40.2 285.2,40.2 285.5,40.2 285.7,40.2 286.0,40.2 286.3,40.2 286.5,40.2 286.8,40.2 287.1,40.2 287.3,40.2 287.6,121.8 287.9,121.8 288.1,121.8 288.4,121.8 288.7,121.8 288.9,121.8 289.2,121.8 289.5,121.8 289.7,121.8 290.0,121.8 290.3,121.8 290.5,121.8 290.8,121.8 291.1,121.8 291.3,121.8 291.6,121.8 291.9,121.8 292.1,121.8 292.4,121.8 292.7,121.8 292.9,121.8 293.2,121.8 293.5,121.8 293.7,121.8 294.0,121.8 294.3,121.8 294.5,121.8 294.8,121.8 295.1,121.8 295.3,121.8 295.6,121.8 295.9,121.8 296.1,121.8 296.4,121.8 296.7,121.8 296.9,121.8 297.2,121.8 297.5,121.8 297.7,121.8 298.0,121.8 298.3,121.8 298.5,121.8 298.8,121.8 299.1,121.8 299.3,121.8 299.6,121.8 299.9,121.8 300.1,121.8 300.4,121.8 300.7,121.8 300.9,121.8 301.2,121.8 301.5,121.8 301.7,121.8 302.0,121.8 302.3,121.8 302.5,121.8 302.8,121.8 303.1,121.8 303.3,121.8 303.6,121.8 303.9,121.8 304.1,121.8 304.4,121.8 304.7,121.8 304.9,121.8 305.2,121.8 305.5,121.8 305.7,121.8 306.0,121.8 306.3,121.8 306.5,121.8 306.8,121.8 307.1,121.8 307.3,121.8 307.6,121.8 307.8,121.8 308.1,121.8 308.4,121.8 308.6,121.8 308.9,121.8 309.2,121.8 309.4,40.2 309.7,40.2 310.0,40.2 310.2,40.2 310.5,40.2 310.8,40.2 311.0,40.2 311.3,40.2 311.6,40.2 311.8,40.2 312.1,40.2 312.4,40.2 312.6,40.2 312.9,40.2 313.2,40.2 313.4,40.2 313.7,40.2 314.0,40.2 314.2,40.2 314.5,40.2 314.8,40.2 315.0,40.2 315.3,40.2 315.6,40.2 315.8,40.2 316.1,40.2 316.4,40.2 316.6,40.2 316.9,40.2 317.2,40.2 317.4,40.2 317.7,40.2 318.0,40.2 318.2,40.2 318.5,40.2 318.8,40.2 319.0,40.2 319.3,40.2 319.6,40.2 319.8,40.2 320.1,40.2 320.4,40.2 320.6,40.2 320.9,40.2 321.2,40.2 321.4,40.2 321.7,40.2 322.0,40.2 322.2,40.2 322.5,40.2 322.8,40.2 323.0,40.2 323.3,40.2 323.6,40.2 323.8,40.2 324.1,40.2 324.4,40.2 324.6,40.2 324.9,40.2 325.2,40.2 325.4,40.2 325.7,40.2 326.0,40.2 326.2,40.2 326.5,40.2 326.8,40.2 327.0,40.2 327.3,40.2 327.6,40.2 327.8,40.2 328.1,40.2 328.4,40.2 328.6,40.2 328.9,40.2 329.2,40.2 329.4,40.2 329.7,40.2 330.0,40.2 330.2,40.2 330.5,40.2 330.8,40.2 331.0,40.2 331.3,40.2 331.6,40.2 331.8,40.2 332.1,40.2 332.4,40.2 332.6,40.2 332.9,40.2 333.2,40.2 333.4,40.2 333.7,40.2 334.0,40.2 334.2,40.2 334.5,40.2 334.8,40.2 335.0,40.2 335.3,40.2 335.6,40.2 335.8,40.2 336.1,40.2 336.4,40.2 336.6,40.2 336.9,40.2 337.2,40.2 337.4,40.2 337.7,40.2 338.0,40.2 338.2,40.2 338.5,40.2 338.8,40.2 339.0,40.2 339.3,40.2 339.6,121.8 339.8,121.8 340.1,121.8 340.4,121.8 340.6,121.8 340.9,121.8 341.2,121.8 341.4,121.8 341.7,121.8 342.0,121.8 342.2,121.8 342.5,121.8 342.8,121.8 343.0,121.8 343.3,121.8 343.6,121.8 343.8,121.8 344.1,121.8 344.4,121.8 344.6,121.8 344.9,121.8 345.2,121.8 345.4,121.8 345.7,121.8 346.0,121.8 346.2,121.8 346.5,121.8 346.8,121.8 347.0,121.8 347.3,121.8 347.6,121.8 347.8,121.8 348.1,121.8 348.4,121.8 348.6,121.8 348.9,121.8 349.2,121.8 349.4,121.8 349.7,121.8 350.0,121.8 350.2,121.8 350.5,121.8 350.8,121.8 351.0,121.8 351.3,121.8 351.6,121.8 351.8,121.8 352.1,121.8 352.4,121.8 352.6,121.8 352.9,121.8 353.2,121.8 353.4,121.8 353.7,121.8 354.0,121.8 354.2,121.8 354.5,121.8 354.8,121.8 355.0,121.8 355.3,121.8 355.6,121.8 355.8,121.8 356.1,121.8 356.4,121.8 356.6,121.8 356.9,121.8 357.2,121.8 357.4,121.8 357.7,121.8 358.0,121.8 358.2,121.8 358.5,121.8 358.8,121.8 359.0,121.8 359.3,121.8 359.6,121.8 359.8,121.8 360.1,121.8 360.4,121.8 360.6,121.8 360.9,121.8 361.2,121.8 361.4,121.8 361.7,121.8 362.0,121.8 362.2,121.8 362.5,121.8 362.7,121.8 363.0,121.8 363.3,121.8 363.5,121.8 363.8,121.8 364.1,121.8 364.3,121.8 364.6,121.8 364.9,121.8 365.1,121.8 365.4,121.8 365.7,121.8 365.9,121.8 366.2,121.8 366.5,121.8 366.7,121.8 367.0,121.8 367.3,121.8 367.5,121.8 367.8,121.8 368.1,121.8 368.3,121.8 368.6,121.8 368.9,121.8 369.1,121.8 369.4,121.8 369.7,121.8 369.9,121.8 370.2,121.8 370.5,121.8 370.7,121.8 371.0,121.8 371.3,121.8 371.5,121.8 371.8,121.8 372.1,121.8 372.3,121.8 372.6,121.8 372.9,121.8 373.1,121.8 373.4,121.8 373.7,121.8 373.9,121.8 374.2,121.8 374.5,121.8 374.7,121.8 375.0,121.8 375.3,121.8 375.5,121.8 375.8,121.8 376.1,121.8 376.3,121.8 376.6,121.8 376.9,121.8 377.1,121.8 377.4,121.8 377.7,40.2 377.9,40.2 378.2,40.2 378.5,40.2 378.7,40.2 379.0,40.2 379.3,40.2 379.5,40.2 379.8,40.2 380.1,40.2 380.3,40.2 380.6,40.2 380.9,40.2 381.1,40.2 381.4,40.2 381.7,40.2 381.9,40.2 382.2,40.2 382.5,40.2 382.7,40.2 383.0,40.2 383.3,40.2 383.5,40.2 383.8,40.2 384.1,40.2 384.3,40.2 384.6,40.2 384.9,40.2 385.1,40.2 385.4,40.2 385.7,40.2 385.9,40.2 386.2,40.2 386.5,40.2 386.7,40.2 387.0,40.2 387.3,40.2 387.5,40.2 387.8,40.2 388.1,40.2 388.3,40.2 388.6,40.2 388.9,40.2 389.1,40.2 389.4,40.2 389.7,40.2 389.9,40.2 390.2,40.2 390.5,40.2 390.7,40.2 391.0,40.2 391.3,40.2 391.5,40.2 391.8,40.2 392.1,40.2 392.3,121.8 392.6,121.8 392.9,121.8 393.1,121.8 393.4,121.8 393.7,121.8 393.9,121.8 394.2,121.8 394.5,121.8 394.7,121.8 395.0,121.8 395.3,121.8 395.5,121.8 395.8,121.8 396.1,121.8 396.3,121.8 396.6,121.8 396.9,121.8 397.1,121.8 397.4,121.8 397.7,121.8 397.9,121.8 398.2,121.8 398.5,121.8 398.7,121.8 399.0,121.8 399.3,121.8 399.5,121.8 399.8,121.8 400.1,121.8 400.3,121.8 400.6,121.8 400.9,121.8 401.1,121.8 401.4,121.8 401.7,121.8 401.9,121.8 402.2,121.8 402.5,121.8 402.7,121.8 403.0,121.8 403.3,121.8 403.5,121.8 403.8,121.8 404.1,121.8 404.3,121.8 404.6,121.8 404.9,121.8 405.1,121.8 405.4,121.8 405.7,121.8 405.9,121.8 406.2,121.8 406.5,121.8 406.7,121.8 407.0,121.8 407.3,121.8 407.5,121.8 407.8,121.8 408.1,121.8 408.3,121.8 408.6,121.8 408.9,121.8 409.1,121.8 409.4,121.8 409.7,121.8 409.9,121.8 410.2,121.8 410.5,121.8 410.7,121.8 411.0,121.8 411.3,121.8 411.5,121.8 411.8,121.8 412.1,121.8 412.3,121.8 412.6,121.8 412.9,121.8 413.1,121.8 413.4,121.8 413.7,121.8 413.9,121.8 414.2,121.8 414.5,121.8 414.7,121.8 415.0,121.8 415.3,121.8 415.5,121.8 415.8,121.8 416.1,121.8 416.3,121.8 416.6,121.8 416.9,121.8 417.1,121.8 417.4,121.8 417.6,121.8 417.9,121.8 418.2,121.8 418.4,121.8 418.7,121.8 419.0,121.8 419.2,121.8 419.5,121.8 419.8,121.8 420.0,121.8 420.3,121.8 420.6,121.8 420.8,121.8 421.1,121.8 421.4,121.8 421.6,121.8 421.9,121.8 422.2,121.8 422.4,121.8 422.7,121.8 423.0,121.8 423.2,121.8 423.5,121.8 423.8,121.8 424.0,121.8 424.3,121.8 424.6,121.8 424.8,121.8 425.1,121.8 425.4,121.8 425.6,121.8 425.9,121.8 426.2,121.8 426.4,121.8 426.7,121.8 427.0,121.8 427.2,121.8 427.5,121.8 427.8,121.8 428.0,121.8 428.3,121.8 428.6,121.8 428.8,121.8 429.1,121.8 429.4,121.8 429.6,121.8 429.9,121.8 430.2,121.8 430.4,121.8 430.7,121.8 431.0,121.8 431.2,121.8 431.5,121.8 431.8,121.8 432.0,121.8 432.3,121.8 432.6,121.8 432.8,121.8 433.1,121.8 433.4,121.8 433.6,121.8 433.9,121.8 434.2,121.8 434.4,121.8 434.7,121.8 435.0,121.8 435.2,121.8 435.5,121.8 435.8,121.8 436.0,121.8 436.3,121.8 436.6,121.8 436.8,121.8 437.1,121.8 437.4,121.8 437.6,121.8 437.9,121.8 438.2,121.8 438.4,121.8 438.7,121.8 439.0,121.8 439.2,121.8 439.5,121.8 439.8,121.8 440.0,121.8 440.3,121.8 440.6,121.8 440.8,121.8 441.1,121.8 441.4,121.8 441.6,121.8 441.9,40.2 442.2,40.2 442.4,40.2 442.7,40.2 443.0,40.2 443.2,40.2 443.5,40.2 443.8,40.2 444.0,40.2 444.3,40.2 444.6,40.2 444.8,40.2 445.1,40.2 445.4,40.2 445.6,40.2 445.9,40.2 446.2,40.2 446.4,40.2 446.7,40.2 447.0,40.2 447.2,40.2 447.5,40.2 447.8,40.2 448.0,121.8 448.3,121.8 448.6,121.8 448.8,121.8 449.1,121.8 449.4,121.8 449.6,121.8 449.9,121.8 450.2,121.8 450.4,121.8 450.7,121.8 451.0,121.8 451.2,121.8 451.5,121.8 451.8,121.8 452.0,121.8 452.3,121.8 452.6,121.8 452.8,121.8 453.1,121.8 453.4,121.8 453.6,121.8 453.9,121.8 454.2,121.8 454.4,121.8 454.7,121.8 455.0,121.8 455.2,121.8 455.5,121.8 455.8,121.8 456.0,121.8 456.3,121.8 456.6,121.8 456.8,121.8 457.1,121.8 457.4,121.8 457.6,121.8 457.9,121.8 458.2,121.8 458.4,121.8 458.7,121.8 459.0,121.8 459.2,121.8 459.5,121.8 459.8,121.8 460.0,121.8 460.3,121.8 460.6,121.8 460.8,121.8 461.1,121.8 461.4,121.8 461.6,121.8 461.9,121.8 462.2,121.8 462.4,121.8 462.7,121.8 463.0,121.8 463.2,121.8 463.5,121.8 463.8,121.8 464.0,121.8 464.3,121.8 464.6,121.8 464.8,121.8 465.1,121.8 465.4,121.8 465.6,121.8 465.9,121.8 466.2,121.8 466.4,121.8 466.7,121.8 467.0,121.8 467.2,121.8 467.5,121.8 467.8,121.8 468.0,121.8 468.3,121.8 468.6,121.8 468.8,121.8 469.1,121.8 469.4,121.8 469.6,121.8 469.9,121.8 470.2,121.8 470.4,121.8 470.7,121.8 471.0,121.8 471.2,121.8 471.5,121.8 471.8,121.8 472.0,121.8 472.3,121.8 472.5,121.8 472.8,121.8 473.1,121.8 473.3,121.8 473.6,121.8 473.9,121.8 474.1,121.8 474.4,121.8 474.7,121.8 474.9,121.8 475.2,121.8 475.5,121.8 475.7,121.8 476.0,121.8 476.3,121.8 476.5,121.8 476.8,121.8 477.1,121.8 477.3,121.8 477.6,121.8 477.9,121.8 478.1,121.8 478.4,121.8 478.7,121.8 478.9,121.8 479.2,121.8 479.5,121.8 479.7,121.8 480.0,121.8 480.3,121.8 480.5,121.8 480.8,121.8 481.1,121.8 481.3,121.8 481.6,121.8 481.9,121.8 482.1,121.8 482.4,121.8 482.7,121.8 482.9,121.8 483.2,121.8 483.5,121.8 483.7,121.8 484.0,121.8 484.3,121.8 484.5,121.8 484.8,121.8 485.1,121.8 485.3,121.8 485.6,121.8 485.9,121.8 486.1,121.8 486.4,121.8 486.7,121.8 486.9,121.8 487.2,121.8 487.5,121.8 487.7,121.8 488.0,121.8 488.3,121.8 488.5,121.8 488.8,121.8 489.1,121.8 489.3,121.8 489.6,121.8 489.9,121.8 490.1,121.8 490.4,121.8 490.7,121.8 490.9,121.8 491.2,121.8 491.5,121.8 491.7,121.8 492.0,121.8 492.3,121.8 492.5,121.8 492.8,121.8 493.1,121.8 493.3,121.8 493.6,121.8 493.9,121.8 494.1,121.8 494.4,121.8 494.7,121.8 494.9,121.8 495.2,121.8 495.5,121.8 495.7,121.8 496.0,121.8 496.3,121.8 496.5,121.8 496.8,121.8 497.1,121.8 497.3,121.8 497.6,121.8 497.9,121.8 498.1,121.8 498.4,121.8 498.7,121.8 498.9,121.8 499.2,121.8 499.5,121.8 499.7,121.8 500.0,40.2 500.3,40.2 500.5,40.2 500.8,40.2 501.1,40.2 501.3,40.2 501.6,40.2 501.9,40.2 502.1,40.2 502.4,40.2 502.7,40.2 502.9,40.2 503.2,40.2 503.5,40.2 503.7,40.2 504.0,40.2 504.3,40.2 504.5,40.2 504.8,40.2 505.1,40.2 505.3,40.2 505.6,40.2 505.9,40.2 506.1,40.2 506.4,40.2 506.7,40.2 506.9,40.2 507.2,40.2 507.5,40.2 507.7,40.2 508.0,40.2 508.3,40.2 508.5,40.2 508.8,40.2 509.1,40.2 509.3,121.8 509.6,121.8 509.9,121.8 510.1,121.8 510.4,121.8 510.7,121.8 510.9,121.8 511.2,121.8 511.5,121.8 511.7,121.8 512.0,121.8 512.3,121.8 512.5,121.8 512.8,121.8 513.1,121.8 513.3,121.8 513.6,121.8 513.9,121.8 514.1,121.8 514.4,121.8 514.7,121.8 514.9,121.8 515.2,121.8 515.5,121.8 515.7,121.8 516.0,121.8 516.3,121.8 516.5,121.8 516.8,121.8 517.1,121.8 517.3,121.8 517.6,121.8 517.9,121.8 518.1,121.8 518.4,121.8 518.7,121.8 518.9,121.8 519.2,121.8 519.5,121.8 519.7,121.8 520.0,121.8 520.3,121.8 520.5,121.8 520.8,121.8 521.1,121.8 521.3,121.8 521.6,121.8 521.9,121.8 522.1,121.8 522.4,121.8 522.7,121.8 522.9,121.8 523.2,121.8 523.5,121.8 523.7,121.8 524.0,121.8 524.3,121.8 524.5,121.8 524.8,121.8 525.1,121.8 525.3,121.8 525.6,121.8 525.9,121.8 526.1,121.8 526.4,121.8 526.6,121.8 526.9,121.8 527.2,121.8 527.4,121.8 527.7,121.8 528.0,121.8 528.2,121.8 528.5,121.8 528.8,121.8 529.0,121.8 529.3,121.8 529.6,121.8 529.8,121.8 530.1,121.8 530.4,121.8 530.6,121.8 530.9,121.8 531.2,121.8 531.4,121.8 531.7,121.8 532.0,121.8 532.2,121.8 532.5,121.8 532.8,121.8 533.0,121.8 533.3,121.8 533.6,121.8 533.8,121.8 534.1,121.8 534.4,121.8 534.6,121.8 534.9,121.8 535.2,121.8 535.4,121.8 535.7,121.8 536.0,121.8 536.2,121.8 536.5,121.8 536.8,121.8 537.0,121.8 537.3,121.8 537.6,121.8 537.8,121.8 538.1,121.8 538.4,121.8 538.6,121.8 538.9,121.8 539.2,121.8 539.4,121.8 539.7,121.8 540.0,121.8 540.2,121.8 540.5,121.8 540.8,121.8 541.0,121.8 541.3,121.8 541.6,121.8 541.8,121.8 542.1,121.8 542.4,121.8 542.6,121.8 542.9,121.8 543.2,121.8 543.4,121.8 543.7,121.8 544.0,121.8 544.2,121.8 544.5,121.8 544.8,121.8 545.0,121.8 545.3,121.8 545.6,121.8 545.8,121.8 546.1,121.8 546.4,121.8 546.6,121.8 546.9,121.8 547.2,121.8 547.4,121.8 547.7,121.8 548.0,121.8 548.2,121.8 548.5,121.8 548.8,121.8 549.0,121.8 549.3,121.8 549.6,121.8 549.8,121.8 550.1,121.8 550.4,121.8 550.6,121.8 550.9,121.8 551.2,121.8 551.4,121.8 551.7,121.8 552.0,121.8 552.2,121.8 552.5,121.8 552.8,121.8 553.0,121.8 553.3,121.8 553.6,121.8 553.8,121.8 554.1,40.2 554.4,40.2 554.6,40.2 554.9,40.2 555.2,40.2 555.4,40.2 555.7,40.2 556.0,40.2 556.2,40.2 556.5,40.2 556.8,40.2 557.0,40.2 557.3,40.2 557.6,40.2 557.8,40.2 558.1,40.2 558.4,40.2 558.6,40.2 558.9,40.2 559.2,40.2 559.4,40.2 559.7,40.2 560.0,40.2 560.2,40.2 560.5,40.2 560.8,40.2 561.0,40.2 561.3,40.2 561.6,40.2 561.8,40.2 562.1,40.2 562.4,40.2 562.6,40.2 562.9,40.2 563.2,40.2 563.4,40.2 563.7,40.2 564.0,40.2 564.2,40.2 564.5,40.2 564.8,40.2 565.0,40.2 565.3,40.2 565.6,40.2 565.8,40.2 566.1,40.2 566.4,40.2 566.6,40.2 566.9,40.2 567.2,40.2 567.4,40.2 567.7,40.2 568.0,40.2 568.2,40.2 568.5,40.2 568.8,40.2 569.0,40.2 569.3,40.2 569.6,40.2 569.8,40.2 570.1,40.2 570.4,40.2 570.6,40.2 570.9,40.2 571.2,40.2 571.4,40.2 571.7,40.2 572.0,40.2 572.2,40.2 572.5,40.2 572.8,40.2 573.0,40.2 573.3,40.2 573.6,40.2 573.8,40.2 574.1,40.2 574.4,40.2 574.6,40.2 574.9,40.2 575.2,40.2 575.4,40.2 575.7,40.2 576.0,121.8 576.2,121.8 576.5,121.8 576.8,121.8 577.0,121.8 577.3,121.8 577.6,121.8 577.8,121.8 578.1,121.8 578.4,121.8 578.6,121.8 578.9,121.8 579.2,121.8 579.4,121.8 579.7,121.8 580.0,121.8 580.2,121.8 580.5,121.8 580.8,121.8 581.0,121.8 581.3,121.8 581.5,121.8 581.8,121.8 582.1,121.8 582.3,121.8 582.6,121.8 582.9,121.8 583.1,121.8 583.4,121.8 583.7,121.8 583.9,121.8 584.2,121.8 584.5,121.8 584.7,121.8 585.0,121.8 585.3,121.8 585.5,121.8 585.8,121.8 586.1,121.8 586.3,121.8 586.6,121.8 586.9,121.8 587.1,121.8 587.4,121.8 587.7,121.8 587.9,121.8 588.2,121.8 588.5,121.8 588.7,121.8 589.0,121.8 589.3,121.8 589.5,121.8 589.8,121.8 590.1,121.8 590.3,121.8 590.6,121.8 590.9,121.8 591.1,121.8 591.4,121.8 591.7,121.8 591.9,121.8 592.2,121.8 592.5,121.8 592.7,121.8 593.0,121.8" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="60.0" y1="241.0" x2="623.0" y2="241.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,241.0 619.0,238.0 619.0,244.0" fill="currentColor"/>
+<line x1="60.0" y1="298.0" x2="60.0" y2="178.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,176.0 57.0,182.0 63.0,182.0" fill="currentColor"/>
+<text x="631.0" y="241.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="326.5" y1="238.0" x2="326.5" y2="244.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="326.5" y="254.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="593.0" y1="238.0" x2="593.0" y2="244.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="593.0" y="254.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="57.0" y1="200.2" x2="63.0" y2="200.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="200.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<line x1="57.0" y1="281.8" x2="63.0" y2="281.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="281.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc</text>
+<polyline points="60.0,241.0 60.3,241.0 60.5,241.0 60.8,241.0 61.1,241.0 61.3,241.0 61.6,241.0 61.9,241.0 62.1,241.0 62.4,241.0 62.7,241.0 62.9,241.0 63.2,241.0 63.5,241.0 63.7,241.0 64.0,241.0 64.3,241.0 64.5,241.0 64.8,241.0 65.1,241.0 65.3,241.0 65.6,241.0 65.9,241.0 66.1,241.0 66.4,241.0 66.7,241.0 66.9,241.0 67.2,241.0 67.5,241.0 67.7,241.0 68.0,241.0 68.3,241.0 68.5,241.0 68.8,241.0 69.1,241.0 69.3,241.0 69.6,241.0 69.9,241.0 70.1,241.0 70.4,241.0 70.7,241.0 70.9,241.0 71.2,241.0 71.5,241.0 71.7,241.0 72.0,241.0 72.3,241.0 72.5,241.0 72.8,241.0 73.1,200.2 73.3,200.2 73.6,200.2 73.9,200.2 74.1,200.2 74.4,200.2 74.7,200.2 74.9,200.2 75.2,200.2 75.5,200.2 75.7,200.2 76.0,200.2 76.3,200.2 76.5,200.2 76.8,200.2 77.1,200.2 77.3,241.0 77.6,241.0 77.9,241.0 78.1,241.0 78.4,241.0 78.7,241.0 78.9,241.0 79.2,241.0 79.5,241.0 79.7,241.0 80.0,241.0 80.3,241.0 80.5,241.0 80.8,241.0 81.1,241.0 81.3,241.0 81.6,241.0 81.9,241.0 82.1,241.0 82.4,241.0 82.7,241.0 82.9,241.0 83.2,241.0 83.5,241.0 83.7,241.0 84.0,241.0 84.3,241.0 84.5,241.0 84.8,241.0 85.1,241.0 85.3,241.0 85.6,241.0 85.9,241.0 86.1,241.0 86.4,241.0 86.7,241.0 86.9,241.0 87.2,241.0 87.5,241.0 87.7,241.0 88.0,241.0 88.2,241.0 88.5,241.0 88.8,241.0 89.0,241.0 89.3,241.0 89.6,241.0 89.8,241.0 90.1,241.0 90.4,241.0 90.6,241.0 90.9,241.0 91.2,241.0 91.4,241.0 91.7,241.0 92.0,241.0 92.2,241.0 92.5,241.0 92.8,241.0 93.0,241.0 93.3,241.0 93.6,241.0 93.8,241.0 94.1,241.0 94.4,241.0 94.6,241.0 94.9,241.0 95.2,241.0 95.4,241.0 95.7,241.0 96.0,241.0 96.2,241.0 96.5,241.0 96.8,241.0 97.0,241.0 97.3,241.0 97.6,241.0 97.8,241.0 98.1,241.0 98.4,241.0 98.6,241.0 98.9,241.0 99.2,200.2 99.4,200.2 99.7,200.2 100.0,200.2 100.2,200.2 100.5,200.2 100.8,200.2 101.0,200.2 101.3,200.2 101.6,200.2 101.8,200.2 102.1,200.2 102.4,200.2 102.6,200.2 102.9,200.2 103.2,200.2 103.4,200.2 103.7,200.2 104.0,200.2 104.2,200.2 104.5,200.2 104.8,200.2 105.0,200.2 105.3,200.2 105.6,200.2 105.8,200.2 106.1,200.2 106.4,200.2 106.6,200.2 106.9,200.2 107.2,200.2 107.4,200.2 107.7,200.2 108.0,200.2 108.2,200.2 108.5,200.2 108.8,200.2 109.0,200.2 109.3,200.2 109.6,200.2 109.8,200.2 110.1,200.2 110.4,200.2 110.6,200.2 110.9,200.2 111.2,241.0 111.4,241.0 111.7,241.0 112.0,241.0 112.2,241.0 112.5,241.0 112.8,241.0 113.0,241.0 113.3,241.0 113.6,241.0 113.8,241.0 114.1,241.0 114.4,241.0 114.6,241.0 114.9,241.0 115.2,241.0 115.4,241.0 115.7,241.0 116.0,241.0 116.2,241.0 116.5,241.0 116.8,241.0 117.0,241.0 117.3,241.0 117.6,241.0 117.8,241.0 118.1,241.0 118.4,241.0 118.6,241.0 118.9,241.0 119.2,241.0 119.4,241.0 119.7,241.0 120.0,241.0 120.2,241.0 120.5,241.0 120.8,241.0 121.0,241.0 121.3,241.0 121.6,241.0 121.8,241.0 122.1,241.0 122.4,241.0 122.6,241.0 122.9,241.0 123.2,241.0 123.4,241.0 123.7,241.0 124.0,241.0 124.2,241.0 124.5,241.0 124.8,241.0 125.0,241.0 125.3,241.0 125.6,241.0 125.8,200.2 126.1,200.2 126.4,200.2 126.6,200.2 126.9,200.2 127.2,200.2 127.4,200.2 127.7,200.2 128.0,200.2 128.2,200.2 128.5,200.2 128.8,200.2 129.0,200.2 129.3,200.2 129.6,200.2 129.8,200.2 130.1,200.2 130.4,200.2 130.6,200.2 130.9,200.2 131.2,200.2 131.4,200.2 131.7,200.2 132.0,200.2 132.2,200.2 132.5,200.2 132.8,200.2 133.0,200.2 133.3,200.2 133.6,200.2 133.8,200.2 134.1,200.2 134.4,200.2 134.6,200.2 134.9,200.2 135.2,200.2 135.4,200.2 135.7,200.2 136.0,200.2 136.2,200.2 136.5,200.2 136.8,200.2 137.0,200.2 137.3,200.2 137.6,200.2 137.8,200.2 138.1,200.2 138.4,200.2 138.6,200.2 138.9,200.2 139.2,200.2 139.4,200.2 139.7,200.2 140.0,200.2 140.2,200.2 140.5,200.2 140.8,200.2 141.0,200.2 141.3,200.2 141.6,200.2 141.8,200.2 142.1,200.2 142.3,200.2 142.6,200.2 142.9,200.2 143.1,200.2 143.4,200.2 143.7,200.2 143.9,241.0 144.2,241.0 144.5,241.0 144.7,241.0 145.0,241.0 145.3,241.0 145.5,241.0 145.8,241.0 146.1,241.0 146.3,241.0 146.6,241.0 146.9,241.0 147.1,241.0 147.4,241.0 147.7,241.0 147.9,241.0 148.2,241.0 148.5,241.0 148.7,241.0 149.0,241.0 149.3,241.0 149.5,241.0 149.8,241.0 150.1,241.0 150.3,241.0 150.6,241.0 150.9,241.0 151.1,241.0 151.4,241.0 151.7,241.0 151.9,241.0 152.2,241.0 152.5,241.0 152.7,241.0 153.0,241.0 153.3,200.2 153.5,200.2 153.8,200.2 154.1,200.2 154.3,200.2 154.6,200.2 154.9,200.2 155.1,200.2 155.4,200.2 155.7,200.2 155.9,200.2 156.2,200.2 156.5,200.2 156.7,200.2 157.0,200.2 157.3,200.2 157.5,200.2 157.8,200.2 158.1,200.2 158.3,200.2 158.6,200.2 158.9,200.2 159.1,200.2 159.4,200.2 159.7,200.2 159.9,200.2 160.2,200.2 160.5,200.2 160.7,200.2 161.0,200.2 161.3,200.2 161.5,200.2 161.8,200.2 162.1,200.2 162.3,200.2 162.6,200.2 162.9,200.2 163.1,200.2 163.4,200.2 163.7,200.2 163.9,200.2 164.2,200.2 164.5,200.2 164.7,200.2 165.0,200.2 165.3,200.2 165.5,200.2 165.8,200.2 166.1,200.2 166.3,200.2 166.6,200.2 166.9,200.2 167.1,200.2 167.4,200.2 167.7,200.2 167.9,200.2 168.2,200.2 168.5,200.2 168.7,200.2 169.0,200.2 169.3,200.2 169.5,200.2 169.8,200.2 170.1,200.2 170.3,200.2 170.6,200.2 170.9,200.2 171.1,200.2 171.4,200.2 171.7,200.2 171.9,200.2 172.2,200.2 172.5,200.2 172.7,200.2 173.0,200.2 173.3,200.2 173.5,200.2 173.8,200.2 174.1,200.2 174.3,200.2 174.6,200.2 174.9,200.2 175.1,200.2 175.4,241.0 175.7,241.0 175.9,241.0 176.2,241.0 176.5,241.0 176.7,241.0 177.0,241.0 177.3,241.0 177.5,241.0 177.8,241.0 178.1,241.0 178.3,241.0 178.6,241.0 178.9,241.0 179.1,241.0 179.4,241.0 179.7,241.0 179.9,241.0 180.2,241.0 180.5,241.0 180.7,241.0 181.0,241.0 181.3,241.0 181.5,200.2 181.8,200.2 182.1,200.2 182.3,200.2 182.6,200.2 182.9,200.2 183.1,200.2 183.4,200.2 183.7,200.2 183.9,200.2 184.2,200.2 184.5,200.2 184.7,200.2 185.0,200.2 185.3,200.2 185.5,200.2 185.8,200.2 186.1,200.2 186.3,200.2 186.6,200.2 186.9,200.2 187.1,200.2 187.4,200.2 187.7,200.2 187.9,200.2 188.2,200.2 188.5,200.2 188.7,200.2 189.0,200.2 189.3,200.2 189.5,200.2 189.8,200.2 190.1,200.2 190.3,200.2 190.6,200.2 190.9,200.2 191.1,200.2 191.4,200.2 191.7,200.2 191.9,200.2 192.2,200.2 192.5,200.2 192.7,200.2 193.0,200.2 193.3,200.2 193.5,200.2 193.8,200.2 194.1,200.2 194.3,200.2 194.6,200.2 194.9,200.2 195.1,200.2 195.4,200.2 195.7,200.2 195.9,200.2 196.2,200.2 196.5,200.2 196.7,200.2 197.0,200.2 197.2,200.2 197.5,200.2 197.8,200.2 198.0,200.2 198.3,200.2 198.6,200.2 198.8,200.2 199.1,200.2 199.4,200.2 199.6,200.2 199.9,200.2 200.2,200.2 200.4,200.2 200.7,200.2 201.0,200.2 201.2,200.2 201.5,200.2 201.8,200.2 202.0,200.2 202.3,200.2 202.6,200.2 202.8,200.2 203.1,200.2 203.4,200.2 203.6,200.2 203.9,200.2 204.2,200.2 204.4,200.2 204.7,200.2 205.0,200.2 205.2,241.0 205.5,241.0 205.8,241.0 206.0,241.0 206.3,241.0 206.6,241.0 206.8,241.0 207.1,241.0 207.4,241.0 207.6,241.0 207.9,241.0 208.2,241.0 208.4,241.0 208.7,241.0 209.0,241.0 209.2,241.0 209.5,241.0 209.8,241.0 210.0,241.0 210.3,241.0 210.6,241.0 210.8,241.0 211.1,241.0 211.4,200.2 211.6,200.2 211.9,200.2 212.2,200.2 212.4,200.2 212.7,200.2 213.0,200.2 213.2,200.2 213.5,200.2 213.8,200.2 214.0,200.2 214.3,200.2 214.6,200.2 214.8,200.2 215.1,200.2 215.4,200.2 215.6,200.2 215.9,200.2 216.2,200.2 216.4,200.2 216.7,200.2 217.0,200.2 217.2,200.2 217.5,200.2 217.8,200.2 218.0,200.2 218.3,200.2 218.6,200.2 218.8,200.2 219.1,200.2 219.4,200.2 219.6,200.2 219.9,200.2 220.2,200.2 220.4,200.2 220.7,200.2 221.0,200.2 221.2,200.2 221.5,200.2 221.8,200.2 222.0,200.2 222.3,200.2 222.6,200.2 222.8,200.2 223.1,200.2 223.4,200.2 223.6,200.2 223.9,200.2 224.2,200.2 224.4,200.2 224.7,200.2 225.0,200.2 225.2,200.2 225.5,200.2 225.8,200.2 226.0,200.2 226.3,200.2 226.6,200.2 226.8,200.2 227.1,200.2 227.4,200.2 227.6,200.2 227.9,200.2 228.2,200.2 228.4,200.2 228.7,200.2 229.0,200.2 229.2,200.2 229.5,200.2 229.8,200.2 230.0,200.2 230.3,200.2 230.6,200.2 230.8,200.2 231.1,200.2 231.4,200.2 231.6,200.2 231.9,200.2 232.2,200.2 232.4,200.2 232.7,200.2 233.0,200.2 233.2,200.2 233.5,241.0 233.8,241.0 234.0,241.0 234.3,241.0 234.6,241.0 234.8,241.0 235.1,241.0 235.4,241.0 235.6,241.0 235.9,241.0 236.2,241.0 236.4,241.0 236.7,241.0 237.0,241.0 237.2,241.0 237.5,241.0 237.8,241.0 238.0,241.0 238.3,241.0 238.6,241.0 238.8,241.0 239.1,241.0 239.4,241.0 239.6,241.0 239.9,241.0 240.2,241.0 240.4,241.0 240.7,241.0 241.0,241.0 241.2,241.0 241.5,241.0 241.8,241.0 242.0,241.0 242.3,241.0 242.6,241.0 242.8,200.2 243.1,200.2 243.4,200.2 243.6,200.2 243.9,200.2 244.2,200.2 244.4,200.2 244.7,200.2 245.0,200.2 245.2,200.2 245.5,200.2 245.8,200.2 246.0,200.2 246.3,200.2 246.6,200.2 246.8,200.2 247.1,200.2 247.4,200.2 247.6,200.2 247.9,200.2 248.2,200.2 248.4,200.2 248.7,200.2 249.0,200.2 249.2,200.2 249.5,200.2 249.8,200.2 250.0,200.2 250.3,200.2 250.6,200.2 250.8,200.2 251.1,200.2 251.4,200.2 251.6,200.2 251.9,200.2 252.1,200.2 252.4,200.2 252.7,200.2 252.9,200.2 253.2,200.2 253.5,200.2 253.7,200.2 254.0,200.2 254.3,200.2 254.5,200.2 254.8,200.2 255.1,200.2 255.3,200.2 255.6,200.2 255.9,200.2 256.1,200.2 256.4,200.2 256.7,200.2 256.9,200.2 257.2,200.2 257.5,200.2 257.7,200.2 258.0,200.2 258.3,200.2 258.5,200.2 258.8,200.2 259.1,200.2 259.3,200.2 259.6,200.2 259.9,200.2 260.1,200.2 260.4,200.2 260.7,200.2 260.9,241.0 261.2,241.0 261.5,241.0 261.7,241.0 262.0,241.0 262.3,241.0 262.5,241.0 262.8,241.0 263.1,241.0 263.3,241.0 263.6,241.0 263.9,241.0 264.1,241.0 264.4,241.0 264.7,241.0 264.9,241.0 265.2,241.0 265.5,241.0 265.7,241.0 266.0,241.0 266.3,241.0 266.5,241.0 266.8,241.0 267.1,241.0 267.3,241.0 267.6,241.0 267.9,241.0 268.1,241.0 268.4,241.0 268.7,241.0 268.9,241.0 269.2,241.0 269.5,241.0 269.7,241.0 270.0,241.0 270.3,241.0 270.5,241.0 270.8,241.0 271.1,241.0 271.3,241.0 271.6,241.0 271.9,241.0 272.1,241.0 272.4,241.0 272.7,241.0 272.9,241.0 273.2,241.0 273.5,241.0 273.7,241.0 274.0,241.0 274.3,241.0 274.5,241.0 274.8,241.0 275.1,241.0 275.3,241.0 275.6,200.2 275.9,200.2 276.1,200.2 276.4,200.2 276.7,200.2 276.9,200.2 277.2,200.2 277.5,200.2 277.7,200.2 278.0,200.2 278.3,200.2 278.5,200.2 278.8,200.2 279.1,200.2 279.3,200.2 279.6,200.2 279.9,200.2 280.1,200.2 280.4,200.2 280.7,200.2 280.9,200.2 281.2,200.2 281.5,200.2 281.7,200.2 282.0,200.2 282.3,200.2 282.5,200.2 282.8,200.2 283.1,200.2 283.3,200.2 283.6,200.2 283.9,200.2 284.1,200.2 284.4,200.2 284.7,200.2 284.9,200.2 285.2,200.2 285.5,200.2 285.7,200.2 286.0,200.2 286.3,200.2 286.5,200.2 286.8,200.2 287.1,200.2 287.3,200.2 287.6,241.0 287.9,241.0 288.1,241.0 288.4,241.0 288.7,241.0 288.9,241.0 289.2,241.0 289.5,241.0 289.7,241.0 290.0,241.0 290.3,241.0 290.5,241.0 290.8,241.0 291.1,241.0 291.3,241.0 291.6,241.0 291.9,241.0 292.1,241.0 292.4,241.0 292.7,241.0 292.9,241.0 293.2,241.0 293.5,241.0 293.7,241.0 294.0,241.0 294.3,241.0 294.5,241.0 294.8,241.0 295.1,241.0 295.3,241.0 295.6,241.0 295.9,241.0 296.1,241.0 296.4,241.0 296.7,241.0 296.9,241.0 297.2,241.0 297.5,241.0 297.7,241.0 298.0,241.0 298.3,241.0 298.5,241.0 298.8,241.0 299.1,241.0 299.3,241.0 299.6,241.0 299.9,241.0 300.1,241.0 300.4,241.0 300.7,241.0 300.9,241.0 301.2,241.0 301.5,241.0 301.7,241.0 302.0,241.0 302.3,241.0 302.5,241.0 302.8,241.0 303.1,241.0 303.3,241.0 303.6,241.0 303.9,241.0 304.1,241.0 304.4,241.0 304.7,241.0 304.9,241.0 305.2,241.0 305.5,241.0 305.7,241.0 306.0,241.0 306.3,241.0 306.5,241.0 306.8,241.0 307.1,241.0 307.3,241.0 307.6,241.0 307.8,241.0 308.1,241.0 308.4,241.0 308.6,241.0 308.9,241.0 309.2,241.0 309.4,200.2 309.7,200.2 310.0,200.2 310.2,200.2 310.5,200.2 310.8,200.2 311.0,200.2 311.3,200.2 311.6,200.2 311.8,200.2 312.1,200.2 312.4,200.2 312.6,200.2 312.9,200.2 313.2,200.2 313.4,200.2 313.7,241.0 314.0,241.0 314.2,241.0 314.5,241.0 314.8,241.0 315.0,241.0 315.3,241.0 315.6,241.0 315.8,241.0 316.1,241.0 316.4,241.0 316.6,241.0 316.9,241.0 317.2,241.0 317.4,241.0 317.7,241.0 318.0,241.0 318.2,241.0 318.5,241.0 318.8,241.0 319.0,241.0 319.3,241.0 319.6,241.0 319.8,241.0 320.1,241.0 320.4,241.0 320.6,241.0 320.9,241.0 321.2,241.0 321.4,241.0 321.7,241.0 322.0,241.0 322.2,241.0 322.5,241.0 322.8,241.0 323.0,241.0 323.3,241.0 323.6,241.0 323.8,241.0 324.1,241.0 324.4,241.0 324.6,241.0 324.9,241.0 325.2,241.0 325.4,241.0 325.7,241.0 326.0,241.0 326.2,241.0 326.5,241.0 326.8,241.0 327.0,241.0 327.3,241.0 327.6,241.0 327.8,241.0 328.1,241.0 328.4,241.0 328.6,241.0 328.9,241.0 329.2,241.0 329.4,241.0 329.7,241.0 330.0,241.0 330.2,241.0 330.5,241.0 330.8,241.0 331.0,241.0 331.3,241.0 331.6,241.0 331.8,241.0 332.1,241.0 332.4,241.0 332.6,241.0 332.9,241.0 333.2,241.0 333.4,241.0 333.7,241.0 334.0,241.0 334.2,241.0 334.5,241.0 334.8,241.0 335.0,241.0 335.3,241.0 335.6,241.0 335.8,241.0 336.1,241.0 336.4,241.0 336.6,241.0 336.9,241.0 337.2,241.0 337.4,241.0 337.7,241.0 338.0,241.0 338.2,241.0 338.5,241.0 338.8,241.0 339.0,241.0 339.3,241.0 339.6,281.8 339.8,281.8 340.1,281.8 340.4,281.8 340.6,281.8 340.9,281.8 341.2,281.8 341.4,281.8 341.7,281.8 342.0,281.8 342.2,281.8 342.5,281.8 342.8,281.8 343.0,281.8 343.3,281.8 343.6,281.8 343.8,241.0 344.1,241.0 344.4,241.0 344.6,241.0 344.9,241.0 345.2,241.0 345.4,241.0 345.7,241.0 346.0,241.0 346.2,241.0 346.5,241.0 346.8,241.0 347.0,241.0 347.3,241.0 347.6,241.0 347.8,241.0 348.1,241.0 348.4,241.0 348.6,241.0 348.9,241.0 349.2,241.0 349.4,241.0 349.7,241.0 350.0,241.0 350.2,241.0 350.5,241.0 350.8,241.0 351.0,241.0 351.3,241.0 351.6,241.0 351.8,241.0 352.1,241.0 352.4,241.0 352.6,241.0 352.9,241.0 353.2,241.0 353.4,241.0 353.7,241.0 354.0,241.0 354.2,241.0 354.5,241.0 354.8,241.0 355.0,241.0 355.3,241.0 355.6,241.0 355.8,241.0 356.1,241.0 356.4,241.0 356.6,241.0 356.9,241.0 357.2,241.0 357.4,241.0 357.7,241.0 358.0,241.0 358.2,241.0 358.5,241.0 358.8,241.0 359.0,241.0 359.3,241.0 359.6,241.0 359.8,241.0 360.1,241.0 360.4,241.0 360.6,241.0 360.9,241.0 361.2,241.0 361.4,241.0 361.7,241.0 362.0,241.0 362.2,241.0 362.5,241.0 362.7,241.0 363.0,241.0 363.3,241.0 363.5,241.0 363.8,241.0 364.1,241.0 364.3,241.0 364.6,241.0 364.9,241.0 365.1,241.0 365.4,241.0 365.7,281.8 365.9,281.8 366.2,281.8 366.5,281.8 366.7,281.8 367.0,281.8 367.3,281.8 367.5,281.8 367.8,281.8 368.1,281.8 368.3,281.8 368.6,281.8 368.9,281.8 369.1,281.8 369.4,281.8 369.7,281.8 369.9,281.8 370.2,281.8 370.5,281.8 370.7,281.8 371.0,281.8 371.3,281.8 371.5,281.8 371.8,281.8 372.1,281.8 372.3,281.8 372.6,281.8 372.9,281.8 373.1,281.8 373.4,281.8 373.7,281.8 373.9,281.8 374.2,281.8 374.5,281.8 374.7,281.8 375.0,281.8 375.3,281.8 375.5,281.8 375.8,281.8 376.1,281.8 376.3,281.8 376.6,281.8 376.9,281.8 377.1,281.8 377.4,281.8 377.7,241.0 377.9,241.0 378.2,241.0 378.5,241.0 378.7,241.0 379.0,241.0 379.3,241.0 379.5,241.0 379.8,241.0 380.1,241.0 380.3,241.0 380.6,241.0 380.9,241.0 381.1,241.0 381.4,241.0 381.7,241.0 381.9,241.0 382.2,241.0 382.5,241.0 382.7,241.0 383.0,241.0 383.3,241.0 383.5,241.0 383.8,241.0 384.1,241.0 384.3,241.0 384.6,241.0 384.9,241.0 385.1,241.0 385.4,241.0 385.7,241.0 385.9,241.0 386.2,241.0 386.5,241.0 386.7,241.0 387.0,241.0 387.3,241.0 387.5,241.0 387.8,241.0 388.1,241.0 388.3,241.0 388.6,241.0 388.9,241.0 389.1,241.0 389.4,241.0 389.7,241.0 389.9,241.0 390.2,241.0 390.5,241.0 390.7,241.0 391.0,241.0 391.3,241.0 391.5,241.0 391.8,241.0 392.1,241.0 392.3,281.8 392.6,281.8 392.9,281.8 393.1,281.8 393.4,281.8 393.7,281.8 393.9,281.8 394.2,281.8 394.5,281.8 394.7,281.8 395.0,281.8 395.3,281.8 395.5,281.8 395.8,281.8 396.1,281.8 396.3,281.8 396.6,281.8 396.9,281.8 397.1,281.8 397.4,281.8 397.7,281.8 397.9,281.8 398.2,281.8 398.5,281.8 398.7,281.8 399.0,281.8 399.3,281.8 399.5,281.8 399.8,281.8 400.1,281.8 400.3,281.8 400.6,281.8 400.9,281.8 401.1,281.8 401.4,281.8 401.7,281.8 401.9,281.8 402.2,281.8 402.5,281.8 402.7,281.8 403.0,281.8 403.3,281.8 403.5,281.8 403.8,281.8 404.1,281.8 404.3,281.8 404.6,281.8 404.9,281.8 405.1,281.8 405.4,281.8 405.7,281.8 405.9,281.8 406.2,281.8 406.5,281.8 406.7,281.8 407.0,281.8 407.3,281.8 407.5,281.8 407.8,281.8 408.1,281.8 408.3,281.8 408.6,281.8 408.9,281.8 409.1,281.8 409.4,281.8 409.7,281.8 409.9,281.8 410.2,281.8 410.5,241.0 410.7,241.0 411.0,241.0 411.3,241.0 411.5,241.0 411.8,241.0 412.1,241.0 412.3,241.0 412.6,241.0 412.9,241.0 413.1,241.0 413.4,241.0 413.7,241.0 413.9,241.0 414.2,241.0 414.5,241.0 414.7,241.0 415.0,241.0 415.3,241.0 415.5,241.0 415.8,241.0 416.1,241.0 416.3,241.0 416.6,241.0 416.9,241.0 417.1,241.0 417.4,241.0 417.6,241.0 417.9,241.0 418.2,241.0 418.4,241.0 418.7,241.0 419.0,241.0 419.2,241.0 419.5,241.0 419.8,281.8 420.0,281.8 420.3,281.8 420.6,281.8 420.8,281.8 421.1,281.8 421.4,281.8 421.6,281.8 421.9,281.8 422.2,281.8 422.4,281.8 422.7,281.8 423.0,281.8 423.2,281.8 423.5,281.8 423.8,281.8 424.0,281.8 424.3,281.8 424.6,281.8 424.8,281.8 425.1,281.8 425.4,281.8 425.6,281.8 425.9,281.8 426.2,281.8 426.4,281.8 426.7,281.8 427.0,281.8 427.2,281.8 427.5,281.8 427.8,281.8 428.0,281.8 428.3,281.8 428.6,281.8 428.8,281.8 429.1,281.8 429.4,281.8 429.6,281.8 429.9,281.8 430.2,281.8 430.4,281.8 430.7,281.8 431.0,281.8 431.2,281.8 431.5,281.8 431.8,281.8 432.0,281.8 432.3,281.8 432.6,281.8 432.8,281.8 433.1,281.8 433.4,281.8 433.6,281.8 433.9,281.8 434.2,281.8 434.4,281.8 434.7,281.8 435.0,281.8 435.2,281.8 435.5,281.8 435.8,281.8 436.0,281.8 436.3,281.8 436.6,281.8 436.8,281.8 437.1,281.8 437.4,281.8 437.6,281.8 437.9,281.8 438.2,281.8 438.4,281.8 438.7,281.8 439.0,281.8 439.2,281.8 439.5,281.8 439.8,281.8 440.0,281.8 440.3,281.8 440.6,281.8 440.8,281.8 441.1,281.8 441.4,281.8 441.6,281.8 441.9,241.0 442.2,241.0 442.4,241.0 442.7,241.0 443.0,241.0 443.2,241.0 443.5,241.0 443.8,241.0 444.0,241.0 444.3,241.0 444.6,241.0 444.8,241.0 445.1,241.0 445.4,241.0 445.6,241.0 445.9,241.0 446.2,241.0 446.4,241.0 446.7,241.0 447.0,241.0 447.2,241.0 447.5,241.0 447.8,241.0 448.0,281.8 448.3,281.8 448.6,281.8 448.8,281.8 449.1,281.8 449.4,281.8 449.6,281.8 449.9,281.8 450.2,281.8 450.4,281.8 450.7,281.8 451.0,281.8 451.2,281.8 451.5,281.8 451.8,281.8 452.0,281.8 452.3,281.8 452.6,281.8 452.8,281.8 453.1,281.8 453.4,281.8 453.6,281.8 453.9,281.8 454.2,281.8 454.4,281.8 454.7,281.8 455.0,281.8 455.2,281.8 455.5,281.8 455.8,281.8 456.0,281.8 456.3,281.8 456.6,281.8 456.8,281.8 457.1,281.8 457.4,281.8 457.6,281.8 457.9,281.8 458.2,281.8 458.4,281.8 458.7,281.8 459.0,281.8 459.2,281.8 459.5,281.8 459.8,281.8 460.0,281.8 460.3,281.8 460.6,281.8 460.8,281.8 461.1,281.8 461.4,281.8 461.6,281.8 461.9,281.8 462.2,281.8 462.4,281.8 462.7,281.8 463.0,281.8 463.2,281.8 463.5,281.8 463.8,281.8 464.0,281.8 464.3,281.8 464.6,281.8 464.8,281.8 465.1,281.8 465.4,281.8 465.6,281.8 465.9,281.8 466.2,281.8 466.4,281.8 466.7,281.8 467.0,281.8 467.2,281.8 467.5,281.8 467.8,281.8 468.0,281.8 468.3,281.8 468.6,281.8 468.8,281.8 469.1,281.8 469.4,281.8 469.6,281.8 469.9,281.8 470.2,281.8 470.4,281.8 470.7,281.8 471.0,281.8 471.2,281.8 471.5,281.8 471.8,241.0 472.0,241.0 472.3,241.0 472.5,241.0 472.8,241.0 473.1,241.0 473.3,241.0 473.6,241.0 473.9,241.0 474.1,241.0 474.4,241.0 474.7,241.0 474.9,241.0 475.2,241.0 475.5,241.0 475.7,241.0 476.0,241.0 476.3,241.0 476.5,241.0 476.8,241.0 477.1,241.0 477.3,241.0 477.6,241.0 477.9,281.8 478.1,281.8 478.4,281.8 478.7,281.8 478.9,281.8 479.2,281.8 479.5,281.8 479.7,281.8 480.0,281.8 480.3,281.8 480.5,281.8 480.8,281.8 481.1,281.8 481.3,281.8 481.6,281.8 481.9,281.8 482.1,281.8 482.4,281.8 482.7,281.8 482.9,281.8 483.2,281.8 483.5,281.8 483.7,281.8 484.0,281.8 484.3,281.8 484.5,281.8 484.8,281.8 485.1,281.8 485.3,281.8 485.6,281.8 485.9,281.8 486.1,281.8 486.4,281.8 486.7,281.8 486.9,281.8 487.2,281.8 487.5,281.8 487.7,281.8 488.0,281.8 488.3,281.8 488.5,281.8 488.8,281.8 489.1,281.8 489.3,281.8 489.6,281.8 489.9,281.8 490.1,281.8 490.4,281.8 490.7,281.8 490.9,281.8 491.2,281.8 491.5,281.8 491.7,281.8 492.0,281.8 492.3,281.8 492.5,281.8 492.8,281.8 493.1,281.8 493.3,281.8 493.6,281.8 493.9,281.8 494.1,281.8 494.4,281.8 494.7,281.8 494.9,281.8 495.2,281.8 495.5,281.8 495.7,281.8 496.0,281.8 496.3,281.8 496.5,281.8 496.8,281.8 497.1,281.8 497.3,281.8 497.6,281.8 497.9,281.8 498.1,281.8 498.4,281.8 498.7,281.8 498.9,281.8 499.2,281.8 499.5,281.8 499.7,281.8 500.0,241.0 500.3,241.0 500.5,241.0 500.8,241.0 501.1,241.0 501.3,241.0 501.6,241.0 501.9,241.0 502.1,241.0 502.4,241.0 502.7,241.0 502.9,241.0 503.2,241.0 503.5,241.0 503.7,241.0 504.0,241.0 504.3,241.0 504.5,241.0 504.8,241.0 505.1,241.0 505.3,241.0 505.6,241.0 505.9,241.0 506.1,241.0 506.4,241.0 506.7,241.0 506.9,241.0 507.2,241.0 507.5,241.0 507.7,241.0 508.0,241.0 508.3,241.0 508.5,241.0 508.8,241.0 509.1,241.0 509.3,281.8 509.6,281.8 509.9,281.8 510.1,281.8 510.4,281.8 510.7,281.8 510.9,281.8 511.2,281.8 511.5,281.8 511.7,281.8 512.0,281.8 512.3,281.8 512.5,281.8 512.8,281.8 513.1,281.8 513.3,281.8 513.6,281.8 513.9,281.8 514.1,281.8 514.4,281.8 514.7,281.8 514.9,281.8 515.2,281.8 515.5,281.8 515.7,281.8 516.0,281.8 516.3,281.8 516.5,281.8 516.8,281.8 517.1,281.8 517.3,281.8 517.6,281.8 517.9,281.8 518.1,281.8 518.4,281.8 518.7,281.8 518.9,281.8 519.2,281.8 519.5,281.8 519.7,281.8 520.0,281.8 520.3,281.8 520.5,281.8 520.8,281.8 521.1,281.8 521.3,281.8 521.6,281.8 521.9,281.8 522.1,281.8 522.4,281.8 522.7,281.8 522.9,281.8 523.2,281.8 523.5,281.8 523.7,281.8 524.0,281.8 524.3,281.8 524.5,281.8 524.8,281.8 525.1,281.8 525.3,281.8 525.6,281.8 525.9,281.8 526.1,281.8 526.4,281.8 526.6,281.8 526.9,281.8 527.2,281.8 527.4,241.0 527.7,241.0 528.0,241.0 528.2,241.0 528.5,241.0 528.8,241.0 529.0,241.0 529.3,241.0 529.6,241.0 529.8,241.0 530.1,241.0 530.4,241.0 530.6,241.0 530.9,241.0 531.2,241.0 531.4,241.0 531.7,241.0 532.0,241.0 532.2,241.0 532.5,241.0 532.8,241.0 533.0,241.0 533.3,241.0 533.6,241.0 533.8,241.0 534.1,241.0 534.4,241.0 534.6,241.0 534.9,241.0 535.2,241.0 535.4,241.0 535.7,241.0 536.0,241.0 536.2,241.0 536.5,241.0 536.8,241.0 537.0,241.0 537.3,241.0 537.6,241.0 537.8,241.0 538.1,241.0 538.4,241.0 538.6,241.0 538.9,241.0 539.2,241.0 539.4,241.0 539.7,241.0 540.0,241.0 540.2,241.0 540.5,241.0 540.8,241.0 541.0,241.0 541.3,241.0 541.6,241.0 541.8,241.0 542.1,281.8 542.4,281.8 542.6,281.8 542.9,281.8 543.2,281.8 543.4,281.8 543.7,281.8 544.0,281.8 544.2,281.8 544.5,281.8 544.8,281.8 545.0,281.8 545.3,281.8 545.6,281.8 545.8,281.8 546.1,281.8 546.4,281.8 546.6,281.8 546.9,281.8 547.2,281.8 547.4,281.8 547.7,281.8 548.0,281.8 548.2,281.8 548.5,281.8 548.8,281.8 549.0,281.8 549.3,281.8 549.6,281.8 549.8,281.8 550.1,281.8 550.4,281.8 550.6,281.8 550.9,281.8 551.2,281.8 551.4,281.8 551.7,281.8 552.0,281.8 552.2,281.8 552.5,281.8 552.8,281.8 553.0,281.8 553.3,281.8 553.6,281.8 553.8,281.8 554.1,241.0 554.4,241.0 554.6,241.0 554.9,241.0 555.2,241.0 555.4,241.0 555.7,241.0 556.0,241.0 556.2,241.0 556.5,241.0 556.8,241.0 557.0,241.0 557.3,241.0 557.6,241.0 557.8,241.0 558.1,241.0 558.4,241.0 558.6,241.0 558.9,241.0 559.2,241.0 559.4,241.0 559.7,241.0 560.0,241.0 560.2,241.0 560.5,241.0 560.8,241.0 561.0,241.0 561.3,241.0 561.6,241.0 561.8,241.0 562.1,241.0 562.4,241.0 562.6,241.0 562.9,241.0 563.2,241.0 563.4,241.0 563.7,241.0 564.0,241.0 564.2,241.0 564.5,241.0 564.8,241.0 565.0,241.0 565.3,241.0 565.6,241.0 565.8,241.0 566.1,241.0 566.4,241.0 566.6,241.0 566.9,241.0 567.2,241.0 567.4,241.0 567.7,241.0 568.0,241.0 568.2,241.0 568.5,241.0 568.8,241.0 569.0,241.0 569.3,241.0 569.6,241.0 569.8,241.0 570.1,241.0 570.4,241.0 570.6,241.0 570.9,241.0 571.2,241.0 571.4,241.0 571.7,241.0 572.0,241.0 572.2,241.0 572.5,241.0 572.8,241.0 573.0,241.0 573.3,241.0 573.6,241.0 573.8,241.0 574.1,241.0 574.4,241.0 574.6,241.0 574.9,241.0 575.2,241.0 575.4,241.0 575.7,241.0 576.0,281.8 576.2,281.8 576.5,281.8 576.8,281.8 577.0,281.8 577.3,281.8 577.6,281.8 577.8,281.8 578.1,281.8 578.4,281.8 578.6,281.8 578.9,281.8 579.2,281.8 579.4,281.8 579.7,281.8 580.0,281.8 580.2,241.0 580.5,241.0 580.8,241.0 581.0,241.0 581.3,241.0 581.5,241.0 581.8,241.0 582.1,241.0 582.3,241.0 582.6,241.0 582.9,241.0 583.1,241.0 583.4,241.0 583.7,241.0 583.9,241.0 584.2,241.0 584.5,241.0 584.7,241.0 585.0,241.0 585.3,241.0 585.5,241.0 585.8,241.0 586.1,241.0 586.3,241.0 586.6,241.0 586.9,241.0 587.1,241.0 587.4,241.0 587.7,241.0 587.9,241.0 588.2,241.0 588.5,241.0 588.7,241.0 589.0,241.0 589.3,241.0 589.5,241.0 589.8,241.0 590.1,241.0 590.3,241.0 590.6,241.0 590.9,241.0 591.1,241.0 591.4,241.0 591.7,241.0 591.9,241.0 592.2,241.0 592.5,241.0 592.7,241.0 593.0,241.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="560.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">bipolar: jumps between +Vdc and −Vdc</text>
+<text x="560.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">unipolar: +Vdc and 0, then −Vdc and 0</text>
+<text x="330.0" y="332.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same fundamental (peak m·Vdc) in both; unipolar has smaller steps and its ripple at twice the carrier frequency</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-three-phase'), 1, 'Three-phase inverters', 'Motors in factories, pumps and electric trains run on **three-phase** ac. A three-phase inverter is simply **three half-bridge legs** sharing one dc supply, switched 120° apart. This note starts from one leg (its pole voltage), builds the line and phase voltages by subtraction, and so explains why the triplen harmonics vanish, what the famous "six-step" wave is, and where every number for 180° and 120° conduction comes from.
+
+## The three-phase bridge inverter
+
+**How it is connected.** Three legs across one dc supply $V_{dc}$:
+- leg a: S1 (top) and S4 (bottom), pole a;
+- leg b: S3 (top) and S6 (bottom), pole b;
+- leg c: S5 (top) and S2 (bottom), pole c.
+
+Each switch has its feedback diode. The three poles go to the three load terminals (a star or a delta). It helps to imagine the dc supply split into two halves with a midpoint O, even if O is not wired anywhere: then each pole is at $+V_{dc}/2$ (top switch on) or $-V_{dc}/2$ (bottom switch on) **from O**.
+
+![The three-phase bridge inverter: legs S1/S4, S3/S6, S5/S2, a star load with neutral N, and the imaginary dc midpoint O](fig:pe5-3ph-ckt)
+
+The switches are numbered in the order they are **turned on**: S1, S2, S3, S4, S5, S6, one every 60°. (That is why the bottom switch of leg c is S2: it turns on 60° after S1.)
+
+## 180° conduction
+
+### The switching sequence
+
+In **180° mode** each switch is on for half a period, 180°, and its partner in the same leg for the other half. With one switch turning on every 60°, there are always **three switches on**: one in every leg.
+
+| Interval | Switches on | Poles at + | Poles at − |
+|---|---|---|---|
+| 0° to 60° | S5, S6, S1 | a, c | b |
+| 60° to 120° | S6, S1, S2 | a | b, c |
+| 120° to 180° | S1, S2, S3 | a, b | c |
+| 180° to 240° | S2, S3, S4 | b | a, c |
+| 240° to 300° | S3, S4, S5 | b, c | a |
+| 300° to 360° | S4, S5, S6 | c | a, b |
+
+Every leg is always connected to one rail or the other, so the output voltages are set by the switches alone, whatever the load. This is the great strength of 180° mode.
+
+### Pole, line and phase voltages
+
+**Pole voltages** ($v_{aO}, v_{bO}, v_{cO}$, measured from O): each is a square wave, $+V_{dc}/2$ for 180° and $-V_{dc}/2$ for 180°, the three shifted by 120°.
+
+**Line voltages** are differences of pole voltages, because O cancels: $v_{ab} = v_{aO} - v_{bO}$. Look at the table: $v_{ab} = +V_{dc}$ when a is + and b is − (0° to 120°), zero when both are on the same rail (120° to 180°), $-V_{dc}$ from 180° to 300°, zero again to 360°. So the line voltage is a **quasi-square wave with 120° blocks** of height $V_{dc}$.
+
+**Phase voltages** of a balanced star load (neutral N not connected to O). In every interval, two phases are joined to one rail and one phase to the other. Take 0° to 60°: a and c are on the + rail, b on the − rail. The load is then $R_a \parallel R_c$ (that is $R/2$) in series with $R_b$ ($R$), across $V_{dc}$. The voltage divides 1 : 2:
+- $v_{aN} = v_{cN} = +\dfrac{V_{dc}}{3}$, $v_{bN} = -\dfrac{2V_{dc}}{3}$.
+
+From 60° to 120°, a is alone on the + rail, so $v_{aN} = +\dfrac{2V_{dc}}{3}$. Going round all six intervals, $v_{aN}$ takes the values $\frac13, \frac23, \frac13, -\frac13, -\frac23, -\frac13$ (times $V_{dc}$): a staircase of six steps, the **six-step wave**.
+
+There is a neat formula behind this. With a balanced star, $v_{aN} + v_{bN} + v_{cN} = 0$, and $v_{aN} = v_{aO} - v_{NO}$ (and the same for b, c). Adding the three: $0 = (v_{aO} + v_{bO} + v_{cO}) - 3v_{NO}$, so
+$$v_{NO} = \frac{v_{aO} + v_{bO} + v_{cO}}{3}, \qquad v_{aN} = \frac{2v_{aO} - v_{bO} - v_{cO}}{3}$$
+
+![180° mode: the three pole voltages (square waves 120° apart), the line voltage vab (120° blocks of Vdc) and the phase voltage vaN (six steps of Vdc/3 and 2Vdc/3)](fig:pe5-180)
+
+### The harmonics in 180° mode
+
+Start from the pole voltage. It is a square wave of height $V_{dc}/2$, so (first note of this chapter) its fundamental peak is
+$$\frac4\pi\cdot\frac{V_{dc}}{2} = \frac{2V_{dc}}{\pi} = 0.637V_{dc}$$
+and it has **every odd harmonic**, the $n$th being $\frac1n$ of the fundamental.
+
+**What happens to the 3rd harmonic.** Pole b is 120° behind pole a. Its 3rd harmonic is therefore $3 \times 120° = 360°$ behind: that is, **in phase** with the 3rd harmonic of pole a. The same holds for every **triplen** harmonic (3rd, 9th, 15th...). So:
+- In the **line voltage** $v_{aO} - v_{bO}$, two equal in-phase triplens cancel: **no triplen harmonics**.
+- The neutral shift $v_{NO}$ is the average of the three poles. Non-triplen harmonics of the three poles are 120° apart and add to zero; triplens add up. So $v_{NO}$ holds **only** the triplens, and the **phase voltage** $v_{aN} = v_{aO} - v_{NO}$ is the pole voltage **with its triplens removed**. Its fundamental is the same as the pole''s, $2V_{dc}/\pi$.
+- Every wave has half-wave symmetry, so there are **no even harmonics** anywhere.
+
+So the phase and line voltages contain only harmonics of order $6k \pm 1$: 5, 7, 11, 13 ... The line fundamental is $\sqrt3$ times the phase fundamental (as in any balanced three-phase set).
+
+```formula
+| 180° mode | Fundamental peak | Fundamental rms | Total rms | Harmonics |
+|---|---|---|---|---|
+| Pole $v_{aO}$ (square $\pm V_{dc}/2$) | $\dfrac{2V_{dc}}{\pi} = 0.637V_{dc}$ | $0.45V_{dc}$ | $0.5V_{dc}$ | all odd |
+| Phase $v_{aN}$ (six-step) | $\dfrac{2V_{dc}}{\pi} = 0.637V_{dc}$ | $0.45V_{dc}$ | $\dfrac{\sqrt2}{3}V_{dc} = 0.471V_{dc}$ | $6k \pm 1$ |
+| Line $v_{ab}$ (120° blocks) | $\dfrac{2\sqrt3V_{dc}}{\pi} = 1.1V_{dc}$ | $0.78V_{dc}$ | $\sqrt{\dfrac23}V_{dc} = 0.816V_{dc}$ | $6k \pm 1$ |
+```
+
+```example Worked example 1: peak fundamental of the phase voltage
+:::given
+A three-phase VSI with ideal devices in 180° conduction feeds a balanced star resistive load from $V_{dc}$.
+:::find
+The peak of the fundamental of the phase voltage.
+:::step Pole voltage
+square wave $\pm V_{dc}/2$, fundamental peak $\dfrac4\pi \cdot \dfrac{V_{dc}}{2}$
+:::step Phase voltage
+pole voltage minus $v_{NO}$, which holds only triplens: the fundamental is unchanged
+:::answer
+$\dfrac{2V_{dc}}{\pi}$, option **(B)**. ($4V_{dc}/\pi$ is the full-bridge square wave of $\pm V_{dc}$.)
+```
+
+```example Worked example 2: 3rd harmonic in pole and line voltages
+:::given
+A three-phase VSI in 180° conduction mode.
+:::find
+Which of the pole and line voltages carries a 3rd harmonic.
+:::step Pole voltage
+a square wave: it has every odd harmonic, the 3rd included
+:::step Line voltage
+the difference of two poles whose 3rd harmonics are in phase ($3 \times 120° = 360°$): they cancel
+:::answer
+**The pole voltage has a 3rd harmonic; the line voltage is free of it**, option (B).
+```
+
+```example Worked example 3: harmonics of a three-phase square-wave inverter
+:::given
+The output voltage of a three-phase square-wave inverter.
+:::find
+Which harmonics it contains: only even, odd and even, only odd, or only triplen.
+:::step Symmetry
+every output wave has half-wave symmetry (the second half is the first turned upside down)
+:::step Consequence
+no even harmonics
+:::answer
+**Only odd harmonics** (C). In the line voltage the triplens also cancel, so the lowest harmonic there is the 5th.
+```
+
+### Rms values and power with a resistive load
+
+**Rms of the phase voltage.** $|v_{aN}|$ is $V_{dc}/3$ for two-thirds of the time and $2V_{dc}/3$ for one-third:
+$$V_{ph}^2 = \frac23\cdot\frac{V_{dc}^2}{9} + \frac13\cdot\frac{4V_{dc}^2}{9} = \frac{6V_{dc}^2}{27} = \frac{2V_{dc}^2}{9} \quad\Rightarrow\quad V_{ph} = \frac{\sqrt2}{3}V_{dc} = 0.471V_{dc}$$
+**Rms of the line voltage.** $|v_{ab}| = V_{dc}$ for 240° out of 360°: $V_L = \sqrt{\tfrac23}\,V_{dc} = 0.816V_{dc}$ (and indeed $V_L = \sqrt3V_{ph}$).
+
+**Power into a star of resistors.** At every instant one resistor is in series with the other two in parallel, $R + R/2 = 1.5R$ across $V_{dc}$. That never changes, so the power is constant:
+$$P = \frac{V_{dc}^2}{1.5R} = 3\cdot\frac{V_{ph}^2}{R}$$
+**Power into a delta.** Each resistor has a line voltage across it: $P = 3\dfrac{V_L^2}{R} = \dfrac{2V_{dc}^2}{R}$.
+
+```example Worked example 4: rms load phase voltage
+:::given
+A three-phase inverter in 180° mode feeds a balanced star load, $R = 20\ \Omega$ per phase. (The dc bus voltage $V_d = 300$ V is given with the next question, and the official key uses it here too.)
+:::find
+The rms value of the load phase voltage.
+:::step Formula
+$V_{ph} = \dfrac{\sqrt2}{3}V_d$
+:::step Numbers
+$\dfrac{1.414}{3} \times 300 = 0.471 \times 300$
+:::answer
+**141.4 V**, option (B). (R does not matter for the voltage.)
+```
+
+```example Worked example 5: power of that star load
+:::given
+The same inverter, $V_d = 300$ V, star load of 20 Ω per phase.
+:::find
+The power consumed by the load.
+:::step Always 1.5R across the supply
+$1.5 \times 20 = 30\ \Omega$
+:::step Power
+$\dfrac{300^2}{30} = \dfrac{90\,000}{30}$
+:::answer
+**3.0 kW**, option (D). Check: $3 \times 141.4^2/20 = 3 \times 20\,000/20 = 3000$ W.
+```
+
+```example Worked example 6: power of a delta load
+:::given
+A three-phase VSI fed from a 600 V battery, 180° conduction, delta load of 30 Ω per phase.
+:::find
+The power consumed by the load in kW.
+:::step Line voltage squared
+$V_L^2 = \dfrac23 \times 600^2 = 240\,000$ V²
+:::step One resistor
+$240\,000/30 = 8000$ W
+:::answer
+Three resistors: **24 kW**. (Same as $2V_{dc}^2/R = 2 \times 360\,000/30$.)
+```
+
+### Harmonic currents in an inductive load
+
+A motor is mostly inductive. Its reactance at the $h$th harmonic is $h\omega L$, so a voltage harmonic of size $\alpha_hV_1$ drives a current
+$$I_h = \frac{\alpha_hV_1}{h\omega L} = \frac{\alpha_h}{h}\cdot\frac{V_1}{\omega L} = \frac{\alpha_h}{h}I_1$$
+The inductance divides each harmonic by its order. With $\alpha_h = \frac1h$ (as in a square wave), the current harmonics fall as $\frac1{h^2}$: the 5th is only 4 % of the fundamental current. This is why a six-step drive''s current is close to a sine.
+
+```example Worked example 7: harmonic current in a purely inductive load
+:::given
+A three-phase VSI feeds a purely inductive load. The output voltage has an $h$th harmonic of $\alpha_h$ times the fundamental ($\alpha_h < 1$).
+:::find
+The $h$th harmonic of the load current, as a fraction of the fundamental current.
+:::step Reactance grows with order
+$X_h = hX_1$
+:::step Current
+$I_h = \dfrac{\alpha_hV_1}{hX_1}$
+:::answer
+$\dfrac{\alpha_h}{h}$ times the fundamental current, option **(D)**.
+```
+
+## 120° conduction
+
+In **120° mode** each switch is on for only 120°, and a new one still turns on every 60°. So only **two switches** are on at any time: one top switch and one bottom switch, in different legs. The third leg has **both switches off**: its phase is disconnected (for a resistive load).
+
+In each 60° interval, two phase resistors are in series across $V_{dc}$ and the third carries nothing:
+- the two connected phases get $+V_{dc}/2$ and $-V_{dc}/2$;
+- the open phase gets 0.
+
+So each phase voltage is $+V_{dc}/2$ for 120°, 0 for 60°, $-V_{dc}/2$ for 120°, 0 for 60°: a quasi-square wave with 120° blocks. The line voltage has steps of $V_{dc}/2$ and $V_{dc}$.
+
+![120° mode: each phase voltage is plus Vdc/2 for 120°, zero for 60°, minus Vdc/2 for 120°; the line voltage steps between Vdc/2 and Vdc](fig:pe5-120)
+
+```formula
+| 120° mode (resistive star load) | Value |
+|---|---|
+| Switches on at a time | 2 |
+| Phase voltage | $\pm V_{dc}/2$ for 120°, 0 for 60° |
+| Phase rms | $\dfrac{V_{dc}}{2}\sqrt{\dfrac23} = 0.408V_{dc}$ |
+| Phase fundamental peak | $\dfrac4\pi\cdot\dfrac{V_{dc}}{2}\sin60° = \dfrac{\sqrt3}{\pi}V_{dc} = 0.551V_{dc}$ |
+| Power | $\dfrac{V_{dc}^2}{2R}$ (always two resistors in series) |
+```
+
+| | 180° mode | 120° mode | Why |
+|---|---|---|---|
+| Switches on at a time | 3 | 2 | conduction 180° versus 120°, one turn-on every 60° |
+| Output voltage set by | the switches alone | the switches and the load (an open phase''s voltage depends on the load) | in 120° one leg floats |
+| Risk of shoot-through | higher: one switch turns off as its partner turns on | low: a 60° gap between the two switches of a leg | the gap is a built-in dead time |
+| Power into a star of R | $V_{dc}^2/1.5R$ | $V_{dc}^2/2R$ | 1.5R versus 2R across the supply |
+| Use | voltage source inverters (most drives) | current source inverters, and brushless dc motors | |
+
+```example Worked example 8: load power in 120° mode
+:::given
+A three-phase VSI from a 600 V dc source feeds a star resistive load of 20 Ω per phase, with 120° conduction.
+:::find
+The load power in kW.
+:::step Two phases in series, third open
+$2 \times 20 = 40\ \Omega$ across 600 V
+:::step Current and power
+$600/40 = 15$ A; $P = 600 \times 15$
+:::answer
+**9 kW** (official range 8.5 to 9.5), the same at every instant. (180° mode would give $600^2/30 = 12$ kW.)
+```
+
+## Three-phase sinusoidal PWM
+
+Give each leg its own sine reference, the three 120° apart, all compared with **one** triangular carrier. By the averaging argument of the PWM note, each pole voltage has a fundamental of peak $m_a\dfrac{V_{dc}}{2}$, at the reference frequency.
+
+The phase voltage of a balanced star is the pole voltage minus $v_{NO}$; $v_{NO}$ holds only the parts common to all three poles, never the fundamental. So:
+
+```formula
+$$V_{ph1,peak} = m_a\frac{V_{dc}}{2} \qquad V_{ph1,rms} = \frac{m_aV_{dc}}{2\sqrt2} = 0.354\,m_aV_{dc} \qquad V_{L1,rms} = \sqrt3 \times 0.354\,m_aV_{dc} = 0.612\,m_aV_{dc}$$
+- Linear range $m_a \le 1$. Six-step (180° mode) is the most a three-phase bridge can give: phase fundamental peak $\frac{2V_{dc}}{\pi}$, which is $\frac4\pi = 1.27$ times the SPWM value at $m_a = 1$.
+- To change speed of a motor, change the reference frequency and $m_a$ together (constant $V/f$).
+```
+
+```example Worked example 9: phase voltage of an SPWM motor drive
+:::given
+Three-phase sinusoidal PWM with references $0.8\sin(\omega t)$, $0.8\sin(\omega t - 2\pi/3)$, $0.8\sin(\omega t + 2\pi/3)$ V, $\omega = 2\pi \times 40$ rad/s, compared with a 10 kHz triangle between +1 and −1. The VSI has a 600 V dc link and feeds a star-connected motor.
+:::find
+The per-phase fundamental rms motor voltage.
+:::step Modulation index
+$m_a = 0.8/1 = 0.8$
+:::step Phase fundamental peak
+$0.8 \times \dfrac{600}{2} = 240$ V
+:::answer
+$240/\sqrt2 = $ **169.71 V**, option (A). (The 40 Hz and 10 kHz do not change the size.)
+```
+
+```example Worked example 10: modulation index from the power
+:::given
+A three-phase grid-connected VSC with a 1000 V dc link uses sinusoidal PWM. The grid phase current is 10 A and the three-phase complex power of the converter is $(-4000 - j3000)$ VA.
+:::find
+The modulation index (to two decimals).
+:::step Size of the complex power
+$|S| = \sqrt{4000^2 + 3000^2} = 5000$ VA
+:::step Phase voltage
+$V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak $166.7\sqrt2 = 235.7$ V
+:::step Modulation index
+$m_a = \dfrac{235.7}{1000/2}$
+:::answer
+**0.47.** (The signs of P and Q say which way power flows; they do not change the voltage needed.)
+```
+
+## The inverter connected to the grid
+<!-- exam: gate -->
+
+Solar inverters, battery chargers and HVDC converters connect a VSI to the **grid** through a small inductor $L_s$ (reactance $X_s$). Seen at the fundamental frequency, the converter is just an ac voltage source $V_C$ whose **size** we set with $m_a$ and whose **phase** we set by shifting the reference. Then the grid and the converter are two sources joined by a reactance, exactly like two machines on a line:
+$$V_s = V_C + jX_sI_s$$
+- To take power from the grid (charging a battery), the converter voltage **lags** the grid voltage by an angle $\delta$.
+- To feed power into the grid (solar), it **leads**.
+- Making $I_s$ in phase with $V_s$ (unity power factor) fixes the right triangle below: $\tan\delta = \dfrac{X_sI_s}{V_s}$.
+
+![Phasors at unity power factor: Vs along the reference, Is along Vs, the inductor drop at right angles, and the converter voltage VC1 lagging Vs by δ](fig:pe5-grid)
+
+```example Worked example 11: phase shift of a battery-charging converter
+:::given
+A single-phase bidirectional VSC charges a 400 V battery at 5 kW from 220 V (rms), 50 Hz mains at unity power factor. The ac-side inductor is 5 mH; switching at 20 kHz.
+:::find
+The phase shift $\delta$ between the mains voltage and the fundamental converter voltage.
+:::step Current
+$I_s = 5000/220 = 22.7$ A, in phase with $V_s$
+:::step Inductor drop
+$X_s = 2\pi \times 50 \times 0.005 = 1.571\ \Omega$; $I_sX_s = 35.7$ V, at 90°
+:::step Angle
+$\tan\delta = 35.7/220 = 0.162$
+:::answer
+$\delta = $ **9.2°** (official range 9.1 to 9.3). The 400 V and 20 kHz are not needed.
+```
+
+## How the exam asks it
+
+### What APSC asks
+<!-- exam: apsc -->
+
+- The output of a three-phase square-wave inverter has only odd harmonics (APGCL 2023, a copy of GATE 2005).
+- In 180° mode three switches conduct at a time, in 120° mode two.
+- The line voltage has no triplen harmonics.
+
+```remember
+- 180°: pole square $\pm V_{dc}/2$; phase six-step $V_{dc}/3$, $2V_{dc}/3$; line 120° blocks of $V_{dc}$.
+- Phase fundamental peak $2V_{dc}/\pi$; line $\sqrt3$ times that.
+- Rms: phase $0.471V_{dc}$, line $0.816V_{dc}$.
+- Harmonics $6k \pm 1$ in line and phase; the pole also has triplens.
+```
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Rms and power with a resistive load in 180° ($V_{dc}^2/1.5R$ star, $2V_{dc}^2/R$ delta) and 120° ($V_{dc}^2/2R$).
+- Peak fundamental of the phase voltage, and which voltages carry the 3rd harmonic.
+- SPWM: $V_{ph1,peak} = m_aV_{dc}/2$; modulation index from power and current.
+- A grid-tied converter: $\tan\delta = X_sI_s/V_s$ at unity power factor.
+
+```watchout
+- The six-step phase fundamental equals the pole fundamental, $2V_{dc}/\pi$, not $4V_{dc}/\pi$.
+- In 120° mode the power is with $2R$ in series; in 180° it is with $1.5R$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-three-phase') AND cs.slug = 'main'), 'pe5-3ph-ckt', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 280">
+<g transform="translate(40,0)"><line x1="60.0" y1="30.0" x2="370.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="230.0" x2="370.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="67.0" x2="134.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="128.0" y1="70.0" x2="128.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="128.0" y1="80.0" x2="112.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="74.0" x2="150.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="64.0" x2="150.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="86.0" x2="150.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="150.0,96.0 144.1,95.2 146.7,91.0" fill="currentColor"/>
+<line x1="150.0" y1="96.0" x2="150.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="30.0" x2="150.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="108.0" x2="150.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="58.0" x2="176.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="102.0" x2="176.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="74.0" x2="176.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="183.0,86.0 169.0,86.0 176.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="183.0" y1="74.0" x2="169.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="102.0" x2="150.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="58.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="102.0" r="3" fill="currentColor"/>
+<text x="92.6" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="134.0" y1="167.0" x2="134.0" y2="193.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="128.0" y1="170.0" x2="128.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="128.0" y1="180.0" x2="112.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="174.0" x2="150.0" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="164.0" x2="150.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="186.0" x2="150.0" y2="196.0" stroke="currentColor" stroke-width="1.3"/><polygon points="150.0,196.0 144.1,195.2 146.7,191.0" fill="currentColor"/>
+<line x1="150.0" y1="196.0" x2="150.0" y2="208.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="130.0" x2="150.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="208.0" x2="150.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="158.0" x2="176.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="202.0" x2="176.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="174.0" x2="176.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="183.0,186.0 169.0,186.0 176.0,174.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="183.0" y1="174.0" x2="169.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="202.0" x2="150.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="158.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="202.0" r="3" fill="currentColor"/>
+<text x="92.6" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<circle cx="150.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="244.0" y1="67.0" x2="244.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="238.0" y1="70.0" x2="238.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="238.0" y1="80.0" x2="222.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="244.0" y1="74.0" x2="260.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="64.0" x2="260.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="244.0" y1="86.0" x2="260.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="260.0,96.0 254.1,95.2 256.7,91.0" fill="currentColor"/>
+<line x1="260.0" y1="96.0" x2="260.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="30.0" x2="260.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="108.0" x2="260.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="58.0" x2="286.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="286.0" y1="102.0" x2="286.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="286.0" y1="74.0" x2="286.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="293.0,86.0 279.0,86.0 286.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="293.0" y1="74.0" x2="279.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="286.0" y1="102.0" x2="260.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260.0" cy="58.0" r="3" fill="currentColor"/>
+<circle cx="260.0" cy="102.0" r="3" fill="currentColor"/>
+<text x="202.6" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<line x1="244.0" y1="167.0" x2="244.0" y2="193.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="238.0" y1="170.0" x2="238.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="238.0" y1="180.0" x2="222.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="244.0" y1="174.0" x2="260.0" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="164.0" x2="260.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="244.0" y1="186.0" x2="260.0" y2="196.0" stroke="currentColor" stroke-width="1.3"/><polygon points="260.0,196.0 254.1,195.2 256.7,191.0" fill="currentColor"/>
+<line x1="260.0" y1="196.0" x2="260.0" y2="208.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="130.0" x2="260.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="208.0" x2="260.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="158.0" x2="286.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="286.0" y1="202.0" x2="286.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="286.0" y1="174.0" x2="286.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="293.0,186.0 279.0,186.0 286.0,174.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="293.0" y1="174.0" x2="279.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="286.0" y1="202.0" x2="260.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260.0" cy="158.0" r="3" fill="currentColor"/>
+<circle cx="260.0" cy="202.0" r="3" fill="currentColor"/>
+<text x="202.6" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">6</tspan></text>
+<circle cx="260.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="260.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="260.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="354.0" y1="67.0" x2="354.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="348.0" y1="70.0" x2="348.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="348.0" y1="80.0" x2="332.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="354.0" y1="74.0" x2="370.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="64.0" x2="370.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="354.0" y1="86.0" x2="370.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="370.0,96.0 364.1,95.2 366.7,91.0" fill="currentColor"/>
+<line x1="370.0" y1="96.0" x2="370.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="30.0" x2="370.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="108.0" x2="370.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="58.0" x2="396.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="396.0" y1="102.0" x2="396.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="396.0" y1="74.0" x2="396.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="403.0,86.0 389.0,86.0 396.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="403.0" y1="74.0" x2="389.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="396.0" y1="102.0" x2="370.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="370.0" cy="58.0" r="3" fill="currentColor"/>
+<circle cx="370.0" cy="102.0" r="3" fill="currentColor"/>
+<text x="312.6" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">5</tspan></text>
+<line x1="354.0" y1="167.0" x2="354.0" y2="193.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="348.0" y1="170.0" x2="348.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="348.0" y1="180.0" x2="332.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="354.0" y1="174.0" x2="370.0" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="164.0" x2="370.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="354.0" y1="186.0" x2="370.0" y2="196.0" stroke="currentColor" stroke-width="1.3"/><polygon points="370.0,196.0 364.1,195.2 366.7,191.0" fill="currentColor"/>
+<line x1="370.0" y1="196.0" x2="370.0" y2="208.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="130.0" x2="370.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="208.0" x2="370.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="158.0" x2="396.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="396.0" y1="202.0" x2="396.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="396.0" y1="174.0" x2="396.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="403.0,186.0 389.0,186.0 396.0,174.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="403.0" y1="174.0" x2="389.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="396.0" y1="202.0" x2="370.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="370.0" cy="158.0" r="3" fill="currentColor"/>
+<circle cx="370.0" cy="202.0" r="3" fill="currentColor"/>
+<text x="312.6" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="370.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="370.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="370.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="65.0" x2="60.0" y2="76.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="84.0" x2="60.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="76.0" x2="73.0" y2="76.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="84.0" x2="67.0" y2="84.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="94.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="-13.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">dc</tspan> / 2</text>
+<line x1="60.0" y1="30.0" x2="60.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="95.0" x2="60.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="165.0" x2="60.0" y2="176.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="184.0" x2="60.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="176.0" x2="73.0" y2="176.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="184.0" x2="67.0" y2="184.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="194.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="-13.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">dc</tspan> / 2</text>
+<line x1="60.0" y1="130.0" x2="60.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="195.0" x2="60.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="60.0" cy="130.0" r="3" fill="currentColor"/>
+<text x="48.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">O</text>
+<text x="156.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">a</text>
+<text x="266.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">b</text>
+<text x="376.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">c</text>
+<line x1="150.0" y1="130.0" x2="184.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="184.0" y1="130.0" x2="184.0" y2="146.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="184.0" y1="146.0" x2="255.0" y2="146.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 255 146.0 A 5 5 0 0 1 265 146.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="265.0" y1="146.0" x2="365.0" y2="146.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 365 146.0 A 5 5 0 0 1 375 146.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="375.0" y1="146.0" x2="490.0" y2="146.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="490.0" y1="146.0" x2="490.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="490.0" y1="190.0" x2="510.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="130.0" x2="294.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="294.0" y1="130.0" x2="294.0" y2="138.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="294.0" y1="138.0" x2="365.0" y2="138.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 365 138.0 A 5 5 0 0 1 375 138.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="375.0" y1="138.0" x2="510.0" y2="138.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="130.0" x2="470.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="470.0" y1="130.0" x2="470.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="470.0" y1="90.0" x2="510.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="510.0,90.0 532.5,90.0 536.2,95.0 543.8,85.0 551.2,95.0 558.8,85.0 566.2,95.0 573.8,85.0 577.5,90.0 600.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="555.0" y="75.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R (phase c)</text>
+<polyline points="510.0,138.0 532.5,138.0 536.2,143.0 543.8,133.0 551.2,143.0 558.8,133.0 566.2,143.0 573.8,133.0 577.5,138.0 600.0,138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="555.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R (phase b)</text>
+<polyline points="510.0,190.0 532.5,190.0 536.2,195.0 543.8,185.0 551.2,195.0 558.8,185.0 566.2,195.0 573.8,185.0 577.5,190.0 600.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="555.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R (phase a)</text>
+<line x1="600.0" y1="90.0" x2="600.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="600.0" cy="138.0" r="3" fill="currentColor"/>
+<circle cx="600.0" cy="90.0" r="3" fill="currentColor"/>
+<circle cx="600.0" cy="190.0" r="3" fill="currentColor"/>
+<text x="612.0" y="138.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">N</text>
+<text x="20.0" y="262.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">each leg''s midpoint is a pole: its upper switch on gives +V<tspan baseline-shift="sub" font-size="9">dc</tspan> /2 from O, its lower switch on gives −V<tspan baseline-shift="sub" font-size="9">dc</tspan> /2</text></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-three-phase') AND cs.slug = 'main'), 'pe5-180', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 567">
+<line x1="80.0" y1="53.5" x2="643.0" y2="53.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="645.0,53.5 639.0,50.5 639.0,56.5" fill="currentColor"/>
+<line x1="80.0" y1="83.0" x2="80.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,16.0 77.0,22.0 83.0,22.0" fill="currentColor"/>
+<text x="651.0" y="53.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="77.0" y1="32.2" x2="83.0" y2="32.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="74.0" y="32.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/2</text>
+<polyline points="80.0,32.2 80.4,32.2 80.9,32.2 81.3,32.2 81.8,32.2 82.2,32.2 82.7,32.2 83.1,32.2 83.6,32.2 84.0,32.2 84.4,32.2 84.9,32.2 85.3,32.2 85.8,32.2 86.2,32.2 86.7,32.2 87.1,32.2 87.6,32.2 88.0,32.2 88.4,32.2 88.9,32.2 89.3,32.2 89.8,32.2 90.2,32.2 90.7,32.2 91.1,32.2 91.5,32.2 92.0,32.2 92.4,32.2 92.9,32.2 93.3,32.2 93.8,32.2 94.2,32.2 94.7,32.2 95.1,32.2 95.5,32.2 96.0,32.2 96.4,32.2 96.9,32.2 97.3,32.2 97.8,32.2 98.2,32.2 98.7,32.2 99.1,32.2 99.5,32.2 100.0,32.2 100.4,32.2 100.9,32.2 101.3,32.2 101.8,32.2 102.2,32.2 102.7,32.2 103.1,32.2 103.5,32.2 104.0,32.2 104.4,32.2 104.9,32.2 105.3,32.2 105.8,32.2 106.2,32.2 106.7,32.2 107.1,32.2 107.5,32.2 108.0,32.2 108.4,32.2 108.9,32.2 109.3,32.2 109.8,32.2 110.2,32.2 110.6,32.2 111.1,32.2 111.5,32.2 112.0,32.2 112.4,32.2 112.9,32.2 113.3,32.2 113.8,32.2 114.2,32.2 114.6,32.2 115.1,32.2 115.5,32.2 116.0,32.2 116.4,32.2 116.9,32.2 117.3,32.2 117.8,32.2 118.2,32.2 118.6,32.2 119.1,32.2 119.5,32.2 120.0,32.2 120.4,32.2 120.9,32.2 121.3,32.2 121.8,32.2 122.2,32.2 122.6,32.2 123.1,32.2 123.5,32.2 124.0,32.2 124.4,32.2 124.9,32.2 125.3,32.2 125.8,32.2 126.2,32.2 126.6,32.2 127.1,32.2 127.5,32.2 128.0,32.2 128.4,32.2 128.9,32.2 129.3,32.2 129.7,32.2 130.2,32.2 130.6,32.2 131.1,32.2 131.5,32.2 132.0,32.2 132.4,32.2 132.9,32.2 133.3,32.2 133.7,32.2 134.2,32.2 134.6,32.2 135.1,32.2 135.5,32.2 136.0,32.2 136.4,32.2 136.9,32.2 137.3,32.2 137.7,32.2 138.2,32.2 138.6,32.2 139.1,32.2 139.5,32.2 140.0,32.2 140.4,32.2 140.9,32.2 141.3,32.2 141.7,32.2 142.2,32.2 142.6,32.2 143.1,32.2 143.5,32.2 144.0,32.2 144.4,32.2 144.8,32.2 145.3,32.2 145.7,32.2 146.2,32.2 146.6,32.2 147.1,32.2 147.5,32.2 148.0,32.2 148.4,32.2 148.8,32.2 149.3,32.2 149.7,32.2 150.2,32.2 150.6,32.2 151.1,32.2 151.5,32.2 152.0,32.2 152.4,32.2 152.8,32.2 153.3,32.2 153.7,32.2 154.2,32.2 154.6,32.2 155.1,32.2 155.5,32.2 156.0,32.2 156.4,32.2 156.8,32.2 157.3,32.2 157.7,32.2 158.2,32.2 158.6,32.2 159.1,32.2 159.5,32.2 160.0,32.2 160.4,32.2 160.8,32.2 161.3,32.2 161.7,32.2 162.2,32.2 162.6,32.2 163.1,32.2 163.5,32.2 163.9,32.2 164.4,32.2 164.8,32.2 165.3,32.2 165.7,32.2 166.2,32.2 166.6,32.2 167.1,32.2 167.5,32.2 167.9,32.2 168.4,32.2 168.8,32.2 169.3,32.2 169.7,32.2 170.2,32.2 170.6,32.2 171.1,32.2 171.5,32.2 171.9,32.2 172.4,32.2 172.8,32.2 173.3,32.2 173.7,32.2 174.2,32.2 174.6,32.2 175.1,32.2 175.5,32.2 175.9,32.2 176.4,32.2 176.8,32.2 177.3,32.2 177.7,32.2 178.2,32.2 178.6,32.2 179.1,32.2 179.5,32.2 179.9,32.2 180.4,32.2 180.8,32.2 181.3,32.2 181.7,32.2 182.2,32.2 182.6,32.2 183.0,32.2 183.5,32.2 183.9,32.2 184.4,32.2 184.8,32.2 185.3,32.2 185.7,32.2 186.2,32.2 186.6,32.2 187.0,32.2 187.5,32.2 187.9,32.2 188.4,32.2 188.8,32.2 189.3,32.2 189.7,32.2 190.2,32.2 190.6,32.2 191.0,32.2 191.5,32.2 191.9,32.2 192.4,32.2 192.8,32.2 193.3,32.2 193.7,32.2 194.2,32.2 194.6,32.2 195.0,32.2 195.5,32.2 195.9,32.2 196.4,32.2 196.8,32.2 197.3,32.2 197.7,32.2 198.2,32.2 198.6,32.2 199.0,32.2 199.5,32.2 199.9,32.2 200.4,32.2 200.8,32.2 201.3,32.2 201.7,32.2 202.1,32.2 202.6,32.2 203.0,32.2 203.5,32.2 203.9,32.2 204.4,32.2 204.8,32.2 205.3,32.2 205.7,32.2 206.1,32.2 206.6,32.2 207.0,32.2 207.5,32.2 207.9,32.2 208.4,32.2 208.8,32.2 209.3,32.2 209.7,32.2 210.1,32.2 210.6,32.2 211.0,32.2 211.5,32.2 211.9,32.2 212.4,32.2 212.8,32.2 213.3,32.2 213.7,32.2 214.1,32.2 214.6,32.2 215.0,32.2 215.5,32.2 215.9,32.2 216.4,32.2 216.8,32.2 217.2,32.2 217.7,32.2 218.1,32.2 218.6,32.2 219.0,32.2 219.5,32.2 219.9,32.2 220.4,32.2 220.8,32.2 221.2,32.2 221.7,32.2 222.1,32.2 222.6,32.2 223.0,32.2 223.5,32.2 223.9,32.2 224.4,32.2 224.8,32.2 225.2,32.2 225.7,32.2 226.1,32.2 226.6,32.2 227.0,32.2 227.5,32.2 227.9,32.2 228.4,32.2 228.8,32.2 229.2,32.2 229.7,32.2 230.1,32.2 230.6,32.2 231.0,32.2 231.5,32.2 231.9,32.2 232.4,32.2 232.8,32.2 233.2,32.2 233.7,32.2 234.1,32.2 234.6,32.2 235.0,32.2 235.5,32.2 235.9,32.2 236.3,32.2 236.8,32.2 237.2,32.2 237.7,32.2 238.1,32.2 238.6,32.2 239.0,32.2 239.5,32.2 239.9,32.2 240.3,32.2 240.8,32.2 241.2,32.2 241.7,32.2 242.1,32.2 242.6,32.2 243.0,32.2 243.5,32.2 243.9,32.2 244.3,32.2 244.8,32.2 245.2,32.2 245.7,32.2 246.1,32.2 246.6,32.2 247.0,32.2 247.5,32.2 247.9,32.2 248.3,32.2 248.8,32.2 249.2,32.2 249.7,32.2 250.1,32.2 250.6,32.2 251.0,32.2 251.5,32.2 251.9,32.2 252.3,32.2 252.8,32.2 253.2,32.2 253.7,32.2 254.1,32.2 254.6,32.2 255.0,32.2 255.4,32.2 255.9,32.2 256.3,32.2 256.8,32.2 257.2,32.2 257.7,32.2 258.1,32.2 258.6,32.2 259.0,32.2 259.4,32.2 259.9,32.2 260.3,32.2 260.8,32.2 261.2,32.2 261.7,32.2 262.1,32.2 262.6,32.2 263.0,32.2 263.4,32.2 263.9,32.2 264.3,32.2 264.8,32.2 265.2,32.2 265.7,32.2 266.1,32.2 266.6,32.2 267.0,32.2 267.4,32.2 267.9,32.2 268.3,32.2 268.8,32.2 269.2,32.2 269.7,32.2 270.1,32.2 270.6,32.2 271.0,32.2 271.4,32.2 271.9,32.2 272.3,32.2 272.8,32.2 273.2,32.2 273.7,32.2 274.1,32.2 274.5,32.2 275.0,32.2 275.4,32.2 275.9,32.2 276.3,32.2 276.8,32.2 277.2,32.2 277.7,32.2 278.1,32.2 278.5,32.2 279.0,32.2 279.4,32.2 279.9,32.2 280.3,32.2 280.8,32.2 281.2,32.2 281.7,32.2 282.1,32.2 282.5,32.2 283.0,32.2 283.4,32.2 283.9,32.2 284.3,32.2 284.8,32.2 285.2,32.2 285.7,32.2 286.1,32.2 286.5,32.2 287.0,32.2 287.4,32.2 287.9,32.2 288.3,32.2 288.8,32.2 289.2,32.2 289.7,32.2 290.1,32.2 290.5,32.2 291.0,32.2 291.4,32.2 291.9,32.2 292.3,32.2 292.8,32.2 293.2,32.2 293.6,32.2 294.1,32.2 294.5,32.2 295.0,32.2 295.4,32.2 295.9,32.2 296.3,32.2 296.8,32.2 297.2,32.2 297.6,32.2 298.1,32.2 298.5,32.2 299.0,32.2 299.4,32.2 299.9,32.2 300.3,32.2 300.8,32.2 301.2,32.2 301.6,32.2 302.1,32.2 302.5,32.2 303.0,32.2 303.4,32.2 303.9,32.2 304.3,32.2 304.8,32.2 305.2,32.2 305.6,32.2 306.1,32.2 306.5,32.2 307.0,32.2 307.4,32.2 307.9,32.2 308.3,32.2 308.8,32.2 309.2,32.2 309.6,32.2 310.1,32.2 310.5,32.2 311.0,32.2 311.4,32.2 311.9,32.2 312.3,32.2 312.7,32.2 313.2,32.2 313.6,32.2 314.1,32.2 314.5,32.2 315.0,32.2 315.4,32.2 315.9,32.2 316.3,32.2 316.7,32.2 317.2,32.2 317.6,32.2 318.1,32.2 318.5,32.2 319.0,32.2 319.4,32.2 319.9,32.2 320.3,32.2 320.7,32.2 321.2,32.2 321.6,32.2 322.1,32.2 322.5,32.2 323.0,32.2 323.4,32.2 323.9,32.2 324.3,32.2 324.7,32.2 325.2,32.2 325.6,32.2 326.1,32.2 326.5,32.2 327.0,32.2 327.4,32.2 327.8,32.2 328.3,32.2 328.7,32.2 329.2,32.2 329.6,32.2 330.1,32.2 330.5,32.2 331.0,32.2 331.4,32.2 331.8,32.2 332.3,32.2 332.7,32.2 333.2,32.2 333.6,32.2 334.1,32.2 334.5,32.2 335.0,32.2 335.4,32.2 335.8,32.2 336.3,32.2 336.7,32.2 337.2,32.2 337.6,32.2 338.1,32.2 338.5,32.2 339.0,32.2 339.4,32.2 339.8,32.2 340.3,32.2 340.7,32.2 341.2,32.2 341.6,32.2 342.1,32.2 342.5,32.2 343.0,32.2 343.4,32.2 343.8,32.2 344.3,32.2 344.7,32.2 345.2,32.2 345.6,32.2 346.1,32.2 346.5,74.8 346.9,74.8 347.4,74.8 347.8,74.8 348.3,74.8 348.7,74.8 349.2,74.8 349.6,74.8 350.1,74.8 350.5,74.8 350.9,74.8 351.4,74.8 351.8,74.8 352.3,74.8 352.7,74.8 353.2,74.8 353.6,74.8 354.1,74.8 354.5,74.8 354.9,74.8 355.4,74.8 355.8,74.8 356.3,74.8 356.7,74.8 357.2,74.8 357.6,74.8 358.1,74.8 358.5,74.8 358.9,74.8 359.4,74.8 359.8,74.8 360.3,74.8 360.7,74.8 361.2,74.8 361.6,74.8 362.1,74.8 362.5,74.8 362.9,74.8 363.4,74.8 363.8,74.8 364.3,74.8 364.7,74.8 365.2,74.8 365.6,74.8 366.0,74.8 366.5,74.8 366.9,74.8 367.4,74.8 367.8,74.8 368.3,74.8 368.7,74.8 369.2,74.8 369.6,74.8 370.0,74.8 370.5,74.8 370.9,74.8 371.4,74.8 371.8,74.8 372.3,74.8 372.7,74.8 373.2,74.8 373.6,74.8 374.0,74.8 374.5,74.8 374.9,74.8 375.4,74.8 375.8,74.8 376.3,74.8 376.7,74.8 377.2,74.8 377.6,74.8 378.0,74.8 378.5,74.8 378.9,74.8 379.4,74.8 379.8,74.8 380.3,74.8 380.7,74.8 381.2,74.8 381.6,74.8 382.0,74.8 382.5,74.8 382.9,74.8 383.4,74.8 383.8,74.8 384.3,74.8 384.7,74.8 385.1,74.8 385.6,74.8 386.0,74.8 386.5,74.8 386.9,74.8 387.4,74.8 387.8,74.8 388.3,74.8 388.7,74.8 389.1,74.8 389.6,74.8 390.0,74.8 390.5,74.8 390.9,74.8 391.4,74.8 391.8,74.8 392.3,74.8 392.7,74.8 393.1,74.8 393.6,74.8 394.0,74.8 394.5,74.8 394.9,74.8 395.4,74.8 395.8,74.8 396.3,74.8 396.7,74.8 397.1,74.8 397.6,74.8 398.0,74.8 398.5,74.8 398.9,74.8 399.4,74.8 399.8,74.8 400.2,74.8 400.7,74.8 401.1,74.8 401.6,74.8 402.0,74.8 402.5,74.8 402.9,74.8 403.4,74.8 403.8,74.8 404.2,74.8 404.7,74.8 405.1,74.8 405.6,74.8 406.0,74.8 406.5,74.8 406.9,74.8 407.4,74.8 407.8,74.8 408.2,74.8 408.7,74.8 409.1,74.8 409.6,74.8 410.0,74.8 410.5,74.8 410.9,74.8 411.4,74.8 411.8,74.8 412.2,74.8 412.7,74.8 413.1,74.8 413.6,74.8 414.0,74.8 414.5,74.8 414.9,74.8 415.4,74.8 415.8,74.8 416.2,74.8 416.7,74.8 417.1,74.8 417.6,74.8 418.0,74.8 418.5,74.8 418.9,74.8 419.3,74.8 419.8,74.8 420.2,74.8 420.7,74.8 421.1,74.8 421.6,74.8 422.0,74.8 422.5,74.8 422.9,74.8 423.3,74.8 423.8,74.8 424.2,74.8 424.7,74.8 425.1,74.8 425.6,74.8 426.0,74.8 426.5,74.8 426.9,74.8 427.3,74.8 427.8,74.8 428.2,74.8 428.7,74.8 429.1,74.8 429.6,74.8 430.0,74.8 430.5,74.8 430.9,74.8 431.3,74.8 431.8,74.8 432.2,74.8 432.7,74.8 433.1,74.8 433.6,74.8 434.0,74.8 434.5,74.8 434.9,74.8 435.3,74.8 435.8,74.8 436.2,74.8 436.7,74.8 437.1,74.8 437.6,74.8 438.0,74.8 438.4,74.8 438.9,74.8 439.3,74.8 439.8,74.8 440.2,74.8 440.7,74.8 441.1,74.8 441.6,74.8 442.0,74.8 442.4,74.8 442.9,74.8 443.3,74.8 443.8,74.8 444.2,74.8 444.7,74.8 445.1,74.8 445.6,74.8 446.0,74.8 446.4,74.8 446.9,74.8 447.3,74.8 447.8,74.8 448.2,74.8 448.7,74.8 449.1,74.8 449.6,74.8 450.0,74.8 450.4,74.8 450.9,74.8 451.3,74.8 451.8,74.8 452.2,74.8 452.7,74.8 453.1,74.8 453.6,74.8 454.0,74.8 454.4,74.8 454.9,74.8 455.3,74.8 455.8,74.8 456.2,74.8 456.7,74.8 457.1,74.8 457.5,74.8 458.0,74.8 458.4,74.8 458.9,74.8 459.3,74.8 459.8,74.8 460.2,74.8 460.7,74.8 461.1,74.8 461.5,74.8 462.0,74.8 462.4,74.8 462.9,74.8 463.3,74.8 463.8,74.8 464.2,74.8 464.7,74.8 465.1,74.8 465.5,74.8 466.0,74.8 466.4,74.8 466.9,74.8 467.3,74.8 467.8,74.8 468.2,74.8 468.7,74.8 469.1,74.8 469.5,74.8 470.0,74.8 470.4,74.8 470.9,74.8 471.3,74.8 471.8,74.8 472.2,74.8 472.7,74.8 473.1,74.8 473.5,74.8 474.0,74.8 474.4,74.8 474.9,74.8 475.3,74.8 475.8,74.8 476.2,74.8 476.6,74.8 477.1,74.8 477.5,74.8 478.0,74.8 478.4,74.8 478.9,74.8 479.3,74.8 479.8,74.8 480.2,74.8 480.6,74.8 481.1,74.8 481.5,74.8 482.0,74.8 482.4,74.8 482.9,74.8 483.3,74.8 483.8,74.8 484.2,74.8 484.6,74.8 485.1,74.8 485.5,74.8 486.0,74.8 486.4,74.8 486.9,74.8 487.3,74.8 487.8,74.8 488.2,74.8 488.6,74.8 489.1,74.8 489.5,74.8 490.0,74.8 490.4,74.8 490.9,74.8 491.3,74.8 491.8,74.8 492.2,74.8 492.6,74.8 493.1,74.8 493.5,74.8 494.0,74.8 494.4,74.8 494.9,74.8 495.3,74.8 495.7,74.8 496.2,74.8 496.6,74.8 497.1,74.8 497.5,74.8 498.0,74.8 498.4,74.8 498.9,74.8 499.3,74.8 499.7,74.8 500.2,74.8 500.6,74.8 501.1,74.8 501.5,74.8 502.0,74.8 502.4,74.8 502.9,74.8 503.3,74.8 503.7,74.8 504.2,74.8 504.6,74.8 505.1,74.8 505.5,74.8 506.0,74.8 506.4,74.8 506.9,74.8 507.3,74.8 507.7,74.8 508.2,74.8 508.6,74.8 509.1,74.8 509.5,74.8 510.0,74.8 510.4,74.8 510.8,74.8 511.3,74.8 511.7,74.8 512.2,74.8 512.6,74.8 513.1,74.8 513.5,74.8 514.0,74.8 514.4,74.8 514.8,74.8 515.3,74.8 515.7,74.8 516.2,74.8 516.6,74.8 517.1,74.8 517.5,74.8 518.0,74.8 518.4,74.8 518.8,74.8 519.3,74.8 519.7,74.8 520.2,74.8 520.6,74.8 521.1,74.8 521.5,74.8 522.0,74.8 522.4,74.8 522.8,74.8 523.3,74.8 523.7,74.8 524.2,74.8 524.6,74.8 525.1,74.8 525.5,74.8 526.0,74.8 526.4,74.8 526.8,74.8 527.3,74.8 527.7,74.8 528.2,74.8 528.6,74.8 529.1,74.8 529.5,74.8 529.9,74.8 530.4,74.8 530.8,74.8 531.3,74.8 531.7,74.8 532.2,74.8 532.6,74.8 533.1,74.8 533.5,74.8 533.9,74.8 534.4,74.8 534.8,74.8 535.3,74.8 535.7,74.8 536.2,74.8 536.6,74.8 537.1,74.8 537.5,74.8 537.9,74.8 538.4,74.8 538.8,74.8 539.3,74.8 539.7,74.8 540.2,74.8 540.6,74.8 541.1,74.8 541.5,74.8 541.9,74.8 542.4,74.8 542.8,74.8 543.3,74.8 543.7,74.8 544.2,74.8 544.6,74.8 545.1,74.8 545.5,74.8 545.9,74.8 546.4,74.8 546.8,74.8 547.3,74.8 547.7,74.8 548.2,74.8 548.6,74.8 549.0,74.8 549.5,74.8 549.9,74.8 550.4,74.8 550.8,74.8 551.3,74.8 551.7,74.8 552.2,74.8 552.6,74.8 553.0,74.8 553.5,74.8 553.9,74.8 554.4,74.8 554.8,74.8 555.3,74.8 555.7,74.8 556.2,74.8 556.6,74.8 557.0,74.8 557.5,74.8 557.9,74.8 558.4,74.8 558.8,74.8 559.3,74.8 559.7,74.8 560.2,74.8 560.6,74.8 561.0,74.8 561.5,74.8 561.9,74.8 562.4,74.8 562.8,74.8 563.3,74.8 563.7,74.8 564.2,74.8 564.6,74.8 565.0,74.8 565.5,74.8 565.9,74.8 566.4,74.8 566.8,74.8 567.3,74.8 567.7,74.8 568.1,74.8 568.6,74.8 569.0,74.8 569.5,74.8 569.9,74.8 570.4,74.8 570.8,74.8 571.3,74.8 571.7,74.8 572.1,74.8 572.6,74.8 573.0,74.8 573.5,74.8 573.9,74.8 574.4,74.8 574.8,74.8 575.3,74.8 575.7,74.8 576.1,74.8 576.6,74.8 577.0,74.8 577.5,74.8 577.9,74.8 578.4,74.8 578.8,74.8 579.3,74.8 579.7,74.8 580.1,74.8 580.6,74.8 581.0,74.8 581.5,74.8 581.9,74.8 582.4,74.8 582.8,74.8 583.2,74.8 583.7,74.8 584.1,74.8 584.6,74.8 585.0,74.8 585.5,74.8 585.9,74.8 586.4,74.8 586.8,74.8 587.2,74.8 587.7,74.8 588.1,74.8 588.6,74.8 589.0,74.8 589.5,74.8 589.9,74.8 590.4,74.8 590.8,74.8 591.2,74.8 591.7,74.8 592.1,74.8 592.6,74.8 593.0,74.8 593.5,74.8 593.9,74.8 594.4,74.8 594.8,74.8 595.2,74.8 595.7,74.8 596.1,74.8 596.6,74.8 597.0,74.8 597.5,74.8 597.9,74.8 598.4,74.8 598.8,74.8 599.2,74.8 599.7,74.8 600.1,74.8 600.6,74.8 601.0,74.8 601.5,74.8 601.9,74.8 602.3,74.8 602.8,74.8 603.2,74.8 603.7,74.8 604.1,74.8 604.6,74.8 605.0,74.8 605.5,74.8 605.9,74.8 606.3,74.8 606.8,74.8 607.2,74.8 607.7,74.8 608.1,74.8 608.6,74.8 609.0,74.8 609.5,74.8 609.9,74.8 610.3,74.8 610.8,74.8 611.2,74.8 611.7,74.8 612.1,74.8 612.6,74.8 613.0,32.2" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">vaO</text>
+<line x1="168.8" y1="24.0" x2="168.8" y2="83.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="257.7" y1="24.0" x2="257.7" y2="83.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="346.5" y1="24.0" x2="346.5" y2="83.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="435.3" y1="24.0" x2="435.3" y2="83.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="524.2" y1="24.0" x2="524.2" y2="83.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="80.0" y1="148.5" x2="643.0" y2="148.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="645.0,148.5 639.0,145.5 639.0,151.5" fill="currentColor"/>
+<line x1="80.0" y1="178.0" x2="80.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,111.0 77.0,117.0 83.0,117.0" fill="currentColor"/>
+<text x="651.0" y="148.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<polyline points="80.0,169.8 80.4,169.8 80.9,169.8 81.3,169.8 81.8,169.8 82.2,169.8 82.7,169.8 83.1,169.8 83.6,169.8 84.0,169.8 84.4,169.8 84.9,169.8 85.3,169.8 85.8,169.8 86.2,169.8 86.7,169.8 87.1,169.8 87.6,169.8 88.0,169.8 88.4,169.8 88.9,169.8 89.3,169.8 89.8,169.8 90.2,169.8 90.7,169.8 91.1,169.8 91.5,169.8 92.0,169.8 92.4,169.8 92.9,169.8 93.3,169.8 93.8,169.8 94.2,169.8 94.7,169.8 95.1,169.8 95.5,169.8 96.0,169.8 96.4,169.8 96.9,169.8 97.3,169.8 97.8,169.8 98.2,169.8 98.7,169.8 99.1,169.8 99.5,169.8 100.0,169.8 100.4,169.8 100.9,169.8 101.3,169.8 101.8,169.8 102.2,169.8 102.7,169.8 103.1,169.8 103.5,169.8 104.0,169.8 104.4,169.8 104.9,169.8 105.3,169.8 105.8,169.8 106.2,169.8 106.7,169.8 107.1,169.8 107.5,169.8 108.0,169.8 108.4,169.8 108.9,169.8 109.3,169.8 109.8,169.8 110.2,169.8 110.6,169.8 111.1,169.8 111.5,169.8 112.0,169.8 112.4,169.8 112.9,169.8 113.3,169.8 113.8,169.8 114.2,169.8 114.6,169.8 115.1,169.8 115.5,169.8 116.0,169.8 116.4,169.8 116.9,169.8 117.3,169.8 117.8,169.8 118.2,169.8 118.6,169.8 119.1,169.8 119.5,169.8 120.0,169.8 120.4,169.8 120.9,169.8 121.3,169.8 121.8,169.8 122.2,169.8 122.6,169.8 123.1,169.8 123.5,169.8 124.0,169.8 124.4,169.8 124.9,169.8 125.3,169.8 125.8,169.8 126.2,169.8 126.6,169.8 127.1,169.8 127.5,169.8 128.0,169.8 128.4,169.8 128.9,169.8 129.3,169.8 129.7,169.8 130.2,169.8 130.6,169.8 131.1,169.8 131.5,169.8 132.0,169.8 132.4,169.8 132.9,169.8 133.3,169.8 133.7,169.8 134.2,169.8 134.6,169.8 135.1,169.8 135.5,169.8 136.0,169.8 136.4,169.8 136.9,169.8 137.3,169.8 137.7,169.8 138.2,169.8 138.6,169.8 139.1,169.8 139.5,169.8 140.0,169.8 140.4,169.8 140.9,169.8 141.3,169.8 141.7,169.8 142.2,169.8 142.6,169.8 143.1,169.8 143.5,169.8 144.0,169.8 144.4,169.8 144.8,169.8 145.3,169.8 145.7,169.8 146.2,169.8 146.6,169.8 147.1,169.8 147.5,169.8 148.0,169.8 148.4,169.8 148.8,169.8 149.3,169.8 149.7,169.8 150.2,169.8 150.6,169.8 151.1,169.8 151.5,169.8 152.0,169.8 152.4,169.8 152.8,169.8 153.3,169.8 153.7,169.8 154.2,169.8 154.6,169.8 155.1,169.8 155.5,169.8 156.0,169.8 156.4,169.8 156.8,169.8 157.3,169.8 157.7,169.8 158.2,169.8 158.6,169.8 159.1,169.8 159.5,169.8 160.0,169.8 160.4,169.8 160.8,169.8 161.3,169.8 161.7,169.8 162.2,169.8 162.6,169.8 163.1,169.8 163.5,169.8 163.9,169.8 164.4,169.8 164.8,169.8 165.3,169.8 165.7,169.8 166.2,169.8 166.6,169.8 167.1,169.8 167.5,169.8 167.9,169.8 168.4,169.8 168.8,169.8 169.3,169.8 169.7,169.8 170.2,169.8 170.6,169.8 171.1,169.8 171.5,169.8 171.9,169.8 172.4,169.8 172.8,169.8 173.3,169.8 173.7,169.8 174.2,169.8 174.6,169.8 175.1,169.8 175.5,169.8 175.9,169.8 176.4,169.8 176.8,169.8 177.3,169.8 177.7,169.8 178.2,169.8 178.6,169.8 179.1,169.8 179.5,169.8 179.9,169.8 180.4,169.8 180.8,169.8 181.3,169.8 181.7,169.8 182.2,169.8 182.6,169.8 183.0,169.8 183.5,169.8 183.9,169.8 184.4,169.8 184.8,169.8 185.3,169.8 185.7,169.8 186.2,169.8 186.6,169.8 187.0,169.8 187.5,169.8 187.9,169.8 188.4,169.8 188.8,169.8 189.3,169.8 189.7,169.8 190.2,169.8 190.6,169.8 191.0,169.8 191.5,169.8 191.9,169.8 192.4,169.8 192.8,169.8 193.3,169.8 193.7,169.8 194.2,169.8 194.6,169.8 195.0,169.8 195.5,169.8 195.9,169.8 196.4,169.8 196.8,169.8 197.3,169.8 197.7,169.8 198.2,169.8 198.6,169.8 199.0,169.8 199.5,169.8 199.9,169.8 200.4,169.8 200.8,169.8 201.3,169.8 201.7,169.8 202.1,169.8 202.6,169.8 203.0,169.8 203.5,169.8 203.9,169.8 204.4,169.8 204.8,169.8 205.3,169.8 205.7,169.8 206.1,169.8 206.6,169.8 207.0,169.8 207.5,169.8 207.9,169.8 208.4,169.8 208.8,169.8 209.3,169.8 209.7,169.8 210.1,169.8 210.6,169.8 211.0,169.8 211.5,169.8 211.9,169.8 212.4,169.8 212.8,169.8 213.3,169.8 213.7,169.8 214.1,169.8 214.6,169.8 215.0,169.8 215.5,169.8 215.9,169.8 216.4,169.8 216.8,169.8 217.2,169.8 217.7,169.8 218.1,169.8 218.6,169.8 219.0,169.8 219.5,169.8 219.9,169.8 220.4,169.8 220.8,169.8 221.2,169.8 221.7,169.8 222.1,169.8 222.6,169.8 223.0,169.8 223.5,169.8 223.9,169.8 224.4,169.8 224.8,169.8 225.2,169.8 225.7,169.8 226.1,169.8 226.6,169.8 227.0,169.8 227.5,169.8 227.9,169.8 228.4,169.8 228.8,169.8 229.2,169.8 229.7,169.8 230.1,169.8 230.6,169.8 231.0,169.8 231.5,169.8 231.9,169.8 232.4,169.8 232.8,169.8 233.2,169.8 233.7,169.8 234.1,169.8 234.6,169.8 235.0,169.8 235.5,169.8 235.9,169.8 236.3,169.8 236.8,169.8 237.2,169.8 237.7,169.8 238.1,169.8 238.6,169.8 239.0,169.8 239.5,169.8 239.9,169.8 240.3,169.8 240.8,169.8 241.2,169.8 241.7,169.8 242.1,169.8 242.6,169.8 243.0,169.8 243.5,169.8 243.9,169.8 244.3,169.8 244.8,169.8 245.2,169.8 245.7,169.8 246.1,169.8 246.6,169.8 247.0,169.8 247.5,169.8 247.9,169.8 248.3,169.8 248.8,169.8 249.2,169.8 249.7,169.8 250.1,169.8 250.6,169.8 251.0,169.8 251.5,169.8 251.9,169.8 252.3,169.8 252.8,169.8 253.2,169.8 253.7,169.8 254.1,169.8 254.6,169.8 255.0,169.8 255.4,169.8 255.9,169.8 256.3,169.8 256.8,169.8 257.2,169.8 257.7,127.2 258.1,127.2 258.6,127.2 259.0,127.2 259.4,127.2 259.9,127.2 260.3,127.2 260.8,127.2 261.2,127.2 261.7,127.2 262.1,127.2 262.6,127.2 263.0,127.2 263.4,127.2 263.9,127.2 264.3,127.2 264.8,127.2 265.2,127.2 265.7,127.2 266.1,127.2 266.6,127.2 267.0,127.2 267.4,127.2 267.9,127.2 268.3,127.2 268.8,127.2 269.2,127.2 269.7,127.2 270.1,127.2 270.6,127.2 271.0,127.2 271.4,127.2 271.9,127.2 272.3,127.2 272.8,127.2 273.2,127.2 273.7,127.2 274.1,127.2 274.5,127.2 275.0,127.2 275.4,127.2 275.9,127.2 276.3,127.2 276.8,127.2 277.2,127.2 277.7,127.2 278.1,127.2 278.5,127.2 279.0,127.2 279.4,127.2 279.9,127.2 280.3,127.2 280.8,127.2 281.2,127.2 281.7,127.2 282.1,127.2 282.5,127.2 283.0,127.2 283.4,127.2 283.9,127.2 284.3,127.2 284.8,127.2 285.2,127.2 285.7,127.2 286.1,127.2 286.5,127.2 287.0,127.2 287.4,127.2 287.9,127.2 288.3,127.2 288.8,127.2 289.2,127.2 289.7,127.2 290.1,127.2 290.5,127.2 291.0,127.2 291.4,127.2 291.9,127.2 292.3,127.2 292.8,127.2 293.2,127.2 293.6,127.2 294.1,127.2 294.5,127.2 295.0,127.2 295.4,127.2 295.9,127.2 296.3,127.2 296.8,127.2 297.2,127.2 297.6,127.2 298.1,127.2 298.5,127.2 299.0,127.2 299.4,127.2 299.9,127.2 300.3,127.2 300.8,127.2 301.2,127.2 301.6,127.2 302.1,127.2 302.5,127.2 303.0,127.2 303.4,127.2 303.9,127.2 304.3,127.2 304.8,127.2 305.2,127.2 305.6,127.2 306.1,127.2 306.5,127.2 307.0,127.2 307.4,127.2 307.9,127.2 308.3,127.2 308.8,127.2 309.2,127.2 309.6,127.2 310.1,127.2 310.5,127.2 311.0,127.2 311.4,127.2 311.9,127.2 312.3,127.2 312.7,127.2 313.2,127.2 313.6,127.2 314.1,127.2 314.5,127.2 315.0,127.2 315.4,127.2 315.9,127.2 316.3,127.2 316.7,127.2 317.2,127.2 317.6,127.2 318.1,127.2 318.5,127.2 319.0,127.2 319.4,127.2 319.9,127.2 320.3,127.2 320.7,127.2 321.2,127.2 321.6,127.2 322.1,127.2 322.5,127.2 323.0,127.2 323.4,127.2 323.9,127.2 324.3,127.2 324.7,127.2 325.2,127.2 325.6,127.2 326.1,127.2 326.5,127.2 327.0,127.2 327.4,127.2 327.8,127.2 328.3,127.2 328.7,127.2 329.2,127.2 329.6,127.2 330.1,127.2 330.5,127.2 331.0,127.2 331.4,127.2 331.8,127.2 332.3,127.2 332.7,127.2 333.2,127.2 333.6,127.2 334.1,127.2 334.5,127.2 335.0,127.2 335.4,127.2 335.8,127.2 336.3,127.2 336.7,127.2 337.2,127.2 337.6,127.2 338.1,127.2 338.5,127.2 339.0,127.2 339.4,127.2 339.8,127.2 340.3,127.2 340.7,127.2 341.2,127.2 341.6,127.2 342.1,127.2 342.5,127.2 343.0,127.2 343.4,127.2 343.8,127.2 344.3,127.2 344.7,127.2 345.2,127.2 345.6,127.2 346.1,127.2 346.5,127.2 346.9,127.2 347.4,127.2 347.8,127.2 348.3,127.2 348.7,127.2 349.2,127.2 349.6,127.2 350.1,127.2 350.5,127.2 350.9,127.2 351.4,127.2 351.8,127.2 352.3,127.2 352.7,127.2 353.2,127.2 353.6,127.2 354.1,127.2 354.5,127.2 354.9,127.2 355.4,127.2 355.8,127.2 356.3,127.2 356.7,127.2 357.2,127.2 357.6,127.2 358.1,127.2 358.5,127.2 358.9,127.2 359.4,127.2 359.8,127.2 360.3,127.2 360.7,127.2 361.2,127.2 361.6,127.2 362.1,127.2 362.5,127.2 362.9,127.2 363.4,127.2 363.8,127.2 364.3,127.2 364.7,127.2 365.2,127.2 365.6,127.2 366.0,127.2 366.5,127.2 366.9,127.2 367.4,127.2 367.8,127.2 368.3,127.2 368.7,127.2 369.2,127.2 369.6,127.2 370.0,127.2 370.5,127.2 370.9,127.2 371.4,127.2 371.8,127.2 372.3,127.2 372.7,127.2 373.2,127.2 373.6,127.2 374.0,127.2 374.5,127.2 374.9,127.2 375.4,127.2 375.8,127.2 376.3,127.2 376.7,127.2 377.2,127.2 377.6,127.2 378.0,127.2 378.5,127.2 378.9,127.2 379.4,127.2 379.8,127.2 380.3,127.2 380.7,127.2 381.2,127.2 381.6,127.2 382.0,127.2 382.5,127.2 382.9,127.2 383.4,127.2 383.8,127.2 384.3,127.2 384.7,127.2 385.1,127.2 385.6,127.2 386.0,127.2 386.5,127.2 386.9,127.2 387.4,127.2 387.8,127.2 388.3,127.2 388.7,127.2 389.1,127.2 389.6,127.2 390.0,127.2 390.5,127.2 390.9,127.2 391.4,127.2 391.8,127.2 392.3,127.2 392.7,127.2 393.1,127.2 393.6,127.2 394.0,127.2 394.5,127.2 394.9,127.2 395.4,127.2 395.8,127.2 396.3,127.2 396.7,127.2 397.1,127.2 397.6,127.2 398.0,127.2 398.5,127.2 398.9,127.2 399.4,127.2 399.8,127.2 400.2,127.2 400.7,127.2 401.1,127.2 401.6,127.2 402.0,127.2 402.5,127.2 402.9,127.2 403.4,127.2 403.8,127.2 404.2,127.2 404.7,127.2 405.1,127.2 405.6,127.2 406.0,127.2 406.5,127.2 406.9,127.2 407.4,127.2 407.8,127.2 408.2,127.2 408.7,127.2 409.1,127.2 409.6,127.2 410.0,127.2 410.5,127.2 410.9,127.2 411.4,127.2 411.8,127.2 412.2,127.2 412.7,127.2 413.1,127.2 413.6,127.2 414.0,127.2 414.5,127.2 414.9,127.2 415.4,127.2 415.8,127.2 416.2,127.2 416.7,127.2 417.1,127.2 417.6,127.2 418.0,127.2 418.5,127.2 418.9,127.2 419.3,127.2 419.8,127.2 420.2,127.2 420.7,127.2 421.1,127.2 421.6,127.2 422.0,127.2 422.5,127.2 422.9,127.2 423.3,127.2 423.8,127.2 424.2,127.2 424.7,127.2 425.1,127.2 425.6,127.2 426.0,127.2 426.5,127.2 426.9,127.2 427.3,127.2 427.8,127.2 428.2,127.2 428.7,127.2 429.1,127.2 429.6,127.2 430.0,127.2 430.5,127.2 430.9,127.2 431.3,127.2 431.8,127.2 432.2,127.2 432.7,127.2 433.1,127.2 433.6,127.2 434.0,127.2 434.5,127.2 434.9,127.2 435.3,127.2 435.8,127.2 436.2,127.2 436.7,127.2 437.1,127.2 437.6,127.2 438.0,127.2 438.4,127.2 438.9,127.2 439.3,127.2 439.8,127.2 440.2,127.2 440.7,127.2 441.1,127.2 441.6,127.2 442.0,127.2 442.4,127.2 442.9,127.2 443.3,127.2 443.8,127.2 444.2,127.2 444.7,127.2 445.1,127.2 445.6,127.2 446.0,127.2 446.4,127.2 446.9,127.2 447.3,127.2 447.8,127.2 448.2,127.2 448.7,127.2 449.1,127.2 449.6,127.2 450.0,127.2 450.4,127.2 450.9,127.2 451.3,127.2 451.8,127.2 452.2,127.2 452.7,127.2 453.1,127.2 453.6,127.2 454.0,127.2 454.4,127.2 454.9,127.2 455.3,127.2 455.8,127.2 456.2,127.2 456.7,127.2 457.1,127.2 457.5,127.2 458.0,127.2 458.4,127.2 458.9,127.2 459.3,127.2 459.8,127.2 460.2,127.2 460.7,127.2 461.1,127.2 461.5,127.2 462.0,127.2 462.4,127.2 462.9,127.2 463.3,127.2 463.8,127.2 464.2,127.2 464.7,127.2 465.1,127.2 465.5,127.2 466.0,127.2 466.4,127.2 466.9,127.2 467.3,127.2 467.8,127.2 468.2,127.2 468.7,127.2 469.1,127.2 469.5,127.2 470.0,127.2 470.4,127.2 470.9,127.2 471.3,127.2 471.8,127.2 472.2,127.2 472.7,127.2 473.1,127.2 473.5,127.2 474.0,127.2 474.4,127.2 474.9,127.2 475.3,127.2 475.8,127.2 476.2,127.2 476.6,127.2 477.1,127.2 477.5,127.2 478.0,127.2 478.4,127.2 478.9,127.2 479.3,127.2 479.8,127.2 480.2,127.2 480.6,127.2 481.1,127.2 481.5,127.2 482.0,127.2 482.4,127.2 482.9,127.2 483.3,127.2 483.8,127.2 484.2,127.2 484.6,127.2 485.1,127.2 485.5,127.2 486.0,127.2 486.4,127.2 486.9,127.2 487.3,127.2 487.8,127.2 488.2,127.2 488.6,127.2 489.1,127.2 489.5,127.2 490.0,127.2 490.4,127.2 490.9,127.2 491.3,127.2 491.8,127.2 492.2,127.2 492.6,127.2 493.1,127.2 493.5,127.2 494.0,127.2 494.4,127.2 494.9,127.2 495.3,127.2 495.7,127.2 496.2,127.2 496.6,127.2 497.1,127.2 497.5,127.2 498.0,127.2 498.4,127.2 498.9,127.2 499.3,127.2 499.7,127.2 500.2,127.2 500.6,127.2 501.1,127.2 501.5,127.2 502.0,127.2 502.4,127.2 502.9,127.2 503.3,127.2 503.7,127.2 504.2,127.2 504.6,127.2 505.1,127.2 505.5,127.2 506.0,127.2 506.4,127.2 506.9,127.2 507.3,127.2 507.7,127.2 508.2,127.2 508.6,127.2 509.1,127.2 509.5,127.2 510.0,127.2 510.4,127.2 510.8,127.2 511.3,127.2 511.7,127.2 512.2,127.2 512.6,127.2 513.1,127.2 513.5,127.2 514.0,127.2 514.4,127.2 514.8,127.2 515.3,127.2 515.7,127.2 516.2,127.2 516.6,127.2 517.1,127.2 517.5,127.2 518.0,127.2 518.4,127.2 518.8,127.2 519.3,127.2 519.7,127.2 520.2,127.2 520.6,127.2 521.1,127.2 521.5,127.2 522.0,127.2 522.4,127.2 522.8,127.2 523.3,127.2 523.7,127.2 524.2,169.8 524.6,169.8 525.1,169.8 525.5,169.8 526.0,169.8 526.4,169.8 526.8,169.8 527.3,169.8 527.7,169.8 528.2,169.8 528.6,169.8 529.1,169.8 529.5,169.8 529.9,169.8 530.4,169.8 530.8,169.8 531.3,169.8 531.7,169.8 532.2,169.8 532.6,169.8 533.1,169.8 533.5,169.8 533.9,169.8 534.4,169.8 534.8,169.8 535.3,169.8 535.7,169.8 536.2,169.8 536.6,169.8 537.1,169.8 537.5,169.8 537.9,169.8 538.4,169.8 538.8,169.8 539.3,169.8 539.7,169.8 540.2,169.8 540.6,169.8 541.1,169.8 541.5,169.8 541.9,169.8 542.4,169.8 542.8,169.8 543.3,169.8 543.7,169.8 544.2,169.8 544.6,169.8 545.1,169.8 545.5,169.8 545.9,169.8 546.4,169.8 546.8,169.8 547.3,169.8 547.7,169.8 548.2,169.8 548.6,169.8 549.0,169.8 549.5,169.8 549.9,169.8 550.4,169.8 550.8,169.8 551.3,169.8 551.7,169.8 552.2,169.8 552.6,169.8 553.0,169.8 553.5,169.8 553.9,169.8 554.4,169.8 554.8,169.8 555.3,169.8 555.7,169.8 556.2,169.8 556.6,169.8 557.0,169.8 557.5,169.8 557.9,169.8 558.4,169.8 558.8,169.8 559.3,169.8 559.7,169.8 560.2,169.8 560.6,169.8 561.0,169.8 561.5,169.8 561.9,169.8 562.4,169.8 562.8,169.8 563.3,169.8 563.7,169.8 564.2,169.8 564.6,169.8 565.0,169.8 565.5,169.8 565.9,169.8 566.4,169.8 566.8,169.8 567.3,169.8 567.7,169.8 568.1,169.8 568.6,169.8 569.0,169.8 569.5,169.8 569.9,169.8 570.4,169.8 570.8,169.8 571.3,169.8 571.7,169.8 572.1,169.8 572.6,169.8 573.0,169.8 573.5,169.8 573.9,169.8 574.4,169.8 574.8,169.8 575.3,169.8 575.7,169.8 576.1,169.8 576.6,169.8 577.0,169.8 577.5,169.8 577.9,169.8 578.4,169.8 578.8,169.8 579.3,169.8 579.7,169.8 580.1,169.8 580.6,169.8 581.0,169.8 581.5,169.8 581.9,169.8 582.4,169.8 582.8,169.8 583.2,169.8 583.7,169.8 584.1,169.8 584.6,169.8 585.0,169.8 585.5,169.8 585.9,169.8 586.4,169.8 586.8,169.8 587.2,169.8 587.7,169.8 588.1,169.8 588.6,169.8 589.0,169.8 589.5,169.8 589.9,169.8 590.4,169.8 590.8,169.8 591.2,169.8 591.7,169.8 592.1,169.8 592.6,169.8 593.0,169.8 593.5,169.8 593.9,169.8 594.4,169.8 594.8,169.8 595.2,169.8 595.7,169.8 596.1,169.8 596.6,169.8 597.0,169.8 597.5,169.8 597.9,169.8 598.4,169.8 598.8,169.8 599.2,169.8 599.7,169.8 600.1,169.8 600.6,169.8 601.0,169.8 601.5,169.8 601.9,169.8 602.3,169.8 602.8,169.8 603.2,169.8 603.7,169.8 604.1,169.8 604.6,169.8 605.0,169.8 605.5,169.8 605.9,169.8 606.3,169.8 606.8,169.8 607.2,169.8 607.7,169.8 608.1,169.8 608.6,169.8 609.0,169.8 609.5,169.8 609.9,169.8 610.3,169.8 610.8,169.8 611.2,169.8 611.7,169.8 612.1,169.8 612.6,169.8 613.0,169.8" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">vbO</text>
+<line x1="168.8" y1="119.0" x2="168.8" y2="178.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="257.7" y1="119.0" x2="257.7" y2="178.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="346.5" y1="119.0" x2="346.5" y2="178.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="435.3" y1="119.0" x2="435.3" y2="178.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="524.2" y1="119.0" x2="524.2" y2="178.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="80.0" y1="243.5" x2="643.0" y2="243.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="645.0,243.5 639.0,240.5 639.0,246.5" fill="currentColor"/>
+<line x1="80.0" y1="273.0" x2="80.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,206.0 77.0,212.0 83.0,212.0" fill="currentColor"/>
+<text x="651.0" y="243.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<polyline points="80.0,222.2 80.4,222.2 80.9,222.2 81.3,222.2 81.8,222.2 82.2,222.2 82.7,222.2 83.1,222.2 83.6,222.2 84.0,222.2 84.4,222.2 84.9,222.2 85.3,222.2 85.8,222.2 86.2,222.2 86.7,222.2 87.1,222.2 87.6,222.2 88.0,222.2 88.4,222.2 88.9,222.2 89.3,222.2 89.8,222.2 90.2,222.2 90.7,222.2 91.1,222.2 91.5,222.2 92.0,222.2 92.4,222.2 92.9,222.2 93.3,222.2 93.8,222.2 94.2,222.2 94.7,222.2 95.1,222.2 95.5,222.2 96.0,222.2 96.4,222.2 96.9,222.2 97.3,222.2 97.8,222.2 98.2,222.2 98.7,222.2 99.1,222.2 99.5,222.2 100.0,222.2 100.4,222.2 100.9,222.2 101.3,222.2 101.8,222.2 102.2,222.2 102.7,222.2 103.1,222.2 103.5,222.2 104.0,222.2 104.4,222.2 104.9,222.2 105.3,222.2 105.8,222.2 106.2,222.2 106.7,222.2 107.1,222.2 107.5,222.2 108.0,222.2 108.4,222.2 108.9,222.2 109.3,222.2 109.8,222.2 110.2,222.2 110.6,222.2 111.1,222.2 111.5,222.2 112.0,222.2 112.4,222.2 112.9,222.2 113.3,222.2 113.8,222.2 114.2,222.2 114.6,222.2 115.1,222.2 115.5,222.2 116.0,222.2 116.4,222.2 116.9,222.2 117.3,222.2 117.8,222.2 118.2,222.2 118.6,222.2 119.1,222.2 119.5,222.2 120.0,222.2 120.4,222.2 120.9,222.2 121.3,222.2 121.8,222.2 122.2,222.2 122.6,222.2 123.1,222.2 123.5,222.2 124.0,222.2 124.4,222.2 124.9,222.2 125.3,222.2 125.8,222.2 126.2,222.2 126.6,222.2 127.1,222.2 127.5,222.2 128.0,222.2 128.4,222.2 128.9,222.2 129.3,222.2 129.7,222.2 130.2,222.2 130.6,222.2 131.1,222.2 131.5,222.2 132.0,222.2 132.4,222.2 132.9,222.2 133.3,222.2 133.7,222.2 134.2,222.2 134.6,222.2 135.1,222.2 135.5,222.2 136.0,222.2 136.4,222.2 136.9,222.2 137.3,222.2 137.7,222.2 138.2,222.2 138.6,222.2 139.1,222.2 139.5,222.2 140.0,222.2 140.4,222.2 140.9,222.2 141.3,222.2 141.7,222.2 142.2,222.2 142.6,222.2 143.1,222.2 143.5,222.2 144.0,222.2 144.4,222.2 144.8,222.2 145.3,222.2 145.7,222.2 146.2,222.2 146.6,222.2 147.1,222.2 147.5,222.2 148.0,222.2 148.4,222.2 148.8,222.2 149.3,222.2 149.7,222.2 150.2,222.2 150.6,222.2 151.1,222.2 151.5,222.2 152.0,222.2 152.4,222.2 152.8,222.2 153.3,222.2 153.7,222.2 154.2,222.2 154.6,222.2 155.1,222.2 155.5,222.2 156.0,222.2 156.4,222.2 156.8,222.2 157.3,222.2 157.7,222.2 158.2,222.2 158.6,222.2 159.1,222.2 159.5,222.2 160.0,222.2 160.4,222.2 160.8,222.2 161.3,222.2 161.7,222.2 162.2,222.2 162.6,222.2 163.1,222.2 163.5,222.2 163.9,222.2 164.4,222.2 164.8,222.2 165.3,222.2 165.7,222.2 166.2,222.2 166.6,222.2 167.1,222.2 167.5,222.2 167.9,222.2 168.4,222.2 168.8,264.8 169.3,264.8 169.7,264.8 170.2,264.8 170.6,264.8 171.1,264.8 171.5,264.8 171.9,264.8 172.4,264.8 172.8,264.8 173.3,264.8 173.7,264.8 174.2,264.8 174.6,264.8 175.1,264.8 175.5,264.8 175.9,264.8 176.4,264.8 176.8,264.8 177.3,264.8 177.7,264.8 178.2,264.8 178.6,264.8 179.1,264.8 179.5,264.8 179.9,264.8 180.4,264.8 180.8,264.8 181.3,264.8 181.7,264.8 182.2,264.8 182.6,264.8 183.0,264.8 183.5,264.8 183.9,264.8 184.4,264.8 184.8,264.8 185.3,264.8 185.7,264.8 186.2,264.8 186.6,264.8 187.0,264.8 187.5,264.8 187.9,264.8 188.4,264.8 188.8,264.8 189.3,264.8 189.7,264.8 190.2,264.8 190.6,264.8 191.0,264.8 191.5,264.8 191.9,264.8 192.4,264.8 192.8,264.8 193.3,264.8 193.7,264.8 194.2,264.8 194.6,264.8 195.0,264.8 195.5,264.8 195.9,264.8 196.4,264.8 196.8,264.8 197.3,264.8 197.7,264.8 198.2,264.8 198.6,264.8 199.0,264.8 199.5,264.8 199.9,264.8 200.4,264.8 200.8,264.8 201.3,264.8 201.7,264.8 202.1,264.8 202.6,264.8 203.0,264.8 203.5,264.8 203.9,264.8 204.4,264.8 204.8,264.8 205.3,264.8 205.7,264.8 206.1,264.8 206.6,264.8 207.0,264.8 207.5,264.8 207.9,264.8 208.4,264.8 208.8,264.8 209.3,264.8 209.7,264.8 210.1,264.8 210.6,264.8 211.0,264.8 211.5,264.8 211.9,264.8 212.4,264.8 212.8,264.8 213.3,264.8 213.7,264.8 214.1,264.8 214.6,264.8 215.0,264.8 215.5,264.8 215.9,264.8 216.4,264.8 216.8,264.8 217.2,264.8 217.7,264.8 218.1,264.8 218.6,264.8 219.0,264.8 219.5,264.8 219.9,264.8 220.4,264.8 220.8,264.8 221.2,264.8 221.7,264.8 222.1,264.8 222.6,264.8 223.0,264.8 223.5,264.8 223.9,264.8 224.4,264.8 224.8,264.8 225.2,264.8 225.7,264.8 226.1,264.8 226.6,264.8 227.0,264.8 227.5,264.8 227.9,264.8 228.4,264.8 228.8,264.8 229.2,264.8 229.7,264.8 230.1,264.8 230.6,264.8 231.0,264.8 231.5,264.8 231.9,264.8 232.4,264.8 232.8,264.8 233.2,264.8 233.7,264.8 234.1,264.8 234.6,264.8 235.0,264.8 235.5,264.8 235.9,264.8 236.3,264.8 236.8,264.8 237.2,264.8 237.7,264.8 238.1,264.8 238.6,264.8 239.0,264.8 239.5,264.8 239.9,264.8 240.3,264.8 240.8,264.8 241.2,264.8 241.7,264.8 242.1,264.8 242.6,264.8 243.0,264.8 243.5,264.8 243.9,264.8 244.3,264.8 244.8,264.8 245.2,264.8 245.7,264.8 246.1,264.8 246.6,264.8 247.0,264.8 247.5,264.8 247.9,264.8 248.3,264.8 248.8,264.8 249.2,264.8 249.7,264.8 250.1,264.8 250.6,264.8 251.0,264.8 251.5,264.8 251.9,264.8 252.3,264.8 252.8,264.8 253.2,264.8 253.7,264.8 254.1,264.8 254.6,264.8 255.0,264.8 255.4,264.8 255.9,264.8 256.3,264.8 256.8,264.8 257.2,264.8 257.7,264.8 258.1,264.8 258.6,264.8 259.0,264.8 259.4,264.8 259.9,264.8 260.3,264.8 260.8,264.8 261.2,264.8 261.7,264.8 262.1,264.8 262.6,264.8 263.0,264.8 263.4,264.8 263.9,264.8 264.3,264.8 264.8,264.8 265.2,264.8 265.7,264.8 266.1,264.8 266.6,264.8 267.0,264.8 267.4,264.8 267.9,264.8 268.3,264.8 268.8,264.8 269.2,264.8 269.7,264.8 270.1,264.8 270.6,264.8 271.0,264.8 271.4,264.8 271.9,264.8 272.3,264.8 272.8,264.8 273.2,264.8 273.7,264.8 274.1,264.8 274.5,264.8 275.0,264.8 275.4,264.8 275.9,264.8 276.3,264.8 276.8,264.8 277.2,264.8 277.7,264.8 278.1,264.8 278.5,264.8 279.0,264.8 279.4,264.8 279.9,264.8 280.3,264.8 280.8,264.8 281.2,264.8 281.7,264.8 282.1,264.8 282.5,264.8 283.0,264.8 283.4,264.8 283.9,264.8 284.3,264.8 284.8,264.8 285.2,264.8 285.7,264.8 286.1,264.8 286.5,264.8 287.0,264.8 287.4,264.8 287.9,264.8 288.3,264.8 288.8,264.8 289.2,264.8 289.7,264.8 290.1,264.8 290.5,264.8 291.0,264.8 291.4,264.8 291.9,264.8 292.3,264.8 292.8,264.8 293.2,264.8 293.6,264.8 294.1,264.8 294.5,264.8 295.0,264.8 295.4,264.8 295.9,264.8 296.3,264.8 296.8,264.8 297.2,264.8 297.6,264.8 298.1,264.8 298.5,264.8 299.0,264.8 299.4,264.8 299.9,264.8 300.3,264.8 300.8,264.8 301.2,264.8 301.6,264.8 302.1,264.8 302.5,264.8 303.0,264.8 303.4,264.8 303.9,264.8 304.3,264.8 304.8,264.8 305.2,264.8 305.6,264.8 306.1,264.8 306.5,264.8 307.0,264.8 307.4,264.8 307.9,264.8 308.3,264.8 308.8,264.8 309.2,264.8 309.6,264.8 310.1,264.8 310.5,264.8 311.0,264.8 311.4,264.8 311.9,264.8 312.3,264.8 312.7,264.8 313.2,264.8 313.6,264.8 314.1,264.8 314.5,264.8 315.0,264.8 315.4,264.8 315.9,264.8 316.3,264.8 316.7,264.8 317.2,264.8 317.6,264.8 318.1,264.8 318.5,264.8 319.0,264.8 319.4,264.8 319.9,264.8 320.3,264.8 320.7,264.8 321.2,264.8 321.6,264.8 322.1,264.8 322.5,264.8 323.0,264.8 323.4,264.8 323.9,264.8 324.3,264.8 324.7,264.8 325.2,264.8 325.6,264.8 326.1,264.8 326.5,264.8 327.0,264.8 327.4,264.8 327.8,264.8 328.3,264.8 328.7,264.8 329.2,264.8 329.6,264.8 330.1,264.8 330.5,264.8 331.0,264.8 331.4,264.8 331.8,264.8 332.3,264.8 332.7,264.8 333.2,264.8 333.6,264.8 334.1,264.8 334.5,264.8 335.0,264.8 335.4,264.8 335.8,264.8 336.3,264.8 336.7,264.8 337.2,264.8 337.6,264.8 338.1,264.8 338.5,264.8 339.0,264.8 339.4,264.8 339.8,264.8 340.3,264.8 340.7,264.8 341.2,264.8 341.6,264.8 342.1,264.8 342.5,264.8 343.0,264.8 343.4,264.8 343.8,264.8 344.3,264.8 344.7,264.8 345.2,264.8 345.6,264.8 346.1,264.8 346.5,264.8 346.9,264.8 347.4,264.8 347.8,264.8 348.3,264.8 348.7,264.8 349.2,264.8 349.6,264.8 350.1,264.8 350.5,264.8 350.9,264.8 351.4,264.8 351.8,264.8 352.3,264.8 352.7,264.8 353.2,264.8 353.6,264.8 354.1,264.8 354.5,264.8 354.9,264.8 355.4,264.8 355.8,264.8 356.3,264.8 356.7,264.8 357.2,264.8 357.6,264.8 358.1,264.8 358.5,264.8 358.9,264.8 359.4,264.8 359.8,264.8 360.3,264.8 360.7,264.8 361.2,264.8 361.6,264.8 362.1,264.8 362.5,264.8 362.9,264.8 363.4,264.8 363.8,264.8 364.3,264.8 364.7,264.8 365.2,264.8 365.6,264.8 366.0,264.8 366.5,264.8 366.9,264.8 367.4,264.8 367.8,264.8 368.3,264.8 368.7,264.8 369.2,264.8 369.6,264.8 370.0,264.8 370.5,264.8 370.9,264.8 371.4,264.8 371.8,264.8 372.3,264.8 372.7,264.8 373.2,264.8 373.6,264.8 374.0,264.8 374.5,264.8 374.9,264.8 375.4,264.8 375.8,264.8 376.3,264.8 376.7,264.8 377.2,264.8 377.6,264.8 378.0,264.8 378.5,264.8 378.9,264.8 379.4,264.8 379.8,264.8 380.3,264.8 380.7,264.8 381.2,264.8 381.6,264.8 382.0,264.8 382.5,264.8 382.9,264.8 383.4,264.8 383.8,264.8 384.3,264.8 384.7,264.8 385.1,264.8 385.6,264.8 386.0,264.8 386.5,264.8 386.9,264.8 387.4,264.8 387.8,264.8 388.3,264.8 388.7,264.8 389.1,264.8 389.6,264.8 390.0,264.8 390.5,264.8 390.9,264.8 391.4,264.8 391.8,264.8 392.3,264.8 392.7,264.8 393.1,264.8 393.6,264.8 394.0,264.8 394.5,264.8 394.9,264.8 395.4,264.8 395.8,264.8 396.3,264.8 396.7,264.8 397.1,264.8 397.6,264.8 398.0,264.8 398.5,264.8 398.9,264.8 399.4,264.8 399.8,264.8 400.2,264.8 400.7,264.8 401.1,264.8 401.6,264.8 402.0,264.8 402.5,264.8 402.9,264.8 403.4,264.8 403.8,264.8 404.2,264.8 404.7,264.8 405.1,264.8 405.6,264.8 406.0,264.8 406.5,264.8 406.9,264.8 407.4,264.8 407.8,264.8 408.2,264.8 408.7,264.8 409.1,264.8 409.6,264.8 410.0,264.8 410.5,264.8 410.9,264.8 411.4,264.8 411.8,264.8 412.2,264.8 412.7,264.8 413.1,264.8 413.6,264.8 414.0,264.8 414.5,264.8 414.9,264.8 415.4,264.8 415.8,264.8 416.2,264.8 416.7,264.8 417.1,264.8 417.6,264.8 418.0,264.8 418.5,264.8 418.9,264.8 419.3,264.8 419.8,264.8 420.2,264.8 420.7,264.8 421.1,264.8 421.6,264.8 422.0,264.8 422.5,264.8 422.9,264.8 423.3,264.8 423.8,264.8 424.2,264.8 424.7,264.8 425.1,264.8 425.6,264.8 426.0,264.8 426.5,264.8 426.9,264.8 427.3,264.8 427.8,264.8 428.2,264.8 428.7,264.8 429.1,264.8 429.6,264.8 430.0,264.8 430.5,264.8 430.9,264.8 431.3,264.8 431.8,264.8 432.2,264.8 432.7,264.8 433.1,264.8 433.6,264.8 434.0,264.8 434.5,264.8 434.9,264.8 435.3,222.2 435.8,222.2 436.2,222.2 436.7,222.2 437.1,222.2 437.6,222.2 438.0,222.2 438.4,222.2 438.9,222.2 439.3,222.2 439.8,222.2 440.2,222.2 440.7,222.2 441.1,222.2 441.6,222.2 442.0,222.2 442.4,222.2 442.9,222.2 443.3,222.2 443.8,222.2 444.2,222.2 444.7,222.2 445.1,222.2 445.6,222.2 446.0,222.2 446.4,222.2 446.9,222.2 447.3,222.2 447.8,222.2 448.2,222.2 448.7,222.2 449.1,222.2 449.6,222.2 450.0,222.2 450.4,222.2 450.9,222.2 451.3,222.2 451.8,222.2 452.2,222.2 452.7,222.2 453.1,222.2 453.6,222.2 454.0,222.2 454.4,222.2 454.9,222.2 455.3,222.2 455.8,222.2 456.2,222.2 456.7,222.2 457.1,222.2 457.5,222.2 458.0,222.2 458.4,222.2 458.9,222.2 459.3,222.2 459.8,222.2 460.2,222.2 460.7,222.2 461.1,222.2 461.5,222.2 462.0,222.2 462.4,222.2 462.9,222.2 463.3,222.2 463.8,222.2 464.2,222.2 464.7,222.2 465.1,222.2 465.5,222.2 466.0,222.2 466.4,222.2 466.9,222.2 467.3,222.2 467.8,222.2 468.2,222.2 468.7,222.2 469.1,222.2 469.5,222.2 470.0,222.2 470.4,222.2 470.9,222.2 471.3,222.2 471.8,222.2 472.2,222.2 472.7,222.2 473.1,222.2 473.5,222.2 474.0,222.2 474.4,222.2 474.9,222.2 475.3,222.2 475.8,222.2 476.2,222.2 476.6,222.2 477.1,222.2 477.5,222.2 478.0,222.2 478.4,222.2 478.9,222.2 479.3,222.2 479.8,222.2 480.2,222.2 480.6,222.2 481.1,222.2 481.5,222.2 482.0,222.2 482.4,222.2 482.9,222.2 483.3,222.2 483.8,222.2 484.2,222.2 484.6,222.2 485.1,222.2 485.5,222.2 486.0,222.2 486.4,222.2 486.9,222.2 487.3,222.2 487.8,222.2 488.2,222.2 488.6,222.2 489.1,222.2 489.5,222.2 490.0,222.2 490.4,222.2 490.9,222.2 491.3,222.2 491.8,222.2 492.2,222.2 492.6,222.2 493.1,222.2 493.5,222.2 494.0,222.2 494.4,222.2 494.9,222.2 495.3,222.2 495.7,222.2 496.2,222.2 496.6,222.2 497.1,222.2 497.5,222.2 498.0,222.2 498.4,222.2 498.9,222.2 499.3,222.2 499.7,222.2 500.2,222.2 500.6,222.2 501.1,222.2 501.5,222.2 502.0,222.2 502.4,222.2 502.9,222.2 503.3,222.2 503.7,222.2 504.2,222.2 504.6,222.2 505.1,222.2 505.5,222.2 506.0,222.2 506.4,222.2 506.9,222.2 507.3,222.2 507.7,222.2 508.2,222.2 508.6,222.2 509.1,222.2 509.5,222.2 510.0,222.2 510.4,222.2 510.8,222.2 511.3,222.2 511.7,222.2 512.2,222.2 512.6,222.2 513.1,222.2 513.5,222.2 514.0,222.2 514.4,222.2 514.8,222.2 515.3,222.2 515.7,222.2 516.2,222.2 516.6,222.2 517.1,222.2 517.5,222.2 518.0,222.2 518.4,222.2 518.8,222.2 519.3,222.2 519.7,222.2 520.2,222.2 520.6,222.2 521.1,222.2 521.5,222.2 522.0,222.2 522.4,222.2 522.8,222.2 523.3,222.2 523.7,222.2 524.2,222.2 524.6,222.2 525.1,222.2 525.5,222.2 526.0,222.2 526.4,222.2 526.8,222.2 527.3,222.2 527.7,222.2 528.2,222.2 528.6,222.2 529.1,222.2 529.5,222.2 529.9,222.2 530.4,222.2 530.8,222.2 531.3,222.2 531.7,222.2 532.2,222.2 532.6,222.2 533.1,222.2 533.5,222.2 533.9,222.2 534.4,222.2 534.8,222.2 535.3,222.2 535.7,222.2 536.2,222.2 536.6,222.2 537.1,222.2 537.5,222.2 537.9,222.2 538.4,222.2 538.8,222.2 539.3,222.2 539.7,222.2 540.2,222.2 540.6,222.2 541.1,222.2 541.5,222.2 541.9,222.2 542.4,222.2 542.8,222.2 543.3,222.2 543.7,222.2 544.2,222.2 544.6,222.2 545.1,222.2 545.5,222.2 545.9,222.2 546.4,222.2 546.8,222.2 547.3,222.2 547.7,222.2 548.2,222.2 548.6,222.2 549.0,222.2 549.5,222.2 549.9,222.2 550.4,222.2 550.8,222.2 551.3,222.2 551.7,222.2 552.2,222.2 552.6,222.2 553.0,222.2 553.5,222.2 553.9,222.2 554.4,222.2 554.8,222.2 555.3,222.2 555.7,222.2 556.2,222.2 556.6,222.2 557.0,222.2 557.5,222.2 557.9,222.2 558.4,222.2 558.8,222.2 559.3,222.2 559.7,222.2 560.2,222.2 560.6,222.2 561.0,222.2 561.5,222.2 561.9,222.2 562.4,222.2 562.8,222.2 563.3,222.2 563.7,222.2 564.2,222.2 564.6,222.2 565.0,222.2 565.5,222.2 565.9,222.2 566.4,222.2 566.8,222.2 567.3,222.2 567.7,222.2 568.1,222.2 568.6,222.2 569.0,222.2 569.5,222.2 569.9,222.2 570.4,222.2 570.8,222.2 571.3,222.2 571.7,222.2 572.1,222.2 572.6,222.2 573.0,222.2 573.5,222.2 573.9,222.2 574.4,222.2 574.8,222.2 575.3,222.2 575.7,222.2 576.1,222.2 576.6,222.2 577.0,222.2 577.5,222.2 577.9,222.2 578.4,222.2 578.8,222.2 579.3,222.2 579.7,222.2 580.1,222.2 580.6,222.2 581.0,222.2 581.5,222.2 581.9,222.2 582.4,222.2 582.8,222.2 583.2,222.2 583.7,222.2 584.1,222.2 584.6,222.2 585.0,222.2 585.5,222.2 585.9,222.2 586.4,222.2 586.8,222.2 587.2,222.2 587.7,222.2 588.1,222.2 588.6,222.2 589.0,222.2 589.5,222.2 589.9,222.2 590.4,222.2 590.8,222.2 591.2,222.2 591.7,222.2 592.1,222.2 592.6,222.2 593.0,222.2 593.5,222.2 593.9,222.2 594.4,222.2 594.8,222.2 595.2,222.2 595.7,222.2 596.1,222.2 596.6,222.2 597.0,222.2 597.5,222.2 597.9,222.2 598.4,222.2 598.8,222.2 599.2,222.2 599.7,222.2 600.1,222.2 600.6,222.2 601.0,222.2 601.5,222.2 601.9,222.2 602.3,222.2 602.8,222.2 603.2,222.2 603.7,222.2 604.1,222.2 604.6,222.2 605.0,222.2 605.5,222.2 605.9,222.2 606.3,222.2 606.8,222.2 607.2,222.2 607.7,222.2 608.1,222.2 608.6,222.2 609.0,222.2 609.5,222.2 609.9,222.2 610.3,222.2 610.8,222.2 611.2,222.2 611.7,222.2 612.1,222.2 612.6,222.2 613.0,222.2" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">vcO</text>
+<line x1="168.8" y1="214.0" x2="168.8" y2="273.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="257.7" y1="214.0" x2="257.7" y2="273.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="346.5" y1="214.0" x2="346.5" y2="273.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="435.3" y1="214.0" x2="435.3" y2="273.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="524.2" y1="214.0" x2="524.2" y2="273.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="80.0" y1="353.5" x2="643.0" y2="353.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="645.0,353.5 639.0,350.5 639.0,356.5" fill="currentColor"/>
+<line x1="80.0" y1="398.0" x2="80.0" y2="303.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,301.0 77.0,307.0 83.0,307.0" fill="currentColor"/>
+<text x="651.0" y="353.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="77.0" y1="318.3" x2="83.0" y2="318.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="74.0" y="318.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<polyline points="80.0,318.3 80.4,318.3 80.9,318.3 81.3,318.3 81.8,318.3 82.2,318.3 82.7,318.3 83.1,318.3 83.6,318.3 84.0,318.3 84.4,318.3 84.9,318.3 85.3,318.3 85.8,318.3 86.2,318.3 86.7,318.3 87.1,318.3 87.6,318.3 88.0,318.3 88.4,318.3 88.9,318.3 89.3,318.3 89.8,318.3 90.2,318.3 90.7,318.3 91.1,318.3 91.5,318.3 92.0,318.3 92.4,318.3 92.9,318.3 93.3,318.3 93.8,318.3 94.2,318.3 94.7,318.3 95.1,318.3 95.5,318.3 96.0,318.3 96.4,318.3 96.9,318.3 97.3,318.3 97.8,318.3 98.2,318.3 98.7,318.3 99.1,318.3 99.5,318.3 100.0,318.3 100.4,318.3 100.9,318.3 101.3,318.3 101.8,318.3 102.2,318.3 102.7,318.3 103.1,318.3 103.5,318.3 104.0,318.3 104.4,318.3 104.9,318.3 105.3,318.3 105.8,318.3 106.2,318.3 106.7,318.3 107.1,318.3 107.5,318.3 108.0,318.3 108.4,318.3 108.9,318.3 109.3,318.3 109.8,318.3 110.2,318.3 110.6,318.3 111.1,318.3 111.5,318.3 112.0,318.3 112.4,318.3 112.9,318.3 113.3,318.3 113.8,318.3 114.2,318.3 114.6,318.3 115.1,318.3 115.5,318.3 116.0,318.3 116.4,318.3 116.9,318.3 117.3,318.3 117.8,318.3 118.2,318.3 118.6,318.3 119.1,318.3 119.5,318.3 120.0,318.3 120.4,318.3 120.9,318.3 121.3,318.3 121.8,318.3 122.2,318.3 122.6,318.3 123.1,318.3 123.5,318.3 124.0,318.3 124.4,318.3 124.9,318.3 125.3,318.3 125.8,318.3 126.2,318.3 126.6,318.3 127.1,318.3 127.5,318.3 128.0,318.3 128.4,318.3 128.9,318.3 129.3,318.3 129.7,318.3 130.2,318.3 130.6,318.3 131.1,318.3 131.5,318.3 132.0,318.3 132.4,318.3 132.9,318.3 133.3,318.3 133.7,318.3 134.2,318.3 134.6,318.3 135.1,318.3 135.5,318.3 136.0,318.3 136.4,318.3 136.9,318.3 137.3,318.3 137.7,318.3 138.2,318.3 138.6,318.3 139.1,318.3 139.5,318.3 140.0,318.3 140.4,318.3 140.9,318.3 141.3,318.3 141.7,318.3 142.2,318.3 142.6,318.3 143.1,318.3 143.5,318.3 144.0,318.3 144.4,318.3 144.8,318.3 145.3,318.3 145.7,318.3 146.2,318.3 146.6,318.3 147.1,318.3 147.5,318.3 148.0,318.3 148.4,318.3 148.8,318.3 149.3,318.3 149.7,318.3 150.2,318.3 150.6,318.3 151.1,318.3 151.5,318.3 152.0,318.3 152.4,318.3 152.8,318.3 153.3,318.3 153.7,318.3 154.2,318.3 154.6,318.3 155.1,318.3 155.5,318.3 156.0,318.3 156.4,318.3 156.8,318.3 157.3,318.3 157.7,318.3 158.2,318.3 158.6,318.3 159.1,318.3 159.5,318.3 160.0,318.3 160.4,318.3 160.8,318.3 161.3,318.3 161.7,318.3 162.2,318.3 162.6,318.3 163.1,318.3 163.5,318.3 163.9,318.3 164.4,318.3 164.8,318.3 165.3,318.3 165.7,318.3 166.2,318.3 166.6,318.3 167.1,318.3 167.5,318.3 167.9,318.3 168.4,318.3 168.8,318.3 169.3,318.3 169.7,318.3 170.2,318.3 170.6,318.3 171.1,318.3 171.5,318.3 171.9,318.3 172.4,318.3 172.8,318.3 173.3,318.3 173.7,318.3 174.2,318.3 174.6,318.3 175.1,318.3 175.5,318.3 175.9,318.3 176.4,318.3 176.8,318.3 177.3,318.3 177.7,318.3 178.2,318.3 178.6,318.3 179.1,318.3 179.5,318.3 179.9,318.3 180.4,318.3 180.8,318.3 181.3,318.3 181.7,318.3 182.2,318.3 182.6,318.3 183.0,318.3 183.5,318.3 183.9,318.3 184.4,318.3 184.8,318.3 185.3,318.3 185.7,318.3 186.2,318.3 186.6,318.3 187.0,318.3 187.5,318.3 187.9,318.3 188.4,318.3 188.8,318.3 189.3,318.3 189.7,318.3 190.2,318.3 190.6,318.3 191.0,318.3 191.5,318.3 191.9,318.3 192.4,318.3 192.8,318.3 193.3,318.3 193.7,318.3 194.2,318.3 194.6,318.3 195.0,318.3 195.5,318.3 195.9,318.3 196.4,318.3 196.8,318.3 197.3,318.3 197.7,318.3 198.2,318.3 198.6,318.3 199.0,318.3 199.5,318.3 199.9,318.3 200.4,318.3 200.8,318.3 201.3,318.3 201.7,318.3 202.1,318.3 202.6,318.3 203.0,318.3 203.5,318.3 203.9,318.3 204.4,318.3 204.8,318.3 205.3,318.3 205.7,318.3 206.1,318.3 206.6,318.3 207.0,318.3 207.5,318.3 207.9,318.3 208.4,318.3 208.8,318.3 209.3,318.3 209.7,318.3 210.1,318.3 210.6,318.3 211.0,318.3 211.5,318.3 211.9,318.3 212.4,318.3 212.8,318.3 213.3,318.3 213.7,318.3 214.1,318.3 214.6,318.3 215.0,318.3 215.5,318.3 215.9,318.3 216.4,318.3 216.8,318.3 217.2,318.3 217.7,318.3 218.1,318.3 218.6,318.3 219.0,318.3 219.5,318.3 219.9,318.3 220.4,318.3 220.8,318.3 221.2,318.3 221.7,318.3 222.1,318.3 222.6,318.3 223.0,318.3 223.5,318.3 223.9,318.3 224.4,318.3 224.8,318.3 225.2,318.3 225.7,318.3 226.1,318.3 226.6,318.3 227.0,318.3 227.5,318.3 227.9,318.3 228.4,318.3 228.8,318.3 229.2,318.3 229.7,318.3 230.1,318.3 230.6,318.3 231.0,318.3 231.5,318.3 231.9,318.3 232.4,318.3 232.8,318.3 233.2,318.3 233.7,318.3 234.1,318.3 234.6,318.3 235.0,318.3 235.5,318.3 235.9,318.3 236.3,318.3 236.8,318.3 237.2,318.3 237.7,318.3 238.1,318.3 238.6,318.3 239.0,318.3 239.5,318.3 239.9,318.3 240.3,318.3 240.8,318.3 241.2,318.3 241.7,318.3 242.1,318.3 242.6,318.3 243.0,318.3 243.5,318.3 243.9,318.3 244.3,318.3 244.8,318.3 245.2,318.3 245.7,318.3 246.1,318.3 246.6,318.3 247.0,318.3 247.5,318.3 247.9,318.3 248.3,318.3 248.8,318.3 249.2,318.3 249.7,318.3 250.1,318.3 250.6,318.3 251.0,318.3 251.5,318.3 251.9,318.3 252.3,318.3 252.8,318.3 253.2,318.3 253.7,318.3 254.1,318.3 254.6,318.3 255.0,318.3 255.4,318.3 255.9,318.3 256.3,318.3 256.8,318.3 257.2,318.3 257.7,353.5 258.1,353.5 258.6,353.5 259.0,353.5 259.4,353.5 259.9,353.5 260.3,353.5 260.8,353.5 261.2,353.5 261.7,353.5 262.1,353.5 262.6,353.5 263.0,353.5 263.4,353.5 263.9,353.5 264.3,353.5 264.8,353.5 265.2,353.5 265.7,353.5 266.1,353.5 266.6,353.5 267.0,353.5 267.4,353.5 267.9,353.5 268.3,353.5 268.8,353.5 269.2,353.5 269.7,353.5 270.1,353.5 270.6,353.5 271.0,353.5 271.4,353.5 271.9,353.5 272.3,353.5 272.8,353.5 273.2,353.5 273.7,353.5 274.1,353.5 274.5,353.5 275.0,353.5 275.4,353.5 275.9,353.5 276.3,353.5 276.8,353.5 277.2,353.5 277.7,353.5 278.1,353.5 278.5,353.5 279.0,353.5 279.4,353.5 279.9,353.5 280.3,353.5 280.8,353.5 281.2,353.5 281.7,353.5 282.1,353.5 282.5,353.5 283.0,353.5 283.4,353.5 283.9,353.5 284.3,353.5 284.8,353.5 285.2,353.5 285.7,353.5 286.1,353.5 286.5,353.5 287.0,353.5 287.4,353.5 287.9,353.5 288.3,353.5 288.8,353.5 289.2,353.5 289.7,353.5 290.1,353.5 290.5,353.5 291.0,353.5 291.4,353.5 291.9,353.5 292.3,353.5 292.8,353.5 293.2,353.5 293.6,353.5 294.1,353.5 294.5,353.5 295.0,353.5 295.4,353.5 295.9,353.5 296.3,353.5 296.8,353.5 297.2,353.5 297.6,353.5 298.1,353.5 298.5,353.5 299.0,353.5 299.4,353.5 299.9,353.5 300.3,353.5 300.8,353.5 301.2,353.5 301.6,353.5 302.1,353.5 302.5,353.5 303.0,353.5 303.4,353.5 303.9,353.5 304.3,353.5 304.8,353.5 305.2,353.5 305.6,353.5 306.1,353.5 306.5,353.5 307.0,353.5 307.4,353.5 307.9,353.5 308.3,353.5 308.8,353.5 309.2,353.5 309.6,353.5 310.1,353.5 310.5,353.5 311.0,353.5 311.4,353.5 311.9,353.5 312.3,353.5 312.7,353.5 313.2,353.5 313.6,353.5 314.1,353.5 314.5,353.5 315.0,353.5 315.4,353.5 315.9,353.5 316.3,353.5 316.7,353.5 317.2,353.5 317.6,353.5 318.1,353.5 318.5,353.5 319.0,353.5 319.4,353.5 319.9,353.5 320.3,353.5 320.7,353.5 321.2,353.5 321.6,353.5 322.1,353.5 322.5,353.5 323.0,353.5 323.4,353.5 323.9,353.5 324.3,353.5 324.7,353.5 325.2,353.5 325.6,353.5 326.1,353.5 326.5,353.5 327.0,353.5 327.4,353.5 327.8,353.5 328.3,353.5 328.7,353.5 329.2,353.5 329.6,353.5 330.1,353.5 330.5,353.5 331.0,353.5 331.4,353.5 331.8,353.5 332.3,353.5 332.7,353.5 333.2,353.5 333.6,353.5 334.1,353.5 334.5,353.5 335.0,353.5 335.4,353.5 335.8,353.5 336.3,353.5 336.7,353.5 337.2,353.5 337.6,353.5 338.1,353.5 338.5,353.5 339.0,353.5 339.4,353.5 339.8,353.5 340.3,353.5 340.7,353.5 341.2,353.5 341.6,353.5 342.1,353.5 342.5,353.5 343.0,353.5 343.4,353.5 343.8,353.5 344.3,353.5 344.7,353.5 345.2,353.5 345.6,353.5 346.1,353.5 346.5,388.7 346.9,388.7 347.4,388.7 347.8,388.7 348.3,388.7 348.7,388.7 349.2,388.7 349.6,388.7 350.1,388.7 350.5,388.7 350.9,388.7 351.4,388.7 351.8,388.7 352.3,388.7 352.7,388.7 353.2,388.7 353.6,388.7 354.1,388.7 354.5,388.7 354.9,388.7 355.4,388.7 355.8,388.7 356.3,388.7 356.7,388.7 357.2,388.7 357.6,388.7 358.1,388.7 358.5,388.7 358.9,388.7 359.4,388.7 359.8,388.7 360.3,388.7 360.7,388.7 361.2,388.7 361.6,388.7 362.1,388.7 362.5,388.7 362.9,388.7 363.4,388.7 363.8,388.7 364.3,388.7 364.7,388.7 365.2,388.7 365.6,388.7 366.0,388.7 366.5,388.7 366.9,388.7 367.4,388.7 367.8,388.7 368.3,388.7 368.7,388.7 369.2,388.7 369.6,388.7 370.0,388.7 370.5,388.7 370.9,388.7 371.4,388.7 371.8,388.7 372.3,388.7 372.7,388.7 373.2,388.7 373.6,388.7 374.0,388.7 374.5,388.7 374.9,388.7 375.4,388.7 375.8,388.7 376.3,388.7 376.7,388.7 377.2,388.7 377.6,388.7 378.0,388.7 378.5,388.7 378.9,388.7 379.4,388.7 379.8,388.7 380.3,388.7 380.7,388.7 381.2,388.7 381.6,388.7 382.0,388.7 382.5,388.7 382.9,388.7 383.4,388.7 383.8,388.7 384.3,388.7 384.7,388.7 385.1,388.7 385.6,388.7 386.0,388.7 386.5,388.7 386.9,388.7 387.4,388.7 387.8,388.7 388.3,388.7 388.7,388.7 389.1,388.7 389.6,388.7 390.0,388.7 390.5,388.7 390.9,388.7 391.4,388.7 391.8,388.7 392.3,388.7 392.7,388.7 393.1,388.7 393.6,388.7 394.0,388.7 394.5,388.7 394.9,388.7 395.4,388.7 395.8,388.7 396.3,388.7 396.7,388.7 397.1,388.7 397.6,388.7 398.0,388.7 398.5,388.7 398.9,388.7 399.4,388.7 399.8,388.7 400.2,388.7 400.7,388.7 401.1,388.7 401.6,388.7 402.0,388.7 402.5,388.7 402.9,388.7 403.4,388.7 403.8,388.7 404.2,388.7 404.7,388.7 405.1,388.7 405.6,388.7 406.0,388.7 406.5,388.7 406.9,388.7 407.4,388.7 407.8,388.7 408.2,388.7 408.7,388.7 409.1,388.7 409.6,388.7 410.0,388.7 410.5,388.7 410.9,388.7 411.4,388.7 411.8,388.7 412.2,388.7 412.7,388.7 413.1,388.7 413.6,388.7 414.0,388.7 414.5,388.7 414.9,388.7 415.4,388.7 415.8,388.7 416.2,388.7 416.7,388.7 417.1,388.7 417.6,388.7 418.0,388.7 418.5,388.7 418.9,388.7 419.3,388.7 419.8,388.7 420.2,388.7 420.7,388.7 421.1,388.7 421.6,388.7 422.0,388.7 422.5,388.7 422.9,388.7 423.3,388.7 423.8,388.7 424.2,388.7 424.7,388.7 425.1,388.7 425.6,388.7 426.0,388.7 426.5,388.7 426.9,388.7 427.3,388.7 427.8,388.7 428.2,388.7 428.7,388.7 429.1,388.7 429.6,388.7 430.0,388.7 430.5,388.7 430.9,388.7 431.3,388.7 431.8,388.7 432.2,388.7 432.7,388.7 433.1,388.7 433.6,388.7 434.0,388.7 434.5,388.7 434.9,388.7 435.3,388.7 435.8,388.7 436.2,388.7 436.7,388.7 437.1,388.7 437.6,388.7 438.0,388.7 438.4,388.7 438.9,388.7 439.3,388.7 439.8,388.7 440.2,388.7 440.7,388.7 441.1,388.7 441.6,388.7 442.0,388.7 442.4,388.7 442.9,388.7 443.3,388.7 443.8,388.7 444.2,388.7 444.7,388.7 445.1,388.7 445.6,388.7 446.0,388.7 446.4,388.7 446.9,388.7 447.3,388.7 447.8,388.7 448.2,388.7 448.7,388.7 449.1,388.7 449.6,388.7 450.0,388.7 450.4,388.7 450.9,388.7 451.3,388.7 451.8,388.7 452.2,388.7 452.7,388.7 453.1,388.7 453.6,388.7 454.0,388.7 454.4,388.7 454.9,388.7 455.3,388.7 455.8,388.7 456.2,388.7 456.7,388.7 457.1,388.7 457.5,388.7 458.0,388.7 458.4,388.7 458.9,388.7 459.3,388.7 459.8,388.7 460.2,388.7 460.7,388.7 461.1,388.7 461.5,388.7 462.0,388.7 462.4,388.7 462.9,388.7 463.3,388.7 463.8,388.7 464.2,388.7 464.7,388.7 465.1,388.7 465.5,388.7 466.0,388.7 466.4,388.7 466.9,388.7 467.3,388.7 467.8,388.7 468.2,388.7 468.7,388.7 469.1,388.7 469.5,388.7 470.0,388.7 470.4,388.7 470.9,388.7 471.3,388.7 471.8,388.7 472.2,388.7 472.7,388.7 473.1,388.7 473.5,388.7 474.0,388.7 474.4,388.7 474.9,388.7 475.3,388.7 475.8,388.7 476.2,388.7 476.6,388.7 477.1,388.7 477.5,388.7 478.0,388.7 478.4,388.7 478.9,388.7 479.3,388.7 479.8,388.7 480.2,388.7 480.6,388.7 481.1,388.7 481.5,388.7 482.0,388.7 482.4,388.7 482.9,388.7 483.3,388.7 483.8,388.7 484.2,388.7 484.6,388.7 485.1,388.7 485.5,388.7 486.0,388.7 486.4,388.7 486.9,388.7 487.3,388.7 487.8,388.7 488.2,388.7 488.6,388.7 489.1,388.7 489.5,388.7 490.0,388.7 490.4,388.7 490.9,388.7 491.3,388.7 491.8,388.7 492.2,388.7 492.6,388.7 493.1,388.7 493.5,388.7 494.0,388.7 494.4,388.7 494.9,388.7 495.3,388.7 495.7,388.7 496.2,388.7 496.6,388.7 497.1,388.7 497.5,388.7 498.0,388.7 498.4,388.7 498.9,388.7 499.3,388.7 499.7,388.7 500.2,388.7 500.6,388.7 501.1,388.7 501.5,388.7 502.0,388.7 502.4,388.7 502.9,388.7 503.3,388.7 503.7,388.7 504.2,388.7 504.6,388.7 505.1,388.7 505.5,388.7 506.0,388.7 506.4,388.7 506.9,388.7 507.3,388.7 507.7,388.7 508.2,388.7 508.6,388.7 509.1,388.7 509.5,388.7 510.0,388.7 510.4,388.7 510.8,388.7 511.3,388.7 511.7,388.7 512.2,388.7 512.6,388.7 513.1,388.7 513.5,388.7 514.0,388.7 514.4,388.7 514.8,388.7 515.3,388.7 515.7,388.7 516.2,388.7 516.6,388.7 517.1,388.7 517.5,388.7 518.0,388.7 518.4,388.7 518.8,388.7 519.3,388.7 519.7,388.7 520.2,388.7 520.6,388.7 521.1,388.7 521.5,388.7 522.0,388.7 522.4,388.7 522.8,388.7 523.3,388.7 523.7,388.7 524.2,353.5 524.6,353.5 525.1,353.5 525.5,353.5 526.0,353.5 526.4,353.5 526.8,353.5 527.3,353.5 527.7,353.5 528.2,353.5 528.6,353.5 529.1,353.5 529.5,353.5 529.9,353.5 530.4,353.5 530.8,353.5 531.3,353.5 531.7,353.5 532.2,353.5 532.6,353.5 533.1,353.5 533.5,353.5 533.9,353.5 534.4,353.5 534.8,353.5 535.3,353.5 535.7,353.5 536.2,353.5 536.6,353.5 537.1,353.5 537.5,353.5 537.9,353.5 538.4,353.5 538.8,353.5 539.3,353.5 539.7,353.5 540.2,353.5 540.6,353.5 541.1,353.5 541.5,353.5 541.9,353.5 542.4,353.5 542.8,353.5 543.3,353.5 543.7,353.5 544.2,353.5 544.6,353.5 545.1,353.5 545.5,353.5 545.9,353.5 546.4,353.5 546.8,353.5 547.3,353.5 547.7,353.5 548.2,353.5 548.6,353.5 549.0,353.5 549.5,353.5 549.9,353.5 550.4,353.5 550.8,353.5 551.3,353.5 551.7,353.5 552.2,353.5 552.6,353.5 553.0,353.5 553.5,353.5 553.9,353.5 554.4,353.5 554.8,353.5 555.3,353.5 555.7,353.5 556.2,353.5 556.6,353.5 557.0,353.5 557.5,353.5 557.9,353.5 558.4,353.5 558.8,353.5 559.3,353.5 559.7,353.5 560.2,353.5 560.6,353.5 561.0,353.5 561.5,353.5 561.9,353.5 562.4,353.5 562.8,353.5 563.3,353.5 563.7,353.5 564.2,353.5 564.6,353.5 565.0,353.5 565.5,353.5 565.9,353.5 566.4,353.5 566.8,353.5 567.3,353.5 567.7,353.5 568.1,353.5 568.6,353.5 569.0,353.5 569.5,353.5 569.9,353.5 570.4,353.5 570.8,353.5 571.3,353.5 571.7,353.5 572.1,353.5 572.6,353.5 573.0,353.5 573.5,353.5 573.9,353.5 574.4,353.5 574.8,353.5 575.3,353.5 575.7,353.5 576.1,353.5 576.6,353.5 577.0,353.5 577.5,353.5 577.9,353.5 578.4,353.5 578.8,353.5 579.3,353.5 579.7,353.5 580.1,353.5 580.6,353.5 581.0,353.5 581.5,353.5 581.9,353.5 582.4,353.5 582.8,353.5 583.2,353.5 583.7,353.5 584.1,353.5 584.6,353.5 585.0,353.5 585.5,353.5 585.9,353.5 586.4,353.5 586.8,353.5 587.2,353.5 587.7,353.5 588.1,353.5 588.6,353.5 589.0,353.5 589.5,353.5 589.9,353.5 590.4,353.5 590.8,353.5 591.2,353.5 591.7,353.5 592.1,353.5 592.6,353.5 593.0,353.5 593.5,353.5 593.9,353.5 594.4,353.5 594.8,353.5 595.2,353.5 595.7,353.5 596.1,353.5 596.6,353.5 597.0,353.5 597.5,353.5 597.9,353.5 598.4,353.5 598.8,353.5 599.2,353.5 599.7,353.5 600.1,353.5 600.6,353.5 601.0,353.5 601.5,353.5 601.9,353.5 602.3,353.5 602.8,353.5 603.2,353.5 603.7,353.5 604.1,353.5 604.6,353.5 605.0,353.5 605.5,353.5 605.9,353.5 606.3,353.5 606.8,353.5 607.2,353.5 607.7,353.5 608.1,353.5 608.6,353.5 609.0,353.5 609.5,353.5 609.9,353.5 610.3,353.5 610.8,353.5 611.2,353.5 611.7,353.5 612.1,353.5 612.6,353.5 613.0,318.3" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">vab = vaO − vbO</text>
+<line x1="168.8" y1="309.0" x2="168.8" y2="398.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="257.7" y1="309.0" x2="257.7" y2="398.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="346.5" y1="309.0" x2="346.5" y2="398.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="435.3" y1="309.0" x2="435.3" y2="398.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="524.2" y1="309.0" x2="524.2" y2="398.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="80.0" y1="478.5" x2="643.0" y2="478.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="645.0,478.5 639.0,475.5 639.0,481.5" fill="currentColor"/>
+<line x1="80.0" y1="523.0" x2="80.0" y2="428.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="80.0,426.0 77.0,432.0 83.0,432.0" fill="currentColor"/>
+<text x="651.0" y="478.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="168.8" y1="475.5" x2="168.8" y2="481.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="168.8" y="491.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60°</text>
+<line x1="257.7" y1="475.5" x2="257.7" y2="481.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="257.7" y="491.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">120°</text>
+<line x1="346.5" y1="475.5" x2="346.5" y2="481.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="346.5" y="491.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="435.3" y1="475.5" x2="435.3" y2="481.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="435.3" y="491.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">240°</text>
+<line x1="524.2" y1="475.5" x2="524.2" y2="481.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="524.2" y="491.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">300°</text>
+<line x1="613.0" y1="475.5" x2="613.0" y2="481.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="613.0" y="491.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+<line x1="77.0" y1="444.8" x2="83.0" y2="444.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="74.0" y="444.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2Vdc/3</text>
+<line x1="77.0" y1="461.6" x2="83.0" y2="461.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="74.0" y="461.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/3</text>
+<polyline points="80.0,461.6 80.4,461.6 80.9,461.6 81.3,461.6 81.8,461.6 82.2,461.6 82.7,461.6 83.1,461.6 83.6,461.6 84.0,461.6 84.4,461.6 84.9,461.6 85.3,461.6 85.8,461.6 86.2,461.6 86.7,461.6 87.1,461.6 87.6,461.6 88.0,461.6 88.4,461.6 88.9,461.6 89.3,461.6 89.8,461.6 90.2,461.6 90.7,461.6 91.1,461.6 91.5,461.6 92.0,461.6 92.4,461.6 92.9,461.6 93.3,461.6 93.8,461.6 94.2,461.6 94.7,461.6 95.1,461.6 95.5,461.6 96.0,461.6 96.4,461.6 96.9,461.6 97.3,461.6 97.8,461.6 98.2,461.6 98.7,461.6 99.1,461.6 99.5,461.6 100.0,461.6 100.4,461.6 100.9,461.6 101.3,461.6 101.8,461.6 102.2,461.6 102.7,461.6 103.1,461.6 103.5,461.6 104.0,461.6 104.4,461.6 104.9,461.6 105.3,461.6 105.8,461.6 106.2,461.6 106.7,461.6 107.1,461.6 107.5,461.6 108.0,461.6 108.4,461.6 108.9,461.6 109.3,461.6 109.8,461.6 110.2,461.6 110.6,461.6 111.1,461.6 111.5,461.6 112.0,461.6 112.4,461.6 112.9,461.6 113.3,461.6 113.8,461.6 114.2,461.6 114.6,461.6 115.1,461.6 115.5,461.6 116.0,461.6 116.4,461.6 116.9,461.6 117.3,461.6 117.8,461.6 118.2,461.6 118.6,461.6 119.1,461.6 119.5,461.6 120.0,461.6 120.4,461.6 120.9,461.6 121.3,461.6 121.8,461.6 122.2,461.6 122.6,461.6 123.1,461.6 123.5,461.6 124.0,461.6 124.4,461.6 124.9,461.6 125.3,461.6 125.8,461.6 126.2,461.6 126.6,461.6 127.1,461.6 127.5,461.6 128.0,461.6 128.4,461.6 128.9,461.6 129.3,461.6 129.7,461.6 130.2,461.6 130.6,461.6 131.1,461.6 131.5,461.6 132.0,461.6 132.4,461.6 132.9,461.6 133.3,461.6 133.7,461.6 134.2,461.6 134.6,461.6 135.1,461.6 135.5,461.6 136.0,461.6 136.4,461.6 136.9,461.6 137.3,461.6 137.7,461.6 138.2,461.6 138.6,461.6 139.1,461.6 139.5,461.6 140.0,461.6 140.4,461.6 140.9,461.6 141.3,461.6 141.7,461.6 142.2,461.6 142.6,461.6 143.1,461.6 143.5,461.6 144.0,461.6 144.4,461.6 144.8,461.6 145.3,461.6 145.7,461.6 146.2,461.6 146.6,461.6 147.1,461.6 147.5,461.6 148.0,461.6 148.4,461.6 148.8,461.6 149.3,461.6 149.7,461.6 150.2,461.6 150.6,461.6 151.1,461.6 151.5,461.6 152.0,461.6 152.4,461.6 152.8,461.6 153.3,461.6 153.7,461.6 154.2,461.6 154.6,461.6 155.1,461.6 155.5,461.6 156.0,461.6 156.4,461.6 156.8,461.6 157.3,461.6 157.7,461.6 158.2,461.6 158.6,461.6 159.1,461.6 159.5,461.6 160.0,461.6 160.4,461.6 160.8,461.6 161.3,461.6 161.7,461.6 162.2,461.6 162.6,461.6 163.1,461.6 163.5,461.6 163.9,461.6 164.4,461.6 164.8,461.6 165.3,461.6 165.7,461.6 166.2,461.6 166.6,461.6 167.1,461.6 167.5,461.6 167.9,461.6 168.4,461.6 168.8,444.8 169.3,444.8 169.7,444.8 170.2,444.8 170.6,444.8 171.1,444.8 171.5,444.8 171.9,444.8 172.4,444.8 172.8,444.8 173.3,444.8 173.7,444.8 174.2,444.8 174.6,444.8 175.1,444.8 175.5,444.8 175.9,444.8 176.4,444.8 176.8,444.8 177.3,444.8 177.7,444.8 178.2,444.8 178.6,444.8 179.1,444.8 179.5,444.8 179.9,444.8 180.4,444.8 180.8,444.8 181.3,444.8 181.7,444.8 182.2,444.8 182.6,444.8 183.0,444.8 183.5,444.8 183.9,444.8 184.4,444.8 184.8,444.8 185.3,444.8 185.7,444.8 186.2,444.8 186.6,444.8 187.0,444.8 187.5,444.8 187.9,444.8 188.4,444.8 188.8,444.8 189.3,444.8 189.7,444.8 190.2,444.8 190.6,444.8 191.0,444.8 191.5,444.8 191.9,444.8 192.4,444.8 192.8,444.8 193.3,444.8 193.7,444.8 194.2,444.8 194.6,444.8 195.0,444.8 195.5,444.8 195.9,444.8 196.4,444.8 196.8,444.8 197.3,444.8 197.7,444.8 198.2,444.8 198.6,444.8 199.0,444.8 199.5,444.8 199.9,444.8 200.4,444.8 200.8,444.8 201.3,444.8 201.7,444.8 202.1,444.8 202.6,444.8 203.0,444.8 203.5,444.8 203.9,444.8 204.4,444.8 204.8,444.8 205.3,444.8 205.7,444.8 206.1,444.8 206.6,444.8 207.0,444.8 207.5,444.8 207.9,444.8 208.4,444.8 208.8,444.8 209.3,444.8 209.7,444.8 210.1,444.8 210.6,444.8 211.0,444.8 211.5,444.8 211.9,444.8 212.4,444.8 212.8,444.8 213.3,444.8 213.7,444.8 214.1,444.8 214.6,444.8 215.0,444.8 215.5,444.8 215.9,444.8 216.4,444.8 216.8,444.8 217.2,444.8 217.7,444.8 218.1,444.8 218.6,444.8 219.0,444.8 219.5,444.8 219.9,444.8 220.4,444.8 220.8,444.8 221.2,444.8 221.7,444.8 222.1,444.8 222.6,444.8 223.0,444.8 223.5,444.8 223.9,444.8 224.4,444.8 224.8,444.8 225.2,444.8 225.7,444.8 226.1,444.8 226.6,444.8 227.0,444.8 227.5,444.8 227.9,444.8 228.4,444.8 228.8,444.8 229.2,444.8 229.7,444.8 230.1,444.8 230.6,444.8 231.0,444.8 231.5,444.8 231.9,444.8 232.4,444.8 232.8,444.8 233.2,444.8 233.7,444.8 234.1,444.8 234.6,444.8 235.0,444.8 235.5,444.8 235.9,444.8 236.3,444.8 236.8,444.8 237.2,444.8 237.7,444.8 238.1,444.8 238.6,444.8 239.0,444.8 239.5,444.8 239.9,444.8 240.3,444.8 240.8,444.8 241.2,444.8 241.7,444.8 242.1,444.8 242.6,444.8 243.0,444.8 243.5,444.8 243.9,444.8 244.3,444.8 244.8,444.8 245.2,444.8 245.7,444.8 246.1,444.8 246.6,444.8 247.0,444.8 247.5,444.8 247.9,444.8 248.3,444.8 248.8,444.8 249.2,444.8 249.7,444.8 250.1,444.8 250.6,444.8 251.0,444.8 251.5,444.8 251.9,444.8 252.3,444.8 252.8,444.8 253.2,444.8 253.7,444.8 254.1,444.8 254.6,444.8 255.0,444.8 255.4,444.8 255.9,444.8 256.3,444.8 256.8,444.8 257.2,444.8 257.7,461.6 258.1,461.6 258.6,461.6 259.0,461.6 259.4,461.6 259.9,461.6 260.3,461.6 260.8,461.6 261.2,461.6 261.7,461.6 262.1,461.6 262.6,461.6 263.0,461.6 263.4,461.6 263.9,461.6 264.3,461.6 264.8,461.6 265.2,461.6 265.7,461.6 266.1,461.6 266.6,461.6 267.0,461.6 267.4,461.6 267.9,461.6 268.3,461.6 268.8,461.6 269.2,461.6 269.7,461.6 270.1,461.6 270.6,461.6 271.0,461.6 271.4,461.6 271.9,461.6 272.3,461.6 272.8,461.6 273.2,461.6 273.7,461.6 274.1,461.6 274.5,461.6 275.0,461.6 275.4,461.6 275.9,461.6 276.3,461.6 276.8,461.6 277.2,461.6 277.7,461.6 278.1,461.6 278.5,461.6 279.0,461.6 279.4,461.6 279.9,461.6 280.3,461.6 280.8,461.6 281.2,461.6 281.7,461.6 282.1,461.6 282.5,461.6 283.0,461.6 283.4,461.6 283.9,461.6 284.3,461.6 284.8,461.6 285.2,461.6 285.7,461.6 286.1,461.6 286.5,461.6 287.0,461.6 287.4,461.6 287.9,461.6 288.3,461.6 288.8,461.6 289.2,461.6 289.7,461.6 290.1,461.6 290.5,461.6 291.0,461.6 291.4,461.6 291.9,461.6 292.3,461.6 292.8,461.6 293.2,461.6 293.6,461.6 294.1,461.6 294.5,461.6 295.0,461.6 295.4,461.6 295.9,461.6 296.3,461.6 296.8,461.6 297.2,461.6 297.6,461.6 298.1,461.6 298.5,461.6 299.0,461.6 299.4,461.6 299.9,461.6 300.3,461.6 300.8,461.6 301.2,461.6 301.6,461.6 302.1,461.6 302.5,461.6 303.0,461.6 303.4,461.6 303.9,461.6 304.3,461.6 304.8,461.6 305.2,461.6 305.6,461.6 306.1,461.6 306.5,461.6 307.0,461.6 307.4,461.6 307.9,461.6 308.3,461.6 308.8,461.6 309.2,461.6 309.6,461.6 310.1,461.6 310.5,461.6 311.0,461.6 311.4,461.6 311.9,461.6 312.3,461.6 312.7,461.6 313.2,461.6 313.6,461.6 314.1,461.6 314.5,461.6 315.0,461.6 315.4,461.6 315.9,461.6 316.3,461.6 316.7,461.6 317.2,461.6 317.6,461.6 318.1,461.6 318.5,461.6 319.0,461.6 319.4,461.6 319.9,461.6 320.3,461.6 320.7,461.6 321.2,461.6 321.6,461.6 322.1,461.6 322.5,461.6 323.0,461.6 323.4,461.6 323.9,461.6 324.3,461.6 324.7,461.6 325.2,461.6 325.6,461.6 326.1,461.6 326.5,461.6 327.0,461.6 327.4,461.6 327.8,461.6 328.3,461.6 328.7,461.6 329.2,461.6 329.6,461.6 330.1,461.6 330.5,461.6 331.0,461.6 331.4,461.6 331.8,461.6 332.3,461.6 332.7,461.6 333.2,461.6 333.6,461.6 334.1,461.6 334.5,461.6 335.0,461.6 335.4,461.6 335.8,461.6 336.3,461.6 336.7,461.6 337.2,461.6 337.6,461.6 338.1,461.6 338.5,461.6 339.0,461.6 339.4,461.6 339.8,461.6 340.3,461.6 340.7,461.6 341.2,461.6 341.6,461.6 342.1,461.6 342.5,461.6 343.0,461.6 343.4,461.6 343.8,461.6 344.3,461.6 344.7,461.6 345.2,461.6 345.6,461.6 346.1,461.6 346.5,495.4 346.9,495.4 347.4,495.4 347.8,495.4 348.3,495.4 348.7,495.4 349.2,495.4 349.6,495.4 350.1,495.4 350.5,495.4 350.9,495.4 351.4,495.4 351.8,495.4 352.3,495.4 352.7,495.4 353.2,495.4 353.6,495.4 354.1,495.4 354.5,495.4 354.9,495.4 355.4,495.4 355.8,495.4 356.3,495.4 356.7,495.4 357.2,495.4 357.6,495.4 358.1,495.4 358.5,495.4 358.9,495.4 359.4,495.4 359.8,495.4 360.3,495.4 360.7,495.4 361.2,495.4 361.6,495.4 362.1,495.4 362.5,495.4 362.9,495.4 363.4,495.4 363.8,495.4 364.3,495.4 364.7,495.4 365.2,495.4 365.6,495.4 366.0,495.4 366.5,495.4 366.9,495.4 367.4,495.4 367.8,495.4 368.3,495.4 368.7,495.4 369.2,495.4 369.6,495.4 370.0,495.4 370.5,495.4 370.9,495.4 371.4,495.4 371.8,495.4 372.3,495.4 372.7,495.4 373.2,495.4 373.6,495.4 374.0,495.4 374.5,495.4 374.9,495.4 375.4,495.4 375.8,495.4 376.3,495.4 376.7,495.4 377.2,495.4 377.6,495.4 378.0,495.4 378.5,495.4 378.9,495.4 379.4,495.4 379.8,495.4 380.3,495.4 380.7,495.4 381.2,495.4 381.6,495.4 382.0,495.4 382.5,495.4 382.9,495.4 383.4,495.4 383.8,495.4 384.3,495.4 384.7,495.4 385.1,495.4 385.6,495.4 386.0,495.4 386.5,495.4 386.9,495.4 387.4,495.4 387.8,495.4 388.3,495.4 388.7,495.4 389.1,495.4 389.6,495.4 390.0,495.4 390.5,495.4 390.9,495.4 391.4,495.4 391.8,495.4 392.3,495.4 392.7,495.4 393.1,495.4 393.6,495.4 394.0,495.4 394.5,495.4 394.9,495.4 395.4,495.4 395.8,495.4 396.3,495.4 396.7,495.4 397.1,495.4 397.6,495.4 398.0,495.4 398.5,495.4 398.9,495.4 399.4,495.4 399.8,495.4 400.2,495.4 400.7,495.4 401.1,495.4 401.6,495.4 402.0,495.4 402.5,495.4 402.9,495.4 403.4,495.4 403.8,495.4 404.2,495.4 404.7,495.4 405.1,495.4 405.6,495.4 406.0,495.4 406.5,495.4 406.9,495.4 407.4,495.4 407.8,495.4 408.2,495.4 408.7,495.4 409.1,495.4 409.6,495.4 410.0,495.4 410.5,495.4 410.9,495.4 411.4,495.4 411.8,495.4 412.2,495.4 412.7,495.4 413.1,495.4 413.6,495.4 414.0,495.4 414.5,495.4 414.9,495.4 415.4,495.4 415.8,495.4 416.2,495.4 416.7,495.4 417.1,495.4 417.6,495.4 418.0,495.4 418.5,495.4 418.9,495.4 419.3,495.4 419.8,495.4 420.2,495.4 420.7,495.4 421.1,495.4 421.6,495.4 422.0,495.4 422.5,495.4 422.9,495.4 423.3,495.4 423.8,495.4 424.2,495.4 424.7,495.4 425.1,495.4 425.6,495.4 426.0,495.4 426.5,495.4 426.9,495.4 427.3,495.4 427.8,495.4 428.2,495.4 428.7,495.4 429.1,495.4 429.6,495.4 430.0,495.4 430.5,495.4 430.9,495.4 431.3,495.4 431.8,495.4 432.2,495.4 432.7,495.4 433.1,495.4 433.6,495.4 434.0,495.4 434.5,495.4 434.9,495.4 435.3,512.2 435.8,512.2 436.2,512.2 436.7,512.2 437.1,512.2 437.6,512.2 438.0,512.2 438.4,512.2 438.9,512.2 439.3,512.2 439.8,512.2 440.2,512.2 440.7,512.2 441.1,512.2 441.6,512.2 442.0,512.2 442.4,512.2 442.9,512.2 443.3,512.2 443.8,512.2 444.2,512.2 444.7,512.2 445.1,512.2 445.6,512.2 446.0,512.2 446.4,512.2 446.9,512.2 447.3,512.2 447.8,512.2 448.2,512.2 448.7,512.2 449.1,512.2 449.6,512.2 450.0,512.2 450.4,512.2 450.9,512.2 451.3,512.2 451.8,512.2 452.2,512.2 452.7,512.2 453.1,512.2 453.6,512.2 454.0,512.2 454.4,512.2 454.9,512.2 455.3,512.2 455.8,512.2 456.2,512.2 456.7,512.2 457.1,512.2 457.5,512.2 458.0,512.2 458.4,512.2 458.9,512.2 459.3,512.2 459.8,512.2 460.2,512.2 460.7,512.2 461.1,512.2 461.5,512.2 462.0,512.2 462.4,512.2 462.9,512.2 463.3,512.2 463.8,512.2 464.2,512.2 464.7,512.2 465.1,512.2 465.5,512.2 466.0,512.2 466.4,512.2 466.9,512.2 467.3,512.2 467.8,512.2 468.2,512.2 468.7,512.2 469.1,512.2 469.5,512.2 470.0,512.2 470.4,512.2 470.9,512.2 471.3,512.2 471.8,512.2 472.2,512.2 472.7,512.2 473.1,512.2 473.5,512.2 474.0,512.2 474.4,512.2 474.9,512.2 475.3,512.2 475.8,512.2 476.2,512.2 476.6,512.2 477.1,512.2 477.5,512.2 478.0,512.2 478.4,512.2 478.9,512.2 479.3,512.2 479.8,512.2 480.2,512.2 480.6,512.2 481.1,512.2 481.5,512.2 482.0,512.2 482.4,512.2 482.9,512.2 483.3,512.2 483.8,512.2 484.2,512.2 484.6,512.2 485.1,512.2 485.5,512.2 486.0,512.2 486.4,512.2 486.9,512.2 487.3,512.2 487.8,512.2 488.2,512.2 488.6,512.2 489.1,512.2 489.5,512.2 490.0,512.2 490.4,512.2 490.9,512.2 491.3,512.2 491.8,512.2 492.2,512.2 492.6,512.2 493.1,512.2 493.5,512.2 494.0,512.2 494.4,512.2 494.9,512.2 495.3,512.2 495.7,512.2 496.2,512.2 496.6,512.2 497.1,512.2 497.5,512.2 498.0,512.2 498.4,512.2 498.9,512.2 499.3,512.2 499.7,512.2 500.2,512.2 500.6,512.2 501.1,512.2 501.5,512.2 502.0,512.2 502.4,512.2 502.9,512.2 503.3,512.2 503.7,512.2 504.2,512.2 504.6,512.2 505.1,512.2 505.5,512.2 506.0,512.2 506.4,512.2 506.9,512.2 507.3,512.2 507.7,512.2 508.2,512.2 508.6,512.2 509.1,512.2 509.5,512.2 510.0,512.2 510.4,512.2 510.8,512.2 511.3,512.2 511.7,512.2 512.2,512.2 512.6,512.2 513.1,512.2 513.5,512.2 514.0,512.2 514.4,512.2 514.8,512.2 515.3,512.2 515.7,512.2 516.2,512.2 516.6,512.2 517.1,512.2 517.5,512.2 518.0,512.2 518.4,512.2 518.8,512.2 519.3,512.2 519.7,512.2 520.2,512.2 520.6,512.2 521.1,512.2 521.5,512.2 522.0,512.2 522.4,512.2 522.8,512.2 523.3,512.2 523.7,512.2 524.2,495.4 524.6,495.4 525.1,495.4 525.5,495.4 526.0,495.4 526.4,495.4 526.8,495.4 527.3,495.4 527.7,495.4 528.2,495.4 528.6,495.4 529.1,495.4 529.5,495.4 529.9,495.4 530.4,495.4 530.8,495.4 531.3,495.4 531.7,495.4 532.2,495.4 532.6,495.4 533.1,495.4 533.5,495.4 533.9,495.4 534.4,495.4 534.8,495.4 535.3,495.4 535.7,495.4 536.2,495.4 536.6,495.4 537.1,495.4 537.5,495.4 537.9,495.4 538.4,495.4 538.8,495.4 539.3,495.4 539.7,495.4 540.2,495.4 540.6,495.4 541.1,495.4 541.5,495.4 541.9,495.4 542.4,495.4 542.8,495.4 543.3,495.4 543.7,495.4 544.2,495.4 544.6,495.4 545.1,495.4 545.5,495.4 545.9,495.4 546.4,495.4 546.8,495.4 547.3,495.4 547.7,495.4 548.2,495.4 548.6,495.4 549.0,495.4 549.5,495.4 549.9,495.4 550.4,495.4 550.8,495.4 551.3,495.4 551.7,495.4 552.2,495.4 552.6,495.4 553.0,495.4 553.5,495.4 553.9,495.4 554.4,495.4 554.8,495.4 555.3,495.4 555.7,495.4 556.2,495.4 556.6,495.4 557.0,495.4 557.5,495.4 557.9,495.4 558.4,495.4 558.8,495.4 559.3,495.4 559.7,495.4 560.2,495.4 560.6,495.4 561.0,495.4 561.5,495.4 561.9,495.4 562.4,495.4 562.8,495.4 563.3,495.4 563.7,495.4 564.2,495.4 564.6,495.4 565.0,495.4 565.5,495.4 565.9,495.4 566.4,495.4 566.8,495.4 567.3,495.4 567.7,495.4 568.1,495.4 568.6,495.4 569.0,495.4 569.5,495.4 569.9,495.4 570.4,495.4 570.8,495.4 571.3,495.4 571.7,495.4 572.1,495.4 572.6,495.4 573.0,495.4 573.5,495.4 573.9,495.4 574.4,495.4 574.8,495.4 575.3,495.4 575.7,495.4 576.1,495.4 576.6,495.4 577.0,495.4 577.5,495.4 577.9,495.4 578.4,495.4 578.8,495.4 579.3,495.4 579.7,495.4 580.1,495.4 580.6,495.4 581.0,495.4 581.5,495.4 581.9,495.4 582.4,495.4 582.8,495.4 583.2,495.4 583.7,495.4 584.1,495.4 584.6,495.4 585.0,495.4 585.5,495.4 585.9,495.4 586.4,495.4 586.8,495.4 587.2,495.4 587.7,495.4 588.1,495.4 588.6,495.4 589.0,495.4 589.5,495.4 589.9,495.4 590.4,495.4 590.8,495.4 591.2,495.4 591.7,495.4 592.1,495.4 592.6,495.4 593.0,495.4 593.5,495.4 593.9,495.4 594.4,495.4 594.8,495.4 595.2,495.4 595.7,495.4 596.1,495.4 596.6,495.4 597.0,495.4 597.5,495.4 597.9,495.4 598.4,495.4 598.8,495.4 599.2,495.4 599.7,495.4 600.1,495.4 600.6,495.4 601.0,495.4 601.5,495.4 601.9,495.4 602.3,495.4 602.8,495.4 603.2,495.4 603.7,495.4 604.1,495.4 604.6,495.4 605.0,495.4 605.5,495.4 605.9,495.4 606.3,495.4 606.8,495.4 607.2,495.4 607.7,495.4 608.1,495.4 608.6,495.4 609.0,495.4 609.5,495.4 609.9,495.4 610.3,495.4 610.8,495.4 611.2,495.4 611.7,495.4 612.1,495.4 612.6,495.4 613.0,461.6" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="430.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">vaN</text>
+<line x1="168.8" y1="434.0" x2="168.8" y2="523.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="257.7" y1="434.0" x2="257.7" y2="523.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="346.5" y1="434.0" x2="346.5" y2="523.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="435.3" y1="434.0" x2="435.3" y2="523.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<line x1="524.2" y1="434.0" x2="524.2" y2="523.0" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.5"/>
+<text x="345.0" y="555.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each switch conducts for 180°; a new switch turns on every 60°, so three are on at any time</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-three-phase') AND cs.slug = 'main'), 'pe5-120', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 352">
+<line x1="74.0" y1="53.5" x2="643.0" y2="53.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="645.0,53.5 639.0,50.5 639.0,56.5" fill="currentColor"/>
+<line x1="74.0" y1="83.0" x2="74.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="74.0,16.0 71.0,22.0 77.0,22.0" fill="currentColor"/>
+<text x="651.0" y="53.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="71.0" y1="33.9" x2="77.0" y2="33.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="33.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/2</text>
+<polyline points="74.0,53.5 74.4,53.5 74.9,53.5 75.3,53.5 75.8,53.5 76.2,53.5 76.7,53.5 77.1,53.5 77.6,53.5 78.0,53.5 78.5,53.5 78.9,53.5 79.4,53.5 79.8,53.5 80.3,53.5 80.7,53.5 81.2,53.5 81.6,53.5 82.1,53.5 82.5,53.5 83.0,53.5 83.4,53.5 83.9,53.5 84.3,53.5 84.8,53.5 85.2,53.5 85.7,53.5 86.1,53.5 86.6,53.5 87.0,53.5 87.5,53.5 87.9,53.5 88.4,53.5 88.8,53.5 89.3,53.5 89.7,53.5 90.2,53.5 90.6,53.5 91.1,53.5 91.5,53.5 92.0,53.5 92.4,53.5 92.9,53.5 93.3,53.5 93.8,53.5 94.2,53.5 94.7,53.5 95.1,53.5 95.6,53.5 96.0,53.5 96.5,53.5 96.9,53.5 97.3,53.5 97.8,53.5 98.2,53.5 98.7,53.5 99.1,53.5 99.6,53.5 100.0,53.5 100.5,53.5 100.9,53.5 101.4,53.5 101.8,53.5 102.3,53.5 102.7,53.5 103.2,53.5 103.6,53.5 104.1,53.5 104.5,53.5 105.0,53.5 105.4,53.5 105.9,53.5 106.3,53.5 106.8,53.5 107.2,53.5 107.7,53.5 108.1,53.5 108.6,53.5 109.0,53.5 109.5,53.5 109.9,53.5 110.4,53.5 110.8,53.5 111.3,53.5 111.7,53.5 112.2,53.5 112.6,53.5 113.1,53.5 113.5,53.5 114.0,53.5 114.4,53.5 114.9,53.5 115.3,53.5 115.8,53.5 116.2,53.5 116.7,53.5 117.1,53.5 117.6,53.5 118.0,53.5 118.5,53.5 118.9,33.9 119.4,33.9 119.8,33.9 120.2,33.9 120.7,33.9 121.1,33.9 121.6,33.9 122.0,33.9 122.5,33.9 122.9,33.9 123.4,33.9 123.8,33.9 124.3,33.9 124.7,33.9 125.2,33.9 125.6,33.9 126.1,33.9 126.5,33.9 127.0,33.9 127.4,33.9 127.9,33.9 128.3,33.9 128.8,33.9 129.2,33.9 129.7,33.9 130.1,33.9 130.6,33.9 131.0,33.9 131.5,33.9 131.9,33.9 132.4,33.9 132.8,33.9 133.3,33.9 133.7,33.9 134.2,33.9 134.6,33.9 135.1,33.9 135.5,33.9 136.0,33.9 136.4,33.9 136.9,33.9 137.3,33.9 137.8,33.9 138.2,33.9 138.7,33.9 139.1,33.9 139.6,33.9 140.0,33.9 140.5,33.9 140.9,33.9 141.4,33.9 141.8,33.9 142.3,33.9 142.7,33.9 143.2,33.9 143.6,33.9 144.0,33.9 144.5,33.9 144.9,33.9 145.4,33.9 145.8,33.9 146.3,33.9 146.7,33.9 147.2,33.9 147.6,33.9 148.1,33.9 148.5,33.9 149.0,33.9 149.4,33.9 149.9,33.9 150.3,33.9 150.8,33.9 151.2,33.9 151.7,33.9 152.1,33.9 152.6,33.9 153.0,33.9 153.5,33.9 153.9,33.9 154.4,33.9 154.8,33.9 155.3,33.9 155.7,33.9 156.2,33.9 156.6,33.9 157.1,33.9 157.5,33.9 158.0,33.9 158.4,33.9 158.9,33.9 159.3,33.9 159.8,33.9 160.2,33.9 160.7,33.9 161.1,33.9 161.6,33.9 162.0,33.9 162.5,33.9 162.9,33.9 163.4,33.9 163.8,33.9 164.3,33.9 164.7,33.9 165.2,33.9 165.6,33.9 166.1,33.9 166.5,33.9 166.9,33.9 167.4,33.9 167.8,33.9 168.3,33.9 168.7,33.9 169.2,33.9 169.6,33.9 170.1,33.9 170.5,33.9 171.0,33.9 171.4,33.9 171.9,33.9 172.3,33.9 172.8,33.9 173.2,33.9 173.7,33.9 174.1,33.9 174.6,33.9 175.0,33.9 175.5,33.9 175.9,33.9 176.4,33.9 176.8,33.9 177.3,33.9 177.7,33.9 178.2,33.9 178.6,33.9 179.1,33.9 179.5,33.9 180.0,33.9 180.4,33.9 180.9,33.9 181.3,33.9 181.8,33.9 182.2,33.9 182.7,33.9 183.1,33.9 183.6,33.9 184.0,33.9 184.5,33.9 184.9,33.9 185.4,33.9 185.8,33.9 186.3,33.9 186.7,33.9 187.2,33.9 187.6,33.9 188.1,33.9 188.5,33.9 189.0,33.9 189.4,33.9 189.8,33.9 190.3,33.9 190.7,33.9 191.2,33.9 191.6,33.9 192.1,33.9 192.5,33.9 193.0,33.9 193.4,33.9 193.9,33.9 194.3,33.9 194.8,33.9 195.2,33.9 195.7,33.9 196.1,33.9 196.6,33.9 197.0,33.9 197.5,33.9 197.9,33.9 198.4,33.9 198.8,33.9 199.3,33.9 199.7,33.9 200.2,33.9 200.6,33.9 201.1,33.9 201.5,33.9 202.0,33.9 202.4,33.9 202.9,33.9 203.3,33.9 203.8,33.9 204.2,33.9 204.7,33.9 205.1,33.9 205.6,33.9 206.0,33.9 206.5,33.9 206.9,33.9 207.4,33.9 207.8,33.9 208.3,33.9 208.7,33.9 209.2,33.9 209.6,33.9 210.1,33.9 210.5,33.9 211.0,33.9 211.4,33.9 211.9,33.9 212.3,33.9 212.8,33.9 213.2,33.9 213.6,33.9 214.1,33.9 214.5,33.9 215.0,33.9 215.4,33.9 215.9,33.9 216.3,33.9 216.8,33.9 217.2,33.9 217.7,33.9 218.1,33.9 218.6,33.9 219.0,33.9 219.5,33.9 219.9,33.9 220.4,33.9 220.8,33.9 221.3,33.9 221.7,33.9 222.2,33.9 222.6,33.9 223.1,33.9 223.5,33.9 224.0,33.9 224.4,33.9 224.9,33.9 225.3,33.9 225.8,33.9 226.2,33.9 226.7,33.9 227.1,33.9 227.6,33.9 228.0,33.9 228.5,33.9 228.9,33.9 229.4,33.9 229.8,33.9 230.3,33.9 230.7,33.9 231.2,33.9 231.6,33.9 232.1,33.9 232.5,33.9 233.0,33.9 233.4,33.9 233.9,33.9 234.3,33.9 234.8,33.9 235.2,33.9 235.7,33.9 236.1,33.9 236.5,33.9 237.0,33.9 237.4,33.9 237.9,33.9 238.3,33.9 238.8,33.9 239.2,33.9 239.7,33.9 240.1,33.9 240.6,33.9 241.0,33.9 241.5,33.9 241.9,33.9 242.4,33.9 242.8,33.9 243.3,33.9 243.7,33.9 244.2,33.9 244.6,33.9 245.1,33.9 245.5,33.9 246.0,33.9 246.4,33.9 246.9,33.9 247.3,33.9 247.8,33.9 248.2,33.9 248.7,33.9 249.1,33.9 249.6,33.9 250.0,33.9 250.5,33.9 250.9,33.9 251.4,33.9 251.8,33.9 252.3,33.9 252.7,33.9 253.2,33.9 253.6,33.9 254.1,33.9 254.5,33.9 255.0,33.9 255.4,33.9 255.9,33.9 256.3,33.9 256.8,33.9 257.2,33.9 257.7,33.9 258.1,33.9 258.6,33.9 259.0,33.9 259.4,33.9 259.9,33.9 260.3,33.9 260.8,33.9 261.2,33.9 261.7,33.9 262.1,33.9 262.6,33.9 263.0,33.9 263.5,33.9 263.9,33.9 264.4,33.9 264.8,33.9 265.3,33.9 265.7,33.9 266.2,33.9 266.6,33.9 267.1,33.9 267.5,33.9 268.0,33.9 268.4,33.9 268.9,33.9 269.3,33.9 269.8,33.9 270.2,33.9 270.7,33.9 271.1,33.9 271.6,33.9 272.0,33.9 272.5,33.9 272.9,33.9 273.4,33.9 273.8,33.9 274.3,33.9 274.7,33.9 275.2,33.9 275.6,33.9 276.1,33.9 276.5,33.9 277.0,33.9 277.4,33.9 277.9,33.9 278.3,33.9 278.8,33.9 279.2,33.9 279.7,33.9 280.1,33.9 280.6,33.9 281.0,33.9 281.5,33.9 281.9,33.9 282.3,33.9 282.8,33.9 283.2,33.9 283.7,33.9 284.1,33.9 284.6,33.9 285.0,33.9 285.5,33.9 285.9,33.9 286.4,33.9 286.8,33.9 287.3,33.9 287.7,33.9 288.2,33.9 288.6,33.9 289.1,33.9 289.5,33.9 290.0,33.9 290.4,33.9 290.9,33.9 291.3,33.9 291.8,33.9 292.2,33.9 292.7,33.9 293.1,33.9 293.6,33.9 294.0,33.9 294.5,33.9 294.9,33.9 295.4,33.9 295.8,33.9 296.3,33.9 296.7,33.9 297.2,33.9 297.6,33.9 298.1,33.9 298.5,53.5 299.0,53.5 299.4,53.5 299.9,53.5 300.3,53.5 300.8,53.5 301.2,53.5 301.7,53.5 302.1,53.5 302.6,53.5 303.0,53.5 303.5,53.5 303.9,53.5 304.4,53.5 304.8,53.5 305.2,53.5 305.7,53.5 306.1,53.5 306.6,53.5 307.0,53.5 307.5,53.5 307.9,53.5 308.4,53.5 308.8,53.5 309.3,53.5 309.7,53.5 310.2,53.5 310.6,53.5 311.1,53.5 311.5,53.5 312.0,53.5 312.4,53.5 312.9,53.5 313.3,53.5 313.8,53.5 314.2,53.5 314.7,53.5 315.1,53.5 315.6,53.5 316.0,53.5 316.5,53.5 316.9,53.5 317.4,53.5 317.8,53.5 318.3,53.5 318.7,53.5 319.2,53.5 319.6,53.5 320.1,53.5 320.5,53.5 321.0,53.5 321.4,53.5 321.9,53.5 322.3,53.5 322.8,53.5 323.2,53.5 323.7,53.5 324.1,53.5 324.6,53.5 325.0,53.5 325.5,53.5 325.9,53.5 326.4,53.5 326.8,53.5 327.3,53.5 327.7,53.5 328.2,53.5 328.6,53.5 329.0,53.5 329.5,53.5 329.9,53.5 330.4,53.5 330.8,53.5 331.3,53.5 331.7,53.5 332.2,53.5 332.6,53.5 333.1,53.5 333.5,53.5 334.0,53.5 334.4,53.5 334.9,53.5 335.3,53.5 335.8,53.5 336.2,53.5 336.7,53.5 337.1,53.5 337.6,53.5 338.0,53.5 338.5,53.5 338.9,53.5 339.4,53.5 339.8,53.5 340.3,53.5 340.7,53.5 341.2,53.5 341.6,53.5 342.1,53.5 342.5,53.5 343.0,53.5 343.4,53.5 343.9,53.5 344.3,53.5 344.8,53.5 345.2,53.5 345.7,53.5 346.1,53.5 346.6,53.5 347.0,53.5 347.5,53.5 347.9,53.5 348.4,53.5 348.8,53.5 349.3,53.5 349.7,53.5 350.2,53.5 350.6,53.5 351.1,53.5 351.5,53.5 351.9,53.5 352.4,53.5 352.8,53.5 353.3,53.5 353.7,53.5 354.2,53.5 354.6,53.5 355.1,53.5 355.5,53.5 356.0,53.5 356.4,53.5 356.9,53.5 357.3,53.5 357.8,53.5 358.2,53.5 358.7,53.5 359.1,53.5 359.6,53.5 360.0,53.5 360.5,53.5 360.9,53.5 361.4,53.5 361.8,53.5 362.3,53.5 362.7,53.5 363.2,53.5 363.6,53.5 364.1,53.5 364.5,53.5 365.0,53.5 365.4,53.5 365.9,53.5 366.3,53.5 366.8,53.5 367.2,53.5 367.7,53.5 368.1,53.5 368.6,53.5 369.0,53.5 369.5,53.5 369.9,53.5 370.4,53.5 370.8,53.5 371.3,53.5 371.7,53.5 372.2,53.5 372.6,53.5 373.1,53.5 373.5,53.5 374.0,53.5 374.4,53.5 374.8,53.5 375.3,53.5 375.7,53.5 376.2,53.5 376.6,53.5 377.1,53.5 377.5,53.5 378.0,53.5 378.4,53.5 378.9,53.5 379.3,53.5 379.8,53.5 380.2,53.5 380.7,53.5 381.1,53.5 381.6,53.5 382.0,53.5 382.5,53.5 382.9,53.5 383.4,53.5 383.8,53.5 384.3,53.5 384.7,53.5 385.2,53.5 385.6,53.5 386.1,53.5 386.5,53.5 387.0,53.5 387.4,53.5 387.9,53.5 388.3,73.1 388.8,73.1 389.2,73.1 389.7,73.1 390.1,73.1 390.6,73.1 391.0,73.1 391.5,73.1 391.9,73.1 392.4,73.1 392.8,73.1 393.3,73.1 393.7,73.1 394.2,73.1 394.6,73.1 395.1,73.1 395.5,73.1 396.0,73.1 396.4,73.1 396.9,73.1 397.3,73.1 397.8,73.1 398.2,73.1 398.6,73.1 399.1,73.1 399.5,73.1 400.0,73.1 400.4,73.1 400.9,73.1 401.3,73.1 401.8,73.1 402.2,73.1 402.7,73.1 403.1,73.1 403.6,73.1 404.0,73.1 404.5,73.1 404.9,73.1 405.4,73.1 405.8,73.1 406.3,73.1 406.7,73.1 407.2,73.1 407.6,73.1 408.1,73.1 408.5,73.1 409.0,73.1 409.4,73.1 409.9,73.1 410.3,73.1 410.8,73.1 411.2,73.1 411.7,73.1 412.1,73.1 412.6,73.1 413.0,73.1 413.5,73.1 413.9,73.1 414.4,73.1 414.8,73.1 415.3,73.1 415.7,73.1 416.2,73.1 416.6,73.1 417.1,73.1 417.5,73.1 418.0,73.1 418.4,73.1 418.9,73.1 419.3,73.1 419.8,73.1 420.2,73.1 420.7,73.1 421.1,73.1 421.5,73.1 422.0,73.1 422.4,73.1 422.9,73.1 423.3,73.1 423.8,73.1 424.2,73.1 424.7,73.1 425.1,73.1 425.6,73.1 426.0,73.1 426.5,73.1 426.9,73.1 427.4,73.1 427.8,73.1 428.3,73.1 428.7,73.1 429.2,73.1 429.6,73.1 430.1,73.1 430.5,73.1 431.0,73.1 431.4,73.1 431.9,73.1 432.3,73.1 432.8,73.1 433.2,73.1 433.7,73.1 434.1,73.1 434.6,73.1 435.0,73.1 435.5,73.1 435.9,73.1 436.4,73.1 436.8,73.1 437.3,73.1 437.7,73.1 438.2,73.1 438.6,73.1 439.1,73.1 439.5,73.1 440.0,73.1 440.4,73.1 440.9,73.1 441.3,73.1 441.8,73.1 442.2,73.1 442.7,73.1 443.1,73.1 443.6,73.1 444.0,73.1 444.4,73.1 444.9,73.1 445.3,73.1 445.8,73.1 446.2,73.1 446.7,73.1 447.1,73.1 447.6,73.1 448.0,73.1 448.5,73.1 448.9,73.1 449.4,73.1 449.8,73.1 450.3,73.1 450.7,73.1 451.2,73.1 451.6,73.1 452.1,73.1 452.5,73.1 453.0,73.1 453.4,73.1 453.9,73.1 454.3,73.1 454.8,73.1 455.2,73.1 455.7,73.1 456.1,73.1 456.6,73.1 457.0,73.1 457.5,73.1 457.9,73.1 458.4,73.1 458.8,73.1 459.3,73.1 459.7,73.1 460.2,73.1 460.6,73.1 461.1,73.1 461.5,73.1 462.0,73.1 462.4,73.1 462.9,73.1 463.3,73.1 463.8,73.1 464.2,73.1 464.7,73.1 465.1,73.1 465.6,73.1 466.0,73.1 466.5,73.1 466.9,73.1 467.3,73.1 467.8,73.1 468.2,73.1 468.7,73.1 469.1,73.1 469.6,73.1 470.0,73.1 470.5,73.1 470.9,73.1 471.4,73.1 471.8,73.1 472.3,73.1 472.7,73.1 473.2,73.1 473.6,73.1 474.1,73.1 474.5,73.1 475.0,73.1 475.4,73.1 475.9,73.1 476.3,73.1 476.8,73.1 477.2,73.1 477.7,73.1 478.1,73.1 478.6,73.1 479.0,73.1 479.5,73.1 479.9,73.1 480.4,73.1 480.8,73.1 481.3,73.1 481.7,73.1 482.2,73.1 482.6,73.1 483.1,73.1 483.5,73.1 484.0,73.1 484.4,73.1 484.9,73.1 485.3,73.1 485.8,73.1 486.2,73.1 486.7,73.1 487.1,73.1 487.6,73.1 488.0,73.1 488.5,73.1 488.9,73.1 489.4,73.1 489.8,73.1 490.2,73.1 490.7,73.1 491.1,73.1 491.6,73.1 492.0,73.1 492.5,73.1 492.9,73.1 493.4,73.1 493.8,73.1 494.3,73.1 494.7,73.1 495.2,73.1 495.6,73.1 496.1,73.1 496.5,73.1 497.0,73.1 497.4,73.1 497.9,73.1 498.3,73.1 498.8,73.1 499.2,73.1 499.7,73.1 500.1,73.1 500.6,73.1 501.0,73.1 501.5,73.1 501.9,73.1 502.4,73.1 502.8,73.1 503.3,73.1 503.7,73.1 504.2,73.1 504.6,73.1 505.1,73.1 505.5,73.1 506.0,73.1 506.4,73.1 506.9,73.1 507.3,73.1 507.8,73.1 508.2,73.1 508.7,73.1 509.1,73.1 509.6,73.1 510.0,73.1 510.5,73.1 510.9,73.1 511.4,73.1 511.8,73.1 512.3,73.1 512.7,73.1 513.2,73.1 513.6,73.1 514.0,73.1 514.5,73.1 514.9,73.1 515.4,73.1 515.8,73.1 516.3,73.1 516.7,73.1 517.2,73.1 517.6,73.1 518.1,73.1 518.5,73.1 519.0,73.1 519.4,73.1 519.9,73.1 520.3,73.1 520.8,73.1 521.2,73.1 521.7,73.1 522.1,73.1 522.6,73.1 523.0,73.1 523.5,73.1 523.9,73.1 524.4,73.1 524.8,73.1 525.3,73.1 525.7,73.1 526.2,73.1 526.6,73.1 527.1,73.1 527.5,73.1 528.0,73.1 528.4,73.1 528.9,73.1 529.3,73.1 529.8,73.1 530.2,73.1 530.7,73.1 531.1,73.1 531.6,73.1 532.0,73.1 532.5,73.1 532.9,73.1 533.4,73.1 533.8,73.1 534.3,73.1 534.7,73.1 535.2,73.1 535.6,73.1 536.1,73.1 536.5,73.1 536.9,73.1 537.4,73.1 537.8,73.1 538.3,73.1 538.7,73.1 539.2,73.1 539.6,73.1 540.1,73.1 540.5,73.1 541.0,73.1 541.4,73.1 541.9,73.1 542.3,73.1 542.8,73.1 543.2,73.1 543.7,73.1 544.1,73.1 544.6,73.1 545.0,73.1 545.5,73.1 545.9,73.1 546.4,73.1 546.8,73.1 547.3,73.1 547.7,73.1 548.2,73.1 548.6,73.1 549.1,73.1 549.5,73.1 550.0,73.1 550.4,73.1 550.9,73.1 551.3,73.1 551.8,73.1 552.2,73.1 552.7,73.1 553.1,73.1 553.6,73.1 554.0,73.1 554.5,73.1 554.9,73.1 555.4,73.1 555.8,73.1 556.3,73.1 556.7,73.1 557.2,73.1 557.6,73.1 558.1,73.1 558.5,73.1 559.0,73.1 559.4,73.1 559.8,73.1 560.3,73.1 560.7,73.1 561.2,73.1 561.6,73.1 562.1,73.1 562.5,73.1 563.0,73.1 563.4,73.1 563.9,73.1 564.3,73.1 564.8,73.1 565.2,73.1 565.7,73.1 566.1,73.1 566.6,73.1 567.0,73.1 567.5,73.1 567.9,73.1 568.4,53.5 568.8,53.5 569.3,53.5 569.7,53.5 570.2,53.5 570.6,53.5 571.1,53.5 571.5,53.5 572.0,53.5 572.4,53.5 572.9,53.5 573.3,53.5 573.8,53.5 574.2,53.5 574.7,53.5 575.1,53.5 575.6,53.5 576.0,53.5 576.5,53.5 576.9,53.5 577.4,53.5 577.8,53.5 578.3,53.5 578.7,53.5 579.2,53.5 579.6,53.5 580.1,53.5 580.5,53.5 581.0,53.5 581.4,53.5 581.9,53.5 582.3,53.5 582.8,53.5 583.2,53.5 583.6,53.5 584.1,53.5 584.5,53.5 585.0,53.5 585.4,53.5 585.9,53.5 586.3,53.5 586.8,53.5 587.2,53.5 587.7,53.5 588.1,53.5 588.6,53.5 589.0,53.5 589.5,53.5 589.9,53.5 590.4,53.5 590.8,53.5 591.3,53.5 591.7,53.5 592.2,53.5 592.6,53.5 593.1,53.5 593.5,53.5 594.0,53.5 594.4,53.5 594.9,53.5 595.3,53.5 595.8,53.5 596.2,53.5 596.7,53.5 597.1,53.5 597.6,53.5 598.0,53.5 598.5,53.5 598.9,53.5 599.4,53.5 599.8,53.5 600.3,53.5 600.7,53.5 601.2,53.5 601.6,53.5 602.1,53.5 602.5,53.5 603.0,53.5 603.4,53.5 603.9,53.5 604.3,53.5 604.8,53.5 605.2,53.5 605.7,53.5 606.1,53.5 606.5,53.5 607.0,53.5 607.4,53.5 607.9,53.5 608.3,53.5 608.8,53.5 609.2,53.5 609.7,53.5 610.1,53.5 610.6,53.5 611.0,53.5 611.5,53.5 611.9,53.5 612.4,53.5 612.8,53.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">vaN</text>
+<line x1="74.0" y1="148.5" x2="643.0" y2="148.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="645.0,148.5 639.0,145.5 639.0,151.5" fill="currentColor"/>
+<line x1="74.0" y1="178.0" x2="74.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="74.0,111.0 71.0,117.0 77.0,117.0" fill="currentColor"/>
+<text x="651.0" y="148.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="71.0" y1="128.9" x2="77.0" y2="128.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="128.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/2</text>
+<polyline points="74.0,168.1 74.4,168.1 74.9,168.1 75.3,168.1 75.8,168.1 76.2,168.1 76.7,168.1 77.1,168.1 77.6,168.1 78.0,168.1 78.5,168.1 78.9,168.1 79.4,168.1 79.8,168.1 80.3,168.1 80.7,168.1 81.2,168.1 81.6,168.1 82.1,168.1 82.5,168.1 83.0,168.1 83.4,168.1 83.9,168.1 84.3,168.1 84.8,168.1 85.2,168.1 85.7,168.1 86.1,168.1 86.6,168.1 87.0,168.1 87.5,168.1 87.9,168.1 88.4,168.1 88.8,168.1 89.3,168.1 89.7,168.1 90.2,168.1 90.6,168.1 91.1,168.1 91.5,168.1 92.0,168.1 92.4,168.1 92.9,168.1 93.3,168.1 93.8,168.1 94.2,168.1 94.7,168.1 95.1,168.1 95.6,168.1 96.0,168.1 96.5,168.1 96.9,168.1 97.3,168.1 97.8,168.1 98.2,168.1 98.7,168.1 99.1,168.1 99.6,168.1 100.0,168.1 100.5,168.1 100.9,168.1 101.4,168.1 101.8,168.1 102.3,168.1 102.7,168.1 103.2,168.1 103.6,168.1 104.1,168.1 104.5,168.1 105.0,168.1 105.4,168.1 105.9,168.1 106.3,168.1 106.8,168.1 107.2,168.1 107.7,168.1 108.1,168.1 108.6,168.1 109.0,168.1 109.5,168.1 109.9,168.1 110.4,168.1 110.8,168.1 111.3,168.1 111.7,168.1 112.2,168.1 112.6,168.1 113.1,168.1 113.5,168.1 114.0,168.1 114.4,168.1 114.9,168.1 115.3,168.1 115.8,168.1 116.2,168.1 116.7,168.1 117.1,168.1 117.6,168.1 118.0,168.1 118.5,168.1 118.9,168.1 119.4,168.1 119.8,168.1 120.2,168.1 120.7,168.1 121.1,168.1 121.6,168.1 122.0,168.1 122.5,168.1 122.9,168.1 123.4,168.1 123.8,168.1 124.3,168.1 124.7,168.1 125.2,168.1 125.6,168.1 126.1,168.1 126.5,168.1 127.0,168.1 127.4,168.1 127.9,168.1 128.3,168.1 128.8,168.1 129.2,168.1 129.7,168.1 130.1,168.1 130.6,168.1 131.0,168.1 131.5,168.1 131.9,168.1 132.4,168.1 132.8,168.1 133.3,168.1 133.7,168.1 134.2,168.1 134.6,168.1 135.1,168.1 135.5,168.1 136.0,168.1 136.4,168.1 136.9,168.1 137.3,168.1 137.8,168.1 138.2,168.1 138.7,168.1 139.1,168.1 139.6,168.1 140.0,168.1 140.5,168.1 140.9,168.1 141.4,168.1 141.8,168.1 142.3,168.1 142.7,168.1 143.2,168.1 143.6,168.1 144.0,168.1 144.5,168.1 144.9,168.1 145.4,168.1 145.8,168.1 146.3,168.1 146.7,168.1 147.2,168.1 147.6,168.1 148.1,168.1 148.5,168.1 149.0,168.1 149.4,168.1 149.9,168.1 150.3,168.1 150.8,168.1 151.2,168.1 151.7,168.1 152.1,168.1 152.6,168.1 153.0,168.1 153.5,168.1 153.9,168.1 154.4,168.1 154.8,168.1 155.3,168.1 155.7,168.1 156.2,168.1 156.6,168.1 157.1,168.1 157.5,168.1 158.0,168.1 158.4,168.1 158.9,168.1 159.3,168.1 159.8,168.1 160.2,168.1 160.7,168.1 161.1,168.1 161.6,168.1 162.0,168.1 162.5,168.1 162.9,168.1 163.4,168.1 163.8,168.1 164.3,168.1 164.7,168.1 165.2,168.1 165.6,168.1 166.1,168.1 166.5,168.1 166.9,168.1 167.4,168.1 167.8,168.1 168.3,168.1 168.7,168.1 169.2,168.1 169.6,168.1 170.1,168.1 170.5,168.1 171.0,168.1 171.4,168.1 171.9,168.1 172.3,168.1 172.8,168.1 173.2,168.1 173.7,168.1 174.1,168.1 174.6,168.1 175.0,168.1 175.5,168.1 175.9,168.1 176.4,168.1 176.8,168.1 177.3,168.1 177.7,168.1 178.2,168.1 178.6,168.1 179.1,168.1 179.5,168.1 180.0,168.1 180.4,168.1 180.9,168.1 181.3,168.1 181.8,168.1 182.2,168.1 182.7,168.1 183.1,168.1 183.6,168.1 184.0,168.1 184.5,168.1 184.9,168.1 185.4,168.1 185.8,168.1 186.3,168.1 186.7,168.1 187.2,168.1 187.6,168.1 188.1,168.1 188.5,168.1 189.0,168.1 189.4,168.1 189.8,168.1 190.3,168.1 190.7,168.1 191.2,168.1 191.6,168.1 192.1,168.1 192.5,168.1 193.0,168.1 193.4,168.1 193.9,168.1 194.3,168.1 194.8,168.1 195.2,168.1 195.7,168.1 196.1,168.1 196.6,168.1 197.0,168.1 197.5,168.1 197.9,168.1 198.4,168.1 198.8,168.1 199.3,168.1 199.7,168.1 200.2,168.1 200.6,168.1 201.1,168.1 201.5,168.1 202.0,168.1 202.4,168.1 202.9,168.1 203.3,168.1 203.8,168.1 204.2,168.1 204.7,168.1 205.1,168.1 205.6,168.1 206.0,168.1 206.5,168.1 206.9,168.1 207.4,168.1 207.8,168.1 208.3,168.1 208.7,148.5 209.2,148.5 209.6,148.5 210.1,148.5 210.5,148.5 211.0,148.5 211.4,148.5 211.9,148.5 212.3,148.5 212.8,148.5 213.2,148.5 213.6,148.5 214.1,148.5 214.5,148.5 215.0,148.5 215.4,148.5 215.9,148.5 216.3,148.5 216.8,148.5 217.2,148.5 217.7,148.5 218.1,148.5 218.6,148.5 219.0,148.5 219.5,148.5 219.9,148.5 220.4,148.5 220.8,148.5 221.3,148.5 221.7,148.5 222.2,148.5 222.6,148.5 223.1,148.5 223.5,148.5 224.0,148.5 224.4,148.5 224.9,148.5 225.3,148.5 225.8,148.5 226.2,148.5 226.7,148.5 227.1,148.5 227.6,148.5 228.0,148.5 228.5,148.5 228.9,148.5 229.4,148.5 229.8,148.5 230.3,148.5 230.7,148.5 231.2,148.5 231.6,148.5 232.1,148.5 232.5,148.5 233.0,148.5 233.4,148.5 233.9,148.5 234.3,148.5 234.8,148.5 235.2,148.5 235.7,148.5 236.1,148.5 236.5,148.5 237.0,148.5 237.4,148.5 237.9,148.5 238.3,148.5 238.8,148.5 239.2,148.5 239.7,148.5 240.1,148.5 240.6,148.5 241.0,148.5 241.5,148.5 241.9,148.5 242.4,148.5 242.8,148.5 243.3,148.5 243.7,148.5 244.2,148.5 244.6,148.5 245.1,148.5 245.5,148.5 246.0,148.5 246.4,148.5 246.9,148.5 247.3,148.5 247.8,148.5 248.2,148.5 248.7,148.5 249.1,148.5 249.6,148.5 250.0,148.5 250.5,148.5 250.9,148.5 251.4,148.5 251.8,148.5 252.3,148.5 252.7,148.5 253.2,148.5 253.6,148.5 254.1,148.5 254.5,148.5 255.0,148.5 255.4,148.5 255.9,148.5 256.3,148.5 256.8,148.5 257.2,148.5 257.7,148.5 258.1,148.5 258.6,148.5 259.0,148.5 259.4,148.5 259.9,148.5 260.3,148.5 260.8,148.5 261.2,148.5 261.7,148.5 262.1,148.5 262.6,148.5 263.0,148.5 263.5,148.5 263.9,148.5 264.4,148.5 264.8,148.5 265.3,148.5 265.7,148.5 266.2,148.5 266.6,148.5 267.1,148.5 267.5,148.5 268.0,148.5 268.4,148.5 268.9,148.5 269.3,148.5 269.8,148.5 270.2,148.5 270.7,148.5 271.1,148.5 271.6,148.5 272.0,148.5 272.5,148.5 272.9,148.5 273.4,148.5 273.8,148.5 274.3,148.5 274.7,148.5 275.2,148.5 275.6,148.5 276.1,148.5 276.5,148.5 277.0,148.5 277.4,148.5 277.9,148.5 278.3,148.5 278.8,148.5 279.2,148.5 279.7,148.5 280.1,148.5 280.6,148.5 281.0,148.5 281.5,148.5 281.9,148.5 282.3,148.5 282.8,148.5 283.2,148.5 283.7,148.5 284.1,148.5 284.6,148.5 285.0,148.5 285.5,148.5 285.9,148.5 286.4,148.5 286.8,148.5 287.3,148.5 287.7,148.5 288.2,148.5 288.6,148.5 289.1,148.5 289.5,148.5 290.0,148.5 290.4,148.5 290.9,148.5 291.3,148.5 291.8,148.5 292.2,148.5 292.7,148.5 293.1,148.5 293.6,148.5 294.0,148.5 294.5,148.5 294.9,148.5 295.4,148.5 295.8,148.5 296.3,148.5 296.7,148.5 297.2,148.5 297.6,148.5 298.1,148.5 298.5,128.9 299.0,128.9 299.4,128.9 299.9,128.9 300.3,128.9 300.8,128.9 301.2,128.9 301.7,128.9 302.1,128.9 302.6,128.9 303.0,128.9 303.5,128.9 303.9,128.9 304.4,128.9 304.8,128.9 305.2,128.9 305.7,128.9 306.1,128.9 306.6,128.9 307.0,128.9 307.5,128.9 307.9,128.9 308.4,128.9 308.8,128.9 309.3,128.9 309.7,128.9 310.2,128.9 310.6,128.9 311.1,128.9 311.5,128.9 312.0,128.9 312.4,128.9 312.9,128.9 313.3,128.9 313.8,128.9 314.2,128.9 314.7,128.9 315.1,128.9 315.6,128.9 316.0,128.9 316.5,128.9 316.9,128.9 317.4,128.9 317.8,128.9 318.3,128.9 318.7,128.9 319.2,128.9 319.6,128.9 320.1,128.9 320.5,128.9 321.0,128.9 321.4,128.9 321.9,128.9 322.3,128.9 322.8,128.9 323.2,128.9 323.7,128.9 324.1,128.9 324.6,128.9 325.0,128.9 325.5,128.9 325.9,128.9 326.4,128.9 326.8,128.9 327.3,128.9 327.7,128.9 328.2,128.9 328.6,128.9 329.0,128.9 329.5,128.9 329.9,128.9 330.4,128.9 330.8,128.9 331.3,128.9 331.7,128.9 332.2,128.9 332.6,128.9 333.1,128.9 333.5,128.9 334.0,128.9 334.4,128.9 334.9,128.9 335.3,128.9 335.8,128.9 336.2,128.9 336.7,128.9 337.1,128.9 337.6,128.9 338.0,128.9 338.5,128.9 338.9,128.9 339.4,128.9 339.8,128.9 340.3,128.9 340.7,128.9 341.2,128.9 341.6,128.9 342.1,128.9 342.5,128.9 343.0,128.9 343.4,128.9 343.9,128.9 344.3,128.9 344.8,128.9 345.2,128.9 345.7,128.9 346.1,128.9 346.6,128.9 347.0,128.9 347.5,128.9 347.9,128.9 348.4,128.9 348.8,128.9 349.3,128.9 349.7,128.9 350.2,128.9 350.6,128.9 351.1,128.9 351.5,128.9 351.9,128.9 352.4,128.9 352.8,128.9 353.3,128.9 353.7,128.9 354.2,128.9 354.6,128.9 355.1,128.9 355.5,128.9 356.0,128.9 356.4,128.9 356.9,128.9 357.3,128.9 357.8,128.9 358.2,128.9 358.7,128.9 359.1,128.9 359.6,128.9 360.0,128.9 360.5,128.9 360.9,128.9 361.4,128.9 361.8,128.9 362.3,128.9 362.7,128.9 363.2,128.9 363.6,128.9 364.1,128.9 364.5,128.9 365.0,128.9 365.4,128.9 365.9,128.9 366.3,128.9 366.8,128.9 367.2,128.9 367.7,128.9 368.1,128.9 368.6,128.9 369.0,128.9 369.5,128.9 369.9,128.9 370.4,128.9 370.8,128.9 371.3,128.9 371.7,128.9 372.2,128.9 372.6,128.9 373.1,128.9 373.5,128.9 374.0,128.9 374.4,128.9 374.8,128.9 375.3,128.9 375.7,128.9 376.2,128.9 376.6,128.9 377.1,128.9 377.5,128.9 378.0,128.9 378.4,128.9 378.9,128.9 379.3,128.9 379.8,128.9 380.2,128.9 380.7,128.9 381.1,128.9 381.6,128.9 382.0,128.9 382.5,128.9 382.9,128.9 383.4,128.9 383.8,128.9 384.3,128.9 384.7,128.9 385.2,128.9 385.6,128.9 386.1,128.9 386.5,128.9 387.0,128.9 387.4,128.9 387.9,128.9 388.3,128.9 388.8,128.9 389.2,128.9 389.7,128.9 390.1,128.9 390.6,128.9 391.0,128.9 391.5,128.9 391.9,128.9 392.4,128.9 392.8,128.9 393.3,128.9 393.7,128.9 394.2,128.9 394.6,128.9 395.1,128.9 395.5,128.9 396.0,128.9 396.4,128.9 396.9,128.9 397.3,128.9 397.8,128.9 398.2,128.9 398.6,128.9 399.1,128.9 399.5,128.9 400.0,128.9 400.4,128.9 400.9,128.9 401.3,128.9 401.8,128.9 402.2,128.9 402.7,128.9 403.1,128.9 403.6,128.9 404.0,128.9 404.5,128.9 404.9,128.9 405.4,128.9 405.8,128.9 406.3,128.9 406.7,128.9 407.2,128.9 407.6,128.9 408.1,128.9 408.5,128.9 409.0,128.9 409.4,128.9 409.9,128.9 410.3,128.9 410.8,128.9 411.2,128.9 411.7,128.9 412.1,128.9 412.6,128.9 413.0,128.9 413.5,128.9 413.9,128.9 414.4,128.9 414.8,128.9 415.3,128.9 415.7,128.9 416.2,128.9 416.6,128.9 417.1,128.9 417.5,128.9 418.0,128.9 418.4,128.9 418.9,128.9 419.3,128.9 419.8,128.9 420.2,128.9 420.7,128.9 421.1,128.9 421.5,128.9 422.0,128.9 422.4,128.9 422.9,128.9 423.3,128.9 423.8,128.9 424.2,128.9 424.7,128.9 425.1,128.9 425.6,128.9 426.0,128.9 426.5,128.9 426.9,128.9 427.4,128.9 427.8,128.9 428.3,128.9 428.7,128.9 429.2,128.9 429.6,128.9 430.1,128.9 430.5,128.9 431.0,128.9 431.4,128.9 431.9,128.9 432.3,128.9 432.8,128.9 433.2,128.9 433.7,128.9 434.1,128.9 434.6,128.9 435.0,128.9 435.5,128.9 435.9,128.9 436.4,128.9 436.8,128.9 437.3,128.9 437.7,128.9 438.2,128.9 438.6,128.9 439.1,128.9 439.5,128.9 440.0,128.9 440.4,128.9 440.9,128.9 441.3,128.9 441.8,128.9 442.2,128.9 442.7,128.9 443.1,128.9 443.6,128.9 444.0,128.9 444.4,128.9 444.9,128.9 445.3,128.9 445.8,128.9 446.2,128.9 446.7,128.9 447.1,128.9 447.6,128.9 448.0,128.9 448.5,128.9 448.9,128.9 449.4,128.9 449.8,128.9 450.3,128.9 450.7,128.9 451.2,128.9 451.6,128.9 452.1,128.9 452.5,128.9 453.0,128.9 453.4,128.9 453.9,128.9 454.3,128.9 454.8,128.9 455.2,128.9 455.7,128.9 456.1,128.9 456.6,128.9 457.0,128.9 457.5,128.9 457.9,128.9 458.4,128.9 458.8,128.9 459.3,128.9 459.7,128.9 460.2,128.9 460.6,128.9 461.1,128.9 461.5,128.9 462.0,128.9 462.4,128.9 462.9,128.9 463.3,128.9 463.8,128.9 464.2,128.9 464.7,128.9 465.1,128.9 465.6,128.9 466.0,128.9 466.5,128.9 466.9,128.9 467.3,128.9 467.8,128.9 468.2,128.9 468.7,128.9 469.1,128.9 469.6,128.9 470.0,128.9 470.5,128.9 470.9,128.9 471.4,128.9 471.8,128.9 472.3,128.9 472.7,128.9 473.2,128.9 473.6,128.9 474.1,128.9 474.5,128.9 475.0,128.9 475.4,128.9 475.9,128.9 476.3,128.9 476.8,128.9 477.2,128.9 477.7,128.9 478.1,148.5 478.6,148.5 479.0,148.5 479.5,148.5 479.9,148.5 480.4,148.5 480.8,148.5 481.3,148.5 481.7,148.5 482.2,148.5 482.6,148.5 483.1,148.5 483.5,148.5 484.0,148.5 484.4,148.5 484.9,148.5 485.3,148.5 485.8,148.5 486.2,148.5 486.7,148.5 487.1,148.5 487.6,148.5 488.0,148.5 488.5,148.5 488.9,148.5 489.4,148.5 489.8,148.5 490.2,148.5 490.7,148.5 491.1,148.5 491.6,148.5 492.0,148.5 492.5,148.5 492.9,148.5 493.4,148.5 493.8,148.5 494.3,148.5 494.7,148.5 495.2,148.5 495.6,148.5 496.1,148.5 496.5,148.5 497.0,148.5 497.4,148.5 497.9,148.5 498.3,148.5 498.8,148.5 499.2,148.5 499.7,148.5 500.1,148.5 500.6,148.5 501.0,148.5 501.5,148.5 501.9,148.5 502.4,148.5 502.8,148.5 503.3,148.5 503.7,148.5 504.2,148.5 504.6,148.5 505.1,148.5 505.5,148.5 506.0,148.5 506.4,148.5 506.9,148.5 507.3,148.5 507.8,148.5 508.2,148.5 508.7,148.5 509.1,148.5 509.6,148.5 510.0,148.5 510.5,148.5 510.9,148.5 511.4,148.5 511.8,148.5 512.3,148.5 512.7,148.5 513.2,148.5 513.6,148.5 514.0,148.5 514.5,148.5 514.9,148.5 515.4,148.5 515.8,148.5 516.3,148.5 516.7,148.5 517.2,148.5 517.6,148.5 518.1,148.5 518.5,148.5 519.0,148.5 519.4,148.5 519.9,148.5 520.3,148.5 520.8,148.5 521.2,148.5 521.7,148.5 522.1,148.5 522.6,148.5 523.0,148.5 523.5,148.5 523.9,148.5 524.4,148.5 524.8,148.5 525.3,148.5 525.7,148.5 526.2,148.5 526.6,148.5 527.1,148.5 527.5,148.5 528.0,148.5 528.4,148.5 528.9,148.5 529.3,148.5 529.8,148.5 530.2,148.5 530.7,148.5 531.1,148.5 531.6,148.5 532.0,148.5 532.5,148.5 532.9,148.5 533.4,148.5 533.8,148.5 534.3,148.5 534.7,148.5 535.2,148.5 535.6,148.5 536.1,148.5 536.5,148.5 536.9,148.5 537.4,148.5 537.8,148.5 538.3,148.5 538.7,148.5 539.2,148.5 539.6,148.5 540.1,148.5 540.5,148.5 541.0,148.5 541.4,148.5 541.9,148.5 542.3,148.5 542.8,148.5 543.2,148.5 543.7,148.5 544.1,148.5 544.6,148.5 545.0,148.5 545.5,148.5 545.9,148.5 546.4,148.5 546.8,148.5 547.3,148.5 547.7,148.5 548.2,148.5 548.6,148.5 549.1,148.5 549.5,148.5 550.0,148.5 550.4,148.5 550.9,148.5 551.3,148.5 551.8,148.5 552.2,148.5 552.7,148.5 553.1,148.5 553.6,148.5 554.0,148.5 554.5,148.5 554.9,148.5 555.4,148.5 555.8,148.5 556.3,148.5 556.7,148.5 557.2,148.5 557.6,148.5 558.1,148.5 558.5,148.5 559.0,148.5 559.4,148.5 559.8,148.5 560.3,148.5 560.7,148.5 561.2,148.5 561.6,148.5 562.1,148.5 562.5,148.5 563.0,148.5 563.4,148.5 563.9,148.5 564.3,148.5 564.8,148.5 565.2,148.5 565.7,148.5 566.1,148.5 566.6,148.5 567.0,148.5 567.5,148.5 567.9,168.1 568.4,168.1 568.8,168.1 569.3,168.1 569.7,168.1 570.2,168.1 570.6,168.1 571.1,168.1 571.5,168.1 572.0,168.1 572.4,168.1 572.9,168.1 573.3,168.1 573.8,168.1 574.2,168.1 574.7,168.1 575.1,168.1 575.6,168.1 576.0,168.1 576.5,168.1 576.9,168.1 577.4,168.1 577.8,168.1 578.3,168.1 578.7,168.1 579.2,168.1 579.6,168.1 580.1,168.1 580.5,168.1 581.0,168.1 581.4,168.1 581.9,168.1 582.3,168.1 582.8,168.1 583.2,168.1 583.6,168.1 584.1,168.1 584.5,168.1 585.0,168.1 585.4,168.1 585.9,168.1 586.3,168.1 586.8,168.1 587.2,168.1 587.7,168.1 588.1,168.1 588.6,168.1 589.0,168.1 589.5,168.1 589.9,168.1 590.4,168.1 590.8,168.1 591.3,168.1 591.7,168.1 592.2,168.1 592.6,168.1 593.1,168.1 593.5,168.1 594.0,168.1 594.4,168.1 594.9,168.1 595.3,168.1 595.8,168.1 596.2,168.1 596.7,168.1 597.1,168.1 597.6,168.1 598.0,168.1 598.5,168.1 598.9,168.1 599.4,168.1 599.8,168.1 600.3,168.1 600.7,168.1 601.2,168.1 601.6,168.1 602.1,168.1 602.5,168.1 603.0,168.1 603.4,168.1 603.9,168.1 604.3,168.1 604.8,168.1 605.2,168.1 605.7,168.1 606.1,168.1 606.5,168.1 607.0,168.1 607.4,168.1 607.9,168.1 608.3,168.1 608.8,168.1 609.2,168.1 609.7,168.1 610.1,168.1 610.6,168.1 611.0,168.1 611.5,168.1 611.9,168.1 612.4,168.1 612.8,168.1" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">vbN</text>
+<line x1="74.0" y1="261.0" x2="643.0" y2="261.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="645.0,261.0 639.0,258.0 639.0,264.0" fill="currentColor"/>
+<line x1="74.0" y1="308.0" x2="74.0" y2="208.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="74.0,206.0 71.0,212.0 77.0,212.0" fill="currentColor"/>
+<text x="651.0" y="261.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="163.8" y1="258.0" x2="163.8" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="163.8" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60°</text>
+<line x1="253.6" y1="258.0" x2="253.6" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="253.6" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">120°</text>
+<line x1="343.4" y1="258.0" x2="343.4" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="343.4" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="433.2" y1="258.0" x2="433.2" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="433.2" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">240°</text>
+<line x1="523.0" y1="258.0" x2="523.0" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="523.0" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">300°</text>
+<line x1="612.8" y1="258.0" x2="612.8" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="612.8" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+<line x1="71.0" y1="223.6" x2="77.0" y2="223.6" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="223.6" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<line x1="71.0" y1="242.3" x2="77.0" y2="242.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="68.0" y="242.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc/2</text>
+<polyline points="74.0,242.3 74.4,242.3 74.9,242.3 75.3,242.3 75.8,242.3 76.2,242.3 76.7,242.3 77.1,242.3 77.6,242.3 78.0,242.3 78.5,242.3 78.9,242.3 79.4,242.3 79.8,242.3 80.3,242.3 80.7,242.3 81.2,242.3 81.6,242.3 82.1,242.3 82.5,242.3 83.0,242.3 83.4,242.3 83.9,242.3 84.3,242.3 84.8,242.3 85.2,242.3 85.7,242.3 86.1,242.3 86.6,242.3 87.0,242.3 87.5,242.3 87.9,242.3 88.4,242.3 88.8,242.3 89.3,242.3 89.7,242.3 90.2,242.3 90.6,242.3 91.1,242.3 91.5,242.3 92.0,242.3 92.4,242.3 92.9,242.3 93.3,242.3 93.8,242.3 94.2,242.3 94.7,242.3 95.1,242.3 95.6,242.3 96.0,242.3 96.5,242.3 96.9,242.3 97.3,242.3 97.8,242.3 98.2,242.3 98.7,242.3 99.1,242.3 99.6,242.3 100.0,242.3 100.5,242.3 100.9,242.3 101.4,242.3 101.8,242.3 102.3,242.3 102.7,242.3 103.2,242.3 103.6,242.3 104.1,242.3 104.5,242.3 105.0,242.3 105.4,242.3 105.9,242.3 106.3,242.3 106.8,242.3 107.2,242.3 107.7,242.3 108.1,242.3 108.6,242.3 109.0,242.3 109.5,242.3 109.9,242.3 110.4,242.3 110.8,242.3 111.3,242.3 111.7,242.3 112.2,242.3 112.6,242.3 113.1,242.3 113.5,242.3 114.0,242.3 114.4,242.3 114.9,242.3 115.3,242.3 115.8,242.3 116.2,242.3 116.7,242.3 117.1,242.3 117.6,242.3 118.0,242.3 118.5,242.3 118.9,223.6 119.4,223.6 119.8,223.6 120.2,223.6 120.7,223.6 121.1,223.6 121.6,223.6 122.0,223.6 122.5,223.6 122.9,223.6 123.4,223.6 123.8,223.6 124.3,223.6 124.7,223.6 125.2,223.6 125.6,223.6 126.1,223.6 126.5,223.6 127.0,223.6 127.4,223.6 127.9,223.6 128.3,223.6 128.8,223.6 129.2,223.6 129.7,223.6 130.1,223.6 130.6,223.6 131.0,223.6 131.5,223.6 131.9,223.6 132.4,223.6 132.8,223.6 133.3,223.6 133.7,223.6 134.2,223.6 134.6,223.6 135.1,223.6 135.5,223.6 136.0,223.6 136.4,223.6 136.9,223.6 137.3,223.6 137.8,223.6 138.2,223.6 138.7,223.6 139.1,223.6 139.6,223.6 140.0,223.6 140.5,223.6 140.9,223.6 141.4,223.6 141.8,223.6 142.3,223.6 142.7,223.6 143.2,223.6 143.6,223.6 144.0,223.6 144.5,223.6 144.9,223.6 145.4,223.6 145.8,223.6 146.3,223.6 146.7,223.6 147.2,223.6 147.6,223.6 148.1,223.6 148.5,223.6 149.0,223.6 149.4,223.6 149.9,223.6 150.3,223.6 150.8,223.6 151.2,223.6 151.7,223.6 152.1,223.6 152.6,223.6 153.0,223.6 153.5,223.6 153.9,223.6 154.4,223.6 154.8,223.6 155.3,223.6 155.7,223.6 156.2,223.6 156.6,223.6 157.1,223.6 157.5,223.6 158.0,223.6 158.4,223.6 158.9,223.6 159.3,223.6 159.8,223.6 160.2,223.6 160.7,223.6 161.1,223.6 161.6,223.6 162.0,223.6 162.5,223.6 162.9,223.6 163.4,223.6 163.8,223.6 164.3,223.6 164.7,223.6 165.2,223.6 165.6,223.6 166.1,223.6 166.5,223.6 166.9,223.6 167.4,223.6 167.8,223.6 168.3,223.6 168.7,223.6 169.2,223.6 169.6,223.6 170.1,223.6 170.5,223.6 171.0,223.6 171.4,223.6 171.9,223.6 172.3,223.6 172.8,223.6 173.2,223.6 173.7,223.6 174.1,223.6 174.6,223.6 175.0,223.6 175.5,223.6 175.9,223.6 176.4,223.6 176.8,223.6 177.3,223.6 177.7,223.6 178.2,223.6 178.6,223.6 179.1,223.6 179.5,223.6 180.0,223.6 180.4,223.6 180.9,223.6 181.3,223.6 181.8,223.6 182.2,223.6 182.7,223.6 183.1,223.6 183.6,223.6 184.0,223.6 184.5,223.6 184.9,223.6 185.4,223.6 185.8,223.6 186.3,223.6 186.7,223.6 187.2,223.6 187.6,223.6 188.1,223.6 188.5,223.6 189.0,223.6 189.4,223.6 189.8,223.6 190.3,223.6 190.7,223.6 191.2,223.6 191.6,223.6 192.1,223.6 192.5,223.6 193.0,223.6 193.4,223.6 193.9,223.6 194.3,223.6 194.8,223.6 195.2,223.6 195.7,223.6 196.1,223.6 196.6,223.6 197.0,223.6 197.5,223.6 197.9,223.6 198.4,223.6 198.8,223.6 199.3,223.6 199.7,223.6 200.2,223.6 200.6,223.6 201.1,223.6 201.5,223.6 202.0,223.6 202.4,223.6 202.9,223.6 203.3,223.6 203.8,223.6 204.2,223.6 204.7,223.6 205.1,223.6 205.6,223.6 206.0,223.6 206.5,223.6 206.9,223.6 207.4,223.6 207.8,223.6 208.3,223.6 208.7,242.3 209.2,242.3 209.6,242.3 210.1,242.3 210.5,242.3 211.0,242.3 211.4,242.3 211.9,242.3 212.3,242.3 212.8,242.3 213.2,242.3 213.6,242.3 214.1,242.3 214.5,242.3 215.0,242.3 215.4,242.3 215.9,242.3 216.3,242.3 216.8,242.3 217.2,242.3 217.7,242.3 218.1,242.3 218.6,242.3 219.0,242.3 219.5,242.3 219.9,242.3 220.4,242.3 220.8,242.3 221.3,242.3 221.7,242.3 222.2,242.3 222.6,242.3 223.1,242.3 223.5,242.3 224.0,242.3 224.4,242.3 224.9,242.3 225.3,242.3 225.8,242.3 226.2,242.3 226.7,242.3 227.1,242.3 227.6,242.3 228.0,242.3 228.5,242.3 228.9,242.3 229.4,242.3 229.8,242.3 230.3,242.3 230.7,242.3 231.2,242.3 231.6,242.3 232.1,242.3 232.5,242.3 233.0,242.3 233.4,242.3 233.9,242.3 234.3,242.3 234.8,242.3 235.2,242.3 235.7,242.3 236.1,242.3 236.5,242.3 237.0,242.3 237.4,242.3 237.9,242.3 238.3,242.3 238.8,242.3 239.2,242.3 239.7,242.3 240.1,242.3 240.6,242.3 241.0,242.3 241.5,242.3 241.9,242.3 242.4,242.3 242.8,242.3 243.3,242.3 243.7,242.3 244.2,242.3 244.6,242.3 245.1,242.3 245.5,242.3 246.0,242.3 246.4,242.3 246.9,242.3 247.3,242.3 247.8,242.3 248.2,242.3 248.7,242.3 249.1,242.3 249.6,242.3 250.0,242.3 250.5,242.3 250.9,242.3 251.4,242.3 251.8,242.3 252.3,242.3 252.7,242.3 253.2,242.3 253.6,242.3 254.1,242.3 254.5,242.3 255.0,242.3 255.4,242.3 255.9,242.3 256.3,242.3 256.8,242.3 257.2,242.3 257.7,242.3 258.1,242.3 258.6,242.3 259.0,242.3 259.4,242.3 259.9,242.3 260.3,242.3 260.8,242.3 261.2,242.3 261.7,242.3 262.1,242.3 262.6,242.3 263.0,242.3 263.5,242.3 263.9,242.3 264.4,242.3 264.8,242.3 265.3,242.3 265.7,242.3 266.2,242.3 266.6,242.3 267.1,242.3 267.5,242.3 268.0,242.3 268.4,242.3 268.9,242.3 269.3,242.3 269.8,242.3 270.2,242.3 270.7,242.3 271.1,242.3 271.6,242.3 272.0,242.3 272.5,242.3 272.9,242.3 273.4,242.3 273.8,242.3 274.3,242.3 274.7,242.3 275.2,242.3 275.6,242.3 276.1,242.3 276.5,242.3 277.0,242.3 277.4,242.3 277.9,242.3 278.3,242.3 278.8,242.3 279.2,242.3 279.7,242.3 280.1,242.3 280.6,242.3 281.0,242.3 281.5,242.3 281.9,242.3 282.3,242.3 282.8,242.3 283.2,242.3 283.7,242.3 284.1,242.3 284.6,242.3 285.0,242.3 285.5,242.3 285.9,242.3 286.4,242.3 286.8,242.3 287.3,242.3 287.7,242.3 288.2,242.3 288.6,242.3 289.1,242.3 289.5,242.3 290.0,242.3 290.4,242.3 290.9,242.3 291.3,242.3 291.8,242.3 292.2,242.3 292.7,242.3 293.1,242.3 293.6,242.3 294.0,242.3 294.5,242.3 294.9,242.3 295.4,242.3 295.8,242.3 296.3,242.3 296.7,242.3 297.2,242.3 297.6,242.3 298.1,242.3 298.5,279.7 299.0,279.7 299.4,279.7 299.9,279.7 300.3,279.7 300.8,279.7 301.2,279.7 301.7,279.7 302.1,279.7 302.6,279.7 303.0,279.7 303.5,279.7 303.9,279.7 304.4,279.7 304.8,279.7 305.2,279.7 305.7,279.7 306.1,279.7 306.6,279.7 307.0,279.7 307.5,279.7 307.9,279.7 308.4,279.7 308.8,279.7 309.3,279.7 309.7,279.7 310.2,279.7 310.6,279.7 311.1,279.7 311.5,279.7 312.0,279.7 312.4,279.7 312.9,279.7 313.3,279.7 313.8,279.7 314.2,279.7 314.7,279.7 315.1,279.7 315.6,279.7 316.0,279.7 316.5,279.7 316.9,279.7 317.4,279.7 317.8,279.7 318.3,279.7 318.7,279.7 319.2,279.7 319.6,279.7 320.1,279.7 320.5,279.7 321.0,279.7 321.4,279.7 321.9,279.7 322.3,279.7 322.8,279.7 323.2,279.7 323.7,279.7 324.1,279.7 324.6,279.7 325.0,279.7 325.5,279.7 325.9,279.7 326.4,279.7 326.8,279.7 327.3,279.7 327.7,279.7 328.2,279.7 328.6,279.7 329.0,279.7 329.5,279.7 329.9,279.7 330.4,279.7 330.8,279.7 331.3,279.7 331.7,279.7 332.2,279.7 332.6,279.7 333.1,279.7 333.5,279.7 334.0,279.7 334.4,279.7 334.9,279.7 335.3,279.7 335.8,279.7 336.2,279.7 336.7,279.7 337.1,279.7 337.6,279.7 338.0,279.7 338.5,279.7 338.9,279.7 339.4,279.7 339.8,279.7 340.3,279.7 340.7,279.7 341.2,279.7 341.6,279.7 342.1,279.7 342.5,279.7 343.0,279.7 343.4,279.7 343.9,279.7 344.3,279.7 344.8,279.7 345.2,279.7 345.7,279.7 346.1,279.7 346.6,279.7 347.0,279.7 347.5,279.7 347.9,279.7 348.4,279.7 348.8,279.7 349.3,279.7 349.7,279.7 350.2,279.7 350.6,279.7 351.1,279.7 351.5,279.7 351.9,279.7 352.4,279.7 352.8,279.7 353.3,279.7 353.7,279.7 354.2,279.7 354.6,279.7 355.1,279.7 355.5,279.7 356.0,279.7 356.4,279.7 356.9,279.7 357.3,279.7 357.8,279.7 358.2,279.7 358.7,279.7 359.1,279.7 359.6,279.7 360.0,279.7 360.5,279.7 360.9,279.7 361.4,279.7 361.8,279.7 362.3,279.7 362.7,279.7 363.2,279.7 363.6,279.7 364.1,279.7 364.5,279.7 365.0,279.7 365.4,279.7 365.9,279.7 366.3,279.7 366.8,279.7 367.2,279.7 367.7,279.7 368.1,279.7 368.6,279.7 369.0,279.7 369.5,279.7 369.9,279.7 370.4,279.7 370.8,279.7 371.3,279.7 371.7,279.7 372.2,279.7 372.6,279.7 373.1,279.7 373.5,279.7 374.0,279.7 374.4,279.7 374.8,279.7 375.3,279.7 375.7,279.7 376.2,279.7 376.6,279.7 377.1,279.7 377.5,279.7 378.0,279.7 378.4,279.7 378.9,279.7 379.3,279.7 379.8,279.7 380.2,279.7 380.7,279.7 381.1,279.7 381.6,279.7 382.0,279.7 382.5,279.7 382.9,279.7 383.4,279.7 383.8,279.7 384.3,279.7 384.7,279.7 385.2,279.7 385.6,279.7 386.1,279.7 386.5,279.7 387.0,279.7 387.4,279.7 387.9,279.7 388.3,298.4 388.8,298.4 389.2,298.4 389.7,298.4 390.1,298.4 390.6,298.4 391.0,298.4 391.5,298.4 391.9,298.4 392.4,298.4 392.8,298.4 393.3,298.4 393.7,298.4 394.2,298.4 394.6,298.4 395.1,298.4 395.5,298.4 396.0,298.4 396.4,298.4 396.9,298.4 397.3,298.4 397.8,298.4 398.2,298.4 398.6,298.4 399.1,298.4 399.5,298.4 400.0,298.4 400.4,298.4 400.9,298.4 401.3,298.4 401.8,298.4 402.2,298.4 402.7,298.4 403.1,298.4 403.6,298.4 404.0,298.4 404.5,298.4 404.9,298.4 405.4,298.4 405.8,298.4 406.3,298.4 406.7,298.4 407.2,298.4 407.6,298.4 408.1,298.4 408.5,298.4 409.0,298.4 409.4,298.4 409.9,298.4 410.3,298.4 410.8,298.4 411.2,298.4 411.7,298.4 412.1,298.4 412.6,298.4 413.0,298.4 413.5,298.4 413.9,298.4 414.4,298.4 414.8,298.4 415.3,298.4 415.7,298.4 416.2,298.4 416.6,298.4 417.1,298.4 417.5,298.4 418.0,298.4 418.4,298.4 418.9,298.4 419.3,298.4 419.8,298.4 420.2,298.4 420.7,298.4 421.1,298.4 421.5,298.4 422.0,298.4 422.4,298.4 422.9,298.4 423.3,298.4 423.8,298.4 424.2,298.4 424.7,298.4 425.1,298.4 425.6,298.4 426.0,298.4 426.5,298.4 426.9,298.4 427.4,298.4 427.8,298.4 428.3,298.4 428.7,298.4 429.2,298.4 429.6,298.4 430.1,298.4 430.5,298.4 431.0,298.4 431.4,298.4 431.9,298.4 432.3,298.4 432.8,298.4 433.2,298.4 433.7,298.4 434.1,298.4 434.6,298.4 435.0,298.4 435.5,298.4 435.9,298.4 436.4,298.4 436.8,298.4 437.3,298.4 437.7,298.4 438.2,298.4 438.6,298.4 439.1,298.4 439.5,298.4 440.0,298.4 440.4,298.4 440.9,298.4 441.3,298.4 441.8,298.4 442.2,298.4 442.7,298.4 443.1,298.4 443.6,298.4 444.0,298.4 444.4,298.4 444.9,298.4 445.3,298.4 445.8,298.4 446.2,298.4 446.7,298.4 447.1,298.4 447.6,298.4 448.0,298.4 448.5,298.4 448.9,298.4 449.4,298.4 449.8,298.4 450.3,298.4 450.7,298.4 451.2,298.4 451.6,298.4 452.1,298.4 452.5,298.4 453.0,298.4 453.4,298.4 453.9,298.4 454.3,298.4 454.8,298.4 455.2,298.4 455.7,298.4 456.1,298.4 456.6,298.4 457.0,298.4 457.5,298.4 457.9,298.4 458.4,298.4 458.8,298.4 459.3,298.4 459.7,298.4 460.2,298.4 460.6,298.4 461.1,298.4 461.5,298.4 462.0,298.4 462.4,298.4 462.9,298.4 463.3,298.4 463.8,298.4 464.2,298.4 464.7,298.4 465.1,298.4 465.6,298.4 466.0,298.4 466.5,298.4 466.9,298.4 467.3,298.4 467.8,298.4 468.2,298.4 468.7,298.4 469.1,298.4 469.6,298.4 470.0,298.4 470.5,298.4 470.9,298.4 471.4,298.4 471.8,298.4 472.3,298.4 472.7,298.4 473.2,298.4 473.6,298.4 474.1,298.4 474.5,298.4 475.0,298.4 475.4,298.4 475.9,298.4 476.3,298.4 476.8,298.4 477.2,298.4 477.7,298.4 478.1,279.7 478.6,279.7 479.0,279.7 479.5,279.7 479.9,279.7 480.4,279.7 480.8,279.7 481.3,279.7 481.7,279.7 482.2,279.7 482.6,279.7 483.1,279.7 483.5,279.7 484.0,279.7 484.4,279.7 484.9,279.7 485.3,279.7 485.8,279.7 486.2,279.7 486.7,279.7 487.1,279.7 487.6,279.7 488.0,279.7 488.5,279.7 488.9,279.7 489.4,279.7 489.8,279.7 490.2,279.7 490.7,279.7 491.1,279.7 491.6,279.7 492.0,279.7 492.5,279.7 492.9,279.7 493.4,279.7 493.8,279.7 494.3,279.7 494.7,279.7 495.2,279.7 495.6,279.7 496.1,279.7 496.5,279.7 497.0,279.7 497.4,279.7 497.9,279.7 498.3,279.7 498.8,279.7 499.2,279.7 499.7,279.7 500.1,279.7 500.6,279.7 501.0,279.7 501.5,279.7 501.9,279.7 502.4,279.7 502.8,279.7 503.3,279.7 503.7,279.7 504.2,279.7 504.6,279.7 505.1,279.7 505.5,279.7 506.0,279.7 506.4,279.7 506.9,279.7 507.3,279.7 507.8,279.7 508.2,279.7 508.7,279.7 509.1,279.7 509.6,279.7 510.0,279.7 510.5,279.7 510.9,279.7 511.4,279.7 511.8,279.7 512.3,279.7 512.7,279.7 513.2,279.7 513.6,279.7 514.0,279.7 514.5,279.7 514.9,279.7 515.4,279.7 515.8,279.7 516.3,279.7 516.7,279.7 517.2,279.7 517.6,279.7 518.1,279.7 518.5,279.7 519.0,279.7 519.4,279.7 519.9,279.7 520.3,279.7 520.8,279.7 521.2,279.7 521.7,279.7 522.1,279.7 522.6,279.7 523.0,279.7 523.5,279.7 523.9,279.7 524.4,279.7 524.8,279.7 525.3,279.7 525.7,279.7 526.2,279.7 526.6,279.7 527.1,279.7 527.5,279.7 528.0,279.7 528.4,279.7 528.9,279.7 529.3,279.7 529.8,279.7 530.2,279.7 530.7,279.7 531.1,279.7 531.6,279.7 532.0,279.7 532.5,279.7 532.9,279.7 533.4,279.7 533.8,279.7 534.3,279.7 534.7,279.7 535.2,279.7 535.6,279.7 536.1,279.7 536.5,279.7 536.9,279.7 537.4,279.7 537.8,279.7 538.3,279.7 538.7,279.7 539.2,279.7 539.6,279.7 540.1,279.7 540.5,279.7 541.0,279.7 541.4,279.7 541.9,279.7 542.3,279.7 542.8,279.7 543.2,279.7 543.7,279.7 544.1,279.7 544.6,279.7 545.0,279.7 545.5,279.7 545.9,279.7 546.4,279.7 546.8,279.7 547.3,279.7 547.7,279.7 548.2,279.7 548.6,279.7 549.1,279.7 549.5,279.7 550.0,279.7 550.4,279.7 550.9,279.7 551.3,279.7 551.8,279.7 552.2,279.7 552.7,279.7 553.1,279.7 553.6,279.7 554.0,279.7 554.5,279.7 554.9,279.7 555.4,279.7 555.8,279.7 556.3,279.7 556.7,279.7 557.2,279.7 557.6,279.7 558.1,279.7 558.5,279.7 559.0,279.7 559.4,279.7 559.8,279.7 560.3,279.7 560.7,279.7 561.2,279.7 561.6,279.7 562.1,279.7 562.5,279.7 563.0,279.7 563.4,279.7 563.9,279.7 564.3,279.7 564.8,279.7 565.2,279.7 565.7,279.7 566.1,279.7 566.6,279.7 567.0,279.7 567.5,279.7 567.9,261.0 568.4,242.3 568.8,242.3 569.3,242.3 569.7,242.3 570.2,242.3 570.6,242.3 571.1,242.3 571.5,242.3 572.0,242.3 572.4,242.3 572.9,242.3 573.3,242.3 573.8,242.3 574.2,242.3 574.7,242.3 575.1,242.3 575.6,242.3 576.0,242.3 576.5,242.3 576.9,242.3 577.4,242.3 577.8,242.3 578.3,242.3 578.7,242.3 579.2,242.3 579.6,242.3 580.1,242.3 580.5,242.3 581.0,242.3 581.4,242.3 581.9,242.3 582.3,242.3 582.8,242.3 583.2,242.3 583.6,242.3 584.1,242.3 584.5,242.3 585.0,242.3 585.4,242.3 585.9,242.3 586.3,242.3 586.8,242.3 587.2,242.3 587.7,242.3 588.1,242.3 588.6,242.3 589.0,242.3 589.5,242.3 589.9,242.3 590.4,242.3 590.8,242.3 591.3,242.3 591.7,242.3 592.2,242.3 592.6,242.3 593.1,242.3 593.5,242.3 594.0,242.3 594.4,242.3 594.9,242.3 595.3,242.3 595.8,242.3 596.2,242.3 596.7,242.3 597.1,242.3 597.6,242.3 598.0,242.3 598.5,242.3 598.9,242.3 599.4,242.3 599.8,242.3 600.3,242.3 600.7,242.3 601.2,242.3 601.6,242.3 602.1,242.3 602.5,242.3 603.0,242.3 603.4,242.3 603.9,242.3 604.3,242.3 604.8,242.3 605.2,242.3 605.7,242.3 606.1,242.3 606.5,242.3 607.0,242.3 607.4,242.3 607.9,242.3 608.3,242.3 608.8,242.3 609.2,242.3 609.7,242.3 610.1,242.3 610.6,242.3 611.0,242.3 611.5,242.3 611.9,242.3 612.4,242.3 612.8,242.3" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="640.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">vab</text>
+<text x="345.0" y="340.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each switch conducts for 120°: only two switches (one top, one bottom) are on, so two phases share Vdc and the third is open</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-three-phase') AND cs.slug = 'main'), 'pe5-grid', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 220">
+<line x1="60.0" y1="70.0" x2="403.0" y2="70.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="412.0,70.0 403.0,74.0 403.0,66.0" fill="#2f6bff"/>
+<text x="236.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Vs (grid)</text>
+<line x1="412.0" y1="70.0" x2="412.0" y2="157.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="412.0,166.0 407.9,157.0 416.1,157.0" fill="#e5484d"/>
+<text x="424.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">−jXs·Is</text>
+<line x1="60.0" y1="70.0" x2="403.3" y2="163.6" stroke="#1f9d55" stroke-width="2.4"/><polygon points="412.0,166.0 402.3,167.5 404.4,159.7" fill="#1f9d55"/>
+<text x="216.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">VC1 (converter, fundamental)</text>
+<line x1="60.0" y1="72.0" x2="181.0" y2="72.0" stroke="#d9822b" stroke-width="1.6"/><polygon points="190.0,72.0 181.0,76.0 181.0,68.0" fill="#d9822b"/>
+<text x="120.0" y="56.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">Is</text>
+<text x="170.0" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">δ</text>
+<text x="260.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Vs = VC1 + jXs·Is; at unity power factor Is is along Vs, so tan δ = Xs·Is / Vs</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-csi-ups'), 1, 'Current source inverters, resonant converters and UPS', 'The inverters so far were fed from a stiff **voltage**. This note looks at the other kind, fed from a stiff **current**, and at why its switches and its commutation are different. It then covers two more ideas the exams ask about: **resonant** converters that switch at zero voltage or current, and the **UPS**, the inverter most people meet at home and in offices.
+
+## Voltage source and current source inverters
+
+**What makes the source "stiff".**
+- A **VSI** has a large **capacitor** (or a battery) across its dc input. A capacitor''s voltage cannot change suddenly, so the inverter sees a constant **voltage**. The switches chop that voltage into a square wave or PWM wave; the **current** is whatever the load makes of it.
+- A **CSI** has a large **inductor** $L_d$ in series with its dc input. An inductor''s current cannot change suddenly, so the inverter sees a constant **current** $I_d$. The switches steer that current through the load, first one way, then the other: the load **current** is a square wave (blocks of $\pm I_d$), and the **voltage** is whatever the load makes of it.
+
+**What each needs from its switches.** Think about what each switch must withstand.
+- In a VSI, the current must be able to flow **backwards** through a switch position (the feedback current of an inductive load), but the voltage across an off switch is always in one direction (the dc supply is never reversed). So each position needs a switch that blocks **forward** voltage only, plus an **anti-parallel diode**.
+- In a CSI, the current through a position always flows **one way** (the link current never reverses), but the voltage across an off switch can be **either** polarity, because the load voltage (for example a motor''s back emf) appears across it. So each position needs a switch that blocks **reverse** voltage too: a thyristor, or a transistor with a **series** diode. An anti-parallel diode is forbidden: it would short the reverse voltage.
+
+| | Voltage source inverter | Current source inverter | Why |
+|---|---|---|---|
+| dc-side element | large capacitor (or battery) | large series inductor | each holds its quantity constant |
+| Output fixed by the switches | voltage (square or PWM) | current (blocks of $\pm I_d$) | that is the stiff quantity |
+| Set by the load | current | voltage | the other quantity |
+| Switch must block | forward voltage only | forward **and reverse** voltage | in a CSI the load voltage can reverse across an off switch |
+| Diode with each switch | anti-parallel (feedback) | in series (or a reverse-blocking switch) | VSI current reverses; CSI voltage reverses |
+| A short circuit at the output | dangerous (the capacitor dumps its charge) | harmless (the inductor limits the current) | a CSI is naturally short-circuit proof |
+| An open circuit at the output | harmless | dangerous (the inductor''s current has nowhere to go: a huge voltage) | |
+| Switches of one leg on together | shoot-through: forbidden | allowed (needs an overlap) | in a CSI the link current must always have a path |
+
+```example Worked example 1: a bridge of six MOSFETs
+:::given
+The statement: "Six MOSFETs connected in a bridge configuration (having no other power device) MUST be operated as a Voltage Source Inverter (VSI)".
+:::find
+Whether it is true, and why.
+:::step Inside a power MOSFET
+there is a body diode from source to drain: an anti-parallel diode comes with every MOSFET
+:::step What a CSI needs
+switches that block reverse voltage; the body diode would conduct and short it
+:::step So
+a bridge of bare MOSFETs can only work where anti-parallel diodes are wanted: a VSI
+:::answer
+**True, because MOSFETs have inherently anti-parallel diodes**, option (B). (Being voltage driven at the gate has nothing to do with it.)
+```
+
+## The capacitor-commutated current source inverter
+
+Older CSIs, still used for large motors, are built from **thyristors**, which cannot be turned off from the gate. They need a reverse voltage to turn off. In a CSI that reverse voltage comes from **capacitors**. The commonest circuit is the **auto-sequential commutated inverter (ASCI)**.
+
+**How it is connected.** The current $I_d$ from the inductor goes to the top rail. Left side: thyristor T1, then a diode D1, to load terminal X; below X a diode D4, then thyristor T4 to the bottom rail. Right side the same: T3, D3 to terminal Y, D2, T2. A capacitor C1 joins the cathodes of T1 and T3; another, C2, joins the anodes of T4 and T2. The diodes D1 to D4 **isolate** the capacitors from the load, so the capacitors keep their charge.
+
+![The capacitor-commutated current source inverter: the inductor current Id, thyristors T1 to T4, isolating diodes D1 to D4, commutating capacitors C1 and C2, and the load between X and Y](fig:pe5-csi-ckt)
+
+**How it works.**
+- **T1 and T2 conducting:** $I_d$ flows T1, D1, through the load from X to Y, D2, T2. The capacitors charge, through the load, to a voltage that will later reverse-bias the incoming thyristors'' partners.
+- **Fire T3 and T4.** The charged C1 now sits across T1 in the reverse direction: T1 is reverse biased and turns off at once (and C2 turns T2 off the same way). The capacitor is commutating the thyristor, the same idea as in a thyristor chopper.
+- **The current changes over.** $I_d$ now flows through T3, C1, D1, the load, D2, C2, T4: the capacitors charge linearly at constant current until the diodes D3 and D4 can conduct. Then the load current moves from D1, D2 to D3, D4, and the load current reverses. The capacitors are left charged the other way, ready to commutate T3 and T4 next time. "Auto-sequential": each firing prepares the next commutation by itself.
+
+So the capacitors are the commutating elements; the big inductor is the current source, not part of the commutation. And because every commutation needs time for the capacitor to charge and discharge through the load, a CSI has an **upper limit on its output frequency**.
+
+```example Worked example 2: what a force-commutated CSI needs
+:::given
+A force-commutated current source inverter.
+:::find
+The elements needed for its commutation: capacitors, inductors, diodes or resistors.
+:::step To turn a thyristor off
+a reverse voltage must be put across it for at least its turn-off time
+:::step In a CSI
+a capacitor charged by the link current provides that reverse voltage
+:::answer
+**Capacitors** (A). The diodes only isolate the capacitors from the load; the inductor is the current source.
+```
+
+```example Worked example 3: the highest output frequency of a CSI
+:::given
+A current source inverter with thyristor pairs (T1, T2) and (T3, T4) turned on alternately, commutating capacitors of 0.1 µF, a purely resistive load of 10 Ω, and a link current of 10 A.
+:::find
+The theoretical maximum output frequency.
+:::step What limits the frequency
+each commutation is the capacitor charging and discharging through the load resistor, a process with time constant $RC$
+:::step Time constant
+$RC = 10 \times 0.1\times10^{-6} = 1$ µs
+:::step Textbook limit
+each half cycle must last at least one time constant: $\dfrac T2 \ge RC$, so $f_{max} = \dfrac{1}{2RC}$
+:::answer
+$\dfrac{1}{2 \times 1\ \mu\text{s}} = $ **500 kHz**, option (C). (This is the idealised textbook estimate the question expects; with real thyristor turn-off times and the full capacitor charging, practical CSIs run far below it.)
+```
+
+## Resonant converters and soft switching
+<!-- exam: gate -->
+
+Every time a hard-switched device turns on or off, its voltage and current overlap for a short time, and $v \times i$ during that overlap is lost as heat (the switching loss of the first chapter). The loss per second grows with the switching frequency. That is what stops us switching at hundreds of kilohertz, where inductors and transformers become tiny.
+
+A **resonant converter** adds a small L-C circuit that makes the switch''s voltage or current swing through **zero** at the moment of switching:
+- **Zero voltage switching (ZVS):** the switch turns on (or off) when the voltage across it is zero.
+- **Zero current switching (ZCS):** the switch turns off (or on) when the current through it is zero.
+
+Either way, there is almost no $v \times i$ overlap, so the **switching loss falls**, and the converter can run at a much higher frequency. We met a small example already: a square-wave VSI with a lagging load turns its switches on at zero voltage, because the diode is conducting at that moment.
+
+```example Worked example 4: what resonant converters are for
+:::given
+The statement "Resonant converters are basically used to ...", with options: generate large peaky voltage; reduce the switching losses; eliminate harmonics; convert a square wave into a sine wave.
+:::find
+The right option.
+:::step What the resonance does
+it brings the switch voltage or current to zero at the switching instants (ZVS or ZCS)
+:::step The result
+almost no overlap of $v$ and $i$, so little switching loss
+:::answer
+**To reduce the switching losses** (B).
+```
+
+## Uninterruptible power supply (UPS)
+<!-- exam: apsc -->
+
+A computer, a hospital monitor or a control room must not lose power even for a few milliseconds. A **UPS** keeps the load supplied from a **battery** when the mains fails.
+
+**How an on-line (double-conversion) UPS is built.**
+- A **rectifier** (which also works as the battery **charger**) turns the mains ac into dc.
+- The dc link holds the **battery**.
+- An **inverter** turns the dc back into clean ac for the load, all the time.
+- A **static bypass switch** (back-to-back thyristors) can join the mains straight to the load if the inverter fails or is overloaded.
+
+![An on-line UPS: mains, rectifier and charger, dc link with the battery, inverter, load, and a static bypass switch from the mains to the load](fig:pe5-ups)
+
+**What happens when the mains fails.** The rectifier stops, and the battery, already connected to the dc link, simply carries on feeding the inverter. The inverter never stopped, so the load sees **no break at all**. (An **off-line** UPS instead feeds the load straight from the mains and starts its inverter only when the mains fails; there is a short switching gap of a few milliseconds.)
+
+**The battery.** Most UPS units use **lead-acid** batteries (sealed, valve-regulated): cheap, able to give large currents for short times, and well understood. Lithium-ion is growing in large units, and nickel-cadmium is used in a few industrial ones.
+
+**Backup time.** A battery''s charge is given in **ampere-hours (Ah)**. The energy stored is roughly voltage × ampere-hours (watt-hours). Divided by the load power, it gives the hours of backup:
+$$t_{backup} = \frac{V_{battery} \times \text{Ah}}{P_{load}} \quad (\times \text{ inverter efficiency, if given})$$
+
+```example Worked example 5: the converters in a static UPS
+:::given
+"The converter(s) used in a static UPS work as": rectifier; inverter; both inverter and rectifier; none of these.
+:::find
+The right option.
+:::step From the block diagram
+the mains side converter is a rectifier (and charger); the load side converter is an inverter
+:::answer
+**Both inverter and rectifier** (C).
+```
+
+```example Worked example 6: the usual UPS battery
+:::given
+"The suitable battery for UPS is": NC; Li-ion; lead-acid; all of the above.
+:::find
+The option of the official key.
+:::step Why lead-acid
+cheap per watt-hour, supplies large currents for minutes, works on float charge for years
+:::answer
+**Lead-acid** (C), as the official UTO 2025 key gives. (Li-ion and Ni-Cd are also used today, so "all of the above" is a tempting trap; the key treats lead-acid as the standard UPS battery.)
+```
+
+```example Worked example 7: backup time of a 150 Ah battery
+:::given
+A UPS backed by a 150 Ah, 12 V battery drives a 150 W load.
+:::find
+The backup time.
+:::step Energy stored
+$12 \times 150 = 1800$ Wh
+:::step Time
+$1800/150$
+:::answer
+**12 h** (C), taking the battery and inverter as ideal.
+```
+
+## How the exam asks it
+
+### What APSC asks
+<!-- exam: apsc -->
+
+- A force-commutated CSI needs **capacitors** for commutation (APDCL 2023).
+- A static UPS uses both a rectifier and an inverter; its battery is usually lead-acid (UTO 2025).
+- Backup time = V × Ah ÷ load watts (Junior Manager AEGCL 2023).
+
+```remember
+- VSI: capacitor on the dc side, anti-parallel diodes. CSI: series inductor on the dc side, reverse-blocking switches, short-circuit proof.
+- CSI thyristors are turned off by capacitors charged by the link current.
+- UPS: rectifier + battery + inverter; on-line has no break when the mains fails.
+```
+
+### What GATE asks
+<!-- exam: gate -->
+
+- A bridge of bare MOSFETs must be a VSI, because of the body diodes.
+- The frequency limit of a capacitor-commutated CSI from $R$ and $C$.
+- Resonant converters exist to cut switching loss (ZVS / ZCS).
+
+```watchout
+- In a CSI the big inductor is the current source; the commutating elements are the capacitors.
+- A CSI cannot use anti-parallel diodes; a VSI cannot do without them.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-csi-ups') AND cs.slug = 'main'), 'pe5-csi-ckt', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 305">
+<g transform="translate(20,0)"><line x1="40.0" y1="145.0" x2="40.0" y2="156.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="164.0" x2="40.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="27.0" y1="156.0" x2="53.0" y2="156.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="33.0" y1="164.0" x2="47.0" y2="164.0" stroke="currentColor" stroke-width="3"/>
+<text x="60.0" y="148.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="60.0" y="174.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="-3.8" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">dc</tspan></text>
+<line x1="40.0" y1="30.0" x2="40.0" y2="145.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="175.0" x2="40.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="30.0" x2="60.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 60 30 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0 c 1.5 -9, 13.5 -9, 15.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57.6" y="10.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">L<tspan baseline-shift="sub" font-size="9">d</tspan> (large)</text>
+<line x1="120.0" y1="30.0" x2="370.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="290.0" x2="370.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="66.0" y1="46.0" x2="110.0" y2="46.0" stroke="currentColor" stroke-width="1.3"/><polygon points="110.0,46.0 104.5,48.4 104.5,43.6" fill="currentColor"/><text x="81.6" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">I<tspan baseline-shift="sub" font-size="9">d</tspan></text>
+<line x1="170.0" y1="30.0" x2="170.0" y2="47.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="62.2" x2="170.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="161.6,47.8 178.4,47.8 170.0,62.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="161.6" y1="62.2" x2="178.4" y2="62.2" stroke="currentColor" stroke-width="1.8"/><line x1="161.6" y1="62.2" x2="155.6" y2="68.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="80.0" x2="170.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="170.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="170.0" y1="90.0" x2="170.0" y2="117.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="132.2" x2="170.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="161.6,117.8 178.4,117.8 170.0,132.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="161.6" y1="132.2" x2="178.4" y2="132.2" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="170.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="170.0" y1="160.0" x2="170.0" y2="187.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="202.2" x2="170.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="161.6,187.8 178.4,187.8 170.0,202.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="161.6" y1="202.2" x2="178.4" y2="202.2" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="170.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="170.0" y1="240.0" x2="170.0" y2="257.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="272.2" x2="170.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="161.6,257.8 178.4,257.8 170.0,272.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="161.6" y1="272.2" x2="178.4" y2="272.2" stroke="currentColor" stroke-width="1.8"/><line x1="161.6" y1="272.2" x2="155.6" y2="278.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="230.0" x2="170.0" y2="240.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="136.6" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="136.6" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="136.6" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<text x="136.6" y="260.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<line x1="370.0" y1="30.0" x2="370.0" y2="47.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="62.2" x2="370.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="361.6,47.8 378.4,47.8 370.0,62.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="361.6" y1="62.2" x2="378.4" y2="62.2" stroke="currentColor" stroke-width="1.8"/><line x1="361.6" y1="62.2" x2="355.6" y2="68.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="80.0" x2="370.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="370.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="370.0" y1="90.0" x2="370.0" y2="117.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="132.2" x2="370.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="361.6,117.8 378.4,117.8 370.0,132.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="361.6" y1="132.2" x2="378.4" y2="132.2" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="370.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="370.0" y1="160.0" x2="370.0" y2="187.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="202.2" x2="370.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="361.6,187.8 378.4,187.8 370.0,202.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="361.6" y1="202.2" x2="378.4" y2="202.2" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="370.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="370.0" y1="240.0" x2="370.0" y2="257.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="272.2" x2="370.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="361.6,257.8 378.4,257.8 370.0,272.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="361.6" y1="272.2" x2="378.4" y2="272.2" stroke="currentColor" stroke-width="1.8"/><line x1="361.6" y1="272.2" x2="355.6" y2="278.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="230.0" x2="370.0" y2="240.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="390.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="390.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="390.0" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<text x="390.0" y="260.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<line x1="170.0" y1="90.0" x2="266.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="266.0" y1="79.0" x2="266.0" y2="101.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="274.0" y1="79.0" x2="274.0" y2="101.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="274.0" y1="90.0" x2="370.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="263.5" y="68.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="170.0" y1="230.0" x2="266.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="266.0" y1="219.0" x2="266.0" y2="241.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="274.0" y1="219.0" x2="274.0" y2="241.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="274.0" y1="230.0" x2="370.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="263.5" y="252.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<line x1="170.0" y1="160.0" x2="240.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="240.0" y="149.0" width="60.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="270.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<line x1="300.0" y1="160.0" x2="370.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="166.0" y="174.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">X</text>
+<text x="374.0" y="174.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Y</text></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe5-csi-ups') AND cs.slug = 'main'), 'pe5-ups', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 280">
+<rect x="30.0" y="85.0" width="100.0" height="50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="80.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AC mains</text>
+<line x1="130.0" y1="110.0" x2="180.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="180.0,110.0 173.6,112.9 173.6,107.1" fill="currentColor"/>
+<rect x="180.0" y="85.0" width="120.0" height="50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="240.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rectifier</text>
+<text x="240.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(charger)</text>
+<line x1="300.0" y1="110.0" x2="350.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,110.0 343.6,112.9 343.6,107.1" fill="currentColor"/>
+<circle cx="365.0" cy="110.0" r="3" fill="currentColor"/>
+<line x1="350.0" y1="110.0" x2="380.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="365.0" y1="110.0" x2="365.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="365.0" y1="170.0" x2="365.0" y2="181.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="365.0" y1="189.0" x2="365.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="352.0" y1="181.0" x2="378.0" y2="181.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="358.0" y1="189.0" x2="372.0" y2="189.0" stroke="currentColor" stroke-width="3"/>
+<line x1="365.0" y1="200.0" x2="365.0" y2="215.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="390.0" y="188.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">battery</text>
+<line x1="380.0" y1="110.0" x2="420.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="420.0,110.0 413.6,112.9 413.6,107.1" fill="currentColor"/>
+<rect x="420.0" y="85.0" width="120.0" height="50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="480.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inverter</text>
+<line x1="540.0" y1="110.0" x2="590.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="590.0,110.0 583.6,112.9 583.6,107.1" fill="currentColor"/>
+<rect x="590.0" y="85.0" width="100.0" height="50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="640.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<line x1="80.0" y1="85.0" x2="80.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="290.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="430.0" y1="30.0" x2="640.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="640.0" y1="30.0" x2="640.0" y2="85.0" stroke="currentColor" stroke-width="1.3"/><polygon points="640.0,85.0 637.1,78.6 642.9,78.6" fill="currentColor"/>
+<rect x="290.0" y="18.0" width="140.0" height="24.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="365.0" y1="215.0" x2="365.0" y2="223.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="356.0" y1="223.0" x2="374.0" y2="223.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="359.0" y1="227.0" x2="371.0" y2="227.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="362.0" y1="231.0" x2="368.0" y2="231.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="360.0" y="30.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">static bypass switch</text>
+<text x="360.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mains present: rectifier feeds the inverter and charges the battery; mains fail: the battery feeds the inverter</text>
+<text x="360.0" y="263.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">with no break, because the inverter was already running</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers'), 1, 'AC voltage controllers', 'A light dimmer or a fan regulator is an ac voltage controller. It does not change the frequency; it just waits a little after each zero crossing before letting the sine through. The longer it waits (the bigger α), the less of each half-cycle reaches the load and the lower the rms voltage. A cycloconverter goes one step further and builds a lower-frequency ac out of pieces of the supply wave.
 
 ## AC voltage controller
@@ -20974,27 +22911,29 @@ The average output voltage of the chopper will be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.', 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.
-', '**Idea:** Square wave $\pm V_{dc}$: fundamental peak $= \dfrac{4V_{dc}}{\pi}$, rms $= \dfrac{2\sqrt2}{\pi}V_{dc} = 0.9V_{dc}$.
+', '**Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 3, which is this question.
 
-**Steps:** $0.9\times230 = $ **207 V**.
-
-**Trap:** Half-bridge would give $0.45V_{dc}$.
-
-**Also remember:** the square wave''s own rms is $V_{dc}$.
+1. A full bridge gives a square wave of $\pm V_{dc}$; its fundamental has peak $\dfrac{4V_{dc}}{\pi}$ and rms $\dfrac{2\sqrt2}{\pi}V_{dc} = 0.9V_{dc}$.
+2. $0.9 \times 230 = 207$ V.
 
 **Asked before:** HPCL Engineer (Electrical) 2022, the same question.
+
+**Trap:** a half bridge would give $0.45V_{dc}$ (option A is close to it); 230 V is the rms of the whole square wave.
+
+**Answer: (B) 207 V.** *(APDCL 2023 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.'), stem_md = 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.
-', solution_md = '**Idea:** Square wave $\pm V_{dc}$: fundamental peak $= \dfrac{4V_{dc}}{\pi}$, rms $= \dfrac{2\sqrt2}{\pi}V_{dc} = 0.9V_{dc}$.
+', solution_md = '**Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 3, which is this question.
 
-**Steps:** $0.9\times230 = $ **207 V**.
-
-**Trap:** Half-bridge would give $0.45V_{dc}$.
-
-**Also remember:** the square wave''s own rms is $V_{dc}$.
+1. A full bridge gives a square wave of $\pm V_{dc}$; its fundamental has peak $\dfrac{4V_{dc}}{\pi}$ and rms $\dfrac{2\sqrt2}{\pi}V_{dc} = 0.9V_{dc}$.
+2. $0.9 \times 230 = 207$ V.
 
 **Asked before:** HPCL Engineer (Electrical) 2022, the same question.
+
+**Trap:** a half bridge would give $0.45V_{dc}$ (option A is close to it); 230 V is the rms of the whole square wave.
+
+**Answer: (B) 207 V.** *(APDCL 2023 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '23', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21009,6 +22948,711 @@ The average output voltage of the chopper will be
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the converter circuit shown below, the switches are controlled such that the load voltage $vo(t)$ is a 400 Hz square wave. The RMS value of the...', 'In the converter circuit shown below, the switches are controlled such that the load voltage $v_o(t)$ is a 400 Hz square wave.
+
+![A full bridge fed by 220 V dc: switches S1 (upper left) and S4 (lower left) form one leg, S3 (upper right) and S2 (lower right) the other; a LOAD sits between the two leg midpoints, with v_o(t) positive on the left.](fig:q-gate2017-1-24)
+
+The RMS value of the fundamental component of $v_o(t)$ in volts is ________.
+', '**Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 4, which is this question.
+
+1. The full bridge switches the load between $+220$ V and $-220$ V: a square wave.
+2. Fundamental rms $= 0.9 \times 220 = 198$ V. The 400 Hz does not change the size.
+
+**Trap:** 220 V is the rms of the whole square wave, not of its fundamental.
+
+**Answer: 198.** *(Official GATE 2017 key: 196 to 200.)*
+', 'READY', 'NAT', 196, 200, 1, 'OFFICIAL_KEY', 'gate-2017-1-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the converter circuit shown below, the switches are controlled such that the load voltage $vo(t)$ is a 400 Hz square wave. The RMS value of the...'), stem_md = 'In the converter circuit shown below, the switches are controlled such that the load voltage $v_o(t)$ is a 400 Hz square wave.
+
+![A full bridge fed by 220 V dc: switches S1 (upper left) and S4 (lower left) form one leg, S3 (upper right) and S2 (lower right) the other; a LOAD sits between the two leg midpoints, with v_o(t) positive on the left.](fig:q-gate2017-1-24)
+
+The RMS value of the fundamental component of $v_o(t)$ in volts is ________.
+', solution_md = '**Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 4, which is this question.
+
+1. The full bridge switches the load between $+220$ V and $-220$ V: a square wave.
+2. Fundamental rms $= 0.9 \times 220 = 198$ V. The 400 Hz does not change the size.
+
+**Trap:** 220 V is the rms of the whole square wave, not of its fundamental.
+
+**Answer: 198.** *(Official GATE 2017 key: 196 to 200.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 196, nat_max = 200, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '99', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '155.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '198', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '220', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-1-24', '<svg xmlns="http://www.w3.org/2000/svg" width="370" viewBox="0 0 370 220">
+<g transform="translate(30,0)"><line x1="50.0" y1="30.0" x2="290.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="200.0" x2="290.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="30.0" x2="150.0" y2="56.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="88.5" x2="150.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="56.5" x2="164.0" y2="84.5" stroke="currentColor" stroke-width="1.3"/><polygon points="164.0,84.5 159.4,80.7 163.7,78.5" fill="currentColor"/>
+<text x="124.6" y="72.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="150.0" y1="115.0" x2="150.0" y2="141.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="173.5" x2="150.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="141.5" x2="164.0" y2="169.5" stroke="currentColor" stroke-width="1.3"/><polygon points="164.0,169.5 159.4,165.7 163.7,163.5" fill="currentColor"/>
+<text x="124.6" y="157.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<circle cx="150.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="200.0" r="3" fill="currentColor"/>
+<line x1="290.0" y1="30.0" x2="290.0" y2="56.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="88.5" x2="290.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="56.5" x2="304.0" y2="84.5" stroke="currentColor" stroke-width="1.3"/><polygon points="304.0,84.5 299.4,80.7 303.7,78.5" fill="currentColor"/>
+<text x="264.6" y="72.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<line x1="290.0" y1="115.0" x2="290.0" y2="141.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="173.5" x2="290.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="141.5" x2="304.0" y2="169.5" stroke="currentColor" stroke-width="1.3"/><polygon points="304.0,169.5 299.4,165.7 303.7,163.5" fill="currentColor"/>
+<text x="264.6" y="157.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="290.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="290.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="290.0" cy="200.0" r="3" fill="currentColor"/>
+<circle cx="50" cy="115.0" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="50.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="50.0" y="123.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="30.0" x2="50.0" y2="99.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="131.0" x2="50.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="28.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">220 V</text>
+<line x1="150.0" y1="115.0" x2="185.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="185.0" y="102.0" width="70.0" height="26.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="220.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LOAD</text>
+<line x1="255.0" y1="115.0" x2="290.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="175.0" y="141.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="203.8" y="143.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">o(t)</tspan></text>
+<text x="265.0" y="141.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Statement for Linked Answer Questions 54 and 55: The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac...', 'Statement for Linked Answer Questions 54 and 55:
+The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac output voltage ($v_o$) across an R-L load. Reference polarity of $v_o$ and reference direction of the output current $i_o$ are indicated in the figure. It is given that $R = 3\ \Omega$, $L = 9.55$ mH.
+
+![A full-bridge VSI fed by Vdc: IGBT Q1 with diode D1 (upper left) and Q4 with D4 (lower left) form the left leg; Q3 with D3 (upper right) and Q2 with D2 (lower right) the right leg. The left midpoint feeds L and R in series to the right midpoint; v_o is positive at the left midpoint and i_o flows from the left midpoint through L.](fig:q-gate2013-54)
+
+In the interval when $v_o < 0$ and $i_o > 0$ the pair of devices which conducts the load current is
+', '**Idea used:** see *Single-phase square-wave inverters → Why every switch needs a feedback diode*, Worked example 1, which is this question.
+
+1. $v_o < 0$: Q3 and Q4 are the switches turned on.
+2. $i_o > 0$ still flows from the left pole into the load: the inductor has not let it reverse. Q3 and Q4 cannot carry current in that direction.
+3. The current comes up through D4 into the left pole and goes up through D3 into the + rail, returning energy to the source.
+
+**Trap:** "the switches that are on conduct": not when voltage and current have opposite signs.
+
+**Answer: (D) D3, D4.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 54 and 55: The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac...'), stem_md = 'Statement for Linked Answer Questions 54 and 55:
+The Voltage Source Inverter (VSI) shown in the figure below is switched to provide a 50 Hz, square-wave ac output voltage ($v_o$) across an R-L load. Reference polarity of $v_o$ and reference direction of the output current $i_o$ are indicated in the figure. It is given that $R = 3\ \Omega$, $L = 9.55$ mH.
+
+![A full-bridge VSI fed by Vdc: IGBT Q1 with diode D1 (upper left) and Q4 with D4 (lower left) form the left leg; Q3 with D3 (upper right) and Q2 with D2 (lower right) the right leg. The left midpoint feeds L and R in series to the right midpoint; v_o is positive at the left midpoint and i_o flows from the left midpoint through L.](fig:q-gate2013-54)
+
+In the interval when $v_o < 0$ and $i_o > 0$ the pair of devices which conducts the load current is
+', solution_md = '**Idea used:** see *Single-phase square-wave inverters → Why every switch needs a feedback diode*, Worked example 1, which is this question.
+
+1. $v_o < 0$: Q3 and Q4 are the switches turned on.
+2. $i_o > 0$ still flows from the left pole into the load: the inductor has not let it reverse. Q3 and Q4 cannot carry current in that direction.
+3. The current comes up through D4 into the left pole and goes up through D3 into the + rail, returning energy to the source.
+
+**Trap:** "the switches that are on conduct": not when voltage and current have opposite signs.
+
+**Answer: (D) D3, D4.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Q1, Q2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Q3, Q4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'D1, D2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'D3, D4', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2013-54', '<svg xmlns="http://www.w3.org/2000/svg" width="510" viewBox="0 0 510 240">
+<line x1="50.0" y1="40.0" x2="280.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="220.0" x2="280.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="72.0" x2="134.0" y2="98.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="128.0" y1="75.0" x2="128.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="128.0" y1="85.0" x2="112.0" y2="85.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="79.0" x2="150.0" y2="69.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="69.0" x2="150.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="91.0" x2="150.0" y2="101.0" stroke="currentColor" stroke-width="1.3"/><polygon points="150.0,101.0 144.1,100.2 146.7,96.0" fill="currentColor"/>
+<line x1="150.0" y1="101.0" x2="150.0" y2="113.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="40.0" x2="150.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="113.0" x2="150.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="63.0" x2="176.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="107.0" x2="176.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="79.0" x2="176.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="183.0,91.0 169.0,91.0 176.0,79.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="183.0" y1="79.0" x2="169.0" y2="79.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="107.0" x2="150.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="63.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="107.0" r="3" fill="currentColor"/>
+<text x="92.6" y="85.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="134.0" y1="162.0" x2="134.0" y2="188.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="128.0" y1="165.0" x2="128.0" y2="185.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="128.0" y1="175.0" x2="112.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="169.0" x2="150.0" y2="159.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="159.0" x2="150.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="134.0" y1="181.0" x2="150.0" y2="191.0" stroke="currentColor" stroke-width="1.3"/><polygon points="150.0,191.0 144.1,190.2 146.7,186.0" fill="currentColor"/>
+<line x1="150.0" y1="191.0" x2="150.0" y2="203.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="130.0" x2="150.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="203.0" x2="150.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="153.0" x2="176.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="197.0" x2="176.0" y2="181.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="176.0" y1="169.0" x2="176.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="183.0,181.0 169.0,181.0 176.0,169.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="183.0" y1="169.0" x2="169.0" y2="169.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="176.0" y1="197.0" x2="150.0" y2="197.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="153.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="197.0" r="3" fill="currentColor"/>
+<text x="92.6" y="175.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<circle cx="150.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="220.0" r="3" fill="currentColor"/>
+<line x1="264.0" y1="72.0" x2="264.0" y2="98.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="258.0" y1="75.0" x2="258.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="85.0" x2="242.0" y2="85.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="79.0" x2="280.0" y2="69.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="69.0" x2="280.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="91.0" x2="280.0" y2="101.0" stroke="currentColor" stroke-width="1.3"/><polygon points="280.0,101.0 274.1,100.2 276.7,96.0" fill="currentColor"/>
+<line x1="280.0" y1="101.0" x2="280.0" y2="113.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="40.0" x2="280.0" y2="57.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="113.0" x2="280.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="63.0" x2="306.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="107.0" x2="306.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="79.0" x2="306.0" y2="63.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="313.0,91.0 299.0,91.0 306.0,79.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="313.0" y1="79.0" x2="299.0" y2="79.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="107.0" x2="280.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="63.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="107.0" r="3" fill="currentColor"/>
+<text x="222.6" y="85.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<line x1="264.0" y1="162.0" x2="264.0" y2="188.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="258.0" y1="165.0" x2="258.0" y2="185.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="175.0" x2="242.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="169.0" x2="280.0" y2="159.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="159.0" x2="280.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="264.0" y1="181.0" x2="280.0" y2="191.0" stroke="currentColor" stroke-width="1.3"/><polygon points="280.0,191.0 274.1,190.2 276.7,186.0" fill="currentColor"/>
+<line x1="280.0" y1="191.0" x2="280.0" y2="203.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="130.0" x2="280.0" y2="147.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="203.0" x2="280.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="153.0" x2="306.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="197.0" x2="306.0" y2="181.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="306.0" y1="169.0" x2="306.0" y2="153.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="313.0,181.0 299.0,181.0 306.0,169.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="313.0" y1="169.0" x2="299.0" y2="169.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="197.0" x2="280.0" y2="197.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="153.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="197.0" r="3" fill="currentColor"/>
+<text x="222.6" y="175.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Q<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="280.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="280.0" cy="220.0" r="3" fill="currentColor"/>
+<circle cx="50" cy="130.0" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="50.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="50.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="40.0" x2="50.0" y2="114.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="146.0" x2="50.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="6.2" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">dc</tspan></text>
+<text x="190.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="320.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="190.0" y="166.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<text x="320.0" y="166.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">D<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="150.0" cy="118.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="118.0" x2="275.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 275 118 A 5 5 0 0 1 285 118" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="285.0" y1="118.0" x2="370.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="280.0" cy="144.0" r="3" fill="currentColor"/>
+<line x1="280.0" y1="144.0" x2="460.0" y2="144.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="118.0" x2="370.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="70.0" x2="380.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 380 70 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="405.0" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="430.0" y1="70.0" x2="460.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="460.0,70.0 460.0,88.5 455.0,91.6 465.0,97.8 455.0,103.9 465.0,110.1 455.0,116.2 465.0,122.4 460.0,125.5 460.0,144.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="472.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<line x1="384.0" y1="86.0" x2="420.0" y2="86.0" stroke="currentColor" stroke-width="1.3"/><polygon points="420.0,86.0 414.5,88.4 414.5,83.6" fill="currentColor"/><text x="395.6" y="98.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+<text x="352.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="352.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="388.5" y="131.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-55';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '55')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '(Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.) Appropriate transition i.e., Zero Voltage...', '(Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.)
+
+Appropriate transition i.e., Zero Voltage Switching (ZVS)/Zero Current Switching (ZCS) of the IGBTs during turn-on/turn-off is
+', '**Idea used:** see *Single-phase square-wave inverters → Why every switch needs a feedback diode*, Worked example 2, which is this question.
+
+1. The load current lags ($X = 3\ \Omega = R$, so 45°). When an IGBT gets its gate signal, its own anti-parallel diode is still carrying the old current, so the voltage across the IGBT is about zero.
+2. The IGBT takes over the current when it passes through zero: a zero-voltage turn-on.
+3. At turn-off the IGBT carries a large current, so turn-off is neither ZVS nor ZCS.
+
+**Answer: (B) ZVS during turn-on.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-55', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.) Appropriate transition i.e., Zero Voltage...'), stem_md = '(Linked to the previous question: the square-wave VSI with an R-L load, $R = 3\ \Omega$, $L = 9.55$ mH, 50 Hz.)
+
+Appropriate transition i.e., Zero Voltage Switching (ZVS)/Zero Current Switching (ZCS) of the IGBTs during turn-on/turn-off is
+', solution_md = '**Idea used:** see *Single-phase square-wave inverters → Why every switch needs a feedback diode*, Worked example 2, which is this question.
+
+1. The load current lags ($X = 3\ \Omega = R$, so 45°). When an IGBT gets its gate signal, its own anti-parallel diode is still carrying the old current, so the voltage across the IGBT is about zero.
+2. The IGBT takes over the current when it passes through zero: a zero-voltage turn-on.
+3. At turn-off the IGBT carries a large current, so turn-off is neither ZVS nor ZCS.
+
+**Answer: (B) ZVS during turn-on.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'ZVS during turn-off', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'ZVS during turn-on', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'ZCS during turn-off', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ZCS during turn-on', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-59';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '59')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single phase voltage source inverter is feeding a purely inductive load as shown in the figure. The inverter is operated at 50 Hz in 180° square wave...', 'A single phase voltage source inverter is feeding a purely inductive load as shown in the figure.
+
+![A full bridge of four switches, each with an anti-parallel diode, fed by a 200 V dc source; a 0.1 H inductor between the two leg midpoints, with current i_o from left to right.](fig:q-gate2008-59)
+
+The inverter is operated at 50 Hz in 180° square wave mode. Assume that the load current does not have any dc component. The peak value of the inductor current $i_o$ will be
+', '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 7, which is this question.
+
+1. With $+200$ V across 0.1 H for half a period (10 ms) the current rises in a straight line by $\dfrac{200 \times 0.01}{0.1} = 20$ A.
+2. No dc part: the triangle runs from $-10$ A to $+10$ A.
+
+**Trap:** 20 A is the peak-to-peak value.
+
+**Answer: (B) 10 A.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-59', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single phase voltage source inverter is feeding a purely inductive load as shown in the figure. The inverter is operated at 50 Hz in 180° square wave...'), stem_md = 'A single phase voltage source inverter is feeding a purely inductive load as shown in the figure.
+
+![A full bridge of four switches, each with an anti-parallel diode, fed by a 200 V dc source; a 0.1 H inductor between the two leg midpoints, with current i_o from left to right.](fig:q-gate2008-59)
+
+The inverter is operated at 50 Hz in 180° square wave mode. Assume that the load current does not have any dc component. The peak value of the inductor current $i_o$ will be
+', solution_md = '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 7, which is this question.
+
+1. With $+200$ V across 0.1 H for half a period (10 ms) the current rises in a straight line by $\dfrac{200 \times 0.01}{0.1} = 20$ A.
+2. No dc part: the triangle runs from $-10$ A to $+10$ A.
+
+**Trap:** 20 A is the peak-to-peak value.
+
+**Answer: (B) 10 A.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '59', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('59');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '6.37 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '40 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2008-59', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 220">
+<g transform="translate(30,0)"><line x1="50.0" y1="30.0" x2="300.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="200.0" x2="300.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="100.0" x2="50.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="119.0" x2="50.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="37.0" y1="111.0" x2="63.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="43.0" y1="119.0" x2="57.0" y2="119.0" stroke="currentColor" stroke-width="3"/>
+<text x="70.0" y="103.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="70.0" y="129.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="28.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">200 V</text>
+<line x1="50.0" y1="30.0" x2="50.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="130.0" x2="50.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="30.0" x2="160.0" y2="56.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="88.5" x2="160.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="56.5" x2="174.0" y2="84.5" stroke="currentColor" stroke-width="1.3"/><polygon points="174.0,84.5 169.4,80.7 173.7,78.5" fill="currentColor"/>
+<line x1="160.0" y1="50.5" x2="186.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="94.5" x2="186.0" y2="78.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="66.5" x2="186.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="193.0,78.5 179.0,78.5 186.0,66.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="193.0" y1="66.5" x2="179.0" y2="66.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="186.0" y1="94.5" x2="160.0" y2="94.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="160.0" cy="50.5" r="3" fill="currentColor"/>
+<circle cx="160.0" cy="94.5" r="3" fill="currentColor"/>
+<line x1="160.0" y1="115.0" x2="160.0" y2="141.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="173.5" x2="160.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="141.5" x2="174.0" y2="169.5" stroke="currentColor" stroke-width="1.3"/><polygon points="174.0,169.5 169.4,165.7 173.7,163.5" fill="currentColor"/>
+<line x1="160.0" y1="135.5" x2="186.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="179.5" x2="186.0" y2="163.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="151.5" x2="186.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="193.0,163.5 179.0,163.5 186.0,151.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="193.0" y1="151.5" x2="179.0" y2="151.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="186.0" y1="179.5" x2="160.0" y2="179.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="160.0" cy="135.5" r="3" fill="currentColor"/>
+<circle cx="160.0" cy="179.5" r="3" fill="currentColor"/>
+<circle cx="160.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="160.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="160.0" cy="200.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="30.0" x2="300.0" y2="56.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="88.5" x2="300.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="56.5" x2="314.0" y2="84.5" stroke="currentColor" stroke-width="1.3"/><polygon points="314.0,84.5 309.4,80.7 313.7,78.5" fill="currentColor"/>
+<line x1="300.0" y1="50.5" x2="326.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="326.0" y1="94.5" x2="326.0" y2="78.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="326.0" y1="66.5" x2="326.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="333.0,78.5 319.0,78.5 326.0,66.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="333.0" y1="66.5" x2="319.0" y2="66.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="326.0" y1="94.5" x2="300.0" y2="94.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="50.5" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="94.5" r="3" fill="currentColor"/>
+<line x1="300.0" y1="115.0" x2="300.0" y2="141.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="173.5" x2="300.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="141.5" x2="314.0" y2="169.5" stroke="currentColor" stroke-width="1.3"/><polygon points="314.0,169.5 309.4,165.7 313.7,163.5" fill="currentColor"/>
+<line x1="300.0" y1="135.5" x2="326.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="326.0" y1="179.5" x2="326.0" y2="163.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="326.0" y1="151.5" x2="326.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="333.0,163.5 319.0,163.5 326.0,151.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="333.0" y1="151.5" x2="319.0" y2="151.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="326.0" y1="179.5" x2="300.0" y2="179.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="135.5" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="179.5" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="200.0" r="3" fill="currentColor"/>
+<line x1="160.0" y1="115.0" x2="190.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 195 115.0 c 1.2 -9, 10.8 -9, 12.0 0 c 1.2 -9, 10.8 -9, 12.0 0 c 1.2 -9, 10.8 -9, 12.0 0 c 1.2 -9, 10.8 -9, 12.0 0 c 1.2 -9, 10.8 -9, 12.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="190.0" y1="115.0" x2="195.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="255.0" y1="115.0" x2="300.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="225.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.1 H</text>
+<line x1="198.0" y1="131.0" x2="232.0" y2="131.0" stroke="currentColor" stroke-width="1.3"/><polygon points="232.0,131.0 226.5,133.4 226.5,128.6" fill="currentColor"/><text x="208.6" y="145.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">o</tspan></text></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2024-63';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2024', '63')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase full bridge voltage source inverter (VSI) feeds a purely inductive load. The inverter output voltage is a square wave in 180° conduction...', 'A single-phase full bridge voltage source inverter (VSI) feeds a purely inductive load. The inverter output voltage is a square wave in 180° conduction mode. The fundamental frequency of the output voltage is 50 Hz. If the DC input voltage of the inverter is 100 V and the value of the load inductance is 20 mH, the peak-to-peak load current in amperes is _________ (rounded off to the nearest integer).
+', '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 8, which is this question.
+
+1. In one half period (10 ms) the inductor has $+100$ V across it, so $\Delta i = \dfrac{100}{0.02} \times 0.01 = 50$ A.
+2. That rise, from the negative peak to the positive peak, is the peak-to-peak value.
+
+**Trap:** 25 A is the peak.
+
+**Answer: 50.** *(Our solution.)*
+', 'READY', 'NAT', 50, 50, 1, 'UNVERIFIED', 'gate-2024-63', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full bridge voltage source inverter (VSI) feeds a purely inductive load. The inverter output voltage is a square wave in 180° conduction...'), stem_md = 'A single-phase full bridge voltage source inverter (VSI) feeds a purely inductive load. The inverter output voltage is a square wave in 180° conduction mode. The fundamental frequency of the output voltage is 50 Hz. If the DC input voltage of the inverter is 100 V and the value of the load inductance is 20 mH, the peak-to-peak load current in amperes is _________ (rounded off to the nearest integer).
+', solution_md = '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 8, which is this question.
+
+1. In one half period (10 ms) the inductor has $+100$ V across it, so $\Delta i = \dfrac{100}{0.02} \times 0.01 = 50$ A.
+2. That rise, from the negative peak to the positive peak, is the peak-to-peak value.
+
+**Trap:** 25 A is the peak.
+
+**Answer: 50.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 50, nat_max = 50, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '63', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2026-47';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2026', '47')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the single-phase voltage source inverter circuit feeding an inductive load (L). Assume that the power MOSFET switches are ideal. $S1$ and $S2$ are...', 'Consider the single-phase voltage source inverter circuit feeding an inductive load (L). Assume that the power MOSFET switches are ideal. $S_1$ and $S_2$ are switched on during the first 10 µs, and $S_3$ and $S_4$ are switched on during the next 10 µs in a switching cycle. The switches in the same leg are thus switched in a complementary fashion. Neglect the dead time. The waveform of the inductor current ($i_L$) in the steady state is triangular with a peak value of 5 A as shown.
+
+![Left: a full bridge of four MOSFETs with anti-parallel diodes, S1 (upper left), S4 (lower left), S3 (upper right), S2 (lower right), fed by Vdc, with an inductor L between the leg midpoints and i_L leaving the left midpoint. Right: i_L is a triangle between -5 A and +5 A: -5 A at t = 0, +5 A at 10 us, -5 A at 20 us, +5 A at 30 us, -5 A at 40 us.](fig:q-gate2026-47)
+
+The rms value of the current through the switch $S_1$ is:
+', '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 10, which is this question.
+
+1. S1 carries the inductor current for its 10 µs on time, while the current ramps from $-5$ A to $+5$ A; for the other 10 µs it carries nothing.
+2. The mean square of a ramp from $-5$ to $+5$ is $25/3$ A²; over the full 20 µs it is $\dfrac{25}{3} \times \dfrac12 = \dfrac{25}{6}$.
+3. rms $= \sqrt{25/6} = 2.04$ A.
+
+**Trap:** 2.88 A ($5/\sqrt3$) is the rms of the inductor current itself.
+
+**Answer: (B) 2.04 A.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-47', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the single-phase voltage source inverter circuit feeding an inductive load (L). Assume that the power MOSFET switches are ideal. $S1$ and $S2$ are...'), stem_md = 'Consider the single-phase voltage source inverter circuit feeding an inductive load (L). Assume that the power MOSFET switches are ideal. $S_1$ and $S_2$ are switched on during the first 10 µs, and $S_3$ and $S_4$ are switched on during the next 10 µs in a switching cycle. The switches in the same leg are thus switched in a complementary fashion. Neglect the dead time. The waveform of the inductor current ($i_L$) in the steady state is triangular with a peak value of 5 A as shown.
+
+![Left: a full bridge of four MOSFETs with anti-parallel diodes, S1 (upper left), S4 (lower left), S3 (upper right), S2 (lower right), fed by Vdc, with an inductor L between the leg midpoints and i_L leaving the left midpoint. Right: i_L is a triangle between -5 A and +5 A: -5 A at t = 0, +5 A at 10 us, -5 A at 20 us, +5 A at 30 us, -5 A at 40 us.](fig:q-gate2026-47)
+
+The rms value of the current through the switch $S_1$ is:
+', solution_md = '**Idea used:** see *Single-phase square-wave inverters → A square wave across a pure inductor*, Worked example 10, which is this question.
+
+1. S1 carries the inductor current for its 10 µs on time, while the current ramps from $-5$ A to $+5$ A; for the other 10 µs it carries nothing.
+2. The mean square of a ramp from $-5$ to $+5$ is $25/3$ A²; over the full 20 µs it is $\dfrac{25}{3} \times \dfrac12 = \dfrac{25}{6}$.
+3. rms $= \sqrt{25/6} = 2.04$ A.
+
+**Trap:** 2.88 A ($5/\sqrt3$) is the rms of the inductor current itself.
+
+**Answer: (B) 2.04 A.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('47');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2.88 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.04 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3.54 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.50 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2026-47', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 220">
+<line x1="50.0" y1="30.0" x2="250.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="200.0" x2="250.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="124.0" y1="57.5" x2="124.0" y2="87.5" stroke="currentColor" stroke-width="2"/>
+<line x1="118.0" y1="60.5" x2="118.0" y2="84.5" stroke="currentColor" stroke-width="1.6"/>
+<line x1="118.0" y1="72.5" x2="98.0" y2="72.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="124.0" y1="62.5" x2="140.0" y2="62.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="62.5" x2="140.0" y2="46.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="82.5" x2="140.0" y2="98.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="82.5" x2="126.0" y2="82.5" stroke="currentColor" stroke-width="1.3"/><polygon points="126.0,82.5 130.6,80.5 130.6,84.5" fill="currentColor"/>
+<line x1="140.0" y1="30.0" x2="140.0" y2="46.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="98.5" x2="140.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="50.5" x2="166.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="166.0" y1="94.5" x2="166.0" y2="78.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="166.0" y1="66.5" x2="166.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="173.0,78.5 159.0,78.5 166.0,66.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="173.0" y1="66.5" x2="159.0" y2="66.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="166.0" y1="94.5" x2="140.0" y2="94.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="140.0" cy="50.5" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="94.5" r="3" fill="currentColor"/>
+<text x="82.6" y="72.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="124.0" y1="142.5" x2="124.0" y2="172.5" stroke="currentColor" stroke-width="2"/>
+<line x1="118.0" y1="145.5" x2="118.0" y2="169.5" stroke="currentColor" stroke-width="1.6"/>
+<line x1="118.0" y1="157.5" x2="98.0" y2="157.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="124.0" y1="147.5" x2="140.0" y2="147.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="147.5" x2="140.0" y2="131.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="167.5" x2="140.0" y2="183.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="167.5" x2="126.0" y2="167.5" stroke="currentColor" stroke-width="1.3"/><polygon points="126.0,167.5 130.6,165.5 130.6,169.5" fill="currentColor"/>
+<line x1="140.0" y1="115.0" x2="140.0" y2="131.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="183.5" x2="140.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="135.5" x2="166.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="166.0" y1="179.5" x2="166.0" y2="163.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="166.0" y1="151.5" x2="166.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="173.0,163.5 159.0,163.5 166.0,151.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="173.0" y1="151.5" x2="159.0" y2="151.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="166.0" y1="179.5" x2="140.0" y2="179.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="140.0" cy="135.5" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="179.5" r="3" fill="currentColor"/>
+<text x="82.6" y="157.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<circle cx="140.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="200.0" r="3" fill="currentColor"/>
+<line x1="234.0" y1="57.5" x2="234.0" y2="87.5" stroke="currentColor" stroke-width="2"/>
+<line x1="228.0" y1="60.5" x2="228.0" y2="84.5" stroke="currentColor" stroke-width="1.6"/>
+<line x1="228.0" y1="72.5" x2="208.0" y2="72.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="234.0" y1="62.5" x2="250.0" y2="62.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="62.5" x2="250.0" y2="46.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="82.5" x2="250.0" y2="98.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="82.5" x2="236.0" y2="82.5" stroke="currentColor" stroke-width="1.3"/><polygon points="236.0,82.5 240.6,80.5 240.6,84.5" fill="currentColor"/>
+<line x1="250.0" y1="30.0" x2="250.0" y2="46.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="98.5" x2="250.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="50.5" x2="276.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="276.0" y1="94.5" x2="276.0" y2="78.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="276.0" y1="66.5" x2="276.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="283.0,78.5 269.0,78.5 276.0,66.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="283.0" y1="66.5" x2="269.0" y2="66.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="276.0" y1="94.5" x2="250.0" y2="94.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="250.0" cy="50.5" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="94.5" r="3" fill="currentColor"/>
+<text x="192.6" y="72.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<line x1="234.0" y1="142.5" x2="234.0" y2="172.5" stroke="currentColor" stroke-width="2"/>
+<line x1="228.0" y1="145.5" x2="228.0" y2="169.5" stroke="currentColor" stroke-width="1.6"/>
+<line x1="228.0" y1="157.5" x2="208.0" y2="157.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="234.0" y1="147.5" x2="250.0" y2="147.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="147.5" x2="250.0" y2="131.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="167.5" x2="250.0" y2="183.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="167.5" x2="236.0" y2="167.5" stroke="currentColor" stroke-width="1.3"/><polygon points="236.0,167.5 240.6,165.5 240.6,169.5" fill="currentColor"/>
+<line x1="250.0" y1="115.0" x2="250.0" y2="131.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="183.5" x2="250.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="135.5" x2="276.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="276.0" y1="179.5" x2="276.0" y2="163.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="276.0" y1="151.5" x2="276.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="283.0,163.5 269.0,163.5 276.0,151.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="283.0" y1="151.5" x2="269.0" y2="151.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="276.0" y1="179.5" x2="250.0" y2="179.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="250.0" cy="135.5" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="179.5" r="3" fill="currentColor"/>
+<text x="192.6" y="157.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<circle cx="250.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="200.0" r="3" fill="currentColor"/>
+<circle cx="50" cy="115.0" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="50.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="50.0" y="123.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="30.0" x2="50.0" y2="99.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="131.0" x2="50.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="6.2" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">dc</tspan></text>
+<circle cx="140.0" cy="106.0" r="3" fill="currentColor"/>
+<line x1="140.0" y1="106.0" x2="245.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 245 106 A 5 5 0 0 1 255 106" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="255.0" y1="106.0" x2="320.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="106.0" x2="320.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="40.0" x2="380.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="40.0" x2="380.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 380 60 C 392 61.5, 392 73.5, 380 75.0 C 392 76.5, 392 88.5, 380 90.0 C 392 91.5, 392 103.5, 380 105.0 C 392 106.5, 392 118.5, 380 120.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="380.0" y1="120.0" x2="380.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="150.0" x2="340.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="150.0" x2="340.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="126.0" x2="250.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="250.0" cy="126.0" r="3" fill="currentColor"/>
+<text x="398.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="330.0" y1="28.0" x2="366.0" y2="28.0" stroke="currentColor" stroke-width="1.3"/><polygon points="366.0,28.0 360.5,30.4 360.5,25.6" fill="currentColor"/><text x="341.6" y="16.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+<line x1="470.0" y1="115.0" x2="709.2" y2="115.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="698.8" y1="115.0" x2="714.4" y2="115.0" stroke="currentColor" stroke-width="1.3"/><polygon points="714.4,115.0 708.0,117.9 708.0,112.1" fill="currentColor"/>
+<line x1="470.0" y1="175.0" x2="470.0" y2="45.0" stroke="currentColor" stroke-width="1.3"/><polygon points="470.0,45.0 472.9,51.4 467.1,51.4" fill="currentColor"/>
+<polyline points="470.0,160.0 522.0,70.0 574.0,160.0 626.0,70.0 678.0,160.0 698.8,142.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<line x1="470.0" y1="70.0" x2="688.4" y2="70.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="470.0" y1="160.0" x2="688.4" y2="160.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="464.0" y="70.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="464.0" y="160.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−5</text>
+<text x="464.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="522.0" y="129.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="574.0" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text>
+<text x="626.0" y="129.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text>
+<text x="678.0" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">40</text>
+<text x="719.6" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t (μs)</text>
+<text x="478.0" y="43.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">L</tspan> (A)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-58';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '58')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider an ideal full-bridge single-phase DC-AC inverter with a DC bus voltage magnitude of 1000 V. The inverter output voltage $v(t)$ shown below, is...', 'Consider an ideal full-bridge single-phase DC-AC inverter with a DC bus voltage magnitude of 1000 V. The inverter output voltage $v(t)$ shown below, is obtained when diagonal switches of the inverter are switched with 50 % duty cycle. The inverter feeds a load with a sinusoidal current given by, $i(t) = 10\sin\left(\omega t - \dfrac{\pi}{3}\right)$ A, where $\omega = \dfrac{2\pi}{T}$. The active power, in watts, delivered to the load is _________. (round off to nearest integer)
+
+![v(t): a square wave, positive from 0 to 0.5T, negative from 0.5T to T, positive again after T.](fig:q-gate2022-58)
+', '**Idea used:** see *Single-phase square-wave inverters → Power delivered by an inverter*, Worked example 12, which is this question.
+
+1. The square wave of $\pm1000$ V has a fundamental of peak $\dfrac{4000}{\pi} = 1273.2$ V, in phase with $\sin\omega t$.
+2. The current is a pure sine, so only the fundamental voltage delivers power.
+3. $P = \dfrac12 \times 1273.2 \times 10 \times \cos60° = 3183$ W.
+
+**Trap:** using the square wave''s rms (1000 V) gives $1000 \times 7.07 \times 0.5 = 3536$ W; forgetting the $\cos60°$ gives 6366 W.
+
+**Answer: 3183.** *(Our solution.)*
+', 'READY', 'NAT', 3180, 3186, 2, 'UNVERIFIED', 'gate-2022-58', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider an ideal full-bridge single-phase DC-AC inverter with a DC bus voltage magnitude of 1000 V. The inverter output voltage $v(t)$ shown below, is...'), stem_md = 'Consider an ideal full-bridge single-phase DC-AC inverter with a DC bus voltage magnitude of 1000 V. The inverter output voltage $v(t)$ shown below, is obtained when diagonal switches of the inverter are switched with 50 % duty cycle. The inverter feeds a load with a sinusoidal current given by, $i(t) = 10\sin\left(\omega t - \dfrac{\pi}{3}\right)$ A, where $\omega = \dfrac{2\pi}{T}$. The active power, in watts, delivered to the load is _________. (round off to nearest integer)
+
+![v(t): a square wave, positive from 0 to 0.5T, negative from 0.5T to T, positive again after T.](fig:q-gate2022-58)
+', solution_md = '**Idea used:** see *Single-phase square-wave inverters → Power delivered by an inverter*, Worked example 12, which is this question.
+
+1. The square wave of $\pm1000$ V has a fundamental of peak $\dfrac{4000}{\pi} = 1273.2$ V, in phase with $\sin\omega t$.
+2. The current is a pure sine, so only the fundamental voltage delivers power.
+3. $P = \dfrac12 \times 1273.2 \times 10 \times \cos60° = 3183$ W.
+
+**Trap:** using the square wave''s rms (1000 V) gives $1000 \times 7.07 \times 0.5 = 3536$ W; forgetting the $\cos60°$ gives 6366 W.
+
+**Answer: 3183.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 3180, nat_max = 3186, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '58', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '3183', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5513', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6366', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2022-58', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 160">
+<line x1="40.0" y1="90.0" x2="435.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="420.0" y1="90.0" x2="444.0" y2="90.0" stroke="currentColor" stroke-width="1.3"/><polygon points="444.0,90.0 437.6,92.9 437.6,87.1" fill="currentColor"/>
+<line x1="60.0" y1="150.0" x2="60.0" y2="15.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,15.0 62.9,21.4 57.1,21.4" fill="currentColor"/>
+<polyline points="40.0,130.0 60.0,130.0 60.0,50.0 210.0,50.0 210.0,130.0 360.0,130.0 360.0,50.0 396.0,50.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="54.0" y="102.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="192.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.5T</text>
+<text x="346.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<text x="450.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t (sec)</text>
+<text x="52.0" y="14.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">v(t)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-91';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -21020,23 +23664,29 @@ The average output voltage of the chopper will be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in...', 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in each half cycle. The r.m.s. value of the fundamental component of the output voltage, in volts, is
-', '**Idea:** Single pulse of width $2d$ per half cycle: $V_{1,rms} = 0.9V_{dc}\sin d$.
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 1, which is this question.
 
-**Steps:** $2d = 120^\circ$ → $\sin60^\circ = 0.866$. $0.9\times300\times0.866 = $ **234 V**.
+1. Pulse width $2d = 120°$, so $d = 60°$.
+2. $V_{1,rms} = 0.9V_{dc}\sin d = 0.9 \times 300 \times 0.866 = 234$ V.
 
-**Trap:** 270 V would be the full square wave.
+**Without a calculator:** $270 \times 0.866 \approx 270 - 270 \times 0.134 = 270 - 36 = 234$.
 
-**Also remember:** a 120° pulse also removes the 3rd harmonic.
+**Trap:** 270 V would be the full square wave; 300 V is the battery.
+
+**Answer: (A) 234.** *(APGCL 2023 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in...'), stem_md = 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in each half cycle. The r.m.s. value of the fundamental component of the output voltage, in volts, is
-', solution_md = '**Idea:** Single pulse of width $2d$ per half cycle: $V_{1,rms} = 0.9V_{dc}\sin d$.
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 1, which is this question.
 
-**Steps:** $2d = 120^\circ$ → $\sin60^\circ = 0.866$. $0.9\times300\times0.866 = $ **234 V**.
+1. Pulse width $2d = 120°$, so $d = 60°$.
+2. $V_{1,rms} = 0.9V_{dc}\sin d = 0.9 \times 300 \times 0.866 = 234$ V.
 
-**Trap:** 270 V would be the full square wave.
+**Without a calculator:** $270 \times 0.866 \approx 270 - 270 \times 0.134 = 270 - 36 = 234$.
 
-**Also remember:** a 120° pulse also removes the 3rd harmonic.
+**Trap:** 270 V would be the full square wave; 300 V is the battery.
+
+**Answer: (A) 234.** *(APGCL 2023 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '91', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21049,47 +23699,891 @@ The average output voltage of the chopper will be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '331', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-three-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2005-30';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2005', '30'), ('APGCL-2023', '92')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '25')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The output voltage waveform of a three-phase square-wave inverter contains', 'The output voltage waveform of a three-phase square-wave inverter contains
-', '**Idea:** The output has half-wave symmetry → no even harmonics.
+    VALUES (subj, tid, 'NUMERICAL', 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental...', 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental rms component of output voltage to be 75% of DC voltage, the required pulse width in degrees (round off up to one decimal place) is __________.
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 2, which is this question.
 
-**Steps:** **Only odd harmonics** (and in the line voltage the triplens also cancel, leaving $6k \pm 1$).
+1. $V_{1,rms} = 0.9V_{dc}\sin d = 0.75V_{dc}$, so $\sin d = 0.833$ and $d = 56.4°$.
+2. Pulse width $= 2d = 112.8°$.
 
-**Trap:** "Only triplen" is the opposite of what happens.
+**Trap:** 56.4° is only half the pulse.
 
-**Also remember:** lowest harmonic in a 3-phase square-wave line voltage: 5th.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2005-30', 'PYQ') RETURNING id INTO qid;
+**Answer: 112.8.** *(Official GATE 2019 key: 111.0 to 115.0.)*
+', 'READY', 'NAT', 111.0, 115.0, 1, 'OFFICIAL_KEY', 'gate-2019-25', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output voltage waveform of a three-phase square-wave inverter contains'), stem_md = 'The output voltage waveform of a three-phase square-wave inverter contains
-', solution_md = '**Idea:** The output has half-wave symmetry → no even harmonics.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental...'), stem_md = 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental rms component of output voltage to be 75% of DC voltage, the required pulse width in degrees (round off up to one decimal place) is __________.
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 2, which is this question.
 
-**Steps:** **Only odd harmonics** (and in the line voltage the triplens also cancel, leaving $6k \pm 1$).
+1. $V_{1,rms} = 0.9V_{dc}\sin d = 0.75V_{dc}$, so $\sin d = 0.833$ and $d = 56.4°$.
+2. Pulse width $= 2d = 112.8°$.
 
-**Trap:** "Only triplen" is the opposite of what happens.
+**Trap:** 56.4° is only half the pulse.
 
-**Also remember:** lowest harmonic in a 3-phase square-wave line voltage: 5th.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2005-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: 112.8.** *(Official GATE 2019 key: 111.0 to 115.0.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 111.0, nat_max = 115.0, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '92', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30', '92');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'only even harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'both odd and even harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'only odd harmonics', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'only triplen harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '56.4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '112.8', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '120.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '135.4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2021-55';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2021', '55')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase full-bridge inverter fed by a 325 V DC produces a symmetric quasi-square waveform across ''ab'' as shown. To achieve a modulation index of 0.8,...', 'A single-phase full-bridge inverter fed by a 325 V DC produces a symmetric quasi-square waveform across ''ab'' as shown. To achieve a modulation index of 0.8, the angle θ expressed in degrees should be ________. (Round off to 2 decimal places.)
+
+(Modulation index is defined as the ratio of the peak of the fundamental component of $v_{ab}$ to the applied DC value.)
+
+![Left: a 325 V battery feeds a full bridge of four switches; a resistor load is connected between the leg midpoints a and b. Right: v_ab is 0 from 0 to theta, +325 V from theta to pi minus theta (centred on pi/2), 0 up to pi plus theta, -325 V from pi plus theta to 2 pi minus theta, then 0 up to 2 pi.](fig:q-gate2021-55)
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 4, which is this question.
+
+1. With a zero gap $\theta$ at each end of the half cycle, the fundamental peak is $\dfrac{4V}{\pi}\cos\theta$.
+2. $\dfrac{4}{\pi}\cos\theta = 0.8$: $\cos\theta = 0.2\pi = 0.628$, $\theta = 51.07°$.
+
+**Trap:** 38.93° is the half-width $d = 90° - \theta$, not the gap.
+
+**Answer: 51.07.** *(Official GATE 2021 key: 50.00 to 52.00.)*
+', 'READY', 'NAT', 50.0, 52.0, 2, 'OFFICIAL_KEY', 'gate-2021-55', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge inverter fed by a 325 V DC produces a symmetric quasi-square waveform across ''ab'' as shown. To achieve a modulation index of 0.8,...'), stem_md = 'A single-phase full-bridge inverter fed by a 325 V DC produces a symmetric quasi-square waveform across ''ab'' as shown. To achieve a modulation index of 0.8, the angle θ expressed in degrees should be ________. (Round off to 2 decimal places.)
+
+(Modulation index is defined as the ratio of the peak of the fundamental component of $v_{ab}$ to the applied DC value.)
+
+![Left: a 325 V battery feeds a full bridge of four switches; a resistor load is connected between the leg midpoints a and b. Right: v_ab is 0 from 0 to theta, +325 V from theta to pi minus theta (centred on pi/2), 0 up to pi plus theta, -325 V from pi plus theta to 2 pi minus theta, then 0 up to 2 pi.](fig:q-gate2021-55)
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 4, which is this question.
+
+1. With a zero gap $\theta$ at each end of the half cycle, the fundamental peak is $\dfrac{4V}{\pi}\cos\theta$.
+2. $\dfrac{4}{\pi}\cos\theta = 0.8$: $\cos\theta = 0.2\pi = 0.628$, $\theta = 51.07°$.
+
+**Trap:** 38.93° is the half-width $d = 90° - \theta$, not the gap.
+
+**Answer: 51.07.** *(Official GATE 2021 key: 50.00 to 52.00.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 50.0, nat_max = 52.0, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2021-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '36.87', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '51.07', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '38.93', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '62.83', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2021-55', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 220">
+<line x1="60.0" y1="30.0" x2="230.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="200.0" x2="230.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="100.0" x2="60.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="119.0" x2="60.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="111.0" x2="73.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="119.0" x2="67.0" y2="119.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="103.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="129.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="38.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">325V</text>
+<line x1="60.0" y1="30.0" x2="60.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="130.0" x2="60.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="30.0" x2="150.0" y2="56.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="88.5" x2="150.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="56.5" x2="164.0" y2="84.5" stroke="currentColor" stroke-width="1.3"/><polygon points="164.0,84.5 159.4,80.7 163.7,78.5" fill="currentColor"/>
+<line x1="150.0" y1="115.0" x2="150.0" y2="141.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="173.5" x2="150.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="141.5" x2="164.0" y2="169.5" stroke="currentColor" stroke-width="1.3"/><polygon points="164.0,169.5 159.4,165.7 163.7,163.5" fill="currentColor"/>
+<circle cx="150.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="200.0" r="3" fill="currentColor"/>
+<line x1="230.0" y1="30.0" x2="230.0" y2="56.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="88.5" x2="230.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="56.5" x2="244.0" y2="84.5" stroke="currentColor" stroke-width="1.3"/><polygon points="244.0,84.5 239.4,80.7 243.7,78.5" fill="currentColor"/>
+<line x1="230.0" y1="115.0" x2="230.0" y2="141.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="173.5" x2="230.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="141.5" x2="244.0" y2="169.5" stroke="currentColor" stroke-width="1.3"/><polygon points="244.0,169.5 239.4,165.7 243.7,163.5" fill="currentColor"/>
+<circle cx="230.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="230.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="230.0" cy="200.0" r="3" fill="currentColor"/>
+<circle cx="150.0" cy="105.0" r="3" fill="currentColor"/>
+<text x="142.0" y="103.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">a</text>
+<line x1="150.0" y1="105.0" x2="225.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 225 105 A 5 5 0 0 1 235 105" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="235.0" y1="105.0" x2="280.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="105.0" x2="280.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="280.0" y1="50.0" x2="310.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="310.0" y1="50.0" x2="310.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="303.0" y="80.0" width="14.0" height="50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="310.0" y1="130.0" x2="310.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="310.0" y1="175.0" x2="260.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="175.0" x2="260.0" y2="128.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="128.0" x2="230.0" y2="128.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="128.0" r="3" fill="currentColor"/>
+<text x="222.0" y="140.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">b</text>
+<line x1="390.0" y1="115.0" x2="693.9" y2="115.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="683.9" y1="115.0" x2="697.9" y2="115.0" stroke="currentColor" stroke-width="1.3"/><polygon points="697.9,115.0 691.5,117.9 691.5,112.1" fill="currentColor"/>
+<line x1="400.0" y1="190.0" x2="400.0" y2="35.0" stroke="currentColor" stroke-width="1.3"/><polygon points="400.0,35.0 402.9,41.4 397.1,41.4" fill="currentColor"/>
+<polyline points="400.0,115.0 418.9,115.0 418.9,59.7 513.0,59.7 513.0,115.0 550.8,115.0 550.8,170.2 645.0,170.2 645.0,115.0 663.9,115.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="400.0" y1="59.7" x2="418.9" y2="59.7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="400.0" y1="170.2" x2="550.8" y2="170.2" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="466.0" y1="40.0" x2="466.0" y2="120.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="531.9" y1="40.0" x2="531.9" y2="120.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="396.0" y="59.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">325V</text>
+<text x="396.0" y="170.2" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−325V</text>
+<text x="396.0" y="107.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="418.9" y="129.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
+<text x="466.0" y="131.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π/2</text>
+<text x="537.9" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<text x="663.9" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<text x="703.9" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<text x="408.0" y="33.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">ab</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-41';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '41')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase voltage source inverter is controlled in a single pulse-width modulated mode with a pulse width of 150° in each half cycle. Total harmonic...', 'A single-phase voltage source inverter is controlled in a single pulse-width modulated mode with a pulse width of 150° in each half cycle. Total harmonic distortion is defined as $\text{THD} = \dfrac{\sqrt{V_{rms}^2 - V_1^2}}{V_1} \times 100$, where $V_1$ is the rms value of the fundamental component of the output voltage. The THD of output ac voltage waveform is
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 5, which is this question.
+
+1. $V_{rms}^2 = V^2 \times \dfrac{150}{180} = 0.833V^2$.
+2. $V_1 = 0.9V\sin75° = 0.870V$, $V_1^2 = 0.756V^2$.
+3. THD $= \dfrac{\sqrt{0.833 - 0.756}}{0.870} = \dfrac{0.278}{0.870} \approx 0.32$: closest option 31.83 %.
+
+**Trap:** 48.42 % is the THD of the full square wave (180° pulse).
+
+**Answer: (C) 31.83%.** *(Our solution; our working gives 31.9 %, nearest option C.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-41', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase voltage source inverter is controlled in a single pulse-width modulated mode with a pulse width of 150° in each half cycle. Total harmonic...'), stem_md = 'A single-phase voltage source inverter is controlled in a single pulse-width modulated mode with a pulse width of 150° in each half cycle. Total harmonic distortion is defined as $\text{THD} = \dfrac{\sqrt{V_{rms}^2 - V_1^2}}{V_1} \times 100$, where $V_1$ is the rms value of the fundamental component of the output voltage. The THD of output ac voltage waveform is
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 5, which is this question.
+
+1. $V_{rms}^2 = V^2 \times \dfrac{150}{180} = 0.833V^2$.
+2. $V_1 = 0.9V\sin75° = 0.870V$, $V_1^2 = 0.756V^2$.
+3. THD $= \dfrac{\sqrt{0.833 - 0.756}}{0.870} = \dfrac{0.278}{0.870} \approx 0.32$: closest option 31.83 %.
+
+**Trap:** 48.42 % is the THD of the full square wave (180° pulse).
+
+**Answer: (C) 31.83%.** *(Our solution; our working gives 31.9 %, nearest option C.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '41', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('41');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '65.65%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '48.42%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '31.83%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '30.49%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2020', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave modulation scheme to produce an output waveform, $v(t)$,...', 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave modulation scheme to produce an output waveform, $v(t)$, as shown. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, for $v(t)$, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is _________ (rounded off to 2 decimal places).
+
+![v(t) over two cycles: +100 V centred on pi/2 and 5 pi/2, -100 V centred on 3 pi/2 and 7 pi/2; the output is zero for an angle sigma on each side of every zero crossing (0, pi, 2 pi, 3 pi, 4 pi).](fig:q-gate2020-22)
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Removing a chosen harmonic*, Worked example 8, which is this question.
+
+1. With a zero gap σ at each end of the half cycle, harmonic $n$ is proportional to $\dfrac{|\cos n\sigma|}{n}$.
+2. No 3rd: $\cos3\sigma = 0$, so $\sigma = 30°$.
+3. $\dfrac{|\cos150°|/5}{\cos30°} = \dfrac15 = 20\%$.
+
+**Trap:** forgetting the $\frac1n$ gives 100 %.
+
+**Answer: 20.00.** *(Official GATE 2020 key: 19.90 to 20.20.)*
+', 'READY', 'NAT', 19.9, 20.2, 2, 'OFFICIAL_KEY', 'gate-2020-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave modulation scheme to produce an output waveform, $v(t)$,...'), stem_md = 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave modulation scheme to produce an output waveform, $v(t)$, as shown. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, for $v(t)$, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is _________ (rounded off to 2 decimal places).
+
+![v(t) over two cycles: +100 V centred on pi/2 and 5 pi/2, -100 V centred on 3 pi/2 and 7 pi/2; the output is zero for an angle sigma on each side of every zero crossing (0, pi, 2 pi, 3 pi, 4 pi).](fig:q-gate2020-22)
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Removing a chosen harmonic*, Worked example 8, which is this question.
+
+1. With a zero gap σ at each end of the half cycle, harmonic $n$ is proportional to $\dfrac{|\cos n\sigma|}{n}$.
+2. No 3rd: $\cos3\sigma = 0$, so $\sigma = 30°$.
+3. $\dfrac{|\cos150°|/5}{\cos30°} = \dfrac15 = 20\%$.
+
+**Trap:** forgetting the $\frac1n$ gives 100 %.
+
+**Answer: 20.00.** *(Official GATE 2020 key: 19.90 to 20.20.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 19.9, nat_max = 20.2, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '11.55', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20.00', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '33.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2020-22', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 205">
+<line x1="60.0" y1="112.0" x2="718.3" y2="112.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="708.3" y1="112.0" x2="724.3" y2="112.0" stroke="currentColor" stroke-width="1.3"/><polygon points="724.3,112.0 717.9,114.9 717.9,109.1" fill="currentColor"/>
+<line x1="70.0" y1="192.0" x2="70.0" y2="32.0" stroke="currentColor" stroke-width="1.3"/><polygon points="70.0,32.0 72.9,38.4 67.1,38.4" fill="currentColor"/>
+<polyline points="70.0,112.0 92.5,112.0 92.5,57.0 204.6,57.0 204.6,112.0 249.6,112.0 249.6,167.0 361.7,167.0 361.7,112.0 406.7,112.0 406.7,57.0 518.7,57.0 518.7,112.0 563.7,112.0 563.7,167.0 675.8,167.0 675.8,112.0 698.3,112.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="64.0" y="57.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 V</text>
+<text x="64.0" y="167.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−100 V</text>
+<text x="64.0" y="114.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="728.3" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<text x="78.0" y="16.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v(t)</text>
+<text x="148.5" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π/2</text>
+<text x="227.1" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<text x="305.6" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π/2</text>
+<text x="384.2" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<text x="462.7" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5π/2</text>
+<text x="541.2" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
+<text x="619.8" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7π/2</text>
+<text x="698.3" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
+<line x1="92.5" y1="42.0" x2="92.5" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="81.2" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="204.6" y1="42.0" x2="204.6" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="215.8" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="249.6" y1="42.0" x2="249.6" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="238.3" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="361.7" y1="42.0" x2="361.7" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="372.9" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="406.7" y1="42.0" x2="406.7" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="395.4" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="518.7" y1="42.0" x2="518.7" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="530.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="563.7" y1="42.0" x2="563.7" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="552.5" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="675.8" y1="42.0" x2="675.8" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="687.1" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2002-2-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2002', '2.23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Fig. 2.23 (a) shows an inverter circuit with a dc source voltage $Vs$. The semiconductor switches of the inverter are operated in such a manner that the...', 'Fig. 2.23 (a) shows an inverter circuit with a dc source voltage $V_s$. The semiconductor switches of the inverter are operated in such a manner that the pole voltages $v_{10}$ and $v_{20}$ are as shown in Fig. 2.23 (b). What is the rms value of the pole-to-pole voltage $v_{12}$?
+
+![Fig. 2.23 (a): a dc source Vs (+ at the top) feeds two legs of transistors with anti-parallel diodes; the leg midpoints are terminals 1 and 2, and 0 is the negative rail. Fig. 2.23 (b): v10 is Vs from 0 to pi, 0 from pi to 2 pi, and so on; v20 is the same wave delayed by phi.](fig:q-gate2002-2-23)
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 9, which is this question.
+
+1. $v_{12} = v_{10} - v_{20}$: $+V_s$ for an angle $\varphi$, 0, then $-V_s$ for $\varphi$, 0.
+2. Mean square $= V_s^2 \times \dfrac{2\varphi}{2\pi}$, so rms $= V_s\sqrt{\varphi/\pi}$.
+
+**Trap:** (C) counts only one of the two pulses in a cycle.
+
+**Answer: (B).** *(Our solution; GATE 2002 has no official key.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2002-2-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Fig. 2.23 (a) shows an inverter circuit with a dc source voltage $Vs$. The semiconductor switches of the inverter are operated in such a manner that the...'), stem_md = 'Fig. 2.23 (a) shows an inverter circuit with a dc source voltage $V_s$. The semiconductor switches of the inverter are operated in such a manner that the pole voltages $v_{10}$ and $v_{20}$ are as shown in Fig. 2.23 (b). What is the rms value of the pole-to-pole voltage $v_{12}$?
+
+![Fig. 2.23 (a): a dc source Vs (+ at the top) feeds two legs of transistors with anti-parallel diodes; the leg midpoints are terminals 1 and 2, and 0 is the negative rail. Fig. 2.23 (b): v10 is Vs from 0 to pi, 0 from pi to 2 pi, and so on; v20 is the same wave delayed by phi.](fig:q-gate2002-2-23)
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 9, which is this question.
+
+1. $v_{12} = v_{10} - v_{20}$: $+V_s$ for an angle $\varphi$, 0, then $-V_s$ for $\varphi$, 0.
+2. Mean square $= V_s^2 \times \dfrac{2\varphi}{2\pi}$, so rms $= V_s\sqrt{\varphi/\pi}$.
+
+**Trap:** (C) counts only one of the two pulses in a cycle.
+
+**Answer: (B).** *(Our solution; GATE 2002 has no official key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2002-2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.23', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2.23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{V_s\varphi}{\pi\sqrt2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$V_s\sqrt{\dfrac{\varphi}{\pi}}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$V_s\sqrt{\dfrac{\varphi}{2\pi}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{V_s}{\pi}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2002-2-23', '<svg xmlns="http://www.w3.org/2000/svg" width="860" viewBox="0 0 860 230">
+<line x1="40.0" y1="30.0" x2="250.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="200.0" x2="250.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="100.0" x2="40.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="119.0" x2="40.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="27.0" y1="111.0" x2="53.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="33.0" y1="119.0" x2="47.0" y2="119.0" stroke="currentColor" stroke-width="3"/>
+<text x="60.0" y="103.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="60.0" y="129.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="3.4" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+<line x1="40.0" y1="30.0" x2="40.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="130.0" x2="40.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="114.0" y1="59.5" x2="114.0" y2="85.5" stroke="currentColor" stroke-width="2.2"/>
+<line x1="114.0" y1="72.5" x2="94.0" y2="72.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="114.0" y1="66.5" x2="130.0" y2="56.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="56.5" x2="130.0" y2="44.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="114.0" y1="78.5" x2="130.0" y2="88.5" stroke="currentColor" stroke-width="1.3"/><polygon points="130.0,88.5 124.1,87.7 126.7,83.5" fill="currentColor"/>
+<line x1="130.0" y1="88.5" x2="130.0" y2="100.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="30.0" x2="130.0" y2="44.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="100.5" x2="130.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="50.5" x2="156.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="156.0" y1="94.5" x2="156.0" y2="78.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="156.0" y1="66.5" x2="156.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="163.0,78.5 149.0,78.5 156.0,66.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="163.0" y1="66.5" x2="149.0" y2="66.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="156.0" y1="94.5" x2="130.0" y2="94.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="130.0" cy="50.5" r="3" fill="currentColor"/>
+<circle cx="130.0" cy="94.5" r="3" fill="currentColor"/>
+<line x1="114.0" y1="144.5" x2="114.0" y2="170.5" stroke="currentColor" stroke-width="2.2"/>
+<line x1="114.0" y1="157.5" x2="94.0" y2="157.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="114.0" y1="151.5" x2="130.0" y2="141.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="141.5" x2="130.0" y2="129.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="114.0" y1="163.5" x2="130.0" y2="173.5" stroke="currentColor" stroke-width="1.3"/><polygon points="130.0,173.5 124.1,172.7 126.7,168.5" fill="currentColor"/>
+<line x1="130.0" y1="173.5" x2="130.0" y2="185.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="115.0" x2="130.0" y2="129.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="185.5" x2="130.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="135.5" x2="156.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="156.0" y1="179.5" x2="156.0" y2="163.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="156.0" y1="151.5" x2="156.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="163.0,163.5 149.0,163.5 156.0,151.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="163.0" y1="151.5" x2="149.0" y2="151.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="156.0" y1="179.5" x2="130.0" y2="179.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="130.0" cy="135.5" r="3" fill="currentColor"/>
+<circle cx="130.0" cy="179.5" r="3" fill="currentColor"/>
+<circle cx="130.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="130.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="130.0" cy="200.0" r="3" fill="currentColor"/>
+<line x1="234.0" y1="59.5" x2="234.0" y2="85.5" stroke="currentColor" stroke-width="2.2"/>
+<line x1="234.0" y1="72.5" x2="214.0" y2="72.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="234.0" y1="66.5" x2="250.0" y2="56.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="56.5" x2="250.0" y2="44.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="234.0" y1="78.5" x2="250.0" y2="88.5" stroke="currentColor" stroke-width="1.3"/><polygon points="250.0,88.5 244.1,87.7 246.7,83.5" fill="currentColor"/>
+<line x1="250.0" y1="88.5" x2="250.0" y2="100.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="30.0" x2="250.0" y2="44.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="100.5" x2="250.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="50.5" x2="276.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="276.0" y1="94.5" x2="276.0" y2="78.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="276.0" y1="66.5" x2="276.0" y2="50.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="283.0,78.5 269.0,78.5 276.0,66.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="283.0" y1="66.5" x2="269.0" y2="66.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="276.0" y1="94.5" x2="250.0" y2="94.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="250.0" cy="50.5" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="94.5" r="3" fill="currentColor"/>
+<line x1="234.0" y1="144.5" x2="234.0" y2="170.5" stroke="currentColor" stroke-width="2.2"/>
+<line x1="234.0" y1="157.5" x2="214.0" y2="157.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="234.0" y1="151.5" x2="250.0" y2="141.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="141.5" x2="250.0" y2="129.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="234.0" y1="163.5" x2="250.0" y2="173.5" stroke="currentColor" stroke-width="1.3"/><polygon points="250.0,173.5 244.1,172.7 246.7,168.5" fill="currentColor"/>
+<line x1="250.0" y1="173.5" x2="250.0" y2="185.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="115.0" x2="250.0" y2="129.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="185.5" x2="250.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="135.5" x2="276.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="276.0" y1="179.5" x2="276.0" y2="163.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="276.0" y1="151.5" x2="276.0" y2="135.5" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="283.0,163.5 269.0,163.5 276.0,151.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="283.0" y1="151.5" x2="269.0" y2="151.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="276.0" y1="179.5" x2="250.0" y2="179.5" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="250.0" cy="135.5" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="179.5" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="115.0" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="250.0" cy="200.0" r="3" fill="currentColor"/>
+<circle cx="178.0" cy="115.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="130.0" y1="115.0" x2="174.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="178.0" y="101.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<circle cx="298.0" cy="115.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="115.0" x2="294.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="298.0" y="101.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="190.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<circle cx="190.0" cy="200.0" r="3" fill="currentColor"/>
+<line x1="400.0" y1="80.0" x2="784.5" y2="80.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="773.8" y1="80.0" x2="789.9" y2="80.0" stroke="currentColor" stroke-width="1.3"/><polygon points="789.9,80.0 783.5,82.9 783.5,77.1" fill="currentColor"/>
+<line x1="400.0" y1="90.0" x2="400.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="400.0,80.0 400.0,34.0 506.8,34.0 506.8,80.0 613.6,80.0 613.6,34.0 720.4,34.0 720.4,80.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="381.7" y="34.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="8">s</tspan></text>
+<text x="375.5" y="70.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="8">10</tspan></text>
+<text x="795.2" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">θ</text>
+<line x1="400.0" y1="190.0" x2="784.5" y2="190.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="773.8" y1="190.0" x2="789.9" y2="190.0" stroke="currentColor" stroke-width="1.3"/><polygon points="789.9,190.0 783.5,192.9 783.5,187.1" fill="currentColor"/>
+<line x1="400.0" y1="200.0" x2="400.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="400.0,190.0 423.8,190.0 423.8,144.0 530.6,144.0 530.6,190.0 637.4,190.0 637.4,144.0 744.2,144.0 744.2,190.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="381.7" y="144.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="8">s</tspan></text>
+<text x="375.5" y="180.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="8">20</tspan></text>
+<text x="795.2" y="190.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">θ</text>
+<text x="406.0" y="94.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="506.8" y="94.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<text x="613.6" y="94.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="423.8" y1="196.0" x2="423.8" y2="30.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="400.0" y1="205.0" x2="423.8" y2="205.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="411.9" y="218.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Tφ</text>
+<line x1="613.6" y1="84.0" x2="613.6" y2="190.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-55';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S3-Q55')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A single-phase voltage source inverter shown in figure is feeding power to a load. The triggering pulses of the devices are also shown in the figure. If the...', 'A single-phase voltage source inverter shown in figure is feeding power to a load. The triggering pulses of the devices are also shown in the figure.
+
+![Left: VDC with two equal capacitors C in series (midpoint O); leg S1 (top) and S3 (bottom) with midpoint A; leg S2 (top) and S4 (bottom) with midpoint B; each switch has an anti-parallel diode; the load is between A and B, with i_L flowing from A to B. Right: gate pulses of S1 and S4 from theta to pi minus theta; gate pulses of S2 and S3 from pi plus theta to 2 pi minus theta.](fig:q-gate2014-s3-55)
+
+If the load current is sinusoidal and is zero at 0, π, 2π…, the node voltage $V_{AO}$ has the waveform
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 10, which is this question.
+
+1. A pole is always tied to one rail, through a switch or through a diode, so $V_{AO}$ is never zero: (A), (B), (C) are out.
+2. 0 to θ: no gate signal on leg A and $i_L > 0$ leaves A, so it comes up through the diode of S3: $-V_{DC}/2$. θ to π − θ: S1 on, $+V_{DC}/2$. π − θ to π: diode of S3 again, $-V_{DC}/2$.
+3. π to 2π mirrors this ($i_L < 0$ goes up through the diode of S1 when S3 is not gated).
+
+**Answer: (D).** *(Official GATE 2014 key.)*
+', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s3-55', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase voltage source inverter shown in figure is feeding power to a load. The triggering pulses of the devices are also shown in the figure. If the...'), stem_md = 'A single-phase voltage source inverter shown in figure is feeding power to a load. The triggering pulses of the devices are also shown in the figure.
+
+![Left: VDC with two equal capacitors C in series (midpoint O); leg S1 (top) and S3 (bottom) with midpoint A; leg S2 (top) and S4 (bottom) with midpoint B; each switch has an anti-parallel diode; the load is between A and B, with i_L flowing from A to B. Right: gate pulses of S1 and S4 from theta to pi minus theta; gate pulses of S2 and S3 from pi plus theta to 2 pi minus theta.](fig:q-gate2014-s3-55)
+
+If the load current is sinusoidal and is zero at 0, π, 2π…, the node voltage $V_{AO}$ has the waveform
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 10, which is this question.
+
+1. A pole is always tied to one rail, through a switch or through a diode, so $V_{AO}$ is never zero: (A), (B), (C) are out.
+2. 0 to θ: no gate signal on leg A and $i_L > 0$ leaves A, so it comes up through the diode of S3: $-V_{DC}/2$. θ to π − θ: S1 on, $+V_{DC}/2$. π − θ to π: diode of S3 again, $-V_{DC}/2$.
+3. π to 2π mirrors this ($i_L < 0$ goes up through the diode of S1 when S3 is not gated).
+
+**Answer: (D).** *(Official GATE 2014 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S3-Q55');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$+V_{DC}/2$ from θ to π − θ, $-V_{DC}/2$ from π + θ to 2π − θ, and zero in between', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$+V_{DC}/2$ from θ to π − θ, and zero for the rest of the cycle', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$+V_{DC}/2$ from θ to π − θ and from π + θ to 2π − θ, and zero in between', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-V_{DC}/2$ from 0 to θ, $+V_{DC}/2$ from θ to π − θ, $-V_{DC}/2$ from π − θ to π, $+V_{DC}/2$ from π to π + θ, $-V_{DC}/2$ from π + θ to 2π − θ, $+V_{DC}/2$ from 2π − θ to 2π', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2014-s3-55', '<svg xmlns="http://www.w3.org/2000/svg" width="850" viewBox="0 0 850 225">
+<g transform="translate(30,0)"><line x1="30.0" y1="30.0" x2="370.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="210.0" x2="370.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="105.0" x2="30.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="124.0" x2="30.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="17.0" y1="116.0" x2="43.0" y2="116.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="23.0" y1="124.0" x2="37.0" y2="124.0" stroke="currentColor" stroke-width="3"/>
+<text x="-13.8" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">DC</tspan></text>
+<line x1="30.0" y1="30.0" x2="30.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="135.0" x2="30.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="90.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="90.0" cy="210.0" r="3" fill="currentColor"/>
+<line x1="90.0" y1="30.0" x2="90.0" y2="67.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="79.0" y1="67.0" x2="101.0" y2="67.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="79.0" y1="75.0" x2="101.0" y2="75.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="90.0" y1="75.0" x2="90.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="128.0" x2="90.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="79.0" y1="165.0" x2="101.0" y2="165.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="79.0" y1="173.0" x2="101.0" y2="173.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="90.0" y1="173.0" x2="90.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="112.0" x2="90.0" y2="128.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="90.0" cy="120.0" r="3" fill="currentColor"/>
+<text x="80.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">O</text>
+<text x="104.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="104.0" y="164.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<line x1="180.0" y1="30.0" x2="180.0" y2="59.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="180.0" y1="91.0" x2="180.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="180.0" y1="59.0" x2="194.0" y2="87.0" stroke="currentColor" stroke-width="1.3"/><polygon points="194.0,87.0 189.4,83.2 193.7,81.0" fill="currentColor"/>
+<line x1="180.0" y1="53.0" x2="206.0" y2="53.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="206.0" y1="97.0" x2="206.0" y2="81.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="206.0" y1="69.0" x2="206.0" y2="53.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="213.0,81.0 199.0,81.0 206.0,69.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="213.0" y1="69.0" x2="199.0" y2="69.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="206.0" y1="97.0" x2="180.0" y2="97.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="180.0" cy="53.0" r="3" fill="currentColor"/>
+<circle cx="180.0" cy="97.0" r="3" fill="currentColor"/>
+<text x="154.6" y="75.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="180.0" y1="120.0" x2="180.0" y2="149.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="180.0" y1="181.0" x2="180.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="180.0" y1="149.0" x2="194.0" y2="177.0" stroke="currentColor" stroke-width="1.3"/><polygon points="194.0,177.0 189.4,173.2 193.7,171.0" fill="currentColor"/>
+<line x1="180.0" y1="143.0" x2="206.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="206.0" y1="187.0" x2="206.0" y2="171.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="206.0" y1="159.0" x2="206.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="213.0,171.0 199.0,171.0 206.0,159.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="213.0" y1="159.0" x2="199.0" y2="159.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="206.0" y1="187.0" x2="180.0" y2="187.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="180.0" cy="143.0" r="3" fill="currentColor"/>
+<circle cx="180.0" cy="187.0" r="3" fill="currentColor"/>
+<text x="154.6" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<circle cx="180.0" cy="120.0" r="3" fill="currentColor"/>
+<circle cx="180.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="180.0" cy="210.0" r="3" fill="currentColor"/>
+<line x1="340.0" y1="30.0" x2="340.0" y2="59.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="91.0" x2="340.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="59.0" x2="354.0" y2="87.0" stroke="currentColor" stroke-width="1.3"/><polygon points="354.0,87.0 349.4,83.2 353.7,81.0" fill="currentColor"/>
+<line x1="340.0" y1="53.0" x2="366.0" y2="53.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="366.0" y1="97.0" x2="366.0" y2="81.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="366.0" y1="69.0" x2="366.0" y2="53.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="373.0,81.0 359.0,81.0 366.0,69.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="373.0" y1="69.0" x2="359.0" y2="69.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="366.0" y1="97.0" x2="340.0" y2="97.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.0" cy="53.0" r="3" fill="currentColor"/>
+<circle cx="340.0" cy="97.0" r="3" fill="currentColor"/>
+<text x="314.6" y="75.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<line x1="340.0" y1="120.0" x2="340.0" y2="149.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="181.0" x2="340.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="340.0" y1="149.0" x2="354.0" y2="177.0" stroke="currentColor" stroke-width="1.3"/><polygon points="354.0,177.0 349.4,173.2 353.7,171.0" fill="currentColor"/>
+<line x1="340.0" y1="143.0" x2="366.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="366.0" y1="187.0" x2="366.0" y2="171.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="366.0" y1="159.0" x2="366.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="373.0,171.0 359.0,171.0 366.0,159.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="373.0" y1="159.0" x2="359.0" y2="159.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="366.0" y1="187.0" x2="340.0" y2="187.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.0" cy="143.0" r="3" fill="currentColor"/>
+<circle cx="340.0" cy="187.0" r="3" fill="currentColor"/>
+<text x="314.6" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<circle cx="340.0" cy="120.0" r="3" fill="currentColor"/>
+<circle cx="340.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="340.0" cy="210.0" r="3" fill="currentColor"/>
+<text x="172.0" y="122.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="350.0" y="122.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">B</text>
+<line x1="180.0" y1="120.0" x2="235.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="235.0" y="109.0" width="50.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="260.0" y="120.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Load</text>
+<line x1="285.0" y1="120.0" x2="340.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="190.0" y1="130.0" x2="222.0" y2="130.0" stroke="currentColor" stroke-width="1.3"/><polygon points="222.0,130.0 216.5,132.4 216.5,127.6" fill="currentColor"/>
+<text x="228.0" y="133.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+<line x1="470.0" y1="80.0" x2="804.2" y2="80.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="470.0" y1="92.0" x2="470.0" y2="30.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="423.7" y="65.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">S<tspan baseline-shift="sub" font-size="9">1,</tspan> S<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<polyline points="485.0,80.0 485.0,54.0 612.1,54.0 612.1,80.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<line x1="627.1" y1="40.0" x2="627.1" y2="84.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="784.2" y1="40.0" x2="784.2" y2="84.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="470.0" y1="180.0" x2="804.2" y2="180.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="470.0" y1="192.0" x2="470.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="423.7" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">S<tspan baseline-shift="sub" font-size="9">2,</tspan> S<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<polyline points="642.1,180.0 642.1,154.0 769.2,154.0 769.2,180.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<line x1="627.1" y1="140.0" x2="627.1" y2="184.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="784.2" y1="140.0" x2="784.2" y2="184.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="485.0" y="94.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
+<text x="612.1" y="94.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π−θ</text>
+<text x="635.1" y="94.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<text x="784.2" y="94.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<text x="642.1" y="194.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π+θ</text>
+<text x="769.2" y="194.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π−θ</text></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-55';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q55')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The figure shows one period of the output voltage of an inverter. α should be chosen such that 60° < α < 90°. If rms value of the fundamental component is...', 'The figure shows one period of the output voltage of an inverter. α should be chosen such that 60° < α < 90°. If rms value of the fundamental component is 50 V, then α in degree is ______________
+
+![One period: +100 V from 0 to alpha, -100 V from alpha to 180 minus alpha, +100 V from 180 minus alpha to 180, -100 V from 180 to 180 plus alpha, +100 V from 180 plus alpha to 360 minus alpha, -100 V from 360 minus alpha to 360 (angles in degrees).](fig:q-gate2014-s1-55)
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Notches inside the half cycle*, Worked example 11, which is this question.
+
+1. Over a quarter cycle: $+100$ V from 0 to α, $-100$ V from α to 90°.
+2. Fundamental peak $= \dfrac{400}{\pi}[(1 - \cos\alpha) - \cos\alpha] = \dfrac{400}{\pi}(1 - 2\cos\alpha)$.
+3. Set it to $50\sqrt2 = 70.7$: $1 - 2\cos\alpha = 0.555$, $\cos\alpha = 0.222$, α = 77.2°.
+
+**Answer: 77.2.** *(Official GATE 2014 key: 76.5 to 78.0.)*
+', 'READY', 'NAT', 76.5, 78.0, 3, 'OFFICIAL_KEY', 'gate-2014-s1-55', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure shows one period of the output voltage of an inverter. α should be chosen such that 60° < α < 90°. If rms value of the fundamental component is...'), stem_md = 'The figure shows one period of the output voltage of an inverter. α should be chosen such that 60° < α < 90°. If rms value of the fundamental component is 50 V, then α in degree is ______________
+
+![One period: +100 V from 0 to alpha, -100 V from alpha to 180 minus alpha, +100 V from 180 minus alpha to 180, -100 V from 180 to 180 plus alpha, +100 V from 180 plus alpha to 360 minus alpha, -100 V from 360 minus alpha to 360 (angles in degrees).](fig:q-gate2014-s1-55)
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Notches inside the half cycle*, Worked example 11, which is this question.
+
+1. Over a quarter cycle: $+100$ V from 0 to α, $-100$ V from α to 90°.
+2. Fundamental peak $= \dfrac{400}{\pi}[(1 - \cos\alpha) - \cos\alpha] = \dfrac{400}{\pi}(1 - 2\cos\alpha)$.
+3. Set it to $50\sqrt2 = 70.7$: $1 - 2\cos\alpha = 0.555$, $\cos\alpha = 0.222$, α = 77.2°.
+
+**Answer: 77.2.** *(Official GATE 2014 key: 76.5 to 78.0.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 76.5, nat_max = 78.0, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q55', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q55');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '64.3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '70.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '77.2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '83.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2014-s1-55', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 200">
+<line x1="50.0" y1="110.0" x2="582.0" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="554.0" y1="110.0" x2="587.6" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="587.6,110.0 581.2,112.9 581.2,107.1" fill="currentColor"/>
+<line x1="50.0" y1="30.0" x2="50.0" y2="190.0" stroke="currentColor" stroke-width="1.2"/>
+<polyline points="50.0,110.0 50.0,50.0 148.0,50.0 148.0,170.0 204.0,170.0 204.0,50.0 302.0,50.0 302.0,170.0 400.0,170.0 400.0,50.0 456.0,50.0 456.0,170.0 554.0,170.0 554.0,110.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="596.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ωt (degree)</text>
+<line x1="50.0" y1="107.0" x2="50.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><text x="50.0" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="148.0" y1="107.0" x2="148.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><text x="148.0" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α</text>
+<line x1="204.0" y1="107.0" x2="204.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><text x="204.0" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180−α</text>
+<line x1="302.0" y1="107.0" x2="302.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><text x="302.0" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180</text>
+<line x1="400.0" y1="107.0" x2="400.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><text x="400.0" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180+α</text>
+<line x1="456.0" y1="107.0" x2="456.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><text x="456.0" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360−α</text>
+<line x1="554.0" y1="107.0" x2="554.0" y2="113.0" stroke="currentColor" stroke-width="1.2"/><text x="554.0" y="123.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360</text>
+<text x="99.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 V</text>
+<text x="176.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−100 V</text>
+<text x="253.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 V</text>
+<text x="428.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 V</text>
+<text x="351.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−100 V</text>
+<text x="505.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−100 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The figure below shows a half-bridge voltage source inverter supplying an RL-load with $R = 40\ \Omega$ and $L = \left(\dfrac{0.3}{\pi}\right)$ H. The...', 'The figure below shows a half-bridge voltage source inverter supplying an RL-load with $R = 40\ \Omega$ and $L = \left(\dfrac{0.3}{\pi}\right)$ H. The desired fundamental frequency of the load voltage is 50 Hz. The switch control signals of the converter are generated using sinusoidal pulse width modulation with modulation index, $M = 0.6$. At 50 Hz, the RL-load draws an active power of 1.44 kW. The value of DC source voltage $V_{DC}$ in volts is
+
+![Two sources VDC in series, each with + at the top; their midpoint connects through R and L in series to the midpoint between switch S1 (top) and switch S2 (bottom), which sit across the outer ends of the two sources.](fig:q-gate2017-2-39)
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Modulation index and the fundamental*, Worked example 13, which is this question.
+
+1. $X = 30\ \Omega$, $|Z| = 50\ \Omega$; $I^2 \times 40 = 1440$ gives $I = 6$ A rms.
+2. Fundamental voltage $= 6 \times 50 = 300$ V rms $= 300\sqrt2$ V peak.
+3. The pole swings between $\pm V_{DC}$ (each source is $V_{DC}$), so $300\sqrt2 = 0.6V_{DC}$: $V_{DC} = 500\sqrt2$ V.
+
+**Trap:** taking the swing as $\pm V_{DC}/2$ gives $1000\sqrt2$ (D).
+
+**Answer: (C) $500\sqrt2$.** *(Official GATE 2017 key.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2017-2-39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The figure below shows a half-bridge voltage source inverter supplying an RL-load with $R = 40\ \Omega$ and $L = \left(\dfrac{0.3}{\pi}\right)$ H. The...'), stem_md = 'The figure below shows a half-bridge voltage source inverter supplying an RL-load with $R = 40\ \Omega$ and $L = \left(\dfrac{0.3}{\pi}\right)$ H. The desired fundamental frequency of the load voltage is 50 Hz. The switch control signals of the converter are generated using sinusoidal pulse width modulation with modulation index, $M = 0.6$. At 50 Hz, the RL-load draws an active power of 1.44 kW. The value of DC source voltage $V_{DC}$ in volts is
+
+![Two sources VDC in series, each with + at the top; their midpoint connects through R and L in series to the midpoint between switch S1 (top) and switch S2 (bottom), which sit across the outer ends of the two sources.](fig:q-gate2017-2-39)
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Modulation index and the fundamental*, Worked example 13, which is this question.
+
+1. $X = 30\ \Omega$, $|Z| = 50\ \Omega$; $I^2 \times 40 = 1440$ gives $I = 6$ A rms.
+2. Fundamental voltage $= 6 \times 50 = 300$ V rms $= 300\sqrt2$ V peak.
+3. The pole swings between $\pm V_{DC}$ (each source is $V_{DC}$), so $300\sqrt2 = 0.6V_{DC}$: $V_{DC} = 500\sqrt2$ V.
+
+**Trap:** taking the swing as $\pm V_{DC}/2$ gives $1000\sqrt2$ (D).
+
+**Answer: (C) $500\sqrt2$.** *(Official GATE 2017 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-2-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '39', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$300\sqrt2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$500\sqrt2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1000\sqrt2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-2-39', '<svg xmlns="http://www.w3.org/2000/svg" width="320" viewBox="0 0 320 275">
+<circle cx="60" cy="80" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="60.0" y="72.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="60.0" y="90.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<circle cx="60" cy="200" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="60.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="60.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="14.2" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">DC</tspan></text>
+<text x="14.2" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">DC</tspan></text>
+<line x1="60.0" y1="20.0" x2="60.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="96.0" x2="60.0" y2="184.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="216.0" x2="60.0" y2="260.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="20.0" x2="260.0" y2="20.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="260.0" x2="260.0" y2="260.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="20.0" x2="260.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="60.0" x2="278.0" y2="90.0" stroke="currentColor" stroke-width="1.3"/><polygon points="278.0,90.0 273.1,86.6 277.3,84.0" fill="currentColor"/>
+<line x1="260.0" y1="100.0" x2="260.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260.0" cy="140.0" r="3" fill="currentColor"/>
+<text x="272.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<line x1="260.0" y1="180.0" x2="278.0" y2="210.0" stroke="currentColor" stroke-width="1.3"/><polygon points="278.0,210.0 273.1,206.6 277.3,204.0" fill="currentColor"/>
+<line x1="260.0" y1="220.0" x2="260.0" y2="260.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="272.0" y="232.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<circle cx="60.0" cy="140.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="140.0" x2="120.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="120.0,140.0 132.5,140.0 134.6,145.0 138.8,135.0 142.9,145.0 147.1,135.0 151.2,145.0 155.4,135.0 157.5,140.0 170.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="145.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<path d="M 180 140 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="170.0" y1="140.0" x2="180.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="205.0" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="230.0" y1="140.0" x2="260.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-pwm';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-43';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2015', 'S1-Q43')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The single-phase full-bridge voltage source inverter (VSI), shown in figure, has an output frequency of 50 Hz. It uses unipolar pulse width modulation with...', 'The single-phase full-bridge voltage source inverter (VSI), shown in figure, has an output frequency of 50 Hz. It uses unipolar pulse width modulation with switching frequency of 50 kHz and modulation index of 0.7. For $V_{in} = 100$ V DC, $L = 9.55$ mH, $C = 63.66$ µF, and $R = 5\ \Omega$, the amplitude of the fundamental component in the output voltage $V_o$ (in Volt) under steady-state is ________.
+
+![A dc source V_in feeds a box marked Full-bridge VSI; its output V_R goes through a series inductor L to a capacitor C in parallel with a resistor R; V_o is across R.](fig:q-gate2015-s1-43)
+', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Bipolar and unipolar switching*, Worked example 14, which is this question.
+
+1. Bridge output fundamental: $0.7 \times 100 = 70$ V peak.
+2. At 50 Hz: $X_L = 3\ \Omega$, $X_C = 50\ \Omega$; $R \parallel C = 4.95 - j0.495\ \Omega$ (size 4.975).
+3. Total $= 4.95 + j2.505$ (size 5.548); $V_o = 70 \times 4.975/5.548 = 62.8$ V.
+
+**Trap:** 70 V ignores the filter.
+
+**Answer: 62.8.** *(Official GATE 2015 key: 60 to 64.)*
+', 'READY', 'NAT', 60, 64, 3, 'OFFICIAL_KEY', 'gate-2015-s1-43', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The single-phase full-bridge voltage source inverter (VSI), shown in figure, has an output frequency of 50 Hz. It uses unipolar pulse width modulation with...'), stem_md = 'The single-phase full-bridge voltage source inverter (VSI), shown in figure, has an output frequency of 50 Hz. It uses unipolar pulse width modulation with switching frequency of 50 kHz and modulation index of 0.7. For $V_{in} = 100$ V DC, $L = 9.55$ mH, $C = 63.66$ µF, and $R = 5\ \Omega$, the amplitude of the fundamental component in the output voltage $V_o$ (in Volt) under steady-state is ________.
+
+![A dc source V_in feeds a box marked Full-bridge VSI; its output V_R goes through a series inductor L to a capacitor C in parallel with a resistor R; V_o is across R.](fig:q-gate2015-s1-43)
+', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → Bipolar and unipolar switching*, Worked example 14, which is this question.
+
+1. Bridge output fundamental: $0.7 \times 100 = 70$ V peak.
+2. At 50 Hz: $X_L = 3\ \Omega$, $X_C = 50\ \Omega$; $R \parallel C = 4.95 - j0.495\ \Omega$ (size 4.975).
+3. Total $= 4.95 + j2.505$ (size 5.548); $V_o = 70 \times 4.975/5.548 = 62.8$ V.
+
+**Trap:** 70 V ignores the filter.
+
+**Answer: 62.8.** *(Official GATE 2015 key: 60 to 64.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 60, nat_max = 64, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q43', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q43');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '49.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '62.8', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '70.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '88.9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2015-s1-43', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<circle cx="50" cy="90" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="50.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="50.0" y="97.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="50.0" x2="50.0" y2="76.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="104.0" x2="50.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="8.2" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="10">in</tspan></text>
+<line x1="50.0" y1="50.0" x2="110.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="130.0" x2="110.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="110.0" y="45.0" width="80.0" height="90.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="150.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Full-bridge</text>
+<text x="150.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">VSI</text>
+<line x1="190.0" y1="50.0" x2="240.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="190.0" y1="130.0" x2="360.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="205.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="206.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="9">R</tspan></text>
+<text x="205.0" y="114.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<path d="M 240 50 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="265.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
+<line x1="290.0" y1="50.0" x2="360.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="310.0" cy="50.0" r="3" fill="currentColor"/>
+<circle cx="310.0" cy="130.0" r="3" fill="currentColor"/>
+<line x1="310.0" y1="50.0" x2="310.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="299.0" y1="86.0" x2="321.0" y2="86.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="299.0" y1="94.0" x2="321.0" y2="94.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="310.0" y1="94.0" x2="310.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="296.0" y="90.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<polyline points="360.0,50.0 360.0,70.0 355.0,73.3 365.0,80.0 355.0,86.7 365.0,93.3 355.0,100.0 365.0,106.7 360.0,110.0 360.0,130.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="348.0" y="90.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="378.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="380.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan baseline-shift="sub" font-size="9">o</tspan></text>
+<text x="378.0" y="114.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-three-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC...', 'A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC voltage input is $V_{dc}$. The peak of the fundamental component of the phase voltage is
+', '**Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 1, which is this question.
+
+1. Each pole voltage is a square wave of $\pm V_{dc}/2$: fundamental peak $\dfrac4\pi \cdot \dfrac{V_{dc}}{2} = \dfrac{2V_{dc}}{\pi}$.
+2. The phase voltage is the pole voltage minus the neutral shift $v_{NO}$, which holds only triplen harmonics; the fundamental is unchanged.
+
+**Trap:** $4V_{dc}/\pi$ belongs to a square wave of $\pm V_{dc}$.
+
+**Answer: (B).** *(Official GATE 2017 key.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2017-2-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC...'), stem_md = 'A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC voltage input is $V_{dc}$. The peak of the fundamental component of the phase voltage is
+', solution_md = '**Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 1, which is this question.
+
+1. Each pole voltage is a square wave of $\pm V_{dc}/2$: fundamental peak $\dfrac4\pi \cdot \dfrac{V_{dc}}{2} = \dfrac{2V_{dc}}{\pi}$.
+2. The phase voltage is the pole voltage minus the neutral shift $v_{NO}$, which holds only triplen harmonics; the fundamental is unchanged.
+
+**Trap:** $4V_{dc}/\pi$ belongs to a square wave of $\pm V_{dc}$.
+
+**Answer: (B).** *(Official GATE 2017 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-2-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{V_{dc}}{\pi}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{2V_{dc}}{\pi}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{3V_{dc}}{\pi}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{4V_{dc}}{\pi}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
@@ -21106,23 +24600,21 @@ The average output voltage of the chopper will be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A 3-phase Voltage Source Inverter is operated in 180° conduction mode. Which one of the following statements is true?', 'A 3-phase Voltage Source Inverter is operated in 180° conduction mode. Which one of the following statements is true?
-', '**Idea:** Pole voltages are square waves (all odd harmonics). Third harmonics of the three poles are **in phase** (120° × 3 = 360°).
+', '**Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 2, which is this question.
 
-**Steps:** Line voltage = difference of two pole voltages → in-phase triplens cancel. **Pole has 3rd; line does not.**
+1. A pole voltage is a square wave: it has every odd harmonic, the 3rd included.
+2. The 3rd harmonics of the three poles are in phase ($3 \times 120° = 360°$), so they cancel in the line voltage, a difference of two poles.
 
-**Trap:** Thinking each line voltage also carries the 3rd.
-
-**Also remember:** the load phase voltage (star, isolated neutral) is also free of triplens.
+**Answer: (B).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase Voltage Source Inverter is operated in 180° conduction mode. Which one of the following statements is true?'), stem_md = 'A 3-phase Voltage Source Inverter is operated in 180° conduction mode. Which one of the following statements is true?
-', solution_md = '**Idea:** Pole voltages are square waves (all odd harmonics). Third harmonics of the three poles are **in phase** (120° × 3 = 360°).
+', solution_md = '**Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 2, which is this question.
 
-**Steps:** Line voltage = difference of two pole voltages → in-phase triplens cancel. **Pole has 3rd; line does not.**
+1. A pole voltage is a square wave: it has every odd harmonic, the 3rd included.
+2. The 3rd harmonics of the three poles are in phase ($3 \times 120° = 360°$), so they cancel in the line voltage, a difference of two poles.
 
-**Trap:** Thinking each line voltage also carries the 3rd.
-
-**Also remember:** the load phase voltage (star, isolated neutral) is also free of triplens.
+**Answer: (B).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21132,6 +24624,228 @@ The average output voltage of the chopper will be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Pole-voltage will have 3rd harmonic component but line-voltage will be free from 3rd harmonic', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Line-voltage will have 3rd harmonic component but pole-voltage will be free from 3rd harmonic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Both pole-voltage and line-voltage will be free from 3rd harmonic components', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-three-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2005-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2005', '30'), ('APGCL-2023', '92')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The output voltage waveform of a three-phase square-wave inverter contains', 'The output voltage waveform of a three-phase square-wave inverter contains
+', '**Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 3, which is this question.
+
+1. Every output wave has half-wave symmetry, so there are no even harmonics.
+2. In the line voltage even the triplens cancel; what is left is $6k \pm 1$ (5, 7, 11, 13 ...).
+
+**Trap:** "only triplen" is the opposite of what the line voltage has.
+
+**Answer: (C).** *(APGCL 2023 key.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2005-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output voltage waveform of a three-phase square-wave inverter contains'), stem_md = 'The output voltage waveform of a three-phase square-wave inverter contains
+', solution_md = '**Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 3, which is this question.
+
+1. Every output wave has half-wave symmetry, so there are no even harmonics.
+2. In the line voltage even the triplens cancel; what is left is $6k \pm 1$ (5, 7, 11, 13 ...).
+
+**Trap:** "only triplen" is the opposite of what the line voltage has.
+
+**Answer: (C).** *(APGCL 2023 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2005-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '92', qid, 1.5, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30', '92');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'only even harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'both odd and even harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'only odd harmonics', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'only triplen harmonics', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-three-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-48';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '48')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Common Data for Questions 48 and 49: In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the...', 'Common Data for Questions 48 and 49:
+In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the switching devices are ideal.
+
+![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48)
+
+The rms value of load phase voltage is
+', '**Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 4, which is this question.
+
+1. The paper gives $V_d = 300$ V only in Q.49; the official key uses it here too.
+2. Six-step phase voltage: rms $= \dfrac{\sqrt2}{3}V_d = 0.471 \times 300 = 141.4$ V.
+
+**Trap:** 212.2 V is $V_d/\sqrt2$; the six-step wave''s rms is $0.471V_d$, not $0.707V_d$.
+
+**Answer: (B) 141.4 V.** *(Official GATE 2012 key.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-48', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Common Data for Questions 48 and 49: In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the...'), stem_md = 'Common Data for Questions 48 and 49:
+In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the switching devices are ideal.
+
+![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48)
+
+The rms value of load phase voltage is
+', solution_md = '**Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 4, which is this question.
+
+1. The paper gives $V_d = 300$ V only in Q.49; the official key uses it here too.
+2. Six-step phase voltage: rms $= \dfrac{\sqrt2}{3}V_d = 0.471 \times 300 = 141.4$ V.
+
+**Trap:** 212.2 V is $V_d/\sqrt2$; the six-step wave''s rms is $0.471V_d$, not $0.707V_d$.
+
+**Answer: (B) 141.4 V.** *(Official GATE 2012 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '106.1 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '141.4 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '212.2 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '282.8 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2012-48', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 265">
+<line x1="60.0" y1="40.0" x2="300.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="230.0" x2="300.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="40.0" x2="140.0" y2="71.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="103.5" x2="140.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="71.5" x2="154.0" y2="99.5" stroke="currentColor" stroke-width="1.3"/><polygon points="154.0,99.5 149.4,95.7 153.7,93.5" fill="currentColor"/>
+<line x1="140.0" y1="135.0" x2="140.0" y2="166.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="198.5" x2="140.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="166.5" x2="154.0" y2="194.5" stroke="currentColor" stroke-width="1.3"/><polygon points="154.0,194.5 149.4,190.7 153.7,188.5" fill="currentColor"/>
+<circle cx="140.0" cy="135.0" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="220.0" y1="40.0" x2="220.0" y2="71.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="103.5" x2="220.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="71.5" x2="234.0" y2="99.5" stroke="currentColor" stroke-width="1.3"/><polygon points="234.0,99.5 229.4,95.7 233.7,93.5" fill="currentColor"/>
+<line x1="220.0" y1="135.0" x2="220.0" y2="166.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="198.5" x2="220.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="166.5" x2="234.0" y2="194.5" stroke="currentColor" stroke-width="1.3"/><polygon points="234.0,194.5 229.4,190.7 233.7,188.5" fill="currentColor"/>
+<circle cx="220.0" cy="135.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="40.0" x2="300.0" y2="71.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="103.5" x2="300.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="71.5" x2="314.0" y2="99.5" stroke="currentColor" stroke-width="1.3"/><polygon points="314.0,99.5 309.4,95.7 313.7,93.5" fill="currentColor"/>
+<line x1="300.0" y1="135.0" x2="300.0" y2="166.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="198.5" x2="300.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="166.5" x2="314.0" y2="194.5" stroke="currentColor" stroke-width="1.3"/><polygon points="314.0,194.5 309.4,190.7 313.7,188.5" fill="currentColor"/>
+<circle cx="300.0" cy="135.0" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="60.0" y1="120.0" x2="60.0" y2="131.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="139.0" x2="60.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="131.0" x2="73.0" y2="131.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="139.0" x2="67.0" y2="139.0" stroke="currentColor" stroke-width="3"/>
+<text x="80.0" y="123.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="80.0" y="149.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="23.4" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">d</tspan></text>
+<line x1="60.0" y1="40.0" x2="60.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="150.0" x2="60.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="118.6" y="87.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="118.6" y="182.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<text x="198.6" y="87.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="198.6" y="182.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">6</tspan></text>
+<text x="278.6" y="87.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">5</tspan></text>
+<text x="278.6" y="182.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">S<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<line x1="140.0" y1="135.0" x2="170.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="135.0" x2="170.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="151.0" x2="215.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 215 151.0 A 5 5 0 0 1 225 151.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="225.0" y1="151.0" x2="295.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 295 151.0 A 5 5 0 0 1 305 151.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="305.0" y1="151.0" x2="430.0" y2="151.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="430.0" y1="151.0" x2="430.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="430.0" y1="195.0" x2="450.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="135.0" x2="250.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="135.0" x2="250.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="143.0" x2="295.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 295 143.0 A 5 5 0 0 1 305 143.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="305.0" y1="143.0" x2="450.0" y2="143.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="135.0" x2="410.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="410.0" y1="135.0" x2="410.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="410.0" y1="95.0" x2="450.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="450.0,95.0 467.5,95.0 470.4,100.0 476.2,90.0 482.1,100.0 487.9,90.0 493.8,100.0 499.6,90.0 502.5,95.0 520.0,95.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="485.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R = 20 Ω</text>
+<polyline points="450.0,143.0 467.5,143.0 470.4,148.0 476.2,138.0 482.1,148.0 487.9,138.0 493.8,148.0 499.6,138.0 502.5,143.0 520.0,143.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="485.0" y="159.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<polyline points="450.0,195.0 467.5,195.0 470.4,200.0 476.2,190.0 482.1,200.0 487.9,190.0 493.8,200.0 499.6,190.0 502.5,195.0 520.0,195.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="485.0" y="211.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="520.0" y1="95.0" x2="520.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="520.0" cy="143.0" r="3" fill="currentColor"/>
+<circle cx="520.0" cy="95.0" r="3" fill="currentColor"/>
+<circle cx="520.0" cy="195.0" r="3" fill="currentColor"/>
+<line x1="470.0" y1="109.0" x2="500.0" y2="109.0" stroke="currentColor" stroke-width="1.3"/><polygon points="500.0,109.0 495.4,111.0 495.4,107.0" fill="currentColor"/>
+<text x="475.3" y="122.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">ph</tspan></text>
+<rect x="392.0" y="70.0" width="140.0" height="150.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="462.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-phase balanced load</text>
+<text x="200.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-phase inverter</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-three-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-49';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '49')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.) If the dc bus voltage...', '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.)
+
+If the dc bus voltage $V_d$ = 300 V, the power consumed by 3-phase load is
+', '**Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 5, which is this question.
+
+1. At every instant one resistor is in series with the other two in parallel: $1.5R = 30\ \Omega$ across 300 V.
+2. $P = 300^2/30 = 3000$ W.
+
+**Answer: (D) 3.0 kW.** *(Official GATE 2012 key.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-49', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.) If the dc bus voltage...'), stem_md = '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.)
+
+If the dc bus voltage $V_d$ = 300 V, the power consumed by 3-phase load is
+', solution_md = '**Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 5, which is this question.
+
+1. At every instant one resistor is in series with the other two in parallel: $1.5R = 30\ \Omega$ across 300 V.
+2. $P = 300^2/30 = 3000$ W.
+
+**Answer: (D) 3.0 kW.** *(Official GATE 2012 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '49', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.5 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.0 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.5 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3.0 kW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
@@ -21147,25 +24861,31 @@ The average output voltage of the chopper will be
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A 3-phase voltage source inverter is supplied from a 600 V DC source. For a star connected resistive load of 20 Ω per phase, the load power for 120° device...', 'A 3-phase voltage source inverter is supplied from a 600 V DC source. For a star connected resistive load of 20 Ω per phase, the load power for 120° device conduction, in kW, is
-', '**Idea:** In 120° mode only two switches conduct at a time: two phases in series across $V_{dc}$, third open.
+    VALUES (subj, tid, 'NUMERICAL', 'A 3-phase voltage source inverter is supplied from a 600V DC source as shown in the figure below. For a star connected resistive load of 20 Ω per phase, the...', 'A 3-phase voltage source inverter is supplied from a 600V DC source as shown in the figure below. For a star connected resistive load of 20 Ω per phase, the load power for 120° device conduction, in kW, is __________.
 
-**Steps:** Current $= 600/40 = 15$ A. Power $= 600\times15 = $ **9 kW** (constant, all the time).
+![A three-phase bridge of six IGBTs, each with an anti-parallel diode, fed by a 600 V dc source; the three leg midpoints feed a star of three 20 ohm resistors.](fig:q-gate2017-1-25)
+', '**Idea used:** see *Three-phase inverters → 120° conduction*, Worked example 8, which is this question.
 
-**Trap:** 180° mode would give 12 kW ($V_{dc}^2/(1.5R)$).
+1. In 120° mode only two switches conduct: two phases in series across 600 V, the third open.
+2. $I = 600/40 = 15$ A, $P = 600 \times 15 = 9$ kW, constant.
 
-**Also remember:** each phase conducts for 120°, idle for 60° in each half cycle.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-25', 'PYQ') RETURNING id INTO qid;
+**Trap:** 12 kW is the 180° answer ($V_{dc}^2/1.5R$).
+
+**Answer: 9.** *(Official GATE 2017 key: 8.5 to 9.5.)*
+', 'READY', 'NAT', 8.5, 9.5, 1, 'OFFICIAL_KEY', 'gate-2017-1-25', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase voltage source inverter is supplied from a 600 V DC source. For a star connected resistive load of 20 Ω per phase, the load power for 120° device...'), stem_md = 'A 3-phase voltage source inverter is supplied from a 600 V DC source. For a star connected resistive load of 20 Ω per phase, the load power for 120° device conduction, in kW, is
-', solution_md = '**Idea:** In 120° mode only two switches conduct at a time: two phases in series across $V_{dc}$, third open.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase voltage source inverter is supplied from a 600V DC source as shown in the figure below. For a star connected resistive load of 20 Ω per phase, the...'), stem_md = 'A 3-phase voltage source inverter is supplied from a 600V DC source as shown in the figure below. For a star connected resistive load of 20 Ω per phase, the load power for 120° device conduction, in kW, is __________.
 
-**Steps:** Current $= 600/40 = 15$ A. Power $= 600\times15 = $ **9 kW** (constant, all the time).
+![A three-phase bridge of six IGBTs, each with an anti-parallel diode, fed by a 600 V dc source; the three leg midpoints feed a star of three 20 ohm resistors.](fig:q-gate2017-1-25)
+', solution_md = '**Idea used:** see *Three-phase inverters → 120° conduction*, Worked example 8, which is this question.
 
-**Trap:** 180° mode would give 12 kW ($V_{dc}^2/(1.5R)$).
+1. In 120° mode only two switches conduct: two phases in series across 600 V, the third open.
+2. $I = 600/40 = 15$ A, $P = 600 \times 15 = 9$ kW, constant.
 
-**Also remember:** each phase conducts for 120°, idle for 60° in each half cycle.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Trap:** 12 kW is the 180° answer ($V_{dc}^2/1.5R$).
+
+**Answer: 9.** *(Official GATE 2017 key: 8.5 to 9.5.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 8.5, nat_max = 9.5, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
@@ -21175,52 +24895,263 @@ The average output voltage of the chopper will be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '18', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '27', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2017-1-25', '<svg xmlns="http://www.w3.org/2000/svg" width="590" viewBox="0 0 590 250">
+<g transform="translate(30,0)"><line x1="40.0" y1="30.0" x2="320.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="230.0" x2="320.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="67.0" x2="104.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="98.0" y1="70.0" x2="98.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="98.0" y1="80.0" x2="82.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="74.0" x2="120.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="64.0" x2="120.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="86.0" x2="120.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,96.0 114.1,95.2 116.7,91.0" fill="currentColor"/>
+<line x1="120.0" y1="96.0" x2="120.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="30.0" x2="120.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="108.0" x2="120.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="58.0" x2="146.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="146.0" y1="102.0" x2="146.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="146.0" y1="74.0" x2="146.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="153.0,86.0 139.0,86.0 146.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="153.0" y1="74.0" x2="139.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="146.0" y1="102.0" x2="120.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="58.0" r="3" fill="currentColor"/>
+<circle cx="120.0" cy="102.0" r="3" fill="currentColor"/>
+<line x1="104.0" y1="167.0" x2="104.0" y2="193.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="98.0" y1="170.0" x2="98.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="98.0" y1="180.0" x2="82.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="174.0" x2="120.0" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="164.0" x2="120.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="104.0" y1="186.0" x2="120.0" y2="196.0" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,196.0 114.1,195.2 116.7,191.0" fill="currentColor"/>
+<line x1="120.0" y1="196.0" x2="120.0" y2="208.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="130.0" x2="120.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="208.0" x2="120.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="120.0" y1="158.0" x2="146.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="146.0" y1="202.0" x2="146.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="146.0" y1="174.0" x2="146.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="153.0,186.0 139.0,186.0 146.0,174.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="153.0" y1="174.0" x2="139.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="146.0" y1="202.0" x2="120.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="158.0" r="3" fill="currentColor"/>
+<circle cx="120.0" cy="202.0" r="3" fill="currentColor"/>
+<circle cx="120.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="120.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="120.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="204.0" y1="67.0" x2="204.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="198.0" y1="70.0" x2="198.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="198.0" y1="80.0" x2="182.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="74.0" x2="220.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="64.0" x2="220.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="86.0" x2="220.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="220.0,96.0 214.1,95.2 216.7,91.0" fill="currentColor"/>
+<line x1="220.0" y1="96.0" x2="220.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="30.0" x2="220.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="108.0" x2="220.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="58.0" x2="246.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="246.0" y1="102.0" x2="246.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="246.0" y1="74.0" x2="246.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="253.0,86.0 239.0,86.0 246.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="253.0" y1="74.0" x2="239.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="246.0" y1="102.0" x2="220.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="58.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="102.0" r="3" fill="currentColor"/>
+<line x1="204.0" y1="167.0" x2="204.0" y2="193.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="198.0" y1="170.0" x2="198.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="198.0" y1="180.0" x2="182.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="174.0" x2="220.0" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="164.0" x2="220.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="204.0" y1="186.0" x2="220.0" y2="196.0" stroke="currentColor" stroke-width="1.3"/><polygon points="220.0,196.0 214.1,195.2 216.7,191.0" fill="currentColor"/>
+<line x1="220.0" y1="196.0" x2="220.0" y2="208.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="130.0" x2="220.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="208.0" x2="220.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="158.0" x2="246.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="246.0" y1="202.0" x2="246.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="246.0" y1="174.0" x2="246.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="253.0,186.0 239.0,186.0 246.0,174.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="253.0" y1="174.0" x2="239.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="246.0" y1="202.0" x2="220.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.0" cy="158.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="202.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="220.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="304.0" y1="67.0" x2="304.0" y2="93.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="298.0" y1="70.0" x2="298.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="298.0" y1="80.0" x2="282.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="304.0" y1="74.0" x2="320.0" y2="64.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="64.0" x2="320.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="304.0" y1="86.0" x2="320.0" y2="96.0" stroke="currentColor" stroke-width="1.3"/><polygon points="320.0,96.0 314.1,95.2 316.7,91.0" fill="currentColor"/>
+<line x1="320.0" y1="96.0" x2="320.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="30.0" x2="320.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="108.0" x2="320.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="58.0" x2="346.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="346.0" y1="102.0" x2="346.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="346.0" y1="74.0" x2="346.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="353.0,86.0 339.0,86.0 346.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="353.0" y1="74.0" x2="339.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="346.0" y1="102.0" x2="320.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="58.0" r="3" fill="currentColor"/>
+<circle cx="320.0" cy="102.0" r="3" fill="currentColor"/>
+<line x1="304.0" y1="167.0" x2="304.0" y2="193.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="298.0" y1="170.0" x2="298.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="298.0" y1="180.0" x2="282.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="304.0" y1="174.0" x2="320.0" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="164.0" x2="320.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="304.0" y1="186.0" x2="320.0" y2="196.0" stroke="currentColor" stroke-width="1.3"/><polygon points="320.0,196.0 314.1,195.2 316.7,191.0" fill="currentColor"/>
+<line x1="320.0" y1="196.0" x2="320.0" y2="208.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="130.0" x2="320.0" y2="152.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="208.0" x2="320.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="158.0" x2="346.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="346.0" y1="202.0" x2="346.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="346.0" y1="174.0" x2="346.0" y2="158.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="353.0,186.0 339.0,186.0 346.0,174.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="353.0" y1="174.0" x2="339.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="346.0" y1="202.0" x2="320.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="320.0" cy="158.0" r="3" fill="currentColor"/>
+<circle cx="320.0" cy="202.0" r="3" fill="currentColor"/>
+<circle cx="320.0" cy="130.0" r="3" fill="currentColor"/>
+<circle cx="320.0" cy="30.0" r="3" fill="currentColor"/>
+<circle cx="320.0" cy="230.0" r="3" fill="currentColor"/>
+<circle cx="40" cy="130.0" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="40.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="40.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="40.0" y1="30.0" x2="40.0" y2="114.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="146.0" x2="40.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="18.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">600 V</text>
+<line x1="120.0" y1="130.0" x2="154.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="154.0" y1="130.0" x2="154.0" y2="146.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="154.0" y1="146.0" x2="215.0" y2="146.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 215 146.0 A 5 5 0 0 1 225 146.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="225.0" y1="146.0" x2="315.0" y2="146.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 315 146.0 A 5 5 0 0 1 325 146.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="325.0" y1="146.0" x2="440.0" y2="146.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="440.0" y1="146.0" x2="440.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="440.0" y1="190.0" x2="460.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="220.0" y1="130.0" x2="254.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="254.0" y1="130.0" x2="254.0" y2="138.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="254.0" y1="138.0" x2="315.0" y2="138.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 315 138.0 A 5 5 0 0 1 325 138.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="325.0" y1="138.0" x2="460.0" y2="138.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="130.0" x2="420.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="130.0" x2="420.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="420.0" y1="90.0" x2="460.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="460.0,90.0 477.5,90.0 480.4,95.0 486.2,85.0 492.1,95.0 497.9,85.0 503.8,95.0 509.6,85.0 512.5,90.0 530.0,90.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="495.0" y="75.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 Ω</text>
+<polyline points="460.0,138.0 477.5,138.0 480.4,143.0 486.2,133.0 492.1,143.0 497.9,133.0 503.8,143.0 509.6,133.0 512.5,138.0 530.0,138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="495.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 Ω</text>
+<polyline points="460.0,190.0 477.5,190.0 480.4,195.0 486.2,185.0 492.1,195.0 497.9,185.0 503.8,195.0 509.6,185.0 512.5,190.0 530.0,190.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="495.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 Ω</text>
+<line x1="530.0" y1="90.0" x2="530.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="530.0" cy="138.0" r="3" fill="currentColor"/>
+<circle cx="530.0" cy="90.0" r="3" fill="currentColor"/>
+<circle cx="530.0" cy="190.0" r="3" fill="currentColor"/></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-three-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-2-13';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-46';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2017_2', '13')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '46')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC...', 'A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC voltage input is $V_{dc}$. The peak of the fundamental component of the phase voltage is
-', '**Idea:** The phase voltage is a six-step wave (levels $\pm V_{dc}/3$, $\pm2V_{dc}/3$). Its fundamental equals that of the pole voltage.
+    VALUES (subj, tid, 'NUMERICAL', 'The 3-phase modulating waveforms ($va(t)$, $vb(t)$ and $vc(t)$), used in sinusoidal PWM in a Voltage Source Inverter (VSI) are $va(t) = 0.8\sin(\omega t)$ V...', 'The 3-phase modulating waveforms ($v_a(t)$, $v_b(t)$ and $v_c(t)$), used in sinusoidal PWM in a Voltage Source Inverter (VSI) are
 
-**Steps:** Pole voltage is a square wave $\pm V_{dc}/2$ → fundamental peak $\dfrac4\pi\cdot\dfrac{V_{dc}}{2} = $ **$\dfrac{2V_{dc}}{\pi}$**.
+$v_a(t) = 0.8\sin(\omega t)$ V
 
-**Trap:** $4V_{dc}/\pi$ is for a square wave of $\pm V_{dc}$.
+$v_b(t) = 0.8\sin\left(\omega t - \dfrac{2\pi}{3}\right)$ V
 
-**Also remember:** fundamental line voltage peak $= \sqrt3\cdot2V_{dc}/\pi = 1.1V_{dc}$.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-13', 'PYQ') RETURNING id INTO qid;
+$v_c(t) = 0.8\sin\left(\omega t + \dfrac{2\pi}{3}\right)$ V
+
+where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulating waveforms are compared with a 10 kHz triangular carrier whose magnitude varies between +1 and −1. The VSI has a DC link voltage of 600 V and feeds a star connected motor. The per phase fundamental RMS motor voltage, in volts, is closest to
+', '**Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 9, which is this question.
+
+1. $m_a = 0.8$. Phase fundamental peak $= m_a\dfrac{V_{dc}}{2} = 0.8 \times 300 = 240$ V.
+2. rms $= 240/\sqrt2 = 169.71$ V.
+
+**Trap:** 424.26 V is $600/\sqrt2$ (the whole dc link taken as the peak); 212.13 V is $300/\sqrt2$ (the 0.8 forgotten).
+
+**Answer: (A) 169.71.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-46', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC...'), stem_md = 'A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC voltage input is $V_{dc}$. The peak of the fundamental component of the phase voltage is
-', solution_md = '**Idea:** The phase voltage is a six-step wave (levels $\pm V_{dc}/3$, $\pm2V_{dc}/3$). Its fundamental equals that of the pole voltage.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The 3-phase modulating waveforms ($va(t)$, $vb(t)$ and $vc(t)$), used in sinusoidal PWM in a Voltage Source Inverter (VSI) are $va(t) = 0.8\sin(\omega t)$ V...'), stem_md = 'The 3-phase modulating waveforms ($v_a(t)$, $v_b(t)$ and $v_c(t)$), used in sinusoidal PWM in a Voltage Source Inverter (VSI) are
 
-**Steps:** Pole voltage is a square wave $\pm V_{dc}/2$ → fundamental peak $\dfrac4\pi\cdot\dfrac{V_{dc}}{2} = $ **$\dfrac{2V_{dc}}{\pi}$**.
+$v_a(t) = 0.8\sin(\omega t)$ V
 
-**Trap:** $4V_{dc}/\pi$ is for a square wave of $\pm V_{dc}$.
+$v_b(t) = 0.8\sin\left(\omega t - \dfrac{2\pi}{3}\right)$ V
 
-**Also remember:** fundamental line voltage peak $= \sqrt3\cdot2V_{dc}/\pi = 1.1V_{dc}$.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+$v_c(t) = 0.8\sin\left(\omega t + \dfrac{2\pi}{3}\right)$ V
+
+where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulating waveforms are compared with a 10 kHz triangular carrier whose magnitude varies between +1 and −1. The VSI has a DC link voltage of 600 V and feeds a star connected motor. The per phase fundamental RMS motor voltage, in volts, is closest to
+', solution_md = '**Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 9, which is this question.
+
+1. $m_a = 0.8$. Phase fundamental peak $= m_a\dfrac{V_{dc}}{2} = 0.8 \times 300 = 240$ V.
+2. rms $= 240/\sqrt2 = 169.71$ V.
+
+**Trap:** 424.26 V is $600/\sqrt2$ (the whole dc link taken as the peak); 212.13 V is $300/\sqrt2$ (the 0.8 forgotten).
+
+**Answer: (A) 169.71.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('46');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{V_{dc}}{\pi}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{2V_{dc}}{\pi}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{3V_{dc}}{\pi}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{4V_{dc}}{\pi}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '169.71', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '300.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '424.26', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '212.13', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-three-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2022-60';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2022', '60')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 3-phase grid-connected voltage source converter with DC link voltage of 1000 V is switched using sinusoidal Pulse Width Modulation (PWM) technique. If the...', 'A 3-phase grid-connected voltage source converter with DC link voltage of 1000 V is switched using sinusoidal Pulse Width Modulation (PWM) technique. If the grid phase current is 10 A and the 3-phase complex power supplied by the converter is given by $(-4000 - j3000)$ VA, then the modulation index used in sinusoidal PWM is ___________. (round off to two decimal places)
+', '**Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 10, which is this question.
+
+1. $|S| = 5000$ VA, so $V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak 235.7 V.
+2. $m_a = \dfrac{235.7}{1000/2} = 0.47$.
+
+**Trap:** using the line voltage gives 0.82.
+
+**Answer: 0.47.** *(Our solution.)*
+', 'READY', 'NAT', 0.46, 0.48, 2, 'UNVERIFIED', 'gate-2022-60', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase grid-connected voltage source converter with DC link voltage of 1000 V is switched using sinusoidal Pulse Width Modulation (PWM) technique. If the...'), stem_md = 'A 3-phase grid-connected voltage source converter with DC link voltage of 1000 V is switched using sinusoidal Pulse Width Modulation (PWM) technique. If the grid phase current is 10 A and the 3-phase complex power supplied by the converter is given by $(-4000 - j3000)$ VA, then the modulation index used in sinusoidal PWM is ___________. (round off to two decimal places)
+', solution_md = '**Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 10, which is this question.
+
+1. $|S| = 5000$ VA, so $V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak 235.7 V.
+2. $m_a = \dfrac{235.7}{1000/2} = 0.47$.
+
+**Trap:** using the line voltage gives 0.82.
+
+**Answer: 0.47.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 0.46, nat_max = 0.48, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '60', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('60');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.47', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.58', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.82', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-csi-ups';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-20';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -21232,23 +25163,25 @@ The average output voltage of the chopper will be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '"Six MOSFETs connected in a bridge configuration (having no other power device) MUST be operated as a Voltage Source Inverter (VSI)". This statement is', '"Six MOSFETs connected in a bridge configuration (having no other power device) MUST be operated as a Voltage Source Inverter (VSI)". This statement is
-', '**Idea:** A CSI needs switches that block **reverse** voltage; a MOSFET has a built-in body diode across it.
+', '**Idea used:** see *Current source inverters, resonant converters and UPS → Voltage source and current source inverters*, Worked example 1, which is this question.
 
-**Steps:** The body diode conducts in reverse, so the bridge cannot block reverse voltage: it can only be a **VSI**. **(B)**.
+1. A CSI needs switches that block reverse voltage. A MOSFET has a built-in body diode across it, which conducts in reverse.
+2. So a bridge of bare MOSFETs can only be a VSI, where anti-parallel diodes are wanted.
 
-**Trap:** Being voltage-driven at the gate has nothing to do with VSI/CSI.
+**Trap:** (A) is a true fact about MOSFETs but not the reason.
 
-**Also remember:** a VSI needs anti-parallel diodes (for reactive current); a CSI needs series diodes or reverse-blocking switches.
+**Answer: (B).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"Six MOSFETs connected in a bridge configuration (having no other power device) MUST be operated as a Voltage Source Inverter (VSI)". This statement is'), stem_md = '"Six MOSFETs connected in a bridge configuration (having no other power device) MUST be operated as a Voltage Source Inverter (VSI)". This statement is
-', solution_md = '**Idea:** A CSI needs switches that block **reverse** voltage; a MOSFET has a built-in body diode across it.
+', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → Voltage source and current source inverters*, Worked example 1, which is this question.
 
-**Steps:** The body diode conducts in reverse, so the bridge cannot block reverse voltage: it can only be a **VSI**. **(B)**.
+1. A CSI needs switches that block reverse voltage. A MOSFET has a built-in body diode across it, which conducts in reverse.
+2. So a bridge of bare MOSFETs can only be a VSI, where anti-parallel diodes are wanted.
 
-**Trap:** Being voltage-driven at the gate has nothing to do with VSI/CSI.
+**Trap:** (A) is a true fact about MOSFETs but not the reason.
 
-**Also remember:** a VSI needs anti-parallel diodes (for reactive current); a CSI needs series diodes or reverse-blocking switches.
+**Answer: (B).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21260,9 +25193,9 @@ The average output voltage of the chopper will be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'False, because MOSFETs can be operated as excellent constant current sources in the saturation region', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-csi-ups');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-csi-ups';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -21274,23 +25207,25 @@ The average output voltage of the chopper will be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Force-commutated current source inverters need', 'Force-commutated current source inverters need
-', '**Idea:** In a CSI the current is fixed by a big DC-link inductor; to turn off a thyristor we need a reverse voltage.
+', '**Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 2, which is this question.
 
-**Steps:** **Capacitors** charged in each cycle provide that reverse voltage (auto-sequential commutated inverter).
+1. A thyristor turns off only when a reverse voltage is held across it for its turn-off time.
+2. In a CSI, capacitors charged by the link current supply that reverse voltage (the auto-sequential commutated inverter).
 
-**Trap:** The big inductor is the DC source, not the commutating element.
+**Trap:** the big inductor is the current source, not the commutating element; the diodes only isolate the capacitors.
 
-**Also remember:** a CSI is naturally short-circuit proof.
+**Answer: (A).** *(APDCL 2023 key.)*
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Force-commutated current source inverters need'), stem_md = 'Force-commutated current source inverters need
-', solution_md = '**Idea:** In a CSI the current is fixed by a big DC-link inductor; to turn off a thyristor we need a reverse voltage.
+', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 2, which is this question.
 
-**Steps:** **Capacitors** charged in each cycle provide that reverse voltage (auto-sequential commutated inverter).
+1. A thyristor turns off only when a reverse voltage is held across it for its turn-off time.
+2. In a CSI, capacitors charged by the link current supply that reverse voltage (the auto-sequential commutated inverter).
 
-**Trap:** The big inductor is the DC source, not the commutating element.
+**Trap:** the big inductor is the current source, not the commutating element; the diodes only isolate the capacitors.
 
-**Also remember:** a CSI is naturally short-circuit proof.
+**Answer: (A).** *(APDCL 2023 key.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '25', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21302,133 +25237,253 @@ The average output voltage of the chopper will be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'only resistors for their commutation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-csi-ups');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-25';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-csi-ups';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-44';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2019', '25')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2009', '44')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental...', 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental rms component of output voltage to be 75 % of DC voltage, the required pulse width in degrees is
-', '**Idea:** $V_{1,rms} = \dfrac{4V_{dc}}{\pi\sqrt2}\sin\dfrac{w}{2} = 0.9V_{dc}\sin\dfrac w2$.
+    VALUES (subj, tid, 'NUMERICAL', 'The Current Source Inverter shown in figure is operated by alternately turning on thyristor pairs ($T1$, $T2$) and ($T3$, $T4$). If the load is purely...', 'The Current Source Inverter shown in figure is operated by alternately turning on thyristor pairs ($T_1$, $T_2$) and ($T_3$, $T_4$). If the load is purely resistive, the theoretical maximum output frequency obtainable will be
 
-**Steps:** $\sin\dfrac w2 = 0.75/0.9 = 0.833$ → $\dfrac w2 = 56.4^\circ$ → $w = $ **112.9°**.
+![A current source inverter: a 10 A current source feeds the top rail. Left side from top to bottom: thyristor T1, diode D1, the left load terminal, diode D4, thyristor T4. Right side: T3, D3, the right load terminal, D2, T2. A 0.1 uF capacitor joins the T1 and T3 cathode nodes, another 0.1 uF capacitor joins the D4 and D2 anode nodes; a 10 ohm load is between the two load terminals.](fig:q-gate2009-44)
+', '**Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 3, which is this question.
 
-**Trap:** Forgetting to double the half-angle.
+1. Each commutation is the 0.1 µF capacitor charging and discharging through the 10 Ω load: time constant $RC = 1$ µs.
+2. Taking each half cycle as at least one time constant: $f_{max} = \dfrac{1}{2RC} = \dfrac{1}{2\ \mu\text{s}} = 500$ kHz.
 
-**Also remember:** full square wave ($w = 180^\circ$) gives the maximum, 0.9.
-', 'READY', 'NAT', 112, 114, 1, 'UNVERIFIED', 'gate-2019-25', 'PYQ') RETURNING id INTO qid;
+**Note:** this is the simple textbook model the question expects; GATE 2009 has no answer key in our copy, and a fuller analysis of the commutation gives a lower limit.
+
+**Answer: (C) 500 kHz.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2009-44', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental...'), stem_md = 'The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental rms component of output voltage to be 75 % of DC voltage, the required pulse width in degrees is
-', solution_md = '**Idea:** $V_{1,rms} = \dfrac{4V_{dc}}{\pi\sqrt2}\sin\dfrac{w}{2} = 0.9V_{dc}\sin\dfrac w2$.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Current Source Inverter shown in figure is operated by alternately turning on thyristor pairs ($T1$, $T2$) and ($T3$, $T4$). If the load is purely...'), stem_md = 'The Current Source Inverter shown in figure is operated by alternately turning on thyristor pairs ($T_1$, $T_2$) and ($T_3$, $T_4$). If the load is purely resistive, the theoretical maximum output frequency obtainable will be
 
-**Steps:** $\sin\dfrac w2 = 0.75/0.9 = 0.833$ → $\dfrac w2 = 56.4^\circ$ → $w = $ **112.9°**.
+![A current source inverter: a 10 A current source feeds the top rail. Left side from top to bottom: thyristor T1, diode D1, the left load terminal, diode D4, thyristor T4. Right side: T3, D3, the right load terminal, D2, T2. A 0.1 uF capacitor joins the T1 and T3 cathode nodes, another 0.1 uF capacitor joins the D4 and D2 anode nodes; a 10 ohm load is between the two load terminals.](fig:q-gate2009-44)
+', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 3, which is this question.
 
-**Trap:** Forgetting to double the half-angle.
+1. Each commutation is the 0.1 µF capacitor charging and discharging through the 10 Ω load: time constant $RC = 1$ µs.
+2. Taking each half cycle as at least one time constant: $f_{max} = \dfrac{1}{2RC} = \dfrac{1}{2\ \mu\text{s}} = 500$ kHz.
 
-**Also remember:** full square wave ($w = 180^\circ$) gives the maximum, 0.9.
-', status = 'READY', answer_type = 'NAT', nat_min = 112, nat_max = 114, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Note:** this is the simple textbook model the question expects; GATE 2009 has no answer key in our copy, and a fuller analysis of the commutation gives a lower limit.
+
+**Answer: (C) 500 kHz.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2009-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('44');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '90.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '112.9', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '120.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '135.4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '125 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '250 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '500 kHz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2009-44', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 310">
+<line x1="90.0" y1="30.0" x2="380.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="290.0" x2="380.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="380" cy="160" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="380.0" y1="169.6" x2="380.0" y2="149.6" stroke="currentColor" stroke-width="1.3"/><polygon points="380.0,149.6 382.4,155.1 377.6,155.1" fill="currentColor"/>
+<line x1="380.0" y1="30.0" x2="380.0" y2="144.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="176.0" x2="380.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="402.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 A</text>
+<line x1="90.0" y1="30.0" x2="90.0" y2="47.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="62.2" x2="90.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="81.6,47.8 98.4,47.8 90.0,62.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="81.6" y1="62.2" x2="98.4" y2="62.2" stroke="currentColor" stroke-width="1.8"/><line x1="81.6" y1="62.2" x2="75.6" y2="68.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="80.0" x2="90.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="90.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="90.0" y1="90.0" x2="90.0" y2="117.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="132.2" x2="90.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="81.6,117.8 98.4,117.8 90.0,132.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="81.6" y1="132.2" x2="98.4" y2="132.2" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="90.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="90.0" y1="160.0" x2="90.0" y2="187.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="202.2" x2="90.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="81.6,187.8 98.4,187.8 90.0,202.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="81.6" y1="202.2" x2="98.4" y2="202.2" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="90.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="90.0" y1="240.0" x2="90.0" y2="257.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="272.2" x2="90.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="81.6,257.8 98.4,257.8 90.0,272.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="81.6" y1="272.2" x2="98.4" y2="272.2" stroke="currentColor" stroke-width="1.8"/><line x1="81.6" y1="272.2" x2="75.6" y2="278.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="230.0" x2="90.0" y2="240.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="56.6" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="56.6" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="56.6" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<text x="56.6" y="260.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">4</tspan></text>
+<line x1="290.0" y1="30.0" x2="290.0" y2="47.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="62.2" x2="290.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="281.6,47.8 298.4,47.8 290.0,62.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="281.6" y1="62.2" x2="298.4" y2="62.2" stroke="currentColor" stroke-width="1.8"/><line x1="281.6" y1="62.2" x2="275.6" y2="68.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="80.0" x2="290.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="290.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="290.0" y1="90.0" x2="290.0" y2="117.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="132.2" x2="290.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="281.6,117.8 298.4,117.8 290.0,132.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="281.6" y1="132.2" x2="298.4" y2="132.2" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="290.0" cy="160.0" r="3" fill="currentColor"/>
+<line x1="290.0" y1="160.0" x2="290.0" y2="187.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="202.2" x2="290.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="281.6,187.8 298.4,187.8 290.0,202.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="281.6" y1="202.2" x2="298.4" y2="202.2" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="290.0" cy="230.0" r="3" fill="currentColor"/>
+<line x1="290.0" y1="240.0" x2="290.0" y2="257.8" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="272.2" x2="290.0" y2="290.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="281.6,257.8 298.4,257.8 290.0,272.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="281.6" y1="272.2" x2="298.4" y2="272.2" stroke="currentColor" stroke-width="1.8"/><line x1="281.6" y1="272.2" x2="275.6" y2="278.2" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="230.0" x2="290.0" y2="240.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="256.6" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="256.6" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="9">3</tspan></text>
+<text x="256.6" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">D<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<text x="256.6" y="260.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<line x1="90.0" y1="90.0" x2="186.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="79.0" x2="186.0" y2="101.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="194.0" y1="79.0" x2="194.0" y2="101.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="194.0" y1="90.0" x2="290.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="190.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.1 μF</text>
+<text x="204.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="90.0" y1="230.0" x2="186.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="219.0" x2="186.0" y2="241.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="194.0" y1="219.0" x2="194.0" y2="241.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="194.0" y1="230.0" x2="290.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="190.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.1 μF</text>
+<text x="176.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="204.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="90.0" y1="160.0" x2="160.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="160.0" y="149.0" width="60.0" height="22.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="190.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="220.0" y1="160.0" x2="290.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-csi-ups');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2017-1-24';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-csi-ups';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-82';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '24')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '82')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'In a single-phase full-bridge converter (switches S1–S4) fed from 220 V DC, the switches are controlled such that the load voltage $vo(t)$ is a 400 Hz...', 'In a single-phase full-bridge converter (switches S1–S4) fed from 220 V DC, the switches are controlled such that the load voltage $v_o(t)$ is a 400 Hz square wave. The RMS value of the fundamental component of $v_o(t)$ in volts is
-', '**Idea:** Full-bridge square wave $\pm V_{dc}$: fundamental rms $= 0.9V_{dc}$.
+    VALUES (subj, tid, 'THEORY', 'The converter(s) used in a static UPS work as', 'The converter(s) used in a static UPS work as
+', '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 5, which is this question.
 
-**Steps:** $0.9\times220 = $ **198 V**. (Frequency does not matter.)
+1. The mains-side converter is a rectifier (it also charges the battery).
+2. The load-side converter is an inverter that makes ac from the dc link.
 
-**Trap:** 220 V is the rms of the whole square wave.
-
-**Also remember:** $0.9 = \dfrac{2\sqrt2}{\pi}$.
-', 'READY', 'NAT', 197, 199, 1, 'UNVERIFIED', 'gate-2017-1-24', 'PYQ') RETURNING id INTO qid;
+**Answer: (C).** *(UTO 2025 key.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-82', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single-phase full-bridge converter (switches S1–S4) fed from 220 V DC, the switches are controlled such that the load voltage $vo(t)$ is a 400 Hz...'), stem_md = 'In a single-phase full-bridge converter (switches S1–S4) fed from 220 V DC, the switches are controlled such that the load voltage $v_o(t)$ is a 400 Hz square wave. The RMS value of the fundamental component of $v_o(t)$ in volts is
-', solution_md = '**Idea:** Full-bridge square wave $\pm V_{dc}$: fundamental rms $= 0.9V_{dc}$.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The converter(s) used in a static UPS work as'), stem_md = 'The converter(s) used in a static UPS work as
+', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 5, which is this question.
 
-**Steps:** $0.9\times220 = $ **198 V**. (Frequency does not matter.)
+1. The mains-side converter is a rectifier (it also charges the battery).
+2. The load-side converter is an inverter that makes ac from the dc link.
 
-**Trap:** 220 V is the rms of the whole square wave.
-
-**Also remember:** $0.9 = \dfrac{2\sqrt2}{\pi}$.
-', status = 'READY', answer_type = 'NAT', nat_min = 197, nat_max = 199, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: (C).** *(UTO 2025 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '82', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '99', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '155.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '198', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '220', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'rectifier', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'inverter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both inverter and rectifier', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-csi-ups');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-single-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-22';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-csi-ups';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-83';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2020', '22')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '83')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave scheme: the output is zero for an angle σ on each side of...', 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave scheme: the output is zero for an angle σ on each side of every zero crossing, and ±100 V in between. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is
-', '**Idea:** For this wave, harmonic $n$ is proportional to $\dfrac{\cos n\sigma}{n}$.
+    VALUES (subj, tid, 'THEORY', 'The suitable battery for UPS is', 'The suitable battery for UPS is
+', '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 6, which is this question.
 
-**Steps:** No 3rd: $\cos3\sigma = 0$ → $\sigma = 30^\circ$. Ratio $= \dfrac{|\cos150^\circ|/5}{\cos30^\circ} = \dfrac{0.866/5}{0.866} = $ **20 %**.
+1. The standard UPS battery is the sealed lead-acid type: cheap, gives large currents for minutes, and lives for years on float charge.
 
-**Trap:** Forgetting the $1/n$.
+**Trap:** Li-ion and Ni-Cd are also used today, but the key treats lead-acid as the answer, not "all of the above".
 
-**Also remember:** same as a pulse of width 120° per half cycle.
-', 'READY', 'NAT', 19.9, 20.1, 1, 'UNVERIFIED', 'gate-2020-22', 'PYQ') RETURNING id INTO qid;
+**Answer: (C) lead-acid.** *(UTO 2025 key.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-83', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave scheme: the output is zero for an angle σ on each side of...'), stem_md = 'A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave scheme: the output is zero for an angle σ on each side of every zero crossing, and ±100 V in between. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is
-', solution_md = '**Idea:** For this wave, harmonic $n$ is proportional to $\dfrac{\cos n\sigma}{n}$.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The suitable battery for UPS is'), stem_md = 'The suitable battery for UPS is
+', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 6, which is this question.
 
-**Steps:** No 3rd: $\cos3\sigma = 0$ → $\sigma = 30^\circ$. Ratio $= \dfrac{|\cos150^\circ|/5}{\cos30^\circ} = \dfrac{0.866/5}{0.866} = $ **20 %**.
+1. The standard UPS battery is the sealed lead-acid type: cheap, gives large currents for minutes, and lives for years on float charge.
 
-**Trap:** Forgetting the $1/n$.
+**Trap:** Li-ion and Ni-Cd are also used today, but the key treats lead-acid as the answer, not "all of the above".
 
-**Also remember:** same as a pulse of width 120° per half cycle.
-', status = 'READY', answer_type = 'NAT', nat_min = 19.9, nat_max = 20.1, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Answer: (C) lead-acid.** *(UTO 2025 key.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '83', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('83');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '11.55', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20.00', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '33.33', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'NC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Li-ion', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'lead-acid', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-csi-ups');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe5-csi-ups';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmaegcl-2023-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAEGCL-2023', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'What will be the backup time of a UPS if it is backed by a 150 Ah, 12 V battery driving a load of 150 W?', 'What will be the backup time of a UPS if it is backed by a 150 Ah, 12 V battery driving a load of 150 W?
+', '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 7, which is this question.
+
+1. Energy stored $= 12 \times 150 = 1800$ Wh.
+2. Backup $= 1800/150 = 12$ h (ideal battery and inverter).
+
+**Answer: (C) 12 h.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What will be the backup time of a UPS if it is backed by a 150 Ah, 12 V battery driving a load of 150 W?'), stem_md = 'What will be the backup time of a UPS if it is backed by a 150 Ah, 12 V battery driving a load of 150 W?
+', solution_md = '**Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 7, which is this question.
+
+1. Energy stored $= 12 \times 150 = 1800$ Wh.
+2. Backup $= 1800/150 = 12$ h (ideal battery and inverter).
+
+**Answer: (C) 12 h.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '2', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '14 h', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '16 h', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '12 h', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 h', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-csi-ups');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-17';
@@ -21990,7 +26045,7 @@ INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELEC
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352', 'controlled-rectifiers-output-v-pf-overlap-18', 'harmonics-input-power-factor-234', 'input-power-factor-with-harmonics-distortion-factor-339', 'dual-converter-four-quadrant-20', 'dc-dc-choppers-buck-boost-19');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352', 'controlled-rectifiers-output-v-pf-overlap-18', 'harmonics-input-power-factor-234', 'input-power-factor-with-harmonics-distortion-factor-339', 'dual-converter-four-quadrant-20', 'dc-dc-choppers-buck-boost-19') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352', 'controlled-rectifiers-output-v-pf-overlap-18', 'harmonics-input-power-factor-234', 'input-power-factor-with-harmonics-distortion-factor-339', 'dual-converter-four-quadrant-20', 'dc-dc-choppers-buck-boost-19', 'inverters-21');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352', 'controlled-rectifiers-output-v-pf-overlap-18', 'harmonics-input-power-factor-234', 'input-power-factor-with-harmonics-distortion-factor-339', 'dual-converter-four-quadrant-20', 'dc-dc-choppers-buck-boost-19', 'inverters-21') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;

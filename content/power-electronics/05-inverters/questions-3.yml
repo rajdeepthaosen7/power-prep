@@ -1,0 +1,211 @@
+# Power Electronics Chapter 5 PYQs, part 3: three-phase inverters.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+
+- key: gate-2017-2-13
+  topic: pe5-three-phase
+  sources: [{code: GATE-2017_2, q: "13", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A three-phase voltage source inverter with ideal devices operating in 180° conduction mode is feeding a balanced star-connected resistive load. The DC voltage input is $V_{dc}$. The peak of the fundamental component of the phase voltage is
+  options:
+    - {label: A, md: "$\\dfrac{V_{dc}}{\\pi}$"}
+    - {label: B, md: "$\\dfrac{2V_{dc}}{\\pi}$", correct: true}
+    - {label: C, md: "$\\dfrac{3V_{dc}}{\\pi}$"}
+    - {label: D, md: "$\\dfrac{4V_{dc}}{\\pi}$"}
+  solution: |
+    **Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 1, which is this question.
+
+    1. Each pole voltage is a square wave of $\pm V_{dc}/2$: fundamental peak $\dfrac4\pi \cdot \dfrac{V_{dc}}{2} = \dfrac{2V_{dc}}{\pi}$.
+    2. The phase voltage is the pole voltage minus the neutral shift $v_{NO}$, which holds only triplen harmonics; the fundamental is unchanged.
+
+    **Trap:** $4V_{dc}/\pi$ belongs to a square wave of $\pm V_{dc}$.
+
+    **Answer: (B).** *(Official GATE 2017 key.)*
+
+- key: gate-2008-18
+  topic: pe5-three-phase
+  sources: [{code: GATE-2008, q: "18", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase Voltage Source Inverter is operated in 180° conduction mode. Which one of the following statements is true?
+  options:
+    - {label: A, md: "Both pole-voltage and line-voltage will have 3rd harmonic components"}
+    - {label: B, md: "Pole-voltage will have 3rd harmonic component but line-voltage will be free from 3rd harmonic", correct: true}
+    - {label: C, md: "Line-voltage will have 3rd harmonic component but pole-voltage will be free from 3rd harmonic"}
+    - {label: D, md: "Both pole-voltage and line-voltage will be free from 3rd harmonic components"}
+  solution: |
+    **Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 2, which is this question.
+
+    1. A pole voltage is a square wave: it has every odd harmonic, the 3rd included.
+    2. The 3rd harmonics of the three poles are in phase ($3 \times 120° = 360°$), so they cancel in the line voltage, a difference of two poles.
+
+    **Answer: (B).** *(Our solution.)*
+
+- key: gate-2005-30
+  topic: pe5-three-phase
+  sources:
+    - {code: GATE-2005, q: "30", marks: 1, primary: true}
+    - {code: APGCL-2023, q: "92", marks: 1.5}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The output voltage waveform of a three-phase square-wave inverter contains
+  options:
+    - {label: A, md: "only even harmonics"}
+    - {label: B, md: "both odd and even harmonics"}
+    - {label: C, md: "only odd harmonics", correct: true}
+    - {label: D, md: "only triplen harmonics"}
+  solution: |
+    **Idea used:** see *Three-phase inverters → The harmonics in 180° mode*, Worked example 3, which is this question.
+
+    1. Every output wave has half-wave symmetry, so there are no even harmonics.
+    2. In the line voltage even the triplens cancel; what is left is $6k \pm 1$ (5, 7, 11, 13 ...).
+
+    **Trap:** "only triplen" is the opposite of what the line voltage has.
+
+    **Answer: (C).** *(APGCL 2023 key.)*
+
+- key: gate-2012-48
+  topic: pe5-three-phase
+  sources: [{code: GATE-2012, q: "48", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Common Data for Questions 48 and 49:
+    In the 3-phase inverter circuit shown, the load is balanced and the gating scheme is 180°-conduction mode. All the switching devices are ideal.
+
+    ![A three-phase bridge of six switches, S1, S3, S5 on top and S4, S6, S2 below, fed by a dc source Vd (+ at the top). The three leg midpoints feed a balanced star load of R = 20 ohm per phase; vph is marked across one resistor.](fig:q-gate2012-48)
+
+    The rms value of load phase voltage is
+  options:
+    - {label: A, md: "106.1 V"}
+    - {label: B, md: "141.4 V", correct: true}
+    - {label: C, md: "212.2 V"}
+    - {label: D, md: "282.8 V"}
+  solution: |
+    **Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 4, which is this question.
+
+    1. The paper gives $V_d = 300$ V only in Q.49; the official key uses it here too.
+    2. Six-step phase voltage: rms $= \dfrac{\sqrt2}{3}V_d = 0.471 \times 300 = 141.4$ V.
+
+    **Trap:** 212.2 V is $V_d/\sqrt2$; the six-step wave's rms is $0.471V_d$, not $0.707V_d$.
+
+    **Answer: (B) 141.4 V.** *(Official GATE 2012 key.)*
+
+- key: gate-2012-49
+  topic: pe5-three-phase
+  sources: [{code: GATE-2012, q: "49", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    (Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.)
+
+    If the dc bus voltage $V_d$ = 300 V, the power consumed by 3-phase load is
+  options:
+    - {label: A, md: "1.5 kW"}
+    - {label: B, md: "2.0 kW"}
+    - {label: C, md: "2.5 kW"}
+    - {label: D, md: "3.0 kW", correct: true}
+  solution: |
+    **Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 5, which is this question.
+
+    1. At every instant one resistor is in series with the other two in parallel: $1.5R = 30\ \Omega$ across 300 V.
+    2. $P = 300^2/30 = 3000$ W.
+
+    **Answer: (D) 3.0 kW.** *(Official GATE 2012 key.)*
+
+- key: gate-2017-1-25
+  topic: pe5-three-phase
+  sources: [{code: GATE-2017_1, q: "25", marks: 1, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A 3-phase voltage source inverter is supplied from a 600V DC source as shown in the figure below. For a star connected resistive load of 20 Ω per phase, the load power for 120° device conduction, in kW, is __________.
+
+    ![A three-phase bridge of six IGBTs, each with an anti-parallel diode, fed by a 600 V dc source; the three leg midpoints feed a star of three 20 ohm resistors.](fig:q-gate2017-1-25)
+  nat: {min: 8.5, max: 9.5}
+  options:
+    - {label: A, md: "9", correct: true}
+    - {label: B, md: "12"}
+    - {label: C, md: "18"}
+    - {label: D, md: "27"}
+  solution: |
+    **Idea used:** see *Three-phase inverters → 120° conduction*, Worked example 8, which is this question.
+
+    1. In 120° mode only two switches conduct: two phases in series across 600 V, the third open.
+    2. $I = 600/40 = 15$ A, $P = 600 \times 15 = 9$ kW, constant.
+
+    **Trap:** 12 kW is the 180° answer ($V_{dc}^2/1.5R$).
+
+    **Answer: 9.** *(Official GATE 2017 key: 8.5 to 9.5.)*
+
+- key: gate-2025-46
+  topic: pe5-three-phase
+  sources: [{code: GATE-2025, q: "46", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The 3-phase modulating waveforms ($v_a(t)$, $v_b(t)$ and $v_c(t)$), used in sinusoidal PWM in a Voltage Source Inverter (VSI) are
+
+    $v_a(t) = 0.8\sin(\omega t)$ V
+
+    $v_b(t) = 0.8\sin\left(\omega t - \dfrac{2\pi}{3}\right)$ V
+
+    $v_c(t) = 0.8\sin\left(\omega t + \dfrac{2\pi}{3}\right)$ V
+
+    where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulating waveforms are compared with a 10 kHz triangular carrier whose magnitude varies between +1 and −1. The VSI has a DC link voltage of 600 V and feeds a star connected motor. The per phase fundamental RMS motor voltage, in volts, is closest to
+  options:
+    - {label: A, md: "169.71", correct: true}
+    - {label: B, md: "300.00"}
+    - {label: C, md: "424.26"}
+    - {label: D, md: "212.13"}
+  solution: |
+    **Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 9, which is this question.
+
+    1. $m_a = 0.8$. Phase fundamental peak $= m_a\dfrac{V_{dc}}{2} = 0.8 \times 300 = 240$ V.
+    2. rms $= 240/\sqrt2 = 169.71$ V.
+
+    **Trap:** 424.26 V is $600/\sqrt2$ (the whole dc link taken as the peak); 212.13 V is $300/\sqrt2$ (the 0.8 forgotten).
+
+    **Answer: (A) 169.71.** *(Our solution.)*
+
+- key: gate-2022-60
+  topic: pe5-three-phase
+  sources: [{code: GATE-2022, q: "60", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 3-phase grid-connected voltage source converter with DC link voltage of 1000 V is switched using sinusoidal Pulse Width Modulation (PWM) technique. If the grid phase current is 10 A and the 3-phase complex power supplied by the converter is given by $(-4000 - j3000)$ VA, then the modulation index used in sinusoidal PWM is ___________. (round off to two decimal places)
+  nat: {min: 0.46, max: 0.48}
+  options:
+    - {label: A, md: "0.33"}
+    - {label: B, md: "0.47", correct: true}
+    - {label: C, md: "0.58"}
+    - {label: D, md: "0.82"}
+  solution: |
+    **Idea used:** see *Three-phase inverters → Three-phase sinusoidal PWM*, Worked example 10, which is this question.
+
+    1. $|S| = 5000$ VA, so $V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak 235.7 V.
+    2. $m_a = \dfrac{235.7}{1000/2} = 0.47$.
+
+    **Trap:** using the line voltage gives 0.82.
+
+    **Answer: 0.47.** *(Our solution.)*

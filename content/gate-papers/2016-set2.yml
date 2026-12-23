@@ -835,7 +835,7 @@ questions:
     type: NAT
     nat: {min: 23, max: 25}
     difficulty: 2
-    topic: inverters-21
+    topic: pe5-three-phase
     stem: |
       A three-phase Voltage Source Inverter (VSI) as shown in the figure is feeding a delta connected resistive load of 30 Ω/phase. If it
       is fed from a 600 V battery, with 180° conduction of solid-state devices, the power consumed by the load, in kW, is __________.
@@ -893,7 +893,7 @@ questions:
     type: NAT
     nat: {min: 9.1, max: 9.3}
     difficulty: 2
-    topic: inverters-21
+    topic: pe5-three-phase
     stem: |
       A single-phase bi-directional voltage source converter (VSC) is shown in the figure below. All devices are ideal. It is used to
       charge a battery at 400 V with power of 5 kW from a source $V_s$ = 220 V (rms), 50 Hz sinusoidal AC mains at unity p.f. If its AC
