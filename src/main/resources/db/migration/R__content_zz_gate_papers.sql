@@ -7075,7 +7075,7 @@ operate at 0.75 A. The CTs have a ratio of 1000 : 5. What percentage of the alte
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1998', '2.5')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1998', '2.5'), ('APGCL-2023', '41')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps6-travelling-waves' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1998-q2.5: unknown topic ps6-travelling-waves'; END IF;
@@ -7093,6 +7093,9 @@ through the cable is
 **Check:** waves in a cable travel at roughly half the speed of light ($3\times10^8$ m/s), so about $1.6\times10^8$ m/s is right.
 
 **Answer: (B) 159.24 m/μs.**
+
+**APGCL 2023 Q41** asks the same question with the options in another order (159.24 m/ms in place of 159.24 m/s);
+there the right option is (D) 159.24 m/μs.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A cable has the following characteristics: L = 0.201 μH/m and C = 196.2 pF/m. The velocity of wave propagation through the cable is'), stem_md = 'A cable has the following characteristics: L = 0.201 μH/m and C = 196.2 pF/m. The velocity of wave propagation
@@ -7105,9 +7108,13 @@ through the cable is
 **Check:** waves in a cable travel at roughly half the speed of light ($3\times10^8$ m/s), so about $1.6\times10^8$ m/s is right.
 
 **Answer: (B) 159.24 m/μs.**
+
+**APGCL 2023 Q41** asks the same question with the options in another order (159.24 m/ms in place of 159.24 m/s);
+there the right option is (D) 159.24 m/μs.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.5', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '41', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '32 m/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '159.24 m/μs', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -7163,7 +7170,7 @@ induced voltage in each turn is 2 V (rms). The emf of the whole winding is
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-1998', '2.8')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-1998', '2.8'), ('APGCL-2023', '24')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-starting-control-braking' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1998-q2.8: unknown topic em2-starting-control-braking'; END IF;
@@ -7196,6 +7203,7 @@ stalling torque to the full load torque when a resistance of 1 Ω is connected i
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '24', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '12', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -10841,7 +10849,7 @@ the right half of the s-plane is
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2000', '2.24')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2000', '2.24'), ('APGCL-2023', '52')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct2-second-order' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q2.24: unknown topic ct2-second-order'; END IF;
@@ -10874,6 +10882,7 @@ step-input response of the system is approximately equal to
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '52', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -10885,7 +10894,7 @@ step-input response of the system is approximately equal to
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2000', '2.25')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2000', '2.25'), ('APGCL-2023', '60')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct6-lead-lag' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q2.25: unknown topic ct6-lead-lag'; END IF;
@@ -10914,6 +10923,7 @@ step-input response of the system is approximately equal to
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.25', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '60', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '52 deg at 4 rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '52 deg at 10 rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -11394,7 +11404,7 @@ is read as tied to VCC. (If input 3 were 0, f would be $x \oplus y$, which is no
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.22')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.22'), ('APGCL-2023', '75')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad7-basics' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2001-q1.22: unknown topic ad7-basics'; END IF;
@@ -11423,6 +11433,7 @@ connected as an amplifier with a closed-loop gain of 100, then the new upper cut
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q1.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '75', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -32373,7 +32384,7 @@ voltage 311 V; 80.8° is the other angle of the triangle.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q49')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+      WHERE (s.code, qs.q_no) IN (('GATE-2016', 'S2-Q49'), ('APGCL-2023', '62')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'state-space-82' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2016-s2-q49: unknown topic state-space-82'; END IF;
@@ -32410,6 +32421,7 @@ response $x(t)$ of the system due to initial condition $x(0) = \alpha$ is
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q49', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '62', qid, 1, FALSE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$e^{\lambda_1 t}\alpha$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$e^{\lambda_2 t}\beta$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

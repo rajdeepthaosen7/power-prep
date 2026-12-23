@@ -1,0 +1,31 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: aegcl-2023-34
+  topic: ps9-ybus
+  sources:
+  - {code: AEGCL-2023, q: '34', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In the network as shown in Fig. 6, the marked parameters are p.u. impedances. The bus admittance matrix of the network is
+
+    ![Bus 1 to ground through 0.2 p.u., bus 1 to bus 2 through 0.2 p.u.](fig:q-aegcl2023-34)
+  options:
+  - {label: A, md: '$\begin{bmatrix} 10 & -5 \\ -5 & 5 \end{bmatrix}$', correct: true}
+  - {label: B, md: '$\begin{bmatrix} 5 & -5 \\ -5 & 10 \end{bmatrix}$'}
+  - {label: C, md: '$\begin{bmatrix} -10 & 5 \\ 5 & -5 \end{bmatrix}$'}
+  - {label: D, md: '$\begin{bmatrix} -5 & 5 \\ 5 & -10 \end{bmatrix}$'}
+  solution: |
+    **Idea:** $Y_{ii}$ = sum of all admittances joined to bus $i$; $Y_{ij}$ = minus the admittance between buses $i$ and $j$.
+
+    **Steps:**
+    1. Each element is 0.2 p.u., so each admittance is $1/0.2 = 5$ p.u.
+    2. Bus 1 has two elements on it (to ground and to bus 2): $Y_{11} = 5 + 5 = 10$.
+    3. Bus 2 has only the line to bus 1: $Y_{22} = 5$.
+    4. $Y_{12} = Y_{21} = -5$. So $Y_{bus} = \begin{bmatrix} 10 & -5 \\ -5 & 5 \end{bmatrix}$ **(A)**.
+
+    **Trap:** (B) swaps the two buses; the element to ground is at bus 1, so bus 1 gets the bigger diagonal. (C) and (D) have the signs the wrong way round: diagonal terms are positive, off-diagonal terms negative.
+
+    **Also remember:** if the 0.2 values are reactances (j0.2), every entry simply carries $-j$: $Y_{11} = -j10$, $Y_{12} = +j5$. The paper drops the $j$.

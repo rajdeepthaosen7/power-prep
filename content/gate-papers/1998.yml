@@ -188,6 +188,7 @@ questions:
       **Answer: (C) $n^2R$.**
   - n: "2.5"
     marks: 2
+    also: [{code: APGCL-2023, q: "41", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ps6-travelling-waves
@@ -209,6 +210,9 @@ questions:
       **Check:** waves in a cable travel at roughly half the speed of light ($3\times10^8$ m/s), so about $1.6\times10^8$ m/s is right.
 
       **Answer: (B) 159.24 m/μs.**
+
+      **APGCL 2023 Q41** asks the same question with the options in another order (159.24 m/ms in place of 159.24 m/s);
+      there the right option is (D) 159.24 m/μs.
   - n: "2.7"
     marks: 2
     type: MCQ
@@ -234,6 +238,7 @@ questions:
       **Answer: (D) 1.273T volt.**
   - n: "2.8"
     marks: 2
+    also: [{code: APGCL-2023, q: "24", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: em2-starting-control-braking

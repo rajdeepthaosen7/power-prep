@@ -1,0 +1,32 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: aegcl-2023-39
+  topic: ps6-long-line
+  sources:
+  - {code: GATE-2007, q: '27', marks: 2, primary: true}
+  - {code: AEGCL-2023, q: '39', marks: 1}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The total reactance and total susceptance of a lossless overhead EHV line, operating at 50 Hz, are given by 0.045 p.u. and 1.2 p.u., respectively. If the velocity of wave propagation is $3 \times 10^5$ km/s, then the approximate length of the line is
+  options:
+  - {label: A, md: '122 km'}
+  - {label: B, md: '172 km'}
+  - {label: C, md: '222 km', correct: true}
+  - {label: D, md: '272 km'}
+  solution: |
+    **Idea:** for a lossless line the total phase angle $\beta l$ can be found two ways: from the line constants, $\beta l = \sqrt{XB}$, and from the wave speed, $\beta = \omega / v$. Equate them.
+
+    **Steps:**
+    1. Total $X = \omega L l$ and total $B = \omega C l$, so $XB = \omega^2 LC\,l^2 = (\beta l)^2$. The per-unit bases cancel in the product.
+    2. $\beta l = \sqrt{0.045 \times 1.2} = \sqrt{0.054} = 0.2324$ rad.
+    3. $\beta = \dfrac{\omega}{v} = \dfrac{2\pi \times 50}{3 \times 10^5} = 1.047 \times 10^{-3}$ rad/km.
+    4. $l = \dfrac{0.2324}{1.047 \times 10^{-3}} \approx 222$ km **(C)**.
+
+    **Without a calculator:** $\sqrt{0.054} \approx 0.23$ and $\omega/v = 314/300000 \approx 1.05 \times 10^{-3}$; $0.23 / 0.00105 \approx 220$ km.
+
+    **Trap:** using $\sqrt{X/B}$ (that is the surge impedance, not the angle) leads nowhere near the options.
+
+    **Also remember:** a wave travels one wavelength (6000 km at 50 Hz) for every $2\pi$ rad of $\beta l$.

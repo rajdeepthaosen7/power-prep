@@ -222,6 +222,7 @@ questions:
       **Answer: (B) x + y.**
   - n: "1.22"
     marks: 1
+    also: [{code: APGCL-2023, q: "75", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ad7-basics

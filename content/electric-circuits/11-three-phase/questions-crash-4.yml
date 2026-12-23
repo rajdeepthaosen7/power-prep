@@ -221,6 +221,9 @@
     q: '11'
     marks: 1
     primary: true
+  - code: APGCL-2023
+    q: '3'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

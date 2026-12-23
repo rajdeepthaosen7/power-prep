@@ -6246,12 +6246,106 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-savart';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-95';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '95')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'How much current must flow in a loop of radius 1 m to produce a magnetic field of 1 mA/m?', 'How much current must flow in a loop of radius 1 m to produce a magnetic field of 1 mA/m?
+', '**Idea:** at the centre of a circular loop, Biot-Savart gives $H = \dfrac{I}{2r}$.
+
+**Steps:**
+1. $I = 2rH = 2 \times 1 \times 1\ \text{mA} = 2$ mA **(C)**.
+
+**Trap:** using the long straight wire formula $H = \dfrac{I}{2\pi r}$ gives 6.28 mA, which is not an option. A loop has $2r$, not $2\pi r$.
+
+**Also remember:** on the axis at distance $z$, $H = \dfrac{I r^2}{2(r^2 + z^2)^{3/2}}$; put $z = 0$ to get $I/2r$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-95', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'How much current must flow in a loop of radius 1 m to produce a magnetic field of 1 mA/m?'), stem_md = 'How much current must flow in a loop of radius 1 m to produce a magnetic field of 1 mA/m?
+', solution_md = '**Idea:** at the centre of a circular loop, Biot-Savart gives $H = \dfrac{I}{2r}$.
+
+**Steps:**
+1. $I = 2rH = 2 \times 1 \times 1\ \text{mA} = 2$ mA **(C)**.
+
+**Trap:** using the long straight wire formula $H = \dfrac{I}{2\pi r}$ gives 6.28 mA, which is not an option. A loop has $2r$, not $2\pi r$.
+
+**Also remember:** on the axis at distance $z$, $H = \dfrac{I r^2}{2(r^2 + z^2)^{3/2}}$; put $z = 0$ to get $I/2r$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('95');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1.0 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1.5 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.0 mA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.5 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-savart');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-ampere';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-96';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '96')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If the magnetic field intensity is $\vec H = 3\vec ax + 7y\,\vec ay + 2x\,\vec az$ A/m, what is the current density $\vec J$ in A/m²?', 'If the magnetic field intensity is $\vec H = 3\vec a_x + 7y\,\vec a_y + 2x\,\vec a_z$ A/m, what is the current density $\vec J$ in A/m²?
+', '**Idea:** Ampere''s law in point form: $\vec J = \nabla \times \vec H$.
+
+**Steps:** with $H_x = 3$, $H_y = 7y$, $H_z = 2x$:
+1. $x$-part: $\dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 0 - 0 = 0$.
+2. $y$-part: $\dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2 = -2$.
+3. $z$-part: $\dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 0 - 0 = 0$.
+4. $\vec J = -2\vec a_y$ A/m² **(A)**.
+
+**Trap:** $7y\,\vec a_y$ changes only along $y$, in its own direction, so it adds nothing to the curl (it adds to the divergence instead).
+
+**Also remember:** a field term $f(x)\vec a_z$ gives $-f''(x)\vec a_y$ in the curl.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-96', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the magnetic field intensity is $\vec H = 3\vec ax + 7y\,\vec ay + 2x\,\vec az$ A/m, what is the current density $\vec J$ in A/m²?'), stem_md = 'If the magnetic field intensity is $\vec H = 3\vec a_x + 7y\,\vec a_y + 2x\,\vec a_z$ A/m, what is the current density $\vec J$ in A/m²?
+', solution_md = '**Idea:** Ampere''s law in point form: $\vec J = \nabla \times \vec H$.
+
+**Steps:** with $H_x = 3$, $H_y = 7y$, $H_z = 2x$:
+1. $x$-part: $\dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 0 - 0 = 0$.
+2. $y$-part: $\dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2 = -2$.
+3. $z$-part: $\dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 0 - 0 = 0$.
+4. $\vec J = -2\vec a_y$ A/m² **(A)**.
+
+**Trap:** $7y\,\vec a_y$ changes only along $y$, in its own direction, so it adds nothing to the curl (it adds to the divergence instead).
+
+**Also remember:** a field term $f(x)\vec a_z$ gives $-f''(x)\vec a_y$ in the curl.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('96');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-2\vec a_y$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-7\vec a_z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$3\vec a_x$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$12\vec a_y$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-ampere');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-10';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2013', '10')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '10'), ('APGCL-2023', '97')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -6278,7 +6372,8 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '97', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10', '97');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−2', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

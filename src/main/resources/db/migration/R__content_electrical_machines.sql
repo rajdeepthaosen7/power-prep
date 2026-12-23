@@ -28245,6 +28245,56 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em1-ideal-transformer');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-starting-control-braking';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For DC shunt motors, the field excitation is kept at maximum value during starting to', 'For DC shunt motors, the field excitation is kept at maximum value during starting to
+', '**Idea:** torque $T = k\phi I_a$. With the largest flux $\phi$, the motor makes the needed starting torque with the **smallest armature current**.
+
+**Steps:**
+1. At start the back emf is zero, so only the starter resistance limits $I_a$, and $I_a^2R_a$ heating is high.
+2. Full field (field rheostat cut out) gives the most torque per ampere, so less armature current is needed to start the load.
+3. Large flux also builds up back emf $E_b = k\phi N$ quickly, so the current falls sooner.
+4. Less current for a shorter time means less heating of the armature **(C)**.
+
+**Trap:** (B) sounds right too, since the motor does speed up quickly, but the textbook reason (and the official key) is the armature current and its heating. (A) is the opposite of what happens.
+
+**Also remember:** this is why the field rheostat of a shunt motor is set to zero resistance before starting.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For DC shunt motors, the field excitation is kept at maximum value during starting to'), stem_md = 'For DC shunt motors, the field excitation is kept at maximum value during starting to
+', solution_md = '**Idea:** torque $T = k\phi I_a$. With the largest flux $\phi$, the motor makes the needed starting torque with the **smallest armature current**.
+
+**Steps:**
+1. At start the back emf is zero, so only the starter resistance limits $I_a$, and $I_a^2R_a$ heating is high.
+2. Full field (field rheostat cut out) gives the most torque per ampere, so less armature current is needed to start the load.
+3. Large flux also builds up back emf $E_b = k\phi N$ quickly, so the current falls sooner.
+4. Less current for a shorter time means less heating of the armature **(C)**.
+
+**Trap:** (B) sounds right too, since the motor does speed up quickly, but the textbook reason (and the official key) is the armature current and its heating. (A) is the opposite of what happens.
+
+**Also remember:** this is why the field rheostat of a shunt motor is set to zero resistance before starting.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'increase acceleration time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'decrease starting time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce armature heating', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'prevent voltage dip in the supply main', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
+  SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'em2-motor-types';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-16';
   IF qid IS NULL THEN
