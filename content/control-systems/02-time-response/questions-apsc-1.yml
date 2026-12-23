@@ -33,3 +33,57 @@
     **Trap:** a large middle coefficient (20) looks like "overdamped", but what matters is ζ, not the number itself.
 
     **Also remember:** ζ < 1 underdamped (complex poles), ζ = 1 critical (equal real poles), ζ > 1 overdamped (two different real poles).
+
+- key: apdcl-2023-89
+  topic: ct2-second-order
+  sources:
+  - {code: APDCL-2023, q: '89', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A unity negative feedback control system has the open-loop transfer function
+
+    $$G(s)H(s) = \frac{16}{s(s + 6)}$$
+
+    The closed-loop system is
+  options:
+  - {label: A, md: 'unstable'}
+  - {label: B, md: 'underdamped, i.e., damped oscillatory', correct: true}
+  - {label: C, md: 'overdamped'}
+  - {label: D, md: 'critically damped'}
+  solution: |
+    **Idea:** closed-loop characteristic equation $1 + G(s) = 0$, then compare with $s^2 + 2\zeta\omega_n s + \omega_n^2$.
+
+    **Steps:**
+    1. $s^2 + 6s + 16 = 0$.
+    2. $\omega_n = 4$ rad/s; $2\zeta \times 4 = 6$, so $\zeta = 0.75$.
+    3. $0 < \zeta < 1$: underdamped, a damped oscillation **(B)**.
+
+    **Trap:** using the open-loop denominator $s(s + 6)$ alone gives two real poles and suggests "overdamped". Always close the loop first.
+- key: apdcl-2023-90
+  topic: ct2-first-order
+  sources:
+  - {code: APDCL-2023, q: '90', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The transfer function of a first-order system is
+
+    $$T(s) = \frac{10}{s + 5}$$
+
+    The time constant of the system is
+  options:
+  - {label: A, md: '0.2 sec', correct: true}
+  - {label: B, md: '2 sec'}
+  - {label: C, md: '5 sec'}
+  - {label: D, md: '10 sec'}
+  solution: |
+    **Idea:** write it as $\dfrac{K}{1 + sT}$; $T$ is the time constant.
+
+    **Steps:** $\dfrac{10}{s + 5} = \dfrac{2}{1 + 0.2s}$. So $T = 0.2$ s **(A)** (and the DC gain is 2).
+
+    **Trap:** the pole is at $s = -5$; the time constant is $1/5$, not 5.

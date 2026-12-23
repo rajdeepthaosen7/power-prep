@@ -26783,6 +26783,50 @@ off to the nearest integer).
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps12-equal-area';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-80';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '80')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Equal area criterion gives the information regarding', 'Equal area criterion gives the information regarding
+', '**Idea:** the equal area criterion compares the accelerating area with the decelerating area on the power-angle curve. It answers one yes-or-no question: will the machine stay in step after this disturbance?
+
+**Steps:**
+1. If the decelerating area available is at least as large as the accelerating area, the system is stable; if not, it loses synchronism.
+2. A plain stable / unstable answer is **absolute stability (B)**.
+3. It does not give δ against time (that is the swing curve, D), and it does not say how much margin is left in the way gain and phase margin do (relative stability, C).
+
+**Also remember:** it applies to one machine against an infinite bus (or two machines), with the resistance and damping ignored.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-80', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Equal area criterion gives the information regarding'), stem_md = 'Equal area criterion gives the information regarding
+', solution_md = '**Idea:** the equal area criterion compares the accelerating area with the decelerating area on the power-angle curve. It answers one yes-or-no question: will the machine stay in step after this disturbance?
+
+**Steps:**
+1. If the decelerating area available is at least as large as the accelerating area, the system is stable; if not, it loses synchronism.
+2. A plain stable / unstable answer is **absolute stability (B)**.
+3. It does not give δ against time (that is the swing curve, D), and it does not say how much margin is left in the way gain and phase margin do (relative stability, C).
+
+**Also remember:** it applies to one machine against an infinite bus (or two machines), with the resistance and damping ignored.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('80');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'stability region', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'absolute stability', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'relative stability', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'swing curves', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps12-equal-area');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps12-swing';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-85';
   IF qid IS NULL THEN
@@ -27883,6 +27927,50 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-distance');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-equipment';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-78';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '78')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Protection scheme used for loss of excitation of a very large generation unit feeding power into a grid employs', 'Protection scheme used for loss of excitation of a very large generation unit feeding power into a grid employs
+', '**Idea:** when a big generator loses its field, it keeps running as an induction generator and draws large reactive power from the grid. The impedance seen at its terminals moves into the fourth quadrant (negative reactance) of the R–X diagram.
+
+**Steps:**
+1. An **offset mho** relay is a circle placed below the origin on the −X axis. It catches exactly that moving impedance **(B)**.
+2. A percentage differential relay (D) is for internal winding faults, not for a lost field.
+3. Voltage and frequency (A, C) change too slowly and too little to be a reliable sign.
+
+**Also remember:** this is the same idea as GATE EE 2022 Q13: loss of field is detected with an offset mho relay.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-78', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Protection scheme used for loss of excitation of a very large generation unit feeding power into a grid employs'), stem_md = 'Protection scheme used for loss of excitation of a very large generation unit feeding power into a grid employs
+', solution_md = '**Idea:** when a big generator loses its field, it keeps running as an induction generator and draws large reactive power from the grid. The impedance seen at its terminals moves into the fourth quadrant (negative reactance) of the R–X diagram.
+
+**Steps:**
+1. An **offset mho** relay is a circle placed below the origin on the −X axis. It catches exactly that moving impedance **(B)**.
+2. A percentage differential relay (D) is for internal winding faults, not for a lost field.
+3. Voltage and frequency (A, C) change too slowly and too little to be a reliable sign.
+
+**Also remember:** this is the same idea as GATE EE 2022 Q13: loss of field is detected with an offset mho relay.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('78');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'undervoltage relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'offset mho relay', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'underfrequency relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'percentage differential relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-49';

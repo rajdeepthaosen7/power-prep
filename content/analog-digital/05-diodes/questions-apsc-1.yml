@@ -1,0 +1,33 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-7
+  topic: ad5-diode-circuits
+  sources:
+  - {code: APDCL-2023, q: '7', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Assume that the diode in the following figure has $V_{on} = 0.7$ V and $R_f = 0\ \Omega$:
+
+    ![2 V cell; a diode in parallel with 2 kohm; then 6 kohm](fig:q-apdcl2023-7)
+
+    The magnitude of current in the 6 kΩ resistor is equal to
+  options:
+  - {label: A, md: '0.25 mA', correct: true}
+  - {label: B, md: '0.35 mA'}
+  - {label: C, md: '0.22 mA'}
+  - {label: D, md: '0.57 mA'}
+  solution: |
+    **Idea:** guess the diode's state, solve, then check the guess. The diode is across the 2 kΩ, so it turns on only if the 2 kΩ gets more than 0.7 V.
+
+    **Steps:**
+    1. Guess: diode OFF. Then 2 kΩ and 6 kΩ are in series across 2 V: $I = \dfrac{2}{8\ \text{k}\Omega} = 0.25$ mA.
+    2. Voltage across the 2 kΩ (and so across the diode) $= 0.25 \times 2 = 0.5$ V.
+    3. 0.5 V is less than 0.7 V, so the diode really is off. The guess holds: $I = 0.25$ mA **(A)**.
+
+    **Trap:** assuming the diode is ON gives $(2 - 0.7)/6 = 0.22$ mA (C). But then the 2 kΩ would need 0.7 V across it while the circuit can only give it 0.5 V, so that guess fails.
+
+    **Also remember:** always check the guess: an ON diode must carry forward current, an OFF diode must have less than $V_{on}$ across it.

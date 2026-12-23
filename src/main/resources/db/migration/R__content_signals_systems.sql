@@ -24835,6 +24835,102 @@ The steady state value of the output of the system for a unit impulse input appl
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-lti-response';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-59';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '59')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A continuous-time LTI system is given by $$\frac{d^2y(t)}{dt^2} + 4\frac{dy(t)}{dt} + 3y(t) = 2\frac{dx(t)}{dt} + 4x(t)$$ Assuming zero initial conditions,...', 'A continuous-time LTI system is given by
+
+$$\frac{d^2y(t)}{dt^2} + 4\frac{dy(t)}{dt} + 3y(t) = 2\frac{dx(t)}{dt} + 4x(t)$$
+
+Assuming zero initial conditions, the response $y(t)$ of the above system for the input $x(t) = e^{-2t}u(t)$ is given by
+', '**Idea:** take the Laplace transform (zero initial conditions), multiply the transfer function by $X(s)$, and split into partial fractions.
+
+**Steps:**
+1. $H(s) = \dfrac{2s + 4}{s^2 + 4s + 3} = \dfrac{2(s + 2)}{(s + 1)(s + 3)}$.
+2. $X(s) = \dfrac{1}{s + 2}$. The $(s + 2)$ cancels: $Y(s) = \dfrac{2}{(s + 1)(s + 3)}$.
+3. $\dfrac{2}{(s+1)(s+3)} = \dfrac{1}{s+1} - \dfrac{1}{s+3}$.
+4. $y(t) = (e^{-t} - e^{-3t})u(t)$ **(C)**.
+
+**Quick check:** $y(0) = 0$, as it must be for a smooth start, and $y$ dies out because both poles are in the left half.
+
+**Trap:** (A) and (D) grow without limit; a stable system with a decaying input cannot do that.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-59', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A continuous-time LTI system is given by $$\frac{d^2y(t)}{dt^2} + 4\frac{dy(t)}{dt} + 3y(t) = 2\frac{dx(t)}{dt} + 4x(t)$$ Assuming zero initial conditions,...'), stem_md = 'A continuous-time LTI system is given by
+
+$$\frac{d^2y(t)}{dt^2} + 4\frac{dy(t)}{dt} + 3y(t) = 2\frac{dx(t)}{dt} + 4x(t)$$
+
+Assuming zero initial conditions, the response $y(t)$ of the above system for the input $x(t) = e^{-2t}u(t)$ is given by
+', solution_md = '**Idea:** take the Laplace transform (zero initial conditions), multiply the transfer function by $X(s)$, and split into partial fractions.
+
+**Steps:**
+1. $H(s) = \dfrac{2s + 4}{s^2 + 4s + 3} = \dfrac{2(s + 2)}{(s + 1)(s + 3)}$.
+2. $X(s) = \dfrac{1}{s + 2}$. The $(s + 2)$ cancels: $Y(s) = \dfrac{2}{(s + 1)(s + 3)}$.
+3. $\dfrac{2}{(s+1)(s+3)} = \dfrac{1}{s+1} - \dfrac{1}{s+3}$.
+4. $y(t) = (e^{-t} - e^{-3t})u(t)$ **(C)**.
+
+**Quick check:** $y(0) = 0$, as it must be for a smooth start, and $y$ dies out because both poles are in the left half.
+
+**Trap:** (A) and (D) grow without limit; a stable system with a decaying input cannot do that.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '59', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('59');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$(e^{t} - e^{3t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$(e^{-t} + e^{-3t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(e^{-t} - e^{-3t})u(t)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(e^{t} + e^{3t})u(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-definition';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-66';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '66')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Laplace transform of $f(t)$ is $\dfrac{1}{s + 2}$. Then the $f(t)$ is', 'Laplace transform of $f(t)$ is $\dfrac{1}{s + 2}$. Then the $f(t)$ is
+', '**Idea:** the standard pair $e^{-at}u(t) \leftrightarrow \dfrac{1}{s + a}$.
+
+**Steps:** with $a = 2$, $f(t) = e^{-2t}$ (for $t \ge 0$) **(C)**.
+
+**Why not the others:** $\sin 2t \leftrightarrow \dfrac{2}{s^2 + 4}$, $\cos 2t \leftrightarrow \dfrac{s}{s^2 + 4}$, $te^{-2t} \leftrightarrow \dfrac{1}{(s + 2)^2}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-66', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Laplace transform of $f(t)$ is $\dfrac{1}{s + 2}$. Then the $f(t)$ is'), stem_md = 'Laplace transform of $f(t)$ is $\dfrac{1}{s + 2}$. Then the $f(t)$ is
+', solution_md = '**Idea:** the standard pair $e^{-at}u(t) \leftrightarrow \dfrac{1}{s + a}$.
+
+**Steps:** with $a = 2$, $f(t) = e^{-2t}$ (for $t \ge 0$) **(C)**.
+
+**Why not the others:** $\sin 2t \leftrightarrow \dfrac{2}{s^2 + 4}$, $\cos 2t \leftrightarrow \dfrac{s}{s^2 + 4}$, $te^{-2t} \leftrightarrow \dfrac{1}{(s + 2)^2}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('66');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\sin(2t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\cos(2t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$e^{-2t}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$t \cdot e^{-2t}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-definition');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg5-properties';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-15';
   IF qid IS NULL THEN
@@ -25889,6 +25985,66 @@ the frequency spectrum of the sampled signal will be
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-sampling');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg7-roc';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-60';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '60')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The transfer function of a discrete-time system is given by $$H(z^{-1}) = \frac{b0}{1 - z^{-1} + a2z^{-2}}$$ where $a2$ is real. The transfer function is...', 'The transfer function of a discrete-time system is given by
+
+$$H(z^{-1}) = \frac{b_0}{1 - z^{-1} + a_2z^{-2}}$$
+
+where $a_2$ is real. The transfer function is BIBO stable if the value of $a_2$ is
+', '**Idea:** a causal discrete system is stable when both poles are inside the unit circle. Multiply by $z^2$: the poles are the roots of $z^2 - z + a_2 = 0$.
+
+**Steps (Jury''s test for $z^2 + a_1z + a_0$, here $a_1 = -1$, $a_0 = a_2$):**
+1. $|a_0| < 1$: $-1 < a_2 < 1$.
+2. $P(1) > 0$: $1 - 1 + a_2 > 0$, so $a_2 > 0$.
+3. $P(-1) > 0$: $1 + 1 + a_2 > 0$, so $a_2 > -2$.
+4. Together: $0 < a_2 < 1$. Only $a_2 = 0.5$ fits **(A)**.
+
+**Check (A):** $z^2 - z + 0.5 = 0$ gives $z = 0.5 \pm j0.5$, $|z| = 0.707 < 1$. Stable.
+**Check (B):** $a_2 = -0.75$ gives $z = 1.5$ and $-0.5$. The pole at 1.5 is outside: unstable.
+
+**Trap:** looking only at $|a_2| < 1$ would also pass (B).
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-60', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a discrete-time system is given by $$H(z^{-1}) = \frac{b0}{1 - z^{-1} + a2z^{-2}}$$ where $a2$ is real. The transfer function is...'), stem_md = 'The transfer function of a discrete-time system is given by
+
+$$H(z^{-1}) = \frac{b_0}{1 - z^{-1} + a_2z^{-2}}$$
+
+where $a_2$ is real. The transfer function is BIBO stable if the value of $a_2$ is
+', solution_md = '**Idea:** a causal discrete system is stable when both poles are inside the unit circle. Multiply by $z^2$: the poles are the roots of $z^2 - z + a_2 = 0$.
+
+**Steps (Jury''s test for $z^2 + a_1z + a_0$, here $a_1 = -1$, $a_0 = a_2$):**
+1. $|a_0| < 1$: $-1 < a_2 < 1$.
+2. $P(1) > 0$: $1 - 1 + a_2 > 0$, so $a_2 > 0$.
+3. $P(-1) > 0$: $1 + 1 + a_2 > 0$, so $a_2 > -2$.
+4. Together: $0 < a_2 < 1$. Only $a_2 = 0.5$ fits **(A)**.
+
+**Check (A):** $z^2 - z + 0.5 = 0$ gives $z = 0.5 \pm j0.5$, $|z| = 0.707 < 1$. Stable.
+**Check (B):** $a_2 = -0.75$ gives $z = 1.5$ and $-0.5$. The pole at 1.5 is outside: unstable.
+
+**Trap:** looking only at $|a_2| < 1$ would also pass (B).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '60', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('60');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−0.75', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−1.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-roc');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg7-roc';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-5';

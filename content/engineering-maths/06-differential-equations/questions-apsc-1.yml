@@ -1,0 +1,29 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: apdcl-2023-31
+  topic: de-constant-coefficients
+  sources:
+  - {code: APDCL-2023, q: '31', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The general solution of the differential equation
+
+    $$\frac{d^2y}{dx^2} + 2\frac{dy}{dx} - 5y = 0$$
+
+    in terms of arbitrary constants $K_1$ and $K_2$ is
+  options:
+  - {label: A, md: '$K_1e^{(-1+\sqrt6)x} + K_2e^{(-1-\sqrt6)x}$', correct: true}
+  - {label: B, md: '$K_1e^{(-1+\sqrt8)x} + K_2e^{(-1-\sqrt8)x}$'}
+  - {label: C, md: '$K_1e^{(-2+\sqrt6)x} + K_2e^{(-2-\sqrt6)x}$'}
+  - {label: D, md: '$K_1e^{(-2+\sqrt8)x} + K_2e^{(-2-\sqrt8)x}$'}
+  solution: |
+    **Idea:** try $y = e^{mx}$. It gives the auxiliary equation $m^2 + 2m - 5 = 0$; two real roots give $y = K_1e^{m_1x} + K_2e^{m_2x}$.
+
+    **Steps:**
+    1. $m = \dfrac{-2 \pm \sqrt{4 + 20}}{2} = \dfrac{-2 \pm \sqrt{24}}{2} = -1 \pm \sqrt6$.
+    2. So $y = K_1e^{(-1+\sqrt6)x} + K_2e^{(-1-\sqrt6)x}$ **(A)**.
+
+    **Trap:** forgetting to divide by 2: $-2 \pm \sqrt{24}$ would lead towards (C) or (D). And $\sqrt{24}/2 = \sqrt6$, not $\sqrt8$.

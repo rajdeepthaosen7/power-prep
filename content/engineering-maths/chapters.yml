@@ -138,27 +138,11 @@ chapters:
 
 # one-off fixes of earlier tagging (question re-homing), applied with the chapter plan
 fixes:
-  # APDCL 2023 Q27 and Q28: the paper text is not in this repo yet (owner's dump), so they stay as tagged skeletons
-  - {source: APDCL-2023, q: "27", topic: la-cayley-hamilton}
-  - {source: APDCL-2023, q: "28", topic: la-determinants-inverse}
   # GATE 2020 Q42: official key says "marks to all" (none of the four options is right), so it is not written up
   - {source: GATE-2020, q: "42", topic: la-orthogonal-vectors}
   # GATE 2007 Q78 (Cayley-Hamilton) is left out of the question files because two options are true and our copy has no
   # key; it is tagged here so it sits under the right topic
   - {source: GATE-2007, q: "78", topic: la-cayley-hamilton}
-  # APDCL 2023 Q29 (a definite integral) and Q32 (the chain rule): paper text not in this repo yet, so tagged skeletons
-  - {source: APDCL-2023, q: "29", topic: cal-definite-integrals}
-  - {source: APDCL-2023, q: "32", topic: cal-limits-continuity}
-  # APDCL 2023 Q35 (probability) and Q36 (binomial): paper text not in this repo yet, so tagged skeletons
-  - {source: APDCL-2023, q: "35", topic: prob-counting-basics}
-  - {source: APDCL-2023, q: "36", topic: prob-discrete-distributions}
   # GATE 2014 S3-Q27 (stacked laminations, mean and variance of the core thickness) is left out of the question files:
   # the official key's variance does not follow from the numbers given; it is tagged here so it sits under the right topic
   - {source: GATE-2014, q: "S3-Q27", topic: prob-statistics}
-  # APDCL 2023 Q30 (a line integral): paper text not in this repo yet, so a tagged skeleton
-  - {source: APDCL-2023, q: "30", topic: vec-line-integrals}
-  # APDCL 2023 Q33 (an analytic function) and Q34 (a residue): paper text not in this repo yet, so tagged skeletons
-  - {source: APDCL-2023, q: "33", topic: cv-analytic-functions}
-  - {source: APDCL-2023, q: "34", topic: cv-residues}
-  # APDCL 2023 Q31 (a differential equation): paper text not in this repo yet, so a tagged skeleton
-  - {source: APDCL-2023, q: "31", topic: de-basics}

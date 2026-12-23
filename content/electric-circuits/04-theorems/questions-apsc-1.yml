@@ -28,3 +28,36 @@
     **Trap:** the source values (5 V, 2 V, 1 A) do not matter for $R_L$; they only fix how much power that is. The opened 1 A source takes no part.
 
     **Also remember:** the maximum power is then $V_{Th}^2 / 4R_{Th}$.
+
+- key: apdcl-2023-40
+  topic: ec4-thevenin-norton
+  sources:
+  - {code: APDCL-2023, q: '40', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider all resistances of the following circuit of magnitude 2 Ω:
+
+    ![A 2 V cell and a 1 A source in a ladder of 2 ohm resistors, with terminals A and B on the right](fig:q-apdcl2023-40)
+
+    The Thevenin's equivalent voltage source and resistance across terminals A and B are
+  options:
+  - {label: A, md: '(+) 8 V and 8 Ω', correct: true}
+  - {label: B, md: '(−) 1.5 V and 3.5 Ω'}
+  - {label: C, md: '(−) 4 V and 3.5 Ω'}
+  - {label: D, md: 'None of the above'}
+  solution: |
+    **Idea:** with A–B open, no current flows in the resistor next to A. Everything else is one loop, and the 1 A source fixes the loop current.
+
+    **Steps (voltage):**
+    1. The loop is: middle node M, the top-left resistor, the left resistor, the 2 V cell, the bottom-left resistor, node N, and back up through the 1 A source. So 1 A flows round it, up through the source (N to M).
+    2. Walk from N (that is B) to M the other way round the loop. Each 2 Ω resistor carries 1 A, so each gives a 2 V rise in the walking direction, and the cell adds its 2 V too (we go from − to +).
+    3. $V_M - V_N = 2 + 2 + 2 + 2 = 8$ V. The resistor next to A carries no current, so $V_{AB} = V_M - V_N = +8$ V.
+
+    **Steps (resistance):** kill the sources: the cell becomes a short, the 1 A source an open circuit (so the middle branch drops out). From A you meet four 2 Ω resistors in series (A's own, the top-left, the left, the bottom one): $R_{Th} = 4 \times 2 = 8$ Ω.
+
+    **Answer: (A) +8 V and 8 Ω.**
+
+    **Trap:** the middle 2 Ω is in series with the current source, so it changes nothing: neither the loop current (fixed at 1 A) nor $R_{Th}$ (that branch is open once the source is killed).

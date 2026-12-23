@@ -1,0 +1,46 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-4
+  topic: me2-ac-bridges
+  sources:
+  - {code: APDCL-2023, q: '4', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which bridge is generally used to measure frequency among the following?
+  options:
+  - {label: A, md: 'Anderson bridge'}
+  - {label: B, md: "De Sauty's bridge"}
+  - {label: C, md: 'Wien bridge', correct: true}
+  - {label: D, md: 'Campbell bridge'}
+  solution: |
+    **Idea:** the Wien bridge has a series RC arm and a parallel RC arm. It balances at only one frequency, $f = \dfrac{1}{2\pi RC}$ (for equal R and C), so it can measure frequency **(C)**.
+
+    **Why not the others:**
+    - Anderson bridge: self-inductance, compared with a capacitor.
+    - De Sauty's bridge: compares two capacitances.
+    - Campbell bridge: mutual inductance.
+
+    **Also remember:** the same Wien network sets the frequency of the Wien bridge oscillator.
+- key: apdcl-2023-100
+  topic: me2-ac-bridges
+  sources:
+  - {code: APDCL-2023, q: '100', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Schering bridge can be used for
+  options:
+  - {label: A, md: 'measuring voltages'}
+  - {label: B, md: 'measuring currents'}
+  - {label: C, md: 'testing capacitors', correct: true}
+  - {label: D, md: 'protecting the circuit from temperature rises'}
+  solution: |
+    **Idea:** the Schering bridge measures a capacitor's capacitance **and its loss angle** (dissipation factor $\tan\delta$), so it is the standard bridge for testing capacitors and insulation, also at high voltage **(C)**.
+
+    **Also remember:** Maxwell and Hay bridges measure inductance (Hay for high Q coils); Wien measures frequency; Schering measures capacitance and $\tan\delta$.

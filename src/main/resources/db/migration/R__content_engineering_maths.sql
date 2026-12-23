@@ -5,6 +5,7 @@
 DO $ppimport$
 DECLARE qid int; subj int; tid int;
 BEGIN
+INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1994', 'GATE', 'GATE', 1994, 'GATE EE 1994') ON CONFLICT (code) DO NOTHING;
@@ -8046,6 +8047,114 @@ Answer: **A, B and D**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-orthogonal-vectors');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'la-cayley-hamilton';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If $A = \begin{bmatrix} 1 & 3 \\ 4 & 2 \end{bmatrix}$, then', 'If $A = \begin{bmatrix} 1 & 3 \\ 4 & 2 \end{bmatrix}$, then
+', '**Idea:** Cayley-Hamilton: every square matrix satisfies its own characteristic equation. Use it to bring any power of $A$ down to $aA + bI$.
+
+**Steps:**
+1. Characteristic equation: $\lambda^2 - (\text{trace})\lambda + \det = 0$. Trace $= 3$, $\det = 2 - 12 = -10$. So $\lambda^2 - 3\lambda - 10 = 0$.
+2. Cayley-Hamilton: $A^2 = 3A + 10I$. So (A), with $4A$, is wrong.
+3. $A^3 = A \cdot A^2 = 3A^2 + 10A = 3(3A + 10I) + 10A = 19A + 30I$. That is (B).
+4. $A^4 = A \cdot A^3 = 19A^2 + 30A = 19(3A + 10I) + 30A = 87A + 190I$. So (C), with $86A + 180I$, is wrong, and so is (D).
+
+**Answer: (B).**
+
+**Trap:** the trace is the sum of the main diagonal only ($1 + 2 = 3$), and the determinant is $1 \times 2 - 3 \times 4 = -10$. A slip in either gives the wrong (A).
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $A = \begin{bmatrix} 1 & 3 \\ 4 & 2 \end{bmatrix}$, then'), stem_md = 'If $A = \begin{bmatrix} 1 & 3 \\ 4 & 2 \end{bmatrix}$, then
+', solution_md = '**Idea:** Cayley-Hamilton: every square matrix satisfies its own characteristic equation. Use it to bring any power of $A$ down to $aA + bI$.
+
+**Steps:**
+1. Characteristic equation: $\lambda^2 - (\text{trace})\lambda + \det = 0$. Trace $= 3$, $\det = 2 - 12 = -10$. So $\lambda^2 - 3\lambda - 10 = 0$.
+2. Cayley-Hamilton: $A^2 = 3A + 10I$. So (A), with $4A$, is wrong.
+3. $A^3 = A \cdot A^2 = 3A^2 + 10A = 3(3A + 10I) + 10A = 19A + 30I$. That is (B).
+4. $A^4 = A \cdot A^3 = 19A^2 + 30A = 19(3A + 10I) + 30A = 87A + 190I$. So (C), with $86A + 180I$, is wrong, and so is (D).
+
+**Answer: (B).**
+
+**Trap:** the trace is the sum of the main diagonal only ($1 + 2 = 3$), and the determinant is $1 \times 2 - 3 \times 4 = -10$. A slip in either gives the wrong (A).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$A^2 = 4A + 10I$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$A^3 = 19A + 30I$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$A^4 = 86A + 180I$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-cayley-hamilton');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'la-determinants-inverse';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For which value of $x$, the matrix $$\begin{bmatrix} 8 & x & 0 \\ 4 & 0 & 2 \\ 12 & 6 & 0 \end{bmatrix}$$ will become singular?', 'For which value of $x$, the matrix
+
+$$\begin{bmatrix} 8 & x & 0 \\ 4 & 0 & 2 \\ 12 & 6 & 0 \end{bmatrix}$$
+
+will become singular?
+', '**Idea:** a matrix is singular when its determinant is zero.
+
+**Steps:** expand along the first row.
+1. $8\,(0 \cdot 0 - 2 \cdot 6) = 8(-12) = -96$.
+2. $-x\,(4 \cdot 0 - 2 \cdot 12) = -x(-24) = 24x$.
+3. The third term has 0 in front, so it is 0.
+4. $\det = -96 + 24x = 0$ gives $x = 4$ **(A)**.
+
+**Quick check:** put $x = 4$ back: $-96 + 24 \times 4 = 0$.
+
+**Trap:** sign of the middle term: the cofactor pattern is $+,-,+$ along a row.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For which value of $x$, the matrix $$\begin{bmatrix} 8 & x & 0 \\ 4 & 0 & 2 \\ 12 & 6 & 0 \end{bmatrix}$$ will become singular?'), stem_md = 'For which value of $x$, the matrix
+
+$$\begin{bmatrix} 8 & x & 0 \\ 4 & 0 & 2 \\ 12 & 6 & 0 \end{bmatrix}$$
+
+will become singular?
+', solution_md = '**Idea:** a matrix is singular when its determinant is zero.
+
+**Steps:** expand along the first row.
+1. $8\,(0 \cdot 0 - 2 \cdot 6) = 8(-12) = -96$.
+2. $-x\,(4 \cdot 0 - 2 \cdot 12) = -x(-24) = 24x$.
+3. The third term has 0 in front, so it is 0.
+4. $\det = -96 + 24x = 0$ gives $x = 4$ **(A)**.
+
+**Quick check:** put $x = 4$ back: $-96 + 24 \times 4 = 0$.
+
+**Trap:** sign of the middle term: the cofactor pattern is $+,-,+$ along a row.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('la-determinants-inverse');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-limits-continuity';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2017_1-26';
   IF qid IS NULL THEN
@@ -9945,6 +10054,110 @@ Official key: 1.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-algebra-tools');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-definite-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The value of $$\int{-\pi/4}^{\pi/4} x^3 \sin^4(x)\,dx$$ is', 'The value of
+
+$$\int_{-\pi/4}^{\pi/4} x^3 \sin^4(x)\,dx$$
+
+is
+', '**Idea:** over limits $-a$ to $a$, an **odd** function integrates to zero.
+
+**Steps:**
+1. $x^3$ is odd: $(-x)^3 = -x^3$.
+2. $\sin^4 x$ is even: $\sin^4(-x) = (-\sin x)^4 = \sin^4 x$.
+3. Odd × even = odd. So the integral from $-\pi/4$ to $\pi/4$ is **0**.
+4. 0 is not among (A), (B), (C), so the answer is **(D) None of the above**.
+
+**Official key:** the provisional key gives (B) 4. That cannot be right: the curve is the same size above and below the axis on the two sides, so the areas cancel to 0.
+
+**Also remember:** odd × odd = even, even × even = even, odd × even = odd. Check this before doing any integration.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apdcl-2023-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $$\int{-\pi/4}^{\pi/4} x^3 \sin^4(x)\,dx$$ is'), stem_md = 'The value of
+
+$$\int_{-\pi/4}^{\pi/4} x^3 \sin^4(x)\,dx$$
+
+is
+', solution_md = '**Idea:** over limits $-a$ to $a$, an **odd** function integrates to zero.
+
+**Steps:**
+1. $x^3$ is odd: $(-x)^3 = -x^3$.
+2. $\sin^4 x$ is even: $\sin^4(-x) = (-\sin x)^4 = \sin^4 x$.
+3. Odd × even = odd. So the integral from $-\pi/4$ to $\pi/4$ is **0**.
+4. 0 is not among (A), (B), (C), so the answer is **(D) None of the above**.
+
+**Official key:** the provisional key gives (B) 4. That cannot be right: the curve is the same size above and below the axis on the two sides, so the areas cancel to 0.
+
+**Also remember:** odd × odd = even, even × even = even, odd × even = odd. Check this before doing any integration.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apdcl-2023-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{3\pi}{4}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{\pi}{4}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-definite-integrals');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cal-partial-derivatives';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-32';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '32')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If $u = x^2 + y^2$, where $x = at^2$ and $y = 2at$, then $\dfrac{du}{dt}$ is equal to', 'If $u = x^2 + y^2$, where $x = at^2$ and $y = 2at$, then $\dfrac{du}{dt}$ is equal to
+', '**Idea:** chain rule, $\dfrac{du}{dt} = \dfrac{\partial u}{\partial x}\dfrac{dx}{dt} + \dfrac{\partial u}{\partial y}\dfrac{dy}{dt}$. Or simply put $x$ and $y$ in first.
+
+**Steps:**
+1. $u = (at^2)^2 + (2at)^2 = a^2t^4 + 4a^2t^2$.
+2. $\dfrac{du}{dt} = 4a^2t^3 + 8a^2t = 4a^2t(t^2 + 2)$ **(D)**.
+
+**Check by the chain rule:** $2x \cdot 2at + 2y \cdot 2a = 2at^2 \cdot 2at + 4at \cdot 2a = 4a^2t^3 + 8a^2t$. Same.
+
+**Trap:** (C) is only $\dfrac{\partial u}{\partial x} + \dfrac{\partial u}{\partial y}$, without the $\dfrac{dx}{dt}$ and $\dfrac{dy}{dt}$ factors.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-32', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If $u = x^2 + y^2$, where $x = at^2$ and $y = 2at$, then $\dfrac{du}{dt}$ is equal to'), stem_md = 'If $u = x^2 + y^2$, where $x = at^2$ and $y = 2at$, then $\dfrac{du}{dt}$ is equal to
+', solution_md = '**Idea:** chain rule, $\dfrac{du}{dt} = \dfrac{\partial u}{\partial x}\dfrac{dx}{dt} + \dfrac{\partial u}{\partial y}\dfrac{dy}{dt}$. Or simply put $x$ and $y$ in first.
+
+**Steps:**
+1. $u = (at^2)^2 + (2at)^2 = a^2t^4 + 4a^2t^2$.
+2. $\dfrac{du}{dt} = 4a^2t^3 + 8a^2t = 4a^2t(t^2 + 2)$ **(D)**.
+
+**Check by the chain rule:** $2x \cdot 2at + 2y \cdot 2a = 2at^2 \cdot 2at + 4at \cdot 2a = 4a^2t^3 + 8a^2t$. Same.
+
+**Trap:** (C) is only $\dfrac{\partial u}{\partial x} + \dfrac{\partial u}{\partial y}$, without the $\dfrac{dx}{dt}$ and $\dfrac{dy}{dt}$ factors.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2at(t + 2)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2x + 2y$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4a^2t(t^2 + 2)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cal-partial-derivatives');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-counting-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2006-27';
   IF qid IS NULL THEN
@@ -11361,6 +11574,102 @@ Which of the following statements is true?
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-statistics');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-counting-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-35';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '35')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A box contains 5 black and 5 red balls. Two balls are picked from the box at random one after another without replacement. The probability that both the...', 'A box contains 5 black and 5 red balls. Two balls are picked from the box at random one after another without replacement. The probability that both the balls are red is
+', '**Idea:** without replacement, the second draw has one ball fewer, so multiply the two chances.
+
+**Steps:**
+1. First ball red: $\dfrac{5}{10}$.
+2. Second ball red, given the first was red: 4 red left out of 9, so $\dfrac{4}{9}$.
+3. Both red: $\dfrac{5}{10} \times \dfrac{4}{9} = \dfrac{20}{90} = \dfrac{2}{9}$ **(A)**.
+
+**Check by counting:** $\dfrac{^5C_2}{^{10}C_2} = \dfrac{10}{45} = \dfrac{2}{9}$.
+
+**Trap:** (B) $= \frac12 \times \frac12$ is the answer **with** replacement.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-35', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A box contains 5 black and 5 red balls. Two balls are picked from the box at random one after another without replacement. The probability that both the...'), stem_md = 'A box contains 5 black and 5 red balls. Two balls are picked from the box at random one after another without replacement. The probability that both the balls are red is
+', solution_md = '**Idea:** without replacement, the second draw has one ball fewer, so multiply the two chances.
+
+**Steps:**
+1. First ball red: $\dfrac{5}{10}$.
+2. Second ball red, given the first was red: 4 red left out of 9, so $\dfrac{4}{9}$.
+3. Both red: $\dfrac{5}{10} \times \dfrac{4}{9} = \dfrac{20}{90} = \dfrac{2}{9}$ **(A)**.
+
+**Check by counting:** $\dfrac{^5C_2}{^{10}C_2} = \dfrac{10}{45} = \dfrac{2}{9}$.
+
+**Trap:** (B) $= \frac12 \times \frac12$ is the answer **with** replacement.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('35');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{2}{9}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{1}{4}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{5}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-counting-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'prob-discrete-distributions';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The random inspection of LED bulbs at the output of an LED manufacturing unit of an industry shows 10% defective bulbs. Ten bulbs are picked at random from...', 'The random inspection of LED bulbs at the output of an LED manufacturing unit of an industry shows 10% defective bulbs. Ten bulbs are picked at random from the warehouse of the industry. Assuming binomial distribution, what is the probability that exactly 2 of the picked LED bulbs are defective?
+', '**Idea:** binomial: $P(X = r) = {^nC_r}\,p^r(1-p)^{n-r}$ with $n = 10$, $p = 0.1$, $r = 2$.
+
+**Steps:**
+1. $^{10}C_2 = 45$.
+2. $p^2 = 0.01$, $(0.9)^8 = 0.4305$.
+3. $P = 45 \times 0.01 \times 0.4305 = 0.1937$ **(C)**.
+
+**Without a calculator:** $0.9^2 = 0.81$, $0.81^2 = 0.656$, $0.656^2 = 0.430$; then $0.45 \times 0.43 \approx 0.194$.
+
+**Trap:** (D) has the decimal point one place off; (A) swaps $p$ and $1 - p$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The random inspection of LED bulbs at the output of an LED manufacturing unit of an industry shows 10% defective bulbs. Ten bulbs are picked at random from...'), stem_md = 'The random inspection of LED bulbs at the output of an LED manufacturing unit of an industry shows 10% defective bulbs. Ten bulbs are picked at random from the warehouse of the industry. Assuming binomial distribution, what is the probability that exactly 2 of the picked LED bulbs are defective?
+', solution_md = '**Idea:** binomial: $P(X = r) = {^nC_r}\,p^r(1-p)^{n-r}$ with $n = 10$, $p = 0.1$, $r = 2$.
+
+**Steps:**
+1. $^{10}C_2 = 45$.
+2. $p^2 = 0.01$, $(0.9)^8 = 0.4305$.
+3. $P = 45 \times 0.01 \times 0.4305 = 0.1937$ **(C)**.
+
+**Without a calculator:** $0.9^2 = 0.81$, $0.81^2 = 0.656$, $0.656^2 = 0.430$; then $0.45 \times 0.43 \approx 0.194$.
+
+**Trap:** (D) has the decimal point one place off; (A) swaps $p$ and $1 - p$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$3.645 \times 10^{-7}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.405', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.1937', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.01937', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('prob-discrete-distributions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-gradient';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2018-12';
   IF qid IS NULL THEN
@@ -12427,6 +12736,66 @@ is __________ (up to 2 decimal places).
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-green-stokes');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'vec-line-integrals';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Let $$I = \intC (2z\,dx + 2y\,dy + 2x\,dz)$$ where $x$, $y$, $z$ are real and let $C$ be the straight-line segment from point $A: (0, 2, 1)$ to point $B:...', 'Let
+
+$$I = \int_C (2z\,dx + 2y\,dy + 2x\,dz)$$
+
+where $x$, $y$, $z$ are real and let $C$ be the straight-line segment from point $A: (0, 2, 1)$ to point $B: (4, 1, -1)$. The value of line integral $I$ is
+', '**Idea:** write the straight line with one parameter $t$ (0 at A, 1 at B), turn everything into $t$, and integrate.
+
+**Steps:**
+1. Line: $x = 4t$, $y = 2 - t$, $z = 1 - 2t$. So $dx = 4\,dt$, $dy = -dt$, $dz = -2\,dt$.
+2. $2z\,dx = 2(1 - 2t)(4)\,dt = (8 - 16t)\,dt$.
+3. $2y\,dy = 2(2 - t)(-1)\,dt = (-4 + 2t)\,dt$.
+4. $2x\,dz = 2(4t)(-2)\,dt = -16t\,dt$.
+5. Sum: $(4 - 30t)\,dt$. $\int_0^1 (4 - 30t)\,dt = 4 - 15 = -11$ **(C)**.
+
+**Quicker way:** this field is a gradient. $2z\,dx + 2x\,dz = d(2xz)$ and $2y\,dy = d(y^2)$, so $I = [2xz + y^2]_A^B = (2 \cdot 4 \cdot (-1) + 1) - (0 + 4) = -7 - 4 = -11$. The path does not even matter.
+
+**Trap:** forgetting the minus signs in $dy = -dt$ and $dz = -2\,dt$ gives a positive answer, which is not an option.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $$I = \intC (2z\,dx + 2y\,dy + 2x\,dz)$$ where $x$, $y$, $z$ are real and let $C$ be the straight-line segment from point $A: (0, 2, 1)$ to point $B:...'), stem_md = 'Let
+
+$$I = \int_C (2z\,dx + 2y\,dy + 2x\,dz)$$
+
+where $x$, $y$, $z$ are real and let $C$ be the straight-line segment from point $A: (0, 2, 1)$ to point $B: (4, 1, -1)$. The value of line integral $I$ is
+', solution_md = '**Idea:** write the straight line with one parameter $t$ (0 at A, 1 at B), turn everything into $t$, and integrate.
+
+**Steps:**
+1. Line: $x = 4t$, $y = 2 - t$, $z = 1 - 2t$. So $dx = 4\,dt$, $dy = -dt$, $dz = -2\,dt$.
+2. $2z\,dx = 2(1 - 2t)(4)\,dt = (8 - 16t)\,dt$.
+3. $2y\,dy = 2(2 - t)(-1)\,dt = (-4 + 2t)\,dt$.
+4. $2x\,dz = 2(4t)(-2)\,dt = -16t\,dt$.
+5. Sum: $(4 - 30t)\,dt$. $\int_0^1 (4 - 30t)\,dt = 4 - 15 = -11$ **(C)**.
+
+**Quicker way:** this field is a gradient. $2z\,dx + 2x\,dz = d(2xz)$ and $2y\,dy = d(y^2)$, so $I = [2xz + y^2]_A^B = (2 \cdot 4 \cdot (-1) + 1) - (0 + 4) = -7 - 4 = -11$. The path does not even matter.
+
+**Trap:** forgetting the minus signs in $dy = -dt$ and $dz = -2\,dt$ gives a positive answer, which is not an option.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−13', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−11', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('vec-line-integrals');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-complex-numbers';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-2';
@@ -13591,6 +13960,104 @@ Note: $z$ is a complex variable and $i = \sqrt{-1}$
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-residues');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-analytic-functions';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-33';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '33')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If $f$ and $g$ are analytic functions, then', 'If $f$ and $g$ are analytic functions, then
+', '**Idea:** sums, products and quotients of analytic functions are analytic, just like in ordinary calculus, except where you would divide by zero.
+
+**Steps:**
+1. $f/g$ has a derivative by the quotient rule, $\dfrac{f''g - fg''}{g^2}$, at every point where $g \neq 0$.
+2. Where $g = 0$, $f/g$ is not even defined, so it cannot be analytic there. So the answer is **(B)**.
+
+**Trap:** (C) puts the condition on the top. $f = 0$ does no harm: $0/g = 0$ is fine.
+
+**Also remember:** the points where $g = 0$ are exactly the poles of $f/g$, which is where residues come in.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-33', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If $f$ and $g$ are analytic functions, then'), stem_md = 'If $f$ and $g$ are analytic functions, then
+', solution_md = '**Idea:** sums, products and quotients of analytic functions are analytic, just like in ordinary calculus, except where you would divide by zero.
+
+**Steps:**
+1. $f/g$ has a derivative by the quotient rule, $\dfrac{f''g - fg''}{g^2}$, at every point where $g \neq 0$.
+2. Where $g = 0$, $f/g$ is not even defined, so it cannot be analytic there. So the answer is **(B)**.
+
+**Trap:** (C) puts the condition on the top. $f = 0$ does no harm: $0/g = 0$ is fine.
+
+**Also remember:** the points where $g = 0$ are exactly the poles of $f/g$, which is where residues come in.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('33');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{f}{g}$ is always analytic', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{f}{g}$ is analytic, whenever $g(x) \neq 0$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{f}{g}$ is analytic, whenever $f(x) \neq 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-analytic-functions');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'cv-residues';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-34';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The residue of $$f(z) = \frac{z^3}{(z-1)^4(z-2)(z-3)}$$ at $z = 3$ is', 'The residue of
+
+$$f(z) = \frac{z^3}{(z-1)^4(z-2)(z-3)}$$
+
+at $z = 3$ is
+', '**Idea:** $z = 3$ is a simple pole, so the residue is $\lim_{z\to3}(z - 3)f(z)$: cover up the $(z - 3)$ and put $z = 3$ in the rest.
+
+**Steps:**
+1. Residue $= \dfrac{z^3}{(z-1)^4(z-2)}\Big|_{z=3} = \dfrac{27}{2^4 \times 1} = \dfrac{27}{16}$ **(C)**.
+
+**Trap:** (D) uses $(z - 1)^5$ or doubles the 16; only the factor $(z - 3)$ is removed, and $(3 - 1)^4 = 16$.
+
+**Also remember:** the pole at $z = 1$ is of order 4, and its residue needs the third derivative. That is why the paper asks about the easy pole.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-34', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The residue of $$f(z) = \frac{z^3}{(z-1)^4(z-2)(z-3)}$$ at $z = 3$ is'), stem_md = 'The residue of
+
+$$f(z) = \frac{z^3}{(z-1)^4(z-2)(z-3)}$$
+
+at $z = 3$ is
+', solution_md = '**Idea:** $z = 3$ is a simple pole, so the residue is $\lim_{z\to3}(z - 3)f(z)$: cover up the $(z - 3)$ and put $z = 3$ in the rest.
+
+**Steps:**
+1. Residue $= \dfrac{z^3}{(z-1)^4(z-2)}\Big|_{z=3} = \dfrac{27}{2^4 \times 1} = \dfrac{27}{16}$ **(C)**.
+
+**Trap:** (D) uses $(z - 1)^5$ or doubles the 16; only the factor $(z - 3)$ is removed, and $(3 - 1)^4 = 16$.
+
+**Also remember:** the pole at $z = 1$ is of order 4, and its residue needs the third derivative. That is why the paper asks about the easy pole.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{27}{16}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{27}{32}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('cv-residues');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-2';
   IF qid IS NULL THEN
@@ -14545,6 +15012,56 @@ is known as
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-pde');
   SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'de-constant-coefficients';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-31';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '31')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The general solution of the differential equation $$\frac{d^2y}{dx^2} + 2\frac{dy}{dx} - 5y = 0$$ in terms of arbitrary constants $K1$ and $K2$ is', 'The general solution of the differential equation
+
+$$\frac{d^2y}{dx^2} + 2\frac{dy}{dx} - 5y = 0$$
+
+in terms of arbitrary constants $K_1$ and $K_2$ is
+', '**Idea:** try $y = e^{mx}$. It gives the auxiliary equation $m^2 + 2m - 5 = 0$; two real roots give $y = K_1e^{m_1x} + K_2e^{m_2x}$.
+
+**Steps:**
+1. $m = \dfrac{-2 \pm \sqrt{4 + 20}}{2} = \dfrac{-2 \pm \sqrt{24}}{2} = -1 \pm \sqrt6$.
+2. So $y = K_1e^{(-1+\sqrt6)x} + K_2e^{(-1-\sqrt6)x}$ **(A)**.
+
+**Trap:** forgetting to divide by 2: $-2 \pm \sqrt{24}$ would lead towards (C) or (D). And $\sqrt{24}/2 = \sqrt6$, not $\sqrt8$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-31', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The general solution of the differential equation $$\frac{d^2y}{dx^2} + 2\frac{dy}{dx} - 5y = 0$$ in terms of arbitrary constants $K1$ and $K2$ is'), stem_md = 'The general solution of the differential equation
+
+$$\frac{d^2y}{dx^2} + 2\frac{dy}{dx} - 5y = 0$$
+
+in terms of arbitrary constants $K_1$ and $K_2$ is
+', solution_md = '**Idea:** try $y = e^{mx}$. It gives the auxiliary equation $m^2 + 2m - 5 = 0$; two real roots give $y = K_1e^{m_1x} + K_2e^{m_2x}$.
+
+**Steps:**
+1. $m = \dfrac{-2 \pm \sqrt{4 + 20}}{2} = \dfrac{-2 \pm \sqrt{24}}{2} = -1 \pm \sqrt6$.
+2. So $y = K_1e^{(-1+\sqrt6)x} + K_2e^{(-1-\sqrt6)x}$ **(A)**.
+
+**Trap:** forgetting to divide by 2: $-2 \pm \sqrt{24}$ would lead towards (C) or (D). And $\sqrt{24}/2 = \sqrt6$, not $\sqrt8$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$K_1e^{(-1+\sqrt6)x} + K_2e^{(-1-\sqrt6)x}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$K_1e^{(-1+\sqrt8)x} + K_2e^{(-1-\sqrt8)x}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$K_1e^{(-2+\sqrt6)x} + K_2e^{(-2-\sqrt6)x}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K_1e^{(-2+\sqrt8)x} + K_2e^{(-2-\sqrt8)x}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('de-constant-coefficients');
+  SELECT id INTO subj FROM subject WHERE slug = 'engineering-maths';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'nm-roots-bisection';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-q12';
   IF qid IS NULL THEN
@@ -14992,19 +15509,9 @@ four are ours.)
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('nm-least-squares');
 -- mock tests
 -- fixes
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-determinants-inverse'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '28') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-determinants-inverse');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-orthogonal-vectors'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2020' AND qs.q_no = '42') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-orthogonal-vectors');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2007' AND qs.q_no = '78') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'la-cayley-hamilton');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-definite-integrals'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '29') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-definite-integrals');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-limits-continuity'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '32') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cal-limits-continuity');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '35') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-counting-basics');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '36') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-discrete-distributions');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2014' AND qs.q_no = 'S3-Q27') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'prob-statistics');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '30') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vec-line-integrals');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-analytic-functions'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '33') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-analytic-functions');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-residues'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '34') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'cv-residues');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-basics'), updated_at = now() WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'APDCL-2023' AND qs.q_no = '31') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'de-basics');
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);

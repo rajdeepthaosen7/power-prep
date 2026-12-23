@@ -1,0 +1,27 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-88
+  topic: ct5-margins
+  sources:
+  - {code: APDCL-2023, q: '88', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In case of assessment of stability using Bode plot, which one of the following is most appropriate?
+  options:
+  - {label: A, md: 'The system is said to be stable if gain margin and phase margin are both negative'}
+  - {label: B, md: 'The system is said to be stable if gain margin is zero and phase margin is negative'}
+  - {label: C, md: 'The system is said to be stable if gain margin and phase margin are both positive', correct: true}
+  - {label: D, md: 'The system is said to be stable if gain margin is positive and phase margin is negative'}
+  solution: |
+    **Idea:** for an open-loop stable (minimum-phase) system, the closed loop is stable when the gain is below 0 dB at the −180° frequency and the phase is above −180° at the 0 dB frequency. Both mean positive margins.
+
+    **Steps:**
+    1. Gain margin > 0 dB: there is room to raise the gain before reaching the point −1.
+    2. Phase margin > 0°: there is room for more phase lag.
+    3. Both positive means stable **(C)**. Both negative means unstable; zero means on the edge (oscillating).
+
+    **Trap:** (D), a positive gain margin with a negative phase margin, is a contradiction for normal systems; one margin negative already means unstable.
