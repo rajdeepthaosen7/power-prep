@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 285">
+<rect x="40.0" y="40.0" width="120.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="100.0" y="47.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">T1</text>
+<rect x="40.0" y="54.0" width="120.0" height="40.0" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/><text x="100.0" y="74.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p</text>
+<rect x="40.0" y="94.0" width="120.0" height="40.0" fill="#2f6bff" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/><text x="100.0" y="114.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n (no terminal)</text>
+<rect x="40.0" y="134.0" width="120.0" height="40.0" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/><text x="100.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p</text>
+<rect x="40.0" y="174.0" width="120.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="100.0" y="181.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">T2</text>
+<text x="100.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two terminals, no gate,</text>
+<text x="100.0" y="231.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same both ways</text>
+<line x1="432.0" y1="137.0" x2="638.0" y2="137.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="640.0,137.0 634.0,134.0 634.0,140.0" fill="currentColor"/>
+<line x1="432.0" y1="254.0" x2="432.0" y2="14.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="432.0,12.0 429.0,18.0 435.0,18.0" fill="currentColor"/>
+<polyline points="432.0,137.0 576.0,129.9 537.6,103.1 544.8,35.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="432.0,137.0 288.0,144.1 326.4,170.9 319.2,238.7" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="644.0" y="137.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
+<text x="440.0" y="16.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="556.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">+V<tspan dy="4" font-size="9">BO</tspan><tspan dy="-4"> (about 30 V)</tspan></text>
+<text x="260.5" y="130.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">−V<tspan dy="4" font-size="9">BO</tspan></text>
+<text x="558.0" y="80.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">voltage drops back</text>
+<text x="558.0" y="93.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">as current rises</text>
+</svg>

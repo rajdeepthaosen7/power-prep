@@ -537,11 +537,379 @@ def switching_loss():
     write("pe1-switching-loss", svg(660, 385, "\n".join(o)))
 
 
+def gto_layers():
+    o = []
+    x0, w = 50, 360
+    # cathode side on top: n+ fingers with gate metal between them on the p base
+    o.append(layer(x0, 70, w, 46, "p", None))
+    for k in range(3):
+        fx = x0 + 40 + k * 110
+        o.append(layer(fx, 70, 60, 22, "n+", "n⁺", size=11))
+        o.append(metal(fx + 5, 56, 50, 14))
+        o.append(ctext(fx + 30, 44, "K", "currentColor", 13, italic=False, weight="bold"))
+    for gx in (x0 + 6, x0 + 112, x0 + 222, x0 + 330):
+        o.append(metal(gx, 56, 24, 14))
+        o.append(ctext(gx + 12, 44, "G", RED, 13, italic=False, weight="bold"))
+    o.append(ctext(x0 + 235, 104, "p base", "currentColor", 12, italic=False))
+    o.append(layer(x0, 116, w, 84, "n-", None))
+    o.append(ctext(x0 + w / 2, 176, "n⁻ base (thick)", "currentColor", 12, italic=False))
+    o.append(layer(x0, 200, w, 28, "p+", None))
+    for ax in (x0 + 60, x0 + 170, x0 + 280):
+        o.append(layer(ax, 210, 24, 18, "n+", None))
+    o.append(ctext(x0 + 30, 214, "p⁺", "currentColor", 11, italic=False))
+    o.append(metal(x0, 228, w, 14, "anode (A)"))
+    # holes pulled out sideways to the gate during turn-off
+    for k in range(3):
+        fx = x0 + 40 + k * 110
+        o.append(vec(fx + 22, 100, fx - 2, 76, RED, 1.8, head=7))
+        o.append(vec(fx + 38, 100, fx + 62, 76, RED, 1.8, head=7))
+    tx = x0 + w + 24
+    o.append(ctext(tx, 60, "Many narrow cathode fingers (n⁺),", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(tx, 77, "each with gate metal right beside it", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(tx, 108, "Turn-off: a negative gate current", RED, 12, anchor="start", italic=False, weight="bold"))
+    o.append(ctext(tx, 125, "pulls holes out of the p base", RED, 12, anchor="start", italic=False))
+    o.append(ctext(tx, 142, "sideways to the gate (red arrows)", RED, 12, anchor="start", italic=False))
+    o.append(ctext(tx, 190, "n⁺ islands in the anode (anode shorts):", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(tx, 207, "faster turn-off, little reverse blocking", "currentColor", 12, anchor="start", italic=False))
+    write("pe1-gto-layers", svg(720, 260, "\n".join(o)))
+
+
+def gto_turnoff():
+    o = []
+    ts0, ts1, tf1, tt1 = 1.0, 1.8, 2.2, 3.8
+    ia = [(0, 4), (ts1, 4), (tf1, 0.8)] + [(tf1 + u, 0.8 * math.exp(-u / 0.5)) for u in rng(0, tt1 - tf1, 30)] + [(5, 0)]
+    g1, X, Y = cplot([(ia, RED, False)], xmax=5.2, ymin=0, ymax=4.8, w=620, h=150, ox=10, oy=6, xlabel="", ylabel="", label_origin=False)
+    o += [g1, ctext(X(0) + 8, Y(4.8) - 8, "i_A", RED, 13, anchor="start")]
+    va = [(0, 0.1), (tf1 - 0.15, 0.25), (tf1 + 0.2, 4.2), (tf1 + 0.5, 3.2), (5, 3.2)]
+    g2, X2, Y2 = cplot([(va, BLUE, False)], xmax=5.2, ymin=0, ymax=4.8, w=620, h=130, ox=10, oy=150, xlabel="", ylabel="", label_origin=False)
+    o += [g2, ctext(X2(0) + 8, Y2(4.8) - 8, "v_AK", BLUE, 13, anchor="start")]
+    ig = [(0, 0), (ts0, 0), (ts0 + 0.4, -3.6), (tf1, -3.0), (tf1 + 0.4, -0.6), (3.0, -0.3), (5, -0.3)]
+    g3, X3, Y3 = cplot([(ig, PURPLE, False)], xmax=5.2, ymin=-4.2, ymax=0.8, w=620, h=140, ox=10, oy=275, xlabel="t", ylabel="", label_origin=False)
+    o += [g3, ctext(X3(0) + 8, Y3(0.8) - 8, "i_G", PURPLE, 13, anchor="start")]
+    for a in (ts0, ts1, tf1, tt1):
+        o.append(line(X(a), 20, X(a), 405, DASH))
+    o.append(ctext((X(ts0) + X(ts1)) / 2, 18, "t_s", "currentColor", 13))
+    o.append(ctext((X(ts1) + X(tf1)) / 2, 18, "t_f", "currentColor", 13))
+    o.append(ctext((X(tf1) + X(tt1)) / 2, 18, "tail t_t", "currentColor", 13))
+    o.append(ctext(X(0.08), Y(4) + 14, "anode current I_A", RED, 12, anchor="start", italic=False))
+    o.append(ctext(X(2.9), Y(1.4), "tail: stored charge dies away", RED, 12, anchor="start", italic=False))
+    o.append(ctext(X2(2.75), Y2(4.2), "voltage spike: the snubber keeps it small", BLUE, 12, anchor="start", italic=False))
+    o.append(ctext(X3(2.6), Y3(-1.6), "large negative gate current, peak I_GQ", PURPLE, 12, anchor="start", italic=False))
+    write("pe1-gto-turnoff", svg(680, 420, "\n".join(o)))
+
+
+def triac_layers():
+    o = []
+    x0, w = 60, 340
+    o.append(metal(x0, 30, w, 14, "MT2"))
+    o.append(layer(x0, 44, w, 40, "p", None))
+    o.append(layer(x0 + w - 130, 44, 130, 22, "n+", "n₄", size=11))
+    o.append(ctext(x0 + 60, 64, "p₁", "currentColor", 12, italic=False))
+    o.append(layer(x0, 84, w, 70, "n-", None))
+    o.append(ctext(x0 + w / 2, 119, "n₁", "currentColor", 12, italic=False))
+    o.append(layer(x0, 154, w, 40, "p", None))
+    o.append(ctext(x0 + w - 150, 168, "p₂", "currentColor", 12, italic=False))
+    o.append(layer(x0, 172, 130, 22, "n+", "n₂", size=11, lx=x0 + 30))
+    o.append(layer(x0 + w - 44, 172, 44, 22, "n+", "n₃", size=11))
+    o.append(metal(x0, 194, w - 70, 14, "MT1"))
+    o.append(metal(x0 + w - 60, 194, 60, 14, "gate"))
+    # the two paths
+    o.append(vec(x0 + 70, 50, x0 + 70, 188, RED, 2.2, head=8))
+    o.append(vec(x0 + 220, 188, x0 + 220, 50, BLUE, 2.2, head=8))
+    tx = x0 + w + 24
+    o.append(ctext(tx, 66, "MT2 positive (red path):", RED, 12, anchor="start", italic=False, weight="bold"))
+    o.append(ctext(tx, 83, "p₁ n₁ p₂ n₂ acts as one SCR", RED, 12, anchor="start", italic=False))
+    o.append(ctext(tx, 118, "MT1 positive (blue path):", BLUE, 12, anchor="start", italic=False, weight="bold"))
+    o.append(ctext(tx, 135, "p₂ n₁ p₁ n₄ acts as the other SCR", BLUE, 12, anchor="start", italic=False))
+    o.append(ctext(tx, 170, "One gate (on p₂ and n₃, next to MT1)", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(tx, 187, "starts either path", "currentColor", 12, anchor="start", italic=False))
+    write("pe1-triac-layers", svg(720, 225, "\n".join(o)))
+
+
+def triac_vi():
+    g, X, Y = cplot([
+        ([(0, 0), (3, 0.3)], BLUE, False), ([(3, 0.3), (0.5, 1.2)], BLUE, True), ([(0.5, 1.2), (0.8, 3.6)], BLUE, False),
+        ([(0, 0), (-3, -0.3)], RED, False), ([(-3, -0.3), (-0.5, -1.2)], RED, True), ([(-0.5, -1.2), (-0.8, -3.6)], RED, False)],
+        xmin=-4, xmax=4, ymin=-4, ymax=4, w=600, h=340, ox=20, oy=6, xlabel="", ylabel="", label_origin=False)
+    o = [g, ctext(X(4) + 22, Y(0), "v (MT2 to MT1)", "currentColor", 12, anchor="start"), ctext(X(0) + 8, Y(4) - 8, "i", "currentColor", 13, anchor="start")]
+    o.append(ctext(X(3) + 6, Y(0.3) - 8, "breakover", BLUE, 12, anchor="start", italic=False))
+    o.append(ctext(X(0.85) + 8, Y(3.2), "quadrant I: MT2 positive, ON", BLUE, 12, anchor="start", italic=False))
+    o.append(ctext(X(-3) - 6, Y(-0.3) + 10, "breakover", RED, 12, anchor="end", italic=False))
+    o.append(ctext(X(-0.85) - 8, Y(-3.2), "quadrant III: MT2 negative, ON", RED, 12, anchor="end", italic=False))
+    o.append(ctext(X(1.0), Y(-1.6), "A gate pulse (either polarity)", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(X(1.0), Y(-2.05), "fires it at a low voltage,", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(X(1.0), Y(-2.5), "in either direction", "currentColor", 12, anchor="start", italic=False))
+    write("pe1-triac-vi", svg(700, 352, "\n".join(o)))
+
+
+def triac_modes():
+    o = []
+    cx, cy, a = 280, 175, 120
+    o.append(vec(cx - a - 20, cy, cx + a + 24, cy, "currentColor", 1.3))
+    o.append(vec(cx, cy + a + 20, cx, cy - a - 24, "currentColor", 1.3))
+    o.append(ctext(cx + a + 30, cy, "gate current I_G", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(cx + 8, cy - a - 30, "MT2 voltage (with respect to MT1)", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(cx + a + 16, cy + 14, "+", "currentColor", 14, italic=False))
+    o.append(ctext(cx - a - 16, cy + 14, "−", "currentColor", 14, italic=False))
+    o.append(ctext(cx - 12, cy - a - 10, "+", "currentColor", 14, italic=False))
+    o.append(ctext(cx - 12, cy + a + 10, "−", "currentColor", 14, italic=False))
+    boxes = [
+        (cx + 10, cy - 100, "I+  (MT2 +, gate +)", "most sensitive", GREEN),
+        (cx - 210, cy - 100, "I−  (MT2 +, gate −)", "less sensitive", ORANGE),
+        (cx - 210, cy + 20, "III−  (MT2 −, gate −)", "less sensitive", ORANGE),
+        (cx + 10, cy + 20, "III+  (MT2 −, gate +)", "least sensitive: avoid", RED),
+    ]
+    for bx, by, t1, t2, col in boxes:
+        o.append(f'<rect x="{bx}" y="{by}" width="200" height="72" rx="8" fill="{col}" fill-opacity="0.12" stroke="{col}" stroke-width="1.4"/>')
+        o.append(ctext(bx + 100, by + 26, t1, "currentColor", 13, italic=False, weight="bold"))
+        o.append(ctext(bx + 100, by + 48, t2, col, 12, italic=False))
+    write("pe1-triac-modes", svg(580, 340, "\n".join(o)))
+
+
+def diac():
+    o = []
+    # left: structure, three layers with no gate
+    x0 = 40
+    o.append(metal(x0, 40, 120, 14, "T1"))
+    o.append(layer(x0, 54, 120, 40, "p", "p"))
+    o.append(layer(x0, 94, 120, 40, "n", "n (no terminal)", size=11))
+    o.append(layer(x0, 134, 120, 40, "p", "p"))
+    o.append(metal(x0, 174, 120, 14, "T2"))
+    o.append(ctext(x0 + 60, 214, "two terminals, no gate,", "currentColor", 12, italic=False))
+    o.append(ctext(x0 + 60, 231, "same both ways", "currentColor", 12, italic=False))
+    # right: V-I
+    vb = 3.0
+    rgt = [(0, 0), (vb, 0.25), (2.2, 1.2), (2.35, 3.6)]
+    lft = [(-a, -b) for a, b in rgt]
+    g, X, Y = cplot([(rgt, BLUE, False), (lft, BLUE, False)], xmin=-4, xmax=4, ymin=-4, ymax=4, w=450, h=270, ox=200, oy=6,
+                    xlabel="", ylabel="", label_origin=False)
+    o += [g, ctext(X(4) + 20, Y(0), "v", "currentColor", 13, anchor="start"), ctext(X(0) + 8, Y(4) - 8, "i", "currentColor", 13, anchor="start")]
+    o.append(ctext(X(vb) - 20, Y(0) + 18, "+V_BO (about 30 V)", BLUE, 12, anchor="start", italic=False))
+    o.append(ctext(X(-vb) - 4, Y(-0.25) - 14, "−V_BO", BLUE, 12, anchor="end", italic=False))
+    o.append(ctext(X(2.5) + 6, Y(2.0), "voltage drops back", BLUE, 12, anchor="start", italic=False))
+    o.append(ctext(X(2.5) + 6, Y(1.55), "as current rises", BLUE, 12, anchor="start", italic=False))
+    write("pe1-diac", svg(720, 285, "\n".join(o)))
+
+
+def triac_sym(x, y1, y2, gate_dir=1):
+    """TRIAC on a vertical wire from y1 to y2; returns (svg, gate end point)."""
+    m = (y1 + y2) / 2
+    h, wd = 14, 12
+    o = [line(x, y1, x, m - h), line(x, m + h, x, y2),
+         line(x - 2 * wd, m - h, x + 2 * wd, m - h), line(x - 2 * wd, m + h, x + 2 * wd, m + h),
+         f'<polygon points="{x - 2 * wd},{m - h} {x},{m - h} {x - wd},{m + h}" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+         f'<polygon points="{x},{m + h} {x + 2 * wd},{m + h} {x + wd},{m - h}" fill="none" stroke="currentColor" stroke-width="1.6"/>']
+    gx, gy = x + 2 * wd * gate_dir, m + h + 16
+    o.append(line(x + wd * gate_dir, m + h, gx, gy))
+    return "".join(o), (gx, gy)
+
+
+def diac_sym(x1, x2, y):
+    """DIAC on a horizontal wire from x1 to x2."""
+    m = (x1 + x2) / 2
+    h, wd = 12, 11
+    return "".join([line(x1, y, m - h, y), line(m + h, y, x2, y),
+                    line(m - h, y - 2 * wd, m - h, y + 2 * wd), line(m + h, y - 2 * wd, m + h, y + 2 * wd),
+                    f'<polygon points="{m - h},{y - 2 * wd} {m - h},{y} {m + h},{y - wd}" fill="none" stroke="currentColor" stroke-width="1.6"/>',
+                    f'<polygon points="{m + h},{y} {m + h},{y + 2 * wd} {m - h},{y + wd}" fill="none" stroke="currentColor" stroke-width="1.6"/>'])
+
+
+def zig_v(x, y1, y2, n=6, amp=7):
+    pts = [(x, y1), (x, y1 + 8)]
+    L = (y2 - y1 - 16)
+    for i in range(1, 2 * n):
+        pts.append((x + (amp if i % 2 else -amp), y1 + 8 + L * i / (2 * n)))
+    pts += [(x, y2 - 8), (x, y2)]
+    return '<polyline points="' + " ".join(f"{a:.1f},{b:.1f}" for a, b in pts) + '" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+
+
+def cap_vert(x, y1, y2, gap=7, wd=16):
+    m = (y1 + y2) / 2
+    return "".join([line(x, y1, x, m - gap), line(x, m + gap, x, y2),
+                    line(x - wd, m - gap, x + wd, m - gap, 'stroke="currentColor" stroke-width="2.2"'),
+                    line(x - wd, m + gap, x + wd, m + gap, 'stroke="currentColor" stroke-width="2.2"')])
+
+
+def ac_source(x, y, r=22):
+    return (circle(x, y, r) + f'<path d="M{x - 12},{y} q6,-12 12,0 t12,0" fill="none" stroke="currentColor" stroke-width="1.6"/>')
+
+
+def dot_(x, y):
+    return f'<circle cx="{x}" cy="{y}" r="3.2" fill="currentColor"/>'
+
+
+def dimmer():
+    o = []
+    xs, xt, xr, yt, yb = 60, 260, 430, 40, 250
+    o.append(line(xs, yt, xs, 123) + ac_source(xs, 145) + line(xs, 167, xs, yb))
+    o.append(ctext(xs + 30, 145, "ac supply", "currentColor", 12, anchor="start", italic=False))
+    o.append(line(xs, yt, 136, yt) + circle(150, yt, 14) + line(140, yt - 10, 160, yt + 10) + line(140, yt + 10, 160, yt - 10) + line(164, yt, xr, yt))
+    o.append(ctext(150, yt - 24, "lamp (load)", "currentColor", 12, italic=False))
+    t, (gx, gy) = triac_sym(xt, yt, yb)
+    o.append(t + dot_(xt, yt) + dot_(xt, yb))
+    o.append(ctext(xt - 32, 145, "TRIAC", "currentColor", 12, anchor="end", italic=False, weight="bold"))
+    o.append(ctext(xt - 32, 105, "MT2", "currentColor", 11, anchor="end", italic=False))
+    o.append(ctext(xt - 32, 190, "MT1", "currentColor", 11, anchor="end", italic=False))
+    yn = 175
+    o.append(zig_v(xr, yt, yn) + vec(xr - 22, 125, xr + 22, 90, "currentColor", 1.3, head=7))
+    o.append(ctext(xr + 26, 108, "R (the knob)", "currentColor", 12, anchor="start", italic=False))
+    o.append(cap_vert(xr, yn, yb) + dot_(xr, yn))
+    o.append(ctext(xr + 24, (yn + yb) / 2, "C", "currentColor", 13, anchor="start", italic=False))
+    o.append(line(xs, yb, xr, yb))
+    o.append(line(gx, gy, gx, yn) + line(gx, yn, 320, yn) + diac_sym(320, 400, yn) + line(400, yn, xr, yn))
+    o.append(ctext(360, yn + 34, "DIAC", "currentColor", 12, italic=False, weight="bold"))
+    o.append(ctext(gx + 6, gy - 4, "G", "currentColor", 11, anchor="start", italic=False))
+    write("pe1-dimmer", svg(560, 275, "\n".join(o)))
+
+
+def ujt():
+    """UJT: the n-type bar with a p emitter, and its equivalent circuit."""
+    o = []
+    bx, bw, ytop, ybot = 90, 50, 40, 250
+    o.append(metal(bx, ytop - 14, bw, 14, "B2"))
+    o.append(layer(bx, ytop, bw, ybot - ytop, "n-", None))
+    o.append(ctext(bx + bw / 2, 200, "n", "currentColor", 13, italic=False))
+    o.append(metal(bx, ybot, bw, 14, "B1"))
+    o.append(layer(bx - 18, 92, 22, 30, "p+", "p", size=11))
+    o.append(line(bx - 18, 107, bx - 46, 107))
+    o.append(ctext(bx - 52, 107, "E", "currentColor", 13, anchor="end", italic=False, weight="bold"))
+    o.append(ctext(bx + bw / 2, 300, "lightly doped n bar,", "currentColor", 12, italic=False))
+    o.append(ctext(bx + bw / 2, 317, "p emitter nearer B2", "currentColor", 12, italic=False))
+    # equivalent circuit
+    ex = 400
+    o.append(ctext(ex, 22, "B2", "currentColor", 13, italic=False, weight="bold"))
+    o.append(line(ex, 32, ex, 50) + zig_v(ex, 50, 130))
+    o.append(ctext(ex + 16, 90, "r_B2 (fixed)", "currentColor", 12, anchor="start", italic=False))
+    o.append(dot_(ex, 140) + line(ex, 130, ex, 150))
+    o.append(zig_v(ex, 150, 240) + vec(ex - 20, 222, ex + 20, 168, "currentColor", 1.3, head=7))
+    o.append(ctext(ex + 22, 196, "r_B1 (falls when", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(ex + 22, 213, "holes flood it)", "currentColor", 12, anchor="start", italic=False))
+    o.append(line(ex, 240, ex, 262))
+    o.append(ctext(ex, 276, "B1", "currentColor", 13, italic=False, weight="bold"))
+    # emitter diode from E to the node
+    o.append(line(270, 140, 345, 140))
+    o.append(f'<polygon points="345,130 345,150 365,140" fill="currentColor"/>' + line(365, 128, 365, 152, 'stroke="currentColor" stroke-width="2"') + line(365, 140, ex, 140))
+    o.append(ctext(264, 140, "E", "currentColor", 13, anchor="end", italic=False, weight="bold"))
+    o.append(ctext(ex - 8, 162, "node at ηV_BB", BLUE, 12, anchor="end", italic=False))
+    o.append(ctext(400, 304, "η = r_B1 / (r_B1 + r_B2), about 0.5 to 0.8", "currentColor", 12, italic=False))
+    write("pe1-ujt", svg(560, 330, "\n".join(o)))
+
+
+def ujt_vi():
+    vp, ip, vv, iv = 6.0, 0.6, 2.0, 5.0
+    cur = [(0.0, 0.05), (vp, ip)] + [(vp - (vp - vv) * u, ip + (iv - ip) * u ** 0.8) for u in rng(0, 1, 30)] + [(vv + 0.4, 9.5)]
+    pts = [(i, v) for v, i in cur]  # plot V_E (vertical) against I_E (horizontal)
+    g, X, Y = cplot([(pts, BLUE, False)], xmax=10, ymin=0, ymax=7.5, w=560, h=300, ox=10, oy=6, xlabel="", ylabel="", label_origin=True)
+    o = [g, ctext(X(10) + 22, Y(0), "I_E", "currentColor", 13, anchor="start"), ctext(X(0) + 8, Y(7.5) - 8, "V_E", "currentColor", 13, anchor="start")]
+    o.append(f'<circle cx="{X(ip):.1f}" cy="{Y(vp):.1f}" r="4.5" fill="{RED}"/>')
+    o.append(ctext(X(ip) + 10, Y(vp) - 12, "peak point (I_P, V_P): it fires here", RED, 12, anchor="start", italic=False))
+    o.append(f'<circle cx="{X(iv):.1f}" cy="{Y(vv):.1f}" r="4.5" fill="{GREEN}"/>')
+    o.append(ctext(X(iv) + 8, Y(vv) + 16, "valley point (I_V, V_V)", GREEN, 12, anchor="start", italic=False))
+    o.append(ctext(X(4.3), Y(5.0), "negative resistance:", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(X(4.3), Y(4.5), "more current, less voltage", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(X(7.2), Y(2.9), "saturation", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(X(0.55), Y(3.0), "← cut-off: the emitter diode", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(X(0.55) + 16, Y(2.55), "is reverse biased", "currentColor", 12, anchor="start", italic=False))
+    o.append(line(X(0), Y(vp), X(ip), Y(vp), DASH))
+    write("pe1-ujt-vi", svg(640, 320, "\n".join(o)))
+
+
+def ujt_osc():
+    o = []
+    # circuit (left)
+    xl, xr, yt, yb = 50, 250, 40, 250
+    o.append(line(xl, yt, xr, yt) + line(xl, yb, xr, yb))
+    o.append(line(xl, yt, xl, 128) + line(xl - 14, 128, xl + 14, 128, 'stroke="currentColor" stroke-width="2.2"')
+             + line(xl - 8, 138, xl + 8, 138, 'stroke="currentColor" stroke-width="2.2"') + line(xl, 138, xl, yb))
+    o.append(ctext(xl - 18, 122, "+", "currentColor", 13, italic=False))
+    o.append(ctext(xl + 18, 133, "V_BB", "currentColor", 12, anchor="start", italic=False))
+    xc = 130
+    o.append(zig_v(xc, yt, 130) + ctext(xc - 14, 85, "R", "currentColor", 13, anchor="end", italic=False))
+    o.append(dot_(xc, 150) + line(xc, 130, xc, 150) + cap_vert(xc, 150, yb) + ctext(xc - 22, 200, "C", "currentColor", 13, anchor="end", italic=False))
+    o.append(ctext(xc - 14, 150, "v_C", BLUE, 12, anchor="end"))
+    xu = 210
+    o.append(zig_v(xr, yt, 100, n=4) + ctext(xr + 12, 70, "R2", "currentColor", 12, anchor="start", italic=False))
+    # UJT symbol: a bar with an angled emitter arrow
+    o.append(circle(xu + 22, 140, 26))
+    o.append(line(xu + 30, 118, xu + 30, 162, 'stroke="currentColor" stroke-width="3"'))
+    o.append(line(xr, 100, xr, 112) + line(xr, 112, xu + 30, 122))
+    o.append(line(xu + 30, 158, xr, 168) + line(xr, 168, xr, 180))
+    o.append(line(xc, 150, xu + 2, 150) + vec(xu + 2, 150, xu + 29, 140, "currentColor", 1.6, head=8))
+    o.append(ctext(xu + 2, 166, "E", "currentColor", 11, italic=False))
+    o.append(ctext(xr + 6, 112, "B2", "currentColor", 11, anchor="start", italic=False))
+    o.append(ctext(xr + 6, 172, "B1", "currentColor", 11, anchor="start", italic=False))
+    o.append(zig_v(xr, 180, yb, n=3) + ctext(xr + 12, 214, "R1", "currentColor", 12, anchor="start", italic=False))
+    o.append(dot_(xr, 190) + line(xr, 190, xr + 50, 190) + ctext(xr + 54, 190, "to SCR gate", RED, 12, anchor="start", italic=False))
+    # waveforms (right)
+    tau = 1.0
+    vb, vp, vv = 10.0, 6.3, 1.5
+    tch = -tau * math.log((vb - vp) / (vb - vv))
+    seg = []
+    t0 = 0.0
+    seg += [(u, vb * (1 - math.exp(-u / tau))) for u in rng(0, -tau * math.log((vb - vp) / vb), 40)]
+    t0 = seg[-1][0]
+    for k in range(3):
+        seg.append((t0 + 0.04, vv))
+        t0 += 0.04
+        seg += [(t0 + u, vb - (vb - vv) * math.exp(-u / tau)) for u in rng(0, tch, 40)]
+        t0 = seg[-1][0]
+    seg = [p for p in seg if p[0] <= 4.6]
+    g, X, Y = cplot([(seg, BLUE, False)], xmax=4.8, ymin=0, ymax=8, w=380, h=150, ox=380, oy=10, xlabel="", ylabel="", label_origin=False)
+    o += [g, ctext(X(0) + 8, Y(8) - 8, "v_C", BLUE, 13, anchor="start"), ctext(X(4.8) + 18, Y(0), "t", "currentColor", 13, anchor="start")]
+    o.append(line(X(0), Y(vp), X(4.6), Y(vp), DASH) + ctext(X(4.6) + 4, Y(vp), "V_P", "currentColor", 11, anchor="start"))
+    o.append(line(X(0), Y(vv), X(4.6), Y(vv), DASH) + ctext(X(4.6) + 4, Y(vv), "V_V", "currentColor", 11, anchor="start"))
+    fires = [p[0] for p in seg if abs(p[1] - vv) < 1e-9]
+    pul = [(0, 0)]
+    for f in fires:
+        pul += [(f - 0.04, 0), (f - 0.04, 5), (f + 0.06, 0.4), (f + 0.14, 0)]
+    pul.append((4.6, 0))
+    g2, X2, Y2 = cplot([(pul, RED, False)], xmax=4.8, ymin=0, ymax=6, w=380, h=110, ox=380, oy=160, xlabel="", ylabel="", label_origin=False)
+    o += [g2, ctext(X2(0) + 8, Y2(6) - 8, "v_R1", RED, 13, anchor="start"), ctext(X2(4.8) + 18, Y2(0), "t", "currentColor", 13, anchor="start")]
+    o.append(ctext(X2(0.15), 292, "C charges through R; at V_P the UJT fires and C", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(X2(0.15), 309, "dumps its charge through R1: a sharp gate pulse", "currentColor", 12, anchor="start", italic=False))
+    write("pe1-ujt-osc", svg(800, 325, "\n".join(o)))
+
+
+def device_map():
+    """Where each device sits: power rating against switching frequency (log scales, rough)."""
+    o = []
+    x0, y0, W, H = 90, 290, 520, 250
+    fx = lambda d: x0 + (d - 1) / 5 * W      # 10^1 .. 10^6 Hz
+    py = lambda d: y0 - (d - 2) / 7 * H      # 10^2 .. 10^9 VA
+    o.append(vec(x0, y0, x0 + W + 20, y0, "currentColor", 1.3) + vec(x0, y0, x0, y0 - H - 20, "currentColor", 1.3))
+    for d, lab in ((1, "10 Hz"), (2, "100 Hz"), (3, "1 kHz"), (4, "10 kHz"), (5, "100 kHz"), (6, "1 MHz")):
+        o.append(line(fx(d), y0, fx(d), y0 + 5) + ctext(fx(d), y0 + 17, lab, "currentColor", 11, italic=False))
+    for d, lab in ((3, "1 kVA"), (6, "1 MVA"), (9, "1 GVA")):
+        o.append(line(x0 - 5, py(d), x0, py(d)) + ctext(x0 - 8, py(d), lab, "currentColor", 11, anchor="end", italic=False))
+    o.append(ctext(x0 + W / 2, y0 + 38, "switching frequency (log scale)", "currentColor", 12, italic=False))
+    o.append(ctext(x0 + 6, y0 - H - 22, "power the device can handle (log scale)", "currentColor", 12, anchor="start", italic=False))
+    regions = [
+        (1.2, 3.1, 5.5, 8.9, PURPLE, "SCR (thyristor)", "kV and kA, mains frequency"),
+        (1.9, 3.6, 5.0, 7.6, RED, "GTO", ""),
+        (2.6, 4.75, 3.2, 6.9, ORANGE, "IGBT", "motor drives, UPS, inverters"),
+        (3.9, 6.0, 2.0, 4.6, BLUE, "MOSFET", "SMPS, chargers"),
+    ]
+    for a, b, c, d, col, t1, t2 in regions:
+        o.append(f'<rect x="{fx(a):.1f}" y="{py(d):.1f}" width="{fx(b) - fx(a):.1f}" height="{py(c) - py(d):.1f}" rx="14" '
+                 f'fill="{col}" fill-opacity="0.13" stroke="{col}" stroke-width="1.5"/>')
+    o.append(ctext(fx(1.3), py(8.55), "SCR (thyristor)", PURPLE, 13, anchor="start", italic=False, weight="bold"))
+    o.append(ctext(fx(1.3), py(8.15), "kV and kA, 50 Hz", PURPLE, 11, anchor="start", italic=False))
+    o.append(ctext(fx(3.5), py(7.3), "GTO", RED, 13, anchor="end", italic=False, weight="bold"))
+    o.append(ctext(fx(4.65), py(6.55), "IGBT", ORANGE, 13, anchor="end", italic=False, weight="bold"))
+    o.append(ctext(fx(4.65), py(6.15), "drives, UPS", ORANGE, 11, anchor="end", italic=False))
+    o.append(ctext(fx(5.9), py(4.25), "MOSFET", BLUE, 13, anchor="end", italic=False, weight="bold"))
+    o.append(ctext(fx(5.9), py(3.85), "SMPS, chargers", BLUE, 11, anchor="end", italic=False))
+    write("pe1-device-map", svg(660, 345, "\n".join(o)))
+
+
 FIGS = {"pe1-scr": pe1, "pe1-diode-layers": diode_layers, "pe1-diode-rr": diode_rr, "pe1-scr-layers": scr_layers,
         "pe1-scr-2t": scr_2t, "pe1-bjt-layers": bjt_layers,
         "pe1-bjt-curves": bjt_curves, "pe1-darlington": darlington,
         "pe1-mosfet-layers": mosfet_layers, "pe1-igbt-layers": igbt_layers, "pe1-mosfet-curves": mosfet_curves,
-        "pe1-igbt-curves": igbt_curves, "pe1-switching-loss": switching_loss}
+        "pe1-igbt-curves": igbt_curves, "pe1-switching-loss": switching_loss,
+        "pe1-gto-layers": gto_layers, "pe1-gto-turnoff": gto_turnoff, "pe1-triac-layers": triac_layers, "pe1-triac-vi": triac_vi,
+        "pe1-triac-modes": triac_modes, "pe1-diac": diac, "pe1-dimmer": dimmer,
+        "pe1-ujt": ujt, "pe1-ujt-vi": ujt_vi, "pe1-ujt-osc": ujt_osc, "pe1-device-map": device_map}
 
 
 if __name__ == "__main__":
