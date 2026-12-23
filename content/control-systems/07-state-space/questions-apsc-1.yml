@@ -1,0 +1,65 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-92
+  topic: ct7-model
+  sources:
+  - {code: APDCL-2023, q: '92', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The state-space model of a system is given by the following equations:
+
+    $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \\ \dot x_3 \end{bmatrix} = \begin{bmatrix} -1 & 1 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -2 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} + \begin{bmatrix} 0 \\ 4 \\ 0 \end{bmatrix}u$$
+
+    $$y = \begin{bmatrix} 1 & 1 & 1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
+
+    The system is
+  options:
+  - {label: A, md: 'controllable'}
+  - {label: B, md: 'observable', correct: true}
+  - {label: C, md: 'unobservable'}
+  - {label: D, md: 'Both (A) and (B)'}
+  solution: |
+    **Idea:** controllable if $[B\ AB\ A^2B]$ has rank 3; observable if $[C;\ CA;\ CA^2]$ has rank 3.
+
+    **Controllability:**
+    1. $B = [0, 4, 0]^T$, $AB = [4, -4, 0]^T$, $A^2B = [-8, 4, 0]^T$.
+    2. The third entry is 0 in all three, so the rank is at most 2: **not controllable**. (State $x_3$ is not linked to $u$ at all: its row in $A$ and $B$ has nothing but $-2x_3$.)
+
+    **Observability:**
+    1. $C = [1, 1, 1]$, $CA = [-1, 0, -2]$, $CA^2 = [1, -1, 4]$.
+    2. Determinant of these three rows $= 1(0 - 2) - 1(-4 + 2) + 1(1 - 0) = -2 + 2 + 1 = 1 \neq 0$: rank 3, **observable**.
+
+    **Answer: (B) observable** (but not controllable, so (D) is wrong).
+
+    **Trap:** a matrix with a separate block (here the $-2$ for $x_3$) is a quick sign that some state is cut off from the input; check $B$ against it.
+- key: apdcl-2023-95
+  topic: ct7-model
+  sources:
+  - {code: APDCL-2023, q: '95', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The state matrix of an autonomous state model is given by
+
+    $$A = \begin{bmatrix} 0 & 2 \\ 8 & 0 \end{bmatrix}$$
+
+    The poles of the corresponding system are located at
+  options:
+  - {label: A, md: '$j2,\ -j2$'}
+  - {label: B, md: '$-2,\ -8$'}
+  - {label: C, md: '$j4,\ -j4$'}
+  - {label: D, md: '$4,\ -4$', correct: true}
+  solution: |
+    **Idea:** the poles are the eigenvalues of $A$: $\det(sI - A) = 0$.
+
+    **Steps:** $\det\begin{bmatrix} s & -2 \\ -8 & s \end{bmatrix} = s^2 - 16 = 0$, so $s = \pm 4$ **(D)**.
+
+    **Trap:** $s^2 + 16 = 0$ (giving $\pm j4$) comes from a sign slip; the product $2 \times 8$ enters with a minus sign, $s^2 - 16$.
+
+    **Also remember:** one pole at $+4$ means this system is unstable.

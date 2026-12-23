@@ -16,13 +16,17 @@ Every formula below is derived in its own lesson; this is the list to revise fro
 - Series LC turn-off: conducts for $\pi\sqrt{LC}$; peak $V\sqrt{C/L}$.
 - LC across a conducting SCR: $i_T = I \mp I_p\sin\omega_0t$, find its first zero.
 - Impulse commutation: $t_c = CV/I$. Complementary: $t_c = RC\ln2$.
-- ODF $= I_B/I_{BS}$.
+- ODF $= I_B/I_{BS}$; Darlington gain $\approx \beta_1\beta_2$; MOSFET $R_{DS(on)} \propto V^{2.5}$.
+- GTO turn-off gain $= I_A/I_{G(off)} = \alpha_2/(\alpha_1 + \alpha_2 - 1)$, about 3 to 5.
+- UJT: $V_P = \eta V_{BB} + V_D$; oscillator period $T = RC\ln\frac{1}{1-\eta}$.
 - Switching energy: area of $v \times i$; $VIt_s/6$ (both change), $VIt_s/2$ (one fixed); switching loss $= E \times f$.
 - Thermal resistance $= \Delta T/P$.
 - Turn-off overshoot with a freewheeling resistor: $V_{DC} + IR_f$.
 ```
 
 ### One-line facts that are asked again and again
+
+Each line below is a summary of something explained, with its reason, in its own lesson. If a line does not make sense to you, do not learn it by heart: go back to that lesson and read the inside story again.
 
 ```remember
 - Diode: uncontrolled. SCR, TRIAC: semi-controlled (ON by gate, not OFF). BJT, MOSFET, IGBT, GTO: fully controlled.
@@ -37,7 +41,11 @@ Every formula below is derived in its own lesson; this is the list to revise fro
 - Larger gate current: shorter delay time; rise time hardly changes.
 - MOSFET: fastest, majority carrier, voltage controlled, ON state = resistor, body diode. Best for a 200 kHz laptop charger.
 - IGBT: MOSFET input + BJT output; free from second breakdown; high input impedance.
-- GTO: turned off by a negative gate current; low turn-off gain; current controlled.
+- GTO: turned off by a negative gate current (it pulls holes out of the p base and breaks the latch); low turn-off gain (3 to 5); current controlled; needs a turn-off snubber; asymmetric GTOs have little reverse blocking.
+- TRIAC: two SCRs in anti-parallel on one chip; fired by a positive or negative gate pulse (I+ most sensitive, III+ least); ac only (fans, dimmers); low dv/dt rating.
+- DIAC: two terminals, breaks over at about 30 V either way; fires a TRIAC. UJT: fires an SCR (relaxation oscillator).
+- LASCR: fired by light (HVDC, isolation). RCT: SCR + built-in anti-parallel diode. MCT and SIT: voltage controlled.
+- IGBT: tail current at turn-off; latch-up of its hidden thyristor is prevented by design. BJT: second breakdown, storage time.
 - Only the MOSFET is a majority-carrier device; IGBT, diode, thyristor are minority-carrier devices.
 - Anti-parallel diode across an SCR: turn-off loss falls, turn-off time rises.
 - Uncontrolled switch: diode. A p-n junction is a unidirectional switch; a thyristor is a controlled switch.

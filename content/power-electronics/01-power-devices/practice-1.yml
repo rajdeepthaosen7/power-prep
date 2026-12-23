@@ -437,7 +437,7 @@
     **Answer: (B).**
 
 - key: pe1-p-021
-  topic: pe1-scr
+  topic: pe1-thyristor-family
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -450,7 +450,7 @@
     - {label: C, md: "JFET"}
     - {label: D, md: "UJT"}
   solution: |
-    **Idea used:** two thyristors in anti-parallel on one chip (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → GTO, TRIAC and others*).
+    **Idea used:** two thyristors in anti-parallel on one chip (see *The thyristor family: GTO, TRIAC, DIAC and others → How the TRIAC is built*).
 
     **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q73, word for word.
 
@@ -558,7 +558,7 @@
     - {label: C, md: "current-controlled, majority-carrier device"}
     - {label: D, md: "voltage-controlled, minority-carrier device"}
   solution: |
-    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*. (D) describes the IGBT.
+    **Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*. (D) describes the IGBT.
 
     **Answer: (B).**
 
@@ -576,7 +576,7 @@
     - {label: C, md: "10"}
     - {label: D, md: "0.5"}
   solution: |
-    **Idea used:** ODF $= I_B/I_{BS}$ with $I_{BS} = I_C/\beta$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power BJT*).
+    **Idea used:** ODF $= I_B/I_{BS}$ with $I_{BS} = I_C/\beta$ (see *Power transistors: BJT, MOSFET and IGBT → Power BJT*).
 
     ```example Working
     :::given $\given{I_C = 40}$ A, $\given{\beta = 20}$, $\given{I_B = 4}$ A
@@ -606,7 +606,7 @@
     - {label: C, md: "100 W"}
     - {label: D, md: "0.1 W"}
   solution: |
-    **Idea used:** $P = I^2R_{DS(on)}$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*): $100 \times 0.1 = 10$ W.
+    **Idea used:** $P = I^2R_{DS(on)}$ (see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*): $100 \times 0.1 = 10$ W.
 
     **Answer: (B).**
 
@@ -624,12 +624,12 @@
     - {label: C, md: "a current-controlled gate"}
     - {label: D, md: "the highest switching speed of all devices"}
   solution: |
-    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → IGBT*. The MOSFET is faster.
+    **Idea used:** see *Power transistors: BJT, MOSFET and IGBT → IGBT*. The MOSFET is faster.
 
     **Answer: (B).**
 
 - key: pe1-p-030
-  topic: pe1-transistors
+  topic: pe1-thyristor-family
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
@@ -642,7 +642,7 @@
     - {label: C, md: "5 A"}
     - {label: D, md: "300 A"}
   solution: |
-    **Idea used:** turn-off gain $= I_A/I_{G,off}$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → GTO, TRIAC and others*): $300/5 = 60$ A, a large gate current.
+    **Idea used:** turn-off gain $= I_A/I_{G,off}$ (see *The thyristor family: GTO, TRIAC, DIAC and others → Why the turn-off gain is small*): $300/5 = 60$ A, a large gate current.
 
     **Answer: (B).**
 
@@ -660,7 +660,7 @@
     - {label: C, md: "50 W", correct: true}
     - {label: D, md: "500 W"}
   solution: |
-    **Idea used:** switching loss $= (E_{on} + E_{off}) \times f$ (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*).
+    **Idea used:** switching loss $= (E_{on} + E_{off}) \times f$ (see *Power transistors: BJT, MOSFET and IGBT → Switching loss*).
 
     ```example Working
     :::given $\given{2}$ mJ + $\given{3}$ mJ per cycle, $\given{10\,000}$ cycles per second
@@ -677,7 +677,7 @@
     **Answer: (C).**
 
 - key: pe1-p-032
-  topic: pe1-transistors
+  topic: pe1-thyristor-family
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -690,6 +690,6 @@
     - {label: C, md: "turn off a GTO"}
     - {label: D, md: "regulate voltage"}
   solution: |
-    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → GTO, TRIAC and others*. The DIAC breaks over in either direction and gives a sharp pulse to the TRIAC's gate (fan regulators, dimmers).
+    **Idea used:** see *The thyristor family: GTO, TRIAC, DIAC and others → DIAC firing a TRIAC: the light dimmer*. The DIAC breaks over in either direction and gives a sharp pulse to the TRIAC's gate (fan regulators, dimmers).
 
     **Answer: (A).**

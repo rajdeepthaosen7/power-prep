@@ -1,0 +1,55 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-35
+  topic: prob-counting-basics
+  sources:
+  - {code: APDCL-2023, q: '35', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A box contains 5 black and 5 red balls. Two balls are picked from the box at random one after another without replacement. The probability that both the balls are red is
+  options:
+  - {label: A, md: '$\dfrac{2}{9}$', correct: true}
+  - {label: B, md: '$\dfrac{1}{4}$'}
+  - {label: C, md: '$\dfrac{1}{2}$'}
+  - {label: D, md: '$\dfrac{1}{5}$'}
+  solution: |
+    **Idea:** without replacement, the second draw has one ball fewer, so multiply the two chances.
+
+    **Steps:**
+    1. First ball red: $\dfrac{5}{10}$.
+    2. Second ball red, given the first was red: 4 red left out of 9, so $\dfrac{4}{9}$.
+    3. Both red: $\dfrac{5}{10} \times \dfrac{4}{9} = \dfrac{20}{90} = \dfrac{2}{9}$ **(A)**.
+
+    **Check by counting:** $\dfrac{^5C_2}{^{10}C_2} = \dfrac{10}{45} = \dfrac{2}{9}$.
+
+    **Trap:** (B) $= \frac12 \times \frac12$ is the answer **with** replacement.
+- key: apdcl-2023-36
+  topic: prob-discrete-distributions
+  sources:
+  - {code: APDCL-2023, q: '36', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The random inspection of LED bulbs at the output of an LED manufacturing unit of an industry shows 10% defective bulbs. Ten bulbs are picked at random from the warehouse of the industry. Assuming binomial distribution, what is the probability that exactly 2 of the picked LED bulbs are defective?
+  options:
+  - {label: A, md: '$3.645 \times 10^{-7}$'}
+  - {label: B, md: '0.405'}
+  - {label: C, md: '0.1937', correct: true}
+  - {label: D, md: '0.01937'}
+  solution: |
+    **Idea:** binomial: $P(X = r) = {^nC_r}\,p^r(1-p)^{n-r}$ with $n = 10$, $p = 0.1$, $r = 2$.
+
+    **Steps:**
+    1. $^{10}C_2 = 45$.
+    2. $p^2 = 0.01$, $(0.9)^8 = 0.4305$.
+    3. $P = 45 \times 0.01 \times 0.4305 = 0.1937$ **(C)**.
+
+    **Without a calculator:** $0.9^2 = 0.81$, $0.81^2 = 0.656$, $0.656^2 = 0.430$; then $0.45 \times 0.43 \approx 0.194$.
+
+    **Trap:** (D) has the decimal point one place off; (A) swaps $p$ and $1 - p$.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 352">
+<line x1="327.0" y1="172.0" x2="608.0" y2="172.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="610.0,172.0 604.0,169.0 604.0,175.0" fill="currentColor"/>
+<line x1="327.0" y1="324.0" x2="327.0" y2="14.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="327.0,12.0 324.0,18.0 330.0,18.0" fill="currentColor"/>
+<polyline points="327.0,172.0 527.2,160.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="527.2,160.9 360.4,127.6" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="360.4,127.6 380.4,38.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="327.0,172.0 126.8,183.1" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="126.8,183.1 293.6,216.4" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="293.6,216.4 273.6,305.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="616.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v (MT2 to MT1)</text>
+<text x="335.0" y="16.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<text x="533.2" y="152.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">breakover</text>
+<text x="391.7" y="53.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">quadrant I: MT2 positive, ON</text>
+<text x="120.8" y="193.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">breakover</text>
+<text x="262.3" y="290.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">quadrant III: MT2 negative, ON</text>
+<text x="393.8" y="231.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">A gate pulse (either polarity)</text>
+<text x="393.8" y="247.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">fires it at a low voltage,</text>
+<text x="393.8" y="264.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">in either direction</text>
+</svg>

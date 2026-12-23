@@ -51,3 +51,46 @@
     **Trap:** $7y\,\vec a_y$ changes only along $y$, in its own direction, so it adds nothing to the curl (it adds to the divergence instead).
 
     **Also remember:** a field term $f(x)\vec a_z$ gives $-f'(x)\vec a_y$ in the curl.
+
+- key: apdcl-2023-48
+  topic: ef3-b-field-boundaries
+  sources:
+  - {code: APDCL-2023, q: '48', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Vector potential is a vector
+  options:
+  - {label: A, md: 'whose curl is equal to the magnetic flux density', correct: true}
+  - {label: B, md: 'whose curl is equal to the electric field intensity'}
+  - {label: C, md: 'whose divergence is equal to the electric potential'}
+  - {label: D, md: 'which is equal to the vector product $\vec E \times \vec H$'}
+  solution: |
+    **Idea:** because $\nabla \cdot \vec B = 0$ always, $\vec B$ can be written as the curl of another vector (the divergence of a curl is always zero). That vector is the magnetic vector potential $\vec A$: $\vec B = \nabla \times \vec A$ **(A)**.
+
+    **Why not the others:** (D) $\vec E \times \vec H$ is the Poynting vector (power flow). (C) mixes it up with the scalar potential $V$, which belongs to $\vec E = -\nabla V$ in statics.
+
+    **Also remember:** $\vec A = \dfrac{\mu_0}{4\pi}\displaystyle\int \frac{\vec J\,dv}{R}$, and the flux through a loop is $\oint \vec A \cdot d\vec l$.
+- key: apdcl-2023-55
+  topic: ef3-biot-savart
+  sources:
+  - {code: APDCL-2023, q: '55', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The Biot-Savart law is a general modification of
+  options:
+  - {label: A, md: "Gauss' law"}
+  - {label: B, md: "Coulomb's law"}
+  - {label: C, md: "Faraday's law"}
+  - {label: D, md: "Ampere's law", correct: true}
+  solution: |
+    **Idea:** both laws give the magnetic field of steady currents. Ampere's circuital law ($\oint \vec H \cdot d\vec l = I$) works easily only when the field is symmetric (long wire, solenoid, toroid). The Biot-Savart law gives the field of **any** current shape, piece by piece, so it is the general form **(D)**, as the official key says.
+
+    **Trap:** (B) is tempting, because Biot-Savart looks like Coulomb's law (an inverse-square law for a small source). It is the magnetic **counterpart** of Coulomb's law, not a change made to it.
+
+    **Also remember:** Biot-Savart: $d\vec H = \dfrac{I\,d\vec l \times \hat a_R}{4\pi R^2}$.

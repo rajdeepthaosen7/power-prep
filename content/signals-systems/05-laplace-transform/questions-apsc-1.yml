@@ -33,3 +33,56 @@
     **Trap:** 0.5 is $G(0)$, the steady state for a unit **step**, not for an impulse.
 
     **Also remember:** a delay only shifts the response in time; it never changes its final value.
+
+- key: apdcl-2023-59
+  topic: sg5-lti-response
+  sources:
+  - {code: APDCL-2023, q: '59', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A continuous-time LTI system is given by
+
+    $$\frac{d^2y(t)}{dt^2} + 4\frac{dy(t)}{dt} + 3y(t) = 2\frac{dx(t)}{dt} + 4x(t)$$
+
+    Assuming zero initial conditions, the response $y(t)$ of the above system for the input $x(t) = e^{-2t}u(t)$ is given by
+  options:
+  - {label: A, md: '$(e^{t} - e^{3t})u(t)$'}
+  - {label: B, md: '$(e^{-t} + e^{-3t})u(t)$'}
+  - {label: C, md: '$(e^{-t} - e^{-3t})u(t)$', correct: true}
+  - {label: D, md: '$(e^{t} + e^{3t})u(t)$'}
+  solution: |
+    **Idea:** take the Laplace transform (zero initial conditions), multiply the transfer function by $X(s)$, and split into partial fractions.
+
+    **Steps:**
+    1. $H(s) = \dfrac{2s + 4}{s^2 + 4s + 3} = \dfrac{2(s + 2)}{(s + 1)(s + 3)}$.
+    2. $X(s) = \dfrac{1}{s + 2}$. The $(s + 2)$ cancels: $Y(s) = \dfrac{2}{(s + 1)(s + 3)}$.
+    3. $\dfrac{2}{(s+1)(s+3)} = \dfrac{1}{s+1} - \dfrac{1}{s+3}$.
+    4. $y(t) = (e^{-t} - e^{-3t})u(t)$ **(C)**.
+
+    **Quick check:** $y(0) = 0$, as it must be for a smooth start, and $y$ dies out because both poles are in the left half.
+
+    **Trap:** (A) and (D) grow without limit; a stable system with a decaying input cannot do that.
+- key: apdcl-2023-66
+  topic: sg5-definition
+  sources:
+  - {code: APDCL-2023, q: '66', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Laplace transform of $f(t)$ is $\dfrac{1}{s + 2}$. Then the $f(t)$ is
+  options:
+  - {label: A, md: '$\sin(2t)$'}
+  - {label: B, md: '$\cos(2t)$'}
+  - {label: C, md: '$e^{-2t}$', correct: true}
+  - {label: D, md: '$t \cdot e^{-2t}$'}
+  solution: |
+    **Idea:** the standard pair $e^{-at}u(t) \leftrightarrow \dfrac{1}{s + a}$.
+
+    **Steps:** with $a = 2$, $f(t) = e^{-2t}$ (for $t \ge 0$) **(C)**.
+
+    **Why not the others:** $\sin 2t \leftrightarrow \dfrac{2}{s^2 + 4}$, $\cos 2t \leftrightarrow \dfrac{s}{s^2 + 4}$, $te^{-2t} \leftrightarrow \dfrac{1}{(s + 2)^2}$.

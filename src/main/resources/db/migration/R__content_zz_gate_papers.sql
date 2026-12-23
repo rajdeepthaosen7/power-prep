@@ -2622,24 +2622,24 @@ conditions. (The paper gave no options; these four are ours.)
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1994', '4.17')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe1-scr' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.17: unknown topic pe1-scr'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe1-thyristor-family' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.17: unknown topic pe1-thyristor-family'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.17: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A triac can be triggered by a gate pulse of polarity. (The paper gave no options; these four are ours.)', 'A triac can be triggered by a gate pulse of ______ polarity. (The paper gave no options; these four are ours.)
-', '**Idea used:** a triac is two thyristors in anti-parallel with one gate.
+', '**Idea used:** a triac is two thyristors in anti-parallel with one gate (see *The thyristor family: GTO, TRIAC, DIAC and others → The four triggering modes*, Worked example 3, which is this question).
 
-1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; sensitivity differs).
+1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; I+ is the most sensitive, III+ the least).
 
 **Answer: (C).**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q4.17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A triac can be triggered by a gate pulse of polarity. (The paper gave no options; these four are ours.)'), stem_md = 'A triac can be triggered by a gate pulse of ______ polarity. (The paper gave no options; these four are ours.)
-', solution_md = '**Idea used:** a triac is two thyristors in anti-parallel with one gate.
+', solution_md = '**Idea used:** a triac is two thyristors in anti-parallel with one gate (see *The thyristor family: GTO, TRIAC, DIAC and others → The four triggering modes*, Worked example 3, which is this question).
 
-1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; sensitivity differs).
+1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; I+ is the most sensitive, III+ the least).
 
 **Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.17', origin = 'PYQ', updated_at = now() WHERE id = qid;

@@ -5826,6 +5826,50 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-potential');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-conductors';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-53';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '53')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following is the Poisson''s equation for a linear and isotropic but inhomogeneous medium?', 'Which of the following is the Poisson''s equation for a linear and isotropic but inhomogeneous medium?
+', '**Idea:** start from Gauss''s law, $\nabla \cdot \vec D = \rho_v$, with $\vec D = \varepsilon\vec E$ and $\vec E = -\nabla V$.
+
+**Steps:**
+1. $\nabla \cdot (\varepsilon\vec E) = \rho_v$.
+2. $\nabla \cdot (\varepsilon(-\nabla V)) = \rho_v$, so $\nabla \cdot (\varepsilon\nabla V) = -\rho_v$ **(C)**.
+3. "Inhomogeneous" means ε changes from place to place, so it must stay **inside** the divergence.
+
+**Trap:** (D) is the usual form, but it is right only when ε is the same everywhere (homogeneous), so that ε can come out of the divergence. (B) puts ε inside the gradient, which is wrong.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-53', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is the Poisson''s equation for a linear and isotropic but inhomogeneous medium?'), stem_md = 'Which of the following is the Poisson''s equation for a linear and isotropic but inhomogeneous medium?
+', solution_md = '**Idea:** start from Gauss''s law, $\nabla \cdot \vec D = \rho_v$, with $\vec D = \varepsilon\vec E$ and $\vec E = -\nabla V$.
+
+**Steps:**
+1. $\nabla \cdot (\varepsilon\vec E) = \rho_v$.
+2. $\nabla \cdot (\varepsilon(-\nabla V)) = \rho_v$, so $\nabla \cdot (\varepsilon\nabla V) = -\rho_v$ **(C)**.
+3. "Inhomogeneous" means ε changes from place to place, so it must stay **inside** the divergence.
+
+**Trap:** (D) is the usual form, but it is right only when ε is the same everywhere (homogeneous), so that ε can come out of the divergence. (B) puts ε inside the gradient, which is wrong.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\nabla^2\vec E = -\dfrac{\rho}{\varepsilon}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\nabla \cdot \nabla(\varepsilon V) = -\rho$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\nabla \cdot (\varepsilon\nabla V) = -\rho_v$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\nabla^2 V = -\dfrac{\rho}{\varepsilon}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-conductors');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-dielectrics';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-19';
   IF qid IS NULL THEN
@@ -6339,6 +6383,82 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-ampere');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-48';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '48')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Vector potential is a vector', 'Vector potential is a vector
+', '**Idea:** because $\nabla \cdot \vec B = 0$ always, $\vec B$ can be written as the curl of another vector (the divergence of a curl is always zero). That vector is the magnetic vector potential $\vec A$: $\vec B = \nabla \times \vec A$ **(A)**.
+
+**Why not the others:** (D) $\vec E \times \vec H$ is the Poynting vector (power flow). (C) mixes it up with the scalar potential $V$, which belongs to $\vec E = -\nabla V$ in statics.
+
+**Also remember:** $\vec A = \dfrac{\mu_0}{4\pi}\displaystyle\int \frac{\vec J\,dv}{R}$, and the flux through a loop is $\oint \vec A \cdot d\vec l$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-48', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Vector potential is a vector'), stem_md = 'Vector potential is a vector
+', solution_md = '**Idea:** because $\nabla \cdot \vec B = 0$ always, $\vec B$ can be written as the curl of another vector (the divergence of a curl is always zero). That vector is the magnetic vector potential $\vec A$: $\vec B = \nabla \times \vec A$ **(A)**.
+
+**Why not the others:** (D) $\vec E \times \vec H$ is the Poynting vector (power flow). (C) mixes it up with the scalar potential $V$, which belongs to $\vec E = -\nabla V$ in statics.
+
+**Also remember:** $\vec A = \dfrac{\mu_0}{4\pi}\displaystyle\int \frac{\vec J\,dv}{R}$, and the flux through a loop is $\oint \vec A \cdot d\vec l$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '48', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'whose curl is equal to the magnetic flux density', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'whose curl is equal to the electric field intensity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'whose divergence is equal to the electric potential', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'which is equal to the vector product $\vec E \times \vec H$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-b-field-boundaries');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-savart';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-55';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '55')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Biot-Savart law is a general modification of', 'The Biot-Savart law is a general modification of
+', '**Idea:** both laws give the magnetic field of steady currents. Ampere''s circuital law ($\oint \vec H \cdot d\vec l = I$) works easily only when the field is symmetric (long wire, solenoid, toroid). The Biot-Savart law gives the field of **any** current shape, piece by piece, so it is the general form **(D)**, as the official key says.
+
+**Trap:** (B) is tempting, because Biot-Savart looks like Coulomb''s law (an inverse-square law for a small source). It is the magnetic **counterpart** of Coulomb''s law, not a change made to it.
+
+**Also remember:** Biot-Savart: $d\vec H = \dfrac{I\,d\vec l \times \hat a_R}{4\pi R^2}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-55', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Biot-Savart law is a general modification of'), stem_md = 'The Biot-Savart law is a general modification of
+', solution_md = '**Idea:** both laws give the magnetic field of steady currents. Ampere''s circuital law ($\oint \vec H \cdot d\vec l = I$) works easily only when the field is symmetric (long wire, solenoid, toroid). The Biot-Savart law gives the field of **any** current shape, piece by piece, so it is the general form **(D)**, as the official key says.
+
+**Trap:** (B) is tempting, because Biot-Savart looks like Coulomb''s law (an inverse-square law for a small source). It is the magnetic **counterpart** of Coulomb''s law, not a change made to it.
+
+**Also remember:** Biot-Savart: $d\vec H = \dfrac{I\,d\vec l \times \hat a_R}{4\pi R^2}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '55', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('55');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Gauss'' law', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Coulomb''s law', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Faraday''s law', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Ampere''s law', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-savart');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-10';

@@ -26,3 +26,28 @@
     **Trap:** (D) is also a distance relay, but it is not directional on its own. (A) is used on short radial lines, and (C) carrier protection covers 100% of the line, not 90%.
 
     **Also remember:** mho = long lines (and it is least affected by power swings); reactance relay = short lines (arc resistance does not upset it); impedance relay = medium lines.
+
+- key: apdcl-2023-78
+  topic: ps15-equipment
+  sources:
+  - {code: APDCL-2023, q: '78', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Protection scheme used for loss of excitation of a very large generation unit feeding power into a grid employs
+  options:
+  - {label: A, md: 'undervoltage relay'}
+  - {label: B, md: 'offset mho relay', correct: true}
+  - {label: C, md: 'underfrequency relay'}
+  - {label: D, md: 'percentage differential relay'}
+  solution: |
+    **Idea:** when a big generator loses its field, it keeps running as an induction generator and draws large reactive power from the grid. The impedance seen at its terminals moves into the fourth quadrant (negative reactance) of the R–X diagram.
+
+    **Steps:**
+    1. An **offset mho** relay is a circle placed below the origin on the −X axis. It catches exactly that moving impedance **(B)**.
+    2. A percentage differential relay (D) is for internal winding faults, not for a lost field.
+    3. Voltage and frequency (A, C) change too slowly and too little to be a reliable sign.
+
+    **Also remember:** this is the same idea as GATE EE 2022 Q13: loss of field is detected with an offset mho relay.

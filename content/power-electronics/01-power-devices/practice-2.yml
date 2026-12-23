@@ -222,7 +222,7 @@
     - {label: C, md: "power BJT", correct: true}
     - {label: D, md: "power diode"}
   solution: |
-    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power BJT*. MOSFET and IGBT are free from it.
+    **Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Second breakdown*. MOSFET and IGBT are free from it.
 
     **Answer: (C).**
 
@@ -240,7 +240,7 @@
     - {label: C, md: "40 mJ"}
     - {label: D, md: "5 mJ"}
   solution: |
-    **Idea used:** energy interval by interval (see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Switching loss*).
+    **Idea used:** energy interval by interval (see *Power transistors: BJT, MOSFET and IGBT → Switching loss*).
 
     ```example Working
     :::given interval 1: $v: 0 \to 400$, $\given{50}$ A; interval 2: $\given{400}$ V, $i: 50 \to 0$; each $\given{1\ \mu\text{s}}$
@@ -270,6 +270,6 @@
     - {label: C, md: "it is a majority-carrier device"}
     - {label: D, md: "its on-resistance is high"}
   solution: |
-    **Idea used:** see *Power transistors: BJT, MOSFET, IGBT, GTO and TRIAC → Power MOSFET*.
+    **Idea used:** see *Power transistors: BJT, MOSFET and IGBT → Power MOSFET*.
 
     **Answer: (B).**

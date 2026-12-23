@@ -546,6 +546,7 @@ sections:
     - pe1-scr
     - pe1-commutation
     - pe1-transistors
+    - pe1-thyristor-family
     - pe1-intro-devices
     - pe1-power-diode
     - pe1-chapter-summary

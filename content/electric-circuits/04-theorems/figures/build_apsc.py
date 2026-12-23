@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "..", "tools"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "..", "gate-papers", "figures"))
 from svgkit import svg  # noqa: E402
-from handkit import ln, label, zig, dot, csrc  # noqa: E402
+from handkit import ln, label, zig, dot, odot, csrc, battery_v as battery_h_v  # noqa: E402
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
@@ -38,5 +38,23 @@ def aegcl2023_80():
     save("q-aegcl2023-80", svg(390, 225, *g))
 
 
+def apdcl2023_40():
+    """All resistors 2 ohm. Top: corner L - R - node M - R - terminal A. Left: L - R - 2 V cell (+ up) - bottom-left.
+    Bottom: bottom-left - R - node N - terminal B. Middle: M - R - 1 A source (pointing up) - N."""
+    xl, xm, xa, yt, yb = 40, 170, 290, 30, 230
+    g = [ln(xl, yt, 70, yt), zig(70, yt, 130, yt, n=6, amp=5, lead=0.1), ln(130, yt, xm, yt), dot(xm, yt),
+         ln(xm, yt, 200, yt), zig(200, yt, 260, yt, n=6, amp=5, lead=0.1), ln(260, yt, xa - 4, yt), odot(xa, yt),
+         label(xa + 10, yt + 5, "A", size=13, anchor="start", italic=True),
+         zig(xl, yt, xl, 100, n=6, amp=5, lead=0.15), ln(xl, 100, xl, 130), battery_h_v(xl, 130, 160), ln(xl, 160, xl, yb),
+         label(xl - 14, 136, "+", size=12, anchor="end"), label(xl - 14, 164, "−", size=12, anchor="end"),
+         label(xl - 24, 150, "2 V", size=12, anchor="end"),
+         zig(xm, yt, xm, 100, n=6, amp=5, lead=0.15), ln(xm, 100, xm, 136), csrc(xm, 150, up=True), ln(xm, 164, xm, yb),
+         label(xm + 20, 155, "1 A", size=12, anchor="start"),
+         ln(xl, yb, 70, yb), zig(70, yb, 130, yb, n=6, amp=5, lead=0.1), ln(130, yb, xa - 4, yb), dot(xm, yb), odot(xa, yb),
+         label(xa + 10, yb + 5, "B", size=13, anchor="start", italic=True)]
+    save("q-apdcl2023-40", svg(370, 255, '<g transform="translate(40,0)">', *g, "</g>"))
+
+
 if __name__ == "__main__":
     aegcl2023_80()
+    apdcl2023_40()

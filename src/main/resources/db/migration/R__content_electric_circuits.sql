@@ -32476,6 +32476,101 @@ So there are **7** junctions.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-max-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-thevenin-norton';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-40';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider all resistances of the following circuit of magnitude 2 Ω: The Thevenin''s equivalent voltage source and resistance across terminals A and B are', 'Consider all resistances of the following circuit of magnitude 2 Ω:
+
+![A 2 V cell and a 1 A source in a ladder of 2 ohm resistors, with terminals A and B on the right](fig:q-apdcl2023-40)
+
+The Thevenin''s equivalent voltage source and resistance across terminals A and B are
+', '**Idea:** with A–B open, no current flows in the resistor next to A. Everything else is one loop, and the 1 A source fixes the loop current.
+
+**Steps (voltage):**
+1. The loop is: middle node M, the top-left resistor, the left resistor, the 2 V cell, the bottom-left resistor, node N, and back up through the 1 A source. So 1 A flows round it, up through the source (N to M).
+2. Walk from N (that is B) to M the other way round the loop. Each 2 Ω resistor carries 1 A, so each gives a 2 V rise in the walking direction, and the cell adds its 2 V too (we go from − to +).
+3. $V_M - V_N = 2 + 2 + 2 + 2 = 8$ V. The resistor next to A carries no current, so $V_{AB} = V_M - V_N = +8$ V.
+
+**Steps (resistance):** kill the sources: the cell becomes a short, the 1 A source an open circuit (so the middle branch drops out). From A you meet four 2 Ω resistors in series (A''s own, the top-left, the left, the bottom one): $R_{Th} = 4 \times 2 = 8$ Ω.
+
+**Answer: (A) +8 V and 8 Ω.**
+
+**Trap:** the middle 2 Ω is in series with the current source, so it changes nothing: neither the loop current (fixed at 1 A) nor $R_{Th}$ (that branch is open once the source is killed).
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-40', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider all resistances of the following circuit of magnitude 2 Ω: The Thevenin''s equivalent voltage source and resistance across terminals A and B are'), stem_md = 'Consider all resistances of the following circuit of magnitude 2 Ω:
+
+![A 2 V cell and a 1 A source in a ladder of 2 ohm resistors, with terminals A and B on the right](fig:q-apdcl2023-40)
+
+The Thevenin''s equivalent voltage source and resistance across terminals A and B are
+', solution_md = '**Idea:** with A–B open, no current flows in the resistor next to A. Everything else is one loop, and the 1 A source fixes the loop current.
+
+**Steps (voltage):**
+1. The loop is: middle node M, the top-left resistor, the left resistor, the 2 V cell, the bottom-left resistor, node N, and back up through the 1 A source. So 1 A flows round it, up through the source (N to M).
+2. Walk from N (that is B) to M the other way round the loop. Each 2 Ω resistor carries 1 A, so each gives a 2 V rise in the walking direction, and the cell adds its 2 V too (we go from − to +).
+3. $V_M - V_N = 2 + 2 + 2 + 2 = 8$ V. The resistor next to A carries no current, so $V_{AB} = V_M - V_N = +8$ V.
+
+**Steps (resistance):** kill the sources: the cell becomes a short, the 1 A source an open circuit (so the middle branch drops out). From A you meet four 2 Ω resistors in series (A''s own, the top-left, the left, the bottom one): $R_{Th} = 4 \times 2 = 8$ Ω.
+
+**Answer: (A) +8 V and 8 Ω.**
+
+**Trap:** the middle 2 Ω is in series with the current source, so it changes nothing: neither the loop current (fixed at 1 A) nor $R_{Th}$ (that branch is open once the source is killed).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(+) 8 V and 8 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(−) 1.5 V and 3.5 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(−) 4 V and 3.5 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-apdcl2023-40', '<svg xmlns="http://www.w3.org/2000/svg" width="370" viewBox="0 0 370 255">
+<g transform="translate(40,0)">
+<line x1="40.0" y1="30.0" x2="70.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="70.0,30.0 76.0,30.0 80.0,35.0 88.0,25.0 96.0,35.0 104.0,25.0 112.0,35.0 120.0,25.0 124.0,30.0 130.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="130.0" y1="30.0" x2="170.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="170.0" cy="30.0" r="3" fill="currentColor"/>
+<line x1="170.0" y1="30.0" x2="200.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="200.0,30.0 206.0,30.0 210.0,35.0 218.0,25.0 226.0,35.0 234.0,25.0 242.0,35.0 250.0,25.0 254.0,30.0 260.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="260.0" y1="30.0" x2="286.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="290.0" cy="30.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="300.0" y="35.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">A</text>
+<polyline points="40.0,30.0 40.0,40.5 35.0,44.6 45.0,52.8 35.0,60.9 45.0,69.1 35.0,77.2 45.0,85.4 40.0,89.5 40.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="40.0" y1="100.0" x2="40.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="130.0" x2="40.0" y2="141.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="149.0" x2="40.0" y2="160.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="27.0" y1="141.0" x2="53.0" y2="141.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="33.0" y1="149.0" x2="47.0" y2="149.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="160.0" x2="40.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="26.0" y="136.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="26.0" y="164.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="16.0" y="150.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2 V</text>
+<polyline points="170.0,30.0 170.0,40.5 165.0,44.6 175.0,52.8 165.0,60.9 175.0,69.1 165.0,77.2 175.0,85.4 170.0,89.5 170.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="170.0" y1="100.0" x2="170.0" y2="136.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="170" cy="150" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="170.0" y1="158.4" x2="170.0" y2="140.9" stroke="currentColor" stroke-width="1.3"/><polygon points="170.0,140.9 172.4,146.4 167.6,146.4" fill="currentColor"/>
+<line x1="170.0" y1="164.0" x2="170.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="190.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 A</text>
+<line x1="40.0" y1="230.0" x2="70.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="70.0,230.0 76.0,230.0 80.0,235.0 88.0,225.0 96.0,235.0 104.0,225.0 112.0,235.0 120.0,225.0 124.0,230.0 130.0,230.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="130.0" y1="230.0" x2="286.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="170.0" cy="230.0" r="3" fill="currentColor"/>
+<circle cx="290.0" cy="230.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="300.0" y="235.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">B</text>
+</g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-thevenin-norton');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-dependent';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-7';
   IF qid IS NULL THEN
