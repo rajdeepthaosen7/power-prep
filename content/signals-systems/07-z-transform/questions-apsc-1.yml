@@ -1,0 +1,35 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-60
+  topic: sg7-roc
+  sources:
+  - {code: APDCL-2023, q: '60', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The transfer function of a discrete-time system is given by
+
+    $$H(z^{-1}) = \frac{b_0}{1 - z^{-1} + a_2z^{-2}}$$
+
+    where $a_2$ is real. The transfer function is BIBO stable if the value of $a_2$ is
+  options:
+  - {label: A, md: '0.5', correct: true}
+  - {label: B, md: '−0.75'}
+  - {label: C, md: '−1.5'}
+  - {label: D, md: '1.5'}
+  solution: |
+    **Idea:** a causal discrete system is stable when both poles are inside the unit circle. Multiply by $z^2$: the poles are the roots of $z^2 - z + a_2 = 0$.
+
+    **Steps (Jury's test for $z^2 + a_1z + a_0$, here $a_1 = -1$, $a_0 = a_2$):**
+    1. $|a_0| < 1$: $-1 < a_2 < 1$.
+    2. $P(1) > 0$: $1 - 1 + a_2 > 0$, so $a_2 > 0$.
+    3. $P(-1) > 0$: $1 + 1 + a_2 > 0$, so $a_2 > -2$.
+    4. Together: $0 < a_2 < 1$. Only $a_2 = 0.5$ fits **(A)**.
+
+    **Check (A):** $z^2 - z + 0.5 = 0$ gives $z = 0.5 \pm j0.5$, $|z| = 0.707 < 1$. Stable.
+    **Check (B):** $a_2 = -0.75$ gives $z = 1.5$ and $-0.5$. The pole at 1.5 is outside: unstable.
+
+    **Trap:** looking only at $|a_2| < 1$ would also pass (B).

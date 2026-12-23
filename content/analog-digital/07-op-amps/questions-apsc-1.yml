@@ -1,0 +1,29 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-9
+  topic: ad7-filters-oscillators
+  sources:
+  - {code: APDCL-2023, q: '9', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The circuit shown below is an example of
+
+    ![Inverting op-amp: R1 at the input, R2 and C in parallel in the feedback path](fig:q-apdcl2023-9)
+  options:
+  - {label: A, md: 'low-pass filter', correct: true}
+  - {label: B, md: 'band-pass filter'}
+  - {label: C, md: 'high-pass filter'}
+  - {label: D, md: 'notch filter'}
+  solution: |
+    **Idea:** an inverting amplifier's gain is $-Z_f / R_1$. Here $Z_f$ is $R_2$ in parallel with $C$.
+
+    **Steps:**
+    1. At low frequency the capacitor is an open circuit: $Z_f = R_2$, gain $= -R_2/R_1$.
+    2. At high frequency the capacitor is a short: $Z_f \to 0$, gain $\to 0$.
+    3. Low frequencies pass and high ones are cut: a **low-pass filter (A)**, with corner $f_c = \dfrac{1}{2\pi R_2C}$.
+
+    **Trap:** a capacitor in the **input** path (in series with $R_1$) would make it high-pass. Look at where the capacitor sits.

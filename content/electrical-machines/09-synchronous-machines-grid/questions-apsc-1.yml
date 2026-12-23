@@ -1,0 +1,27 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-67
+  topic: em9-power-angle
+  sources:
+  - {code: APDCL-2023, q: '67', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A 440 V, 3-phase, 10-pole and 50 Hz synchronous motor delivering a torque of $\dfrac{50}{\pi}$ N m delivers a power of
+  options:
+  - {label: A, md: '440 W'}
+  - {label: B, md: '500 W'}
+  - {label: C, md: '600 W'}
+  - {label: D, md: '1000 W', correct: true}
+  solution: |
+    **Idea:** a synchronous motor always runs at synchronous speed, and power = torque × angular speed.
+
+    **Steps:**
+    1. $N_s = \dfrac{120f}{P} = \dfrac{120 \times 50}{10} = 600$ rpm $= 10$ rev/s.
+    2. $\omega_s = 2\pi \times 10 = 20\pi$ rad/s.
+    3. $P = T\omega_s = \dfrac{50}{\pi} \times 20\pi = 1000$ W **(D)**.
+
+    **Trap:** the 440 V is not needed. The $\pi$ in the torque is there to cancel the $\pi$ in $\omega_s$.
