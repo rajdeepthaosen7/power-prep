@@ -1,0 +1,132 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-38
+  topic: ps1-thermal-plants
+  sources:
+  - code: JMAPGCL-2023
+    q: '38'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A steam power station needs space
+  options:
+  - label: A
+    md: less than that required by a diesel power station of same output
+  - label: B
+    md: less than that required by an atomic power station of same output
+  - label: C
+    md: less than that required by a hydropower station of same output
+    correct: true
+  - label: D
+    md: less than that required by a gas turbine power station of same output
+  solution: |
+    **Idea:** a hydro station needs a dam, a reservoir and a catchment area: far more land than any thermal station. So a steam station needs less space than a hydro station of the same output **(C)**.
+
+    **Why not the others:** diesel and gas turbine stations are compact, and a nuclear station needs little space for its output, so a steam station (coal yard, ash ponds, cooling towers) needs **more** than these.
+- key: jmapgcl-2023-39
+  topic: ps1-hydro-plants
+  sources:
+  - code: JMAPGCL-2023
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The function of a surge tank is to
+  options:
+  - label: A
+    md: supply water at constant pressure
+  - label: B
+    md: relieve water hammer pressure in the penstock pipe
+    correct: true
+  - label: C
+    md: produce surge in the pipeline
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** when the turbine gates close suddenly, the moving water in the penstock is stopped and its pressure shoots up (water hammer). The surge tank gives that water somewhere to rise, so the pressure is relieved **(B)**. It also supplies extra water when the load rises suddenly.
+- key: jmapgcl-2023-40
+  topic: ps1-thermal-plants
+  sources:
+  - code: JMAPGCL-2023
+    q: '40'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The function of economizer is to
+  options:
+  - label: A
+    md: heat up the incoming water with the exhaust steam
+  - label: B
+    md: heat up the pulverized fuel by exhaust gases
+  - label: C
+    md: heat up the incoming air by exhaust gases
+  - label: D
+    md: heat up the incoming water by exhaust gases
+    correct: true
+  solution: |
+    **Idea:** the economizer uses heat left in the flue gases to warm the **feed water** before it enters the boiler **(D)**.
+
+    **Trap:** (C) is the **air preheater**, which warms the combustion air with flue gases. (A) is a feed-water heater, which uses steam bled from the turbine.
+- key: jmapgcl-2023-53
+  topic: ps1-power-system-structure
+  sources:
+  - code: JMAPGCL-2023
+    q: '53'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Fibre-optic cables are used in power system applications mainly for
+  options:
+  - label: A
+    md: SCADA
+  - label: B
+    md: communication between power station and sub-station
+  - label: C
+    md: communication between power station and load control centre
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** fibre-optic links (often inside the earth wire of a line, called OPGW) are immune to electrical noise, so they carry all the grid's data: SCADA signals, protection signals and messages between stations, substations and load dispatch centres **(D)**.
+- key: jmapgcl-2023-97
+  topic: ps1-economics-tariffs
+  sources:
+  - code: JMAPGCL-2023
+    q: '97'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    As the load factor of generating plant increases, the generation cost per kWh
+  options:
+  - label: A
+    md: decreases
+    correct: true
+  - label: B
+    md: increases
+  - label: C
+    md: remains same
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the fixed costs (interest, depreciation, staff) are the same however many units are made. A higher load factor means more kWh from the same plant, so the fixed cost per kWh, and the total cost per kWh, **decreases** **(A)**.

@@ -1,0 +1,53 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-59
+  topic: ps14-grounding
+  sources:
+  - code: JMAPGCL-2023
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Earth potential is taken as
+  options:
+  - label: A
+    md: infinity
+  - label: B
+    md: zero
+    correct: true
+  - label: C
+    md: that of supply
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the earth is so large that it can take or give any charge without its potential changing, so it is the reference: **zero** volts **(B)**.
+- key: jmapgcl-2023-94
+  topic: ps14-grounding
+  sources:
+  - code: JMAPGCL-2023
+    q: '94'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The value of earthing resistance in large power station is
+  options:
+  - label: A
+    md: 1 Ω
+  - label: B
+    md: 0.5 Ω
+    correct: true
+  - label: C
+    md: 2 Ω
+  - label: D
+    md: 5 Ω
+  solution: |
+    **Idea:** big stations have large fault currents, so the earth resistance must be very low to keep touch and step voltages safe. The usual limit is about **0.5 Ω** **(B)** (about 1 Ω for major substations, 2 Ω for small ones).

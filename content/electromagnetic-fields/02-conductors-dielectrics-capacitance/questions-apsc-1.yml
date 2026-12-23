@@ -25,3 +25,56 @@
     3. "Inhomogeneous" means ε changes from place to place, so it must stay **inside** the divergence.
 
     **Trap:** (D) is the usual form, but it is right only when ε is the same everywhere (homogeneous), so that ε can come out of the divergence. (B) puts ε inside the gradient, which is wrong.
+
+- key: jmapgcl-2023-36
+  topic: ef2-dielectrics
+  sources:
+  - code: JMAPGCL-2023
+    q: '36'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Dielectric strength of a material depends on
+  options:
+  - label: A
+    md: temperature
+  - label: B
+    md: thickness
+  - label: C
+    md: moisture content
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** dielectric strength is the voltage per unit thickness an insulator can take before it breaks down. It falls when the material gets hot or damp, and it also changes with thickness (thick samples have a lower strength per mm). So all three matter **(D)**.
+- key: jmapgcl-2023-91
+  topic: ef2-dielectrics
+  sources:
+  - code: JMAPGCL-2023
+    q: '91'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    What happens when moisture gets into the insulating materials?
+  options:
+  - label: A
+    md: It increases the dielectric constant
+  - label: B
+    md: It increases the insulating resistance
+  - label: C
+    md: It increases the dielectric strength
+  - label: D
+    md: It increases the dielectric loss
+    correct: true
+  solution: |
+    **Idea:** water conducts and is polar, so damp insulation leaks more current and heats more: its dielectric loss ($\tan\delta$) goes up **(D)**, while its insulation resistance and dielectric strength go **down**.
+
+    **Note:** water's own dielectric constant is high (about 80), so the material's dielectric constant also rises a little; but the effect the question is after, and the harmful one, is the higher loss.

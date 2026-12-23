@@ -1,0 +1,176 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-1
+  topic: ec1-resistor
+  sources:
+  - code: JMAPGCL-2023
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The condition of validity of Ohm's law is that the
+  options:
+  - label: A
+    md: temperature should remain constant
+    correct: true
+  - label: B
+    md: current should be proportional to voltage
+  - label: C
+    md: resistance must be wire-wound type
+  - label: D
+    md: All of the above
+  solution: |
+    **Idea:** Ohm's law, $V = IR$ with $R$ fixed, holds only while the conductor's physical state stays the same. Temperature is the big one: a metal's resistance rises as it heats.
+
+    **Answer: (A).**
+
+    **Trap:** (B) is not a condition, it is the law itself (current proportional to voltage). A filament lamp breaks Ohm's law exactly because its temperature changes.
+- key: jmapgcl-2023-3
+  topic: ec1-independent-sources
+  sources:
+  - code: JMAPGCL-2023
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the internal resistance of a voltage source is infinity, then the internal resistance of the equivalent current source is
+  options:
+  - label: A
+    md: zero
+  - label: B
+    md: infinity
+    correct: true
+  - label: C
+    md: Either (A) or (B)
+  - label: D
+    md: Neither (A) nor (B)
+  solution: |
+    **Idea:** in source transformation, a voltage source $V$ with series $R$ becomes a current source $V/R$ with the **same** $R$ in parallel. The resistance does not change.
+
+    **Steps:** series $R = \infty$ becomes parallel $R = \infty$ **(B)**.
+
+    **Trap:** mixing up the ideal cases: an ideal voltage source has zero internal resistance, an ideal current source has infinite internal resistance. Here the question only asks you to carry the same $R$ across.
+- key: jmapgcl-2023-13
+  topic: ec1-resistor
+  sources:
+  - code: JMAPGCL-2023
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following is the dimension of resistance?
+  options:
+  - label: A
+    md: $\dfrac{ML^2}{Q^2T}$
+    correct: true
+  - label: B
+    md: $\dfrac{Q^2T^2}{ML^2}$
+  - label: C
+    md: $\dfrac{ML^2}{QT^2}$
+  - label: D
+    md: $\dfrac{ML}{QT^2}$
+  solution: |
+    **Idea:** build it from $R = V/I$, with charge $Q$ as the electrical base quantity.
+
+    **Steps:**
+    1. Voltage = energy per charge: $V = \dfrac{ML^2T^{-2}}{Q}$.
+    2. Current = charge per time: $I = \dfrac{Q}{T}$.
+    3. $R = \dfrac{V}{I} = \dfrac{ML^2T^{-2}}{Q} \times \dfrac{T}{Q} = \dfrac{ML^2}{Q^2T}$ **(A)**.
+
+    **Note:** the paper prints the powers as subscripts ($L_2$, $Q_2$); they are squares.
+- key: jmapgcl-2023-15
+  topic: ec1-power-energy
+  sources:
+  - code: JMAPGCL-2023
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two lamps of wattage 40 W, 60 W are connected in series with voltage of 230 V. Which out of the two lamps will glow brighter?
+  options:
+  - label: A
+    md: 40 W
+    correct: true
+  - label: B
+    md: 60 W
+  - label: C
+    md: Both brightly
+  - label: D
+    md: Both dimly
+  solution: |
+    **Idea:** a lamp's rating sets its resistance, $R = V^2/P$. In series the same current flows, so the lamp with the larger $R$ takes more power ($I^2R$).
+
+    **Steps:**
+    1. $R_{40} = 230^2/40$ is larger than $R_{60} = 230^2/60$ (1.5 times larger).
+    2. Same current, so the 40 W lamp gets 1.5 times the power of the 60 W lamp: it glows brighter **(A)**.
+
+    **Trap:** in parallel (normal use) the 60 W lamp is brighter; in series it is the other way round.
+- key: jmapgcl-2023-16
+  topic: ec1-charge-current-voltage
+  sources:
+  - code: JMAPGCL-2023
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 12 V automobile light is rated at 30 W. The total charge that flows through the filament in one minute is
+  options:
+  - label: A
+    md: 30 C
+  - label: B
+    md: 12 C
+  - label: C
+    md: 150 C
+    correct: true
+  - label: D
+    md: 180 C
+  solution: |
+    **Steps:**
+    1. Current $I = P/V = 30/12 = 2.5$ A.
+    2. Charge in one minute $= It = 2.5 \times 60 = 150$ C **(C)**.
+- key: jmapgcl-2023-20
+  topic: ec1-inductor
+  sources:
+  - code: JMAPGCL-2023
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A choke can be represented by an
+  options:
+  - label: A
+    md: R-L-C series circuit
+  - label: B
+    md: R-C series circuit
+  - label: C
+    md: R-L series circuit
+    correct: true
+  - label: D
+    md: R circuit
+  solution: |
+    **Idea:** a choke is a coil wound on a core: it has inductance, and its wire has some resistance. So it is an $R$–$L$ series circuit **(C)**.

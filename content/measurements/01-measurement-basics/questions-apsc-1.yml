@@ -1,0 +1,138 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-14
+  topic: me1-instrument-torques
+  sources:
+  - code: JMAPGCL-2023
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is correct?
+
+    Spiral springs are used in instruments to
+  options:
+  - label: A
+    md: provide controlling torque
+  - label: B
+    md: provide damping torque
+  - label: C
+    md: lead the current to moving coil as well as to provide the controlling torque
+    correct: true
+  - label: D
+    md: provide linear deflection
+  solution: |
+    **Idea:** in a PMMC instrument the two spiral springs do two jobs: they give the controlling (restoring) torque, and they carry the current into and out of the moving coil.
+
+    **Answer: (C).** (A) is only half the story; damping comes from eddy currents in the former, not from the springs.
+- key: jmapgcl-2023-24
+  topic: me1-pmmc
+  sources:
+  - code: JMAPGCL-2023
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The meter that is suitable for only direct current measurement is
+  options:
+  - label: A
+    md: moving-iron type
+  - label: B
+    md: permanent magnet type
+    correct: true
+  - label: C
+    md: electro-dynamic type
+  - label: D
+    md: hot-wire type
+  solution: |
+    **Idea:** in a PMMC meter the field comes from a permanent magnet, so the torque reverses when the current reverses. On AC it would just vibrate around zero and read the average, which is zero. So it is for DC only **(B)**.
+
+    **Why not the others:** moving-iron, electrodynamic and hot-wire meters give a torque in one direction whatever the current's direction, so they work on AC and DC.
+- key: jmapgcl-2023-25
+  topic: me1-range-extension
+  sources:
+  - code: JMAPGCL-2023
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    To increase the range of a voltmeter
+  options:
+  - label: A
+    md: a low resistance is connected in series
+  - label: B
+    md: a low resistance is connected in parallel
+  - label: C
+    md: a high resistance is connected in parallel
+  - label: D
+    md: a high resistance is connected in series
+    correct: true
+  solution: |
+    **Idea:** the extra voltage must be dropped somewhere before the meter coil, so a high resistance (a **multiplier**) goes in series **(D)**.
+
+    **Trap:** (B) is how an **ammeter** range is extended (a low-resistance shunt in parallel).
+- key: jmapgcl-2023-28
+  topic: me1-dynamometer-others
+  sources:
+  - code: JMAPGCL-2023
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Dynamometer-type moving coil instruments are provided with
+  options:
+  - label: A
+    md: eddy-current damping
+  - label: B
+    md: pneumatic damping
+    correct: true
+  - label: C
+    md: fluid-friction damping
+  - label: D
+    md: electrostatic damping
+  solution: |
+    **Idea:** a dynamometer instrument has no iron and its own field is weak. A strong damping magnet would disturb that weak field, so eddy-current damping cannot be used. Air-friction (pneumatic) damping is used instead **(B)**.
+- key: jmapgcl-2023-49
+  topic: me1-basics
+  sources:
+  - code: JMAPGCL-2023
+    q: '49'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A null type of instrument as compared to a deflection-type of instrument has
+  options:
+  - label: A
+    md: a higher accuracy
+    correct: true
+  - label: B
+    md: a lower sensitivity
+  - label: C
+    md: a faster response
+  - label: D
+    md: All of the above
+  solution: |
+    **Idea:** a null instrument (bridge, potentiometer) only has to detect **zero**, and the result is read off standards, so it is more accurate **(A)**. It is also more sensitive, but it is slower, because someone must balance it.
+
+    **Trap:** (B) and (C) are both the wrong way round, so (D) is wrong too.

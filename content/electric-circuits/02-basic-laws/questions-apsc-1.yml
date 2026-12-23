@@ -1,0 +1,95 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-2
+  topic: ec2-kirchhoffs-laws
+  sources:
+  - code: JMAPGCL-2023
+    q: '2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Kirchhoff's law helps in determining
+  options:
+  - label: A
+    md: current flowing in a circuit
+  - label: B
+    md: EMF and voltage drops in a circuit
+  - label: C
+    md: power in a circuit
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** KCL gives the branch currents, KVL gives the emfs and voltage drops, and once you know current and voltage, power ($VI$) follows.
+
+    **Answer: (D) All of the above.**
+- key: jmapgcl-2023-6
+  topic: ec2-bridges-symmetry
+  sources:
+  - code: JMAPGCL-2023
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The equivalent resistance between terminals A and B of the network shown in the figure given below is
+
+    ![Five 10 ohm resistors forming a balanced bridge between A and B](fig:q-jmapgcl2023-6)
+  options:
+  - label: A
+    md: 20 Ω
+  - label: B
+    md: 5 Ω
+  - label: C
+    md: 10 Ω
+    correct: true
+  - label: D
+    md: 2.5 Ω
+  solution: |
+    **Idea:** redraw it. Call the two inner nodes P (after the first lower resistor) and Q (after the second). The resistors are: A–Q (top), A–P, P–Q, Q–B and P–B (bottom). That is a Wheatstone bridge with all arms 10 Ω.
+
+    **Steps:**
+    1. All four arms are equal, so the bridge is balanced: P and Q are at the same potential and the P–Q resistor carries no current. Remove it.
+    2. Two paths remain, A–P–B and A–Q–B, each $10 + 10 = 20$ Ω.
+    3. $20 \parallel 20 = 10$ Ω **(C)**.
+
+    **Trap:** treating the drawing as plain series-parallel gives the wrong answers; look for the bridge first.
+- key: jmapgcl-2023-10
+  topic: ec2-series-parallel
+  sources:
+  - code: JMAPGCL-2023
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The resistors $R_1$ and $R_2$ give combined resistance of 4.5 Ω when in series and 1 Ω when in parallel. The resistances are
+  options:
+  - label: A
+    md: 1 Ω and 3.5 Ω
+  - label: B
+    md: 4 Ω and 0.5 Ω
+  - label: C
+    md: 2 Ω and 2.5 Ω
+  - label: D
+    md: 1.5 Ω and 3 Ω
+    correct: true
+  solution: |
+    **Idea:** parallel resistance $= \dfrac{R_1R_2}{R_1 + R_2}$. With the sum known, the product follows.
+
+    **Steps:**
+    1. $R_1 + R_2 = 4.5$ and $\dfrac{R_1R_2}{4.5} = 1$, so $R_1R_2 = 4.5$.
+    2. Two numbers with sum 4.5 and product 4.5: $1.5$ and $3$ **(D)**.
+
+    **Quick check:** every option adds to 4.5, so test the product: only $1.5 \times 3 = 4.5$.

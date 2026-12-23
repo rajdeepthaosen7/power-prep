@@ -1,0 +1,32 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-89
+  topic: ec3-graph
+  sources:
+  - code: JMAPGCL-2023
+    q: '89'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A network has 10 nodes and 17 branches. The number of different node pair voltages would be
+  options:
+  - label: A
+    md: '7'
+  - label: B
+    md: '9'
+  - label: C
+    md: '45'
+    correct: true
+  - label: D
+    md: '10'
+  solution: |
+    **Idea:** a node pair voltage is the voltage between any two nodes. With $n$ nodes there are $\dfrac{n(n-1)}{2}$ pairs.
+
+    **Steps:** $\dfrac{10 \times 9}{2} = 45$ **(C)**.
+
+    **Trap:** (B) 9 $= n - 1$ is the number of **independent** node voltages (for nodal analysis); the branch count 17 is not needed.

@@ -1,0 +1,34 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-5
+  topic: ec8-power
+  sources:
+  - code: JMAPGCL-2023
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The apparent power drawn by an AC circuit is 10 kVA and active power is 8 kW. The reactive power in the circuit is
+  options:
+  - label: A
+    md: 4 kVA
+  - label: B
+    md: 6 kVA
+    correct: true
+  - label: C
+    md: 8 kVA
+  - label: D
+    md: 16 kVA
+  solution: |
+    **Idea:** power triangle: $S^2 = P^2 + Q^2$.
+
+    **Steps:** $Q = \sqrt{10^2 - 8^2} = \sqrt{36} = 6$ **(B)**.
+
+    **Note:** the unit of reactive power is kVAR; the paper prints kVA on all four options.
+
+    **Trap:** $10 - 8 = 2$ is not an option for a reason: powers add as a right triangle, not in a straight line.
