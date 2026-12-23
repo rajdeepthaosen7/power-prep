@@ -1,0 +1,56 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: apdcl-2023-3
+  topic: me3-energy-meter
+  sources:
+  - {code: APDCL-2023, q: '3', marks: 1, primary: true}
+  - {code: AEGCL-2023, q: '59', marks: 1}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    An energy meter having a meter constant of 1200 revolutions/kWh is found to make 5 revolutions in 75 seconds. The load power is
+  options:
+  - {label: A, md: '200 W', correct: true}
+  - {label: B, md: '100 W'}
+  - {label: C, md: '500 W'}
+  - {label: D, md: '1000 W'}
+  solution: |
+    **Idea:** meter constant = revolutions per kWh, so revolutions ÷ constant = energy used.
+
+    **Steps:**
+    1. Energy in 75 s = $\dfrac{5}{1200}$ kWh $= \dfrac{5000}{1200}$ Wh $= 4.17$ Wh.
+    2. 75 s is $\dfrac{75}{3600}$ h. Power = energy ÷ time = $4.17 \times \dfrac{3600}{75} = 4.17 \times 48 = 200$ W **(A)**.
+
+    **Quick check:** at 200 W the meter uses 0.2 kWh in an hour, so it turns $0.2 \times 1200 = 240$ times an hour, which is 4 turns a minute, or 5 turns in 75 s. Right.
+
+    **Trap:** forgetting to change 75 s into hours gives a wrong power by a factor of 48 or 3600.
+
+    **AEGCL 2023 Q59** asks the same thing with the options in another order (500 W, 200 W, 100 W, 1000 W). Its provisional key gives (A) 500 W, which does not fit the data: the answer is still 200 W, option (B) there.
+- key: aegcl-2023-60
+  topic: me3-wattmeter-errors
+  sources:
+  - {code: AEGCL-2023, q: '60', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In electrodynamometer type wattmeter, the induction of pressure coil produces error. This error is
+  options:
+  - {label: A, md: 'constant irrespective of the power factor of the load'}
+  - {label: B, md: 'higher at higher power factor load'}
+  - {label: C, md: 'higher at lower power factor load', correct: true}
+  - {label: D, md: 'higher at unity power factor load'}
+  solution: |
+    **Idea:** the pressure coil's inductance makes its current lag the voltage by a small angle $\beta$ ($\tan\beta = \omega L_p / R_p$). The wattmeter then reads $VI\cos\beta\cos(\phi - \beta)$ in place of $VI\cos\phi$.
+
+    **Steps:**
+    1. For a lagging load the reading is too high by the factor about $1 + \tan\phi\tan\beta$. So the error is about $\tan\phi\tan\beta$ of the true power.
+    2. At unity power factor $\tan\phi = 0$: almost no error.
+    3. As the power factor falls, $\phi$ grows and $\tan\phi$ grows fast, so the error grows. It is largest at **low power factor (C)**.
+
+    **Trap:** (D) is the opposite: at unity power factor this error nearly vanishes.
+
+    **Also remember:** this is why low power factor (LPF) wattmeters add a capacitor across part of the series resistance, to cancel the pressure-coil inductance.

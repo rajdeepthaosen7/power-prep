@@ -41,6 +41,9 @@ def listed_row(key, g):
         f"    UPDATE question SET subject_id = subj, topic_id = tid, summary = {q(summary)}, updated_at = now()",
         "    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'",
         f"      AND (topic_id, summary) IS DISTINCT FROM (tid, {q(summary)});",
+        # rows made before the paper's marks were known (APSC 2023 listings) get the gap's marks
+        f"    UPDATE question_source qs SET marks = {g['marks']} FROM source s",
+        f"    WHERE s.id = qs.source_id AND {where} AND qs.marks IS NULL;",
         "  END IF;",
         "END $$;"])
 

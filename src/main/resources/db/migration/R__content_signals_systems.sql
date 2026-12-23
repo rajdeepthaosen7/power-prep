@@ -24404,6 +24404,52 @@ certainly wrong. In the exam, mark the key''s answer (A); for learning, remember
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg3-periodicity');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-properties';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If the notation $ is used to denote the convolution, (\omega)$ and (\omega)$ are the Fourier transforms of (t)$ and (t)$, respectively, then the Fourier...', 'If the notation $ is used to denote the convolution, (\omega)$ and (\omega)$ are the Fourier transforms of (t)$ and (t)$, respectively, then the Fourier transform of (t) * y(t)$ is
+', '**Idea:** the convolution property: convolution in time becomes plain multiplication in frequency.
+
+**Steps:**
+1. $x(t) * y(t) \leftrightarrow X(\omega)\,Y(\omega)$. No extra factor comes in **(A)**.
+2. The other way round, multiplication in time gives convolution in frequency with a $\frac{1}{2\pi}$ in front: $x(t)\,y(t) \leftrightarrow \frac{1}{2\pi}[X(\omega) * Y(\omega)]$. That is option (D), the trap.
+
+**Trap:** the $\frac{1}{2\pi}$ belongs only to the multiplication property when you use $\omega$ (rad/s). With $f$ (Hz) there is no $\frac{1}{2\pi}$ at all.
+
+**Also remember:** this is why an LTI system''s output is $Y(\omega) = H(\omega)X(\omega)$: the output in time is $h(t) * x(t)$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the notation $ is used to denote the convolution, (\omega)$ and (\omega)$ are the Fourier transforms of (t)$ and (t)$, respectively, then the Fourier...'), stem_md = 'If the notation $ is used to denote the convolution, (\omega)$ and (\omega)$ are the Fourier transforms of (t)$ and (t)$, respectively, then the Fourier transform of (t) * y(t)$ is
+', solution_md = '**Idea:** the convolution property: convolution in time becomes plain multiplication in frequency.
+
+**Steps:**
+1. $x(t) * y(t) \leftrightarrow X(\omega)\,Y(\omega)$. No extra factor comes in **(A)**.
+2. The other way round, multiplication in time gives convolution in frequency with a $\frac{1}{2\pi}$ in front: $x(t)\,y(t) \leftrightarrow \frac{1}{2\pi}[X(\omega) * Y(\omega)]$. That is option (D), the trap.
+
+**Trap:** the $\frac{1}{2\pi}$ belongs only to the multiplication property when you use $\omega$ (rad/s). With $f$ (Hz) there is no $\frac{1}{2\pi}$ at all.
+
+**Also remember:** this is why an LTI system''s output is $Y(\omega) = H(\omega)X(\omega)$: the output in time is $h(t) * x(t)$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$X(\omega)\,Y(\omega)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$X(\omega) * Y(\omega)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{2\pi}X(\omega)\,Y(\omega)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{2\pi}[X(\omega) * Y(\omega)]$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-properties');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg4-properties';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-5';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
