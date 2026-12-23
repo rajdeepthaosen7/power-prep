@@ -818,7 +818,7 @@ questions:
     type: NAT
     nat: {min: 9.9, max: 10.1}
     difficulty: 2
-    topic: inverters-21
+    topic: pe5-pwm
     stem: |
       The switches T1 and T2 in Figure (a) are switched in a complementary fashion with sinusoidal pulse width modulation technique. The
       modulating voltage $v_m(t) = 0.8\sin(200\pi t)$ V and the triangular carrier voltage ($v_c$) are as shown in Figure (b). The carrier

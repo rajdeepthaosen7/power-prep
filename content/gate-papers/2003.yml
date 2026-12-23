@@ -1150,7 +1150,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: pe5-single-phase
+    topic: pe5-pwm
     status: REVIEWED
     stem: |
       An inverter has a periodic output voltage with the output waveform as shown in the figure. When the conduction angle
@@ -1175,7 +1175,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 1
-    topic: pe5-single-phase
+    topic: pe5-pwm
     status: REVIEWED
     stem: |
       With reference to the output waveform given in the figure of the previous question, the output of the converter will

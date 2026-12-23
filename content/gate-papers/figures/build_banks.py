@@ -2367,6 +2367,34 @@ def g2017_1_25():
     g += st
     save("q-gate2017-1-25", svg(590, 250, '<g transform="translate(30,0)">' + "\n".join(g) + "</g>"))
 
+
+@fig("q-gate2020-22", PE5)
+def g2020_22():
+    """v(t) over two cycles: +100 V from sigma to pi - sigma (centred on pi/2), -100 V from pi + sigma to 2 pi - sigma
+    (centred on 3 pi/2), and the same again from 2 pi to 4 pi; zero for sigma on each side of every zero crossing."""
+    ox, oy, sx, sy = 70, 112, 50, 0.55
+    sg = 0.45
+    P = math.pi
+    pts = [(0, 0)]
+    for k in range(2):
+        b = 2 * P * k
+        pts += [(b + sg, 0), (b + sg, 100), (b + P - sg, 100), (b + P - sg, 0), (b + P + sg, 0), (b + P + sg, -100), (b + 2 * P - sg, -100), (b + 2 * P - sg, 0)]
+    pts.append((4 * P, 0))
+    g = [ln(ox - 10, oy, ox + 4 * P * sx + 20, oy, w=1.2), arrowto(ox + 4 * P * sx + 10, oy, ox + 4 * P * sx + 26, oy, size=7),
+         arrowto(ox, oy + 80, ox, oy - 80, size=7), _c5_wave(ox, oy, sx, sy, pts),
+         _lab(ox - 6, oy - 100 * sy, "100 V", anchor="end", size=11), _lab(ox - 6, oy + 100 * sy, "−100 V", anchor="end", size=11),
+         _lab(ox - 6, oy + 2, "0", anchor="end", size=11), _lab(ox + 4 * P * sx + 30, oy, "ωt", anchor="start", italic=True, size=12),
+         _lab(ox + 8, oy - 96, "v(t)", anchor="start", italic=True, size=12)]
+    for x, s_ in [(P / 2, "π/2"), (P, "π"), (1.5 * P, "3π/2"), (2 * P, "2π"), (2.5 * P, "5π/2"), (3 * P, "3π"), (3.5 * P, "7π/2"), (4 * P, "4π")]:
+        below = s_ in ("π/2", "5π/2")
+        g.append(_lab(ox + x * sx, oy + (14 if below else -12) if s_ not in ("π", "2π", "3π", "4π") else oy + (14 if s_ in ("π", "3π") else -12), s_, size=11))
+    for z in (0, P, 2 * P, 3 * P, 4 * P):
+        for side in ((1,) if z == 0 else (-1,) if z == 4 * P else (-1, 1)):
+            x = ox + (z + side * sg) * sx
+            g += [ln(x, oy - 70, x, oy + 70, dash=True), _lab(ox + (z + side * sg / 2) * sx, oy - 76, "σ", size=12)]
+    save("q-gate2020-22", svg(760, 205, *g))
+
+
 @fig("pe5-hb-ckt", PE5)
 def pe5_hb_ckt():
     """Lesson figure: the half-bridge inverter. Two equal sources Vdc/2 in series (midpoint O); switch S1 with diode D1

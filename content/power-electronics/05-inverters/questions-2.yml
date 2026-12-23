@@ -1,0 +1,271 @@
+# Power Electronics Chapter 5 PYQs, part 2: controlling the output voltage (single pulse, phase shift, notches, sine PWM).
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+
+- key: apgcl-2023-91
+  topic: pe5-pwm
+  sources:
+    - {code: APGCL-2023, q: "91", marks: 1.5, primary: true}
+    - {code: GATE-2016, q: "S1-Q50", marks: 2}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in each half cycle. The r.m.s. value of the fundamental component of the output voltage, in volts, is
+  options:
+    - {label: A, md: "234", correct: true}
+    - {label: B, md: "245"}
+    - {label: C, md: "300"}
+    - {label: D, md: "331"}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 1, which is this question.
+
+    1. Pulse width $2d = 120°$, so $d = 60°$.
+    2. $V_{1,rms} = 0.9V_{dc}\sin d = 0.9 \times 300 \times 0.866 = 234$ V.
+
+    **Without a calculator:** $270 \times 0.866 \approx 270 - 270 \times 0.134 = 270 - 36 = 234$.
+
+    **Trap:** 270 V would be the full square wave; 300 V is the battery.
+
+    **Answer: (A) 234.** *(APGCL 2023 key.)*
+
+- key: gate-2019-25
+  topic: pe5-pwm
+  sources: [{code: GATE-2019, q: "25", marks: 1, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The output voltage of a single-phase full bridge voltage source inverter is controlled by unipolar PWM with one pulse per half cycle. For the fundamental rms component of output voltage to be 75% of DC voltage, the required pulse width in degrees (round off up to one decimal place) is __________.
+  nat: {min: 111.0, max: 115.0}
+  options:
+    - {label: A, md: "56.4"}
+    - {label: B, md: "112.8", correct: true}
+    - {label: C, md: "120.0"}
+    - {label: D, md: "135.4"}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 2, which is this question.
+
+    1. $V_{1,rms} = 0.9V_{dc}\sin d = 0.75V_{dc}$, so $\sin d = 0.833$ and $d = 56.4°$.
+    2. Pulse width $= 2d = 112.8°$.
+
+    **Trap:** 56.4° is only half the pulse.
+
+    **Answer: 112.8.** *(Official GATE 2019 key: 111.0 to 115.0.)*
+
+- key: gate-2021-55
+  topic: pe5-pwm
+  sources: [{code: GATE-2021, q: "55", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase full-bridge inverter fed by a 325 V DC produces a symmetric quasi-square waveform across 'ab' as shown. To achieve a modulation index of 0.8, the angle θ expressed in degrees should be ________. (Round off to 2 decimal places.)
+
+    (Modulation index is defined as the ratio of the peak of the fundamental component of $v_{ab}$ to the applied DC value.)
+
+    ![Left: a 325 V battery feeds a full bridge of four switches; a resistor load is connected between the leg midpoints a and b. Right: v_ab is 0 from 0 to theta, +325 V from theta to pi minus theta (centred on pi/2), 0 up to pi plus theta, -325 V from pi plus theta to 2 pi minus theta, then 0 up to 2 pi.](fig:q-gate2021-55)
+  nat: {min: 50.00, max: 52.00}
+  options:
+    - {label: A, md: "36.87"}
+    - {label: B, md: "51.07", correct: true}
+    - {label: C, md: "38.93"}
+    - {label: D, md: "62.83"}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 4, which is this question.
+
+    1. With a zero gap $\theta$ at each end of the half cycle, the fundamental peak is $\dfrac{4V}{\pi}\cos\theta$.
+    2. $\dfrac{4}{\pi}\cos\theta = 0.8$: $\cos\theta = 0.2\pi = 0.628$, $\theta = 51.07°$.
+
+    **Trap:** 38.93° is the half-width $d = 90° - \theta$, not the gap.
+
+    **Answer: 51.07.** *(Official GATE 2021 key: 50.00 to 52.00.)*
+
+- key: gate-2007-41
+  topic: pe5-pwm
+  sources: [{code: GATE-2007, q: "41", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A single-phase voltage source inverter is controlled in a single pulse-width modulated mode with a pulse width of 150° in each half cycle. Total harmonic distortion is defined as $\text{THD} = \dfrac{\sqrt{V_{rms}^2 - V_1^2}}{V_1} \times 100$, where $V_1$ is the rms value of the fundamental component of the output voltage. The THD of output ac voltage waveform is
+  options:
+    - {label: A, md: "65.65%"}
+    - {label: B, md: "48.42%"}
+    - {label: C, md: "31.83%", correct: true}
+    - {label: D, md: "30.49%"}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 5, which is this question.
+
+    1. $V_{rms}^2 = V^2 \times \dfrac{150}{180} = 0.833V^2$.
+    2. $V_1 = 0.9V\sin75° = 0.870V$, $V_1^2 = 0.756V^2$.
+    3. THD $= \dfrac{\sqrt{0.833 - 0.756}}{0.870} = \dfrac{0.278}{0.870} \approx 0.32$: closest option 31.83 %.
+
+    **Trap:** 48.42 % is the THD of the full square wave (180° pulse).
+
+    **Answer: (C) 31.83%.** *(Our solution; our working gives 31.9 %, nearest option C.)*
+
+- key: gate-2020-22
+  topic: pe5-pwm
+  sources: [{code: GATE-2020, q: "22", marks: 1, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase inverter is fed from a 100 V dc source and is controlled using a quasi-square wave modulation scheme to produce an output waveform, $v(t)$, as shown. The angle σ is adjusted to entirely eliminate the 3rd harmonic component from the output voltage. Under this condition, for $v(t)$, the magnitude of the 5th harmonic component as a percentage of the magnitude of the fundamental component is _________ (rounded off to 2 decimal places).
+
+    ![v(t) over two cycles: +100 V centred on pi/2 and 5 pi/2, -100 V centred on 3 pi/2 and 7 pi/2; the output is zero for an angle sigma on each side of every zero crossing (0, pi, 2 pi, 3 pi, 4 pi).](fig:q-gate2020-22)
+  nat: {min: 19.90, max: 20.20}
+  options:
+    - {label: A, md: "0"}
+    - {label: B, md: "11.55"}
+    - {label: C, md: "20.00", correct: true}
+    - {label: D, md: "33.33"}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → Removing a chosen harmonic*, Worked example 8, which is this question.
+
+    1. With a zero gap σ at each end of the half cycle, harmonic $n$ is proportional to $\dfrac{|\cos n\sigma|}{n}$.
+    2. No 3rd: $\cos3\sigma = 0$, so $\sigma = 30°$.
+    3. $\dfrac{|\cos150°|/5}{\cos30°} = \dfrac15 = 20\%$.
+
+    **Trap:** forgetting the $\frac1n$ gives 100 %.
+
+    **Answer: 20.00.** *(Official GATE 2020 key: 19.90 to 20.20.)*
+
+- key: gate-2002-2-23
+  topic: pe5-pwm
+  sources: [{code: GATE-2002, q: "2.23", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Fig. 2.23 (a) shows an inverter circuit with a dc source voltage $V_s$. The semiconductor switches of the inverter are operated in such a manner that the pole voltages $v_{10}$ and $v_{20}$ are as shown in Fig. 2.23 (b). What is the rms value of the pole-to-pole voltage $v_{12}$?
+
+    ![Fig. 2.23 (a): a dc source Vs (+ at the top) feeds two legs of transistors with anti-parallel diodes; the leg midpoints are terminals 1 and 2, and 0 is the negative rail. Fig. 2.23 (b): v10 is Vs from 0 to pi, 0 from pi to 2 pi, and so on; v20 is the same wave delayed by phi.](fig:q-gate2002-2-23)
+  options:
+    - {label: A, md: "$\\dfrac{V_s\\varphi}{\\pi\\sqrt2}$"}
+    - {label: B, md: "$V_s\\sqrt{\\dfrac{\\varphi}{\\pi}}$", correct: true}
+    - {label: C, md: "$V_s\\sqrt{\\dfrac{\\varphi}{2\\pi}}$"}
+    - {label: D, md: "$\\dfrac{V_s}{\\pi}$"}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 9, which is this question.
+
+    1. $v_{12} = v_{10} - v_{20}$: $+V_s$ for an angle $\varphi$, 0, then $-V_s$ for $\varphi$, 0.
+    2. Mean square $= V_s^2 \times \dfrac{2\varphi}{2\pi}$, so rms $= V_s\sqrt{\varphi/\pi}$.
+
+    **Trap:** (C) counts only one of the two pulses in a cycle.
+
+    **Answer: (B).** *(Our solution; GATE 2002 has no official key.)*
+
+- key: gate-2014-s3-55
+  topic: pe5-pwm
+  sources: [{code: GATE-2014, q: "S3-Q55", marks: 2, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase voltage source inverter shown in figure is feeding power to a load. The triggering pulses of the devices are also shown in the figure.
+
+    ![Left: VDC with two equal capacitors C in series (midpoint O); leg S1 (top) and S3 (bottom) with midpoint A; leg S2 (top) and S4 (bottom) with midpoint B; each switch has an anti-parallel diode; the load is between A and B, with i_L flowing from A to B. Right: gate pulses of S1 and S4 from theta to pi minus theta; gate pulses of S2 and S3 from pi plus theta to 2 pi minus theta.](fig:q-gate2014-s3-55)
+
+    If the load current is sinusoidal and is zero at 0, π, 2π…, the node voltage $V_{AO}$ has the waveform
+  options:
+    - {label: A, md: "$+V_{DC}/2$ from θ to π − θ, $-V_{DC}/2$ from π + θ to 2π − θ, and zero in between"}
+    - {label: B, md: "$+V_{DC}/2$ from θ to π − θ, and zero for the rest of the cycle"}
+    - {label: C, md: "$+V_{DC}/2$ from θ to π − θ and from π + θ to 2π − θ, and zero in between"}
+    - {label: D, md: "$-V_{DC}/2$ from 0 to θ, $+V_{DC}/2$ from θ to π − θ, $-V_{DC}/2$ from π − θ to π, $+V_{DC}/2$ from π to π + θ, $-V_{DC}/2$ from π + θ to 2π − θ, $+V_{DC}/2$ from 2π − θ to 2π", correct: true}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → Phase-shift control of the two legs*, Worked example 10, which is this question.
+
+    1. A pole is always tied to one rail, through a switch or through a diode, so $V_{AO}$ is never zero: (A), (B), (C) are out.
+    2. 0 to θ: no gate signal on leg A and $i_L > 0$ leaves A, so it comes up through the diode of S3: $-V_{DC}/2$. θ to π − θ: S1 on, $+V_{DC}/2$. π − θ to π: diode of S3 again, $-V_{DC}/2$.
+    3. π to 2π mirrors this ($i_L < 0$ goes up through the diode of S1 when S3 is not gated).
+
+    **Answer: (D).** *(Official GATE 2014 key.)*
+
+- key: gate-2014-s1-55
+  topic: pe5-pwm
+  sources: [{code: GATE-2014, q: "S1-Q55", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    The figure shows one period of the output voltage of an inverter. α should be chosen such that 60° < α < 90°. If rms value of the fundamental component is 50 V, then α in degree is ______________
+
+    ![One period: +100 V from 0 to alpha, -100 V from alpha to 180 minus alpha, +100 V from 180 minus alpha to 180, -100 V from 180 to 180 plus alpha, +100 V from 180 plus alpha to 360 minus alpha, -100 V from 360 minus alpha to 360 (angles in degrees).](fig:q-gate2014-s1-55)
+  nat: {min: 76.5, max: 78.0}
+  options:
+    - {label: A, md: "64.3"}
+    - {label: B, md: "70.5"}
+    - {label: C, md: "77.2", correct: true}
+    - {label: D, md: "83.6"}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → Notches inside the half cycle*, Worked example 11, which is this question.
+
+    1. Over a quarter cycle: $+100$ V from 0 to α, $-100$ V from α to 90°.
+    2. Fundamental peak $= \dfrac{400}{\pi}[(1 - \cos\alpha) - \cos\alpha] = \dfrac{400}{\pi}(1 - 2\cos\alpha)$.
+    3. Set it to $50\sqrt2 = 70.7$: $1 - 2\cos\alpha = 0.555$, $\cos\alpha = 0.222$, α = 77.2°.
+
+    **Answer: 77.2.** *(Official GATE 2014 key: 76.5 to 78.0.)*
+
+- key: gate-2017-2-39
+  topic: pe5-pwm
+  sources: [{code: GATE-2017_2, q: "39", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The figure below shows a half-bridge voltage source inverter supplying an RL-load with $R = 40\ \Omega$ and $L = \left(\dfrac{0.3}{\pi}\right)$ H. The desired fundamental frequency of the load voltage is 50 Hz. The switch control signals of the converter are generated using sinusoidal pulse width modulation with modulation index, $M = 0.6$. At 50 Hz, the RL-load draws an active power of 1.44 kW. The value of DC source voltage $V_{DC}$ in volts is
+
+    ![Two sources VDC in series, each with + at the top; their midpoint connects through R and L in series to the midpoint between switch S1 (top) and switch S2 (bottom), which sit across the outer ends of the two sources.](fig:q-gate2017-2-39)
+  options:
+    - {label: A, md: "$300\\sqrt2$"}
+    - {label: B, md: "500"}
+    - {label: C, md: "$500\\sqrt2$", correct: true}
+    - {label: D, md: "$1000\\sqrt2$"}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → Modulation index and the fundamental*, Worked example 13, which is this question.
+
+    1. $X = 30\ \Omega$, $|Z| = 50\ \Omega$; $I^2 \times 40 = 1440$ gives $I = 6$ A rms.
+    2. Fundamental voltage $= 6 \times 50 = 300$ V rms $= 300\sqrt2$ V peak.
+    3. The pole swings between $\pm V_{DC}$ (each source is $V_{DC}$), so $300\sqrt2 = 0.6V_{DC}$: $V_{DC} = 500\sqrt2$ V.
+
+    **Trap:** taking the swing as $\pm V_{DC}/2$ gives $1000\sqrt2$ (D).
+
+    **Answer: (C) $500\sqrt2$.** *(Official GATE 2017 key.)*
+
+- key: gate-2015-s1-43
+  topic: pe5-pwm
+  sources: [{code: GATE-2015, q: "S1-Q43", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    The single-phase full-bridge voltage source inverter (VSI), shown in figure, has an output frequency of 50 Hz. It uses unipolar pulse width modulation with switching frequency of 50 kHz and modulation index of 0.7. For $V_{in} = 100$ V DC, $L = 9.55$ mH, $C = 63.66$ µF, and $R = 5\ \Omega$, the amplitude of the fundamental component in the output voltage $V_o$ (in Volt) under steady-state is ________.
+
+    ![A dc source V_in feeds a box marked Full-bridge VSI; its output V_R goes through a series inductor L to a capacitor C in parallel with a resistor R; V_o is across R.](fig:q-gate2015-s1-43)
+  nat: {min: 60, max: 64}
+  options:
+    - {label: A, md: "49.5"}
+    - {label: B, md: "62.8", correct: true}
+    - {label: C, md: "70.0"}
+    - {label: D, md: "88.9"}
+  solution: |
+    **Idea used:** see *Controlling the output voltage: pulse width and PWM → Bipolar and unipolar switching*, Worked example 14, which is this question.
+
+    1. Bridge output fundamental: $0.7 \times 100 = 70$ V peak.
+    2. At 50 Hz: $X_L = 3\ \Omega$, $X_C = 50\ \Omega$; $R \parallel C = 4.95 - j0.495\ \Omega$ (size 4.975).
+    3. Total $= 4.95 + j2.505$ (size 5.548); $V_o = 70 \times 4.975/5.548 = 62.8$ V.
+
+    **Trap:** 70 V ignores the filter.
+
+    **Answer: 62.8.** *(Official GATE 2015 key: 60 to 64.)*

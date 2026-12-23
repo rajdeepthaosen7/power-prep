@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 205">
+<line x1="60.0" y1="112.0" x2="718.3" y2="112.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="708.3" y1="112.0" x2="724.3" y2="112.0" stroke="currentColor" stroke-width="1.3"/><polygon points="724.3,112.0 717.9,114.9 717.9,109.1" fill="currentColor"/>
+<line x1="70.0" y1="192.0" x2="70.0" y2="32.0" stroke="currentColor" stroke-width="1.3"/><polygon points="70.0,32.0 72.9,38.4 67.1,38.4" fill="currentColor"/>
+<polyline points="70.0,112.0 92.5,112.0 92.5,57.0 204.6,57.0 204.6,112.0 249.6,112.0 249.6,167.0 361.7,167.0 361.7,112.0 406.7,112.0 406.7,57.0 518.7,57.0 518.7,112.0 563.7,112.0 563.7,167.0 675.8,167.0 675.8,112.0 698.3,112.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="64.0" y="57.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 V</text>
+<text x="64.0" y="167.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−100 V</text>
+<text x="64.0" y="114.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="728.3" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<text x="78.0" y="16.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v(t)</text>
+<text x="148.5" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π/2</text>
+<text x="227.1" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<text x="305.6" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π/2</text>
+<text x="384.2" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<text x="462.7" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5π/2</text>
+<text x="541.2" y="126.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
+<text x="619.8" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7π/2</text>
+<text x="698.3" y="100.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
+<line x1="92.5" y1="42.0" x2="92.5" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="81.2" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="204.6" y1="42.0" x2="204.6" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="215.8" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="249.6" y1="42.0" x2="249.6" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="238.3" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="361.7" y1="42.0" x2="361.7" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="372.9" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="406.7" y1="42.0" x2="406.7" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="395.4" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="518.7" y1="42.0" x2="518.7" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="530.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="563.7" y1="42.0" x2="563.7" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="552.5" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+<line x1="675.8" y1="42.0" x2="675.8" y2="182.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="687.1" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">σ</text>
+</svg>

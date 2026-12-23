@@ -1329,7 +1329,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 3
-    topic: pe5-single-phase
+    topic: pe5-pwm
     status: REVIEWED
     stem: |
       A single-phase inverter is operated in PWM mode generating a single-pulse of width $2d$ in the centre of each half

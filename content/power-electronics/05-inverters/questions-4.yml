@@ -1,0 +1,143 @@
+# Power Electronics Chapter 5 PYQs, part 4: current source inverters, resonant converters and UPS.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+
+- key: gate-2007-20
+  topic: pe5-csi-ups
+  sources: [{code: GATE-2007, q: "20", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    "Six MOSFETs connected in a bridge configuration (having no other power device) MUST be operated as a Voltage Source Inverter (VSI)". This statement is
+  options:
+    - {label: A, md: "True, because being majority carrier devices, MOSFETs are voltage driven"}
+    - {label: B, md: "True, because MOSFETs have inherently anti-parallel diodes", correct: true}
+    - {label: C, md: "False, because it can be operated both as Current Source Inverter (CSI) or a VSI"}
+    - {label: D, md: "False, because MOSFETs can be operated as excellent constant current sources in the saturation region"}
+  solution: |
+    **Idea used:** see *Current source inverters, resonant converters and UPS → Voltage source and current source inverters*, Worked example 1, which is this question.
+
+    1. A CSI needs switches that block reverse voltage. A MOSFET has a built-in body diode across it, which conducts in reverse.
+    2. So a bridge of bare MOSFETs can only be a VSI, where anti-parallel diodes are wanted.
+
+    **Trap:** (A) is a true fact about MOSFETs but not the reason.
+
+    **Answer: (B).** *(Our solution.)*
+
+- key: apdcl-2023-25
+  topic: pe5-csi-ups
+  sources: [{code: APDCL-2023, q: "25", marks: 1.5, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Force-commutated current source inverters need
+  options:
+    - {label: A, md: "capacitors for their commutation", correct: true}
+    - {label: B, md: "inductors for their commutation"}
+    - {label: C, md: "diodes for their commutation"}
+    - {label: D, md: "only resistors for their commutation"}
+  solution: |
+    **Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 2, which is this question.
+
+    1. A thyristor turns off only when a reverse voltage is held across it for its turn-off time.
+    2. In a CSI, capacitors charged by the link current supply that reverse voltage (the auto-sequential commutated inverter).
+
+    **Trap:** the big inductor is the current source, not the commutating element; the diodes only isolate the capacitors.
+
+    **Answer: (A).** *(APDCL 2023 key.)*
+
+- key: gate-2009-44
+  topic: pe5-csi-ups
+  sources: [{code: GATE-2009, q: "44", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The Current Source Inverter shown in figure is operated by alternately turning on thyristor pairs ($T_1$, $T_2$) and ($T_3$, $T_4$). If the load is purely resistive, the theoretical maximum output frequency obtainable will be
+
+    ![A current source inverter: a 10 A current source feeds the top rail. Left side from top to bottom: thyristor T1, diode D1, the left load terminal, diode D4, thyristor T4. Right side: T3, D3, the right load terminal, D2, T2. A 0.1 uF capacitor joins the T1 and T3 cathode nodes, another 0.1 uF capacitor joins the D4 and D2 anode nodes; a 10 ohm load is between the two load terminals.](fig:q-gate2009-44)
+  options:
+    - {label: A, md: "125 kHz"}
+    - {label: B, md: "250 kHz"}
+    - {label: C, md: "500 kHz", correct: true}
+    - {label: D, md: "50 kHz"}
+  solution: |
+    **Idea used:** see *Current source inverters, resonant converters and UPS → The capacitor-commutated current source inverter*, Worked example 3, which is this question.
+
+    1. Each commutation is the 0.1 µF capacitor charging and discharging through the 10 Ω load: time constant $RC = 1$ µs.
+    2. Taking each half cycle as at least one time constant: $f_{max} = \dfrac{1}{2RC} = \dfrac{1}{2\ \mu\text{s}} = 500$ kHz.
+
+    **Note:** this is the simple textbook model the question expects; GATE 2009 has no answer key in our copy, and a fuller analysis of the commutation gives a lower limit.
+
+    **Answer: (C) 500 kHz.** *(Our solution.)*
+
+- key: uto-2025-82
+  topic: pe5-csi-ups
+  sources: [{code: UTO-2025, q: "82", primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The converter(s) used in a static UPS work as
+  options:
+    - {label: A, md: "rectifier"}
+    - {label: B, md: "inverter"}
+    - {label: C, md: "both inverter and rectifier", correct: true}
+    - {label: D, md: "None of the above"}
+  solution: |
+    **Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 5, which is this question.
+
+    1. The mains-side converter is a rectifier (it also charges the battery).
+    2. The load-side converter is an inverter that makes ac from the dc link.
+
+    **Answer: (C).** *(UTO 2025 key.)*
+
+- key: uto-2025-83
+  topic: pe5-csi-ups
+  sources: [{code: UTO-2025, q: "83", primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The suitable battery for UPS is
+  options:
+    - {label: A, md: "NC"}
+    - {label: B, md: "Li-ion"}
+    - {label: C, md: "lead-acid", correct: true}
+    - {label: D, md: "All of the above"}
+  solution: |
+    **Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 6, which is this question.
+
+    1. The standard UPS battery is the sealed lead-acid type: cheap, gives large currents for minutes, and lives for years on float charge.
+
+    **Trap:** Li-ion and Ni-Cd are also used today, but the key treats lead-acid as the answer, not "all of the above".
+
+    **Answer: (C) lead-acid.** *(UTO 2025 key.)*
+
+- key: jmaegcl-2023-2
+  topic: pe5-csi-ups
+  sources: [{code: JMAEGCL-2023, q: "2", primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    What will be the backup time of a UPS if it is backed by a 150 Ah, 12 V battery driving a load of 150 W?
+  options:
+    - {label: A, md: "14 h"}
+    - {label: B, md: "16 h"}
+    - {label: C, md: "12 h", correct: true}
+    - {label: D, md: "10 h"}
+  solution: |
+    **Idea used:** see *Current source inverters, resonant converters and UPS → Uninterruptible power supply (UPS)*, Worked example 7, which is this question.
+
+    1. Energy stored $= 12 \times 150 = 1800$ Wh.
+    2. Backup $= 1800/150 = 12$ h (ideal battery and inverter).
+
+    **Answer: (C) 12 h.** *(Our solution.)*

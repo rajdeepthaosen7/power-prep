@@ -12,9 +12,9 @@ gate2016-s2-q10: sg3-symmetry
 gate2016-s2-q5: sg4-properties
 gate2016-s1-q34: sg4-properties
 gate2016-s2-q52: ct4-rules
-gate2016-s1-q44: pe5-single-phase
+gate2016-s1-q44: pe5-pwm
 gate2016-s2-q46: pe5-three-phase
-gate2016-s2-q48: pe5-single-phase
+gate2016-s2-q48: pe5-three-phase
 gate2016-s1-q33: ct3-routh
 gate2016-s2-q39: ct3-routh
 gate2016-s1-q39: ec5-first-order
