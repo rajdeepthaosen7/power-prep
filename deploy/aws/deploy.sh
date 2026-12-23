@@ -45,6 +45,17 @@ else
   aws lambda create-alias --function-name $FN --name live --function-version "$VERSION" >/dev/null
 fi
 
+# Delete every other published version. Lambda can start an old version again (for example to refresh its SnapStart
+# snapshot); its start-up would re-run that version's older R__ content scripts and roll the live content back.
+# FlywayGuardConfig stops guarded builds from doing that; deleting old versions also covers builds made before the guard.
+# To roll back, redeploy an older commit (Actions > Deploy API to AWS Lambda > Run workflow).
+for V in $(aws lambda list-versions-by-function --function-name $FN --query 'Versions[].Version' --output text); do
+  if [ "$V" != "\$LATEST" ] && [ "$V" != "$VERSION" ]; then
+    aws lambda delete-function --function-name $FN --qualifier "$V" >/dev/null 2>&1 && echo "Deleted old version $V" \
+      || echo "Could not delete old version $V"
+  fi
+done
+
 # public HTTPS address on the live alias (CORS is handled by Spring)
 if ! URL=$(aws lambda get-function-url-config --function-name $FN --qualifier live --query FunctionUrl --output text 2>/dev/null); then
   URL=$(aws lambda create-function-url-config --function-name $FN --qualifier live --auth-type NONE --query FunctionUrl --output text)
