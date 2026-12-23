@@ -1,0 +1,8 @@
+title: "Power Electronics Chapter 5 rewritten: Inverters"
+lines:
+  - Inverters is now taught step by step in four parts (single-phase square-wave inverters, pulse width and PWM, three-phase inverters, current source inverters and UPS), with 44 worked examples.
+  - Each circuit starts from how it is connected and which switch or diode conducts in each interval, with 15 new pictures of circuits and waveforms.
+  - Every GATE and APSC inverter question is in it, including 21 that were missing, with 15 new question figures.
+links:
+  - chapter: power-electronics/inverters
+prs: []
