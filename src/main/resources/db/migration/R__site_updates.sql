@@ -558,4 +558,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-23-pe-ch5-full', 2, 'pr', 'Content PR #118', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/118'),
   ('2026-12-24-aegcl-2023-questions', 1, 'page', 'Question bank', '', '/bank'),
   ('2026-12-24-apdcl-2023-questions', 1, 'page', 'Question bank', '', '/bank'),
-  ('2026-12-24-pe-ch6-full', 1, 'chapter', 'Ch 6. AC voltage controllers and static VAR compensation', 'Power Electronics', '/study/power-electronics/c/ac-controllers-svc');
+  ('2026-12-24-pe-ch6-full', 1, 'chapter', 'Ch 6. AC voltage controllers and static VAR compensation', 'Power Electronics', '/study/power-electronics/c/ac-controllers-svc'),
+  ('2026-12-24-pe-ch6-full', 2, 'pr', 'Content PR #122', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/122');
