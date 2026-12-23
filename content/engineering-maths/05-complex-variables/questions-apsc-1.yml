@@ -1,0 +1,55 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: apdcl-2023-33
+  topic: cv-analytic-functions
+  sources:
+  - {code: APDCL-2023, q: '33', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If $f$ and $g$ are analytic functions, then
+  options:
+  - {label: A, md: '$\dfrac{f}{g}$ is always analytic'}
+  - {label: B, md: '$\dfrac{f}{g}$ is analytic, whenever $g(x) \neq 0$', correct: true}
+  - {label: C, md: '$\dfrac{f}{g}$ is analytic, whenever $f(x) \neq 0$'}
+  - {label: D, md: 'None of the above'}
+  solution: |
+    **Idea:** sums, products and quotients of analytic functions are analytic, just like in ordinary calculus, except where you would divide by zero.
+
+    **Steps:**
+    1. $f/g$ has a derivative by the quotient rule, $\dfrac{f'g - fg'}{g^2}$, at every point where $g \neq 0$.
+    2. Where $g = 0$, $f/g$ is not even defined, so it cannot be analytic there. So the answer is **(B)**.
+
+    **Trap:** (C) puts the condition on the top. $f = 0$ does no harm: $0/g = 0$ is fine.
+
+    **Also remember:** the points where $g = 0$ are exactly the poles of $f/g$, which is where residues come in.
+- key: apdcl-2023-34
+  topic: cv-residues
+  sources:
+  - {code: APDCL-2023, q: '34', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The residue of
+
+    $$f(z) = \frac{z^3}{(z-1)^4(z-2)(z-3)}$$
+
+    at $z = 3$ is
+  options:
+  - {label: A, md: '0'}
+  - {label: B, md: '−8'}
+  - {label: C, md: '$\dfrac{27}{16}$', correct: true}
+  - {label: D, md: '$\dfrac{27}{32}$'}
+  solution: |
+    **Idea:** $z = 3$ is a simple pole, so the residue is $\lim_{z\to3}(z - 3)f(z)$: cover up the $(z - 3)$ and put $z = 3$ in the rest.
+
+    **Steps:**
+    1. Residue $= \dfrac{z^3}{(z-1)^4(z-2)}\Big|_{z=3} = \dfrac{27}{2^4 \times 1} = \dfrac{27}{16}$ **(C)**.
+
+    **Trap:** (D) uses $(z - 1)^5$ or doubles the 16; only the factor $(z - 3)$ is removed, and $(3 - 1)^4 = 16$.
+
+    **Also remember:** the pole at $z = 1$ is of order 4, and its residue needs the third derivative. That is why the paper asks about the easy pole.

@@ -1,0 +1,28 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-16
+  topic: ad4-converters
+  sources:
+  - {code: APDCL-2023, q: '16', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    An 8-bit, unipolar successive approximation register type A/D converter is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the A/D converter, at the end of 3rd clock pulse after the start of conversion is
+  options:
+  - {label: A, md: '10100000', correct: true}
+  - {label: B, md: '11000000'}
+  - {label: C, md: '11100000'}
+  - {label: D, md: '10000011'}
+  solution: |
+    **Idea:** a SAR converter decides one bit per clock pulse, from the MSB down. It sets the bit, compares the DAC output with the input, and keeps the bit only if the DAC output is not above the input.
+
+    **Steps:** bit weights are 2.5 V, 1.25 V, 0.625 V, ...
+    1. Clock 1: try 1000 0000 = 2.5 V. 2.5 ≤ 3.5, keep it: **1**.
+    2. Clock 2: try 1100 0000 = 3.75 V. 3.75 > 3.5, drop it: **0**.
+    3. Clock 3: try 1010 0000 = 2.5 + 0.625 = 3.125 V. 3.125 ≤ 3.5, keep it: **1**.
+    4. After 3 clocks the register holds **1010 0000 (A)**; the lower bits are still 0.
+
+    **Trap:** (B) keeps the second bit; 2.5 + 1.25 = 3.75 V is more than 3.5 V.

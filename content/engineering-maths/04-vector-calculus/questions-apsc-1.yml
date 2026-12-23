@@ -1,0 +1,35 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-30
+  topic: vec-line-integrals
+  sources:
+  - {code: APDCL-2023, q: '30', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Let
+
+    $$I = \int_C (2z\,dx + 2y\,dy + 2x\,dz)$$
+
+    where $x$, $y$, $z$ are real and let $C$ be the straight-line segment from point $A: (0, 2, 1)$ to point $B: (4, 1, -1)$. The value of line integral $I$ is
+  options:
+  - {label: A, md: '0'}
+  - {label: B, md: '−13'}
+  - {label: C, md: '−11', correct: true}
+  - {label: D, md: '−8'}
+  solution: |
+    **Idea:** write the straight line with one parameter $t$ (0 at A, 1 at B), turn everything into $t$, and integrate.
+
+    **Steps:**
+    1. Line: $x = 4t$, $y = 2 - t$, $z = 1 - 2t$. So $dx = 4\,dt$, $dy = -dt$, $dz = -2\,dt$.
+    2. $2z\,dx = 2(1 - 2t)(4)\,dt = (8 - 16t)\,dt$.
+    3. $2y\,dy = 2(2 - t)(-1)\,dt = (-4 + 2t)\,dt$.
+    4. $2x\,dz = 2(4t)(-2)\,dt = -16t\,dt$.
+    5. Sum: $(4 - 30t)\,dt$. $\int_0^1 (4 - 30t)\,dt = 4 - 15 = -11$ **(C)**.
+
+    **Quicker way:** this field is a gradient. $2z\,dx + 2x\,dz = d(2xz)$ and $2y\,dy = d(y^2)$, so $I = [2xz + y^2]_A^B = (2 \cdot 4 \cdot (-1) + 1) - (0 + 4) = -7 - 4 = -11$. The path does not even matter.
+
+    **Trap:** forgetting the minus signs in $dy = -dt$ and $dz = -2\,dt$ gives a positive answer, which is not an option.

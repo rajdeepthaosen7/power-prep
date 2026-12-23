@@ -1,0 +1,62 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-8
+  topic: ad6-bjt
+  sources:
+  - {code: APDCL-2023, q: '8', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    For the BJT circuit shown in the following figure, assume that $\beta$ is very large and $V_{BE} = 0.7$ V. The mode of operation of the BJT is
+
+    ![npn with its base at 2 V, 1 kohm in the emitter and 10 kohm to 10 V in the collector](fig:q-apdcl2023-8)
+  options:
+  - {label: A, md: 'cut-off'}
+  - {label: B, md: 'normal active'}
+  - {label: C, md: 'saturation', correct: true}
+  - {label: D, md: 'reverse active'}
+  solution: |
+    **Idea:** assume active, find the collector voltage, and check that the collector is still above the base.
+
+    **Steps:**
+    1. Base at 2 V, so emitter at $2 - 0.7 = 1.3$ V. $I_E = 1.3 / 1\ \text{k}\Omega = 1.3$ mA.
+    2. β very large, so $I_C \approx I_E = 1.3$ mA.
+    3. If active, $V_C = 10 - 1.3 \times 10 = -3$ V.
+    4. A collector at −3 V is below the base (2 V) and even below the emitter. That cannot happen in the active region, so the transistor is in **saturation (C)**.
+
+    **Quick check:** the most collector current the 10 kΩ allows is about $(10 - 1.3)/10 = 0.87$ mA, less than the 1.3 mA the base circuit is pushing. So the collector cannot keep up: saturation.
+
+    **Trap:** "β very large" tempts you to say active. It only means base current is tiny; it does not keep the collector out of saturation.
+- key: apdcl-2023-11
+  topic: ad6-bjt
+  sources:
+  - {code: APDCL-2023, q: '11', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    A small signal source $v_i(t) = A\cos 20t + B\sin 10^6t$ is applied to a transistor amplifier as shown below:
+
+    ![Common-emitter amplifier: 100 kohm and 20 kohm divider, 100 nF input and output capacitors, 3 kohm collector, 900 kohm emitter resistor bypassed by 10 uF, 12 V supply](fig:q-apdcl2023-11)
+
+    The transistor has $\beta = 150$ and $h_{ie} = 3$ kΩ. Which expression best approximates $v_o(t)$?
+  options:
+  - {label: A, md: '$v_o(t) = -1500(A\cos 20t + B\sin 10^6t)$'}
+  - {label: B, md: '$v_o(t) = -150(A\cos 20t + B\sin 10^6t)$'}
+  - {label: C, md: '$v_o(t) = -1500B\sin 10^6t$'}
+  - {label: D, md: '$v_o(t) = -150B\sin 10^6t$', correct: true}
+  solution: |
+    **Idea:** the capacitors decide which part of the input gets through. A 100 nF capacitor is almost a short at $10^6$ rad/s but a large impedance at 20 rad/s.
+
+    **Steps:**
+    1. Input capacitor at 20 rad/s: $X_C = \dfrac{1}{20 \times 100\times10^{-9}} = 500$ kΩ. The amplifier's input resistance is only about $100\,\text{k} \parallel 20\,\text{k} \parallel 3\,\text{k} \approx 2.5$ kΩ, so the $A\cos20t$ part is almost all lost across the capacitor. At 20 rad/s the 10 µF emitter capacitor (5 kΩ) does not bypass the emitter either, which cuts the gain further.
+    2. At $10^6$ rad/s every capacitor is a short. The gain is $-\dfrac{\beta R_C}{h_{ie}} = -\dfrac{150 \times 3\,\text{k}}{3\,\text{k}} = -150$.
+    3. So $v_o(t) \approx -150B\sin 10^6t$ **(D)**.
+
+    **Official key:** the provisional key gives (B), which lets the 20 rad/s part through with full gain. That ignores the coupling capacitor, which blocks it.
+
+    **Trap:** (C) uses $\beta \times 10$; the gain here is $\beta R_C / h_{ie}$, and $R_C = h_{ie}$, so it is just β.

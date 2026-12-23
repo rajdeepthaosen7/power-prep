@@ -1,0 +1,59 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why).
+- key: apdcl-2023-29
+  topic: cal-definite-integrals
+  sources:
+  - {code: APDCL-2023, q: '29', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The value of
+
+    $$\int_{-\pi/4}^{\pi/4} x^3 \sin^4(x)\,dx$$
+
+    is
+  options:
+  - {label: A, md: '$\dfrac{3\pi}{4}$'}
+  - {label: B, md: '4'}
+  - {label: C, md: '$\dfrac{\pi}{4}$'}
+  - {label: D, md: 'None of the above', correct: true}
+  solution: |
+    **Idea:** over limits $-a$ to $a$, an **odd** function integrates to zero.
+
+    **Steps:**
+    1. $x^3$ is odd: $(-x)^3 = -x^3$.
+    2. $\sin^4 x$ is even: $\sin^4(-x) = (-\sin x)^4 = \sin^4 x$.
+    3. Odd × even = odd. So the integral from $-\pi/4$ to $\pi/4$ is **0**.
+    4. 0 is not among (A), (B), (C), so the answer is **(D) None of the above**.
+
+    **Official key:** the provisional key gives (B) 4. That cannot be right: the curve is the same size above and below the axis on the two sides, so the areas cancel to 0.
+
+    **Also remember:** odd × odd = even, even × even = even, odd × even = odd. Check this before doing any integration.
+- key: apdcl-2023-32
+  topic: cal-partial-derivatives
+  sources:
+  - {code: APDCL-2023, q: '32', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If $u = x^2 + y^2$, where $x = at^2$ and $y = 2at$, then $\dfrac{du}{dt}$ is equal to
+  options:
+  - {label: A, md: '$2at(t + 2)$'}
+  - {label: B, md: '0'}
+  - {label: C, md: '$2x + 2y$'}
+  - {label: D, md: '$4a^2t(t^2 + 2)$', correct: true}
+  solution: |
+    **Idea:** chain rule, $\dfrac{du}{dt} = \dfrac{\partial u}{\partial x}\dfrac{dx}{dt} + \dfrac{\partial u}{\partial y}\dfrac{dy}{dt}$. Or simply put $x$ and $y$ in first.
+
+    **Steps:**
+    1. $u = (at^2)^2 + (2at)^2 = a^2t^4 + 4a^2t^2$.
+    2. $\dfrac{du}{dt} = 4a^2t^3 + 8a^2t = 4a^2t(t^2 + 2)$ **(D)**.
+
+    **Check by the chain rule:** $2x \cdot 2at + 2y \cdot 2a = 2at^2 \cdot 2at + 4at \cdot 2a = 4a^2t^3 + 8a^2t$. Same.
+
+    **Trap:** (C) is only $\dfrac{\partial u}{\partial x} + \dfrac{\partial u}{\partial y}$, without the $\dfrac{dx}{dt}$ and $\dfrac{dy}{dt}$ factors.

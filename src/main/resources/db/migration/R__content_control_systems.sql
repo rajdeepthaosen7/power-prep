@@ -19718,6 +19718,104 @@ The system is
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-second-order';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-89';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '89')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A unity negative feedback control system has the open-loop transfer function $$G(s)H(s) = \frac{16}{s(s + 6)}$$ The closed-loop system is', 'A unity negative feedback control system has the open-loop transfer function
+
+$$G(s)H(s) = \frac{16}{s(s + 6)}$$
+
+The closed-loop system is
+', '**Idea:** closed-loop characteristic equation $1 + G(s) = 0$, then compare with $s^2 + 2\zeta\omega_n s + \omega_n^2$.
+
+**Steps:**
+1. $s^2 + 6s + 16 = 0$.
+2. $\omega_n = 4$ rad/s; $2\zeta \times 4 = 6$, so $\zeta = 0.75$.
+3. $0 < \zeta < 1$: underdamped, a damped oscillation **(B)**.
+
+**Trap:** using the open-loop denominator $s(s + 6)$ alone gives two real poles and suggests "overdamped". Always close the loop first.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-89', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A unity negative feedback control system has the open-loop transfer function $$G(s)H(s) = \frac{16}{s(s + 6)}$$ The closed-loop system is'), stem_md = 'A unity negative feedback control system has the open-loop transfer function
+
+$$G(s)H(s) = \frac{16}{s(s + 6)}$$
+
+The closed-loop system is
+', solution_md = '**Idea:** closed-loop characteristic equation $1 + G(s) = 0$, then compare with $s^2 + 2\zeta\omega_n s + \omega_n^2$.
+
+**Steps:**
+1. $s^2 + 6s + 16 = 0$.
+2. $\omega_n = 4$ rad/s; $2\zeta \times 4 = 6$, so $\zeta = 0.75$.
+3. $0 < \zeta < 1$: underdamped, a damped oscillation **(B)**.
+
+**Trap:** using the open-loop denominator $s(s + 6)$ alone gives two real poles and suggests "overdamped". Always close the loop first.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-89', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '89', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('89');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'unstable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'underdamped, i.e., damped oscillatory', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'overdamped', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'critically damped', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-90';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '90')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The transfer function of a first-order system is $$T(s) = \frac{10}{s + 5}$$ The time constant of the system is', 'The transfer function of a first-order system is
+
+$$T(s) = \frac{10}{s + 5}$$
+
+The time constant of the system is
+', '**Idea:** write it as $\dfrac{K}{1 + sT}$; $T$ is the time constant.
+
+**Steps:** $\dfrac{10}{s + 5} = \dfrac{2}{1 + 0.2s}$. So $T = 0.2$ s **(A)** (and the DC gain is 2).
+
+**Trap:** the pole is at $s = -5$; the time constant is $1/5$, not 5.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-90', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a first-order system is $$T(s) = \frac{10}{s + 5}$$ The time constant of the system is'), stem_md = 'The transfer function of a first-order system is
+
+$$T(s) = \frac{10}{s + 5}$$
+
+The time constant of the system is
+', solution_md = '**Idea:** write it as $\dfrac{K}{1 + sT}$; $T$ is the time constant.
+
+**Steps:** $\dfrac{10}{s + 5} = \dfrac{2}{1 + 0.2s}$. So $T = 0.2$ s **(A)** (and the DC gain is 2).
+
+**Trap:** the pole is at $s = -5$; the time constant is $1/5$, not 5.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('90');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.2 sec', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2 sec', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 sec', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 sec', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct2-first-order';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-11';
   IF qid IS NULL THEN
@@ -21280,6 +21378,50 @@ For $K \ge 0$, which of the following real axis points lie on the root locus? (G
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-margins';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-88';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '88')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In case of assessment of stability using Bode plot, which one of the following is most appropriate?', 'In case of assessment of stability using Bode plot, which one of the following is most appropriate?
+', '**Idea:** for an open-loop stable (minimum-phase) system, the closed loop is stable when the gain is below 0 dB at the −180° frequency and the phase is above −180° at the 0 dB frequency. Both mean positive margins.
+
+**Steps:**
+1. Gain margin > 0 dB: there is room to raise the gain before reaching the point −1.
+2. Phase margin > 0°: there is room for more phase lag.
+3. Both positive means stable **(C)**. Both negative means unstable; zero means on the edge (oscillating).
+
+**Trap:** (D), a positive gain margin with a negative phase margin, is a contradiction for normal systems; one margin negative already means unstable.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-88', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In case of assessment of stability using Bode plot, which one of the following is most appropriate?'), stem_md = 'In case of assessment of stability using Bode plot, which one of the following is most appropriate?
+', solution_md = '**Idea:** for an open-loop stable (minimum-phase) system, the closed loop is stable when the gain is below 0 dB at the −180° frequency and the phase is above −180° at the 0 dB frequency. Both mean positive margins.
+
+**Steps:**
+1. Gain margin > 0 dB: there is room to raise the gain before reaching the point −1.
+2. Phase margin > 0°: there is room for more phase lag.
+3. Both positive means stable **(C)**. Both negative means unstable; zero means on the edge (oscillating).
+
+**Trap:** (D), a positive gain margin with a negative phase margin, is a contradiction for normal systems; one margin negative already means unstable.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '88', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('88');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The system is said to be stable if gain margin and phase margin are both negative', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The system is said to be stable if gain margin is zero and phase margin is negative', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The system is said to be stable if gain margin and phase margin are both positive', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The system is said to be stable if gain margin is positive and phase margin is negative', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-margins');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct5-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-59';
   IF qid IS NULL THEN
@@ -22545,6 +22687,122 @@ The frequency range in which the phase (lead) introduced by the compensator reac
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-lead-lag');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct7-model';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-92';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '92')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The state-space model of a system is given by the following equations: $$\begin{bmatrix} \dot x1 \\ \dot x2 \\ \dot x3 \end{bmatrix} = \begin{bmatrix} -1 &...', 'The state-space model of a system is given by the following equations:
+
+$$\begin{bmatrix} \dot x_1 \\ \dot x_2 \\ \dot x_3 \end{bmatrix} = \begin{bmatrix} -1 & 1 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -2 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} + \begin{bmatrix} 0 \\ 4 \\ 0 \end{bmatrix}u$$
+
+$$y = \begin{bmatrix} 1 & 1 & 1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
+
+The system is
+', '**Idea:** controllable if $[B\ AB\ A^2B]$ has rank 3; observable if $[C;\ CA;\ CA^2]$ has rank 3.
+
+**Controllability:**
+1. $B = [0, 4, 0]^T$, $AB = [4, -4, 0]^T$, $A^2B = [-8, 4, 0]^T$.
+2. The third entry is 0 in all three, so the rank is at most 2: **not controllable**. (State $x_3$ is not linked to $u$ at all: its row in $A$ and $B$ has nothing but $-2x_3$.)
+
+**Observability:**
+1. $C = [1, 1, 1]$, $CA = [-1, 0, -2]$, $CA^2 = [1, -1, 4]$.
+2. Determinant of these three rows $= 1(0 - 2) - 1(-4 + 2) + 1(1 - 0) = -2 + 2 + 1 = 1 \neq 0$: rank 3, **observable**.
+
+**Answer: (B) observable** (but not controllable, so (D) is wrong).
+
+**Trap:** a matrix with a separate block (here the $-2$ for $x_3$) is a quick sign that some state is cut off from the input; check $B$ against it.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-92', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The state-space model of a system is given by the following equations: $$\begin{bmatrix} \dot x1 \\ \dot x2 \\ \dot x3 \end{bmatrix} = \begin{bmatrix} -1 &...'), stem_md = 'The state-space model of a system is given by the following equations:
+
+$$\begin{bmatrix} \dot x_1 \\ \dot x_2 \\ \dot x_3 \end{bmatrix} = \begin{bmatrix} -1 & 1 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -2 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} + \begin{bmatrix} 0 \\ 4 \\ 0 \end{bmatrix}u$$
+
+$$y = \begin{bmatrix} 1 & 1 & 1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
+
+The system is
+', solution_md = '**Idea:** controllable if $[B\ AB\ A^2B]$ has rank 3; observable if $[C;\ CA;\ CA^2]$ has rank 3.
+
+**Controllability:**
+1. $B = [0, 4, 0]^T$, $AB = [4, -4, 0]^T$, $A^2B = [-8, 4, 0]^T$.
+2. The third entry is 0 in all three, so the rank is at most 2: **not controllable**. (State $x_3$ is not linked to $u$ at all: its row in $A$ and $B$ has nothing but $-2x_3$.)
+
+**Observability:**
+1. $C = [1, 1, 1]$, $CA = [-1, 0, -2]$, $CA^2 = [1, -1, 4]$.
+2. Determinant of these three rows $= 1(0 - 2) - 1(-4 + 2) + 1(1 - 0) = -2 + 2 + 1 = 1 \neq 0$: rank 3, **observable**.
+
+**Answer: (B) observable** (but not controllable, so (D) is wrong).
+
+**Trap:** a matrix with a separate block (here the $-2$ for $x_3$) is a quick sign that some state is cut off from the input; check $B$ against it.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('92');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'controllable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'observable', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'unobservable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Both (A) and (B)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-model');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct7-model';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-95';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '95')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The state matrix of an autonomous state model is given by $$A = \begin{bmatrix} 0 & 2 \\ 8 & 0 \end{bmatrix}$$ The poles of the corresponding system are...', 'The state matrix of an autonomous state model is given by
+
+$$A = \begin{bmatrix} 0 & 2 \\ 8 & 0 \end{bmatrix}$$
+
+The poles of the corresponding system are located at
+', '**Idea:** the poles are the eigenvalues of $A$: $\det(sI - A) = 0$.
+
+**Steps:** $\det\begin{bmatrix} s & -2 \\ -8 & s \end{bmatrix} = s^2 - 16 = 0$, so $s = \pm 4$ **(D)**.
+
+**Trap:** $s^2 + 16 = 0$ (giving $\pm j4$) comes from a sign slip; the product $2 \times 8$ enters with a minus sign, $s^2 - 16$.
+
+**Also remember:** one pole at $+4$ means this system is unstable.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-95', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The state matrix of an autonomous state model is given by $$A = \begin{bmatrix} 0 & 2 \\ 8 & 0 \end{bmatrix}$$ The poles of the corresponding system are...'), stem_md = 'The state matrix of an autonomous state model is given by
+
+$$A = \begin{bmatrix} 0 & 2 \\ 8 & 0 \end{bmatrix}$$
+
+The poles of the corresponding system are located at
+', solution_md = '**Idea:** the poles are the eigenvalues of $A$: $\det(sI - A) = 0$.
+
+**Steps:** $\det\begin{bmatrix} s & -2 \\ -8 & s \end{bmatrix} = s^2 - 16 = 0$, so $s = \pm 4$ **(D)**.
+
+**Trap:** $s^2 + 16 = 0$ (giving $\pm j4$) comes from a sign slip; the product $2 \times 8$ enters with a minus sign, $s^2 - 16$.
+
+**Also remember:** one pole at $+4$ means this system is unstable.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('95');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$j2,\ -j2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-2,\ -8$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$j4,\ -j4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4,\ -4$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-model');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct7-solution';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-18';
