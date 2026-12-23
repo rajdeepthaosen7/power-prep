@@ -7,6 +7,9 @@
     q: '10'
     marks: 1
     primary: true
+  - code: APGCL-2023
+    q: '97'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

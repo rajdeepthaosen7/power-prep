@@ -924,6 +924,7 @@ questions:
       **Answer: about 9.2°.**
   - n: 49
     marks: 2
+    also: [{code: APGCL-2023, q: "62", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: state-space-82

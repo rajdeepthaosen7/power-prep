@@ -1,0 +1,33 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: apgcl-2023-1
+  topic: ec11-unbalanced
+  sources:
+  - {code: APGCL-2023, q: '1', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by
+
+    ![Two equal resistors: R between lines R and B, R between lines B and Y](fig:q-apgcl2023-1)
+  options:
+  - {label: A, md: '$1 : 1 : \sqrt3$', correct: true}
+  - {label: B, md: '$1 : 1 : 2$'}
+  - {label: C, md: '$1 : 1 : 0$'}
+  - {label: D, md: '$1 : 1 : \sqrt{\dfrac{3}{2}}$'}
+  solution: |
+    **Idea:** each resistor sits across one line voltage, so it carries (line voltage)/R. Line B is shared, so its current is the phasor sum of the two.
+
+    **Steps:**
+    1. The top resistor is across lines R and B: $I_R = V_{RB}/R$, size $V_L/R$.
+    2. The bottom resistor is across lines Y and B: $I_Y = V_{YB}/R$, size $V_L/R$.
+    3. KCL: $I_B = -(I_R + I_Y) = -(V_{RB} + V_{YB})/R$.
+    4. $V_{RB}$ and $V_{YB}$ are two line voltages that both end at B, so they are 60° apart.
+       Two equal phasors 60° apart add to $2V_L\cos30^\circ = \sqrt3\,V_L$.
+    5. So $I_R : I_Y : I_B = 1 : 1 : \sqrt3$ **(A)**.
+
+    **Trap:** taking the two currents as 120° apart gives a sum of just $V_L/R$, that is 1 : 1 : 1, which is not even an option. Check the angle between the two voltages that meet at B: it is 60°.
+
+    **Also remember:** this is the open-delta (V) connection: the common line carries $\sqrt3$ times the other two line currents.

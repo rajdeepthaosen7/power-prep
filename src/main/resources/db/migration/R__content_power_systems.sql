@@ -26069,6 +26069,64 @@ Considering that there is no shunt inductor connected to any of the buses, which
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps10-eld';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-43';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '43')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The incremental cost characteristics of two generators delivering 200 MW are as follows: $$\frac{dF1}{dP1} = 20 + 0.1P1, \qquad \frac{dF2}{dP2} = 16 +...', 'The incremental cost characteristics of two generators delivering 200 MW are as follows:
+
+$$\frac{dF_1}{dP_1} = 20 + 0.1P_1, \qquad \frac{dF_2}{dP_2} = 16 + 0.2P_2$$
+
+For economic operation, the generations $P_1$ and $P_2$ should be
+', '**Idea:** for least cost (losses neglected), both units run at the **same incremental cost** λ, and together they meet the load.
+
+**Steps:**
+1. $P_2 = 200 - P_1$.
+2. $20 + 0.1P_1 = 16 + 0.2(200 - P_1) = 56 - 0.2P_1$.
+3. $0.3P_1 = 36$, so $P_1 = 120$ MW and $P_2 = 80$ MW **(D)**.
+4. Check: λ = 20 + 12 = 32 and 16 + 16 = 32. Same, so it is right.
+
+**Trap:** (B) is the same pair swapped. The unit with the flatter curve (0.1 against 0.2) takes the larger share, so $P_1$ must be the bigger one.
+
+**Also remember:** this is GATE EE 2021 Q10 with new numbers (40 + 0.2P₁, 32 + 0.4P₂, 260 MW there).
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-43', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The incremental cost characteristics of two generators delivering 200 MW are as follows: $$\frac{dF1}{dP1} = 20 + 0.1P1, \qquad \frac{dF2}{dP2} = 16 +...'), stem_md = 'The incremental cost characteristics of two generators delivering 200 MW are as follows:
+
+$$\frac{dF_1}{dP_1} = 20 + 0.1P_1, \qquad \frac{dF_2}{dP_2} = 16 + 0.2P_2$$
+
+For economic operation, the generations $P_1$ and $P_2$ should be
+', solution_md = '**Idea:** for least cost (losses neglected), both units run at the **same incremental cost** λ, and together they meet the load.
+
+**Steps:**
+1. $P_2 = 200 - P_1$.
+2. $20 + 0.1P_1 = 16 + 0.2(200 - P_1) = 56 - 0.2P_1$.
+3. $0.3P_1 = 36$, so $P_1 = 120$ MW and $P_2 = 80$ MW **(D)**.
+4. Check: λ = 20 + 12 = 32 and 16 + 16 = 32. Same, so it is right.
+
+**Trap:** (B) is the same pair swapped. The unit with the flatter curve (0.1 against 0.2) takes the larger share, so $P_1$ must be the bigger one.
+
+**Also remember:** this is GATE EE 2021 Q10 with new numbers (40 + 0.2P₁, 32 + 0.4P₂, 260 MW there).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '43', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$P_1 = P_2 = 100$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$P_1 = 80$ MW, $P_2 = 120$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$P_1 = 200$ MW, $P_2 = 0$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P_1 = 120$ MW, $P_2 = 80$ MW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps10-eld';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-41';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id

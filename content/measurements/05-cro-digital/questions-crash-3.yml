@@ -7,6 +7,9 @@
     q: S1-Q20
     marks: 1
     primary: true
+  - code: APGCL-2023
+    q: '72'
+    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

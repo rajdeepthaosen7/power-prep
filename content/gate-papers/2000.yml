@@ -761,6 +761,7 @@ questions:
       **Answer: (C) 2.**
   - n: "2.24"
     marks: 2
+    also: [{code: APGCL-2023, q: "52", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ct2-second-order
@@ -784,6 +785,7 @@ questions:
       **Answer: (B) 10%.**
   - n: "2.25"
     marks: 2
+    also: [{code: APGCL-2023, q: "60", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: ct6-lead-lag
