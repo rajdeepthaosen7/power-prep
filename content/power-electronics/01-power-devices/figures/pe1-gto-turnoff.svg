@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 420">
+<line x1="50.0" y1="130.0" x2="618.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="620.0,130.0 614.0,127.0 614.0,133.0" fill="currentColor"/>
+<line x1="50.0" y1="134.0" x2="50.0" y2="14.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,12.0 47.0,18.0 53.0,18.0" fill="currentColor"/>
+<polyline points="50.0,41.7 241.8,41.7 284.4,112.3 284.4,112.3 290.1,114.1 295.7,115.7 301.4,117.2 307.1,118.5 312.8,119.6 318.5,120.7 324.2,121.6 329.8,122.5 335.5,123.2 341.2,123.9 346.9,124.5 352.6,125.1 358.3,125.6 363.9,126.0 369.6,126.4 375.3,126.8 381.0,127.1 386.7,127.4 392.3,127.7 398.0,127.9 403.7,128.1 409.4,128.3 415.1,128.5 420.8,128.6 426.4,128.8 432.1,128.9 437.8,129.0 443.5,129.1 449.2,129.2 454.8,129.3 582.7,130.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="58.0" y="16.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-style="italic">i<tspan dy="4" font-size="10">A</tspan></text>
+<line x1="50.0" y1="254.0" x2="618.0" y2="254.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="620.0,254.0 614.0,251.0 614.0,257.0" fill="currentColor"/>
+<line x1="50.0" y1="258.0" x2="50.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,156.0 47.0,162.0 53.0,162.0" fill="currentColor"/>
+<polyline points="50.0,252.2 268.4,249.5 305.7,178.8 337.7,196.7 582.7,196.7" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="58.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-style="italic">v<tspan dy="4" font-size="10">AK</tspan></text>
+<line x1="50.0" y1="308.4" x2="610.5" y2="308.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="612.5,308.4 606.5,305.4 606.5,311.4" fill="currentColor"/>
+<line x1="50.0" y1="393.0" x2="50.0" y2="283.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,281.0 47.0,287.0 53.0,287.0" fill="currentColor"/>
+<text x="618.5" y="308.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="50.0,308.4 155.1,308.4 197.1,377.5 281.2,366.0 323.2,319.9 365.3,314.1 575.5,314.1" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="58.0" y="285.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">i<tspan dy="4" font-size="10">G</tspan></text>
+<line x1="156.5" y1="20.0" x2="156.5" y2="405.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="241.8" y1="20.0" x2="241.8" y2="405.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="284.4" y1="20.0" x2="284.4" y2="405.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="454.8" y1="20.0" x2="454.8" y2="405.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="192.7" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t<tspan dy="4" font-size="10">s</tspan></text>
+<text x="256.6" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t<tspan dy="4" font-size="10">f</tspan></text>
+<text x="345.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">tail t<tspan dy="4" font-size="10">t</tspan></text>
+<text x="58.5" y="55.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">anode current I<tspan dy="4" font-size="9">A</tspan></text>
+<text x="359.0" y="99.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">tail: stored charge dies away</text>
+<text x="343.0" y="178.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">voltage spike: the snubber keeps it small</text>
+<text x="323.2" y="339.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">large negative gate current, peak I<tspan dy="4" font-size="9">GQ</tspan></text>
+</svg>

@@ -43,7 +43,7 @@ There are two ways the current can be brought to zero.
 - **Forced commutation**: on a dc supply the current never falls to zero by itself, so an extra **commutation circuit** (capacitor, inductor, auxiliary SCR) forces it to zero. Used in choppers and thyristor inverters. A force-commutated **current source inverter** uses **capacitors** for commutation.
 ```
 
-Books sort commutation circuits into six classes. Learn the names; GATE and APSC both ask which class is which.
+Books sort commutation circuits into six classes, by **what** brings the current to zero. The table gives the idea of each in one line; classes A and B are worked out step by step in the next sections, C and D after them, and F is the natural commutation just described. GATE and APSC both ask which class is which.
 
 ```remember
 | Class | Name | How it works |

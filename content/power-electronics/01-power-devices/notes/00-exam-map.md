@@ -53,7 +53,7 @@ The numbers are questions. "APSC AM" means the three 2023 Assistant Manager pape
 | SCR: gate triggering, pulse transformer, dv/dt turn-on | 5 | AEGCL Q77 | forward-voltage triggering |
 | SCR: why semi-controlled, what damages it, latching present only in SCR | 2 | APDCL Q17, AEGCL Q74 | semi-controlled (also asked in APDCL and GATE 2009) |
 | SCRs in series and parallel | 1 | | |
-| TRIAC | 1 | | "behaves like two SCRs" |
+| TRIAC, GTO, DIAC (thyristor family) | 1 | | TRIAC "behaves like two SCRs"; GTO turned off by negative gate current |
 | Commutation: circuit turn-off time, LC turn-off, natural commutation | 8 | APGCL Q87, APDCL Q18 | thyristor is a "controlled switch" |
 
 ### Chapter 2: Diode rectifiers (GATE 21, APSC AM 1)
@@ -115,7 +115,7 @@ The numbers are questions. "APSC AM" means the three 2023 Assistant Manager pape
 ## What this means for your study
 
 ```remember
-1. **Chapter 1 first and best.** It gives the most APSC marks (9 of 28 in 2023) and every other chapter uses it. Learn its fact list until you can say each fact in one line.
+1. **Chapter 1 first and best.** It gives the most APSC marks (9 of 28 in 2023) and every other chapter uses it. Study it for understanding: once you can picture what happens inside each device (its layers, how it turns on and off), every one-line fact follows from that picture and you will not need to learn the list by heart.
 2. **Then the converter formulas**, which give the numericals: $V_{dc}$ of 1-phase and 3-phase converters (Chapter 3), buck and boost (Chapter 4), square-wave inverter fundamental and harmonics (Chapter 5).
 3. **APGCL copies GATE.** 9 of its 11 PE questions in 2023 were GATE EE questions, old and new. So every GATE 1-mark question, and every 2-mark question that can be done by hand, is worth practising.
 4. **APDCL and AEGCL ask one-line facts** in question-bank wording: semi-controlled SCR, holding and latching current, natural commutation, free-wheeling diode, 300 Hz ripple, chopper classes, TRIAC, cycloconverter, SVC.
