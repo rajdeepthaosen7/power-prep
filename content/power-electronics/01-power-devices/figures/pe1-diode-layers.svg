@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 250">
+<rect x="70.0" y="30.0" width="170.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="155.0" y="37.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">anode (A)</text>
+<rect x="70.0" y="44.0" width="170.0" height="26.0" fill="#e5484d" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="155.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p⁺ (heavily doped)</text>
+<rect x="70.0" y="70.0" width="170.0" height="120.0" fill="#2f6bff" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/><text x="155.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n⁻ drift layer</text>
+<text x="155.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thick, lightly doped</text>
+<rect x="70.0" y="190.0" width="170.0" height="26.0" fill="#2f6bff" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="155.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n⁺ (heavily doped)</text>
+<rect x="70.0" y="216.0" width="170.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="155.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">cathode (K)</text>
+<line x1="248.0" y1="70.0" x2="254.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="254.0" y1="70.0" x2="254.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="248.0" y1="190.0" x2="254.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="260.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="266.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">OFF: the depletion layer spreads</text>
+<text x="266.0" y="121.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">wide into this layer and holds</text>
+<text x="266.0" y="138.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the reverse voltage</text>
+<text x="266.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">ON: holes and electrons flood it,</text>
+<text x="266.0" y="179.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">so its resistance falls</text>
+<text x="266.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">(conductivity modulation)</text>
+<text x="560.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<line x1="560" y1="52" x2="560" y2="121.0" stroke="currentColor" stroke-width="1.5"/><polygon points="548.75,121.0 571.25,121.0 560,139.0" fill="currentColor"/><line x1="548.75" y1="139.0" x2="571.25" y2="139.0" stroke="currentColor" stroke-width="1.8"/><line x1="560" y1="139.0" x2="560" y2="208" stroke="currentColor" stroke-width="1.5"/>
+<text x="560.0" y="222.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">K</text>
+</svg>
