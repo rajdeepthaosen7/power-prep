@@ -7,3 +7,4 @@ links:
   - lesson: power-electronics/power-devices/pe1-transistors
   - lesson: power-electronics/power-devices/pe1-thyristor-family
     label: "New lesson: The thyristor family"
+prs: [116]
