@@ -131,6 +131,10 @@
     q: S1-Q21
     marks: 1
     primary: true
+  - code: AEPHE-2024
+    q: '44'
+    marks: 1
+    primary: false
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

@@ -135,3 +135,58 @@
     md: cannot be predicted
   solution: |
     **Idea:** heat breaks covalent bonds and makes more electron-hole pairs, so a pure (intrinsic) semiconductor conducts better: its resistance **decreases (B)**. It has a negative temperature coefficient, unlike a metal.
+
+- key: aephe-2024-53
+  topic: ad5-diode-circuits
+  sources:
+  - code: AEPHE-2024
+    q: '53'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A clamping circuit
+  options:
+  - label: A
+    md: adds a DC component to an AC signal either side
+    correct: true
+  - label: B
+    md: adds an AC component to a DC signal either side
+  - label: C
+    md: adds a DC component to an AC signal in positive direction
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** a clamper (diode + capacitor) shifts the whole waveform up or down without changing its shape: it adds a DC level. A positive clamper shifts it up, a negative clamper shifts it down, so either side **(A)**.
+
+    **Trap:** (C) describes only the positive clamper.
+- key: aephe-2024-54
+  topic: ad5-diode-circuits
+  sources:
+  - code: AEPHE-2024
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following devices can be considered as a clipping circuit?
+  options:
+  - label: A
+    md: Full-wave converter
+  - label: B
+    md: Half-wave rectifier
+    correct: true
+  - label: C
+    md: Bridge rectifier with a smoothing capacitor
+  - label: D
+    md: Common-base configuration of a BJT
+  solution: |
+    **Idea:** a clipper cuts off the part of a waveform beyond a level. A half-wave rectifier passes one half-cycle and removes the other: it clips at zero **(B)**.
+
+    **Trap:** a full-wave circuit flips the negative half rather than removing it, and a smoothing capacitor turns the output into near-DC.

@@ -62,6 +62,7 @@ questions:
       **Answer: (D).**
   - n: 7
     marks: 1
+    also: [{code: AEPHE-2024, q: "61", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: em2-motor-types

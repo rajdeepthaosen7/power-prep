@@ -86,3 +86,62 @@
     **Steps:** with $a = 2$, $f(t) = e^{-2t}$ (for $t \ge 0$) **(C)**.
 
     **Why not the others:** $\sin 2t \leftrightarrow \dfrac{2}{s^2 + 4}$, $\cos 2t \leftrightarrow \dfrac{s}{s^2 + 4}$, $te^{-2t} \leftrightarrow \dfrac{1}{(s + 2)^2}$.
+
+- key: aephe-2024-41
+  topic: sg5-definition
+  sources:
+  - code: AEPHE-2024
+    q: '41'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Laplace transformation of the function $f(t) = \dfrac{A}{t_0}$ for $0 < t < t_0$, and $f(t) = 0$ for $t < 0$ and $t > t_0$, is
+  options:
+  - label: A
+    md: $\dfrac1s(1 - e^{-st_0})$
+  - label: B
+    md: $\dfrac{A}{t_0s}(1 - e^{-st_0})$
+    correct: true
+  - label: C
+    md: $\dfrac{A}{t_0}(1 - e^{-st_0A})$
+  - label: D
+    md: $\dfrac{1}{t_0}(1 - e^{-t_0A})$
+  solution: |
+    **Idea:** a pulse of height $h$ from 0 to $t_0$ is a step up at 0 minus a step down at $t_0$: $h[u(t) - u(t - t_0)]$.
+
+    **Steps:** $\mathcal L = h\left(\dfrac1s - \dfrac{e^{-st_0}}{s}\right) = \dfrac{A}{t_0s}(1 - e^{-st_0})$ **(B)**.
+
+    **Check:** as $s \to 0$ this tends to $\dfrac{A}{t_0} \cdot t_0 = A$, the area of the pulse. ✓
+- key: aephe-2024-59
+  topic: sg5-properties
+  sources:
+  - code: AEPHE-2024
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the equation $\ddot x(t) + 3\dot x(t) + 2x(t) = 5$, the solution $x(t)$ approaches which of the following values as $t \to \infty$?
+  options:
+  - label: A
+    md: '0'
+  - label: B
+    md: 5/2
+    correct: true
+  - label: C
+    md: '5'
+  - label: D
+    md: '10'
+  solution: |
+    **Idea:** the roots of $s^2 + 3s + 2$ are $-1$ and $-2$, both negative, so the transient dies out and $x$ settles. In steady state the derivatives are zero.
+
+    **Steps:** $2x = 5$, so $x \to 5/2$ **(B)**.
+
+    **Check by final value theorem:** $X(s) = \dfrac{5}{s(s^2 + 3s + 2)}$ (zero initial conditions), $\lim sX(s) = 5/2$. ✓

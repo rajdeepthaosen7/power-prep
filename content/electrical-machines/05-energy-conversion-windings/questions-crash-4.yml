@@ -10,6 +10,10 @@
   - code: GATE-2001
     q: '1.7'
     marks: 1
+  - code: AEPHE-2024
+    q: '74'
+    marks: 1
+    primary: false
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

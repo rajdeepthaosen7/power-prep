@@ -25,3 +25,60 @@
     3. It does not give δ against time (that is the swing curve, D), and it does not say how much margin is left in the way gain and phase margin do (relative stability, C).
 
     **Also remember:** it applies to one machine against an infinite bus (or two machines), with the resistance and damping ignored.
+
+- key: aephe-2024-82
+  topic: ps12-improvement
+  sources:
+  - code: AEPHE-2024
+    q: '82'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The transient stability of a power system can be effectively improved by
+  options:
+  - label: A
+    md: excitation improvement
+  - label: B
+    md: phase-shifting transformer
+  - label: C
+    md: single-pole switching of circuit breakers
+    correct: true
+  - label: D
+    md: increasing the turbine valve opening
+  solution: |
+    **Idea:** most faults are single line to ground. Single-pole switching opens only the faulted phase, so the healthy two phases keep carrying power during the dead time. More power gets through, so less accelerating area builds up **(C)**.
+
+    **Trap:** opening the turbine valve wider (D) adds mechanical power and makes the rotor speed up more after a fault; fast valving *closes* it.
+- key: aephe-2024-87
+  topic: ps12-swing
+  sources:
+  - code: AEPHE-2024
+    q: '87'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The angle δ in the swing equation of a synchronous generator is the
+  options:
+  - label: A
+    md: angle between stator voltage and current
+  - label: B
+    md: angular displacement of the rotor with respect to the stator
+  - label: C
+    md: angular displacement of an axis fixed to the rotor with respect to a synchronously rotating axis
+    correct: true
+  - label: D
+    md: angular displacement of the stator m.m.f. with respect to a synchronously rotating axis
+  solution: |
+    **Idea:** in $M\dfrac{d^2\delta}{dt^2} = P_m - P_e$, $\delta$ measures where the rotor is compared with a reference that turns at exactly synchronous speed. When the rotor runs fast, $\delta$ grows **(C)**.
+
+    **Trap:** (B) is wrong because the stator does not rotate; measured against the stator, the angle would grow without limit. (A) is the power factor angle.
+
+    **Note:** GATE 2013 Q20 asked the same thing with other options.

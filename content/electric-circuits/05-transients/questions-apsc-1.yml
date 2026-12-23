@@ -32,3 +32,35 @@
     2. $v_L = 20e^{-1} = 20 \times 0.368 = 7.36$ V **(A)**.
 
     **Trap:** $20(1 - e^{-1}) = 12.6$ V is the resistor's voltage at that moment, not the inductor's.
+
+- key: aephe-2024-10
+  topic: ec5-initial-final
+  sources:
+  - code: AEPHE-2024
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In the given circuit, the initial capacitor voltage is zero. The switch is closed at $t = 0$. The final steady-state voltage across the capacitor is
+
+    ![100 V cell, a switch that closes at t = 0, then 10 ohm in series; after it, a 10 uF capacitor in parallel with a 10 ohm resistor.](fig:q-aephe2024-10)
+  options:
+  - label: A
+    md: 100 V
+  - label: B
+    md: 50 V
+    correct: true
+  - label: C
+    md: 25 V
+  - label: D
+    md: 0 V
+  solution: |
+    **Idea:** in DC steady state a capacitor carries no current, so treat it as an open circuit.
+
+    **Steps:** the 100 V divides between the two 10 Ω resistors; the capacitor sits across the second one: $V_C = 100 \times \dfrac{10}{10 + 10} = 50$ V **(B)**.
+
+    **Trap:** (A) forgets the parallel 10 Ω; (D) is the voltage at $t = 0^+$.

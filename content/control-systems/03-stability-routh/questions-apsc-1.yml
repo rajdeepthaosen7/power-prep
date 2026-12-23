@@ -1,0 +1,35 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: aephe-2024-39
+  topic: ct3-routh
+  sources:
+  - code: AEPHE-2024
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
+  options:
+  - label: A
+    md: the frequency of this oscillation must be $\dfrac{4}{\sqrt3}$ rad/s
+  - label: B
+    md: the frequency of this oscillation must be 4 rad/s
+  - label: C
+    md: the frequency of this oscillation must be 4 or $\dfrac{4}{\sqrt3}$ rad/s
+  - label: D
+    md: such $K$ does not exist
+    correct: true
+  solution: |
+    **Idea:** sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis.
+
+    **Steps:**
+    1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
+    2. Roots on the $j\omega$ axis need the $s$ term to vanish: $16 + K = 0$, so $K = -16$.
+    3. A loop gain $K > 0$ can never do that: every coefficient stays positive and the system is stable for all $K > 0$. So **no such $K$ exists (D)**.
+
+    **Trap:** forcing $K = -16$ gives $s^2 + 16 = 0$, $\omega = 4$ rad/s (B), but that is positive feedback, not the system asked about.

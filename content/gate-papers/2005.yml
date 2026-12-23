@@ -329,6 +329,7 @@ questions:
       **Answer: (D) 0 V.**
   - n: 27
     marks: 1
+    also: [{code: AEPHE-2024, q: "60", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ad4-converters

@@ -28,3 +28,29 @@
     **Idea:** load shedding means switching off **some** consumers when generation cannot meet demand. The total system load is reduced **(A)**, which lets the frequency recover.
 
     **Trap:** (B) is the cause, not the action: frequency falls first, and shedding is done to stop the fall. (C) as written sounds like switching off all loads, which is a blackout, not load shedding.
+
+- key: aephe-2024-99
+  topic: ps11-lfc
+  sources:
+  - code: AEPHE-2024
+    q: '99'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In central AGC (Automatic Generation Control) of a given control area, the change (error) in frequency is
+  options:
+  - label: A
+    md: area control error
+    correct: true
+  - label: B
+    md: volume control error
+  - label: C
+    md: non-linear control error
+  - label: D
+    md: optimal control error
+  solution: |
+    **Idea:** AGC acts on the area control error, ACE $= \Delta P_{tie} + B\Delta f$. For a single area there is no tie line, so the ACE is just the frequency error **(A)**.

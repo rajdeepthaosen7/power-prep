@@ -17894,6 +17894,127 @@ The inflow is the current source. Tank 1 stores liquid: A (to ground). The conne
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-analogous-systems');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-signal-flow-graphs';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Signal flow graph is used to obtain', 'Signal flow graph is used to obtain
+', '**Idea:** a signal flow graph is a picture of the system''s equations; Mason''s gain formula turns it into the **transfer function (D)**. Stability and controllability need other tests (Routh, rank of a matrix).
+
+**Note:** GATE 1993 Q6.6 asked the same thing with other options.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Signal flow graph is used to obtain'), stem_md = 'Signal flow graph is used to obtain
+', solution_md = '**Idea:** a signal flow graph is a picture of the system''s equations; Mason''s gain formula turns it into the **transfer function (D)**. Stability and controllability need other tests (Routh, rank of a matrix).
+
+**Note:** GATE 1993 Q6.6 asked the same thing with other options.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the stability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the controllability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both stability and controllability of a system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the transfer function of a system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-signal-flow-graphs');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-signal-flow-graphs';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-40';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Consider the signal flow graph shown in the given figure. The $C(s)/R(s)$ will be', 'Consider the signal flow graph shown in the given figure. The $C(s)/R(s)$ will be
+
+![Forward path: R(s), gain 1, gain 1, G1, G2, G3, gain 1, C(s). Feedback branches: -H1 from the node after G2 back to the node before G1; -H2 from the node after G3 back to the node between G1 and G2; -1 from the node after G3 back to the node after the first unit gain.](fig:q-aephe2024-40)
+', '**Idea:** Mason''s formula. With one forward path that touches every loop, $T = \dfrac{P_1}{1 - (\text{sum of loop gains})}$.
+
+**Steps:**
+1. Forward path: $P_1 = G_1G_2G_3$.
+2. Loops: $-G_1G_2H_1$, $-G_2G_3H_2$ and $-G_1G_2G_3$ (the $-1$ branch). They all share $G_2$, so no two loops are apart; $\Delta_1 = 1$.
+3. $\Delta = 1 - (-G_1G_2H_1 - G_2G_3H_2 - G_1G_2G_3) = 1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3$ **(B)**.
+
+**Trap:** (C) forgets that the minus signs are part of the loop gains.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-40', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the signal flow graph shown in the given figure. The $C(s)/R(s)$ will be'), stem_md = 'Consider the signal flow graph shown in the given figure. The $C(s)/R(s)$ will be
+
+![Forward path: R(s), gain 1, gain 1, G1, G2, G3, gain 1, C(s). Feedback branches: -H1 from the node after G2 back to the node before G1; -H2 from the node after G3 back to the node between G1 and G2; -1 from the node after G3 back to the node after the first unit gain.](fig:q-aephe2024-40)
+', solution_md = '**Idea:** Mason''s formula. With one forward path that touches every loop, $T = \dfrac{P_1}{1 - (\text{sum of loop gains})}$.
+
+**Steps:**
+1. Forward path: $P_1 = G_1G_2G_3$.
+2. Loops: $-G_1G_2H_1$, $-G_2G_3H_2$ and $-G_1G_2G_3$ (the $-1$ branch). They all share $G_2$, so no two loops are apart; $\Delta_1 = 1$.
+3. $\Delta = 1 - (-G_1G_2H_1 - G_2G_3H_2 - G_1G_2G_3) = 1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3$ **(B)**.
+
+**Trap:** (C) forgets that the minus signs are part of the loop gains.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{G_1G_2G_3}{1 - G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{G_1G_2G_3}{1 - G_1G_2H_1 - G_2G_3H_2 - G_1G_2G_3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-aephe2024-40', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 230">
+<circle cx="40.0" cy="110.0" r="3" fill="currentColor"/>
+<circle cx="100.0" cy="110.0" r="3" fill="currentColor"/>
+<circle cx="160.0" cy="110.0" r="3" fill="currentColor"/>
+<circle cx="240.0" cy="110.0" r="3" fill="currentColor"/>
+<circle cx="320.0" cy="110.0" r="3" fill="currentColor"/>
+<circle cx="400.0" cy="110.0" r="3" fill="currentColor"/>
+<circle cx="460.0" cy="110.0" r="3" fill="currentColor"/>
+<line x1="40.0" y1="110.0" x2="100.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="66.0" y1="110.0" x2="76.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="76.0,110.0 70.5,112.4 70.5,107.6" fill="currentColor"/>
+<text x="70.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="100.0" y1="110.0" x2="160.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="126.0" y1="110.0" x2="136.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="136.0,110.0 130.5,112.4 130.5,107.6" fill="currentColor"/>
+<text x="130.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="160.0" y1="110.0" x2="240.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="196.0" y1="110.0" x2="206.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="206.0,110.0 200.5,112.4 200.5,107.6" fill="currentColor"/>
+<text x="200.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G1</text>
+<line x1="240.0" y1="110.0" x2="320.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="276.0" y1="110.0" x2="286.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="286.0,110.0 280.5,112.4 280.5,107.6" fill="currentColor"/>
+<text x="280.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G2</text>
+<line x1="320.0" y1="110.0" x2="400.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="356.0" y1="110.0" x2="366.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="366.0,110.0 360.5,112.4 360.5,107.6" fill="currentColor"/>
+<text x="360.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G3</text>
+<line x1="400.0" y1="110.0" x2="460.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="426.0" y1="110.0" x2="436.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="436.0,110.0 430.5,112.4 430.5,107.6" fill="currentColor"/>
+<text x="430.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="32.0" y="115.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">R(s)</text>
+<text x="468.0" y="115.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C(s)</text>
+<path d="M 320 110 C 310 165, 170 165, 160 110" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="244.0" y1="151.0" x2="236.0" y2="151.0" stroke="currentColor" stroke-width="1.3"/><polygon points="236.0,151.0 241.5,148.6 241.5,153.4" fill="currentColor"/>
+<text x="240.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">−H1</text>
+<path d="M 400 110 C 390 50, 250 50, 240 110" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="324.0" y1="65.0" x2="316.0" y2="65.0" stroke="currentColor" stroke-width="1.3"/><polygon points="316.0,65.0 321.5,62.6 321.5,67.4" fill="currentColor"/>
+<text x="320.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">−H2</text>
+<path d="M 400 110 C 380 220, 120 220, 100 110" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="254.0" y1="192.0" x2="246.0" y2="192.0" stroke="currentColor" stroke-width="1.3"/><polygon points="246.0,192.0 251.5,189.6 251.5,194.4" fill="currentColor"/>
+<text x="250.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-signal-flow-graphs');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct1-control-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'ct1-p-001';
   IF qid IS NULL THEN
@@ -20621,6 +20742,50 @@ I: Overdamped; II: Critically damped; III: Underdamped
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
+  SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
+', '**Idea:** sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis.
+
+**Steps:**
+1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
+2. Roots on the $j\omega$ axis need the $s$ term to vanish: $16 + K = 0$, so $K = -16$.
+3. A loop gain $K > 0$ can never do that: every coefficient stays positive and the system is stable for all $K > 0$. So **no such $K$ exists (D)**.
+
+**Trap:** forcing $K = -16$ gives $s^2 + 16 = 0$, $\omega = 4$ rad/s (B), but that is positive feedback, not the system asked about.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...'), stem_md = 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
+', solution_md = '**Idea:** sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis.
+
+**Steps:**
+1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
+2. Roots on the $j\omega$ axis need the $s$ term to vanish: $16 + K = 0$, so $K = -16$.
+3. A loop gain $K > 0$ can never do that: every coefficient stays positive and the system is stable for all $K > 0$. So **no such $K$ exists (D)**.
+
+**Trap:** forcing $K = -16$ gives $s^2 + 16 = 0$, $\omega = 4$ rad/s (B), but that is positive feedback, not the system asked about.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the frequency of this oscillation must be $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the frequency of this oscillation must be 4 rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the frequency of this oscillation must be 4 or $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'such $K$ does not exist', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ct3-routh';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-56';

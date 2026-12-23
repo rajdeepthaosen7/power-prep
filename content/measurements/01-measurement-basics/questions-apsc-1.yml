@@ -358,3 +358,95 @@
     md: None of the above
   solution: |
     **Idea:** a multimeter (AVO meter: amperes, volts, ohms) has switched ranges for all three **(A)**. A megger measures only (insulation) resistance; a watt-hour meter measures energy.
+
+- key: aephe-2024-22
+  topic: me1-basics
+  sources:
+  - code: AEPHE-2024
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A pressure gauge is calibrated from 0-50 kN/m². It has a uniform scale with 100 scale divisions. One-fifth of the scale divisions can be read with certainty. The gauge has
+  options:
+  - label: A
+    md: resolution of 0.1 kN/m²
+    correct: true
+  - label: B
+    md: threshold of 0.1 kN/m²
+  - label: C
+    md: dead zone of 0.2 kN/m²
+  - label: D
+    md: resolution of 0.5 kN/m²
+  solution: |
+    **Idea:** resolution is the smallest change you can read with certainty.
+
+    **Steps:**
+    1. One division $= 50/100 = 0.5$ kN/m².
+    2. One-fifth of a division can be read: $0.5/5 = 0.1$ kN/m², the resolution **(A)**.
+
+    **Trap:** (D) is one whole division; threshold is about the smallest input that moves the pointer from zero, not about reading the scale.
+- key: aephe-2024-24
+  topic: me1-range-extension
+  sources:
+  - code: AEPHE-2024
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    A moving-coil instrument gives a full-scale deflection with a current of 40 μA, while the internal resistance of the meter is 500 Ω. It is to be used as a voltmeter to measure a voltage range of 0-10 V. The multiplier resistance needed is equal to
+  options:
+  - label: A
+    md: 2498.5 kΩ
+    correct: true
+  - label: B
+    md: 2400 kΩ
+  - label: C
+    md: 500 kΩ
+  - label: D
+    md: 1000 kΩ
+  solution: |
+    **Idea:** the multiplier and the meter together must pass full-scale current at full-scale voltage: $R_m + R_{se} = V/I$.
+
+    **Steps:**
+    1. $V/I = \dfrac{10}{40\times10^{-6}} = 250$ kΩ.
+    2. $R_{se} = 250\,000 - 500 = 249\,500$ Ω = **249.5 kΩ**.
+
+    **Note:** none of the options is right as printed. Option (A), 2498.5 kΩ, looks like 249.5 kΩ with a stray digit, so it is marked here. We differ from the printed options, not from the method.
+- key: aephe-2024-25
+  topic: me1-pmmc
+  sources:
+  - code: AEPHE-2024
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The current passing through a 10 Ω resistor is given by $i = 3 + 4\sqrt2\sin314t$ A. This current is measured by a PMMC meter. The measured value is
+  options:
+  - label: A
+    md: 3 A
+    correct: true
+  - label: B
+    md: 5 A
+  - label: C
+    md: 4 A
+  - label: D
+    md: $4\sqrt2$ A
+  solution: |
+    **Idea:** a PMMC meter reads the average (DC) value; the sine part averages to zero.
+
+    **Steps:** reading $= 3$ A **(A)**.
+
+    **Trap:** (B) is the r.m.s. value $\sqrt{3^2 + 4^2} = 5$ A, which a moving-iron meter would show.
