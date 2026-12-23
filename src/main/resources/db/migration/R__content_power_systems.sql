@@ -23833,6 +23833,61 @@ that should be opened is
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps5-inductance');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-long-line';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '27'), ('AEGCL-2023', '39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The total reactance and total susceptance of a lossless overhead EHV line, operating at 50 Hz, are given by 0.045 p.u. and 1.2 p.u., respectively. If the...', 'The total reactance and total susceptance of a lossless overhead EHV line, operating at 50 Hz, are given by 0.045 p.u. and 1.2 p.u., respectively. If the velocity of wave propagation is $3 \times 10^5$ km/s, then the approximate length of the line is
+', '**Idea:** for a lossless line the total phase angle $\beta l$ can be found two ways: from the line constants, $\beta l = \sqrt{XB}$, and from the wave speed, $\beta = \omega / v$. Equate them.
+
+**Steps:**
+1. Total $X = \omega L l$ and total $B = \omega C l$, so $XB = \omega^2 LC\,l^2 = (\beta l)^2$. The per-unit bases cancel in the product.
+2. $\beta l = \sqrt{0.045 \times 1.2} = \sqrt{0.054} = 0.2324$ rad.
+3. $\beta = \dfrac{\omega}{v} = \dfrac{2\pi \times 50}{3 \times 10^5} = 1.047 \times 10^{-3}$ rad/km.
+4. $l = \dfrac{0.2324}{1.047 \times 10^{-3}} \approx 222$ km **(C)**.
+
+**Without a calculator:** $\sqrt{0.054} \approx 0.23$ and $\omega/v = 314/300000 \approx 1.05 \times 10^{-3}$; $0.23 / 0.00105 \approx 220$ km.
+
+**Trap:** using $\sqrt{X/B}$ (that is the surge impedance, not the angle) leads nowhere near the options.
+
+**Also remember:** a wave travels one wavelength (6000 km at 50 Hz) for every $2\pi$ rad of $\beta l$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The total reactance and total susceptance of a lossless overhead EHV line, operating at 50 Hz, are given by 0.045 p.u. and 1.2 p.u., respectively. If the...'), stem_md = 'The total reactance and total susceptance of a lossless overhead EHV line, operating at 50 Hz, are given by 0.045 p.u. and 1.2 p.u., respectively. If the velocity of wave propagation is $3 \times 10^5$ km/s, then the approximate length of the line is
+', solution_md = '**Idea:** for a lossless line the total phase angle $\beta l$ can be found two ways: from the line constants, $\beta l = \sqrt{XB}$, and from the wave speed, $\beta = \omega / v$. Equate them.
+
+**Steps:**
+1. Total $X = \omega L l$ and total $B = \omega C l$, so $XB = \omega^2 LC\,l^2 = (\beta l)^2$. The per-unit bases cancel in the product.
+2. $\beta l = \sqrt{0.045 \times 1.2} = \sqrt{0.054} = 0.2324$ rad.
+3. $\beta = \dfrac{\omega}{v} = \dfrac{2\pi \times 50}{3 \times 10^5} = 1.047 \times 10^{-3}$ rad/km.
+4. $l = \dfrac{0.2324}{1.047 \times 10^{-3}} \approx 222$ km **(C)**.
+
+**Without a calculator:** $\sqrt{0.054} \approx 0.23$ and $\omega/v = 314/300000 \approx 1.05 \times 10^{-3}$; $0.23 / 0.00105 \approx 220$ km.
+
+**Trap:** using $\sqrt{X/B}$ (that is the surge impedance, not the angle) leads nowhere near the options.
+
+**Also remember:** a wave travels one wavelength (6000 km at 50 Hz) for every $2\pi$ rad of $\beta l$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '27', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '39', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27', '39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '122 km', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '172 km', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '222 km', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '272 km', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-long-line');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-long-line';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -25237,6 +25292,76 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps8-per-unit');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-ybus';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-34';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the network as shown in Fig. 6, the marked parameters are p.u. impedances. The bus admittance matrix of the network is', 'In the network as shown in Fig. 6, the marked parameters are p.u. impedances. The bus admittance matrix of the network is
+
+![Bus 1 to ground through 0.2 p.u., bus 1 to bus 2 through 0.2 p.u.](fig:q-aegcl2023-34)
+', '**Idea:** $Y_{ii}$ = sum of all admittances joined to bus $i$; $Y_{ij}$ = minus the admittance between buses $i$ and $j$.
+
+**Steps:**
+1. Each element is 0.2 p.u., so each admittance is $1/0.2 = 5$ p.u.
+2. Bus 1 has two elements on it (to ground and to bus 2): $Y_{11} = 5 + 5 = 10$.
+3. Bus 2 has only the line to bus 1: $Y_{22} = 5$.
+4. $Y_{12} = Y_{21} = -5$. So $Y_{bus} = \begin{bmatrix} 10 & -5 \\ -5 & 5 \end{bmatrix}$ **(A)**.
+
+**Trap:** (B) swaps the two buses; the element to ground is at bus 1, so bus 1 gets the bigger diagonal. (C) and (D) have the signs the wrong way round: diagonal terms are positive, off-diagonal terms negative.
+
+**Also remember:** if the 0.2 values are reactances (j0.2), every entry simply carries $-j$: $Y_{11} = -j10$, $Y_{12} = +j5$. The paper drops the $j$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-34', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the network as shown in Fig. 6, the marked parameters are p.u. impedances. The bus admittance matrix of the network is'), stem_md = 'In the network as shown in Fig. 6, the marked parameters are p.u. impedances. The bus admittance matrix of the network is
+
+![Bus 1 to ground through 0.2 p.u., bus 1 to bus 2 through 0.2 p.u.](fig:q-aegcl2023-34)
+', solution_md = '**Idea:** $Y_{ii}$ = sum of all admittances joined to bus $i$; $Y_{ij}$ = minus the admittance between buses $i$ and $j$.
+
+**Steps:**
+1. Each element is 0.2 p.u., so each admittance is $1/0.2 = 5$ p.u.
+2. Bus 1 has two elements on it (to ground and to bus 2): $Y_{11} = 5 + 5 = 10$.
+3. Bus 2 has only the line to bus 1: $Y_{22} = 5$.
+4. $Y_{12} = Y_{21} = -5$. So $Y_{bus} = \begin{bmatrix} 10 & -5 \\ -5 & 5 \end{bmatrix}$ **(A)**.
+
+**Trap:** (B) swaps the two buses; the element to ground is at bus 1, so bus 1 gets the bigger diagonal. (C) and (D) have the signs the wrong way round: diagonal terms are positive, off-diagonal terms negative.
+
+**Also remember:** if the 0.2 values are reactances (j0.2), every entry simply carries $-j$: $Y_{11} = -j10$, $Y_{12} = +j5$. The paper drops the $j$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\begin{bmatrix} 10 & -5 \\ -5 & 5 \end{bmatrix}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\begin{bmatrix} 5 & -5 \\ -5 & 10 \end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\begin{bmatrix} -10 & 5 \\ 5 & -5 \end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\begin{bmatrix} -5 & 5 \\ 5 & -10 \end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-aegcl2023-34', '<svg xmlns="http://www.w3.org/2000/svg" width="300" viewBox="0 0 300 140">
+<line x1="40.0" y1="60.0" x2="130.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="60.0" x2="40.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="110.0" x2="40.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="31.0" y1="118.0" x2="49.0" y2="118.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="34.0" y1="122.0" x2="46.0" y2="122.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="37.0" y1="126.0" x2="43.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="85.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.2</text>
+<line x1="130.0" y1="46.0" x2="130.0" y2="74.0" stroke="currentColor" stroke-width="3"/>
+<line x1="130.0" y1="60.0" x2="260.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="260.0" y1="46.0" x2="260.0" y2="74.0" stroke="currentColor" stroke-width="3"/>
+<text x="195.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.2</text>
+<circle cx="130" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="130.0" y="31.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<circle cx="260" cy="30" r="10" fill="none" stroke="currentColor" stroke-width="1.3"/><text x="260.0" y="31.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps9-nr';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-46';
   IF qid IS NULL THEN
@@ -26067,6 +26192,64 @@ Considering that there is no shunt inductor connected to any of the buses, which
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps9-ybus');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps10-eld';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-43';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '43')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The incremental cost characteristics of two generators delivering 200 MW are as follows: $$\frac{dF1}{dP1} = 20 + 0.1P1, \qquad \frac{dF2}{dP2} = 16 +...', 'The incremental cost characteristics of two generators delivering 200 MW are as follows:
+
+$$\frac{dF_1}{dP_1} = 20 + 0.1P_1, \qquad \frac{dF_2}{dP_2} = 16 + 0.2P_2$$
+
+For economic operation, the generations $P_1$ and $P_2$ should be
+', '**Idea:** for least cost (losses neglected), both units run at the **same incremental cost** λ, and together they meet the load.
+
+**Steps:**
+1. $P_2 = 200 - P_1$.
+2. $20 + 0.1P_1 = 16 + 0.2(200 - P_1) = 56 - 0.2P_1$.
+3. $0.3P_1 = 36$, so $P_1 = 120$ MW and $P_2 = 80$ MW **(D)**.
+4. Check: λ = 20 + 12 = 32 and 16 + 16 = 32. Same, so it is right.
+
+**Trap:** (B) is the same pair swapped. The unit with the flatter curve (0.1 against 0.2) takes the larger share, so $P_1$ must be the bigger one.
+
+**Also remember:** this is GATE EE 2021 Q10 with new numbers (40 + 0.2P₁, 32 + 0.4P₂, 260 MW there).
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-43', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The incremental cost characteristics of two generators delivering 200 MW are as follows: $$\frac{dF1}{dP1} = 20 + 0.1P1, \qquad \frac{dF2}{dP2} = 16 +...'), stem_md = 'The incremental cost characteristics of two generators delivering 200 MW are as follows:
+
+$$\frac{dF_1}{dP_1} = 20 + 0.1P_1, \qquad \frac{dF_2}{dP_2} = 16 + 0.2P_2$$
+
+For economic operation, the generations $P_1$ and $P_2$ should be
+', solution_md = '**Idea:** for least cost (losses neglected), both units run at the **same incremental cost** λ, and together they meet the load.
+
+**Steps:**
+1. $P_2 = 200 - P_1$.
+2. $20 + 0.1P_1 = 16 + 0.2(200 - P_1) = 56 - 0.2P_1$.
+3. $0.3P_1 = 36$, so $P_1 = 120$ MW and $P_2 = 80$ MW **(D)**.
+4. Check: λ = 20 + 12 = 32 and 16 + 16 = 32. Same, so it is right.
+
+**Trap:** (B) is the same pair swapped. The unit with the flatter curve (0.1 against 0.2) takes the larger share, so $P_1$ must be the bigger one.
+
+**Also remember:** this is GATE EE 2021 Q10 with new numbers (40 + 0.2P₁, 32 + 0.4P₂, 260 MW there).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '43', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$P_1 = P_2 = 100$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$P_1 = 80$ MW, $P_2 = 120$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$P_1 = 200$ MW, $P_2 = 0$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P_1 = 120$ MW, $P_2 = 80$ MW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps10-eld';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-41';
@@ -27652,6 +27835,54 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2014-s1-16', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 194" width="520" height="194" class="scan"><image width="520" height="194" href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-distance';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-37';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '37')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which is the main relay for protecting up to 90% of the transmission line length in the forward direction?', 'Which is the main relay for protecting up to 90% of the transmission line length in the forward direction?
+', '**Idea:** the first zone of a distance relay is set to cover 80 to 90% of the line, and the relay must trip only for faults in front of it (forward direction).
+
+**Steps:**
+1. A distance relay measures $Z = V/I$ and trips when the fault is closer than its setting. Zone 1 reaches 80 to 90% of the line with no time delay.
+2. A plain impedance relay has a circle centred on the origin, so it also trips for faults behind it. It needs a separate directional unit.
+3. A mho relay''s circle passes through the origin, so it is **directional by itself**. That makes it the main relay for this job **(B)**.
+
+**Trap:** (D) is also a distance relay, but it is not directional on its own. (A) is used on short radial lines, and (C) carrier protection covers 100% of the line, not 90%.
+
+**Also remember:** mho = long lines (and it is least affected by power swings); reactance relay = short lines (arc resistance does not upset it); impedance relay = medium lines.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-37', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is the main relay for protecting up to 90% of the transmission line length in the forward direction?'), stem_md = 'Which is the main relay for protecting up to 90% of the transmission line length in the forward direction?
+', solution_md = '**Idea:** the first zone of a distance relay is set to cover 80 to 90% of the line, and the relay must trip only for faults in front of it (forward direction).
+
+**Steps:**
+1. A distance relay measures $Z = V/I$ and trips when the fault is closer than its setting. Zone 1 reaches 80 to 90% of the line with no time delay.
+2. A plain impedance relay has a circle centred on the origin, so it also trips for faults behind it. It needs a separate directional unit.
+3. A mho relay''s circle passes through the origin, so it is **directional by itself**. That makes it the main relay for this job **(B)**.
+
+**Trap:** (D) is also a distance relay, but it is not directional on its own. (A) is used on short radial lines, and (C) carrier protection covers 100% of the line, not 90%.
+
+**Also remember:** mho = long lines (and it is least affected by power swings); reactance relay = short lines (arc resistance does not upset it); impedance relay = medium lines.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '37', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('37');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Directional over-current relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Mho relay', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Carrier current protective relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Impedance relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-distance');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps15-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-49';

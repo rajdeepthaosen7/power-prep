@@ -202,3 +202,5 @@ gaps:
 - {source: GATE-2020, q: '12', marks: 1, why: TWO_ANSWERS, reason: 'AC controller with a capacitive load: the answer is not clear.'}
 - {source: GATE-2023, q: '32', marks: 1, why: FIGURE, reason: The crossing wires in the figure cannot be traced with certainty.}
 - {source: GATE-2025, q: '23', marks: 1, why: MISPRINT, reason: The data in the question contradict each other.}
+- {source: AEGCL-2023, q: '52', marks: 1, why: MISPRINT, reason: 'The paper prints dx/dt = Ax + Bu but never gives the matrix A, so the state transition matrix cannot be found. The official key (D) fits A = [[0, 2], [-2, 0]].', topic: ct7-solution, summary: 'State transition matrix of dx/dt = Ax + Bu (the matrix A is missing from the paper)'}
+- {source: AEGCL-2023, q: '82', marks: 1, why: MISPRINT, reason: 'With the values printed (6 A source with 5 ohm, two 10 ohm resistors, 16 V source), the Thevenin voltage across AB works out to -2.4 V, which is none of the options; the official key gives -1.5 V.', topic: ec4-thevenin-norton, summary: 'Thevenin voltage across AB with a 6 A source, 5 ohm, two 10 ohm resistors and a 16 V source'}

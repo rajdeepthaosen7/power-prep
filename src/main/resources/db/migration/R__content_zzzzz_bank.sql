@@ -190,6 +190,8 @@ INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '16', 1, 'T
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '12', 1, 'TWO_ANSWERS', 'AC controller with a capacitive load: the answer is not clear.' FROM source WHERE code = 'GATE-2020';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '32', 1, 'FIGURE', 'The crossing wires in the figure cannot be traced with certainty.' FROM source WHERE code = 'GATE-2023';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '23', 1, 'MISPRINT', 'The data in the question contradict each other.' FROM source WHERE code = 'GATE-2025';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '52', 1, 'MISPRINT', 'The paper prints dx/dt = Ax + Bu but never gives the matrix A, so the state transition matrix cannot be found. The official key (D) fits A = [[0, 2], [-2, 0]].' FROM source WHERE code = 'AEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '82', 1, 'MISPRINT', 'With the values printed (6 A source with 5 ohm, two 10 ohm resistors, 16 V source), the Thevenin voltage across AB works out to -2.4 V, which is none of the options; the official key gives -1.5 V.' FROM source WHERE code = 'AEGCL-2023';
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec2-bridges-symmetry' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.1: unknown topic ec2-bridges-symmetry'; END IF;
@@ -203,6 +205,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Lamp fed through a resistor bridge: effect on the lamp when the switch closes', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Lamp fed through a resistor bridge: effect on the lamp when the switch closes');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.1' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -218,6 +222,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Current I in a ladder of 1 ohm resistors fed by 5 V', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Current I in a ladder of 1 ohm resistors fed by 5 V');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.2' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -233,6 +239,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Nyquist plot of G(s) = 1/((s-1)(s+2)(s+3)): encirclements of the origin', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Nyquist plot of G(s) = 1/((s-1)(s+2)(s+3)): encirclements of the origin');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -248,6 +256,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Overall transfer function of a block diagram with blocks G and H', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Overall transfer function of a block diagram with blocks G and H');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.5' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -263,6 +273,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Which sketches are valid root loci for positive K', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Which sketches are valid root loci for positive K');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.6' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -278,6 +290,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Values of a that give zero steady-state error for a step input', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Values of a that give zero steady-state error for a step input');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.7' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -293,6 +307,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Unshielded moving-iron voltmeter on AC with a stray DC field: effect on the reading', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Unshielded moving-iron voltmeter on AC with a stray DC field: effect on the reading');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.12' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -308,6 +324,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Voltmeter-ammeter method with plus-minus errors: maximum error in the measured resistance', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Voltmeter-ammeter method with plus-minus errors: maximum error in the measured resistance');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.13' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -323,6 +341,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Which equation states Gauss''s law in a homogeneous isotropic medium', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Which equation states Gauss''s law in a homogeneous isotropic medium');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.16' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -338,6 +358,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Two transformers of different kVA share load in proportion to rating when', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Two transformers of different kVA share load in proportion to rating when');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.21' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -353,6 +375,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'L-C circuit with a diode and switch: steady-state capacitor voltage', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'L-C circuit with a diode and switch: steady-state capacitor voltage');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.25' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -368,6 +392,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Thevenin equivalent: rms voltage across a 100 ohm resistor switched into a 3-phase circuit', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Thevenin equivalent: rms voltage across a 100 ohm resistor switched into a 3-phase circuit');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '2.1' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -383,6 +409,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Equivalent inductance of coupled coils between terminals A and B', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Equivalent inductance of coupled coils between terminals A and B');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '2.2' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -398,6 +426,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Range of K for which a feedback system is asymptotically stable', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Range of K for which a feedback system is asymptotically stable');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '2.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -413,6 +443,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = '5 V Zener regulator needing 10 mA minimum: maximum load current and Zener power rating', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, '5 V Zener regulator needing 10 mA minimum: maximum load current and Zener power rating');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '2.6' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -428,6 +460,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Op-amp analog computer circuit: find the coefficients of its differential equation', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Op-amp analog computer circuit: find the coefficients of its differential equation');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '2.7' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -443,6 +477,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: transfer functions with their impulse responses', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: transfer functions with their impulse responses');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '3.1' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -458,6 +494,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Wien bridge oscillator: which statements are true about R, C, frequency and op-amp gain', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Wien bridge oscillator: which statements are true about R, C, frequency and op-amp gain');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1993' AND qs.q_no = '6.7' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -473,6 +511,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Metal strain gauge (gauge factor 2, 120 ohm): change in resistance for a strain of 1e-5', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Metal strain gauge (gauge factor 2, 120 ohm): change in resistance for a strain of 1e-5');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1993' AND qs.q_no = '6.12' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -488,6 +528,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Long-shunt cumulative compound motor: effect of shunting the series field', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Long-shunt cumulative compound motor: effect of shunting the series field');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1993' AND qs.q_no = '6.15' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -503,6 +545,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Synchronous motor at 0.8 pf lagging: effect of raising the field current on pf and current', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Synchronous motor at 0.8 pf lagging: effect of raising the field current on pf and current');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1993' AND qs.q_no = '6.17' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -518,6 +562,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Horizontal line conductors rearranged as an equilateral triangle: effect on L, C and surge impedance loading', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Horizontal line conductors rearranged as an equilateral triangle: effect on L, C and surge impedance loading');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1993' AND qs.q_no = '6.19' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -533,6 +579,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Ways to improve the transient stability of a power system', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Ways to improve the transient stability of a power system');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1993' AND qs.q_no = '6.21' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -548,6 +596,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Shunt reactor rated 50 MVAR at 400 kV used at 350 kV: reactive power absorbed', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Shunt reactor rated 50 MVAR at 400 kV used at 350 kV: reactive power absorbed');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '1.8' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -563,6 +613,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Pole-zero plot of a phase-lead compensator', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Pole-zero plot of a phase-lead compensator');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '1.11' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -578,6 +630,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Lissajous pattern on a CRO: ratio fx : fy', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Lissajous pattern on a CRO: ratio fx : fy');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '1.15' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -593,6 +647,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Diode rectifier output waveform: which type of load it shows', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Diode rectifier output waveform: which type of load it shows');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '1.20' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -608,6 +664,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: superposition does not hold for a network with time-varying resistors', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: superposition does not hold for a network with time-varying resistors');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.1' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -623,6 +681,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: in an electrostatic field curl E = 0', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: in an electrostatic field curl E = 0');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.2' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -638,6 +698,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: static magnetic fields induce currents in closed conducting loops', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: static magnetic fields induce currents in closed conducting loops');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.3' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -653,6 +715,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: a 3-phase induction motor driving a pump stops if one line is disconnected', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: a 3-phase induction motor driving a pump stops if one line is disconnected');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -668,6 +732,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: 3-phase fault MVA is always higher than single-line-to-ground fault MVA', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: 3-phase fault MVA is always higher than single-line-to-ground fault MVA');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.5' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -683,6 +749,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: a 400 kV line has more charging current than a 220 kV line of the same length', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: a 400 kV line has more charging current than a 220 kV line of the same length');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.6' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -698,6 +766,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: a closed loop system is stable if its transfer function T(s) is stable', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: a closed loop system is stable if its transfer function T(s) is stable');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.7' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -713,6 +783,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: two linearly independent vectors in a plane cannot be collinear', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: two linearly independent vectors in a plane cannot be collinear');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.8' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -728,6 +800,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: a precise measurement guarantees accuracy', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: a precise measurement guarantees accuracy');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.10' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -743,6 +817,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: a piezo-electric pick-up is an active transducer', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: a piezo-electric pick-up is an active transducer');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.11' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -758,6 +834,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: an R-C oscillator uses a positive feedback amplifier with loop gain slightly less than unity', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: an R-C oscillator uses a positive feedback amplifier with loop gain slightly less than unity');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.12' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -773,6 +851,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: an analog comparator output is always in positive or negative saturation', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: an analog comparator output is always in positive or negative saturation');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.13' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -788,6 +868,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: a line-commutated inverter changes dc voltage to ac voltage', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: a line-commutated inverter changes dc voltage to ac voltage');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.14' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -803,6 +885,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'True or false: a six-pulse double-star rectifier gives the same output as a three-phase half-wave rectifier', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'True or false: a six-pulse double-star rectifier gives the same output as a three-phase half-wave rectifier');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '2.15' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -818,6 +902,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: ramp and step waveforms with their mathematical expressions', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: ramp and step waveforms with their mathematical expressions');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '3.1' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -833,6 +919,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: polar plots with their transfer functions', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: polar plots with their transfer functions');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '3.3' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -848,6 +936,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: faults in a two-stage transistor amplifier with their effect on the output', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: faults in a two-stage transistor amplifier with their effect on the output');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '3.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -863,6 +953,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Non-inverting op-amp summer with V1 = 2 V and V2 = -1 V: output voltage', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Non-inverting op-amp summer with V1 = 2 V and V2 = -1 V: output voltage');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '4.15' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -878,6 +970,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Synchronous motor at leading pf: angle by which the air-gap excitation mmf lags the armature mmf', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Synchronous motor at leading pf: angle by which the air-gap excitation mmf lags the armature mmf');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1995' AND qs.q_no = '1.10' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -893,6 +987,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Series R-L-C (R = 10 ohm, L = 0.01 H, C = 100 mF): Q factor at resonance', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Series R-L-C (R = 10 ohm, L = 0.01 H, C = 100 mF): Q factor at resonance');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1995' AND qs.q_no = '2.6' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -908,6 +1004,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'CRO in X-Y mode shows a figure 8; X input is 1 kHz: find the Y input frequency', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'CRO in X-Y mode shows a figure 8; X input is 1 kHz: find the Y input frequency');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1995' AND qs.q_no = '2.21' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -923,6 +1021,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: motor characteristic curves (induction motor, dc series motor) with their names', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: motor characteristic curves (induction motor, dc series motor) with their names');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1995' AND qs.q_no = '3.2' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -938,6 +1038,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: bridges (Wien, Maxwell, Schering, Anderson, Blumlein) with their uses', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: bridges (Wien, Maxwell, Schering, Anderson, Blumlein) with their uses');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1995' AND qs.q_no = '3.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -953,6 +1055,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Three-phase transformer connections that can be run in parallel', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Three-phase transformer connections that can be run in parallel');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.15' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -968,6 +1072,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Pole pitch of a 4-pole generator with 16 coils and a two-layer lap winding', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Pole pitch of a 4-pole generator with 16 coils and a two-layer lap winding');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.16' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -983,6 +1089,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Curve showing how the synchronous reactance varies with field current', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Curve showing how the synchronous reactance varies with field current');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.19' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -998,6 +1106,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Rotor swinging from A to B and settling at C on the power-angle curve: where the speed is synchronous', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Rotor swinging from A to B and settling at C on the power-angle curve: where the speed is synchronous');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.33' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1013,6 +1123,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'How the moving coil of a dynamometer wattmeter is connected', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'How the moving coil of a dynamometer wattmeter is connected');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.41' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1028,6 +1140,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Non-inverting op-amp summer with -2 V and (2 + sin 100t) V inputs: output voltage', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Non-inverting op-amp summer with -2 V and (2 + sin 100t) V inputs: output voltage');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.45' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1043,6 +1157,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Inverting op-amp amplifier: gain when switch S1 across a feedback resistor is closed', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Inverting op-amp amplifier: gain when switch S1 across a feedback resistor is closed');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.47' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1058,6 +1174,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Boolean output of an XOR-type gate followed by a gate with input C', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Boolean output of an XOR-type gate followed by a gate with input C');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.48' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1073,6 +1191,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: reciprocity, passivity and symmetry of a two-port with z and h conditions', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: reciprocity, passivity and symmetry of a two-port with z and h conditions');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '3.1' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1088,6 +1208,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: 3-phase induction motor curves of efficiency, current and power factor', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: 3-phase induction motor curves of efficiency, current and power factor');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '3.2' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1103,6 +1225,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: two synchronous machines at 0.95 at 10 degrees and 1.0 at 0 degrees: real and reactive power, pf', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: two synchronous machines at 0.95 at 10 degrees and 1.0 at 0 degrees: real and reactive power, pf');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '3.3' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1118,6 +1242,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: 8085 ANA, XRA, CMP effect on the accumulator and the CY and AC flags', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: 8085 ANA, XRA, CMP effect on the accumulator and the CY and AC flags');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '3.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1133,6 +1259,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: Lissajous patterns with the vertical-input frequency for a 100 Hz horizontal input', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: Lissajous patterns with the vertical-input frequency for a 100 Hz horizontal input');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '3.5' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1148,6 +1276,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Factors that cause the terminal voltage of a DC shunt generator to fall', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Factors that cause the terminal voltage of a DC shunt generator to fall');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '2.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1163,6 +1293,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'What bundled conductors in a transmission line are used to improve', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'What bundled conductors in a transmission line are used to improve');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '1.25' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1178,6 +1310,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Norton equivalent current source and resistance at terminals A, B of a circuit', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Norton equivalent current source and resistance at terminals A, B of a circuit');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.2' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1193,6 +1327,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Values of E and I in a resistive ladder circuit with a known 3 A branch current', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Values of E and I in a resistive ladder circuit with a known 3 A branch current');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1208,6 +1344,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Capacitance of two square conducting plates with two dielectric layers', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Capacitance of two square conducting plates with two dielectric layers');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.6' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1223,6 +1361,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Voltmeter-ammeter method: R from 100 V and 1 A, and the percentage error from instrument resistance', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Voltmeter-ammeter method: R from 100 V and 1 A, and the percentage error from instrument resistance');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.9' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1238,6 +1378,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Wattmeter reading and power in the load for a circuit with the pressure coil across the supply', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Wattmeter reading and power in the load for a circuit with the pressure coil across the supply');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.10' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1253,6 +1395,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Capacitor divider for high voltage: minimum voltmeter resistance for 1 percent error and the reading', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Capacitor divider for high voltage: minimum voltmeter resistance for 1 percent error and the reading');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.11' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1268,6 +1412,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Op-amp circuit with diodes: voltage across R for a 4 sin 10t input', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Op-amp circuit with diodes: voltage across R for a 4 sin 10t input');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.13' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1283,6 +1429,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Range of addresses that selects the memory chip through a decoder', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Range of addresses that selects the memory chip through a decoder');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.14' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1298,6 +1446,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Compensating winding of a 10-pole DC generator: conductors per pole face needed', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Compensating winding of a 10-pole DC generator: conductors per pole face needed');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.18' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1313,6 +1463,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Thevenin equivalent of a two-source resistive circuit seen from terminals A, B', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Thevenin equivalent of a two-source resistive circuit seen from terminals A, B');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.1' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1328,6 +1480,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Effective inductance of coupled coils between terminals A and B', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Effective inductance of coupled coils between terminals A and B');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.2' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1343,6 +1497,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Inverse of a 3x3 matrix', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Inverse of a 3x3 matrix');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.15' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1358,6 +1514,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Integral of 1/x from 1 to 2 by Simpson''s rule with h = 0.25', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Integral of 1/x from 1 to 2 by Simpson''s rule with h = 0.25');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.16' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1373,6 +1531,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Multimeter input attenuator: voltage at M for full-scale deflection on another range', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Multimeter input attenuator: voltage at M for full-scale deflection on another range');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.17' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1388,6 +1548,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Why a higher synchronous reactance is preferred in modern alternators', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Why a higher synchronous reactance is preferred in modern alternators');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1999' AND qs.q_no = '1.8' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1403,6 +1565,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Purpose of PWM switching in a three-phase inverter', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Purpose of PWM switching in a three-phase inverter');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1999' AND qs.q_no = '1.24' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1418,6 +1582,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Simplify a Boolean function f of x and y', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Simplify a Boolean function f of x and y');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1999' AND qs.q_no = '2.6' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1433,6 +1599,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Transfer function matching a Bode magnitude plot (6 dB per octave)', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Transfer function matching a Bode magnitude plot (6 dB per octave)');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1999' AND qs.q_no = '2.7' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1448,6 +1616,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Voltage drop in a single-phase AC distributor feeding two loads', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Voltage drop in a single-phase AC distributor feeding two loads');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-1999' AND qs.q_no = '2.9' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1463,6 +1633,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Harmonics introduced by triangular PWM in a three-phase BJT voltage source inverter', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Harmonics introduced by triangular PWM in a three-phase BJT voltage source inverter');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2000' AND qs.q_no = '1.19' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1478,6 +1650,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Base current of a biased BJT (beta = 50) from the circuit', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Base current of a biased BJT (beta = 50) from the circuit');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2000' AND qs.q_no = '2.6' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1493,6 +1667,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Electric field from the potential V = 50x^2 + 50y^2 + 50z^2 at (1, -1, 1)', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Electric field from the potential V = 50x^2 + 50y^2 + 50z^2 at (1, -1, 1)');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2001' AND qs.q_no = '2.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1508,6 +1684,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Initial rms fault current of an alternator feeding a 400 MW resistive load (per unit)', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Initial rms fault current of an alternator feeding a 400 MW resistive load (per unit)');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2001' AND qs.q_no = '2.11' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1523,6 +1701,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Line with a series capacitor at mid-point: where the line voltage is highest', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Line with a series capacitor at mid-point: where the line voltage is highest');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2001' AND qs.q_no = '2.12' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1538,6 +1718,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Boolean expression for the output Y of a gate circuit with inputs P, Q, R, S', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Boolean expression for the output Y of a gate circuit with inputs P, Q, R, S');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.10' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1553,6 +1735,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Coupled coils with v and i in phase: coupling coefficient K and the dot position', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Coupled coils with v and i in phase: coupling coefficient K and the dot position');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.11' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1568,6 +1752,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Thevenin zero-sequence impedance at bus B for a generator-transformer-feeder system', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Thevenin zero-sequence impedance at bus B for a generator-transformer-feeder system');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.16' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1583,6 +1769,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Root locus plot of a unity feedback system G(s) with poles at the origin', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Root locus plot of a unity feedback system G(s) with poles at the origin');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.18' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1598,6 +1786,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Steady-state capacitor voltage after closing a switch in an R-L-C circuit', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Steady-state capacitor voltage after closing a switch in an R-L-C circuit');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.24' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1613,6 +1803,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Series circuit where VL and VC are twice VR: find the coil inductance', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Series circuit where VL and VC are twice VR: find the coil inductance');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '31' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1628,6 +1820,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Potential difference between points P and Q in a DC circuit', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Potential difference between points P and Q in a DC circuit');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '32' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1643,6 +1837,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Find R in a DC circuit with 100 V and 40 V sources and known branch currents', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Find R in a DC circuit with 100 V and 40 V sources and known branch currents');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '34' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1658,6 +1854,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Inductor voltage at t = 0+ after a switch closes in an R-L-C circuit', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Inductor voltage at t = 0+ after a switch closes in an R-L-C circuit');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '36' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1673,6 +1871,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'h-parameter h12 of a resistive two-port network', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'h-parameter h12 of a resistive two-port network');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '37' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1688,6 +1888,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Phasor diagram of an ideal single-phase transformer with turns ratio 2', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Phasor diagram of an ideal single-phase transformer with turns ratio 2');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '41' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1703,6 +1905,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Delta-star 11 kV/415 V distribution transformer with two switches: effect on voltages', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Delta-star 11 kV/415 V distribution transformer with two switches: effect on voltages');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '43' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1718,6 +1922,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Torque between sinusoidal stator and rotor mmfs at space angle delta in a 2-pole machine', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Torque between sinusoidal stator and rotor mmfs at space angle delta in a 2-pole machine');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '46' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1733,6 +1939,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Maximum and minimum output of a diode clipper circuit with a 10 sin wt input', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Maximum and minimum output of a diode clipper circuit with a 10 sin wt input');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '63' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1748,6 +1956,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Simplify a five-term Boolean expression in X, Y, Z', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Simplify a five-term Boolean expression in X, Y, Z');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '66' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1763,6 +1973,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Shift register loaded with 1010: clock pulses until the pattern repeats', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Shift register loaded with 1010: clock pulses until the pattern repeats');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '67' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1778,6 +1990,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Implement an X-Y flip-flop (characteristic table given) with a J-K flip-flop', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Implement an X-Y flip-flop (characteristic table given) with a J-K flip-flop');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '68' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1793,6 +2007,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Size of a memory system of 8 chips with 12 address and 4 data lines', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Size of a memory system of 8 chips with 12 address and 4 data lines');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '69' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1808,6 +2024,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Roots of the closed-loop characteristic equation of a feedback system', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Roots of the closed-loop characteristic equation of a feedback system');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '73' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1823,6 +2041,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Series resistance of a rectifier-type AC voltmeter for full scale at 100 V rms', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Series resistance of a rectifier-type AC voltmeter for full scale at 100 V rms');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '79' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1838,6 +2058,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: phase difference with the Lissajous figure on a CRO', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: phase difference with the Lissajous figure on a CRO');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '84' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1853,6 +2075,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Operating point (VCE, IC) of a transistor with beta = 10', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Operating point (VCE, IC) of a transistor with beta = 10');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '85' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1868,6 +2092,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Phase sequence of a 3-phase system from the figure', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Phase sequence of a 3-phase system from the figure');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2004' AND qs.q_no = '12' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1883,6 +2109,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Output waveform of a J-K flip-flop clock-modifying circuit', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Output waveform of a J-K flip-flop clock-modifying circuit');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2004' AND qs.q_no = '68' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1898,6 +2126,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = '8085 program with RLC and JNZ: number of instruction cycles from START to HALT', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, '8085 program with RLC and JNZ: number of instruction cycles from START to HALT');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2004' AND qs.q_no = '70' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1913,6 +2143,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Coin tossed three times, first is a head: probability of exactly two heads', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Coin tossed three times, first is a head: probability of exactly two heads');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2005' AND qs.q_no = '43' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1928,6 +2160,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Where f(x) = x^2 e^-x has its maximum', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Where f(x) = x^2 e^-x has its maximum');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2005' AND qs.q_no = '44' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1943,6 +2177,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Magnitude of the gradient of u = x^2/2 + y^2/3 at (1, 3)', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Magnitude of the gradient of u = x^2/2 + y^2/3 at (1, 3)');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2005' AND qs.q_no = '45' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1958,6 +2194,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Limit as t tends to infinity of the solution of x'''' + 3x'' + 2x = 5', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Limit as t tends to infinity of the solution of x'''' + 3x'' + 2x = 5');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2005' AND qs.q_no = '46' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1973,6 +2211,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Circuit that produces a given output Q from inputs X1 and X2', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Circuit that produces a given output Q from inputs X1 and X2');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2005' AND qs.q_no = '73' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1988,6 +2228,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Which integral expression equals the volume of a cone', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Which integral expression equals the volume of a cone');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2006' AND qs.q_no = '22' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -2003,6 +2245,8 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'An orthogonal set of vectors with the same span as three given vectors', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'An orthogonal set of vectors with the same span as three given vectors');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2006' AND qs.q_no = '76' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -2018,6 +2262,42 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     UPDATE question SET subject_id = subj, topic_id = tid, summary = 'A vector that is linearly dependent on the given set of vectors', updated_at = now()
     WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'A vector that is linearly dependent on the given set of vectors');
+    UPDATE question_source qs SET marks = 2 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'GATE-2006' AND qs.q_no = '77' AND qs.marks IS NULL;
   END IF;
 END $$;
-DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 130 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;
+DO $$ DECLARE qid int; tid int; subj int; BEGIN
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct7-solution' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap AEGCL-2023 52: unknown topic ct7-solution'; END IF;
+  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'AEGCL-2023' AND qs.q_no = '52';
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, summary, status, origin)
+    VALUES (subj, tid, 'State transition matrix of dx/dt = Ax + Bu (the matrix A is missing from the paper)', 'TAGGED', 'PYQ') RETURNING id INTO qid;
+    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
+    SELECT id, '52', qid, 1, TRUE FROM source WHERE code = 'AEGCL-2023';
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'State transition matrix of dx/dt = Ax + Bu (the matrix A is missing from the paper)', updated_at = now()
+    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
+      AND (topic_id, summary) IS DISTINCT FROM (tid, 'State transition matrix of dx/dt = Ax + Bu (the matrix A is missing from the paper)');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'AEGCL-2023' AND qs.q_no = '52' AND qs.marks IS NULL;
+  END IF;
+END $$;
+DO $$ DECLARE qid int; tid int; subj int; BEGIN
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec4-thevenin-norton' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap AEGCL-2023 82: unknown topic ec4-thevenin-norton'; END IF;
+  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'AEGCL-2023' AND qs.q_no = '82';
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, summary, status, origin)
+    VALUES (subj, tid, 'Thevenin voltage across AB with a 6 A source, 5 ohm, two 10 ohm resistors and a 16 V source', 'TAGGED', 'PYQ') RETURNING id INTO qid;
+    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
+    SELECT id, '82', qid, 1, TRUE FROM source WHERE code = 'AEGCL-2023';
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Thevenin voltage across AB with a 6 A source, 5 ohm, two 10 ohm resistors and a 16 V source', updated_at = now()
+    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
+      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Thevenin voltage across AB with a 6 A source, 5 ohm, two 10 ohm resistors and a 16 V source');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'AEGCL-2023' AND qs.q_no = '82' AND qs.marks IS NULL;
+  END IF;
+END $$;
+DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 132 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;

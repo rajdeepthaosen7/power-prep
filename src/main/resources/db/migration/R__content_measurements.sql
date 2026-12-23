@@ -9642,6 +9642,105 @@ left and right corners.)
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-energy-meter';
+  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '3'), ('AEGCL-2023', '59')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An energy meter having a meter constant of 1200 revolutions/kWh is found to make 5 revolutions in 75 seconds. The load power is', 'An energy meter having a meter constant of 1200 revolutions/kWh is found to make 5 revolutions in 75 seconds. The load power is
+', '**Idea:** meter constant = revolutions per kWh, so revolutions ÷ constant = energy used.
+
+**Steps:**
+1. Energy in 75 s = $\dfrac{5}{1200}$ kWh $= \dfrac{5000}{1200}$ Wh $= 4.17$ Wh.
+2. 75 s is $\dfrac{75}{3600}$ h. Power = energy ÷ time = $4.17 \times \dfrac{3600}{75} = 4.17 \times 48 = 200$ W **(A)**.
+
+**Quick check:** at 200 W the meter uses 0.2 kWh in an hour, so it turns $0.2 \times 1200 = 240$ times an hour, which is 4 turns a minute, or 5 turns in 75 s. Right.
+
+**Trap:** forgetting to change 75 s into hours gives a wrong power by a factor of 48 or 3600.
+
+**AEGCL 2023 Q59** asks the same thing with the options in another order (500 W, 200 W, 100 W, 1000 W). Its provisional key gives (A) 500 W, which does not fit the data: the answer is still 200 W, option (B) there.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An energy meter having a meter constant of 1200 revolutions/kWh is found to make 5 revolutions in 75 seconds. The load power is'), stem_md = 'An energy meter having a meter constant of 1200 revolutions/kWh is found to make 5 revolutions in 75 seconds. The load power is
+', solution_md = '**Idea:** meter constant = revolutions per kWh, so revolutions ÷ constant = energy used.
+
+**Steps:**
+1. Energy in 75 s = $\dfrac{5}{1200}$ kWh $= \dfrac{5000}{1200}$ Wh $= 4.17$ Wh.
+2. 75 s is $\dfrac{75}{3600}$ h. Power = energy ÷ time = $4.17 \times \dfrac{3600}{75} = 4.17 \times 48 = 200$ W **(A)**.
+
+**Quick check:** at 200 W the meter uses 0.2 kWh in an hour, so it turns $0.2 \times 1200 = 240$ times an hour, which is 4 turns a minute, or 5 turns in 75 s. Right.
+
+**Trap:** forgetting to change 75 s into hours gives a wrong power by a factor of 48 or 3600.
+
+**AEGCL 2023 Q59** asks the same thing with the options in another order (500 W, 200 W, 100 W, 1000 W). Its provisional key gives (A) 500 W, which does not fit the data: the answer is still 200 W, option (B) there.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '59', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3', '59');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '200 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '100 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '500 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1000 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter-errors';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-60';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '60')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In electrodynamometer type wattmeter, the induction of pressure coil produces error. This error is', 'In electrodynamometer type wattmeter, the induction of pressure coil produces error. This error is
+', '**Idea:** the pressure coil''s inductance makes its current lag the voltage by a small angle $\beta$ ($\tan\beta = \omega L_p / R_p$). The wattmeter then reads $VI\cos\beta\cos(\phi - \beta)$ in place of $VI\cos\phi$.
+
+**Steps:**
+1. For a lagging load the reading is too high by the factor about $1 + \tan\phi\tan\beta$. So the error is about $\tan\phi\tan\beta$ of the true power.
+2. At unity power factor $\tan\phi = 0$: almost no error.
+3. As the power factor falls, $\phi$ grows and $\tan\phi$ grows fast, so the error grows. It is largest at **low power factor (C)**.
+
+**Trap:** (D) is the opposite: at unity power factor this error nearly vanishes.
+
+**Also remember:** this is why low power factor (LPF) wattmeters add a capacitor across part of the series resistance, to cancel the pressure-coil inductance.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-60', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In electrodynamometer type wattmeter, the induction of pressure coil produces error. This error is'), stem_md = 'In electrodynamometer type wattmeter, the induction of pressure coil produces error. This error is
+', solution_md = '**Idea:** the pressure coil''s inductance makes its current lag the voltage by a small angle $\beta$ ($\tan\beta = \omega L_p / R_p$). The wattmeter then reads $VI\cos\beta\cos(\phi - \beta)$ in place of $VI\cos\phi$.
+
+**Steps:**
+1. For a lagging load the reading is too high by the factor about $1 + \tan\phi\tan\beta$. So the error is about $\tan\phi\tan\beta$ of the true power.
+2. At unity power factor $\tan\phi = 0$: almost no error.
+3. As the power factor falls, $\phi$ grows and $\tan\phi$ grows fast, so the error grows. It is largest at **low power factor (C)**.
+
+**Trap:** (D) is the opposite: at unity power factor this error nearly vanishes.
+
+**Also remember:** this is why low power factor (LPF) wattmeters add a capacitor across part of the series resistance, to cancel the pressure-coil inductance.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '60', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('60');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'constant irrespective of the power factor of the load', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'higher at higher power factor load', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'higher at lower power factor load', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'higher at unity power factor load', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-1';
   IF qid IS NULL THEN
@@ -10786,7 +10885,7 @@ left and right corners.)
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q20')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q20'), ('APGCL-2023', '72')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -10813,7 +10912,8 @@ left and right corners.)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q20');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '72', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q20', '72');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'vertical axis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'horizontal axis', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -11301,6 +11401,54 @@ rises exponentially up to GND.)
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-cro');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me6-transducers';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-61';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '61')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range 0 to 2 V is connected at the output of the LVDT through an amplifier...', 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range 0 to 2 V is connected at the output of the LVDT through an amplifier having a gain of 500. Determine the sensitivity of the LVDT if the output is 2 mV.
+', '**Idea:** sensitivity = output volts per mm of movement. With the amplifier in the chain, the output seen by the voltmeter is the LVDT output times the gain.
+
+**Steps:**
+1. For 1 mm the LVDT gives 2 mV.
+2. After the amplifier: $2\ \text{mV} \times 500 = 1$ V.
+3. So the voltmeter sees 1 V for each mm: sensitivity $= 1$ V/mm **(C)**.
+
+**Note on the wording:** the LVDT on its own gives 2 mV/mm, which is not among the options. The paper means the sensitivity of the whole set-up (LVDT plus amplifier), and the official key agrees.
+
+**Also remember:** the 0 to 2 V voltmeter can then show up to 2 mm of movement.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-61', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range 0 to 2 V is connected at the output of the LVDT through an amplifier...'), stem_md = 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range 0 to 2 V is connected at the output of the LVDT through an amplifier having a gain of 500. Determine the sensitivity of the LVDT if the output is 2 mV.
+', solution_md = '**Idea:** sensitivity = output volts per mm of movement. With the amplifier in the chain, the output seen by the voltmeter is the LVDT output times the gain.
+
+**Steps:**
+1. For 1 mm the LVDT gives 2 mV.
+2. After the amplifier: $2\ \text{mV} \times 500 = 1$ V.
+3. So the voltmeter sees 1 V for each mm: sensitivity $= 1$ V/mm **(C)**.
+
+**Note on the wording:** the LVDT on its own gives 2 mV/mm, which is not among the options. The paper means the sensitivity of the whole set-up (LVDT plus amplifier), and the official key agrees.
+
+**Also remember:** the 0 to 2 V voltmeter can then show up to 2 mm of movement.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.1 V/mm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.05 V/mm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1 V/mm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.5 V/mm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me6-transducers');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me6-transducers';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-66';

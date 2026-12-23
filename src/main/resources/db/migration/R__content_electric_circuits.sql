@@ -32392,6 +32392,90 @@ So there are **7** junctions.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-nodal');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-max-power';
+  SELECT id INTO qid FROM question WHERE content_key = 'aegcl-2023-80';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '80')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown in Fig. 2, the value of $RL$ such that the power transferred to $RL$ is maximum is', 'In the circuit shown in Fig. 2, the value of $R_L$ such that the power transferred to $R_L$ is maximum is
+
+![5 V source, 10 ohm, a 10 ohm and 2 V branch, 10 ohm, a 1 A source and the load R_L](fig:q-aegcl2023-80)
+', '**Idea:** maximum power goes to $R_L$ when $R_L = R_{Th}$, the resistance seen from the load terminals with all sources killed.
+
+**Steps:**
+1. Kill the sources: the 5 V and 2 V sources become short circuits, the 1 A source becomes an open circuit.
+2. Seen from $R_L$: the right-hand 10 Ω leads to the middle node. From there, the left 10 Ω (its far end now on the bottom wire) and the middle 10 Ω (its 2 V source shorted) both go to the bottom wire, so they are in parallel: $10 \parallel 10 = 5$ Ω.
+3. $R_{Th} = 10 + 5 = 15$ Ω, so $R_L = 15$ Ω **(C)**.
+
+**Trap:** the source values (5 V, 2 V, 1 A) do not matter for $R_L$; they only fix how much power that is. The opened 1 A source takes no part.
+
+**Also remember:** the maximum power is then $V_{Th}^2 / 4R_{Th}$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-80', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown in Fig. 2, the value of $RL$ such that the power transferred to $RL$ is maximum is'), stem_md = 'In the circuit shown in Fig. 2, the value of $R_L$ such that the power transferred to $R_L$ is maximum is
+
+![5 V source, 10 ohm, a 10 ohm and 2 V branch, 10 ohm, a 1 A source and the load R_L](fig:q-aegcl2023-80)
+', solution_md = '**Idea:** maximum power goes to $R_L$ when $R_L = R_{Th}$, the resistance seen from the load terminals with all sources killed.
+
+**Steps:**
+1. Kill the sources: the 5 V and 2 V sources become short circuits, the 1 A source becomes an open circuit.
+2. Seen from $R_L$: the right-hand 10 Ω leads to the middle node. From there, the left 10 Ω (its far end now on the bottom wire) and the middle 10 Ω (its 2 V source shorted) both go to the bottom wire, so they are in parallel: $10 \parallel 10 = 5$ Ω.
+3. $R_{Th} = 10 + 5 = 15$ Ω, so $R_L = 15$ Ω **(C)**.
+
+**Trap:** the source values (5 V, 2 V, 1 A) do not matter for $R_L$; they only fix how much power that is. The opened 1 A source takes no part.
+
+**Also remember:** the maximum power is then $V_{Th}^2 / 4R_{Th}$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('80');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-aegcl2023-80', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 225">
+<line x1="40.0" y1="40.0" x2="60.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="60.0,40.0 70.5,40.0 74.6,45.0 82.8,35.0 90.9,45.0 99.1,35.0 107.2,45.0 115.4,35.0 119.5,40.0 130.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="130.0" y1="40.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="40.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="40.0" x2="170.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="170.0,40.0 180.5,40.0 184.6,45.0 192.8,35.0 200.9,45.0 209.1,35.0 217.2,45.0 225.4,35.0 229.5,40.0 240.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="240.0" y1="40.0" x2="340.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260.0" cy="40.0" r="3" fill="currentColor"/>
+<text x="95.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<text x="205.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="40.0" y1="40.0" x2="40.0" y2="107.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40" cy="120" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="40.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="40.0" y="128.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="40.0" y1="133.0" x2="40.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="60.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">5 V</text>
+<polyline points="150.0,40.0 150.0,56.0 145.0,60.0 155.0,68.0 145.0,76.0 155.0,84.0 145.0,92.0 155.0,100.0 150.0,104.0 150.0,120.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="162.0" y="84.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="150.0" y1="120.0" x2="150.0" y2="142.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150" cy="155" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="150.0" y="153.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="150.0" y="163.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="150.0" y1="168.0" x2="150.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="170.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 V</text>
+<line x1="260.0" y1="40.0" x2="260.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="260" cy="120" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="260.0" y1="111.6" x2="260.0" y2="129.1" stroke="currentColor" stroke-width="1.3"/><polygon points="260.0,129.1 257.6,123.6 262.4,123.6" fill="currentColor"/>
+<line x1="260.0" y1="134.0" x2="260.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="280.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 A</text>
+<polyline points="340.0,40.0 340.0,88.0 334.0,92.6 346.0,101.7 334.0,110.9 346.0,120.0 334.0,129.1 346.0,138.3 334.0,147.4 340.0,152.0 340.0,200.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="352.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+<line x1="40.0" y1="200.0" x2="340.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="200.0" r="3" fill="currentColor"/>
+<circle cx="260.0" cy="200.0" r="3" fill="currentColor"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-max-power');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-dependent';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-7';
   IF qid IS NULL THEN
@@ -34695,6 +34779,87 @@ excited with a sine wave voltage of angular frequency of 5000 rad/s.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec10-parameters');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-unbalanced';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by', 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by
+
+![Two equal resistors: R between lines R and B, R between lines B and Y](fig:q-apgcl2023-1)
+', '**Idea:** each resistor sits across one line voltage, so it carries (line voltage)/R. Line B is shared, so its current is the phasor sum of the two.
+
+**Steps:**
+1. The top resistor is across lines R and B: $I_R = V_{RB}/R$, size $V_L/R$.
+2. The bottom resistor is across lines Y and B: $I_Y = V_{YB}/R$, size $V_L/R$.
+3. KCL: $I_B = -(I_R + I_Y) = -(V_{RB} + V_{YB})/R$.
+4. $V_{RB}$ and $V_{YB}$ are two line voltages that both end at B, so they are 60° apart.
+   Two equal phasors 60° apart add to $2V_L\cos30^\circ = \sqrt3\,V_L$.
+5. So $I_R : I_Y : I_B = 1 : 1 : \sqrt3$ **(A)**.
+
+**Trap:** taking the two currents as 120° apart gives a sum of just $V_L/R$, that is 1 : 1 : 1, which is not even an option. Check the angle between the two voltages that meet at B: it is 60°.
+
+**Also remember:** this is the open-delta (V) connection: the common line carries $\sqrt3$ times the other two line currents.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by'), stem_md = 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by
+
+![Two equal resistors: R between lines R and B, R between lines B and Y](fig:q-apgcl2023-1)
+', solution_md = '**Idea:** each resistor sits across one line voltage, so it carries (line voltage)/R. Line B is shared, so its current is the phasor sum of the two.
+
+**Steps:**
+1. The top resistor is across lines R and B: $I_R = V_{RB}/R$, size $V_L/R$.
+2. The bottom resistor is across lines Y and B: $I_Y = V_{YB}/R$, size $V_L/R$.
+3. KCL: $I_B = -(I_R + I_Y) = -(V_{RB} + V_{YB})/R$.
+4. $V_{RB}$ and $V_{YB}$ are two line voltages that both end at B, so they are 60° apart.
+   Two equal phasors 60° apart add to $2V_L\cos30^\circ = \sqrt3\,V_L$.
+5. So $I_R : I_Y : I_B = 1 : 1 : \sqrt3$ **(A)**.
+
+**Trap:** taking the two currents as 120° apart gives a sum of just $V_L/R$, that is 1 : 1 : 1, which is not even an option. Check the angle between the two voltages that meet at B: it is 60°.
+
+**Also remember:** this is the open-delta (V) connection: the common line carries $\sqrt3$ times the other two line currents.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1 : 1 : \sqrt3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1 : 1 : 2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1 : 1 : 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1 : 1 : \sqrt{\dfrac{3}{2}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-apgcl2023-1', '<svg xmlns="http://www.w3.org/2000/svg" width="310" viewBox="0 0 310 235">
+<circle cx="50.0" cy="30.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50.0" cy="120.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50.0" cy="210.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="38.0" y="35.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="38.0" y="125.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="38.0" y="215.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Y</text>
+<line x1="54.0" y1="30.0" x2="260.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="54.0" y1="120.0" x2="260.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="54.0" y1="210.0" x2="260.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="110.0" y1="30.0" x2="140.0" y2="30.0" stroke="currentColor" stroke-width="1.3"/><polygon points="140.0,30.0 134.5,32.4 134.5,27.6" fill="currentColor"/>
+<line x1="110.0" y1="120.0" x2="140.0" y2="120.0" stroke="currentColor" stroke-width="1.3"/><polygon points="140.0,120.0 134.5,122.4 134.5,117.6" fill="currentColor"/>
+<line x1="110.0" y1="210.0" x2="140.0" y2="210.0" stroke="currentColor" stroke-width="1.3"/><polygon points="140.0,210.0 134.5,212.4 134.5,207.6" fill="currentColor"/>
+<text x="130.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I(R)</text>
+<text x="130.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I(B)</text>
+<text x="130.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I(Y)</text>
+<polyline points="260.0,30.0 260.0,48.0 254.0,52.5 266.0,61.5 254.0,70.5 266.0,79.5 254.0,88.5 266.0,97.5 260.0,102.0 260.0,120.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="260.0,120.0 260.0,138.0 254.0,142.5 266.0,151.5 254.0,160.5 266.0,169.5 254.0,178.5 266.0,187.5 260.0,192.0 260.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="260.0" cy="120.0" r="3" fill="currentColor"/>
+<text x="274.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="274.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec11-unbalanced');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-balanced';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-6';
   IF qid IS NULL THEN
@@ -35004,7 +35169,7 @@ lines. The ammeter is in line R.)
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2012', '11')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '11'), ('APGCL-2023', '3')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -35039,7 +35204,8 @@ $i_2(t) = I_m\cos(\omega t - \phi_2)$. These currents are balanced if $\phi_1$ i
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '3', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11', '3');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-\phi_2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\phi_2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

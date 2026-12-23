@@ -1,0 +1,53 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: aegcl-2023-95
+  topic: ef3-biot-savart
+  sources:
+  - {code: AEGCL-2023, q: '95', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    How much current must flow in a loop of radius 1 m to produce a magnetic field of 1 mA/m?
+  options:
+  - {label: A, md: '1.0 mA'}
+  - {label: B, md: '1.5 mA'}
+  - {label: C, md: '2.0 mA', correct: true}
+  - {label: D, md: '2.5 mA'}
+  solution: |
+    **Idea:** at the centre of a circular loop, Biot-Savart gives $H = \dfrac{I}{2r}$.
+
+    **Steps:**
+    1. $I = 2rH = 2 \times 1 \times 1\ \text{mA} = 2$ mA **(C)**.
+
+    **Trap:** using the long straight wire formula $H = \dfrac{I}{2\pi r}$ gives 6.28 mA, which is not an option. A loop has $2r$, not $2\pi r$.
+
+    **Also remember:** on the axis at distance $z$, $H = \dfrac{I r^2}{2(r^2 + z^2)^{3/2}}$; put $z = 0$ to get $I/2r$.
+- key: aegcl-2023-96
+  topic: ef3-biot-ampere
+  sources:
+  - {code: AEGCL-2023, q: '96', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If the magnetic field intensity is $\vec H = 3\vec a_x + 7y\,\vec a_y + 2x\,\vec a_z$ A/m, what is the current density $\vec J$ in A/m²?
+  options:
+  - {label: A, md: '$-2\vec a_y$', correct: true}
+  - {label: B, md: '$-7\vec a_z$'}
+  - {label: C, md: '$3\vec a_x$'}
+  - {label: D, md: '$12\vec a_y$'}
+  solution: |
+    **Idea:** Ampere's law in point form: $\vec J = \nabla \times \vec H$.
+
+    **Steps:** with $H_x = 3$, $H_y = 7y$, $H_z = 2x$:
+    1. $x$-part: $\dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 0 - 0 = 0$.
+    2. $y$-part: $\dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2 = -2$.
+    3. $z$-part: $\dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 0 - 0 = 0$.
+    4. $\vec J = -2\vec a_y$ A/m² **(A)**.
+
+    **Trap:** $7y\,\vec a_y$ changes only along $y$, in its own direction, so it adds nothing to the curl (it adds to the divergence instead).
+
+    **Also remember:** a field term $f(x)\vec a_z$ gives $-f'(x)\vec a_y$ in the curl.
