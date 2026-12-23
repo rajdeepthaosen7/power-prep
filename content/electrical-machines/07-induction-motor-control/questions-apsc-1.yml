@@ -1,0 +1,30 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmaegcl-2023-44
+  topic: em7-speed-control
+  sources:
+  - code: JMAEGCL-2023
+    q: '44'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The speed of a squirrel-cage induction motor can be changed by
+  options:
+  - label: A
+    md: pole changing
+    correct: true
+  - label: B
+    md: rheostatic control
+  - label: C
+    md: cascade control
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** a cage rotor has no terminals, so rotor-side methods are out. Changing the stator poles changes the synchronous speed $N_s = 120f/P$ **(A)**. (Changing supply frequency or voltage also works.)
+
+    **Trap:** rheostatic (rotor resistance) control and cascade control both need slip rings, so they suit wound-rotor motors only.

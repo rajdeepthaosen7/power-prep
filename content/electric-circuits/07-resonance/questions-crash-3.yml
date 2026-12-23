@@ -4,7 +4,7 @@
   topic: ec7-series
   sources:
   - code: JMAEGCL-2023
-    q: '14'
+    q: '12'
     marks: 1
     primary: true
   type: MCQ

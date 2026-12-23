@@ -131,7 +131,7 @@
   topic: ec6-power
   sources:
   - code: JMAEGCL-2023
-    q: '22'
+    q: '20'
     marks: 1
     primary: true
   type: MCQ

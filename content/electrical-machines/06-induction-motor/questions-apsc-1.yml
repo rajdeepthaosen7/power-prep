@@ -1,0 +1,191 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-93
+  topic: em6-slip-power
+  sources:
+  - code: JMAPGCL-2023
+    q: '93'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase, 50 Hz induction motor has a full-load speed of 1440 r.p.m. The number of poles of the motor is
+  options:
+  - label: A
+    md: '4'
+    correct: true
+  - label: B
+    md: '5'
+  - label: C
+    md: '6'
+  - label: D
+    md: '8'
+  solution: |
+    **Idea:** an induction motor runs a little below synchronous speed $N_s = 120f/P$.
+
+    **Steps:** the synchronous speeds at 50 Hz are 3000, 1500, 1000, 750 r.p.m. for 2, 4, 6, 8 poles. The one just above 1440 is 1500, so $P = 4$ **(A)** (slip 4%).
+
+    **Trap:** (B) 5 poles is impossible; poles always come in pairs.
+
+- key: jmaegcl-2023-42
+  topic: em6-equivalent-torque
+  sources:
+  - code: JMAEGCL-2023
+    q: '42'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the same kVA rating, the leakage flux in an induction motor is ____ that of a transformer.
+  options:
+  - label: A
+    md: more than
+    correct: true
+  - label: B
+    md: less than
+  - label: C
+    md: about the same as
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** an induction motor has an air gap between stator and rotor, and its windings sit in slots. Much more of the flux takes paths that do not link both windings, so the leakage flux (and leakage reactance) is larger than in a transformer with its closed iron core **(A)**.
+
+    **Also remember:** the air gap also makes the magnetising current of an induction motor 30-50% of full-load current, against 2-5% for a transformer.
+- key: jmaegcl-2023-43
+  topic: em6-rotating-field
+  sources:
+  - code: JMAEGCL-2023
+    q: '43'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The rotor winding of a 3-phase wound rotor induction motor is generally ____ connected.
+  options:
+  - label: A
+    md: star
+    correct: true
+  - label: B
+    md: delta
+  - label: C
+    md: partly star and partly delta
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the wound (slip-ring) rotor is star-connected inside, and its three free ends are brought out to the slip rings, so external resistances can be added in each phase for starting and speed control **(A)**.
+- key: jmaegcl-2023-45
+  topic: em6-slip-power
+  sources:
+  - code: JMAEGCL-2023
+    q: '45'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 4-pole, 50 Hz induction motor operates at 5% slip. The frequency of the e.m.f. induced in the rotor will be
+  options:
+  - label: A
+    md: 25 Hz
+  - label: B
+    md: 50 Hz
+  - label: C
+    md: 2.5 Hz
+    correct: true
+  - label: D
+    md: 35 Hz
+  solution: |
+    **Idea:** the rotor sees the field slipping past it at $sN_s$, so $f_r = sf$.
+
+    **Steps:** $f_r = 0.05 \times 50 = 2.5$ Hz **(C)**. (The number of poles is not needed.)
+- key: jmaegcl-2023-46
+  topic: em6-slip-power
+  sources:
+  - code: JMAEGCL-2023
+    q: '46'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The stator of a 3-phase squirrel-cage induction motor is wound to produce 2 pairs of poles. The full-load slip of the motor is 4%. Find the full-load speed in r.p.m. when the motor is connected to 3-phase, 415 V, 50 Hz supply.
+  options:
+  - label: A
+    md: '2880'
+  - label: B
+    md: '1500'
+  - label: C
+    md: '3000'
+  - label: D
+    md: '1440'
+    correct: true
+  solution: |
+    **Steps:**
+    1. 2 pairs of poles $= 4$ poles. $N_s = \dfrac{120 \times 50}{4} = 1500$ r.p.m.
+    2. $N = N_s(1 - s) = 1500 \times 0.96 = 1440$ r.p.m. **(D)**.
+
+    **Trap:** reading "2 pairs" as 2 poles gives $N_s = 3000$ and 2880 (A).
+- key: jmaegcl-2023-48
+  topic: em6-single-phase
+  sources:
+  - code: JMAEGCL-2023
+    q: '48'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The purpose of starting winding in a single-phase induction motor is to
+  options:
+  - label: A
+    md: reduce losses
+  - label: B
+    md: limit temperature rise of the machine
+  - label: C
+    md: produce rotating field in conjunction with main winding
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** one winding on single-phase AC gives only a pulsating field, which has no starting torque. A second (starting) winding, placed 90° away in space and carrying a current shifted in time, joins the main winding to make a rotating field **(C)**.
+- key: jmaegcl-2023-50
+  topic: em6-single-phase
+  sources:
+  - code: JMAEGCL-2023
+    q: '50'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following fractional horsepower motors is the least expensive?
+  options:
+  - label: A
+    md: Shaded-pole motor
+    correct: true
+  - label: B
+    md: Capacitor-start motor
+  - label: C
+    md: Split-phase motor
+  - label: D
+    md: AC series motor
+  solution: |
+    **Idea:** a shaded-pole motor is just a main winding with copper shading rings on the poles: no starting winding, no capacitor, no centrifugal switch, no commutator. It is the cheapest (and the least efficient) **(A)**, used in table fans and hair dryers.

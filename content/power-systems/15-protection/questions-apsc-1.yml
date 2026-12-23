@@ -51,3 +51,188 @@
     3. Voltage and frequency (A, C) change too slowly and too little to be a reliable sign.
 
     **Also remember:** this is the same idea as GATE EE 2022 Q13: loss of field is detected with an offset mho relay.
+
+- key: jmapgcl-2023-43
+  topic: ps15-basics
+  sources:
+  - code: JMAPGCL-2023
+    q: '43'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The protective relays are the devices that detect the abnormal conditions in electrical circuit by measuring
+  options:
+  - label: A
+    md: voltage
+  - label: B
+    md: current
+  - label: C
+    md: constantly the electrical quantities which differ during normal and abnormal conditions
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** a relay keeps watching some electrical quantity (current, voltage, impedance, frequency, phase angle...) that is different in a fault from normal working, and acts when it crosses a setting. So (C) is the full answer; (A) and (B) are only two examples of such quantities.
+- key: jmapgcl-2023-52
+  topic: ps15-equipment
+  sources:
+  - code: JMAPGCL-2023
+    q: '52'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase power transformer is provided with star-delta connections. In order to protect against fault, the connections for current transformer should be
+  options:
+  - label: A
+    md: star-star
+  - label: B
+    md: delta-star
+    correct: true
+  - label: C
+    md: delta-delta
+  - label: D
+    md: star-delta
+  solution: |
+    **Idea:** in differential protection the CT secondaries on the two sides must give currents in phase. A star-delta transformer shifts the phase by 30°, so the CTs are connected the **opposite** way: delta on the star side, star on the delta side **(B)**.
+
+    **Also remember:** the delta-connected CTs on the star side also keep zero-sequence currents (external earth faults) out of the relay.
+- key: jmapgcl-2023-57
+  topic: ps15-basics
+  sources:
+  - code: JMAPGCL-2023
+    q: '57'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The earth fault relays are
+  options:
+  - label: A
+    md: directional relays
+  - label: B
+    md: non-directional relays
+    correct: true
+  - label: C
+    md: short operating relays
+  - label: D
+    md: long operating relays
+  solution: |
+    **Idea:** a plain earth fault relay is an overcurrent relay fed with the residual (earth) current. On a radial feeder it only needs to sense that this current is too large, not its direction, so it is non-directional **(B)**.
+
+    **Note:** on ring mains and parallel feeders, directional earth fault relays are used; that is a special case.
+- key: jmapgcl-2023-60
+  topic: ps15-equipment
+  sources:
+  - code: JMAPGCL-2023
+    q: '60'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Differential relays are used to protect the equipment against
+  options:
+  - label: A
+    md: internal fault
+    correct: true
+  - label: B
+    md: reverse current
+  - label: C
+    md: overvoltage
+  - label: D
+    md: overcurrent
+  solution: |
+    **Idea:** a differential relay compares the current going **into** the protected equipment with the current coming **out**. They differ only when current leaks out inside it, that is, for an **internal fault** **(A)**. For a through (external) fault the two are equal and the relay stays still.
+- key: jmapgcl-2023-61
+  topic: ps15-basics
+  sources:
+  - code: JMAPGCL-2023
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The torque produced in shaded-pole structure induction-type relay is
+  options:
+  - label: A
+    md: proportional to the square of the current
+    correct: true
+  - label: B
+    md: proportional to the current
+  - label: C
+    md: inversely proportional to the current
+  - label: D
+    md: inversely proportional to the square of the current
+  solution: |
+    **Idea:** in an induction relay two fluxes, both made by the same current, act on the disc. Each flux is proportional to $I$, and the torque is proportional to the product of the two fluxes, so $T \propto I^2$ **(A)**.
+
+- key: jmaegcl-2023-69
+  topic: ps15-equipment
+  sources:
+  - code: JMAEGCL-2023
+    q: '69'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which relay is used for feeder protection?
+  options:
+  - label: A
+    md: Under-voltage relay
+  - label: B
+    md: Translay relay
+    correct: true
+  - label: C
+    md: Thermal relay
+  - label: D
+    md: Buchholz relay
+  solution: |
+    **Idea:** the translay relay is a differential (balanced-voltage) scheme made for feeders: the relays at both ends compare the currents over pilot wires **(B)**.
+
+    **Trap:** Buchholz protects oil-filled transformers; thermal relays protect motors against overload.
+- key: jmaegcl-2023-70
+  topic: ps15-equipment
+  sources:
+  - code: JMAEGCL-2023
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following relays is used for the protection of feeders and large busbars?
+  options:
+  - label: A
+    md: Under-frequency relay
+  - label: B
+    md: Buchholz relay
+  - label: C
+    md: Distance relay
+  - label: D
+    md: Differential relay
+    correct: true
+  solution: |
+    **Idea:** a differential relay compares the current going into a zone with the current coming out. For a busbar, the sum of all feeder currents must be zero unless there is a fault on the bus itself. That works for feeders and large busbars **(D)** (and for generators and transformers).
+
+    **Trap:** a distance relay protects lines; it cannot see a fault confined to a busbar zone.

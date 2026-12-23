@@ -1,0 +1,92 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmaegcl-2023-37
+  topic: em4-connections
+  sources:
+  - code: JMAEGCL-2023
+    q: '37'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following connections of transformer will give the highest secondary voltage?
+  options:
+  - label: A
+    md: Delta primary, delta secondary
+  - label: B
+    md: Star primary, star secondary
+  - label: C
+    md: Delta primary, star secondary
+    correct: true
+  - label: D
+    md: Star primary, delta secondary
+  solution: |
+    **Idea:** the turns ratio acts on *phase* voltages.
+    - Delta primary: each primary winding gets the full line voltage (the most).
+    - Star secondary: the line voltage is $\sqrt3$ times the winding voltage (a further boost).
+
+    So delta-star gives $\sqrt3$ times the delta-delta output, the highest **(C)**. Star-delta gives the lowest (divided by $\sqrt3$).
+- key: jmaegcl-2023-38
+  topic: em4-connections
+  sources:
+  - code: JMAEGCL-2023
+    q: '38'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    What is the full-load secondary current of a 100 kVA, 11 kV/440 V, 3-phase distribution transformer?
+  options:
+  - label: A
+    md: 75.76 A
+  - label: B
+    md: 131 A
+    correct: true
+  - label: C
+    md: 27.27 A
+  - label: D
+    md: 54.54 A
+  solution: |
+    **Idea:** for three-phase, $S = \sqrt3 V_LI_L$.
+
+    **Steps:** $I_2 = \dfrac{100\,000}{\sqrt3 \times 440} = 131.2$ A **(B)**.
+
+    **Trap:** $100\,000/(3 \times 440) = 75.76$ A (A) uses 3 in place of $\sqrt3$.
+- key: jmaegcl-2023-39
+  topic: em4-auto
+  sources:
+  - code: JMAEGCL-2023
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A single-phase transformer has a rating of 15 kVA, 600 V/120 V. It is connected as an autotransformer to supply 720 V from a 600 V primary source. The maximum load it can supply is
+  options:
+  - label: A
+    md: 18 kVA
+  - label: B
+    md: 90 kVA
+    correct: true
+  - label: C
+    md: 15 kVA
+  - label: D
+    md: 12 kVA
+  solution: |
+    **Idea:** connect the 120 V winding in series-aiding with the 600 V winding: $600 + 120 = 720$ V. Each winding may still carry only its own rated current.
+
+    **Steps:**
+    1. Rated current of the 120 V winding: $15\,000/120 = 125$ A. That winding is now in series with the load.
+    2. Output $= 720 \times 125 = 90\,000$ VA = **90 kVA (B)**.
+
+    **Why so much:** only 15 kVA is passed through by transformer action; the other 75 kVA goes straight across by conduction.

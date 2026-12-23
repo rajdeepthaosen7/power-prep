@@ -1,0 +1,30 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-q63
+  topic: ps11-lfc
+  sources:
+  - code: JMAPGCL-2023
+    q: '63'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    During load shedding
+  options:
+  - label: A
+    md: system load is reduced
+    correct: true
+  - label: B
+    md: system frequency is reduced
+  - label: C
+    md: system loads are switched off
+  - label: D
+    md: system power factor is changed
+  solution: |
+    **Idea:** load shedding means switching off **some** consumers when generation cannot meet demand. The total system load is reduced **(A)**, which lets the frequency recover.
+
+    **Trap:** (B) is the cause, not the action: frequency falls first, and shedding is done to stop the fall. (C) as written sounds like switching off all loads, which is a blackout, not load shedding.

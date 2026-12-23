@@ -1,0 +1,129 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-59
+  topic: ps14-grounding
+  sources:
+  - code: JMAPGCL-2023
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Earth potential is taken as
+  options:
+  - label: A
+    md: infinity
+  - label: B
+    md: zero
+    correct: true
+  - label: C
+    md: that of supply
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the earth is so large that it can take or give any charge without its potential changing, so it is the reference: **zero** volts **(B)**.
+- key: jmapgcl-2023-94
+  topic: ps14-grounding
+  sources:
+  - code: JMAPGCL-2023
+    q: '94'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The value of earthing resistance in large power station is
+  options:
+  - label: A
+    md: 1 Ω
+  - label: B
+    md: 0.5 Ω
+    correct: true
+  - label: C
+    md: 2 Ω
+  - label: D
+    md: 5 Ω
+  solution: |
+    **Idea:** big stations have large fault currents, so the earth resistance must be very low to keep touch and step voltages safe. The usual limit is about **0.5 Ω** **(B)** (about 1 Ω for major substations, 2 Ω for small ones).
+
+- key: jmaegcl-2023-64
+  topic: ps14-grounding
+  sources:
+  - code: JMAEGCL-2023
+    q: '64'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Step potential and touch potential are associated with
+  options:
+  - label: A
+    md: earthing of substation
+    correct: true
+  - label: B
+    md: high voltage transmission
+  - label: C
+    md: voltage rise in generator
+  - label: D
+    md: communication system
+  solution: |
+    **Idea:** when fault current flows into a substation's earth grid, the ground surface voltage varies from place to place. Step potential (between the two feet) and touch potential (between hand and feet) are what the earth mat is designed to keep safe **(A)**.
+- key: jmaegcl-2023-67
+  topic: ps14-grounding
+  sources:
+  - code: JMAEGCL-2023
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The function of earth wire is
+  options:
+  - label: A
+    md: to carry current in case of fault
+  - label: B
+    md: to protect the human body from electric shock
+  - label: C
+    md: to transfer leakage current to ground
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** the earth wire ties metal frames to ground. If a live wire touches the frame, the fault (or leakage) current flows to earth through it, which blows the fuse or trips the breaker and keeps the frame near earth potential, so a person touching it is safe. All three **(D)**.
+- key: jmaegcl-2023-76
+  topic: ps14-faults
+  sources:
+  - code: JMAEGCL-2023
+    q: '76'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The most common fault on an overhead transmission line is
+  options:
+  - label: A
+    md: single line to ground fault
+    correct: true
+  - label: B
+    md: three-phase short circuit fault
+  - label: C
+    md: double line to ground fault
+  - label: D
+    md: line to line fault
+  solution: |
+    **Idea:** about 70-80% of line faults are single line to ground (a flashover across one insulator string, a branch touching one conductor) **(A)**. The three-phase fault is the rarest but the most severe.

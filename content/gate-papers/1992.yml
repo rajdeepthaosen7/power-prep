@@ -219,6 +219,7 @@ questions:
       **Answer: (D).**
   - n: "1.24"
     marks: 1
+    also: [{code: JMAPGCL-2023, q: "41", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ps15-equipment
@@ -236,6 +237,8 @@ questions:
       1. Only faults **inside** the transformer (winding faults, core faults, oil loss) make gas, so it cannot see external faults.
 
       **Answer: (A).**
+
+      **JM APGCL 2023 Q41** asks the same question with option (D) "protection of AC generator"; the answer is still (A).
   - n: "2.8"
     marks: 1
     type: NAT

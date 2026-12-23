@@ -1,0 +1,32 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-85
+  topic: pe3-three-phase
+  sources:
+  - code: JMAPGCL-2023
+    q: '85'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
+  options:
+  - label: A
+    md: 50 Hz
+  - label: B
+    md: 100 Hz
+  - label: C
+    md: 150 Hz
+  - label: D
+    md: 300 Hz
+    correct: true
+  solution: |
+    **Idea:** a 3-phase full (six-pulse) converter gives 6 pulses in each supply cycle.
+
+    **Steps:** ripple frequency $= 6 \times 50 = 300$ Hz **(D)**.
+
+    **Also remember:** 3-phase half-wave = 3 pulses (150 Hz), single-phase full-wave = 2 pulses (100 Hz).

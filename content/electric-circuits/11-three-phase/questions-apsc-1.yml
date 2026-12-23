@@ -31,3 +31,31 @@
     **Trap:** taking the two currents as 120° apart gives a sum of just $V_L/R$, that is 1 : 1 : 1, which is not even an option. Check the angle between the two voltages that meet at B: it is 60°.
 
     **Also remember:** this is the open-delta (V) connection: the common line carries $\sqrt3$ times the other two line currents.
+
+- key: jmaegcl-2023-13
+  topic: ec11-balanced
+  sources:
+  - code: JMAEGCL-2023
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A balanced 3-phase delta-connected load consists of three resistances each of 8 Ω, connected to 400 V, 3-phase, 50 Hz mains. The phase current will be
+  options:
+  - label: A
+    md: 5 A
+  - label: B
+    md: 50 A
+    correct: true
+  - label: C
+    md: 500 A
+  - label: D
+    md: 5 kA
+  solution: |
+    **Idea:** in delta, each resistor sits directly across two lines, so its voltage is the full line voltage.
+
+    **Steps:** $I_{ph} = 400/8 = 50$ A **(B)**. (The line current is $\sqrt3 \times 50 = 86.6$ A.)

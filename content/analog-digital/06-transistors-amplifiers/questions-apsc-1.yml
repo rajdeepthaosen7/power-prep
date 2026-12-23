@@ -60,3 +60,63 @@
     **Official key:** the provisional key gives (B), which lets the 20 rad/s part through with full gain. That ignores the coupling capacitor, which blocks it.
 
     **Trap:** (C) uses $\beta \times 10$; the gain here is $\beta R_C / h_{ie}$, and $R_C = h_{ie}$, so it is just β.
+
+- key: jmapgcl-2023-75
+  topic: ad6-bjt
+  sources:
+  - code: JMAPGCL-2023
+    q: '75'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
+  options:
+  - label: A
+    md: '0.99'
+  - label: B
+    md: '10.1'
+  - label: C
+    md: '99'
+    correct: true
+  - label: D
+    md: '100'
+  solution: |
+    **Idea:** $\beta = \dfrac{\alpha}{1 - \alpha}$.
+
+    **Steps:** $\beta = \dfrac{0.99}{0.01} = 99$ **(C)**.
+
+    **Trap:** (D) 100 is $\dfrac{1}{1 - \alpha}$, which is $\beta + 1$ (the ratio $I_E/I_B$).
+
+- key: jmaegcl-2023-89
+  topic: ad6-bjt
+  sources:
+  - code: JMAEGCL-2023
+    q: '89'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a transistor, α and β denote the common-emitter current amplification factor and the common-base current amplification factor. The relation between α and β is
+  options:
+  - label: A
+    md: $\beta = \dfrac{\alpha}{1 - \alpha}$
+    correct: true
+  - label: B
+    md: $\alpha = \dfrac{\beta}{1 - \beta}$
+  - label: C
+    md: $\beta = \dfrac{\alpha}{1 + \alpha}$
+  - label: D
+    md: $\alpha = \dfrac{1 - \beta}{\beta}$
+  solution: |
+    **Note:** the paper has the names swapped: α is the **common-base** gain ($I_C/I_E$) and β the **common-emitter** gain ($I_C/I_B$).
+
+    **Steps:** $I_E = I_C + I_B$. Divide by $I_C$: $\dfrac{1}{\alpha} = 1 + \dfrac{1}{\beta}$, which gives $\beta = \dfrac{\alpha}{1 - \alpha}$ **(A)** (and $\alpha = \dfrac{\beta}{1 + \beta}$).
+
+    **Check:** $\alpha = 0.99$ gives $\beta = 99$. ✓

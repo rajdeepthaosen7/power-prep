@@ -91,6 +91,7 @@ questions:
       **Answer: (B) constant.**
   - n: 5
     marks: 1
+    also: [{code: JMAEGCL-2023, q: "41", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: em3-efficiency
@@ -110,6 +111,8 @@ questions:
       2. So maximum efficiency is at **70.7%** of full load.
 
       **Trap:** $\sqrt{600/300} = 1.414$ (option C) turns the ratio upside down.
+
+      **Note:** the same question came in the JM AEGCL 2023 paper (Q41), where option (D) is 95% in place of 200%.
 
       **Answer: (B) 70.7%.**
   - n: 6

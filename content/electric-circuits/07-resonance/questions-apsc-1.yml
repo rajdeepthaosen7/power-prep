@@ -1,0 +1,34 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmaegcl-2023-15
+  topic: ec7-series
+  sources:
+  - code: JMAEGCL-2023
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A series $R$-$L$-$C$ circuit (Fig. 2) is fed from a 230 V, 50 Hz supply and carries 5 A. Find the value of inductance $L$ in mH if the potential difference across the inductance is 62.8 V.
+  options:
+  - label: A
+    md: '30'
+  - label: B
+    md: '40'
+    correct: true
+  - label: C
+    md: '20'
+  - label: D
+    md: '10'
+  solution: |
+    **Idea:** the inductor alone obeys $V_L = I X_L$, whatever R and C are doing.
+
+    **Steps:**
+    1. $X_L = 62.8/5 = 12.56$ Ω.
+    2. $L = \dfrac{X_L}{2\pi f} = \dfrac{12.56}{314} = 0.04$ H = **40 mH (B)**.
+
+    **Trap:** the 230 V supply is not needed; it is there to tempt you into finding $Z$.

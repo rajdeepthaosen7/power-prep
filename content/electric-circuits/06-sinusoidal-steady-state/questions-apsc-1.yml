@@ -1,0 +1,175 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-4
+  topic: ec6-phasors
+  sources:
+  - code: JMAPGCL-2023
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A mathematical expression for 50 Hz sinusoidal voltage of peak value 80 V will be
+  options:
+  - label: A
+    md: $V = 50\sin 314t$
+  - label: B
+    md: $V = 50\sin 80t$
+  - label: C
+    md: $V = 80\sin 314t$
+    correct: true
+  - label: D
+    md: $V = 80\sin 50t$
+  solution: |
+    **Idea:** $v = V_m\sin\omega t$ with $\omega = 2\pi f$.
+
+    **Steps:** $V_m = 80$ V and $\omega = 2\pi \times 50 = 314$ rad/s, so $v = 80\sin 314t$ **(C)**.
+
+    **Trap:** (D) puts the frequency in hertz where $\omega$ (rad/s) belongs.
+- key: jmapgcl-2023-9
+  topic: ec6-phasors
+  sources:
+  - code: JMAPGCL-2023
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a sinusoidal waveform, the ratio of average to r.m.s. value is
+  options:
+  - label: A
+    md: $\dfrac{\sqrt2}{2}\pi$
+  - label: B
+    md: $\dfrac{\pi}{2\sqrt2}$
+  - label: C
+    md: $\dfrac{2\sqrt2}{\pi}$
+    correct: true
+  - label: D
+    md: $\dfrac{2}{\pi\sqrt2}$
+  solution: |
+    **Idea:** for a sine wave of peak $V_m$: average (over half a cycle) $= \dfrac{2V_m}{\pi}$, r.m.s. $= \dfrac{V_m}{\sqrt2}$.
+
+    **Steps:** $\dfrac{2V_m/\pi}{V_m/\sqrt2} = \dfrac{2\sqrt2}{\pi} \approx 0.9$ **(C)**.
+
+    **Trap:** (B) is the upside-down ratio, rms/average $= 1.11$, the form factor.
+- key: jmapgcl-2023-30
+  topic: ec6-phasors
+  sources:
+  - code: JMAPGCL-2023
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a series R-L circuit, $i(t) = \sqrt2\sin(\omega t - 45^\circ)$. If $\omega L = 1$ ohm, the value of $R$ is
+  options:
+  - label: A
+    md: 1 ohm
+    correct: true
+  - label: B
+    md: 3 ohm
+  - label: C
+    md: $\sqrt3$ ohm
+  - label: D
+    md: $3\sqrt3$ ohm
+  solution: |
+    **Idea:** taking the supply voltage as the reference, the current lags by the impedance angle, $\tan\phi = \omega L / R$.
+
+    **Steps:** the current lags by 45°, so $\tan45^\circ = 1 = \omega L / R$, giving $R = \omega L = 1$ Ω **(A)**.
+- key: jmapgcl-2023-67
+  topic: ec6-phasors
+  sources:
+  - code: JMAPGCL-2023
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The phase sequence of a series R-L-C circuit is lagging if
+  options:
+  - label: A
+    md: $X_L = 0$
+  - label: B
+    md: $X_L > X_C$
+    correct: true
+  - label: C
+    md: $X_L < X_C$
+  - label: D
+    md: $R = 0$
+  solution: |
+    **Idea:** in a series RLC circuit the net reactance is $X_L - X_C$. If it is positive the circuit is inductive and the current lags the voltage **(B)**.
+
+    **Note:** "phase sequence" in the paper means the phase angle of the current.
+
+- key: jmaegcl-2023-6
+  topic: ec6-phasors
+  sources:
+  - code: JMAEGCL-2023
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a single-phase $R$-$L$ series circuit, the values of $R$ and $L$ are 40 Ω and 0.1 H. What will be the power factor of the circuit if the supply frequency is 50 Hz?
+  options:
+  - label: A
+    md: '0.4'
+  - label: B
+    md: '0.6'
+  - label: C
+    md: '0.8'
+    correct: true
+  - label: D
+    md: '0.98'
+  solution: |
+    **Idea:** $\cos\phi = R/Z$ with $Z = \sqrt{R^2 + X_L^2}$.
+
+    **Steps:**
+    1. $X_L = 2\pi \times 50 \times 0.1 = 31.4$ Ω.
+    2. $Z = \sqrt{40^2 + 31.4^2} = \sqrt{1600 + 987} = 50.9$ Ω.
+    3. $\cos\phi = 40/50.9 = 0.79 \approx 0.8$ **(C)** (lagging).
+- key: jmaegcl-2023-11
+  topic: ec6-phasors
+  sources:
+  - code: JMAEGCL-2023
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The voltage wave applied to a single-phase electrical circuit is given by $v(t) = 230\sqrt2\sin(314t + 45°)$ volts. The r.m.s. value of the voltage in the circuit is
+  options:
+  - label: A
+    md: 230 V
+    correct: true
+  - label: B
+    md: 415 V
+  - label: C
+    md: $230\sqrt2$ V
+  - label: D
+    md: 314 V
+  solution: |
+    **Idea:** for a sine wave, r.m.s. = peak/$\sqrt2$. The phase angle (45°) and $\omega$ (314) do not change it.
+
+    **Steps:** $230\sqrt2/\sqrt2 = 230$ V **(A)**.
+
+    **Trap:** (C) is the peak value; (D) is $\omega$.

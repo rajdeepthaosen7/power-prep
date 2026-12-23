@@ -168,6 +168,7 @@ questions:
       **Answer: (B) 88.2%.**
   - n: "2.4"
     marks: 2
+    also: [{code: JMAPGCL-2023, q: "27", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ec1-resistor

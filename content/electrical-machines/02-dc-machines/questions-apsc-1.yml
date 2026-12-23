@@ -27,3 +27,148 @@
     **Trap:** (B) sounds right too, since the motor does speed up quickly, but the textbook reason (and the official key) is the armature current and its heating. (A) is the opposite of what happens.
 
     **Also remember:** this is why the field rheostat of a shunt motor is set to zero resistance before starting.
+
+- key: jmapgcl-2023-92
+  topic: em2-motor-types
+  sources:
+  - code: JMAPGCL-2023
+    q: '92'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the field of a DC shunt motor is opened
+  options:
+  - label: A
+    md: it will continue to run at its rated speed
+  - label: B
+    md: the motor will stop
+  - label: C
+    md: the speed of the motor becomes very high
+    correct: true
+  - label: D
+    md: the speed of the motor will decrease
+  solution: |
+    **Idea:** speed $N \propto \dfrac{E_b}{\phi}$. If the field opens, $\phi$ falls to the small residual flux, so the motor races to a dangerously high speed **(C)** (and the armature current shoots up).
+
+    **Also remember:** this is why shunt motor starters have a no-volt (field failure) release.
+- key: jmapgcl-2023-96
+  topic: em2-windings-emf
+  sources:
+  - code: JMAPGCL-2023
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A shunt generator running at 100 r.p.m. generates e.m.f. of 100 V. If the speed increases to 1200 r.p.m., the generated e.m.f. is
+  options:
+  - label: A
+    md: 140 V
+  - label: B
+    md: 120 V
+    correct: true
+  - label: C
+    md: 240 V
+  - label: D
+    md: 360 V
+  solution: |
+    **Idea:** $E \propto \phi N$; with the field (flux) the same, emf is proportional to speed.
+
+    **Steps:** the paper's 100 r.p.m. must be a misprint for **1000 r.p.m.**: then $E = 100 \times \dfrac{1200}{1000} = 120$ V **(B)**. (With 100 r.p.m. as printed the emf would be 1200 V, which is not an option.)
+
+    **Note:** for a shunt generator the field current also rises a little with the voltage, so the real rise is a bit more; the paper ignores that.
+
+- key: jmaegcl-2023-34
+  topic: em2-motor
+  sources:
+  - code: JMAEGCL-2023
+    q: '34'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A DC shunt motor has an armature resistance of 2 Ω. What will be the armature current of the motor if the applied voltage is 250 V and the back e.m.f. is 225 V?
+  options:
+  - label: A
+    md: 12.5 A
+    correct: true
+  - label: B
+    md: 11.25 A
+  - label: C
+    md: 7.5 A
+  - label: D
+    md: 5.0 A
+  solution: |
+    **Idea:** $V = E_b + I_aR_a$.
+
+    **Steps:** $I_a = \dfrac{250 - 225}{2} = 12.5$ A **(A)**.
+- key: jmaegcl-2023-35
+  topic: em2-motor-types
+  sources:
+  - code: JMAEGCL-2023
+    q: '35'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Speed vs. load current curves of different types of DC motors are given below (shown in Fig. 4). Which of the following curves denotes shunt motor characteristics?
+
+    ![Speed (%) against load current (%): four straight lines that cross at 100% load and 100% speed. Curve 1 falls very steeply, curve 2 falls less, curve 3 falls only a little, curve 4 rises with load.](fig:q-jmaegcl2023-35)
+  options:
+  - label: A
+    md: Curve 1
+  - label: B
+    md: Curve 2
+  - label: C
+    md: Curve 3
+    correct: true
+  - label: D
+    md: Curve 4
+  solution: |
+    **Idea:** match each motor to how much its speed drops from no load to full load.
+    - **Series:** flux grows with load, speed falls very steeply: curve 1.
+    - **Cumulative compound:** falls more than shunt: curve 2.
+    - **Shunt:** flux constant, speed drops only a few per cent: curve 3 **(C)**.
+    - **Differential compound:** flux weakens with load, speed can rise: curve 4.
+- key: jmaegcl-2023-36
+  topic: em2-generators
+  sources:
+  - code: JMAEGCL-2023
+    q: '36'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The no-load voltage of a generator is 240 V and the rated load voltage is 220 V. The voltage regulation of the generator is
+  options:
+  - label: A
+    md: 4.5%
+  - label: B
+    md: 11.3%
+  - label: C
+    md: 2.8%
+  - label: D
+    md: 9.1%
+    correct: true
+  solution: |
+    **Idea:** regulation $= \dfrac{V_{nl} - V_{fl}}{V_{fl}} \times 100$ (on the full-load voltage).
+
+    **Steps:** $\dfrac{240 - 220}{220} \times 100 = 9.09\%$ **(D)**.
+
+    **Trap:** dividing by 240 gives 8.3%, which is not an option.

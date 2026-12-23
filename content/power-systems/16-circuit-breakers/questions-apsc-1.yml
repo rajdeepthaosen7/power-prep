@@ -1,0 +1,214 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-8
+  topic: ps16-types
+  sources:
+  - code: JMAPGCL-2023
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The rating of fuse wire is always expressed in
+  options:
+  - label: A
+    md: volt
+  - label: B
+    md: ampere
+    correct: true
+  - label: C
+    md: ampere-volt
+  - label: D
+    md: ampere-hour
+  solution: |
+    **Idea:** a fuse wire melts when the current through it is too large, so it is rated by the current it can carry: in amperes **(B)**.
+- key: jmapgcl-2023-18
+  topic: ps16-types
+  sources:
+  - code: JMAPGCL-2023
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An isolator is meant for
+  options:
+  - label: A
+    md: breaking abnormal current
+  - label: B
+    md: making under fault condition
+  - label: C
+    md: breaking the current under no-load condition
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** an isolator (disconnector) has no arc-quenching means. It is opened only after the circuit breaker has already broken the current, to give a visible break for safety. So it operates under no-load **(C)**.
+
+    **Trap:** breaking or making fault current is the circuit breaker's job (A, B).
+- key: jmapgcl-2023-32
+  topic: ps16-types
+  sources:
+  - code: JMAPGCL-2023
+    q: '32'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?
+  options:
+  - label: A
+    md: Open circuit breaker → Open isolator → Close earthing switch
+    correct: true
+  - label: B
+    md: Open isolator → Open circuit breaker → Close earthing switch
+  - label: C
+    md: Open earthing switch → Open isolator → Open circuit breaker
+  - label: D
+    md: Open circuit breaker → Close earthing switch → Open isolator
+  solution: |
+    **Idea:** only the breaker can break current, the isolator must open with no current, and the line is earthed last, once it is dead and isolated.
+
+    **Steps:** breaker opens the current → isolator gives a visible break → earthing switch closes to drain any charge **(A)**.
+
+    **Trap:** (D) earths the line while it is still connected through the closed isolator to the live bus side.
+- key: jmapgcl-2023-33
+  topic: ps16-types
+  sources:
+  - code: JMAPGCL-2023
+    q: '33'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    MCB is a device that provides definite protection to the wiring installation and sophisticated equipments against
+  options:
+  - label: A
+    md: overcurrent
+  - label: B
+    md: short circuit
+  - label: C
+    md: theft
+  - label: D
+    md: Both (A) and (B)
+    correct: true
+  solution: |
+    **Idea:** an MCB has a thermal (bimetal) trip for moderate overloads and a magnetic trip for short circuits. So it protects against both **(D)**.
+- key: jmapgcl-2023-54
+  topic: ps16-arc
+  sources:
+  - code: JMAPGCL-2023
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The resistance of an electric arc can be increased by
+  options:
+  - label: A
+    md: increasing the concentration of ionized particles
+  - label: B
+    md: reducing the arc length
+  - label: C
+    md: splitting the arc
+    correct: true
+  - label: D
+    md: increasing the arc cross-section
+  solution: |
+    **Idea:** an arc's resistance rises when it is longer, thinner and cooler, with fewer ions. Splitting the arc into many short arcs (arc splitters) lengthens its total path and cools it, so its resistance rises **(C)**.
+
+    **Trap:** (A), (B) and (D) all make the arc conduct **better**.
+- key: jmapgcl-2023-65
+  topic: ps16-types
+  sources:
+  - code: JMAPGCL-2023
+    q: '65'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which protective device will **not** operate due to overcurrent?
+  options:
+  - label: A
+    md: Fuse
+  - label: B
+    md: MCB
+  - label: C
+    md: MCCB
+  - label: D
+    md: ELCB
+    correct: true
+  solution: |
+    **Idea:** an ELCB (earth leakage circuit breaker) watches only the **leakage** current to earth, the difference between the current going out and the current coming back. A large overload with no leakage does not trip it **(D)**.
+
+    **Why not the others:** fuse, MCB and MCCB all act on overcurrent.
+
+- key: jmaegcl-2023-q65
+  topic: ps16-types
+  sources:
+  - code: JMAEGCL-2023
+    q: '65'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An HRC fuse is
+  options:
+  - label: A
+    md: a wire of platinum
+  - label: B
+    md: a heavy cross-section of copper or aluminium
+  - label: C
+    md: a ceramic body having metal end caps
+    correct: true
+  - label: D
+    md: a ceramic tube having carbon rod inside it
+  solution: |
+    **Idea:** an HRC (high rupturing capacity) cartridge fuse is a ceramic body with metal end caps; inside, silver fuse elements are packed in quartz sand that quenches the arc **(C)**.
+- key: jmaegcl-2023-75
+  topic: ps16-types
+  sources:
+  - code: JMAEGCL-2023
+    q: '75'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A circuit breaker is a
+  options:
+  - label: A
+    md: current-controlling device
+  - label: B
+    md: current-interrupting device
+    correct: true
+  - label: C
+    md: current-limiting device
+  - label: D
+    md: All of the above
+  solution: |
+    **Idea:** a circuit breaker opens a circuit and breaks the current, normal or fault, by drawing out and quenching the arc: a current-interrupting device **(B)**. It does not control or limit the current while it is closed.

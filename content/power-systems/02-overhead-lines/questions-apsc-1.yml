@@ -1,0 +1,112 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-31
+  topic: ps2-conductors-supports
+  sources:
+  - code: JMAPGCL-2023
+    q: '31'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following is correct about ACSR conductors?
+  options:
+  - label: A
+    md: All conductors are made up of aluminium
+  - label: B
+    md: Outer conductors are made up of aluminium
+    correct: true
+  - label: C
+    md: Inner conductors are made up of aluminium
+  - label: D
+    md: No conductors are made up of aluminium
+  solution: |
+    **Idea:** ACSR = Aluminium Conductor, Steel Reinforced. A core of steel strands gives the strength; layers of aluminium strands around it carry the current **(B)**.
+
+    **Also remember:** current crowds to the outside anyway (skin effect), so the good conductor is placed outside.
+- key: jmapgcl-2023-51
+  topic: ps2-conductors-supports
+  sources:
+  - code: JMAPGCL-2023
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a three-layer stranded wire, the number of strands in first, second and third layer respectively are
+  options:
+  - label: A
+    md: 1, 4, 8
+  - label: B
+    md: 1, 6, 12
+    correct: true
+  - label: C
+    md: 1, 5, 10
+  - label: D
+    md: 1, 7, 14
+  solution: |
+    **Idea:** strands of equal size pack round a centre strand 6 at a time, and each new layer has 6 more strands than the one below.
+
+    **Steps:** centre 1, then 6, then 12 **(B)** (19 strands in all; the next layer would add 18).
+
+    **Also remember:** total strands $= 3n^2 - 3n + 1$ for $n$ layers including the centre: $n = 3$ gives 19.
+
+- key: jmaegcl-2023-61
+  topic: ps2-corona
+  sources:
+  - code: JMAEGCL-2023
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Corona loss can be reduced by the use of hollow conductor because
+  options:
+  - label: A
+    md: the current density is reduced
+  - label: B
+    md: the eddy current in the conductor is eliminated
+  - label: C
+    md: for a given cross-section, the radius of the conductor is increased
+    correct: true
+  - label: D
+    md: of better ventilation in the conductor
+  solution: |
+    **Idea:** the surface field is about $\dfrac{V}{r\ln(d/r)}$, so a fatter conductor has a weaker field at its surface. A hollow conductor gives a bigger radius for the same amount of metal **(C)**, so the corona starts at a higher voltage.
+- key: jmaegcl-2023-66
+  topic: ps2-conductors-supports
+  sources:
+  - code: JMAEGCL-2023
+    q: '66'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The empirical formula commonly employed for determination of spacing of conductors for an aluminium conductor line is
+  options:
+  - label: A
+    md: spacing $= \sqrt S + \dfrac{V}{150}$ metre
+    correct: true
+  - label: B
+    md: spacing $= \sqrt S + \dfrac{150}{V}$ metre
+  - label: C
+    md: spacing $= \sqrt S - \dfrac{150}{V}$ metre
+  - label: D
+    md: spacing $= \sqrt S - \dfrac{V}{150}$ metre
+  solution: |
+    **Idea:** spacing must grow with the sag $S$ (in metres; conductors swinging in the wind) and with the voltage $V$ (in kV). The usual formula is spacing $= \sqrt S + \dfrac{V}{150}$ m **(A)**.
+
+    **Trap:** any formula where spacing falls as voltage rises (B, C, D) cannot be right.

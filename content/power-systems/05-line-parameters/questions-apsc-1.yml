@@ -1,0 +1,32 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-70
+  topic: ps5-gmd
+  sources:
+  - code: JMAPGCL-2023
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The charging reactance of 100 km length of line is 2000 ohm. What is the charging reactance for 200 km of the line?
+  options:
+  - label: A
+    md: 2000 ohm
+  - label: B
+    md: 3000 ohm
+  - label: C
+    md: 1000 ohm
+    correct: true
+  - label: D
+    md: 1500 ohm
+  solution: |
+    **Idea:** line capacitance grows with length (the capacitances are in parallel along the line), and capacitive reactance is $1/\omega C$, so it **falls** as the line gets longer.
+
+    **Steps:** doubling the length doubles $C$ and halves the reactance: $2000/2 = 1000$ Ω **(C)**.
+
+    **Trap:** series reactance ($\omega L$) doubles with length; the **charging** (shunt) reactance halves.

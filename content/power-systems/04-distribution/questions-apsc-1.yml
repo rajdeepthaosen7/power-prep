@@ -1,0 +1,164 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-19
+  topic: ps4-design
+  sources:
+  - code: JMAPGCL-2023
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Feeder is designed mainly from the point of view of
+  options:
+  - label: A
+    md: its current carrying capacity
+    correct: true
+  - label: B
+    md: voltage drop in it
+  - label: C
+    md: operating voltage
+  - label: D
+    md: operating frequency
+  solution: |
+    **Idea:** a feeder has no load tapped along it; it carries the same current from end to end. Voltage at its far end can be held by the substation, so its size is set by the current it must carry **(A)**.
+
+    **Also remember:** a **distributor** has loads tapped along it, and the voltage at consumers must stay within limits, so it is designed on **voltage drop**.
+- key: jmapgcl-2023-62
+  topic: ps4-systems
+  sources:
+  - code: JMAPGCL-2023
+    q: '62'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following distribution systems is **not** normally used?
+  options:
+  - label: A
+    md: 3-phase, 3-wire
+  - label: B
+    md: 3-phase, 4-wire
+  - label: C
+    md: 1-phase, 3-wire
+    correct: true
+  - label: D
+    md: 1-phase, 2-wire
+  solution: |
+    **Idea:** in India the normal systems are 3-phase, 3-wire (primary, 11 kV), 3-phase, 4-wire (secondary, 400/230 V) and 1-phase, 2-wire (service to houses). The 1-phase, 3-wire (split-phase) system is not normally used here **(C)**.
+- key: jmapgcl-2023-95
+  topic: ps4-design
+  sources:
+  - code: JMAPGCL-2023
+    q: '95'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the voltage is increased by n times, the size of the conductor would be
+  options:
+  - label: A
+    md: increased by n times
+  - label: B
+    md: reduced by $\dfrac{1}{n}$ times
+  - label: C
+    md: increased by $n^2$ times
+  - label: D
+    md: reduced by $\dfrac{1}{n^2}$ times
+    correct: true
+  solution: |
+    **Idea:** for the same power and the same percentage loss, the current falls as $1/n$, and the allowed loss resistance rises, so the conductor area (volume) needed goes as $1/V^2$.
+
+    **Steps:** raising the voltage $n$ times cuts the conductor size to $\dfrac{1}{n^2}$ **(D)**. This is the main reason power is sent at high voltage.
+- key: jmapgcl-2023-99
+  topic: ps4-design
+  sources:
+  - code: JMAPGCL-2023
+    q: '99'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The booster is inserted in the circuit to
+  options:
+  - label: A
+    md: reduce current
+  - label: B
+    md: increase current
+  - label: C
+    md: reduce voltage drop
+  - label: D
+    md: compensate for voltage drop
+    correct: true
+  solution: |
+    **Idea:** a booster (a series generator or booster transformer) adds a voltage in the line that rises with the load current, so it makes up for the voltage drop of the line **(D)**. It does not stop the drop from happening, which is why (C) is not quite right.
+
+- key: jmaegcl-2023-63
+  topic: ps4-design
+  sources:
+  - code: JMAEGCL-2023
+    q: '63'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The main consideration in designing of feeder is
+  options:
+  - label: A
+    md: reactive power limit
+  - label: B
+    md: both atmospheric condition and current-carrying capacity
+  - label: C
+    md: atmospheric condition only
+  - label: D
+    md: current-carrying capacity only
+    correct: true
+  solution: |
+    **Idea:** a feeder carries the same current from end to end and has no load tapped off it, so voltage drop along it can be fixed at the far end. It is designed for current-carrying capacity **(D)**.
+
+    **Also remember:** a distributor (loads tapped along it) is designed for voltage drop.
+- key: jmaegcl-2023-78
+  topic: ps4-systems
+  sources:
+  - code: JMAEGCL-2023
+    q: '78'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The line voltage of a 2-wire DC system is raised from 200 V to 400 V for the same power transmitted over the same distance having the same power loss. What is the current supplied by 400 V system shown in Fig. 5? (Fig. 5 shows the 200 V system supplying $I_1$ and the 400 V system supplying $I_2$.)
+  options:
+  - label: A
+    md: $I_2 = I_1$
+  - label: B
+    md: $I_2 = 0.5I_1$
+    correct: true
+  - label: C
+    md: $I_2 = 2I_1$
+  - label: D
+    md: $I_2 = 1.5I_1$
+  solution: |
+    **Idea:** same power, $P = VI$.
+
+    **Steps:** $200I_1 = 400I_2$, so $I_2 = 0.5I_1$ **(B)**.
+
+    **Also remember:** with the same loss ($I^2R$), the 400 V line can have 4 times the resistance, so it needs only a quarter of the copper.
