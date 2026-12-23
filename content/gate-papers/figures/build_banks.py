@@ -2367,6 +2367,99 @@ def g2017_1_25():
     g += st
     save("q-gate2017-1-25", svg(590, 250, '<g transform="translate(30,0)">' + "\n".join(g) + "</g>"))
 
+@fig("pe5-hb-ckt", PE5)
+def pe5_hb_ckt():
+    """Lesson figure: the half-bridge inverter. Two equal sources Vdc/2 in series (midpoint O); switch S1 with diode D1
+    from the + rail to A, switch S2 with diode D2 from A to the - rail; the load is between A and O."""
+    t, b = 30, 230
+    m = (t + b) / 2
+    g = [ln(60, t, 220, t), ln(60, b, 220, b), _vbatt(60, 65, 95, "V_dc / 2"), ln(60, t, 60, 65), ln(60, 95, 60, m),
+         _vbatt(60, 165, 195, "V_dc / 2"), ln(60, m, 60, 165), ln(60, 195, 60, b), dot(60, m), _lab(48, m, "O", size=12, anchor="end"),
+         _c5_cell(220, t, m, "S_1", "igbt", True), _c5_cell(220, m, b, "S_2", "igbt", True), dot(220, m), dot(220, t), dot(220, b),
+         _lab(256, 80, "D_1", size=12, anchor="start"), _lab(256, 180, "D_2", size=12, anchor="start"),
+         ln(220, m, 300, m), ln(300, m, 300, 100), box(330, 100, 50, 22) if False else "", ln(300, 100, 420, 100), box(420, m, 30, 60),
+         ln(420, 100, 420, m - 30), ln(420, m + 30, 420, 165), ln(420, 165, 120, 165) if False else "",
+         _lab(442, m, "load", size=12, anchor="start"), dot(220, m), _lab(232, m + 14, "A", size=12, anchor="start")]
+    # return wire from the load back to O, drawn below the bridge
+    g += [ln(420, m + 30, 420, 250), ln(420, 250, 30, 250), ln(30, 250, 30, m), ln(30, m, 60, m)]
+    g = [x for x in g if x]
+    g += [_lab(60, 272, "S_1 on: v_AO = +V_dc /2", size=12, anchor="start"), _lab(270, 272, "S_2 on: v_AO = −V_dc /2", size=12, anchor="start")]
+    save("pe5-hb-ckt", svg(540, 285, '<g transform="translate(40,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe5-fb-ckt", PE5)
+def pe5_fb_ckt():
+    """Lesson figure: the full-bridge inverter. S1 (upper left), S4 (lower left), S3 (upper right), S2 (lower right), each
+    with an anti-parallel diode of the same number; the load is between the leg midpoints A and B."""
+    t, b = 30, 230
+    g, m = _c5_bridge(60, t, b, 170, 330, ("S_1", "S_4", "S_3", "S_2"), "igbt", True, "V_dc")
+    g += [_lab(206, 80, "D_1", size=12, anchor="start"), _lab(366, 80, "D_3", size=12, anchor="start"),
+          _lab(206, 180, "D_4", size=12, anchor="start"), _lab(366, 180, "D_2", size=12, anchor="start"),
+          _lab(162, m + 14, "A", size=12, anchor="end"), _lab(340, m + 14, "B", size=12, anchor="start"),
+          ln(170, m, 220, m), box(250, m, 60, 24), _lab(250, m, "load", size=12), ln(280, m, 330, m),
+          _lab(205, m - 14, "+", size=13), _lab(250, m - 22, "v_AB", size=12, italic=True), _lab(295, m - 14, "−", size=13),
+          _lab(40, 262, "S_1 and S_2 on: v_AB = +V_dc", size=12, anchor="start"), _lab(250, 262, "S_3 and S_4 on: v_AB = −V_dc", size=12, anchor="start")]
+    save("pe5-fb-ckt", svg(470, 280, '<g transform="translate(40,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe5-3ph-ckt", PE5)
+def pe5_3ph_ckt():
+    """Lesson figure: the three-phase bridge inverter. Legs a, b, c: S1/S4, S3/S6, S5/S2; a star load with neutral N;
+    the dc midpoint O drawn with two half sources."""
+    t, b = 30, 230
+    xs = [150, 260, 370]
+    g, m = _c5_3ph(60, t, b, xs, names=[("S_1", "S_4"), ("S_3", "S_6"), ("S_5", "S_2")])
+    g += [_vbatt(60, 65, 95, "V_dc / 2"), ln(60, t, 60, 65), ln(60, 95, 60, m), _vbatt(60, 165, 195, "V_dc / 2"), ln(60, m, 60, 165),
+          ln(60, 195, 60, b), dot(60, m), _lab(48, m, "O", size=12, anchor="end")]
+    for x, nm in zip(xs, "abc"):
+        g.append(_lab(x + 6, m - 10, nm, size=12, anchor="start", italic=True))
+    st, (ht, hm, hb) = _c5_star(xs, m, 600, ("R (phase c)", "R (phase b)", "R (phase a)"), gap=34, rl=90)
+    g += st + [_lab(612, hm, "N", size=12, anchor="start")]
+    g += [_lab(20, 262, "each leg's midpoint is a pole: its upper switch on gives +V_dc /2 from O, its lower switch on gives −V_dc /2", size=12, anchor="start")]
+    save("pe5-3ph-ckt", svg(720, 280, '<g transform="translate(40,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe5-csi-ckt", PE5)
+def pe5_csi_ckt():
+    """Lesson figure: the capacitor-commutated (auto-sequential) current source inverter. A dc source with a large series
+    inductor Ld makes a steady current Id. Thyristors T1, T3 (top) and T4, T2 (bottom); isolating diodes D1, D3, D4, D2;
+    commutating capacitors C1 (between the top thyristors' cathodes) and C2 (between the bottom thyristors' anodes);
+    the load between X and Y."""
+    t, b = 30, 290
+    xl, xr = 170, 370
+    yP, yX, yQ = 90, 160, 230
+    g = [_vbatt(40, 145, 175, "V_dc"), ln(40, t, 40, 145), ln(40, 175, 40, b), ln(40, t, 60, t), bumps(60, t, 120, n=4), _lab(90, t - 20, "L_d (large)", size=12),
+         ln(120, t, xr, t), ln(40, b, xr, b), _cur(66, t + 16, 110, t + 16, "I_d", 88, t + 30)]
+    for x, top, d_up, d_lo, bot in ((xl, "T_1", "D_1", "D_4", "T_4"), (xr, "T_3", "D_3", "D_2", "T_2")):
+        side = -1 if x == xl else 1
+        anc = "end" if x == xl else "start"
+        g += [scr(x, t, x, yP - 10, size=12), ln(x, yP - 10, x, yP), dot(x, yP), diode(x, yP, x, yX, size=12), dot(x, yX),
+              diode(x, yX, x, yQ, size=12), dot(x, yQ), scr(x, yQ + 10, x, b, size=12), ln(x, yQ, x, yQ + 10),
+              _lab(x + side * 20, (t + yP) / 2, top, anchor=anc, italic=True, size=12), _lab(x + side * 20, (yP + yX) / 2, d_up, anchor=anc, italic=True, size=12),
+              _lab(x + side * 20, (yX + yQ) / 2, d_lo, anchor=anc, italic=True, size=12), _lab(x + side * 20, (yQ + b) / 2, bot, anchor=anc, italic=True, size=12)]
+    g += [cap_h(xl, xr, yP), _lab(270, yP - 22, "C_1", size=12, italic=True), cap_h(xl, xr, yQ), _lab(270, yQ + 22, "C_2", size=12, italic=True),
+          ln(xl, yX, 240, yX), box(270, yX, 60, 22), _lab(270, yX, "load", size=12), ln(300, yX, xr, yX),
+          _lab(xl - 4, yX + 14, "X", size=12, anchor="end"), _lab(xr + 4, yX + 14, "Y", size=12, anchor="start")]
+    save("pe5-csi-ckt", svg(460, 305, '<g transform="translate(20,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe5-ups", PE5)
+def pe5_ups():
+    """Lesson figure: an on-line UPS. AC mains -> rectifier (charger) -> dc link with the battery -> inverter -> load;
+    a static bypass switch joins the mains to the load directly."""
+    y = 110
+    g = [box(80, y, 100, 50), _lab(80, y, "AC mains", size=12), arrowto(130, y, 180, y, size=7),
+         box(240, y, 120, 50), _lab(240, y - 8, "rectifier", size=12), _lab(240, y + 10, "(charger)", size=12), arrowto(300, y, 350, y, size=7),
+         dot(365, y), ln(350, y, 380, y), ln(365, y, 365, 170), battery_v(365, 170, 200), ln(365, 200, 365, 215), _lab(390, 188, "battery", size=12, anchor="start"),
+         arrowto(380, y, 420, y, size=7), box(480, y, 120, 50), _lab(480, y, "inverter", size=12), arrowto(540, y, 590, y, size=7),
+         box(640, y, 100, 50), _lab(640, y, "load", size=12),
+         ln(80, y - 25, 80, 30), ln(80, 30, 290, 30), ln(430, 30, 640, 30), arrowto(640, 30, 640, y - 25, size=7), box(360, 30, 140, 24), gnd(365, 215), _lab(360, 30, "static bypass switch", size=11),
+         _lab(360, 245, "mains present: rectifier feeds the inverter and charges the battery; mains fail: the battery feeds the inverter", size=12),
+         _lab(360, 263, "with no break, because the inverter was already running", size=12)]
+    g = [x.replace('<rect x="290.0" y="18.0"', '<rect x="290.0" y="18.0"') for x in g]
+    save("pe5-ups", svg(720, 280, *g))
+
+
 
 if __name__ == "__main__":
     keys = sys.argv[1:] or list(FIGS)
