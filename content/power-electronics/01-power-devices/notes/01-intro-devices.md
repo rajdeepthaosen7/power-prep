@@ -40,24 +40,30 @@ A real device falls short on each point, and each shortfall gives a loss or a li
 
 ## Three kinds of switch by control
 
-The question "what turns it ON, and what turns it OFF?" sorts every device into three families. Learn this table first: at least one APSC or GATE question in most years is built on it.
+The question "what turns it ON, and what turns it OFF?" sorts every device into three families. Think of three ways of controlling water in a pipe.
+
+**A non-return valve: the diode.** A non-return valve opens by itself when the water pushes forward, and shuts by itself when the water tries to flow back. Nobody works it. A power diode is a single p-n junction and behaves the same way: forward voltage makes it conduct, and when the current tries to reverse, it blocks (lesson 2). It has no control terminal at all. So it is **uncontrolled**: the circuit alone turns it on and off.
+
+**A door latch: the SCR and the TRIAC.** Push a latched door once and it clicks shut and stays shut. Pushing the handle again does nothing; it opens only when someone pulls it from the other side. The SCR is four layers, p-n-p-n, which act as two transistors feeding each other (lesson 3). A gate pulse starts that loop, and then the loop holds itself on. The gate has done its job and has no further say. Only the circuit can turn it off, by bringing its current down below the holding current. So it is **semi-controlled**: ON by the gate, OFF by the circuit. A TRIAC is two SCRs built into one chip (lesson 6), so it is semi-controlled too.
+
+**A tap: the transistors and the GTO.** Water flows from a tap only while you hold it open. A BJT, MOSFET or IGBT has no latching loop: it conducts only while its base or gate signal is there, and stops when the signal is taken away (lesson 5). The GTO is a thyristor whose gate is built strong enough to pull the latch open again with a large negative current (lesson 6). These are **fully controlled**: the control signal turns them both ON and OFF.
+
+At least one APSC or GATE question in most years is built on this sorting. Here it is as a table, with the reason for each row:
 
 ```remember
-| Kind | Turned ON by | Turned OFF by | Examples |
-|---|---|---|---|
-| **Uncontrolled** | the circuit (forward voltage) | the circuit (current tries to reverse) | power diode |
-| **Semi-controlled** | a gate pulse | the circuit only (current must fall below holding current) | thyristor (SCR), TRIAC |
-| **Fully controlled** | a gate/base signal | a gate/base signal | BJT, MOSFET, IGBT, GTO |
+| Kind | Turned ON by | Turned OFF by | Examples | Why |
+|---|---|---|---|---|
+| **Uncontrolled** | the circuit (forward voltage) | the circuit (current tries to reverse) | power diode | a single p-n junction, no control terminal |
+| **Semi-controlled** | a gate pulse | the circuit only (current must fall below holding current) | thyristor (SCR), TRIAC | the p-n-p-n loop latches and holds itself on |
+| **Fully controlled** | a gate/base signal | a gate/base signal | BJT, MOSFET, IGBT, GTO | no latch (transistors), or a gate strong enough to break it (GTO) |
 ```
-
-Why is the SCR only *semi*-controlled? Lesson 3 shows that once it starts conducting, an inner feedback loop keeps it on by itself. The gate has done its job and has no further say. So the SCR is switched ON by the gate, but OFF only when the circuit brings its current down to (almost) zero.
 
 ### Current-controlled and voltage-controlled devices
 
 The second way of sorting asks **what the control terminal needs**:
 
-- A **current-controlled** (current-triggered) device needs a **current** into its control terminal. The BJT needs a steady base current all the time it is on ($I_B \ge I_C/\beta$). The SCR, GTO and TRIAC need a gate **current** pulse to turn on, and the GTO needs a large negative gate current to turn off.
-- A **voltage-controlled** device needs only a **voltage** at its gate. The gate is insulated by a thin oxide layer, so almost no gate current flows. (It behaves like a small capacitor that is charged once.) The MOSFET and IGBT are voltage controlled.
+- A **current-controlled** (current-triggered) device needs a **current** into its control terminal. Why a current? Because its control terminal is a p-n junction, and the device works only when carriers are actually pushed across that junction. The BJT needs a steady base current all the time it is on ($I_B \ge I_C/\beta$). The SCR, GTO and TRIAC need a gate **current** pulse to turn on, and the GTO needs a large negative gate current to turn off.
+- A **voltage-controlled** device needs only a **voltage** at its gate. The gate is insulated by a thin oxide layer, so almost no gate current flows. (It behaves like a small capacitor that is charged once.) The MOSFET and IGBT are voltage controlled. Two less common devices are also voltage controlled: the **MCT**, a thyristor with small MOSFETs built into its gate, and the **SIT**, whose channel is pinched shut by a gate voltage. Lesson 6 shows how both work.
 
 This matters because a voltage-controlled device has a simple, low-power **drive circuit**. A large BJT carrying 100 A with $\beta = 10$ needs a 10 A base current, so its drive circuit is itself a power circuit.
 
@@ -184,15 +190,25 @@ Each device wins on one thing and loses on another. Two numbers decide the choic
 - **High frequency means many switching events per second.** Each event loses some energy, so the switching loss is (energy per event) × (frequency). Only a fast device, with a small energy per event, can work at hundreds of kHz.
 - **High voltage needs a thick, lightly doped layer.** In a majority-carrier device (the MOSFET) that layer stays highly resistive, so its on-resistance rises very steeply with the voltage rating. In a minority-carrier device, the stored charge lowers that resistance (conductivity modulation), so the drop stays low.
 
-Putting the two together:
+Putting the two together gives a map. Each device has its own patch of it:
+
+![Map of power rating against switching frequency (both on log scales): the SCR holds the high-power, low-frequency corner (kV and kA at 50 Hz); the GTO sits a little lower and faster; the IGBT covers the middle (drives, UPS, up to tens of kHz); the MOSFET holds the low-power, high-frequency corner (SMPS and chargers, up to MHz)](fig:pe1-device-map)
+
+Read the map with the two reasons above in mind:
+
+- **Bottom right, the MOSFET.** It stores no charge, so each switching wastes very little energy: it can switch at hundreds of kHz. But with no conductivity modulation its drop grows steeply with voltage, so it stays at low voltage. Example: a 100 W, 20 V laptop charger at 200 kHz, or any SMPS at 20 to 100 kHz and above.
+- **The middle, the IGBT.** Its MOS gate is easy to drive and its bipolar output keeps the drop low at hundreds of volts to a few kV. The tail current at turn-off limits it to about 20 to 50 kHz. Motor drives, inverters, UPS.
+- **Top left, the thyristor (SCR).** Its p-n-p-n latch floods the whole chip with carriers, so it has the lowest drop at the highest ratings (several kV, several kA), and it needs only a short gate pulse. But it cannot be turned off by its gate and has a long turn-off time, so it stays at mains frequency. HVDC, large rectifiers, soft starters.
+- **Next to it, the GTO.** A thyristor whose gate can turn it off, but only with a huge negative gate current and a big snubber, and with a tail: high power, low frequency.
+- **The BJT** is not on the map any more: it needs a large continuous base current and suffers second breakdown, so the IGBT and MOSFET have replaced it.
 
 ```remember
-- **Highest switching speed**: power **MOSFET** (hundreds of kHz; majority carrier). Use it in low-voltage, high-frequency supplies, such as a 100 W, 20 V laptop charger at 200 kHz, and in switched-mode power supplies (SMPS) running at 20 to 100 kHz and above.
-- **IGBT**: medium and high power (hundreds of volts to a few kV), up to about 20–50 kHz: motor drives, inverters, UPS.
-- **Thyristor (SCR)**: highest voltage and current ratings (several kV, several kA), low frequency (mains, 50 Hz), cheap: HVDC, large rectifiers, soft starters.
-- **GTO**: like a thyristor that can also be turned off by a negative gate current; high power, low frequency.
-- **BJT**: largely replaced by the IGBT and MOSFET.
-- Order of speed (fastest first): MOSFET > IGBT > BJT > GTO > SCR. Order of power rating (highest first): SCR > GTO > IGBT > BJT > MOSFET.
+- **Highest switching speed**: power **MOSFET** (majority carrier, nothing stored): SMPS, chargers.
+- **IGBT**: medium and high power, up to about 20 to 50 kHz (tail current): motor drives, inverters, UPS.
+- **Thyristor (SCR)**: highest voltage and current ratings, mains frequency (no gate turn-off, long turn-off time): HVDC, large rectifiers, soft starters.
+- **GTO**: thyristor turned off by a large negative gate current; high power, low frequency.
+- **BJT**: largely replaced (large base current, second breakdown).
+- Order of speed (fastest first): MOSFET > IGBT > BJT > GTO > SCR, because the stored charge grows down the list. Order of power rating (highest first): SCR > GTO > IGBT > BJT > MOSFET, because conductivity modulation (and the latch) keeps the drop low at high ratings.
 ```
 
 ```example Worked example 4: pick the device
@@ -213,7 +229,7 @@ thyristor (often light-triggered)
 ### What APSC asks
 <!-- exam: apsc -->
 
-APSC asks which kind of switch each device is, in one line. Learn the table in *Three kinds of switch by control* and you can answer most of them.
+APSC asks which kind of switch each device is, in one line. If you can picture the valve, the latch and the tap in *Three kinds of switch by control*, you can answer most of them.
 
 - Switches are fully ON or fully OFF, so $v \times i$ in them is small. That is why converters are efficient.
 - A p-n junction (a diode) is a **unidirectional** switch: it lets current pass one way only, and nobody controls it.

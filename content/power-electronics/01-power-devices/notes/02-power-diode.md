@@ -8,6 +8,8 @@ A **power diode** is a p-n junction built to carry large currents and block larg
 | Reverse voltage | tens of volts | hundreds to thousands of volts |
 | Structure | p and n layers only | p⁺ layer, a thick **lightly doped n⁻ drift layer**, then an n⁺ layer |
 
+![Layers of a power diode: anode on a thin p+ layer, a thick lightly doped n- drift layer, an n+ layer and the cathode. When off, the depletion layer spreads into the drift layer and holds the reverse voltage; when on, holes and electrons flood it (conductivity modulation)](fig:pe1-diode-layers)
+
 ### Why the thick, lightly doped layer?
 
 A reverse voltage is held by the **depletion layer**, the region swept clear of carriers on both sides of the junction. The depletion layer can hold only a certain electric field (volts per metre) before the silicon breaks down. To hold a large voltage without too large a field, the depletion layer must be **wide**. A lightly doped layer has few fixed charges per unit length, so the depletion layer spreads wide into it. That is why every high-voltage device has a thick, lightly doped layer: the higher the voltage rating, the thicker it must be.
@@ -18,19 +20,25 @@ A thick, lightly doped layer should have a high resistance, which would mean a l
 
 The price is the stored charge: those extra carriers must be removed before the diode can block again. That causes the **reverse recovery** later in this lesson.
 
+### Three kinds of power diode
+
+The stored charge that keeps the drop low also makes the diode slow to turn off (the reverse recovery below). Makers trade one against the other, and that gives three kinds:
+
+- **General-purpose (rectifier) diode.** The stored carriers are left to live long, so the drift layer is well flooded and the drop is lowest. But they take a long time to clear (reverse recovery time of about 25 μs or more). That does not matter at 50 Hz, where the diode turns off only 50 times a second. Used in mains rectifiers and battery chargers.
+- **Fast-recovery diode.** The maker adds tiny amounts of gold or platinum, or bombards the silicon with electrons. These create "traps" where electrons and holes meet and cancel quickly, so the stored charge dies away in a few microseconds or less. The price is a slightly higher forward drop (fewer carriers are left to flood the drift layer). Used in choppers and inverters, which switch thousands of times a second.
+- **Schottky diode.** Here the junction is not p-n at all but **metal to n-type silicon**. Only electrons (majority carriers) carry its current, so it stores no charge and has almost **no reverse recovery**. Its forward drop is also low (about 0.3 to 0.5 V). But with no conductivity modulation its drift layer must stay thin, so its voltage rating is low (up to about 100 to 200 V) and its reverse leakage is high. It suits low-voltage, high-frequency supplies.
+
 ```definition
 - **Forward bias** (anode positive): the diode conducts after the knee voltage (about 0.7 V for silicon).
 - **Reverse bias**: it blocks, with only a tiny leakage current, up to the **peak inverse voltage** (PIV) rating. Beyond it the diode breaks down.
 - A diode is an **uncontrolled** switch: the circuit turns it on and off.
-- Types: general purpose (rectifiers at 50 Hz, slow), fast recovery (choppers, inverters), Schottky (metal–semiconductor, very fast, low drop, low voltage).
+- Types: general purpose (rectifiers at 50 Hz, slow, lowest drop), fast recovery (choppers, inverters; carriers killed quickly), Schottky (metal–semiconductor, majority carriers, very fast, low drop, low voltage).
 ```
 
 Main ratings on a data sheet:
 - **Average forward current** $I_{F(avg)}$: what it can carry continuously without overheating.
 - **Peak repetitive reverse voltage** $V_{RRM}$ (the PIV): the largest reverse voltage it may block every cycle.
 - **Surge current** $I_{FSM}$: a large current it can survive once, for a cycle or so (for example at switch-on).
-
-The **Schottky diode** is a metal-to-semiconductor junction. Only majority carriers (electrons) carry its current, so it stores no charge and has almost no reverse recovery. Its forward drop is low (about 0.3 to 0.5 V). But its reverse leakage is high and its voltage rating is low (up to about 100 to 200 V). It suits low-voltage, high-frequency supplies.
 
 ## Conduction loss: the straight-line model
 
@@ -110,6 +118,8 @@ Suppose the diode carries a forward current $I_F$, and the circuit makes the cur
 1. The current falls in a straight line, through zero, and keeps going **negative**. The diode still behaves like a closed switch, so its voltage stays near zero.
 2. Time $t_a$ after the zero crossing, the stored charge near the junction is used up. The reverse current is now at its **peak**, $I_{RR}$.
 3. From then on the junction starts blocking. The reverse current falls back towards zero over a time $t_b$, and the reverse voltage across the diode grows to the full reverse voltage.
+
+![Reverse recovery of a diode: the current falls at a steady di/dt, passes through zero and goes negative for time t_a to the peak I_RR while the diode voltage stays near 1 V; then in t_b the reverse current dies away while the diode voltage swings to the full reverse voltage. The shaded area is the recovered charge Q_RR](fig:pe1-diode-rr)
 
 ```definition
 - **Reverse recovery time** $t_{rr} = t_a + t_b$: from the instant the current passes zero until the reverse current has died away (to about a quarter of its peak, by the usual definition).

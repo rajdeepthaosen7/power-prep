@@ -1,0 +1,9 @@
+title: "Power Electronics Chapter 1: every device now taught from its layers"
+lines:
+  - BJT, MOSFET and IGBT are now built up from their layers, with how each turns on and off inside, and why (second breakdown, body diode, tail current, latch-up).
+  - "New lesson: the thyristor family (GTO, TRIAC, DIAC, LASCR, RCT, MCT, SIT) and the UJT firing circuit, ending with a table of all devices and the reason for each."
+  - 23 new pictures across the chapter (device cross-sections, curves and waveforms), and the device lists in the other lessons now explain the why.
+links:
+  - lesson: power-electronics/power-devices/pe1-transistors
+  - lesson: power-electronics/power-devices/pe1-thyristor-family
+    label: "New lesson: The thyristor family"

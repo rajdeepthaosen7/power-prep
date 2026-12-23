@@ -153,7 +153,7 @@ The numbers are questions. "APSC AM" means the three 2023 Assistant Manager pape
 | SCR: gate triggering, pulse transformer, dv/dt turn-on | 5 | AEGCL Q77 | forward-voltage triggering |
 | SCR: why semi-controlled, what damages it, latching present only in SCR | 2 | APDCL Q17, AEGCL Q74 | semi-controlled (also asked in APDCL and GATE 2009) |
 | SCRs in series and parallel | 1 | | |
-| TRIAC | 1 | | "behaves like two SCRs" |
+| TRIAC, GTO, DIAC (thyristor family) | 1 | | TRIAC "behaves like two SCRs"; GTO turned off by negative gate current |
 | Commutation: circuit turn-off time, LC turn-off, natural commutation | 8 | APGCL Q87, APDCL Q18 | thyristor is a "controlled switch" |
 
 ### Chapter 2: Diode rectifiers (GATE 21, APSC AM 1)
@@ -215,7 +215,7 @@ The numbers are questions. "APSC AM" means the three 2023 Assistant Manager pape
 ## What this means for your study
 
 ```remember
-1. **Chapter 1 first and best.** It gives the most APSC marks (9 of 28 in 2023) and every other chapter uses it. Learn its fact list until you can say each fact in one line.
+1. **Chapter 1 first and best.** It gives the most APSC marks (9 of 28 in 2023) and every other chapter uses it. Study it for understanding: once you can picture what happens inside each device (its layers, how it turns on and off), every one-line fact follows from that picture and you will not need to learn the list by heart.
 2. **Then the converter formulas**, which give the numericals: $V_{dc}$ of 1-phase and 3-phase converters (Chapter 3), buck and boost (Chapter 4), square-wave inverter fundamental and harmonics (Chapter 5).
 3. **APGCL copies GATE.** 9 of its 11 PE questions in 2023 were GATE EE questions, old and new. So every GATE 1-mark question, and every 2-mark question that can be done by hand, is worth practising.
 4. **APDCL and AEGCL ask one-line facts** in question-bank wording: semi-controlled SCR, holding and latching current, natural commutation, free-wheeling diode, 300 Hz ripple, chopper classes, TRIAC, cycloconverter, SVC.
@@ -268,24 +268,30 @@ A real device falls short on each point, and each shortfall gives a loss or a li
 
 ## Three kinds of switch by control
 
-The question "what turns it ON, and what turns it OFF?" sorts every device into three families. Learn this table first: at least one APSC or GATE question in most years is built on it.
+The question "what turns it ON, and what turns it OFF?" sorts every device into three families. Think of three ways of controlling water in a pipe.
+
+**A non-return valve: the diode.** A non-return valve opens by itself when the water pushes forward, and shuts by itself when the water tries to flow back. Nobody works it. A power diode is a single p-n junction and behaves the same way: forward voltage makes it conduct, and when the current tries to reverse, it blocks (lesson 2). It has no control terminal at all. So it is **uncontrolled**: the circuit alone turns it on and off.
+
+**A door latch: the SCR and the TRIAC.** Push a latched door once and it clicks shut and stays shut. Pushing the handle again does nothing; it opens only when someone pulls it from the other side. The SCR is four layers, p-n-p-n, which act as two transistors feeding each other (lesson 3). A gate pulse starts that loop, and then the loop holds itself on. The gate has done its job and has no further say. Only the circuit can turn it off, by bringing its current down below the holding current. So it is **semi-controlled**: ON by the gate, OFF by the circuit. A TRIAC is two SCRs built into one chip (lesson 6), so it is semi-controlled too.
+
+**A tap: the transistors and the GTO.** Water flows from a tap only while you hold it open. A BJT, MOSFET or IGBT has no latching loop: it conducts only while its base or gate signal is there, and stops when the signal is taken away (lesson 5). The GTO is a thyristor whose gate is built strong enough to pull the latch open again with a large negative current (lesson 6). These are **fully controlled**: the control signal turns them both ON and OFF.
+
+At least one APSC or GATE question in most years is built on this sorting. Here it is as a table, with the reason for each row:
 
 ```remember
-| Kind | Turned ON by | Turned OFF by | Examples |
-|---|---|---|---|
-| **Uncontrolled** | the circuit (forward voltage) | the circuit (current tries to reverse) | power diode |
-| **Semi-controlled** | a gate pulse | the circuit only (current must fall below holding current) | thyristor (SCR), TRIAC |
-| **Fully controlled** | a gate/base signal | a gate/base signal | BJT, MOSFET, IGBT, GTO |
+| Kind | Turned ON by | Turned OFF by | Examples | Why |
+|---|---|---|---|---|
+| **Uncontrolled** | the circuit (forward voltage) | the circuit (current tries to reverse) | power diode | a single p-n junction, no control terminal |
+| **Semi-controlled** | a gate pulse | the circuit only (current must fall below holding current) | thyristor (SCR), TRIAC | the p-n-p-n loop latches and holds itself on |
+| **Fully controlled** | a gate/base signal | a gate/base signal | BJT, MOSFET, IGBT, GTO | no latch (transistors), or a gate strong enough to break it (GTO) |
 ```
-
-Why is the SCR only *semi*-controlled? Lesson 3 shows that once it starts conducting, an inner feedback loop keeps it on by itself. The gate has done its job and has no further say. So the SCR is switched ON by the gate, but OFF only when the circuit brings its current down to (almost) zero.
 
 ### Current-controlled and voltage-controlled devices
 
 The second way of sorting asks **what the control terminal needs**:
 
-- A **current-controlled** (current-triggered) device needs a **current** into its control terminal. The BJT needs a steady base current all the time it is on ($I_B \ge I_C/\beta$). The SCR, GTO and TRIAC need a gate **current** pulse to turn on, and the GTO needs a large negative gate current to turn off.
-- A **voltage-controlled** device needs only a **voltage** at its gate. The gate is insulated by a thin oxide layer, so almost no gate current flows. (It behaves like a small capacitor that is charged once.) The MOSFET and IGBT are voltage controlled.
+- A **current-controlled** (current-triggered) device needs a **current** into its control terminal. Why a current? Because its control terminal is a p-n junction, and the device works only when carriers are actually pushed across that junction. The BJT needs a steady base current all the time it is on ($I_B \ge I_C/\beta$). The SCR, GTO and TRIAC need a gate **current** pulse to turn on, and the GTO needs a large negative gate current to turn off.
+- A **voltage-controlled** device needs only a **voltage** at its gate. The gate is insulated by a thin oxide layer, so almost no gate current flows. (It behaves like a small capacitor that is charged once.) The MOSFET and IGBT are voltage controlled. Two less common devices are also voltage controlled: the **MCT**, a thyristor with small MOSFETs built into its gate, and the **SIT**, whose channel is pinched shut by a gate voltage. Lesson 6 shows how both work.
 
 This matters because a voltage-controlled device has a simple, low-power **drive circuit**. A large BJT carrying 100 A with $\beta = 10$ needs a 10 A base current, so its drive circuit is itself a power circuit.
 
@@ -412,15 +418,25 @@ Each device wins on one thing and loses on another. Two numbers decide the choic
 - **High frequency means many switching events per second.** Each event loses some energy, so the switching loss is (energy per event) × (frequency). Only a fast device, with a small energy per event, can work at hundreds of kHz.
 - **High voltage needs a thick, lightly doped layer.** In a majority-carrier device (the MOSFET) that layer stays highly resistive, so its on-resistance rises very steeply with the voltage rating. In a minority-carrier device, the stored charge lowers that resistance (conductivity modulation), so the drop stays low.
 
-Putting the two together:
+Putting the two together gives a map. Each device has its own patch of it:
+
+![Map of power rating against switching frequency (both on log scales): the SCR holds the high-power, low-frequency corner (kV and kA at 50 Hz); the GTO sits a little lower and faster; the IGBT covers the middle (drives, UPS, up to tens of kHz); the MOSFET holds the low-power, high-frequency corner (SMPS and chargers, up to MHz)](fig:pe1-device-map)
+
+Read the map with the two reasons above in mind:
+
+- **Bottom right, the MOSFET.** It stores no charge, so each switching wastes very little energy: it can switch at hundreds of kHz. But with no conductivity modulation its drop grows steeply with voltage, so it stays at low voltage. Example: a 100 W, 20 V laptop charger at 200 kHz, or any SMPS at 20 to 100 kHz and above.
+- **The middle, the IGBT.** Its MOS gate is easy to drive and its bipolar output keeps the drop low at hundreds of volts to a few kV. The tail current at turn-off limits it to about 20 to 50 kHz. Motor drives, inverters, UPS.
+- **Top left, the thyristor (SCR).** Its p-n-p-n latch floods the whole chip with carriers, so it has the lowest drop at the highest ratings (several kV, several kA), and it needs only a short gate pulse. But it cannot be turned off by its gate and has a long turn-off time, so it stays at mains frequency. HVDC, large rectifiers, soft starters.
+- **Next to it, the GTO.** A thyristor whose gate can turn it off, but only with a huge negative gate current and a big snubber, and with a tail: high power, low frequency.
+- **The BJT** is not on the map any more: it needs a large continuous base current and suffers second breakdown, so the IGBT and MOSFET have replaced it.
 
 ```remember
-- **Highest switching speed**: power **MOSFET** (hundreds of kHz; majority carrier). Use it in low-voltage, high-frequency supplies, such as a 100 W, 20 V laptop charger at 200 kHz, and in switched-mode power supplies (SMPS) running at 20 to 100 kHz and above.
-- **IGBT**: medium and high power (hundreds of volts to a few kV), up to about 20–50 kHz: motor drives, inverters, UPS.
-- **Thyristor (SCR)**: highest voltage and current ratings (several kV, several kA), low frequency (mains, 50 Hz), cheap: HVDC, large rectifiers, soft starters.
-- **GTO**: like a thyristor that can also be turned off by a negative gate current; high power, low frequency.
-- **BJT**: largely replaced by the IGBT and MOSFET.
-- Order of speed (fastest first): MOSFET > IGBT > BJT > GTO > SCR. Order of power rating (highest first): SCR > GTO > IGBT > BJT > MOSFET.
+- **Highest switching speed**: power **MOSFET** (majority carrier, nothing stored): SMPS, chargers.
+- **IGBT**: medium and high power, up to about 20 to 50 kHz (tail current): motor drives, inverters, UPS.
+- **Thyristor (SCR)**: highest voltage and current ratings, mains frequency (no gate turn-off, long turn-off time): HVDC, large rectifiers, soft starters.
+- **GTO**: thyristor turned off by a large negative gate current; high power, low frequency.
+- **BJT**: largely replaced (large base current, second breakdown).
+- Order of speed (fastest first): MOSFET > IGBT > BJT > GTO > SCR, because the stored charge grows down the list. Order of power rating (highest first): SCR > GTO > IGBT > BJT > MOSFET, because conductivity modulation (and the latch) keeps the drop low at high ratings.
 ```
 
 ```example Worked example 4: pick the device
@@ -441,7 +457,7 @@ thyristor (often light-triggered)
 ### What APSC asks
 <!-- exam: apsc -->
 
-APSC asks which kind of switch each device is, in one line. Learn the table in *Three kinds of switch by control* and you can answer most of them.
+APSC asks which kind of switch each device is, in one line. If you can picture the valve, the latch and the tap in *Three kinds of switch by control*, you can answer most of them.
 
 - Switches are fully ON or fully OFF, so $v \times i$ in them is small. That is why converters are efficient.
 - A p-n junction (a diode) is a **unidirectional** switch: it lets current pass one way only, and nobody controls it.
@@ -465,6 +481,32 @@ GATE draws the switch and asks what it can do, or gives numbers for heat.
 
 **Typical GATE-style question:** A switch must block positive voltage only and carry current both ways. Which works: (A) IGBT alone (B) IGBT with an anti-parallel diode (C) IGBT with a series diode (D) SCR? Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-intro-devices') AND cs.slug = 'main'), 'pe1-device-map', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 345">
+<line x1="90.0" y1="290.0" x2="621.0" y2="290.0" stroke="currentColor" stroke-width="1.3"/><polygon points="630.0,290.0 621.0,294.1 621.0,285.9" fill="currentColor"/><line x1="90.0" y1="290.0" x2="90.0" y2="29.0" stroke="currentColor" stroke-width="1.3"/><polygon points="90.0,20.0 94.0,29.0 86.0,29.0" fill="currentColor"/>
+<line x1="90.0" y1="290.0" x2="90.0" y2="295.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="90.0" y="307.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Hz</text>
+<line x1="194.0" y1="290.0" x2="194.0" y2="295.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="194.0" y="307.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 Hz</text>
+<line x1="298.0" y1="290.0" x2="298.0" y2="295.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="298.0" y="307.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 kHz</text>
+<line x1="402.0" y1="290.0" x2="402.0" y2="295.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="402.0" y="307.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 kHz</text>
+<line x1="506.0" y1="290.0" x2="506.0" y2="295.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="506.0" y="307.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 kHz</text>
+<line x1="610.0" y1="290.0" x2="610.0" y2="295.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="610.0" y="307.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 MHz</text>
+<line x1="85.0" y1="254.3" x2="90.0" y2="254.3" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="82.0" y="254.3" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 kVA</text>
+<line x1="85.0" y1="147.1" x2="90.0" y2="147.1" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="82.0" y="147.1" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 MVA</text>
+<line x1="85.0" y1="40.0" x2="90.0" y2="40.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="82.0" y="40.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 GVA</text>
+<text x="350.0" y="328.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">switching frequency (log scale)</text>
+<text x="96.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">power the device can handle (log scale)</text>
+<rect x="110.8" y="43.6" width="197.6" height="121.4" rx="14" fill="#8e4ec6" fill-opacity="0.13" stroke="#8e4ec6" stroke-width="1.5"/>
+<rect x="183.6" y="90.0" width="176.8" height="92.9" rx="14" fill="#e5484d" fill-opacity="0.13" stroke="#e5484d" stroke-width="1.5"/>
+<rect x="256.4" y="115.0" width="223.6" height="132.1" rx="14" fill="#d9822b" fill-opacity="0.13" stroke="#d9822b" stroke-width="1.5"/>
+<rect x="391.6" y="197.1" width="218.4" height="92.9" rx="14" fill="#2f6bff" fill-opacity="0.13" stroke="#2f6bff" stroke-width="1.5"/>
+<text x="121.2" y="56.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">SCR (thyristor)</text>
+<text x="121.2" y="70.4" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">kV and kA, 50 Hz</text>
+<text x="350.0" y="100.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">GTO</text>
+<text x="469.6" y="127.5" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">IGBT</text>
+<text x="469.6" y="141.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#d9822b">drives, UPS</text>
+<text x="599.6" y="209.6" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">MOSFET</text>
+<text x="599.6" y="223.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">SMPS, chargers</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-power-diode'), 1, 'Power diode and reverse recovery', '## The power diode
 
 A **power diode** is a p-n junction built to carry large currents and block large reverse voltages. Compare it with the small signal diode in a radio:
@@ -474,6 +516,8 @@ A **power diode** is a p-n junction built to carry large currents and block larg
 | Current | milliamperes | tens to thousands of amperes |
 | Reverse voltage | tens of volts | hundreds to thousands of volts |
 | Structure | p and n layers only | p⁺ layer, a thick **lightly doped n⁻ drift layer**, then an n⁺ layer |
+
+![Layers of a power diode: anode on a thin p+ layer, a thick lightly doped n- drift layer, an n+ layer and the cathode. When off, the depletion layer spreads into the drift layer and holds the reverse voltage; when on, holes and electrons flood it (conductivity modulation)](fig:pe1-diode-layers)
 
 ### Why the thick, lightly doped layer?
 
@@ -485,19 +529,25 @@ A thick, lightly doped layer should have a high resistance, which would mean a l
 
 The price is the stored charge: those extra carriers must be removed before the diode can block again. That causes the **reverse recovery** later in this lesson.
 
+### Three kinds of power diode
+
+The stored charge that keeps the drop low also makes the diode slow to turn off (the reverse recovery below). Makers trade one against the other, and that gives three kinds:
+
+- **General-purpose (rectifier) diode.** The stored carriers are left to live long, so the drift layer is well flooded and the drop is lowest. But they take a long time to clear (reverse recovery time of about 25 μs or more). That does not matter at 50 Hz, where the diode turns off only 50 times a second. Used in mains rectifiers and battery chargers.
+- **Fast-recovery diode.** The maker adds tiny amounts of gold or platinum, or bombards the silicon with electrons. These create "traps" where electrons and holes meet and cancel quickly, so the stored charge dies away in a few microseconds or less. The price is a slightly higher forward drop (fewer carriers are left to flood the drift layer). Used in choppers and inverters, which switch thousands of times a second.
+- **Schottky diode.** Here the junction is not p-n at all but **metal to n-type silicon**. Only electrons (majority carriers) carry its current, so it stores no charge and has almost **no reverse recovery**. Its forward drop is also low (about 0.3 to 0.5 V). But with no conductivity modulation its drift layer must stay thin, so its voltage rating is low (up to about 100 to 200 V) and its reverse leakage is high. It suits low-voltage, high-frequency supplies.
+
 ```definition
 - **Forward bias** (anode positive): the diode conducts after the knee voltage (about 0.7 V for silicon).
 - **Reverse bias**: it blocks, with only a tiny leakage current, up to the **peak inverse voltage** (PIV) rating. Beyond it the diode breaks down.
 - A diode is an **uncontrolled** switch: the circuit turns it on and off.
-- Types: general purpose (rectifiers at 50 Hz, slow), fast recovery (choppers, inverters), Schottky (metal–semiconductor, very fast, low drop, low voltage).
+- Types: general purpose (rectifiers at 50 Hz, slow, lowest drop), fast recovery (choppers, inverters; carriers killed quickly), Schottky (metal–semiconductor, majority carriers, very fast, low drop, low voltage).
 ```
 
 Main ratings on a data sheet:
 - **Average forward current** $I_{F(avg)}$: what it can carry continuously without overheating.
 - **Peak repetitive reverse voltage** $V_{RRM}$ (the PIV): the largest reverse voltage it may block every cycle.
 - **Surge current** $I_{FSM}$: a large current it can survive once, for a cycle or so (for example at switch-on).
-
-The **Schottky diode** is a metal-to-semiconductor junction. Only majority carriers (electrons) carry its current, so it stores no charge and has almost no reverse recovery. Its forward drop is low (about 0.3 to 0.5 V). But its reverse leakage is high and its voltage rating is low (up to about 100 to 200 V). It suits low-voltage, high-frequency supplies.
 
 ## Conduction loss: the straight-line model
 
@@ -577,6 +627,8 @@ Suppose the diode carries a forward current $I_F$, and the circuit makes the cur
 1. The current falls in a straight line, through zero, and keeps going **negative**. The diode still behaves like a closed switch, so its voltage stays near zero.
 2. Time $t_a$ after the zero crossing, the stored charge near the junction is used up. The reverse current is now at its **peak**, $I_{RR}$.
 3. From then on the junction starts blocking. The reverse current falls back towards zero over a time $t_b$, and the reverse voltage across the diode grows to the full reverse voltage.
+
+![Reverse recovery of a diode: the current falls at a steady di/dt, passes through zero and goes negative for time t_a to the peak I_RR while the diode voltage stays near 1 V; then in t_b the reverse current dies away while the diode voltage swings to the full reverse voltage. The shaded area is the recovered charge Q_RR](fig:pe1-diode-rr)
 
 ```definition
 - **Reverse recovery time** $t_{rr} = t_a + t_b$: from the instant the current passes zero until the reverse current has died away (to about a quarter of its peak, by the usual definition).
@@ -700,6 +752,50 @@ GATE turns the diode into numbers and waveforms.
 
 **Typical GATE-style question:** Reverse recovery charge of a power diode is reduced by (A) using a fast-recovery or Schottky diode (B) increasing forward current (C) increasing di/dt at turn-off (D) heating it. Answer: (A).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-power-diode') AND cs.slug = 'main'), 'pe1-diode-layers', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 250">
+<rect x="70.0" y="30.0" width="170.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="155.0" y="37.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">anode (A)</text>
+<rect x="70.0" y="44.0" width="170.0" height="26.0" fill="#e5484d" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="155.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p⁺ (heavily doped)</text>
+<rect x="70.0" y="70.0" width="170.0" height="120.0" fill="#2f6bff" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/><text x="155.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n⁻ drift layer</text>
+<text x="155.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thick, lightly doped</text>
+<rect x="70.0" y="190.0" width="170.0" height="26.0" fill="#2f6bff" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="155.0" y="203.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n⁺ (heavily doped)</text>
+<rect x="70.0" y="216.0" width="170.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="155.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">cathode (K)</text>
+<line x1="248.0" y1="70.0" x2="254.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="254.0" y1="70.0" x2="254.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="248.0" y1="190.0" x2="254.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="260.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<text x="266.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">OFF: the depletion layer spreads</text>
+<text x="266.0" y="121.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">wide into this layer and holds</text>
+<text x="266.0" y="138.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the reverse voltage</text>
+<text x="266.0" y="162.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">ON: holes and electrons flood it,</text>
+<text x="266.0" y="179.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">so its resistance falls</text>
+<text x="266.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">(conductivity modulation)</text>
+<text x="560.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<line x1="560" y1="52" x2="560" y2="121.0" stroke="currentColor" stroke-width="1.5"/><polygon points="548.75,121.0 571.25,121.0 560,139.0" fill="currentColor"/><line x1="548.75" y1="139.0" x2="571.25" y2="139.0" stroke="currentColor" stroke-width="1.8"/><line x1="560" y1="139.0" x2="560" y2="208" stroke="currentColor" stroke-width="1.5"/>
+<text x="560.0" y="222.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">K</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-power-diode') AND cs.slug = 'main'), 'pe1-diode-rr', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 350">
+<line x1="50.0" y1="169.0" x2="610.5" y2="169.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="612.5,169.0 606.5,166.0 606.5,172.0" fill="currentColor"/>
+<line x1="50.0" y1="316.0" x2="50.0" y2="16.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,14.0 47.0,20.0 53.0,20.0" fill="currentColor"/>
+<text x="618.5" y="169.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="50.0,59.0 80.4,59.0 232.2,169.0 323.2,235.0 387.0,176.9 441.7,169.0 578.3,169.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,160.8 323.2,160.8 346.0,279.0 368.8,254.3 578.3,254.3" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polygon points="232.2,169.0 323.2,235.0 387.0,176.9 441.7,169.0" fill="#e5484d" fill-opacity="0.18" stroke="none"/>
+<text x="291.2" y="189.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Q<tspan dy="4" font-size="10">RR</tspan></text>
+<text x="59.1" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">forward current I<tspan dy="4" font-size="9">F</tspan></text>
+<text x="145.6" y="89.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">falls at a steady di/dt</text>
+<text x="157.3" y="241.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">peak reverse current I<tspan dy="4" font-size="9">RR</tspan></text>
+<text x="578.3" y="268.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">then the full reverse voltage</text>
+<text x="59.1" y="191.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">diode voltage stays about 1 V</text>
+<text x="59.1" y="210.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(the diode is still ON)</text>
+<line x1="232.2" y1="119.8" x2="232.2" y2="304.2" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="323.2" y1="119.8" x2="323.2" y2="304.2" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="387.0" y1="119.8" x2="387.0" y2="304.2" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="234.2" y1="127.8" x2="315.2" y2="127.8" stroke="currentColor" stroke-width="1.3"/><polygon points="321.2,127.8 315.2,130.4 315.2,125.0" fill="currentColor"/><line x1="321.2" y1="127.8" x2="240.2" y2="127.8" stroke="currentColor" stroke-width="1.3"/><polygon points="234.2,127.8 240.2,125.0 240.2,130.4" fill="currentColor"/><text x="271.3" y="116.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t<tspan dy="4" font-size="10">a</tspan></text>
+<line x1="325.2" y1="127.8" x2="379.0" y2="127.8" stroke="currentColor" stroke-width="1.3"/><polygon points="385.0,127.8 379.0,130.4 379.0,125.0" fill="currentColor"/><line x1="385.0" y1="127.8" x2="331.2" y2="127.8" stroke="currentColor" stroke-width="1.3"/><polygon points="325.2,127.8 331.2,125.0 331.2,130.4" fill="currentColor"/><text x="348.7" y="116.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t<tspan dy="4" font-size="10">b</tspan></text>
+<line x1="234.2" y1="298.2" x2="379.0" y2="298.2" stroke="currentColor" stroke-width="1.3"/><polygon points="385.0,298.2 379.0,300.9 379.0,295.6" fill="currentColor"/><line x1="385.0" y1="298.2" x2="240.2" y2="298.2" stroke="currentColor" stroke-width="1.3"/><polygon points="234.2,298.2 240.2,295.6 240.2,300.9" fill="currentColor"/><text x="265.6" y="311.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t<tspan dy="4" font-size="10">rr</tspan><tspan dy="-4"> = t</tspan><tspan dy="4" font-size="10">a</tspan><tspan dy="-4"> + t</tspan><tspan dy="4" font-size="10">b</tspan></text>
+<text x="59.1" y="28.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">diode current (red, solid) and diode voltage (blue, dashed)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-scr'), 1, 'The thyristor (SCR): characteristics and triggering', '## Structure of the thyristor (SCR)
 
 Think of a door with a latch. You push it once and it clicks shut and stays shut; pushing the handle again does nothing until someone pulls it from the other side. The **silicon controlled rectifier** (SCR) behaves the same way: one short gate pulse turns it on, and after that the gate has no say. Only the main circuit can turn it off, by bringing its current to zero.
@@ -709,6 +805,8 @@ The SCR is the most common member of the **thyristor** family. It is a **four-la
 - **Anode** (A) on the outer p layer,
 - **Cathode** (K) on the outer n layer,
 - **Gate** (G) on the inner p layer, next to the cathode.
+
+![SCR layers: anode on p1, a thick lightly doped n1, p2 with the gate, n2 and the cathode; junctions J1, J2 and J3 between them. Forward blocking: J2 reverse biased. Reverse blocking: J1 and J3 reverse biased. ON: all three forward biased](fig:pe1-scr-layers)
 
 Four layers make **three junctions**. Counting from the anode: $J_1$ (p-n), $J_2$ (n-p, the middle one), $J_3$ (p-n, next to the cathode). Some books count from the cathode, so $J_1$ and $J_3$ swap names, but the **middle junction is $J_2$ in every book**.
 
@@ -793,6 +891,9 @@ All five methods do the same thing in the end: they put enough current into the 
 <!-- exam: gate -->
 
 Cut the p-n-p-n block in two along a slanting line, keeping the middle layers in both halves. You get two transistors:
+
+![The SCR''s four layers split into two transistors: Q1 (p-n-p) made of p1, n1, p2 and Q2 (n-p-n) made of n1, p2, n2. The collector of each is the base of the other, so each feeds the other](fig:pe1-scr-2t)
+
 
 - $Q_1$: **p-n-p** made of the layers $p_1 n_1 p_2$ (anode is its emitter);
 - $Q_2$: **n-p-n** made of the layers $n_1 p_2 n_2$ (cathode is its emitter).
@@ -1058,6 +1159,32 @@ GATE turns the same ideas into numbers.
 
 **Typical GATE-style question:** An SCR feeds a pure 10 H inductor from 100 V dc and has a latching current of 80 mA. The minimum gate pulse width is (A) 0.8 ms (B) 8 ms (C) 80 ms (D) 0.08 ms. Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-scr') AND cs.slug = 'main'), 'pe1-scr-layers', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 270">
+<rect x="90.0" y="26.0" width="150.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="165.0" y="33.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">anode (A)</text>
+<rect x="90.0" y="40.0" width="150.0" height="40.0" fill="#e5484d" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="165.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₁</text>
+<rect x="90.0" y="80.0" width="150.0" height="80.0" fill="#2f6bff" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/><text x="165.0" y="120.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₁ (thick, lightly doped)</text>
+<rect x="90.0" y="160.0" width="150.0" height="40.0" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/><text x="165.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₂</text>
+<rect x="90.0" y="200.0" width="150.0" height="40.0" fill="#2f6bff" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="165.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₂</text>
+<rect x="90.0" y="240.0" width="150.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="165.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">cathode (K)</text>
+<rect x="56.0" y="172.0" width="34.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/>
+<line x1="56.0" y1="179.0" x2="30.0" y2="179.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="24.0" y="179.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">G</text>
+<line x1="240.0" y1="80.0" x2="254.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="260.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">J₁</text>
+<line x1="240.0" y1="160.0" x2="254.0" y2="160.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="260.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">J₂</text>
+<line x1="240.0" y1="200.0" x2="254.0" y2="200.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="260.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">J₃</text>
+<text x="300.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Anode positive, no gate pulse:</text>
+<text x="300.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">J₁ and J₃ forward biased,</text>
+<text x="300.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">J₂ reverse biased: forward blocking</text>
+<text x="300.0" y="135.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Anode negative:</text>
+<text x="300.0" y="153.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">J₁ and J₃ reverse biased: reverse blocking</text>
+<text x="300.0" y="183.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Conducting (ON):</text>
+<text x="300.0" y="201.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">J₂ flooded with carriers,</text>
+<text x="300.0" y="218.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">all three junctions forward biased</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-scr') AND cs.slug = 'main'), 'pe1-scr', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 320">
 <line x1="258.2" y1="207.6" x2="470.5" y2="207.6" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="472.5,207.6 466.5,204.6 466.5,210.6" fill="currentColor"/>
@@ -1078,7 +1205,31 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="183.9" y="204.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">reverse blocking</text>
 <text x="102.7" y="266.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">reverse breakdown</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-scr') AND cs.slug = 'main'), 'pe1-scr-2t', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 236">
+<rect x="80.0" y="26.0" width="110.0" height="12.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="135.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">A</text>
+<rect x="80.0" y="38.0" width="110.0" height="40.0" fill="#e5484d" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="135.0" y="58.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₁ (emitter)</text>
+<rect x="80.0" y="78.0" width="110.0" height="50.0" fill="#2f6bff" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/><text x="135.0" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₁ (base)</text>
+<rect x="80.0" y="128.0" width="110.0" height="40.0" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/><text x="135.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₂ (collector)</text>
+<rect x="240.0" y="78.0" width="110.0" height="50.0" fill="#2f6bff" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/><text x="295.0" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₁ (collector)</text>
+<rect x="240.0" y="128.0" width="110.0" height="40.0" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/><text x="295.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₂ (base)</text>
+<rect x="240.0" y="168.0" width="110.0" height="40.0" fill="#2f6bff" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="295.0" y="188.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₂ (emitter)</text>
+<rect x="240.0" y="208.0" width="110.0" height="12.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="295.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">K</text>
+<line x1="190.0" y1="103.0" x2="240.0" y2="103.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="190.0" y1="148.0" x2="240.0" y2="148.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="135.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Q₁: p-n-p</text>
+<text x="295.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Q₂: n-p-n</text>
+<rect x="350.0" y="140.0" width="22.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/>
+<line x1="372.0" y1="147.0" x2="390.0" y2="147.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="396.0" y="147.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">G</text>
+<text x="420.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The collector of Q₁ (layer p₂)</text>
+<text x="420.0" y="87.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">is the base of Q₂.</text>
+<text x="420.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The collector of Q₂ (layer n₁)</text>
+<text x="420.0" y="129.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">is the base of Q₁.</text>
+<text x="420.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Each one feeds the other:</text>
+<text x="420.0" y="177.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">positive feedback, so it latches</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe1-commutation'), 1, 'Turning a thyristor off: commutation', '## Why commutation is needed
 
 Think of a ball that has rolled into a hollow. A push started it rolling, but no push from the same side will lift it out again: you have to go round and lift it from below. A conducting SCR is like that ball. The gate pulse put it into conduction, and the gate cannot take it out. Something in the **main circuit** must do it.
@@ -1124,7 +1275,7 @@ There are two ways the current can be brought to zero.
 - **Forced commutation**: on a dc supply the current never falls to zero by itself, so an extra **commutation circuit** (capacitor, inductor, auxiliary SCR) forces it to zero. Used in choppers and thyristor inverters. A force-commutated **current source inverter** uses **capacitors** for commutation.
 ```
 
-Books sort commutation circuits into six classes. Learn the names; GATE and APSC both ask which class is which.
+Books sort commutation circuits into six classes, by **what** brings the current to zero. The table gives the idea of each in one line; classes A and B are worked out step by step in the next sections, C and D after them, and F is the natural commutation just described. GATE and APSC both ask which class is which.
 
 ```remember
 | Class | Name | How it works |
@@ -2668,13 +2819,17 @@ Every formula below is derived in its own lesson; this is the list to revise fro
 - Series LC turn-off: conducts for $\pi\sqrt{LC}$; peak $V\sqrt{C/L}$.
 - LC across a conducting SCR: $i_T = I \mp I_p\sin\omega_0t$, find its first zero.
 - Impulse commutation: $t_c = CV/I$. Complementary: $t_c = RC\ln2$.
-- ODF $= I_B/I_{BS}$.
+- ODF $= I_B/I_{BS}$; Darlington gain $\approx \beta_1\beta_2$; MOSFET $R_{DS(on)} \propto V^{2.5}$.
+- GTO turn-off gain $= I_A/I_{G(off)} = \alpha_2/(\alpha_1 + \alpha_2 - 1)$, about 3 to 5.
+- UJT: $V_P = \eta V_{BB} + V_D$; oscillator period $T = RC\ln\frac{1}{1-\eta}$.
 - Switching energy: area of $v \times i$; $VIt_s/6$ (both change), $VIt_s/2$ (one fixed); switching loss $= E \times f$.
 - Thermal resistance $= \Delta T/P$.
 - Turn-off overshoot with a freewheeling resistor: $V_{DC} + IR_f$.
 ```
 
 ### One-line facts that are asked again and again
+
+Each line below is a summary of something explained, with its reason, in its own lesson. If a line does not make sense to you, do not learn it by heart: go back to that lesson and read the inside story again.
 
 ```remember
 - Diode: uncontrolled. SCR, TRIAC: semi-controlled (ON by gate, not OFF). BJT, MOSFET, IGBT, GTO: fully controlled.
@@ -2689,7 +2844,11 @@ Every formula below is derived in its own lesson; this is the list to revise fro
 - Larger gate current: shorter delay time; rise time hardly changes.
 - MOSFET: fastest, majority carrier, voltage controlled, ON state = resistor, body diode. Best for a 200 kHz laptop charger.
 - IGBT: MOSFET input + BJT output; free from second breakdown; high input impedance.
-- GTO: turned off by a negative gate current; low turn-off gain; current controlled.
+- GTO: turned off by a negative gate current (it pulls holes out of the p base and breaks the latch); low turn-off gain (3 to 5); current controlled; needs a turn-off snubber; asymmetric GTOs have little reverse blocking.
+- TRIAC: two SCRs in anti-parallel on one chip; fired by a positive or negative gate pulse (I+ most sensitive, III+ least); ac only (fans, dimmers); low dv/dt rating.
+- DIAC: two terminals, breaks over at about 30 V either way; fires a TRIAC. UJT: fires an SCR (relaxation oscillator).
+- LASCR: fired by light (HVDC, isolation). RCT: SCR + built-in anti-parallel diode. MCT and SIT: voltage controlled.
+- IGBT: tail current at turn-off; latch-up of its hidden thyristor is prevented by design. BJT: second breakdown, storage time.
 - Only the MOSFET is a majority-carrier device; IGBT, diode, thyristor are minority-carrier devices.
 - Anti-parallel diode across an SCR: turn-off loss falls, turn-off time rises.
 - Uncontrolled switch: diode. A p-n junction is a unidirectional switch; a thyristor is a controlled switch.

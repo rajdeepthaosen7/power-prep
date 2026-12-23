@@ -8,6 +8,8 @@ The SCR is the most common member of the **thyristor** family. It is a **four-la
 - **Cathode** (K) on the outer n layer,
 - **Gate** (G) on the inner p layer, next to the cathode.
 
+![SCR layers: anode on p1, a thick lightly doped n1, p2 with the gate, n2 and the cathode; junctions J1, J2 and J3 between them. Forward blocking: J2 reverse biased. Reverse blocking: J1 and J3 reverse biased. ON: all three forward biased](fig:pe1-scr-layers)
+
 Four layers make **three junctions**. Counting from the anode: $J_1$ (p-n), $J_2$ (n-p, the middle one), $J_3$ (p-n, next to the cathode). Some books count from the cathode, so $J_1$ and $J_3$ swap names, but the **middle junction is $J_2$ in every book**.
 
 ### Which junction blocks, and when
@@ -91,6 +93,9 @@ All five methods do the same thing in the end: they put enough current into the 
 <!-- exam: gate -->
 
 Cut the p-n-p-n block in two along a slanting line, keeping the middle layers in both halves. You get two transistors:
+
+![The SCR's four layers split into two transistors: Q1 (p-n-p) made of p1, n1, p2 and Q2 (n-p-n) made of n1, p2, n2. The collector of each is the base of the other, so each feeds the other](fig:pe1-scr-2t)
+
 
 - $Q_1$: **p-n-p** made of the layers $p_1 n_1 p_2$ (anode is its emitter);
 - $Q_2$: **n-p-n** made of the layers $n_1 p_2 n_2$ (cathode is its emitter).
