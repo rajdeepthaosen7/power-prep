@@ -181,3 +181,58 @@
     md: inversely proportional to the square of the current
   solution: |
     **Idea:** in an induction relay two fluxes, both made by the same current, act on the disc. Each flux is proportional to $I$, and the torque is proportional to the product of the two fluxes, so $T \propto I^2$ **(A)**.
+
+- key: jmaegcl-2023-69
+  topic: ps15-equipment
+  sources:
+  - code: JMAEGCL-2023
+    q: '69'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which relay is used for feeder protection?
+  options:
+  - label: A
+    md: Under-voltage relay
+  - label: B
+    md: Translay relay
+    correct: true
+  - label: C
+    md: Thermal relay
+  - label: D
+    md: Buchholz relay
+  solution: |
+    **Idea:** the translay relay is a differential (balanced-voltage) scheme made for feeders: the relays at both ends compare the currents over pilot wires **(B)**.
+
+    **Trap:** Buchholz protects oil-filled transformers; thermal relays protect motors against overload.
+- key: jmaegcl-2023-70
+  topic: ps15-equipment
+  sources:
+  - code: JMAEGCL-2023
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following relays is used for the protection of feeders and large busbars?
+  options:
+  - label: A
+    md: Under-frequency relay
+  - label: B
+    md: Buchholz relay
+  - label: C
+    md: Distance relay
+  - label: D
+    md: Differential relay
+    correct: true
+  solution: |
+    **Idea:** a differential relay compares the current going into a zone with the current coming out. For a busbar, the sum of all feeder currents must be zero unless there is a fault on the bus itself. That works for feeders and large busbars **(D)** (and for generators and transformers).
+
+    **Trap:** a distance relay protects lines; it cannot see a fault confined to a busbar zone.

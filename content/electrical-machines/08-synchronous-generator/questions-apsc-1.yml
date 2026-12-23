@@ -1,0 +1,107 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmaegcl-2023-51
+  topic: em8-armature-reaction
+  sources:
+  - code: JMAEGCL-2023
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The field winding of an alternator is excited by
+  options:
+  - label: A
+    md: DC only
+    correct: true
+  - label: B
+    md: AC only
+  - label: C
+    md: both DC and AC
+  - label: D
+    md: thyristor
+  solution: |
+    **Idea:** the rotor field must be a steady N-S pattern that the prime mover spins; only DC gives that **(A)**. The AC comes out of the stator.
+- key: jmaegcl-2023-52
+  topic: em8-armature-reaction
+  sources:
+  - code: JMAEGCL-2023
+    q: '52'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The armature winding of an alternator is
+  options:
+  - label: A
+    md: always star connected
+    correct: true
+  - label: B
+    md: generally delta connected
+  - label: C
+    md: star-delta connected
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** alternator stators are star connected: each phase then needs only $1/\sqrt3$ of the line voltage (less insulation), the neutral is available for earthing, and third-harmonic voltages do not appear between lines or circulate in a closed delta **(A)**.
+
+    **Note:** "always" is strong, but delta-connected alternators are practically never used, and (B) is the opposite of the truth.
+- key: jmaegcl-2023-53
+  topic: em8-armature-reaction
+  sources:
+  - code: JMAEGCL-2023
+    q: '53'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The speed at which a 6-pole alternator should be driven to generate a frequency of 50 cycles per second is
+  options:
+  - label: A
+    md: 1500 r.p.m.
+  - label: B
+    md: 1000 r.p.m.
+    correct: true
+  - label: C
+    md: 500 r.p.m.
+  - label: D
+    md: 1250 r.p.m.
+  solution: |
+    **Idea:** $N = \dfrac{120f}{P}$.
+
+    **Steps:** $N = \dfrac{120 \times 50}{6} = 1000$ r.p.m. **(B)**.
+- key: jmaegcl-2023-54
+  topic: em8-regulation
+  sources:
+  - code: JMAEGCL-2023
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The power factor on which an alternator operates depends on
+  options:
+  - label: A
+    md: speed of the prime mover
+  - label: B
+    md: armature losses
+  - label: C
+    md: copper losses
+  - label: D
+    md: nature of load
+    correct: true
+  solution: |
+    **Idea:** an alternator supplies whatever current the load draws; how much that current lags or leads the voltage is set by the load (lights, motors, capacitors) **(D)**. The prime mover decides the real power, not the power factor.

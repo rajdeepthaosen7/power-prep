@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 230">
+<line x1="60.0" y1="40.0" x2="170.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="170.0" y1="40.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="200.0,40.0 209.6,40.0 214.7,45.0 224.8,35.0 234.9,45.0 245.1,35.0 255.2,45.0 265.3,35.0 270.4,40.0 280.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="240.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6 Ω</text>
+<line x1="280.0" y1="40.0" x2="320.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="40.0" x2="320.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="105.0" x2="320.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="320.0" y1="124.0" x2="320.0" y2="135.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="307.0" y1="116.0" x2="333.0" y2="116.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="313.0" y1="124.0" x2="327.0" y2="124.0" stroke="currentColor" stroke-width="3"/>
+<text x="340.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">4.5 V</text>
+<line x1="320.0" y1="135.0" x2="320.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="200.0" x2="320.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="60.0,40.0 60.0,51.2 55.0,55.6 65.0,64.4 55.0,73.1 65.0,81.9 55.0,90.6 65.0,99.4 60.0,103.8 60.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="46.0" y="82.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">4 Ω</text>
+<line x1="60.0" y1="115.0" x2="60.0" y2="153.5" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="161.5" x2="60.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="47.0" y1="153.5" x2="73.0" y2="153.5" stroke="currentColor" stroke-width="1.8"/>
+<line x1="53.0" y1="161.5" x2="67.0" y2="161.5" stroke="currentColor" stroke-width="3"/>
+<text x="40.0" y="162.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2 V</text>
+<polyline points="170.0,40.0 170.0,88.0 165.0,93.3 175.0,104.0 165.0,114.7 175.0,125.3 165.0,136.0 175.0,146.7 170.0,152.0 170.0,200.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="182.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+</svg>

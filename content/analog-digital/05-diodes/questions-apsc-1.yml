@@ -84,3 +84,54 @@
     md: FET
   solution: |
     **Idea:** in breakdown, a Zener diode's voltage stays almost constant over a wide range of current. That is the behaviour of an ideal voltage source, which is why it is used as a voltage reference and regulator **(B)**.
+
+- key: jmaegcl-2023-87
+  topic: ad5-diode-circuits
+  sources:
+  - code: JMAEGCL-2023
+    q: '87'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Tunnel diodes are usually made of
+  options:
+  - label: A
+    md: Si and GaAs
+  - label: B
+    md: Si and InSb
+  - label: C
+    md: Ge and GaAs
+    correct: true
+  - label: D
+    md: Ge and InSb
+  solution: |
+    **Idea:** a tunnel diode needs very heavy doping and a material where electrons tunnel easily and move fast. Germanium and gallium arsenide are the usual choices **(C)**. Silicon is not used: its peak-to-valley current ratio is poor.
+- key: jmaegcl-2023-99
+  topic: ad5-diode-circuits
+  sources:
+  - code: JMAEGCL-2023
+    q: '99'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    When a pure semiconductor is heated, its resistance
+  options:
+  - label: A
+    md: increases
+  - label: B
+    md: decreases
+    correct: true
+  - label: C
+    md: remains the same
+  - label: D
+    md: cannot be predicted
+  solution: |
+    **Idea:** heat breaks covalent bonds and makes more electron-hole pairs, so a pure (intrinsic) semiconductor conducts better: its resistance **decreases (B)**. It has a negative temperature coefficient, unlike a metal.

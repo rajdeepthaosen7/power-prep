@@ -53,3 +53,31 @@
     correct: true
   solution: |
     **Idea:** AC arc welding uses a step-down welding **transformer**: it takes the mains and gives a low voltage at a large current, with high leakage reactance so the current stays steady when the arc is struck **(D)**.
+
+- key: jmaegcl-2023-40
+  topic: em3-efficiency
+  sources:
+  - code: JMAEGCL-2023
+    q: '40'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The full-load copper loss and iron loss of a transformer are 6400 W and 5000 W respectively. The copper and iron losses at half load will be respectively
+  options:
+  - label: A
+    md: 3200 W and 2500 W
+  - label: B
+    md: 3200 W and 5000 W
+  - label: C
+    md: 1600 W and 5000 W
+    correct: true
+  - label: D
+    md: 1600 W and 2500 W
+  solution: |
+    **Idea:** copper loss goes as (load)$^2$; iron loss depends on voltage and frequency, not load, so it stays the same.
+
+    **Steps:** copper $= 6400 \times (1/2)^2 = 1600$ W; iron $= 5000$ W **(C)**.

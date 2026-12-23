@@ -84,3 +84,66 @@
     **Note:** the paper says "transformers"; it means **wattmeters**.
 
     **Trap:** 2 wattmeters are enough only for a 3-phase, **3-wire** system (no neutral current).
+
+- key: jmaegcl-2023-5
+  topic: me3-energy-meter
+  sources:
+  - code: JMAEGCL-2023
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An energy meter with a constant of 600 revolutions per unit is used for energy measurement. If it makes 500 revolutions in 30 seconds, find the energy consumed by the load for an hour.
+  options:
+  - label: A
+    md: 1000 units
+  - label: B
+    md: 100 units
+    correct: true
+  - label: C
+    md: 10 units
+  - label: D
+    md: 1 unit
+  solution: |
+    **Idea:** meter constant 600 rev/kWh means one unit (1 kWh) per 600 turns.
+
+    **Steps:**
+    1. In 30 s: $500/600 = 0.833$ unit.
+    2. One hour has 120 such half-minutes: $0.833 \times 120 = 100$ units **(B)**.
+
+    **Check:** that is a load of 100 kW, which keeps the disc turning at about 17 turns a second.
+- key: jmaegcl-2023-27
+  topic: me3-three-phase
+  sources:
+  - code: JMAEGCL-2023
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The power in a 3-phase balanced circuit is measured by two-wattmeter method. If the r.m.s. values of the line voltage and line current are 415 V and 20 A respectively and power factor angle is 30° lagging, the readings of the wattmeters will be
+  options:
+  - label: A
+    md: 4150 W, 3590 W
+  - label: B
+    md: 4150 W, 0 W
+  - label: C
+    md: 3590 W, 0 W
+  - label: D
+    md: 4150 W, 8300 W
+    correct: true
+  solution: |
+    **Idea:** the two wattmeters read $V_LI_L\cos(30° - \phi)$ and $V_LI_L\cos(30° + \phi)$.
+
+    **Steps:**
+    1. $V_LI_L = 415 \times 20 = 8300$.
+    2. $\phi = 30°$: $8300\cos0° = 8300$ W and $8300\cos60° = 4150$ W **(D)**.
+
+    **Check:** total $12450$ W $= \sqrt3 \times 415 \times 20 \times \cos30°$. ✓

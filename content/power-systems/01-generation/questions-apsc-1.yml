@@ -130,3 +130,141 @@
     md: None of the above
   solution: |
     **Idea:** the fixed costs (interest, depreciation, staff) are the same however many units are made. A higher load factor means more kWh from the same plant, so the fixed cost per kWh, and the total cost per kWh, **decreases** **(A)**.
+
+- key: jmaegcl-2023-56
+  topic: ps1-load-curves-factors
+  sources:
+  - code: JMAEGCL-2023
+    q: '56'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The knowledge of diversity factor helps in computing
+  options:
+  - label: A
+    md: plant capacity
+    correct: true
+  - label: B
+    md: average load
+  - label: C
+    md: peak load
+  - label: D
+    md: units (kWh) generated
+  solution: |
+    **Idea:** diversity factor $= \dfrac{\text{sum of the consumers' maximum demands}}{\text{maximum demand on the station}}$. Because the consumers do not all peak together, the station needs less capacity than the sum of their demands. So the diversity factor tells you the plant capacity to install **(A)**.
+- key: jmaegcl-2023-57
+  topic: ps1-load-curves-factors
+  sources:
+  - code: JMAEGCL-2023
+    q: '57'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A power supply has domestic load having a maximum demand of 1500 kW. If the diversity factor and demand factor are 1.2 and 0.8 respectively, then the connected domestic load is
+  options:
+  - label: A
+    md: 1800 kW
+  - label: B
+    md: 2500 kW
+  - label: C
+    md: 2250 kW
+    correct: true
+  - label: D
+    md: 1750 kW
+  solution: |
+    **Idea:** go from the station's maximum demand back to the consumers.
+
+    **Steps:**
+    1. Sum of the consumers' maximum demands $= 1.2 \times 1500 = 1800$ kW (diversity factor).
+    2. Demand factor $= \dfrac{\text{maximum demand}}{\text{connected load}}$, so connected load $= \dfrac{1800}{0.8} = 2250$ kW **(C)**.
+
+    **Trap:** stopping after step 1 gives 1800 kW (A).
+- key: jmaegcl-2023-58
+  topic: ps1-renewables
+  sources:
+  - code: JMAEGCL-2023
+    q: '58'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The principle of solar power is based on
+  options:
+  - label: A
+    md: thermoelectric effect
+  - label: B
+    md: photoelectric effect
+    correct: true
+  - label: C
+    md: electromagnetic induction
+  - label: D
+    md: nuclear fission
+  solution: |
+    **Idea:** a solar (PV) cell is a p-n junction; light knocks electrons free and the junction field drives them round the circuit. This is the photovoltaic form of the photoelectric effect **(B)**.
+- key: jmaegcl-2023-74
+  topic: ps1-load-curves-factors
+  sources:
+  - code: JMAEGCL-2023
+    q: '74'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In order to reduce the cost of generation of electrical energy, the values of diversity factor (DF) and load factor (LF) should be
+  options:
+  - label: A
+    md: both DF and LF high
+    correct: true
+  - label: B
+    md: LF low and DF high
+  - label: C
+    md: LF high and DF low
+  - label: D
+    md: both DF and LF low
+  solution: |
+    **Idea:**
+    - High diversity factor: the consumers peak at different times, so less plant capacity is needed.
+    - High load factor: the plant runs close to its capacity most of the time, so the fixed cost is spread over more units.
+
+    Both high **(A)**.
+- key: jmaegcl-2023-77
+  topic: ps1-power-system-structure
+  sources:
+  - code: JMAEGCL-2023
+    q: '77'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The transmission of electric power is carried out at high voltage because it reduces
+  options:
+  - label: A
+    md: the volume of the conductor material
+  - label: B
+    md: percentage line drop
+  - label: C
+    md: both (A) and (B)
+    correct: true
+  - label: D
+    md: line current
+  solution: |
+    **Idea:** for the same power, higher voltage means lower current ($I = P/V$). Lower current means less $I^2R$ loss, so a thinner conductor will do (volume falls as $1/V^2$), and the drop $IR$ is a smaller part of a bigger voltage. So both **(C)**.
+
+    **Trap:** (D), less line current, is the *cause* of both benefits rather than the full answer; the paper wants (C).
