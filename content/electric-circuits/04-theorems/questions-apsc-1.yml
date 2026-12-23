@@ -1,0 +1,30 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: aegcl-2023-80
+  topic: ec4-max-power
+  sources:
+  - {code: AEGCL-2023, q: '80', marks: 1, primary: true}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In the circuit shown in Fig. 2, the value of $R_L$ such that the power transferred to $R_L$ is maximum is
+
+    ![5 V source, 10 ohm, a 10 ohm and 2 V branch, 10 ohm, a 1 A source and the load R_L](fig:q-aegcl2023-80)
+  options:
+  - {label: A, md: '5 Ω'}
+  - {label: B, md: '10 Ω'}
+  - {label: C, md: '15 Ω', correct: true}
+  - {label: D, md: '20 Ω'}
+  solution: |
+    **Idea:** maximum power goes to $R_L$ when $R_L = R_{Th}$, the resistance seen from the load terminals with all sources killed.
+
+    **Steps:**
+    1. Kill the sources: the 5 V and 2 V sources become short circuits, the 1 A source becomes an open circuit.
+    2. Seen from $R_L$: the right-hand 10 Ω leads to the middle node. From there, the left 10 Ω (its far end now on the bottom wire) and the middle 10 Ω (its 2 V source shorted) both go to the bottom wire, so they are in parallel: $10 \parallel 10 = 5$ Ω.
+    3. $R_{Th} = 10 + 5 = 15$ Ω, so $R_L = 15$ Ω **(C)**.
+
+    **Trap:** the source values (5 V, 2 V, 1 A) do not matter for $R_L$; they only fix how much power that is. The opened 1 A source takes no part.
+
+    **Also remember:** the maximum power is then $V_{Th}^2 / 4R_{Th}$.

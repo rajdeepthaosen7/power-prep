@@ -1,0 +1,28 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: aegcl-2023-37
+  topic: ps15-distance
+  sources:
+  - {code: AEGCL-2023, q: '37', marks: 1, primary: true}
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which is the main relay for protecting up to 90% of the transmission line length in the forward direction?
+  options:
+  - {label: A, md: 'Directional over-current relay'}
+  - {label: B, md: 'Mho relay', correct: true}
+  - {label: C, md: 'Carrier current protective relay'}
+  - {label: D, md: 'Impedance relay'}
+  solution: |
+    **Idea:** the first zone of a distance relay is set to cover 80 to 90% of the line, and the relay must trip only for faults in front of it (forward direction).
+
+    **Steps:**
+    1. A distance relay measures $Z = V/I$ and trips when the fault is closer than its setting. Zone 1 reaches 80 to 90% of the line with no time delay.
+    2. A plain impedance relay has a circle centred on the origin, so it also trips for faults behind it. It needs a separate directional unit.
+    3. A mho relay's circle passes through the origin, so it is **directional by itself**. That makes it the main relay for this job **(B)**.
+
+    **Trap:** (D) is also a distance relay, but it is not directional on its own. (A) is used on short radial lines, and (C) carrier protection covers 100% of the line, not 90%.
+
+    **Also remember:** mho = long lines (and it is least affected by power swings); reactance relay = short lines (arc resistance does not upset it); impedance relay = medium lines.
