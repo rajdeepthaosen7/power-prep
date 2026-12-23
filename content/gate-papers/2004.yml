@@ -1346,15 +1346,16 @@ questions:
     topic: pe6-ac-controllers
     status: REVIEWED
     stem: |
-      A triac controls the ac power to a resistive load $R = 10$ Ω from a supply $230\sqrt2\sin\omega t$, with firing angle
-      $\alpha = \pi/4$ in each half cycle. The peak power dissipation in the load is
+      The triac circuit shown in figure controls the ac output power to the resistive load. The peak power dissipation in the load is
+
+      ![An ac source 230 root 2 sin omega t feeds a resistive load R = 10 ohm through a triac fired at alpha = pi/4 in each half cycle.](fig:q-gate2004-86)
     options:
       - {label: A, md: '3968 W'}
       - {label: B, md: '5290 W'}
       - {label: C, md: '7935 W'}
       - {label: D, md: '10580 W', correct: true}
     solution: |
-      **Idea used:** for $\alpha < 90°$ the triac is already on when the supply reaches its peak at $\omega t = 90°$.
+      **Idea used:** see *Single-phase ac voltage controllers: phase control → Power, power factor and the ratings of each thyristor*, Worked example 5, which is this question: for $\alpha < 90°$ the triac is already on when the supply reaches its peak at $\omega t = 90°$.
 
       1. Peak voltage across the load $= 230\sqrt2 = 325.3$ V.
       2. Peak power $= V_m^2/R = (230\sqrt2)^2/10 = 105800/10 = $ **10580 W**.

@@ -465,7 +465,7 @@ questions:
       - {label: C, md: 'multiquadrant chopper'}
       - {label: D, md: 'cycloconverter', correct: true}
     solution: |
-      **Idea used:** a triac conducts in both directions and turns off only when its current falls to zero (natural commutation by the ac supply).
+      **Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 2, which is this question: a triac conducts in both directions and turns off only when its current falls to zero (natural commutation by the ac supply).
 
       1. So it suits only ac-to-ac circuits (ac voltage controllers, cycloconverters).
       2. Inverters and choppers work from dc and need forced turn-off; a rectifier needs one-way conduction.

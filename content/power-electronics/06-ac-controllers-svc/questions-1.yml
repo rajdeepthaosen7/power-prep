@@ -1,0 +1,134 @@
+# Power Electronics Chapter 6 PYQs, part 1: single-phase ac voltage controllers (phase control, TRIAC).
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+# Also on this topic, kept in content/gate-papers: GATE 1996 Q1.29 (TRIAC only in a cycloconverter), GATE 2004 Q86 (peak power).
+
+- key: jmapgcl-2023-76
+  topic: pe6-ac-controllers
+  sources: [{code: JMAPGCL-2023, q: "76", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which semiconductor device behaves like two SCRs?
+  options:
+    - {label: A, md: "TRIAC", correct: true}
+    - {label: B, md: "MOSFET"}
+    - {label: C, md: "JFET"}
+    - {label: D, md: "UJT"}
+  solution: |
+    **Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 1, which is this question.
+
+    1. A TRIAC is two thyristors in anti-parallel on one chip with one gate: it conducts in both directions.
+    2. A MOSFET and a JFET are transistors (no latching); a UJT only makes firing pulses.
+
+    **Asked before:** SSC JE (Electrical) 2014, 25 May shift 1, the same question.
+
+    **Trap:** the UJT is in the thyristor family's chapter, but it is a trigger device, not a power switch.
+
+    **Answer: (A) TRIAC.** *(Our solution.)*
+
+- key: gate-2008-17
+  topic: pe6-ac-controllers
+  sources: [{code: GATE-2008, q: "17", marks: 1, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In the single phase voltage controller circuit shown in the figure, for what range of triggering angle ($\alpha$), the output voltage ($v_o$) is not controllable?
+
+    ![An ac source v_s feeds, through two thyristors in anti-parallel in the top wire, a load of 50 ohm in series with j50 ohm; the output voltage v_o is taken across the load.](fig:q-gate2008-17)
+  options:
+    - {label: A, md: "$0° < \\alpha < 45°$", correct: true}
+    - {label: B, md: "$45° < \\alpha < 135°$"}
+    - {label: C, md: "$90° < \\alpha < 180°$"}
+    - {label: D, md: "$135° < \\alpha < 180°$"}
+  solution: |
+    **Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 8, which is this question.
+
+    1. Load angle $\phi = \tan^{-1}\dfrac{50}{50} = 45°$.
+    2. Fired before $\phi$, each thyristor's current runs on until the other one takes over: the load gets the full sine (or, with short pulses, a one-way current). Changing $\alpha$ below $\phi$ changes nothing useful.
+    3. So the output is not controllable for $0° < \alpha < 45°$; control works from 45° to 180°.
+
+    **Trap:** with a resistive load control starts at $\alpha = 0$; with an R-L load it starts at $\phi$.
+
+    **Answer: (A).** *(Our solution.)*
+
+- key: gate-2024-28
+  topic: pe6-ac-controllers
+  sources: [{code: GATE-2024, q: "28", marks: 1, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH, respectively. The minimum triggering angle of the triac to obtain controllable output voltage is
+  options:
+    - {label: A, md: "15°"}
+    - {label: B, md: "30°", correct: true}
+    - {label: C, md: "45°"}
+    - {label: D, md: "60°"}
+  solution: |
+    **Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 7, which is this question.
+
+    1. $X_L = 2\pi \times 50 \times 0.01837 = 5.77$ Ω.
+    2. $\tan\phi = 5.77/10 = 0.577 = \tan30°$, so $\phi = 30°$.
+    3. The minimum firing angle for control is the load angle: 30°.
+
+    **Trap:** the 230 V plays no part; and use $\tan^{-1}(X/R)$, not $\cos^{-1}$.
+
+    **Answer: (B) 30°.** *(Our solution.)*
+
+- key: gate-2014-s2-54
+  topic: pe6-ac-controllers
+  sources: [{code: GATE-2014, q: "S2-Q54", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase SCR based ac regulator is feeding power to a load consisting of 5 Ω resistance and 16 mH inductance. The input supply is 230 V, 50 Hz ac. The maximum firing angle at which the voltage across the device becomes zero all throughout and the rms value of current through SCR, under this operating condition, are
+  options:
+    - {label: A, md: "30° and 46 A"}
+    - {label: B, md: "30° and 23 A"}
+    - {label: C, md: "45° and 23 A", correct: true}
+    - {label: D, md: "45° and 32 A"}
+  solution: |
+    **Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 9, which is this question.
+
+    1. The voltage across the thyristor pair is zero all the time only if one SCR is always conducting: the continuous-sine case, $\alpha \le \phi$. The largest such angle is $\alpha = \phi$.
+    2. $X_L = 314.16 \times 0.016 = 5.03$ Ω, so $\tan\phi = 1.005$ and $\phi \approx 45°$.
+    3. Then the load current is the full sine: $|Z| = \sqrt{5^2 + 5.03^2} = 7.09$ Ω, $I = 230/7.09 = 32.4$ A.
+    4. Each SCR carries one half cycle: $I_{T,rms} = 32.4/\sqrt2 = 22.9 \approx 23$ A.
+
+    **Trap:** 32 A (option D) is the load current, not the SCR current.
+
+    **Answer: (C) 45° and 23 A.** *(Official GATE 2014 key.)*
+
+- key: gate-2020-12
+  topic: pe6-ac-controllers
+  sources: [{code: GATE-2020, q: "12", marks: 1, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    Thyristor $T_1$ is triggered at an angle $\alpha$ (in degree), and $T_2$ at angle $180° + \alpha$, in each cycle of the sinusoidal input voltage. Assume both thyristors to be ideal. To control the load power over the range 0 to 2 kW, the minimum range of variation in $\alpha$ is:
+
+    ![A 200 V, 50 Hz ac source (plus at the top) feeds, through thyristors T1 and T2 connected in anti-parallel in the top wire, a load of 10 at an angle of minus 60 degrees ohm.](fig:q-gate2020-12)
+  options:
+    - {label: A, md: "0° to 60°"}
+    - {label: B, md: "0° to 120°"}
+    - {label: C, md: "60° to 120°"}
+    - {label: D, md: "60° to 180°", correct: true}
+  solution: |
+    **Idea used:** see *Single-phase ac voltage controllers: phase control → What changes with a capacitive load*, Worked example 12, which is this question.
+
+    1. Always on, the load takes $I = 200/10 = 20$ A and $P = 200 \times 20 \times \cos60° = 2000$ W: the 2 kW is full conduction.
+    2. By the R-L rule (no control below the load angle), control would run from $|\phi| = 60°$ (2 kW) to 180° (zero): option D, the answer the setters expected.
+    3. But this load is **capacitive** (the current leads), and a capacitor keeps its charge while the thyristors are off, so the current jumps at every firing; worked out cycle by cycle, the power at small $\alpha$ is more than 2 kW and comes down to 2 kW only near $\alpha \approx 108°$. So none of the four ranges is exactly right.
+
+    **Note:** the official GATE 2020 key gave **marks to all** for this question.
+
+    **Answer: (D).** *(Our solution; the official GATE 2020 key gave marks to all for this question.)*

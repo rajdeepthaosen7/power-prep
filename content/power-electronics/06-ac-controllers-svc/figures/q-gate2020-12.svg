@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" viewBox="0 0 500 240">
+<circle cx="90" cy="140" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 82.3 140 q 3.9200000000000004 -7.700000000000001 7.700000000000001 0 t 7.700000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="90.0" y1="60.0" x2="90.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="154.0" x2="90.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="70.0" y="132.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">200 V</text>
+<text x="70.0" y="150.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">50 Hz</text>
+<text x="100.0" y="116.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="100.0" y="166.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="170.0" y1="60.0" x2="192.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="268.0" y1="60.0" x2="290.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="192.0" y1="42.0" x2="192.0" y2="78.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="268.0" y1="42.0" x2="268.0" y2="78.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="192.0" cy="60.0" r="3" fill="currentColor"/>
+<circle cx="268.0" cy="60.0" r="3" fill="currentColor"/>
+<line x1="192.0" y1="42.0" x2="223.4" y2="42.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="236.6" y1="42.0" x2="268.0" y2="42.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="223.4,49.7 223.4,34.3 236.6,42.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="236.6" y1="49.7" x2="236.6" y2="34.3" stroke="currentColor" stroke-width="1.8"/><line x1="236.6" y1="34.3" x2="242.6" y2="28.3" stroke="currentColor" stroke-width="1.5"/>
+<line x1="268.0" y1="78.0" x2="236.6" y2="78.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="223.4" y1="78.0" x2="192.0" y2="78.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="236.6,70.3 236.6,85.7 223.4,78.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="223.4" y1="70.3" x2="223.4" y2="85.7" stroke="currentColor" stroke-width="1.8"/><line x1="223.4" y1="85.7" x2="217.4" y2="91.7" stroke="currentColor" stroke-width="1.5"/>
+<text x="223.5" y="20.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="223.5" y="102.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<line x1="90.0" y1="60.0" x2="170.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="290.0" y1="60.0" x2="380.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="60.0" x2="380.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="373" y="115" width="14" height="50" fill="currentColor"/>
+<line x1="380.0" y1="165.0" x2="380.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="90.0" y1="220.0" x2="380.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="396.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">10∠−60° Ω</text>
+</svg>
