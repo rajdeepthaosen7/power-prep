@@ -572,10 +572,13 @@ sections:
     - pe4-commutation
     - drives-converter-fed-dc-motor-135
     - drives-motor-load-dynamics-132
-    - ac-voltage-controllers-202
+    - pe6-ac-controllers
+    - pe6-integral-cycle
+    - pe6-cycloconverter
   - text: Bi-directional AC to DC voltage source converters
     topics:
-    - static-var-compensation-tcr-tsc-22
+    - pe5-three-phase
+    - pe6-svc
   - text: Magnitude and Phase of line current harmonics for uncontrolled and thyristor based converters
     topics:
     - pe3-input-pf

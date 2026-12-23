@@ -187,7 +187,6 @@ INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '76', 2, 'M
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '77', 2, 'MISPRINT', 'Engineering maths: no option is correct as printed in any copy we have.' FROM source WHERE code = 'GATE-2006';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, 'S1-Q23', 1, 'MISPRINT', 'Needs h_ie, which the paper does not give.' FROM source WHERE code = 'GATE-2014';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '16', 1, 'TWO_ANSWERS', 'Ambiguous as printed.' FROM source WHERE code = 'GATE-2017_1';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '12', 1, 'TWO_ANSWERS', 'AC controller with a capacitive load: the answer is not clear.' FROM source WHERE code = 'GATE-2020';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '32', 1, 'FIGURE', 'The crossing wires in the figure cannot be traced with certainty.' FROM source WHERE code = 'GATE-2023';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '23', 1, 'MISPRINT', 'The data in the question contradict each other.' FROM source WHERE code = 'GATE-2025';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '52', 1, 'MISPRINT', 'The paper prints dx/dt = Ax + Bu but never gives the matrix A, so the state transition matrix cannot be found. The official key (D) fits A = [[0, 2], [-2, 0]].' FROM source WHERE code = 'AEGCL-2023';
@@ -2300,4 +2299,4 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     WHERE s.id = qs.source_id AND s.code = 'AEGCL-2023' AND qs.q_no = '82' AND qs.marks IS NULL;
   END IF;
 END $$;
-DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 132 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;
+DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 131 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;

@@ -1,0 +1,8 @@
+title: "Power Electronics Chapter 6 rewritten: AC voltage controllers, cycloconverters and SVC"
+lines:
+  - AC voltage controllers and static VAR compensation is now taught step by step in four parts (phase control with R and R-L loads, integral cycle and three-phase controllers, cycloconverters, TCR / TSC / SVC / STATCOM), with 33 worked examples.
+  - Each circuit starts from how it is connected and which thyristor conducts in each interval, with 14 new pictures of circuits and waveforms; it explains why control is lost below the load angle.
+  - Every GATE and APSC question of this chapter is in it, including 5 that were missing, with 3 new question figures.
+links:
+  - chapter: power-electronics/ac-controllers-svc
+prs: []
