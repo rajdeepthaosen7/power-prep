@@ -30,3 +30,38 @@
     **Steps:** $\dfrac{10 \times 9}{2} = 45$ **(C)**.
 
     **Trap:** (B) 9 $= n - 1$ is the number of **independent** node voltages (for nodal analysis); the branch count 17 is not needed.
+
+- key: jmaegcl-2023-10
+  topic: ec3-nodal
+  sources:
+  - code: JMAEGCL-2023
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An electric circuit is shown in Fig. 1. The current flowing through the 2 Ω resistance is
+
+    ![Left branch: 4 ohm in series with a 2 V cell, positive at the top. Middle branch: 2 ohm. Right branch: a 4.5 V cell, positive at the top, joined to the top wire through 6 ohm. All bottom ends meet.](fig:q-jmaegcl2023-10)
+  options:
+  - label: A
+    md: $\dfrac{15}{22}$ A upward
+  - label: B
+    md: $\dfrac{21}{44}$ A downward
+  - label: C
+    md: $\dfrac{21}{44}$ A upward
+  - label: D
+    md: $\dfrac{15}{22}$ A downward
+    correct: true
+  solution: |
+    **Idea:** there is only one unknown node: take the bottom wire as 0 V and call the top of the 2 Ω resistor $V$. Write KCL there.
+
+    **Steps:**
+    1. Current coming in from the left branch: $\dfrac{2 - V}{4}$. From the right branch: $\dfrac{4.5 - V}{6}$. Leaving down through 2 Ω: $\dfrac{V}{2}$.
+    2. $\dfrac{2 - V}{4} + \dfrac{4.5 - V}{6} = \dfrac{V}{2}$. Multiply by 12: $6 - 3V + 9 - 2V = 6V$, so $V = \dfrac{15}{11}$ V.
+    3. Current in 2 Ω $= \dfrac{V}{2} = \dfrac{15}{22}$ A. $V$ is positive, so it flows from top to bottom: **downward (D)**.
+
+    **Trap:** getting the size right but the direction wrong picks (A).

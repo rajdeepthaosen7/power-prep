@@ -26,3 +26,31 @@
     4. After 3 clocks the register holds **1010 0000 (A)**; the lower bits are still 0.
 
     **Trap:** (B) keeps the second bit; 2.5 + 1.25 = 3.75 V is more than 3.5 V.
+
+- key: jmaegcl-2023-86
+  topic: ad4-logic-families
+  sources:
+  - code: JMAEGCL-2023
+    q: '86'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A unique feature of complementary metal oxide semiconductor (CMOS) is
+  options:
+  - label: A
+    md: slow speed of operation
+  - label: B
+    md: low packing density
+  - label: C
+    md: very low power consumption
+    correct: true
+  - label: D
+    md: bad immunity to external noise
+  solution: |
+    **Idea:** in a CMOS gate one transistor of each p-n pair is always off, so no steady current flows from supply to ground. Power is drawn only while switching: very low power **(C)**.
+
+    **Trap:** CMOS has high packing density and good noise immunity, so (B) and (D) are the opposite.

@@ -109,3 +109,90 @@
     correct: true
   solution: |
     **Idea:** power passes from primary to secondary only through the shared (mutual) magnetic flux. The turns change the voltage and current levels, not how much power passes; the coupling between the windings does **(D)**.
+
+- key: jmaegcl-2023-7
+  topic: em1-magnetic-circuit
+  sources:
+  - code: JMAEGCL-2023
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The electrical equivalent of reluctance is
+  options:
+  - label: A
+    md: resistance
+    correct: true
+  - label: B
+    md: inductance
+  - label: C
+    md: capacitance
+  - label: D
+    md: conductance
+  solution: |
+    **Idea:** in a magnetic circuit, mmf drives flux against reluctance, just as emf drives current against resistance: $\phi = \dfrac{\text{mmf}}{S}$ like $I = \dfrac{V}{R}$.
+
+    **Answer: (A) resistance.**
+
+    **Also remember:** permeance (1/reluctance) is the match for conductance.
+- key: jmaegcl-2023-16
+  topic: em1-core-losses
+  sources:
+  - code: JMAEGCL-2023
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    What is the total eddy current loss in a laminated core for a supply frequency of 50 Hz at a maximum flux density of 2.0 T, if the core has an eddy current coefficient of 2, thickness of lamination of 4 mm and total volume of 20 m³?
+  options:
+  - label: A
+    md: 3.5 W
+  - label: B
+    md: 64 W
+  - label: C
+    md: 1.6 W
+  - label: D
+    md: 6.4 W
+    correct: true
+  solution: |
+    **Idea:** eddy loss $P_e = k_e B_m^2 f^2 t^2 \times \text{volume}$, with $t$ in metres.
+
+    **Steps:** $P_e = 2 \times 2^2 \times 50^2 \times (0.004)^2 \times 20 = 2 \times 4 \times 2500 \times 1.6\times10^{-5} \times 20 = 6.4$ W **(D)**.
+
+    **Trap:** using $t = 4$ (mm) instead of 0.004 m blows the answer up by a million; forgetting the volume gives 0.32 W.
+- key: jmaegcl-2023-21
+  topic: em1-magnetic-field
+  sources:
+  - code: JMAEGCL-2023
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which type of magnetic material has relative permeability slightly greater than unity and is magnetized slightly?
+  options:
+  - label: A
+    md: Ferromagnetic material
+  - label: B
+    md: Paramagnetic material
+    correct: true
+  - label: C
+    md: Diamagnetic material
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:**
+    - Paramagnetic (aluminium, platinum): $\mu_r$ just above 1, weakly pulled into a field **(B)**.
+    - Diamagnetic (copper, bismuth): $\mu_r$ just below 1, weakly pushed out.
+    - Ferromagnetic (iron, nickel): $\mu_r$ in hundreds or thousands.

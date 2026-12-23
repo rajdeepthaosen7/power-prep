@@ -78,3 +78,29 @@
     **Idea:** water conducts and is polar, so damp insulation leaks more current and heats more: its dielectric loss ($\tan\delta$) goes up **(D)**, while its insulation resistance and dielectric strength go **down**.
 
     **Note:** water's own dielectric constant is high (about 80), so the material's dielectric constant also rises a little; but the effect the question is after, and the harmful one, is the higher loss.
+
+- key: jmaegcl-2023-q22
+  topic: ef2-dielectrics
+  sources:
+  - code: JMAEGCL-2023
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following substances is a good dielectric?
+  options:
+  - label: A
+    md: Silver
+  - label: B
+    md: Mica
+    correct: true
+  - label: C
+    md: Carbon
+  - label: D
+    md: Silicon
+  solution: |
+    **Idea:** a dielectric is an insulator that holds an electric field. Silver and carbon conduct, silicon is a semiconductor. Mica is a classic dielectric, used in capacitors and in machine insulation **(B)**.

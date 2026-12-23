@@ -25,3 +25,108 @@
     3. $P = T\omega_s = \dfrac{50}{\pi} \times 20\pi = 1000$ W **(D)**.
 
     **Trap:** the 440 V is not needed. The $\pi$ in the torque is there to cancel the $\pi$ in $\omega_s$.
+
+- key: jmaegcl-2023-47
+  topic: em9-v-curves
+  sources:
+  - code: JMAEGCL-2023
+    q: '47'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Synchronous motor absorbs reactive power when it is
+  options:
+  - label: A
+    md: under-excited
+    correct: true
+  - label: B
+    md: over-excited
+  - label: C
+    md: normal excited
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** when the field is too weak to make all the flux the motor needs, it draws the rest as lagging (magnetising) current from the supply: it absorbs reactive power **(A)**. Over-excited, it gives reactive power out and acts as a capacitor.
+- key: jmaegcl-2023-49
+  topic: em9-v-curves
+  sources:
+  - code: JMAEGCL-2023
+    q: '49'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a synchronous motor, with field under-excited, the power factor will be
+  options:
+  - label: A
+    md: leading
+  - label: B
+    md: lagging
+    correct: true
+  - label: C
+    md: unity
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** under-excited, the motor draws magnetising (lagging) current from the supply, so the power factor is **lagging (B)**. Over-excited it is leading; at normal excitation it is unity.
+- key: jmaegcl-2023-55
+  topic: em9-power-angle
+  sources:
+  - code: JMAEGCL-2023
+    q: '55'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The maximum power developed by a synchronous motor depends on
+  options:
+  - label: A
+    md: supply voltage ($V$) only
+  - label: B
+    md: rotor excitation voltage ($E_f$) only
+  - label: C
+    md: both supply voltage and rotor excitation voltage
+    correct: true
+  - label: D
+    md: supply voltage, rotor excitation voltage and maximum value of load angle
+  solution: |
+    **Idea:** $P = \dfrac{E_fV}{X_s}\sin\delta$. The maximum comes at $\delta = 90°$, where $P_{max} = \dfrac{E_fV}{X_s}$: it depends on both $V$ and $E_f$ **(C)** (and on $X_s$).
+
+    **Trap:** (D) adds the load angle, but the maximum is always at 90°; the angle is not a free quantity there.
+- key: jmaegcl-2023-59
+  topic: em9-v-curves
+  sources:
+  - code: JMAEGCL-2023
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In V-curves of synchronous motor, the graph is drawn between
+  options:
+  - label: A
+    md: terminal voltage and load factor
+  - label: B
+    md: armature current and power factor
+  - label: C
+    md: field current and armature current
+    correct: true
+  - label: D
+    md: field current and power factor
+  solution: |
+    **Idea:** at a fixed load, as the field current is raised, the armature current first falls (to a minimum at unity power factor) and then rises again. Plotted as armature current against field current, it looks like a "V" **(C)**.
+
+    **Also remember:** power factor against field current gives an upside-down V (the inverted V-curve), option (D)'s pair.

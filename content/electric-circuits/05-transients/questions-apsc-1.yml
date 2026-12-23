@@ -1,0 +1,34 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmaegcl-2023-q14
+  topic: ec5-first-order
+  sources:
+  - code: JMAEGCL-2023
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Calculate the e.m.f. induced in volts in the inductor of an $R$-$L$ circuit having inductance of 1.8 H and resistance of 90 Ω, after 20 milliseconds of connecting to a 20 V DC source.
+  options:
+  - label: A
+    md: '7.36'
+    correct: true
+  - label: B
+    md: '14.72'
+  - label: C
+    md: '9.4'
+  - label: D
+    md: '3.6'
+  solution: |
+    **Idea:** when a DC voltage is switched onto R-L, the inductor first takes the whole voltage, and its share dies away as $v_L = V e^{-t/\tau}$ with $\tau = L/R$.
+
+    **Steps:**
+    1. $\tau = 1.8/90 = 0.02$ s = 20 ms. So $t = \tau$.
+    2. $v_L = 20e^{-1} = 20 \times 0.368 = 7.36$ V **(A)**.
+
+    **Trap:** $20(1 - e^{-1}) = 12.6$ V is the resistor's voltage at that moment, not the inductor's.

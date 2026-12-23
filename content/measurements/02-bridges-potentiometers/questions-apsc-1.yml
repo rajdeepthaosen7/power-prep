@@ -126,3 +126,64 @@
     **Idea:** the Wien bridge balances at only one frequency, $f = \dfrac{1}{2\pi\sqrt{R_1R_2C_1C_2}}$, so it can measure frequency **(B)**.
 
     **Why not the others:** Owen and Maxwell bridges measure inductance; Schering measures capacitance and loss angle.
+
+- key: jmaegcl-2023-26
+  topic: me2-dc-bridges
+  sources:
+  - code: JMAEGCL-2023
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A Wheatstone bridge is used to measure a low resistance as given in Fig. 3. If $I_g = 0$, then the value of $X$ is
+
+    ![Diamond bridge: 20 ohm from the left corner to the top, X from the top to the right corner, 15 ohm from the left corner to the bottom, 0.5 ohm from the bottom to the right corner; galvanometer from top to bottom; 10 V across the left and right corners.](fig:q-jmaegcl2023-26)
+  options:
+  - label: A
+    md: 2.25 Ω
+  - label: B
+    md: 0.67 Ω
+    correct: true
+  - label: C
+    md: 1.5 Ω
+  - label: D
+    md: 2.5 Ω
+  solution: |
+    **Idea:** at balance the top and bottom corners are at the same potential, so the arms on each side divide the voltage in the same ratio: $\dfrac{20}{X} = \dfrac{15}{0.5}$.
+
+    **Steps:** $X = \dfrac{20 \times 0.5}{15} = 0.667$ Ω **(B)**.
+
+    **Trap:** pairing the arms the wrong way ($20 \times 15 = 0.5X$, or $20/15 = 0.5/X$) gives nonsense values. Pair the two arms that meet at the same supply corner.
+
+    **Also remember:** a Wheatstone bridge is not really good for low resistances (the leads spoil it); the Kelvin double bridge is used for those.
+- key: jmaegcl-2023-28
+  topic: me2-potentiometer
+  sources:
+  - code: JMAEGCL-2023
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Basically a potentiometer is a device for
+  options:
+  - label: A
+    md: comparing two voltages
+    correct: true
+  - label: B
+    md: measuring a current
+  - label: C
+    md: comparing two currents
+  - label: D
+    md: measuring a voltage
+  solution: |
+    **Idea:** a potentiometer balances the unknown emf against a known drop along a calibrated wire (set first against a standard cell). At its heart it **compares** two voltages **(A)**; currents and resistances are measured only by turning them into voltages first.
+
+    **Note:** (D) is what it is used for, but the "basically" in the question points to how it works: comparison.

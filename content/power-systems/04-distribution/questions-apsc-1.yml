@@ -105,3 +105,60 @@
     correct: true
   solution: |
     **Idea:** a booster (a series generator or booster transformer) adds a voltage in the line that rises with the load current, so it makes up for the voltage drop of the line **(D)**. It does not stop the drop from happening, which is why (C) is not quite right.
+
+- key: jmaegcl-2023-63
+  topic: ps4-design
+  sources:
+  - code: JMAEGCL-2023
+    q: '63'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The main consideration in designing of feeder is
+  options:
+  - label: A
+    md: reactive power limit
+  - label: B
+    md: both atmospheric condition and current-carrying capacity
+  - label: C
+    md: atmospheric condition only
+  - label: D
+    md: current-carrying capacity only
+    correct: true
+  solution: |
+    **Idea:** a feeder carries the same current from end to end and has no load tapped off it, so voltage drop along it can be fixed at the far end. It is designed for current-carrying capacity **(D)**.
+
+    **Also remember:** a distributor (loads tapped along it) is designed for voltage drop.
+- key: jmaegcl-2023-78
+  topic: ps4-systems
+  sources:
+  - code: JMAEGCL-2023
+    q: '78'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The line voltage of a 2-wire DC system is raised from 200 V to 400 V for the same power transmitted over the same distance having the same power loss. What is the current supplied by 400 V system shown in Fig. 5? (Fig. 5 shows the 200 V system supplying $I_1$ and the 400 V system supplying $I_2$.)
+  options:
+  - label: A
+    md: $I_2 = I_1$
+  - label: B
+    md: $I_2 = 0.5I_1$
+    correct: true
+  - label: C
+    md: $I_2 = 2I_1$
+  - label: D
+    md: $I_2 = 1.5I_1$
+  solution: |
+    **Idea:** same power, $P = VI$.
+
+    **Steps:** $200I_1 = 400I_2$, so $I_2 = 0.5I_1$ **(B)**.
+
+    **Also remember:** with the same loss ($I^2R$), the 400 V line can have 4 times the resistance, so it needs only a quarter of the copper.

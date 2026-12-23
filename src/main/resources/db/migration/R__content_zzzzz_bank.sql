@@ -44,7 +44,7 @@ INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): Asst_Manager_APGCL_GS_11_2023.pdf', 100, '' FROM source WHERE code = 'APGCLGS-2023';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): AM_AEGCL_GS_13_2023.pdf', 100, '' FROM source WHERE code = 'AEGCLGS-2023';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Drive (dump) and owner''s PC (dump/ folder): EE_JR_Manager_APGCL_12_2023_dated_25_04_2023.pdf', 100, 'No official answer key in hand; answers are solved by us.' FROM source WHERE code = 'JMAPGCL-2023';
-INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): EE_JR_Manager_AEGCL_14_2023_dated_28_04_2023.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Drive (dump) and owner''s PC (dump/ folder): EE_JR_Manager_AEGCL_14_2023_dated_28_04_2023.pdf', 100, 'No official answer key in hand; answers are solved by us.' FROM source WHERE code = 'JMAEGCL-2023';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): Elect_Engg_AE_PHE_28_2023_14062024.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'AEPHE-2024';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): JE_PHE_Elec_QP_27_2025.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'JEPHE-2025';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): UTO_Elect_Engg_Question_Paper_29_2025.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'UTO-2025';
@@ -200,6 +200,16 @@ INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '55', 1, 'N
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '87', 1, 'NO_TOPIC', 'No chapter of the portal covers computer programming (C) yet.' FROM source WHERE code = 'JMAPGCL-2023';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '90', 1, 'NO_TOPIC', 'No chapter of the portal covers materials science (crystal structures) yet.' FROM source WHERE code = 'JMAPGCL-2023';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '100', 1, 'NO_TOPIC', 'No chapter of the portal covers illumination (lamps and candle power) yet.' FROM source WHERE code = 'JMAPGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '68', 1, 'NO_TOPIC', 'No chapter of the portal covers the rules for LT lines that pass over fields yet.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '71', 1, 'NO_TOPIC', 'No chapter of the portal covers wiring cables (TRS and CTS) yet.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '72', 1, 'NO_TOPIC', 'No chapter of the portal covers the Indian Electricity Rules (earthing of motor frames) yet.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '73', 1, 'NO_TOPIC', 'No chapter of the portal covers house-wiring cable sizes yet.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '90', 1, 'NO_TOPIC', 'No chapter of the portal covers computer basics (multiprogramming) yet.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '91', 1, 'NO_TOPIC', 'No chapter of the portal covers computer programming (C) yet.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '92', 1, 'NO_TOPIC', 'No chapter of the portal covers computer programming (flowcharts and structure charts) yet.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '94', 1, 'NO_TOPIC', 'No chapter of the portal covers utilisation of electrical energy (arc furnaces) yet.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '95', 1, 'NO_TOPIC', 'No chapter of the portal covers utilisation of electrical energy (dielectric heating) yet.' FROM source WHERE code = 'JMAEGCL-2023';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '97', 1, 'NO_TOPIC', 'No chapter of the portal covers the house-wiring rules (load on a power sub-circuit) yet.' FROM source WHERE code = 'JMAEGCL-2023';
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec2-bridges-symmetry' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.1: unknown topic ec2-bridges-symmetry'; END IF;
@@ -2308,4 +2318,4 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     WHERE s.id = qs.source_id AND s.code = 'AEGCL-2023' AND qs.q_no = '82' AND qs.marks IS NULL;
   END IF;
 END $$;
-DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 140 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;
+DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 150 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;

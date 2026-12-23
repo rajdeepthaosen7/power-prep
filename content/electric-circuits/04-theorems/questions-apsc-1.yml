@@ -61,3 +61,29 @@
     **Answer: (A) +8 V and 8 Ω.**
 
     **Trap:** the middle 2 Ω is in series with the current source, so it changes nothing: neither the loop current (fixed at 1 A) nor $R_{Th}$ (that branch is open once the source is killed).
+
+- key: jmaegcl-2023-9
+  topic: ec4-max-power
+  sources:
+  - code: JMAEGCL-2023
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    As per the maximum power transfer theorem, the maximum power is delivered from a source to a load when
+  options:
+  - label: A
+    md: the load resistance is greater than the source resistance
+  - label: B
+    md: the load resistance is less than the source resistance
+  - label: C
+    md: the load resistance is equal to the source resistance
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** $P_L = \dfrac{V^2 R_L}{(R_s + R_L)^2}$ is largest when $R_L = R_s$ **(C)**. The efficiency is then only 50%.

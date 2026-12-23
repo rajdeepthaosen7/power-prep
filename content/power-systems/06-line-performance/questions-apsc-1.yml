@@ -30,3 +30,29 @@
     **Trap:** using $\sqrt{X/B}$ (that is the surge impedance, not the angle) leads nowhere near the options.
 
     **Also remember:** a wave travels one wavelength (6000 km at 50 Hz) for every $2\pi$ rad of $\beta l$.
+
+- key: jmaegcl-2023-60
+  topic: ps6-line-models
+  sources:
+  - code: JMAEGCL-2023
+    q: '60'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The difference in voltage at the receiving end of a transmission line between conditions of no load and full load is called
+  options:
+  - label: A
+    md: receiving-end voltage
+  - label: B
+    md: sending-end voltage
+  - label: C
+    md: transmission efficiency
+  - label: D
+    md: voltage regulation
+    correct: true
+  solution: |
+    **Idea:** voltage regulation $= \dfrac{V_{R,nl} - V_{R,fl}}{V_{R,fl}} \times 100$: it measures how much the receiving-end voltage changes from no load to full load **(D)**.

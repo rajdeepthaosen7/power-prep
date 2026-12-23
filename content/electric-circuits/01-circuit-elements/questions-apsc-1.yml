@@ -174,3 +174,33 @@
     md: R circuit
   solution: |
     **Idea:** a choke is a coil wound on a core: it has inductance, and its wire has some resistance. So it is an $R$–$L$ series circuit **(C)**.
+
+- key: jmaegcl-2023-1
+  topic: ec1-resistor
+  sources:
+  - code: JMAEGCL-2023
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A copper conductor having a length $l$ and area of cross-section $a$ has a resistance of 4 Ω. If the length of the conductor is doubled and the area of cross-section halved, then the new resistance will be
+  options:
+  - label: A
+    md: 2 Ω
+  - label: B
+    md: 8 Ω
+  - label: C
+    md: 16 Ω
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** $R = \rho\dfrac{l}{a}$: resistance goes up with length and down with area.
+
+    **Steps:** doubling $l$ doubles $R$; halving $a$ doubles it again. $R = 4 \times 2 \times 2 = 16$ Ω **(C)**.
+
+    **Trap:** (B) counts only one of the two changes.

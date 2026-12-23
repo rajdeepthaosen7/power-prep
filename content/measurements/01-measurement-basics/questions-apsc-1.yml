@@ -136,3 +136,225 @@
     **Idea:** a null instrument (bridge, potentiometer) only has to detect **zero**, and the result is read off standards, so it is more accurate **(A)**. It is also more sensitive, but it is slower, because someone must balance it.
 
     **Trap:** (B) and (C) are both the wrong way round, so (D) is wrong too.
+
+- key: jmaegcl-2023-4
+  topic: me1-range-extension
+  sources:
+  - code: JMAEGCL-2023
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    It is required to convert a moving-iron galvanometer of current range of 15 mA and voltage range of 750 mV into an ammeter of range 2.5 A. What is the value of the shunt resistance required for this purpose?
+  options:
+  - label: A
+    md: 0.3 Ω
+    correct: true
+  - label: B
+    md: 1.5 Ω
+  - label: C
+    md: 3.4 Ω
+  - label: D
+    md: 0.5 Ω
+  solution: |
+    **Idea:** the meter's own resistance is (full-scale voltage)/(full-scale current). The shunt carries the rest of the current at the same voltage.
+
+    **Steps:**
+    1. $R_m = \dfrac{750\text{ mV}}{15\text{ mA}} = 50$ Ω.
+    2. The shunt must carry $2.5 - 0.015 = 2.485$ A at 0.75 V.
+    3. $R_{sh} = \dfrac{0.75}{2.485} = 0.302 \approx 0.3$ Ω **(A)**.
+
+    **Trap:** $0.75/2.5 = 0.3$ gives nearly the same number here only because the meter current is tiny; always subtract it.
+- key: jmaegcl-2023-8
+  topic: me1-basics
+  sources:
+  - code: JMAEGCL-2023
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In measurement system, which of the following static characteristics is desirable?
+  options:
+  - label: A
+    md: Accuracy
+  - label: B
+    md: Sensitivity
+  - label: C
+    md: Reproducibility
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** a good instrument reads close to the true value (accuracy), shows a clear change for a small input (sensitivity) and gives the same reading again for the same input (reproducibility). All three are wanted **(D)**.
+
+    **Also remember:** the static characteristics we want *small* are drift, dead zone and static error.
+- key: jmaegcl-2023-17
+  topic: me1-moving-iron
+  sources:
+  - code: JMAEGCL-2023
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The current flowing in a circuit is $i(t) = 18 + 10\sin\omega t + 7\sin2\omega t$. A moving-iron ammeter is connected in the circuit to measure the current. The reading of the meter will be approximately
+  options:
+  - label: A
+    md: 28 A
+  - label: B
+    md: 35 A
+  - label: C
+    md: 18 A
+  - label: D
+    md: 20 A
+    correct: true
+  solution: |
+    **Idea:** a moving-iron meter reads the true r.m.s. value. For a sum of DC and harmonics, $I_{rms} = \sqrt{I_0^2 + \dfrac{I_1^2}{2} + \dfrac{I_2^2}{2}}$.
+
+    **Steps:** $\sqrt{18^2 + \dfrac{10^2}{2} + \dfrac{7^2}{2}} = \sqrt{324 + 50 + 24.5} = \sqrt{398.5} = 19.96 \approx 20$ A **(D)**.
+
+    **Trap:** a PMMC meter would read only the DC part, 18 A (C).
+- key: jmaegcl-2023-18
+  topic: me1-pmmc
+  sources:
+  - code: JMAEGCL-2023
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Moving-coil permanent magnet instruments can be used for the measurement of
+  options:
+  - label: A
+    md: both AC and DC
+  - label: B
+    md: AC only
+  - label: C
+    md: DC only
+    correct: true
+  - label: D
+    md: half-wave rectified DC
+  solution: |
+    **Idea:** in a PMMC meter the field is fixed (permanent magnet), so the torque follows the direction of the current. On AC the torque reverses 50 times a second and the pointer just sits at the average, zero. So it is a DC instrument **(C)**.
+
+    **Also remember:** with a rectifier in front it can show AC, but then it reads the average and is scaled for sine waves.
+- key: jmaegcl-2023-19
+  topic: me1-moving-iron
+  sources:
+  - code: JMAEGCL-2023
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The deflecting torque of a moving-iron instrument is
+  options:
+  - label: A
+    md: $\dfrac12 I^2\dfrac{dL}{d\theta}$
+    correct: true
+  - label: B
+    md: $I\dfrac{dL}{d\theta}$
+  - label: C
+    md: $I^2\dfrac{dL}{d\theta}$
+  - label: D
+    md: $\dfrac12 I\dfrac{dL}{d\theta}$
+  solution: |
+    **Idea:** the energy stored in the coil is $\frac12 LI^2$. As the iron moves by $d\theta$, $L$ changes, and the torque is the rate of change of that energy: $T = \dfrac12 I^2\dfrac{dL}{d\theta}$ **(A)**.
+
+    **Also remember:** because of the $I^2$, the meter works on AC and DC and has a crowded (square-law) scale at the start.
+- key: jmaegcl-2023-23
+  topic: me1-basics
+  sources:
+  - code: JMAEGCL-2023
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Every indicating instrument has a pointer to indicate the measurement. The pointer of an indicating instrument is generally made of
+  options:
+  - label: A
+    md: copper
+  - label: B
+    md: aluminium
+    correct: true
+  - label: C
+    md: silver
+  - label: D
+    md: soft steel
+  solution: |
+    **Idea:** the pointer should be light (so the moving system has little weight and inertia) and non-magnetic (so the instrument's field does not pull it). Aluminium is both **(B)**.
+
+    **Trap:** soft steel is magnetic, and copper and silver are heavy.
+- key: jmaegcl-2023-24
+  topic: me1-basics
+  sources:
+  - code: JMAEGCL-2023
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A measuring instrument may be an indicating instrument, recording instrument or integrating instrument. To which of these types does a watt-hour meter belong?
+  options:
+  - label: A
+    md: Indicating
+  - label: B
+    md: Recording
+  - label: C
+    md: Integrating
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** a watt-hour (energy) meter adds up power over time and shows the total: it integrates **(C)**.
+
+    **Also remember:** an ammeter or voltmeter indicates (shows the value now); a recording instrument draws the value on a chart over time.
+- key: jmaegcl-2023-25
+  topic: me1-basics
+  sources:
+  - code: JMAEGCL-2023
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following instruments can measure all of voltage, current and resistance?
+  options:
+  - label: A
+    md: Multimeter
+    correct: true
+  - label: B
+    md: Watt-hour meter
+  - label: C
+    md: Megger
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** a multimeter (AVO meter: amperes, volts, ohms) has switched ranges for all three **(A)**. A megger measures only (insulation) resistance; a watt-hour meter measures energy.

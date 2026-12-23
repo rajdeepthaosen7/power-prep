@@ -161,3 +161,54 @@
     **Idea:** an ELCB (earth leakage circuit breaker) watches only the **leakage** current to earth, the difference between the current going out and the current coming back. A large overload with no leakage does not trip it **(D)**.
 
     **Why not the others:** fuse, MCB and MCCB all act on overcurrent.
+
+- key: jmaegcl-2023-q65
+  topic: ps16-types
+  sources:
+  - code: JMAEGCL-2023
+    q: '65'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An HRC fuse is
+  options:
+  - label: A
+    md: a wire of platinum
+  - label: B
+    md: a heavy cross-section of copper or aluminium
+  - label: C
+    md: a ceramic body having metal end caps
+    correct: true
+  - label: D
+    md: a ceramic tube having carbon rod inside it
+  solution: |
+    **Idea:** an HRC (high rupturing capacity) cartridge fuse is a ceramic body with metal end caps; inside, silver fuse elements are packed in quartz sand that quenches the arc **(C)**.
+- key: jmaegcl-2023-75
+  topic: ps16-types
+  sources:
+  - code: JMAEGCL-2023
+    q: '75'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A circuit breaker is a
+  options:
+  - label: A
+    md: current-controlling device
+  - label: B
+    md: current-interrupting device
+    correct: true
+  - label: C
+    md: current-limiting device
+  - label: D
+    md: All of the above
+  solution: |
+    **Idea:** a circuit breaker opens a circuit and breaks the current, normal or fault, by drawing out and quenching the arc: a current-interrupting device **(B)**. It does not control or limit the current while it is closed.

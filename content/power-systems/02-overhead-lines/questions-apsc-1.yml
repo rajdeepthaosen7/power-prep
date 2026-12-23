@@ -57,3 +57,56 @@
     **Steps:** centre 1, then 6, then 12 **(B)** (19 strands in all; the next layer would add 18).
 
     **Also remember:** total strands $= 3n^2 - 3n + 1$ for $n$ layers including the centre: $n = 3$ gives 19.
+
+- key: jmaegcl-2023-61
+  topic: ps2-corona
+  sources:
+  - code: JMAEGCL-2023
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Corona loss can be reduced by the use of hollow conductor because
+  options:
+  - label: A
+    md: the current density is reduced
+  - label: B
+    md: the eddy current in the conductor is eliminated
+  - label: C
+    md: for a given cross-section, the radius of the conductor is increased
+    correct: true
+  - label: D
+    md: of better ventilation in the conductor
+  solution: |
+    **Idea:** the surface field is about $\dfrac{V}{r\ln(d/r)}$, so a fatter conductor has a weaker field at its surface. A hollow conductor gives a bigger radius for the same amount of metal **(C)**, so the corona starts at a higher voltage.
+- key: jmaegcl-2023-66
+  topic: ps2-conductors-supports
+  sources:
+  - code: JMAEGCL-2023
+    q: '66'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The empirical formula commonly employed for determination of spacing of conductors for an aluminium conductor line is
+  options:
+  - label: A
+    md: spacing $= \sqrt S + \dfrac{V}{150}$ metre
+    correct: true
+  - label: B
+    md: spacing $= \sqrt S + \dfrac{150}{V}$ metre
+  - label: C
+    md: spacing $= \sqrt S - \dfrac{150}{V}$ metre
+  - label: D
+    md: spacing $= \sqrt S - \dfrac{V}{150}$ metre
+  solution: |
+    **Idea:** spacing must grow with the sag $S$ (in metres; conductors swinging in the wind) and with the voltage $V$ (in kV). The usual formula is spacing $= \sqrt S + \dfrac{V}{150}$ m **(A)**.
+
+    **Trap:** any formula where spacing falls as voltage rises (B, C, D) cannot be right.
