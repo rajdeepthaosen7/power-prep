@@ -529,4 +529,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-21-apgcl-practice-tools', 4, 'pr', 'Content PR #112', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/112'),
   ('2026-12-21-apgcl-practice-tools', 5, 'pr', 'Site PR #51', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/51'),
   ('2026-12-21-apgcl-practice-tools', 6, 'pr', 'Site PR #50', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/50'),
-  ('2026-12-23-pe-ch5-full', 1, 'chapter', 'Ch 5. Inverters', 'Power Electronics', '/study/power-electronics/c/inverters');
+  ('2026-12-23-pe-ch5-full', 1, 'chapter', 'Ch 5. Inverters', 'Power Electronics', '/study/power-electronics/c/inverters'),
+  ('2026-12-23-pe-ch5-full', 2, 'pr', 'Content PR #118', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/118');
