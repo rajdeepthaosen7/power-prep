@@ -539,7 +539,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: pe1-scr
+    topic: pe1-thyristor-family
     status: REVIEWED
     stem: |
       A triac can be triggered by a gate pulse of ______ polarity. (The paper gave no options; these four are ours.)
@@ -549,9 +549,9 @@ questions:
       - {label: C, md: 'either positive or negative', correct: true}
       - {label: D, md: 'the same as the supply, only'}
     solution: |
-      **Idea used:** a triac is two thyristors in anti-parallel with one gate.
+      **Idea used:** a triac is two thyristors in anti-parallel with one gate (see *The thyristor family: GTO, TRIAC, DIAC and others → The four triggering modes*, Worked example 3, which is this question).
 
-      1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; sensitivity differs).
+      1. It can be turned on by a **positive or a negative** gate pulse, in either half cycle (four triggering modes; I+ is the most sensitive, III+ the least).
 
       **Answer: (C).**
   - n: "4.18"
