@@ -1,0 +1,28 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-73
+  topic: pe1-transistors
+  sources:
+  - code: JMAPGCL-2023
+    q: '73'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which semiconductor device behaves like two SCRs?
+  options:
+  - label: A
+    md: TRIAC
+    correct: true
+  - label: B
+    md: MOSFET
+  - label: C
+    md: JFET
+  - label: D
+    md: UJT
+  solution: |
+    **Idea:** a TRIAC is like two SCRs connected in anti-parallel with one gate, so it can conduct in both directions **(A)**. That is why it is used for AC control such as fan regulators and light dimmers.

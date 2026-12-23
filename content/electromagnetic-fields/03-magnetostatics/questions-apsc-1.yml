@@ -94,3 +94,31 @@
     **Trap:** (B) is tempting, because Biot-Savart looks like Coulomb's law (an inverse-square law for a small source). It is the magnetic **counterpart** of Coulomb's law, not a change made to it.
 
     **Also remember:** Biot-Savart: $d\vec H = \dfrac{I\,d\vec l \times \hat a_R}{4\pi R^2}$.
+
+- key: jmapgcl-2023-21
+  topic: ef3-biot-savart
+  sources:
+  - code: JMAPGCL-2023
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Biot-Savart law is a general modification of
+  options:
+  - label: A
+    md: Faraday's law
+  - label: B
+    md: Kirchhoff's law
+  - label: C
+    md: Lenz's law
+  - label: D
+    md: Ampere's law
+    correct: true
+  solution: |
+    **Idea:** both Biot-Savart and Ampere's circuital law give the magnetic field of steady currents. Ampere's law is easy only for symmetric shapes; Biot-Savart works for any current shape, so it is the general form **(D)**.
+
+    **Trap:** Faraday's and Lenz's laws are about induced emf from a changing flux, a different topic. (APDCL 2023 Q55 asks the same thing with Coulomb's law as a trap option.)

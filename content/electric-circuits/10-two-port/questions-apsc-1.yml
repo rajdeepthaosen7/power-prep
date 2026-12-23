@@ -1,0 +1,34 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-q11
+  topic: ec10-parameters
+  sources:
+  - code: JMAPGCL-2023
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A two-port network is **not** reciprocal if
+  options:
+  - label: A
+    md: $BC - AD = -1$
+  - label: B
+    md: $g_{12} + g_{21} = 0$
+  - label: C
+    md: $Z_{12} = Z_{21}$
+  - label: D
+    md: $h_{12} + h_{21} = 1$
+    correct: true
+  solution: |
+    **Idea:** the reciprocity conditions are $Z_{12} = Z_{21}$, $Y_{12} = Y_{21}$, $AD - BC = 1$, $h_{12} = -h_{21}$ and $g_{12} = -g_{21}$.
+
+    **Steps:**
+    - (A) $BC - AD = -1$ is $AD - BC = 1$: reciprocal.
+    - (B) $g_{12} + g_{21} = 0$ is $g_{12} = -g_{21}$: reciprocal.
+    - (C) $Z_{12} = Z_{21}$: reciprocal.
+    - (D) needs $h_{12} + h_{21} = 0$; with the sum equal to 1 the network is **not** reciprocal **(D)**.

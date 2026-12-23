@@ -1,0 +1,55 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-45
+  topic: em3-efficiency
+  sources:
+  - code: JMAPGCL-2023
+    q: '45'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Distribution transformers have core losses
+  options:
+  - label: A
+    md: '> copper losses'
+  - label: B
+    md: < copper losses
+    correct: true
+  - label: C
+    md: = copper losses
+  - label: D
+    md: $= \dfrac12$ (copper losses)
+  solution: |
+    **Idea:** a distribution transformer stays energised all day, but runs at light load most of the time. Core loss goes on for 24 hours, copper loss only when load is high. So it is designed with **low core loss**, smaller than its full-load copper loss **(B)**, giving its best efficiency at a fraction of full load and a high all-day efficiency.
+
+    **Trap:** (C) equal losses gives maximum efficiency at full load, which is the design aim for power transformers, not distribution transformers.
+- key: jmapgcl-2023-56
+  topic: em3-principle
+  sources:
+  - code: JMAPGCL-2023
+    q: '56'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following equipments is generally used for arc welding?
+  options:
+  - label: A
+    md: Single-phase alternator
+  - label: B
+    md: Two-phase alternator
+  - label: C
+    md: Three-phase alternator
+  - label: D
+    md: Transformer
+    correct: true
+  solution: |
+    **Idea:** AC arc welding uses a step-down welding **transformer**: it takes the mains and gives a low voltage at a large current, with high leakage reactance so the current stays steady when the arc is struck **(D)**.

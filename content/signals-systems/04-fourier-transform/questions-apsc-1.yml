@@ -25,3 +25,31 @@
     **Trap:** the $\frac{1}{2\pi}$ belongs only to the multiplication property when you use $\omega$ (rad/s). With $f$ (Hz) there is no $\frac{1}{2\pi}$ at all.
 
     **Also remember:** this is why an LTI system's output is $Y(\omega) = H(\omega)X(\omega)$: the output in time is $h(t) * x(t)$.
+
+- key: jmapgcl-2023-86
+  topic: sg4-filters
+  sources:
+  - code: JMAPGCL-2023
+    q: '86'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a prototype low-pass filter, the series and shunt elements are respectively
+  options:
+  - label: A
+    md: inductive and capacitive
+    correct: true
+  - label: B
+    md: capacitive and inductive
+  - label: C
+    md: resistive and capacitive
+  - label: D
+    md: resistive and inductive
+  solution: |
+    **Idea:** a low-pass filter must pass low frequencies and block high ones. A series inductor ($X_L = \omega L$) blocks high frequencies, and a shunt capacitor ($X_C = 1/\omega C$) shorts them to ground. So series **L**, shunt **C** **(A)**.
+
+    **Trap:** (B) is the prototype **high-pass** filter.

@@ -54,3 +54,33 @@
     **Trap:** (D) is the opposite: at unity power factor this error nearly vanishes.
 
     **Also remember:** this is why low power factor (LPF) wattmeters add a capacitor across part of the series resistance, to cancel the pressure-coil inductance.
+
+- key: jmapgcl-2023-35
+  topic: me3-three-phase
+  sources:
+  - code: JMAPGCL-2023
+    q: '35'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The least number of single-phase transformer(s) required to measure total power consumed by an unbalanced load fed from 3-phase, 4-wire system is
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '1'
+  - label: C
+    md: '2'
+  - label: D
+    md: '3'
+    correct: true
+  solution: |
+    **Idea:** Blondel's theorem: in an $n$-wire system you need $(n - 1)$ wattmeters. A 3-phase, 4-wire system needs $4 - 1 = 3$ **(D)**.
+
+    **Note:** the paper says "transformers"; it means **wattmeters**.
+
+    **Trap:** 2 wattmeters are enough only for a 3-phase, **3-wire** system (no neutral current).

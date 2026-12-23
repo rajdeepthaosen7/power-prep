@@ -44,3 +44,85 @@
     **Idea:** the Schering bridge measures a capacitor's capacitance **and its loss angle** (dissipation factor $\tan\delta$), so it is the standard bridge for testing capacitors and insulation, also at high voltage **(C)**.
 
     **Also remember:** Maxwell and Hay bridges measure inductance (Hay for high Q coils); Wien measures frequency; Schering measures capacitance and $\tan\delta$.
+
+- key: jmapgcl-2023-37
+  topic: me2-dc-bridges
+  sources:
+  - code: JMAPGCL-2023
+    q: '37'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Speed of meggar is kept at
+  options:
+  - label: A
+    md: 140 r.p.m.
+  - label: B
+    md: 160 r.p.m.
+    correct: true
+  - label: C
+    md: 120 r.p.m.
+  - label: D
+    md: 100 r.p.m.
+  solution: |
+    **Idea:** a hand-driven megger's generator is cranked at its rated speed, about 160 r.p.m., to give its rated test voltage (500 V or 1000 V) **(B)**. A slipping clutch stops it going much faster.
+
+    **Also remember:** a megger measures very high (insulation) resistance.
+- key: jmapgcl-2023-58
+  topic: me2-dc-bridges
+  sources:
+  - code: JMAPGCL-2023
+    q: '58'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A meggar is an instrument used for measuring
+  options:
+  - label: A
+    md: very high voltage
+  - label: B
+    md: very low voltage
+  - label: C
+    md: very high resistance
+    correct: true
+  - label: D
+    md: very low resistance
+  solution: |
+    **Idea:** a megger applies a high test voltage (500 V to 5 kV) and reads the tiny leakage current, so it measures **very high resistance**, such as insulation resistance in megohms **(C)**.
+
+    **Trap:** very low resistance is measured with a Kelvin double bridge.
+- key: jmapgcl-2023-69
+  topic: me2-ac-bridges
+  sources:
+  - code: JMAPGCL-2023
+    q: '69'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The measurement of frequency can be carried out with
+  options:
+  - label: A
+    md: Owen's Bridge
+  - label: B
+    md: Wien's Bridge
+    correct: true
+  - label: C
+    md: Maxwell inductance-capacitance Bridge
+  - label: D
+    md: Schering Bridge
+  solution: |
+    **Idea:** the Wien bridge balances at only one frequency, $f = \dfrac{1}{2\pi\sqrt{R_1R_2C_1C_2}}$, so it can measure frequency **(B)**.
+
+    **Why not the others:** Owen and Maxwell bridges measure inductance; Schering measures capacitance and loss angle.

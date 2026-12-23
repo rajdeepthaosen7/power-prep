@@ -1,0 +1,32 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-93
+  topic: em6-slip-power
+  sources:
+  - code: JMAPGCL-2023
+    q: '93'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase, 50 Hz induction motor has a full-load speed of 1440 r.p.m. The number of poles of the motor is
+  options:
+  - label: A
+    md: '4'
+    correct: true
+  - label: B
+    md: '5'
+  - label: C
+    md: '6'
+  - label: D
+    md: '8'
+  solution: |
+    **Idea:** an induction motor runs a little below synchronous speed $N_s = 120f/P$.
+
+    **Steps:** the synchronous speeds at 50 Hz are 3000, 1500, 1000, 750 r.p.m. for 2, 4, 6, 8 poles. The one just above 1440 is 1500, so $P = 4$ **(A)** (slip 4%).
+
+    **Trap:** (B) 5 poles is impossible; poles always come in pairs.

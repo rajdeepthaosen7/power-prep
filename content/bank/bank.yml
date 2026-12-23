@@ -54,7 +54,7 @@ papers:
 - {source: APDCLGS-2023, file: 'Owner''s PC (dump/ folder): Asst_Mana_APDCL_GS_06_2023.pdf', total: 100}
 - {source: APGCLGS-2023, file: 'Owner''s PC (dump/ folder): Asst_Manager_APGCL_GS_11_2023.pdf', total: 100}
 - {source: AEGCLGS-2023, file: 'Owner''s PC (dump/ folder): AM_AEGCL_GS_13_2023.pdf', total: 100}
-- {source: JMAPGCL-2023, file: 'Owner''s PC (dump/ folder): EE_JR_Manager_APGCL_12_2023_dated_25_04_2023.pdf', note: Only the questions used in chapters are in the portal so far.}
+- {source: JMAPGCL-2023, file: 'Google Drive (dump) and owner''s PC (dump/ folder): EE_JR_Manager_APGCL_12_2023_dated_25_04_2023.pdf', total: 100, note: No official answer key in hand; answers are solved by us.}
 - {source: JMAEGCL-2023, file: 'Owner''s PC (dump/ folder): EE_JR_Manager_AEGCL_14_2023_dated_28_04_2023.pdf', note: Only the questions used in chapters are in the portal so far.}
 - {source: AEPHE-2024, file: 'Owner''s PC (dump/ folder): Elect_Engg_AE_PHE_28_2023_14062024.pdf', note: Only the questions used in chapters are in the portal so far.}
 - {source: JEPHE-2025, file: 'Owner''s PC (dump/ folder): JE_PHE_Elec_QP_27_2025.pdf', note: Only the questions used in chapters are in the portal so far.}
@@ -204,3 +204,11 @@ gaps:
 - {source: GATE-2025, q: '23', marks: 1, why: MISPRINT, reason: The data in the question contradict each other.}
 - {source: AEGCL-2023, q: '52', marks: 1, why: MISPRINT, reason: 'The paper prints dx/dt = Ax + Bu but never gives the matrix A, so the state transition matrix cannot be found. The official key (D) fits A = [[0, 2], [-2, 0]].', topic: ct7-solution, summary: 'State transition matrix of dx/dt = Ax + Bu (the matrix A is missing from the paper)'}
 - {source: AEGCL-2023, q: '82', marks: 1, why: MISPRINT, reason: 'With the values printed (6 A source with 5 ohm, two 10 ohm resistors, 16 V source), the Thevenin voltage across AB works out to -2.4 V, which is none of the options; the official key gives -1.5 V.', topic: ec4-thevenin-norton, summary: 'Thevenin voltage across AB with a 6 A source, 5 ohm, two 10 ohm resistors and a 16 V source'}
+- {source: JMAPGCL-2023, q: '23', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers the house-wiring rules (points per sub-circuit) yet.'}
+- {source: JMAPGCL-2023, q: '26', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers electrical materials (heating-element alloys) yet.'}
+- {source: JMAPGCL-2023, q: '29', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers electrical materials (superconductors) yet.'}
+- {source: JMAPGCL-2023, q: '46', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers house wiring systems (loop-in wiring) yet.'}
+- {source: JMAPGCL-2023, q: '55', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers utilisation of electrical energy (induction heating) yet.'}
+- {source: JMAPGCL-2023, q: '87', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers computer programming (C) yet.'}
+- {source: JMAPGCL-2023, q: '90', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers materials science (crystal structures) yet.'}
+- {source: JMAPGCL-2023, q: '100', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers illumination (lamps and candle power) yet.'}

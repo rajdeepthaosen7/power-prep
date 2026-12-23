@@ -1,0 +1,111 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jmapgcl-2023-17
+  topic: em1-ideal-transformer
+  sources:
+  - code: JMAPGCL-2023
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A transformer steps up the voltage by a factor 100. The ratio of current in the primary to that in the secondary is
+  options:
+  - label: A
+    md: '1'
+  - label: B
+    md: '100'
+    correct: true
+  - label: C
+    md: '0.01'
+  - label: D
+    md: '0.1'
+  solution: |
+    **Idea:** power in = power out (ideal transformer), so current changes the opposite way to voltage.
+
+    **Steps:** $V_2 = 100V_1$, so $I_2 = I_1/100$ and $I_1/I_2 = 100$ **(B)**.
+
+    **Trap:** (C) 0.01 is secondary-to-primary current; read which ratio is asked.
+- key: jmapgcl-2023-22
+  topic: em1-bh-hysteresis
+  sources:
+  - code: JMAPGCL-2023
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The magnetic materials that are used to prepare permanent magnets should have
+  options:
+  - label: A
+    md: steeply rising magnetization curve
+  - label: B
+    md: small hysteresis loop
+  - label: C
+    md: high receptivity
+    correct: true
+  - label: D
+    md: low coercive force
+  solution: |
+    **Idea:** a permanent magnet must keep its magnetism after the magnetising current is removed (high **retentivity**) and resist being demagnetised (high coercive force). That means a wide, fat hysteresis loop.
+
+    **Answer: (C).** "Receptivity" in the paper is a misprint of **retentivity**.
+
+    **Trap:** (A), (B) and (D) describe soft materials for transformer cores, which must be easy to magnetise and demagnetise.
+- key: jmapgcl-2023-47
+  topic: em1-induced-emf
+  sources:
+  - code: JMAPGCL-2023
+    q: '47'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The e.m.f. induced in a coil depends on
+  options:
+  - label: A
+    md: number of turns
+  - label: B
+    md: the change of flux linked with it
+  - label: C
+    md: the time taken to change the flux
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** Faraday's law, $e = N\dfrac{d\phi}{dt}$: the emf depends on the turns $N$, the change of flux $d\phi$ and the time $dt$ it takes. All three **(D)**.
+- key: jmapgcl-2023-50
+  topic: em1-transformer-principle
+  sources:
+  - code: JMAPGCL-2023
+    q: '50'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Power transformed from primary to secondary depends on
+  options:
+  - label: A
+    md: number of primary turns
+  - label: B
+    md: number of secondary turns
+  - label: C
+    md: current transformation ratio
+  - label: D
+    md: magnetic coupling between primary and secondary winding
+    correct: true
+  solution: |
+    **Idea:** power passes from primary to secondary only through the shared (mutual) magnetic flux. The turns change the voltage and current levels, not how much power passes; the coupling between the windings does **(D)**.

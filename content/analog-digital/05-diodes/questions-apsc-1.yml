@@ -31,3 +31,56 @@
     **Trap:** assuming the diode is ON gives $(2 - 0.7)/6 = 0.22$ mA (C). But then the 2 kΩ would need 0.7 V across it while the circuit can only give it 0.5 V, so that guess fails.
 
     **Also remember:** always check the guess: an ON diode must carry forward current, an OFF diode must have less than $V_{on}$ across it.
+
+- key: jmapgcl-2023-72
+  topic: ad5-diode-circuits
+  sources:
+  - code: JMAPGCL-2023
+    q: '72'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For n-type semiconductor, the doping material is
+  options:
+  - label: A
+    md: tetravalent
+  - label: B
+    md: pentavalent
+    correct: true
+  - label: C
+    md: trivalent
+  - label: D
+    md: bivalent
+  solution: |
+    **Idea:** silicon has 4 valence electrons. A **pentavalent** atom (5 valence electrons, such as phosphorus or arsenic) bonds with 4 neighbours and gives away the fifth electron, so the material has free electrons: n-type **(B)**.
+
+    **Trap:** trivalent atoms (boron) make p-type.
+- key: jmapgcl-2023-74
+  topic: ad5-zener
+  sources:
+  - code: JMAPGCL-2023
+    q: '74'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A device having characteristics very close to that of an ideal voltage source is
+  options:
+  - label: A
+    md: vacuum diode
+  - label: B
+    md: Zener diode
+    correct: true
+  - label: C
+    md: transistor
+  - label: D
+    md: FET
+  solution: |
+    **Idea:** in breakdown, a Zener diode's voltage stays almost constant over a wide range of current. That is the behaviour of an ideal voltage source, which is why it is used as a voltage reference and regulator **(B)**.
