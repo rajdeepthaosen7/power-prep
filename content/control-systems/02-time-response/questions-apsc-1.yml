@@ -1,0 +1,35 @@
+# APSC 2023 papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper.
+- key: apgcl-2023-54
+  topic: ct2-second-order
+  sources:
+  - {code: GATE-2008, q: '68', marks: 2, primary: true}
+  - {code: APGCL-2023, q: '54', marks: 1}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The transfer function of a system is given as
+
+    $$\frac{100}{s^2 + 20s + 100}$$
+
+    The system is
+  options:
+  - {label: A, md: 'an overdamped system'}
+  - {label: B, md: 'an underdamped system'}
+  - {label: C, md: 'a critically damped system', correct: true}
+  - {label: D, md: 'an unstable system'}
+  solution: |
+    **Idea:** compare with the standard form $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$ and read off ζ.
+
+    **Steps:**
+    1. $\omega_n^2 = 100$, so $\omega_n = 10$ rad/s.
+    2. $2\zeta\omega_n = 20$, so $\zeta = 20/20 = 1$.
+    3. ζ = 1 means critically damped **(C)**.
+
+    **Quick check:** $s^2 + 20s + 100 = (s + 10)^2$: two equal real poles, which is exactly critical damping.
+
+    **Trap:** a large middle coefficient (20) looks like "overdamped", but what matters is ζ, not the number itself.
+
+    **Also remember:** ζ < 1 underdamped (complex poles), ζ = 1 critical (equal real poles), ζ > 1 overdamped (two different real poles).

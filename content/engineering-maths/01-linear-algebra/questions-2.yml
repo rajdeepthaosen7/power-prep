@@ -589,7 +589,7 @@
 
 - key: gate-1994-1-13
   topic: la-eigenvalues
-  sources: [{code: GATE-1994, q: "1.13", marks: 1}]
+  sources: [{code: GATE-1994, q: "1.13", marks: 1, primary: true}, {code: APGCL-2023, q: "63", marks: 1}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

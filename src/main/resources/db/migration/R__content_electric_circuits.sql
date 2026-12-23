@@ -34695,6 +34695,87 @@ excited with a sine wave voltage of angular frequency of 5000 rad/s.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec10-parameters');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-unbalanced';
+  SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('APGCL-2023', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by', 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by
+
+![Two equal resistors: R between lines R and B, R between lines B and Y](fig:q-apgcl2023-1)
+', '**Idea:** each resistor sits across one line voltage, so it carries (line voltage)/R. Line B is shared, so its current is the phasor sum of the two.
+
+**Steps:**
+1. The top resistor is across lines R and B: $I_R = V_{RB}/R$, size $V_L/R$.
+2. The bottom resistor is across lines Y and B: $I_Y = V_{YB}/R$, size $V_L/R$.
+3. KCL: $I_B = -(I_R + I_Y) = -(V_{RB} + V_{YB})/R$.
+4. $V_{RB}$ and $V_{YB}$ are two line voltages that both end at B, so they are 60° apart.
+   Two equal phasors 60° apart add to $2V_L\cos30^\circ = \sqrt3\,V_L$.
+5. So $I_R : I_Y : I_B = 1 : 1 : \sqrt3$ **(A)**.
+
+**Trap:** taking the two currents as 120° apart gives a sum of just $V_L/R$, that is 1 : 1 : 1, which is not even an option. Check the angle between the two voltages that meet at B: it is 60°.
+
+**Also remember:** this is the open-delta (V) connection: the common line carries $\sqrt3$ times the other two line currents.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by'), stem_md = 'For the figure shown below, the ratio of the currents in all the phases R, Y, B is given by
+
+![Two equal resistors: R between lines R and B, R between lines B and Y](fig:q-apgcl2023-1)
+', solution_md = '**Idea:** each resistor sits across one line voltage, so it carries (line voltage)/R. Line B is shared, so its current is the phasor sum of the two.
+
+**Steps:**
+1. The top resistor is across lines R and B: $I_R = V_{RB}/R$, size $V_L/R$.
+2. The bottom resistor is across lines Y and B: $I_Y = V_{YB}/R$, size $V_L/R$.
+3. KCL: $I_B = -(I_R + I_Y) = -(V_{RB} + V_{YB})/R$.
+4. $V_{RB}$ and $V_{YB}$ are two line voltages that both end at B, so they are 60° apart.
+   Two equal phasors 60° apart add to $2V_L\cos30^\circ = \sqrt3\,V_L$.
+5. So $I_R : I_Y : I_B = 1 : 1 : \sqrt3$ **(A)**.
+
+**Trap:** taking the two currents as 120° apart gives a sum of just $V_L/R$, that is 1 : 1 : 1, which is not even an option. Check the angle between the two voltages that meet at B: it is 60°.
+
+**Also remember:** this is the open-delta (V) connection: the common line carries $\sqrt3$ times the other two line currents.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$1 : 1 : \sqrt3$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$1 : 1 : 2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1 : 1 : 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1 : 1 : \sqrt{\dfrac{3}{2}}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-apgcl2023-1', '<svg xmlns="http://www.w3.org/2000/svg" width="310" viewBox="0 0 310 235">
+<circle cx="50.0" cy="30.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50.0" cy="120.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50.0" cy="210.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="38.0" y="35.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="38.0" y="125.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">B</text>
+<text x="38.0" y="215.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Y</text>
+<line x1="54.0" y1="30.0" x2="260.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="54.0" y1="120.0" x2="260.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="54.0" y1="210.0" x2="260.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="110.0" y1="30.0" x2="140.0" y2="30.0" stroke="currentColor" stroke-width="1.3"/><polygon points="140.0,30.0 134.5,32.4 134.5,27.6" fill="currentColor"/>
+<line x1="110.0" y1="120.0" x2="140.0" y2="120.0" stroke="currentColor" stroke-width="1.3"/><polygon points="140.0,120.0 134.5,122.4 134.5,117.6" fill="currentColor"/>
+<line x1="110.0" y1="210.0" x2="140.0" y2="210.0" stroke="currentColor" stroke-width="1.3"/><polygon points="140.0,210.0 134.5,212.4 134.5,207.6" fill="currentColor"/>
+<text x="130.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I(R)</text>
+<text x="130.0" y="110.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I(B)</text>
+<text x="130.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I(Y)</text>
+<polyline points="260.0,30.0 260.0,48.0 254.0,52.5 266.0,61.5 254.0,70.5 266.0,79.5 254.0,88.5 266.0,97.5 260.0,102.0 260.0,120.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="260.0,120.0 260.0,138.0 254.0,142.5 266.0,151.5 254.0,160.5 266.0,169.5 254.0,178.5 266.0,187.5 260.0,192.0 260.0,210.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="260.0" cy="120.0" r="3" fill="currentColor"/>
+<text x="274.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="274.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec11-unbalanced');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec11-balanced';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s3-6';
   IF qid IS NULL THEN
@@ -35004,7 +35085,7 @@ lines. The ammeter is in line R.)
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2012', '11')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '11'), ('APGCL-2023', '3')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -35039,7 +35120,8 @@ $i_2(t) = I_m\cos(\omega t - \phi_2)$. These currents are balanced if $\phi_1$ i
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '3', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11', '3');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$-\phi_2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\phi_2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -35078,9 +35160,8 @@ UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'electrica
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sampling-theorem-nyquist-rate-56'), updated_at = now(), summary = 'x(t) = 2cos(180 pi t)cos(60 pi t) sampled at 200 Hz, ideal LPF 100 Hz: highest frequency in output' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2023' AND qs.q_no = '63') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'signals-systems') AND slug = 'sampling-theorem-nyquist-rate-56');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'balanced-3-phase-circuits-41'), updated_at = now(), summary = 'Balanced delta R-C load (15 ohm, 212.21 uF) fed at 415 V, 50 Hz through 31.83 mH line inductance' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2023' AND qs.q_no = '64') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electric-circuits') AND slug = 'balanced-3-phase-circuits-41');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus-gradient-directional-derivative-342'), updated_at = now(), summary = 'Maximum rate of change of f(x1,x2) = x1^2 + 2x2^2 + 3x1 + 3x2 + x1x2 + 1 at (1,1): magnitude of gradient' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2023' AND qs.q_no = '65') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'vector-calculus-gradient-directional-derivative-342');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'controlled-rectifiers-output-v-pf-overlap-18'), updated_at = now(), summary = '1-phase half-controlled bridge, ripple-free load current, alpha 60 deg: fundamental rms / total rms of input current' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2024' AND qs.q_no = '62') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'controlled-rectifiers-output-v-pf-overlap-18');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters-21'), updated_at = now(), summary = '1-phase full-bridge VSI, 100 V DC, square wave at 50 Hz, purely inductive 20 mH load: peak-to-peak load current' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2024' AND qs.q_no = '63') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters-21');
-UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-choppers-buck-boost-19'), updated_at = now(), summary = 'DC-DC converter, continuous inductor current, 500 Hz switching, ripple-free Vo: peak inductor current' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2024' AND qs.q_no = '64') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'dc-dc-choppers-buck-boost-19');
+UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe4-boost'), updated_at = now(), summary = 'DC-DC converter, continuous inductor current, 500 Hz switching, ripple-free Vo: peak inductor current' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2024' AND qs.q_no = '64') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe4-boost');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'drives-converter-fed-dc-motor-135'), updated_at = now(), summary = '1-phase full converter for regenerative braking of a separately excited DC motor (210 V, 10 A, 1200 rpm, Ra 1 ohm)' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2024' AND qs.q_no = '65') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'drives-converter-fed-dc-motor-135');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables-contour-integral-186'), updated_at = now(), summary = 'Contour integral of (z+1)^2 / ((z-i)(z-2)) over |z - 2 - i| = 3/2: magnitude' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2026' AND qs.q_no = '62') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'engineering-maths') AND slug = 'complex-variables-contour-integral-186');
 UPDATE question SET subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'electric-field-and-potential-167'), updated_at = now(), summary = 'Uniform spherical charge (radius 2 m, pi x 10^-6 C/m^3): work to move a point charge from (-3,0,-4) to (0,0,4)' WHERE id IN (SELECT qs.question_id FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2026' AND qs.q_no = '63') AND content_key IS NULL AND EXISTS (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'electric-field-and-potential-167');
