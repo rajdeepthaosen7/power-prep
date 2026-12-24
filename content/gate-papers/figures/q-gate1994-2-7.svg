@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="413" viewBox="-10.0 -28.7 375.3 131.0" font-family="sans-serif">
+<polyline points="0.0,-0.0 55.2,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="55.2,-0.0 47.8,-3.1 47.8,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="27.6" y="16.5" font-size="13" text-anchor="middle" fill="currentColor">R(s)</text>
+<circle cx="69.0" cy="-0.0" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="82.8,-0.0 138.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="138.0,-0.0 130.6,-3.1 130.6,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="138.0,20.7 211.6,20.7 211.6,-20.7 138.0,-20.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="174.8" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">G(s)</text>
+<polyline points="211.6,-0.0 322.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="322.0,-0.0 314.6,-3.1 314.6,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="342.7" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">C(s)</text>
+<circle cx="266.8" cy="-0.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="266.8,-0.0 266.8,73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="266.8,73.6 211.6,73.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="211.6,73.6 219.0,76.7 219.0,70.5" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="138.0,94.3 211.6,94.3 211.6,52.9 138.0,52.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="174.8" y="78.1" font-size="13" text-anchor="middle" fill="currentColor">H(s)</text>
+<polyline points="138.0,73.6 69.0,73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="69.0,73.6 69.0,13.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="69.0,13.8 65.9,21.2 72.1,21.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="52.9" y="29.8" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+</svg>

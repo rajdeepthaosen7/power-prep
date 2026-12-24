@@ -4034,6 +4034,608 @@ ______ (the paper gave no options; these four are ours)
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.1')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec4-superposition' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.1: unknown topic ec4-superposition'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.1: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? Superposition principle is not applicable to a network containing time-varying resistors.', 'True or false?
+
+Superposition principle is not applicable to a network containing time-varying resistors.
+', '**Idea used:** superposition needs a **linear** network. It does not need the elements to be constant in time.
+
+1. A time-varying resistor still obeys $v(t) = R(t)\,i(t)$.
+2. At any instant $R(t)$ is just a number that does not depend on $i$. So doubling $i$ doubles $v$: the element is linear.
+3. For two currents: $R(t)(i_1 + i_2) = R(t)\,i_1 + R(t)\,i_2$. The effects add, so superposition works.
+
+**Trap:** mixing up "time-varying" and "non-linear". Superposition fails for a diode, whose $v$–$i$ law is curved.
+
+**Answer: False.**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? Superposition principle is not applicable to a network containing time-varying resistors.'), stem_md = 'True or false?
+
+Superposition principle is not applicable to a network containing time-varying resistors.
+', solution_md = '**Idea used:** superposition needs a **linear** network. It does not need the elements to be constant in time.
+
+1. A time-varying resistor still obeys $v(t) = R(t)\,i(t)$.
+2. At any instant $R(t)$ is just a number that does not depend on $i$. So doubling $i$ doubles $v$: the element is linear.
+3. For two currents: $R(t)(i_1 + i_2) = R(t)\,i_1 + R(t)\,i_2$. The effects add, so superposition works.
+
+**Trap:** mixing up "time-varying" and "non-linear". Superposition fails for a diode, whose $v$–$i$ law is curved.
+
+**Answer: False.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.2')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ef1-del-operator' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.2: unknown topic ef1-del-operator'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.2: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? In an electrostatic field, $\nabla \times \vec E = 0$.', 'True or false?
+
+In an electrostatic field, $\nabla \times \vec E = 0$.
+', '**Idea used:** the curl measures how much a field "goes round". Charges at rest make field lines that start on + and end on −. They never close on themselves.
+
+1. The work done in taking a charge round any closed path in an electrostatic field is zero: $\oint \vec E\cdot d\vec l = 0$.
+2. By Stokes'' theorem this means $\nabla \times \vec E = 0$ everywhere.
+3. This is why we can write $\vec E = -\nabla V$: the curl of a gradient is always zero.
+
+**Remember:** when the magnetic field changes with time, $\nabla \times \vec E = -\dfrac{\partial \vec B}{\partial t}$, which is not zero.
+
+**Answer: True.**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? In an electrostatic field, $\nabla \times \vec E = 0$.'), stem_md = 'True or false?
+
+In an electrostatic field, $\nabla \times \vec E = 0$.
+', solution_md = '**Idea used:** the curl measures how much a field "goes round". Charges at rest make field lines that start on + and end on −. They never close on themselves.
+
+1. The work done in taking a charge round any closed path in an electrostatic field is zero: $\oint \vec E\cdot d\vec l = 0$.
+2. By Stokes'' theorem this means $\nabla \times \vec E = 0$ everywhere.
+3. This is why we can write $\vec E = -\nabla V$: the curl of a gradient is always zero.
+
+**Remember:** when the magnetic field changes with time, $\nabla \times \vec E = -\dfrac{\partial \vec B}{\partial t}$, which is not zero.
+
+**Answer: True.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.3')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ef4-faraday' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.3: unknown topic ef4-faraday'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.3: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? Static magnetic fields induce currents in closed conducting loops.', 'True or false?
+
+Static magnetic fields induce currents in closed conducting loops.
+', '**Idea used:** Faraday''s law. An emf appears only when the flux through the loop **changes**: $e = -\dfrac{d\Phi}{dt}$.
+
+1. A static field does not change with time.
+2. With the loop at rest, the flux $\Phi$ is constant, so $\dfrac{d\Phi}{dt} = 0$.
+3. No emf means no induced current.
+
+**Trap:** a static field *can* induce a current if the loop moves, turns or changes its area. The static field by itself does not.
+
+**Answer: False.**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? Static magnetic fields induce currents in closed conducting loops.'), stem_md = 'True or false?
+
+Static magnetic fields induce currents in closed conducting loops.
+', solution_md = '**Idea used:** Faraday''s law. An emf appears only when the flux through the loop **changes**: $e = -\dfrac{d\Phi}{dt}$.
+
+1. A static field does not change with time.
+2. With the loop at rest, the flux $\Phi$ is constant, so $\dfrac{d\Phi}{dt} = 0$.
+3. No emf means no induced current.
+
+**Trap:** a static field *can* induce a current if the loop moves, turns or changes its area. The static field by itself does not.
+
+**Answer: False.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.4')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-single-phase' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.4: unknown topic em6-single-phase'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.4: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? A 3-phase induction motor coupled to a pump is operating at normal speed. If one line gets disconnected, the motor stops.', 'True or false?
+
+A 3-phase induction motor coupled to a pump is operating at normal speed. If one line gets disconnected, the motor stops.
+', '**Idea used:** with one line open, the motor runs on the other two lines as a **single-phase** motor. This is called **single phasing**.
+
+1. A single-phase supply gives a pulsating field, which is two fields turning in opposite directions.
+2. At rest the two torques cancel, so the motor cannot **start**.
+3. When it is already running, the forward torque is much larger than the backward torque. So the motor **keeps running**, at a slightly lower speed.
+4. It takes more current from the two healthy lines and gets hot. The overload relay should trip it.
+
+**Trap:** "cannot start" is not the same as "stops". It stalls only when the load is more than the reduced maximum torque.
+
+**Answer: False.**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? A 3-phase induction motor coupled to a pump is operating at normal speed. If one line gets disconnected, the motor stops.'), stem_md = 'True or false?
+
+A 3-phase induction motor coupled to a pump is operating at normal speed. If one line gets disconnected, the motor stops.
+', solution_md = '**Idea used:** with one line open, the motor runs on the other two lines as a **single-phase** motor. This is called **single phasing**.
+
+1. A single-phase supply gives a pulsating field, which is two fields turning in opposite directions.
+2. At rest the two torques cancel, so the motor cannot **start**.
+3. When it is already running, the forward torque is much larger than the backward torque. So the motor **keeps running**, at a slightly lower speed.
+4. It takes more current from the two healthy lines and gets hot. The overload relay should trip it.
+
+**Trap:** "cannot start" is not the same as "stops". It stalls only when the load is more than the reduced maximum torque.
+
+**Answer: False.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.5')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps14-faults' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.5: unknown topic ps14-faults'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.5: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? In a power system, the 3-phase fault MVA is always higher than the single-line-to-ground fault MVA at a bus.', 'True or false?
+
+In a power system, the 3-phase fault MVA is always higher than the single-line-to-ground fault MVA at a bus.
+', '**Idea used:** compare the two fault currents, using the sequence reactances (fault impedance zero, $X_2 = X_1$).
+
+1. Three-phase fault: $I_{3\phi} = \dfrac{E}{X_1}$.
+2. Line-to-ground fault: $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0} = \dfrac{3E}{2X_1 + X_0}$.
+3. If $X_0 = X_1$, then $I_{LG} = \dfrac{3E}{3X_1} = \dfrac{E}{X_1}$: both are equal.
+4. If $X_0 < X_1$, the line-to-ground fault is the **larger** one. This happens near a generator or transformer with a solidly earthed neutral.
+
+**Example:** $X_1 = X_2 = 0.2$ and $X_0 = 0.05$ pu, $E = 1$. $I_{3\phi} = \dfrac{1}{0.2} = 5$ pu. $I_{LG} = \dfrac{3}{0.45} = 6.67$ pu.
+
+**Trap:** the word "always". On long lines $X_0$ is about 3 times $X_1$, so there the 3-phase fault is usually larger.
+
+**Answer: False.**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? In a power system, the 3-phase fault MVA is always higher than the single-line-to-ground fault MVA at a bus.'), stem_md = 'True or false?
+
+In a power system, the 3-phase fault MVA is always higher than the single-line-to-ground fault MVA at a bus.
+', solution_md = '**Idea used:** compare the two fault currents, using the sequence reactances (fault impedance zero, $X_2 = X_1$).
+
+1. Three-phase fault: $I_{3\phi} = \dfrac{E}{X_1}$.
+2. Line-to-ground fault: $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0} = \dfrac{3E}{2X_1 + X_0}$.
+3. If $X_0 = X_1$, then $I_{LG} = \dfrac{3E}{3X_1} = \dfrac{E}{X_1}$: both are equal.
+4. If $X_0 < X_1$, the line-to-ground fault is the **larger** one. This happens near a generator or transformer with a solidly earthed neutral.
+
+**Example:** $X_1 = X_2 = 0.2$ and $X_0 = 0.05$ pu, $E = 1$. $I_{3\phi} = \dfrac{1}{0.2} = 5$ pu. $I_{LG} = \dfrac{3}{0.45} = 6.67$ pu.
+
+**Trap:** the word "always". On long lines $X_0$ is about 3 times $X_1$, so there the 3-phase fault is usually larger.
+
+**Answer: False.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.6')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps6-medium-line' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.6: unknown topic ps6-medium-line'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.6: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? The charging current of a 400 kV transmission line is more than that of a 220 kV line of the same length.', 'True or false?
+
+The charging current of a 400 kV transmission line is more than that of a 220 kV line of the same length.
+', '**Idea used:** the charging current of a line is $I_c = \omega C V_{ph}$.
+
+1. $\omega$ is the same for both lines.
+2. For the same length, $C$ is nearly the same. The bundled conductors of a 400 kV line make it a little larger.
+3. So $I_c$ goes up with the voltage: $\dfrac{I_{c,400}}{I_{c,220}} \approx \dfrac{400}{220} \approx 1.8$.
+
+**Remember:** the charging MVAr goes as $V^2$, so it is about $1.8^2 \approx 3.3$ times as large. This is why long EHV lines need shunt reactors at light load.
+
+**Answer: True.**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? The charging current of a 400 kV transmission line is more than that of a 220 kV line of the same length.'), stem_md = 'True or false?
+
+The charging current of a 400 kV transmission line is more than that of a 220 kV line of the same length.
+', solution_md = '**Idea used:** the charging current of a line is $I_c = \omega C V_{ph}$.
+
+1. $\omega$ is the same for both lines.
+2. For the same length, $C$ is nearly the same. The bundled conductors of a 400 kV line make it a little larger.
+3. So $I_c$ goes up with the voltage: $\dfrac{I_{c,400}}{I_{c,220}} \approx \dfrac{400}{220} \approx 1.8$.
+
+**Remember:** the charging MVAr goes as $V^2$, so it is about $1.8^2 \approx 3.3$ times as large. This is why long EHV lines need shunt reactors at light load.
+
+**Answer: True.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.6', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.7')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct3-stability' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.7: unknown topic ct3-stability'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.7: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? The closed loop system of the figure is stable if the transfer function $T(s) = \dfrac{C(s)}{R(s)}$ is stable.', 'True or false?
+
+The closed loop system of the figure is stable if the transfer function $T(s) = \dfrac{C(s)}{R(s)}$ is stable.
+
+![R(s) enters a summing point; the output of the summing point goes through G(s) to C(s); C(s) is fed back through H(s) to the minus input of the summing point](fig:q-gate1994-2-7)
+', '**Idea used:** the whole loop is stable only when **all** roots of $1 + G(s)H(s) = 0$, taken before any cancellation, are in the left half plane. When $T(s)$ is simplified, an unstable factor can cancel and disappear from it.
+
+**Example:** $G = \dfrac{s - 2}{s + 1}$ and $H = \dfrac{1}{s - 2}$.
+
+1. $GH = \dfrac{1}{s + 1}$, after cancelling $(s - 2)$.
+2. $T = \dfrac{G}{1 + GH} = \dfrac{(s - 2)/(s + 1)}{(s + 2)/(s + 1)} = \dfrac{s - 2}{s + 2}$. Its only pole is $s = -2$, so $T$ looks stable.
+3. Without cancelling, the characteristic equation is $(s + 1)(s - 2) + (s - 2) = (s - 2)(s + 2) = 0$.
+4. The root $s = +2$ is still there, inside $H$. The signal at the output of $H$ can grow without limit.
+
+So a stable $T(s)$ does not guarantee a stable loop.
+
+**Trap:** when nothing cancels, $T(s)$ does tell the whole story. The statement does not say that nothing cancels.
+
+**Answer: False.**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? The closed loop system of the figure is stable if the transfer function $T(s) = \dfrac{C(s)}{R(s)}$ is stable.'), stem_md = 'True or false?
+
+The closed loop system of the figure is stable if the transfer function $T(s) = \dfrac{C(s)}{R(s)}$ is stable.
+
+![R(s) enters a summing point; the output of the summing point goes through G(s) to C(s); C(s) is fed back through H(s) to the minus input of the summing point](fig:q-gate1994-2-7)
+', solution_md = '**Idea used:** the whole loop is stable only when **all** roots of $1 + G(s)H(s) = 0$, taken before any cancellation, are in the left half plane. When $T(s)$ is simplified, an unstable factor can cancel and disappear from it.
+
+**Example:** $G = \dfrac{s - 2}{s + 1}$ and $H = \dfrac{1}{s - 2}$.
+
+1. $GH = \dfrac{1}{s + 1}$, after cancelling $(s - 2)$.
+2. $T = \dfrac{G}{1 + GH} = \dfrac{(s - 2)/(s + 1)}{(s + 2)/(s + 1)} = \dfrac{s - 2}{s + 2}$. Its only pole is $s = -2$, so $T$ looks stable.
+3. Without cancelling, the characteristic equation is $(s + 1)(s - 2) + (s - 2) = (s - 2)(s + 2) = 0$.
+4. The root $s = +2$ is still there, inside $H$. The signal at the output of $H$ can grow without limit.
+
+So a stable $T(s)$ does not guarantee a stable loop.
+
+**Trap:** when nothing cancels, $T(s)$ does tell the whole story. The statement does not say that nothing cancels.
+
+**Answer: False.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.7', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate1994-2-7', '<svg xmlns="http://www.w3.org/2000/svg" width="413" viewBox="-10.0 -28.7 375.3 131.0" font-family="sans-serif">
+<polyline points="0.0,-0.0 55.2,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="55.2,-0.0 47.8,-3.1 47.8,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="27.6" y="16.5" font-size="13" text-anchor="middle" fill="currentColor">R(s)</text>
+<circle cx="69.0" cy="-0.0" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="82.8,-0.0 138.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="138.0,-0.0 130.6,-3.1 130.6,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="138.0,20.7 211.6,20.7 211.6,-20.7 138.0,-20.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="174.8" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">G(s)</text>
+<polyline points="211.6,-0.0 322.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="322.0,-0.0 314.6,-3.1 314.6,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="342.7" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">C(s)</text>
+<circle cx="266.8" cy="-0.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="266.8,-0.0 266.8,73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="266.8,73.6 211.6,73.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="211.6,73.6 219.0,76.7 219.0,70.5" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="138.0,94.3 211.6,94.3 211.6,52.9 138.0,52.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="174.8" y="78.1" font-size="13" text-anchor="middle" fill="currentColor">H(s)</text>
+<polyline points="138.0,73.6 69.0,73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="69.0,73.6 69.0,13.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="69.0,13.8 65.9,21.2 72.1,21.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="52.9" y="29.8" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.8')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'la-orthogonal-vectors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.8: unknown topic la-orthogonal-vectors'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.8: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot be collinear.', 'True or false?
+
+If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot be collinear.
+', '**Idea used:** two vectors are collinear when one is a number times the other: $u = k\,v$.
+
+1. If $u = k\,v$, then $u - k\,v = 0$ with a coefficient that is not zero.
+2. That is exactly the meaning of linearly **dependent**.
+3. So independent vectors cannot be collinear.
+
+**Example:** $(1, 2)$ and $(2, 4)$ lie on one line and are dependent. $(1, 2)$ and $(2, 1)$ are independent; their determinant is $1\times1 - 2\times2 = -3 \ne 0$.
+
+**Answer: True.**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot be collinear.'), stem_md = 'True or false?
+
+If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot be collinear.
+', solution_md = '**Idea used:** two vectors are collinear when one is a number times the other: $u = k\,v$.
+
+1. If $u = k\,v$, then $u - k\,v = 0$ with a coefficient that is not zero.
+2. That is exactly the meaning of linearly **dependent**.
+3. So independent vectors cannot be collinear.
+
+**Example:** $(1, 2)$ and $(2, 4)$ lie on one line and are dependent. $(1, 2)$ and $(2, 1)$ are independent; their determinant is $1\times1 - 2\times2 = -3 \ne 0$.
+
+**Answer: True.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.8', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.10')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-errors' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.10: unknown topic me1-errors'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.10: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? A precise measurement guarantees accuracy of the measured quantity.', 'True or false?
+
+A precise measurement guarantees accuracy of the measured quantity.
+', '**Idea used:** **precision** means the readings agree with each other. **Accuracy** means the readings are close to the true value.
+
+1. Say the true voltage is 100 V.
+2. A meter reads 95.1, 95.0 and 95.1 V. The readings are very close to each other, so it is precise.
+3. All of them are about 5 V wrong, so it is not accurate. A zero error or a wrong calibration does this.
+
+**Remember:** precision is necessary for accuracy, but it does not guarantee it.
+
+**Answer: False.**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? A precise measurement guarantees accuracy of the measured quantity.'), stem_md = 'True or false?
+
+A precise measurement guarantees accuracy of the measured quantity.
+', solution_md = '**Idea used:** **precision** means the readings agree with each other. **Accuracy** means the readings are close to the true value.
+
+1. Say the true voltage is 100 V.
+2. A meter reads 95.1, 95.0 and 95.1 V. The readings are very close to each other, so it is precise.
+3. All of them are about 5 V wrong, so it is not accurate. A zero error or a wrong calibration does this.
+
+**Remember:** precision is necessary for accuracy, but it does not guarantee it.
+
+**Answer: False.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.10', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.11')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me6-transducers' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.11: unknown topic me6-transducers'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.11: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? A piezo-electric pick-up is an example of an active transducer.', 'True or false?
+
+A piezo-electric pick-up is an example of an active transducer.
+', '**Idea used:** an **active** transducer makes its own electrical output from the quantity measured. A **passive** one needs an outside supply.
+
+1. Pressing a piezo-electric crystal (quartz, Rochelle salt) makes charge appear on its faces.
+2. This gives a voltage without any battery.
+3. So it is active, also called self-generating.
+
+**Remember:** active: thermocouple, piezo-electric crystal, photovoltaic cell, tachogenerator. Passive: strain gauge, RTD, thermistor, LVDT.
+
+**Answer: True.**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? A piezo-electric pick-up is an example of an active transducer.'), stem_md = 'True or false?
+
+A piezo-electric pick-up is an example of an active transducer.
+', solution_md = '**Idea used:** an **active** transducer makes its own electrical output from the quantity measured. A **passive** one needs an outside supply.
+
+1. Pressing a piezo-electric crystal (quartz, Rochelle salt) makes charge appear on its faces.
+2. This gives a voltage without any battery.
+3. So it is active, also called self-generating.
+
+**Remember:** active: thermocouple, piezo-electric crystal, photovoltaic cell, tachogenerator. Passive: strain gauge, RTD, thermistor, LVDT.
+
+**Answer: True.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.11', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.12')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad7-filters-oscillators' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.12: unknown topic ad7-filters-oscillators'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.12: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? A practical R-C sinusoidal oscillator is built using a positive feedback amplifier with a closed loop-gain slightly less than unity.', 'True or false?
+
+A practical R-C sinusoidal oscillator is built using a positive feedback amplifier with a closed loop-gain slightly less than unity.
+', '**Idea used:** Barkhausen''s condition. For steady oscillation the gain once round the loop is $A\beta = 1$ and the phase shift is $0°$.
+
+1. If $A\beta < 1$, the signal is smaller after each trip round the loop, so the oscillation **dies out**.
+2. If $A\beta = 1$ exactly, it just continues. But parts drift, so this cannot be held.
+3. A practical oscillator makes $A\beta$ **slightly more than 1**. The oscillation starts from noise and grows, and the non-linearity of the amplifier then limits it.
+
+**Example:** a Wien bridge has $\beta = \dfrac13$, so the amplifier gain is set a little above 3.
+
+**Trap:** the statement is right except for one word: "less" should be "more".
+
+**Answer: False.**
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1994-q2.12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? A practical R-C sinusoidal oscillator is built using a positive feedback amplifier with a closed loop-gain slightly less than unity.'), stem_md = 'True or false?
+
+A practical R-C sinusoidal oscillator is built using a positive feedback amplifier with a closed loop-gain slightly less than unity.
+', solution_md = '**Idea used:** Barkhausen''s condition. For steady oscillation the gain once round the loop is $A\beta = 1$ and the phase shift is $0°$.
+
+1. If $A\beta < 1$, the signal is smaller after each trip round the loop, so the oscillation **dies out**.
+2. If $A\beta = 1$ exactly, it just continues. But parts drift, so this cannot be held.
+3. A practical oscillator makes $A\beta$ **slightly more than 1**. The oscillation starts from noise and grows, and the non-linearity of the amplifier then limits it.
+
+**Example:** a Wien bridge has $\beta = \dfrac13$, so the amplifier gain is set a little above 3.
+
+**Trap:** the statement is right except for one word: "less" should be "more".
+
+**Answer: False.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1994-q2.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
+  SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q2.13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '2.13')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad7-circuits' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.13: unknown topic ad7-circuits'; END IF;
+  IF qid IS NULL THEN
+    IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q2.13: no skeleton row, give a topic'; END IF;
+    INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'True or false? An analog comparator is a high-gain amplifier whose output is always either in positive or in negative saturation.', 'True or false?
+
+An analog comparator is a high-gain amplifier whose output is always either in positive or in negative saturation.
+', '**Idea used:** a comparator is an op-amp used without negative feedback, so its full open-loop gain works on the input difference.
+
+1. Take a gain of $10^5$ and a supply of $\pm15$ V.
+2. The output saturates when the difference is only $\dfrac{15}{10^5} = 0.15$ mV.
+3. Any real difference is larger than this. So the output is at $+V_{sat}$ when $v_+ > v_-$ and at $-V_{sat}$ when $v_+ < v_-$.
+
+**Remember:** it only passes through the values in between for a moment, while it switches.
+
+**Answer: True.**
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q2.13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'True or false? An analog comparator is a high-gain amplifier whose output is always either in positive or in negative saturation.'), stem_md = 'True or false?
+
+An analog comparator is a high-gain amplifier whose output is always either in positive or in negative saturation.
+', solution_md = '**Idea used:** a comparator is an op-amp used without negative feedback, so its full open-loop gain works on the input difference.
+
+1. Take a gain of $10^5$ and a supply of $\pm15$ V.
+2. The output saturates when the difference is only $\dfrac{15}{10^5} = 0.15$ mV.
+3. Any real difference is larger than this. So the output is at $+V_{sat}$ when $v_+ > v_-$ and at $-V_{sat}$ when $v_+ < v_-$.
+
+**Remember:** it only passes through the values in between for a moment, while it switches.
+
+**Answer: True.**
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q2.13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '2.13', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'True', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'False', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1995-q1.4';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id

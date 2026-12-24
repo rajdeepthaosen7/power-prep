@@ -6,7 +6,8 @@
 # Already in chapter files, so not here: 1.14.
 # Read again from an enlarged scan on 24 Dec 2026 and added: 1.15, 1.20, 3.1, 3.4, 4.15 (1.8 is in Power Systems Ch7, as EI/PED 2024 Q84).
 # Left out: 1.11 (in the drawn options the poles and the zeros look the same in our scan);
-#   Q2 (true/false with a written reason: no single-answer form); 3.3 (two of the functions fit none of the drawn plots),
+#   Q2: 2.9 (Fortran), 2.14 and 2.15 (can be argued both ways); the other twelve true/false statements are in, with two options;
+#   3.3 (two of the functions fit none of the drawn plots),
 #   3.5 (more than one fitting item).
 # Mathematics is in the maths book (content/engineering-maths), so not here: 1.12, 1.13, 4.9, 4.11.
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.18, 4.16.
@@ -749,3 +750,304 @@ questions:
       **Trap:** if you miss the resistor to ground, you average only two voltages and get 1.5 V.
 
       **Answer: 1 V.**
+  - n: "2.1"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ec4-superposition
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      Superposition principle is not applicable to a network containing time-varying resistors.
+    options:
+      - {label: A, md: 'True'}
+      - {label: B, md: 'False', correct: true}
+    solution: |
+      **Idea used:** superposition needs a **linear** network. It does not need the elements to be constant in time.
+
+      1. A time-varying resistor still obeys $v(t) = R(t)\,i(t)$.
+      2. At any instant $R(t)$ is just a number that does not depend on $i$. So doubling $i$ doubles $v$: the element is linear.
+      3. For two currents: $R(t)(i_1 + i_2) = R(t)\,i_1 + R(t)\,i_2$. The effects add, so superposition works.
+
+      **Trap:** mixing up "time-varying" and "non-linear". Superposition fails for a diode, whose $v$–$i$ law is curved.
+
+      **Answer: False.**
+  - n: "2.2"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ef1-del-operator
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours. Our copy prints the del sign upside down, as Δ. It is written here as ∇ (the curl).'
+    stem: |
+      True or false?
+
+      In an electrostatic field, $\nabla \times \vec E = 0$.
+    options:
+      - {label: A, md: 'True', correct: true}
+      - {label: B, md: 'False'}
+    solution: |
+      **Idea used:** the curl measures how much a field "goes round". Charges at rest make field lines that start on + and end on −. They never close on themselves.
+
+      1. The work done in taking a charge round any closed path in an electrostatic field is zero: $\oint \vec E\cdot d\vec l = 0$.
+      2. By Stokes' theorem this means $\nabla \times \vec E = 0$ everywhere.
+      3. This is why we can write $\vec E = -\nabla V$: the curl of a gradient is always zero.
+
+      **Remember:** when the magnetic field changes with time, $\nabla \times \vec E = -\dfrac{\partial \vec B}{\partial t}$, which is not zero.
+
+      **Answer: True.**
+  - n: "2.3"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ef4-faraday
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      Static magnetic fields induce currents in closed conducting loops.
+    options:
+      - {label: A, md: 'True'}
+      - {label: B, md: 'False', correct: true}
+    solution: |
+      **Idea used:** Faraday's law. An emf appears only when the flux through the loop **changes**: $e = -\dfrac{d\Phi}{dt}$.
+
+      1. A static field does not change with time.
+      2. With the loop at rest, the flux $\Phi$ is constant, so $\dfrac{d\Phi}{dt} = 0$.
+      3. No emf means no induced current.
+
+      **Trap:** a static field *can* induce a current if the loop moves, turns or changes its area. The static field by itself does not.
+
+      **Answer: False.**
+  - n: "2.4"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em6-single-phase
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      A 3-phase induction motor coupled to a pump is operating at normal speed. If one line gets disconnected, the motor stops.
+    options:
+      - {label: A, md: 'True'}
+      - {label: B, md: 'False', correct: true}
+    solution: |
+      **Idea used:** with one line open, the motor runs on the other two lines as a **single-phase** motor. This is called **single phasing**.
+
+      1. A single-phase supply gives a pulsating field, which is two fields turning in opposite directions.
+      2. At rest the two torques cancel, so the motor cannot **start**.
+      3. When it is already running, the forward torque is much larger than the backward torque. So the motor **keeps running**, at a slightly lower speed.
+      4. It takes more current from the two healthy lines and gets hot. The overload relay should trip it.
+
+      **Trap:** "cannot start" is not the same as "stops". It stalls only when the load is more than the reduced maximum torque.
+
+      **Answer: False.**
+  - n: "2.5"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ps14-faults
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      In a power system, the 3-phase fault MVA is always higher than the single-line-to-ground fault MVA at a bus.
+    options:
+      - {label: A, md: 'True'}
+      - {label: B, md: 'False', correct: true}
+    solution: |
+      **Idea used:** compare the two fault currents, using the sequence reactances (fault impedance zero, $X_2 = X_1$).
+
+      1. Three-phase fault: $I_{3\phi} = \dfrac{E}{X_1}$.
+      2. Line-to-ground fault: $I_{LG} = \dfrac{3E}{X_1 + X_2 + X_0} = \dfrac{3E}{2X_1 + X_0}$.
+      3. If $X_0 = X_1$, then $I_{LG} = \dfrac{3E}{3X_1} = \dfrac{E}{X_1}$: both are equal.
+      4. If $X_0 < X_1$, the line-to-ground fault is the **larger** one. This happens near a generator or transformer with a solidly earthed neutral.
+
+      **Example:** $X_1 = X_2 = 0.2$ and $X_0 = 0.05$ pu, $E = 1$. $I_{3\phi} = \dfrac{1}{0.2} = 5$ pu. $I_{LG} = \dfrac{3}{0.45} = 6.67$ pu.
+
+      **Trap:** the word "always". On long lines $X_0$ is about 3 times $X_1$, so there the 3-phase fault is usually larger.
+
+      **Answer: False.**
+  - n: "2.6"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ps6-medium-line
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      The charging current of a 400 kV transmission line is more than that of a 220 kV line of the same length.
+    options:
+      - {label: A, md: 'True', correct: true}
+      - {label: B, md: 'False'}
+    solution: |
+      **Idea used:** the charging current of a line is $I_c = \omega C V_{ph}$.
+
+      1. $\omega$ is the same for both lines.
+      2. For the same length, $C$ is nearly the same. The bundled conductors of a 400 kV line make it a little larger.
+      3. So $I_c$ goes up with the voltage: $\dfrac{I_{c,400}}{I_{c,220}} \approx \dfrac{400}{220} \approx 1.8$.
+
+      **Remember:** the charging MVAr goes as $V^2$, so it is about $1.8^2 \approx 3.3$ times as large. This is why long EHV lines need shunt reactors at light load.
+
+      **Answer: True.**
+  - n: "2.7"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ct3-stability
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      The closed loop system of the figure is stable if the transfer function $T(s) = \dfrac{C(s)}{R(s)}$ is stable.
+
+      ![R(s) enters a summing point; the output of the summing point goes through G(s) to C(s); C(s) is fed back through H(s) to the minus input of the summing point](fig:q-gate1994-2-7)
+    options:
+      - {label: A, md: 'True'}
+      - {label: B, md: 'False', correct: true}
+    solution: |
+      **Idea used:** the whole loop is stable only when **all** roots of $1 + G(s)H(s) = 0$, taken before any cancellation, are in the left half plane. When $T(s)$ is simplified, an unstable factor can cancel and disappear from it.
+
+      **Example:** $G = \dfrac{s - 2}{s + 1}$ and $H = \dfrac{1}{s - 2}$.
+
+      1. $GH = \dfrac{1}{s + 1}$, after cancelling $(s - 2)$.
+      2. $T = \dfrac{G}{1 + GH} = \dfrac{(s - 2)/(s + 1)}{(s + 2)/(s + 1)} = \dfrac{s - 2}{s + 2}$. Its only pole is $s = -2$, so $T$ looks stable.
+      3. Without cancelling, the characteristic equation is $(s + 1)(s - 2) + (s - 2) = (s - 2)(s + 2) = 0$.
+      4. The root $s = +2$ is still there, inside $H$. The signal at the output of $H$ can grow without limit.
+
+      So a stable $T(s)$ does not guarantee a stable loop.
+
+      **Trap:** when nothing cancels, $T(s)$ does tell the whole story. The statement does not say that nothing cancels.
+
+      **Answer: False.**
+  - n: "2.8"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: la-orthogonal-vectors
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      If two vectors $u$ and $v$ in a plane are linearly independent, then they cannot be collinear.
+    options:
+      - {label: A, md: 'True', correct: true}
+      - {label: B, md: 'False'}
+    solution: |
+      **Idea used:** two vectors are collinear when one is a number times the other: $u = k\,v$.
+
+      1. If $u = k\,v$, then $u - k\,v = 0$ with a coefficient that is not zero.
+      2. That is exactly the meaning of linearly **dependent**.
+      3. So independent vectors cannot be collinear.
+
+      **Example:** $(1, 2)$ and $(2, 4)$ lie on one line and are dependent. $(1, 2)$ and $(2, 1)$ are independent; their determinant is $1\times1 - 2\times2 = -3 \ne 0$.
+
+      **Answer: True.**
+  - n: "2.10"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me1-errors
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      A precise measurement guarantees accuracy of the measured quantity.
+    options:
+      - {label: A, md: 'True'}
+      - {label: B, md: 'False', correct: true}
+    solution: |
+      **Idea used:** **precision** means the readings agree with each other. **Accuracy** means the readings are close to the true value.
+
+      1. Say the true voltage is 100 V.
+      2. A meter reads 95.1, 95.0 and 95.1 V. The readings are very close to each other, so it is precise.
+      3. All of them are about 5 V wrong, so it is not accurate. A zero error or a wrong calibration does this.
+
+      **Remember:** precision is necessary for accuracy, but it does not guarantee it.
+
+      **Answer: False.**
+  - n: "2.11"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me6-transducers
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      A piezo-electric pick-up is an example of an active transducer.
+    options:
+      - {label: A, md: 'True', correct: true}
+      - {label: B, md: 'False'}
+    solution: |
+      **Idea used:** an **active** transducer makes its own electrical output from the quantity measured. A **passive** one needs an outside supply.
+
+      1. Pressing a piezo-electric crystal (quartz, Rochelle salt) makes charge appear on its faces.
+      2. This gives a voltage without any battery.
+      3. So it is active, also called self-generating.
+
+      **Remember:** active: thermocouple, piezo-electric crystal, photovoltaic cell, tachogenerator. Passive: strain gauge, RTD, thermistor, LVDT.
+
+      **Answer: True.**
+  - n: "2.12"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ad7-filters-oscillators
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      A practical R-C sinusoidal oscillator is built using a positive feedback amplifier with a closed loop-gain slightly less than unity.
+    options:
+      - {label: A, md: 'True'}
+      - {label: B, md: 'False', correct: true}
+    solution: |
+      **Idea used:** Barkhausen's condition. For steady oscillation the gain once round the loop is $A\beta = 1$ and the phase shift is $0°$.
+
+      1. If $A\beta < 1$, the signal is smaller after each trip round the loop, so the oscillation **dies out**.
+      2. If $A\beta = 1$ exactly, it just continues. But parts drift, so this cannot be held.
+      3. A practical oscillator makes $A\beta$ **slightly more than 1**. The oscillation starts from noise and grows, and the non-linearity of the amplifier then limits it.
+
+      **Example:** a Wien bridge has $\beta = \dfrac13$, so the amplifier gain is set a little above 3.
+
+      **Trap:** the statement is right except for one word: "less" should be "more".
+
+      **Answer: False.**
+  - n: "2.13"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad7-circuits
+    status: REVIEWED
+    key_note: 'The paper asks "TRUE or FALSE, with a short reason for FALSE". The two options here are ours.'
+    stem: |
+      True or false?
+
+      An analog comparator is a high-gain amplifier whose output is always either in positive or in negative saturation.
+    options:
+      - {label: A, md: 'True', correct: true}
+      - {label: B, md: 'False'}
+    solution: |
+      **Idea used:** a comparator is an op-amp used without negative feedback, so its full open-loop gain works on the input difference.
+
+      1. Take a gain of $10^5$ and a supply of $\pm15$ V.
+      2. The output saturates when the difference is only $\dfrac{15}{10^5} = 0.15$ mV.
+      3. Any real difference is larger than this. So the output is at $+V_{sat}$ when $v_+ > v_-$ and at $-V_{sat}$ when $v_+ < v_-$.
+
+      **Remember:** it only passes through the values in between for a moment, while it switches.
+
+      **Answer: True.**
