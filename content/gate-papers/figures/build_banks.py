@@ -2930,6 +2930,24 @@ def pe7_kramer():
     save("pe7-kramer", svg(660, 195, *g))
 
 
+@fig("pe7-im-circuit", PE7)
+def pe7_im_circuit():
+    """Lesson figure: per-phase equivalent circuit of an induction motor (magnetising branch left out) fed at frequency f;
+    both leakage reactances are scaled by k = f / f_rated."""
+    t, b = 50, 170
+    g = [vsrc(40, 110), ln(40, 96, 40, t), ln(40, 124, 40, b), _lab(18, 110, "V", size=13, italic=True, anchor="end"),
+         ln(40, t, 80, t), zig(80, t, 150, t), _lab(115, t - 20, "R_1", size=12, italic=True),
+         ln(150, t, 170, t), bumps(170, t, 240, n=4), _lab(205, t - 24, "j k X_1", size=12, italic=True),
+         ln(240, t, 290, t), dot(290, t), ln(290, t, 320, t), bumps(320, t, 390, n=4), _lab(355, t - 24, "j k X_2′", size=12, italic=True),
+         ln(390, t, 440, t), zig(440, t, 440, b), _lab(456, 110, "R_2′ / s", size=12, italic=True, anchor="start"),
+         ln(40, b, 440, b), dot(290, b), ln(290, t + 8, 290, b - 8, dash=True),
+         _lab(298, 100, "E", size=12, italic=True, anchor="start"), _lab(298, 118, "(air gap)", size=11, anchor="start"),
+         arrowto(60, t - 14, 76, t - 14, size=5), _lab(58, t - 14, "I", size=12, italic=True, anchor="end")]
+    g += [_lab(10, 198, "k = f / f_{rated}: both reactances grow with the frequency; the resistances do not", size=12, anchor="start"),
+          _lab(10, 216, "magnetising branch left out (its current is small)", size=11, anchor="start")]
+    save("pe7-im-circuit", svg(540, 230, '<g transform="translate(20,0)">' + "\n".join(g) + "</g>"))
+
+
 @fig("q-gate2008-61", PE7)
 def g2008_61():
     """GATE 2008 Q61: 230 V 50 Hz single-phase full bridge; output Io through L, 2 ohm and a 150 V battery (+ at the bottom)."""
