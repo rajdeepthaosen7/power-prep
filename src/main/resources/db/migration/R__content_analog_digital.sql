@@ -4659,6 +4659,7 @@ Two of the above relations are as per De Morgan''s law. They are
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '43', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4720,6 +4721,7 @@ $0101011$
 **Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0101010', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4777,6 +4779,7 @@ $00000110 = 6$
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '250', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4810,6 +4813,7 @@ $00000110 = 6$
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0011 1011', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4843,6 +4847,7 @@ $00000110 = 6$
 **Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'EF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4876,6 +4881,7 @@ $00000110 = 6$
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'one bit only', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4909,6 +4915,7 @@ $00000110 = 6$
 **Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0 to 255', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4946,6 +4953,7 @@ $00000110 = 6$
 **Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'high if all of its inputs are high', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4983,6 +4991,7 @@ $00000110 = 6$
 **Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0, 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5020,6 +5029,7 @@ $00000110 = 6$
 **Answer: (D).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'OR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5053,6 +5063,7 @@ $00000110 = 6$
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'connect both inputs together', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5086,6 +5097,7 @@ $00000110 = 6$
 **Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5119,6 +5131,7 @@ $00000110 = 6$
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'all inputs are 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5156,6 +5169,7 @@ $00000110 = 6$
 **Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\bar A$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5189,6 +5203,7 @@ $00000110 = 6$
 **Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5222,6 +5237,7 @@ $00000110 = 6$
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\bar A + \bar B + \bar C$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5255,6 +5271,7 @@ $00000110 = 6$
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$AB\bar C$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5288,6 +5305,7 @@ $00000110 = 6$
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\prod M(0, 2, 5, 7)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5321,6 +5339,7 @@ $00000110 = 6$
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '00, 01, 10, 11', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5354,6 +5373,7 @@ $00000110 = 6$
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5403,6 +5423,7 @@ $\bar B\bar D$
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\bar B\bar D$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5436,6 +5457,7 @@ $\bar B\bar D$
 **Answer: (C).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'always taken as 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5469,6 +5491,7 @@ $\bar B\bar D$
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '65', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5526,6 +5549,7 @@ bit 1
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.011', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5559,6 +5583,7 @@ bit 1
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'AND–OR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5592,6 +5617,7 @@ bit 1
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5625,6 +5651,7 @@ bit 1
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$XY + \bar XZ$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5658,6 +5685,7 @@ bit 1
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5691,6 +5719,7 @@ bit 1
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$A + \bar B + \bar C$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5724,6 +5753,7 @@ bit 1
 **Answer: (B).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -5757,6 +5787,7 @@ bit 1
 **Answer: (A).**
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
+  DELETE FROM question_source WHERE question_id = qid;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$A + B$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
