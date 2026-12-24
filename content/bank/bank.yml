@@ -59,7 +59,7 @@ papers:
 - {source: AEPHE-2024, file: 'Google Drive (dump) and owner''s PC (dump/ folder): Elect_Engg_AE_PHE_28_2023_14062024.pdf', total: 100, note: No official answer key in hand; answers are solved by us.}
 - {source: JEPHE-2025, file: 'Google Drive (dump) and owner''s PC (dump/ folder): JE_PHE_Elec_QP_27_2025.pdf', total: 100, note: 'Answers checked against the APSC provisional key (content/official-keys/jephe.json, series A).'}
 - {source: UTO-2025, file: 'Google Drive (dump) and owner''s PC (dump/ folder): UTO_Elect_Engg_Question_Paper_29_2025.pdf', total: 100, note: 'Answers checked against the APSC provisional key (content/official-keys/uto.json, series A).'}
-- {source: EIPED-2024, file: 'Google Drive (dump) and owner''s PC (dump/ folder): GS&EI_ElectEngg_14_2024_16012025.pdf', total: 100, note: 'Q1-30 are General Studies (not written yet); Q31-100 are electrical. No official answer key in hand; every answer is our own solution (status UNVERIFIED).'}
+- {source: EIPED-2024, file: 'Google Drive (dump) and owner''s PC (dump/ folder): GS&EI_ElectEngg_14_2024_16012025.pdf', total: 100, note: 'Q1-30 are General Studies, Q31-100 electrical. No official answer key in hand; every answer is our own solution (status UNVERIFIED).'}
 - {source: FOREST-2025, file: 'Google Drive (dump) and owner''s PC (dump/ folder): Forest_Ranger_Elec_Engg_QP_22_2025.pdf', total: 100, note: 'No official answer key in hand; every answer is our own solution (status UNVERIFIED).'}
 - {source: ESE-2017, file: No copy stored, note: Only questions found to match ours are listed.}
 - {source: ESE-2018, file: No copy stored, note: Only questions found to match ours are listed.}

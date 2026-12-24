@@ -1,0 +1,164 @@
+# APSC EI/PED 2024 paper (Q1-Q30, General Studies part) questions of this chapter.
+# No official answer key in hand: answers are our own, with news facts checked against official sources (status UNVERIFIED).
+- key: eiped-2024-23
+  topic: gs-re-logic
+  sources:
+  - code: EIPED-2024
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In the midterm examination, Rabin and Rubul scored more than Haren. Paban scored more than Rubul in the same examination. Based on the above information, one concludes that among Rabin, Rubul, Haren and Paban, Haren's score is the lowest.
+
+    Identify the nature of the conclusion.
+  options:
+  - label: A
+    md: The conclusion is true
+    correct: true
+  - label: B
+    md: The conclusion is false
+  - label: C
+    md: The conclusion is uncertain
+  - label: D
+    md: Data are not sufficient to arrive at a conclusion
+  solution: |
+    **Steps:** Rabin > Haren and Rubul > Haren. Paban > Rubul > Haren. So all three scored more than Haren, and Haren is the lowest: the conclusion is true **(A)**.
+- key: eiped-2024-24
+  topic: gs-re-logic
+  sources:
+  - code: EIPED-2024
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements:
+
+    (i). While going out for morning walk, Mr. Bhuyan took the umbrella with him after checking the weather report.
+    (ii). Anticipating a traffic congestion on account of the scheduled protest rally of the local trade union, Mr. Gupta decided to leave the office early.
+    (iii). Mr. Borah bought a particular brand of smartphone after referring to several favourable reviews posted by satisfied customers.
+    (iv). Mr. Das usually buys lottery tickets on Sunday because one of his close friends had told him that Sunday is his lucky day.
+
+    Identify the speculative activity from those narrated above from the codes given below.
+  options:
+  - label: A
+    md: (i)
+  - label: B
+    md: (ii)
+  - label: C
+    md: (iii)
+  - label: D
+    md: (iv)
+    correct: true
+  solution: |
+    **Idea:** a speculative act rests on a guess with no evidence behind it.
+
+    **Steps:** (i), (ii) and (iii) are based on information (a weather report, a known rally, reviews). Buying lottery tickets because a friend called Sunday a lucky day rests on no evidence at all **(D)**.
+- key: eiped-2024-25
+  topic: gs-re-series
+  sources:
+  - code: EIPED-2024
+    q: '25'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Identify the missing letter from the codes given below:
+
+    | P | M | J |
+    |---|---|---|
+    | Y | V | S |
+    | H | E | ? |
+  options:
+  - label: A
+    md: A
+  - label: B
+    md: B
+    correct: true
+  - label: C
+    md: C
+  - label: D
+    md: D
+  solution: |
+    **Idea:** look at the letter positions in each row.
+
+    **Steps:** P(16) → M(13) → J(10) and Y(25) → V(22) → S(19): each step goes back 3. H(8) → E(5) → B(2). The missing letter is **B (B)**.
+- key: eiped-2024-29
+  topic: gs-re-logic
+  sources:
+  - code: EIPED-2024
+    q: '29'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    There are twenty people working in an office. The first group of five people works between 8 AM and 2 PM. The second group of ten people works between 10 AM to 4 PM. The third group of five people works between 12 noon to 6 PM. There are three computers in the office which all employees frequently use. During which of the following hours, the computers are likely to be used most?
+  options:
+  - label: A
+    md: 1 PM to 3 PM
+  - label: B
+    md: 12 noon to 2 PM
+    correct: true
+  - label: C
+    md: 2 PM to 4 PM
+  - label: D
+    md: Cannot be ascertained
+  solution: |
+    **Idea:** the computers are busiest when the most people are in the office.
+
+    **Steps:** from 12 noon to 2 PM all three groups overlap, so all 20 people are present **(B)**. From 2 PM to 4 PM only the second and third groups (15 people) are there.
+- key: eiped-2024-30
+  topic: gs-re-logic
+  sources:
+  - code: EIPED-2024
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Read the following statements and conclusions carefully. Select the set of conclusions which logically follows from the given statements. Choose the correct option from the codes given below:
+
+    Statements:
+    1. Some cubes are squares.
+    2. All squares are circles.
+
+    Conclusions:
+    (a) All cubes are circles.
+    (b) Some circles are cubes.
+    (c) Some circles are squares.
+    (d) All squares are cubes.
+  options:
+  - label: A
+    md: Only conclusion (a) follows
+  - label: B
+    md: Conclusions (a), (b) and (c) follow
+  - label: C
+    md: Only conclusions (b) and (c) follow
+    correct: true
+  - label: D
+    md: Conclusions (c) and (d) follow
+  solution: |
+    **Idea:** use Venn diagrams.
+
+    **Steps:**
+    1. The cubes that are squares are also circles, so some circles are cubes: (b) follows.
+    2. All squares are circles, so some circles are squares: (c) follows.
+    3. Nothing says all cubes are squares or all squares are cubes, so (a) and (d) do not follow.
+
+    So **(C)**.

@@ -1,0 +1,244 @@
+# APSC EI/PED 2024 paper (Q1-Q30, General Studies part) questions of this chapter.
+# No official answer key in hand: answers are our own, with news facts checked against official sources (status UNVERIFIED).
+- key: eiped-2024-4
+  topic: gs-as-schemes
+  sources:
+  - code: EIPED-2024
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding 'Mission Basundhara' launched by the Government of Assam:
+
+    (i). It is a flagship programme launched by the Revenue and Disaster Management Department.
+    (ii). Its aim is to ensure employment generation in the State.
+    (iii). It aims to make land revenue services more accessible to citizens.
+    (iv). It is a programme designed to ensure sustainable development of the tea gardens.
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: (i) and (ii) are correct
+  - label: B
+    md: (i) and (iii) are correct
+    correct: true
+  - label: C
+    md: (ii) and (iv) are correct
+  - label: D
+    md: (i) and (iv) are correct
+  solution: |
+    **Idea:** Mission Basundhara (launched in 2021, with Basundhara 2.0 and 3.0 later) is the Revenue and Disaster Management Department's drive to clear land-record work.
+
+    **Steps:** it lets people apply online for land services such as mutation, partition, conversion and settlement, so (i) and (iii) are true **(B)**. It is not an employment or tea-garden programme.
+- key: eiped-2024-6
+  topic: gs-as-after-1947
+  sources:
+  - code: EIPED-2024
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements is/are **not correct** with regard to National Register of Citizens, Assam:
+
+    (i). The present NRC has its root in the Assam Accord signed in the year 1985.
+    (ii). The NRC is a list of all the legal citizens of Assam.
+    (iii). NRC updation basically means the process of enlisting the names of citizens based on Electoral Rolls up to 1971 and 1951 NRC.
+    (iv). The NRC is governed by the National Register of Citizens Act, 1985.
+
+    Select the statement/statements which is/are **not correct**.
+  options:
+  - label: A
+    md: (i) only
+  - label: B
+    md: (iii) and (iv)
+  - label: C
+    md: (i) and (iii)
+  - label: D
+    md: (iv) only
+    correct: true
+  solution: |
+    **Idea:** the NRC update in Assam follows the Assam Accord's cut-off date of 24 March 1971, using the 1951 NRC and electoral rolls up to 1971 as "legacy data".
+
+    **Steps:** (i), (ii) and (iii) describe it correctly. There is no "National Register of Citizens Act, 1985": the NRC works under the Citizenship Act, 1955 and the Citizenship (Registration of Citizens and Issue of National Identity Cards) Rules, 2003. So only (iv) is not correct **(D)**.
+- key: eiped-2024-7
+  topic: gs-as-ca-culture
+  sources:
+  - code: EIPED-2024
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Match the pairs given below and choose the correct match from the codes given below:
+
+    | Names (Sportsperson) | Sports associated with |
+    |---|---|
+    | (a) Jamuna Boro | (i) Cricket |
+    | (b) Nayanmoni Saikia | (ii) Boxing |
+    | (c) Jintimani Kalita | (iii) Athletics |
+    | (d) Amlan Borgohain | (iv) Lawn Ball |
+  options:
+  - label: A
+    md: (a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)
+  - label: B
+    md: (a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)
+  - label: C
+    md: (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)
+    correct: true
+  - label: D
+    md: (a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)
+  solution: |
+    **Idea:** four sportspersons from Assam.
+
+    **Steps:** Jamuna Boro is a boxer (world championship medallist); Nayanmoni Saikia won gold in women's fours lawn bowls at the 2022 Commonwealth Games; Jintimani Kalita is a cricketer (Assam, Mumbai Indians in the WPL); Amlan Borgohain is a sprinter (athletics). So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(C)**.
+- key: eiped-2024-9
+  topic: gs-as-culture
+  sources:
+  - code: EIPED-2024
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    List-I gives the names of persons associated with music and List-II gives the names of musical instruments. Match List-I and List-II and select the correct match from the codes given below:
+
+    | List-I | List-II |
+    |---|---|
+    | (a) Tanmoy Bose | (i) Classical Vocalist |
+    | (b) Indira P. P. Bora | (ii) Flutist |
+    | (c) Prabhat Sharma | (iii) Tabla |
+    | (d) Parween Sultana | (iv) Classical Dance |
+  options:
+  - label: A
+    md: (a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)
+    correct: true
+  - label: B
+    md: (a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)
+  - label: C
+    md: (a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)
+  - label: D
+    md: (a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)
+  solution: |
+    **Idea:** match each artist with the art they are known for.
+
+    **Steps:** Tanmoy Bose is a tabla player; Indira P. P. Bora is a classical dancer (Sattriya and Bharatanatyam); Prabhat Sharma is a flautist from Assam; Parween Sultana is a Hindustani classical vocalist born in Nagaon, Assam. So **(A)**.
+- key: eiped-2024-10
+  topic: gs-as-culture
+  sources:
+  - code: EIPED-2024
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following awards were conferred on Dr. Bhupen Hazarika?
+
+    (i). Dada Saheb Phalke Award
+    (ii). Bharat Ratna
+    (iii). Padma Bhushan
+    (iv). Padma Vibhushan
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: (i), (ii) and (iii) are correct
+  - label: B
+    md: (i), (ii) and (iv) are correct
+  - label: C
+    md: (ii), (iii) and (iv) are correct
+  - label: D
+    md: All are correct
+    correct: true
+  solution: |
+    **Idea:** Bhupen Hazarika (1926-2011), the bard of the Brahmaputra.
+
+    **Steps:** he received the Dadasaheb Phalke Award (1992), the Padma Bhushan (2001), the Padma Vibhushan (2012, after his death) and the Bharat Ratna (2019). All four **(D)**.
+- key: eiped-2024-15
+  topic: gs-as-literature
+  sources:
+  - code: EIPED-2024
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Assamese language has been declared as a Dhrupadi language. Consequent to this declaration, the Union Government is required to
+
+    (i). offer financial grant to universities in other countries to open study centres to popularize the language
+    (ii). institute professional chair in all central universities
+    (iii). institute two international awards in the language
+    (iv). take necessary steps to provide safeguard to the language
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: (i), (ii) and (iii) are correct
+  - label: B
+    md: (ii), (iii) and (iv) are correct
+    correct: true
+  - label: C
+    md: (i), (iii) and (iv) are correct
+  - label: D
+    md: All of the above are correct
+  solution: |
+    **Idea:** "Dhrupadi" means classical. Assamese, with Marathi, Pali, Prakrit and Bengali, was declared a classical language on 3 October 2024.
+
+    **Steps:**
+    1. The Ministry of Education's list of benefits: two major international awards every year for eminent scholars, a Centre of Excellence for studies in the language, and professional chairs for classical languages in central universities. So (ii) and (iii) are true.
+    2. Grants to foreign universities (i) are not part of the scheme, so every option with (i) is out. That leaves **(B)**, which reads (iv) as the general duty to protect and promote the language.
+
+    **Note:** (iv) is not one of the listed benefits in so many words; (B) is the only option without the false statement (i).
+- key: eiped-2024-20
+  topic: gs-as-schemes
+  sources:
+  - code: EIPED-2024
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements and select the statement/statements which is/are **not correct**:
+
+    (i). e-Prastuti is a project by the National Information Centre, Assam, to standardize and digitize Government Websites and public administration system.
+    (ii). e-Prastuti ensures uniformity in all Assam Government Websites.
+    (iii). e-Prastuti ensures consistent, accurate and updated content in the Government Websites.
+    (iv). e-Prastuti ensures upgradation of Website development skills of Government employees through training and workshop.
+  options:
+  - label: A
+    md: Only (i)
+    correct: true
+  - label: B
+    md: Only (i) and (ii)
+  - label: C
+    md: (i), (ii) and (iii)
+  - label: D
+    md: (ii), (iii) and (iv)
+  solution: |
+    **Idea:** ePrastuti is the Government of Assam's flagship project to standardise the websites of all its departments, districts and bodies on one website framework (nodal department: Information Technology; built by NIC Assam).
+
+    **Steps:**
+    1. Uniform websites (ii), regularly updated content (iii) and training of master trainers and content managers through workshops (iv) are what the project's own guidelines describe.
+    2. (i) is the odd one out: it is a state government project about websites, not a project to digitise the public administration system. So only (i) is not correct **(A)**.
