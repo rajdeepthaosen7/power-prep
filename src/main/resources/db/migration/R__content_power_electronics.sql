@@ -12432,7 +12432,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="71.0" y="268.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">S off: L<tspan baseline-shift="sub" font-size="9">a</tspan> pushes the current through D into V<tspan baseline-shift="sub" font-size="9">s</tspan></text>
 </svg>
 ', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-ac-drives'), 1, 'Induction and synchronous motor drives', 'Most motors in the world are induction motors: rugged, cheap, with no brushes or commutator. Their one weakness is speed control. Connected to the mains they run at almost one fixed speed, just below synchronous speed. Power electronics fixed that weakness, and today a variable frequency drive running an induction motor has replaced the dc drive in most new plants. This note looks at the induction motor from the converter''s side: which converter is connected where, what it changes inside the motor, and why. The motor''s own theory (slip, the torque curve, V/f, slip power) is taught in Electrical Machines → *Speed control*; here we recall only what each drive needs.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-ac-drives'), 1, 'Induction and synchronous motor drives', 'Most motors in the world are induction motors: rugged, cheap, with no brushes or commutator. Their one weakness is speed control. Connected to the mains they run at almost one fixed speed, just below synchronous speed. Power electronics fixed that weakness, and today a variable frequency drive running an induction motor has replaced the dc drive in most new plants. This note looks at the induction motor from the converter''s side: which converter is connected where, what it changes inside the motor, and why. The motor''s own theory (slip, the torque curve, V/f, slip power) is taught in Electrical Machines → *Speed control*; here we recall what each drive needs, and work out in full the V/f drive numericals that GATE asks.
 
 ## What sets an induction motor''s speed
 
@@ -12521,6 +12521,190 @@ $900 - 40 = 860$ rpm
 **240 V and about 860 rpm.** The slip itself has grown ($40/900 = 4.4$ % instead of 2.7 %), but the slip **speed** in rpm is unchanged.
 ```
 
+### The motor as a circuit: reactances grow with frequency
+
+To work out the current and the torque at a new frequency, we need the motor''s per-phase circuit (the same one as in Electrical Machines → *Equivalent circuit and torque*), and one fact about it.
+
+![Per-phase equivalent circuit of an induction motor fed at frequency f: the supply V feeds the stator resistance R1 and the stator leakage reactance jkX1 in series; then, past the air-gap point E, the rotor leakage reactance jkX2'' and the resistance R2''/s; k = f / f rated, so both reactances grow with frequency while the resistances stay fixed; the magnetising branch is left out](fig:pe7-im-circuit)
+
+**What each part is.**
+- $R_1$ is the stator winding''s resistance. $X_1$ is its **leakage reactance**: the part of the stator''s own flux that does not cross the air gap.
+- $X_2''$ and $R_2''$ are the same two things for the rotor, "referred" to the stator (scaled by the turns ratio, so the whole motor can be drawn as one circuit).
+- The rotor''s resistance appears as $R_2''/s$. Why divided by $s$? At slip $s$ the rotor emf and the rotor reactance are both $s$ times their standstill values, so the rotor current is $sE_2/\sqrt{R_2^2 + (sX_2)^2} = E_2/\sqrt{(R_2/s)^2 + X_2^2}$. Dividing top and bottom by $s$ moves the $s$ onto the resistance, and the whole rotor can be drawn at the stator frequency.
+- The magnetising branch (which carries the small current that makes the flux) is left out here. GATE questions on drives usually say "neglect magnetising current" or "neglect the shunt branch" to allow exactly this.
+
+**The one fact.** A reactance is $X = 2\pi fL$. The inductance $L$ is set by the winding and does not change, so **every reactance grows in step with the frequency**. If the rated-frequency values are $X_1$ and $X_2''$, then at frequency $f$ they are $kX_1$ and $kX_2''$ with
+$$k = \frac{f}{f_{rated}}$$
+The resistances do **not** change with frequency. This one difference, reactance scales with $f$ but resistance does not, explains everything in the next three sections.
+
+**At standstill** the rotor is not turning, so $s = 1$ and $R_2''/s = R_2''$. The motor is then just a plain series impedance:
+$$Z_{standstill} = (R_1 + R_2'') + jk(X_1 + X_2'')$$
+This is the impedance that sets the starting (locked-rotor) current.
+
+### Starting current at a new voltage and frequency
+
+From the circuit at standstill, the current per phase is
+$$I_{start} = \frac{V_{ph}}{\sqrt{(R_1 + R_2'')^2 + k^2(X_1 + X_2'')^2}}$$
+Two cases come up again and again.
+
+**Case 1: resistances neglected** (the question says "neglecting losses", which means no copper loss, so no resistance). Then $I_{start} = V_{ph}/k(X_1 + X_2'')$, so
+$$I_{start} \propto \frac{V}{f}$$
+Everyday picture: a reactance is like a turnstile that turns faster when the frequency is higher; it resists more. Raise the voltage and frequency together and the push and the resistance grow together: the current stays the same. This is why a constant V/f drive starts a motor with a modest current at any frequency.
+
+**Case 2: resistances counted.** Now only the reactance shrinks at low frequency; the resistance stays. At a low frequency the reactance becomes small and the **resistance takes over**: the impedance cannot fall below $R_1 + R_2''$. So at low frequency the current is smaller than pure V/f would give. The same fact makes the flux fall at low frequency, which is why drives add a **voltage boost** there (the stator drop $I_1R_1$ does not shrink with $f$).
+
+```example Worked example 3: locked-rotor current on a different supply
+:::given
+A 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor draws a locked-rotor current of 50 A at rated conditions. Losses and magnetising current are neglected. It is connected to a 236 V, 57 Hz supply.
+:::find
+The approximate locked-rotor line current.
+:::step No losses, so no resistance: the locked-rotor impedance is only the leakage reactance, which grows with $f$
+$I \propto V/f$
+:::step Scale the current
+$I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$
+:::step Work it out
+$50 \times 1.026 \times 0.877 = 45.0$ A
+:::answer
+**About 45.0 A.** The voltage rose by 2.6 % but the frequency (and so the reactance) rose by 14 %, so the current fell. Trap: scaling by the voltage alone gives $50 \times 236/230 = 51.3$ A.
+```
+
+```example Worked example 4: starting current at 10 Hz with resistance counted
+:::given
+A delta-connected, 400 V (line), 50 Hz, 4-pole cage motor has, per phase referred to the stator, $R_1 = 5.39\ \Omega$, $R_2 = 5.72\ \Omega$, $X_1 = X_2 = 8.22\ \Omega$ (at 50 Hz). The shunt branch is neglected. It is connected to a 100 V (line), 10 Hz supply.
+:::find
+The starting line current.
+:::step Delta: each phase winding sits across a line voltage
+$V_{ph} = 100$ V
+:::step Scale the reactances: $k = 10/50 = 0.2$
+$k(X_1 + X_2) = 0.2 \times 16.44 = 3.288\ \Omega$
+:::step Resistances do not scale
+$R_1 + R_2 = 11.11\ \Omega$
+:::step Impedance per phase
+$Z = \sqrt{11.11^2 + 3.288^2} = \sqrt{123.43 + 10.81} = 11.586\ \Omega$
+:::step Phase current
+$I_{ph} = 100/11.586 = 8.631$ A
+:::step Delta: line current is $\sqrt3$ times phase current
+$I_L = 1.732 \times 8.631 = 14.95$ A
+:::answer
+**About 14.95 A.** At 10 Hz the resistance (11.1 Ω) is much bigger than the shrunken reactance (3.3 Ω): exactly Case 2. Traps: using the 50 Hz reactance (gives 8.73 A), stopping at the phase current (8.63 A), or treating the motor as star connected (4.98 A).
+```
+
+### Torque depends only on the slip frequency
+
+Now the most useful result for V/f questions. Hold the **air-gap flux** constant (that is what constant $E/f$ does; with the stator impedance neglected, constant $V/f$ does the same). Follow the rotor, step by step.
+
+1. **Rotor emf.** The flux cuts the rotor at the slip frequency $f_r = sf$ (the rate at which the field overtakes the rotor). The emf of a winding is $4.44 \times$ frequency $\times$ turns $\times$ flux, so the rotor emf is $sE_2 = c\,\phi f_r$, where $c$ is a constant of the winding. With $\phi$ fixed, the rotor emf depends **only on $f_r$**.
+2. **Rotor reactance.** At slip $s$ the rotor currents alternate at $f_r$, so the rotor reactance is $2\pi f_rL_2$: again **only $f_r$**.
+3. **Rotor current.** $I_2 = \dfrac{c\,\phi f_r}{\sqrt{R_2^2 + (2\pi f_rL_2)^2}}$: **only $f_r$**.
+4. **Torque.** The air-gap power $P_g$ crosses into the rotor; the slip part of it, $sP_g$, is burnt in the rotor resistance, so $sP_g = 3I_2^2R_2$. Torque is $T = P_g/\omega_s = 3I_2^2R_2/(s\,\omega_s)$. And $s\,\omega_s$ is the slip speed in rad/s, which is $4\pi f_r/P$. So
+$$T = \frac{3I_2^2R_2\,P}{4\pi f_r}$$
+which again contains **only $f_r$** (and fixed motor constants).
+
+So at constant flux there is one single torque against slip-frequency curve, the same at 50 Hz, 25 Hz or 5 Hz:
+
+![Torque against slip frequency at constant air-gap flux: one curve for every supply frequency; it rises in a nearly straight line at small slip frequency (rated torque at 2 Hz, twice rated at 4 Hz), peaks where the rotor reactance at the slip frequency equals R2, then falls](fig:pe7-slip-freq)
+
+**Small slip frequency.** When $2\pi f_rL_2$ is small compared with $R_2$ (normal running), step 3 gives $I_2 \approx c\phi f_r/R_2$, and step 4 gives $T \approx \dfrac{3c^2\phi^2P}{4\pi R_2}\,f_r$: **torque is proportional to slip frequency**, a straight line from the origin. Double the torque, double $f_r$.
+
+```formula
+At constant air-gap flux:
+- Torque depends **only on the slip frequency** $f_r = sf$, at any supply frequency.
+- The same load torque needs the same $f_r$, which means the same **slip speed** $N_s - N = 120f_r/P$ in rpm.
+- Near normal running $T \propto f_r$ (straight line).
+- At **starting** the rotor is still ($s = 1$), so $f_r = f$: the drive chooses the starting torque by choosing the supply frequency.
+```
+
+This is the result Worked example 2 used. Two more questions use it.
+
+```example Worked example 5: frequency for twice rated torque at starting
+:::given
+A voltage source inverter controls a 3-phase, 50 Hz cage induction motor. Its slip at rated torque is 4 %. The flux is kept at the rated value. Stator resistance and rotational losses are neglected.
+:::find
+The supply frequency that gives twice the rated torque at starting.
+:::step Slip frequency at rated torque (on 50 Hz)
+$f_r = sf = 0.04 \times 50 = 2$ Hz
+:::step Constant flux, small $f_r$: torque $\propto f_r$, so twice rated torque needs
+$f_r = 2 \times 2 = 4$ Hz
+:::step At starting the rotor is still, $s = 1$, so $f_r = f$
+$f = 4$ Hz
+:::answer
+**4 Hz.** Sense check: a very low frequency gives a big starting torque, because the field now sweeps the still rotor gently, at just the slip frequency the rotor likes, instead of at 50 Hz (where the rotor reactance is large and the rotor current lags badly). Trap: 2 Hz is the frequency for rated torque, not twice rated.
+```
+
+```example Worked example 6: speed after cutting voltage and frequency by 20 %
+:::given
+A 3-phase, 415 V, 50 Hz, 6-pole, 960 rpm, 4 HP cage motor drives a constant-torque load at rated speed on rated supply. The supply voltage and frequency are both reduced by 20 %. Stator leakage impedance and rotational losses are neglected.
+:::find
+The new speed (to the nearest rpm).
+:::step V and f both fall by 20 %, so V/f is unchanged; with no stator impedance the air-gap flux is unchanged
+$\phi$ constant
+:::step Old synchronous speed and slip speed
+$N_s = 120 \times 50/6 = 1000$ rpm, slip speed $= 1000 - 960 = 40$ rpm
+:::step New synchronous speed at $0.8 \times 50 = 40$ Hz
+$N_s = 120 \times 40/6 = 800$ rpm
+:::step Constant torque load, constant flux: same slip frequency, so the same slip speed
+$N = 800 - 40 = 760$ rpm
+:::answer
+**760 rpm.** Trap: keeping the slip at 4 % gives $0.96 \times 800 = 768$ rpm. The slip as a fraction grows to $40/800 = 5$ %; the slip speed in rpm stays 40.
+```
+
+### Maximum torque at starting
+
+Now count the stator leakage reactance $X_1$ too, but neglect the stator resistance (most GATE questions say "neglect stator resistance"). With the magnetising branch left out, the circuit is $V$ feeding $jk(X_1 + X_2'')$ in series with $R_2''/s$. Write $X = k(X_1 + X_2'')$ for the total reactance at frequency $f$.
+
+**Torque.** All the power that reaches $R_2''/s$ is the air-gap power: $P_g = 3I^2R_2''/s$ with $I = V_{ph}/\sqrt{(R_2''/s)^2 + X^2}$. So
+$$T = \frac{P_g}{\omega_s} = \frac{3V_{ph}^2}{\omega_s}\cdot\frac{R_2''/s}{(R_2''/s)^2 + X^2}$$
+
+**When is it largest?** $R_2''/s$ is a resistor fed through a fixed reactance $X$. The power into a resistor fed through a reactance is largest when the resistance equals the reactance (the maximum power transfer rule: write $r = R_2''/s$; $r/(r^2 + X^2)$ is largest when $r = X$). So
+$$\frac{R_2''}{s_m} = X \quad\Rightarrow\quad s_m = \frac{R_2''}{X} \qquad\text{and}\qquad T_{max} = \frac{3V_{ph}^2}{\omega_s}\cdot\frac{X}{2X^2} = \frac{3V_{ph}^2}{2\,\omega_s X}$$
+
+**What V/f does to these.** Under constant V/f, $V \propto f$, $\omega_s \propto f$ and $X \propto f$. Then
+$$T_{max} \propto \frac{f^2}{f \times f} = \text{constant}$$
+the **same peak torque at every frequency** (stator resistance neglected). And $s_m = R_2''/X \propto 1/f$, while $N_s \propto f$, so the slip speed at the peak, $s_mN_s$, is the **same number of rpm** at every frequency. Lower the frequency and the whole curve slides left; at one particular frequency the peak lands exactly on zero speed:
+
+![Constant V/f with stator resistance neglected (R2'' = 1 ohm, total reactance 3 ohm at 50 Hz, 4-pole): the 50 Hz, 33.3 Hz and 16.7 Hz torque-speed curves all reach the same peak torque, each 500 rpm below its own synchronous speed; at 16.7 Hz the peak sits at zero speed, so the motor starts with its maximum torque](fig:pe7-vf-start)
+
+**Starting with maximum torque.** We want the peak at standstill, $s_m = 1$, so $X = R_2''$:
+$$k(X_1 + X_2'') = R_2'' \quad\Rightarrow\quad k = \frac{R_2''}{X_1 + X_2''}, \qquad f = k f_{rated}, \qquad V = kV_{rated}$$
+
+```formula
+**Constant V/f, stator resistance and magnetising branch neglected:**
+$$s_m = \frac{R_2''}{k(X_1 + X_2'')} \qquad T_{max} = \frac{3V_{ph}^2}{2\,\omega_s\,k(X_1 + X_2'')} = \text{same at every } f$$
+**Maximum torque at starting:** $k = \dfrac{R_2''}{X_1 + X_2''}$ (reactances at rated frequency), then $f = kf_{rated}$ and $V = kV_{rated}$.
+```
+
+```example Worked example 7: voltage and frequency for maximum starting torque (1)
+:::given
+A 400 V, 50 Hz, 4-pole, 1400 rpm, star connected cage motor has, referred to the stator, $R_r'' = 1.0\ \Omega$ and $X_s = X_r'' = 1.5\ \Omega$. Stator resistance, core and rotational losses are neglected. It is fed from a 3-phase voltage source inverter with constant V/f control.
+:::find
+The line voltage and frequency that give maximum torque at starting.
+:::step Total reactance at 50 Hz
+$X_s + X_r'' = 3\ \Omega$
+:::step Peak at standstill needs $k \times 3 = R_r'' = 1$
+$k = 1/3$
+:::step Frequency
+$f = 50/3 = 16.7$ Hz
+:::step Line voltage (constant V/f)
+$V = 400/3 = 133.3$ V
+:::answer
+**133.3 V at 16.7 Hz.** The 1400 rpm is not needed. Sense check: at 50 Hz the peak is at $s_m = 1/3$ (500 rpm below 1500 rpm); at 16.7 Hz the synchronous speed is 500 rpm, so the peak, still 500 rpm below it, lands on zero speed.
+```
+
+```example Worked example 8: voltage and frequency for maximum starting torque (2)
+:::given
+A 3-phase, 400 V, 4-pole, 50 Hz star connected motor has, referred to the stator, $R_r'' = 1\ \Omega$ and $X_s = X_r'' = 2\ \Omega$. Stator resistance, magnetising reactance and core loss are neglected. It runs on constant V/f control.
+:::find
+The drive''s output voltage and frequency for maximum starting torque.
+:::step Total reactance at 50 Hz
+$2 + 2 = 4\ \Omega$
+:::step Peak at standstill: $4k = 1$
+$k = 0.25$
+:::step Frequency and voltage
+$f = 0.25 \times 50 = 12.5$ Hz, $V = 0.25 \times 400 = 100$ V
+:::answer
+**100 V and 12.5 Hz.** Trap: 200 V, 25 Hz would put the peak at standstill only if the total reactance were 2 Ω, i.e. if only one of the two leakage reactances were counted.
+```
+
 ### Braking a variable frequency drive
 
 Lower the inverter frequency below the rotor speed and the motor runs above its new synchronous speed: the slip turns negative and the machine generates. Its power flows back through the inverter''s diodes into the dc link and charges the capacitor. A **diode rectifier cannot pass power back** to the mains, so the link voltage would rise dangerously. Three ways out:
@@ -12571,7 +12755,7 @@ Slip power returned $= sP_g = \dfrac{s}{1 - s}P_0$ (Electrical Machines → *Spe
 Diodes pass power only out of the rotor, so speeds **below synchronous** only.
 ```
 
-```example Worked example 3: firing angle of a Kramer drive
+```example Worked example 9: firing angle of a Kramer drive
 :::given
 A slip-ring motor (4-pole, 50 Hz) has a rotor open-circuit line voltage of 400 V at standstill. In its static Kramer drive the inverter is fed from a transformer giving 200 V (line). Drops are neglected.
 :::find
@@ -12631,10 +12815,18 @@ APSC asks these drives as one-line facts: V/f is kept constant to keep the flux 
 ### What GATE asks
 <!-- exam: gate -->
 
-GATE asks the induction motor drives from the machine side (V/f and slip power numericals are in Electrical Machines → *Speed control*). From this note it needs the converter facts: which converter feeds which drive, why a diode rectifier cannot regenerate, and why the Kramer drive works only below synchronous speed.
+GATE asks the V/f drive as a 2-mark numerical, in four patterns (Worked examples 3 to 8 are all GATE questions):
+- **Starting current on a new V and f** (2012, 2019): the standstill impedance, with the reactances scaled by $k = f/f_{rated}$ and the resistances not scaled. "Neglecting losses" means drop the resistances, so $I \propto V/f$.
+- **Starting torque at a chosen frequency** (2007): at constant flux torque follows the slip frequency, and at standstill the slip frequency is the supply frequency.
+- **New speed after a V/f change** (2023): same torque, same slip speed in rpm (not the same slip).
+- **V and f for maximum starting torque** (2008, 2025): $k = R_2''/(X_1 + X_2'')$ with both leakage reactances added.
+
+It also needs the converter facts: which converter feeds which drive, why a diode rectifier cannot regenerate, and why the Kramer drive works only below synchronous speed. Slip power numericals are in Electrical Machines → *Speed control*.
 
 ```watchout
 - V/f constant keeps the **flux**, not the speed or the slip, constant.
+- Reactances scale with $f$; resistances do not. At low frequency the resistance takes over.
+- For maximum starting torque add **both** leakage reactances ($X_1 + X_2''$) before setting them equal to $R_2''$.
 - A diode-bridge Kramer drive cannot run above synchronous speed; a Scherbius drive can.
 - A diode-rectifier VSI drive cannot send braking energy to the mains: it needs a braking chopper or an active front end.
 ```
@@ -12739,6 +12931,94 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="476.0" y="161.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">peak torque falls</text>
 </svg>
 ', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-ac-drives') AND cs.slug = 'main'), 'pe7-im-circuit', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 230">
+<g transform="translate(20,0)"><circle cx="40" cy="110" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 32.3 110 q 3.9200000000000004 -7.700000000000001 7.700000000000001 0 t 7.700000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="40.0" y1="96.0" x2="40.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="124.0" x2="40.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="18.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="40.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="80.0,50.0 97.5,50.0 100.4,55.0 106.2,45.0 112.1,55.0 117.9,45.0 123.8,55.0 129.6,45.0 132.5,50.0 150.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="108.5" y="30.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="150.0" y1="50.0" x2="170.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 170 50 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="185.6" y="26.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">j k X<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<line x1="240.0" y1="50.0" x2="290.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="290.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="290.0" y1="50.0" x2="320.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 320 50 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0 c 1.8 -9, 15.8 -9, 17.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="332.3" y="26.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">j k X<tspan baseline-shift="sub" font-size="9">2′</tspan></text>
+<line x1="390.0" y1="50.0" x2="440.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="440.0,50.0 440.0,80.0 435.0,85.0 445.0,95.0 435.0,105.0 445.0,115.0 435.0,125.0 445.0,135.0 440.0,140.0 440.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="456.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R<tspan baseline-shift="sub" font-size="9">2′</tspan> / s</text>
+<line x1="40.0" y1="170.0" x2="440.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="290.0" cy="170.0" r="3" fill="currentColor"/>
+<line x1="290.0" y1="58.0" x2="290.0" y2="162.0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="298.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<text x="298.0" y="118.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">(air gap)</text>
+<line x1="60.0" y1="36.0" x2="76.0" y2="36.0" stroke="currentColor" stroke-width="1.3"/><polygon points="76.0,36.0 71.4,38.0 71.4,34.0" fill="currentColor"/>
+<text x="58.0" y="36.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">I</text>
+<text x="10.0" y="198.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">k = f / f<tspan baseline-shift="sub" font-size="9">rated</tspan>: both reactances grow with the frequency; the resistances do not</text>
+<text x="10.0" y="216.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">magnetising branch left out (its current is small)</text></g>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-ac-drives') AND cs.slug = 'main'), 'pe7-slip-freq', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 310">
+<line x1="50.0" y1="274.0" x2="475.5" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="477.5,274.0 471.5,271.0 471.5,277.0" fill="currentColor"/>
+<line x1="50.0" y1="278.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
+<text x="483.5" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">slip frequency (Hz)</text>
+<text x="56.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">torque</text>
+<text x="43.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="67.9" y1="271.0" x2="67.9" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="67.9" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="85.8" y1="271.0" x2="85.8" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="85.8" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="139.5" y1="271.0" x2="139.5" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="139.5" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<line x1="228.9" y1="271.0" x2="228.9" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="228.9" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text>
+<line x1="318.4" y1="271.0" x2="318.4" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="318.4" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text>
+<line x1="407.8" y1="271.0" x2="407.8" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="407.8" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">40</text>
+<polyline points="50.0,274.0 51.3,270.9 52.7,267.9 54.0,264.8 55.4,261.7 56.7,258.6 58.1,255.6 59.4,252.5 60.7,249.5 62.1,246.5 63.4,243.4 64.8,240.4 66.1,237.4 67.4,234.4 68.8,231.4 70.1,228.5 71.5,225.5 72.8,222.6 74.2,219.6 75.5,216.7 76.8,213.9 78.2,211.0 79.5,208.1 80.9,205.3 82.2,202.5 83.5,199.7 84.9,197.0 86.2,194.2 87.6,191.5 88.9,188.9 90.3,186.2 91.6,183.6 92.9,181.0 94.3,178.4 95.6,175.8 97.0,173.3 98.3,170.8 99.6,168.4 101.0,165.9 102.3,163.5 103.7,161.2 105.0,158.8 106.4,156.5 107.7,154.2 109.0,152.0 110.4,149.8 111.7,147.6 113.1,145.4 114.4,143.3 115.8,141.3 117.1,139.2 118.4,137.2 119.8,135.2 121.1,133.3 122.5,131.3 123.8,129.5 125.1,127.6 126.5,125.8 127.8,124.0 129.2,122.3 130.5,120.6 131.9,118.9 133.2,117.2 134.5,115.6 135.9,114.1 137.2,112.5 138.6,111.0 139.9,109.5 141.2,108.1 142.6,106.6 143.9,105.3 145.3,103.9 146.6,102.6 148.0,101.3 149.3,100.0 150.6,98.8 152.0,97.6 153.3,96.4 154.7,95.3 156.0,94.2 157.3,93.1 158.7,92.1 160.0,91.0 161.4,90.1 162.7,89.1 164.1,88.2 165.4,87.2 166.7,86.4 168.1,85.5 169.4,84.7 170.8,83.9 172.1,83.1 173.4,82.3 174.8,81.6 176.1,80.9 177.5,80.2 178.8,79.6 180.2,79.0 181.5,78.3 182.8,77.8 184.2,77.2 185.5,76.7 186.9,76.1 188.2,75.6 189.6,75.2 190.9,74.7 192.2,74.3 193.6,73.9 194.9,73.5 196.3,73.1 197.6,72.7 198.9,72.4 200.3,72.1 201.6,71.8 203.0,71.5 204.3,71.2 205.7,71.0 207.0,70.7 208.3,70.5 209.7,70.3 211.0,70.1 212.4,70.0 213.7,69.8 215.0,69.7 216.4,69.5 217.7,69.4 219.1,69.3 220.4,69.2 221.8,69.2 223.1,69.1 224.4,69.1 225.8,69.0 227.1,69.0 228.5,69.0 229.8,69.0 231.1,69.0 232.5,69.0 233.8,69.1 235.2,69.1 236.5,69.2 237.9,69.2 239.2,69.3 240.5,69.4 241.9,69.5 243.2,69.6 244.6,69.7 245.9,69.8 247.3,70.0 248.6,70.1 249.9,70.3 251.3,70.4 252.6,70.6 254.0,70.7 255.3,70.9 256.6,71.1 258.0,71.3 259.3,71.5 260.7,71.7 262.0,71.9 263.4,72.1 264.7,72.4 266.0,72.6 267.4,72.8 268.7,73.1 270.1,73.3 271.4,73.6 272.7,73.8 274.1,74.1 275.4,74.4 276.8,74.6 278.1,74.9 279.5,75.2 280.8,75.5 282.1,75.8 283.5,76.1 284.8,76.4 286.2,76.7 287.5,77.0 288.8,77.3 290.2,77.6 291.5,77.9 292.9,78.2 294.2,78.5 295.6,78.9 296.9,79.2 298.2,79.5 299.6,79.9 300.9,80.2 302.3,80.5 303.6,80.9 305.0,81.2 306.3,81.6 307.6,81.9 309.0,82.3 310.3,82.6 311.7,83.0 313.0,83.3 314.3,83.7 315.7,84.0 317.0,84.4 318.4,84.8 319.7,85.1 321.1,85.5 322.4,85.9 323.7,86.2 325.1,86.6 326.4,87.0 327.8,87.3 329.1,87.7 330.4,88.1 331.8,88.5 333.1,88.8 334.5,89.2 335.8,89.6 337.2,90.0 338.5,90.4 339.8,90.7 341.2,91.1 342.5,91.5 343.9,91.9 345.2,92.3 346.5,92.6 347.9,93.0 349.2,93.4 350.6,93.8 351.9,94.2 353.3,94.6 354.6,95.0 355.9,95.3 357.3,95.7 358.6,96.1 360.0,96.5 361.3,96.9 362.7,97.3 364.0,97.6 365.3,98.0 366.7,98.4 368.0,98.8 369.4,99.2 370.7,99.6 372.0,99.9 373.4,100.3 374.7,100.7 376.1,101.1 377.4,101.5 378.8,101.9 380.1,102.2 381.4,102.6 382.8,103.0 384.1,103.4 385.5,103.8 386.8,104.1 388.1,104.5 389.5,104.9 390.8,105.3 392.2,105.6 393.5,106.0 394.9,106.4 396.2,106.8 397.5,107.2 398.9,107.5 400.2,107.9 401.6,108.3 402.9,108.6 404.2,109.0 405.6,109.4 406.9,109.8 408.3,110.1 409.6,110.5 411.0,110.9 412.3,111.2 413.6,111.6 415.0,112.0 416.3,112.3 417.7,112.7 419.0,113.0 420.4,113.4 421.7,113.8 423.0,114.1 424.4,114.5 425.7,114.9 427.1,115.2 428.4,115.6 429.7,115.9 431.1,116.3 432.4,116.6 433.8,117.0 435.1,117.3 436.5,117.7 437.8,118.0 439.1,118.4 440.5,118.7 441.8,119.1 443.2,119.4 444.5,119.8 445.8,120.1 447.2,120.5 448.5,120.8 449.9,121.2 451.2,121.5 452.6,121.8" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,274.0 54.9,262.7 59.8,251.4 64.8,240.2 69.7,228.9 74.6,217.6 79.5,206.3 84.4,195.1 89.4,183.8 94.3,172.5 99.2,161.2 104.1,150.0 109.0,138.7 114.0,127.4 118.9,116.1 123.8,104.9 128.7,93.6 133.6,82.3 138.6,71.0 143.5,59.8 148.4,48.5" fill="none" stroke="#e5484d" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<line x1="67.9" y1="274.0" x2="67.9" y2="233.4" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="67.9" cy="233.4" r="3.5" fill="#1f9d55" stroke="#1f9d55"/>
+<text x="97.9" y="245.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">rated torque (f<tspan baseline-shift="sub" font-size="9">r</tspan> = 2 Hz)</text>
+<line x1="85.8" y1="274.0" x2="85.8" y2="195.2" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<circle cx="85.8" cy="195.2" r="3.5" fill="#1f9d55" stroke="#1f9d55"/>
+<text x="101.8" y="203.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">twice rated (f<tspan baseline-shift="sub" font-size="9">r</tspan> = 4 Hz)</text>
+<text x="237.9" y="48.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">peak: rotor reactance at f<tspan baseline-shift="sub" font-size="9">r</tspan> equals R<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<text x="273.6" y="146.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the same curve at 50 Hz, 25 Hz or 5 Hz,</text>
+<text x="273.6" y="163.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">as long as the flux is held constant</text>
+<text x="139.5" y="192.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">dashed: the straight line at small f<tspan baseline-shift="sub" font-size="9">r</tspan></text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-ac-drives') AND cs.slug = 'main'), 'pe7-vf-start', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 345">
+<line x1="50.0" y1="308.0" x2="535.5" y2="308.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="537.5,308.0 531.5,305.0 531.5,311.0" fill="currentColor"/>
+<line x1="50.0" y1="312.0" x2="50.0" y2="42.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,40.0 47.0,46.0 53.0,46.0" fill="currentColor"/>
+<text x="543.5" y="308.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">speed (rpm)</text>
+<text x="56.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">torque</text>
+<text x="43.0" y="319.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="197.3" y1="305.0" x2="197.3" y2="311.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="197.3" y="321.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">500</text>
+<line x1="344.7" y1="305.0" x2="344.7" y2="311.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="344.7" y="321.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1000</text>
+<line x1="492.0" y1="305.0" x2="492.0" y2="311.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="492.0" y="321.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1500</text>
+<polyline points="50.0,180.0 51.5,179.7 52.9,179.3 54.4,179.0 55.9,178.6 57.4,178.3 58.8,177.9 60.3,177.6 61.8,177.2 63.3,176.9 64.7,176.5 66.2,176.2 67.7,175.8 69.2,175.4 70.6,175.1 72.1,174.7 73.6,174.3 75.0,174.0 76.5,173.6 78.0,173.2 79.5,172.9 80.9,172.5 82.4,172.1 83.9,171.7 85.4,171.3 86.8,171.0 88.3,170.6 89.8,170.2 91.3,169.8 92.7,169.4 94.2,169.0 95.7,168.6 97.2,168.3 98.6,167.9 100.1,167.5 101.6,167.1 103.0,166.7 104.5,166.3 106.0,165.9 107.5,165.5 108.9,165.0 110.4,164.6 111.9,164.2 113.4,163.8 114.8,163.4 116.3,163.0 117.8,162.6 119.3,162.1 120.7,161.7 122.2,161.3 123.7,160.9 125.1,160.4 126.6,160.0 128.1,159.6 129.6,159.2 131.0,158.7 132.5,158.3 134.0,157.8 135.5,157.4 136.9,157.0 138.4,156.5 139.9,156.1 141.4,155.6 142.8,155.2 144.3,154.7 145.8,154.3 147.2,153.8 148.7,153.4 150.2,152.9 151.7,152.4 153.1,152.0 154.6,151.5 156.1,151.1 157.6,150.6 159.0,150.1 160.5,149.6 162.0,149.2 163.5,148.7 164.9,148.2 166.4,147.7 167.9,147.3 169.3,146.8 170.8,146.3 172.3,145.8 173.8,145.3 175.2,144.8 176.7,144.4 178.2,143.9 179.7,143.4 181.1,142.9 182.6,142.4 184.1,141.9 185.6,141.4 187.0,140.9 188.5,140.4 190.0,139.9 191.4,139.4 192.9,138.9 194.4,138.4 195.9,137.8 197.3,137.3 198.8,136.8 200.3,136.3 201.8,135.8 203.2,135.3 204.7,134.8 206.2,134.2 207.7,133.7 209.1,133.2 210.6,132.7 212.1,132.2 213.6,131.6 215.0,131.1 216.5,130.6 218.0,130.0 219.4,129.5 220.9,129.0 222.4,128.5 223.9,127.9 225.3,127.4 226.8,126.9 228.3,126.3 229.8,125.8 231.2,125.3 232.7,124.7 234.2,124.2 235.7,123.7 237.1,123.1 238.6,122.6 240.1,122.1 241.5,121.5 243.0,121.0 244.5,120.5 246.0,119.9 247.4,119.4 248.9,118.9 250.4,118.3 251.9,117.8 253.3,117.3 254.8,116.8 256.3,116.2 257.8,115.7 259.2,115.2 260.7,114.7 262.2,114.2 263.6,113.6 265.1,113.1 266.6,112.6 268.1,112.1 269.5,111.6 271.0,111.1 272.5,110.6 274.0,110.1 275.4,109.6 276.9,109.1 278.4,108.6 279.9,108.1 281.3,107.6 282.8,107.1 284.3,106.7 285.8,106.2 287.2,105.7 288.7,105.3 290.2,104.8 291.6,104.4 293.1,103.9 294.6,103.5 296.1,103.1 297.5,102.6 299.0,102.2 300.5,101.8 302.0,101.4 303.4,101.0 304.9,100.6 306.4,100.2 307.9,99.9 309.3,99.5 310.8,99.2 312.3,98.8 313.7,98.5 315.2,98.2 316.7,97.9 318.2,97.6 319.6,97.3 321.1,97.0 322.6,96.7 324.1,96.5 325.5,96.3 327.0,96.0 328.5,95.8 330.0,95.6 331.4,95.5 332.9,95.3 334.4,95.2 335.8,95.0 337.3,94.9 338.8,94.8 340.3,94.8 341.7,94.7 343.2,94.7 344.7,94.7 346.2,94.7 347.6,94.7 349.1,94.8 350.6,94.8 352.1,94.9 353.5,95.1 355.0,95.2 356.5,95.4 357.9,95.6 359.4,95.8 360.9,96.1 362.4,96.4 363.8,96.7 365.3,97.1 366.8,97.5 368.3,97.9 369.7,98.3 371.2,98.8 372.7,99.3 374.2,99.9 375.6,100.5 377.1,101.1 378.6,101.8 380.0,102.5 381.5,103.2 383.0,104.0 384.5,104.8 385.9,105.7 387.4,106.6 388.9,107.6 390.4,108.6 391.8,109.6 393.3,110.7 394.8,111.8 396.3,113.0 397.7,114.3 399.2,115.6 400.7,116.9 402.2,118.3 403.6,119.8 405.1,121.3 406.6,122.8 408.0,124.4 409.5,126.1 411.0,127.8 412.5,129.6 413.9,131.5 415.4,133.4 416.9,135.3 418.4,137.3 419.8,139.4 421.3,141.6 422.8,143.7 424.3,146.0 425.7,148.3 427.2,150.7 428.7,153.2 430.1,155.7 431.6,158.2 433.1,160.9 434.6,163.6 436.0,166.3 437.5,169.1 439.0,172.0 440.5,175.0 441.9,178.0 443.4,181.0 444.9,184.1 446.4,187.3 447.8,190.6 449.3,193.9 450.8,197.2 452.2,200.6 453.7,204.1 455.2,207.6 456.7,211.2 458.1,214.8 459.6,218.5 461.1,222.2 462.6,225.9 464.0,229.8 465.5,233.6 467.0,237.5 468.5,241.4 469.9,245.4 471.4,249.4 472.9,253.5 474.4,257.5 475.8,261.6 477.3,265.8 478.8,269.9 480.2,274.1 481.7,278.3 483.2,282.5 484.7,286.7 486.1,291.0 487.6,295.2 489.1,299.5 490.6,303.7 492.0,308.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,137.2 51.0,136.9 52.0,136.5 52.9,136.2 53.9,135.9 54.9,135.5 55.9,135.2 56.9,134.8 57.9,134.5 58.8,134.1 59.8,133.8 60.8,133.4 61.8,133.1 62.8,132.7 63.7,132.4 64.7,132.1 65.7,131.7 66.7,131.4 67.7,131.0 68.6,130.7 69.6,130.3 70.6,129.9 71.6,129.6 72.6,129.2 73.6,128.9 74.5,128.5 75.5,128.2 76.5,127.8 77.5,127.5 78.5,127.1 79.4,126.8 80.4,126.4 81.4,126.1 82.4,125.7 83.4,125.4 84.3,125.0 85.3,124.6 86.3,124.3 87.3,123.9 88.3,123.6 89.3,123.2 90.2,122.9 91.2,122.5 92.2,122.2 93.2,121.8 94.2,121.4 95.1,121.1 96.1,120.7 97.1,120.4 98.1,120.0 99.1,119.7 100.0,119.3 101.0,119.0 102.0,118.6 103.0,118.3 104.0,117.9 105.0,117.6 105.9,117.2 106.9,116.9 107.9,116.5 108.9,116.2 109.9,115.8 110.8,115.5 111.8,115.1 112.8,114.8 113.8,114.4 114.8,114.1 115.7,113.7 116.7,113.4 117.7,113.0 118.7,112.7 119.7,112.4 120.7,112.0 121.6,111.7 122.6,111.3 123.6,111.0 124.6,110.7 125.6,110.3 126.5,110.0 127.5,109.7 128.5,109.3 129.5,109.0 130.5,108.7 131.4,108.4 132.4,108.0 133.4,107.7 134.4,107.4 135.4,107.1 136.4,106.8 137.3,106.4 138.3,106.1 139.3,105.8 140.3,105.5 141.3,105.2 142.2,104.9 143.2,104.6 144.2,104.3 145.2,104.0 146.2,103.7 147.1,103.4 148.1,103.1 149.1,102.9 150.1,102.6 151.1,102.3 152.1,102.0 153.0,101.8 154.0,101.5 155.0,101.2 156.0,101.0 157.0,100.7 157.9,100.4 158.9,100.2 159.9,99.9 160.9,99.7 161.9,99.5 162.9,99.2 163.8,99.0 164.8,98.8 165.8,98.6 166.8,98.3 167.8,98.1 168.7,97.9 169.7,97.7 170.7,97.5 171.7,97.3 172.7,97.1 173.6,97.0 174.6,96.8 175.6,96.6 176.6,96.5 177.6,96.3 178.6,96.1 179.5,96.0 180.5,95.9 181.5,95.7 182.5,95.6 183.5,95.5 184.4,95.4 185.4,95.3 186.4,95.2 187.4,95.1 188.4,95.0 189.3,94.9 190.3,94.9 191.3,94.8 192.3,94.8 193.3,94.7 194.3,94.7 195.2,94.7 196.2,94.7 197.2,94.7 198.2,94.7 199.2,94.7 200.1,94.7 201.1,94.8 202.1,94.8 203.1,94.9 204.1,94.9 205.0,95.0 206.0,95.1 207.0,95.2 208.0,95.3 209.0,95.4 210.0,95.6 210.9,95.7 211.9,95.9 212.9,96.0 213.9,96.2 214.9,96.4 215.8,96.6 216.8,96.9 217.8,97.1 218.8,97.4 219.8,97.6 220.7,97.9 221.7,98.2 222.7,98.5 223.7,98.8 224.7,99.2 225.7,99.5 226.6,99.9 227.6,100.3 228.6,100.7 229.6,101.1 230.6,101.6 231.5,102.0 232.5,102.5 233.5,103.0 234.5,103.5 235.5,104.0 236.4,104.6 237.4,105.2 238.4,105.7 239.4,106.4 240.4,107.0 241.4,107.6 242.3,108.3 243.3,109.0 244.3,109.7 245.3,110.4 246.3,111.2 247.2,111.9 248.2,112.7 249.2,113.5 250.2,114.4 251.2,115.2 252.1,116.1 253.1,117.0 254.1,117.9 255.1,118.9 256.1,119.9 257.1,120.9 258.0,121.9 259.0,122.9 260.0,124.0 261.0,125.1 262.0,126.2 262.9,127.3 263.9,128.5 264.9,129.7 265.9,130.9 266.9,132.2 267.9,133.5 268.8,134.8 269.8,136.1 270.8,137.4 271.8,138.8 272.8,140.2 273.7,141.7 274.7,143.1 275.7,144.6 276.7,146.1 277.7,147.7 278.6,149.2 279.6,150.8 280.6,152.4 281.6,154.1 282.6,155.8 283.6,157.5 284.5,159.2 285.5,161.0 286.5,162.8 287.5,164.6 288.5,166.4 289.4,168.3 290.4,170.2 291.4,172.1 292.4,174.1 293.4,176.1 294.3,178.1 295.3,180.1 296.3,182.2 297.3,184.2 298.3,186.4 299.3,188.5 300.2,190.7 301.2,192.9 302.2,195.1 303.2,197.3 304.2,199.6 305.1,201.9 306.1,204.2 307.1,206.5 308.1,208.9 309.1,211.3 310.0,213.7 311.0,216.1 312.0,218.5 313.0,221.0 314.0,223.5 315.0,226.0 315.9,228.6 316.9,231.1 317.9,233.7 318.9,236.3 319.9,238.9 320.8,241.5 321.8,244.1 322.8,246.8 323.8,249.5 324.8,252.2 325.7,254.9 326.7,257.6 327.7,260.3 328.7,263.0 329.7,265.8 330.7,268.6 331.6,271.3 332.6,274.1 333.6,276.9 334.6,279.7 335.6,282.5 336.5,285.3 337.5,288.2 338.5,291.0 339.5,293.8 340.5,296.6 341.4,299.5 342.4,302.3 343.4,305.2 344.4,308.0" fill="none" stroke="#8e4ec6" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,94.7 50.5,94.7 51.0,94.7 51.5,94.7 52.0,94.7 52.5,94.7 52.9,94.7 53.4,94.7 53.9,94.7 54.4,94.8 54.9,94.8 55.4,94.8 55.9,94.8 56.4,94.9 56.9,94.9 57.4,94.9 57.9,95.0 58.4,95.0 58.8,95.1 59.3,95.1 59.8,95.2 60.3,95.2 60.8,95.3 61.3,95.3 61.8,95.4 62.3,95.5 62.8,95.5 63.3,95.6 63.8,95.7 64.2,95.8 64.7,95.8 65.2,95.9 65.7,96.0 66.2,96.1 66.7,96.2 67.2,96.3 67.7,96.4 68.2,96.5 68.7,96.6 69.2,96.7 69.6,96.8 70.1,96.9 70.6,97.1 71.1,97.2 71.6,97.3 72.1,97.4 72.6,97.6 73.1,97.7 73.6,97.9 74.1,98.0 74.6,98.2 75.1,98.3 75.5,98.5 76.0,98.6 76.5,98.8 77.0,99.0 77.5,99.1 78.0,99.3 78.5,99.5 79.0,99.7 79.5,99.9 80.0,100.1 80.5,100.2 80.9,100.4 81.4,100.7 81.9,100.9 82.4,101.1 82.9,101.3 83.4,101.5 83.9,101.7 84.4,102.0 84.9,102.2 85.4,102.4 85.9,102.7 86.4,102.9 86.8,103.2 87.3,103.4 87.8,103.7 88.3,104.0 88.8,104.2 89.3,104.5 89.8,104.8 90.3,105.1 90.8,105.4 91.3,105.7 91.8,106.0 92.2,106.3 92.7,106.6 93.2,106.9 93.7,107.2 94.2,107.5 94.7,107.9 95.2,108.2 95.7,108.5 96.2,108.9 96.7,109.2 97.2,109.6 97.7,110.0 98.1,110.3 98.6,110.7 99.1,111.1 99.6,111.4 100.1,111.8 100.6,112.2 101.1,112.6 101.6,113.0 102.1,113.4 102.6,113.8 103.1,114.3 103.5,114.7 104.0,115.1 104.5,115.6 105.0,116.0 105.5,116.4 106.0,116.9 106.5,117.4 107.0,117.8 107.5,118.3 108.0,118.8 108.5,119.3 108.9,119.7 109.4,120.2 109.9,120.7 110.4,121.3 110.9,121.8 111.4,122.3 111.9,122.8 112.4,123.3 112.9,123.9 113.4,124.4 113.9,125.0 114.4,125.5 114.8,126.1 115.3,126.7 115.8,127.2 116.3,127.8 116.8,128.4 117.3,129.0 117.8,129.6 118.3,130.2 118.8,130.8 119.3,131.4 119.8,132.1 120.2,132.7 120.7,133.3 121.2,134.0 121.7,134.6 122.2,135.3 122.7,136.0 123.2,136.6 123.7,137.3 124.2,138.0 124.7,138.7 125.2,139.4 125.7,140.1 126.1,140.8 126.6,141.5 127.1,142.3 127.6,143.0 128.1,143.7 128.6,144.5 129.1,145.2 129.6,146.0 130.1,146.8 130.6,147.5 131.1,148.3 131.5,149.1 132.0,149.9 132.5,150.7 133.0,151.5 133.5,152.3 134.0,153.1 134.5,154.0 135.0,154.8 135.5,155.6 136.0,156.5 136.5,157.4 137.0,158.2 137.4,159.1 137.9,160.0 138.4,160.9 138.9,161.7 139.4,162.6 139.9,163.5 140.4,164.5 140.9,165.4 141.4,166.3 141.9,167.2 142.4,168.2 142.8,169.1 143.3,170.1 143.8,171.0 144.3,172.0 144.8,173.0 145.3,174.0 145.8,174.9 146.3,175.9 146.8,176.9 147.3,177.9 147.8,179.0 148.2,180.0 148.7,181.0 149.2,182.0 149.7,183.1 150.2,184.1 150.7,185.2 151.2,186.2 151.7,187.3 152.2,188.4 152.7,189.5 153.2,190.5 153.7,191.6 154.1,192.7 154.6,193.8 155.1,195.0 155.6,196.1 156.1,197.2 156.6,198.3 157.1,199.5 157.6,200.6 158.1,201.8 158.6,202.9 159.1,204.1 159.5,205.2 160.0,206.4 160.5,207.6 161.0,208.8 161.5,210.0 162.0,211.2 162.5,212.4 163.0,213.6 163.5,214.8 164.0,216.0 164.5,217.2 165.0,218.5 165.4,219.7 165.9,220.9 166.4,222.2 166.9,223.4 167.4,224.7 167.9,225.9 168.4,227.2 168.9,228.5 169.4,229.7 169.9,231.0 170.4,232.3 170.8,233.6 171.3,234.9 171.8,236.2 172.3,237.5 172.8,238.8 173.3,240.1 173.8,241.4 174.3,242.7 174.8,244.1 175.3,245.4 175.8,246.7 176.2,248.1 176.7,249.4 177.2,250.7 177.7,252.1 178.2,253.4 178.7,254.8 179.2,256.2 179.7,257.5 180.2,258.9 180.7,260.2 181.2,261.6 181.7,263.0 182.1,264.4 182.6,265.7 183.1,267.1 183.6,268.5 184.1,269.9 184.6,271.3 185.1,272.7 185.6,274.1 186.1,275.5 186.6,276.9 187.1,278.3 187.5,279.7 188.0,281.1 188.5,282.5 189.0,283.9 189.5,285.3 190.0,286.7 190.5,288.1 191.0,289.5 191.5,291.0 192.0,292.4 192.5,293.8 193.0,295.2 193.4,296.6 193.9,298.0 194.4,299.5 194.9,300.9 195.4,302.3 195.9,303.7 196.4,305.2 196.9,306.6 197.4,308.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="50.0" y1="94.7" x2="492.0" y2="94.7" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="368.3" y="77.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">50 Hz</text>
+<text x="215.0" y="77.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">33.3 Hz</text>
+<text x="52.9" y="62.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">16.7 Hz: peak at N = 0</text>
+<text x="330.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same peak torque at every frequency; each peak sits 500 rpm below its own synchronous speed</text>
+</svg>
+', 6) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-ac-drives') AND cs.slug = 'main'), 'pe7-rotor-chop', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 190">
 <circle cx="70" cy="110" r="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <text x="70.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">IM</text>
@@ -12770,7 +13050,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="464.0" y="110.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">chopper switch</text>
 <text x="98.6" y="175.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R<tspan baseline-shift="sub" font-size="9">eff</tspan> = (1 − D) R: raise D, less resistance, higher speed</text>
 </svg>
-', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 7) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-ac-drives') AND cs.slug = 'main'), 'pe7-kramer', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 195">
 <line x1="20.0" y1="30.0" x2="600.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
 <text x="20.0" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">3-phase mains</text>
@@ -12807,7 +13087,7 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="562.0" y="120.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">transformer</text>
 <text x="300.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">slip power: rotor → dc link → inverter → back to the mains</text>
 </svg>
-', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 8) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-intro-devices';
@@ -30322,6 +30602,302 @@ Assume that the motor is running at 600 rpm and the armature terminals of the mo
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-chopper-drives');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-ac-drives';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-42';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '42')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A voltage source inverter is used to control the speed of a three-phase, 50 Hz, squirrel cage induction motor. Its slip for rated torque is 4%. The flux is...', 'A voltage source inverter is used to control the speed of a three-phase, 50 Hz, squirrel cage induction motor. Its slip for rated torque is 4%. The flux is maintained at rated value. If the stator resistance and rotational losses are neglected, then the frequency of the impressed voltage to obtain twice the rated torque at starting should be
+', '**Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 5, which is this question. At constant flux the torque depends only on the slip frequency $f_r = sf$, and near normal running it is proportional to it.
+
+1. Slip frequency at rated torque: $f_r = 0.04 \times 50 = 2$ Hz.
+2. Twice the rated torque needs twice the slip frequency: $f_r = 4$ Hz.
+3. At starting the rotor is still ($s = 1$), so the slip frequency is the supply frequency: $f = 4$ Hz.
+
+**Trap:** 2 Hz gives only the rated torque at starting.
+
+**Answer: (C) 4 Hz.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-42', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A voltage source inverter is used to control the speed of a three-phase, 50 Hz, squirrel cage induction motor. Its slip for rated torque is 4%. The flux is...'), stem_md = 'A voltage source inverter is used to control the speed of a three-phase, 50 Hz, squirrel cage induction motor. Its slip for rated torque is 4%. The flux is maintained at rated value. If the stator resistance and rotational losses are neglected, then the frequency of the impressed voltage to obtain twice the rated torque at starting should be
+', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 5, which is this question. At constant flux the torque depends only on the slip frequency $f_r = sf$, and near normal running it is proportional to it.
+
+1. Slip frequency at rated torque: $f_r = 0.04 \times 50 = 2$ Hz.
+2. Twice the rated torque needs twice the slip frequency: $f_r = 4$ Hz.
+3. At starting the rotor is still ($s = 1$), so the slip frequency is the supply frequency: $f = 4$ Hz.
+
+**Trap:** 2 Hz gives only the rated torque at starting.
+
+**Answer: (C) 4 Hz.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-ac-drives');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-ac-drives';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-60';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2008', '60')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 400 V, 50 Hz, 4 pole, 1400 rpm, star connected squirrel cage induction motor has the following parameters referred to the stator: $Rr'' = 1.0\ \Omega$, $Xs...', 'A 400 V, 50 Hz, 4 pole, 1400 rpm, star connected squirrel cage induction motor has the following parameters referred to the stator:
+
+$R_r'' = 1.0\ \Omega$, $X_s = X_r'' = 1.5\ \Omega$
+
+Neglect stator resistance and core and rotational losses of the motor. The motor is controlled from a 3-phase voltage source inverter with constant V/f control. The stator line-to-line voltage (rms) and frequency to obtain the maximum torque at starting will be:
+', '**Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 7, which is this question. With stator resistance neglected, the peak torque comes at $s_m = R_r''/X$, where $X$ is the total leakage reactance at the running frequency; for the peak at standstill, $X = R_r''$.
+
+1. Total reactance at 50 Hz: $X_s + X_r'' = 3\ \Omega$. At frequency $f$ it is $3k$ with $k = f/50$.
+2. Peak at standstill ($s_m = 1$): $3k = 1$, so $k = 1/3$.
+3. $f = 50/3 = 16.7$ Hz and, with constant V/f, $V = 400/3 = 133.3$ V (line).
+
+**Trap:** the 1400 rpm is not needed. Using only one reactance ($1.5k = 1$) gives 266.6 V, 33.3 Hz.
+
+**Answer: (B) 133.3 V, 16.7 Hz.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-60', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 400 V, 50 Hz, 4 pole, 1400 rpm, star connected squirrel cage induction motor has the following parameters referred to the stator: $Rr'' = 1.0\ \Omega$, $Xs...'), stem_md = 'A 400 V, 50 Hz, 4 pole, 1400 rpm, star connected squirrel cage induction motor has the following parameters referred to the stator:
+
+$R_r'' = 1.0\ \Omega$, $X_s = X_r'' = 1.5\ \Omega$
+
+Neglect stator resistance and core and rotational losses of the motor. The motor is controlled from a 3-phase voltage source inverter with constant V/f control. The stator line-to-line voltage (rms) and frequency to obtain the maximum torque at starting will be:
+', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 7, which is this question. With stator resistance neglected, the peak torque comes at $s_m = R_r''/X$, where $X$ is the total leakage reactance at the running frequency; for the peak at standstill, $X = R_r''$.
+
+1. Total reactance at 50 Hz: $X_s + X_r'' = 3\ \Omega$. At frequency $f$ it is $3k$ with $k = f/50$.
+2. Peak at standstill ($s_m = 1$): $3k = 1$, so $k = 1/3$.
+3. $f = 50/3 = 16.7$ Hz and, with constant V/f, $V = 400/3 = 133.3$ V (line).
+
+**Trap:** the 1400 rpm is not needed. Using only one reactance ($1.5k = 1$) gives 266.6 V, 33.3 Hz.
+
+**Answer: (B) 133.3 V, 16.7 Hz.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '60', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('60');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '20.6 V, 2.7 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '133.3 V, 16.7 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '266.6 V, 33.3 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '323.3 V, 40.3 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-ac-drives');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-ac-drives';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-46';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '46')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The locked rotor current in a 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor at rated conditions is 50 A. Neglecting losses and...', 'The locked rotor current in a 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor at rated conditions is 50 A. Neglecting losses and magnetizing current, the approximate locked rotor line current drawn when the motor is connected to a 236 V, 57 Hz supply is
+', '**Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 3, which is this question. With no losses there is no resistance, so the locked-rotor impedance is only the leakage reactance, which grows with frequency: $I \propto V/f$.
+
+1. $I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$.
+2. $I = 50 \times 1.026 \times 0.877 = 45.0$ A.
+
+**Trap:** scaling by the voltage alone gives 51.3 A (not an option); forgetting that the reactance rises with frequency is the usual slip.
+
+**Note:** the official GATE 2012 key (booklet A) gives **marks to all** for this question (it gives no reason). Taken as printed (losses neglected), the answer is 45.0 A.
+
+**Answer: (B) 45.0 A.** *(Our solution; official key: marks to all.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-46', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The locked rotor current in a 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor at rated conditions is 50 A. Neglecting losses and...'), stem_md = 'The locked rotor current in a 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor at rated conditions is 50 A. Neglecting losses and magnetizing current, the approximate locked rotor line current drawn when the motor is connected to a 236 V, 57 Hz supply is
+', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 3, which is this question. With no losses there is no resistance, so the locked-rotor impedance is only the leakage reactance, which grows with frequency: $I \propto V/f$.
+
+1. $I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$.
+2. $I = 50 \times 1.026 \times 0.877 = 45.0$ A.
+
+**Trap:** scaling by the voltage alone gives 51.3 A (not an option); forgetting that the reactance rises with frequency is the usual slip.
+
+**Note:** the official GATE 2012 key (booklet A) gives **marks to all** for this question (it gives no reason). Taken as printed (losses neglected), the answer is 45.0 A.
+
+**Answer: (B) 45.0 A.** *(Our solution; official key: marks to all.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '46', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('46');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '58.5 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '45.0 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '42.7 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '55.6 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-ac-drives');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-ac-drives';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2019-47';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2019', '47')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A delta-connected, 3.7 kW, 400 V(line), three-phase, 4-pole, 50-Hz squirrel-cage induction motor has the following equivalent circuit parameters per phase...', 'A delta-connected, 3.7 kW, 400 V(line), three-phase, 4-pole, 50-Hz squirrel-cage induction motor has the following equivalent circuit parameters per phase referred to the stator: $R_1 = 5.39\ \Omega$, $R_2 = 5.72\ \Omega$, $X_1 = X_2 = 8.22\ \Omega$. Neglect shunt branch in the equivalent circuit. The starting line current in amperes (round off to two decimal places) when it is connected to a 100 V (line), 10 Hz, three-phase AC source is ______ .
+', '**Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 4, which is this question. At standstill the motor is a series impedance; the reactances scale with frequency, the resistances do not.
+
+1. Delta connection: phase voltage = line voltage = 100 V.
+2. Reactance at 10 Hz: $(8.22 + 8.22) \times 10/50 = 3.288\ \Omega$. Resistance: $5.39 + 5.72 = 11.11\ \Omega$.
+3. $Z = \sqrt{11.11^2 + 3.288^2} = 11.586\ \Omega$, so $I_{ph} = 100/11.586 = 8.631$ A.
+4. Line current $= \sqrt3 \times 8.631 = 14.95$ A.
+
+**Trap:** the 50 Hz reactance gives 8.73 A; stopping at the phase current gives 8.63 A; taking it as star connected gives 4.98 A.
+
+**Answer: 14.95** (accept about 14.8 to 15.1). *(Our solution.)*
+', 'READY', 'NAT', 14.8, 15.1, 2, 'UNVERIFIED', 'gate-2019-47', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A delta-connected, 3.7 kW, 400 V(line), three-phase, 4-pole, 50-Hz squirrel-cage induction motor has the following equivalent circuit parameters per phase...'), stem_md = 'A delta-connected, 3.7 kW, 400 V(line), three-phase, 4-pole, 50-Hz squirrel-cage induction motor has the following equivalent circuit parameters per phase referred to the stator: $R_1 = 5.39\ \Omega$, $R_2 = 5.72\ \Omega$, $X_1 = X_2 = 8.22\ \Omega$. Neglect shunt branch in the equivalent circuit. The starting line current in amperes (round off to two decimal places) when it is connected to a 100 V (line), 10 Hz, three-phase AC source is ______ .
+', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 4, which is this question. At standstill the motor is a series impedance; the reactances scale with frequency, the resistances do not.
+
+1. Delta connection: phase voltage = line voltage = 100 V.
+2. Reactance at 10 Hz: $(8.22 + 8.22) \times 10/50 = 3.288\ \Omega$. Resistance: $5.39 + 5.72 = 11.11\ \Omega$.
+3. $Z = \sqrt{11.11^2 + 3.288^2} = 11.586\ \Omega$, so $I_{ph} = 100/11.586 = 8.631$ A.
+4. Line current $= \sqrt3 \times 8.631 = 14.95$ A.
+
+**Trap:** the 50 Hz reactance gives 8.73 A; stopping at the phase current gives 8.63 A; taking it as star connected gives 4.98 A.
+
+**Answer: 14.95** (accept about 14.8 to 15.1). *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 14.8, nat_max = 15.1, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2019-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('47');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4.98', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '8.63', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8.73', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '14.95', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-ac-drives');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-ac-drives';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2023-48';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2023', '48')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A three phase 415 V, 50 Hz, 6-pole, 960 RPM, 4 HP squirrel cage induction motor drives a constant torque load at rated speed operating from rated supply and...', 'A three phase 415 V, 50 Hz, 6-pole, 960 RPM, 4 HP squirrel cage induction motor drives a constant torque load at rated speed operating from rated supply and delivering rated output. If the supply voltage and frequency are reduced by 20%, the resultant speed of the motor in RPM (neglecting the stator leakage impedance and rotational losses) is __________ (Round off to the nearest integer).
+', '**Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 6, which is this question. V and f both fall by 20 %, so V/f and (with no stator impedance) the flux stay the same; the same torque then needs the same slip speed in rpm.
+
+1. At 50 Hz: $N_s = 1000$ rpm, slip speed $= 1000 - 960 = 40$ rpm.
+2. At 40 Hz: $N_s = 120 \times 40/6 = 800$ rpm.
+3. Constant torque: $N = 800 - 40 = 760$ rpm.
+
+**Trap:** keeping the slip at 4 % gives 768 rpm.
+
+**Answer: 760.** *(Our solution.)*
+', 'READY', 'NAT', 760, 760, 2, 'UNVERIFIED', 'gate-2023-48', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A three phase 415 V, 50 Hz, 6-pole, 960 RPM, 4 HP squirrel cage induction motor drives a constant torque load at rated speed operating from rated supply and...'), stem_md = 'A three phase 415 V, 50 Hz, 6-pole, 960 RPM, 4 HP squirrel cage induction motor drives a constant torque load at rated speed operating from rated supply and delivering rated output. If the supply voltage and frequency are reduced by 20%, the resultant speed of the motor in RPM (neglecting the stator leakage impedance and rotational losses) is __________ (Round off to the nearest integer).
+', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 6, which is this question. V and f both fall by 20 %, so V/f and (with no stator impedance) the flux stay the same; the same torque then needs the same slip speed in rpm.
+
+1. At 50 Hz: $N_s = 1000$ rpm, slip speed $= 1000 - 960 = 40$ rpm.
+2. At 40 Hz: $N_s = 120 \times 40/6 = 800$ rpm.
+3. Constant torque: $N = 800 - 40 = 760$ rpm.
+
+**Trap:** keeping the slip at 4 % gives 768 rpm.
+
+**Answer: 760.** *(Our solution.)*
+', status = 'READY', answer_type = 'NAT', nat_min = 760, nat_max = 760, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '48', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '720', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '760', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '768', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '800', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-ac-drives');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-ac-drives';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate-2025-45';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2025', '45')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A 3-phase, 400 V, 4 pole, 50 Hz star connected induction motor has the following parameters referred to the stator: $Rr'' = 1\ \Omega$, $Xs = Xr'' = 2\...', 'A 3-phase, 400 V, 4 pole, 50 Hz star connected induction motor has the following parameters referred to the stator:
+
+$R_r'' = 1\ \Omega$, $X_s = X_r'' = 2\ \Omega$
+
+Stator resistance, magnetizing reactance and core loss of the motor are neglected. The motor is run with constant V/f control from a drive. For maximum starting torque, the voltage and frequency output, respectively, from the drive, is closest to,
+', '**Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 8, which is this question. For the torque peak at standstill the total leakage reactance at the running frequency must equal $R_r''$.
+
+1. Total reactance at 50 Hz: $2 + 2 = 4\ \Omega$; at frequency $f$ it is $4k$, $k = f/50$.
+2. $4k = 1$, so $k = 0.25$.
+3. $f = 12.5$ Hz and $V = 0.25 \times 400 = 100$ V.
+
+**Trap:** 200 V and 25 Hz counts only one of the two reactances.
+
+**Answer: (C) 100 V and 12.5 Hz.** *(Our solution.)*
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-45', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 400 V, 4 pole, 50 Hz star connected induction motor has the following parameters referred to the stator: $Rr'' = 1\ \Omega$, $Xs = Xr'' = 2\...'), stem_md = 'A 3-phase, 400 V, 4 pole, 50 Hz star connected induction motor has the following parameters referred to the stator:
+
+$R_r'' = 1\ \Omega$, $X_s = X_r'' = 2\ \Omega$
+
+Stator resistance, magnetizing reactance and core loss of the motor are neglected. The motor is run with constant V/f control from a drive. For maximum starting torque, the voltage and frequency output, respectively, from the drive, is closest to,
+', solution_md = '**Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 8, which is this question. For the torque peak at standstill the total leakage reactance at the running frequency must equal $R_r''$.
+
+1. Total reactance at 50 Hz: $2 + 2 = 4\ \Omega$; at frequency $f$ it is $4k$, $k = f/50$.
+2. $4k = 1$, so $k = 0.25$.
+3. $f = 12.5$ Hz and $V = 0.25 \times 400 = 100$ V.
+
+**Trap:** 200 V and 25 Hz counts only one of the two reactances.
+
+**Answer: (C) 100 V and 12.5 Hz.** *(Our solution.)*
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '45', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '400 V and 50 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '200 V and 25 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100 V and 12.5 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '300 V and 37.5 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-ac-drives');
 -- mock tests
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('pe-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 51, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 1997-2026, ESE 2017-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'pe-ch1-mock-pyq');
