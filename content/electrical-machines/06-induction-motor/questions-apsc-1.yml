@@ -494,3 +494,35 @@
     **Idea:** a 4-pole motor on 50 Hz has $N_s = 1500$ rpm and normally runs at a full-load slip of a few per cent.
 
     **Steps:** slips: 1320 rpm is 12%, 1400 rpm 6.7%, 1470 rpm 2% and 1485 rpm 1%. A normal full-load slip of about 2% gives 1470 rpm **(B)**; 1485 rpm is nearer no load.
+
+- key: eiped-2024-45
+  topic: em6-slip-power
+  sources:
+  - code: EIPED-2024
+    q: '45'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In case of 3-phase induction motor, shaft power is 2700 W and mechanical losses are 180 W. At a slip of 4%, the rotor ohmic losses are
+  options:
+  - label: A
+    md: 115.2 W
+  - label: B
+    md: 120 W
+    correct: true
+  - label: C
+    md: 108 W
+  - label: D
+    md: 105 W
+  solution: |
+    **Idea:** air-gap power $P_g$ splits as rotor copper loss $sP_g$ and gross mechanical power $(1 - s)P_g$.
+
+    **Steps:**
+    1. Gross mechanical power $= 2700 + 180 = 2880$ W $= 0.96P_g$, so $P_g = 3000$ W.
+    2. Rotor copper loss $= 0.04 \times 3000 = 120$ W **(B)**.
+
+    **Trap:** (A) takes 4% of 2880 W.

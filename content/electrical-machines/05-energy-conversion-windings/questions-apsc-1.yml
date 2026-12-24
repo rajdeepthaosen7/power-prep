@@ -59,3 +59,34 @@
     2. Conductors per phase $= 36 \times 8/3 = 96$, so $N_{ph} = 48$ turns.
     3. Slots per pole per phase $m = 3$; slot angle $= \dfrac{4 \times 180°}{36} = 20°$; $k_d = \dfrac{\sin(3 \times 10°)}{3\sin10°} = 0.960$.
     4. $E_{ph} = 4.44 \times 60 \times 48 \times 0.041 \times 0.960 = 503.2$ V **(C)**.
+
+- key: eiped-2024-91
+  topic: em5-windings
+  sources:
+  - code: EIPED-2024
+    q: '91'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    If the dimensions of all parts of the synchronous generator and the number of field and the armature turns are doubled, then the generated voltage will change by a factor of
+  options:
+  - label: A
+    md: '1'
+  - label: B
+    md: '2'
+  - label: C
+    md: '4'
+  - label: D
+    md: '8'
+    correct: true
+  solution: |
+    **Idea:** $E = 4.44fN\phi$. Find how $\phi$ and $N$ change.
+
+    **Steps:**
+    1. Air-gap flux density $B \propto \dfrac{N_fI_f}{g}$: field turns and air gap both double, so $B$ is unchanged.
+    2. Pole area goes up 4 times, so $\phi$ goes up 4 times.
+    3. Armature turns double. So $E$ goes up $4 \times 2 = 8$ times **(D)**.

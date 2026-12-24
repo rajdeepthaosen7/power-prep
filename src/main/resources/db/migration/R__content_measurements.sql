@@ -7153,6 +7153,192 @@ Spiral springs are used in instruments to
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-moving-iron');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-moving-iron';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-40';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A current of $0.5 + 0.3\sin\omega t - 0.2\sin2\omega t$ is passed through a moving coil and a moving iron ammeter which are in series. The reading of moving...', 'A current of $0.5 + 0.3\sin\omega t - 0.2\sin2\omega t$ is passed through a moving coil and a moving iron ammeter which are in series. The reading of moving coil and moving iron ammeter will be respectively
+', '**Idea:** a moving-coil (PMMC) meter reads the average; a moving-iron meter reads the rms.
+
+**Steps:**
+1. Moving coil: 0.5 A.
+2. Moving iron: $\sqrt{0.5^2 + \dfrac{0.3^2}{2} + \dfrac{0.2^2}{2}} = \sqrt{0.25 + 0.045 + 0.02} = 0.561$ A **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-40', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A current of $0.5 + 0.3\sin\omega t - 0.2\sin2\omega t$ is passed through a moving coil and a moving iron ammeter which are in series. The reading of moving...'), stem_md = 'A current of $0.5 + 0.3\sin\omega t - 0.2\sin2\omega t$ is passed through a moving coil and a moving iron ammeter which are in series. The reading of moving coil and moving iron ammeter will be respectively
+', solution_md = '**Idea:** a moving-coil (PMMC) meter reads the average; a moving-iron meter reads the rms.
+
+**Steps:**
+1. Moving coil: 0.5 A.
+2. Moving iron: $\sqrt{0.5^2 + \dfrac{0.3^2}{2} + \dfrac{0.2^2}{2}} = \sqrt{0.25 + 0.045 + 0.02} = 0.561$ A **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.5 A and 0.561 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.6 A and 0.561 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.561 A and 0.5 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.1 A and 0.5 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-moving-iron');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-range-extension';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-42';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '42')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Two ammeters, one with full-scale current of 1 mA and internal resistance of 100 Ω and the other full-scale current of 10 mA and internal resistance of 25 Ω...', 'Two ammeters, one with full-scale current of 1 mA and internal resistance of 100 Ω and the other full-scale current of 10 mA and internal resistance of 25 Ω are in parallel. What is the total current these two meters can carry without any meter out of scale?
+', '**Idea:** in parallel both meters have the same voltage. The one with the smaller full-scale voltage sets the limit.
+
+**Steps:**
+1. Full-scale voltages: $1\ \text{mA} \times 100 = 0.1$ V; $10\ \text{mA} \times 25 = 0.25$ V. So the limit is 0.1 V.
+2. At 0.1 V: meter 1 carries 1 mA, meter 2 carries $0.1/25 = 4$ mA. Total 5 mA **(D)**.
+
+**Trap:** (C) adds the full-scale currents, but the second meter can never reach its full scale here.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-42', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two ammeters, one with full-scale current of 1 mA and internal resistance of 100 Ω and the other full-scale current of 10 mA and internal resistance of 25 Ω...'), stem_md = 'Two ammeters, one with full-scale current of 1 mA and internal resistance of 100 Ω and the other full-scale current of 10 mA and internal resistance of 25 Ω are in parallel. What is the total current these two meters can carry without any meter out of scale?
+', solution_md = '**Idea:** in parallel both meters have the same voltage. The one with the smaller full-scale voltage sets the limit.
+
+**Steps:**
+1. Full-scale voltages: $1\ \text{mA} \times 100 = 0.1$ V; $10\ \text{mA} \times 25 = 0.25$ V. So the limit is 0.1 V.
+2. At 0.1 V: meter 1 carries 1 mA, meter 2 carries $0.1/25 = 4$ mA. Total 5 mA **(D)**.
+
+**Trap:** (C) adds the full-scale currents, but the second meter can never reach its full scale here.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('42');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '11 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 mA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-range-extension';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-43';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '43')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The full-scale deflection current of a meter is 1 mA and its internal resistance is 100 Ω. This meter is to have full deflection when 100 V is measured....', 'The full-scale deflection current of a meter is 1 mA and its internal resistance is 100 Ω. This meter is to have full deflection when 100 V is measured. What is the value of series resistor to be used?
+', '**Idea:** $R_s = \dfrac{V}{I_m} - R_m$.
+
+**Steps:** $\dfrac{100}{0.001} - 100 = 99\,900\ \Omega = 99.90$ kΩ **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-43', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The full-scale deflection current of a meter is 1 mA and its internal resistance is 100 Ω. This meter is to have full deflection when 100 V is measured....'), stem_md = 'The full-scale deflection current of a meter is 1 mA and its internal resistance is 100 Ω. This meter is to have full deflection when 100 V is measured. What is the value of series resistor to be used?
+', solution_md = '**Idea:** $R_s = \dfrac{V}{I_m} - R_m$.
+
+**Steps:** $\dfrac{100}{0.001} - 100 = 99\,900\ \Omega = 99.90$ kΩ **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '43', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('43');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100 kΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '99.90 kΩ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '99.99 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-range-extension';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-48';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '48')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'If two 500 V full-scale voltmeters $V1$ and $V2$ having resistances 200 kΩ/V and 250 kΩ/V, respectively, are connected in series to measure 900 V, then', 'If two 500 V full-scale voltmeters $V_1$ and $V_2$ having resistances 200 kΩ/V and 250 kΩ/V, respectively, are connected in series to measure 900 V, then
+', '**Idea:** in series the voltage divides in the ratio of the meter resistances.
+
+**Steps:**
+1. $R_1 = 500 \times 200$ kΩ $= 100$ MΩ; $R_2 = 500 \times 250$ kΩ $= 125$ MΩ.
+2. $V_1 = 900 \times \dfrac{100}{225} = 400$ V; $V_2 = 500$ V **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-48', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If two 500 V full-scale voltmeters $V1$ and $V2$ having resistances 200 kΩ/V and 250 kΩ/V, respectively, are connected in series to measure 900 V, then'), stem_md = 'If two 500 V full-scale voltmeters $V_1$ and $V_2$ having resistances 200 kΩ/V and 250 kΩ/V, respectively, are connected in series to measure 900 V, then
+', solution_md = '**Idea:** in series the voltage divides in the ratio of the meter resistances.
+
+**Steps:**
+1. $R_1 = 500 \times 200$ kΩ $= 100$ MΩ; $R_2 = 500 \times 250$ kΩ $= 125$ MΩ.
+2. $V_1 = 900 \times \dfrac{100}{225} = 400$ V; $V_2 = 500$ V **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '48', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('48');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$V_1$ and $V_2$ read 400 V each', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$V_1$ reads 400 V and $V_2$ reads 500 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$V_1$ reads 500 V and $V_2$ reads 400 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$V_1$ and $V_2$ read 0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-instrument-torques';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-98';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '98')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Torque/weight ratio of an instrument indicates', 'Torque/weight ratio of an instrument indicates
+', '**Idea:** a high deflecting torque compared with the weight of the moving parts means friction matters little, so the pointer responds to small changes.
+
+**Steps:** the torque/weight ratio is a figure of merit for the instrument''s sensitivity **(D)** (and for small frictional error).
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-98', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Torque/weight ratio of an instrument indicates'), stem_md = 'Torque/weight ratio of an instrument indicates
+', solution_md = '**Idea:** a high deflecting torque compared with the weight of the moving parts means friction matters little, so the pointer responds to small changes.
+
+**Steps:** the torque/weight ratio is a figure of merit for the instrument''s sensitivity **(D)** (and for small frictional error).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'selectivity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'accuracy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'fidelity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'sensitivity', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-instrument-torques');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'me1-p-001';
   IF qid IS NULL THEN
@@ -10845,6 +11031,44 @@ $125 - 100 = 25$ V
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-potentiometer');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-96';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '96')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a Schering bridge balance, the following values are obtained: $C2 = 100\ \mu$F, $R3 = 100\ \Omega$, $R4 = 300\ \Omega$, $C4 = 0.5\ \mu$F, $f = 50$ Hz....', 'In a Schering bridge balance, the following values are obtained: $C_2 = 100\ \mu$F, $R_3 = 100\ \Omega$, $R_4 = 300\ \Omega$, $C_4 = 0.5\ \mu$F, $f = 50$ Hz. The unknown capacitance $C_1$ and its loss angle $\delta$ are respectively
+', '**Idea:** at balance $C_1 = C_2\dfrac{R_4}{R_3}$ and $\tan\delta = \omega C_4R_4$.
+
+**Steps:**
+1. $C_1 = 100 \times \dfrac{300}{100} = 300\ \mu$F.
+2. $\tan\delta = 2\pi \times 50 \times 0.5 \times 10^{-6} \times 300 = 0.0471$, so $\delta = 2.7°$ **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-96', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a Schering bridge balance, the following values are obtained: $C2 = 100\ \mu$F, $R3 = 100\ \Omega$, $R4 = 300\ \Omega$, $C4 = 0.5\ \mu$F, $f = 50$ Hz....'), stem_md = 'In a Schering bridge balance, the following values are obtained: $C_2 = 100\ \mu$F, $R_3 = 100\ \Omega$, $R_4 = 300\ \Omega$, $C_4 = 0.5\ \mu$F, $f = 50$ Hz. The unknown capacitance $C_1$ and its loss angle $\delta$ are respectively
+', solution_md = '**Idea:** at balance $C_1 = C_2\dfrac{R_4}{R_3}$ and $\tan\delta = \omega C_4R_4$.
+
+**Steps:**
+1. $C_1 = 100 \times \dfrac{300}{100} = 300\ \mu$F.
+2. $\tan\delta = 2\pi \times 50 \times 0.5 \times 10^{-6} \times 300 = 0.0471$, so $\delta = 2.7°$ **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('96');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '300 µF, 0.27°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '300 pF, 2.7°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '300 µF, 2.7°', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 µF, 2.5°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-13';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12867,6 +13091,40 @@ left and right corners.)
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-digital');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-cro';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-49';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '49')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A sinusoidal waveform, when observed on an oscilloscope, has a peak-to-peak amplitude of 14 cm. If the vertical sensitivity setting is 5 V/cm, then RMS...', 'A sinusoidal waveform, when observed on an oscilloscope, has a peak-to-peak amplitude of 14 cm. If the vertical sensitivity setting is 5 V/cm, then RMS value of the voltage will be
+', '**Idea:** volts $=$ divisions $\times$ volts per division; then $V_{rms} = V_m/\sqrt2$.
+
+**Steps:** $V_{pp} = 14 \times 5 = 70$ V, $V_m = 35$ V, $V_{rms} = 35/\sqrt2 = 24.7$ V **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-49', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A sinusoidal waveform, when observed on an oscilloscope, has a peak-to-peak amplitude of 14 cm. If the vertical sensitivity setting is 5 V/cm, then RMS...'), stem_md = 'A sinusoidal waveform, when observed on an oscilloscope, has a peak-to-peak amplitude of 14 cm. If the vertical sensitivity setting is 5 V/cm, then RMS value of the voltage will be
+', solution_md = '**Idea:** volts $=$ divisions $\times$ volts per division; then $V_{rms} = V_m/\sqrt2$.
+
+**Steps:** $V_{pp} = 14 \times 5 = 70$ V, $V_m = 35$ V, $V_{rms} = 35/\sqrt2 = 24.7$ V **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '49', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('49');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '24.8 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '49.6 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '9.9 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3.54 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-cro');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-cro';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s1-20';

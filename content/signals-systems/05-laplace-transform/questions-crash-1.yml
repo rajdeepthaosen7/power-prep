@@ -69,6 +69,10 @@
     q: S2-Q10
     marks: 1
     primary: true
+  - code: EIPED-2024
+    q: '56'
+    marks: 1
+    primary: false
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

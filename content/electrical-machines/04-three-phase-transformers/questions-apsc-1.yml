@@ -146,3 +146,33 @@
     **Idea:** parallel transformers have the same voltage across them, so each takes a load in inverse proportion to its impedance.
 
     **Steps:** they share load according to their per-unit impedances **(B)**; equal p.u. impedances make them share in proportion to their ratings.
+
+- key: eiped-2024-60
+  topic: em4-auto
+  sources:
+  - code: EIPED-2024
+    q: '60'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A two-winding 220 V/110 V, 1.5 kVA transformer is reconnected as a 220 V/330 V auto-transformer. It is rerated as
+  options:
+  - label: A
+    md: 3.88 kVA
+  - label: B
+    md: 4.488 kVA
+    correct: true
+  - label: C
+    md: 1.58 kVA
+  - label: D
+    md: 2.258 kVA
+  solution: |
+    **Idea:** in the autotransformer the 110 V winding becomes the series winding and carries the load current at its own rating.
+
+    **Steps:**
+    1. Rated current of the 110 V winding $= 1500/110 = 13.64$ A.
+    2. Output $= 330 \times 13.64 = 4.5$ kVA, so (B) 4.488 kVA, the nearest option (the paper's figure is a rounding of 4.5 kVA).

@@ -588,3 +588,31 @@
     1. Average load $= 0.6 \times 30 = 18$ MW.
     2. Plant capacity $= 18/0.5 = 36$ MW.
     3. Reserve $= 36 - 30 = 6$ MW **(B)**.
+
+- key: eiped-2024-32
+  topic: ps1-renewables
+  sources:
+  - code: EIPED-2024
+    q: '32'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    ____ is one of the most important materials that is also known as solar grade silicon.
+  options:
+  - label: A
+    md: Crushed silicon
+  - label: B
+    md: Crystalline silicon
+    correct: true
+  - label: C
+    md: Powdered silicon
+  - label: D
+    md: Silicon
+  solution: |
+    **Idea:** solar cells are made from very pure silicon grown as crystals (single-crystal or multi-crystal wafers). This high-purity crystalline material is what the industry calls solar-grade silicon.
+
+    **Steps:** crystalline silicon **(B)**. It makes up most of the solar panels sold today.

@@ -660,3 +660,171 @@
     **Idea:** at standstill there is no back emf, so the armature current would be $V/R_a$, many times rated.
 
     **Steps:** the starter puts resistance in the armature circuit and cuts it out as the motor speeds up, limiting the starting current **(D)**.
+
+- key: eiped-2024-46
+  topic: em2-windings-emf
+  sources:
+  - code: EIPED-2024
+    q: '46'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 6-pole lap wound DC machine has an armature resistance of 0.06 Ω. If the machine is rewound for wave winding, then its armature resistance is
+  options:
+  - label: A
+    md: 0.06 Ω
+  - label: B
+    md: 10.36 Ω
+  - label: C
+    md: 0.54 Ω
+    correct: true
+  - label: D
+    md: 1.08 Ω
+  solution: |
+    **Idea:** with total conductor resistance $R_c$ split into $A$ parallel paths, $R_a = \dfrac{R_c}{A^2}$. Lap: $A = P = 6$; wave: $A = 2$.
+
+    **Steps:**
+    1. $R_c = 0.06 \times 36 = 2.16\ \Omega$.
+    2. Wave: $R_a = 2.16/4 = 0.54\ \Omega$ **(C)**.
+- key: eiped-2024-47
+  topic: em2-starting-control-braking
+  sources:
+  - code: EIPED-2024
+    q: '47'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    A DC series motor is driving a constant torque load, at 500 r.p.m., the field turns are divided into two groups connected in series. If the field turns are connected in parallel, then speed will be
+  options:
+  - label: A
+    md: 500 r.p.m.
+  - label: B
+    md: $\dfrac{500}{\sqrt2}$ r.p.m.
+  - label: C
+    md: $500 \times \sqrt2$ r.p.m.
+    correct: true
+  - label: D
+    md: 1000 r.p.m.
+  solution: |
+    **Idea:** in parallel each half of the field carries half the current, so the field mmf (and the flux, without saturation) halves for the same armature current: $\phi \propto I/2$. Neglect the resistance drops, so $N \propto 1/\phi$.
+
+    **Steps:**
+    1. Torque $\propto \phi I$ stays the same: $I_1 \cdot I_1 = \dfrac{I_2}{2} \cdot I_2$, so $I_2 = \sqrt2I_1$.
+    2. New flux $\propto \dfrac{\sqrt2I_1}{2} = \dfrac{I_1}{\sqrt2}$: the flux falls by $\sqrt2$.
+    3. Speed rises by $\sqrt2$: $500\sqrt2$ rpm **(C)**.
+- key: eiped-2024-87
+  topic: em2-windings-emf
+  sources:
+  - code: EIPED-2024
+    q: '87'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 4-pole generator with 16 coils has a two-layer lap winding. The pole pitch is
+  options:
+  - label: A
+    md: '32'
+  - label: B
+    md: '16'
+  - label: C
+    md: '8'
+    correct: true
+  - label: D
+    md: '4'
+  solution: |
+    **Idea:** pole pitch is the number of armature conductors (coil sides) per pole.
+
+    **Steps:** 16 coils have 32 coil sides; $32/4 = 8$ **(C)**. (In slots it would be $16/4 = 4$, but pole pitch in a DC winding is counted in coil sides.)
+- key: eiped-2024-88
+  topic: em2-generators
+  sources:
+  - code: EIPED-2024
+    q: '88'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    When the shunt field of a DC compound generator is connected across both in series field and armature, such a connection is known as
+  options:
+  - label: A
+    md: short shunt
+  - label: B
+    md: long shunt
+    correct: true
+  - label: C
+    md: cumulative compounding
+  - label: D
+    md: differential compounding
+  solution: |
+    **Idea:** short shunt: the shunt field is across the armature only. Long shunt: across the armature and series field together.
+
+    **Steps:** long shunt **(B)**. Cumulative and differential describe whether the two fields add or oppose, not where the shunt is joined.
+- key: eiped-2024-89
+  topic: em2-motor
+  sources:
+  - code: EIPED-2024
+    q: '89'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The current drawn by a 220 V DC motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
+  options:
+  - label: A
+    md: 40 A
+    correct: true
+  - label: B
+    md: 44 A
+  - label: C
+    md: 400 A
+  - label: D
+    md: 440 A
+  solution: |
+    **Idea:** $I_a = \dfrac{V - E_b}{R_a}$.
+
+    **Steps:** $\dfrac{220 - 200}{0.5} = 40$ A **(A)**. (440 A would flow at standstill, with no back emf.)
+- key: eiped-2024-90
+  topic: em2-motor
+  sources:
+  - code: EIPED-2024
+    q: '90'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A DC motor develops the maximum mechanical power when the armature is such that
+  options:
+  - label: A
+    md: back e.m.f. is equal to $\frac34$th of the applied e.m.f.
+  - label: B
+    md: back e.m.f. is equal to one-half of the applied e.m.f.
+    correct: true
+  - label: C
+    md: back e.m.f. is equal to $\frac14$th of the applied e.m.f.
+  - label: D
+    md: back e.m.f. is equal to $\frac23$rd of the applied e.m.f.
+  solution: |
+    **Idea:** gross mechanical power $P = E_bI_a = VI_a - I_a^2R_a$.
+
+    **Steps:** $\dfrac{dP}{dI_a} = V - 2I_aR_a = 0$, so $I_aR_a = V/2$ and $E_b = V/2$ **(B)** (the maximum power transfer condition; efficiency is then only 50%).

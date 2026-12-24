@@ -54,3 +54,35 @@
     md: Coulomb's square law
   solution: |
     **Idea:** this is the statement of Gauss's law, $\oint \mathbf D \cdot d\mathbf S = Q_{enc}$ **(A)**.
+
+- key: eiped-2024-63
+  topic: ef1-del-operator
+  sources:
+  - code: EIPED-2024
+    q: '63'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is
+  options:
+  - label: A
+    md: $22\cos z^2$
+    correct: true
+  - label: B
+    md: $\sin xy + 2z\cos z^2$
+  - label: C
+    md: $x\sin xy - \cos z$
+  - label: D
+    md: $\sin xy$
+  solution: |
+    **Idea:** $\nabla \cdot \mathbf V = \dfrac{\partial V_x}{\partial x} + \dfrac{\partial V_y}{\partial y} + \dfrac{\partial V_z}{\partial z}$.
+
+    **Steps:**
+    1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
+    2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
+    3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
+    4. Sum: $2z\cos z^2$. The paper prints option (A) as "$22\cos z^2$", a misprint of $2z\cos z^2$, so **(A)**.

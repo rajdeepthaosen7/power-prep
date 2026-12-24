@@ -216,7 +216,7 @@
 
 - key: gate-2003-11
   topic: ps2-corona
-  sources: [{code: GATE-2003, q: "11", marks: 1}, {code: UTO-2025, q: "31", marks: 1, primary: false}]
+  sources: [{code: GATE-2003, q: "11", marks: 1}, {code: UTO-2025, q: "31", marks: 1, primary: false}, {code: EIPED-2024, q: "94", marks: 1, primary: false}]
   type: MCQ
   nature: THEORY
   difficulty: 1

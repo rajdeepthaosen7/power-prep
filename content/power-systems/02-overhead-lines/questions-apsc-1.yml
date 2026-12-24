@@ -285,3 +285,31 @@
     **Idea:** sag $S = \dfrac{wl^2}{8T}$.
 
     **Steps:** sag goes as $l^2$, so doubling the span gives 4 times the sag **(C)**.
+
+- key: eiped-2024-62
+  topic: ps2-insulators
+  sources:
+  - code: EIPED-2024
+    q: '62'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    To test the insulator against HV surges caused by lightning, the test normally adopted is
+  options:
+  - label: A
+    md: 50 c/s dry flash-over test
+  - label: B
+    md: impulse flash-over test
+    correct: true
+  - label: C
+    md: 50 c/s flash-over test
+  - label: D
+    md: 50 c/s wet flash-over test
+  solution: |
+    **Idea:** lightning surges are very fast, short pulses, not 50 Hz voltages.
+
+    **Steps:** an impulse generator gives a standard lightning-shaped pulse (1.2/50 µs), so the impulse flash-over test is used **(B)**.

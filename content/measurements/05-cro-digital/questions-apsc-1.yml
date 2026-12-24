@@ -53,3 +53,31 @@
     **Idea:** a $3\frac12$ digit meter counts up to 1999; there are 3 full digits, so it resolves 1 part in $10^3$ of the range.
 
     **Steps:** 1 V range: $1/1000 = 0.001$ V; 50 V range: $50/1000 = 0.05$ V **(B)**.
+
+- key: eiped-2024-49
+  topic: me5-cro
+  sources:
+  - code: EIPED-2024
+    q: '49'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A sinusoidal waveform, when observed on an oscilloscope, has a peak-to-peak amplitude of 14 cm. If the vertical sensitivity setting is 5 V/cm, then RMS value of the voltage will be
+  options:
+  - label: A
+    md: 24.8 V
+    correct: true
+  - label: B
+    md: 49.6 V
+  - label: C
+    md: 9.9 V
+  - label: D
+    md: 3.54 V
+  solution: |
+    **Idea:** volts $=$ divisions $\times$ volts per division; then $V_{rms} = V_m/\sqrt2$.
+
+    **Steps:** $V_{pp} = 14 \times 5 = 70$ V, $V_m = 35$ V, $V_{rms} = 35/\sqrt2 = 24.7$ V **(A)**.

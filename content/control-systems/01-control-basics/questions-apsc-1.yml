@@ -117,3 +117,62 @@
     **Idea:** the order is the highest power of $s$ in the denominator.
 
     **Steps:** $s^2$, so order 2 **(B)**.
+
+- key: eiped-2024-51
+  topic: ct1-transfer-function
+  sources:
+  - code: EIPED-2024
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is
+  options:
+  - label: A
+    md: $\dfrac{s + 2}{s^2 + s}$
+    correct: true
+  - label: B
+    md: $\dfrac{s + 1}{s^2 + s}$
+  - label: C
+    md: $\dfrac{2}{s^2 + s}$
+  - label: D
+    md: $\dfrac{2s}{s^2 + s}$
+  solution: |
+    **Idea:** take Laplace transforms with zero initial conditions.
+
+    **Steps:** $(s^2 + s)Y = (s + 2)U$, so $\dfrac{Y}{U} = \dfrac{s + 2}{s^2 + s}$ **(A)**.
+- key: eiped-2024-54
+  topic: ct1-block-diagrams
+  sources:
+  - code: EIPED-2024
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The roots of the closed-loop characteristic equation of the system shown in Fig. 6 are
+
+    *(Figure in words: $u(t)$ enters a summing point (+ for the input, − for the feedback), then goes through $\dfrac{3}{s + 15}$ and $\dfrac{15}{s + 1}$ in cascade to give $y(t)$, which is fed back with unity gain.)*
+  options:
+  - label: A
+    md: −1 and −5
+  - label: B
+    md: 6 and 10
+  - label: C
+    md: −4 and −15
+  - label: D
+    md: −6 and −10
+    correct: true
+  solution: |
+    **Idea:** with unity negative feedback the characteristic equation is $1 + G(s) = 0$.
+
+    **Steps:**
+    1. $G(s) = \dfrac{45}{(s + 15)(s + 1)}$.
+    2. $(s + 15)(s + 1) + 45 = s^2 + 16s + 60 = (s + 6)(s + 10) = 0$: roots $-6$ and $-10$ **(D)**.

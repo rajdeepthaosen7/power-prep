@@ -568,3 +568,60 @@
     1. The first two gates give $\bar A$ and $\bar B$.
     2. NOR of them: $\overline{\bar A + \bar B} = AB$.
     3. The last inverter gives $Q = \overline{AB}$, a NAND gate **(B)**.
+
+- key: eiped-2024-81
+  topic: ad1-logic-gates
+  sources:
+  - code: EIPED-2024
+    q: '81'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The output of a logic gate is 1 when all its inputs are at logic 0. The gate is either
+  options:
+  - label: A
+    md: a NAND or an EX-OR gate
+  - label: B
+    md: a NOR or an EX-OR gate
+  - label: C
+    md: an AND or an EX-OR gate
+  - label: D
+    md: a NOR or an EX-NOR gate
+    correct: true
+  solution: |
+    **Idea:** check each gate with all inputs 0.
+
+    **Steps:** NOR(0, 0) = 1 and EX-NOR(0, 0) = 1; EX-OR(0, 0) = 0 and AND(0, 0) = 0. So NOR or EX-NOR **(D)**. (NAND also gives 1, but it is paired with EX-OR in (A), which gives 0.)
+- key: eiped-2024-82
+  topic: ad1-logic-gates
+  sources:
+  - code: EIPED-2024
+    q: '82'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The output $Y$ of the logic gate circuit shown in Fig. 10 is
+
+    *(Figure in words: $X$ goes to one input of an EX-OR gate directly and to the other input through a NOT gate.)*
+  options:
+  - label: A
+    md: '1'
+    correct: true
+  - label: B
+    md: '0'
+  - label: C
+    md: $X$
+  - label: D
+    md: $\bar X$
+  solution: |
+    **Idea:** EX-OR gives 1 when its inputs differ.
+
+    **Steps:** $X$ and $\bar X$ always differ, so $Y = X \oplus \bar X = 1$ **(A)**.

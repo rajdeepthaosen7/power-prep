@@ -87,3 +87,33 @@
     1. $V_X = 0 - 2\ \text{mA} \times 1\ \text{k}\Omega = -2$ V.
     2. Current down the 2 kΩ: $-2/2 = -1$ mA.
     3. KCL at X: $I + 2 = -1$, so $I = -3$ mA **(C)**.
+
+- key: eiped-2024-68
+  topic: ad7-filters-oscillators
+  sources:
+  - code: EIPED-2024
+    q: '68'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The circuit shown in Fig. 8 below is a
+
+    *(Figure in words: $V_{in}$ goes through two resistors in series to the + input of an op-amp wired as a voltage follower. A capacitor goes from the + input to ground, and another capacitor goes from the junction of the two resistors back to the output.)*
+  options:
+  - label: A
+    md: low-pass filter
+    correct: true
+  - label: B
+    md: high-pass filter
+  - label: C
+    md: band-pass filter
+  - label: D
+    md: band-reject filter
+  solution: |
+    **Idea:** this is the Sallen-Key active filter. Look at where the R's and C's sit.
+
+    **Steps:** the resistors are in the signal path and the capacitors go to ground and to the output. At high frequencies the capacitors short the signal away, at low frequencies they are open and the signal passes: a (second-order) low-pass filter **(A)**. Swapping the R's and C's would give a high-pass filter.
