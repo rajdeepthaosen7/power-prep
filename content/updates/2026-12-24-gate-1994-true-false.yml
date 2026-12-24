@@ -1,0 +1,9 @@
+title: Twelve true or false questions of GATE 1994
+lines:
+  - Twelve one-line statements of GATE 1994 (superposition, single phasing, fault MVA, oscillators, transducers and more) are in. You choose True or False, and the solution gives the reason.
+  - Three of the fifteen stay out. One is about Fortran, and two can be argued both ways. The Question bank gives the reasons.
+links:
+  - page: /tests
+    label: Tests, year by year
+  - page: /bank
+    label: Question bank
