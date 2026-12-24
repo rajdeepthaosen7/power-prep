@@ -268,3 +268,156 @@
     **Idea:** for the same power, higher voltage means lower current ($I = P/V$). Lower current means less $I^2R$ loss, so a thinner conductor will do (volume falls as $1/V^2$), and the drop $IR$ is a smaller part of a bigger voltage. So both **(C)**.
 
     **Trap:** (D), less line current, is the *cause* of both benefits rather than the full answer; the paper wants (C).
+
+- key: jephe-2025-39
+  topic: ps1-load-curves-factors
+  sources:
+  - code: JEPHE-2025
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Load factor is defined as
+  options:
+  - label: A
+    md: $\dfrac{\text{peak load}}{\text{average load}}$
+  - label: B
+    md: $\dfrac{\text{maximum load}}{\text{minimum load}}$
+  - label: C
+    md: $\dfrac{\text{average load}}{\text{peak load}}$
+    correct: true
+  - label: D
+    md: $\dfrac{\text{peak load}}{\text{rated load}}$
+  solution: |
+    **Idea:** load factor $= \dfrac{\text{average load}}{\text{peak load}}$ over a period **(C)**; it is always 1 or less.
+- key: jephe-2025-81
+  topic: ps1-renewables
+  sources:
+  - code: JEPHE-2025
+    q: '81'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    What will be the wind power generation if the wind speed is double of its initial wind speed?
+  options:
+  - label: A
+    md: $P = 4P_0$
+  - label: B
+    md: $P = 6P_0$
+  - label: C
+    md: $P = 8P_0$
+    correct: true
+  - label: D
+    md: $P = 10P_0$
+  solution: |
+    **Idea:** wind power $P = \dfrac12\rho Av^3$.
+
+    **Steps:** doubling $v$ multiplies $P$ by $2^3 = 8$ **(C)**.
+- key: jephe-2025-82
+  topic: ps1-renewables
+  sources:
+  - code: JEPHE-2025
+    q: '82'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which of the following instruments is used to measure the wind speed?
+  options:
+  - label: A
+    md: Anemometer
+    correct: true
+  - label: B
+    md: Wind vane
+  - label: C
+    md: Hydrometer
+  - label: D
+    md: Manometer
+  solution: |
+    **Idea:** an anemometer measures wind speed **(A)**. A wind vane shows its direction; a hydrometer measures liquid density; a manometer measures pressure.
+- key: jephe-2025-83
+  topic: ps1-renewables
+  sources:
+  - code: JEPHE-2025
+    q: '83'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which of the following is not non-conventional energy source?
+  options:
+  - label: A
+    md: Coal
+    correct: true
+  - label: B
+    md: Solar
+  - label: C
+    md: Tidal
+  - label: D
+    md: Geothermal
+  solution: |
+    **Idea:** "not non-conventional" means conventional. Coal is a conventional (fossil) source **(A)**; the others are non-conventional (renewable).
+- key: jephe-2025-84
+  topic: ps1-renewables
+  sources:
+  - code: JEPHE-2025
+    q: '84'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which of the following is non-dispatchable energy source?
+  options:
+  - label: A
+    md: Geothermal
+  - label: B
+    md: Solar
+    correct: true
+  - label: C
+    md: Hydroelectric
+  - label: D
+    md: Biomass
+  solution: |
+    **Idea:** a dispatchable source can be turned up or down when the grid asks. Solar output follows the sun, not the operator, so it is non-dispatchable **(B)**. Geothermal, stored hydro and biomass can be scheduled.
+- key: jephe-2025-85
+  topic: ps1-renewables
+  sources:
+  - code: JEPHE-2025
+    q: '85'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which renewable energy source uses the Earth's internal heat?
+  options:
+  - label: A
+    md: Solar
+  - label: B
+    md: Tidal
+  - label: C
+    md: Biomass
+  - label: D
+    md: Geothermal
+    correct: true
+  solution: |
+    **Idea:** geothermal energy taps heat from inside the Earth (hot rock, steam, hot water) **(D)**.

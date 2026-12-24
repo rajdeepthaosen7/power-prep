@@ -1,0 +1,155 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jephe-2025-95
+  topic: mp1-architecture
+  sources:
+  - code: JEPHE-2025
+    q: '95'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    How many bit program counters are available in 8085 microprocessor?
+  options:
+  - label: A
+    md: 4-bit
+  - label: B
+    md: 8-bit
+  - label: C
+    md: 16-bit
+    correct: true
+  - label: D
+    md: 32-bit
+  solution: |
+    **Idea:** the program counter holds a memory address, and the 8085 has a 16-bit address bus (64 KB), so the PC is 16-bit **(C)**. The stack pointer is 16-bit too.
+- key: jephe-2025-96
+  topic: mp1-architecture
+  sources:
+  - code: JEPHE-2025
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The maximum number of input or output devices that can be connected to 8085 microprocessor is
+  options:
+  - label: A
+    md: '8'
+  - label: B
+    md: '16'
+  - label: C
+    md: '40'
+  - label: D
+    md: '256'
+    correct: true
+  solution: |
+    **Idea:** IN and OUT use an 8-bit port address, so there are $2^8 = 256$ input ports and 256 output ports **(D)** (with I/O-mapped I/O).
+- key: jephe-2025-97
+  topic: mp1-instructions
+  sources:
+  - code: JEPHE-2025
+    q: '97'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which one of the following functions is performed by the 8085 instruction MOV H,C?
+  options:
+  - label: A
+    md: Moves the contents of H register to C register
+  - label: B
+    md: Moves the contents of C register to H register
+    correct: true
+  - label: C
+    md: Moves the contents of C register to HL pair
+  - label: D
+    md: Moves the contents of HL pair to C register
+  solution: |
+    **Idea:** MOV destination, source. MOV H,C copies C into H **(B)**; C is unchanged.
+- key: jephe-2025-98
+  topic: mp1-instructions
+  sources:
+  - code: JEPHE-2025
+    q: '98'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which of the following will be done in an 8085 microprocessor when instruction LXI 2070 H is executed?
+  options:
+  - label: A
+    md: 2070 H is loaded in H register
+  - label: B
+    md: 70 H is loaded in H register and 20 H is loaded in L register
+  - label: C
+    md: Content of memory 2070 H is loaded in H register
+  - label: D
+    md: 20 H is loaded in H register and 70 H is loaded in L register
+    correct: true
+  solution: |
+    **Idea:** LXI H, 2070H loads the 16-bit number into the HL pair: the high byte into H and the low byte into L. So H = 20H and L = 70H **(D)**.
+
+    **Note:** the paper drops the register name; LXI with H (the HL pair) is the only reading that fits the options.
+- key: jephe-2025-99
+  topic: mp1-instructions
+  sources:
+  - code: JEPHE-2025
+    q: '99'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The register which holds the information about the nature of results of arithmetic or logic operations is called as
+  options:
+  - label: A
+    md: accumulator
+  - label: B
+    md: condition code register
+  - label: C
+    md: flag register
+    correct: true
+  - label: D
+    md: process status register
+  solution: |
+    **Idea:** in the 8085 the flag register (S, Z, AC, P, CY) records whether the result was negative, zero, had a carry and so on **(C)**. The accumulator holds the result itself.
+- key: jephe-2025-100
+  topic: mp1-architecture
+  sources:
+  - code: JEPHE-2025
+    q: '100'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In a microprocessor, the address of the next instruction to be executed is stored in
+  options:
+  - label: A
+    md: stack pointer
+  - label: B
+    md: address latch
+  - label: C
+    md: program counter
+    correct: true
+  - label: D
+    md: general-purpose register
+  solution: |
+    **Idea:** the program counter always points at the next instruction to fetch **(C)**. The stack pointer points at the top of the stack.

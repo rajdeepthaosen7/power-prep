@@ -196,3 +196,85 @@
     - Paramagnetic (aluminium, platinum): $\mu_r$ just above 1, weakly pulled into a field **(B)**.
     - Diamagnetic (copper, bismuth): $\mu_r$ just below 1, weakly pushed out.
     - Ferromagnetic (iron, nickel): $\mu_r$ in hundreds or thousands.
+
+- key: jephe-2025-19
+  topic: em1-induced-emf
+  sources:
+  - code: JEPHE-2025
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    An iron-core coil has an inductance of 2 H. If the reluctance of the magnetic path is 200 AT/Wb, the number of turns on the coil is
+  options:
+  - label: A
+    md: '20'
+    correct: true
+  - label: B
+    md: '50'
+  - label: C
+    md: '100'
+  - label: D
+    md: '400'
+  solution: |
+    **Idea:** $L = \dfrac{N^2}{S}$.
+
+    **Steps:** $N = \sqrt{LS} = \sqrt{2 \times 200} = 20$ **(A)**.
+- key: jephe-2025-50
+  topic: em1-transformer-principle
+  sources:
+  - code: JEPHE-2025
+    q: '50'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which parameter does not change in a single-phase transformer operation from high voltage to low voltage or vice versa?
+  options:
+  - label: A
+    md: Frequency
+    correct: true
+  - label: B
+    md: Voltage
+  - label: C
+    md: Current
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the same alternating flux links both windings, so both voltages alternate at the same rate: frequency is unchanged **(A)**. Voltage and current change in the turns ratio.
+- key: jephe-2025-69
+  topic: em1-core-losses
+  sources:
+  - code: JEPHE-2025
+    q: '69'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    If transformer frequency is changed from 50 Hz to 60 Hz, the ratio of eddy current loss 50 Hz to 60 Hz at constant voltage is
+  options:
+  - label: A
+    md: 5/6
+  - label: B
+    md: 25/36
+  - label: C
+    md: 6/5
+  - label: D
+    md: '1'
+    correct: true
+  solution: |
+    **Idea:** $P_e \propto B_m^2f^2$, and at constant voltage $B_m \propto V/f$.
+
+    **Steps:** $P_e \propto \left(\dfrac{V}{f}\right)^2f^2 = V^2$: no dependence on frequency, so the ratio is **1 (D)**.
+
+    **Trap:** hysteresis loss does change: $\propto B_m^{1.6}f$, so it falls a little at 60 Hz.

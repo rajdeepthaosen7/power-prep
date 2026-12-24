@@ -122,3 +122,29 @@
     **Idea:** both Biot-Savart and Ampere's circuital law give the magnetic field of steady currents. Ampere's law is easy only for symmetric shapes; Biot-Savart works for any current shape, so it is the general form **(D)**.
 
     **Trap:** Faraday's and Lenz's laws are about induced emf from a changing flux, a different topic. (APDCL 2023 Q55 asks the same thing with Coulomb's law as a trap option.)
+
+- key: jephe-2025-10
+  topic: ef3-lorentz
+  sources:
+  - code: JEPHE-2025
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A magnetic needle is kept in a uniform magnetic field. It experiences
+  options:
+  - label: A
+    md: a force and a torque
+  - label: B
+    md: a force but not a torque
+  - label: C
+    md: a torque but not a force
+    correct: true
+  - label: D
+    md: neither a torque nor a force
+  solution: |
+    **Idea:** the needle is a dipole. In a uniform field its N pole is pulled one way and its S pole equally the other way: the forces cancel (no net force) but they form a couple that turns it into line with the field **(C)**.

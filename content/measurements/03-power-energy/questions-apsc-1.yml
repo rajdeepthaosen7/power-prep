@@ -147,3 +147,31 @@
     2. $\phi = 30°$: $8300\cos0° = 8300$ W and $8300\cos60° = 4150$ W **(D)**.
 
     **Check:** total $12450$ W $= \sqrt3 \times 415 \times 20 \times \cos30°$. ✓
+
+- key: jephe-2025-34
+  topic: me3-wattmeter
+  sources:
+  - code: JEPHE-2025
+    q: '34'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If a wattmeter connected in circuit gives down scale reading, then we normally change the connection of
+  options:
+  - label: A
+    md: current coil
+  - label: B
+    md: potential coil
+    correct: true
+  - label: C
+    md: both current and potential coils
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** reversing either coil reverses the torque. In practice the potential (pressure) coil is reversed: it carries a small current, so it can be switched safely, while the current coil carries the load current **(B)**.
+
+    **Trap:** reversing both (C) gives the same wrong direction again.

@@ -136,3 +136,67 @@
     md: None of the above
   solution: |
     **Idea:** the lowest point of the conductor (on the hottest day, when sag is largest) must stay at least the legal height above the ground. So the maximum sag fixes the tower height for the required ground clearance **(A)**.
+
+- key: jephe-2025-40
+  topic: ps2-corona
+  sources:
+  - code: JEPHE-2025
+    q: '40'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which of the following is/are correct?
+
+    1. Bundle conductors reduce the corona loss.
+    2. Bundle conductors increase the inductance and reduce the capacitance.
+    3. Corona loss causes radio interference in adjoining telephone lines.
+  options:
+  - label: A
+    md: 1 only
+  - label: B
+    md: 1 and 2 only
+  - label: C
+    md: 2 only
+  - label: D
+    md: 1 and 3 only
+    correct: true
+  solution: |
+    **Idea:** check each statement.
+    1. True: a bundle acts like a fat conductor, so the surface field and corona fall.
+    2. False: the bigger equivalent radius (GMR) **lowers** inductance and **raises** capacitance; that is why bundles raise the power a line can carry.
+    3. True: corona makes high-frequency noise that disturbs radio and nearby telephone lines.
+
+    So 1 and 3 only **(D)**.
+
+    **Official key:** the provisional key gives (B), which needs statement 2 to be true; it is the opposite of what bundling does. We keep (D).
+- key: jephe-2025-42
+  topic: ps2-corona
+  sources:
+  - code: JEPHE-2025
+    q: '42'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be
+  options:
+  - label: A
+    md: 1 kW/phase/km
+  - label: B
+    md: 0.5 kW/phase/km
+  - label: C
+    md: 0.667 kW/phase/km
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** Peek's formula: corona loss $\propto (f + 25)$, other things equal.
+
+    **Steps:** $1 \times \dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = 0.667$ kW/phase/km **(C)**.

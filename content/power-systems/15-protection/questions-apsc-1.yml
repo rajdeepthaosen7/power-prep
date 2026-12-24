@@ -321,3 +321,54 @@
     md: Buchholz relay
   solution: |
     **Idea:** an overload does no harm at once; the danger is the stator winding overheating. Large generators have temperature detectors (RTDs) in the stator slots that work a temperature-sensitive relay **(C)**. Over-current relays are kept for faults, so they do not trip on short, harmless overloads.
+
+- key: jephe-2025-79
+  topic: ps15-equipment
+  sources:
+  - code: JEPHE-2025
+    q: '79'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Buchholz relay in oil-immersed transformer provides protection against
+  options:
+  - label: A
+    md: insulation failure of windings
+  - label: B
+    md: core heating
+  - label: C
+    md: fall of oil level
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** the Buchholz relay sits in the pipe to the conservator and collects gas. Slow faults (core heating, insulation breaking down) make gas that trips the alarm float; a falling oil level does the same; a heavy fault sends an oil surge that trips the second float. All three **(D)**.
+- key: jephe-2025-80
+  topic: ps15-basics
+  sources:
+  - code: JEPHE-2025
+    q: '80'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Differential relays are used to protect the equipment against
+  options:
+  - label: A
+    md: overcurrent
+  - label: B
+    md: reverse current
+  - label: C
+    md: internal faults
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** a differential relay compares the current entering and leaving the protected item. Overloads and outside faults pass straight through and balance out; only a fault inside the zone upsets the balance **(C)**.

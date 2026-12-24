@@ -340,3 +340,169 @@
     **Idea:** De Morgan's two theorems: first, $\overline{A + B} = \bar A\bar B$ (NOR = bubbled AND); second, $\overline{AB} = \bar A + \bar B$ (NAND = bubbled OR) **(D)**.
 
     **Note:** books number them this way (first for a sum, second for a product); (C) is the first theorem.
+
+- key: jephe-2025-88
+  topic: ad1-number-systems
+  sources:
+  - code: JEPHE-2025
+    q: '88'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The BCD code for the decimal number $(874)_{10}$ is
+  options:
+  - label: A
+    md: $(100001110100)_{BCD}$
+    correct: true
+  - label: B
+    md: $(010001111000)_{BCD}$
+  - label: C
+    md: $(100001000111)_{BCD}$
+  - label: D
+    md: $(011110000100)_{BCD}$
+  solution: |
+    **Idea:** BCD writes each decimal digit as its own 4-bit group.
+
+    **Steps:** 8 = 1000, 7 = 0111, 4 = 0100, so 1000 0111 0100 **(A)**.
+- key: jephe-2025-89
+  topic: ad1-number-systems
+  sources:
+  - code: JEPHE-2025
+    q: '89'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The decimal equivalent of the hexadecimal number 2A0F is
+  options:
+  - label: A
+    md: '17670'
+  - label: B
+    md: '17607'
+  - label: C
+    md: '17067'
+  - label: D
+    md: '10767'
+    correct: true
+  solution: |
+    **Steps:** $2 \times 4096 + 10 \times 256 + 0 \times 16 + 15 = 8192 + 2560 + 15 = 10767$ **(D)**.
+- key: jephe-2025-91
+  topic: ad1-logic-gates
+  sources:
+  - code: JEPHE-2025
+    q: '91'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    The Boolean expression of the output of the logic circuit shown in Fig. 3 ($A$ and $B$ feed an EX-OR gate; its output and $C$ feed a NAND gate whose output is $Y$) is
+  options:
+  - label: A
+    md: $Y = \bar A\bar B + AB + \bar C$
+    correct: true
+  - label: B
+    md: $Y = \bar A\bar B + AB + C$
+  - label: C
+    md: $Y = \bar AB + \bar AB + C$
+  - label: D
+    md: $Y = \bar AB + A\bar B + \bar C$
+  solution: |
+    **Steps:**
+    1. EX-OR output: $A \oplus B$.
+    2. NAND: $Y = \overline{(A \oplus B)\,C} = \overline{A \oplus B} + \bar C$ (De Morgan).
+    3. $\overline{A \oplus B}$ is EX-NOR, $\bar A\bar B + AB$. So $Y = \bar A\bar B + AB + \bar C$ **(A)**.
+
+    **Trap:** (D) forgets to complement the EX-OR term.
+- key: jephe-2025-92
+  topic: ad1-boolean-algebra
+  sources:
+  - code: JEPHE-2025
+    q: '92'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which one of the following is the dual form of the Boolean identity $AB + \bar AC = (A + C)(\bar A + B)$?
+  options:
+  - label: A
+    md: $AB + \bar AC = AC + \bar AB$
+  - label: B
+    md: $(A + B) + (\bar A + C) = (A + C)(\bar A + B)$
+  - label: C
+    md: $(A + B)(\bar A + C) = AC + \bar AB$
+    correct: true
+  - label: D
+    md: $AB + \bar AC = AB + \bar AC + BC$
+  solution: |
+    **Idea:** for the dual, swap AND with OR (and 0 with 1); keep every variable and bar as it is.
+
+    **Steps:** left side $AB + \bar AC$ becomes $(A + B)(\bar A + C)$; right side $(A + C)(\bar A + B)$ becomes $AC + \bar AB$. **(C)**.
+- key: jephe-2025-93
+  topic: ad1-number-systems
+  sources:
+  - code: JEPHE-2025
+    q: '93'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The two's complement of $(1101100.1011)_2$ is
+  options:
+  - label: A
+    md: '1101100.0101'
+  - label: B
+    md: '0010011.1011'
+  - label: C
+    md: '0010010.0100'
+  - label: D
+    md: '0010011.0101'
+    correct: true
+  solution: |
+    **Idea:** invert every bit, then add 1 in the last place.
+
+    **Steps:** invert: 0010011.0100; add 0.0001: **0010011.0101 (D)**.
+
+    **Shortcut:** copy bits from the right up to and including the first 1 (here the last bit, 1), then invert the rest.
+- key: jephe-2025-94
+  topic: ad1-number-systems
+  sources:
+  - code: JEPHE-2025
+    q: '94'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The binary number $(1101.101)_2$ is equivalent to the decimal number
+  options:
+  - label: A
+    md: $(13.622)_{10}$
+  - label: B
+    md: $(13.256)_{10}$
+  - label: C
+    md: $(13.625)_{10}$
+    correct: true
+  - label: D
+    md: $(13.652)_{10}$
+  solution: |
+    **Steps:** $1101 = 8 + 4 + 1 = 13$; $.101 = \dfrac12 + \dfrac18 = 0.625$. So 13.625 **(C)**.
+
+    **Official key:** the provisional key gives (A) 13.622, a value no binary fraction of three places can give. We keep (C).

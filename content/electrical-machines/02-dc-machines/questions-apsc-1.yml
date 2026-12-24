@@ -260,3 +260,237 @@
     - Interpoles sit between the main poles and induce, in the coil being commutated, an emf that cancels its reactance voltage: better commutation.
 
     So **(B)**.
+
+- key: jephe-2025-52
+  topic: em2-motor-types
+  sources:
+  - code: JEPHE-2025
+    q: '52'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In a d.c. series motor for large armature current, the torque is proportional to
+  options:
+  - label: A
+    md: $I_a$
+    correct: true
+  - label: B
+    md: $I_a^2$
+  - label: C
+    md: $\sqrt{I_a}$
+  - label: D
+    md: $I_a^{2/3}$
+  solution: |
+    **Idea:** $T \propto \phi I_a$. In a series motor $\phi \propto I_a$ at light load ($T \propto I_a^2$), but at large current the iron saturates and $\phi$ stays nearly constant, so $T \propto I_a$ **(A)**.
+- key: jephe-2025-54
+  topic: em2-construction
+  sources:
+  - code: JEPHE-2025
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Practical d.c. machines have air gaps ranging from
+  options:
+  - label: A
+    md: 0 mm to 0.5 mm
+  - label: B
+    md: 0.5 mm to 1.5 mm
+    correct: true
+  - label: C
+    md: 1.5 mm to 2.5 mm
+  - label: D
+    md: 2.5 mm to 3.5 mm
+  solution: |
+    **Idea:** the air gap is kept as small as the mechanical clearance allows (it needs a lot of field mmf), but larger than in nothing. Common d.c. machines have gaps of about 0.5 to 1.5 mm **(B)**, with bigger gaps only in large machines.
+- key: jephe-2025-55
+  topic: em2-losses-efficiency
+  sources:
+  - code: JEPHE-2025
+    q: '55'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The purpose of laminating the armature core is to reduce
+  options:
+  - label: A
+    md: eddy current loss
+    correct: true
+  - label: B
+    md: copper loss
+  - label: C
+    md: hysteresis loss
+  - label: D
+    md: mechanical loss
+  solution: |
+    **Idea:** thin insulated sheets break up the paths of the currents induced in the iron, which cuts eddy current loss **(A)**. Hysteresis loss is reduced by the grade of steel (silicon steel), not by laminating.
+- key: jephe-2025-56
+  topic: em2-windings-emf
+  sources:
+  - code: JEPHE-2025
+    q: '56'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In a simplex wave winding, the number of parallel paths is equal to
+  options:
+  - label: A
+    md: the number of poles
+  - label: B
+    md: the number of series windings
+  - label: C
+    md: '2'
+    correct: true
+  - label: D
+    md: '4'
+  solution: |
+    **Idea:** a simplex wave winding always has $A = 2$ parallel paths, whatever the number of poles **(C)**. A simplex lap winding has $A = P$.
+- key: jephe-2025-57
+  topic: em2-windings-emf
+  sources:
+  - code: JEPHE-2025
+    q: '57'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A 6-pole lap wound generator has 300 conductors, the e.m.f. induced per conductor being 5 V. The generated voltage of the generator is
+  options:
+  - label: A
+    md: 60 V
+  - label: B
+    md: 1500 V
+  - label: C
+    md: 360 V
+  - label: D
+    md: 250 V
+    correct: true
+  solution: |
+    **Idea:** the terminal emf is the emf of one parallel path; a lap winding has $A = P = 6$ paths.
+
+    **Steps:** conductors per path $= 300/6 = 50$; $E = 50 \times 5 = 250$ V **(D)**.
+
+    **Trap:** $300 \times 5 = 1500$ V (B) adds all conductors as if in one series string.
+- key: jephe-2025-58
+  topic: em2-starting-control-braking
+  sources:
+  - code: JEPHE-2025
+    q: '58'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A d.c. shunt motor should not be started on
+  options:
+  - label: A
+    md: heavy load
+    correct: true
+  - label: B
+    md: no load
+  - label: C
+    md: half full load
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** a shunt motor's starting torque is limited by the starter, which keeps the starting current near full-load value. Against a heavy load it may not get going, and it then sits drawing heavy current. So it is started on light load **(A)**.
+
+    **Trap:** (B) is the rule for a **series** motor, which runs away on no load.
+- key: jephe-2025-59
+  topic: em2-motor-types
+  sources:
+  - code: JEPHE-2025
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    DC series motors are used in those applications where it is required to have
+  options:
+  - label: A
+    md: high starting torque
+    correct: true
+  - label: B
+    md: constant speed
+  - label: C
+    md: low no-load speed
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** in a series motor the field current is the armature current, so at starting both flux and current are large: torque $\propto I_a^2$, very high **(A)**. That suits traction and cranes. Its speed varies widely and is dangerously high at no load.
+- key: jephe-2025-60
+  topic: em2-motor
+  sources:
+  - code: JEPHE-2025
+    q: '60'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If the field of a d.c. shunt motor is open
+  options:
+  - label: A
+    md: it will continue to run at its rated speed
+  - label: B
+    md: the speed of the motor will decrease
+  - label: C
+    md: the motor will stop
+  - label: D
+    md: the speed of the motor will become very high
+    correct: true
+  solution: |
+    **Idea:** $N \propto \dfrac{E_b}{\phi}$. With the field open, only the small residual flux is left, so the motor must race to make enough back emf: the speed becomes dangerously high **(D)** (and the armature current shoots up).
+- key: jephe-2025-61
+  topic: em2-motor
+  sources:
+  - code: JEPHE-2025
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The direction of rotation of a d.c. shunt motor is reversed by
+  options:
+  - label: A
+    md: reversing the armature connection
+    correct: true
+  - label: B
+    md: interchanging the armature and field connection
+  - label: C
+    md: adding resistance to the field circuit
+  - label: D
+    md: reversing the supply terminals
+  solution: |
+    **Idea:** torque $\propto \phi I_a$. Reverse **one** of them: reversing the armature connection does it **(A)**.
+
+    **Trap:** reversing the supply terminals (D) reverses both field and armature currents, so the direction stays the same.

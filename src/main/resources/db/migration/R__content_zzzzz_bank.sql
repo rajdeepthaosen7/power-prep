@@ -46,7 +46,7 @@ INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Drive (dump) and owner''s PC (dump/ folder): EE_JR_Manager_APGCL_12_2023_dated_25_04_2023.pdf', 100, 'No official answer key in hand; answers are solved by us.' FROM source WHERE code = 'JMAPGCL-2023';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Drive (dump) and owner''s PC (dump/ folder): EE_JR_Manager_AEGCL_14_2023_dated_28_04_2023.pdf', 100, 'No official answer key in hand; answers are solved by us.' FROM source WHERE code = 'JMAEGCL-2023';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Drive (dump) and owner''s PC (dump/ folder): Elect_Engg_AE_PHE_28_2023_14062024.pdf', 100, 'No official answer key in hand; answers are solved by us.' FROM source WHERE code = 'AEPHE-2024';
-INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): JE_PHE_Elec_QP_27_2025.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'JEPHE-2025';
+INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Drive (dump) and owner''s PC (dump/ folder): JE_PHE_Elec_QP_27_2025.pdf', 100, 'Answers checked against the APSC provisional key (content/official-keys/jephe.json, series A).' FROM source WHERE code = 'JEPHE-2025';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): UTO_Elect_Engg_Question_Paper_29_2025.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'UTO-2025';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): GS&EI_ElectEngg_14_2024_16012025.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'EIPED-2024';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): Forest_Ranger_Elec_Engg_QP_22_2025.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'FOREST-2025';
@@ -215,6 +215,8 @@ INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '9', 1, 'NO
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '47', 1, 'MISPRINT', 'The universal gates are NAND and NOR, but no option gives that set: every option adds or swaps a gate (NOT and NAND; XNOR, NOR and NAND; NOT, OR and AND; XOR, NOR and NAND).' FROM source WHERE code = 'AEPHE-2024';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '56', 1, 'NO_TOPIC', 'No chapter of the portal covers communication (frequency modulation) yet.' FROM source WHERE code = 'AEPHE-2024';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '58', 1, 'NO_TOPIC', 'No chapter of the portal covers communication (over-modulation) yet.' FROM source WHERE code = 'AEPHE-2024';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '25', 1, 'MISPRINT', 'The dots on the three coupled coils (4 H, 5 H, 6 H; mutuals 1 H, 2 H, 3 H) are not drawn clearly at coil ends. Read as printed, the series inductance is 4 + 5 + 6 + 2(1) - 2(3) - 2(2) = 7 H, which is not an option; the provisional key gives 11 H.' FROM source WHERE code = 'JEPHE-2025';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '87', 1, 'NO_TOPIC', 'No chapter of the portal covers house wiring systems (cleat wiring) yet.' FROM source WHERE code = 'JEPHE-2025';
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec2-bridges-symmetry' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.1: unknown topic ec2-bridges-symmetry'; END IF;
@@ -2340,4 +2342,21 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     WHERE s.id = qs.source_id AND s.code = 'AEPHE-2024' AND qs.q_no = '47' AND qs.marks IS NULL;
   END IF;
 END $$;
-DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 155 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;
+DO $$ DECLARE qid int; tid int; subj int; BEGIN
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec9-mutual' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap JEPHE-2025 25: unknown topic ec9-mutual'; END IF;
+  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'JEPHE-2025' AND qs.q_no = '25';
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, summary, status, origin)
+    VALUES (subj, tid, 'Effective inductance of three series coils with mutual inductances 1 H, 2 H and 3 H (dot positions unclear in the paper)', 'TAGGED', 'PYQ') RETURNING id INTO qid;
+    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
+    SELECT id, '25', qid, 1, TRUE FROM source WHERE code = 'JEPHE-2025';
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Effective inductance of three series coils with mutual inductances 1 H, 2 H and 3 H (dot positions unclear in the paper)', updated_at = now()
+    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
+      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Effective inductance of three series coils with mutual inductances 1 H, 2 H and 3 H (dot positions unclear in the paper)');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'JEPHE-2025' AND qs.q_no = '25' AND qs.marks IS NULL;
+  END IF;
+END $$;
+DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 157 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;

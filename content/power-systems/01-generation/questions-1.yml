@@ -262,7 +262,7 @@
 - key: ese-2025-121
   topic: ps1-base-peak-plants
   concepts: [ps1-base-peak-plants, ps1-nuclear-gas-diesel]
-  sources: [{code: ESE-2025, q: "121", marks: 2}]
+  sources: [{code: ESE-2025, q: "121", marks: 2}, {code: JEPHE-2025, q: "41", marks: 1, primary: false}]
   type: MCQ
   nature: THEORY
   difficulty: 1

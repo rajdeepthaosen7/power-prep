@@ -181,3 +181,54 @@
     md: At normal excitation, the power factor of the current drawn is unity.
   solution: |
     **Idea:** over-excited, the motor makes more flux than it needs and sends reactive power back: it draws a **leading** current. So (B), (C) and (D) are true, and (A) is the false one **(A)**.
+
+- key: jephe-2025-62
+  topic: em9-v-curves
+  sources:
+  - code: JEPHE-2025
+    q: '62'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A synchronous motor can run at
+  options:
+  - label: A
+    md: leading p.f.
+  - label: B
+    md: unity p.f.
+  - label: C
+    md: lagging, leading or unity p.f.
+    correct: true
+  - label: D
+    md: zero p.f.
+  solution: |
+    **Idea:** changing the field current changes the power factor: under-excited lagging, normal unity, over-excited leading. All three **(C)**.
+- key: jephe-2025-63
+  topic: em9-power-angle
+  sources:
+  - code: JEPHE-2025
+    q: '63'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    When a synchronous motor is started, the field winding is initially
+  options:
+  - label: A
+    md: short-circuited
+    correct: true
+  - label: B
+    md: excited by a d.c. source
+  - label: C
+    md: open-circuited
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the motor starts as an induction motor on its damper winding. Meanwhile the field winding is short-circuited (through a resistor): left open, the rotating field would induce a dangerous voltage in its many turns **(A)**. DC is applied only near synchronous speed.

@@ -271,3 +271,54 @@
     md: connecting the two windings in series opposition across a single-phase supply
   solution: |
     **Idea:** the two windings are already 90° apart in **space** (that is (A), but it gives no time shift). The capacitor in series with the starting winding makes its current lead, so the two currents are nearly 90° apart in **time** **(C)**.
+
+- key: jephe-2025-65
+  topic: em6-single-phase
+  sources:
+  - code: JEPHE-2025
+    q: '65'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A ceiling fan uses
+  options:
+  - label: A
+    md: split-phase motor
+  - label: B
+    md: capacitor start capacitor run motor
+    correct: true
+  - label: C
+    md: capacitor start motor
+  - label: D
+    md: universal motor
+  solution: |
+    **Idea:** a ceiling fan needs quiet running and a fair starting torque. It uses a capacitor kept in circuit all the time (permanent split capacitor, the "capacitor start, capacitor run" option here) **(B)**.
+- key: jephe-2025-67
+  topic: em6-slip-power
+  sources:
+  - code: JEPHE-2025
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Induction generator works between the slip
+  options:
+  - label: A
+    md: $1 < S < 2$
+  - label: B
+    md: $0.1 < S < 1$
+  - label: C
+    md: $S < 0$
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** driven above synchronous speed, the rotor runs faster than the field, slip turns negative and power flows back to the supply: generator, $S < 0$ **(C)**. $1 < S < 2$ is plugging (braking).

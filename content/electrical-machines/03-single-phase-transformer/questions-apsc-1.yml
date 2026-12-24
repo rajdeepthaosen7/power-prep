@@ -147,3 +147,31 @@
     3. **(C) 110 W and 90 W.**
 
     **Trap:** (A) swaps the two tests.
+
+- key: jephe-2025-48
+  topic: em3-tests
+  sources:
+  - code: JEPHE-2025
+    q: '48'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A transformer has full-load copper loss of 800 W and core loss of 600 W. Total loss at no-load will be approximately
+  options:
+  - label: A
+    md: 1400 W
+  - label: B
+    md: 1100 W
+  - label: C
+    md: 1000 W
+  - label: D
+    md: 600 W
+    correct: true
+  solution: |
+    **Idea:** at no load there is (almost) no load current, so copper loss is nearly zero; the core loss stays because the core is still magnetised at full voltage.
+
+    **Steps:** total ≈ 600 W **(D)**.
