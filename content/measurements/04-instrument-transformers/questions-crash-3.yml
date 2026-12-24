@@ -71,13 +71,13 @@
   topic: me4-ct
   sources:
   - code: UTO-2025
-    q: '54'
+    q: '58'
     marks: 1
     primary: true
   type: MCQ
   nature: NUMERICAL
   difficulty: 1
-  status: REVIEWED
+  status: OFFICIAL_KEY
   stem: |
     A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be
   options:
@@ -98,8 +98,6 @@
     **Trap:** Dividing by the ratio.
 
     **Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
-
-    **Official key:** APSC's provisional key gives (C) $2.5\times(5/100)$ A = 0.125 A. That divides instead of multiplies; the line current must be larger than the meter current, so we keep (B) = 50 A.
 - key: gate-2024-23
   topic: me4-pt
   sources:

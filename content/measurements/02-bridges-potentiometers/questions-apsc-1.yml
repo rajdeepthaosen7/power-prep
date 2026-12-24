@@ -215,3 +215,116 @@
     **Idea:** the Heaviside (Campbell) bridge balances a mutual inductance against self-inductances and resistances **(A)**.
 
     **Also remember:** Schering and De Sauty measure capacitance; Wien measures frequency (or capacitance).
+
+- key: uto-2025-40
+  topic: me2-potentiometer
+  sources:
+  - code: UTO-2025
+    q: '40'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A potentiometer is basically a
+  options:
+  - label: A
+    md: deflecting type instrument
+  - label: B
+    md: null type instrument
+    correct: true
+  - label: C
+    md: deflection as well as null type instrument
+  - label: D
+    md: digital instrument
+  solution: |
+    **Idea:** a potentiometer compares the unknown voltage with a known voltage drop along a slide wire and is adjusted until the galvanometer reads zero.
+
+    **Steps:** a reading taken at zero deflection is a null method **(B)**. At balance it draws no current from the source being measured.
+- key: uto-2025-41
+  topic: me2-dc-bridges
+  sources:
+  - code: UTO-2025
+    q: '41'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    $R_1$ and $R_2$ are the opposite arms of a Wheatstone bridge as are $R_3$ and $R_4$. The source voltage is applied across $R_1$ and $R_2$. Under balanced condition, which one of the following is true?
+  options:
+  - label: A
+    md: $R_1 = R_3R_4/R_2$
+    correct: true
+  - label: B
+    md: $R_1 = R_2R_3/R_4$
+  - label: C
+    md: $R_1 = R_2R_4/R_3$
+  - label: D
+    md: $R_1 = R_2 + R_3 + R_4$
+  solution: |
+    **Idea:** a Wheatstone bridge is balanced when the products of opposite arms are equal.
+
+    **Steps:** the opposite pairs are $R_1, R_2$ and $R_3, R_4$, so $R_1R_2 = R_3R_4$, giving $R_1 = \dfrac{R_3R_4}{R_2}$ **(A)**.
+
+    **Official key:** the provisional key gives (B). That is the answer to the GATE 2006 version of this question, where the opposite pairs are $R_1, R_4$ and $R_2, R_3$. This paper names the pairs differently, so we keep (A).
+- key: uto-2025-q54
+  topic: me2-dc-bridges
+  sources:
+  - code: UTO-2025
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A high resistance cannot be measured by simple ammeter-voltmeter principle because
+  options:
+  - label: A
+    md: voltmeter rating will be too high
+  - label: B
+    md: ammeter rating will be too low
+  - label: C
+    md: leakage current cannot be neglected
+    correct: true
+  - label: D
+    md: power loss will be high
+  solution: |
+    **Idea:** with a resistance of megohms, the current through it is tiny, about the same as the leakage current over the surface and through the insulation.
+
+    **Steps:** the ammeter then reads leakage as well as the true current, so the result is wrong **(C)**. High resistances are measured with a guard terminal or a megger for this reason.
+- key: uto-2025-62
+  topic: me2-potentiometer
+  sources:
+  - code: UTO-2025
+    q: '62'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    The method used for precision measurement of resistance is
+  options:
+  - label: A
+    md: voltmeter method
+  - label: B
+    md: potentiometer method
+    correct: true
+  - label: C
+    md: Megger test
+  - label: D
+    md: CRO method
+  solution: |
+    **Idea:** the most accurate way to measure a (low) resistance is to compare the voltage across it with the voltage across a standard resistor carrying the same current. The comparison is done with a potentiometer, a null method.
+
+    **Steps:** potentiometer method **(B)**. A voltmeter loads the circuit, a megger is for insulation resistance, and a CRO is not a precision resistance instrument.
+
+    **Official key:** the provisional key gives (D) CRO method, which no textbook uses for precision resistance measurement. We keep (B).

@@ -28,3 +28,29 @@
     **Idea:** for unlike charges the fields add between them, so the zero point is outside, on the line. It must be nearer the **smaller** charge, so that the smaller charge's field can match the bigger, farther one.
 
     **Steps:** the smaller charge is $+2Q$, so the null point lies beyond the positive charge **(C)**. (It is about 86 cm beyond it: $\dfrac{2}{x^2} = \dfrac{5}{(x + 0.5)^2}$ gives $x = 0.86$ m.)
+
+- key: uto-2025-92
+  topic: ef1-gauss
+  sources:
+  - code: UTO-2025
+    q: '92'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The total electric flux through any closed surface surrounding charges is equal to the amount of charge enclosed. The law is known as
+  options:
+  - label: A
+    md: Gauss's law
+    correct: true
+  - label: B
+    md: Maxwell's first law
+  - label: C
+    md: Maxwell's second law
+  - label: D
+    md: Coulomb's square law
+  solution: |
+    **Idea:** this is the statement of Gauss's law, $\oint \mathbf D \cdot d\mathbf S = Q_{enc}$ **(A)**.

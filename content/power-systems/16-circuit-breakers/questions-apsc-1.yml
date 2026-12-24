@@ -290,3 +290,112 @@
     md: zinc
   solution: |
     **Idea:** silver does not oxidise, so its melting current stays the same over the years, and it has low resistivity so a thin element works. It is used in HRC fuses **(A)**. (Tin-lead alloy is the cheap choice for rewirable fuses.)
+
+- key: uto-2025-46
+  topic: ps16-types
+  sources:
+  - code: UTO-2025
+    q: '46'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The rating of fuse is always expressed in
+  options:
+  - label: A
+    md: volts
+  - label: B
+    md: amperes
+    correct: true
+  - label: C
+    md: ampere-volts
+  - label: D
+    md: ampere-hours
+  solution: |
+    **Idea:** a fuse melts when the current through it is too large, so its rating is the current it can carry continuously without melting.
+
+    **Steps:** amperes **(B)**.
+- key: uto-2025-47
+  topic: ps16-types
+  sources:
+  - code: UTO-2025
+    q: '47'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    MCB is a device that provides definite protection to the wiring installation against
+  options:
+  - label: A
+    md: overcurrent and short circuit
+    correct: true
+  - label: B
+    md: overvoltage and open circuit
+  - label: C
+    md: theft
+  - label: D
+    md: low voltage
+  solution: |
+    **Idea:** a miniature circuit breaker has a thermal (bimetal) trip for sustained overloads and a magnetic trip for short circuits.
+
+    **Steps:** overcurrent and short circuit **(A)**.
+- key: uto-2025-84
+  topic: ps16-types
+  sources:
+  - code: UTO-2025
+    q: '84'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The insulation resistance of a high-voltage circuit breaker should be of the order of
+  options:
+  - label: A
+    md: 50 $\Omega$ to 100 $\Omega$
+  - label: B
+    md: 100 k$\Omega$ to 1000 k$\Omega$
+  - label: C
+    md: 50 M$\Omega$ to 100 M$\Omega$
+  - label: D
+    md: 100 M$\Omega$ and above
+    correct: true
+  solution: |
+    **Idea:** insulation resistance of HV equipment is measured with a megger and should be very high.
+
+    **Steps:** for a high-voltage breaker it should be 100 MΩ or more **(D)**.
+- key: uto-2025-67
+  topic: ps16-types
+  sources:
+  - code: UTO-2025
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which of the following circuit breakers has/have the highest current capacity?
+  options:
+  - label: A
+    md: Miniature Circuit Breaker (MCB)
+  - label: B
+    md: Moulded Case Circuit Breaker (MCCB)
+    correct: true
+  - label: C
+    md: Residual Current Circuit Breaker (RCCB)
+  - label: D
+    md: Both MCB and RCCB
+  solution: |
+    **Idea:** an MCB is made for final circuits up to about 100 A; an MCCB is its bigger cousin, rated up to about 2500 A with adjustable trips; an RCCB trips on earth leakage and does not protect against overcurrent at all.
+
+    **Steps:** the MCCB has the highest current capacity **(B)**.

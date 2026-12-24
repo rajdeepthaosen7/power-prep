@@ -177,3 +177,70 @@
     **Idea:** $\dfrac{P}{P_{max}} = \dfrac{4R_LR_{th}}{(R_L + R_{th})^2}$.
 
     **Steps:** with $R_L = 10R_{th}$: $\dfrac{4 \times 10}{11^2} = \dfrac{40}{121} = 0.33$, i.e. **33% (D)**.
+
+- key: uto-2025-8
+  topic: ec4-thevenin-norton
+  sources:
+  - code: UTO-2025
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In the circuit shown below, Thevenin's equivalent voltage and resistance, seen at load terminals, are equal to
+
+    ![An 18 V source on the left. Along the top: 1 kilo-ohm to node A, 1 kilo-ohm to node B, 1 kilo-ohm to the load terminals. A 6 mA current source from the bottom wire up into node A; 2 kilo-ohm from node B to the bottom wire; R_L across the load terminals.](fig:q-uto2025-8)
+  options:
+  - label: A
+    md: 6 V, 5 k$\Omega$
+  - label: B
+    md: 24 V, 5/3 k$\Omega$
+  - label: C
+    md: 18 V, 2 k$\Omega$
+  - label: D
+    md: 12 V, 2 k$\Omega$
+    correct: true
+  solution: |
+    **Idea:** remove $R_L$. For $R_{th}$, short the voltage source and open the current source. For $V_{th}$, use source transformation.
+
+    **Steps:**
+    1. $R_{th}$: the first 1 kΩ (source shorted) is in series with the second 1 kΩ, giving 2 kΩ; that is in parallel with 2 kΩ, giving 1 kΩ; add the last 1 kΩ: $R_{th} = 2$ kΩ.
+    2. $V_{th}$: 18 V with 1 kΩ is 18 mA in parallel with 1 kΩ. Add the 6 mA: 24 mA in parallel with 1 kΩ, which is 24 V behind 1 kΩ.
+    3. Now 24 V drives 1 kΩ + 1 kΩ + 2 kΩ in series: $V_B = 24 \times \dfrac{2}{4} = 12$ V. No current flows in the last 1 kΩ, so $V_{th} = 12$ V **(D)**.
+- key: uto-2025-9
+  topic: ec4-max-power
+  sources:
+  - code: UTO-2025
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In the circuit shown below, if the maximum power transferred to $R_L$ is $P_{max}$, then
+
+    ![A 24 V source on the left. Along the top: 6 ohm to node A, then 2 ohm to node B. R_L from node A to the bottom wire, 4 ohm from node B to the bottom wire, and a 6 A current source on the right from the bottom wire up into node B.](fig:q-uto2025-9)
+  options:
+  - label: A
+    md: $R_L = 12\ \Omega$, $P_{max} = 12$ W
+  - label: B
+    md: $R_L = 3\ \Omega$, $P_{max} = 96$ W
+  - label: C
+    md: $R_L = 3\ \Omega$, $P_{max} = 48$ W
+    correct: true
+  - label: D
+    md: $R_L = 12\ \Omega$, $P_{max} = 24$ W
+  solution: |
+    **Idea:** $P_{max}$ occurs at $R_L = R_{th}$ and equals $\dfrac{V_{th}^2}{4R_{th}}$.
+
+    **Steps:**
+    1. $R_{th}$ at node A (24 V shorted, 6 A opened): $6 \parallel (2 + 4) = 3\ \Omega$.
+    2. $V_{th}$ by superposition. 24 V alone: $24 \times \dfrac{6}{6 + 6} = 12$ V. 6 A alone: it splits between 4 Ω and the 2 Ω + 6 Ω path; the 8 Ω path gets $6 \times \dfrac{4}{12} = 2$ A, so $V_A = 2 \times 6 = 12$ V. $V_{th} = 24$ V.
+    3. $P_{max} = \dfrac{24^2}{4 \times 3} = 48$ W at $R_L = 3\ \Omega$ **(C)**.
+
+    **Trap:** (B) uses $V^2/R$ without the 4.

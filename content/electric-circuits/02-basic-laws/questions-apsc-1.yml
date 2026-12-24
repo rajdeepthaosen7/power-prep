@@ -180,3 +180,37 @@
     md: All of the above
   solution: |
     **Idea:** charge cannot pile up at a node, so what flows in must flow out: KCL is conservation of **charge (B)**. KVL comes from conservation of energy.
+
+- key: uto-2025-4
+  topic: ec2-kirchhoffs-laws
+  sources:
+  - code: UTO-2025
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    For the circuit shown in the figure, the values of currents $I_1$ and $I_2$ are
+
+    ![A resistor on the far left and a source V_s (+ at the top) next to it. On the top wire between them, 4 A flows to the left. A resistor on the top wire carries I_1 to the right, to two resistors going down on the right: 2 A flows down the first and I_2 down the second. On the bottom wire, 5 A flows to the left back from the right-hand resistors.](fig:q-uto2025-4)
+  options:
+  - label: A
+    md: $I_1 = 9$ A and $I_2 = 7$ A
+  - label: B
+    md: $I_1 = 5$ A and $I_2 = 3$ A
+    correct: true
+  - label: C
+    md: $I_1 = -3$ A and $I_2 = -1$ A
+  - label: D
+    md: Cannot be determined due to insufficient data
+  solution: |
+    **Idea:** use KCL at the nodes of the right-hand part. Whatever flows into the two right-hand resistors from the top must come back along the bottom wire.
+
+    **Steps:**
+    1. Bottom node of the right-hand part: the currents $2$ A and $I_2$ come down and leave as the 5 A on the bottom wire, so $2 + I_2 = 5$, $I_2 = 3$ A.
+    2. Top node of the right-hand part: $I_1$ comes in and splits into 2 A and $I_2$, so $I_1 = 2 + 3 = 5$ A **(B)**.
+
+    **Trap:** the 4 A on the left only tells you how the source's current divides on the left side; you do not need it, so (D) is wrong.

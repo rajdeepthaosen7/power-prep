@@ -687,3 +687,58 @@
     md: dynamometer instrument
   solution: |
     **Idea:** only the PMMC meter has torque proportional to $I$ (not $I^2$ or $V^2$), so its scale is linear **(C)**.
+
+- key: uto-2025-39
+  topic: me1-pmmc
+  sources:
+  - code: UTO-2025
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The scale of a voltmeter is uniform. Its type is
+  options:
+  - label: A
+    md: moving-coil dynamometer
+  - label: B
+    md: moving-coil permanent magnet
+    correct: true
+  - label: C
+    md: induction
+  - label: D
+    md: moving-iron
+  solution: |
+    **Idea:** in a PMMC instrument the deflecting torque is proportional to the current ($T = BINA$) and the spring torque to the angle, so $\theta \propto I$.
+
+    **Steps:** deflection proportional to the quantity gives a uniform scale **(B)**. Moving-iron and dynamometer instruments have $\theta \propto I^2$, a cramped scale.
+- key: uto-2025-66
+  topic: me1-moving-iron
+  sources:
+  - code: UTO-2025
+    q: '66'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Moving-iron instruments will not give erroneous readings up to the frequency of
+  options:
+  - label: A
+    md: 1000 Hz
+  - label: B
+    md: 5 kHz
+    correct: true
+  - label: C
+    md: 1500 Hz
+  - label: D
+    md: 2000 Hz
+  solution: |
+    **Idea:** a moving-iron meter's coil inductance and eddy currents make its reading change with frequency. A capacitor across the series (swamping) resistance cancels the inductive effect, so a compensated meter can be used to a few kHz.
+
+    **Steps:** the key gives 5 kHz **(B)**. Textbooks quote different limits (about 125 Hz for an uncompensated meter), so this is a fact to remember as the key gives it.

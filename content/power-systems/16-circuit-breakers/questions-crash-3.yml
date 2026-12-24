@@ -10,6 +10,10 @@
   - code: APGCL-2023
     q: '44'
     marks: 1.5
+  - code: UTO-2025
+    q: '36'
+    marks: 1
+    primary: false
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

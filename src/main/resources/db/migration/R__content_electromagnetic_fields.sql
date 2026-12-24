@@ -47,6 +47,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-2026', 'GATE', '
 INSERT INTO source(code, kind, exam, year, title) VALUES ('JEPHE-2025', 'STATE', 'JEPHE', 2025, 'APSC Junior Engineer PHE (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAEGCL-2023', 'STATE', 'JMAEGCL', 2023, 'APSC AEGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('JMAPGCL-2023', 'STATE', 'JMAPGCL', 2023, 'APSC APGCL Junior Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', 'UTO', 2025, 'APSC Urban Tech Officer (Electrical) 2025') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), 'Vectors, Coulomb''s law, Gauss''s law and potential', 'vectors-electrostatics', 1, 'Vector algebra and coordinate systems; gradient, divergence, curl, divergence and Stokes'' theorems, conservative and solenoidal fields; Coulomb''s law and electric field of point, line, ring and sheet charges; electric flux, Gauss''s law and conductors; electric potential, work and equipotentials.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), 'Conductors, dielectrics and capacitance', 'conductors-dielectrics-capacitance', 2, 'Current and conduction, method of images, dielectrics and polarisation, boundary conditions, capacitance of plate, coaxial and spherical capacitors, stored energy, dielectric strength and breakdown, Poisson''s and Laplace''s equations.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -4273,6 +4274,36 @@ $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-coulomb-field');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef1-gauss';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-92';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '92')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The total electric flux through any closed surface surrounding charges is equal to the amount of charge enclosed. The law is known as', 'The total electric flux through any closed surface surrounding charges is equal to the amount of charge enclosed. The law is known as
+', '**Idea:** this is the statement of Gauss''s law, $\oint \mathbf D \cdot d\mathbf S = Q_{enc}$ **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-92', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The total electric flux through any closed surface surrounding charges is equal to the amount of charge enclosed. The law is known as'), stem_md = 'The total electric flux through any closed surface surrounding charges is equal to the amount of charge enclosed. The law is known as
+', solution_md = '**Idea:** this is the statement of Gauss''s law, $\oint \mathbf D \cdot d\mathbf S = Q_{enc}$ **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('92');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Gauss''s law', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Maxwell''s first law', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Maxwell''s second law', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Coulomb''s square law', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-gauss');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef1-vectors';
   SELECT id INTO qid FROM question WHERE content_key = 'ef1-p-001';
   IF qid IS NULL THEN
@@ -6043,6 +6074,60 @@ $V = \dfrac{kq}{d} - \dfrac{kq}{d} = 0$. Both fields point from $+q$ towards $-q
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-capacitance';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-86';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '86')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements associated with the basic electrostatic properties of ideal capacitors: 1. Capacitance is proportional to the area of the...', 'Consider the following statements associated with the basic electrostatic properties of ideal capacitors:
+
+1. Capacitance is proportional to the area of the plates.
+2. Capacitance is inversely proportional to the distance of separation of the plates.
+3. The dielectric material is in a state of compression.
+
+Of these statements
+', '**Idea:** $C = \dfrac{\varepsilon A}{d}$, and the two plates carry opposite charges.
+
+**Steps:**
+1. Statements 1 and 2 follow from $C = \varepsilon A/d$.
+2. The oppositely charged plates attract each other, so they squeeze the dielectric between them: statement 3 is also true.
+
+All three **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-86', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements associated with the basic electrostatic properties of ideal capacitors: 1. Capacitance is proportional to the area of the...'), stem_md = 'Consider the following statements associated with the basic electrostatic properties of ideal capacitors:
+
+1. Capacitance is proportional to the area of the plates.
+2. Capacitance is inversely proportional to the distance of separation of the plates.
+3. The dielectric material is in a state of compression.
+
+Of these statements
+', solution_md = '**Idea:** $C = \dfrac{\varepsilon A}{d}$, and the two plates carry opposite charges.
+
+**Steps:**
+1. Statements 1 and 2 follow from $C = \varepsilon A/d$.
+2. The oppositely charged plates attract each other, so they squeeze the dielectric between them: statement 3 is also true.
+
+All three **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('86');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1, 2 and 3 are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 and 2 are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1 and 3 are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2 and 3 are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-dielectrics';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-19';
   IF qid IS NULL THEN
@@ -6698,6 +6783,40 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-lorentz');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-biot-savart';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A long straight wire along the $z$-axis carries a current of $I = 10$ A in the $+az$ direction. The magnetic field density, 5 cm from the wire, will be', 'A long straight wire along the $z$-axis carries a current of $I = 10$ A in the $+a_z$ direction. The magnetic field density, 5 cm from the wire, will be
+', '**Idea:** for a long straight wire, $B = \dfrac{\mu_0I}{2\pi r}$.
+
+**Steps:** $B = \dfrac{4\pi \times 10^{-7} \times 10}{2\pi \times 0.05} = 4 \times 10^{-5}$ Wb/m² **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A long straight wire along the $z$-axis carries a current of $I = 10$ A in the $+az$ direction. The magnetic field density, 5 cm from the wire, will be'), stem_md = 'A long straight wire along the $z$-axis carries a current of $I = 10$ A in the $+a_z$ direction. The magnetic field density, 5 cm from the wire, will be
+', solution_md = '**Idea:** for a long straight wire, $B = \dfrac{\mu_0I}{2\pi r}$.
+
+**Steps:** $B = \dfrac{4\pi \times 10^{-7} \times 10}{2\pi \times 0.05} = 4 \times 10^{-5}$ Wb/m² **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$4 \times 10^{-5}$ Wb/m$^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$2 \times 10^{-5}$ Wb/m$^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(100/\pi) \times 10^{-5}$ Wb/m$^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$8 \times 10^{-5}$ Wb/m$^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-savart');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef3-b-field-boundaries';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-10';
   IF qid IS NULL THEN
@@ -7118,6 +7237,40 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef4-maxwell');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef4-waves';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-85';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '85')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'When electromagnetic waves are reflected at an angle from a wall, their wavelength along the wall is', 'When electromagnetic waves are reflected at an angle from a wall, their wavelength along the wall is
+', '**Idea:** a wave travelling at angle $\theta$ to the wall repeats along the wall every $\dfrac{\lambda}{\cos\theta}$, which is longer than $\lambda$ (the same reason a waveguide''s guide wavelength is longer than the free-space wavelength).
+
+**Steps:** so the wavelength measured along the wall is greater than the wavelength in the actual direction of travel **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-85', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When electromagnetic waves are reflected at an angle from a wall, their wavelength along the wall is'), stem_md = 'When electromagnetic waves are reflected at an angle from a wall, their wavelength along the wall is
+', solution_md = '**Idea:** a wave travelling at angle $\theta$ to the wall repeats along the wall every $\dfrac{\lambda}{\cos\theta}$, which is longer than $\lambda$ (the same reason a waveguide''s guide wavelength is longer than the free-space wavelength).
+
+**Steps:** so the wavelength measured along the wall is greater than the wavelength in the actual direction of travel **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'greater than the actual direction of propagation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the same as in free space', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the same as the wavelength perpendicular to the wall', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'shortened because of Doppler effect', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef4-waves');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef4-maxwell';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-50';

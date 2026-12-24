@@ -175,3 +175,58 @@
     **Idea:** reversing either coil reverses the torque. In practice the potential (pressure) coil is reversed: it carries a small current, so it can be switched safely, while the current coil carries the load current **(B)**.
 
     **Trap:** reversing both (C) gives the same wrong direction again.
+
+- key: uto-2025-56
+  topic: me3-three-phase
+  sources:
+  - code: UTO-2025
+    q: '56'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Suppose the readings of wattmeters in the two-wattmeter method of power measurement are 4 kW and 3 kW respectively, and the latter reading is obtained after reversing the connections of the current coil of the wattmeter. What will be the total power in kW?
+  options:
+  - label: A
+    md: '1'
+    correct: true
+  - label: B
+    md: '5'
+  - label: C
+    md: '6'
+  - label: D
+    md: '7'
+  solution: |
+    **Idea:** a wattmeter that reads only after its current coil is reversed is really reading a negative value (this happens when the power factor is below 0.5).
+
+    **Steps:** $P = 4 + (-3) = 1$ kW **(A)**.
+- key: uto-2025-98
+  topic: me3-energy-meter
+  sources:
+  - code: UTO-2025
+    q: '98'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The universally accepted energy meter to measure AC energy in kWh is
+  options:
+  - label: A
+    md: an induction type meter
+    correct: true
+  - label: B
+    md: a mercury motor meter
+  - label: C
+    md: an electrostatic meter
+  - label: D
+    md: a motor meter
+  solution: |
+    **Idea:** the induction energy meter works only on AC, is cheap and robust, and its disc speed is proportional to power, so its revolutions count energy.
+
+    **Steps:** induction type **(A)** (today's digital meters do the same job electronically). The mercury motor meter is a DC meter.

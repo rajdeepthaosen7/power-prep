@@ -322,3 +322,120 @@
     md: None of the above
   solution: |
     **Idea:** driven above synchronous speed, the rotor runs faster than the field, slip turns negative and power flows back to the supply: generator, $S < 0$ **(C)**. $1 < S < 2$ is plugging (braking).
+
+- key: uto-2025-26
+  topic: em6-rotating-field
+  sources:
+  - code: UTO-2025
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Skewing is used in induction motor to reduce torque due to
+  options:
+  - label: A
+    md: time harmonics
+  - label: B
+    md: space harmonics
+  - label: C
+    md: slot harmonics
+    correct: true
+  - label: D
+    md: reverse rotating fields
+  solution: |
+    **Idea:** the slots make the air-gap permeance ripple. The resulting *slot harmonics* cause cogging (magnetic locking) and noise.
+
+    **Steps:** skewing the rotor bars by about one slot pitch averages out the slot ripple, so the slot-harmonic torques fall **(C)**.
+
+    **Trap:** time harmonics come from the supply and cannot be removed by changing the rotor.
+- key: uto-2025-27
+  topic: em6-rotating-field
+  sources:
+  - code: UTO-2025
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$. For counterclockwise rotation of the motor, the phase sequence of the power supply should be
+  options:
+  - label: A
+    md: $B$-$C$-$A$
+  - label: B
+    md: $C$-$A$-$B$
+  - label: C
+    md: $A$-$C$-$B$
+    correct: true
+  - label: D
+    md: $A$-$B$-$C$
+  solution: |
+    **Idea:** the rotating field turns in the direction of the phase sequence. Interchanging any two supply lines reverses the sequence and so the rotation.
+
+    **Steps:** $B$-$C$-$A$ and $C$-$A$-$B$ are the same cyclic order as $A$-$B$-$C$. Only $A$-$C$-$B$ is reversed **(C)**.
+- key: uto-2025-59
+  topic: em6-single-phase
+  sources:
+  - code: UTO-2025
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In resistance split type single-phase induction motor, a time phase difference between the currents in the main and auxiliary winding is achieved by
+  options:
+  - label: A
+    md: placing the two windings at an angle of 90° electrical in the stator slots
+  - label: B
+    md: applying two-phase supply across the two windings
+  - label: C
+    md: having different ratios of resistance to inductance for the two windings supplied from a single-phase supply system
+    correct: true
+  - label: D
+    md: connecting the two windings in series across a single-phase supply
+  solution: |
+    **Idea:** both windings take the same single-phase voltage. A current lags the voltage by $\tan^{-1}(X/R)$, so two windings with different $R/X$ ratios carry currents at different phase angles.
+
+    **Steps:** the auxiliary winding is wound with thin wire (high $R/X$), the main winding with thick wire (low $R/X$), giving a phase split **(C)**.
+
+    **Trap:** (A) is the space displacement, which is also needed, but it does not create the time phase difference.
+- key: uto-2025-72
+  topic: em6-slip-power
+  sources:
+  - code: UTO-2025
+    q: '72'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Four 3-phase induction motors, when connected across 400 V, 50 Hz supply, are running at 2940 r.p.m., 1440 r.p.m., 940 r.p.m. and 690 r.p.m. respectively. The motor running at a higher slip is
+  options:
+  - label: A
+    md: 690 r.p.m. motor
+    correct: true
+  - label: B
+    md: 2940 r.p.m. motor
+  - label: C
+    md: 940 r.p.m. motor
+  - label: D
+    md: 1440 r.p.m. motor
+  solution: |
+    **Idea:** each motor runs just below its synchronous speed ($120f/P$: 3000, 1500, 1000 or 750 rpm at 50 Hz). Slip $s = \dfrac{N_s - N}{N_s}$.
+
+    **Steps:**
+    1. 2940 rpm: $60/3000 = 2\%$. 1440 rpm: $60/1500 = 4\%$.
+    2. 940 rpm: $60/1000 = 6\%$. 690 rpm: $60/750 = 8\%$.
+
+    The 690 rpm motor has the highest slip **(A)**.

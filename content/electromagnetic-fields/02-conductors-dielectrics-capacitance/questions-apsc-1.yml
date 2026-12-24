@@ -134,3 +134,41 @@
     **Steps:** $\dfrac1C = \dfrac{d_1}{\varepsilon_0K_1A} + \dfrac{d_2}{\varepsilon_0K_2A}$, so $C = \dfrac{\varepsilon_0A}{d_1/K_1 + d_2/K_2}$ **(D)**.
 
     **Check:** with $K_1 = K_2 = 1$ it becomes $\varepsilon_0A/(d_1 + d_2)$. ✓
+
+- key: uto-2025-86
+  topic: ef2-capacitance
+  sources:
+  - code: UTO-2025
+    q: '86'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Consider the following statements associated with the basic electrostatic properties of ideal capacitors:
+
+    1. Capacitance is proportional to the area of the plates.
+    2. Capacitance is inversely proportional to the distance of separation of the plates.
+    3. The dielectric material is in a state of compression.
+
+    Of these statements
+  options:
+  - label: A
+    md: 1, 2 and 3 are correct
+    correct: true
+  - label: B
+    md: 1 and 2 are correct
+  - label: C
+    md: 1 and 3 are correct
+  - label: D
+    md: 2 and 3 are correct
+  solution: |
+    **Idea:** $C = \dfrac{\varepsilon A}{d}$, and the two plates carry opposite charges.
+
+    **Steps:**
+    1. Statements 1 and 2 follow from $C = \varepsilon A/d$.
+    2. The oppositely charged plates attract each other, so they squeeze the dielectric between them: statement 3 is also true.
+
+    All three **(A)**.

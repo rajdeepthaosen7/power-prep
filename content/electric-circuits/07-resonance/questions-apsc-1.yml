@@ -111,3 +111,89 @@
     md: 0.5 leading
   solution: |
     **Idea:** at resonance $X_L = X_C$, so the impedance is just $R$ and the current is in phase with the voltage: power factor **unity (A)**.
+
+- key: uto-2025-17
+  topic: ec7-series
+  sources:
+  - code: UTO-2025
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A series resonant circuit has an inductor $L = 10$ mH. The resonant frequency $\omega_0 = 10^6$ rad/s and a BW $= 10^3$ rad/s. The values of $C$ and $R$ will be
+  options:
+  - label: A
+    md: 100 $\mu$F, 10 $\Omega$
+  - label: B
+    md: 100 pF, 10 $\Omega$
+    correct: true
+  - label: C
+    md: 100 pF, 10 M$\Omega$
+  - label: D
+    md: 100 $\mu$F, 10 M$\Omega$
+  solution: |
+    **Idea:** $\omega_0 = \dfrac{1}{\sqrt{LC}}$ and, for a series RLC circuit, $\text{BW} = \dfrac{R}{L}$ rad/s.
+
+    **Steps:**
+    1. $C = \dfrac{1}{\omega_0^2L} = \dfrac{1}{10^{12} \times 10^{-2}} = 10^{-10}$ F $= 100$ pF.
+    2. $R = \text{BW} \times L = 10^3 \times 10^{-2} = 10\ \Omega$ **(B)**.
+- key: uto-2025-91
+  topic: ec7-parallel-q
+  sources:
+  - code: UTO-2025
+    q: '91'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In a parallel $L$-$C$ circuit, at the resonant frequency
+  options:
+  - label: A
+    md: the line current is maximum
+  - label: B
+    md: the total impedance is maximum
+    correct: true
+  - label: C
+    md: the total impedance is minimum
+  - label: D
+    md: the inductive branch current is minimum
+  solution: |
+    **Idea:** at parallel resonance the inductor and capacitor currents are equal and opposite, so they cancel in the line.
+
+    **Steps:** the line current is at its minimum, which means the impedance seen by the source is at its maximum **(B)**. That is why a parallel resonant circuit is called a *rejector* circuit.
+- key: uto-2025-96
+  topic: ec7-series
+  sources:
+  - code: UTO-2025
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A 5 $\mu$F capacitor and a coil having inductance 50 mH are connected in series. When a source of 50 V, operated at resonant frequency, is connected across the series combination causes a current of 10 mA, the frequency of resonance and resistance of the coil are
+  options:
+  - label: A
+    md: 318.47 Hz and 5 k$\Omega$ respectively
+    correct: true
+  - label: B
+    md: 418.47 Hz and 120 k$\Omega$ respectively
+  - label: C
+    md: 300 Hz and 100 k$\Omega$ respectively
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** at series resonance $X_L = X_C$, so the circuit is just the coil's resistance $R$, and $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$.
+
+    **Steps:**
+    1. $f_0 = \dfrac{1}{2\pi\sqrt{0.05 \times 5 \times 10^{-6}}} = \dfrac{1}{2\pi \times 5 \times 10^{-4}} = 318.3$ Hz.
+    2. $R = \dfrac{50}{0.01} = 5$ kΩ **(A)**.

@@ -278,3 +278,58 @@
     **Steps:** $P_e \propto \left(\dfrac{V}{f}\right)^2f^2 = V^2$: no dependence on frequency, so the ratio is **1 (D)**.
 
     **Trap:** hysteresis loss does change: $\propto B_m^{1.6}f$, so it falls a little at 60 Hz.
+
+- key: uto-2025-71
+  topic: em1-core-losses
+  sources:
+  - code: UTO-2025
+    q: '71'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The core of a transformer is assembled with laminated sheets to reduce
+  options:
+  - label: A
+    md: hysteresis loss
+  - label: B
+    md: eddy current loss
+    correct: true
+  - label: C
+    md: magnetic noise
+  - label: D
+    md: magnetizing current
+  solution: |
+    **Idea:** eddy current loss varies as the square of the sheet thickness. Thin insulated laminations break up the paths of the eddy currents.
+
+    **Steps:** laminations reduce eddy current loss **(B)**. Hysteresis loss is reduced by using silicon steel, not by laminating.
+- key: uto-2025-93
+  topic: em1-magnetic-circuit
+  sources:
+  - code: UTO-2025
+    q: '93'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    When a current of 0.1 A is passed through a coil of 2000 turns, the magnetomotive force produced by the coil is
+  options:
+  - label: A
+    md: 100 AT
+  - label: B
+    md: 200 AT
+    correct: true
+  - label: C
+    md: 300 AT
+  - label: D
+    md: 10 AT
+  solution: |
+    **Idea:** mmf $= NI$.
+
+    **Steps:** $2000 \times 0.1 = 200$ AT **(B)**.

@@ -1,0 +1,30 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: uto-2025-80
+  topic: ps8-per-unit
+  sources:
+  - code: UTO-2025
+    q: '80'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The kVA rating of an alternator is 5000 kVA and the percentage reactance is 8%. When the base kVA is 25000, the percentage reactance will be
+  options:
+  - label: A
+    md: 40%
+    correct: true
+  - label: B
+    md: 4%
+  - label: C
+    md: 16%
+  - label: D
+    md: 20%
+  solution: |
+    **Idea:** percentage reactance is proportional to the base kVA: $X_{new} = X_{old} \times \dfrac{\text{kVA}_{new}}{\text{kVA}_{old}}$.
+
+    **Steps:** $8\% \times \dfrac{25000}{5000} = 40\%$ **(A)**.

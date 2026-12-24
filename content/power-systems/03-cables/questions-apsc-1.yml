@@ -34,3 +34,58 @@
     **Trap:** using the diameter (1 cm) for $r$ gives $R/r = 1.4$, which is why the paper hands you $\ln1.8$.
 
     **Also remember:** insulation resistance falls as the cable gets longer (more paths in parallel).
+
+- key: uto-2025-33
+  topic: ps3-construction
+  sources:
+  - code: UTO-2025
+    q: '33'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Paper as an insulation material has the main drawback that it
+  options:
+  - label: A
+    md: is hygroscopic
+    correct: true
+  - label: B
+    md: has poor dielectric strength
+  - label: C
+    md: has low insulation resistivity
+  - label: D
+    md: has high capacitance
+  solution: |
+    **Idea:** paper is cheap and has good dielectric strength, but it soaks up moisture, and wet paper loses its insulating power.
+
+    **Steps:** hygroscopic **(A)**. That is why paper insulation is impregnated with oil and covered with a lead sheath in cables.
+- key: uto-2025-77
+  topic: ps3-construction
+  sources:
+  - code: UTO-2025
+    q: '77'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The extra high-tension cables are usually filled with thin oil under pressure or gas filled because
+  options:
+  - label: A
+    md: the pressure of oil or gas will avoid the formation of voids
+    correct: true
+  - label: B
+    md: the pressure will provide the strength of the cable
+  - label: C
+    md: the pressure will enable the cable to withstand high voltage
+  - label: D
+    md: the gas and oil at high pressure work as an insulator
+  solution: |
+    **Idea:** in a solid cable, heating and cooling open small voids in the paper insulation. The voids ionise at high stress and slowly destroy the insulation.
+
+    **Steps:** oil or gas under pressure fills or squeezes out the voids **(A)**.

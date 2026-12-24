@@ -421,3 +421,139 @@
     correct: true
   solution: |
     **Idea:** geothermal energy taps heat from inside the Earth (hot rock, steam, hot water) **(D)**.
+
+- key: uto-2025-49
+  topic: ps1-renewables
+  sources:
+  - code: UTO-2025
+    q: '49'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A substation which changes its electrical resistance when illuminated by light is called
+  options:
+  - label: A
+    md: photoconductive
+    correct: true
+  - label: B
+    md: photovoltaic
+  - label: C
+    md: photoelectric
+  - label: D
+    md: photochromatic
+  solution: |
+    **Idea:** light frees charge carriers in some materials (such as cadmium sulphide), so their conductivity rises.
+
+    **Steps:** a material whose resistance changes with light is photoconductive **(A)** (used in LDRs). The paper's "substation" means substance.
+- key: uto-2025-50
+  topic: ps1-renewables
+  sources:
+  - code: UTO-2025
+    q: '50'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A solar cell is a device which utilizes
+  options:
+  - label: A
+    md: photoconductive effect
+  - label: B
+    md: photovoltaic effect
+    correct: true
+  - label: C
+    md: photoemissive effect
+  - label: D
+    md: photoresistive effect
+  solution: |
+    **Idea:** a solar cell is a p-n junction. Light makes electron-hole pairs and the junction field separates them, so a voltage appears.
+
+    **Steps:** generating a voltage from light is the photovoltaic effect **(B)**.
+- key: uto-2025-51
+  topic: ps1-renewables
+  sources:
+  - code: UTO-2025
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Addition of boron impurity to a semiconductor in solar cell
+  options:
+  - label: A
+    md: decreases the activation energy
+    correct: true
+  - label: B
+    md: keeps the activation energy constant
+  - label: C
+    md: increases the activation energy
+  - label: D
+    md: increases the thermal ionization temperature
+  solution: |
+    **Idea:** boron is a trivalent (acceptor) impurity. It creates acceptor levels just above the valence band.
+
+    **Steps:** an electron needs very little energy to jump from the valence band into these levels and leave a hole, so the energy needed to make carriers (the activation energy) decreases **(A)**. This makes the p-type layer of the cell.
+- key: uto-2025-87
+  topic: ps1-renewables
+  sources:
+  - code: UTO-2025
+    q: '87'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The majority of the total solar radiation reaching the earth is from the two bands
+  options:
+  - label: A
+    md: UV and visible
+  - label: B
+    md: visible and ultrasonic
+  - label: C
+    md: visible and infrared
+    correct: true
+  - label: D
+    md: infrared and UV
+  solution: |
+    **Idea:** sunlight at the ground is roughly 45-50% infrared, 40-45% visible and only a few per cent UV.
+
+    **Steps:** visible and infrared **(C)**. Ultrasonic is sound, not radiation.
+- key: uto-2025-88
+  topic: ps1-renewables
+  sources:
+  - code: UTO-2025
+    q: '88'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The photovoltaic effect converts
+  options:
+  - label: A
+    md: sunlight into heat
+  - label: B
+    md: sunlight into electricity
+    correct: true
+  - label: C
+    md: heat into electricity
+  - label: D
+    md: electricity into sunlight
+  solution: |
+    **Idea:** photo (light) + voltaic (voltage): light falling on a p-n junction produces a voltage.
+
+    **Steps:** sunlight into electricity **(B)**. Heat into electricity is the thermoelectric (Seebeck) effect.
