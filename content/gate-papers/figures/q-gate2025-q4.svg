@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="587" viewBox="-59.6 -57.6 533.2 141.6" font-family="sans-serif">
+<circle cx="0.0" cy="-0.0" r="50.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="-16.1" cy="-0.0" r="25.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="16.1" cy="-0.0" r="25.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="0.0" y="73.5" font-size="13" text-anchor="middle" fill="currentColor">(P)</text>
+<circle cx="138.0" cy="-0.0" r="50.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="115.0" cy="-4.6" r="18.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="161.0" cy="-4.6" r="18.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="138.0" y="73.5" font-size="13" text-anchor="middle" fill="currentColor">(Q)</text>
+<circle cx="257.6" cy="-16.1" r="29.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="294.4" cy="-16.1" r="29.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="276.0" cy="16.1" r="29.9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="276.0" y="73.5" font-size="13" text-anchor="middle" fill="currentColor">(R)</text>
+<circle cx="414.0" cy="-0.0" r="50.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="414.0" cy="-0.0" r="32.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="414.0" cy="-0.0" r="16.1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="414.0" y="73.5" font-size="13" text-anchor="middle" fill="currentColor">(S)</text>
+</svg>

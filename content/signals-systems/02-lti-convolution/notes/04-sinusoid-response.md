@@ -114,7 +114,7 @@ $|H| = \dfrac{1}{\sqrt{2}\,a} = \dfrac{0.707}{a}$, $\angle H = -\tan^{-1}1 = -45
 $\ans{H(j\omega) = \dfrac{1}{a + j\omega}}$. At $\omega = a$ the gain has fallen to 0.707 of its zero-frequency value $1/a$, and the output lags by $45^\circ$.
 ```
 
-![Gain (top) and phase (bottom) of H(jω) = 1/(1 + jω): slow signals pass at full size; fast ones are cut down and lag by up to 90°](fig:ss2-H-mag-phase)
+![Gain (top) and phase (bottom) of H(jω) = 1/(1 + jω): slow signals pass at full size; fast ones are cut down and lag by up to 90°](fig:ss2-h-mag-phase)
 
 ## The response to a real sine wave
 

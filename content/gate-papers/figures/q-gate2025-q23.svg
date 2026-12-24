@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="343" viewBox="-17.0 -28.8 312.2 92.0" font-family="sans-serif">
+<polyline points="0.0,-0.0 50.6,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="50.6,-0.0 43.2,-3.1 43.2,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="9.2" y="-9.3" font-size="13" text-anchor="middle" fill="currentColor">Input</text>
+<circle cx="64.4" cy="-0.0" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="43.7" y="-9.3" font-size="13" text-anchor="middle" fill="currentColor">+</text>
+<text x="52.9" y="27.5" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+<polyline points="78.2,-0.0 128.8,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="128.8,-0.0 121.4,-3.1 121.4,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="128.8,18.4 202.4,18.4 202.4,-18.4 128.8,-18.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="165.6" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">G(s)</text>
+<polyline points="202.4,-0.0 285.2,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="285.2,-0.0 277.8,-3.1 277.8,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="262.2" y="-9.3" font-size="13" text-anchor="middle" fill="currentColor">Output</text>
+<circle cx="239.2" cy="-0.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="239.2,-0.0 239.2,55.2 64.4,55.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="64.4,55.2 64.4,13.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="64.4,13.8 61.3,21.2 67.5,21.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+</svg>

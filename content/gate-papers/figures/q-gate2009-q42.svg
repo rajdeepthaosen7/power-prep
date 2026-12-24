@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="456" viewBox="-100.0 -173.6 414.2 211.6" font-family="sans-serif">
+<circle cx="0.0" cy="-64.4" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="0.0,-64.4 11.0,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="35.0,-64.4 46.0,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="11.0" cy="-64.4" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="35.0" cy="-64.4" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="11.0,-64.4 32.0,-76.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="23.0" y="-83.9" font-size="13" text-anchor="middle" fill="currentColor">S</text>
+<polyline points="46.0,-64.4 46.0,-165.6 165.6,-165.6 165.6,-151.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="165.6,-151.8 165.6,-142.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="165.6,-106.2 165.6,-96.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 165.6 -142.2 C 176.6 -141.3 176.6 -134.1 165.6 -133.2 C 176.6 -132.3 176.6 -125.1 165.6 -124.2 C 176.6 -123.3 176.6 -116.1 165.6 -115.2 C 176.6 -114.3 176.6 -107.1 165.6 -106.2 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="181.7" y="-128.9" font-size="13" text-anchor="start" fill="currentColor">r<tspan dy="4" font-size="10">m</tspan><tspan dy="-4">&#8203;</tspan> = 0.1 Ω</text>
+<text x="181.7" y="-110.5" font-size="13" text-anchor="start" fill="currentColor">L<tspan dy="4" font-size="10">m</tspan><tspan dy="-4">&#8203;</tspan> = 0.1/π H</text>
+<text x="151.8" y="-149.6" font-size="13" text-anchor="middle" fill="currentColor">M<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="151.8" y="-89.8" font-size="13" text-anchor="middle" fill="currentColor">M<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="147.2,-142.6 147.2,-105.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="147.2,-105.8 150.3,-113.2 144.1,-113.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="165.6,-96.6 165.6,-87.4 138.0,-87.4 138.0,-9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="46.0,-64.4 74.0,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="110.0,-64.4 138.0,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 74.0 -64.4 C 74.9 -75.4 82.1 -75.4 83.0 -64.4 C 83.9 -75.4 91.1 -75.4 92.0 -64.4 C 92.9 -75.4 100.1 -75.4 101.0 -64.4 C 101.9 -75.4 109.1 -75.4 110.0 -64.4 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="92.0" y="-101.3" font-size="13" text-anchor="middle" fill="currentColor">r<tspan dy="4" font-size="10">a</tspan><tspan dy="-4">&#8203;</tspan> = 1 Ω</text>
+<text x="92.0" y="-82.9" font-size="13" text-anchor="middle" fill="currentColor">L<tspan dy="4" font-size="10">a</tspan><tspan dy="-4">&#8203;</tspan> = 10/π H</text>
+<polyline points="73.6,-48.3 110.4,-48.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="110.4,-48.3 103.0,-51.4 103.0,-45.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="55.2" y="-46.1" font-size="13" text-anchor="middle" fill="currentColor">A<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="126.5" y="-46.1" font-size="13" text-anchor="middle" fill="currentColor">A<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<circle cx="46.0" cy="-64.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="138.0" cy="-64.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="138.0,-9.2 0.0,-9.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-9.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="-4.6" y="-32.3" font-size="13" text-anchor="end" fill="currentColor">220 V, 50 Hz</text>
+<circle cx="239.2" cy="-27.6" r="27.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="193.2,-27.6 294.4,-27.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="294.4,-27.6 287.0,-30.7 287.0,-24.5" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="239.2,-73.6 239.2,27.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="239.2,27.6 242.3,20.2 236.1,20.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="188.6" y="-34.6" font-size="13" text-anchor="middle" fill="currentColor">A</text>
+<text x="299.0" y="-34.6" font-size="13" text-anchor="middle" fill="currentColor">A'</text>
+<text x="250.7" y="-66.8" font-size="13" text-anchor="middle" fill="currentColor">M</text>
+<text x="253.0" y="27.5" font-size="13" text-anchor="middle" fill="currentColor">M'</text>
+<text x="285.2" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">Rotor</text>
+</svg>

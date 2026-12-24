@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="305" viewBox="-120.4 -178.3 276.9 213.9" font-family="sans-serif">
+<polyline points="-110.4,-0.0 138.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="138.0,-0.0 130.6,-3.1 130.6,3.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="0.0,27.6 0.0,-165.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="0.0,-165.6 -3.1,-158.2 3.1,-158.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="144.9" y="6.8" font-size="13" text-anchor="middle" fill="currentColor">x</text>
+<text x="-9.2" y="-158.8" font-size="13" text-anchor="middle" fill="currentColor">y</text>
+<polyline points="-55.2,18.4 80.5,-162.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="-41.4" cy="-0.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="0.0" cy="-55.2" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="62.1" cy="-138.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<text x="-46.0" y="-7.0" font-size="13" text-anchor="end" fill="currentColor">(−2, 0)</text>
+<text x="9.2" y="-48.4" font-size="13" text-anchor="start" fill="currentColor">(0, 4)</text>
+<text x="71.3" y="-131.2" font-size="13" text-anchor="start" fill="currentColor">(3, 10)</text>
+</svg>

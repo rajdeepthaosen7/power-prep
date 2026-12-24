@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" viewBox="0 0 370 165">
+<text x="40.0" y="40.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R1:</text>
+<rect x="100" y="26" width="150" height="28" rx="0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="175.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Reg</text>
+<rect x="290" y="26" width="30" height="28" rx="0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="305.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<line x1="250.0" y1="40.0" x2="284.0" y2="40.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="290.0,40.0 283.0,36.5 283.0,43.5" fill="currentColor"/>
+<polyline points="320.0,40.0 340.0,40.0 340.0,70.0 75.0,70.0 75.0,40.0 94.0,40.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="100.0,40.0 93.0,36.5 93.0,43.5" fill="currentColor"/>
+<text x="40.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R2:</text>
+<rect x="100" y="106" width="150" height="28" rx="0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="175.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Reg</text>
+<rect x="290" y="106" width="30" height="28" rx="0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="305.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<line x1="250.0" y1="120.0" x2="284.0" y2="120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="290.0,120.0 283.0,116.5 283.0,123.5" fill="currentColor"/>
+<circle cx="268.0" cy="120.0" r="2.5" stroke="currentColor" fill="currentColor" stroke-width="1.4"/>
+<polyline points="268.0,120.0 268.0,150.0 75.0,150.0 75.0,120.0 94.0,120.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="100.0,120.0 93.0,116.5 93.0,123.5" fill="currentColor"/>
+</svg>

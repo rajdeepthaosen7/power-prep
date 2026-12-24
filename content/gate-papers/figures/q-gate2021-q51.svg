@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="279" viewBox="-12.4 -128.0 253.8 138.2" font-family="sans-serif">
+<circle cx="0.0" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="0.0,-92.0 56.8,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="62.8,-92.0 119.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="56.8,-103.0 56.8,-81.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="62.8,-103.0 62.8,-81.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="59.8" y="-108.5" font-size="13" text-anchor="middle" fill="currentColor">C</text>
+<polyline points="119.6,-92.0 202.4,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="202.4" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="119.6,-92.0 119.6,-62.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="119.6,-30.0 119.6,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="119.6,-62.0 125.6,-59.3 113.6,-54.0 125.6,-48.7 113.6,-43.3 125.6,-38.0 113.6,-32.7 119.6,-30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="134.6" y="-41.5" font-size="13" text-anchor="start" fill="currentColor">R</text>
+<polyline points="0.0,-0.0 202.4,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-0.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="202.4" cy="-0.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="13.8" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">input</text>
+<text x="211.6" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">output</text>
+<circle cx="119.6" cy="-92.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="119.6" cy="-0.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+</svg>

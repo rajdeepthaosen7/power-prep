@@ -1,5 +1,6 @@
-# GATE EE 2014, Set 3. Source: GATE_EE_2014.pdf in sources-public/gate-ee, with the official answer key printed in it.
-# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# GATE EE 2014 Set 3 (EE03, General Aptitude GA09). Source: GATE_EE_2014.pdf in sources-public/gate-ee. The answers and
+# answer ranges are the official key printed after the paper in that PDF.
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). GA1 to GA10 are General Aptitude.
 paper: {source: GATE-2014, q_prefix: "S3-Q", key_prefix: gate2014-s3, title: "GATE EE 2014, Set 3"}
 questions:
   - n: 8
@@ -26,3 +27,831 @@ questions:
       4. Quick check: at high $s$ the first inductor dominates, $Z \approx s$; option (A) gives $s^4/s^3 = s$.
 
       **Answer: (A).**
+  - n: 27
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: prob-random-variables
+    key_note: '(D) is the official key. With independent thicknesses the usual rule gives a variance of 100 × 0.04 = 4, which is not among the options. Only the mean, 40 mm, can be checked.'
+    stem: |
+      The mean thickness and variance of silicon steel laminations are 0.2 mm and 0.02 respectively. The varnish insulation is applied on both the sides of the laminations. The mean thickness of one side insulation and its variance are 0.1 mm and 0.01
+      respectively. If the transformer core is made using 100 such varnish coated laminations, the mean thickness and variance of the core respectively are
+    options:
+      - {label: A, md: '30 mm and 0.22'}
+      - {label: B, md: '30 mm and 2.44'}
+      - {label: C, md: '40 mm and 2.44'}
+      - {label: D, md: '40 mm and 0.24', correct: true}
+    solution: |
+      **Idea used:** when independent parts are put together, their means add and their variances add.
+
+      1. One coated lamination has the steel and **two** layers of varnish. Mean: $0.2 + 0.1 + 0.1 = 0.4$ mm.
+      2. 100 laminations: $100 \times 0.4 = 40$ mm. So (A) and (B) are out.
+      3. Variance of one coated lamination: $0.02 + 0.01 + 0.01 = 0.04$.
+      4. Variance of 100 independent laminations: $100 \times 0.04 = 4$.
+
+      **An honest word:** the value 4 is not among the options. The official key is (D), 40 mm and 0.24, but we could not find a standard rule that gives 0.24. Remember the rules (means add, variances add). In the exam the mean alone leaves (C) and (D).
+
+      **Answer: (D), by the official key.**
+  - n: 29
+    marks: 2
+    type: NAT
+    nat: {min: 1, max: 1}
+    difficulty: 2
+    topic: ec4-thevenin-norton
+    status: UNVERIFIED
+    key_note: 'The official key prints 2, but the circuit as drawn gives a short circuit current of 1 A. Published solutions also get 1 A.'
+    stem: |
+      The Norton's equivalent source in amperes as seen into the terminals X and Y is _______.
+
+      ![5 V source (+ at the top) in series with 5 Ω, connected across another 5 Ω. From their upper joint, 2.5 Ω and then a 2.5 V battery (+ on the right) lead to X. A 5 Ω resistor is across X and Y](fig:q-gate2014-s3-q29)
+    options:
+      - {label: A, md: '1', correct: true}
+      - {label: B, md: '2'}
+      - {label: C, md: '0.5'}
+      - {label: D, md: '2.5'}
+    solution: |
+      **Idea used:** Norton current = current in a short circuit from X to Y. The 5 Ω across X and Y is then shorted and carries nothing, so forget it.
+
+      1. Simplify the left side: 5 V with 5 Ω and 5 Ω. Open voltage: $5 \times \dfrac{5}{10} = 2.5$ V. Resistance: $5 \parallel 5 = 2.5$ Ω.
+      2. Now there is one loop: 2.5 V, then 2.5 Ω + 2.5 Ω, then the 2.5 V battery which helps (its + is towards X).
+      3. $I_{sc} = \dfrac{2.5 + 2.5}{2.5 + 2.5} = 1$ A.
+
+      **About the official key:** it prints 2. We checked the figure again, and it gives 1 A. Published solutions also give 1 A. So keep the method, and take the key as an error.
+
+      **Answer: 1 A** (official key: 2).
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ef2-conductors
+    stem: |
+      A perfectly conducting metal plate is placed in x-y plane in a right handed coordinate system. A charge of $+32\pi\varepsilon_0\sqrt2$ coulombs is placed at coordinate (0, 0, 2). $\varepsilon_0$ is the permittivity of free space. Assume $\hat i, \hat j,
+      \hat k$ to be unit vectors along x, y and z axes respectively. At the coordinate $(\sqrt2, \sqrt2, 0)$, the electric field vector $\vec E$ (Newtons/Coulomb) will be
+
+      ![A charge at (0,0,2) on the z axis above a conducting plate in the x-y plane. The point (√2, √2, 0) is on the plate](fig:q-gate2014-s3-q31)
+    options:
+      - {label: A, md: '$2\sqrt2\,\hat k$'}
+      - {label: B, md: '$-2\,\hat k$', correct: true}
+      - {label: C, md: '$2\,\hat k$'}
+      - {label: D, md: '$-2\sqrt2\,\hat k$'}
+    solution: |
+      **Idea used:** method of images. The conducting plate acts like an equal and opposite charge $-Q$ at the mirror point (0, 0, −2). On the plate the sideways parts cancel and the vertical parts add.
+
+      1. Distance from the axis: $\rho = \sqrt{(\sqrt2)^2 + (\sqrt2)^2} = 2$. Height: $h = 2$.
+      2. Distance from the charge: $r = \sqrt{2^2 + 2^2} = 2\sqrt2$, so $r^2 = 8$.
+      3. Field of one charge: $\dfrac{Q}{4\pi\varepsilon_0r^2} = \dfrac{32\pi\varepsilon_0\sqrt2}{4\pi\varepsilon_0 \times 8} = \sqrt2$.
+      4. Its vertical part: $\sqrt2 \times \dfrac{h}{r} = \sqrt2 \times \dfrac{2}{2\sqrt2} = 1$, pointing down.
+      5. The image adds the same: total 2, downwards: $-2\hat k$.
+
+      **Quick check:** field lines go from a positive charge **into** the plate, so the direction must be $-\hat k$. This removes (A) and (C).
+
+      **Answer: (B).**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec7-series
+    key_note: 'The printed size of $I_1$ (0.03 A) does not fit R = 50 Ω with any option (it would need an impedance of 3333 Ω). The angle of 31° fits only (B), which is also the official key.'
+    stem: |
+      A series *RLC* circuit is observed at two frequencies. At $\omega_1 = 1$ krad/s, we note that source voltage $V_1 = 100\angle 0^\circ$ V results in a current $I_1 = 0.03\angle 31^\circ$ A. At $\omega_2 = 2$ krad/s, the source voltage $V_2 = 100\angle
+      0^\circ$ V results in a current $I_2 = 2\angle 0^\circ$ A. The closest values for *R, L, C* out of the following options are
+    options:
+      - {label: A, md: 'R = 50 Ω; L = 25 mH; C = 10 μF;'}
+      - {label: B, md: 'R = 50 Ω; L = 10 mH; C = 25 μF;', correct: true}
+      - {label: C, md: 'R = 50 Ω; L = 50 mH; C = 5 μF;'}
+      - {label: D, md: 'R = 50 Ω; L = 5 mH; C = 50 μF;'}
+    solution: |
+      **Idea used:** at $\omega_2$ the current is in phase with the voltage, so this is resonance. At $\omega_1$ use the angle.
+
+      1. At $\omega_2$: $R = \dfrac{100}{2} = 50$ Ω and $LC = \dfrac{1}{\omega_2^2} = \dfrac{1}{4 \times 10^6}$. All four options fit this. So the other frequency must decide.
+      2. At $\omega_1$ the current leads by 31°: $\dfrac{X_C - X_L}{R} = \tan 31^\circ = 0.6$, so $X_C - X_L = 30$ Ω.
+      3. At $\omega_1 = 1000$: (A) $X_C - X_L = 100 - 25 = 75$. (B) $40 - 10 = 30$. (C) $200 - 50 = 150$. (D) $20 - 5 = 15$.
+      4. Only (B) gives 30 Ω.
+
+      **A misprint:** with these values $I_1 = \dfrac{100}{\sqrt{50^2 + 30^2}} = 1.7$ A, not 0.03 A. The angle is right.
+
+      **Answer: (B).**
+  - n: 33
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg4-filters
+    stem: |
+      A continuous-time LTI system with system function $H(\omega)$ has the following pole-zero plot. For this system, which of the alternatives is TRUE?
+
+      ![Pole-zero plot on a circle centred at the origin. Going round: a pole at the upper left and a zero at the upper right at height ω2, a zero at the left and a pole at the right at height ω1, and the same mirrored below the real axis. Every zero faces a pole at the mirror position across the vertical axis](fig:q-gate2014-s3-q33)
+    options:
+      - {label: A, md: '$|H(0)| > |H(\omega)|$; $|\omega| > 0$'}
+      - {label: B, md: '$|H(\omega)|$ has multiple maxima, at $\omega_1$ and $\omega_2$'}
+      - {label: C, md: '$|H(0)| < |H(\omega)|$; $|\omega| > 0$'}
+      - {label: D, md: '$|H(\omega)|$ = constant; $-\infty < \omega < \infty$', correct: true}
+    solution: |
+      **Idea used:** $|H(\omega)|$ = (product of the distances from the point $j\omega$ to the zeros) ÷ (product of the distances to the poles).
+
+      1. In the plot every zero has a pole at its mirror position across the vertical ($j\omega$) axis.
+      2. Any point on the $j\omega$ axis is equally far from both of them.
+      3. So every distance on top cancels with one below. The magnitude is the same at all frequencies.
+
+      This is an **all-pass** system: it changes only the phase.
+
+      **Answer: (D).**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg6-sampling
+    stem: |
+      A sinusoid $x(t)$ of unknown frequency is sampled by an impulse train of period 20 ms. The resulting sample train is next applied to an ideal lowpass filter with a cutoff at 25 Hz. The filter output is seen to be a sinusoid of frequency 20 Hz. This means
+      that $x(t)$ has a frequency of
+    options:
+      - {label: A, md: '10 Hz'}
+      - {label: B, md: '60 Hz'}
+      - {label: C, md: '30 Hz', correct: true}
+      - {label: D, md: '90 Hz'}
+    solution: |
+      **Idea used:** sampling makes copies at $|nf_s \pm f|$. The low pass filter keeps the copy below 25 Hz.
+
+      1. $f_s = \dfrac{1}{20\ \text{ms}} = 50$ Hz.
+      2. The copy at 20 Hz must be $|50n - f| = 20$. With $n = 1$: $f = 30$ Hz or $f = 70$ Hz.
+      3. Test the options: 10 Hz → 10 Hz stays 10. 60 Hz → $60 - 50 = 10$ Hz. 30 Hz → $50 - 30 = 20$ Hz. 90 Hz → $100 - 90 = 10$ Hz.
+      4. Only 30 Hz gives 20 Hz.
+
+      **Answer: (C) 30 Hz.**
+  - n: 35
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg4-properties
+    stem: |
+      A differentiable non constant even function $x(t)$ has a derivative $y(t)$, and their respective Fourier Transforms are $X(\omega)$ and $Y(\omega)$. Which of the following statements is TRUE?
+    options:
+      - {label: A, md: '$X(\omega)$ and $Y(\omega)$ are both real.'}
+      - {label: B, md: '$X(\omega)$ is real and $Y(\omega)$ is imaginary.', correct: true}
+      - {label: C, md: '$X(\omega)$ and $Y(\omega)$ are both imaginary.'}
+      - {label: D, md: '$X(\omega)$ is imaginary and $Y(\omega)$ is real.'}
+    solution: |
+      **Idea used:** real and even signal → real transform. Real and odd signal → imaginary transform.
+
+      1. $x(t)$ is even, so $X(\omega)$ is real.
+      2. The derivative of an even function is odd (example: $t^2 \to 2t$). So $Y(\omega)$ is imaginary.
+
+      **Check:** $Y(\omega) = j\omega X(\omega)$. Real times $j$ is imaginary.
+
+      **Answer: (B).**
+  - n: 37
+    marks: 2
+    type: NAT
+    nat: {min: 32.4, max: 34.0}
+    difficulty: 2
+    topic: em9-power-angle
+    stem: |
+      A non-salient pole synchronous generator having synchronous reactance of 0.8 pu is supplying 1 pu power to a unity power factor load at a terminal voltage of 1.1 pu. Neglecting the armature resistance, the angle of the voltage behind the synchronous
+      reactance with respect to the angle of the terminal voltage in degrees is ________.
+    options:
+      - {label: A, md: '21.0'}
+      - {label: B, md: '26.6'}
+      - {label: C, md: '33.5', correct: true}
+      - {label: D, md: '38.7'}
+    solution: |
+      **Idea used:** at unity power factor the drop $IX_s$ is at 90° to V. So $\tan\delta = \dfrac{IX_s}{V}$.
+
+      1. $I = \dfrac{P}{V} = \dfrac{1}{1.1} = 0.909$ pu.
+      2. $IX_s = 0.909 \times 0.8 = 0.727$ pu.
+      3. $\tan\delta = \dfrac{0.727}{1.1} = 0.661$.
+      4. $\delta = 33.5^\circ$.
+
+      **Without a calculator:** $\tan 30^\circ = 0.577$ and $\tan 35^\circ = 0.70$. So the angle is a little above 33°.
+
+      **Trap:** taking $I = 1$ gives 36°, outside the range.
+
+      **Answer: 33.5°** (official range 32.4 to 34.0).
+  - n: 38
+    marks: 2
+    type: NAT
+    nat: {min: 879, max: 881}
+    difficulty: 2
+    topic: em2-motor
+    stem: |
+      A separately excited 300 V DC shunt motor under no load runs at 900 rpm drawing an armature current of 2 A. The armature resistance is 0.5 Ω and leakage inductance is 0.01 H. When loaded, the armature current is 15 A. Then the speed in rpm is _____
+    options:
+      - {label: A, md: '850'}
+      - {label: B, md: '880', correct: true}
+      - {label: C, md: '900'}
+      - {label: D, md: '920'}
+    solution: |
+      **Idea used:** separate excitation, so the flux is constant and speed $\propto$ back emf. In steady state the inductance has no effect.
+
+      1. No load: $E_0 = 300 - 2 \times 0.5 = 299$ V.
+      2. Loaded: $E = 300 - 15 \times 0.5 = 292.5$ V.
+      3. $N = 900 \times \dfrac{292.5}{299} = 880.4$ rpm.
+
+      **Without a calculator:** the emf falls by 6.5 V out of 299, about 2.2%. 2.2% of 900 is about 20 rpm.
+
+      **Answer: 880.4 rpm** (official range 879 to 881).
+  - n: 39
+    marks: 2
+    type: NAT
+    nat: {min: 23, max: 24}
+    difficulty: 2
+    topic: ec6-power
+    stem: |
+      The load shown in the figure absorbs 4 kW at a power factor of 0.89 lagging.
+
+      ![50 Hz AC source with 1 Ω in series. A reactance X is in parallel with the primary of a 2:1 ideal transformer. The secondary gives 110 V to the load ZL](fig:q-gate2014-s3-q39)
+
+      Assuming the transformer to be ideal, the value of the reactance X to improve the input power factor to unity is ___________.
+    options:
+      - {label: A, md: '5.9'}
+      - {label: B, md: '12.1'}
+      - {label: C, md: '23.6', correct: true}
+      - {label: D, md: '47.2'}
+    solution: |
+      **Idea used:** X must supply all the reactive power of the load. X is on the primary side, so it has the primary voltage.
+
+      1. $\tan\phi = \dfrac{\sqrt{1 - 0.89^2}}{0.89} = \dfrac{0.456}{0.89} = 0.512$.
+      2. $Q = 4000 \times 0.512 = 2049$ VAR.
+      3. Primary voltage: $2 \times 110 = 220$ V.
+      4. $X = \dfrac{V^2}{Q} = \dfrac{220^2}{2049} = \dfrac{48400}{2049} = 23.6$ Ω (capacitive).
+
+      **Trap:** (A) uses 110 V: four times too small.
+
+      **Answer: 23.6 Ω** (official range 23 to 24).
+  - n: 40
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em3-equivalent
+    stem: |
+      The parameters measured for a 220V/110V, 50 Hz, single-phase transformer are:
+
+      Self inductance of primary winding = 45 mH
+
+      Self inductance of secondary winding = 30 mH
+
+      Mutual inductance between primary and secondary windings = 20 mH
+
+      Using the above parameters, the leakage ($L_{l1}$, $L_{l2}$) and magnetizing ($L_m$) inductances as referred to primary side in the equivalent circuit respectively, are
+    options:
+      - {label: A, md: '5 mH, 20 mH and 40 mH'}
+      - {label: B, md: '5 mH, 80 mH and 40 mH', correct: true}
+      - {label: C, md: '25 mH, 10 mH and 20 mH'}
+      - {label: D, md: '45 mH, 30 mH and 20 mH'}
+    solution: |
+      **Idea used:** self inductance = leakage + magnetizing part. With turns ratio $a = N_1/N_2$, the magnetizing inductance on the primary side is $aM$. Secondary values are referred by $a^2$.
+
+      1. $a = \dfrac{220}{110} = 2$.
+      2. $L_m = aM = 2 \times 20 = 40$ mH.
+      3. $L_{l1} = L_1 - L_m = 45 - 40 = 5$ mH.
+      4. Secondary self inductance referred to the primary: $a^2L_2 = 4 \times 30 = 120$ mH.
+      5. $L_{l2} = 120 - 40 = 80$ mH.
+
+      **Trap:** (A) gives 20 mH, the secondary leakage **not** referred to the primary ($30 - 10$).
+
+      **Answer: (B).**
+  - n: 41
+    marks: 2
+    type: NAT
+    nat: {min: 186, max: 188}
+    difficulty: 3
+    topic: ps6-long-line
+    stem: |
+      For a 400 km long transmission line, the series impedance is $(0.0 + j0.5)$ Ω/km and the shunt admittance is $(0.0 + j5.0)$ μmho/km. The magnitude of the series impedance (in Ω) of the equivalent $\pi$ circuit of the transmission line is ________.
+    options:
+      - {label: A, md: '180.0'}
+      - {label: B, md: '186.9', correct: true}
+      - {label: C, md: '200.0'}
+      - {label: D, md: '316.2'}
+    solution: |
+      **Idea used:** for a long line, the series arm of the equivalent $\pi$ is $Z' = Z_c\sinh\gamma l$. Without losses it is $jZ_c\sin\beta l$.
+
+      1. $Z_c = \sqrt{\dfrac{0.5}{5 \times 10^{-6}}} = \sqrt{10^5} = 316.2$ Ω.
+      2. $\beta = \sqrt{0.5 \times 5 \times 10^{-6}} = \sqrt{2.5 \times 10^{-6}} = 1.581 \times 10^{-3}$ rad/km.
+      3. $\beta l = 1.581 \times 10^{-3} \times 400 = 0.6325$ rad ($36.2^\circ$).
+      4. $\sin(0.6325) = 0.591$.
+      5. $|Z'| = 316.2 \times 0.591 = 186.9$ Ω.
+
+      **Without a calculator:** $\sin x \approx x - \dfrac{x^3}{6}$, so $|Z'| \approx Z\left(1 - \dfrac{(\beta l)^2}{6}\right)$. Here $Z = 0.5 \times 400 = 200$ Ω and $(\beta l)^2 = 0.4$. So $200 \times (1 - 0.0667) = 186.7$ Ω.
+
+      **Trap:** (C) 200 Ω is the nominal $\pi$ value.
+
+      **Answer: 186.9 Ω** (official range 186 to 188).
+  - n: 42
+    marks: 2
+    type: NAT
+    nat: {min: 0.75, max: 0.75}
+    difficulty: 2
+    topic: ps7-compensation
+    stem: |
+      The complex power consumed by a constant-voltage load is given by $(P_1 + jQ_1)$, where, $1\ \text{kW} \le P_1 \le 1.5\ \text{kW}$ and $0.5\ \text{kVAR} \le Q_1 \le 1\ \text{kVAR}$.
+
+      A compensating shunt capacitor is chosen such that $|Q| \le 0.25$ kVAR, where $Q$ is the net reactive power consumed by the capacitor-load combination. The reactive power (in kVAR) supplied by the capacitor is __________.
+    options:
+      - {label: A, md: '0.25'}
+      - {label: B, md: '0.50'}
+      - {label: C, md: '0.75', correct: true}
+      - {label: D, md: '1.00'}
+    solution: |
+      **Idea used:** the capacitor gives a fixed $Q_C$. The net value $Q_1 - Q_C$ must stay between −0.25 and +0.25 for **every** load.
+
+      1. Largest load: $1 - Q_C \le 0.25$, so $Q_C \ge 0.75$.
+      2. Smallest load: $0.5 - Q_C \ge -0.25$, so $Q_C \le 0.75$.
+      3. Both together: $Q_C = 0.75$ kVAR.
+
+      **Picture:** it is the middle of the range 0.5 to 1. The load then swings 0.25 to each side.
+
+      **Answer: 0.75 kVAR.**
+  - n: 43
+    marks: 2
+    type: NAT
+    nat: {min: 0.22, max: 0.24}
+    difficulty: 3
+    topic: ps12-swing
+    stem: |
+      The figure shows the single line diagram of a single machine infinite bus system.
+
+      ![Generator, transformer, a double circuit line and an infinite bus](fig:q-gate2014-s3-q43)
+
+      The inertia constant of the synchronous generator $H = 5$ MW-s/MVA. Frequency is 50 Hz. Mechanical power is 1 pu. The system is operating at the stable equilibrium point with rotor angle $\delta$ equal to 30°. A three phase short circuit fault occurs at a
+      certain location on one of the circuits of the double circuit transmission line. During fault, electrical power in pu is $P_{max}\sin\delta$. If the values of $\delta$ and $d\delta/dt$ at the instant of fault clearing are 45° and 3.762 radian/s
+      respectively, then $P_{max}$ (in pu) is ________.
+    options:
+      - {label: A, md: '0.10'}
+      - {label: B, md: '0.23', correct: true}
+      - {label: C, md: '0.50'}
+      - {label: D, md: '1.00'}
+    solution: |
+      **Idea used:** the accelerating area equals the kinetic energy gained by the rotor. From the swing equation: $\left(\dfrac{d\delta}{dt}\right)^2 = \dfrac{2\pi f}{H}\displaystyle\int(P_m - P_e)\,d\delta$.
+
+      1. $\dfrac{2\pi f}{H} = \dfrac{314.16}{5} = 62.83$.
+      2. $3.762^2 = 14.15$. So the area is $\dfrac{14.15}{62.83} = 0.2252$.
+      3. The area of $P_m$ from 30° to 45°: $1 \times 15^\circ = \dfrac{\pi}{12} = 0.2618$.
+      4. The area of $P_e$: $P_{max}(\cos 30^\circ - \cos 45^\circ) = P_{max}(0.8660 - 0.7071) = 0.1589\,P_{max}$.
+      5. $0.2618 - 0.1589\,P_{max} = 0.2252$, so $P_{max} = \dfrac{0.0366}{0.1589} = 0.23$ pu.
+
+      **Trap:** angles must be in radians in step 3.
+
+      **Answer: 0.23 pu** (official range 0.22 to 0.24).
+  - n: 44
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ct1-block-diagrams
+    key_note: '(B) is the official key. With the figure as drawn, G(s) = s gives s/(s² + s + 2). The printed denominator s² + s + 1 cannot be reached with any G(s), so the paper has a misprint.'
+    stem: |
+      The block diagram of a system is shown in the figure
+
+      ![R(s) goes to a first summer, then 1/s, a second summer, G(s), then a block s, output C(s). C(s) is fed back to the second summer (−). The output of G(s) is fed back to both summers (−)](fig:q-gate2014-s3-q44)
+
+      If the desired transfer function of the system is $\dfrac{C(s)}{R(s)} = \dfrac{s}{s^2 + s + 1}$ then $G(s)$ is
+    options:
+      - {label: A, md: '1'}
+      - {label: B, md: '$s$', correct: true}
+      - {label: C, md: '$1/s$'}
+      - {label: D, md: '$\dfrac{-s}{s^3 + s^2 - s - 2}$'}
+    solution: |
+      **Idea used:** Mason's rule. One forward path; every loop touches it, so $\dfrac{C}{R} = \dfrac{\text{forward path}}{1 - (\text{sum of loops})}$.
+
+      1. Forward path: $\dfrac{1}{s} \times G \times s = G$.
+      2. Loop through both summers: $-\dfrac{G}{s}$. Loop of G back to the second summer: $-G$. Loop of C back to the second summer: $-sG$.
+      3. $\dfrac{C}{R} = \dfrac{G}{1 + \frac{G}{s} + G + sG}$.
+      4. Put $G = s$: $\dfrac{s}{1 + 1 + s + s^2} = \dfrac{s}{s^2 + s + 2}$.
+      5. The numerator and the shape are the wanted ones. Only the constant differs (2 in place of 1).
+
+      **The misprint:** for exactly $s^2 + s + 1$ the condition becomes $s = 0$, so no $G(s)$ can do it. $G = 1$ gives $\dfrac{s}{s^2 + 2s + 1}$ and $G = 1/s$ gives $\dfrac{s}{2s^2 + s + 1}$, which do not fit either. The official answer is $G(s) = s$.
+
+      **Answer: (B), by the official key.**
+  - n: 45
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct2-steady-state-error
+    stem: |
+      Consider the system described by following state space equations
+
+      $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ -1 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 0 \\ 1 \end{bmatrix}u; \quad y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
+
+      If $u$ is unit step input, then the steady state error of the system is
+    options:
+      - {label: A, md: '0', correct: true}
+      - {label: B, md: '1/2'}
+      - {label: C, md: '2/3'}
+      - {label: D, md: '1'}
+    solution: |
+      **Idea used:** in steady state nothing changes, so both derivatives are 0. Find the final output and compare it with the input.
+
+      1. $\dot x_1 = x_2 = 0$.
+      2. $\dot x_2 = -x_1 - x_2 + u = 0$, so $x_1 = u = 1$.
+      3. $y = x_1 = 1$.
+      4. Error $= u - y = 1 - 1 = 0$.
+
+      **Answer: (A) 0.**
+  - n: 46
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct6-lead-lag
+    stem: |
+      The magnitude Bode plot of a network is shown in the figure
+
+      ![Magnitude in dB against log ω: 0 dB up to ω = 1/3, then a slope of +20 dB/decade up to ω = 1, then flat](fig:q-gate2014-s3-q46)
+
+      The maximum phase angle $\phi_m$ and the corresponding gain $G_m$ respectively, are
+    options:
+      - {label: A, md: '−30° and 1.73 dB'}
+      - {label: B, md: '−30° and 4.77 dB'}
+      - {label: C, md: '+30° and 4.77 dB', correct: true}
+      - {label: D, md: '+30° and 1.73 dB'}
+    solution: |
+      **Idea used:** the slope goes up at 1/3 (a zero) and comes back at 1 (a pole). Zero first: a **lead** network, so the phase is positive.
+
+      1. $\sin\phi_m = \dfrac{\omega_p - \omega_z}{\omega_p + \omega_z} = \dfrac{1 - \frac{1}{3}}{1 + \frac{1}{3}} = \dfrac{1}{2}$, so $\phi_m = +30^\circ$.
+      2. This happens in the middle (on the log scale): $\omega_m = \sqrt{\frac{1}{3} \times 1}$.
+      3. The full rise is $20\log\dfrac{1}{1/3} = 20\log 3 = 9.54$ dB. At the middle it is half: 4.77 dB.
+
+      **Trap:** 1.73 is $\sqrt3$, the gain as a plain number, not in dB.
+
+      **Answer: (C).**
+  - n: 48
+    marks: 2
+    type: NAT
+    nat: {min: 0.3, max: 0.3}
+    difficulty: 2
+    topic: me2-ac-bridges
+    stem: |
+      In the bridge circuit shown, the capacitors are loss free. At balance, the value of capacitance $C_1$ in microfarad is _________.
+
+      ![Bridge fed by V sin(ωt). Left side: 35 kΩ on top and 105 kΩ below. Right side: C1 on top and 0.1 μF below. The galvanometer G joins the two middle points](fig:q-gate2014-s3-q48)
+    options:
+      - {label: A, md: '0.033'}
+      - {label: B, md: '0.3', correct: true}
+      - {label: C, md: '0.1'}
+      - {label: D, md: '3.0'}
+    solution: |
+      **Idea used:** at balance the two sides divide the voltage in the same ratio: $\dfrac{Z_{top}}{Z_{bottom}}$ is equal on both sides.
+
+      1. Left: $\dfrac{35}{105} = \dfrac{1}{3}$.
+      2. Right: capacitor impedance is $\dfrac{1}{\omega C}$, so the ratio is $\dfrac{1/C_1}{1/0.1} = \dfrac{0.1}{C_1}$.
+      3. $\dfrac{0.1}{C_1} = \dfrac{1}{3}$, so $C_1 = 0.3$ μF.
+
+      **Trap:** (A) 0.033 comes from treating capacitors like resistors. The smaller impedance needs the **larger** capacitor.
+
+      **Answer: 0.3 μF.**
+  - n: 49
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad3-flip-flops
+    stem: |
+      Two monoshot multivibrators, one positive edge triggered ($M_1$) and another negative edge triggered ($M_2$), are connected as shown in figure
+
+      ![A 10 kΩ and 10 μF network from +5 V feeds one input of an AND gate. The AND output triggers M1. Q1 of M1 triggers M2 on its falling edge. The output vo is Q2, and Q2-bar goes back to the other input of the AND gate](fig:q-gate2014-s3-q49)
+
+      The monoshots $M_1$ and $M_2$ when triggered produce pulses of width $T_1$ and $T_2$ respectively, where $T_1 > T_2$. The steady state output voltage $v_o$ of the circuit is
+    options:
+      - {label: A, md: 'a square wave: high for $T_1$, low for $T_2$'}
+      - {label: B, md: 'a square wave: high for $T_1$, low for $T_1$'}
+      - {label: C, md: 'a square wave: high for $T_2$, low for $T_1$', correct: true}
+      - {label: D, md: 'a square wave: high for $T_2$, low for $T_2$'}
+    solution: |
+      **Idea used:** follow the signal round the loop. Each monoshot starts when the other one ends.
+
+      1. After switching on, the capacitor charges to 5 V and stays there. This input of the AND gate is then always 1. So the AND output follows $\bar Q_2$.
+      2. $\bar Q_2$ goes high (M2 has finished): a positive edge triggers M1. $Q_1$ is high for $T_1$.
+      3. $Q_1$ falls after $T_1$: this negative edge triggers M2. $Q_2$ is high for $T_2$.
+      4. After $T_2$, $\bar Q_2$ goes high again, and step 2 starts again.
+
+      So $v_o = Q_2$ is **high for $T_2$** (while M2 runs) and **low for $T_1$** (while M1 runs).
+
+      (In the paper the options are drawn as waveforms.)
+
+      **Answer: (C).**
+  - n: 50
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad7-circuits
+    stem: |
+      The transfer characteristic of the Op-amp circuit shown in figure is
+
+      ![First op-amp: vi through R to the inverting input, a diode from this input to the op-amp output, a second diode from the output to a node P, and R from P back to the inverting input. The + input goes to ground through R. P goes through R to a second inverting amplifier with feedback R, whose output is vo](fig:q-gate2014-s3-q50)
+
+      | Option | For $v_i < 0$ | For $v_i > 0$ |
+      |---|---|---|
+      | (A) | line of slope −1 ($v_o$ positive) | $v_o = 0$ |
+      | (B) | $v_o = 0$ | line of slope +1 ($v_o$ positive) |
+      | (C) | line of slope +1 ($v_o$ negative) | $v_o = 0$ |
+      | (D) | $v_o = 0$ | line of slope −1 ($v_o$ negative) |
+    options:
+      - {label: A, md: '(A)'}
+      - {label: B, md: '(B)'}
+      - {label: C, md: '(C)', correct: true}
+      - {label: D, md: '(D)'}
+    solution: |
+      **Idea used:** the first stage is a precision half-wave rectifier which also inverts. The second stage is an inverter with gain −1.
+
+      1. **$v_i > 0$:** the first op-amp output wants to go negative. The diode from the inverting input to the output conducts, and the diode to P is off. No current flows in the feedback R, so P is at 0 V. $v_o = 0$.
+      2. **$v_i < 0$:** the output goes positive. The diode to P conducts. P $= -\dfrac{R}{R}v_i = -v_i$ (positive).
+      3. The second stage inverts: $v_o = -(-v_i) = v_i$ (negative).
+      4. So: slope +1 for negative inputs, zero for positive inputs.
+
+      (In the paper the options are drawn as graphs. Here each graph is described in the table.)
+
+      **Answer: (C).**
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad2-mux
+    stem: |
+      A 3-bit gray counter is used to control the output of the multiplexer as shown in the figure. The initial state of the counter is $000_2$. The output is pulled high. The output of the circuit follows the sequence
+
+      ![3-bit gray counter with outputs A2, A1, A0. A2 goes to select S1, A1 goes to select S0, and A0 goes to the active-low enable E-bar of a 4 × 1 MUX with inputs I0 to I3. The output has a resistor R to +5 V](fig:q-gate2014-s3-q51)
+    options:
+      - {label: A, md: '$I_0, 1, 1, I_1, I_3, 1, 1, I_2$', correct: true}
+      - {label: B, md: '$I_0, 1, I_1, 1, I_2, 1, I_3, 1$'}
+      - {label: C, md: '$1, I_0, 1, I_1, I_2, 1, I_3, 1$'}
+      - {label: D, md: '$I_0, I_1, I_2, I_3, I_0, I_1, I_2, I_3$'}
+    solution: |
+      **Idea used:** write the gray sequence. When $A_0 = 1$ the MUX is disabled (the enable is active low), and the resistor pulls the output to 1. When $A_0 = 0$, the input number is $A_2A_1$.
+
+      | $A_2A_1A_0$ | Enabled? | Select $S_1S_0 = A_2A_1$ | Output |
+      |---|---|---|---|
+      | 000 | yes | 00 | $I_0$ |
+      | 001 | no | – | 1 |
+      | 011 | no | – | 1 |
+      | 010 | yes | 01 | $I_1$ |
+      | 110 | yes | 11 | $I_3$ |
+      | 111 | no | – | 1 |
+      | 101 | no | – | 1 |
+      | 100 | yes | 10 | $I_2$ |
+
+      **Remember:** in gray code only one bit changes at a time: 000, 001, 011, 010, 110, 111, 101, 100.
+
+      **Answer: (A).**
+  - n: 52
+    marks: 2
+    type: NAT
+    nat: {min: 0.62, max: 0.66}
+    difficulty: 2
+    topic: ad7-filters-oscillators
+    stem: |
+      A hysteresis type TTL inverter is used to realize an oscillator in the circuit shown in the figure.
+
+      ![Schmitt inverter with a 10 kΩ resistor from output to input and 0.1 μF from the input to ground. Supply +5 V](fig:q-gate2014-s3-q52)
+
+      If the lower and upper trigger level voltages are 0.9 V and 1.7 V, the period (in ms), for which output is LOW, is __________.
+    options:
+      - {label: A, md: '0.22'}
+      - {label: B, md: '0.64', correct: true}
+      - {label: C, md: '1.00'}
+      - {label: D, md: '1.27'}
+    solution: |
+      **Idea used:** when the output is LOW (0 V), the capacitor discharges through the 10 kΩ from the upper level to the lower level.
+
+      1. Time constant: $RC = 10^4 \times 0.1 \times 10^{-6} = 10^{-3}$ s = 1 ms.
+      2. Discharge towards 0: $0.9 = 1.7e^{-t/RC}$.
+      3. $t = RC\ln\dfrac{1.7}{0.9} = 1 \times \ln 1.889 = 0.636$ ms.
+
+      **Without a calculator:** $\ln 2 = 0.693$, and 1.889 is a little below 2. So the time is a little below 0.69 ms.
+
+      **Trap:** (A) is the HIGH time: $\ln\dfrac{5 - 0.9}{5 - 1.7} = 0.217$ ms.
+
+      **Answer: 0.636 ms** (official range 0.62 to 0.66).
+  - n: GA1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-parts
+    stem: |
+      **While trying to collect** (I) an envelope **from under the table** (II), **Mr. X fell down** (III) and **was losing consciousness** (IV).
+
+      Which one of the above underlined parts of the sentence is **NOT** appropriate?
+    options:
+      - {label: A, md: 'I'}
+      - {label: B, md: 'II'}
+      - {label: C, md: 'III'}
+      - {label: D, md: 'IV', correct: true}
+    solution: |
+      **Idea used:** actions joined by "and" that happen one after another take the same tense.
+
+      1. "Mr. X **fell** down and **lost** consciousness."
+      2. "Was losing" (still going on) does not match "fell". So part IV is wrong.
+
+      **Answer: (D) IV.**
+  - n: GA2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-conditionals
+    stem: |
+      If she _______________ how to calibrate the instrument, she _______________ done the experiment.
+    options:
+      - {label: A, md: 'knows, will have'}
+      - {label: B, md: 'knew, had'}
+      - {label: C, md: 'had known, could have', correct: true}
+      - {label: D, md: 'should have known, would have'}
+    solution: |
+      **Idea used:** the word **done** after the second blank needs "... have done". It is about the past that did not happen: third conditional.
+
+      1. Pattern: If + **had + V3**, ... **would / could have + V3**.
+      2. "If she **had known** how to calibrate the instrument, she **could have** done the experiment."
+
+      **Answer: (C).**
+  - n: GA3
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-words
+    stem: |
+      Choose the word that is opposite in meaning to the word "coherent".
+    options:
+      - {label: A, md: 'sticky'}
+      - {label: B, md: 'well-connected'}
+      - {label: C, md: 'rambling', correct: true}
+      - {label: D, md: 'friendly'}
+    solution: |
+      **Idea used:** *coherent* speech or writing is clear and its parts are well connected.
+
+      1. The opposite is **rambling**: going on without order, moving from one thing to another.
+      2. *Well-connected* is close to the same meaning. *Sticky* plays on "cohere" = stick together, so it is also not an opposite. *Friendly* has nothing to do with it.
+
+      **Answer: (C) rambling.**
+  - n: GA4
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-series
+    stem: |
+      Which number does not belong in the series below?
+
+      2, 5, 10, 17, 26, 37, 50, 64
+    options:
+      - {label: A, md: '17'}
+      - {label: B, md: '37'}
+      - {label: C, md: '64', correct: true}
+      - {label: D, md: '26'}
+    solution: |
+      **Idea used:** look at the differences.
+
+      1. Differences: 3, 5, 7, 9, 11, 13, 14. They are odd numbers, except the last.
+      2. After 50 we expect $50 + 15 = 65$.
+      3. The rule is $n^2 + 1$: $1 + 1, 4 + 1, 9 + 1, \dots, 49 + 1, 64 + 1 = 65$.
+
+      So 64 does not belong.
+
+      **Answer: (C) 64.**
+  - n: GA5
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The table below has question-wise data on the performance of students in an examination. The marks for each question are also listed. There is no negative or partial marking in the examination.
+
+      | Q No. | Marks | Answered Correctly | Answered Wrongly | Not Attempted |
+      |---|---|---|---|---|
+      | 1 | 2 | 21 | 17 | 6 |
+      | 2 | 3 | 15 | 27 | 2 |
+      | 3 | 2 | 23 | 18 | 3 |
+
+      What is the average of the marks obtained by the class in the examination?
+    options:
+      - {label: A, md: '1.34'}
+      - {label: B, md: '1.74'}
+      - {label: C, md: '3.02', correct: true}
+      - {label: D, md: '3.91'}
+    solution: |
+      **Idea used:** average = total marks earned ÷ number of students. Only correct answers earn marks.
+
+      1. Students: $21 + 17 + 6 = 44$ (the same in each row).
+      2. Marks: $21 \times 2 + 15 \times 3 + 23 \times 2 = 42 + 45 + 46 = 133$.
+      3. Average: $\dfrac{133}{44} = 3.02$.
+
+      **Without a calculator:** $44 \times 3 = 132$, so the average is just above 3.
+
+      **Answer: (C) 3.02.**
+  - n: GA6
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-reading
+    stem: |
+      A dance programme is scheduled for 10.00 a.m. Some students are participating in the programme and they need to come an hour earlier than the start of the event. These students should be accompanied by a parent. Other students and parents should come in
+      time for the programme. The instruction you think that is appropriate for this is
+    options:
+      - {label: A, md: 'Students should come at 9.00 a.m. and parents should come at 10.00 a.m.'}
+      - {label: B, md: 'Participating students should come at 9.00 a.m. accompanied by a parent, and other parents and students should come by 10.00 a.m.', correct: true}
+      - {label: C, md: 'Students who are not participating should come by 10.00 a.m. and they should not bring their parents. Participating students should come at 9.00 a.m.'}
+      - {label: D, md: 'Participating students should come before 9.00 a.m. Parents who accompany them should come at 9.00 a.m. All others should come at 10.00 a.m.'}
+    solution: |
+      **Idea used:** list the facts, and check each option against all of them.
+
+      1. Facts: participants at 9.00, **with** a parent. All others by 10.00.
+      2. (A) sends all students at 9.00 and all parents at 10.00: wrong.
+      3. (C) forbids other parents: wrong.
+      4. (D) separates the participants from their parents: wrong.
+      5. (B) has every fact.
+
+      **Answer: (B).**
+  - n: GA7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-reading
+    stem: |
+      By the beginning of the 20th century, several hypotheses were being proposed, suggesting a paradigm shift in our understanding of the universe. However, the clinching evidence was provided by experimental measurements of the position of a star which was
+      directly behind our sun.
+
+      Which of the following inference(s) may be drawn from the above passage?
+
+      (i) Our understanding of the universe changes based on the positions of stars
+
+      (ii) Paradigm shifts usually occur at the beginning of centuries
+
+      (iii) Stars are important objects in the universe
+
+      (iv) Experimental evidence was important in confirming this paradigm shift
+    options:
+      - {label: A, md: '(i), (ii) and (iv)'}
+      - {label: B, md: '(iii) only'}
+      - {label: C, md: '(i) and (iv)'}
+      - {label: D, md: '(iv) only', correct: true}
+    solution: |
+      **Idea used:** *clinching* = final, deciding. Take only what the passage supports.
+
+      1. (iv) "the clinching evidence was provided by experimental measurements": yes.
+      2. (i) One measurement of one star confirmed one theory. That does not make a general rule about positions of stars.
+      3. (ii) One example at the beginning of a century does not mean "usually".
+      4. (iii) Nothing in the passage says how important stars are.
+
+      **Answer: (D) (iv) only.**
+  - n: GA8
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The Gross Domestic Product (GDP) in Rupees grew at 7% during 2012-2013. For international comparison, the GDP is compared in US Dollars (USD) after conversion based on the market exchange rate. During the period 2012-2013 the exchange rate for the USD
+      increased from Rs. 50/ USD to Rs. 60/ USD. India's GDP in USD during the period 2012-2013
+    options:
+      - {label: A, md: 'increased by 5 %'}
+      - {label: B, md: 'decreased by 13%'}
+      - {label: C, md: 'decreased by 20%'}
+      - {label: D, md: 'decreased by 11%', correct: true}
+    solution: |
+      **Idea used:** GDP in dollars = GDP in rupees ÷ exchange rate. Take an easy starting value.
+
+      1. Before: Rs 100 → $\dfrac{100}{50} = 2$ USD.
+      2. After: Rs 107 → $\dfrac{107}{60} = 1.783$ USD.
+      3. Change: $\dfrac{1.783 - 2}{2} = -0.108$, about −11%.
+
+      **Trap:** (B) $7 - 20 = -13\%$ just adds the per cents. That is not allowed, because division by 1.2 is a fall of 16.7%, not 20%.
+
+      **Answer: (D) decreased by 11%.**
+  - n: GA9
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-basics
+    stem: |
+      The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students in 2011 and 2012 is equal, what is the ratio of male students in 2012 to male students in 2011?
+
+      ![Line graph of the ratio of male to female students: 2008: 2.5, 2009: 3, 2010: 2, 2011: 1, 2012: 1.5](fig:q-gate2014-s3-qga9)
+    options:
+      - {label: A, md: '1:1'}
+      - {label: B, md: '2:1'}
+      - {label: C, md: '1.5:1', correct: true}
+      - {label: D, md: '2.5:1'}
+    solution: |
+      **Idea used:** males = ratio × females. With the same number of females, the males are in the ratio of the two graph values.
+
+      1. 2012: ratio 1.5. 2011: ratio 1.
+      2. Males 2012 : males 2011 $= 1.5 : 1$.
+
+      **Answer: (C) 1.5:1.**
+  - n: GA10
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      Consider the equation: $(7526)_8 - (Y)_8 = (4364)_8$, where $(X)_N$ stands for X to the base N. Find Y.
+    options:
+      - {label: A, md: '1634'}
+      - {label: B, md: '1737'}
+      - {label: C, md: '3142', correct: true}
+      - {label: D, md: '3162'}
+    solution: |
+      **Idea used:** $Y = 7526 - 4364$ in base 8. Subtract as usual, but a borrow is worth **8**, not 10.
+
+      1. Last digit: $6 - 4 = 2$.
+      2. Next: $2 - 6$: borrow 8: $8 + 2 - 6 = 4$.
+      3. Next: 5 has given one, so $4 - 3 = 1$.
+      4. First: $7 - 4 = 3$.
+      5. $Y = 3142$.
+
+      **Check by adding in base 8:** $4364 + 3142$: $4 + 2 = 6$; $6 + 4 = 10 = 12_8$, write 2 carry 1; $3 + 1 + 1 = 5$; $4 + 3 = 7$. Result 7526. Correct.
+
+      **Trap:** (D) 3162 is the subtraction in base 10.
+
+      **Answer: (C) 3142.**

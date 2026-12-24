@@ -4,10 +4,10 @@
 #   the four options are ours (number answers are NAT). The copy has a publisher's answer list for Q1 only; where we
 #   differ (1.3, 1.4), the solution says why.
 # Already in chapter files, so not here: 1.14.
-# Left out: 1.11, 1.15, 1.20, 3.1 (the figure or the drawn options cannot be read safely in our scan); 1.8 (our copy
-#   prints 350 kV, which gives none of the options; the options fit 360 kV);
-#   Q2 (true/false with a written reason: no single-answer form); 3.3, 3.4, 3.5 (matching with drawings or more
-#   than one fitting item); 4.15 (where the grounded resistor connects is unclear).
+# Read again from an enlarged scan on 24 Dec 2026 and added: 1.15, 1.20, 3.1, 3.4, 4.15 (1.8 is in Power Systems Ch7, as EI/PED 2024 Q84).
+# Left out: 1.11 (in the drawn options the poles and the zeros look the same in our scan);
+#   Q2 (true/false with a written reason: no single-answer form); 3.3 (two of the functions fit none of the drawn plots),
+#   3.5 (more than one fitting item).
 # Mathematics is in the maths book (content/engineering-maths), so not here: 1.12, 1.13, 4.9, 4.11.
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.18, 4.16.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.16.
@@ -574,3 +574,178 @@ questions:
       1. Frequency change in one stage: **cycloconverter**. (An ac voltage controller changes only the voltage.)
 
       **Answer: (C).**
+  - n: "1.15"
+    marks: 1
+    type: MCQ
+    difficulty: 3
+    topic: me5-cro
+    status: REVIEWED
+    key_note: 'The publisher''s answer list in our copy marks (b) 1 : 2, but the drawn pattern touches the top once, the left side once and ends in the two right corners. That is the 2 : 3 pattern, so our answer is (c).'
+    stem: |
+      A Lissajous pattern, as shown in the figure, is observed on the screen of a CRO when voltages of frequencies $f_x$ and $f_y$ are applied to the $x$ and $y$ plates respectively. $f_x : f_y$ is then equal to
+
+      ![An open curve in a rectangle. It starts at the upper right corner, dips to touch the bottom once, turns to touch the left side once, touches the top once, crosses itself near the right side and ends at the lower right corner](fig:q-gate1994-1-15)
+    options:
+      - {label: A, md: '3 : 2'}
+      - {label: B, md: '1 : 2'}
+      - {label: C, md: '2 : 3', correct: true}
+      - {label: D, md: '2 : 1'}
+    solution: |
+      **Idea used:** in the time of one full pattern, the spot touches the **top** edge $f_y$ times and a **side** edge $f_x$ times. So $\dfrac{f_y}{f_x} = \dfrac{\text{touches on the top}}{\text{touches on a side}}$. When a curve **ends** on an edge (here in a corner), that end counts as **half** a touch.
+
+      1. Top edge: one full touch in the middle, and one end in the upper right corner. Count $= 1 + \dfrac{1}{2} = \dfrac{3}{2}$.
+      2. Left edge: one full touch. Count $= 1$.
+      3. $\dfrac{f_y}{f_x} = \dfrac{3/2}{1} = \dfrac{3}{2}$.
+      4. So $f_x : f_y = 2 : 3$.
+
+      **Quick check with the right edge:** the two ends lie in the two right corners. Two half touches $= 1$, the same as the left edge.
+
+      **Another check:** the curve $x = \cos 2\theta$, $y = \cos 3\theta$ starts at the upper right corner ($\theta = 0$) and ends at $x = 1,\ y = -1$, the lower right corner ($\theta = \pi$). This is exactly the picture.
+
+      **Trap:** counting only the full touches gives 1 : 1, which is wrong. An open curve has ends, and ends count as halves.
+
+      **Answer: (C).**
+  - n: "1.20"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: pe2-single-phase
+    status: REVIEWED
+    stem: |
+      Referring to the figure, the type of load is
+
+      ![A thyristor in series with a load on an ac supply. The input is a sine wave. The output voltage v_o jumps up at the firing angle alpha, follows the sine wave down until it is below its resting level, and then goes back to a constant positive level until the next firing](fig:q-gate1994-1-20)
+    options:
+      - {label: A, md: 'inductive load'}
+      - {label: B, md: 'resistive load'}
+      - {label: C, md: 'dc motor', correct: true}
+      - {label: D, md: 'capacitive load'}
+    solution: |
+      **Idea used:** look at the output voltage **while the thyristor is off**. No current flows then, so the voltage across the load is only what the load makes by itself.
+
+      1. With a resistive load, zero current means $v_o = 0$ in the off period.
+      2. With a purely inductive load, $v_o$ is also zero once the current has stopped.
+      3. Here $v_o$ stays at a constant **positive** level in the off period. So the load has a voltage of its own.
+      4. A running dc motor has such a voltage: its back emf $E_b$, which is almost constant.
+      5. During conduction, $v_o$ follows the sine wave. The current goes on for a short time after the sine wave falls below $E_b$, because of the armature inductance. That is why $v_o$ dips below the level before it jumps back to $E_b$.
+
+      **Trap:** a charged capacitor also gives a voltage in the off period, but it would discharge slowly. A constant level means back emf.
+
+      **Answer: (C).**
+  - n: "3.1"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: sg1-basic-signals
+    status: REVIEWED
+    stem: |
+      Match the waveforms (a) to (d) in the figure with the correct mathematical description. (The paper asked for matched pairs; the four combined options are ours.)
+
+      ![Four graphs of f(t). (a) a line from the origin through (1, 1). (b) zero up to t = 1, then a line through (2, 1). (c) jumps to 1 at t = 0 and rises through (1, 2). (d) zero up to t = 1, jumps to 1 there and then rises](fig:q-gate1994-3-1)
+
+      (P) $t \cdot u(t-1)$
+
+      (Q) $(t+1) \cdot u(t-1)$
+
+      (R) $t \cdot u(t)$
+
+      (S) $(t+1) \cdot u(t)$
+
+      (T) $(t-1) \cdot u(t)$
+
+      (U) $(t-1) \cdot u(t-1)$
+    options:
+      - {label: A, md: 'a-R, b-U, c-S, d-P', correct: true}
+      - {label: B, md: 'a-R, b-P, c-S, d-U'}
+      - {label: C, md: 'a-T, b-U, c-Q, d-P'}
+      - {label: D, md: 'a-R, b-U, c-T, d-Q'}
+    solution: |
+      **Idea used:** the step $u(t - t_0)$ switches the function on at $t = t_0$. The factor in front gives the line after that. So ask two things: **when** does it start, and **at what value**?
+
+      1. (a) starts at $t = 0$ with value 0 and slope 1: $t\,u(t)$, which is **R**.
+      2. (b) starts at $t = 1$ with value 0: a delayed ramp $(t-1)\,u(t-1)$, which is **U**.
+      3. (c) starts at $t = 0$ with value 1, and is 2 at $t = 1$: $(t+1)\,u(t)$, which is **S**.
+      4. (d) starts at $t = 1$ with value 1: at $t = 1$ the factor $t$ is 1, so $t\,u(t-1)$, which is **P**.
+
+      **Quick check on the two left over:** Q would start at $t = 1$ with value 2. T would start at $t = 0$ with value $-1$. Neither is drawn.
+
+      **Trap:** P and U both start at $t = 1$. P **jumps** to 1, U starts smoothly from 0.
+
+      **Answer: (A).**
+  - n: "3.4"
+    marks: 1
+    type: MCQ
+    difficulty: 3
+    topic: ad6-bjt
+    status: REVIEWED
+    key_note: 'Our copy prints effect (R) as "gain of 2nd stage increase". The gain falls when C3 is open, and the same line says v_o decreases, so "decreases" is used here.'
+    stem: |
+      The figure shows a two-stage small signal transistor feedback amplifier. Match the defective component (a to d) with its probable effect on the circuit (P to U). (The paper asked for matched pairs; the four combined options are ours.)
+
+      ![Two common-emitter stages. V_s with R_s and C1 feeds the base of TR1. TR1 has bias resistors R1, R2, collector resistor R_C1 and an emitter resistor R_e1 without a bypass capacitor. C2 couples to the base of TR2, which has R1, R2, R_C2 and R_e2 bypassed by C3. The output is taken from the collector of TR2 through C5. C4 and R_f in series connect the collector of TR2 back to the emitter of TR1](fig:q-gate1994-3-4)
+
+      (a) Capacitor $C_1$ is open
+
+      (b) Capacitor $C_3$ is open
+
+      (c) Capacitor $C_4$ is open
+
+      (d) $R_{C2}$ is shorted
+
+      (P) All dc voltages normal, $v_o$ increases marginally
+
+      (Q) Collector of TR2 is at $V_{CC}$, $v_o = 0$
+
+      (R) All dc voltages normal, gain of the 2nd stage decreases, $v_o$ decreases
+
+      (S) All dc voltages normal, $v_o = 0$
+
+      (T) All dc voltages normal, overall gain of the amplifier increases, $v_o$ increases
+
+      (U) No change
+    options:
+      - {label: A, md: 'a-Q, b-R, c-T, d-S'}
+      - {label: B, md: 'a-S, b-T, c-R, d-Q'}
+      - {label: C, md: 'a-S, b-R, c-P, d-Q'}
+      - {label: D, md: 'a-S, b-R, c-T, d-Q', correct: true}
+    solution: |
+      **Idea used:** capacitors block dc. So an open capacitor never changes the dc voltages; it only changes the signal path. A shorted resistor does change the dc voltages.
+
+      1. (a) $C_1$ open: the signal cannot reach the first transistor. DC is normal and $v_o = 0$: **S**.
+      2. (b) $C_3$ open: $C_3$ is the emitter bypass capacitor of the second stage. Without it, $R_{e2}$ gives negative feedback in that stage, its gain falls and $v_o$ falls: **R**.
+      3. (c) $C_4$ open: $C_4$ and $R_f$ form the overall negative feedback path. If the path opens, there is no overall feedback, so the overall gain rises and $v_o$ rises: **T**.
+      4. (d) $R_{C2}$ shorted: the collector of TR2 is tied to $V_{CC}$. $V_{CC}$ is a fixed voltage, so no signal can appear there: $v_o = 0$, **Q**.
+
+      **Trap:** (a) and (d) both give $v_o = 0$. The difference is the dc voltage: normal in (a), collector at $V_{CC}$ in (d). In (c), P says only "marginally". Removing the overall feedback raises the gain a lot, so T is right.
+
+      **Answer: (D).**
+  - n: "4.15"
+    marks: 1
+    type: NAT
+    nat: {min: 1, max: 1}
+    difficulty: 2
+    topic: ad7-circuits
+    status: REVIEWED
+    stem: |
+      The figure shows a non-inverting op-amp summer with $V_1 = 2$ V and $V_2 = -1$ V. The output voltage $V_0 =$ ______ V. (The paper gave no options; the four options are ours.)
+
+      ![The inverting input is connected to ground through R and to the output through 2R. The non-inverting input is connected through R to +2 V, through R to −1 V, and through R to ground](fig:q-gate1994-4-15)
+    options:
+      - {label: A, md: '1', correct: true}
+      - {label: B, md: '1.5'}
+      - {label: C, md: '3'}
+      - {label: D, md: '−1'}
+    solution: |
+      **Idea used:** first find the voltage at the + input with a node equation. Then multiply it by the non-inverting gain $1 + \dfrac{R_f}{R_1}$.
+
+      1. No current enters the op-amp. At the + input: $\dfrac{2 - V_+}{R} + \dfrac{-1 - V_+}{R} + \dfrac{0 - V_+}{R} = 0$.
+      2. Multiply by $R$: $2 - 1 - 3V_+ = 0$.
+      3. $V_+ = \dfrac{1}{3}$ V.
+      4. Gain $= 1 + \dfrac{2R}{R} = 3$.
+      5. $V_0 = 3 \times \dfrac{1}{3} = 1$ V.
+
+      **Without a calculator:** three equal resistors meet at the + input, so $V_+$ is the average of 2, −1 and 0. A gain of 3 cancels the 3 of the average, so the output is just the sum $V_1 + V_2 = 1$ V.
+
+      **Trap:** if you miss the resistor to ground, you average only two voltages and get 1.5 V.
+
+      **Answer: 1 V.**

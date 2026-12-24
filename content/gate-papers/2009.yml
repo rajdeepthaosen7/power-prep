@@ -1,0 +1,769 @@
+# GATE EE 2009. Source: GATE_EE_2009.pdf in sources-public/gate-ee (a scan with no answer key, so the answers are
+# solved by us: status UNVERIFIED).
+# Only the questions that no chapter file holds are here (the rest are written in the chapters).
+paper: {source: GATE-2009, q_prefix: "", key_prefix: gate2009, title: "GATE EE 2009"}
+questions:
+  - n: 21
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    status: UNVERIFIED
+    stem: |
+      The following circuit has $R = 10$ kΩ, $C = 10$ μF. The input voltage is a sinusoid at 50 Hz with an rms value of 10 V. Under ideal
+      conditions, the current $i_s$ from the source is
+
+      ![Op-amp with the source Vs (10 V rms, 50 Hz) on the + input. A 10 kΩ resistor R joins the output to the + input. Another 10 kΩ resistor R joins the output to the inverting input, which has C = 10 μF to ground](fig:q-gate2009-q21)
+    options:
+      - {label: A, md: '$10\pi$ mA leading by 90°'}
+      - {label: B, md: '$20\pi$ mA leading by 90°'}
+      - {label: C, md: '10 mA leading by 90°'}
+      - {label: D, md: '$10\pi$ mA lagging by 90°', correct: true}
+    solution: |
+      **Idea used:** ideal op-amp: no current into its inputs, and both inputs are at the same voltage. So the "−" input is also at $V_s$.
+
+      1. The capacitor has $V_s$ across it. Its current is $I_C = j\omega CV_s$, flowing down to ground.
+      2. This current can only come from the output through the lower R. So the output is higher than $V_s$ by $I_CR$: $V_o - V_s = j\omega CRV_s$.
+      3. The upper R has the same two voltages at its ends: $V_o$ at one end and $V_s$ at the other. So it carries the same current, flowing from
+         the output **into** the source node.
+      4. So the source current is $I_s = \dfrac{V_s - V_o}{R} = -j\omega CV_s$.
+      5. Size: $\omega CV_s = 100\pi \times 10 \times 10^{-6} \times 10 = 0.01\pi$ A $= 10\pi$ mA.
+      6. The factor $-j$ means the current **lags** the voltage by 90°.
+
+      **What it means:** this circuit makes a capacitor look like an inductor to the source (its input current lags).
+
+      **Answer: (D) $10\pi$ mA lagging by 90°.**
+  - n: 23
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    status: UNVERIFIED
+    stem: |
+      Transformer and emitter follower can both be used for impedance matching at the output of an audio amplifier. The basic relationship
+      between the input power $P_{in}$ and output power $P_{out}$ in both the cases is
+    options:
+      - {label: A, md: '$P_{in} = P_{out}$ for both transformer and emitter follower'}
+      - {label: B, md: '$P_{in} > P_{out}$ for both transformer and emitter follower'}
+      - {label: C, md: '$P_{in} < P_{out}$ for transformer and $P_{in} = P_{out}$ for emitter follower'}
+      - {label: D, md: '$P_{in} = P_{out}$ for transformer and $P_{in} < P_{out}$ for emitter follower', correct: true}
+    solution: |
+      **Idea used:** a transformer is passive, a transistor is active. Only an active device can give out more signal power than it takes in.
+
+      1. **Transformer (ideal):** if the voltage goes down, the current goes up in the same ratio. The product stays the same: $P_{in} = P_{out}$.
+      2. **Emitter follower:** the voltage gain is about 1, but the emitter current is $(\beta + 1)$ times the base current. So the signal power
+         at the output is about $(\beta + 1)$ times the input power: $P_{in} < P_{out}$.
+      3. The extra power comes from the dc supply, not from the signal source.
+
+      **Answer: (D).**
+  - n: 24
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-dependent
+    status: UNVERIFIED
+    stem: |
+      The equivalent capacitance of the input loop of the circuit shown is
+
+      ![Input current i1 passes through 1 kΩ, then another 1 kΩ, to a node with 100 μF to the bottom wire. A dependent current source 49i1 drives current into the same node; it is fed from the bottom wire through another 100 μF and 1 kΩ](fig:q-gate2009-q24)
+    options:
+      - {label: A, md: '2 μF', correct: true}
+      - {label: B, md: '100 μF'}
+      - {label: C, md: '200 μF'}
+      - {label: D, md: '4 μF'}
+    solution: |
+      **Idea used:** the input current is only $i_1$, but the capacitor in the loop also gets $49i_1$ from the dependent source. It charges 50 times
+      faster than $i_1$ alone would charge it, so to the input it looks like a much **smaller** capacitor.
+
+      1. Current into the first 100 μF capacitor: $i_1 + 49i_1 = 50i_1$.
+      2. Its voltage: $v_c = \dfrac{1}{100\ \mu\text{F}}\displaystyle\int 50i_1\,dt$.
+      3. Write this as if only $i_1$ were flowing: $v_c = \dfrac{1}{C_{eq}}\displaystyle\int i_1\,dt$.
+      4. Compare: $C_{eq} = \dfrac{100}{50} = 2$ μF.
+
+      **Note:** the second capacitor and its 1 kΩ are in series with a current source. They cannot change the current $49i_1$, so they do not matter.
+
+      **Answer: (A) 2 μF.**
+  - n: 27
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct2-second-order
+    status: UNVERIFIED
+    stem: |
+      The unit-step response of a unity feedback system with open loop transfer function $G(s) = K/((s + 1)(s + 2))$ is shown in the figure. The
+      value of $K$ is
+
+      ![Step response: rises from 0, peaks at about 0.85 near 1.2 s, then settles at 0.75](fig:q-gate2009-q27)
+    options:
+      - {label: A, md: '0.5'}
+      - {label: B, md: '2'}
+      - {label: C, md: '4'}
+      - {label: D, md: '6', correct: true}
+    solution: |
+      **Idea used:** the final value of the step response is the dc gain of the closed loop. Read it from the graph (0.75), and no other detail is needed.
+
+      1. Closed loop: $\dfrac{G}{1 + G} = \dfrac{K}{(s + 1)(s + 2) + K}$.
+      2. Final value for a unit step: put $s = 0$: $\dfrac{K}{2 + K}$.
+      3. From the graph: $\dfrac{K}{2 + K} = 0.75 = \dfrac{3}{4}$.
+      4. $4K = 6 + 3K$, so $K = 6$.
+
+      **Quick check with the options:** $K = 2$ gives $\frac{2}{4} = 0.5$, $K = 4$ gives $\frac{4}{6} = 0.67$, $K = 6$ gives $\frac{6}{8} = 0.75$.
+
+      **Answer: (D) 6.**
+  - n: 28
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-margins
+    status: UNVERIFIED
+    stem: |
+      The open loop transfer function of a unity feedback system is given by $G(s) = (e^{-0.1s})/s$. The gain margin of this system is
+    options:
+      - {label: A, md: '11.95 dB'}
+      - {label: B, md: '17.67 dB'}
+      - {label: C, md: '21.33 dB'}
+      - {label: D, md: '23.9 dB', correct: true}
+    solution: |
+      **Idea used:** find the frequency where the phase is −180°. The gain margin is how far the gain there is below 1 (0 dB). A delay
+      $e^{-sT}$ changes only the phase, by $-\omega T$ radians.
+
+      1. Phase: $-\dfrac{\pi}{2} - 0.1\omega$.
+      2. Put it equal to $-\pi$: $0.1\omega = \dfrac{\pi}{2}$, so $\omega = 5\pi = 15.7$ rad/s.
+      3. Gain there: $\dfrac{1}{\omega} = \dfrac{1}{15.7}$.
+      4. Gain margin: $20\log_{10}15.7 = 23.9$ dB.
+
+      **Without a calculator:** $15.7 \approx 16 = 2^4$, and each factor of 2 is 6 dB: $4 \times 6 = 24$ dB. So 23.9 dB.
+
+      **Answer: (D) 23.9 dB.**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps7-compensation
+    status: UNVERIFIED
+    stem: |
+      Match the items in List-I with the items in List-II and select the correct answer using the codes given below the lists.
+
+      | List I: To | List II: Use |
+      |---|---|
+      | a. improve power factor | 1. shunt reactor |
+      | b. reduce the current ripples | 2. shunt capacitor |
+      | c. increase the power flow in line | 3. series capacitor |
+      | d. reduce the Ferranti effect | 4. series reactor |
+    options:
+      - {label: A, md: 'a→2, b→3, c→4, d→1'}
+      - {label: B, md: 'a→2, b→4, c→3, d→1', correct: true}
+      - {label: C, md: 'a→4, b→3, c→1, d→2'}
+      - {label: D, md: 'a→4, b→1, c→3, d→2'}
+    solution: |
+      **Idea used:** ask what each job needs.
+
+      1. **Improve power factor:** loads take lagging reactive power. A **shunt capacitor** at the load supplies it: a→2.
+      2. **Reduce current ripples:** an inductor opposes a change of current, so put a **series reactor** in the path: b→4.
+      3. **Increase power flow:** $P = \dfrac{V_1V_2}{X}\sin\delta$. A **series capacitor** cancels part of $X$: c→3.
+      4. **Reduce Ferranti effect:** on light load the line capacitance raises the far end voltage. A **shunt reactor** absorbs this charging
+         current: d→1.
+
+      **Remember:** shunt reactor for a lightly loaded line, shunt capacitor for a heavily loaded one.
+
+      **Answer: (B).**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps15-distance
+    status: UNVERIFIED
+    stem: |
+      Match the items in List-I with the items in List-II and select the correct answer using the codes given below the lists.
+
+      | List I: Type of transmission line | List II: Type of distance relay preferred |
+      |---|---|
+      | a. Short Line | 1. Ohm Relay |
+      | b. Medium Line | 2. Reactance Relay |
+      | c. Long Line | 3. Mho Relay |
+    options:
+      - {label: A, md: 'a→2, b→1, c→3', correct: true}
+      - {label: B, md: 'a→3, b→2, c→1'}
+      - {label: C, md: 'a→1, b→2, c→3'}
+      - {label: D, md: 'a→1, b→3, c→2'}
+    solution: |
+      **Idea used:** two things can fool a distance relay: arc resistance (it matters on short lines) and power swings (they matter on long lines).
+
+      1. **Short line:** the line impedance is small, so the arc resistance is a large part of what the relay sees. A **reactance relay** ignores
+         resistance: a→2.
+      2. **Long line:** power swings are common. The **mho relay** covers the smallest area on the R-X diagram, so a swing is least likely to enter it: c→3.
+      3. **Medium line:** the simple impedance type (ohm relay) is good enough: b→1.
+
+      **Answer: (A).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps11-lfc
+    status: UNVERIFIED
+    stem: |
+      Three generators are feeding a load of 100 MW. The details of the generators are
+
+      | | Rating (MW) | Efficiency (%) | Regulation (p.u.) on 100 MVA base |
+      |---|---|---|---|
+      | Generator-1 | 100 | 20 | 0.02 |
+      | Generator-2 | 100 | 30 | 0.04 |
+      | Generator-3 | 100 | 40 | 0.03 |
+
+      In the event of increased load power demand, which of the following will happen?
+    options:
+      - {label: A, md: 'All the generators will share equal power'}
+      - {label: B, md: 'Generator-3 will share more power compared to Generator-1'}
+      - {label: C, md: 'Generator-1 will share more power compared to Generator-2', correct: true}
+      - {label: D, md: 'Generator-2 will share more power compared to Generator-3'}
+    solution: |
+      **Idea used:** all generators see the same drop in frequency. Each picks up load $\Delta P = -\dfrac{\Delta f}{R}$. So a **smaller** regulation R means a
+      **larger** share. Efficiency plays no part.
+
+      1. Shares are in the ratio $\dfrac{1}{0.02} : \dfrac{1}{0.04} : \dfrac{1}{0.03} = 50 : 25 : 33.3$.
+      2. So Generator-1 takes the most, then Generator-3, then Generator-2.
+      3. Only statement (C), Generator-1 more than Generator-2, agrees.
+
+      **Answer: (C).**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps12-swing
+    status: UNVERIFIED
+    stem: |
+      A 500 MW, 21 kV, 50 Hz, 3-phase, 2-pole synchronous generator having a rated p.f. = 0.9, has a moment of inertia of
+      $27.5 \times 10^3$ kg-m². The inertia constant ($H$) will be
+    options:
+      - {label: A, md: '2.44 s', correct: true}
+      - {label: B, md: '2.71 s'}
+      - {label: C, md: '4.88 s'}
+      - {label: D, md: '5.42 s'}
+    solution: |
+      **Idea used:** $H = \dfrac{\text{energy stored in the rotor (MJ)}}{\text{MVA rating}}$.
+
+      1. Synchronous speed of a 2-pole machine: $\omega = 2\pi \times 50 = 314.16$ rad/s.
+      2. Stored energy: $\frac{1}{2}J\omega^2 = \frac{1}{2} \times 27.5 \times 10^3 \times 314.16^2$.
+      3. $314.16^2 = 98696$, so the energy is $13750 \times 98696 = 1.357 \times 10^9$ J $= 1357$ MJ.
+      4. MVA rating: $\dfrac{500}{0.9} = 555.6$ MVA.
+      5. $H = \dfrac{1357}{555.6} = 2.44$ s.
+
+      **Traps:** (B) 2.71 comes from dividing by 500 MW instead of the MVA. (C) and (D) forget the $\frac{1}{2}$.
+
+      **Without a calculator:** use $\pi^2 \approx 10$, so $\omega^2 = 10^4\pi^2 \approx 10^5$. Energy ≈ 1375 MJ, and $1375 \times 0.9/500 \approx 2.47$.
+
+      **Answer: (A) 2.44 s.**
+  - n: 35
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg2-causality-stability
+    status: UNVERIFIED
+    stem: |
+      A cascade of 3 Linear Time Invariant systems is causal and unstable. From this, we conclude that
+    options:
+      - {label: A, md: 'each system in the cascade is individually causal and unstable'}
+      - {label: B, md: 'at least one system is unstable and at least one system is causal', correct: true}
+      - {label: C, md: 'at least one system is causal and all systems are unstable'}
+      - {label: D, md: 'the majority are unstable and the majority are causal'}
+    solution: |
+      **Idea used:** think about what the cascade could *not* be made of.
+
+      1. **Stability:** if all three systems were stable, every bounded signal would stay bounded through each stage, and the cascade would be stable.
+         It is unstable, so **at least one** system is unstable. We cannot say more: one unstable system is enough.
+      2. This removes (A), (C) and (D), which ask for more than one unstable system.
+      3. **Causality:** the statement for the causal part in (B) is the weakest one offered: at least one is causal. (Three ordinary non-causal systems in a
+         row would give a non-causal cascade.)
+
+      So the only safe conclusion is (B).
+
+      **Exam tip:** in "what can we conclude" questions, look for the weakest statement. "Each", "all" and "majority" need proof, and one counter-example
+      removes them.
+
+      **Answer: (B).**
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg3-series
+    status: UNVERIFIED
+    stem: |
+      The Fourier Series coefficients, of a periodic signal $x(t)$, expressed as $x(t) = \sum_{k=-\infty}^{\infty}a_ke^{j2\pi kt/T}$ are given by
+      $a_{-2} = 2 - j1$; $a_{-1} = 0.5 + j0.2$; $a_0 = j2$; $a_1 = 0.5 - j0.2$; $a_2 = 2 + j1$; and $a_k = 0$ for $|k| > 2$. Which of the following
+      is true?
+    options:
+      - {label: A, md: '$x(t)$ has finite energy because only finitely many coefficients are non-zero'}
+      - {label: B, md: '$x(t)$ has zero average value because it is periodic'}
+      - {label: C, md: 'The imaginary part of $x(t)$ is constant', correct: true}
+      - {label: D, md: 'The real part of $x(t)$ is even'}
+    solution: |
+      **Idea used:** a signal is real when $a_{-k}$ is the complex conjugate of $a_k$ for every $k$.
+
+      1. $a_1 = 0.5 - j0.2$ and $a_{-1} = 0.5 + j0.2$: conjugates. This pair adds up to a real signal.
+      2. $a_2 = 2 + j1$ and $a_{-2} = 2 - j1$: conjugates. This pair is also real.
+      3. $a_0 = j2$ is a constant, and it is imaginary.
+      4. So $x(t) = (\text{real signal}) + j2$. The imaginary part is always 2: **constant**. Statement (C) is true.
+
+      **Why the others fail**
+      - (A) A periodic signal goes on for ever, so its energy is infinite (only its power is finite).
+      - (B) The average value is $a_0 = j2$, not zero.
+      - (D) The real part is $\cos$ **and** $\sin$ terms, because $a_1$ and $a_2$ have imaginary parts. So it is not even.
+
+      **Answer: (C).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg7-transform
+    status: UNVERIFIED
+    stem: |
+      The z-transform of a signal $x[n]$ is given by $4z^{-3} + 3z^{-1} + 2 - 6z^2 + 2z^3$. It is applied to a system, with a transfer function
+      $H(z) = 3z^{-1} - 2$. Let the output be $y(n)$. Which of the following is true?
+    options:
+      - {label: A, md: '$y(n)$ is non causal with finite support', correct: true}
+      - {label: B, md: '$y(n)$ is causal with infinite support'}
+      - {label: C, md: '$y(n) = 0$; $|n| > 3$'}
+      - {label: D, md: '$\text{Re}[Y(z)]_{z = e^{j\theta}} = -\text{Re}[Y(z)]_{z = e^{-j\theta}}$; $\text{Im}[Y(z)]_{z = e^{j\theta}} = \text{Im}[Y(z)]_{z = e^{-j\theta}}$; $-\pi \le \theta < \pi$'}
+    solution: |
+      **Idea used:** the coefficient of $z^{-n}$ is the sample at time $n$. A positive power $z^3$ is a sample at $n = -3$, before time zero.
+
+      1. $Y(z) = X(z)H(z)$. Multiplying powers adds the exponents, so only the two ends matter.
+      2. Highest power: $2z^3 \times (-2) = -4z^3$. So $y(-3) = -4$. There are samples before $n = 0$: **non causal**.
+      3. Lowest power: $4z^{-3} \times 3z^{-1} = 12z^{-4}$. So $y(4) = 12$.
+      4. The output exists only from $n = -3$ to $n = 4$: **finite support**. Statement (A) is true.
+
+      **Why the others fail**
+      - (B) is wrong on both counts.
+      - (C) fails because $y(4) = 12$ is not zero.
+      - (D) has it backwards. For a real signal the real part of the spectrum is even and the imaginary part is odd.
+
+      **Answer: (A).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-filters-oscillators
+    status: UNVERIFIED
+    stem: |
+      An ideal opamp circuit and its input waveform are shown in the figures. The output waveform of this circuit will be
+
+      ![Input sine wave of peak 3 V. It passes 1 V at t1, 2 V at t2, zero at t3, −1 V at t4, −2 V at t5 and zero again at t6. Op-amp on +6 V and −3 V: Vin through 1 kΩ to the inverting input, output to a 2 kΩ and 1 kΩ divider to ground, whose tap goes to the + input](fig:q-gate2009-q41)
+
+      ![Four outputs. A: sine wave between 6 and −3 V. B: sine wave between 6 and −3 V with the negative part flat. C: −3 V until t2, 6 V from t2 to t4, then −3 V. D: 6 V until t2, −3 V from t2 to t4, then 6 V until t6](fig:q-gate2009-q41-2)
+    options:
+      - {label: A, md: 'Waveform (A)'}
+      - {label: B, md: 'Waveform (B)'}
+      - {label: C, md: 'Waveform (C)'}
+      - {label: D, md: 'Waveform (D)', correct: true}
+    solution: |
+      **Idea used:** the feedback goes to the "+" input (positive feedback), so the op-amp is a Schmitt trigger. Its output is only +6 V or −3 V,
+      never a sine wave. This removes (A) and (B).
+
+      1. The "+" input gets one third of the output: $\dfrac{1}{1 + 2}V_{out}$.
+      2. When $V_{out} = +6$ V, the "+" input is at $+2$ V. The output falls when $V_{in}$ goes above $+2$ V.
+      3. When $V_{out} = -3$ V, the "+" input is at $-1$ V. The output rises when $V_{in}$ goes below $-1$ V.
+      4. The input is on the "−" side, so the output is high while the input is low. It starts at +6 V.
+      5. At $t_2$ the input reaches +2 V: the output jumps to −3 V.
+      6. At $t_4$ the input reaches −1 V: the output jumps back to +6 V and stays there up to $t_6$.
+
+      This is waveform (D).
+
+      **Answer: (D).**
+  - n: 42
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em6-single-phase
+    status: UNVERIFIED
+    stem: |
+      A 220 V, 50 Hz, single-phase induction motor has the following connection diagram and winding orientations shown. $MM'$ is the axis of the main
+      stator winding ($M_1M_2$) and $AA'$ is that of the auxiliary winding ($A_1A_2$). Directions of the winding axes indicate direction of flux when
+      currents in the windings are in the directions shown. Parameters of each winding are indicated. When switch S is closed, the motor
+
+      ![Supply through switch S feeds the main winding M1M2 (rm = 0.1 Ω, Lm = 0.1/π H) and the auxiliary winding A1A2 (ra = 1 Ω, La = 10/π H), both in parallel. The main axis MM' points down and the auxiliary axis AA' points right](fig:q-gate2009-q42)
+    options:
+      - {label: A, md: 'rotates clockwise'}
+      - {label: B, md: 'rotates anticlockwise'}
+      - {label: C, md: 'does not rotate', correct: true}
+      - {label: D, md: 'rotates momentarily and comes to a halt'}
+    solution: |
+      **Idea used:** a single phase motor starts only if the two winding currents have a good **phase difference** between them. The starting torque is
+      proportional to $I_mI_a\sin\alpha$, where $\alpha$ is the angle between the two currents.
+
+      1. Main winding: $X_m = 2\pi \times 50 \times \dfrac{0.1}{\pi} = 10$ Ω and $r_m = 0.1$ Ω. Angle: $\tan^{-1}\dfrac{10}{0.1} = \tan^{-1}100 = 89.43^\circ$.
+      2. Auxiliary winding: $X_a = 2\pi \times 50 \times \dfrac{10}{\pi} = 1000$ Ω and $r_a = 1$ Ω. Angle: $\tan^{-1}1000 = 89.94^\circ$.
+      3. Both windings are on the same voltage. The two currents differ by only $89.94 - 89.43 = 0.5^\circ$.
+      4. The auxiliary current is also very small: $220/1000 = 0.22$ A, against 22 A in the main winding.
+      5. With $\sin 0.5^\circ \approx 0.009$ and such a small $I_a$, the starting torque is practically zero. It cannot overcome friction, so the motor does not start.
+
+      **Remember:** a real split phase motor has an auxiliary winding of **high resistance and low reactance**, or a capacitor in series, to make $\alpha$ large.
+
+      **Answer: (C) does not rotate.**
+  - n: 47
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec3-nodal
+    status: UNVERIFIED
+    stem: |
+      For the circuit shown, find out the current flowing through the 2 Ω resistance. Also identify the changes to be made to double the current through
+      the 2 Ω resistance.
+
+      ![A 4 V voltage source, a 5 A current source and a 2 Ω resistor all in parallel](fig:q-gate2009-q47)
+    options:
+      - {label: A, md: '(5 A; Put $V_S = 20$ V)'}
+      - {label: B, md: '(2 A; Put $V_S = 8$ V)', correct: true}
+      - {label: C, md: '(5 A; Put $I_S = 10$ A)'}
+      - {label: D, md: '(7 A; Put $I_S = 12$ A)'}
+    solution: |
+      **Idea used:** all three are in parallel, so they have the same voltage. An ideal voltage source fixes this voltage, whatever the current source does.
+
+      1. Voltage across the 2 Ω resistor: 4 V.
+      2. Current: $4/2 = 2$ A.
+      3. To double the current, double the voltage: $V_S = 8$ V, giving $8/2 = 4$ A.
+
+      **Where do the 5 A go?** The resistor takes 2 A. The other 3 A go into the voltage source. Changing $I_S$ only changes this current, not the resistor
+      current. So (C) and (D) cannot work.
+
+      **Answer: (B).**
+  - n: 48
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me3-wattmeter
+    status: UNVERIFIED
+    stem: |
+      The figure shows a three-phase delta connected load supplied from a 400 V, 50 Hz, 3-phase balanced source. The pressure coil (PC) and current coil (CC)
+      of a wattmeter are connected to the load as shown, with the coil polarities suitably selected to ensure a positive deflection. The wattmeter reading will be
+
+      ![Three phase supply to terminals a, b, c. Z1 = 100 + j0 Ω is between a and b. Z2 = 100 + j0 Ω in series with the current coil CC is between a and c. The pressure coil PC is between b and c](fig:q-gate2009-q48)
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '1600 Watt'}
+      - {label: C, md: '800 Watt', correct: true}
+      - {label: D, md: '400 Watt'}
+    solution: |
+      **Idea used:** a wattmeter reads (voltage on PC) × (current in CC) × cos(angle between them).
+
+      1. The current coil is in series with $Z_2$, which is across a and c: $I = \dfrac{400}{100} = 4$ A, in phase with $V_{ac}$ ($Z_2$ is a pure resistance).
+      2. The pressure coil is across b and c: $V_{bc} = 400$ V.
+      3. Angle between $V_{ac}$ and $V_{bc}$: three line voltages of a balanced supply form an equilateral triangle. Two sides that meet at the corner c make $60^\circ$.
+      4. Reading: $400 \times 4 \times \cos 60^\circ = 1600 \times 0.5 = 800$ W.
+
+      **Trap:** 1600 W is the power in $Z_2$. The meter would show it only if the pressure coil were across a and c too.
+
+      **Answer: (C) 800 W.**
+  - n: 50
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em2-windings-emf
+    status: UNVERIFIED
+    stem: |
+      Figure shows the extended view of a 2 pole dc machine with 10 armature conductors. Normal brush positions are shown by A and B, placed at the
+      interpolar axis. If the brushes are now shifted, in the direction of rotation, to A' and B' as shown, the voltage waveform $V_{A'B'}$ will resemble
+
+      ![Extended view: conductors 1 to 5 and 1' to 5' in a row moving to the right. The N pole is over conductors 2 to 4 and the S pole over 2' to 4'. Brush B (−) is just before conductor 1 and A (+) just after conductor 5. B' and A' are one conductor further to the right](fig:q-gate2009-q50)
+
+      ![Four voltage waves over 0 to π with steps every 0.2π. A: the voltage falls in each interval and jumps up at its end. B: small symmetrical ripple. C: the voltage rises in each interval and drops at its end. D: constant](fig:q-gate2009-q50-2)
+    options:
+      - {label: A, md: 'Waveform (A)', correct: true}
+      - {label: B, md: 'Waveform (B)'}
+      - {label: C, md: 'Waveform (C)'}
+      - {label: D, md: 'Waveform (D)'}
+    solution: |
+      **Idea used:** the brush voltage is the sum of the emfs of the 5 conductors between the brushes. This sum is largest when the group of 5 sits exactly under
+      the pole, and gets smaller as the group moves away from the pole centre.
+
+      **Normal brushes (A, B)**
+      1. In each interval of $0.2\pi$ (one conductor pitch, 36°) the group of 5 moves from 18° before the pole centre to 18° after it.
+      2. The voltage rises a little and falls a little: a small, **symmetrical** ripple. This is waveform (B).
+
+      **Shifted brushes (A', B')**
+      3. The brushes have moved one conductor (36°) in the direction of rotation. Now the group starts 18° **past** the pole centre.
+      4. It keeps moving away from the pole centre until it is 54° past. So the voltage **falls** during the interval.
+      5. Then the commutator changes over: the last conductor leaves the group and a new one joins at the back. The group is again 18° past the centre, so the
+         voltage **jumps up**.
+      6. Falling in each interval, with a jump up at the end: waveform (A).
+
+      **Why not (C):** it has a slow rise and a sudden drop. That is what a shift **against** the rotation gives.
+
+      **Answer: (A).**
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em3-no-load
+    status: UNVERIFIED
+    stem: |
+      **Common Data for Questions 51 and 52:** The star-delta transformer shown below is excited on the star side with a balanced, 4-wire, 3-phase, sinusoidal voltage
+      supply of rated magnitude. The transformer is under no load condition.
+
+      ![Star winding on lines A, B, C with its star point joined to N through switch S1. Delta winding on a, b, c with one corner closed through switch S2](fig:q-gate2009-q51)
+
+      With both S1 and S2 open, the core flux waveform will be
+    options:
+      - {label: A, md: 'a sinusoid at fundamental frequency'}
+      - {label: B, md: 'flat-topped with third harmonic', correct: true}
+      - {label: C, md: 'peaky with third-harmonic'}
+      - {label: D, md: 'none of these'}
+    solution: |
+      **Idea used:** because the core saturates, flux and magnetising current cannot both be sinusoidal. A sinusoidal flux needs a peaky current, which contains a
+      third harmonic. If the third harmonic current has no path, the flux must take the distortion.
+
+      1. Third harmonic currents are equal and **in phase** in the three phases. In a star they need a neutral wire to return. S1 is open, so there is no path.
+      2. In a delta they can circulate around the closed loop. S2 is open, so there is no path here either.
+      3. So the magnetising current has no third harmonic: it is nearly sinusoidal.
+      4. A sinusoidal current pushes a saturating core: near the current peak the flux hardly rises any more. The flux wave is therefore **flat-topped**, and a
+         flat-topped wave contains a third harmonic.
+
+      **Answer: (B).**
+  - n: 52
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em3-no-load
+    status: UNVERIFIED
+    stem: |
+      **Common Data for Questions 51 and 52:** The star-delta transformer shown below is excited on the star side with a balanced, 4-wire, 3-phase, sinusoidal voltage
+      supply of rated magnitude. The transformer is under no load condition.
+
+      ![Star winding on lines A, B, C with its star point joined to N through switch S1. Delta winding on a, b, c with one corner closed through switch S2](fig:q-gate2009-q52-s)
+
+      With S2 closed and S1 open, the current waveform in the delta winding will be
+    options:
+      - {label: A, md: 'a sinusoid at fundamental frequency'}
+      - {label: B, md: 'flat-topped with third harmonic'}
+      - {label: C, md: 'only third-harmonic', correct: true}
+      - {label: D, md: 'none of these'}
+    solution: |
+      **Idea used:** find which currents can flow in an unloaded closed delta. Only a current that goes round the loop is possible, because no line carries a load.
+
+      1. The three **fundamental** emfs in the delta are 120° apart. Their sum around the loop is zero, so they drive no current.
+      2. The three **third harmonic** emfs are in phase ($3 \times 120^\circ = 360^\circ$). They add up around the loop and drive a circulating current.
+      3. The transformer is on no load, so there is no other current in the delta.
+      4. So the delta carries only third harmonic current. This current also helps to keep the flux nearly sinusoidal.
+
+      **Remember:** this is why large star-star transformers get a delta (tertiary) winding.
+
+      **Answer: (C) only third-harmonic.**
+  - n: 54
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec9-transformer
+    status: UNVERIFIED
+    stem: |
+      **Common Data for Questions 53 and 54:** The circuit diagram shows a two-winding, lossless transformer with no leakage flux, excited from a current source, $i(t)$. The
+      transformer has a magnetizing inductance of $400/\pi$ mH.
+
+      ![Current source i(t) feeding a 1:1 transformer. The secondary terminals A and B feed a 30 Ω resistor through a switch S](fig:q-gate2009-q54)
+
+      If the waveform of $i(t)$ is changed to $i(t) = 10\sin(100\pi t)$ A, the peak voltage across A and B with S closed is
+    options:
+      - {label: A, md: '400 V'}
+      - {label: B, md: '240 V', correct: true}
+      - {label: C, md: '320 V'}
+      - {label: D, md: '160 V'}
+    solution: |
+      **Idea used:** the transformer is 1:1 and lossless, so the source simply sees its magnetising inductance in parallel with the 30 Ω load.
+
+      1. Magnetising reactance: $X_m = 100\pi \times \dfrac{400}{\pi} \times 10^{-3} = 40$ Ω.
+      2. 30 Ω in parallel with $j40$ Ω: the magnitude is $\dfrac{30 \times 40}{\sqrt{30^2 + 40^2}} = \dfrac{1200}{50} = 24$ Ω.
+      3. Peak voltage: $10 \times 24 = 240$ V.
+
+      **Without a calculator:** it is the 3-4-5 triangle: 30, 40, 50.
+
+      **Quick check:** the resistor takes $240/30 = 8$ A and the inductance $240/40 = 6$ A. $\sqrt{8^2 + 6^2} = 10$ A. Correct.
+
+      **Answer: (B) 240 V.**
+  - n: 55
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-model
+    status: UNVERIFIED
+    stem: |
+      **Common Data for Questions 55 and 56:** A system is described by the following state and output equations
+
+      $\dfrac{dx_1(t)}{dt} = -3x_1(t) + x_2(t) + 2u(t)$
+
+      $\dfrac{dx_2(t)}{dt} = -2x_2(t) + u(t)$
+
+      $y(t) = x_1(t)$
+
+      where $u(t)$ is the input and $y(t)$ is the output.
+
+      The system transfer function is
+    options:
+      - {label: A, md: '$\dfrac{s + 2}{s^2 + 5s - 6}$'}
+      - {label: B, md: '$\dfrac{s + 3}{s^2 + 5s + 6}$'}
+      - {label: C, md: '$\dfrac{2s + 5}{s^2 + 5s + 6}$', correct: true}
+      - {label: D, md: '$\dfrac{2s - 5}{s^2 + 5s - 6}$'}
+    solution: |
+      **Idea used:** take the Laplace transform of each equation and remove $x_2$.
+
+      1. Second equation: $(s + 2)X_2 = U$, so $X_2 = \dfrac{U}{s + 2}$.
+      2. First equation: $(s + 3)X_1 = X_2 + 2U = \dfrac{U}{s + 2} + 2U$.
+      3. Put over one denominator: $\dfrac{1 + 2(s + 2)}{s + 2}U = \dfrac{2s + 5}{s + 2}U$.
+      4. $\dfrac{Y}{U} = \dfrac{X_1}{U} = \dfrac{2s + 5}{(s + 2)(s + 3)} = \dfrac{2s + 5}{s^2 + 5s + 6}$.
+
+      **Without working:** the matrix A is triangular, so its poles are the diagonal terms −3 and −2, giving $s^2 + 5s + 6$. Only (B) and (C) are left. For very
+      fast changes only the direct term $2u$ matters, so the numerator must start with $2s$. That is (C).
+
+      **Answer: (C).**
+  - n: 56
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-solution
+    status: UNVERIFIED
+    stem: |
+      **Common Data for Questions 55 and 56:** A system is described by the following state and output equations
+
+      $\dfrac{dx_1(t)}{dt} = -3x_1(t) + x_2(t) + 2u(t)$
+
+      $\dfrac{dx_2(t)}{dt} = -2x_2(t) + u(t)$
+
+      $y(t) = x_1(t)$
+
+      where $u(t)$ is the input and $y(t)$ is the output.
+
+      The state-transition matrix of the above system is
+    options:
+      - {label: A, md: '$\begin{bmatrix} e^{-3t} & 0 \\ e^{-2t} + e^{-3t} & e^{-2t} \end{bmatrix}$'}
+      - {label: B, md: '$\begin{bmatrix} e^{-3t} & e^{-2t} - e^{-3t} \\ 0 & e^{-2t} \end{bmatrix}$', correct: true}
+      - {label: C, md: '$\begin{bmatrix} e^{-3t} & e^{-2t} + e^{-3t} \\ 0 & e^{-2t} \end{bmatrix}$'}
+      - {label: D, md: '$\begin{bmatrix} e^{3t} & e^{-2t} - e^{-3t} \\ 0 & e^{-2t} \end{bmatrix}$'}
+    solution: |
+      **Idea used:** the state-transition matrix is $\phi(t) = \mathcal{L}^{-1}\left[(sI - A)^{-1}\right]$.
+
+      1. $A = \begin{bmatrix} -3 & 1 \\ 0 & -2 \end{bmatrix}$, so $sI - A = \begin{bmatrix} s + 3 & -1 \\ 0 & s + 2 \end{bmatrix}$.
+      2. Its determinant is $(s + 3)(s + 2)$.
+      3. Inverse: $\begin{bmatrix} \dfrac{1}{s + 3} & \dfrac{1}{(s + 3)(s + 2)} \\ 0 & \dfrac{1}{s + 2} \end{bmatrix}$.
+      4. Partial fractions: $\dfrac{1}{(s + 3)(s + 2)} = \dfrac{1}{s + 2} - \dfrac{1}{s + 3}$, which gives $e^{-2t} - e^{-3t}$.
+      5. So $\phi(t) = \begin{bmatrix} e^{-3t} & e^{-2t} - e^{-3t} \\ 0 & e^{-2t} \end{bmatrix}$.
+
+      **Fast elimination:** at $t = 0$ the matrix must be the identity matrix. In (A) and (C) the corner term $e^{-2t} + e^{-3t}$ becomes 2, not 0. In (D) $e^{3t}$ grows, but the
+      system has only the poles −3 and −2. Only (B) is left.
+
+      **Answer: (B).**
+  - n: 57
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em4-auto
+    status: UNVERIFIED
+    stem: |
+      **Statement for Linked Answer Questions 57 and 58:** The figure shows coils 1 and 2, with dot markings as shown, having 4000 and 6000 turns respectively. Both the coils have a
+      rated current of 25 A. Coil 1 is excited with single phase, 400 V, 50 Hz supply.
+
+      ![Coil 1 between terminals A (dotted) and B; coil 2 between terminals C (dotted) and D, on the same core](fig:q-gate2009-q57)
+
+      The coils are to be connected to obtain a single phase, 400/1000 V, auto-transformer to drive a load of 10 kVA. Which of the options given should be exercised to
+      realize the required auto-transformer?
+    options:
+      - {label: A, md: 'Connect A and D; Common B', correct: true}
+      - {label: B, md: 'Connect B and D; Common C'}
+      - {label: C, md: 'Connect A and C; Common B'}
+      - {label: D, md: 'Connect A and C; Common D'}
+    solution: |
+      **Idea used:** 1000 V = 400 V + 600 V. So the two coils must be in series with their voltages **adding**. That happens when a dotted end meets an undotted end.
+
+      1. Voltage of coil 2: $400 \times \dfrac{6000}{4000} = 600$ V.
+      2. To add, join the dotted end of one coil to the undotted end of the other: A (dot) to D (no dot).
+      3. The chain is then B – coil 1 – A = D – coil 2 – C. From B to A there are 400 V, from B to C there are $400 + 600 = 1000$ V.
+      4. The input is across A and B, the output across C and B. The terminal common to both is **B**.
+
+      **Why not (C) or (D):** joining A and C joins the two dots, so the voltages subtract: $600 - 400 = 200$ V.
+
+      **Why not (B):** joining B and D joins the two undotted ends, which again subtracts.
+
+      **Answer: (A).**
+  - n: 58
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em4-auto
+    status: UNVERIFIED
+    stem: |
+      **Statement for Linked Answer Questions 57 and 58:** The figure shows coils 1 and 2, with dot markings as shown, having 4000 and 6000 turns respectively. Both the coils have a
+      rated current of 25 A. Coil 1 is excited with single phase, 400 V, 50 Hz supply. The coils are connected as a single phase, 400/1000 V, auto-transformer to drive a load of 10 kVA.
+
+      ![Coil 1 between terminals A (dotted) and B; coil 2 between terminals C (dotted) and D, on the same core](fig:q-gate2009-q58-s)
+
+      In the autotransformer obtained in Question 57, the current in each coil is
+    options:
+      - {label: A, md: 'Coil-1 is 25 A and Coil-2 is 10 A'}
+      - {label: B, md: 'Coil-1 is 10 A and Coil-2 is 25 A'}
+      - {label: C, md: 'Coil-1 is 10 A and Coil-2 is 15 A'}
+      - {label: D, md: 'Coil-1 is 15 A and Coil-2 is 10 A', correct: true}
+    solution: |
+      **Idea used:** coil 2 is in series with the load, so it carries the load current. Coil 1 (the common part) carries the **difference** of the input and output currents.
+
+      1. Load current: $\dfrac{10000}{1000} = 10$ A. This is the current in coil 2.
+      2. Input current: $\dfrac{10000}{400} = 25$ A.
+      3. Current in coil 1: $25 - 10 = 15$ A.
+
+      **Quick check:** the ampere-turns of the two coils must balance: $4000 \times 15 = 60000$ and $6000 \times 10 = 60000$. Correct.
+
+      **Answer: (D).**
+  - n: 59
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-thevenin-norton
+    status: UNVERIFIED
+    stem: |
+      **Statement for Linked Answer Questions 59 and 60:**
+
+      ![A 5 V source with 2 kΩ in series and 2 kΩ to the bottom wire. From this node a dependent source 3VAB (+ on the left) leads to terminal A. A 1 kΩ resistor joins A to B, the bottom wire](fig:q-gate2009-q59)
+
+      For the circuit given above, the Thevenin's resistance across the terminals A and B is
+    options:
+      - {label: A, md: '0.5 kΩ'}
+      - {label: B, md: '0.2 kΩ', correct: true}
+      - {label: C, md: '1 kΩ'}
+      - {label: D, md: '0.11 kΩ'}
+    solution: |
+      **Idea used:** with a dependent source, switch off only the independent source, apply a test voltage $V$ at A-B and find the current $I$ it drives. Then
+      $R_{th} = V/I$.
+
+      1. Short the 5 V source. The two 2 kΩ resistors are then in parallel: 1 kΩ from the left node to B.
+      2. Apply $V$ at A, so $V_{AB} = V$.
+      3. The dependent source has its + side on the left node. So the left node is at $V + 3V = 4V$.
+      4. Current in the left 1 kΩ: $4V/1 = 4V$ mA (with $V$ in volts).
+      5. Current in the 1 kΩ across A-B: $V/1 = V$ mA.
+      6. Total current: $I = 5V$ mA.
+      7. $R_{th} = \dfrac{V}{5V\ \text{mA}} = 0.2$ kΩ.
+
+      **Answer: (B) 0.2 kΩ.**
+  - n: 60
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-thevenin-norton
+    status: UNVERIFIED
+    stem: |
+      **Statement for Linked Answer Questions 59 and 60:**
+
+      ![A 5 V source with 2 kΩ in series and 2 kΩ to the bottom wire. From this node a dependent source 3VAB (+ on the left) leads to terminal A. A 1 kΩ resistor joins A to B, the bottom wire](fig:q-gate2009-q60-s)
+
+      For the circuit given above, the Thevenin's voltage across the terminals A and B is
+    options:
+      - {label: A, md: '1.25 V'}
+      - {label: B, md: '0.25 V'}
+      - {label: C, md: '1 V'}
+      - {label: D, md: '0.5 V', correct: true}
+    solution: |
+      **Idea used:** leave A-B open. The voltage there is the Thevenin voltage. Call it $V$, so the dependent source is $3V$.
+
+      1. Replace the 5 V source and the two 2 kΩ resistors by their own Thevenin circuit: $5 \times \dfrac{2}{2 + 2} = 2.5$ V behind $2 \parallel 2 = 1$ kΩ.
+      2. The left node is at $V + 3V = 4V$.
+      3. Current from the 2.5 V through 1 kΩ: $\dfrac{2.5 - 4V}{1}$ mA.
+      4. The same current passes through the 1 kΩ across A-B: $\dfrac{V}{1}$ mA.
+      5. $2.5 - 4V = V$, so $5V = 2.5$ and $V = 0.5$ V.
+
+      **Quick check:** left node $= 2$ V, current $= 2.5 - 2 = 0.5$ mA, and $0.5\ \text{mA} \times 1\ \text{k}\Omega = 0.5$ V. Correct.
+
+      **Answer: (D) 0.5 V.**

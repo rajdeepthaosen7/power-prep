@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="477" viewBox="-10.0 -192.1 434.0 200.1" font-family="sans-serif">
+<polygon points="0.0,-0.0 92.0,-0.0 92.0,-156.4 0.0,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="46.0" y="-99.2" font-size="13" text-anchor="middle" fill="currentColor">3-phase</text>
+<text x="46.0" y="-82.2" font-size="13" text-anchor="middle" fill="currentColor">400 V</text>
+<text x="46.0" y="-65.2" font-size="13" text-anchor="middle" fill="currentColor">balanced</text>
+<text x="46.0" y="-48.2" font-size="13" text-anchor="middle" fill="currentColor">source</text>
+<polygon points="322.0,-0.0 414.0,-0.0 414.0,-156.4 322.0,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="368.0" y="-107.7" font-size="13" text-anchor="middle" fill="currentColor">3-phase</text>
+<text x="368.0" y="-90.7" font-size="13" text-anchor="middle" fill="currentColor">star</text>
+<text x="368.0" y="-73.7" font-size="13" text-anchor="middle" fill="currentColor">connected</text>
+<text x="368.0" y="-56.7" font-size="13" text-anchor="middle" fill="currentColor">balanced</text>
+<text x="368.0" y="-39.7" font-size="13" text-anchor="middle" fill="currentColor">load</text>
+<polyline points="92.0,-128.8 156.4,-128.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="156.4,-128.8 149.0,-131.9 149.0,-125.7" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="124.2" y="-136.3" font-size="13" text-anchor="middle" fill="currentColor">I<tspan dy="4" font-size="10">R</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="156.4,-128.8 170.2,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="243.8,-128.8 322.0,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="92.0,-73.6 322.0,-73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="92.0,-23.0 322.0,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="207.0" cy="-119.6" r="46.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="179.4" cy="-128.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="234.6" cy="-128.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="188.6" cy="-101.2" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="225.4" cy="-101.2" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="170.2,-128.8 179.4,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="234.6,-128.8 243.8,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="179.4,-128.8 189.0,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="225.0,-128.8 234.6,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 189.0 -128.8 C 189.9 -139.8 197.1 -139.8 198.0 -128.8 C 198.9 -139.8 206.1 -139.8 207.0 -128.8 C 207.9 -139.8 215.1 -139.8 216.0 -128.8 C 216.9 -139.8 224.1 -139.8 225.0 -128.8 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="188.6,-101.2 188.6,-73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="225.4,-101.2 225.4,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="188.6" cy="-73.6" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="225.4" cy="-23.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<text x="181.7" y="-135.8" font-size="13" text-anchor="middle" fill="currentColor">M</text>
+<text x="232.3" y="-135.8" font-size="13" text-anchor="middle" fill="currentColor">L</text>
+<text x="202.4" y="-96.7" font-size="13" text-anchor="middle" fill="currentColor">C+</text>
+<text x="243.8" y="-96.7" font-size="13" text-anchor="middle" fill="currentColor">V−</text>
+<text x="105.8" y="-135.8" font-size="13" text-anchor="middle" fill="currentColor">R</text>
+<text x="105.8" y="-80.6" font-size="13" text-anchor="middle" fill="currentColor">Y</text>
+<text x="105.8" y="-30.0" font-size="13" text-anchor="middle" fill="currentColor">B</text>
+<text x="207.0" y="-172.6" font-size="13" text-anchor="middle" fill="currentColor">Wattmeter</text>
+</svg>

@@ -306,12 +306,12 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     $x_R$ and $x_A$ are, respectively, the rms and average values of $x(t) = x(t - T)$, and similarly, $y_R$ and $y_A$ are, respectively, the rms and average values of $y(t) = kx(t)$. $k$, $T$ are independent of $t$. Which of the following is true?
   options:
-    - {label: A, md: '$y_A = kx_A$; $y_R = kx_R$'}
-    - {label: B, md: '$y_A = kx_A$; $y_R \ne kx_R$', correct: true}
+    - {label: A, md: '$y_A = kx_A$; $y_R = kx_R$', correct: true}
+    - {label: B, md: '$y_A = kx_A$; $y_R \ne kx_R$'}
     - {label: C, md: '$y_A \ne kx_A$; $y_R = kx_R$'}
     - {label: D, md: '$y_A \ne kx_A$; $y_R \ne kx_R$'}
   solution: |
@@ -319,12 +319,16 @@
 
     $x(t) = x(t - T)$ only says that $x$ is periodic with period $T$.
 
-    - **Average:** $y_A = \dfrac1T\int_0^T kx\,dt = k\,x_A$, for every $k$ (positive or negative).
-    - **RMS:** $y_R = \sqrt{\dfrac1T\int_0^T k^2x^2\,dt} = |k|\,x_R$. This equals $k\,x_R$ only when $k \ge 0$. Nothing in the question makes $k$ positive, and an RMS value can never be negative, so in general $y_R \ne k\,x_R$.
+    1. **Average:** $y_A = \dfrac1T\int_0^T kx\,dt = k\,x_A$.
+    2. **RMS:** $y_R = \sqrt{\dfrac1T\int_0^T k^2x^2\,dt} = \sqrt{k^2}\,x_R = k\,x_R$ for a positive gain $k$.
 
-    **Example:** $x = \sin t$ ($x_R = 0.707$), $k = -2$: $y_R = 1.414$ but $k\,x_R = -1.414$.
+    So both scale by $k$: **(A)**, the official answer.
 
-    **Answer: (B).** *(Our solution; check with the official GATE 2020 key.)*
+    **Example:** $x = \sin t$ ($x_R = 0.707$), $k = 2$: $y_R = 1.414 = 2 \times 0.707$ ✓.
+
+    **Trap:** the exact rule is $y_R = |k|\,x_R$, because an RMS value is never negative. With a negative $k$, (B) would be right; GATE takes $k$ as an ordinary positive gain. In the exam, take $k$ as positive unless the question says otherwise.
+
+    **Answer: (A).**
 
 - key: gate-2021-48
   topic: sg1-average-rms

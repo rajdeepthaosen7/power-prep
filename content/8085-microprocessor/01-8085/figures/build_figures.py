@@ -275,4 +275,5 @@ if __name__ == "__main__":
     nand_cs("q-gate2002-1-14")
     decoder14("q-gate2014-s1-52")
     rotate07("q-gate2007-82")
+    rotate07("q-gate2007-82-s")  # the linked question: a figure belongs to one question
     print("figures written")

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" viewBox="-34.4 -187.5 320.4 216.3" font-family="sans-serif">
+<polygon points="0.0,-0.0 276.0,-0.0 276.0,-161.0 0.0,-161.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-23.0 276.0,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="0.0,-46.0 276.0,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="0.0,-69.0 276.0,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="0.0,-92.0 276.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="0.0,-115.0 276.0,-115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="0.0,-138.0 276.0,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="-4.6" y="4.5" font-size="13" text-anchor="end" fill="currentColor">0</text>
+<text x="-4.6" y="-18.5" font-size="13" text-anchor="end" fill="currentColor">0.5</text>
+<text x="-4.6" y="-41.5" font-size="13" text-anchor="end" fill="currentColor">1</text>
+<text x="-4.6" y="-64.5" font-size="13" text-anchor="end" fill="currentColor">1.5</text>
+<text x="-4.6" y="-87.5" font-size="13" text-anchor="end" fill="currentColor">2</text>
+<text x="-4.6" y="-110.5" font-size="13" text-anchor="end" fill="currentColor">2.5</text>
+<text x="-4.6" y="-133.5" font-size="13" text-anchor="end" fill="currentColor">3</text>
+<text x="-4.6" y="-156.5" font-size="13" text-anchor="end" fill="currentColor">3.5</text>
+<text x="27.6" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">2008</text>
+<text x="82.8" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">2009</text>
+<text x="138.0" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">2010</text>
+<text x="193.2" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">2011</text>
+<text x="248.4" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">2012</text>
+<text x="110.4" y="-168.0" font-size="13" text-anchor="middle" fill="currentColor">Ratio of male to female students</text>
+<polyline points="27.6,-115.0 82.8,-138.0 138.0,-92.0 193.2,-46.0 248.4,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="27.6" cy="-115.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="82.8" cy="-138.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="138.0" cy="-92.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="193.2" cy="-46.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="248.4" cy="-69.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+</svg>

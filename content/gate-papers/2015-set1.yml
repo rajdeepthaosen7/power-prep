@@ -1,6 +1,6 @@
-# GATE EE 2015, Set 1 (7 Feb, shift 1). Source: GATE_EE_2015.pdf in sources-public/gate-ee (the response-sheet copy,
-# which marks the official correct option and NAT range).
-# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# GATE EE 2015 Set 1 (7 Feb, Shift 1). Source: GATE_EE_2015.pdf in sources-public/gate-ee. The answers and
+# answer ranges are the official ones printed with each question in that PDF.
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). Q1 to Q10 are General Aptitude.
 paper: {source: GATE-2015, q_prefix: "S1-Q", key_prefix: gate2015-s1, title: "GATE EE 2015, Set 1"}
 questions:
   - n: 23
@@ -79,3 +79,832 @@ questions:
       3. $v_C = 50\left(1 - e^{-t/\tau}\right) = 25$ gives $e^{-t/\tau} = \dfrac12$, so $t = \tau \ln 2 = 100 \times 0.693 = 69.3$ μs.
 
       **Answer: (B).**
+  - n: 1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Didn't you buy ___________________ when you went shopping?
+    options:
+      - {label: A, md: 'any paper', correct: true}
+      - {label: B, md: 'much paper'}
+      - {label: C, md: 'no paper'}
+      - {label: D, md: 'a few paper'}
+    solution: |
+      **Idea used:** in questions and negative sentences we use **any**.
+
+      1. "Didn't you buy **any** paper ...?" is the natural question.
+      2. (C) makes a double negative: *didn't ... no*.
+      3. (D) *a few* needs a plural countable noun. *Paper* (as material) is uncountable.
+      4. (B) *much paper* does not fit the meaning of a simple question.
+
+      **Answer: (A) any paper.**
+  - n: 2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Which of the following options is the closest in meaning to the sentence below?
+
+      She enjoyed herself immensely at the party.
+    options:
+      - {label: A, md: 'She had a terrible time at the party'}
+      - {label: B, md: 'She had a horrible time at the party'}
+      - {label: C, md: 'She had a terrific time at the party', correct: true}
+      - {label: D, md: 'She had a terrifying time at the party'}
+    solution: |
+      **Idea used:** *immensely* = very much. So look for a very good time.
+
+      1. **Terrific** = excellent, wonderful.
+      2. *Terrible* and *horrible* = very bad. *Terrifying* = causing great fear.
+
+      **Trap:** terrific and terrifying look alike, but one is good and the other is frightening.
+
+      **Answer: (C).**
+  - n: 3
+    marks: 1
+    type: MCQ
+    difficulty: 3
+    topic: gs-en-words
+    stem: |
+      Which one of the following combinations is incorrect?
+    options:
+      - {label: A, md: 'Acquiescence – Submission'}
+      - {label: B, md: 'Wheedle – Roundabout', correct: true}
+      - {label: C, md: 'Flippancy – Lightness'}
+      - {label: D, md: 'Profligate – Extravagant'}
+    solution: |
+      **Idea used:** three pairs have the same meaning. Find the pair that does not.
+
+      1. *Acquiescence* = accepting without protest = submission. Correct.
+      2. *Wheedle* = to get something by sweet words, to coax. *Roundabout* = not direct. Not the same.
+      3. *Flippancy* = not being serious = lightness. Correct.
+      4. *Profligate* = wasting money = extravagant. Correct.
+
+      **Answer: (B).**
+  - n: 4
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-logic
+    stem: |
+      Based on the given statements, select the most appropriate option to solve the given question.
+
+      If two floors in a certain building are 9 feet apart, how many steps are there in a set of stairs that extends from the first floor to the second floor of the building?
+
+      Statements:
+
+      (I) Each step is 3/4 foot high.
+
+      (II) Each step is 1 foot wide.
+    options:
+      - {label: A, md: 'Statement I alone is sufficient, but statement II alone is not sufficient.', correct: true}
+      - {label: B, md: 'Statement II alone is sufficient, but statement I alone is not sufficient.'}
+      - {label: C, md: 'Both statements together are sufficient, but neither statement alone is sufficient.'}
+      - {label: D, md: 'Statement I and II together are not sufficient.'}
+    solution: |
+      **Idea used:** the number of steps = total **height** ÷ height of one step.
+
+      1. Statement I: $\dfrac{9}{3/4} = 12$ steps. Sufficient alone.
+      2. Statement II gives the width. It tells how long the stairs are, not how many steps are needed for the height. Not sufficient.
+
+      **Answer: (A).**
+  - n: 5
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: prob-counting-basics
+    stem: |
+      Given Set A = {2, 3, 4, 5} and Set B = {11, 12, 13, 14, 15}, two numbers are randomly selected, one from each set. What is the probability that the sum of the two numbers equals 16?
+    options:
+      - {label: A, md: '0.20', correct: true}
+      - {label: B, md: '0.25'}
+      - {label: C, md: '0.30'}
+      - {label: D, md: '0.33'}
+    solution: |
+      **Idea used:** probability = good pairs ÷ all pairs.
+
+      1. All pairs: $4 \times 5 = 20$.
+      2. Pairs with sum 16: (2, 14), (3, 13), (4, 12), (5, 11). That is 4.
+      3. $\dfrac{4}{20} = 0.20$.
+
+      **Quick way:** whatever number comes from A, exactly one of the five numbers of B fits: $\dfrac{1}{5}$.
+
+      **Answer: (A) 0.20.**
+  - n: 6
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-idioms
+    stem: |
+      Select the alternative meaning of the underlined part of the sentence.
+
+      The chain snatchers **took to their heels** when the police party arrived.
+    options:
+      - {label: A, md: 'took shelter in a thick jungle'}
+      - {label: B, md: 'open indiscriminate fire'}
+      - {label: C, md: 'took to flight', correct: true}
+      - {label: D, md: 'unconditionally surrendered'}
+    solution: |
+      **Idea used:** the idiom *take to one's heels* = run away.
+
+      1. *Take to flight* also means run away (flight from *flee*, not from *fly*).
+
+      **Answer: (C) took to flight.**
+  - n: 7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      The given statement is followed by some courses of action. Assuming the statement to be true, decide the correct option.
+
+      Statement: There has been a significant drop in the water level in the lakes supplying water to the city.
+
+      Course of action:
+
+      (I) The water supply authority should impose a partial cut in supply to tackle the situation.
+
+      (II) The government should appeal to all the residents through mass media for minimal use of water.
+
+      (III) The government should ban the water supply in lower areas.
+    options:
+      - {label: A, md: 'Statements I and II follow.', correct: true}
+      - {label: B, md: 'Statements I and III follow.'}
+      - {label: C, md: 'Statements II and III follow.'}
+      - {label: D, md: 'All statements follow.'}
+    solution: |
+      **Idea used:** a course of action follows if it helps with the problem and is fair and practical.
+
+      1. (I) A partial cut saves water for everyone. Follows.
+      2. (II) Asking people to use less water helps. Follows.
+      3. (III) A complete ban for some areas is unfair and too hard. Does not follow.
+
+      **Answer: (A).**
+  - n: 8
+    marks: 2
+    type: NAT
+    nat: {min: 32, max: 32}
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The pie chart below has the breakup of the number of students from different departments in an engineering college for the year 2012. The proportion of male to female students in each department is 5:4. There are 40 males in Electrical Engineering. What is
+      the difference between the numbers of female students in the Civil department and the female students in the Mechanical department?
+
+      ![Pie chart: Computer Science 40%, Civil 30%, Electrical 20%, Mechanical 10%](fig:q-gate2015-s1-q8)
+    options:
+      - {label: A, md: '16'}
+      - {label: B, md: '32', correct: true}
+      - {label: C, md: '40'}
+      - {label: D, md: '72'}
+    solution: |
+      **Idea used:** the ratio male : female is the same everywhere. So the numbers of females also follow the percentages of the pie.
+
+      1. Electrical: 40 males are 5 parts. One part = 8. Females = 4 parts = 32.
+      2. Electrical is 20% of the college. So 20% ↔ 32 females, and 10% ↔ 16 females.
+      3. Civil (30%): $3 \times 16 = 48$. Mechanical (10%): 16.
+      4. Difference: $48 - 16 = 32$.
+
+      **Quick way:** Civil − Mechanical = 20%, the same as Electrical: 32 females.
+
+      **Answer: 32.**
+  - n: 9
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: prob-counting-basics
+    stem: |
+      The probabilities that a student passes in Mathematics, Physics and Chemistry are m, p, and c respectively. Of these subjects, the student has 75% chance of passing in at least one, a 50% chance of passing in at least two and a 40% chance of passing in
+      exactly two. Following relations are drawn in m, p, c:
+
+      (I) p + m + c = 27/20
+
+      (II) p + m + c = 13/20
+
+      (III) (p) × (m) × (c) = 1/10
+    options:
+      - {label: A, md: 'Only relation I is true.'}
+      - {label: B, md: 'Only relation II is true.'}
+      - {label: C, md: 'Relations II and III are true.'}
+      - {label: D, md: 'Relations I and III are true.', correct: true}
+    solution: |
+      **Idea used:** split "at least" into "exactly one", "exactly two" and "all three". The average number of subjects passed is $m + p + c$.
+
+      1. All three: $0.50 - 0.40 = 0.10$. So $mpc = \dfrac{1}{10}$ (taking the subjects as independent). (III) is true.
+      2. Exactly two: 0.40.
+      3. Exactly one: $0.75 - 0.50 = 0.25$.
+      4. $m + p + c = 1 \times 0.25 + 2 \times 0.40 + 3 \times 0.10 = 0.25 + 0.80 + 0.30 = 1.35 = \dfrac{27}{20}$. (I) is true.
+
+      **Why step 4 works:** adding $m + p + c$ counts a student who passes in 2 subjects twice, and in 3 subjects three times.
+
+      **Answer: (D).**
+  - n: 10
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The number of students in a class who have answered correctly, wrongly, or not attempted each question in an exam, are listed in the table below. The marks for each question are also listed. There is no negative or partial marking.
+
+      | Q No. | Marks | Answered Correctly | Answered Wrongly | Not Attempted |
+      |---|---|---|---|---|
+      | 1 | 2 | 21 | 17 | 6 |
+      | 2 | 3 | 15 | 27 | 2 |
+      | 3 | 1 | 11 | 29 | 4 |
+      | 4 | 2 | 23 | 18 | 3 |
+      | 5 | 5 | 31 | 12 | 1 |
+
+      What is the average of the marks obtained by the class in the examination?
+    options:
+      - {label: A, md: '2.290'}
+      - {label: B, md: '2.970'}
+      - {label: C, md: '6.795', correct: true}
+      - {label: D, md: '8.795'}
+    solution: |
+      **Idea used:** average = total marks earned ÷ number of students. Only correct answers count.
+
+      1. Students: $21 + 17 + 6 = 44$.
+      2. Marks: $42 + 45 + 11 + 46 + 155 = 299$.
+      3. Average: $\dfrac{299}{44} = 6.795$.
+
+      **Without a calculator:** $44 \times 7 = 308$. 299 is a little less, so the average is a little below 7.
+
+      **Answer: (C) 6.795.**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg3-symmetry
+    stem: |
+      The signum function is given by
+
+      $$sgn(x) = \begin{cases} \dfrac{x}{|x|}; & x \ne 0 \\ 0; & x = 0 \end{cases}$$
+
+      The Fourier series expansion of $sgn(\cos(t))$ has
+    options:
+      - {label: A, md: 'only sine terms with all harmonics.'}
+      - {label: B, md: 'only cosine terms with all harmonics.'}
+      - {label: C, md: 'only sine terms with even numbered harmonics.'}
+      - {label: D, md: 'only cosine terms with odd numbered harmonics.', correct: true}
+    solution: |
+      **Idea used:** sgn keeps only the sign. So $sgn(\cos t)$ is a square wave: +1 where the cosine is positive, −1 where it is negative.
+
+      1. $\cos t$ is even, so the square wave is even. Even → **only cosine terms**. (A) and (C) are out.
+      2. The wave turns upside down after half a period (half-wave symmetry). So → **only odd harmonics**.
+
+      **Answer: (D).**
+  - n: 40
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: me2-dc-bridges
+    stem: |
+      An unbalanced DC Wheatstone bridge is shown in the figure. At what value of $p$ will the magnitude of $V_0$ be maximum?
+
+      ![Bridge: from the left corner, pR goes up to the top corner and pR goes down to the bottom corner. From the right corner, R(1+x) goes to the top and R to the bottom. V0 is taken between the top and the bottom corner. The battery E is between the left and right corners](fig:q-gate2015-s1-q40)
+    options:
+      - {label: A, md: '$\sqrt{(1 + x)}$', correct: true}
+      - {label: B, md: '$(1 + x)$'}
+      - {label: C, md: '$1/\sqrt{(1 + x)}$'}
+      - {label: D, md: '$\sqrt{(1 - x)}$'}
+    solution: |
+      **Idea used:** each side of the bridge is a divider. Write $V_0$, then find where it is largest as $p$ changes.
+
+      1. Top corner: $E\dfrac{1 + x}{p + 1 + x}$. Bottom corner: $E\dfrac{1}{p + 1}$ (measured from the right corner).
+      2. Subtract: $V_0 = E\,\dfrac{(1 + x)(p + 1) - (p + 1 + x)}{(p + 1 + x)(p + 1)} = E\,\dfrac{xp}{(p + 1 + x)(p + 1)}$.
+      3. Divide top and bottom by $p$: $V_0 = \dfrac{Ex}{p + (2 + x) + \dfrac{1 + x}{p}}$.
+      4. This is largest when $p + \dfrac{1 + x}{p}$ is smallest. A sum of the form $p + \dfrac{a}{p}$ is smallest when the two parts are equal: $p^2 = 1 + x$.
+      5. $p = \sqrt{1 + x}$.
+
+      **Quick check:** for a very small $x$, $p = 1$: four equal arms, the well known best case.
+
+      **Answer: (A).**
+  - n: 44
+    marks: 2
+    type: NAT
+    nat: {min: 1.16, max: 1.22}
+    difficulty: 2
+    topic: pe7-ac-drives
+    stem: |
+      A 3-phase 50 Hz square wave (6-step) VSI feeds a 3-phase, 4 pole induction motor. The VSI line voltage has a dominant 5th harmonic component. If the operating slip of the motor with respect to fundamental component voltage is 0.04, the slip of the motor with
+      respect to 5th harmonic component of voltage is _________.
+    options:
+      - {label: A, md: '0.808'}
+      - {label: B, md: '0.96'}
+      - {label: C, md: '1.192', correct: true}
+      - {label: D, md: '5.04'}
+    solution: |
+      **Idea used:** the 5th harmonic has the opposite phase sequence. Its field turns **backwards**, at 5 times the speed.
+
+      1. Let the synchronous speed be $N_s$. Rotor speed: $(1 - 0.04)N_s = 0.96N_s$.
+      2. 5th harmonic field: $-5N_s$.
+      3. Slip $= \dfrac{\text{field speed} - \text{rotor speed}}{\text{field speed}} = \dfrac{-5N_s - 0.96N_s}{-5N_s} = \dfrac{5.96}{5} = 1.192$.
+
+      **Trap:** (A) 0.808 takes the 5th harmonic field as forward. Remember: harmonics 5, 11, 17 turn backwards; 7, 13, 19 turn forwards.
+
+      **Answer: 1.192** (official range 1.16 to 1.22).
+  - n: 45
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg7-roc
+    stem: |
+      Consider a discrete time signal given by
+
+      $$x[n] = (-0.25)^nu[n] + (0.5)^nu[-n - 1]$$
+
+      The region of convergence of its Z-transform would be
+    options:
+      - {label: A, md: 'the region inside the circle of radius 0.5 and centered at origin'}
+      - {label: B, md: 'the region outside the circle of radius 0.25 and centered at origin'}
+      - {label: C, md: 'the annular region between the two circles, both centered at origin and having radii 0.25 and 0.5', correct: true}
+      - {label: D, md: 'the entire Z plane.'}
+    solution: |
+      **Idea used:** a right-sided part converges **outside** its pole circle. A left-sided part converges **inside** its pole circle. Take the common region.
+
+      1. $(-0.25)^nu[n]$ is right-sided: $|z| > 0.25$.
+      2. $(0.5)^nu[-n - 1]$ is left-sided: $|z| < 0.5$.
+      3. Common region: $0.25 < |z| < 0.5$, a ring.
+
+      **Answer: (C).**
+  - n: 46
+    marks: 2
+    type: NAT
+    nat: {min: 17, max: 20}
+    difficulty: 2
+    topic: ef2-dielectrics
+    stem: |
+      A parallel plate capacitor is partially filled with glass of dielectric constant 4.0 as shown below. The dielectric strengths of air and glass are 30 kV/cm and 300 kV/cm, respectively. The maximum voltage (in kilovolts), which can be applied across the
+      capacitor without any breakdown, is ______.
+
+      ![Two plates 10 mm apart. The upper 5 mm is air with εr = 1.0, the lower 5 mm is glass with εr = 4.0](fig:q-gate2015-s1-q46)
+    options:
+      - {label: A, md: '15.00'}
+      - {label: B, md: '18.75', correct: true}
+      - {label: C, md: '75.00'}
+      - {label: D, md: '165.00'}
+    solution: |
+      **Idea used:** the layers are in series, so $D = \varepsilon_rE$ is the same in both. The air has the higher field **and** the lower strength, so it breaks first.
+
+      1. Let the air be at its limit: $E_{air} = 30$ kV/cm.
+      2. Glass: $E_{glass} = \dfrac{E_{air}}{4} = 7.5$ kV/cm. This is far below 300, so the glass is safe.
+      3. Voltage: $30 \times 0.5 + 7.5 \times 0.5 = 15 + 3.75 = 18.75$ kV.
+
+      **Traps:** (D) adds both limits, $15 + 150$, which can never happen together. (A) forgets the glass voltage.
+
+      **Answer: 18.75 kV** (official range 17 to 20).
+  - n: 47
+    marks: 2
+    type: NAT
+    nat: {min: 6, max: 6}
+    difficulty: 3
+    topic: ad3-counters
+    stem: |
+      The figure shows a digital circuit constructed using negative edge triggered J-K flip flops. Assume a starting state of $Q_2Q_1Q_0 = 000$. This state $Q_2Q_1Q_0 = 000$ will repeat after _______ number of cycles of the clock CLK.
+
+      ![FF0 has J0 = K0 = 1 and the clock CLK. Q0 is the clock of FF1 and of FF2. J1 is Q2-bar, K1 = 1. J2 is Q1, K2 = 1](fig:q-gate2015-s1-q47)
+    options:
+      - {label: A, md: '4'}
+      - {label: B, md: '5'}
+      - {label: C, md: '6', correct: true}
+      - {label: D, md: '8'}
+    solution: |
+      **Idea used:** split the counter into two parts and multiply their numbers of states.
+
+      1. **FF0:** J = K = 1, so it toggles at every clock pulse. It divides by 2. $Q_0$ falls once in every 2 clock cycles.
+      2. **FF1 and FF2** both take their clock from the falling edge of $Q_0$. $J_1 = \bar Q_2$, $K_1 = 1$; $J_2 = Q_1$, $K_2 = 1$.
+      3. Follow $(Q_2Q_1)$:
+         - 00: $J_1 = 1, K_1 = 1$ → toggles to 1. $J_2 = 0, K_2 = 1$ → 0. New state 01.
+         - 01: $J_1 = 1, K_1 = 1$ → toggles to 0. $J_2 = 1, K_2 = 1$ → toggles to 1. New state 10.
+         - 10: $J_1 = 0, K_1 = 1$ → 0. $J_2 = 0, K_2 = 1$ → 0. New state 00.
+      4. This part has 3 states.
+      5. Total: $2 \times 3 = 6$ clock cycles.
+
+      **Answer: 6.**
+  - n: 48
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad1-k-maps
+    status: UNVERIFIED
+    key_note: 'The official key says (A). But (A) is the opposite (complement) of the function printed: it is 0 at 2, 6, 8, 10 and 1 everywhere else. Checked for all 16 rows, only (C) has the same values as the printed function.'
+    stem: |
+      $f(A, B, C, D) = \Pi M(0,1,3,4,5,7,9,11,12,13,14,15)$ is a maxterm representation of a Boolean function $f(A, B, C, D)$ where $A$ is the MSB and $D$ is the LSB. The equivalent minimized representation of this function is
+    options:
+      - {label: A, md: '$(A + \bar C + D)(\bar A + B + D)$'}
+      - {label: B, md: '$A\bar CD + \bar ABD$'}
+      - {label: C, md: '$\bar AC\bar D + A\bar BC\bar D + A\bar B\bar C\bar D$', correct: true}
+      - {label: D, md: '$(B + \bar C + D)(A + \bar B + \bar C + D)(\bar A + B + C + D)$'}
+    solution: |
+      **Idea used:** a maxterm list gives the rows where $f = 0$. All other rows have $f = 1$.
+
+      1. Rows that are not in the list: 2, 6, 8, 10. So $f = 1$ only there.
+      2. In binary (ABCD): 0010, 0110, 1000, 1010.
+      3. 0010 and 0110 differ only in B: $\bar AC\bar D$.
+      4. 1000 and 1010 differ only in C: $A\bar B\bar D$.
+      5. So $f = \bar AC\bar D + A\bar B\bar D$.
+      6. Option (C): $A\bar BC\bar D + A\bar B\bar C\bar D = A\bar B\bar D(C + \bar C) = A\bar B\bar D$. So (C) is the same function.
+
+      **About the official key:** it says (A). Test one row: ABCD = 0010. The list does not contain 2, so $f$ must be 1. In (A) the first bracket is $A + \bar C + D = 0 + 0 + 0 = 0$, so (A) gives 0. (A) would be right if the list had been given with $\Sigma m$ (minterms). So the paper has mixed up the two symbols.
+
+      **Remember:** $\Sigma m$ lists the ones, $\Pi M$ lists the zeros.
+
+      **Answer: (C) for the function as printed** (official key: A).
+  - n: 49
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad7-integrator
+    stem: |
+      The op-amp shown in the figure has a finite gain A = 1000 and an infinite input resistance. A step-voltage $V_i = 1$ mV is applied at the input at time t = 0 as shown. Assuming that the operational amplifier is not saturated, the time constant (in
+      millisecond) of the output voltage $V_o$ is
+
+      ![Integrator: 1 mV step source, R = 1 kΩ to the inverting input, C = 1 μF from the inverting input to the output, the + input to ground, op-amp gain A = 1000](fig:q-gate2015-s1-q49)
+    options:
+      - {label: A, md: '1001', correct: true}
+      - {label: B, md: '101'}
+      - {label: C, md: '11'}
+      - {label: D, md: '1'}
+    solution: |
+      **Idea used:** Miller effect. A capacitor between the input and output of an inverting amplifier of gain $A$ looks like $C(1 + A)$ from the input to ground.
+
+      1. Voltage across C: $V_- - V_o = V_- + AV_- = (1 + A)V_-$. So it takes $(1 + A)$ times the current of a capacitor to ground.
+      2. Effective capacitor: $1001 \times 1\ \mu\text{F} = 1001$ μF.
+      3. The rest is a simple RC circuit: $\tau = RC(1 + A) = 1\ \text{k}\Omega \times 1001\ \mu\text{F} = 1001$ ms.
+
+      **Trap:** (D) 1 ms is plain RC, without the amplifier.
+
+      **Answer: (A) 1001.**
+  - n: 51
+    marks: 2
+    type: NAT
+    nat: {min: 20, max: 20}
+    difficulty: 3
+    topic: ps10-eld
+    stem: |
+      Consider the economic dispatch problem for a power plant having two generating units. The fuel costs in Rs/MWh along with the generation limits for the two units are given below:
+
+      $C_1(P_1) = 0.01P_1^2 + 30P_1 + 10$ ; $\quad 100\ \text{MW} \le P_1 \le 150\ \text{MW}$
+
+      $C_2(P_2) = 0.05P_2^2 + 10P_2 + 10$ ; $\quad 100\ \text{MW} \le P_2 \le 180\ \text{MW}$
+
+      The incremental cost (in Rs/MWh) of the power plant when it supplies 200 MW is ______.
+    options:
+      - {label: A, md: '20', correct: true}
+      - {label: B, md: '26'}
+      - {label: C, md: '32'}
+      - {label: D, md: '52'}
+    solution: |
+      **Idea used:** look at the limits first. The plant incremental cost is the cost of the **next** MW from the cheapest unit that can still increase.
+
+      1. Both units have a minimum of 100 MW. So for 200 MW: $P_1 = 100$, $P_2 = 100$. There is no choice.
+      2. $\dfrac{dC_1}{dP_1} = 0.02 \times 100 + 30 = 32$.
+      3. $\dfrac{dC_2}{dP_2} = 0.1 \times 100 + 10 = 20$.
+      4. The next MW will come from the cheaper unit, unit 2. So the plant incremental cost is 20 Rs/MWh.
+
+      **Trap:** (B) 26 is the average. Setting the two costs equal here would ask unit 1 to go below its minimum.
+
+      **Answer: 20 Rs/MWh.**
+  - n: 52
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps9-nr
+    stem: |
+      Determine the correctness or otherwise of the following Assertion [a] and the Reason [r].
+
+      Assertion: Fast decoupled load flow method gives approximate load flow solution because it uses several assumptions.
+
+      Reason: Accuracy depends on the power mismatch vector tolerance.
+    options:
+      - {label: A, md: 'Both [a] and [r] are true and [r] is the correct reason for [a].'}
+      - {label: B, md: 'Both [a] and [r] are true but [r] is not the correct reason for [a].'}
+      - {label: C, md: 'Both [a] and [r] are false.'}
+      - {label: D, md: '[a] is false and [r] is true.', correct: true}
+    solution: |
+      **Idea used:** the assumptions of the fast decoupled method are only in the **Jacobian**. The power mismatches are still worked out with the exact equations.
+
+      1. The Jacobian only decides how big the next correction is, so it changes the path and the number of iterations.
+      2. The method stops when the exact mismatch is below the tolerance. So the final answer is as accurate as with Newton-Raphson. The assertion is **false**.
+      3. How accurate the answer is depends on the tolerance we choose. The reason is **true**.
+
+      **Picture:** a rough map may make you take more steps, but you stop only when you really see the house.
+
+      **Answer: (D).**
+  - n: 53
+    marks: 2
+    type: NAT
+    nat: {min: 5.7, max: 6.1}
+    difficulty: 2
+    topic: ps12-swing
+    stem: |
+      A 50 Hz generating unit has $H$-constant of 2 MJ/MVA. The machine is initially operating in steady state at synchronous speed, and producing 1 pu of real power. The initial value of the rotor angle $\delta$ is 5°, when a bolted three phase to ground short circuit
+      fault occurs at the terminal of the generator. Assuming the input mechanical power to remain at 1 pu, the value of $\delta$ in degrees, 0.02 second after the fault is _________.
+    options:
+      - {label: A, md: '5.0'}
+      - {label: B, md: '5.9', correct: true}
+      - {label: C, md: '6.8'}
+      - {label: D, md: '9.5'}
+    solution: |
+      **Idea used:** with a fault at the terminals $P_e = 0$. The accelerating power is constant, so the rotor angle grows like a body with constant acceleration: $\Delta\delta = \frac{1}{2}\alpha t^2$.
+
+      1. Swing equation in degrees: $\dfrac{H}{180f}\,\alpha = P_m - P_e$.
+      2. $\alpha = \dfrac{180 \times 50}{2} \times (1 - 0) = 4500$ degrees/s².
+      3. $\Delta\delta = \dfrac{1}{2} \times 4500 \times 0.02^2 = 2250 \times 0.0004 = 0.9^\circ$.
+      4. $\delta = 5 + 0.9 = 5.9^\circ$.
+
+      **Trap:** (C) 6.8 forgets the $\frac{1}{2}$.
+
+      **Answer: 5.9°** (official range 5.7 to 6.1).
+  - n: 54
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps13-fault-mva
+    stem: |
+      A sustained three-phase fault occurs in the power system shown in the figure. The current and voltage phasors during the fault (on a common reference), after the natural transients have died down, are also shown. Where is the fault located?
+
+      ![Two sources joined by two parallel transmission lines. V1 is the left bus, V2 the right bus. I1 and I2 leave the left bus into the upper and lower line, I3 and I4 leave the right bus into the upper and lower line. P is on the left bus, Q on the upper line near the left bus, R on the lower line near the left bus, S on the upper line near the right bus. Phasors: V1 short and vertical, V2 longer, almost vertical; I1, I3 and I4 to the right, I2 to the left](fig:q-gate2015-s1-q54)
+    options:
+      - {label: A, md: 'Location P'}
+      - {label: B, md: 'Location Q', correct: true}
+      - {label: C, md: 'Location R'}
+      - {label: D, md: 'Location S'}
+    solution: |
+      **Idea used:** in a healthy line the current which goes in at one end comes out at the other. In a faulty line current goes in from **both** ends.
+
+      1. **Lower line:** $I_2$ and $I_4$ are both measured *into* the line. In the phasors they are equal and opposite. So the same current just passes through. The lower line is healthy. (C) is out.
+      2. **Upper line:** $I_1$ and $I_3$ are both into the line and point in nearly the same direction. So both ends feed the fault. The fault is on the upper line: Q or S. (A) is out.
+      3. $V_1$ is smaller than $V_2$, and $I_1$ is larger than $I_3$. So the fault is nearer to the left bus: **Q**.
+
+      **Answer: (B) Location Q.**
+  - n: 55
+    marks: 2
+    type: NAT
+    nat: {min: 9.9, max: 10.1}
+    difficulty: 2
+    topic: sg1-average-rms
+    stem: |
+      The circuit shown in the figure has two sources connected in series. The instantaneous voltage of the AC source (in Volt) is given by $v(t) = 12\sin t$. If the circuit is in steady state, then the rms value of the current (in Ampere) flowing in the circuit
+      is ______.
+
+      ![AC source v(t) in series with an 8 V battery, feeding 1 Ω in series with 1 H](fig:q-gate2015-s1-q55)
+    options:
+      - {label: A, md: '8'}
+      - {label: B, md: '10', correct: true}
+      - {label: C, md: '14'}
+      - {label: D, md: '16.5'}
+    solution: |
+      **Idea used:** work out the DC part and the AC part separately. Total rms = $\sqrt{I_{dc}^2 + I_{ac,rms}^2}$.
+
+      1. DC: the inductor is a short. $I_{dc} = \dfrac{8}{1} = 8$ A.
+      2. AC: $\omega = 1$, so $X_L = 1$ Ω. $Z = \sqrt{1^2 + 1^2} = \sqrt2$ Ω.
+      3. AC peak: $\dfrac{12}{\sqrt2}$ A. AC rms: $\dfrac{12}{\sqrt2 \times \sqrt2} = 6$ A.
+      4. Total: $\sqrt{8^2 + 6^2} = \sqrt{100} = 10$ A.
+
+      **Trap:** (C) 14 adds the two rms values directly.
+
+      **Answer: 10 A.**
+  - n: 56
+    marks: 2
+    type: NAT
+    nat: {min: 0.4, max: 0.6}
+    difficulty: 3
+    topic: ec4-thevenin-norton
+    stem: |
+      In a linear two-port network, when 10 V is applied to Port 1, a current of 4 A flows through Port 2 when it is short-circuited. When 5 V is applied to Port 1, a current of 1.25 A flows through a 1 Ω resistance connected across Port 2. When 3 V is applied to
+      Port 1, the current (in Ampere) through a 2 Ω resistance connected across Port 2 is _______.
+    options:
+      - {label: A, md: '0.375'}
+      - {label: B, md: '0.545', correct: true}
+      - {label: C, md: '0.750'}
+      - {label: D, md: '1.200'}
+    solution: |
+      **Idea used:** seen from port 2, the network is a Thevenin source: voltage $kV_1$ in series with $R$. Two tests give the two unknowns.
+
+      1. Test 1 (short circuit): $\dfrac{10k}{R} = 4$, so $k = 0.4R$.
+      2. Test 2: $\dfrac{5k}{R + 1} = 1.25$. Put $k = 0.4R$: $2R = 1.25R + 1.25$.
+      3. $0.75R = 1.25$, so $R = \dfrac{5}{3}$ Ω and $k = \dfrac{2}{3}$.
+      4. Now 3 V and 2 Ω: $I = \dfrac{3 \times \frac{2}{3}}{\frac{5}{3} + 2} = \dfrac{2}{11/3} = \dfrac{6}{11} = 0.545$ A.
+
+      **Answer: 0.545 A** (official range 0.4 to 0.6).
+  - n: 57
+    marks: 2
+    type: NAT
+    nat: {min: 0.48, max: 0.52}
+    difficulty: 2
+    topic: ec4-dependent
+    stem: |
+      In the given circuit, the parameter $k$ is positive, and the power dissipated in the 2 Ω resistor is 12.5 W. The value of $k$ is ________.
+
+      ![4 V source, then 2 Ω with voltage V0 (+ on the left) to a middle node. From this node 5 Ω leads to a 5 A source pointing down. From the bottom, a dependent current source kV0 pointing up feeds the middle node through 10 Ω](fig:q-gate2015-s1-q57)
+    options:
+      - {label: A, md: '0.25'}
+      - {label: B, md: '0.50', correct: true}
+      - {label: C, md: '1.50'}
+      - {label: D, md: '2.00'}
+    solution: |
+      **Idea used:** the power gives the size of $V_0$. Then KCL at the middle node gives $k$. The resistors in series with current sources do not matter.
+
+      1. $\dfrac{V_0^2}{2} = 12.5$, so $V_0^2 = 25$ and $V_0 = \pm5$ V.
+      2. Current through the 2 Ω to the right: $\dfrac{V_0}{2}$.
+      3. KCL at the middle node (in = out): $\dfrac{V_0}{2} + kV_0 = 5$.
+      4. $V_0 = +5$: $2.5 + 5k = 5$, so $k = 0.5$. Positive, accepted.
+      5. $V_0 = -5$: $-2.5 - 5k = 5$, so $k = -1.5$. Negative, not allowed.
+
+      **Answer: 0.5** (official range 0.48 to 0.52).
+  - n: 58
+    marks: 2
+    type: NAT
+    nat: {min: 8, max: 8}
+    difficulty: 3
+    topic: em2-motor
+    stem: |
+      A separately excited DC motor runs at 1000 rpm on no load when its armature terminals are connected to a 200 V DC source and the rated voltage is applied to the field winding. The armature resistance of this motor is 1 Ω. The no-load armature current is
+      negligible. With the motor developing its full load torque, the armature voltage is set so that the rotor speed is 500 rpm. When the load torque is reduced to 50% of the full load value under the same armature voltage conditions, the speed rises to 520 rpm.
+      Neglecting the rotational losses, the full load armature current (in Ampere) is _______.
+    options:
+      - {label: A, md: '4'}
+      - {label: B, md: '8', correct: true}
+      - {label: C, md: '10'}
+      - {label: D, md: '20'}
+    solution: |
+      **Idea used:** constant flux, so back emf $\propto$ speed and current $\propto$ torque. The armature voltage is the same in both cases.
+
+      1. No load: $E = 200$ V at 1000 rpm, so 0.2 V per rpm.
+      2. At 500 rpm: $E_1 = 100$ V. At 520 rpm: $E_2 = 104$ V.
+      3. Full load: $V = 100 + I \times 1$. Half load: $V = 104 + \dfrac{I}{2} \times 1$.
+      4. Equal: $100 + I = 104 + 0.5I$, so $0.5I = 4$ and $I = 8$ A.
+
+      **In words:** half the current gives 4 V less drop, so the full current gives 8 V drop in 1 Ω.
+
+      **Answer: 8 A.**
+  - n: 59
+    marks: 2
+    type: NAT
+    nat: {min: 57, max: 58}
+    difficulty: 3
+    topic: em2-motor
+    stem: |
+      A DC motor has the following specifications: 10 hp, 37.5 A, 230 V; flux/pole = 0.01 Wb, number of poles = 4, number of conductors = 666, number of parallel paths = 2. Armature resistance = 0.267 Ω. The armature reaction is negligible and rotational losses are
+      600 W. The motor operates from a 230 V DC supply. If the motor runs at 1000 rpm, the output torque produced (in Nm) is ___________.
+    options:
+      - {label: A, md: '57.8', correct: true}
+      - {label: B, md: '63.5'}
+      - {label: C, md: '71.2'}
+      - {label: D, md: '79.5'}
+    solution: |
+      **Idea used:** the speed is given (1000 rpm), so the back emf is fixed by the machine: $E_b = \dfrac{\phi ZNP}{60A}$. Then find the current for this speed.
+
+      1. $E_b = \dfrac{0.01 \times 666 \times 1000 \times 4}{60 \times 2} = \dfrac{26640}{120} = 222$ V.
+      2. $I_a = \dfrac{230 - 222}{0.267} = 29.96$ A.
+      3. Power developed: $222 \times 29.96 = 6652$ W.
+      4. Output: $6652 - 600 = 6052$ W.
+      5. $\omega = \dfrac{2\pi \times 1000}{60} = 104.7$ rad/s.
+      6. Torque: $\dfrac{6052}{104.7} = 57.8$ Nm.
+
+      **Trap:** do not use the rated current 37.5 A. The motor is not at its rated load at 1000 rpm. (B) 63.5 forgets the rotational losses.
+
+      **Answer: 57.8 Nm** (official range 57 to 58).
+  - n: 60
+    marks: 2
+    type: NAT
+    nat: {min: 1.3, max: 1.4}
+    difficulty: 2
+    topic: em4-auto
+    stem: |
+      A 200/400 V, 50 Hz, two-winding transformer is rated at 20 kVA. Its windings are connected as an auto-transformer of rating 200/600 V. A resistive load of 12 Ω is connected to the high voltage (600 V) side of the auto-transformer. The value of equivalent load
+      resistance (in Ohm) as seen from low voltage side is _____.
+    options:
+      - {label: A, md: '0.75'}
+      - {label: B, md: '1.33', correct: true}
+      - {label: C, md: '3.00'}
+      - {label: D, md: '4.00'}
+    solution: |
+      **Idea used:** a resistance is referred by the square of the voltage ratio. Use the ratio of the **auto-transformer**.
+
+      1. Ratio: $\dfrac{600}{200} = 3$.
+      2. $R' = \dfrac{12}{3^2} = \dfrac{12}{9} = 1.33$ Ω.
+
+      **Check by power:** $\dfrac{600^2}{12} = 30$ kW, and $\dfrac{200^2}{1.333} = 30$ kW.
+
+      **Trap:** (C) uses the two-winding ratio 2 ($12/4$). (D) forgets the square.
+
+      **Answer: 1.33 Ω** (official range 1.3 to 1.4).
+  - n: 61
+    marks: 2
+    type: NAT
+    nat: {min: 554, max: 556}
+    difficulty: 2
+    topic: em4-parallel
+    stem: |
+      Two single-phase transformers T₁ and T₂ each rated at 500 kVA are operated in parallel. Percentage impedances of T₁ and T₂ are $(1 + j6)$ and $(0.8 + j4.8)$, respectively. To share a load of 1000 kVA at 0.8 lagging power factor, the contribution of T₂ (in
+      kVA) is _______.
+    options:
+      - {label: A, md: '444.4'}
+      - {label: B, md: '500.0'}
+      - {label: C, md: '555.6', correct: true}
+      - {label: D, md: '800.0'}
+    solution: |
+      **Idea used:** in parallel, the load divides in the opposite ratio of the impedances: $S_2 = S\,\dfrac{Z_1}{Z_1 + Z_2}$.
+
+      1. Notice: $0.8 + j4.8 = 0.8 \times (1 + j6)$. So $Z_2 = 0.8Z_1$, with the same angle.
+      2. $S_2 = 1000 \times \dfrac{Z_1}{Z_1 + 0.8Z_1} = \dfrac{1000}{1.8} = 555.6$ kVA.
+
+      **Trap:** (A) 444.4 is the share of T₁. The transformer with the **smaller** impedance takes the larger share. (T₂ is overloaded here.)
+
+      **Answer: 555.6 kVA** (official range 554 to 556).
+  - n: 62
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ct7-solution
+    stem: |
+      In the signal flow diagram given in the figure, $u_1$ and $u_2$ are possible inputs whereas $y_1$ and $y_2$ are possible outputs. When would the SISO system derived from this diagram be controllable and observable?
+
+      ![Two integrators with outputs x1 and x2. Into the first integrator: 5 x1, −2 x2 and u1. Into the second integrator: 2 x1, 1 x2, u1 and u2. Outputs: y1 = x1 and y2 = x1 − x2](fig:q-gate2015-s1-q62)
+    options:
+      - {label: A, md: 'When $u_1$ is the only input and $y_1$ is the only output.'}
+      - {label: B, md: 'When $u_2$ is the only input and $y_1$ is the only output.', correct: true}
+      - {label: C, md: 'When $u_1$ is the only input and $y_2$ is the only output.'}
+      - {label: D, md: 'When $u_2$ is the only input and $y_2$ is the only output.'}
+    solution: |
+      **Idea used:** write the state equations from the figure. Then test each input for controllability ($|B\ \ AB| \ne 0$) and each output for observability ($C$ and $CA$ not in proportion).
+
+      1. $\dot x_1 = 5x_1 - 2x_2 + u_1$ and $\dot x_2 = 2x_1 + x_2 + u_1 + u_2$. So $A = \begin{bmatrix} 5 & -2 \\ 2 & 1 \end{bmatrix}$.
+      2. **Input $u_1$:** $B = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$, $AB = \begin{bmatrix} 3 \\ 3 \end{bmatrix}$. In proportion, so **not** controllable.
+      3. **Input $u_2$:** $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$, $AB = \begin{bmatrix} -2 \\ 1 \end{bmatrix}$. Determinant $= 0 \times 1 - (-2) \times 1 = 2 \ne 0$: controllable.
+      4. **Output $y_1$:** $C = [1\ \ 0]$, $CA = [5\ {-2}]$. Not in proportion: observable.
+      5. **Output $y_2$:** $C = [1\ {-1}]$, $CA = [3\ {-3}]$. In proportion, so **not** observable.
+      6. So we need $u_2$ and $y_1$.
+
+      **Answer: (B).**
+  - n: 63
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg4-filters
+    stem: |
+      The transfer function of a second order real system with a perfectly flat magnitude response of unity has a pole at $(2 - j3)$. List all the poles and zeroes.
+    options:
+      - {label: A, md: 'Poles at $(2 \pm j3)$, no zeroes.'}
+      - {label: B, md: 'Poles at $(\pm2 - j3)$, one zero at origin.'}
+      - {label: C, md: 'Poles at $(2 - j3)$, $(-2 + j3)$, zeroes at $(-2 - j3)$, $(2 + j3)$.'}
+      - {label: D, md: 'Poles at $(2 \pm j3)$, zeroes at $(-2 \pm j3)$.', correct: true}
+    solution: |
+      **Idea used:** two rules. (1) A real system has complex poles in conjugate pairs. (2) A flat magnitude (all-pass) needs a zero at the mirror image of every pole across the $j\omega$ axis.
+
+      1. Pole at $2 - j3$, so by rule 1 also at $2 + j3$.
+      2. Mirror images: change the sign of the real part. Zeros at $-2 - j3$ and $-2 + j3$.
+
+      **Answer: (D).**
+  - n: 64
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct1-block-diagrams
+    stem: |
+      Find the transfer function $\dfrac{Y(s)}{X(s)}$ of the system given below.
+
+      ![X(s) goes to two summers. The upper summer feeds G1, the lower summer feeds G2. The two outputs are added to give Y(s). Y(s) goes through H and is subtracted at both summers](fig:q-gate2015-s1-q64)
+    options:
+      - {label: A, md: '$\dfrac{G_1}{1 - HG_1} + \dfrac{G_2}{1 - HG_2}$'}
+      - {label: B, md: '$\dfrac{G_1}{1 + HG_1} + \dfrac{G_2}{1 + HG_2}$'}
+      - {label: C, md: '$\dfrac{G_1 + G_2}{1 + H(G_1 + G_2)}$', correct: true}
+      - {label: D, md: '$\dfrac{G_1 + G_2}{1 - H(G_1 + G_2)}$'}
+    solution: |
+      **Idea used:** both summers have the same output, $X - HY$. So $G_1$ and $G_2$ are simply in parallel.
+
+      1. $Y = (G_1 + G_2)(X - HY)$.
+      2. $Y[1 + H(G_1 + G_2)] = (G_1 + G_2)X$.
+      3. $\dfrac{Y}{X} = \dfrac{G_1 + G_2}{1 + H(G_1 + G_2)}$.
+
+      **Trap:** (B) treats the two branches as separate loops. But the feedback carries the total $Y$, not each part.
+
+      **Answer: (C).**
+  - n: 65
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ct4-rules
+    stem: |
+      The open loop poles of a third order unity feedback system are at 0, −1, −2. Let the frequency corresponding to the point where the root locus of the system transits to unstable region be K. Now suppose we introduce a zero in the open loop transfer function at
+      −3, while keeping all the earlier open loop poles intact. Which one of the following is TRUE about the point where the root locus of the modified system transits to unstable region?
+    options:
+      - {label: A, md: 'It corresponds to a frequency greater than K'}
+      - {label: B, md: 'It corresponds to a frequency less than K'}
+      - {label: C, md: 'It corresponds to a frequency K'}
+      - {label: D, md: 'Root locus of modified system never transits to unstable region', correct: true}
+    solution: |
+      **Idea used:** use the Routh condition for the modified system. For a third order system $s^3 + as^2 + bs + c$, stable when $ab > c$.
+
+      1. Characteristic equation: $s(s + 1)(s + 2) + K(s + 3) = 0$.
+      2. $s^3 + 3s^2 + (2 + K)s + 3K = 0$.
+      3. Condition: $3(2 + K) > 3K$, or $6 > 0$. This is always true.
+      4. So the system is stable for every positive gain, and the locus never crosses the imaginary axis.
+
+      **Another check:** two branches go to infinity (3 poles − 1 zero). They go along vertical lines at $\sigma = \dfrac{(0 - 1 - 2) - (-3)}{2} = 0$, the imaginary axis itself. The locus comes closer to it but does not cross.
+
+      **Answer: (D).**

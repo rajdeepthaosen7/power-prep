@@ -1306,6 +1306,7 @@ $H_{inside} = H_0$
 $\mu_0\mu_rH_0$, uniform
 :::answer
 The lines stay **straight and uniform** inside (same $H$, $B$ is $\mu_r$ times larger). Bending would happen only where lines cross a surface at an angle.
+This is for a very long cylinder. A real one has ends, and there the lines from the air bend **in towards the axis** to enter the iron. GATE 2017 (Set 1, Q4) asked for this and took "bend closer to the cylinder axis" as the answer.
 ```
 
 ```example Toroid round a wire
@@ -7030,31 +7031,37 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The...', 'A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The magnetic field lines inside the cylinder will
-', '**Idea:** The field runs along the surface (tangential), so $H$ is the same inside and outside.
+', '**Idea:** iron offers a much easier path to magnetic flux than air ($\mu_r$ is in the thousands). Flux crowds into the iron.
 
-**Steps:** The lines stay straight and parallel: **uniform as before** (only $B$ is $\mu_r$ times larger inside).
+**Steps:**
+1. Without the iron, the lines are evenly spaced.
+2. With the iron, lines from the air around it turn inwards and enter the cylinder through its end.
+3. So the lines come **closer to the cylinder axis (A)**, the official answer.
 
-**Trap:** Bending happens only where lines cross the surface at an angle.
+**Trap:** (C) "remain uniform". For an *infinitely long* cylinder, $H$ is the same inside and outside, and the lines inside are straight and parallel. But $B$ inside is $\mu_r$ times larger, which means more lines in the same area. A real cylinder has ends, and the lines bend in there.
 
-**Also remember:** a long iron rod along a field is how a compass needle concentrates flux.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-s1-4', 'PYQ') RETURNING id INTO qid;
+**Also remember:** soft iron pulls flux in; this is how an iron core concentrates a field and how an iron shell shields the space inside it.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2017-s1-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The...'), stem_md = 'A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The magnetic field lines inside the cylinder will
-', solution_md = '**Idea:** The field runs along the surface (tangential), so $H$ is the same inside and outside.
+', solution_md = '**Idea:** iron offers a much easier path to magnetic flux than air ($\mu_r$ is in the thousands). Flux crowds into the iron.
 
-**Steps:** The lines stay straight and parallel: **uniform as before** (only $B$ is $\mu_r$ times larger inside).
+**Steps:**
+1. Without the iron, the lines are evenly spaced.
+2. With the iron, lines from the air around it turn inwards and enter the cylinder through its end.
+3. So the lines come **closer to the cylinder axis (A)**, the official answer.
 
-**Trap:** Bending happens only where lines cross the surface at an angle.
+**Trap:** (C) "remain uniform". For an *infinitely long* cylinder, $H$ is the same inside and outside, and the lines inside are straight and parallel. But $B$ inside is $\mu_r$ times larger, which means more lines in the same area. A real cylinder has ends, and the lines bend in there.
 
-**Also remember:** a long iron rod along a field is how a compass needle concentrates flux.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Also remember:** soft iron pulls flux in; this is how an iron core concentrates a field and how an iron shell shields the space inside it.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017-s1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'bend closer to the cylinder axis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'bend closer to the cylinder axis', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'bend farther away from the axis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'remain uniform as before', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'remain uniform as before', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'cease to exist inside the cylinder', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;

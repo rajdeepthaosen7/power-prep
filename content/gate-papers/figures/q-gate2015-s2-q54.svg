@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="258" viewBox="-11.6 -168.8 234.8 189.8" font-family="sans-serif">
+<polyline points="0.0,-0.0 0.0,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="211.6,-0.0 211.6,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-128.8 36.6,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="64.6,-128.8 101.2,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.6" cy="-128.8" r="14.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 42.6 -128.8 q 4 -9 8 0 q 4 9 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="50.6" y="-149.3" font-size="13" text-anchor="middle" fill="currentColor">V<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="101.2,-128.8 153.4,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="159.4,-128.8 211.6,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="153.4,-139.8 153.4,-117.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="159.4,-139.8 159.4,-117.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="156.4" y="-145.3" font-size="13" text-anchor="middle" fill="currentColor">-j1</text>
+<polyline points="0.0,-64.4 36.6,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="64.6,-64.4 101.2,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.6" cy="-64.4" r="14.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 42.6 -64.4 q 4 -9 8 0 q 4 9 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="50.6" y="-84.9" font-size="13" text-anchor="middle" fill="currentColor">V<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="101.2,-64.4 138.4,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="174.4,-64.4 211.6,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 138.4 -64.4 C 139.3 -75.4 146.5 -75.4 147.4 -64.4 C 148.3 -75.4 155.5 -75.4 156.4 -64.4 C 157.3 -75.4 164.5 -75.4 165.4 -64.4 C 166.3 -75.4 173.5 -75.4 174.4 -64.4 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="156.4" y="-77.9" font-size="13" text-anchor="middle" fill="currentColor">j1</text>
+<polyline points="0.0,-0.0 36.6,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="64.6,0.0 101.2,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="50.6" cy="-0.0" r="14.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 42.6 -0.0 q 4 -9 8 0 q 4 9 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="50.6" y="-20.5" font-size="13" text-anchor="middle" fill="currentColor">V<tspan dy="4" font-size="10">3</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="101.2,-0.0 211.6,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="133.4,-9.2 179.4,-9.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="179.4,-9.2 172.0,-12.3 172.0,-6.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="156.4" y="-16.7" font-size="13" text-anchor="middle" fill="currentColor">i</text>
+<circle cx="0.0" cy="-64.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="211.6" cy="-64.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+</svg>

@@ -1,6 +1,6 @@
-# GATE EE 2013. Source: GATE_EE_2013.pdf in sources-public/gate-ee (no answer key in our copy, so the answers are
-# solved by us: status UNVERIFIED).
-# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# GATE EE 2013 (Session 1 paper). Source: GATE_EE_2013.pdf in sources-public/gate-ee (no answer key in our copy, and none
+# found on the IIT sites, so the answers are solved by us: status UNVERIFIED).
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). Q56 to Q65 are General Aptitude.
 paper: {source: GATE-2013, q_prefix: "", key_prefix: gate2013, title: "GATE EE 2013"}
 questions:
   - n: 2
@@ -49,5 +49,649 @@ questions:
       1. With current $I$: $V_1 = |{-j1}\,I| = I$ and $V_2 = |j2\,I| = 2I$.
       2. Total voltage $= (-j1 + j2)I = j1\,I$, so $V = I$.
       3. So $V = 2I - I = V_2 - V_1$.
+
+      **Answer: (D).**
+  - n: 26
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me2-dc-bridges
+    status: UNVERIFIED
+    stem: |
+      A strain gauge forms one arm of the bridge shown in the figure below and has a nominal resistance without any load as $R_s = 300$ Ω. Other bridge resistances are $R_1 = R_2 = R_3 = 300$ Ω. The maximum permissible current through the strain gauge is 20 mA.
+      During certain measurement when the bridge is excited by maximum permissible voltage and the strain gauge resistance is increased by 1% over the nominal value, the output voltage $V_0$ in mV is
+
+      ![Bridge fed by Vi between the top and bottom corners. Rs is in the top left arm, R1 top right, R3 bottom left, R2 bottom right. The meter V0 is between the left corner (−) and the right corner (+)](fig:q-gate2013-q26)
+    options:
+      - {label: A, md: '56.02'}
+      - {label: B, md: '40.83'}
+      - {label: C, md: '29.85', correct: true}
+      - {label: D, md: '10.02'}
+    solution: |
+      **Idea used:** the left side ($R_s$, $R_3$) and the right side ($R_1$, $R_2$) are two voltage dividers. The output is the difference of their middle points.
+
+      1. Largest supply: at the nominal value the current is $\dfrac{V_i}{300 + 300} = 20$ mA, so $V_i = 0.02 \times 600 = 12$ V.
+      2. Right corner: $12 \times \dfrac{300}{600} = 6$ V.
+      3. The gauge becomes $300 \times 1.01 = 303$ Ω. Left corner: $12 \times \dfrac{300}{603} = 5.970$ V.
+      4. $V_0 = 6 - 5.970 = 0.02985$ V $= 29.85$ mV.
+
+      **Without a calculator:** for a small change, $V_0 \approx \dfrac{V_i}{4} \times \dfrac{\Delta R}{R} = \dfrac{12}{4} \times 0.01 = 30$ mV. The true value is slightly less.
+
+      **Answer: (C) 29.85 mV.**
+  - n: 27
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad5-zener
+    status: UNVERIFIED
+    stem: |
+      In the circuit shown below, the knee current of the ideal Zener diode is 10 mA. To maintain 5 V across $R_L$, the minimum value of $R_L$ in Ω and the minimum power rating of the Zener diode in mW respectively are
+
+      ![10 V source, 100 Ω in series, a 5 V Zener with its cathode at the top, and the load RL in parallel with the Zener](fig:q-gate2013-q27)
+    options:
+      - {label: A, md: '125 and 125'}
+      - {label: B, md: '125 and 250', correct: true}
+      - {label: C, md: '250 and 125'}
+      - {label: D, md: '250 and 250'}
+    solution: |
+      **Idea used:** the current through the 100 Ω is fixed, because both of its end voltages are fixed. It divides between the Zener and the load.
+
+      1. Total current: $\dfrac{10 - 5}{100} = 50$ mA.
+      2. The Zener needs at least 10 mA. So the load can take at most $50 - 10 = 40$ mA.
+      3. Smallest load: $R_L = \dfrac{5}{40\ \text{mA}} = 125$ Ω.
+      4. The Zener carries most when the load is **disconnected**: all 50 mA. Its power is $5 \times 50 = 250$ mW.
+
+      **Answer: (B) 125 and 250.**
+  - n: 28
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct2-first-order
+    status: UNVERIFIED
+    stem: |
+      The open-loop transfer function of a dc motor is given as $\dfrac{\omega(s)}{V_a(s)} = \dfrac{10}{1 + 10s}$. When connected in feedback as shown below, the approximate value of $K_a$ that will reduce the time constant of the closed loop system by one hundred
+      times as compared to that of the open-loop system is
+
+      ![Unity negative feedback loop: R(s), summer, gain Ka, then 10/(1 + 10s), output ω(s)](fig:q-gate2013-q28)
+    options:
+      - {label: A, md: '1'}
+      - {label: B, md: '5'}
+      - {label: C, md: '10', correct: true}
+      - {label: D, md: '100'}
+    solution: |
+      **Idea used:** bring the closed loop transfer function to the form $\dfrac{K}{1 + \tau s}$ and read the time constant.
+
+      1. $\dfrac{\omega}{R} = \dfrac{10K_a}{1 + 10s + 10K_a}$.
+      2. Divide by $(1 + 10K_a)$: the time constant is $\tau = \dfrac{10}{1 + 10K_a}$.
+      3. It must be one hundredth of 10 s, that is 0.1 s. So $1 + 10K_a = 100$.
+      4. $K_a = 9.9 \approx 10$.
+
+      **Remember:** feedback divides the time constant of a first order system by $(1 + \text{loop gain})$.
+
+      **Answer: (C) 10.**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-dependent
+    status: UNVERIFIED
+    stem: |
+      In the circuit shown below, if the source voltage $V_S = 100\angle 53.13^\circ$ V then the Thevenin's equivalent voltage in Volts as seen by the load resistance $R_L$ is
+
+      ![Left loop: VS, 3 Ω, j4 Ω (its voltage is VL1, + on the left) and a dependent source j40 I2, with current I1. Right loop: dependent source 10 VL1, j6 Ω, 5 Ω and RL = 10 Ω, with current I2](fig:q-gate2013-q29)
+    options:
+      - {label: A, md: '$100\angle 90^\circ$'}
+      - {label: B, md: '$800\angle 0^\circ$'}
+      - {label: C, md: '$800\angle 90^\circ$', correct: true}
+      - {label: D, md: '$100\angle 60^\circ$'}
+    solution: |
+      **Idea used:** Thevenin voltage = voltage at the load terminals with the load **removed**. Then $I_2 = 0$, and this makes the circuit simple.
+
+      1. $I_2 = 0$, so the dependent source $j40I_2$ is 0 V (a short).
+      2. $I_1 = \dfrac{100\angle 53.13^\circ}{3 + j4} = \dfrac{100\angle 53.13^\circ}{5\angle 53.13^\circ} = 20\angle 0^\circ$ A.
+      3. $V_{L1} = j4 \times 20 = 80\angle 90^\circ$ V.
+      4. No current flows in $j6$ and 5 Ω, so they drop nothing. $V_{th} = 10V_{L1} = 800\angle 90^\circ$ V.
+
+      **Remember:** 3-4-5 triangle: the angle of $3 + j4$ is 53.13°. That is why the source has this odd angle.
+
+      **Answer: (C).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad5-diode-circuits
+    status: UNVERIFIED
+    stem: |
+      A voltage $1000\sin\omega t$ Volts is applied across YZ. Assuming ideal diodes, the voltage measured across WX in Volts is
+
+      ![Nodes W on the left and X on the right. Top: diodes from W and from X both point to a middle node which goes to Y through 1 kΩ. Bottom: from Z, one diode points to W and one points to X. A 1 kΩ resistor joins W (+) and X (−)](fig:q-gate2013-q31)
+    options:
+      - {label: A, md: '$\sin\omega t$'}
+      - {label: B, md: '$(\sin\omega t + |\sin\omega t|)/2$'}
+      - {label: C, md: '$(\sin\omega t - |\sin\omega t|)/2$'}
+      - {label: D, md: '0 for all $t$', correct: true}
+    solution: |
+      **Idea used:** look at which diodes conduct in each half cycle, and use the symmetry of W and X.
+
+      1. **Y positive, Z negative:** the top diodes point towards Y and the bottom ones away from Z. All four are reverse biased. No current flows, so the WX resistor has 0 V.
+      2. **Z positive, Y negative:** current goes from Z through both bottom diodes to W and to X, and from W and X through both top diodes to Y. All four conduct.
+      3. With ideal diodes, W and X are then both at the voltage of Z. So the voltage between them is 0.
+
+      In both half cycles the voltage across WX is 0.
+
+      **Answer: (D) 0 for all $t$.**
+  - n: 33
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps13-zbus
+    status: UNVERIFIED
+    stem: |
+      For a power system network with $n$ nodes, $Z_{33}$ of its bus impedance matrix is $j0.5$ per unit. The voltage at node 3 is $1.3\angle{-10^\circ}$ per unit. If a capacitor having reactance of $-j3.5$ per unit is now added to the network between node 3 and
+      the reference node, the current drawn by the capacitor per unit is
+    options:
+      - {label: A, md: '$0.325\angle{-100^\circ}$'}
+      - {label: B, md: '$0.325\angle 80^\circ$'}
+      - {label: C, md: '$0.371\angle{-100^\circ}$'}
+      - {label: D, md: '$0.433\angle 80^\circ$', correct: true}
+    solution: |
+      **Idea used:** $Z_{33}$ is the Thevenin impedance seen at bus 3, and the voltage before the change is the Thevenin voltage.
+
+      1. Total impedance: $j0.5 - j3.5 = -j3 = 3\angle{-90^\circ}$.
+      2. $I = \dfrac{1.3\angle{-10^\circ}}{3\angle{-90^\circ}} = 0.433\angle 80^\circ$ pu.
+
+      **Trap:** (A) and (B) use $|0.5 + 3.5| = 4$. The two reactances have opposite signs, so they **subtract**.
+
+      **Quick check:** a capacitor current must lead the voltage by 90°: $-10^\circ + 90^\circ = 80^\circ$. This removes (A) and (C).
+
+      **Answer: (D).**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ef2-dielectrics
+    status: UNVERIFIED
+    stem: |
+      A dielectric slab with 500 mm × 500 mm cross-section is 0.4 m long. The slab is subjected to a uniform electric field of $\mathbf{E} = 6\mathbf{a}_x + 8\mathbf{a}_y$ kV/mm. The relative permittivity of the dielectric material is equal to 2. The value of
+      constant $\varepsilon_0$ is $8.85 \times 10^{-12}$ F/m. The energy stored in the dielectric in Joules is
+    options:
+      - {label: A, md: '$8.85 \times 10^{-11}$'}
+      - {label: B, md: '$8.85 \times 10^{-5}$'}
+      - {label: C, md: '88.5', correct: true}
+      - {label: D, md: '885'}
+    solution: |
+      **Idea used:** energy per cubic metre is $\frac{1}{2}\varepsilon E^2$. Multiply by the volume.
+
+      1. Size of the field: $\sqrt{6^2 + 8^2} = 10$ kV/mm.
+      2. In V/m: $10 \times 10^3 \times 10^3 = 10^7$ V/m. So $E^2 = 10^{14}$.
+      3. Energy per m³: $\frac{1}{2} \times 2 \times 8.85 \times 10^{-12} \times 10^{14} = 885$ J/m³.
+      4. Volume: $0.5 \times 0.5 \times 0.4 = 0.1$ m³.
+      5. Energy: $885 \times 0.1 = 88.5$ J.
+
+      **Trap:** (D) 885 forgets the volume.
+
+      **Answer: (C) 88.5 J.**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad3-flip-flops
+    status: UNVERIFIED
+    stem: |
+      The clock frequency applied to the digital circuit shown in the figure below is 1 kHz. If the initial state of the output Q of the flip-flop is '0', then the frequency of the output waveform Q in kHz is
+
+      ![Q and Q-bar both feed an XOR gate and an XNOR gate. The two gate outputs go to a NAND gate whose output X is the T input of a clocked T flip-flop](fig:q-gate2013-q37)
+    options:
+      - {label: A, md: '0.25'}
+      - {label: B, md: '0.5', correct: true}
+      - {label: C, md: '1'}
+      - {label: D, md: '2'}
+    solution: |
+      **Idea used:** $Q$ and $\bar Q$ are always different. So the outputs of the first two gates never change.
+
+      1. XOR of two different values: 1.
+      2. XNOR of two different values: 0.
+      3. NAND of 1 and 0: $X = 1$. So $T = 1$ always.
+      4. With $T = 1$ the output toggles at every clock pulse. One full cycle of Q needs two clocks.
+      5. Frequency of Q: $\dfrac{1}{2} = 0.5$ kHz.
+
+      **Answer: (B) 0.5 kHz.**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad4-logic-families
+    status: UNVERIFIED
+    stem: |
+      In the circuit shown below, $Q_1$ has negligible collector-to-emitter saturation voltage and the diode drops negligible voltage across it under forward bias. If $V_{cc}$ is +5 V, X and Y are digital signals with 0 V as logic 0 and $V_{cc}$ as logic 1,
+      then the Boolean expression for Z is
+
+      ![NPN transistor Q1 with input X through R2, emitter grounded, collector to +Vcc through R1. The collector is the output Z. A diode has its anode at Z and its cathode at Y](fig:q-gate2013-q38)
+    options:
+      - {label: A, md: '$XY$'}
+      - {label: B, md: '$\overline{X}Y$', correct: true}
+      - {label: C, md: '$X\overline{Y}$'}
+      - {label: D, md: '$\overline{XY}$'}
+    solution: |
+      **Idea used:** Z is pulled up by $R_1$. Two things can pull it down to 0 V: the transistor (when X = 1) and the diode (when Y = 0).
+
+      | X | Y | Transistor | Diode | Z |
+      |---|---|---|---|---|
+      | 0 | 0 | off | conducts to Y = 0 V | 0 |
+      | 0 | 1 | off | no current | 1 |
+      | 1 | 0 | on | – | 0 |
+      | 1 | 1 | on | reverse biased | 0 |
+
+      Z is 1 only when X = 0 and Y = 1: $Z = \overline{X}Y$.
+
+      **Answer: (B).**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    status: UNVERIFIED
+    stem: |
+      In the circuit shown below the op-amps are ideal. Then $V_{out}$ in Volts is
+
+      ![First op-amp: −2 V through 1 kΩ to the inverting input, 1 kΩ feedback, +1 V through 1 kΩ to the non-inverting input. Its output goes to the non-inverting input of a second op-amp, which has 1 kΩ feedback and 1 kΩ from the inverting input to ground](fig:q-gate2013-q39)
+    options:
+      - {label: A, md: '4'}
+      - {label: B, md: '6'}
+      - {label: C, md: '8', correct: true}
+      - {label: D, md: '10'}
+    solution: |
+      **Idea used:** solve one stage at a time. No current enters an op-amp input.
+
+      1. First op-amp: no current in the 1 kΩ at the + input, so $V_+ = +1$ V. The − input is also at 1 V.
+      2. Current through the input 1 kΩ, from the −2 V side towards the node: $\dfrac{-2 - 1}{1\text{k}} = -3$ mA.
+      3. The same current flows through the feedback resistor: $V_{o1} = 1 - (-3 \times 1) = 4$ V.
+      4. Second op-amp: non-inverting, gain $1 + \dfrac{1}{1} = 2$.
+      5. $V_{out} = 2 \times 4 = 8$ V.
+
+      **By superposition:** $V_{o1} = -1 \times (-2) + 2 \times 1 = 4$ V. The same.
+
+      **Answer: (C) 8.**
+  - n: 42
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec7-series
+    status: UNVERIFIED
+    stem: |
+      Two magnetically uncoupled inductive coils have Q factors $q_1$ and $q_2$ at the chosen operating frequency. Their respective resistances are $R_1$ and $R_2$. When connected in series, their effective Q factor at the same operating frequency is
+    options:
+      - {label: A, md: '$q_1R_1 + q_2R_2$'}
+      - {label: B, md: '$q_1/R_1 + q_2/R_2$'}
+      - {label: C, md: '$(q_1R_1 + q_2R_2)/(R_1 + R_2)$', correct: true}
+      - {label: D, md: '$q_1R_2 + q_2R_1$'}
+    solution: |
+      **Idea used:** Q of a coil is $\dfrac{\omega L}{R}$. In series, the reactances add and the resistances add.
+
+      1. $\omega L_1 = q_1R_1$ and $\omega L_2 = q_2R_2$.
+      2. Total reactance: $q_1R_1 + q_2R_2$. Total resistance: $R_1 + R_2$.
+      3. $Q = \dfrac{q_1R_1 + q_2R_2}{R_1 + R_2}$.
+
+      **Quick check:** Q has no unit, and two equal coils must give the same Q. Only (C) has no unit.
+
+      **Answer: (C).**
+  - n: 45
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em6-slip-power
+    status: UNVERIFIED
+    stem: |
+      A 4-pole induction motor, supplied by a slightly unbalanced three-phase 50 Hz source, is rotating at 1440 rpm. The electrical frequency in Hz of the induced negative sequence current in the rotor is
+    options:
+      - {label: A, md: '100'}
+      - {label: B, md: '98', correct: true}
+      - {label: C, md: '52'}
+      - {label: D, md: '48'}
+    solution: |
+      **Idea used:** the negative sequence field turns **backwards** at synchronous speed. The rotor goes forward, so their speeds add.
+
+      1. Synchronous speed: $\dfrac{120 \times 50}{4} = 1500$ rpm.
+      2. Relative speed of the rotor and the backward field: $1500 + 1440 = 2940$ rpm.
+      3. Frequency: $\dfrac{P \times N}{120} = \dfrac{4 \times 2940}{120} = 98$ Hz.
+
+      **With slip:** $s = 0.04$, and the frequency is $(2 - s)f = 1.96 \times 50 = 98$ Hz.
+
+      **Answer: (B) 98 Hz.**
+  - n: 50
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-solution
+    status: UNVERIFIED
+    stem: |
+      **Common Data for Questions 50 and 51:** The state variable formulation of a system is given as
+
+      $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} -2 & 0 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \end{bmatrix}u, \quad x_1(0) = 0,\ x_2(0) = 0 \text{ and } y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
+
+      The system is
+    options:
+      - {label: A, md: 'controllable but not observable', correct: true}
+      - {label: B, md: 'not controllable but observable'}
+      - {label: C, md: 'both controllable and observable'}
+      - {label: D, md: 'both not controllable and not observable'}
+    solution: |
+      **Idea used:** when $A$ is diagonal with different values, just look. Every state must get the input (no zero in $B$) to be controllable. Every state must reach the output (no zero in $C$) to be observable.
+
+      1. $B = \begin{bmatrix} 1 \\ 1 \end{bmatrix}$ has no zero: **controllable**.
+      2. $C = \begin{bmatrix} 1 & 0 \end{bmatrix}$ has a zero for $x_2$: the output never shows $x_2$. **Not observable**.
+
+      **With the matrices:** $\begin{vmatrix} 1 & -2 \\ 1 & -1 \end{vmatrix} = -1 + 2 = 1 \ne 0$ (controllable). $\begin{vmatrix} 1 & 0 \\ -2 & 0 \end{vmatrix} = 0$ (not observable).
+
+      **Answer: (A).**
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-solution
+    status: UNVERIFIED
+    stem: |
+      **Common Data for Questions 50 and 51:** The state variable formulation of a system is given as
+
+      $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} -2 & 0 \\ 0 & -1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 1 \\ 1 \end{bmatrix}u, \quad x_1(0) = 0,\ x_2(0) = 0 \text{ and } y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
+
+      The response $y(t)$ to a unit step input is
+    options:
+      - {label: A, md: '$\dfrac{1}{2} - \dfrac{1}{2}e^{-2t}$', correct: true}
+      - {label: B, md: '$1 - \dfrac{1}{2}e^{-2t} - \dfrac{1}{2}e^{-t}$'}
+      - {label: C, md: '$e^{-2t} - e^{-t}$'}
+      - {label: D, md: '$1 - e^{-t}$'}
+    solution: |
+      **Idea used:** $y = x_1$, and the first line of the matrix equation has only $x_1$. So solve one simple equation.
+
+      1. $\dot x_1 = -2x_1 + 1$, with $x_1(0) = 0$.
+      2. Final value: $\dot x_1 = 0$, so $x_1 = \dfrac{1}{2}$.
+      3. Time constant $\dfrac{1}{2}$ s, start at 0: $y = \dfrac{1}{2}\left(1 - e^{-2t}\right)$.
+
+      **Quick check:** the output cannot contain $e^{-t}$, because $x_2$ never reaches it. Only (A) is without $e^{-t}$.
+
+      **Answer: (A).**
+  - n: 52
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps9-nr
+    status: UNVERIFIED
+    stem: |
+      **Statement for Linked Answer Questions 52 and 53:** In the following network, the voltage magnitudes at all buses are equal to 1 p.u., the voltage phase angles are very small, and the line resistances are negligible. All the line reactances are equal to
+      $j1$ Ω.
+
+      ![Three buses in a triangle, each line j1 Ω. Bus 1 is the slack bus with a generator, bus 2 has a generator giving P2 = 0.1 pu, bus 3 has a load P3 = 0.2 pu](fig:q-gate2013-q52)
+
+      The voltage phase angles in rad at buses 2 and 3 are
+    options:
+      - {label: A, md: '$\theta_2 = -0.1,\ \theta_3 = -0.2$'}
+      - {label: B, md: '$\theta_2 = 0,\ \theta_3 = -0.1$', correct: true}
+      - {label: C, md: '$\theta_2 = 0.1,\ \theta_3 = 0.1$'}
+      - {label: D, md: '$\theta_2 = 0.1,\ \theta_3 = 0.2$'}
+    solution: |
+      **Idea used:** with small angles and voltages of 1 pu, the power in a line is simply $\dfrac{\theta_i - \theta_j}{X}$ (DC load flow). Here $X = 1$. The slack bus has $\theta_1 = 0$.
+
+      1. Bus 2 sends out 0.1: $(\theta_2 - 0) + (\theta_2 - \theta_3) = 0.1$, so $2\theta_2 - \theta_3 = 0.1$.
+      2. Bus 3 takes in 0.2: $(\theta_3 - 0) + (\theta_3 - \theta_2) = -0.2$, so $2\theta_3 - \theta_2 = -0.2$.
+      3. From the first: $\theta_3 = 2\theta_2 - 0.1$. Put it in the second: $4\theta_2 - 0.2 - \theta_2 = -0.2$.
+      4. $\theta_2 = 0$ and $\theta_3 = -0.1$ rad.
+
+      **By elimination:** bus 3 is a load bus, so its angle must be negative: (C) and (D) are out. (A) in the first equation: $-0.2 + 0.2 = 0 \ne 0.1$. (B): $0 + 0.1 = 0.1$, correct.
+
+      **Answer: (B).**
+  - n: 53
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps9-nr
+    status: UNVERIFIED
+    stem: |
+      **Statement for Linked Answer Questions 52 and 53:** In the following network, the voltage magnitudes at all buses are equal to 1 p.u., the voltage phase angles are very small, and the line resistances are negligible. All the line reactances are equal to
+      $j1$ Ω.
+
+      ![Three buses in a triangle, each line j1 Ω. Bus 1 is the slack bus with a generator, bus 2 has a generator giving P2 = 0.1 pu, bus 3 has a load P3 = 0.2 pu](fig:q-gate2013-q53-s)
+
+      If the base impedance and the line-to-line base voltage are 100 Ω and 100 kV, respectively, then the real power in MW delivered by the generator connected at the slack bus is
+    options:
+      - {label: A, md: '−10'}
+      - {label: B, md: '0'}
+      - {label: C, md: '10', correct: true}
+      - {label: D, md: '20'}
+    solution: |
+      **Idea used:** the lines have no resistance, so there is no loss. Generation = load.
+
+      1. Load: 0.2 pu. Bus 2 gives 0.1 pu. So the slack bus gives $0.2 - 0.1 = 0.1$ pu.
+      2. Base power: $\dfrac{V^2}{Z} = \dfrac{(100\ \text{kV})^2}{100\ \Omega} = 100$ MVA.
+      3. Power: $0.1 \times 100 = 10$ MW.
+
+      **Answer: (C) 10 MW.**
+  - n: 56
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-idioms
+    status: UNVERIFIED
+    stem: |
+      They were requested not to **quarrel** with others.
+
+      Which one of the following options is the closest in meaning to the word **quarrel**?
+    options:
+      - {label: A, md: 'make out'}
+      - {label: B, md: 'call out'}
+      - {label: C, md: 'dig out'}
+      - {label: D, md: 'fall out', correct: true}
+    solution: |
+      **Idea used:** these are phrasal verbs (verb + small word). Learn each one with its meaning.
+
+      1. **Fall out (with someone)** = quarrel and stop being friends: "He fell out with his brother over money."
+      2. *Make out* = manage to see or understand. *Call out* = shout, or challenge someone. *Dig out* = find after searching.
+
+      **Answer: (D) fall out.**
+  - n: 57
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    status: UNVERIFIED
+    stem: |
+      In the summer of 2012, in New Delhi, the mean temperature of Monday to Wednesday was 41 °C and of Tuesday to Thursday was 43 °C. If the temperature on Thursday was 15% higher than that of Monday, then the temperature in °C on Thursday was
+    options:
+      - {label: A, md: '40'}
+      - {label: B, md: '43'}
+      - {label: C, md: '46', correct: true}
+      - {label: D, md: '49'}
+    solution: |
+      **Idea used:** the two groups share Tuesday and Wednesday. So the difference of the sums is Thursday − Monday.
+
+      1. Monday + Tuesday + Wednesday $= 3 \times 41 = 123$.
+      2. Tuesday + Wednesday + Thursday $= 3 \times 43 = 129$.
+      3. Thursday − Monday $= 6$.
+      4. This is 15% of Monday: Monday $= \dfrac{6}{0.15} = 40$.
+      5. Thursday $= 40 + 6 = 46$ °C.
+
+      **Trap:** (A) 40 is Monday's temperature.
+
+      **Answer: (C) 46 °C.**
+  - n: 58
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-agreement-tense
+    status: UNVERIFIED
+    stem: |
+      Complete the sentence:
+
+      Dare ______________ mistakes.
+    options:
+      - {label: A, md: 'commit'}
+      - {label: B, md: 'to commit', correct: true}
+      - {label: C, md: 'committed'}
+      - {label: D, md: 'committing'}
+    solution: |
+      **Idea used:** *dare* can be a main verb or a helping verb.
+
+      1. In a positive sentence *dare* is a **main verb**, and it takes "to": "He dares **to speak** the truth."
+      2. This sentence is a positive order, "Have the courage to make mistakes." So: "Dare **to commit** mistakes."
+      3. Without "to" it is used in negatives and questions: "I dare **not go**." "Dare you **go**?"
+
+      **Answer: (B) to commit.**
+  - n: 59
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-agreement-tense
+    status: UNVERIFIED
+    stem: |
+      Choose the grammatically **CORRECT** sentence:
+    options:
+      - {label: A, md: 'Two and two add four.'}
+      - {label: B, md: 'Two and two become four.'}
+      - {label: C, md: 'Two and two are four.'}
+      - {label: D, md: 'Two and two make four.', correct: true}
+    solution: |
+      **Idea used:** this is a fixed way of speaking. In sums, English says that two numbers **make** a total.
+
+      1. "Two and two **make** four" is the standard expression.
+      2. *Add* needs "add **up to** four". *Become* means a change, which is not the idea here.
+      3. "Two and two **is** four" is also said (the sum taken as one thing), but "are four" is not the standard form.
+
+      **Answer: (D).**
+  - n: 60
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    status: UNVERIFIED
+    stem: |
+      **Statement:** You can always give me a ring whenever you need.
+
+      Which one of the following is the best inference from the above statement?
+    options:
+      - {label: A, md: 'Because I have a nice caller tune.'}
+      - {label: B, md: 'Because I have a better telephone facility.'}
+      - {label: C, md: 'Because a friend in need is a friend indeed.', correct: true}
+      - {label: D, md: 'Because you need not pay towards the telephone bills when you give me a ring.'}
+    solution: |
+      **Idea used:** find the message behind the words. "Give me a ring" = phone me. "Whenever you need" = I am ready to help you.
+
+      1. The speaker offers help in time of need. The proverb "a friend in need is a friend indeed" (a true friend helps when you are in trouble) says the same.
+      2. (A), (B) and (D) talk about the telephone, not about the offer of help.
+
+      **Answer: (C).**
+  - n: 61
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: prob-counting-basics
+    status: UNVERIFIED
+    stem: |
+      What is the chance that a leap year, selected at random, will contain 53 Saturdays?
+    options:
+      - {label: A, md: '2/7', correct: true}
+      - {label: B, md: '3/7'}
+      - {label: C, md: '1/7'}
+      - {label: D, md: '5/7'}
+    solution: |
+      **Idea used:** take away the full weeks and look at the days left over.
+
+      1. A leap year has 366 days $= 52$ weeks $+ 2$ days.
+      2. The 52 weeks hold 52 Saturdays. A 53rd comes only if one of the 2 extra days is a Saturday.
+      3. The 2 extra days follow each other. There are 7 possible pairs: Sun-Mon, Mon-Tue, Tue-Wed, Wed-Thu, Thu-Fri, **Fri-Sat**, **Sat-Sun**.
+      4. Two of them contain a Saturday: probability $\dfrac{2}{7}$.
+
+      **Remember:** for an ordinary year (1 extra day) it is 1/7.
+
+      **Answer: (A) 2/7.**
+  - n: 62
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    status: UNVERIFIED
+    stem: |
+      **Statement:** There were different streams of freedom movements in colonial India carried out by the moderates, liberals, radicals, socialists, and so on.
+
+      Which one of the following is the best inference from the above statement?
+    options:
+      - {label: A, md: 'The emergence of nationalism in colonial India led to our Independence.'}
+      - {label: B, md: 'Nationalism in India emerged in the context of colonialism.'}
+      - {label: C, md: 'Nationalism in India is homogeneous.'}
+      - {label: D, md: 'Nationalism in India is heterogeneous.', correct: true}
+    solution: |
+      **Idea used:** an inference must come from the statement itself, not from what we know about history.
+
+      1. The statement says one thing: there were **many different** streams.
+      2. *Heterogeneous* = made of different kinds. So (D) follows.
+      3. *Homogeneous* = all of the same kind. (C) is the opposite.
+      4. (A) and (B) may be true in history, but the statement does not say how nationalism began or what it led to.
+
+      **Answer: (D).**
+  - n: 63
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    status: UNVERIFIED
+    stem: |
+      The set of values of $p$ for which the roots of the equation $3x^2 + 2x + p(p - 1) = 0$ are of opposite sign is
+    options:
+      - {label: A, md: '$(-\infty, 0)$'}
+      - {label: B, md: '$(0, 1)$', correct: true}
+      - {label: C, md: '$(1, \infty)$'}
+      - {label: D, md: '$(0, \infty)$'}
+    solution: |
+      **Idea used:** two numbers have opposite signs when their product is negative. The product of the roots of $ax^2 + bx + c = 0$ is $\dfrac{c}{a}$.
+
+      1. Product: $\dfrac{p(p - 1)}{3} < 0$, so $p(p - 1) < 0$.
+      2. This needs $p$ positive and $p - 1$ negative: $0 < p < 1$.
+
+      **Test a value:** $p = 0.5$: $0.5 \times (-0.5) = -0.25$, negative. $p = 2$: $2 \times 1 = 2$, positive, which removes (C) and (D).
+
+      **Answer: (B) (0, 1).**
+  - n: 64
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-speed
+    status: UNVERIFIED
+    stem: |
+      A car travels 8 km in the first quarter of an hour, 6 km in the second quarter and 16 km in the third quarter. The average speed of the car in km per hour over the entire journey is
+    options:
+      - {label: A, md: '30'}
+      - {label: B, md: '36'}
+      - {label: C, md: '40', correct: true}
+      - {label: D, md: '24'}
+    solution: |
+      **Idea used:** average speed = total distance ÷ total time.
+
+      1. Distance: $8 + 6 + 16 = 30$ km.
+      2. Time: three quarters of an hour $= \dfrac{3}{4}$ h.
+      3. Speed: $30 \div \dfrac{3}{4} = 40$ km/h.
+
+      **Trap:** (A) 30 takes the time as one full hour.
+
+      **Answer: (C) 40 km/h.**
+  - n: 65
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-series
+    status: UNVERIFIED
+    stem: |
+      Find the sum to $n$ terms of the series $10 + 84 + 734 + \dots$
+    options:
+      - {label: A, md: '$\dfrac{9(9^n + 1)}{10} + 1$'}
+      - {label: B, md: '$\dfrac{9(9^n - 1)}{8} + 1$'}
+      - {label: C, md: '$\dfrac{9(9^n - 1)}{8} + n$'}
+      - {label: D, md: '$\dfrac{9(9^n - 1)}{8} + n^2$', correct: true}
+    solution: |
+      **Idea used:** test the options with small $n$. The sum of 1 term must be 10, and of 2 terms 94.
+
+      1. $n = 1$: (A) $\dfrac{9 \times 10}{10} + 1 = 10$. (B), (C), (D): $\dfrac{9 \times 8}{8} + 1 = 10$. All fit, so go on.
+      2. $n = 2$: $9^2 = 81$. $\dfrac{9 \times 80}{8} = 90$. (B) 91, (C) 92, (D) $90 + 4 = 94$. (A): $\dfrac{9 \times 82}{10} + 1 = 74.8$.
+      3. Only (D) gives 94.
+
+      **How it is built:** $10 = 9 + 1$, $84 = 81 + 3$, $734 = 729 + 5$. The powers of 9 add to $\dfrac{9(9^n - 1)}{8}$, and the odd numbers $1 + 3 + 5 + \dots$ add to $n^2$.
 
       **Answer: (D).**

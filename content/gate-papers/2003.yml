@@ -6,9 +6,10 @@
 #   and two that APSC copied word for word, now sources of the APSC questions: Q39 (APGCL 2023 Q93), Q75 (APGCL 2023 Q53).
 # Written in Dec 2026 with drawn figures: Q9 (P is drawn straight above Q, so they are at the same field current) and
 #   Q19 (the complement bars are clear in the GATE Forum copy).
-# Left out: Q66, Q68 (complement bars lost in our copy); Q28, Q41, Q84 (options are drawings; Q86 is written in Power Electronics Ch3, questions-2.yml); Q31 (the source frequency is not given);
-#   Q32, Q34, Q36, Q37, Q43, Q63, Q67, Q85 (circuits too involved to describe safely); Q69 and Q79 (no option is right
-#   with the printed numbers); Q73 (the printed options lost their minus signs).
+# Read again from an enlarged copy on 24 Dec 2026 and added with drawn figures: Q31, Q32, Q34, Q36, Q37, Q41, Q43, Q46, Q63,
+#   Q66, Q67, Q68, Q69, Q73, Q84, Q85. Where our copy has a misprint, the question has a note.
+# Left out: Q28 (options are drawings; Q86 is written in Power Electronics Ch3, questions-2.yml);
+#   Q79 (two options are printed the same in our copy).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: Q20, Q70.
 paper: {source: GATE-2003, q_prefix: "", key_prefix: gate2003, title: "GATE EE 2003"}
 questions:
@@ -1182,7 +1183,7 @@ questions:
       With reference to the output waveform given in the figure of the previous question, the output of the converter will
       be free from the 5th harmonic when
 
-      ![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88)
+      ![The same quasi-square output as the previous question: pulses of width alpha in each half cycle](fig:q-gate2003-88-s)
     options:
       - {label: A, md: 'α = 72°', correct: true}
       - {label: B, md: 'α = 36°'}
@@ -1216,5 +1217,500 @@ questions:
 
       1. At 40 Hz: $N_s = 2400$ rpm.
       2. Half the rated slip $= 2.5\%$: $N = 2400 \times 0.975 = $ **2340 rpm**.
+
+      **Answer: (C).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec6-phasors
+    status: REVIEWED
+    key_note: 'Our copy prints option (c) as 3.18 mH and does not give the frequency. At 50 Hz the answer is 31.8 mH, so the decimal point is misplaced in our copy; it is corrected here and "Take 50 Hz" is added.'
+    stem: |
+      In the circuit of the figure, the magnitudes of $V_L$ and $V_C$ are twice that of $V_R$. The inductance of the coil is (Take 50 Hz.)
+
+      ![A source of 5 V at angle 0 in series with R = 5 ohm, a capacitor C with voltage V_C and a coil L with voltage V_L](fig:q-gate2003-q31)
+    options:
+      - {label: A, md: '2.14 mH'}
+      - {label: B, md: '5.30 H'}
+      - {label: C, md: '31.8 mH', correct: true}
+      - {label: D, md: '1.32 H'}
+    solution: |
+      **Idea used:** in a series circuit $V_L$ and $V_C$ point in opposite directions. When they are equal, they cancel, and the circuit is in **resonance**.
+
+      1. $V_L = V_C$, so the whole source voltage is across R: $V_R = 5$ V.
+      2. Current: $I = \dfrac{5}{5} = 1$ A.
+      3. $V_L = 2V_R = 10$ V.
+      4. $X_L = \dfrac{10}{1} = 10$ Ω.
+      5. $L = \dfrac{X_L}{2\pi f} = \dfrac{10}{314} = 0.0318$ H $= 31.8$ mH.
+
+      **Without a calculator:** $\dfrac{1}{314} = 3.18\times10^{-3}$ is worth remembering. Multiply by 10.
+
+      **Trap:** do not add the voltages as numbers (5 = V + 2V + 2V). They are phasors.
+
+      **Answer: (C).**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec2-kirchhoffs-laws
+    status: REVIEWED
+    stem: |
+      In the figure, the potential difference between points P and Q is
+
+      ![P and Q are joined through a 2 A source (arrow from P to Q). From P, 2 ohm goes to the middle top node and 8 ohm to the middle bottom node. From Q, 4 ohm goes to the middle top node and 6 ohm to the middle bottom node. A 10 V source is between the two middle nodes, positive at the top](fig:q-gate2003-q32)
+    options:
+      - {label: A, md: '12 V'}
+      - {label: B, md: '10 V'}
+      - {label: C, md: '−6 V', correct: true}
+      - {label: D, md: '8 V'}
+    solution: |
+      **Idea used:** take the bottom of the 10 V source as 0 V. Then the top middle node is at 10 V, and P and Q each need only **one** KCL equation.
+
+      1. At P (2 A leaves through the current source): $\dfrac{V_P - 10}{2} + \dfrac{V_P}{8} + 2 = 0$.
+      2. Multiply by 8: $4V_P - 40 + V_P + 16 = 0$.
+      3. $5V_P = 24$, so $V_P = 4.8$ V.
+      4. At Q (2 A enters): $\dfrac{V_Q - 10}{4} + \dfrac{V_Q}{6} - 2 = 0$.
+      5. Multiply by 12: $3V_Q - 30 + 2V_Q - 24 = 0$.
+      6. $5V_Q = 54$, so $V_Q = 10.8$ V.
+      7. $V_P - V_Q = 4.8 - 10.8 = -6$ V.
+
+      **Second way (superposition):** the 10 V source alone gives $V_P = 8$ V and $V_Q = 6$ V. The 2 A alone gives $V_P = -2 \times (2 \parallel 8) = -3.2$ V and $V_Q = +2 \times (4 \parallel 6) = 4.8$ V. Totals: 4.8 V and 10.8 V. The same.
+
+      **Trap:** the current source takes current **out of** P, so P goes down and Q goes up. The difference is negative.
+
+      **Answer: (C).**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec3-mesh
+    status: REVIEWED
+    stem: |
+      In the figure, the value of R is
+
+      ![A 100 V source delivers 10 A into the left node and a 40 V source delivers 5 A into the right node. R joins the two nodes at the top. 14 ohm goes from the left node to the middle node, 1 ohm from the middle node to the right node, and 2 ohm from the middle node to the bottom wire](fig:q-gate2003-q34)
+    options:
+      - {label: A, md: '10 Ω'}
+      - {label: B, md: '18 Ω'}
+      - {label: C, md: '24 Ω'}
+      - {label: D, md: '12 Ω', correct: true}
+    solution: |
+      **Idea used:** both sources send their current back through the bottom wire. The only way down is the 2 Ω. So its current is known at once.
+
+      1. Current in the 2 Ω: $10 + 5 = 15$ A.
+      2. Voltage of the middle node: $15 \times 2 = 30$ V.
+      3. Current in the 14 Ω: $\dfrac{100 - 30}{14} = 5$ A.
+      4. The 100 V source gives 10 A, so the current in R is $10 - 5 = 5$ A.
+      5. Voltage across R: $100 - 40 = 60$ V.
+      6. $R = \dfrac{60}{5} = 12$ Ω.
+
+      **Quick check at the right node:** 5 A comes through R and 5 A from the 40 V source, together 10 A. The current in the 1 Ω is $\dfrac{40 - 30}{1} = 10$ A. Correct.
+
+      **Answer: (D).**
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec5-initial-final
+    status: REVIEWED
+    stem: |
+      In the circuit shown in the figure, the switch S is closed at time $t = 0$. The voltage across the inductance at $t = 0^+$ is
+
+      ![A 10 V source, switch S and 3 ohm in series feed three parallel branches: 4 F in series with 4 ohm, 4 ohm, and 4 H](fig:q-gate2003-q36)
+    options:
+      - {label: A, md: '2 V'}
+      - {label: B, md: '4 V', correct: true}
+      - {label: C, md: '−6 V'}
+      - {label: D, md: '8 V'}
+    solution: |
+      **Idea used:** at $t = 0^+$ an uncharged capacitor acts like a **short circuit** (its voltage is still 0). An inductor with no current acts like an **open circuit** (its current is still 0).
+
+      1. Before closing, nothing is energised: capacitor voltage 0, inductor current 0.
+      2. At $0^+$: the 4 F is a wire and the 4 H is open.
+      3. What is left: 3 Ω in series with $4 \parallel 4 = 2$ Ω.
+      4. Voltage across the parallel part: $10 \times \dfrac{2}{3 + 2} = 4$ V.
+      5. The inductor is across this part, so $v_L(0^+) = 4$ V.
+
+      **Trap:** "open circuit" means no **current** in the inductor. Its voltage is not zero; it takes whatever voltage is there.
+
+      **Answer: (B).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec10-parameters
+    status: REVIEWED
+    stem: |
+      The h-parameters for a two-port network are defined by $\begin{bmatrix} E_1 \\ I_2 \end{bmatrix} = \begin{bmatrix} h_{11} & h_{12} \\ h_{21} & h_{22} \end{bmatrix}\begin{bmatrix} I_1 \\ E_2 \end{bmatrix}$. For the two-port network shown in the figure, the value of $h_{12}$ is given by
+
+      ![From port 1: 4 ohm in series, 2 ohm across, 2 ohm in series, 4 ohm across, 2 ohm in series to port 2](fig:q-gate2003-q37)
+    options:
+      - {label: A, md: '0.125'}
+      - {label: B, md: '0.167'}
+      - {label: C, md: '0.625'}
+      - {label: D, md: '0.25', correct: true}
+    solution: |
+      **Idea used:** $h_{12} = \dfrac{E_1}{E_2}$ with $I_1 = 0$. So leave port 1 open, put $E_2$ on port 2, and use the voltage divider twice.
+
+      1. Port 1 is open: no current in the left 4 Ω, so $E_1$ is the voltage across the left shunt 2 Ω.
+      2. Seen from the 4 Ω shunt, the left side is $2 + 2 = 4$ Ω. In parallel with the 4 Ω it is $4 \parallel 4 = 2$ Ω.
+      3. Voltage at that node: $E_2 \times \dfrac{2}{2 + 2} = \dfrac{E_2}{2}$.
+      4. Voltage across the left 2 Ω: $\dfrac{E_2}{2} \times \dfrac{2}{2 + 2} = \dfrac{E_2}{4}$.
+      5. $h_{12} = \dfrac{1}{4} = 0.25$.
+
+      **Trap:** the 4 Ω at port 1 carries no current, so it drops no voltage. Do not include it in the divider.
+
+      **Answer: (D).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em3-principle
+    status: REVIEWED
+    stem: |
+      The figure shows an ideal single-phase transformer. The primary and secondary coils are wound on the core as shown. Turns ratio $\left(\dfrac{N_1}{N_2}\right) = 2$. The correct phasors of voltages $E_1$, $E_2$, currents $I_1$, $I_2$ and core flux $\Phi$ are as shown in
+
+      ![A core with coil N1 on the left limb and coil N2 on the right limb. I1 enters the top of N1 and passes over the front of the limb first. I2 leaves the top of N2 to the load. The flux is marked clockwise](fig:q-gate2003-q41)
+
+      ![Four phasor diagrams. A: E1, E2, I1, I2 all upwards, flux to the right. B: E1, E2, I1, I2 all upwards, flux to the left. C: E1 and I1 up, E2 and I2 down, flux to the left. D: E1 and I1 up, E2 and I2 down, flux to the right](fig:q-gate2003-q41-2)
+    options:
+      - {label: A, md: 'Fig. A', correct: true}
+      - {label: B, md: 'Fig. B'}
+      - {label: C, md: 'Fig. C'}
+      - {label: D, md: 'Fig. D'}
+    solution: |
+      **Idea used:** two separate facts decide the figure. First, $e = N\dfrac{d\phi}{dt}$: the voltage that drives the flux **leads** the flux by 90°. Second, the winding directions tell us whether $E_2$ is in phase with $E_1$ or opposite.
+
+      1. **Flux and $E_1$.** With $E_1$ marked as in the figure (the applied voltage), $e_1 = N_1\dfrac{d\phi}{dt}$. The derivative of a sine wave is 90° ahead. So $E_1$ leads $\Phi$ by 90°. If $E_1$ is drawn upwards, $\Phi$ is to the **right**. This removes B and C.
+      2. **$E_2$ against $E_1$.** $I_1$ enters N1 at the top and makes the flux go up in the left limb, that is clockwise round the core.
+      3. By Lenz's law, $I_2$ must make a flux against this one. With the winding shown, a current that leaves N2 at its **top** terminal does exactly that.
+      4. So the top terminal of N2 is positive at the same time as the top terminal of N1. $E_2$ is **in phase** with $E_1$.
+      5. The load is a resistor, so $I_2$ is in phase with $E_2$. In an ideal transformer $I_1$ balances $I_2$, so $I_1$ is also in phase.
+      6. Sizes: $E_2 = \dfrac{E_1}{2}$ and $I_2 = 2I_1$. Fig. A shows this.
+
+      **Quick elimination:** the flux must **lag** $E_1$ by 90°. Only A and D have this. Then the directions of the windings give A.
+
+      **Trap:** many books draw $E_1$ and $E_2$ opposite to $V_1$ (with $e = -N\,d\phi/dt$). Here $E_1$ is marked as the applied voltage, so it leads the flux.
+
+      **Answer: (A).**
+  - n: 43
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em4-connections
+    status: REVIEWED
+    stem: |
+      The figure shows a Δ-Y connected 3-phase distribution transformer used to step down the voltage from 11000 V to 415 V line-to-line. It has two switches $S_1$ and $S_2$. Under normal conditions $S_1$ is closed and $S_2$ is open. Under certain special conditions $S_1$ is open and $S_2$ is closed. In such a case the magnitude of the voltage across the LV terminals $a$ and $c$ is
+
+      ![HV side: three windings in delta, between A and B, B and C, C and A. Supply line C comes through switch S1. Switch S2 joins the transformer terminal C to line B. LV side: three windings in star with terminals a, b, c](fig:q-gate2003-q43)
+    options:
+      - {label: A, md: '240 V'}
+      - {label: B, md: '480 V', correct: true}
+      - {label: C, md: '415 V'}
+      - {label: D, md: '0 V'}
+    solution: |
+      **Idea used:** find the voltage of each HV winding first. Each LV winding then has the same phase and $\dfrac{1}{45.8}$ of the size (11000 V across an HV winding gives 240 V in its LV winding).
+
+      1. Normal LV phase voltage: $\dfrac{415}{\sqrt3} = 240$ V.
+      2. $S_1$ open and $S_2$ closed: the transformer terminal C is now tied to line B. So only the voltage $V_{AB}$ is left.
+      3. Winding A–B: full voltage, $V_{AB} = 11000$ V.
+      4. Winding B–C: both ends are at B, so 0 V.
+      5. Winding C–A: this is now B–A, so its voltage is $-V_{AB}$: full size, **opposite** phase.
+      6. LV side: $V_a = 240$ V, $V_b = 0$, $V_c = -240$ V.
+      7. $V_{ac} = V_a - V_c = 240 - (-240) = 480$ V.
+
+      **Why it matters:** a consumer connected between $a$ and $c$ gets 480 V in place of 415 V. This is a real danger of running a delta–star transformer with one HV line lost.
+
+      **Trap:** taking the two phase voltages at 120° gives 415 V. After switching, they are at 180°.
+
+      **Answer: (B).**
+  - n: 46
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em5-energy
+    status: REVIEWED
+    key_note: 'In our copy the third column is also headed "cda". The two rotor columns must be the two halves of the rotor, so the third one is "abc", as written here.'
+    stem: |
+      When stator and rotor windings of a 2-pole rotating electrical machine are excited, each would produce a sinusoidal mmf distribution in the air gap with peak values $F_s$ and $F_r$ respectively. The rotor mmf lags the stator mmf by a space angle $\delta$ at any instant as shown in the figure. Thus, half of the stator and rotor surfaces will form one pole with the other half forming the second pole. Further, the direction of torque acting on the rotor can be clockwise or counter-clockwise.
+
+      ![Cross-section of the machine. On the stator: A at the bottom, B at the left, C at the top, D at the right. On the rotor: a at the lower left, b at the upper left, c at the upper right, d at the lower right. The stator mmf axis F_s points to the right. The rotor mmf axis F_r points to the right and down, at an angle delta clockwise from F_s](fig:q-gate2003-q46)
+
+      The following table gives four sets of statements as regards poles and torque. Select the correct set corresponding to the mmf axes as shown in the figure.
+
+      | | Stator surface ABC forms | Stator surface CDA forms | Rotor surface abc forms | Rotor surface cda forms | Torque is |
+      |---|---|---|---|---|---|
+      | (a) | North pole | South pole | North pole | South pole | Clockwise |
+      | (b) | South pole | North pole | North pole | South pole | Counter-clockwise |
+      | (c) | North pole | South pole | South pole | North pole | Counter-clockwise |
+      | (d) | South pole | North pole | South pole | North pole | Clockwise |
+    options:
+      - {label: A, md: 'Set (a)'}
+      - {label: B, md: 'Set (b)'}
+      - {label: C, md: 'Set (c)', correct: true}
+      - {label: D, md: 'Set (d)'}
+    solution: |
+      **Idea used:** a surface that flux **leaves** (into the air gap) is a north pole. A surface that flux **enters** is a south pole. And the rotor always turns so as to line up its mmf with the stator mmf.
+
+      1. **Stator.** $F_s$ points to the right. So the stator flux leaves the stator on the left, crosses the rotor, and enters the stator on the right.
+      2. The left half of the stator is ABC: it is a **north** pole. The right half is CDA: it is a **south** pole.
+      3. **Rotor.** $F_r$ points to the lower right. So the rotor flux leaves the rotor surface on that side.
+      4. That half of the rotor is cda: it is a **north** pole. The other half, abc, is a **south** pole.
+      5. **Torque.** $F_r$ lies clockwise from $F_s$. To line up with $F_s$, the rotor must turn **counter-clockwise**.
+      6. This is set (c).
+
+      **Quick check with poles:** the rotor north pole (lower right) is attracted by the stator south pole (right). So it moves up, that is counter-clockwise.
+
+      **Trap:** for the stator, the flux direction in the air gap and the pole name look "reversed": $F_s$ points **towards** the stator south pole.
+
+      **Answer: (C).**
+  - n: 63
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad5-diode-circuits
+    status: REVIEWED
+    stem: |
+      A voltage signal $10\sin\omega t$ is applied to the circuit with ideal diodes, as shown in the figure. The maximum and minimum values of the output waveform $V_{out}$ of the circuit are respectively
+
+      ![The input v_in feeds the output node through 10 kilo-ohm. Branch 1: a diode pointing up to the output node, in series with a 4 V battery (positive at the bottom) and 10 kilo-ohm. Branch 2: a diode pointing down from the output node, in series with a 4 V battery (positive at the top)](fig:q-gate2003-q63)
+    options:
+      - {label: A, md: '+10 V and −10 V'}
+      - {label: B, md: '+4 V and −4 V'}
+      - {label: C, md: '+7 V and −4 V'}
+      - {label: D, md: '+4 V and −7 V', correct: true}
+    solution: |
+      **Idea used:** take the two half cycles one by one. In each, see which diode conducts and draw the small circuit that is left.
+
+      **Positive half cycle**
+
+      1. The right diode conducts when the output tries to go above +4 V.
+      2. There is no resistor in that branch, so the output is held at exactly **+4 V**.
+
+      **Negative half cycle**
+
+      1. The left diode conducts when the output goes below −4 V.
+      2. That branch has a 10 kΩ. So the output is **not** held; it follows a divider.
+      3. At the negative peak, $v_{in} = -10$ V. The loop has 10 V and 4 V in opposition and 20 kΩ in total.
+      4. Current: $\dfrac{10 - 4}{20\ \text{k}\Omega} = 0.3$ mA.
+      5. Output: $-10 + 0.3 \times 10 = -7$ V.
+
+      **Without a calculator:** two equal resistors give the middle of −10 V and −4 V, which is −7 V.
+
+      **Trap:** (B) forgets the 10 kΩ in the left branch.
+
+      **Answer: (D).**
+  - n: 66
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad1-k-maps
+    status: REVIEWED
+    stem: |
+      The Boolean expression $\bar X Y \bar Z + \bar X \bar Y Z + X Y \bar Z + X \bar Y Z + X Y Z$ can be simplified to
+    options:
+      - {label: A, md: '$X\bar Z + \bar X Z + YZ$'}
+      - {label: B, md: '$XZ + \bar Y Z + Y\bar Z$', correct: true}
+      - {label: C, md: '$\bar X Y + YZ + XZ$'}
+      - {label: D, md: '$\bar X \bar Y + Y\bar Z + \bar X Z$'}
+    solution: |
+      **Idea used:** join terms that differ in only one letter. That letter drops out, because $A + \bar A = 1$. One term may be used more than once.
+
+      1. $\bar X Y \bar Z + X Y \bar Z = Y\bar Z$ (X drops out).
+      2. $\bar X \bar Y Z + X \bar Y Z = \bar Y Z$ (X drops out).
+      3. $X \bar Y Z + X Y Z = XZ$ (Y drops out). The term $X\bar Y Z$ is used a second time.
+      4. Sum: $XZ + \bar Y Z + Y\bar Z$.
+
+      **Quick check by numbers:** the expression has the minterms 2, 1, 6, 5, 7. It is 0 for 0, 3 and 4. Test XYZ = 011 (3) in the options: (A) gives $YZ = 1$, (C) gives $YZ = 1$, (D) gives $\bar X Z = 1$. All wrong. (B) gives 0. Correct.
+
+      **Exam tip:** testing one zero of the function is often faster than simplifying.
+
+      **Answer: (B).**
+  - n: 67
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad3-counters
+    status: REVIEWED
+    stem: |
+      The shift register shown in the figure is initially loaded with the bit pattern 1010. Subsequently the shift register is clocked, and with each clock pulse the pattern gets shifted by one bit position to the right. With each shift, the bit at the serial input is pushed to the left most position (msb). After how many clock pulses will the content of the shift register become 1010 again?
+
+      ![A 4-bit shift register holding 1, 0, 1, 0. The third and fourth bits go to one XOR gate. Its output and the second bit go to another XOR gate, whose output is the serial input](fig:q-gate2003-q67)
+    options:
+      - {label: A, md: '3'}
+      - {label: B, md: '7', correct: true}
+      - {label: C, md: '11'}
+      - {label: D, md: '15'}
+    solution: |
+      **Idea used:** new left bit = (2nd bit) XOR (3rd bit) XOR (4th bit). XOR of three bits is 1 when the number of 1s is **odd**. Then write the states one after another.
+
+      | Clock pulse | 2nd, 3rd, 4th bits before | New bit | Register |
+      |---|---|---|---|
+      | start | | | 1010 |
+      | 1 | 0, 1, 0 | 1 | 1101 |
+      | 2 | 1, 0, 1 | 0 | 0110 |
+      | 3 | 1, 1, 0 | 0 | 0011 |
+      | 4 | 0, 1, 1 | 0 | 0001 |
+      | 5 | 0, 0, 1 | 1 | 1000 |
+      | 6 | 0, 0, 0 | 0 | 0100 |
+      | 7 | 1, 0, 0 | 1 | 1010 |
+
+      After 7 pulses the pattern 1010 is back.
+
+      **Trap:** 15 is the longest possible cycle of a 4-bit register of this kind, but only some tap positions give it. Always count.
+
+      **Answer: (B).**
+  - n: 68
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad3-flip-flops
+    status: REVIEWED
+    key_note: 'In our copy the bar in the third row of the table is lost (it shows Q_n twice). It must be the complement of Q_n: otherwise two rows would both mean "hold", and no option would fit.'
+    stem: |
+      An X-Y flip flop, whose characteristic table is given below, is to be implemented using a J-K flip flop.
+
+      | X | Y | $Q_{n+1}$ |
+      |---|---|---|
+      | 0 | 0 | 1 |
+      | 0 | 1 | $Q_n$ |
+      | 1 | 0 | $\bar Q_n$ |
+      | 1 | 1 | 0 |
+
+      This can be done by making
+    options:
+      - {label: A, md: '$J = X,\ K = \bar Y$'}
+      - {label: B, md: '$J = \bar X,\ K = Y$'}
+      - {label: C, md: '$J = Y,\ K = \bar X$'}
+      - {label: D, md: '$J = \bar Y,\ K = X$', correct: true}
+    solution: |
+      **Idea used:** a J-K flip-flop does four things: 00 holds, 01 resets, 10 sets, 11 toggles. Write the J and K that each row needs.
+
+      1. Row 00: the next state is 1 (set). $J = 1,\ K = 0$.
+      2. Row 01: the next state is $Q_n$ (hold). $J = 0,\ K = 0$.
+      3. Row 10: the next state is $\bar Q_n$ (toggle). $J = 1,\ K = 1$.
+      4. Row 11: the next state is 0 (reset). $J = 0,\ K = 1$.
+      5. J is 1, 0, 1, 0: it is the opposite of Y. So $J = \bar Y$.
+      6. K is 0, 0, 1, 1: it is the same as X. So $K = X$.
+
+      **Quick elimination:** the first row alone needs $J = 1,\ K = 0$ for X = Y = 0. (A) gives 0, 1 and (C) gives 0, 1: both out. The last row needs $J = 0,\ K = 1$; (B) also gives this. Row 01 needs hold: (B) gives $J = 1$, which is wrong. (D) remains.
+
+      **Answer: (D).**
+  - n: 69
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: mp1-interfacing
+    status: REVIEWED
+    key_note: 'Our copy prints option (a) as "6 kbytes". The "1" of "16" is lost; 16 kbytes is the right value and is printed here.'
+    stem: |
+      A memory system has a total of 8 memory chips, each with 12 address lines and 4 data lines. The total size of the memory system is
+    options:
+      - {label: A, md: '16 kbytes', correct: true}
+      - {label: B, md: '32 kbytes'}
+      - {label: C, md: '48 kbytes'}
+      - {label: D, md: '64 kbytes'}
+    solution: |
+      **Idea used:** cells in a chip $= 2^{\text{address lines}}$. Bits in each cell = data lines.
+
+      1. Cells in one chip: $2^{12} = 4096 = 4$ K.
+      2. Bits in one chip: $4\text{K} \times 4 = 16$ Kbit.
+      3. Bits in 8 chips: $16 \times 8 = 128$ Kbit.
+      4. In bytes: $\dfrac{128}{8} = 16$ Kbytes.
+
+      **Shortcut:** each chip has 4 bits (half a byte) per cell. So two chips make 4 Kbytes, and 8 chips make $4 \times 4 = 16$ Kbytes.
+
+      **Trap:** 32 kbytes comes from taking 8 data lines per chip.
+
+      **Answer: (A).**
+  - n: 73
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ct3-stability
+    status: REVIEWED
+    key_note: 'Our copy lost some minus signs: it prints option (b) as "6 and 10" and option (d) as "−6 and 10". The roots are −6 and −10, so option (d) is printed here with both signs.'
+    stem: |
+      A unity feedback closed loop system has the forward path $\dfrac{3}{s + 15} \cdot \dfrac{15}{s + 1}$. The roots of the closed loop characteristic equation of the system are
+    options:
+      - {label: A, md: '−1 and −15'}
+      - {label: B, md: '6 and 10'}
+      - {label: C, md: '−4 and −15'}
+      - {label: D, md: '−6 and −10', correct: true}
+    solution: |
+      **Idea used:** for unity feedback the characteristic equation is $1 + G(s) = 0$.
+
+      1. $1 + \dfrac{45}{(s + 15)(s + 1)} = 0$.
+      2. $(s + 15)(s + 1) + 45 = 0$.
+      3. $s^2 + 16s + 15 + 45 = s^2 + 16s + 60 = 0$.
+      4. Two numbers with sum 16 and product 60: 6 and 10. So $(s + 6)(s + 10) = 0$.
+      5. Roots: $s = -6$ and $s = -10$.
+
+      **Quick elimination:** the sum of the roots must be $-16$. (A) gives −16 but with product 15, not 60. (B) gives +16. (C) gives −19. Only (D) has sum −16 and product 60.
+
+      **Trap:** (A) gives the **open-loop** poles.
+
+      **Answer: (D).**
+  - n: 84
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me5-cro
+    status: REVIEWED
+    key_note: 'Our copy prints option (d) as "P-1, Q-5, R-6, S-5", which uses figure 5 twice. S belongs to figure 4, so option (d) is printed here with S-4.'
+    stem: |
+      Group II represents the figures obtained on a CRO screen when the voltage signals $V_x = V_{xm}\sin\omega t$ and $V_y = V_{ym}\sin(\omega t + \Phi)$ are given to its X and Y plates respectively and $\Phi$ is changed. Choose the correct value of $\Phi$ from Group I to match with the corresponding figure of Group II.
+
+      Group I: P: $\Phi = 0$. Q: $\Phi = \pi/2$. R: $\pi < \Phi < 3\pi/2$. S: $\Phi = 3\pi/2$.
+
+      Group II:
+
+      ![Six CRO patterns. 1: a straight line rising to the right. 2: a straight line falling to the right. 3: an ellipse tilted to the right, traced clockwise. 4: an upright ellipse traced anticlockwise. 5: an upright ellipse traced clockwise. 6: an ellipse tilted to the left, traced anticlockwise](fig:q-gate2003-q84)
+    options:
+      - {label: A, md: 'P-1, Q-3, R-6, S-5'}
+      - {label: B, md: 'P-2, Q-6, R-4, S-5'}
+      - {label: C, md: 'P-2, Q-3, R-5, S-4'}
+      - {label: D, md: 'P-1, Q-5, R-6, S-4', correct: true}
+    solution: |
+      **Idea used:** the tilt of the pattern gives the size of the phase angle. The direction in which the spot moves tells whether Y leads or lags X.
+
+      1. **P, $\Phi = 0$:** $V_y$ and $V_x$ rise together. A straight line rising to the right: figure **1**.
+      2. **Q, $\Phi = \pi/2$:** $V_y = V_{ym}\cos\omega t$. At $t = 0$ the spot is at the top ($x = 0$, $y$ = maximum). Then $x$ grows, so the spot moves to the right. That is **clockwise**, with an upright ellipse: figure **5**.
+      3. **S, $\Phi = 3\pi/2$:** $V_y = -V_{ym}\cos\omega t$. At $t = 0$ the spot is at the bottom, and it moves to the right. That is **anticlockwise**: figure **4**.
+      4. **R, $\pi < \Phi < 3\pi/2$:** this is between the falling line ($\Phi = \pi$) and the anticlockwise ellipse ($3\pi/2$). So it is an ellipse tilted to the left, anticlockwise: figure **6**.
+
+      **Quick elimination:** $\Phi = 0$ must be figure 1, so (B) and (C) are out. $\Phi = \pi/2$ must be an **upright** ellipse, so (A), with figure 3, is out.
+
+      **Memory aid:** Y leads ($0 < \Phi < \pi$): clockwise. Y lags ($\pi < \Phi < 2\pi$): anticlockwise.
+
+      **Answer: (D).**
+  - n: 85
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    status: REVIEWED
+    stem: |
+      In the circuit shown in the figure, the current gain ($\beta$) of the ideal transistor is 10. The operating point of the transistor ($V_{CE}$, $I_C$) is
+
+      ![The base is fed from a 15 V battery through a resistor with 0.5 A. The collector goes to a 40 V battery through 10 ohm. The emitter is on the common wire](fig:q-gate2003-q85)
+    options:
+      - {label: A, md: '(40 V, 4 A)'}
+      - {label: B, md: '(40 V, 5 A)'}
+      - {label: C, md: '(0 V, 4 A)', correct: true}
+      - {label: D, md: '(15 V, 4 A)'}
+    solution: |
+      **Idea used:** first assume the active region, $I_C = \beta I_B$. Then check whether the collector circuit can really give this current.
+
+      1. If active: $I_C = 10 \times 0.5 = 5$ A.
+      2. Drop in the 10 Ω: $5 \times 10 = 50$ V. But the supply is only 40 V. This is not possible.
+      3. So the transistor is **saturated**. For an ideal transistor, $V_{CE} = 0$ V.
+      4. The collector current is fixed by the circuit: $I_C = \dfrac{40 - 0}{10} = 4$ A.
+      5. Operating point: (0 V, 4 A).
+
+      **Check:** $\beta I_B = 5$ A is more than 4 A, so there is enough base current for saturation.
+
+      **Trap:** (B) uses $I_C = \beta I_B$ without the check. Also, 40 V across the transistor together with 4 A cannot be true: with 4 A the resistor already takes all 40 V.
 
       **Answer: (C).**

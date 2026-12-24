@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="194" viewBox="-88.2 -86.2 176.4 172.4" font-family="sans-serif">
+<circle cx="0.0" cy="-0.0" r="78.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="0.0,-78.2 0.0,78.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="-78.2,-0.0 78.2,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="-55.2,-55.2 55.2,55.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="-55.2,55.2 55.2,-55.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="20.7" y="-45.2" font-size="13" text-anchor="middle" fill="currentColor">HJ</text>
+<text x="49.7" y="-16.2" font-size="13" text-anchor="middle" fill="currentColor">(i)</text>
+<text x="49.7" y="25.2" font-size="13" text-anchor="middle" fill="currentColor">(ii)</text>
+<text x="20.7" y="54.2" font-size="13" text-anchor="middle" fill="currentColor">30</text>
+<text x="-20.7" y="54.2" font-size="13" text-anchor="middle" fill="currentColor">80</text>
+<text x="-49.7" y="25.2" font-size="13" text-anchor="middle" fill="currentColor">35</text>
+<text x="-49.7" y="-16.2" font-size="13" text-anchor="middle" fill="currentColor">FG</text>
+<text x="-20.7" y="-45.2" font-size="13" text-anchor="middle" fill="currentColor">EF</text>
+</svg>

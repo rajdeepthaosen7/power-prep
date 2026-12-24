@@ -43,6 +43,9 @@
   - code: APDCL-2023
     q: '93'
     marks: 1.5
+  - code: GATE-2008
+    q: '65'
+    marks: 2
   type: MCQ
   nature: THEORY
   difficulty: 1

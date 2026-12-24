@@ -14,8 +14,10 @@ import java.util.regex.Pattern;
 public record PaperRef(String key, String sourceCode, String qPrefix, String exam, int year, Integer set) {
     private static final Pattern SOURCE = Pattern.compile("([A-Z]+)-(\\d{4})(?:_(\\d+))?");
     private static final Pattern KEY = Pattern.compile("([A-Z]+-\\d{4}(?:_\\d+)?)(?:-S(\\d+))?");
-    private static final Pattern SET_Q = Pattern.compile("S(\\d+)-Q(\\d+)");
-    private static final Pattern PLAIN_Q = Pattern.compile("\\d+");
+    private static final Pattern SET_Q = Pattern.compile("S(\\d+)-Q((?:GA)?\\d+)");
+    private static final Pattern NUMBER_Q = Pattern.compile("(GA)?(\\d+)");
+    /** General Aptitude questions that a paper numbers on their own ("GA1".."GA10") come after its technical ones. */
+    private static final int APTITUDE_OFFSET = 100;
 
     /** The paper a question belongs to: its source plus the set in its question number, if any. */
     public static PaperRef of(String sourceCode, String qNo) {
@@ -40,11 +42,15 @@ public record PaperRef(String key, String sourceCode, String qPrefix, String exa
         return exam + " " + year + (set == null ? "" : ", Set " + set);
     }
 
-    /** The question's number inside its paper (14 for "14" or "S2-Q14"); empty for old rows kept by name only. */
+    /**
+     * The question's place inside its paper: 14 for "14" or "S2-Q14", 103 for "GA3" or "S2-QGA3" (aptitude after the
+     * technical questions); empty for old rows kept by name only.
+     */
     public static Optional<Integer> number(String qNo) {
         if (qNo == null) return Optional.empty();
-        Matcher q = SET_Q.matcher(qNo);
-        if (q.matches()) return Optional.of(Integer.valueOf(q.group(2)));
-        return PLAIN_Q.matcher(qNo).matches() ? Optional.of(Integer.valueOf(qNo)) : Optional.empty();
+        Matcher set = SET_Q.matcher(qNo);
+        Matcher n = NUMBER_Q.matcher(set.matches() ? set.group(2) : qNo);
+        if (!n.matches()) return Optional.empty();
+        return Optional.of(Integer.parseInt(n.group(2)) + (n.group(1) == null ? 0 : APTITUDE_OFFSET));
     }
 }

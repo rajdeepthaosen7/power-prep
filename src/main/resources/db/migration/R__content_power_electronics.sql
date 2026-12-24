@@ -21846,7 +21846,7 @@ The maximum current through the battery will be
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below....', 'A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below.
 
-![The power system (ac source) feeds a 400 V/400 V three-phase transformer, then a three-phase thyristor bridge; on its dc side a filter choke (an inductor with a resistance) connects it to a battery.](fig:q-gate2011-54)
+![The power system (ac source) feeds a 400 V/400 V three-phase transformer, then a three-phase thyristor bridge; on its dc side a filter choke (an inductor with a resistance) connects it to a battery.](fig:q-gate2011-54-s)
 
 The energy is collected in a bank of 400 V battery and is connected to converter through a large filter choke of resistance 10 Ω.
 
@@ -21864,7 +21864,7 @@ The kVA rating of the input transformer is
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below....'), stem_md = 'A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below.
 
-![The power system (ac source) feeds a 400 V/400 V three-phase transformer, then a three-phase thyristor bridge; on its dc side a filter choke (an inductor with a resistance) connects it to a battery.](fig:q-gate2011-54)
+![The power system (ac source) feeds a 400 V/400 V three-phase transformer, then a three-phase thyristor bridge; on its dc side a filter choke (an inductor with a resistance) connects it to a battery.](fig:q-gate2011-54-s)
 
 The energy is collected in a bank of 400 V battery and is connected to converter through a large filter choke of resistance 10 Ω.
 
@@ -21888,7 +21888,7 @@ The kVA rating of the input transformer is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '22.6 kVA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '19.6 kVA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-54', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 190">
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2011-54-s', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 190">
 <circle cx="50" cy="110" r="24" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 36.8 110 q 6.720000000000001 -13.200000000000001 13.200000000000001 0 t 13.200000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="74.0" y1="110.0" x2="130.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="96.0" y1="118.0" x2="106.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
@@ -25192,7 +25192,7 @@ The average source current in Amps in steady-state is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements...', 'In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements of the circuit are assumed to be ideal.
 
-![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48)
+![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48-s)
 
 The PEAK-TO-PEAK source current ripple in Amps is
 ', '**Idea used:** see *Step-up (boost) chopper → Ripple and peak current*, Worked example 12, which is this question.
@@ -25207,7 +25207,7 @@ The PEAK-TO-PEAK source current ripple in Amps is
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements...'), stem_md = 'In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements of the circuit are assumed to be ideal.
 
-![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48)
+![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48-s)
 
 The PEAK-TO-PEAK source current ripple in Amps is
 ', solution_md = '**Idea used:** see *Step-up (boost) chopper → Ripple and peak current*, Worked example 12, which is this question.
@@ -25228,7 +25228,7 @@ The PEAK-TO-PEAK source current ripple in Amps is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.192', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.288', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2013-48', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 210">
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2013-48-s', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 210">
 <g transform="translate(0,0)"><line x1="60.0" y1="50.0" x2="60.0" y2="104.0" stroke="currentColor" stroke-width="1.5"/>
 <circle cx="60" cy="120.0" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="60.0" y="113.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="60.0" y="128.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
 <line x1="60.0" y1="136.0" x2="60.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>

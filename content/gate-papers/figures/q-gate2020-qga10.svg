@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="503" viewBox="-33.7 -284.1 457.7 315.2" font-family="sans-serif">
+<polyline points="0.0,-0.0 0.0,-266.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="0.0,-266.8 -3.1,-259.4 3.1,-259.4" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="0.0,-0.0 414.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="-18.4" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">10</text>
+<text x="-18.4" y="-87.5" font-size="13" text-anchor="middle" fill="currentColor">20</text>
+<text x="-18.4" y="-133.5" font-size="13" text-anchor="middle" fill="currentColor">30</text>
+<text x="-18.4" y="-179.5" font-size="13" text-anchor="middle" fill="currentColor">40</text>
+<text x="-18.4" y="-225.5" font-size="13" text-anchor="middle" fill="currentColor">50</text>
+<polygon points="36.8,-262.2 50.6,-262.2 50.6,-276.0 36.8,-276.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="82.8" y="-264.6" font-size="13" text-anchor="middle" fill="currentColor">Revenue</text>
+<polygon points="147.2,-262.2 161.0,-262.2 161.0,-276.0 147.2,-276.0" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="207.0" y="-264.6" font-size="13" text-anchor="middle" fill="currentColor">Expenditure</text>
+<text x="349.6" y="-264.6" font-size="13" text-anchor="middle" fill="currentColor">(million rupees)</text>
+<polygon points="27.6,-0.0 59.8,-0.0 59.8,-161.0 27.6,-161.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="59.8,-0.0 92.0,-0.0 92.0,-115.0 59.8,-115.0" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="128.8,-0.0 161.0,-0.0 161.0,-207.0 128.8,-207.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="161.0,-0.0 193.2,-0.0 193.2,-161.0 161.0,-161.0" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="230.0,-0.0 262.2,-0.0 262.2,-138.0 230.0,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="262.2,-0.0 294.4,-0.0 294.4,-184.0 262.2,-184.0" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="331.2,-0.0 363.4,-0.0 363.4,-184.0 331.2,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="363.4,-0.0 395.6,-0.0 395.6,-230.0 363.4,-230.0" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="43.7" y="-168.0" font-size="13" text-anchor="middle" fill="currentColor">35</text>
+<text x="75.9" y="-122.0" font-size="13" text-anchor="middle" fill="currentColor">25</text>
+<text x="144.9" y="-214.0" font-size="13" text-anchor="middle" fill="currentColor">45</text>
+<text x="177.1" y="-168.0" font-size="13" text-anchor="middle" fill="currentColor">35</text>
+<text x="246.1" y="-145.0" font-size="13" text-anchor="middle" fill="currentColor">30</text>
+<text x="278.3" y="-191.0" font-size="13" text-anchor="middle" fill="currentColor">40</text>
+<text x="347.3" y="-191.0" font-size="13" text-anchor="middle" fill="currentColor">40</text>
+<text x="379.5" y="-237.0" font-size="13" text-anchor="middle" fill="currentColor">50</text>
+<text x="59.8" y="20.6" font-size="13" text-anchor="middle" fill="currentColor">P</text>
+<text x="161.0" y="20.6" font-size="13" text-anchor="middle" fill="currentColor">Q</text>
+<text x="262.2" y="20.6" font-size="13" text-anchor="middle" fill="currentColor">R</text>
+<text x="363.4" y="20.6" font-size="13" text-anchor="middle" fill="currentColor">S</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="491" viewBox="-68.2 -247.2 446.2 296.7" font-family="sans-serif">
+<polygon points="184.0,-119.6 294.4,-119.6 294.4,-230.0 184.0,-230.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="239.2" y="-178.8" font-size="13" text-anchor="middle" fill="currentColor">Static</text>
+<text x="239.2" y="-161.8" font-size="13" text-anchor="middle" fill="currentColor">RAM</text>
+<text x="239.2" y="-126.6" font-size="13" text-anchor="middle" fill="currentColor">CS</text>
+<polyline points="0.0,-239.2 0.0,27.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="-9.2" y="-211.7" font-size="13" text-anchor="end" fill="currentColor">Address</text>
+<text x="-9.2" y="-193.3" font-size="13" text-anchor="end" fill="currentColor">bus</text>
+<polyline points="0.0,-216.2 184.0,-216.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="23.0" y="-225.5" font-size="13" text-anchor="middle" fill="currentColor">A<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="23.0" y="-179.5" font-size="13" text-anchor="middle" fill="currentColor">to</text>
+<polyline points="0.0,-142.6 184.0,-142.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="23.0" y="-151.9" font-size="13" text-anchor="middle" fill="currentColor">A<tspan dy="4" font-size="10">10</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="303.6,-174.8 368.0,-174.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="368.0,-174.8 360.6,-177.9 360.6,-171.7" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="303.6,-174.8 311.0,-171.7 311.0,-177.9" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="335.8" y="-182.3" font-size="13" text-anchor="middle" fill="currentColor">Data bus</text>
+<polyline points="0.0,-80.5 55.2,-80.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="18.4" y="-87.5" font-size="13" text-anchor="middle" fill="currentColor">A<tspan dy="4" font-size="10">11</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="0.0,-57.5 55.2,-57.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="18.4" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">A<tspan dy="4" font-size="10">12</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="106.4,-69.0 110.4,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 74.39999999999999 -84.0 L 91.39999999999999 -84.0 A 15 15 0 0 1 91.39999999999999 -54.0 L 74.39999999999999 -54.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="55.2,-80.5 74.4,-80.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="55.2,-57.5 74.4,-57.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-11.5 55.2,-11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="18.4" y="-18.5" font-size="13" text-anchor="middle" fill="currentColor">A<tspan dy="4" font-size="10">13</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="0.0,-0.0 55.2,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,11.5 55.2,11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="2.3" y="39.0" font-size="13" text-anchor="start" fill="currentColor">(A<tspan dy="4" font-size="10">14</tspan><tspan dy="-4">&#8203;</tspan>, A<tspan dy="4" font-size="10">15</tspan><tspan dy="-4">&#8203;</tspan>)</text>
+<polyline points="106.4,-0.0 110.4,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 74.39999999999999 -15.0 L 91.39999999999999 -15.0 A 15 15 0 0 1 91.39999999999999 15.0 L 74.39999999999999 15.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="55.2,-11.5 74.4,-11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="55.2,11.5 74.4,11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="110.4,-69.0 138.0,-69.0 138.0,-46.0 156.4,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="110.4,-0.0 138.0,-0.0 138.0,-23.0 156.4,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="207.6,-34.5 211.6,-34.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 175.6 -49.5 L 192.6 -49.5 A 15 15 0 0 1 192.6 -19.5 L 175.6 -19.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="156.4,-46.0 175.6,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="156.4,-23.0 175.6,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="211.6,-34.5 239.2,-34.5 239.2,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

@@ -44,27 +44,30 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A solid iron cylinder is placed in a region containing a uniform magnetic field such that the cylinder axis is parallel to the magnetic field direction. The magnetic field lines inside the cylinder will
   options:
   - label: A
     md: bend closer to the cylinder axis
+    correct: true
   - label: B
     md: bend farther away from the axis
   - label: C
     md: remain uniform as before
-    correct: true
   - label: D
     md: cease to exist inside the cylinder
   solution: |
-    **Idea:** The field runs along the surface (tangential), so $H$ is the same inside and outside.
+    **Idea:** iron offers a much easier path to magnetic flux than air ($\mu_r$ is in the thousands). Flux crowds into the iron.
 
-    **Steps:** The lines stay straight and parallel: **uniform as before** (only $B$ is $\mu_r$ times larger inside).
+    **Steps:**
+    1. Without the iron, the lines are evenly spaced.
+    2. With the iron, lines from the air around it turn inwards and enter the cylinder through its end.
+    3. So the lines come **closer to the cylinder axis (A)**, the official answer.
 
-    **Trap:** Bending happens only where lines cross the surface at an angle.
+    **Trap:** (C) "remain uniform". For an *infinitely long* cylinder, $H$ is the same inside and outside, and the lines inside are straight and parallel. But $B$ inside is $\mu_r$ times larger, which means more lines in the same area. A real cylinder has ends, and the lines bend in there.
 
-    **Also remember:** a long iron rod along a field is how a compass needle concentrates flux.
+    **Also remember:** soft iron pulls flux in; this is how an iron core concentrates a field and how an iron shell shields the space inside it.
 - key: gate-2021-5
   topic: ef3-b-field-boundaries
   sources:

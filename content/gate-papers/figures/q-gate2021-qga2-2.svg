@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="983" viewBox="-10.0 -192.0 894.0 230.0" font-family="sans-serif">
+<polygon points="0.0,-0.0 92.0,-0.0 92.0,-184.0 0.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="92.0,-184.0 184.0,-184.0 184.0,-0.0 92.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="50.6,-41.4 50.6,-142.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="4.6,-133.4 50.6,-105.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="92.0,-124.2 50.6,-92.0 92.0,-59.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="4.6,-46.0 50.6,-73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="69.0" y="27.5" font-size="13" text-anchor="middle" fill="currentColor">(A)</text>
+<polygon points="230.0,-0.0 322.0,-0.0 322.0,-184.0 230.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-184.0 414.0,-184.0 414.0,-0.0 322.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="276.0,-41.4 276.0,-142.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="239.2,-119.6 322.0,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="239.2,-64.4 322.0,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="299.0" y="27.5" font-size="13" text-anchor="middle" fill="currentColor">(B)</text>
+<polygon points="460.0,-0.0 552.0,-0.0 552.0,-184.0 460.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="552.0,-184.0 644.0,-184.0 644.0,-0.0 552.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="510.6,-36.8 510.6,-147.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="510.6,-92.0 552.0,-121.4 510.6,-147.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="510.6,-92.0 552.0,-62.6 510.6,-36.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="529.0" y="27.5" font-size="13" text-anchor="middle" fill="currentColor">(C)</text>
+<polygon points="690.0,-0.0 782.0,-0.0 782.0,-184.0 690.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="782.0,-184.0 874.0,-184.0 874.0,-0.0 782.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="740.6,-41.4 740.6,-142.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="740.6,-92.0 782.0,-121.4 749.8,-105.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="740.6,-92.0 782.0,-62.6 749.8,-78.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="759.0" y="27.5" font-size="13" text-anchor="middle" fill="currentColor">(D)</text>
+</svg>

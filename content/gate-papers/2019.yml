@@ -1,0 +1,636 @@
+# GATE EE 2019 (9 Feb). Source: GATE_EE_2019.pdf in sources-public/gate-ee. The answers and answer ranges are the
+# official key printed after the paper in that PDF.
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). GA1 to GA10 are General
+# Aptitude (GA Set 3).
+paper: {source: GATE-2019, q_prefix: "", key_prefix: gate2019, title: "GATE EE 2019"}
+questions:
+  - n: 28
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg3-series
+    stem: |
+      A periodic function $f(t)$, with a period of 2π, is represented as its Fourier series, $f(t) = a_0 + \sum_{n=1}^{\infty}a_n\cos nt + \sum_{n=1}^{\infty}b_n\sin nt$. If
+
+      $$f(t) = \begin{cases} A\sin t, & 0 \le t \le \pi \\ 0, & \pi < t < 2\pi \end{cases}$$
+
+      the Fourier series coefficients $a_1$ and $b_1$ of $f(t)$ are
+    options:
+      - {label: A, md: '$a_1 = \dfrac{A}{\pi};\ b_1 = 0$'}
+      - {label: B, md: '$a_1 = \dfrac{A}{2};\ b_1 = 0$'}
+      - {label: C, md: '$a_1 = 0;\ b_1 = \dfrac{A}{\pi}$'}
+      - {label: D, md: '$a_1 = 0;\ b_1 = \dfrac{A}{2}$', correct: true}
+    solution: |
+      **Idea used:** this is the half-wave rectified sine. Split it into half of the full sine and half of the full-wave rectified sine.
+
+      1. $f(t) = \dfrac{A}{2}\sin t + \dfrac{A}{2}|\sin t|$. Check: for $\sin t > 0$ the sum is $A\sin t$. For $\sin t < 0$ it is 0.
+      2. $|\sin t|$ has period π. So it has only DC and even harmonics, nothing at $n = 1$.
+      3. So the first harmonic is only $\dfrac{A}{2}\sin t$: $a_1 = 0$, $b_1 = \dfrac{A}{2}$.
+
+      **By the formula:** $b_1 = \dfrac{1}{\pi}\displaystyle\int_0^{\pi}A\sin^2t\,dt = \dfrac{A}{\pi} \times \dfrac{\pi}{2} = \dfrac{A}{2}$.
+
+      **Trap:** (C) $\dfrac{A}{\pi}$ is the DC value $a_0$.
+
+      **Answer: (D).**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-bode
+    stem: |
+      The asymptotic Bode magnitude plot of a minimum phase transfer function $G(s)$ is shown below.
+
+      ![Bode plot: slope −20 dB/decade up to ω = 1 (40 dB), −40 dB/decade up to ω = 20 passing 0 dB at ω = 10, then −60 dB/decade](fig:q-gate2019-q29)
+
+      Consider the following two statements.
+
+      Statement I: Transfer function $G(s)$ has three poles and one zero.
+
+      Statement II: At very high frequency ($\omega \to \infty$), the phase angle $\angle G(j\omega) = -\dfrac{3\pi}{2}$.
+
+      Which one of the following options is correct?
+    options:
+      - {label: A, md: 'Statement I is true and statement II is false.'}
+      - {label: B, md: 'Statement I is false and statement II is true.', correct: true}
+      - {label: C, md: 'Both the statements are true.'}
+      - {label: D, md: 'Both the statements are false.'}
+    solution: |
+      **Idea used:** every −20 dB/decade of slope = one pole. A zero would bend the plot **upwards**.
+
+      1. Start −20: one pole at the origin. At 1: one more pole. At 20: one more pole. Three poles.
+      2. The plot never bends upwards: no zero. Statement I is false.
+      3. Minimum phase with three poles and no zero: phase at high frequency $= 3 \times (-90^\circ) = -270^\circ = -\dfrac{3\pi}{2}$. Statement II is true.
+
+      **Remember:** final slope of $-20n$ dB/decade ↔ final phase of $-90n$ degrees (minimum phase).
+
+      **Answer: (B).**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct6-lead-lag
+    stem: |
+      The transfer function of a phase lead compensator is given by
+
+      $$D(s) = \frac{3\left(s + \frac{1}{3T}\right)}{\left(s + \frac{1}{T}\right)}$$
+
+      The frequency (in rad/sec), at which $\angle D(j\omega)$ is maximum, is
+    options:
+      - {label: A, md: '$\sqrt{\dfrac{3}{T^2}}$'}
+      - {label: B, md: '$\sqrt{\dfrac{1}{3T^2}}$', correct: true}
+      - {label: C, md: '$\sqrt{3T}$'}
+      - {label: D, md: '$\sqrt{3T^2}$'}
+    solution: |
+      **Idea used:** the phase lead is largest at the **geometric mean** of the zero and the pole.
+
+      1. Zero: $\dfrac{1}{3T}$. Pole: $\dfrac{1}{T}$.
+      2. $\omega_m = \sqrt{\dfrac{1}{3T} \times \dfrac{1}{T}} = \sqrt{\dfrac{1}{3T^2}}$.
+
+      **By elimination:** the unit must be 1/second, so (C) and (D) are out. $\omega_m$ must lie between $\dfrac{1}{3T}$ and $\dfrac{1}{T}$. (A) is $\dfrac{1.73}{T}$, too large.
+
+      **Answer: (B).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-model
+    stem: |
+      Consider a state-variable model of a system
+
+      $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ -\alpha & -2\beta \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix} + \begin{bmatrix} 0 \\ \alpha \end{bmatrix}r$$
+
+      $$y = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
+
+      where $y$ is the output, and $r$ is the input. The damping ratio ξ and the undamped natural frequency $\omega_n$ (rad/sec) of the system are given by
+    options:
+      - {label: A, md: '$\xi = \dfrac{\beta}{\sqrt\alpha};\ \omega_n = \sqrt\alpha$', correct: true}
+      - {label: B, md: '$\xi = \sqrt\alpha;\ \omega_n = \dfrac{\beta}{\sqrt\alpha}$'}
+      - {label: C, md: '$\xi = \dfrac{\sqrt\alpha}{\beta};\ \omega_n = \sqrt\beta$'}
+      - {label: D, md: '$\xi = \sqrt\beta;\ \omega_n = \sqrt\alpha$'}
+    solution: |
+      **Idea used:** characteristic equation $s^2 - (\text{trace})s + \det = 0$. Compare it with $s^2 + 2\xi\omega_ns + \omega_n^2 = 0$.
+
+      1. Trace $= -2\beta$. Determinant $= \alpha$.
+      2. $s^2 + 2\beta s + \alpha = 0$.
+      3. $\omega_n = \sqrt\alpha$.
+      4. $2\xi\omega_n = 2\beta$, so $\xi = \dfrac{\beta}{\sqrt\alpha}$.
+
+      **Answer: (A).**
+  - n: 33
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-mosfet-feedback
+    stem: |
+      The enhancement type MOSFET in the circuit below operates according to the square law. $\mu_nC_{ox}$ = 100 μA/V², the threshold voltage ($V_T$) is 500 mV. Ignore channel length modulation. The output voltage $V_{out}$ is
+
+      ![5 μA source from VDD = 2 V into the drain of an NMOS. Gate joined to drain. Source grounded. W/L = 10 μm/1 μm. Vout at the drain](fig:q-gate2019-q33)
+    options:
+      - {label: A, md: '100 mV'}
+      - {label: B, md: '500 mV'}
+      - {label: C, md: '600 mV', correct: true}
+      - {label: D, md: '2 V'}
+    solution: |
+      **Idea used:** gate joined to drain → always in saturation. $I_D = \dfrac{1}{2}\mu_nC_{ox}\dfrac{W}{L}(V_{GS} - V_T)^2$, and $V_{out} = V_{GS}$.
+
+      1. $\dfrac{1}{2} \times 100 \times 10 = 500$ μA/V².
+      2. $5 = 500(V_{GS} - V_T)^2$, so $(V_{GS} - V_T)^2 = 0.01$.
+      3. $V_{GS} - V_T = 0.1$ V.
+      4. $V_{out} = 0.5 + 0.1 = 0.6$ V.
+
+      **Trap:** (A) 100 mV is only the overdrive.
+
+      **Answer: (C) 600 mV.**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    stem: |
+      In the circuit below, the operational amplifier is ideal. If $V_1$ = 10 mV and $V_2$ = 50 mV, the output voltage ($V_{out}$) is
+
+      ![Difference amplifier: V1 through 10 kΩ to the − input, 100 kΩ feedback, V2 through 10 kΩ to the + input, 100 kΩ from the + input to ground](fig:q-gate2019-q34)
+    options:
+      - {label: A, md: '100 mV'}
+      - {label: B, md: '400 mV', correct: true}
+      - {label: C, md: '500 mV'}
+      - {label: D, md: '600 mV'}
+    solution: |
+      **Idea used:** both sides have the same resistor ratio. So it is a difference amplifier: $V_{out} = \dfrac{R_f}{R_1}(V_2 - V_1)$.
+
+      1. $\dfrac{R_f}{R_1} = \dfrac{100}{10} = 10$.
+      2. $V_{out} = 10 \times (50 - 10) = 400$ mV.
+
+      **Trap:** (D) 600 mV adds the voltages.
+
+      **Answer: (B) 400 mV.**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec11-unbalanced
+    stem: |
+      The line currents of a three-phase four wire system are square waves with amplitude of 100 A. These three currents are phase shifted by 120° with respect to each other. The rms value of neutral current is
+    options:
+      - {label: A, md: '0 A'}
+      - {label: B, md: '$\dfrac{100}{\sqrt3}$ A'}
+      - {label: C, md: '100 A', correct: true}
+      - {label: D, md: '300 A'}
+    solution: |
+      **Idea used:** the neutral carries the sum of the three currents. Add them piece by piece.
+
+      Every current is always +100 or −100. In steps of 60°:
+
+      | Angle | a | b | c | Sum |
+      |---|---|---|---|---|
+      | 0–60° | + | − | + | +100 |
+      | 60–120° | + | − | − | −100 |
+      | 120–180° | + | + | − | +100 |
+      | 180–240° | − | + | − | −100 |
+      | 240–300° | − | + | + | +100 |
+      | 300–360° | − | − | + | −100 |
+
+      The neutral current is a square wave of ±100 A (three times the frequency). Its rms value is 100 A.
+
+      **Trap:** (A) 0 A is true only for sine waves. The third harmonics of the three phases add up in the neutral.
+
+      **Answer: (C) 100 A.**
+  - n: 41
+    marks: 2
+    type: NAT
+    nat: {min: 0.45, max: 0.47}
+    difficulty: 2
+    topic: ec5-first-order
+    stem: |
+      A 0.1 μF capacitor charged to 100 V is discharged through a 1 kΩ resistor. The time in ms (round off to two decimal places) required for the voltage across the capacitor to drop to 1 V is ___________.
+    options:
+      - {label: A, md: '0.10'}
+      - {label: B, md: '0.46', correct: true}
+      - {label: C, md: '1.00'}
+      - {label: D, md: '4.61'}
+    solution: |
+      **Idea used:** $v = V_0e^{-t/RC}$, so $t = RC\ln\dfrac{V_0}{v}$.
+
+      1. $RC = 1000 \times 0.1 \times 10^{-6} = 10^{-4}$ s = 0.1 ms.
+      2. $\ln\dfrac{100}{1} = 4.605$.
+      3. $t = 0.1 \times 4.605 = 0.46$ ms.
+
+      **Remember:** after about 4.6 time constants 1% is left; after 5, less than 1%.
+
+      **Answer: 0.46 ms** (official range 0.45 to 0.47).
+  - n: 43
+    marks: 2
+    type: NAT
+    nat: {min: 585, max: 590}
+    difficulty: 2
+    topic: ec6-power
+    stem: |
+      The voltage across and the current through a load are expressed as follows
+
+      $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V
+
+      $i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A
+
+      The average power in watts (round off to one decimal place) consumed by the load is ________.
+    options:
+      - {label: A, md: '340.0'}
+      - {label: B, md: '512.0'}
+      - {label: C, md: '588.9', correct: true}
+      - {label: D, md: '1177.8'}
+    solution: |
+      **Idea used:** write both as cosine. $-\sin\theta = \cos(\theta + 90^\circ)$.
+
+      1. $v = 170\cos(377t - 30^\circ + 90^\circ) = 170\cos(377t + 60^\circ)$.
+      2. $i = 8\cos(377t + 30^\circ)$. Phase difference: 30°.
+      3. $P = \dfrac{170 \times 8}{2}\cos30^\circ = 680 \times 0.866 = 588.9$ W.
+
+      **Trap:** (D) forgets the $\dfrac{1}{2}$ for peak values.
+
+      **Answer: 588.9 W** (official range 585.0 to 590.0).
+  - n: 45
+    marks: 2
+    type: NAT
+    nat: {min: 7.10, max: 7.30}
+    difficulty: 2
+    topic: em3-principle
+    stem: |
+      A single-phase transformer of rating 25 kVA, supplies a 12 kW load at power factor of 0.6 lagging. The additional load at unity power factor in kW (round off to two decimal places) that may be added before this transformer exceeds its rated kVA is ________.
+    options:
+      - {label: A, md: '5.00'}
+      - {label: B, md: '7.21', correct: true}
+      - {label: C, md: '13.00'}
+      - {label: D, md: '19.21'}
+    solution: |
+      **Idea used:** a unity power factor load adds only kW. The kVAR stays the same.
+
+      1. Load now: $S = \dfrac{12}{0.6} = 20$ kVA. $Q = \sqrt{20^2 - 12^2} = 16$ kVAR.
+      2. At the limit: $P = \sqrt{25^2 - 16^2} = \sqrt{625 - 256} = \sqrt{369} = 19.21$ kW.
+      3. Additional: $19.21 - 12 = 7.21$ kW.
+
+      **Traps:** (A) 5 is $25 - 20$ in kVA. (D) is the total kW.
+
+      **Answer: 7.21 kW** (official range 7.10 to 7.30).
+  - n: 46
+    marks: 2
+    type: NAT
+    nat: {min: 1564, max: 1596}
+    difficulty: 2
+    topic: em2-motor
+    stem: |
+      A 220 V DC shunt motor takes 3 A at no-load. It draws 25 A when running at full-load at 1500 rpm. The armature and shunt resistances are 0.5 Ω and 220 Ω, respectively. The no-load speed in rpm (round off to two decimal places) is ________.
+    options:
+      - {label: A, md: '1425'}
+      - {label: B, md: '1500'}
+      - {label: C, md: '1579', correct: true}
+      - {label: D, md: '1587'}
+    solution: |
+      **Idea used:** constant flux: speed is proportional to the back emf.
+
+      1. Field current: $\dfrac{220}{220} = 1$ A.
+      2. No load: $I_a = 2$ A, $E_0 = 220 - 1 = 219$ V.
+      3. Full load: $I_a = 24$ A, $E = 220 - 12 = 208$ V.
+      4. $N_0 = 1500 \times \dfrac{219}{208} = 1579.3$ rpm.
+
+      **Without a calculator:** $\dfrac{11}{208} \approx 5.3\%$, and 5.3% of 1500 is 79.
+
+      **Answer: 1579.33 rpm** (official range 1564 to 1596).
+  - n: 48
+    marks: 2
+    type: NAT
+    nat: {min: 240, max: 250}
+    difficulty: 3
+    topic: em9-power-angle
+    stem: |
+      A 220 V (line), three-phase, Y-connected, synchronous motor has a synchronous impedance of (0.25 + j2.5) Ω/phase. The motor draws the rated current of 10 A at 0.8 pf leading. The rms value of line-to-line internal voltage in volts (round off to two decimal places)
+      is ___________.
+    options:
+      - {label: A, md: '141.67'}
+      - {label: B, md: '192.80'}
+      - {label: C, md: '245.36', correct: true}
+      - {label: D, md: '263.30'}
+    solution: |
+      **Idea used:** for a motor $E = V - IZ_s$ per phase.
+
+      1. $V = \dfrac{220}{\sqrt3} = 127.0$ V. Leading current: $I = 10(0.8 + j0.6) = 8 + j6$ A.
+      2. $IZ_s = (8 + j6)(0.25 + j2.5)$.
+      3. Real: $2 - 15 = -13$. Imaginary: $20 + 1.5 = 21.5$.
+      4. $E = 127 + 13 - j21.5 = 140 - j21.5$ V.
+      5. $|E| = \sqrt{140^2 + 21.5^2} = 141.7$ V per phase.
+      6. Line: $141.7 \times \sqrt3 = 245.4$ V.
+
+      **Sense check:** a motor with leading current is over-excited, so $E > V$: $245 > 220$. Correct.
+
+      **Trap:** (A) is the phase value.
+
+      **Answer: 245.36 V** (official range 240 to 250).
+  - n: 49
+    marks: 2
+    type: NAT
+    nat: {min: 414, max: 423}
+    difficulty: 3
+    topic: ps6-long-line
+    stem: |
+      A three-phase 50 Hz, 400 kV transmission line is 300 km long. The line inductance is 1 mH/km per phase, and the capacitance is 0.01 μF/km per phase. The line is under open circuit condition at the receiving end and energized with 400 kV at the sending end, the
+      receiving end line voltage in kV (round off to two decimal places) will be _____________.
+    options:
+      - {label: A, md: '382.24'}
+      - {label: B, md: '400.00'}
+      - {label: C, md: '418.59', correct: true}
+      - {label: D, md: '435.50'}
+    solution: |
+      **Idea used:** Ferranti effect. On no load $V_R = \dfrac{V_S}{A}$, with $A = 1 + \dfrac{YZ}{2} = 1 - \dfrac{\omega^2LC}{2}$ (total L and C).
+
+      1. Total: $L = 0.3$ H, $C = 3$ μF.
+      2. $\omega^2 = 314.16^2 = 98696$.
+      3. $\omega^2LC = 98696 \times 0.3 \times 3 \times 10^{-6} = 0.0888$.
+      4. $A = 1 - 0.0444 = 0.9556$.
+      5. $V_R = \dfrac{400}{0.9556} = 418.6$ kV.
+
+      **Check with the long line formula:** $\cos(\sqrt{0.0888}) = \cos(0.298) = 0.9559$, so 418.4 kV. Also inside the range.
+
+      **Without a calculator:** $\pi^2 \approx 10$, so $\omega^2 \approx 10^5$ and $\omega^2LC \approx 0.09$. The rise is about 4.5%: 418 kV.
+
+      **Answer: 418.59 kV** (official range 414 to 423).
+  - n: 50
+    marks: 2
+    type: NAT
+    nat: {min: 1.7, max: 1.9}
+    difficulty: 2
+    topic: ps14-grounding
+    stem: |
+      A 30 kV, 50 Hz, 50 MVA generator has the positive, negative, and zero sequence reactances of 0.25 pu, 0.15 pu, and 0.05 pu, respectively. The neutral of the generator is grounded with a reactance so that the fault current for a bolted LG fault and that of a bolted
+      three-phase fault at the generator terminal are equal. The value of grounding reactance in ohms (round off to one decimal place) is ________.
+    options:
+      - {label: A, md: '0.1'}
+      - {label: B, md: '1.8', correct: true}
+      - {label: C, md: '5.4'}
+      - {label: D, md: '18.0'}
+    solution: |
+      **Idea used:** set the two fault currents equal.
+
+      1. $\dfrac{3}{X_1 + X_2 + X_0 + 3X_n} = \dfrac{1}{X_1}$, so $X_2 + X_0 + 3X_n = 2X_1$.
+      2. $0.15 + 0.05 + 3X_n = 0.5$, so $X_n = 0.1$ pu.
+      3. Base impedance: $\dfrac{30^2}{50} = 18$ Ω.
+      4. $X_n = 0.1 \times 18 = 1.8$ Ω.
+
+      **Trap:** (A) 0.1 is in pu. (C) 5.4 forgets the 3.
+
+      **Answer: 1.8 Ω** (official range 1.7 to 1.9).
+  - n: 51
+    marks: 2
+    type: NAT
+    nat: {min: 19, max: 22}
+    difficulty: 3
+    topic: ps7-power-flow
+    stem: |
+      In the single machine infinite bus system shown below, the generator is delivering the real power of 0.8 pu at 0.8 power factor lagging to the infinite bus. The power angle of the generator in degrees (round off to one decimal place) is _________.
+
+      ![Generator with Xd' = 0.25 pu, transformer 0.2 pu, two parallel lines of 0.4 pu each, infinite bus with V = 1∠0°](fig:q-gate2019-q51)
+    options:
+      - {label: A, md: '18.4'}
+      - {label: B, md: '20.5', correct: true}
+      - {label: C, md: '27.5'}
+      - {label: D, md: '31.3'}
+    solution: |
+      **Idea used:** $E = V + jXI$. The angle of E is the power angle.
+
+      1. $X = 0.25 + 0.2 + \dfrac{0.4}{2} = 0.65$ pu.
+      2. $S = \dfrac{0.8}{0.8} = 1$ pu, so $I = 0.8 - j0.6$ pu.
+      3. $jXI = j0.65(0.8 - j0.6) = 0.39 + j0.52$.
+      4. $E = 1.39 + j0.52$.
+      5. $\delta = \tan^{-1}\dfrac{0.52}{1.39} = \tan^{-1}0.374 = 20.5^\circ$.
+
+      **Trap:** (D) $\sin\delta = 0.8 \times 0.65$ takes $E = 1$. Here E is $1.48$ pu.
+
+      **Answer: 20.5°** (official range 19.0 to 22.0).
+  - n: 52
+    marks: 2
+    type: NAT
+    nat: {min: 500, max: 500}
+    difficulty: 2
+    topic: ps16-arc
+    stem: |
+      In a 132 kV system, the series inductance up to the point of circuit breaker location is 50 mH. The shunt capacitance at the circuit breaker terminal is 0.05 μF. The critical value of resistance in ohms required to be connected across the circuit breaker contacts
+      which will give no transient oscillation is _______.
+    options:
+      - {label: A, md: '250'}
+      - {label: B, md: '500', correct: true}
+      - {label: C, md: '1000'}
+      - {label: D, md: '2000'}
+    solution: |
+      **Idea used:** resistance switching. The resistor is in **parallel** with C. Critical damping: $R = \dfrac{1}{2}\sqrt{\dfrac{L}{C}}$.
+
+      1. $\dfrac{L}{C} = \dfrac{50 \times 10^{-3}}{0.05 \times 10^{-6}} = 10^6$.
+      2. $\sqrt{10^6} = 1000$ Ω.
+      3. $R = \dfrac{1000}{2} = 500$ Ω.
+
+      **Trap:** (D) $2\sqrt{L/C}$ is for a series circuit.
+
+      **Answer: 500 Ω.**
+  - n: GA1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      I am not sure if the bus that has been booked will be able to ___________ all the students.
+    options:
+      - {label: A, md: 'sit'}
+      - {label: B, md: 'deteriorate'}
+      - {label: C, md: 'fill'}
+      - {label: D, md: 'accommodate', correct: true}
+    solution: |
+      **Idea used:** *accommodate* = have enough room for.
+
+      1. The students *sit*, not the bus. *Deteriorate* = become worse. A bus does not *fill* students.
+
+      **Answer: (D) accommodate.**
+  - n: GA2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-prepositions
+    stem: |
+      The passengers were angry _________ the airline staff about the delay.
+    options:
+      - {label: A, md: 'on'}
+      - {label: B, md: 'about'}
+      - {label: C, md: 'with', correct: true}
+      - {label: D, md: 'towards'}
+    solution: |
+      **Idea used:** angry **with** a person, angry **about** a thing.
+
+      1. "Angry with the airline staff about the delay."
+
+      **Answer: (C) with.**
+  - n: GA3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-series
+    stem: |
+      The missing number in the given sequence 343, 1331, ______, 4913 is
+    options:
+      - {label: A, md: '3375'}
+      - {label: B, md: '2744'}
+      - {label: C, md: '2197', correct: true}
+      - {label: D, md: '4096'}
+    solution: |
+      **Idea used:** all are cubes.
+
+      1. $343 = 7^3$, $1331 = 11^3$, $4913 = 17^3$.
+      2. 7, 11, ?, 17 are prime numbers. The missing one is 13.
+      3. $13^3 = 2197$.
+
+      **Answer: (C) 2197.**
+  - n: GA4
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-work
+    stem: |
+      It takes two hours for a person X to mow the lawn. Y can mow the same lawn in four hours. How long (in minutes) will it take X and Y, if they work together to mow the lawn?
+    options:
+      - {label: A, md: '60'}
+      - {label: B, md: '80', correct: true}
+      - {label: C, md: '90'}
+      - {label: D, md: '120'}
+    solution: |
+      **Idea used:** add the work done in one hour.
+
+      1. X: $\dfrac{1}{2}$, Y: $\dfrac{1}{4}$. Together: $\dfrac{3}{4}$ of the lawn in one hour.
+      2. Time: $\dfrac{4}{3}$ hours = 80 minutes.
+
+      **Answer: (B) 80.**
+  - n: GA5
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Newspapers are a constant source of delight and recreation for me. The _____ trouble is that I read _____ many of them.
+    options:
+      - {label: A, md: 'even, quite'}
+      - {label: B, md: 'even, too'}
+      - {label: C, md: 'only, quite'}
+      - {label: D, md: 'only, too', correct: true}
+    solution: |
+      **Idea used:** "The only trouble" = there is just one problem. "Too many" = more than is good.
+
+      1. *The even trouble* is not English. So (A) and (B) are out.
+      2. A trouble needs *too* many. *Quite many* is not correct.
+
+      **Answer: (D) only, too.**
+  - n: GA6
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: prob-counting-basics
+    stem: |
+      How many integers are there between 100 and 1000 all of whose digits are even?
+    options:
+      - {label: A, md: '60'}
+      - {label: B, md: '80'}
+      - {label: C, md: '100', correct: true}
+      - {label: D, md: '90'}
+    solution: |
+      **Idea used:** fill the three places one by one.
+
+      1. Hundreds: 2, 4, 6, 8. Not 0. So 4 ways.
+      2. Tens: 0, 2, 4, 6, 8: 5 ways. Units: 5 ways.
+      3. $4 \times 5 \times 5 = 100$.
+
+      **Answer: (C) 100.**
+  - n: GA7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The ratio of the number of boys and girls who participated in an examination is 4:3. The total percentage of candidates who passed the examination is 80 and the percentage of girls who passed is 90. The percentage of boys who passed is _______.
+    options:
+      - {label: A, md: '55.50'}
+      - {label: B, md: '72.50', correct: true}
+      - {label: C, md: '80.50'}
+      - {label: D, md: '90.00'}
+    solution: |
+      **Idea used:** take 400 boys and 300 girls.
+
+      1. Passed in total: 80% of 700 = 560.
+      2. Girls passed: 90% of 300 = 270.
+      3. Boys passed: $560 - 270 = 290$.
+      4. $\dfrac{290}{400} = 72.5\%$.
+
+      **Quick way:** the girls are 10 above the average with weight 3. The boys must be $\dfrac{30}{4} = 7.5$ below: 72.5.
+
+      **Answer: (B) 72.50.**
+  - n: GA8
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      An award-winning study by a group of researchers suggests that men are as prone to buying on impulse as women but women feel more guilty about shopping.
+
+      Which one of the following statements can be inferred from the given text?
+    options:
+      - {label: A, md: 'Some men and women indulge in buying on impulse', correct: true}
+      - {label: B, md: 'All men and women indulge in buying on impulse'}
+      - {label: C, md: 'Few men and women indulge in buying on impulse'}
+      - {label: D, md: 'Many men and women indulge in buying on impulse'}
+    solution: |
+      **Idea used:** take the statement which claims the least.
+
+      1. The text says that both are equally likely to do it. It gives no number.
+      2. So we cannot say *all*, *few* or *many*. *Some* (at least one) is safe.
+
+      **Answer: (A).**
+  - n: GA9
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      Given two sets X = {1, 2, 3} and Y = {2, 3, 4}, we construct a set Z of all possible fractions where the numerators belong to set X and the denominators belong to set Y. The product of elements having minimum and maximum values in the set Z is _____.
+    options:
+      - {label: A, md: '1/12'}
+      - {label: B, md: '1/8'}
+      - {label: C, md: '1/6'}
+      - {label: D, md: '3/8', correct: true}
+    solution: |
+      **Idea used:** smallest fraction = smallest top ÷ largest bottom. Largest = largest top ÷ smallest bottom.
+
+      1. Minimum: $\dfrac{1}{4}$. Maximum: $\dfrac{3}{2}$.
+      2. Product: $\dfrac{3}{8}$.
+
+      **Answer: (D) 3/8.**
+  - n: GA10
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-directions
+    stem: |
+      Consider five people – Mita, Ganga, Rekha, Lakshmi and Sana. Ganga is taller than both Rekha and Lakshmi. Lakshmi is taller than Sana. Mita is taller than Ganga.
+
+      Which of the following conclusions are true?
+
+      1. Lakshmi is taller than Rekha
+
+      2. Rekha is shorter than Mita
+
+      3. Rekha is taller than Sana
+
+      4. Sana is shorter than Ganga
+    options:
+      - {label: A, md: '1 and 3'}
+      - {label: B, md: '3 only'}
+      - {label: C, md: '2 and 4', correct: true}
+      - {label: D, md: '1 only'}
+    solution: |
+      **Idea used:** write the order: Mita > Ganga > Lakshmi > Sana, and Ganga > Rekha.
+
+      1. Rekha is below Ganga, but we do not know her place against Lakshmi and Sana. So 1 and 3 are not certain.
+      2. Rekha < Ganga < Mita: 2 is true.
+      3. Sana < Lakshmi < Ganga: 4 is true.
+
+      **Answer: (C) 2 and 4.**

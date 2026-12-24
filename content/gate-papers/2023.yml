@@ -1,6 +1,8 @@
 # GATE EE 2023. Source: GATE_EE_2023.pdf in sources-public/gate-ee (no answer key in our copy, so the answer is
 # solved by us: status UNVERIFIED).
 # Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# Added later: Q32, the two-mark questions that no chapter file holds, and General Aptitude (Q1 to Q10), with the official key,
+# https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/EE_ANS_GATE2023.pdf (not in our PDF copy).
 paper: {source: GATE-2023, q_prefix: "", key_prefix: gate2023, title: "GATE EE 2023"}
 questions:
   - n: 33
@@ -36,3 +38,802 @@ questions:
       5. Quick check: for a loss-free line $\beta = 90^\circ$; the small resistance pulls it a little below $90^\circ$.
 
       **Answer: 83.64°.**
+  - n: 32
+    marks: 1
+    type: NAT
+    nat: {min: 5.9, max: 6.1}
+    difficulty: 2
+    topic: ec2-kirchhoffs-laws
+    stem: |
+      For the circuit shown in the figure, $V_1$ = 8 V, DC and $I_1$ = 8 A, DC. The voltage $V_{ab}$ in Volts is __________ (Round off to 1 decimal place).
+
+      ![The 8 V source V1 joins the top left corner to the middle point. 0.5 Ω goes from the corner to a. From a there is 3 Ω to b and 3 Ω down to the middle point. b is joined by a wire to the middle point](fig:q-gate2023-q32)
+    options:
+      - {label: A, md: '2.0'}
+      - {label: B, md: '4.8'}
+      - {label: C, md: '6.0', correct: true}
+      - {label: D, md: '8.0'}
+    solution: |
+      **Idea used:** find what is directly across the 8 V source. The current source and the two 2 Ω resistors do not matter for $V_{ab}$.
+
+      1. $V_1$ is between the top left corner and the middle point. b is joined to the middle point by a wire. So $V_{corner} - V_b = 8$ V.
+      2. From a to b there are two resistors of 3 Ω in parallel (one directly, one through the middle point): 1.5 Ω.
+      3. The 0.5 Ω is in series with them, across 8 V.
+      4. $V_{ab} = 8 \times \dfrac{1.5}{0.5 + 1.5} = 6$ V.
+
+      **Trap:** the 8 A source looks important. But an ideal voltage source fixes the voltage of this part completely.
+
+      **Answer: 6.0 V** (official range 5.9 to 6.1).
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-bode
+    stem: |
+      The magnitude and phase plots of an LTI system are shown in the figure. The transfer function of the system is
+
+      ![Magnitude: 8 dB at all frequencies. Phase: a straight line from 0°, with −60° at ω = 1 rad/s](fig:q-gate2023-q36)
+    options:
+      - {label: A, md: '$2.51e^{-0.032s}$'}
+      - {label: B, md: '$\dfrac{e^{-2.514s}}{s + 1}$'}
+      - {label: C, md: '$1.04e^{-2.514s}$'}
+      - {label: D, md: '$2.51e^{-1.047s}$', correct: true}
+    solution: |
+      **Idea used:** constant magnitude + phase that falls in a **straight line** with ω = a gain with a time delay: $Ke^{-sT}$.
+
+      1. $20\log K = 8$, so $K = 10^{0.4} = 2.51$.
+      2. Phase $= -\omega T$ in radians. At $\omega = 1$: $T = 60^\circ = \dfrac{\pi}{3} = 1.047$ s.
+      3. $G(s) = 2.51e^{-1.047s}$.
+
+      **Without a calculator:** 6 dB is 2 and 8 dB is a little more: 2.5. Only (A) and (D) are left. $\dfrac{\pi}{3} \approx 1.05$: (D).
+
+      **Answer: (D).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad7-circuits
+    stem: |
+      Consider the OP AMP based circuit shown in the figure. Ignore the conduction drops of diodes D₁ and D₂. All the components are ideal and the breakdown voltage of the Zener is 5 V. Which of the following statements is true?
+
+      ![Inverting amplifier with 1 kΩ at the input. Feedback path 1: 1 kΩ and D1 pointing to the output. Feedback path 2: D2 pointing from the output, in series with the Zener DZ](fig:q-gate2023-q37)
+    options:
+      - {label: A, md: 'The maximum and minimum values of the output voltage $V_O$ are +15 V and −10 V, respectively.'}
+      - {label: B, md: 'The maximum and minimum values of the output voltage $V_O$ are +5 V and −15 V, respectively.'}
+      - {label: C, md: 'The maximum and minimum values of the output voltage $V_O$ are +10 V and −5 V, respectively.'}
+      - {label: D, md: 'The maximum and minimum values of the output voltage $V_O$ are +5 V and −10 V, respectively.', correct: true}
+    solution: |
+      **Idea used:** the − input stays at 0 V as long as one of the feedback paths conducts. Take the two half cycles separately.
+
+      1. **$V_{in}$ positive:** the current goes from the − input to the output. D₁ allows this. The gain is $-\dfrac{1\ \text{k}}{1\ \text{k}} = -1$. The lowest output is $-10$ V.
+      2. **$V_{in}$ negative:** the current comes from the output to the − input. D₁ blocks. It goes through D₂ and the Zener in breakdown.
+      3. The − input is at 0 V, so $V_O = +5$ V (Zener voltage).
+
+      **Answer: (D).**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct6-lead-lag
+    stem: |
+      Consider a lead compensator of the form $K(s) = \dfrac{1 + \frac{s}{a}}{1 + \frac{s}{\beta a}}$, $\beta > 1$, $a > 0$
+
+      The frequency at which this compensator produces maximum phase lead is 4 rad/s. At this frequency, the gain amplification provided by the controller, assuming asymptotic Bode-magnitude plot of $K(s)$, is 6 dB. The values of $a$, $\beta$, respectively, are
+    options:
+      - {label: A, md: '1, 16'}
+      - {label: B, md: '2, 4', correct: true}
+      - {label: C, md: '3, 5'}
+      - {label: D, md: '2.66, 2.25'}
+    solution: |
+      **Idea used:** the maximum lead is at the geometric mean of the two corner frequencies: $\omega_m = \sqrt{a \times \beta a} = a\sqrt\beta$.
+
+      1. $a\sqrt\beta = 4$.
+      2. The straight-line plot rises by 20 dB/decade from $a$: gain at $\omega_m$ is $20\log\dfrac{\omega_m}{a} = 20\log\sqrt\beta$.
+      3. $20\log\sqrt\beta = 6$ dB, so $\sqrt\beta = 2$ and $\beta = 4$.
+      4. $a = \dfrac{4}{2} = 2$.
+
+      **Quick elimination:** $a\sqrt\beta$ must be 4. (A): 4, (B): 4, (D): 4. For 6 dB we need $\sqrt\beta = 2$: only (B).
+
+      **Answer: (B).**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: me3-wattmeter
+    stem: |
+      A 3-phase, star-connected, balanced load is supplied from a 3-phase, 400 V (rms), balanced voltage source with phase sequence R-Y-B, as shown in the figure. If the wattmeter reading is −400 W and the line current is $I_R$ = 2 A (rms), then the power factor of the load
+      per phase is
+
+      ![The current coil is in line R. The pressure coil has its + end (C) on line Y and its − end (V) on line B](fig:q-gate2023-q39)
+    options:
+      - {label: A, md: 'Unity'}
+      - {label: B, md: '0.5 leading'}
+      - {label: C, md: '0.866 leading', correct: true}
+      - {label: D, md: '0.707 lagging'}
+    solution: |
+      **Idea used:** with the current of R and the voltage $V_{YB}$ the wattmeter reads $V_LI_L\sin\phi$ (reactive power ÷ √3). The sign shows lag or lead.
+
+      1. Take $V_R$ at 0°. For the sequence R-Y-B, $V_{YB}$ is at $-90^\circ$.
+      2. For a lagging angle φ, $I_R$ is at $-\phi$. The angle between $V_{YB}$ and $I_R$ is $90^\circ - \phi$.
+      3. $W = 400 \times 2 \times \cos(90^\circ - \phi) = 800\sin\phi$.
+      4. $800\sin\phi = -400$. So $\sin\phi = -0.5$ and $\phi = -30^\circ$: **leading**.
+      5. Power factor: $\cos30^\circ = 0.866$ leading.
+
+      **Trap:** (B) 0.5 is $\sin\phi$, not $\cos\phi$.
+
+      **Answer: (C).**
+  - n: 40
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me5-digital
+    stem: |
+      An 8 bit ADC converts analog voltage in the range of 0 to +5 V to the corresponding digital code as per the conversion characteristics shown in figure.
+
+      For $V_{in}$ = 1.9922 V, which of the following digital output, given in hex, is true ?
+
+      ![Staircase: 00H up to 9.8 mV, then 01H. The middle of the steps is at 19.6, 39.2 and 58.8 mV](fig:q-gate2023-q40)
+    options:
+      - {label: A, md: '64H'}
+      - {label: B, md: '65H'}
+      - {label: C, md: '66H', correct: true}
+      - {label: D, md: '67H'}
+    solution: |
+      **Idea used:** one step is 19.6 mV. The first change is at half a step (9.8 mV). So the ADC **rounds** to the nearest step.
+
+      1. $\dfrac{1992.2}{19.6} = 101.6$.
+      2. Rounded: 102.
+      3. In hex: $102 = 6 \times 16 + 6$, so 66H.
+
+      **Trap:** (B) 65H = 101 comes from cutting off the decimals. This ADC rounds.
+
+      **Answer: (C).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps9-nr
+    stem: |
+      The three-bus power system shown in the figure has one alternator connected to bus 2 which supplies 200 MW and 40 MVAr power. Bus 3 is infinite bus having a voltage of magnitude $|V_3|$ = 1.0 p.u. and angle of −15°. A variable current source, $|I|\angle\phi$ is connected at bus 1
+      and controlled such that the magnitude of the bus 1 voltage is maintained at 1.05 p.u. and the phase angle of the source current, $\phi = \theta_1 \pm \dfrac{\pi}{2}$, where $\theta_1$ is the phase angle of the bus 1 voltage. The three buses can be categorized for load flow analysis as
+
+      ![Bus 2 with the alternator, bus 3 with the infinite bus, bus 1 with the controlled current source. Reactances j0.4, j0.3 and j0.3](fig:q-gate2023-q41)
+    options:
+      - {label: A, md: 'Bus 1 Slack bus, Bus 2 P − |V| bus, Bus 3 P − Q bus'}
+      - {label: B, md: 'Bus 1 P − |V| bus, Bus 2 P − |V| bus, Bus 3 Slack bus'}
+      - {label: C, md: 'Bus 1 P − Q bus, Bus 2 P − Q bus, Bus 3 Slack bus'}
+      - {label: D, md: 'Bus 1 P − |V| bus, Bus 2 P − Q bus, Bus 3 Slack bus', correct: true}
+    solution: |
+      **Idea used:** the type of a bus depends on which two quantities are **known**.
+
+      1. **Bus 3:** |V| and the angle are known: slack bus.
+      2. **Bus 2:** P = 200 MW and Q = 40 MVAr are known: P-Q bus.
+      3. **Bus 1:** |V| = 1.05 is known. The current is at 90° to the voltage, so its active power is zero: $P = 0$ is known too. So it is a P-|V| bus.
+
+      **Trap:** an alternator does not always make a P-|V| bus. Here its Q is given, not its voltage. (Bus 1 works like a STATCOM: only reactive power.)
+
+      **Answer: (D).**
+  - n: 43
+    marks: 2
+    type: MSQ
+    difficulty: 3
+    topic: ef3-lorentz
+    status: UNVERIFIED
+    key_note: 'Official key: marks to all. The text says E along x and B along z, but the figure shows E along z and B along x. We follow the figure; then (B) and (D) are right. By the text no statement would be right.'
+    stem: |
+      In the figure, the electric field ***E*** and the magnetic field ***B*** point to x and z directions, respectively, and have constant magnitudes. A positive charge '$q$' is released from rest at the origin. Which of the following statement(s) is/are true.
+
+      (The words and the figure of the paper do not agree. Use the **figure**: E along z, B along x.)
+
+      ![E along the z axis, B along the x axis, charge q at the origin](fig:q-gate2023-q43)
+    options:
+      - {label: A, md: 'The charge will move in the direction of **z** with constant velocity.'}
+      - {label: B, md: 'The charge will always move on the **y-z** plane only.', correct: true}
+      - {label: C, md: 'The trajectory of the charge will be a circle.'}
+      - {label: D, md: 'The charge will progress in the direction of **y**.', correct: true}
+    mcq_options:
+      - {label: A, md: '(A) and (B) only'}
+      - {label: B, md: '(B) and (C) only'}
+      - {label: C, md: '(B) and (D) only', correct: true}
+      - {label: D, md: '(C) and (D) only'}
+    solution: |
+      **Idea used:** $\vec F = q(\vec E + \vec v \times \vec B)$. With crossed fields a charge moves in loops and drifts along $\vec E \times \vec B$.
+
+      1. The charge starts from rest. First only E acts: it moves up along z.
+      2. Then B (along x) gives a force $q\vec v \times \vec B$. It is at a right angle to B. So it has no x part.
+      3. No force along x and no speed along x: the charge stays in the **y-z plane**. (B) is true.
+      4. Drift direction: $\vec E \times \vec B$ = $\hat z \times \hat x = \hat y$. The charge moves forward along **y**. (D) is true.
+      5. The path is a cycloid (like a point on a rolling wheel), not a circle. (C) is false. The velocity is not constant. (A) is false.
+
+      **About the official key:** marks were given to all, because the words (E along x, B along z) and the figure do not agree.
+
+      **Answer: (B) and (D)**, using the figure.
+  - n: 46
+    marks: 2
+    type: NAT
+    nat: {min: 2, max: 2}
+    difficulty: 3
+    topic: ct7-model
+    stem: |
+      Consider the state-space description of an LTI system with matrices
+
+      $$A = \begin{bmatrix} 0 & 1 \\ -1 & -2 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad C = \begin{bmatrix} 3 & -2 \end{bmatrix}, \quad D = 1$$
+
+      For the input, $\sin(\omega t)$, $\omega > 0$, the value of $\omega$ for which the steady-state output of the system will be zero, is ____________ (Round off to the nearest integer).
+    options:
+      - {label: A, md: '1'}
+      - {label: B, md: '2', correct: true}
+      - {label: C, md: '3'}
+      - {label: D, md: '4'}
+    solution: |
+      **Idea used:** the steady output of a sine is zero when the transfer function is zero at $s = j\omega$.
+
+      1. A is in controllable form: denominator $s^2 + 2s + 1$. The first state gives 1, the second gives $s$.
+      2. $C(sI - A)^{-1}B = \dfrac{3 - 2s}{s^2 + 2s + 1}$.
+      3. Add D = 1: $H(s) = \dfrac{3 - 2s + s^2 + 2s + 1}{(s + 1)^2} = \dfrac{s^2 + 4}{(s + 1)^2}$.
+      4. $H(j\omega) = 0$ for $\omega^2 = 4$, so $\omega = 2$ rad/s.
+
+      **Answer: 2.**
+  - n: 47
+    marks: 2
+    type: NAT
+    nat: {min: 1.58, max: 1.59}
+    difficulty: 3
+    topic: em9-power-angle
+    stem: |
+      A three-phase synchronous motor with synchronous impedance of 0.1+j0.3 per unit per phase has a static stability limit of 2.5 per unit. The corresponding excitation voltage in per unit is ____________ (Round off to 2 decimal places).
+    options:
+      - {label: A, md: '0.75'}
+      - {label: B, md: '0.79'}
+      - {label: C, md: '1.58', correct: true}
+      - {label: D, md: '2.50'}
+    solution: |
+      **Idea used:** with armature resistance, the largest power developed by a motor is $P_{max} = \dfrac{EV}{Z_s} - \dfrac{E^2R_a}{Z_s^2}$. Take $V = 1$ p.u.
+
+      1. $Z_s = \sqrt{0.1^2 + 0.3^2} = \sqrt{0.1} = 0.3162$. $Z_s^2 = 0.1$.
+      2. $2.5 = \dfrac{E}{0.3162} - \dfrac{0.1E^2}{0.1} = 3.162E - E^2$.
+      3. $E^2 - 3.162E + 2.5 = 0$.
+      4. $3.162^2 = 10$, so the root part is $\sqrt{10 - 10} = 0$: one solution only.
+      5. $E = \dfrac{3.162}{2} = 1.58$ p.u.
+
+      **Remember:** $\sqrt{0.1} = 0.316$ and $\sqrt{10} = 3.162$.
+
+      **Trap:** (A) 0.75 comes from $P = EV/X$ with no resistance.
+
+      **Answer: 1.58** (official range 1.58 to 1.59).
+  - n: 49
+    marks: 2
+    type: NAT
+    nat: {min: 48, max: 48}
+    difficulty: 2
+    topic: sg3-periodicity
+    stem: |
+      The period of the discrete-time signal $x[n]$ described by the equation below is $N$ = ______________ (Round off to the nearest integer).
+
+      $$x[n] = 1 + 3\sin\left(\frac{15\pi}{8}n + \frac{3\pi}{4}\right) - 5\sin\left(\frac{\pi}{3}n - \frac{\pi}{4}\right)$$
+    options:
+      - {label: A, md: '6'}
+      - {label: B, md: '16'}
+      - {label: C, md: '48', correct: true}
+      - {label: D, md: '96'}
+    solution: |
+      **Idea used:** $\sin(\Omega n)$ is periodic if $\dfrac{\Omega}{2\pi} = \dfrac{k}{N}$ in lowest terms. The period is N.
+
+      1. $\dfrac{15\pi/8}{2\pi} = \dfrac{15}{16}$: $N_1 = 16$.
+      2. $\dfrac{\pi/3}{2\pi} = \dfrac{1}{6}$: $N_2 = 6$.
+      3. LCM of 16 and 6 = 48.
+
+      **Trap:** do not write $N_1 = 16/15$. The period must be a whole number.
+
+      **Answer: 48.**
+  - n: 50
+    marks: 2
+    type: NAT
+    nat: {min: 0.037, max: 0.039}
+    difficulty: 3
+    topic: sg6-dtft
+    stem: |
+      The discrete-time Fourier transform of a signal $x[n]$ is $X(\Omega) = (1 + \cos\Omega)e^{-j\Omega}$. Consider that $x_p[n]$ is a periodic signal of period N = 5 such that
+
+      $x_p[n] = x[n]$, for $n = 0, 1, 2$
+
+      $= 0$, for $n = 3, 4$
+
+      Note that $x_p[n] = \sum_{k=0}^{N-1}a_ke^{j\frac{2\pi}{N}kn}$. The magnitude of the Fourier series coefficient $a_3$ is ________________ (Round off to 3 decimal places).
+    options:
+      - {label: A, md: '0.038', correct: true}
+      - {label: B, md: '0.191'}
+      - {label: C, md: '0.262'}
+      - {label: D, md: '0.362'}
+    solution: |
+      **Idea used:** the series coefficients are samples of the transform of one period: $a_k = \dfrac{1}{N}X\left(\dfrac{2\pi k}{N}\right)$.
+
+      1. $x[n]$ has values only at $n = 0, 1, 2$: $X = \dfrac{1}{2} + e^{-j\Omega} + \dfrac{1}{2}e^{-j2\Omega}$. So one period holds all of $x[n]$.
+      2. $\Omega = \dfrac{2\pi \times 3}{5} = 216^\circ$.
+      3. $1 + \cos216^\circ = 1 - 0.809 = 0.191$.
+      4. $|a_3| = \dfrac{0.191}{5} = 0.038$.
+
+      **Trap:** (B) 0.191 forgets $\dfrac{1}{N}$.
+
+      **Answer: 0.038** (official range 0.037 to 0.039).
+  - n: 51
+    marks: 2
+    type: NAT
+    nat: {min: -12.1, max: -11.9}
+    difficulty: 3
+    topic: ec4-dependent
+    stem: |
+      For the circuit shown, if $i = \sin1000t$, the instantaneous value of the Thevenin's equivalent voltage (in Volts) across the terminals a-b at time $t = 5$ ms is __________ (Round off to 2 decimal places).
+
+      ![From a: 10 Ω and −j10 Ω in series to b, carrying ix. A dependent source 4ix joins a (+) to a second node (−). From this node: 10 Ω and j10 Ω in series to b, and the current source i](fig:q-gate2023-q51)
+    options:
+      - {label: A, md: '−11.99', correct: true}
+      - {label: B, md: '−9.59'}
+      - {label: C, md: '11.99'}
+      - {label: D, md: '12.50'}
+    solution: |
+      **Idea used:** nothing is connected at a-b. So write everything with $i_x$.
+
+      1. $V_{ab} = i_x(10 - j10)$.
+      2. Second node: $V_c = V_{ab} - 4i_x = i_x(6 - j10)$.
+      3. The source current i divides into two: through the right branch, and through the dependent source to the left branch ($i_x$). $i = i_x + \dfrac{V_c}{10 + j10}$.
+      4. $i = i_x\dfrac{10 + j10 + 6 - j10}{10 + j10} = \dfrac{16i_x}{10 + j10}$.
+      5. $V_{ab} = \dfrac{(10 + j10)(10 - j10)}{16}i = \dfrac{200}{16}i = 12.5i$. It is in phase with i.
+      6. At 5 ms: $\sin(5\ \text{rad}) = -0.9589$. $V_{ab} = 12.5 \times (-0.9589) = -11.99$ V.
+
+      **Trap:** 1000t is in **radians**. $5$ rad $= 286.5^\circ$, so the sine is negative.
+
+      **Answer: −11.99 V** (official range −12.1 to −11.9).
+  - n: 52
+    marks: 2
+    type: NAT
+    nat: {min: 237, max: 239}
+    difficulty: 3
+    topic: ec10-parameters
+    stem: |
+      The admittance parameters of the passive resistive two-port network shown in the figure are $y_{11} = 5$ S, $y_{22} = 1$ S, $y_{12} = y_{21} = -2.5$ S.
+
+      The power delivered to the load resistor $R_L$ in Watt is __________ (Round off to 2 decimal places).
+
+      ![20 V at port 1, RL = 6 Ω at port 2, and a 3 Ω resistor directly between terminals 1 and 2](fig:q-gate2023-q52)
+    options:
+      - {label: A, md: '150.00'}
+      - {label: B, md: '219.73'}
+      - {label: C, md: '237.93', correct: true}
+      - {label: D, md: '266.67'}
+    solution: |
+      **Idea used:** the 3 Ω is in parallel with the network. So add its y-parameters: $\dfrac{1}{3}$ to $y_{22}$ and $-\dfrac{1}{3}$ to $y_{21}$.
+
+      1. $y_{21}' = -2.5 - \dfrac{1}{3} = -\dfrac{17}{6}$. $y_{22}' = 1 + \dfrac{1}{3} = \dfrac{4}{3}$.
+      2. Output: $I_2 = y_{21}' \times 20 + y_{22}'V_2 = -\dfrac{V_2}{6}$.
+      3. $V_2\left(\dfrac{4}{3} + \dfrac{1}{6}\right) = \dfrac{17}{6} \times 20 = 56.67$.
+      4. $V_2 = \dfrac{56.67}{1.5} = 37.78$ V.
+      5. $P = \dfrac{37.78^2}{6} = 237.9$ W.
+
+      **Note:** the output is more than 20 V. With these numbers $y_{12}y_{21} = 6.25$ is larger than $y_{11}y_{22} = 5$, so a real passive network cannot have them. The calculation asked in the exam is as above.
+
+      **Answer: 237.93 W** (official range 237 to 239).
+  - n: 54
+    marks: 2
+    type: NAT
+    nat: {min: 1.56, max: 1.58}
+    difficulty: 3
+    topic: ec5-sinusoidal
+    stem: |
+      The circuit shown in the figure is initially in the steady state with the switch K in open condition and $\overline K$ in closed condition. The switch K is closed and $\overline K$ is opened simultaneously at the instant $t = t_1$, where $t_1 > 0$. The minimum value of $t_1$ in milliseconds,
+      such that there is no transient in the voltage across the 100 μF capacitor, is ____________ (Round off to 2 decimal places).
+
+      ![10 Ω, the current source sin 1000t, the switch K and the 100 μF capacitor hang from the top line. The bottom line has the switch K̄ between K and the capacitor. Below it, 10 Ω and 5 V are in series across K̄](fig:q-gate2023-q54)
+    options:
+      - {label: A, md: '0.79'}
+      - {label: B, md: '1.57', correct: true}
+      - {label: C, md: '3.14'}
+      - {label: D, md: '4.71'}
+    solution: |
+      **Idea used:** the capacitor voltage cannot jump. There is no transient if its value at $t_1$ is already the new steady value.
+
+      1. **After switching:** K shorts the current source and its 10 Ω. The capacitor is in series with 10 Ω and the 5 V battery. New steady value: $v_C = 5$ V.
+      2. **Before:** the capacitor is in parallel with 10 Ω and the current source. $X_C = \dfrac{1}{1000 \times 10^{-4}} = 10$ Ω.
+      3. $Z = 10 \parallel -j10 = 5 - j5 = 7.07\angle-45^\circ$ Ω.
+      4. $v_C = 7.07\sin(1000t - 45^\circ)$.
+      5. $7.07\sin(1000t_1 - 45^\circ) = 5$ gives $\sin(\dots) = 0.707$, so $1000t_1 - 45^\circ = 45^\circ$.
+      6. $1000t_1 = 90^\circ = 1.571$ rad. $t_1 = 1.57$ ms.
+
+      **Trap:** (A) 0.79 ms forgets the 45° lag of the capacitor voltage.
+
+      **Answer: 1.57 ms** (official range 1.56 to 1.58).
+  - n: 56
+    marks: 2
+    type: NAT
+    nat: {min: 8, max: 8}
+    difficulty: 3
+    topic: ad3-flip-flops
+    stem: |
+      Neglecting the delays due to the logic gates in the circuit shown in figure, the decimal equivalent of the binary sequence [ABCD] of initial logic states, which will not change with clock, is _____________.
+
+      ![A drives both inputs of a NOR gate, output B. X-OR of B and C gives D. Right flip-flop: data input D, output Q = C. Left flip-flop: data input C, its Q̄ output is A](fig:q-gate2023-q56)
+    options:
+      - {label: A, md: '1'}
+      - {label: B, md: '7'}
+      - {label: C, md: '8', correct: true}
+      - {label: D, md: '15'}
+    solution: |
+      **Idea used:** the state does not change if each flip-flop already has at its output what it will load.
+
+      1. NOR gate with both inputs tied = NOT: $B = \bar A$.
+      2. $D = B \oplus C$.
+      3. Right flip-flop: its output is C and it loads D. No change needs $C = D$.
+      4. $C = B \oplus C$ is possible only if $B = 0$. Then $A = 1$.
+      5. Left flip-flop: it loads C, and its $\bar Q$ output is A. No change needs $A = \bar C$. With $A = 1$: $C = 0$.
+      6. $D = C = 0$.
+      7. $[ABCD] = 1000$ = 8.
+
+      **Check:** $B = \bar1 = 0$. $D = 0 \oplus 0 = 0$. Correct.
+
+      **Answer: 8.**
+  - n: 59
+    marks: 2
+    type: NAT
+    nat: {min: 245, max: 255}
+    difficulty: 3
+    topic: ad5-zener
+    stem: |
+      The Zener diode in circuit has a breakdown voltage of 5 V. The current gain β of the transistor in the active region in 99. Ignore base-emitter voltage drop $V_{BE}$. The current through the 20 Ω resistance in milliamperes is ________ (Round off to 2 decimal places).
+
+      ![25 V feeds the collector, and the base through 7 kΩ. Emitter through 10 Ω to the output node with 20 Ω to ground. The 5 V Zener goes from the base to the output node](fig:q-gate2023-q59)
+    options:
+      - {label: A, md: '100'}
+      - {label: B, md: '200'}
+      - {label: C, md: '250', correct: true}
+      - {label: D, md: '500'}
+    solution: |
+      **Idea used:** do not believe at once that the Zener is in breakdown. Test it.
+
+      1. **Suppose it is in breakdown.** Then 10 Ω has 5 V: $I_E = 500$ mA. The base needs $I_B = \dfrac{500}{100} = 5$ mA.
+      2. The 20 Ω would have 10 V, and the base would be at 15 V. The 7 kΩ gives only $\dfrac{25 - 15}{7} = 1.4$ mA. This is less than 5 mA. So the Zener is **off**.
+      3. **Zener off:** $25 = 7000I_B + (10 + 20) \times 100I_B = 10000I_B$.
+      4. $I_B = 2.5$ mA. $I_E = 100 \times 2.5 = 250$ mA. All of it goes through 20 Ω.
+      5. Check: the voltage across the Zener is $0.25 \times 10 = 2.5$ V, below 5 V. It is off. Correct.
+
+      **Trap:** (D) 500 mA comes from the wrong guess.
+
+      **Answer: 250 mA** (official range 245 to 255).
+  - n: 60
+    marks: 2
+    type: NAT
+    nat: {min: 7.1, max: 7.3}
+    difficulty: 2
+    topic: ps14-faults
+    stem: |
+      The two-bus power system shown in figure (i) has one alternator supplying a synchronous motor load through a Y-Δ transformer. The positive, negative and zero-sequence diagrams of the system are shown in figures (ii), (iii) and (iv), respectively. All reactances in the
+      sequence diagrams are in p.u. For a bolted line-to-line fault (fault impedance = zero) between phases 'b' and 'c' at bus 1, neglecting all pre-fault currents, the magnitude of the fault current (from phase 'b' to 'c') in p.u. is ______________ (Round off to 2 decimal
+      places).
+
+      ![Positive, negative and zero sequence networks. Positive and negative: j0.1 at bus 2, j0.1 between the buses, j0.3 at bus 1. Zero: bus 1 has only j0.06 and j0.09 to the reference](fig:q-gate2023-q60)
+    options:
+      - {label: A, md: '4.17'}
+      - {label: B, md: '5.56'}
+      - {label: C, md: '7.22', correct: true}
+      - {label: D, md: '8.33'}
+    solution: |
+      **Idea used:** line-to-line fault: no zero sequence. $I_f = \dfrac{\sqrt3E}{X_1 + X_2}$.
+
+      1. From bus 1: to the left $0.1 + 0.1 = 0.2$, to the right $0.3$.
+      2. $X_1 = \dfrac{0.2 \times 0.3}{0.5} = 0.12$. $X_2$ is the same: 0.12.
+      3. No current before the fault: $E = 1$ p.u.
+      4. $I_f = \dfrac{1.732}{0.24} = 7.22$ p.u.
+
+      **Trap:** (D) 8.33 is the three-phase fault current $1/0.12$. The line-to-line fault is $\dfrac{\sqrt3}{2} = 0.866$ of it when $X_1 = X_2$.
+
+      **Answer: 7.22** (official range 7.1 to 7.3).
+  - n: 61
+    marks: 2
+    type: NAT
+    nat: {min: 2.49, max: 2.51}
+    difficulty: 2
+    topic: ef3-b-field-boundaries
+    stem: |
+      An infinite surface of linear current density $\mathbf K = 5\hat a_x$ A/m exists on the x-y plane, as shown in the figure. The magnitude of the magnetic field intensity (H) at a point (1,1,1) due to the surface current in Ampere/meter is ________ (Round off to 2 decimal places).
+
+      ![Current sheet on the x-y plane, with the current along x](fig:q-gate2023-q61)
+    options:
+      - {label: A, md: '2.50', correct: true}
+      - {label: B, md: '5.00'}
+      - {label: C, md: '7.07'}
+      - {label: D, md: '8.66'}
+    solution: |
+      **Idea used:** an infinite current sheet gives the same field at every distance: $H = \dfrac{K}{2}$.
+
+      1. $H = \dfrac{5}{2} = 2.5$ A/m.
+      2. Direction for $z > 0$: $\dfrac{1}{2}\vec K \times \hat a_z = \dfrac{5}{2}(\hat a_x \times \hat a_z) = -2.5\hat a_y$.
+
+      **Trap:** the point (1,1,1) is given only to confuse. The distance does not matter.
+
+      **Answer: 2.50 A/m** (official range 2.49 to 2.51).
+  - n: 63
+    marks: 2
+    type: NAT
+    nat: {min: 80, max: 80}
+    difficulty: 2
+    topic: sg6-sampling
+    stem: |
+      A signal $x(t) = 2\cos(180\pi t)\cos(60\pi t)$ is sampled at 200 Hz and then passed through an ideal low pass filter having cut-off frequency of 100 Hz.
+
+      The maximum frequency present in the filtered signal in Hz is ______________ (Round off to the nearest integer).
+    options:
+      - {label: A, md: '60'}
+      - {label: B, md: '80', correct: true}
+      - {label: C, md: '90'}
+      - {label: D, md: '100'}
+    solution: |
+      **Idea used:** first write the product as a sum. Then find the aliases $|f_s - f|$.
+
+      1. $2\cos A\cos B = \cos(A + B) + \cos(A - B)$: $x(t) = \cos(240\pi t) + \cos(120\pi t)$.
+      2. Frequencies: 120 Hz and 60 Hz.
+      3. Sampled at 200 Hz: 120 Hz also appears at $200 - 120 = 80$ Hz. 60 Hz also appears at 140 Hz.
+      4. After the 100 Hz filter: 60 Hz and 80 Hz remain. The maximum is 80 Hz.
+
+      **Answer: 80 Hz.**
+  - n: 64
+    marks: 2
+    type: NAT
+    nat: {min: 414, max: 416}
+    difficulty: 3
+    topic: ec11-balanced
+    stem: |
+      A balanced delta connected load consisting of the series connection of one resistor (R = 15 Ω) and a capacitor (C = 212.21 μF) in each phase is connected to three-phase, 50 Hz, 415 V supply terminals through a line having an inductance of L = 31.83 mH per phase, as
+      shown in the figure. Considering the change in the supply terminal voltage with loading to be negligible, the magnitude of the voltage across the terminals $V_{AB}$ in Volts is ______________ (Round off to the nearest integer).
+
+      ![Each supply line has L. Between A, B and C there is a delta of R and C in series](fig:q-gate2023-q64)
+    options:
+      - {label: A, md: '293'}
+      - {label: B, md: '415', correct: true}
+      - {label: C, md: '587'}
+      - {label: D, md: '718'}
+    solution: |
+      **Idea used:** change the delta to a star (÷ 3). Then use voltage division per phase.
+
+      1. $X_C = \dfrac{1}{314.16 \times 212.21 \times 10^{-6}} = 15$ Ω. Delta: $15 - j15$ Ω.
+      2. Star: $5 - j5$ Ω.
+      3. Line: $X_L = 314.16 \times 0.03183 = 10$ Ω.
+      4. Total per phase: $5 - j5 + j10 = 5 + j5$ Ω.
+      5. $\dfrac{V_{load}}{V_{supply}} = \dfrac{|5 - j5|}{|5 + j5|} = 1$.
+      6. $V_{AB} = 415$ V.
+
+      **Remember:** the capacitor lifts the voltage exactly as much as the line lowers it.
+
+      **Answer: 415 V** (official range 414 to 416).
+  - n: 1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-agreement-tense
+    stem: |
+      Rafi told Mary, "I am thinking of watching a film this weekend."
+
+      The following reports the above statement in indirect speech:
+
+      Rafi told Mary that he _______ of watching a film that weekend.
+    options:
+      - {label: A, md: 'thought'}
+      - {label: B, md: 'is thinking'}
+      - {label: C, md: 'am thinking'}
+      - {label: D, md: 'was thinking', correct: true}
+    solution: |
+      **Idea used:** in indirect speech after a past verb (*told*) the tense goes one step back.
+
+      1. *am thinking* becomes *was thinking*. *This weekend* becomes *that weekend*.
+      2. (A) *thought* would come from *I think*.
+
+      **Answer: (D) was thinking.**
+  - n: 2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Permit : _______ : : Enforce : Relax
+
+      (By word meaning)
+    options:
+      - {label: A, md: 'Allow'}
+      - {label: B, md: 'Forbid', correct: true}
+      - {label: C, md: 'License'}
+      - {label: D, md: 'Reinforce'}
+    solution: |
+      **Idea used:** find the relation in the complete pair first.
+
+      1. *Enforce* and *relax* (a rule) are opposites.
+      2. The opposite of *permit* is *forbid*.
+      3. *Allow* and *license* mean the same as permit.
+
+      **Answer: (B) Forbid.**
+  - n: 3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: prob-counting-basics
+    stem: |
+      Given a fair six-faced dice where the faces are labelled '1', '2', '3', '4', '5', and '6', what is the probability of getting a '1' on the first roll of the dice and a '4' on the second roll?
+    options:
+      - {label: A, md: '$\frac{1}{36}$', correct: true}
+      - {label: B, md: '$\frac{1}{6}$'}
+      - {label: C, md: '$\frac{5}{6}$'}
+      - {label: D, md: '$\frac{1}{3}$'}
+    solution: |
+      **Idea used:** the two rolls are independent. Multiply.
+
+      1. $\dfrac{1}{6} \times \dfrac{1}{6} = \dfrac{1}{36}$.
+
+      **Answer: (A).**
+  - n: 4
+    marks: 1
+    type: MCQ
+    difficulty: 3
+    topic: gs-re-logic
+    stem: |
+      A recent survey shows that 65% of tobacco users were advised to stop consuming tobacco. The survey also shows that 3 out of 10 tobacco users attempted to stop using tobacco.
+
+      Based only on the information in the above passage, which one of the following options can be logically inferred with certainty?
+    options:
+      - {label: A, md: 'A majority of tobacco users who were advised to stop consuming tobacco made an attempt to do so.'}
+      - {label: B, md: 'A majority of tobacco users who were advised to stop consuming tobacco did not attempt to do so.', correct: true}
+      - {label: C, md: 'Approximately 30% of tobacco users successfully stopped consuming tobacco.'}
+      - {label: D, md: 'Approximately 65% of tobacco users successfully stopped consuming tobacco.'}
+    solution: |
+      **Idea used:** take 100 users and test the extreme case.
+
+      1. Advised: 65. Tried to stop: 30.
+      2. Even if **all** 30 were among the advised, only 30 of the 65 tried. Half of 65 is 32.5.
+      3. So more than half of the advised did not try. (B) is certain.
+      4. (C) and (D): "tried" is not the same as "successfully stopped".
+
+      **Answer: (B).**
+  - n: 5
+    marks: 1
+    type: MCQ
+    difficulty: 3
+    topic: gs-re-series
+    stem: |
+      How many triangles are present in the given figure?
+
+      ![Parallelogram with both diagonals, and with the midpoints of its sides joined in order](fig:q-gate2023-q5)
+    options:
+      - {label: A, md: '12'}
+      - {label: B, md: '16'}
+      - {label: C, md: '20', correct: true}
+      - {label: D, md: '24'}
+    solution: |
+      **Idea used:** count by size, from small to large.
+
+      1. The lines are: 4 sides, 2 diagonals, and 4 lines joining the midpoints of the sides.
+      2. **Triangles at the 4 corners** (cut off by the midpoint lines): 4. Each is divided into 2 by a diagonal: 8 more. Together 12.
+      3. **Large triangles:** each diagonal divides the parallelogram into 2: 4 triangles.
+      4. **Quarter triangles:** the two diagonals together make 4 triangles.
+      5. Total: $12 + 4 + 4 = 20$.
+
+      **Check:** the middle part is cut by the diagonals into 4 parallelograms, so it gives no other triangle.
+
+      **Answer: (C) 20.**
+  - n: 6
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      Students of all the departments of a college who have successfully completed the registration process are eligible to vote in the upcoming college elections. However, by the time the due date for registration was over, it was found that suprisingly none of the students from the
+      Department of Human Sciences had completed the registration process.
+
+      Based only on the information provided above, which one of the following sets of statement(s) can be logically inferred with certainty?
+
+      (i) All those students who would not be eligible to vote in the college elections would certainly belong to the Department of Human Sciences.
+
+      (ii) None of the students from departments other than Human Sciences failed to complete the registration process within the due time.
+
+      (iii) All the eligible voters would certainly be students who are not from the Department of Human Sciences.
+    options:
+      - {label: A, md: '(i) and (ii)'}
+      - {label: B, md: '(i) and (iii)'}
+      - {label: C, md: 'only (i)'}
+      - {label: D, md: 'only (iii)', correct: true}
+    solution: |
+      **Idea used:** we know only about Human Sciences: nobody there registered. We know nothing about how many registered in other departments.
+
+      1. (iii) No Human Sciences student can vote. So every voter is from another department. **Certain.**
+      2. (i) Some students of other departments may also have failed to register. Not certain.
+      3. (ii) Same reason. Not certain.
+
+      **Answer: (D) only (iii).**
+  - n: 7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: cal-algebra-tools
+    stem: |
+      Which one of the following options represents the given graph?
+
+      ![Curve through the origin: for positive x it rises to a maximum and then falls slowly to 0. For negative x it is the same turned upside down](fig:q-gate2023-q7)
+    options:
+      - {label: A, md: '$f(x) = x^22^{-|x|}$'}
+      - {label: B, md: '$f(x) = x2^{-|x|}$', correct: true}
+      - {label: C, md: '$f(x) = |x|2^{-x}$'}
+      - {label: D, md: '$f(x) = x2^{-x}$'}
+    solution: |
+      **Idea used:** use the sign and the symmetry of the graph.
+
+      1. For negative x the graph is negative. (A) and (C) are never negative: out.
+      2. The graph goes to 0 on both sides. For $x \to -\infty$, (D) $x2^{-x}$ goes to $-\infty$: out.
+      3. (B) $x2^{-|x|}$ is odd (turned upside down on the left) and goes to 0 on both sides. Fits.
+
+      **Answer: (B).**
+  - n: 8
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-reading
+    stem: |
+      Which one of the options does NOT describe the passage below or follow from it?
+
+      > We tend to think of cancer as a 'modern' illness because its metaphors are so modern. It is a disease of overproduction, of sudden growth, a growth that is unstoppable, tipped into the abyss of no control. Modern cell biology encourages us to imagine the cell as a molecular machine. Cancer is that machine unable to quench its intial command (to grow) and thus transform into an indestructible, self-propelled automaton.
+      >
+      > [Adapted from *The Emperor of All Maladies* by Siddhartha Mukherjee]
+    options:
+      - {label: A, md: 'It is a reflection of why cancer seems so modern to most of us.'}
+      - {label: B, md: 'It tells us that modern cell biology uses and promotes metaphors of machinery.'}
+      - {label: C, md: 'Modern cell biology encourages metaphors of machinery, and cancer is often imagined as a machine.'}
+      - {label: D, md: 'Modern cell biology never uses figurative language, such as metaphors, to describe or explain anything.', correct: true}
+    solution: |
+      **Idea used:** look for the option that is against the passage.
+
+      1. The passage says that cell biology asks us to imagine the cell as a machine. This **is** a metaphor.
+      2. (D) says it *never* uses metaphors. This is the opposite of the passage.
+      3. (A), (B) and (C) are all in the passage.
+
+      **Answer: (D).**
+  - n: 9
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      The digit in the unit's place of the product $3^{999} \times 7^{1000}$ is _______.
+    options:
+      - {label: A, md: '7', correct: true}
+      - {label: B, md: '1'}
+      - {label: C, md: '3'}
+      - {label: D, md: '9'}
+    solution: |
+      **Idea used:** $3 \times 7 = 21$ ends in 1. So pair them.
+
+      1. $3^{999} \times 7^{1000} = (3 \times 7)^{999} \times 7 = 21^{999} \times 7$.
+      2. $21^{999}$ ends in 1.
+      3. $1 \times 7 = 7$.
+
+      **Answer: (A) 7.**
+  - n: 10
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: gs-apt-numbers
+    stem: |
+      A square with sides of length 6 cm is given. The boundary of the shaded region is defined by two semi-circles whose diameters are the sides of the square, as shown.
+
+      The area of the shaded region is _______ cm².
+
+      ![Square of side 6 cm. Two half circles of radius 3 cm stand on the left side and on the bottom side. Both are shaded, but not the part where they overlap](fig:q-gate2023-q10)
+    options:
+      - {label: A, md: '$6\pi$'}
+      - {label: B, md: '18', correct: true}
+      - {label: C, md: '20'}
+      - {label: D, md: '$9\pi$'}
+    solution: |
+      **Idea used:** move the pieces. Each half circle is cut by the line from its end to the centre of the square.
+
+      1. The overlap (white) is made of two equal circle segments, one on each side of the diagonal of the small 3 × 3 square.
+      2. Area of one half circle: $\dfrac{9\pi}{2}$. Both: $9\pi$.
+      3. One segment: quarter circle − triangle $= \dfrac{9\pi}{4} - \dfrac{9}{2}$. Overlap = 2 segments $= \dfrac{9\pi}{2} - 9$.
+      4. The overlap is in **both** half circles, so take it away twice: $9\pi - 2\left(\dfrac{9\pi}{2} - 9\right) = 18$ cm².
+
+      **Quick way:** the two outer segments fit exactly into the white places. Then the shaded part is a triangle: half of the square $= \dfrac{36}{2} = 18$.
+
+      **Answer: (B) 18.**

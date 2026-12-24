@@ -1,5 +1,5 @@
 # GATE EE paper totals: the source of truth for "in paper" on the Dashboard.
-# One row per paper (and per set). Technical questions only: General Aptitude is not counted.
+# One row per paper (and per set). From 2010 on, the 10 General Aptitude questions (5 x 1 + 5 x 2) are counted too.
 # one_mark / two_mark = the questions in the paper, counted the way the portal stores them:
 #   - a matching set counts as ONE question, in the one-mark column (the portal stores each set as one 1-mark question);
 #   - a fill-in-the-blank or true/false item counts as one question;
@@ -28,25 +28,25 @@ papers:
   - {source: GATE-2007, one_mark: 20, two_mark: 65, basis: "Q.1-Q.20 one mark, Q.21-Q.85 two marks."}
   - {source: GATE-2008, one_mark: 20, two_mark: 65, basis: "Q.1-Q.20 one mark, Q.21-Q.85 two marks."}
   - {source: GATE-2009, one_mark: 20, two_mark: 40, basis: "Q.1-Q.20 one mark, Q.21-Q.60 two marks."}
-  - {source: GATE-2010, one_mark: 25, two_mark: 30, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (aptitude Q.56-Q.65 not counted)."}
-  - {source: GATE-2011, one_mark: 25, two_mark: 30, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (aptitude not counted)."}
-  - {source: GATE-2012, one_mark: 25, two_mark: 30, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (aptitude not counted)."}
-  - {source: GATE-2013, one_mark: 25, two_mark: 30, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (aptitude not counted)."}
-  - {source: GATE-2014, set: S1, one_mark: 25, two_mark: 30, basis: "Set 1: 25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2014, set: S2, one_mark: 25, two_mark: 30, basis: "Set 2: 25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2014, set: S3, one_mark: 25, two_mark: 30, basis: "Set 3: 25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2015, set: S1, one_mark: 25, two_mark: 30, basis: "Set 1: Q.11-Q.35 one mark, Q.36-Q.65 two marks."}
-  - {source: GATE-2015, set: S2, one_mark: 25, two_mark: 30, basis: "Set 2: Q.11-Q.35 one mark, Q.36-Q.65 two marks."}
-  - {source: GATE-2016, set: S1, one_mark: 25, two_mark: 30, basis: "Set 1: 25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2016, set: S2, one_mark: 25, two_mark: 30, basis: "Set 2: 25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2017_1, one_mark: 25, two_mark: 30, basis: "Set 1: 25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2017_2, one_mark: 25, two_mark: 30, basis: "Set 2: 25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2018, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2019, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2020, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2021, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2022, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2023, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2024, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2025, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
-  - {source: GATE-2026, one_mark: 25, two_mark: 30, basis: "25 one-mark, 30 two-mark technical questions."}
+  - {source: GATE-2010, one_mark: 30, two_mark: 35, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (technical). General Aptitude Q.56-Q.65: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2011, one_mark: 30, two_mark: 35, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (technical). General Aptitude Q.56-Q.65: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2012, one_mark: 30, two_mark: 35, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (technical). General Aptitude Q.56-Q.65: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2013, one_mark: 30, two_mark: 35, basis: "Q.1-Q.25 one mark, Q.26-Q.55 two marks (technical). General Aptitude Q.56-Q.65: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2014, set: S1, one_mark: 30, two_mark: 35, basis: "Set 1: 25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2014, set: S2, one_mark: 30, two_mark: 35, basis: "Set 2: 25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2014, set: S3, one_mark: 30, two_mark: 35, basis: "Set 3: 25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2015, set: S1, one_mark: 30, two_mark: 35, basis: "Set 1: Q.11-Q.35 one mark, Q.36-Q.65 two marks. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2015, set: S2, one_mark: 30, two_mark: 35, basis: "Set 2: Q.11-Q.35 one mark, Q.36-Q.65 two marks. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2016, set: S1, one_mark: 30, two_mark: 35, basis: "Set 1: 25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2016, set: S2, one_mark: 30, two_mark: 35, basis: "Set 2: 25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2017_1, one_mark: 30, two_mark: 35, basis: "Set 1: 25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2017_2, one_mark: 30, two_mark: 35, basis: "Set 2: 25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2018, one_mark: 30, two_mark: 35, basis: "25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2019, one_mark: 30, two_mark: 35, basis: "25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2020, one_mark: 30, two_mark: 35, basis: "25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2021, one_mark: 30, two_mark: 35, basis: "25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2022, one_mark: 30, two_mark: 35, basis: "25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2023, one_mark: 30, two_mark: 35, basis: "25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2024, one_mark: 30, two_mark: 35, basis: "25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2025, one_mark: 30, two_mark: 35, basis: "25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}
+  - {source: GATE-2026, one_mark: 30, two_mark: 35, basis: "25 one-mark, 30 two-mark technical questions. General Aptitude: 5 one-mark, 5 two-mark."}

@@ -199,7 +199,7 @@
 
 - key: apgcl-2023-51
   topic: ct1-block-diagrams
-  sources: [{code: APGCL-2023, q: "51"}]
+  sources: [{code: APGCL-2023, q: "51"}, {code: GATE-1992, q: "1.5", marks: 1}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

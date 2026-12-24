@@ -1382,7 +1382,7 @@ Suppose Reg contains the 2''s complement number 11010110. If this number is divi
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry...', 'The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry bit. The rotate left instructions L1 and L2 are similar except that C now links the most significant bit of Reg instead of the least significant one.
 
-![Rotate right instructions R1 and R2](fig:q-gate2007-82)
+![Rotate right instructions R1 and R2](fig:q-gate2007-82-s)
 
 Such a division can be correctly performed by the following set of operations
 ', '**Idea:** to copy the sign bit into D7 on a shift right, first get the sign bit into C, then rotate right through C (R1).
@@ -1396,7 +1396,7 @@ Such a division can be correctly performed by the following set of operations
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry...'), stem_md = 'The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry bit. The rotate left instructions L1 and L2 are similar except that C now links the most significant bit of Reg instead of the least significant one.
 
-![Rotate right instructions R1 and R2](fig:q-gate2007-82)
+![Rotate right instructions R1 and R2](fig:q-gate2007-82-s)
 
 Such a division can be correctly performed by the following set of operations
 ', solution_md = '**Idea:** to copy the sign bit into D7 on a shift right, first get the sign bit into C, then rotate right through C (R1).
@@ -1416,7 +1416,7 @@ Such a division can be correctly performed by the following set of operations
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'R2, L1, R1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'R1, L2, R2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2007-82', '<svg xmlns="http://www.w3.org/2000/svg" width="370" viewBox="0 0 370 165">
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2007-82-s', '<svg xmlns="http://www.w3.org/2000/svg" width="370" viewBox="0 0 370 165">
 <text x="40.0" y="40.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R1:</text>
 <rect x="100" y="26" width="150" height="28" rx="0" stroke="currentColor" fill="none" stroke-width="1.6"/>
 <text x="175.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Reg</text>

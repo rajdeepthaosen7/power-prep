@@ -6,7 +6,8 @@
 #   2.14 (APGCL 2023 Q98).
 # Written in Dec 2026 from a 400 dpi zoom of our copy: 1.8 (the curves can be told apart there) and 1.21 (input 3 read
 #   as tied to VCC; see its note).
-# Left out: 2.4 (the options are garbled in our copy); 2.11 (with the given data no option fits); 2.12 (P1 and P3 come out
+# Added on 24 Dec 2026: 2.4 (its options are garbled in our copy; taken from the examside.com question list).
+# Left out: 2.11 (with the given data no option fits); 2.12 (P1 and P3 come out
 #   equal, so the figure in our copy does not settle one answer).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 2.20.
 # Figures are drawn from the original paper (figures/build_2001.py); each keeps its old word description as alt text.
@@ -647,3 +648,31 @@ questions:
       2. So each diode pair conducts for $T/4 = 20/4 = $ **5 ms** per cycle, and each transistor pair for the next 5 ms.
 
       **Answer: (A) 5 ms.**
+  - n: "2.4"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ef1-potential
+    status: REVIEWED
+    key_note: 'The root signs and minus signs of the options are garbled in our copy, so the options are taken from another published copy of this paper (the examside.com question list).'
+    stem: |
+      Given the potential function in free space to be $V(x) = (50x^2 + 50y^2 + 50z^2)$ volts, the magnitude (in volts/metre) and the direction of the electric field at a point $(1, -1, 1)$, where the dimensions are in metres, are
+    options:
+      - {label: A, md: '$100;\ (\hat i + \hat j + \hat k)$'}
+      - {label: B, md: '$\dfrac{100}{\sqrt3};\ (\hat i - \hat j + \hat k)$'}
+      - {label: C, md: '$100\sqrt3;\ \dfrac{-\hat i - \hat j - \hat k}{\sqrt3}$'}
+      - {label: D, md: '$100\sqrt3;\ \dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$', correct: true}
+    solution: |
+      **Idea used:** the electric field is the negative gradient of the potential: $\vec E = -\nabla V$.
+
+      1. $\dfrac{\partial V}{\partial x} = 100x$, $\ \dfrac{\partial V}{\partial y} = 100y$, $\ \dfrac{\partial V}{\partial z} = 100z$.
+      2. $\vec E = -100x\,\hat i - 100y\,\hat j - 100z\,\hat k$.
+      3. Put in $(1, -1, 1)$: $\vec E = -100\,\hat i + 100\,\hat j - 100\,\hat k$.
+      4. Magnitude: $100\sqrt{1 + 1 + 1} = 100\sqrt3$ V/m.
+      5. Direction (unit vector): $\dfrac{-\hat i + \hat j - \hat k}{\sqrt3}$.
+
+      **Quick check:** the potential grows with the distance from the origin. The field points from high to low potential, so it points **towards the origin**. From $(1, -1, 1)$ the origin is in the direction $(-1, +1, -1)$. This matches.
+
+      **Trap:** forgetting the minus sign reverses the direction. Only the signs of $\hat j$ separate (C) and (D).
+
+      **Answer: (D).**

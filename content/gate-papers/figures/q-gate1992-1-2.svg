@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="-23.0 -331.4 327.4 367.0" font-family="sans-serif">
+<polyline points="0.0,-0.0 0.0,-66.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-72.0 0.0,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="-6.0,-66.0 6.0,-66.0" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="-13.0,-72.0 13.0,-72.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="10.0" y="-75.5" font-size="12" text-anchor="middle" fill="currentColor">+</text>
+<text x="22.0" y="-64.5" font-size="13" text-anchor="start" fill="currentColor">1 V</text>
+<polyline points="0.0,-138.0 0.0,-161.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-161.0 20.8,-161.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="52.8,-161.0 73.6,-161.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="20.8,-161.0 23.5,-167.0 28.8,-155.0 34.1,-167.0 39.5,-155.0 44.8,-167.0 50.1,-155.0 52.8,-161.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="36.8" y="-171.5" font-size="13" text-anchor="middle" fill="currentColor">1 Ω</text>
+<polyline points="73.6,-253.0 73.6,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="73.6,-253.0 94.4,-253.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="126.4,-253.0 147.2,-253.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="94.4,-253.0 97.1,-259.0 102.4,-247.0 107.7,-259.0 113.1,-247.0 118.4,-259.0 123.7,-247.0 126.4,-253.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="73.6,-69.0 94.4,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="126.4,-69.0 147.2,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="94.4,-69.0 97.1,-75.0 102.4,-63.0 107.7,-75.0 113.1,-63.0 118.4,-75.0 123.7,-63.0 126.4,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="147.2,-299.0 147.2,-207.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="147.2,-115.0 147.2,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="147.2,-299.0 168.0,-299.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,-299.0 220.8,-299.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="168.0,-299.0 170.7,-305.0 176.0,-293.0 181.3,-305.0 186.7,-293.0 192.0,-305.0 197.3,-293.0 200.0,-299.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="147.2,-207.0 168.0,-207.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,-207.0 220.8,-207.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="168.0,-207.0 170.7,-213.0 176.0,-201.0 181.3,-213.0 186.7,-201.0 192.0,-213.0 197.3,-201.0 200.0,-207.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="147.2,-115.0 168.0,-115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,-115.0 220.8,-115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="168.0,-115.0 170.7,-121.0 176.0,-109.0 181.3,-121.0 186.7,-109.0 192.0,-121.0 197.3,-109.0 200.0,-115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="147.2,-23.0 168.0,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,-23.0 220.8,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="168.0,-23.0 170.7,-29.0 176.0,-17.0 181.3,-29.0 186.7,-17.0 192.0,-29.0 197.3,-17.0 200.0,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-317.4 220.8,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-225.4 220.8,-188.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-133.4 220.8,-96.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-41.4 220.8,-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-317.4 241.6,-317.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="273.6,-317.4 294.4,-317.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="241.6,-317.4 244.3,-323.4 249.6,-311.4 254.9,-323.4 260.3,-311.4 265.6,-323.4 270.9,-311.4 273.6,-317.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-280.6 241.6,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="273.6,-280.6 294.4,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="241.6,-280.6 244.3,-286.6 249.6,-274.6 254.9,-286.6 260.3,-274.6 265.6,-286.6 270.9,-274.6 273.6,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-225.4 241.6,-225.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="273.6,-225.4 294.4,-225.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="241.6,-225.4 244.3,-231.4 249.6,-219.4 254.9,-231.4 260.3,-219.4 265.6,-231.4 270.9,-219.4 273.6,-225.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-188.6 241.6,-188.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="273.6,-188.6 294.4,-188.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="241.6,-188.6 244.3,-194.6 249.6,-182.6 254.9,-194.6 260.3,-182.6 265.6,-194.6 270.9,-182.6 273.6,-188.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-133.4 241.6,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="273.6,-133.4 294.4,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="241.6,-133.4 244.3,-139.4 249.6,-127.4 254.9,-139.4 260.3,-127.4 265.6,-139.4 270.9,-127.4 273.6,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-96.6 241.6,-96.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="273.6,-96.6 294.4,-96.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="241.6,-96.6 244.3,-102.6 249.6,-90.6 254.9,-102.6 260.3,-90.6 265.6,-102.6 270.9,-90.6 273.6,-96.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-41.4 241.6,-41.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="273.6,-41.4 294.4,-41.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="241.6,-41.4 244.3,-47.4 249.6,-35.4 254.9,-47.4 260.3,-35.4 265.6,-47.4 270.9,-35.4 273.6,-41.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="220.8,-4.6 241.6,-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="273.6,-4.6 294.4,-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="241.6,-4.6 244.3,-10.6 249.6,1.4 254.9,-10.6 260.3,1.4 265.6,-10.6 270.9,1.4 273.6,-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="294.4,-317.4 294.4,27.6 0.0,27.6 0.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="13.8,-188.6 50.6,-188.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="50.6,-188.6 43.2,-191.7 43.2,-185.5" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="32.2" y="-196.1" font-size="13" text-anchor="middle" fill="currentColor">I</text>
+</svg>

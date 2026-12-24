@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="445" viewBox="-27.4 -90.8 404.4 89.6" font-family="sans-serif">
+<circle cx="0.0" cy="-46.0" r="18.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="18.4,-46.0 46.0,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="59.8" cy="-46.0" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="80.5" cy="-46.0" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="94.3,-46.0 119.6,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="119.6,-9.2 119.6,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="119.6,-69.0 303.6,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="119.6,-23.0 303.6,-23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="303.6,-9.2 303.6,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="303.6,-46.0 331.2,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="349.6" cy="-46.0" r="18.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+</svg>

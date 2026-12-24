@@ -1,11 +1,12 @@
 # GATE EE 1997. Source: EE-1997.pdf in the owner's dump (a scanned copy; read page by page by eye, no answer key).
 # IIT did not publish an answer key for GATE 1997, so every answer here was solved by us (status REVIEWED).
 # Only Section A objective parts are here: Q1 (one-mark MCQ) and Q2 (two-mark fill in the blanks). Q3 onwards is descriptive.
+# Read again from an enlarged scan on 24 Dec 2026 and added: 2.2, 2.4, 2.6, 2.9, 2.10, 2.11, 2.14. (2.22 is not in the scan: the page goes from 2.21 to 2.23.)
 # Q2 had blanks and no options: number answers are NAT with four options we added; answers with two blanks or words are
 # MCQ with four options we added.
 # Already in chapter files, so not here: 1.4, 1.5, 1.7, 1.9, 1.10, 1.11, 1.13, 1.14, 1.15, 1.19, 1.20, 1.21, 1.22, 2.3, 2.5.
 # Maths 1.16 is in the GATE maths book (Engineering Maths Ch1, added Dec 2026).
-# Left out: 1.25 (options misprinted in our copy: they repeat those of 1.24); 2.2, 2.4, 2.6, 2.9, 2.10, 2.11, 2.13, 2.14 (the figure cannot be read safely in our scan); 2.18
+# Left out: 1.25 (options misprinted in our copy: they repeat those of 1.24); 2.13 (the op-amp input signs and the place of "R" cannot be settled from the figure); 2.18
 #   (whether "conductors" means armature or compensating conductors changes the answer).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.12.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.1, 1.3 (it matches 1.13 in the chapter file; our copy's numbering for these two is unclear).
@@ -466,3 +467,211 @@ questions:
       **Trap:** $20/2 = 10$ kVA (A) assumes equal sharing of the kVA, but the two units also carry reactive kVA between them.
 
       **Answer: 11.55 kVA.**
+  - n: "2.2"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-thevenin-norton
+    status: REVIEWED
+    stem: |
+      For the circuit shown in the figure, the Norton equivalent source current value is ______ A and its resistance is ______ Ohms. (The paper gave no options; these four are ours.)
+
+      ![A 6 V source with 3 ohm in series and 3 ohm across it. From that node a 2 A current source, arrow towards A, in parallel with 3 ohm leads to terminal A. B is the bottom wire](fig:q-gate1997-2-2)
+    options:
+      - {label: A, md: '3 A, 1.5 Ω'}
+      - {label: B, md: '2 A, 4.5 Ω', correct: true}
+      - {label: C, md: '9 A, 4.5 Ω'}
+      - {label: D, md: '2 A, 1.5 Ω'}
+    solution: |
+      **Idea used:** turn each part into a voltage source with a series resistor. Series parts then simply add.
+
+      1. Left part (6 V, 3 Ω, 3 Ω): open-circuit voltage $= 6 \times \dfrac{3}{3+3} = 3$ V.
+      2. Its resistance $= 3 \parallel 3 = 1.5$ Ω.
+      3. Right part (2 A in parallel with 3 Ω): voltage $= 2 \times 3 = 6$ V, in series with 3 Ω. The arrow points to A, so A is the positive side.
+      4. Add: $V_{oc} = 3 + 6 = 9$ V and $R = 1.5 + 3 = 4.5$ Ω.
+      5. Norton current $= \dfrac{V_{oc}}{R} = \dfrac{9}{4.5} = 2$ A.
+
+      **Trap:** 9 is the Thevenin **voltage**, not the Norton current. Divide by the resistance.
+
+      **Answer: (B).**
+  - n: "2.4"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec2-kirchhoffs-laws
+    status: REVIEWED
+    stem: |
+      The values of $E$ and $I$ for the circuit shown in the figure are ______ V and ______ A. (The paper gave no options; these four are ours.)
+
+      ![A ladder: source E, 1 ohm in series carrying I, 6 ohm across, 1 ohm in series, then 4 ohm and 1 ohm in parallel. The current down through the 4 ohm is 2 A](fig:q-gate1997-2-4)
+    options:
+      - {label: A, md: '31 V, 13 A', correct: true}
+      - {label: B, md: '18 V, 10 A'}
+      - {label: C, md: '31 V, 10 A'}
+      - {label: D, md: '21 V, 13 A'}
+    solution: |
+      **Idea used:** start at the far end, where a current is known, and walk back to the source. Use Ohm's law and KCL one after the other.
+
+      1. Voltage across the 4 Ω: $2 \times 4 = 8$ V.
+      2. The last 1 Ω is in parallel with it, so its current is $\dfrac{8}{1} = 8$ A.
+      3. Current in the middle 1 Ω: $2 + 8 = 10$ A. Its voltage drop is $10 \times 1 = 10$ V.
+      4. Voltage across the 6 Ω: $8 + 10 = 18$ V. Its current is $\dfrac{18}{6} = 3$ A.
+      5. $I = 10 + 3 = 13$ A.
+      6. $E = 18 + 13 \times 1 = 31$ V.
+
+      **Quick check (power):** $31 \times 13 = 403$ W. Resistors: $169 + 54 + 100 + 16 + 64 = 403$ W. Equal.
+
+      **Answer: (A).**
+  - n: "2.6"
+    marks: 2
+    type: NAT
+    nat: {min: 4.6, max: 4.8}
+    difficulty: 2
+    topic: ef2-capacitance
+    status: REVIEWED
+    stem: |
+      The capacitance of the arrangement shown in the figure is ______ pF. (The paper gave no options; the four options are ours.)
+
+      ![Two 20 cm square conducting plates 20 cm apart. The left half (10 cm wide) is filled with E1 = 1 in the upper 10 cm and E2 = 2 in the lower 10 cm. The right half (10 cm wide) is filled with E3 = 4 over the full 20 cm](fig:q-gate1997-2-6)
+    options:
+      - {label: A, md: '1.18'}
+      - {label: B, md: '3.54'}
+      - {label: C, md: '4.72', correct: true}
+      - {label: D, md: '9.44'}
+    solution: |
+      **Idea used:** the two halves have the same voltage across them, so they are in **parallel**. Inside the left half, the two layers are one after the other, so they are in **series**. (Fringing is neglected.)
+
+      1. Area of each half: $0.2 \times 0.1 = 0.02$ m².
+      2. Upper left: $C_1 = \dfrac{\varepsilon_0 \times 1 \times 0.02}{0.1} = 0.2\,\varepsilon_0$.
+      3. Lower left: $C_2 = \dfrac{\varepsilon_0 \times 2 \times 0.02}{0.1} = 0.4\,\varepsilon_0$.
+      4. In series: $\dfrac{0.2 \times 0.4}{0.2 + 0.4}\,\varepsilon_0 = \dfrac{0.08}{0.6}\,\varepsilon_0 = 0.1333\,\varepsilon_0$.
+      5. Right half: $C_3 = \dfrac{\varepsilon_0 \times 4 \times 0.02}{0.2} = 0.4\,\varepsilon_0$.
+      6. Total: $0.1333\,\varepsilon_0 + 0.4\,\varepsilon_0 = 0.5333\,\varepsilon_0$.
+      7. $C = 0.5333 \times 8.854 = 4.72$ pF.
+
+      **Without a calculator:** $\dfrac{8}{15} \times 8.85 \approx \dfrac{70.8}{15} \approx 4.7$ pF.
+
+      **Trap:** the right half is 20 cm thick, not 10 cm.
+
+      **Answer: 4.72 pF.**
+  - n: "2.9"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me1-errors
+    status: REVIEWED
+    stem: |
+      In the circuit shown in the figure, for measuring resistance $R$, if the ammeter indicates 1 A and the voltmeter indicates 100 V, then the value of $R$ is ______ Ohms and the error in measurement using the ratio $V/I$ is ______ %. (The paper gave no options; these four are ours.)
+
+      ![The current I passes through an ammeter of 1 milliohm and then splits between R and a voltmeter of 1 kilo-ohm connected across R](fig:q-gate1997-2-9)
+    options:
+      - {label: A, md: '100 Ω, 0%'}
+      - {label: B, md: '90.9 Ω, +10%'}
+      - {label: C, md: '101 Ω, −1%'}
+      - {label: D, md: '111.1 Ω, −10%', correct: true}
+    solution: |
+      **Idea used:** here the voltmeter is directly across $R$. So its reading is right, but the ammeter also carries the voltmeter's own current.
+
+      1. Voltmeter current: $\dfrac{100}{1000} = 0.1$ A.
+      2. Current in $R$: $1 - 0.1 = 0.9$ A.
+      3. True $R = \dfrac{100}{0.9} = 111.1$ Ω.
+      4. Value from the ratio: $\dfrac{V}{I} = \dfrac{100}{1} = 100$ Ω.
+      5. Error $= \dfrac{100 - 111.1}{111.1} \times 100 = -10\%$.
+
+      **Without a calculator:** measured/true $= \dfrac{0.9}{1} = 0.9$. So the error is $-10\%$ at once.
+
+      **Trap:** the ammeter's 1 mΩ does not matter here, because the voltmeter is not connected across the ammeter. Divide the error by the **true** value, not by 100.
+
+      **Answer: (D).**
+  - n: "2.10"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me3-wattmeter-errors
+    status: REVIEWED
+    stem: |
+      For the circuit shown in the figure, the wattmeter reading will be ______ W and the power dissipated in the load is ______ W. (The paper gave no options; these four are ours.)
+
+      ![A 200 V, single-phase, 50 Hz supply feeds a load of 4 + j3 ohm through the primary of a 50/5 A current transformer. The CT secondary feeds the current coil of a 250 V, 5 A wattmeter. The pressure coil is across the supply](fig:q-gate1997-2-10)
+    options:
+      - {label: A, md: '640 W, 6400 W', correct: true}
+      - {label: B, md: '6400 W, 6400 W'}
+      - {label: C, md: '64 W, 6400 W'}
+      - {label: D, md: '800 W, 8000 W'}
+    solution: |
+      **Idea used:** the pressure coil gets the full voltage. The current coil gets the line current divided by the CT ratio. So the wattmeter reads the load power divided by the CT ratio.
+
+      1. $|Z| = \sqrt{4^2 + 3^2} = 5$ Ω.
+      2. Load current: $\dfrac{200}{5} = 40$ A.
+      3. Load power: $I^2R = 40^2 \times 4 = 1600 \times 4 = 6400$ W.
+      4. CT ratio: $\dfrac{50}{5} = 10$. Current in the current coil: $\dfrac{40}{10} = 4$ A.
+      5. Wattmeter reading: $200 \times 4 \times \cos\phi$ with $\cos\phi = \dfrac{4}{5} = 0.8$.
+      6. Reading $= 800 \times 0.8 = 640$ W.
+
+      **Quick check:** $640 \times 10 = 6400$ W.
+
+      **Trap:** 800 and 8000 are volt-amperes. Do not forget the power factor.
+
+      **Answer: (A).**
+  - n: "2.11"
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: me1-range-extension
+    status: REVIEWED
+    key_note: 'Worked with the true magnitude error (the resistor current is at 90° to the capacitor current). Some books simply take 100 times the reactance, 318 kΩ; that would make the error far smaller than 1%, so it is not the minimum.'
+    stem: |
+      In the capacitor divider arrangement shown in the figure, for measurement of high voltages, the minimum resistance of the voltmeter for 1% error is ______ Ohms and the voltage reading will be ______ V. (The paper gave no options; these four are ours.)
+
+      ![A 400 kV, 50 Hz source feeds 1 pF in series with 1 microfarad to ground. A voltmeter is connected across the 1 microfarad capacitor](fig:q-gate1997-2-11)
+    options:
+      - {label: A, md: 'about 3.18 kΩ, 0.4 V'}
+      - {label: B, md: 'about 22.3 kΩ, 400 V'}
+      - {label: C, md: 'about 318 kΩ, 4 V'}
+      - {label: D, md: 'about 22.3 kΩ, 0.4 V', correct: true}
+    solution: |
+      **Idea used:** the voltage divides in the **inverse** ratio of the capacitances. The voltmeter resistance $R$ is in parallel with the 1 μF and lowers the reading a little.
+
+      1. Ideal reading: $400\times10^3 \times \dfrac{1\ \text{pF}}{1\ \mu\text{F} + 1\ \text{pF}} \approx 400\times10^3 \times 10^{-6} = 0.4$ V.
+      2. The 1 pF has a huge reactance, so it acts like a current source. That current is shared by the 1 μF and $R$.
+      3. Reactance of 1 μF at 50 Hz: $X = \dfrac{1}{314 \times 10^{-6}} = 3183$ Ω.
+      4. Parallel impedance: $|Z| = \dfrac{X}{\sqrt{1 + (X/R)^2}}$. Without the meter it is $X$.
+      5. For 1% error: $\dfrac{1}{\sqrt{1 + (X/R)^2}} = 0.99$.
+      6. So $(X/R)^2 = \dfrac{1}{0.99^2} - 1 \approx 0.0203$, and $\dfrac{X}{R} \approx 0.1425$.
+      7. $R = \dfrac{3183}{0.1425} \approx 22.3\times10^3$ Ω.
+
+      **Without a calculator:** for a small error, $\dfrac{1}{2}(X/R)^2 \approx 0.01$, so $\dfrac{X}{R} \approx \sqrt{0.02} \approx 0.14$ and $R \approx 7X \approx 22$ kΩ.
+
+      **Trap:** the resistor current is at 90° to the capacitor current. They do not add directly, so $R$ does not have to be $100X$.
+
+      **Answer: (D).**
+  - n: "2.14"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: mp1-interfacing
+    status: REVIEWED
+    key_note: 'Two of the three lines to the lower gate have no label in the figure. They come right after A13, so they are taken as A14 and A15.'
+    stem: |
+      The range of addresses for which the memory chip shown in the figure will be selected is ______ to ______. (The paper gave no options; these four are ours.)
+
+      ![Address lines A0 to A10 go to a static RAM chip. A11 and A12 feed one AND gate; A13, A14 and A15 feed another AND gate. The two outputs feed a third gate that drives the chip select CS](fig:q-gate1997-2-14)
+    options:
+      - {label: A, md: '0000H to 07FFH'}
+      - {label: B, md: 'F000H to F7FFH'}
+      - {label: C, md: 'F800H to FFFFH', correct: true}
+      - {label: D, md: 'F800H to FBFFH'}
+    solution: |
+      **Idea used:** the lines that go to the chip choose a cell **inside** the chip. The other lines go through gates and decide **when** the chip is selected.
+
+      1. The chip gets A0 to A10: 11 lines. So it has $2^{11} = 2048$ cells (2K).
+      2. The gates need A11, A12, A13, A14 and A15 all equal to 1.
+      3. Lowest address: A15 to A11 $= 11111$ and A10 to A0 all 0.
+      4. In groups of four: $1111\ 1000\ 0000\ 0000 =$ F800H.
+      5. Highest address: all sixteen bits 1: $1111\ 1111\ 1111\ 1111 =$ FFFFH.
+
+      **Quick check:** FFFFH − F800H + 1 = 800H = 2048 cells. This matches 11 address lines.
+
+      **Trap:** option (D) covers only 1K. Count the lines from A**0**: A0 to A10 is 11 lines, not 10.
+
+      **Answer: (C).**

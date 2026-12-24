@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="416" viewBox="-73.4 -72.4 377.8 170.2" font-family="sans-serif">
+<circle cx="0.0" cy="-0.0" r="32.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="0.0" cy="-0.0" r="64.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="0.0,-0.0 25.3,-19.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="25.3,-19.8 17.6,-17.7 21.4,-12.8" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="4.6" y="-13.9" font-size="13" text-anchor="middle" fill="currentColor">a</text>
+<polyline points="0.0,-0.0 45.5,45.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="45.5,45.5 42.5,38.1 38.1,42.5" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="33.1" y="22.9" font-size="13" text-anchor="middle" fill="currentColor">b</text>
+<text x="-46.0" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">ε<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="0.0" y="87.3" font-size="13" text-anchor="middle" fill="currentColor">Fig. (i)</text>
+<polygon points="230.0,-64.4 236.9,-63.9 243.3,-63.0 249.8,-61.2 256.2,-58.9 262.2,-55.7 267.7,-52.0 273.2,-47.8 277.8,-43.2 282.0,-37.7 285.7,-32.2 288.9,-26.2 291.2,-19.8 293.0,-13.3 293.9,-6.9 294.4,-0.0 293.9,6.9 293.0,13.3 291.2,19.8 288.9,26.2 285.7,32.2 282.0,37.7 277.8,43.2 273.2,47.8 267.7,52.0 262.2,55.7 256.2,58.9 249.8,61.2 243.3,63.0 236.9,63.9 230.0,64.4 230.0,32.2 233.2,32.2 236.9,31.3 240.1,30.8 242.9,29.4 246.1,28.1 248.9,26.2 251.6,23.9 253.9,21.6 256.2,18.9 258.1,16.1 259.4,12.9 260.8,10.1 261.3,6.9 262.2,3.2 262.2,-0.0 262.2,-3.2 261.3,-6.9 260.8,-10.1 259.4,-12.9 258.1,-16.1 256.2,-18.9 253.9,-21.6 251.6,-23.9 248.9,-26.2 246.1,-28.1 242.9,-29.4 240.1,-30.8 236.9,-31.3 233.2,-32.2 230.0,-32.2" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="230.0" cy="-0.0" r="32.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="-0.0" r="64.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="230.0,-0.0 255.3,-19.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="255.3,-19.8 247.6,-17.7 251.4,-12.8" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="234.6" y="-13.9" font-size="13" text-anchor="middle" fill="currentColor">a</text>
+<polyline points="230.0,-0.0 184.5,45.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="184.5,45.5 191.9,42.5 187.5,38.1" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="197.8" y="22.9" font-size="13" text-anchor="middle" fill="currentColor">b</text>
+<text x="184.0" y="-4.7" font-size="13" text-anchor="middle" fill="currentColor">ε<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="278.3" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">ε<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">&#8203;</tspan>ε<tspan dy="4" font-size="10">r</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="230.0" y="87.3" font-size="13" text-anchor="middle" fill="currentColor">Fig. (ii)</text>
+</svg>

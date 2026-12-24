@@ -207,6 +207,7 @@ def q88():
         m = (p + q) / 2
         g += [arrowto(m - 10, yy, p, yy), arrowto(m + 10, yy, q, yy), label(m, yy, "α", italic=True)]
     save("q-gate2003-88", svg(430, 160, *g))
+    save("q-gate2003-88-s", svg(430, 160, *g))  # the linked question: a figure belongs to one question
 
 
 def q9():

@@ -123,6 +123,9 @@
     q: '59'
     marks: 1
     primary: true
+  - code: GATE-2005
+    q: '46'
+    marks: 2
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

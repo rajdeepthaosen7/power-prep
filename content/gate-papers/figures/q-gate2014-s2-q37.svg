@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="458" viewBox="-10.0 -182.9 416.3 209.4" font-family="sans-serif">
+<polygon points="0.0,-36.8 73.6,-36.8 73.6,-92.0 0.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="36.8" y="-68.4" font-size="13" text-anchor="middle" fill="currentColor">Prime</text>
+<text x="36.8" y="-51.4" font-size="13" text-anchor="middle" fill="currentColor">mover</text>
+<polyline points="73.6,-69.0 138.0,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="73.6,-59.8 138.0,-59.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="96.6,-46.0 96.6,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="105.8,-46.0 105.8,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="115.0,-46.0 115.0,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="96.6,-46.0 96.6,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="105.8,-46.0 105.8,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="115.0,-46.0 115.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="105.8" y="16.0" font-size="13" text-anchor="middle" fill="currentColor">f<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">&#8203;</tspan> (slip rings)</text>
+<polygon points="138.0,-27.6 294.4,-27.6 294.4,-101.2 138.0,-101.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="216.2" y="-68.4" font-size="13" text-anchor="middle" fill="currentColor">Slip ring</text>
+<text x="216.2" y="-51.4" font-size="13" text-anchor="middle" fill="currentColor">induction motor</text>
+<polygon points="138.0,-110.4 294.4,-110.4 294.4,-128.8 138.0,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="216.2" y="-115.1" font-size="13" text-anchor="middle" fill="currentColor">Stator</text>
+<polyline points="174.8,-128.8 174.8,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="188.6,-128.8 188.6,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="202.4,-128.8 202.4,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="188.6" y="-163.4" font-size="13" text-anchor="middle" fill="currentColor">3-phase ac, f Hz</text>
+<polygon points="294.4,-41.4 322.0,-41.4 322.0,-87.4 294.4,-87.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-78.2 377.2,-78.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-64.4 377.2,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-50.6 377.2,-50.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="391.0" y="-59.9" font-size="13" text-anchor="middle" fill="currentColor">f<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="349.6" y="-13.9" font-size="13" text-anchor="middle" fill="currentColor">commutator</text>
+</svg>

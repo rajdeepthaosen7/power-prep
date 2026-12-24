@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="558" viewBox="-23.0 -141.5 507.0 149.5" font-family="sans-serif">
+<polyline points="0.0,-0.0 0.0,-52.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-58.2 0.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="-6.0,-52.2 6.0,-52.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="-13.0,-58.2 13.0,-58.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="10.0" y="-61.7" font-size="12" text-anchor="middle" fill="currentColor">+</text>
+<polyline points="0.0,-110.4 119.6,-110.4 119.6,-78.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-0.0 119.6,-0.0 119.6,-32.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="119.6" cy="-55.2" r="23.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="119.6" y="-50.7" font-size="13" text-anchor="middle" fill="currentColor">M</text>
+<text x="119.6" y="-122.0" font-size="13" text-anchor="middle" fill="currentColor">DC machine</text>
+<polyline points="46.0,-78.2 46.0,-73.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="46.0,-37.2 46.0,-32.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 46.0 -73.2 C 57.0 -72.3 57.0 -65.1 46.0 -64.2 C 57.0 -63.3 57.0 -56.1 46.0 -55.2 C 57.0 -54.3 57.0 -47.1 46.0 -46.2 C 57.0 -45.3 57.0 -38.1 46.0 -37.2 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="46.0,-78.2 69.0,-78.2 69.0,-66.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="69.0,-43.7 69.0,-52.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="69.0,-58.2 69.0,-66.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="63.0,-52.2 75.0,-52.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="56.0,-58.2 82.0,-58.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="79.0" y="-61.7" font-size="12" text-anchor="middle" fill="currentColor">+</text>
+<polyline points="69.0,-43.7 69.0,-32.2 46.0,-32.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="142.6,-57.5 202.4,-57.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="142.6,-52.9 202.4,-52.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="227.7" cy="-55.2" r="25.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="227.7" y="-119.0" font-size="13" text-anchor="middle" fill="currentColor">Induction machine</text>
+<text x="227.7" y="-102.0" font-size="13" text-anchor="middle" fill="currentColor">4 pole, 50 Hz</text>
+<polyline points="248.4,-69.0 276.0,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="253.0,-55.2 276.0,-55.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="248.4,-41.4 276.0,-41.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="276.0,-69.0 287.0,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="311.0,-69.0 322.0,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="287.0" cy="-69.0" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="311.0" cy="-69.0" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="287.0,-69.0 308.0,-81.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="276.0,-55.2 287.0,-55.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="311.0,-55.2 322.0,-55.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="287.0" cy="-55.2" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="311.0" cy="-55.2" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="287.0,-55.2 308.0,-67.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="276.0,-41.4 287.0,-41.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="311.0,-41.4 322.0,-41.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="287.0" cy="-41.4" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="311.0" cy="-41.4" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="287.0,-41.4 308.0,-53.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-69.0 340.4,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-55.2 340.4,-55.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-41.4 340.4,-41.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="345.0" y="-59.9" font-size="13" text-anchor="start" fill="currentColor">50 Hz, balanced</text>
+<text x="345.0" y="-41.5" font-size="13" text-anchor="start" fill="currentColor">three-phase supply</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="773" viewBox="-25.4 -100.0 702.4 147.2" font-family="sans-serif">
+<polyline points="46.0,-0.0 0.0,-0.0 0.0,-46.0 46.0,-46.0 46.0,-92.0 92.0,-92.0 92.0,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="-13.8" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">P</text>
+<text x="46.0" y="36.7" font-size="13" text-anchor="middle" fill="currentColor">(A)</text>
+<polyline points="207.0,-46.0 207.0,-0.0 253.0,-0.0 253.0,-92.0 299.0,-92.0 299.0,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="193.2" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">P</text>
+<text x="253.0" y="36.7" font-size="13" text-anchor="middle" fill="currentColor">(B)</text>
+<polyline points="414.0,-0.0 414.0,-46.0 460.0,-46.0 460.0,-92.0 506.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="400.2" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">P</text>
+<text x="460.0" y="36.7" font-size="13" text-anchor="middle" fill="currentColor">(C)</text>
+<polygon points="621.0,-0.0 667.0,-0.0 667.0,-46.0 621.0,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="607.2" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">P</text>
+<text x="644.0" y="36.7" font-size="13" text-anchor="middle" fill="currentColor">(D)</text>
+</svg>

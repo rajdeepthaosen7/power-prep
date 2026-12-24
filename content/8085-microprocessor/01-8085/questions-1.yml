@@ -267,7 +267,7 @@
   stem: |
     The associated figure shows the two types of rotate right instructions R1, R2 available in a microprocessor where Reg is a 8-bit register and C is the carry bit. The rotate left instructions L1 and L2 are similar except that C now links the most significant bit of Reg instead of the least significant one.
 
-    ![Rotate right instructions R1 and R2](fig:q-gate2007-82)
+    ![Rotate right instructions R1 and R2](fig:q-gate2007-82-s)
 
     Such a division can be correctly performed by the following set of operations
   options:

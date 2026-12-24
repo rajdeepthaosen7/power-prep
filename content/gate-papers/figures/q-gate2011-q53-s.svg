@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396" viewBox="-10.0 -99.0 360.4 100.2" font-family="sans-serif">
+<polyline points="0.0,-46.0 9.0,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="37.0,-46.0 46.0,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="23.0" cy="-46.0" r="14.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 15.0 -46.0 q 4 -9 8 0 q 4 9 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="23.0" y="-73.7" font-size="13" text-anchor="middle" fill="currentColor">G1</text>
+<polyline points="64.4,-27.6 64.4,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="64.4" cy="-80.5" r="11.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="64.4" y="-76.0" font-size="13" text-anchor="middle" fill="currentColor">1</text>
+<polyline points="46.0,-46.0 294.4,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.2,-23.0 170.2,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="170.2" cy="-80.5" r="11.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="170.2" y="-76.0" font-size="13" text-anchor="middle" fill="currentColor">3</text>
+<polyline points="276.0,-27.6 276.0,-64.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="276.0" cy="-80.5" r="11.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="276.0" y="-76.0" font-size="13" text-anchor="middle" fill="currentColor">2</text>
+<polyline points="294.4,-46.0 303.4,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="331.4,-46.0 340.4,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="317.4" cy="-46.0" r="14.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 309.4 -46.0 q 4 -9 8 0 q 4 9 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="317.4" y="-73.7" font-size="13" text-anchor="middle" fill="currentColor">G2</text>
+<text x="115.0" y="-55.3" font-size="13" text-anchor="middle" fill="currentColor">L<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="115.0" y="-27.7" font-size="13" text-anchor="middle" fill="currentColor">10 km</text>
+<text x="225.4" y="-55.3" font-size="13" text-anchor="middle" fill="currentColor">L<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="225.4" y="-27.7" font-size="13" text-anchor="middle" fill="currentColor">10 km</text>
+<text x="64.4" y="-9.3" font-size="13" text-anchor="middle" fill="currentColor">15 kV</text>
+<text x="276.0" y="-9.3" font-size="13" text-anchor="middle" fill="currentColor">15 kV</text>
+</svg>

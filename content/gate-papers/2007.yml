@@ -1,6 +1,6 @@
-# GATE EE 2007. Source: GATE_EE_2007.pdf in sources-public/gate-ee (a scan with no answer key, so the answer is
+# GATE EE 2007. Source: GATE_EE_2007.pdf in sources-public/gate-ee (a scan with no answer key, so the answers are
 # solved by us: status UNVERIFIED).
-# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# Only the questions that no chapter file holds are here (the rest are written in the chapters).
 paper: {source: GATE-2007, q_prefix: "", key_prefix: gate2007, title: "GATE EE 2007"}
 questions:
   - n: 6
@@ -38,3 +38,1172 @@ questions:
       This is why corona starts on the outer side of a bundle.
 
       **Answer: (B).**
+  - n: 21
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    status: UNVERIFIED
+    stem: |
+      The input signal $V_{in}$ shown in the figure is a 1 kHz square wave voltage that alternates between +7 V and −7 V with a
+      50% duty cycle. Both transistors have the same current gain, which is large. The circuit delivers power to the load resistor
+      $R_L$. What is the efficiency of this circuit for the given input? Choose the closest answer.
+
+      ![Complementary push-pull emitter follower on +10 V and −10 V supplies, input Vin to both bases, both emitters joined to RL = 10 Ω to ground](fig:q-gate2007-q21)
+    options:
+      - {label: A, md: '46%'}
+      - {label: B, md: '55%'}
+      - {label: C, md: '63%', correct: true}
+      - {label: D, md: '92%'}
+    solution: |
+      **Idea used:** in this push-pull (class B) stage one transistor conducts at a time and works as an emitter follower, so the
+      output is the input less one $V_{BE}$ drop (0.7 V). The load current comes straight from the supply.
+
+      1. Output voltage: $7 - 0.7 = 6.3$ V in the positive half, $-6.3$ V in the negative half.
+      2. Load current: $I = \dfrac{6.3}{10} = 0.63$ A, all the time (only its direction changes).
+      3. Load power: $6.3 \times 0.63$ W.
+      4. Supply power: the same 0.63 A is drawn from a 10 V supply: $10 \times 0.63$ W. (Base current is neglected, the gain is large.)
+      5. Efficiency $= \dfrac{6.3 \times 0.63}{10 \times 0.63} = \dfrac{6.3}{10} = 63\%$.
+
+      **Without a calculator:** for a square wave the current cancels, so the efficiency is just $V_o/V_{CC} = 6.3/10$.
+
+      **Answer: (C) 63%.**
+  - n: 24
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-filters-oscillators
+    status: UNVERIFIED
+    stem: |
+      The switch S in the circuit of the figure is initially closed. It is opened at time $t = 0$. You may neglect the Zener diode
+      forward voltage drops. What is the behaviour of $V_{OUT}$ for $t > 0$?
+
+      ![Op-amp comparator on ±10 V. The inverting input goes to a node fed from +10 V through 1 kΩ, with 0.01 μF and switch S in parallel from that node to −10 V. The output, through a resistor, feeds 10 kΩ and 100 kΩ in series to ground; their junction goes to the + input. Two back-to-back 5.0 V Zeners clamp VOUT](fig:q-gate2007-q24)
+    options:
+      - {label: A, md: 'It makes a transition from −5 V to +5 V at $t = 12.98$ μs'}
+      - {label: B, md: 'It makes a transition from −5 V to +5 V at $t = 2.57$ μs'}
+      - {label: C, md: 'It makes a transition from +5 V to −5 V at $t = 12.98$ μs', correct: true}
+      - {label: D, md: 'It makes a transition from +5 V to −5 V at $t = 2.57$ μs'}
+    solution: |
+      **Idea used:** the op-amp only compares. The output is +5 V while the "+" input is above the "−" input, and −5 V once the
+      capacitor voltage at the "−" input climbs past it.
+
+      1. With S closed the capacitor is shorted, so the "−" input sits at $-10$ V. The "+" input is higher, so $V_{OUT} = +5$ V.
+      2. Voltage at the "+" input: $V_+ = 5 \times \dfrac{100}{10 + 100} = 4.545$ V.
+      3. After S opens, the "−" input charges from $-10$ V towards $+10$ V with $\tau = 1\ \text{k}\Omega \times 0.01\ \mu\text{F} = 10$ μs:
+         $v_- = 10 - 20e^{-t/\tau}$.
+      4. The output flips when $v_- = 4.545$: $20e^{-t/\tau} = 5.455$, so $e^{-t/\tau} = 0.2727$.
+      5. $t = 10 \ln\dfrac{1}{0.2727} = 10 \times 1.299 = 12.99$ μs. The output then goes from $+5$ V to $-5$ V.
+
+      **Without a calculator:** the output must start at +5 V, so only (C) and (D) are left. The capacitor has to cover about 73% of its
+      20 V swing, which takes a little over one time constant ($63\%$ in 10 μs), so 12.98 μs and not 2.57 μs.
+
+      **Answer: (C).**
+  - n: 26
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps17-hvdc
+    status: UNVERIFIED
+    stem: |
+      The figure below shows a three phase self-commutated voltage source converter connected to a power system. The converter's dc
+      bus capacitor is marked as C in the figure. The circuit is initially operating in steady state with $\delta = 0$ and the
+      capacitor dc voltage is equal to $V_{dc0}$. You may neglect all losses and harmonics. What action should be taken to *increase* the
+      capacitor dc voltage slowly to a new steady state value?
+
+      ![Capacitor C on the dc side of a three phase voltage source converter; its ac side, E at angle δ, connects through an inductor to a source E at angle 0](fig:q-gate2007-q26)
+    options:
+      - {label: A, md: 'Make $\delta$ positive and maintain it at a positive value'}
+      - {label: B, md: 'Make $\delta$ positive and return it to its original value'}
+      - {label: C, md: 'Make $\delta$ negative and maintain it at a negative value'}
+      - {label: D, md: 'Make $\delta$ negative and return it to its original value', correct: true}
+    solution: |
+      **Idea used:** real power flows from the leading voltage to the lagging voltage: $P = \dfrac{E^2}{X}\sin\delta$ from the converter to
+      the grid. The capacitor charges only when real power comes *into* the converter.
+
+      1. $\delta > 0$: the converter leads, power leaves it, the capacitor discharges. So (A) and (B) are out.
+      2. $\delta < 0$: power flows from the grid into the converter. With no losses it can only go into the capacitor, so $V_{dc}$ rises.
+      3. If $\delta$ stayed negative, power would keep coming and $V_{dc}$ would never settle.
+      4. So bring $\delta$ back to 0 when the wanted voltage is reached: no power flow, and the capacitor holds its new voltage.
+
+      **Remember:** this is how a STATCOM trims its dc voltage: a small, short negative angle.
+
+      **Answer: (D).**
+  - n: 28
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps15-basics
+    status: UNVERIFIED
+    stem: |
+      Consider the protection system shown in the figure below. The circuit breakers, numbered from 1 to 7 are of identical type. A
+      single line to ground fault with zero fault impedance occurs at the midpoint of the line (at point F), but circuit breaker 4
+      fails to operate ("stuck breaker"). If the relays are coordinated correctly, a valid sequence of circuit breaker operations is
+
+      ![Bus A has breakers 1 and 2 with a line leaving from between them to a point between breakers 3 and 4 at bus B. Breakers 3, 4, 5 are in one vertical string at bus B. The faulted line leaves from between breakers 4 and 5 and ends between breakers 6 and 7 at bus C. Fault F is at its midpoint; breaker 4 is stuck](fig:q-gate2007-q28)
+    options:
+      - {label: A, md: '1, 2, 6, 7, 3, 5'}
+      - {label: B, md: '1, 2, 5, 6, 7, 3'}
+      - {label: C, md: '5, 6, 7, 3, 1, 2', correct: true}
+      - {label: D, md: '5, 1, 2, 3, 6, 7'}
+    solution: |
+      **Idea used:** first the breakers next to the faulted line trip (primary protection). If one of them is stuck, the breakers just
+      behind it trip after a delay (breaker-failure and back-up protection).
+
+      1. The faulted line is held by breakers 4 and 5 at bus B and by 6 and 7 at bus C. The relays trip 4, 5, 6, 7.
+      2. 5, 6 and 7 open. Breaker 4 stays closed, so the fault is still fed through 4.
+      3. The current through 4 comes from two places: through breaker 3, and from bus A along the healthy line.
+      4. Breaker 3 (local back-up at bus B) opens next.
+      5. The healthy line still feeds the fault from bus A, so breakers 1 and 2 open last (remote back-up).
+
+      The sequence is 5, 6, 7, then 3, then 1, 2.
+
+      **Quick elimination:** a valid sequence must start with the breakers of the faulted line itself. Only (C) opens 5, 6, 7 before
+      the others.
+
+      **Answer: (C).**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec11-balanced
+    status: UNVERIFIED
+    stem: |
+      A three phase balanced star connected voltage source with frequency $\omega$ rad/s is connected to a star connected balanced load
+      which is purely inductive. The instantaneous line currents and phase to neutral voltages are denoted by $(i_a, i_b, i_c)$ and
+      $(v_{an}, v_{bn}, v_{cn})$ respectively, and their rms values are denoted by V and I.
+
+      If $R = \begin{bmatrix} v_{an} & v_{bn} & v_{cn} \end{bmatrix}
+      \begin{bmatrix} 0 & \frac{1}{\sqrt3} & -\frac{1}{\sqrt3} \\ -\frac{1}{\sqrt3} & 0 & \frac{1}{\sqrt3} \\ \frac{1}{\sqrt3} & -\frac{1}{\sqrt3} & 0 \end{bmatrix}
+      \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$, then the magnitude of $R$ is
+    options:
+      - {label: A, md: '$3VI$', correct: true}
+      - {label: B, md: '$VI$'}
+      - {label: C, md: '$0.7VI$'}
+      - {label: D, md: '$0$'}
+    solution: |
+      **Idea used:** multiply it out. The difference of two balanced phase currents is $\sqrt3$ times bigger and at $90^\circ$ to the third
+      phase current. So this matrix turns each current by $90^\circ$, and $R$ measures reactive power.
+
+      1. $R = \dfrac{1}{\sqrt3}\left[v_{an}(i_b - i_c) + v_{bn}(i_c - i_a) + v_{cn}(i_a - i_b)\right]$.
+      2. The phasor $I_b - I_c$ has size $\sqrt3 I$ and is at $90^\circ$ to $I_a$. After dividing by $\sqrt3$ its size is just $I$.
+      3. The load is purely inductive, so $I_a$ is at $90^\circ$ to $V_{an}$. Two turns of $90^\circ$ make $(I_b - I_c)/\sqrt3$ in line with
+         $V_{an}$ (same or opposite direction).
+      4. So each phase gives (rms) $V \times I$, and the three phases add to a constant: $|R| = 3VI$.
+
+      **Remember:** $R$ is the total reactive power $3VI\sin\phi$. For a pure inductor $\sin\phi = 1$.
+
+      **Answer: (A) $3VI$.**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps12-equal-area
+    status: UNVERIFIED
+    stem: |
+      Consider a synchronous generator connected to an infinite bus by two identical parallel transmission lines. The transient
+      reactance $x'$ of the generator is 0.1 pu and the mechanical power input to it is constant at 1.0 pu. Due to some previous
+      disturbance, the rotor angle ($\delta$) is undergoing an undamped oscillation, with the maximum value of $\delta(t)$ equal to
+      $130^\circ$. One of the parallel lines trips due to relay maloperation at an instant when $\delta(t) = 130^\circ$ as shown in the
+      figure. The maximum value of the per unit line reactance, $x$, such that the system does not lose synchronism subsequent to this
+      tripping is
+
+      ![Generator 1.0 at angle δ behind x' = 0.1 pu feeds two parallel lines of reactance x to the infinite bus 1.0 at angle 0. Beside it, δ oscillates with peaks at 130° and one line trips at a peak](fig:q-gate2007-q30)
+    options:
+      - {label: A, md: '0.87'}
+      - {label: B, md: '0.74'}
+      - {label: C, md: '0.67', correct: true}
+      - {label: D, md: '0.54'}
+    solution: |
+      **Idea used:** at the peak of the swing the rotor speed equals synchronous speed for a moment. After that instant the rotor swings
+      back only if the electrical power is at least the mechanical power. If $P_e < P_m$ there, the angle keeps growing and synchronism is lost.
+
+      1. After one line trips, the total reactance is $0.1 + x$.
+      2. Electrical power at that instant: $P_e = \dfrac{1 \times 1}{0.1 + x}\sin 130^\circ$.
+      3. Condition: $\dfrac{0.766}{0.1 + x} \ge 1$ (since $P_m = 1$).
+      4. $0.1 + x \le 0.766$, so $x \le 0.666 \approx 0.67$ pu.
+
+      **Without a calculator:** $\sin 130^\circ = \sin 50^\circ \approx 0.77$. Take away 0.1: about 0.67.
+
+      **Answer: (C) 0.67.**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps14-components
+    status: UNVERIFIED
+    stem: |
+      Suppose we define a sequence transformation between "a-b-c" and "p-n-o" variables as follows:
+
+      $$\begin{bmatrix} f_a \\ f_b \\ f_c \end{bmatrix} = k \begin{bmatrix} 1 & 1 & 1 \\ \alpha^2 & \alpha & 1 \\ \alpha & \alpha^2 & 1 \end{bmatrix}
+      \begin{bmatrix} f_p \\ f_n \\ f_o \end{bmatrix}$$
+
+      where $\alpha = e^{j\frac{2\pi}{3}}$ and $k$ is a constant. Now, if it is given that:
+
+      $$\begin{bmatrix} V_p \\ V_n \\ V_o \end{bmatrix} = \begin{bmatrix} 0.5 & 0 & 0 \\ 0 & 0.5 & 0 \\ 0 & 0 & 2.0 \end{bmatrix}
+      \begin{bmatrix} i_p \\ i_n \\ i_o \end{bmatrix} \quad\text{and}\quad
+      \begin{bmatrix} V_a \\ V_b \\ V_c \end{bmatrix} = Z \begin{bmatrix} i_a \\ i_b \\ i_c \end{bmatrix}$$
+
+      then,
+    options:
+      - {label: A, md: '$Z = \begin{bmatrix} 1.0 & 0.5 & 0.75 \\ 0.75 & 1.0 & 0.5 \\ 0.5 & 0.75 & 1.0 \end{bmatrix}$'}
+      - {label: B, md: '$Z = \begin{bmatrix} 1.0 & 0.5 & 0.5 \\ 0.5 & 1.0 & 0.5 \\ 0.5 & 0.5 & 1.0 \end{bmatrix}$', correct: true}
+      - {label: C, md: '$Z = 3k^2\begin{bmatrix} 1.0 & 0.75 & 0.5 \\ 0.5 & 1.0 & 0.75 \\ 0.75 & 0.5 & 1.0 \end{bmatrix}$'}
+      - {label: D, md: '$Z = \dfrac{k^2}{3}\begin{bmatrix} 1.0 & -0.5 & -0.5 \\ -0.5 & 1.0 & -0.5 \\ -0.5 & -0.5 & 1.0 \end{bmatrix}$'}
+    solution: |
+      **Idea used:** if the positive and negative sequence impedances are equal, the phase network is symmetrical: every phase has the same
+      self impedance $Z_s$ and every pair the same mutual impedance $Z_m$, with $Z_p = Z_n = Z_s - Z_m$ and $Z_o = Z_s + 2Z_m$.
+
+      1. The same $k$ multiplies both voltages and currents, so it cancels in $Z$. (C) and (D) are out.
+      2. $Z_s - Z_m = 0.5$ and $Z_s + 2Z_m = 2.0$.
+      3. Subtract: $3Z_m = 1.5$, so $Z_m = 0.5$.
+      4. $Z_s = 0.5 + 0.5 = 1.0$.
+
+      So $Z$ has 1.0 on the diagonal and 0.5 everywhere else.
+
+      **Quick check:** each row of $Z$ must add to $Z_o$: $1 + 0.5 + 0.5 = 2$ ✓.
+
+      **Answer: (B).**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps9-nr
+    status: UNVERIFIED
+    stem: |
+      Consider the two power systems shown in figure A below, which are initially not interconnected, and are operating in steady state at
+      the same frequency. Separate loadflow solutions are computed individually for the two systems, corresponding to this scenario. The
+      bus voltage phasors so obtained are indicated on figure A.
+
+      These two isolated systems are now interconnected by a short transmission line as shown in figure B, and it is found that
+      $P_1 = P_2 = Q_1 = Q_2 = 0$.
+
+      ![Figure A, two separate systems. Left: generator buses 1.02 at 0° and 1.02 at 10° (bus X), load bus 1.0 at −20°. Right: generator buses 1.02 at 0° and 1.02 at 15° (bus Y), load bus 1.0 at −5°. Figure B: the two load buses joined by a short line carrying P1, Q1 and P2, Q2](fig:q-gate2007-q32)
+
+      The bus voltage phase angular difference between generator bus X and generator bus Y after the interconnection is
+    options:
+      - {label: A, md: '$10^\circ$', correct: true}
+      - {label: B, md: '$25^\circ$'}
+      - {label: C, md: '$-30^\circ$'}
+      - {label: D, md: '$30^\circ$'}
+    solution: |
+      **Idea used:** if no real and no reactive power flows in the joining line, its two end voltages are identical (same size and same
+      angle). Each system has its own angle reference, so shift one system's angles until the two load buses agree. Angle differences
+      *inside* a system do not change.
+
+      1. In the left system, X is ahead of its load bus by $10^\circ - (-20^\circ) = 30^\circ$.
+      2. In the right system, Y is ahead of its load bus by $15^\circ - (-5^\circ) = 20^\circ$.
+      3. After joining, both load buses are at the same angle, say $\theta$. So X is at $\theta + 30^\circ$ and Y at $\theta + 20^\circ$.
+      4. Difference X − Y $= 30^\circ - 20^\circ = 10^\circ$.
+
+      **Trap:** taking $10^\circ - 15^\circ = -5^\circ$ directly mixes two different references.
+
+      **Answer: (A) $10^\circ$.**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-nyquist
+    status: UNVERIFIED
+    stem: |
+      If $x = \mathrm{Re}\,G(j\omega)$, and $y = \mathrm{Im}\,G(j\omega)$ then for $\omega \to 0^+$, the Nyquist plot for
+      $G(s) = \dfrac{1}{s(s+1)(s+2)}$ becomes asymptotic to the line
+    options:
+      - {label: A, md: '$x = 0$'}
+      - {label: B, md: '$x = -3/4$', correct: true}
+      - {label: C, md: '$x = y - 1/6$'}
+      - {label: D, md: '$x = y/\sqrt3$'}
+    solution: |
+      **Idea used:** a type-1 system goes to $-j\infty$ as $\omega \to 0$, but its real part settles at a finite value. That value is the
+      vertical asymptote.
+
+      1. Put $s = j\omega$: $(j\omega + 1)(j\omega + 2) = 2 - \omega^2 + j3\omega$.
+      2. $G = \dfrac{1}{j\omega\,(2 - \omega^2 + j3\omega)} = \dfrac{1}{-3\omega^2 + j\omega(2 - \omega^2)}$.
+      3. Real part: $x = \dfrac{-3\omega^2}{9\omega^4 + \omega^2(2 - \omega^2)^2} = \dfrac{-3}{9\omega^2 + (2 - \omega^2)^2}$.
+      4. As $\omega \to 0$: $x \to \dfrac{-3}{4}$, while $y \to -\infty$. So the asymptote is $x = -3/4$.
+
+      **Short cut:** for $\dfrac{K}{s(1 + sT_1)(1 + sT_2)}$ the asymptote is $x = -K(T_1 + T_2)$. Here $K = \tfrac12$, $T_1 = 1$,
+      $T_2 = \tfrac12$: $x = -\tfrac12 \times \tfrac32 = -\tfrac34$ ✓.
+
+      **Answer: (B) $x = -3/4$.**
+  - n: 35
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct6-lead-lag
+    status: UNVERIFIED
+    stem: |
+      The system $\dfrac{900}{s(s+1)(s+9)}$ is to be compensated such that its gain-crossover frequency becomes same as its uncompensated
+      phase-crossover frequency and provides a $45^\circ$ phase margin. To achieve this, one may use
+    options:
+      - {label: A, md: 'a lag compensator that provides an attenuation of 20 dB and a phase lag of $45^\circ$ at the frequency of $3\sqrt3$ rad/s'}
+      - {label: B, md: 'a lead compensator that provides an amplification of 20 dB and a phase lead of $45^\circ$ at the frequency of 3 rad/s'}
+      - {label: C, md: 'a lag-lead compensator that provides an amplification of 20 dB and a phase lag of $45^\circ$ at the frequency of $\sqrt3$ rad/s'}
+      - {label: D, md: 'a lag-lead compensator that provides an attenuation of 20 dB and phase lead of $45^\circ$ at the frequency of 3 rad/s', correct: true}
+    solution: |
+      **Idea used:** find the phase-crossover frequency (phase $= -180^\circ$), then see what gain and what extra phase are needed there.
+
+      1. Phase: $-90^\circ - \tan^{-1}\omega - \tan^{-1}(\omega/9) = -180^\circ$, so the two angles add to $90^\circ$.
+      2. Two angles add to $90^\circ$ when $\omega \times \dfrac{\omega}{9} = 1$, so $\omega = 3$ rad/s.
+      3. Gain at 3 rad/s: $\dfrac{900}{3 \times \sqrt{1 + 9} \times \sqrt{9 + 81}} = \dfrac{900}{3\sqrt{10}\sqrt{90}} = \dfrac{900}{3 \times 30} = 10$, which is 20 dB.
+      4. To make 3 rad/s the gain crossover, the gain there must be 1 (0 dB): **attenuate by 20 dB**.
+      5. The phase there is $-180^\circ$, so the margin is $0^\circ$. For a $45^\circ$ margin, add **$45^\circ$ of lead**.
+      6. Attenuation comes from a lag part and phase lead from a lead part, so a lag-lead compensator is needed.
+
+      **Answer: (D).**
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-discrete
+    status: UNVERIFIED
+    stem: |
+      Consider the discrete-time system shown in the figure where the impulse response of $G(z)$ is $g(0) = 0$, $g(1) = g(2) = 1$,
+      $g(3) = g(4) = \dots = 0$.
+
+      ![Input to a summer, then G(z) to the output; the output is fed back through K to the summer with a plus sign](fig:q-gate2007-q36)
+
+      This system is stable for range of values of K
+    options:
+      - {label: A, md: '$[-1, 1/2]$', correct: true}
+      - {label: B, md: '$[-1, 1]$'}
+      - {label: C, md: '$[-1/2, 1]$'}
+      - {label: D, md: '$[-1/2, 2]$'}
+    solution: |
+      **Idea used:** a discrete system is stable when all closed-loop poles are inside the unit circle. For $z^2 + a_1 z + a_0$ the test is
+      $|a_0| < 1$, $P(1) > 0$ and $P(-1) > 0$.
+
+      1. $G(z) = z^{-1} + z^{-2}$.
+      2. The feedback is positive, so the characteristic equation is $1 - K G(z) = 0$: $1 - K z^{-1} - K z^{-2} = 0$.
+      3. Multiply by $z^2$: $P(z) = z^2 - Kz - K = 0$.
+      4. $|a_0| < 1$: $|K| < 1$.
+      5. $P(1) = 1 - 2K > 0$: $K < \tfrac12$.
+      6. $P(-1) = 1 + K - K = 1 > 0$: always true.
+
+      Together: $-1 < K < \tfrac12$.
+
+      **Without the test:** try $K = 1$: $z^2 - z - 1 = 0$ has the root 1.618, outside the circle. That removes (B), (C) and (D).
+
+      **Answer: (A).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg3-series
+    status: UNVERIFIED
+    stem: |
+      A signal $x(t)$ is given by
+
+      $$x(t) = \begin{cases} 1, & -T/4 < t \le 3T/4 \\ -1, & 3T/4 < t \le 7T/4 \\ -x(t+T) & \end{cases}$$
+
+      Which among the following gives the fundamental Fourier term of $x(t)$?
+    options:
+      - {label: A, md: '$\dfrac4\pi\cos\left(\dfrac{\pi t}{T} - \dfrac\pi4\right)$', correct: true}
+      - {label: B, md: '$\dfrac\pi4\cos\left(\dfrac{\pi t}{2T} + \dfrac\pi4\right)$'}
+      - {label: C, md: '$\dfrac4\pi\sin\left(\dfrac{\pi t}{T} - \dfrac\pi4\right)$'}
+      - {label: D, md: '$\dfrac\pi4\sin\left(\dfrac{\pi t}{2T} + \dfrac\pi4\right)$'}
+    solution: |
+      **Idea used:** a $\pm1$ square wave has a fundamental of amplitude $4/\pi$. Its peak is at the middle of the positive half.
+
+      1. The positive part lasts from $-T/4$ to $3T/4$, that is $T$. The negative part also lasts $T$. So the period is $2T$.
+      2. Fundamental frequency: $\omega_0 = \dfrac{2\pi}{2T} = \dfrac{\pi}{T}$. (B) and (D) are out.
+      3. Amplitude: $\dfrac4\pi$.
+      4. Middle of the positive half: $\dfrac{-T/4 + 3T/4}{2} = \dfrac T4$. The cosine must peak there.
+      5. $\dfrac4\pi\cos\left[\dfrac\pi T\left(t - \dfrac T4\right)\right] = \dfrac4\pi\cos\left(\dfrac{\pi t}{T} - \dfrac\pi4\right)$.
+
+      **Quick check:** at $t = -T/4$ the wave jumps from $-1$ to $+1$, so the fundamental must be zero there: $\cos(-\pi/4 - \pi/4) = 0$ ✓.
+
+      **Answer: (A).**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct3-routh
+    status: UNVERIFIED
+    key_note: 'IIT published no key for 2007. The AEPHE 2024 paper (Q39) repeats this question; there the portal takes K as positive only and answers "such K does not exist". The question here does not limit K, so 4 rad/s is chosen.'
+    stem: |
+      If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s+3)}{(s+8)^2}$ is to be adjusted to
+      induce a sustained oscillation then
+    options:
+      - {label: A, md: 'The frequency of this oscillation must be $\dfrac{4}{\sqrt3}$ rad/s'}
+      - {label: B, md: 'The frequency of this oscillation must be 4 rad/s', correct: true}
+      - {label: C, md: 'The frequency of this oscillation must be 4 or $\dfrac{4}{\sqrt3}$ rad/s'}
+      - {label: D, md: 'such a $K$ does not exist'}
+    solution: |
+      **Idea used:** sustained oscillation needs closed-loop poles on the imaginary axis. For $s^2 + bs + c = 0$ that means $b = 0$ and
+      $c > 0$, and the frequency is $\sqrt c$.
+
+      1. Characteristic equation: $(s+8)^2 + K(s+3) = 0$.
+      2. $s^2 + (16 + K)s + (64 + 3K) = 0$.
+      3. $16 + K = 0$ gives $K = -16$.
+      4. Then $c = 64 + 3(-16) = 16 > 0$, so $\omega = \sqrt{16} = 4$ rad/s.
+
+      $K$ is negative here. For positive $K$ this second-order loop is always stable, but the question allows any $K$.
+
+      **Trap:** (D) is right only if $K$ must be positive. The question does not say so.
+
+      **Answer: (B) 4 rad/s.**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct1-block-diagrams
+    status: UNVERIFIED
+    stem: |
+      The system shown in figure below
+
+      ![Two integrators in chain. The first summer gets c0 times the reference, b0 times the output and minus a0 times the second integrator's output. The second summer gets the first integrator, c1 times the reference, b1 times the output and minus a1 times the second integrator's output. P follows the second integrator and gives the output](fig:q-gate2007-q39)
+
+      can be reduced to the form
+
+      ![Block X, then a summer, then Y, then P to the output, with feedback from the output through Z to the summer with a plus sign](fig:q-gate2007-q39-2)
+
+      with
+    options:
+      - {label: A, md: '$X = c_0 s + c_1,\ Y = \dfrac{1}{s^2 + a_0 s + a_1},\ Z = b_0 s + b_1$'}
+      - {label: B, md: '$X = 1,\ Y = \dfrac{c_0 s + c_1}{s^2 + a_0 s + a_1},\ Z = b_0 s + b_1$'}
+      - {label: C, md: '$X = c_1 s + c_0,\ Y = \dfrac{b_1 s + b_0}{s^2 + a_1 s + a_0},\ Z = 1$'}
+      - {label: D, md: '$X = c_1 s + c_0,\ Y = \dfrac{1}{s^2 + a_1 s + a_0},\ Z = b_1 s + b_0$', correct: true}
+    solution: |
+      **Idea used:** a signal that enters at the first summer passes through two integrators ($1/s^2$); one that enters at the second summer
+      passes through only one ($1/s$). Write the output of the second integrator and collect terms.
+
+      1. Let $r$ be the input, $v$ the second integrator's output, and $y = Pv$ the final output.
+      2. First integrator output: $\dfrac1s(c_0 r + b_0 y - a_0 v)$.
+      3. $v = \dfrac1s\left[\dfrac1s(c_0 r + b_0 y - a_0 v) + c_1 r + b_1 y - a_1 v\right]$.
+      4. Multiply by $s^2$: $s^2 v = c_0 r + b_0 y - a_0 v + s(c_1 r + b_1 y - a_1 v)$.
+      5. Collect: $(s^2 + a_1 s + a_0)\,v = (c_1 s + c_0)\,r + (b_1 s + b_0)\,y$.
+      6. Compare with the second diagram, $v = Y(Xr + Zy)$: $X = c_1 s + c_0$, $Y = \dfrac{1}{s^2 + a_1 s + a_0}$, $Z = b_1 s + b_0$.
+
+      **Quick elimination:** coefficients with index 1 pass one integrator less, so they must carry the $s$. That removes (A) and (B).
+      The $b$ terms start from the final output, so they belong in the feedback block $Z$, which removes (C).
+
+      **Answer: (D).**
+  - n: 45
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em9-v-curves
+    status: UNVERIFIED
+    stem: |
+      A three-phase synchronous motor connected to ac mains is running at full load and unity power factor. If its shaft load is reduced by
+      half, with field current held constant, its new power factor will be
+    options:
+      - {label: A, md: 'unity'}
+      - {label: B, md: 'leading', correct: true}
+      - {label: C, md: 'lagging'}
+      - {label: D, md: 'dependent on machine parameters'}
+    solution: |
+      **Idea used:** with a constant field current the excitation $E$ stays the same. The amount of excitation needed for unity power factor
+      is *less* at a smaller load. So the same $E$ now over-excites the motor.
+
+      1. At full load and unity power factor: $E = \sqrt{V^2 + (I X_s)^2}$, a little more than $V$.
+      2. At half load, $\sin\delta$ halves ($P = \dfrac{EV}{X_s}\sin\delta$), so $\delta$ is smaller and $\cos\delta$ is bigger.
+      3. $E\cos\delta$ was exactly $V$ at unity power factor. Now $E\cos\delta > V$: the motor is over-excited.
+      4. An over-excited synchronous motor takes a **leading** current.
+
+      **Remember the V-curves:** the unity power factor points move to higher field current as load rises. Moving down at constant field
+      current lands you on the right side (leading).
+
+      **Answer: (B) leading.**
+  - n: 46
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em8-regulation
+    status: UNVERIFIED
+    stem: |
+      A 100 kVA, 415 V (line), star-connected synchronous machine generates rated open circuit voltage of 415 V at a field current of 15 A.
+      The short circuit armature current at a field current of 10 A is equal to the rated armature current. The per unit saturated
+      synchronous reactance is
+    options:
+      - {label: A, md: '1.731'}
+      - {label: B, md: '1.5'}
+      - {label: C, md: '0.666', correct: true}
+      - {label: D, md: '0.577'}
+    solution: |
+      **Idea used:** the short-circuit ratio is $\text{SCR} = \dfrac{\text{field current for rated open-circuit voltage}}{\text{field current for rated short-circuit current}}$,
+      and the saturated synchronous reactance in per unit is $1/\text{SCR}$.
+
+      1. SCR $= \dfrac{15}{10} = 1.5$.
+      2. $X_s = \dfrac{1}{1.5} = 0.666$ pu.
+
+      **Why:** the short-circuit line is straight, so at 15 A field the short-circuit current is $1.5$ pu while the open-circuit voltage is 1 pu.
+      $X_s = 1/1.5$.
+
+      **Answer: (C) 0.666.**
+  - n: 47
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: em7-starting
+    status: UNVERIFIED
+    stem: |
+      A three-phase, three-stack, variable reluctance step motor has 20 poles on each rotor and stator stack. The step angle of this step
+      motor is
+    options:
+      - {label: A, md: '$3^\circ$'}
+      - {label: B, md: '$6^\circ$', correct: true}
+      - {label: C, md: '$9^\circ$'}
+      - {label: D, md: '$18^\circ$'}
+    solution: |
+      **Idea used:** in a multi-stack motor, stator and rotor teeth are equal in number and each stack is shifted by $1/m$ of a tooth pitch.
+      One step moves the rotor by tooth pitch ÷ number of stacks.
+
+      1. Tooth (pole) pitch: $\dfrac{360^\circ}{20} = 18^\circ$.
+      2. Step angle: $\dfrac{18^\circ}{3} = 6^\circ$.
+
+      **Answer: (B) $6^\circ$.**
+  - n: 48
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em4-auto
+    status: UNVERIFIED
+    stem: |
+      A single-phase 50 kVA, 250V/500V two winding transformer has an efficiency of 95% at full load, unity power factor. If it is
+      reconfigured as a 500V/750V autotransformer, its efficiency at its new rated load at unity power factor will be
+    options:
+      - {label: A, md: '95.752%'}
+      - {label: B, md: '97.851%'}
+      - {label: C, md: '98.276%', correct: true}
+      - {label: D, md: '99.241%'}
+    solution: |
+      **Idea used:** as an autotransformer each winding still carries its own rated voltage and current, so the losses stay the same. Only the
+      kVA delivered goes up.
+
+      1. Losses as a two-winding transformer: $\dfrac{50}{0.95} - 50 = 52.632 - 50 = 2.632$ kW.
+      2. For 500/750 V the 250 V winding is in series with the 750 V output. Its rated current is $\dfrac{50000}{250} = 200$ A.
+      3. New output: $750 \times 200 = 150$ kVA, which is 150 kW at unity power factor.
+      4. Efficiency $= \dfrac{150}{150 + 2.632} = \dfrac{150}{152.632} = 98.276\%$.
+
+      **Without a calculator:** losses were about $5\%$ of the output. The output is now 3 times bigger, so losses are about $\tfrac{5.26}{3} \approx 1.75\%$.
+      $100 - 1.75 \approx 98.25\%$, so (C).
+
+      **Answer: (C) 98.276%.**
+  - n: 49
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec11-unbalanced
+    status: UNVERIFIED
+    stem: |
+      A 230 V (Phase), 50 Hz, three-phase, 4-wire system has a phase sequence ABC. A unity power-factor load of 4 kW is connected between
+      phase A and neutral N. It is desired to achieve zero neutral current through the use of a pure inductor and a pure capacitor in the
+      other two phases. The value of inductor and capacitor is
+    options:
+      - {label: A, md: '72.95 mH in phase C and 139.02 μF in phase B'}
+      - {label: B, md: '72.95 mH in phase B and 139.02 μF in phase C', correct: true}
+      - {label: C, md: '42.12 mH in phase C and 240.79 μF in phase B'}
+      - {label: D, md: '42.12 mH in phase B and 240.79 μF in phase C'}
+    solution: |
+      **Idea used:** the neutral current is $I_A + I_B + I_C$. So $I_B + I_C$ must equal $-I_A$, that is $I_A$'s size at an angle of $180^\circ$.
+
+      1. $I_A = \dfrac{4000}{230} = 17.39$ A at $0^\circ$.
+      2. Voltages: $V_B$ at $-120^\circ$, $V_C$ at $+120^\circ$.
+      3. Inductor in B (current lags by $90^\circ$): angle $-120 - 90 = -210^\circ = 150^\circ$.
+      4. Capacitor in C (current leads by $90^\circ$): angle $120 + 90 = 210^\circ$.
+      5. $150^\circ$ and $210^\circ$ are $30^\circ$ on each side of $180^\circ$. With equal sizes $I$ their sum is $2I\cos30^\circ = \sqrt3 I$ at $180^\circ$ ✓.
+         (Swapping them gives angles $\pm30^\circ$, which would add to $I_A$.)
+      6. $\sqrt3 I = 17.39$, so $I = 10.04$ A.
+      7. Reactance of each: $X = \dfrac{230}{10.04} = 22.9\ \Omega$.
+      8. $L = \dfrac{22.9}{314.16} = 72.9$ mH and $C = \dfrac{1}{314.16 \times 22.9} = 139$ μF.
+
+      **Without a calculator:** step 5 leaves only (B) and (D). $X = \dfrac{\sqrt3 \times 230^2}{4000} \approx \dfrac{1.73 \times 52900}{4000} \approx 23\ \Omega$,
+      and $23/314 \approx 73$ mH.
+
+      **Answer: (B).**
+  - n: 50
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec5-first-order
+    status: UNVERIFIED
+    stem: |
+      The state equation for the current $I_1$ shown in the network shown below in terms of the voltage $V_X$ and the independent source $V$, is
+      given by
+
+      ![Source V in series with 3 Ω and 0.2 H (voltage VX across it, plus on the left) to a node. From the node 0.5 H carries I1 down; the other branch is 5 Ω in series with a dependent source 0.2 VX whose negative side is on top](fig:q-gate2007-q50)
+    options:
+      - {label: A, md: '$\dfrac{dI_1}{dt} = -1.4V_X - 3.75I_1 + \dfrac54 V$', correct: true}
+      - {label: B, md: '$\dfrac{dI_1}{dt} = 1.4V_X - 3.75I_1 - \dfrac54 V$'}
+      - {label: C, md: '$\dfrac{dI_1}{dt} = -1.4V_X + 3.75I_1 + \dfrac54 V$'}
+      - {label: D, md: '$\dfrac{dI_1}{dt} = -1.4V_X + 3.75I_1 - \dfrac54 V$'}
+    solution: |
+      **Idea used:** the 0.5 H inductor's voltage is the node voltage $v$, and $v = 0.5\dfrac{dI_1}{dt}$. So find $v$ in terms of $V$, $V_X$ and $I_1$.
+
+      1. Dependent source: its negative side is on top, so the lower end of the 5 Ω side sits at $-0.2V_X$. The current down the right branch is
+         $\dfrac{v + 0.2V_X}{5}$.
+      2. Current through the 3 Ω: $I_2 = I_1 + \dfrac{v + 0.2V_X}{5} = I_1 + 0.2v + 0.04V_X$.
+      3. Left loop: $V = 3I_2 + V_X + v$.
+      4. Put in $I_2$: $V = 3I_1 + 0.6v + 0.12V_X + V_X + v = 3I_1 + 1.6v + 1.12V_X$.
+      5. $v = \dfrac{V - 3I_1 - 1.12V_X}{1.6} = 0.625V - 1.875I_1 - 0.7V_X$.
+      6. $\dfrac{dI_1}{dt} = \dfrac{v}{0.5} = 2v = 1.25V - 3.75I_1 - 1.4V_X$.
+
+      **Quick elimination:** more $V$ must push $I_1$ up (so $+\frac54V$) and a passive circuit must pull $I_1$ down (so $-3.75I_1$). Only (A) has both signs.
+
+      **Answer: (A).**
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg2-convolution
+    status: UNVERIFIED
+    stem: |
+      If $u(t)$, $r(t)$ denote the unit step and unit ramp functions respectively and $u(t) * r(t)$ their convolution, then the function
+      $u(t+1) * r(t-2)$ is given by
+    options:
+      - {label: A, md: '$(1/2)(t-1)(t-2)$'}
+      - {label: B, md: '$(1/2)(t-1)(t-2)$'}
+      - {label: C, md: '$(1/2)(t-1)^2 u(t-1)$', correct: true}
+      - {label: D, md: 'none of the above'}
+    solution: |
+      **Idea used:** convolving with a unit step means integrating. Shifts simply add up in a convolution.
+
+      1. $u(t) * r(t) = \int_0^t \tau\,d\tau = \dfrac{t^2}{2}u(t)$.
+      2. Shifts: $u$ is advanced by 1 ($+1$), $r$ is delayed by 2 ($-2$). Together: $+1 - 2 = -1$, a delay of 1.
+      3. Replace $t$ by $t - 1$: $\dfrac12(t-1)^2 u(t-1)$.
+
+      (Options (A) and (B) are printed the same in our copy of the paper.)
+
+      **Check in $s$:** $\dfrac{e^s}{s}\cdot\dfrac{e^{-2s}}{s^2} = \dfrac{e^{-s}}{s^3}$, which is $\dfrac{(t-1)^2}{2}u(t-1)$ ✓.
+
+      **Answer: (C).**
+  - n: 53
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg7-transform
+    status: UNVERIFIED
+    stem: |
+      $X(z) = 1 - 3z^{-1}$, $Y(z) = 1 + 2z^{-2}$ are Z-transforms of two signals $x[n]$, $y[n]$ respectively. A linear time invariant system has the
+      impulse response $h[n]$ defined by these two signals as
+
+      $$h[n] = x[n-1] * y[n]$$
+
+      where $*$ denotes discrete time convolution. Then the output of the system for the input $\delta[n-1]$
+    options:
+      - {label: A, md: 'has Z-transform $z^{-1}X(z)Y(z)$'}
+      - {label: B, md: 'equals $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$', correct: true}
+      - {label: C, md: 'has Z-transform $1 - 3z^{-1} + 2z^{-2} - 6z^{-3}$'}
+      - {label: D, md: 'does not satisfy any of the above three.'}
+    solution: |
+      **Idea used:** convolution in time is multiplication in $z$, and a delay of one sample multiplies by $z^{-1}$.
+
+      1. $H(z) = z^{-1}X(z)Y(z)$ (from $x[n-1]$).
+      2. The input $\delta[n-1]$ has transform $z^{-1}$, so the output is $z^{-2}X(z)Y(z)$. So (A) is short by one delay.
+      3. $X(z)Y(z) = (1 - 3z^{-1})(1 + 2z^{-2}) = 1 - 3z^{-1} + 2z^{-2} - 6z^{-3}$. So (C) has no delay at all.
+      4. Multiply by $z^{-2}$: $z^{-2} - 3z^{-3} + 2z^{-4} - 6z^{-5}$.
+      5. In time: $\delta[n-2] - 3\delta[n-3] + 2\delta[n-4] - 6\delta[n-5]$.
+
+      **Answer: (B).**
+  - n: 57
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec5-initial-final
+    status: UNVERIFIED
+    stem: |
+      In the figure, transformer $T_1$ has two secondaries, all three windings having the same number of turns and with polarities as indicated.
+      One secondary is shorted by a 10 Ω resistor R, and the other by a 15 μF capacitor. The switch SW is opened ($t = 0$) when the capacitor is
+      charged to 5 V with the left plate as positive. At $t = 0+$ the voltage $V_p$ and current $I_R$ are
+
+      ![A 25 V battery feeds the primary through switch SW and a resistor; the primary's dot is at the top. The upper secondary, dot at the top, feeds R with current IR out of the dotted end. The lower secondary, dot at the bottom, has capacitor C across it with its + (left) plate on the undotted top end](fig:q-gate2007-q57)
+    options:
+      - {label: A, md: '−25 V, 0.0 A'}
+      - {label: B, md: 'very large voltage, very large current'}
+      - {label: C, md: '5.0 V, 0.5 A'}
+      - {label: D, md: '−5.0 V, −0.5 A', correct: true}
+    solution: |
+      **Idea used:** a capacitor's voltage cannot jump. All windings have equal turns, so at every instant they all have the same voltage from
+      dotted end to undotted end. The capacitor therefore fixes the voltage of every winding at $t = 0+$.
+
+      1. The capacitor's left (positive) plate is joined to the *undotted* top end of its winding; the other plate goes to the dotted bottom end.
+      2. So the dotted end is 5 V *below* the undotted end: the winding voltage, dot to non-dot, is $-5$ V.
+      3. The primary has its dot at the top, and $V_p$ is measured with the top positive: $V_p = -5$ V.
+      4. The upper secondary has its dot at the top too, so its top end is at $-5$ V: $I_R = \dfrac{-5}{10} = -0.5$ A.
+
+      **Quick elimination:** the switch is open, so the 25 V battery no longer sets anything, out goes (A). The capacitor clamps the voltage, so
+      it cannot be very large, out goes (B). The dot of the capacitor winding is at the opposite end, so the sign flips.
+
+      **Answer: (D) −5.0 V, −0.5 A.**
+  - n: 58
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad7-filters-oscillators
+    status: UNVERIFIED
+    stem: |
+      IC 555 in the adjacent figure is configured as an astable multivibrator. It is enabled to oscillate at $t = 0$ by applying a high input to
+      pin 4. The pin description is: 1 and 8 – supply; 2 – trigger; 4 – reset; 6 – threshold; 7 – discharge. The waveform appearing across the
+      capacitor starting from $t = 0$, as observed on a storage CRO is
+
+      ![IC 555: 10 K from the supply to pin 7; from pin 7 to pins 2 and 6 another 10 K with a diode in parallel pointing down; C from pins 2, 6 to ground; a step input is applied to pin 4](fig:q-gate2007-q58)
+
+      ![Four screens. A starts at zero, rises to a peak at 3 divisions, falls to a trough at 5, peak at 7, trough at 9. B starts above zero with equal rises and falls. C starts at zero, peak at 2, trough at 5, peak at 7. D starts above zero, rising in 3 divisions and falling in 2](fig:q-gate2007-q58-2)
+    options:
+      - {label: A, md: 'Screen (A)', correct: true}
+      - {label: B, md: 'Screen (B)'}
+      - {label: C, md: 'Screen (C)'}
+      - {label: D, md: 'Screen (D)'}
+    solution: |
+      **Idea used:** the capacitor swings between $\tfrac13V_{CC}$ (trigger) and $\tfrac23V_{CC}$ (threshold). But before $t = 0$ the reset holds
+      the discharge pin low, so the capacitor starts from **zero**.
+
+      1. Starting from 0 V: (B) and (D), which start above zero, are out.
+      2. Charging path: the supply, the upper 10 K, then the diode (it bypasses the lower 10 K). Time constant $10\text{K} \times C$.
+      3. Discharging path: the lower 10 K into pin 7 (the diode is reverse biased). Time constant also $10\text{K} \times C$.
+      4. In the steady state the rise ($\tfrac13 \to \tfrac23$) and the fall ($\tfrac23 \to \tfrac13$) take the same time, $0.693RC$.
+      5. The first rise, from 0 to $\tfrac23V_{CC}$, takes $RC\ln3 = 1.1RC$, longer than the later ones.
+
+      So: start at zero, a longer first rise, then equal rises and falls. That is (A). In (C) the fall takes longer than the rise, which
+      happens only without the diode's equal paths.
+
+      **Answer: (A).**
+  - n: 61
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec5-initial-final
+    status: UNVERIFIED
+    stem: |
+      In the circuit shown in figure switch $SW_1$ is initially CLOSED and $SW_2$ is OPEN. The inductor L carries a current of 10 A and the
+      capacitor is charged to 10 V with polarities as indicated. $SW_2$ is initially CLOSED at $t = 0-$ and $SW_1$ is OPENED at $t = 0$. The
+      current through C and the voltage across L at $t = 0+$ is
+
+      ![R1 = 10 Ω, switch SW1 and inductor L (10 A flowing up) in parallel; SW2 then R2 = 10 Ω connect the top node to capacitor C, charged to 10 V with its top plate positive](fig:q-gate2007-q61)
+    options:
+      - {label: A, md: '55 A, 4.5 V'}
+      - {label: B, md: '5.5 A, 45 V'}
+      - {label: C, md: '45 A, 5.5 V'}
+      - {label: D, md: '4.5 A, 55 V', correct: true}
+    solution: |
+      **Idea used:** at $t = 0+$ the inductor current is still 10 A (treat L as a 10 A current source) and the capacitor voltage is still 10 V
+      (treat C as a 10 V battery). Then solve one node.
+
+      1. Let $v$ be the top node voltage. The 10 A flows up into this node.
+      2. It leaves through $R_1$ and through $R_2$ into C: $10 = \dfrac{v}{10} + \dfrac{v - 10}{10}$.
+      3. Multiply by 10: $100 = 2v - 10$, so $v = 55$ V. This is the voltage across L.
+      4. Capacitor current: $\dfrac{55 - 10}{10} = 4.5$ A.
+
+      **Quick check:** $R_1$ takes $55/10 = 5.5$ A, and $5.5 + 4.5 = 10$ A ✓.
+
+      **Answer: (D) 4.5 A, 55 V.**
+  - n: 62
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec7-series
+    status: UNVERIFIED
+    stem: |
+      The R-L-C series circuit shown is supplied from a variable frequency voltage source. The admittance-locus of the R-L-C network at terminals
+      AB for increasing frequency $\omega$ is
+
+      ![A variable-frequency source across terminals A and B feeding R, L and C in series](fig:q-gate2007-q62)
+
+      ![Four circular loci in the Re-Im plane. A and B are circles in the right half-plane touching the origin, centred on the real axis: A runs anticlockwise, B clockwise. C and D are circles above the real axis touching the origin: C runs anticlockwise, D clockwise](fig:q-gate2007-q62-2)
+    options:
+      - {label: A, md: 'Locus (A)'}
+      - {label: B, md: 'Locus (B)', correct: true}
+      - {label: C, md: 'Locus (C)'}
+      - {label: D, md: 'Locus (D)'}
+    solution: |
+      **Idea used:** $Z = R + jX$ moves on a vertical straight line as $\omega$ changes. Its inverse $Y = 1/Z$ moves on a circle through the
+      origin with diameter $1/R$ on the real axis.
+
+      1. The real part of $Y$ is $\dfrac{R}{R^2 + X^2}$, always positive. So the circle is in the right half: (A) or (B).
+      2. At a low frequency the capacitor dominates, $X < 0$, so the current leads and $\mathrm{Im}\,Y > 0$: upper half.
+      3. At resonance $X = 0$ and $Y = 1/R$: the far right point on the real axis.
+      4. At a high frequency the inductor dominates, $\mathrm{Im}\,Y < 0$: lower half, going back to the origin.
+
+      So the point goes: origin, top, right, bottom, origin. That is **clockwise**, so at the bottom it moves to the left, as in (B).
+
+      **Answer: (B).**
+  - n: 63
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec6-phasors
+    status: UNVERIFIED
+    stem: |
+      In the figure given below all phasors are with reference to the potential at point "O". The locus of voltage phasor $V_{YX}$ as R is varied
+      from zero to infinity is shown by
+
+      ![Two sources V at angle 0 in series between O (bottom) and the top; X is their midpoint. A variable resistor R from the top to Y and a capacitor C from Y to O. VYX is measured from X to Y](fig:q-gate2007-q63)
+
+      ![Four sketches with a line from O to 2V. In A and C the dashed semicircle is below the line, in B and D above it. In A and B the phasor VYX starts from the midpoint of the line; in C and D it starts from O](fig:q-gate2007-q63-2)
+    options:
+      - {label: A, md: 'Sketch (A)', correct: true}
+      - {label: B, md: 'Sketch (B)'}
+      - {label: C, md: 'Sketch (C)'}
+      - {label: D, md: 'Sketch (D)'}
+    solution: |
+      **Idea used:** $V_{YX} = V_Y - V_X$. On a phasor diagram this is the arrow drawn from the tip of $V_X$ to the tip of $V_Y$.
+
+      1. X is the midpoint of the two sources: $V_X = V\angle0^\circ$, fixed. So the arrow must start at the *middle* of the line from O to $2V$.
+         (C) and (D) are out.
+      2. $V_Y$ is the capacitor voltage in a series RC circuit fed by $2V$. $V_R$ and $V_C$ are always at $90^\circ$ and add to $2V$, so the tip
+         of $V_Y$ moves on a semicircle with $2V$ as diameter.
+      3. The capacitor voltage *lags* the supply (the current leads, and $V_C$ is $90^\circ$ behind the current). So the semicircle is *below* the line.
+      4. Check the ends: $R = 0$ gives $V_Y = 2V$; $R = \infty$ gives $V_Y = 0$ ✓.
+
+      **Remember:** this circuit is an RC phase shifter: $|V_{YX}|$ is always $V$ (the radius) and only its angle changes, from $0^\circ$ to $-180^\circ$.
+
+      **Answer: (A).**
+  - n: 65
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct2-steady-state-error
+    status: UNVERIFIED
+    stem: |
+      Consider the feedback control system shown below which is subjected to a unit step input. The system is stable and has the following
+      parameters $k_p = 4$, $k_i = 10$, $\omega = 500$ and $\xi = 0.7$.
+
+      ![Unit step into a summer with unity negative feedback. The error goes to kp and to ki/s (output z) in parallel; their sum drives the plant ω²/(s² + 2ξωs + ω²)](fig:q-gate2007-q65)
+
+      The steady state value of $z$ is
+    options:
+      - {label: A, md: '1', correct: true}
+      - {label: B, md: '0.25'}
+      - {label: C, md: '0.1'}
+      - {label: D, md: '0'}
+    solution: |
+      **Idea used:** the integrator keeps changing its output until its input (the error) is zero. So in the steady state the error is zero and
+      the integrator alone supplies the plant's input.
+
+      1. Integral action with a stable loop: steady-state error $= 0$, so the output is 1.
+      2. DC gain of the plant (put $s = 0$): $\dfrac{\omega^2}{\omega^2} = 1$. For an output of 1 the plant input must be 1.
+      3. Plant input $= z + k_p \times \text{error} = z + 0$.
+      4. So $z = 1$.
+
+      The numbers $k_p$, $k_i$, $\omega$, $\xi$ are not needed.
+
+      **Answer: (A) 1.**
+  - n: 66
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em6-equivalent-torque
+    status: UNVERIFIED
+    stem: |
+      A three-phase squirrel cage induction motor has a starting torque of 150% and a maximum torque of 300% with respect to rated torque at rated
+      voltage and rated frequency. Neglect the stator resistance and rotational losses. The value of slip for maximum torque is
+    options:
+      - {label: A, md: '13.48%'}
+      - {label: B, md: '16.24%'}
+      - {label: C, md: '18.92%'}
+      - {label: D, md: '26.79%', correct: true}
+    solution: |
+      **Idea used:** with stator resistance neglected, $\dfrac{T}{T_{max}} = \dfrac{2}{\frac{s}{s_m} + \frac{s_m}{s}}$. At starting $s = 1$.
+
+      1. $\dfrac{T_{st}}{T_{max}} = \dfrac{150}{300} = 0.5$.
+      2. $\dfrac{2 s_m}{1 + s_m^2} = 0.5$.
+      3. $s_m^2 - 4s_m + 1 = 0$.
+      4. $s_m = 2 - \sqrt{4 - 1} = 2 - 1.732 = 0.268$. (The other root, 3.73, is more than 1, not a normal motor.)
+
+      So $s_m = 26.79\%$.
+
+      **Without a calculator:** the ratio 0.5 gives $s_m = 2 - \sqrt3$, a standard value ($\tan15^\circ = 0.268$).
+
+      **Answer: (D) 26.79%.**
+  - n: 67
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec3-graph
+    status: UNVERIFIED
+    stem: |
+      The matrix $A$ given below is the node incidence matrix of a network. The columns correspond to branches of the network while the rows
+      correspond to nodes. Let $\mathbf V = [v_1\ v_2 \dots v_6]^T$ denote the vector of branch voltages while $\mathbf I = [i_1\ i_2 \dots i_6]^T$ that of
+      branch currents. The vector $\mathbf E = [e_1\ e_2\ e_3\ e_4]^T$ denotes the vector of node voltages relative to a common ground.
+
+      $$A = \begin{bmatrix} 1 & 1 & 1 & 0 & 0 & 0 \\ 0 & -1 & 0 & -1 & 1 & 0 \\ -1 & 0 & 0 & 0 & -1 & -1 \\ 0 & 0 & -1 & 1 & 0 & 1 \end{bmatrix}$$
+
+      Which of the following statements is true?
+    options:
+      - {label: A, md: 'The equations $v_1 - v_2 + v_3 = 0$, $v_3 + v_4 - v_5 = 0$ are KVL equations for the network for some loops'}
+      - {label: B, md: 'The equations $v_1 - v_3 - v_6 = 0$, $v_4 + v_5 - v_6 = 0$ are KVL equations for the network for some loops', correct: true}
+      - {label: C, md: '$\mathbf E = A\mathbf V$'}
+      - {label: D, md: '$A\mathbf V = 0$ are KVL equations for the network'}
+    solution: |
+      **Idea used:** each column tells where a branch starts ($+1$) and ends ($-1$), so each branch voltage is the start node voltage minus the end
+      node voltage. In matrix form $\mathbf V = A^T\mathbf E$. (KCL is $A\mathbf I = 0$.)
+
+      1. Read the columns: $v_1 = e_1 - e_3$, $v_2 = e_1 - e_2$, $v_3 = e_1 - e_4$, $v_4 = e_4 - e_2$, $v_5 = e_2 - e_3$, $v_6 = e_4 - e_3$.
+      2. (B), first equation: $v_1 - v_3 - v_6 = (e_1 - e_3) - (e_1 - e_4) - (e_4 - e_3) = 0$ ✓.
+      3. (B), second equation: $v_4 + v_5 - v_6 = (e_4 - e_2) + (e_2 - e_3) - (e_4 - e_3) = 0$ ✓.
+      4. (A), first equation: $(e_1 - e_3) - (e_1 - e_2) + (e_1 - e_4) = e_1 + e_2 - e_3 - e_4$, not zero. Out.
+      5. (C) should be $\mathbf V = A^T\mathbf E$, and (D) should be $A\mathbf I = 0$ (KCL, not KVL). Out.
+
+      **Answer: (B).**
+  - n: 68
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps11-lfc
+    status: UNVERIFIED
+    stem: |
+      An isolated 50 Hz synchronous generator is rated at 15 MW which is also the maximum continuous power limit of its prime mover. It is equipped
+      with a speed governor with 5% droop. Initially, the generator is feeding three loads of 4 MW each at 50 Hz. One of these loads is programmed to
+      trip *permanently* if the frequency falls below 48 Hz. If an additional load of 3.5 MW is connected then the frequency will settle down to
+    options:
+      - {label: A, md: '49.417 Hz'}
+      - {label: B, md: '49.917 Hz'}
+      - {label: C, md: '50.083 Hz', correct: true}
+      - {label: D, md: '50.583 Hz'}
+    solution: |
+      **Idea used:** the governor can hold the frequency only while the load is within the prime mover's limit. Above the limit the frequency keeps
+      falling until some load trips.
+
+      1. Load after connection: $3 \times 4 + 3.5 = 15.5$ MW, more than the 15 MW limit. So the frequency keeps falling.
+      2. Below 48 Hz one 4 MW load trips for good. Remaining load: $15.5 - 4 = 11.5$ MW.
+      3. Droop: $5\%$ of 50 Hz $= 2.5$ Hz for 15 MW, so $\dfrac{2.5}{15} = \dfrac16$ Hz per MW.
+      4. Compared with the start (12 MW at 50 Hz) the load is now lower by 0.5 MW, so the frequency is higher by $0.5 \times \dfrac16 = 0.083$ Hz.
+      5. Final frequency: $50.083$ Hz.
+
+      **Without a calculator:** the final load is less than the original 12 MW, so the frequency must end just above 50 Hz. A 0.5 MW change is small, so
+      50.083 and not 50.583.
+
+      **Answer: (C) 50.083 Hz.**
+  - n: 70
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me2-ac-bridges
+    status: UNVERIFIED
+    stem: |
+      A bridge circuit is shown in the figure below. Which one of the sequences given below is most suitable for balancing the bridge?
+
+      ![AC bridge: from the left supply corner, R1 with jX1 goes up to the top detector corner and R2 goes down to the bottom one; from the right supply corner, R3 goes up and R4 with −jX4 goes down. The ac source joins the left and right corners](fig:q-gate2007-q70)
+    options:
+      - {label: A, md: 'First adjust $R_4$, and then adjust $R_1$'}
+      - {label: B, md: 'First adjust $R_2$, and then adjust $R_3$'}
+      - {label: C, md: 'First adjust $R_2$, and then adjust $R_4$'}
+      - {label: D, md: 'First adjust $R_4$, and then adjust $R_2$', correct: true}
+    solution: |
+      **Idea used:** a balanced ac bridge gives two equations (real and imaginary). Balancing is easy when the second adjustment does not disturb the
+      condition already met by the first one.
+
+      1. Balance: opposite arms multiply equally, $(R_1 + jX_1)(R_4 - jX_4) = R_2R_3$.
+      2. Imaginary part: $X_1R_4 - R_1X_4 = 0$, so $X_1R_4 = R_1X_4$. ... (i)
+      3. Real part: $R_1R_4 + X_1X_4 = R_2R_3$. ... (ii)
+      4. $R_2$ and $R_3$ appear only in (ii). $R_4$ appears in both.
+      5. So adjust $R_4$ first to satisfy (i). Then adjust $R_2$ to satisfy (ii). This second step does not touch (i), so the bridge balances at once.
+
+      If $R_2$ came first, the later change of $R_4$ would upset (ii) again.
+
+      **Answer: (D).**
+  - n: 71
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em7-starting
+    status: UNVERIFIED
+    stem: |
+      **Common data for Q71, Q72 and Q73:** A three phase squirrel cage induction motor has a starting current of seven times the full load current and
+      full load slip of 5%.
+
+      If an autotransformer is used for reduced voltage starting to provide 1.5 per unit starting torque, the autotransformer ratio (%) should be
+    options:
+      - {label: A, md: '57.77%'}
+      - {label: B, md: '72.56%'}
+      - {label: C, md: '78.25%', correct: true}
+      - {label: D, md: '81.33%'}
+    solution: |
+      **Idea used:** torque is proportional to $\dfrac{I^2R_2}{s}$. Comparing starting ($s = 1$) with full load:
+      $\dfrac{T_{st}}{T_{fl}} = \left(\dfrac{I_{st}}{I_{fl}}\right)^2 s_{fl}$. With a tapping $x$, the motor current becomes $x$ times its direct-on-line value.
+
+      1. Direct on line: $\dfrac{T_{st}}{T_{fl}} = 7^2 \times 0.05 = 2.45$.
+      2. With tapping $x$: $2.45x^2 = 1.5$.
+      3. $x^2 = \dfrac{1.5}{2.45} = 0.6122$.
+      4. $x = 0.7825 = 78.25\%$.
+
+      **Without a calculator:** $x^2 \approx 0.61$ and $0.78^2 = 0.608$, so 78.25%.
+
+      **Answer: (C) 78.25%.**
+  - n: 72
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em7-starting
+    status: UNVERIFIED
+    stem: |
+      **Common data for Q71, Q72 and Q73:** A three phase squirrel cage induction motor has a starting current of seven times the full load current and
+      full load slip of 5%.
+
+      If a star-delta starter is used to start this induction motor, the per unit starting torque will be
+    options:
+      - {label: A, md: '0.607'}
+      - {label: B, md: '0.816', correct: true}
+      - {label: C, md: '1.225'}
+      - {label: D, md: '1.616'}
+    solution: |
+      **Idea used:** a star-delta starter gives each phase $1/\sqrt3$ of its normal voltage. Torque goes with voltage squared, so it becomes one third.
+
+      1. Direct-on-line starting torque: $7^2 \times 0.05 = 2.45$ pu.
+      2. Star-delta: $\dfrac{2.45}{3} = 0.816$ pu.
+
+      **Answer: (B) 0.816.**
+  - n: 73
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em7-starting
+    status: UNVERIFIED
+    stem: |
+      **Common data for Q71, Q72 and Q73:** A three phase squirrel cage induction motor has a starting current of seven times the full load current and
+      full load slip of 5%.
+
+      If a starting torque of 0.5 per unit is required then the per unit starting current should be
+    options:
+      - {label: A, md: '4.65'}
+      - {label: B, md: '3.75'}
+      - {label: C, md: '3.16', correct: true}
+      - {label: D, md: '2.13'}
+    solution: |
+      **Idea used:** $\dfrac{T_{st}}{T_{fl}} = \left(\dfrac{I_{st}}{I_{fl}}\right)^2 s_{fl}$.
+
+      1. $0.5 = I^2 \times 0.05$.
+      2. $I^2 = \dfrac{0.5}{0.05} = 10$.
+      3. $I = \sqrt{10} = 3.16$ pu.
+
+      **Answer: (C) 3.16.**
+  - n: 78
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: la-cayley-hamilton
+    status: UNVERIFIED
+    key_note: 'The factored form (C) and the inverse form (A) are the same equation, so both are true for this matrix; we accept either.'
+    stem: |
+      **Statement for Q78 and Q79:** Cayley-Hamilton Theorem states that a square matrix satisfies its own characteristic equation. Consider a matrix
+      $A = \begin{bmatrix} -3 & 2 \\ -1 & 0 \end{bmatrix}$
+
+      $A$ satisfies the relation
+    options:
+      - {label: A, md: '$A + 3I + 2A^{-1} = 0$', correct: true}
+      - {label: B, md: '$A^2 + 2A + 2I = 0$'}
+      - {label: C, md: '$(A + I)(A + 2I) = 0$', correct: true}
+      - {label: D, md: '$\exp(A) = 0$'}
+    solution: |
+      **Idea used:** find the characteristic equation $\lambda^2 - (\text{trace})\lambda + \det = 0$ and put $A$ in place of $\lambda$.
+
+      1. Trace $= -3 + 0 = -3$. Determinant $= (-3)(0) - (2)(-1) = 2$.
+      2. $\lambda^2 + 3\lambda + 2 = 0$, so $A^2 + 3A + 2I = 0$.
+      3. Factor it: $(A + I)(A + 2I) = 0$. This is (C).
+      4. Multiply step 2 by $A^{-1}$ (it exists, since $\det = 2 \ne 0$): $A + 3I + 2A^{-1} = 0$. This is (A).
+
+      So (A) and (C) are two ways to write the same true relation. (B) has $2A$ instead of $3A$. (D) is never true: $\exp(A)$ always has an inverse, so
+      it cannot be zero.
+
+      **In the exam:** a single answer was expected. Our copy of the paper has no key, so we accept both.
+
+      **Answer: (A) and (C) are both true.**
+  - n: 80
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct2-second-order
+    status: UNVERIFIED
+    stem: |
+      **Statement for Q80 and Q81:** Consider the R-L-C circuit shown in figure.
+
+      ![Source ei in series with R = 10 Ω, L = 1 mH and C = 10 μF; the output eo is taken across C](fig:q-gate2007-q80)
+
+      For a step-input $e_i$, the overshoot in the output $e_o$ will be
+    options:
+      - {label: A, md: '0, since the system is not under-damped'}
+      - {label: B, md: '5%'}
+      - {label: C, md: '16%', correct: true}
+      - {label: D, md: '48%'}
+    solution: |
+      **Idea used:** for a series RLC circuit with the output across C, $\zeta = \dfrac R2\sqrt{\dfrac CL}$. Overshoot $= e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$.
+
+      1. $\dfrac CL = \dfrac{10 \times 10^{-6}}{1 \times 10^{-3}} = 0.01$, and its square root is $0.1$.
+      2. $\zeta = \dfrac{10}{2} \times 0.1 = 0.5$. Under-damped, so (A) is out.
+      3. Overshoot for $\zeta = 0.5$: $e^{-\pi \times 0.5/0.866} = e^{-1.814} = 0.163$, about 16%.
+
+      **Remember these pairs:** $\zeta = 0.4 \to 25\%$, $0.5 \to 16\%$, $0.6 \to 9.5\%$, $0.7 \to 4.6\%$.
+
+      **Answer: (C) 16%.**
+  - n: 81
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me5-cro
+    status: UNVERIFIED
+    stem: |
+      **Statement for Q80 and Q81:** Consider the R-L-C circuit shown in figure: a source $e_i$ in series with $R = 10\ \Omega$, $L = 1$ mH and $C = 10$ μF;
+      the output $e_o$ is taken across C.
+
+      If the above step response is to be observed on a non-storage CRO, then it would be best to have the $e_i$ as a
+    options:
+      - {label: A, md: 'step function'}
+      - {label: B, md: 'square wave of frequency 50 Hz'}
+      - {label: C, md: 'square wave of frequency 300 Hz', correct: true}
+      - {label: D, md: 'square wave of frequency 2.0 kHz'}
+    solution: |
+      **Idea used:** a non-storage CRO needs a picture that repeats, so use a square wave instead of a single step. Each half cycle must be long enough
+      for the response to settle, but not so long that the interesting part is a thin sliver on the screen.
+
+      1. $\omega_n = \dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{10^{-3} \times 10^{-5}}} = 10^4$ rad/s, and $\zeta = 0.5$.
+      2. Settling time $\approx \dfrac{4}{\zeta\omega_n} = \dfrac{4}{5000} = 0.8$ ms.
+      3. A single step (A) flashes once and is gone. Out.
+      4. 2 kHz: half cycle $= 0.25$ ms, shorter than 0.8 ms, so the response is cut off. Out.
+      5. 50 Hz: half cycle $= 10$ ms, more than ten times the settling time, so the ringing is squeezed into a small part and the picture is dim.
+      6. 300 Hz: half cycle $= 1.67$ ms, about twice the settling time. The full response is seen and fills the screen well.
+
+      **Answer: (C) square wave of 300 Hz.**
+  - n: 84
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: sg4-filters
+    status: UNVERIFIED
+    stem: |
+      **Statement for Q84 and Q85.** A signal is processed by a causal filter with transfer function $G(s)$. For a distortion free output signal
+      waveform, $G(s)$ must
+    options:
+      - {label: A, md: 'provide zero phase shift for all frequency'}
+      - {label: B, md: 'provide constant phase shift for all frequency'}
+      - {label: C, md: 'provide linear phase shift that is proportional to frequency', correct: true}
+      - {label: D, md: 'provide a phase shift that is inversely proportional to frequency'}
+    solution: |
+      **Idea used:** "distortion free" means the output has the same shape, only scaled and delayed: $y(t) = k\,x(t - t_0)$.
+
+      1. Take the transform: $Y(s) = k\,e^{-st_0}X(s)$, so $G(j\omega) = k\,e^{-j\omega t_0}$.
+      2. Size: $k$, the same at all frequencies.
+      3. Phase: $-\omega t_0$, a straight line through the origin, proportional to frequency.
+
+      **Why:** every frequency must be delayed by the *same time* $t_0$. A higher frequency covers more cycles in that time, so it needs
+      proportionally more phase shift. A constant phase shift would delay each frequency by a different time.
+
+      A causal filter always has some delay, so exactly zero phase (A) is not possible.
+
+      **Answer: (C).**
+  - n: 85
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg6-dtft
+    status: UNVERIFIED
+    stem: |
+      **Statement for Q84 and Q85.** A distortion-free causal filter gives a linear phase shift proportional to frequency.
+
+      $G(z) = \alpha z^{-1} + \beta z^{-3}$ is a low-pass digital filter with a phase characteristics same as that of the above question if
+    options:
+      - {label: A, md: '$\alpha = \beta$', correct: true}
+      - {label: B, md: '$\alpha = -\beta$'}
+      - {label: C, md: '$\alpha = \beta^{(1/3)}$'}
+      - {label: D, md: '$\alpha = \beta^{-(1/3)}$'}
+    solution: |
+      **Idea used:** a digital filter has linear phase when its coefficients are symmetrical about their middle. A low-pass filter must also have a
+      large gain at zero frequency ($z = 1$).
+
+      1. Put $z = e^{j\omega}$ and take out the middle delay $e^{-j2\omega}$: $G = e^{-j2\omega}\left(\alpha e^{j\omega} + \beta e^{-j\omega}\right)$.
+      2. With $\alpha = \beta$: $G = 2\alpha\cos\omega\;e^{-j2\omega}$. The phase is $-2\omega$, proportional to frequency ✓.
+      3. At $\omega = 0$ the gain is $2\alpha$, the maximum: low-pass ✓.
+      4. With $\alpha = -\beta$: $G = 2j\alpha\sin\omega\;e^{-j2\omega}$. The gain at $\omega = 0$ is zero, not low-pass, and there is an extra $90^\circ$. Out.
+
+      **Answer: (A) $\alpha = \beta$.**

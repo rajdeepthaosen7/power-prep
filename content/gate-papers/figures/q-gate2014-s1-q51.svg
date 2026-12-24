@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="353" viewBox="-31.6 -140.4 320.7 136.0" font-family="sans-serif">
+<circle cx="0.0" cy="-110.4" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="-9.0" y="-105.9" font-size="13" text-anchor="end" fill="currentColor">V<tspan dy="4" font-size="10">i</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="0.0,-110.4 30.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="62.0,-110.4 92.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="30.0,-110.4 32.7,-116.4 38.0,-104.4 43.3,-116.4 48.7,-104.4 54.0,-116.4 59.3,-104.4 62.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="46.0" y="-120.9" font-size="13" text-anchor="middle" fill="currentColor">1 kΩ</text>
+<polyline points="92.0,-110.4 128.8,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="142.6,-128.8 202.4,-92.0 142.6,-55.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="128.8,-110.4 142.6,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="151.6" y="-105.9" font-size="13" text-anchor="middle" fill="currentColor">+</text>
+<polyline points="128.8,-73.6 142.6,-73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="151.6" y="-69.1" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+<polyline points="92.0,-110.4 92.0,-76.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="92.0,-70.6 92.0,-36.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="103.0,-76.6 81.0,-76.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="103.0,-70.6 81.0,-70.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="71.0" y="-69.1" font-size="13" text-anchor="end" fill="currentColor">1 μF</text>
+<polyline points="92.0,-36.8 92.0,-28.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="82.0,-28.8 102.0,-28.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="86.0,-24.8 98.0,-24.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="89.0,-20.8 95.0,-20.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="92.0" cy="-110.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.8" cy="-92.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="202.4,-92.0 257.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="257.6" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="266.6" y="-87.5" font-size="13" text-anchor="start" fill="currentColor">V<tspan dy="4" font-size="10">o</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="128.8,-73.6 119.6,-73.6 119.6,-18.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="119.6,-18.4 154.2,-18.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="186.2,-18.4 220.8,-18.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="154.2,-18.4 156.9,-24.4 162.2,-12.4 167.5,-24.4 172.9,-12.4 178.2,-24.4 183.5,-12.4 186.2,-18.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="170.2" y="-28.9" font-size="13" text-anchor="middle" fill="currentColor">R<tspan dy="4" font-size="10">f</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="220.8,-18.4 220.8,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

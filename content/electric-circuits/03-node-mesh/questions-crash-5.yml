@@ -112,7 +112,7 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The number of junctions in the circuit is
 
@@ -122,29 +122,28 @@
   options:
   - label: A
     md: '6'
+    correct: true
   - label: B
     md: '7'
-    correct: true
   - label: C
     md: '8'
   - label: D
     md: '9'
   solution: |
-    **Idea:** a junction (principal node) is where **three or more** branches meet; a plain corner joining two elements does not count.
+    **Idea:** a junction is a **node** where three or more elements meet. Points joined by plain wire are the **same** node, so they count once.
 
     **Steps (go round the drawing):**
     1. Top middle: two top resistors + the vertical capacitor: junction 1.
-    2. Top right: right top resistor + upper right inductor + wire to the far-right capacitor: junction 2.
+    2. Top right: right top resistor + upper right inductor + far-right capacitor: junction 2.
     3. Left middle: upper-left cell + horizontal capacitor + left inductor: junction 3.
-    4. Centre (the dot): horizontal capacitor + upper resistor + lower resistor + wire to the right: junction 4.
-    5. Right middle: that wire + upper inductor + lower inductor: junction 5.
-    6. Bottom middle: lower cell + centre lower resistor + bottom resistor: junction 6.
-    7. Bottom right: bottom resistor + lower inductor + far-right capacitor: junction 7.
-    8. The top-left and bottom-left corners join only two elements each: not junctions.
+    4. Centre (the dot): horizontal capacitor + the two vertical resistors. A **plain wire** joins it to the right middle point, where the two right inductors meet. No element lies between them, so both are one node: junction 4.
+    5. Bottom middle: lower cell + centre lower resistor + bottom resistor: junction 5.
+    6. Bottom right: bottom resistor + lower right inductor + far-right capacitor: junction 6.
+    7. The top-left and bottom-left corners join only two elements each: not junctions.
 
-    So there are **7** junctions.
+    So there are **6** junctions: **(A)**.
 
-    **Trap:** counting the two corners gives 9.
+    **Trap:** counting the centre and the right middle point separately gives 7.
 - key: gate-2019-19
   topic: ec3-nodal
   sources:

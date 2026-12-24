@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="213" viewBox="-96.7 -180.6 193.5 261.2" font-family="sans-serif">
+<circle cx="0.0" cy="-0.0" r="73.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="-73.6,-0.0 73.6,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="-73.6,-0.0 32.8,-152.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="73.6,-0.0 32.8,-152.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-0.0 -25.2,-69.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-0.0 63.8,-36.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-0.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<text x="-85.1" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">P</text>
+<text x="85.1" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">Q</text>
+<text x="0.0" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">O</text>
+<text x="-36.8" y="-73.7" font-size="13" text-anchor="middle" fill="currentColor">R</text>
+<text x="75.9" y="-39.2" font-size="13" text-anchor="middle" fill="currentColor">S</text>
+<text x="34.5" y="-161.1" font-size="13" text-anchor="middle" fill="currentColor">T</text>
+<text x="11.5" y="-23.1" font-size="13" text-anchor="middle" fill="currentColor">80°</text>
+</svg>

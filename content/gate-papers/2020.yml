@@ -1,5 +1,8 @@
 # GATE EE 2020. Source: GATE_EE_2020.pdf in sources-public/gate-ee, with the official answer key at its end.
 # Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# Added later: the two-mark questions that no chapter file holds, and GA1 to GA10 (General Aptitude), with the official key.
+# Not written: Q42, Q48 and Q53. GATE gave marks to all for them, because the question or its options are wrong
+# (the reasons are in content/bank/bank.yml).
 paper: {source: GATE-2020, q_prefix: "", key_prefix: gate2020, title: "GATE EE 2020"}
 questions:
   - n: 18
@@ -25,3 +28,625 @@ questions:
       3. $|I_1| = 2 \times 0.866 = 1.732$ A.
 
       **Answer: 1.732 A.**
+  - n: 28
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em2-motor
+    stem: |
+      A 250 V dc shunt motor has an armature resistance of 0.2 Ω and a field resistance of 100 Ω. When the motor is operated on no-load at rated voltage, it draws an armature current of 5 A and runs at 1200 rpm. When a load is coupled to the motor, it draws total line
+      current of 50 A at rated voltage, with a 5% reduction in the air-gap flux due to armature reaction. Voltage drop across the brushes can be taken as 1 V per brush under all operating conditions. The speed of the motor, in rpm, under this loaded condition, is
+      closest to:
+    options:
+      - {label: A, md: '1200'}
+      - {label: B, md: '1000'}
+      - {label: C, md: '1220', correct: true}
+      - {label: D, md: '900'}
+    solution: |
+      **Idea used:** $N \propto \dfrac{E_b}{\phi}$. Take away also the drop of both brushes (2 V).
+
+      1. No load: $E_0 = 250 - 5 \times 0.2 - 2 = 247$ V.
+      2. Load: field current $\dfrac{250}{100} = 2.5$ A, so $I_a = 47.5$ A.
+      3. $E = 250 - 47.5 \times 0.2 - 2 = 238.5$ V.
+      4. $N = 1200 \times \dfrac{238.5}{247} \times \dfrac{1}{0.95} = 1220$ rpm.
+
+      **Without a calculator:** the emf falls by about 3.5% and the flux by 5%. So the speed **rises** by about 1.5%: 1218. Only (C) is above 1200.
+
+      **Answer: (C) 1220.**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps9-ybus
+    stem: |
+      Two buses, $i$ and $j$, are connected with a transmission line of admittance $Y$, at the two ends of which there are ideal transformers with turns ratios as shown. Bus admittance matrix for the system is:
+
+      ![Bus i, ideal transformer 1:ti, line of admittance Y, ideal transformer tj:1, bus j](fig:q-gate2020-q29)
+    options:
+      - {label: A, md: '$\begin{bmatrix} -t_it_jY & t_j^2Y \\ t_i^2Y & -t_it_jY \end{bmatrix}$'}
+      - {label: B, md: '$\begin{bmatrix} t_it_jY & -t_j^2Y \\ -t_i^2Y & t_it_jY \end{bmatrix}$'}
+      - {label: C, md: '$\begin{bmatrix} t_i^2Y & -t_it_jY \\ -t_it_jY & t_j^2Y \end{bmatrix}$', correct: true}
+      - {label: D, md: '$\begin{bmatrix} t_it_jY & -(t_i - t_j)^2Y \\ -(t_i - t_j)^2Y & t_it_jY \end{bmatrix}$'}
+    solution: |
+      **Idea used:** an ideal transformer 1:t multiplies the voltage by t. On the way back it multiplies the current by t too (same power).
+
+      1. Voltages at the ends of the line: $t_iV_i$ and $t_jV_j$.
+      2. Line current from the i side: $Y(t_iV_i - t_jV_j)$.
+      3. Bus current: $I_i = t_i \times Y(t_iV_i - t_jV_j) = t_i^2YV_i - t_it_jYV_j$.
+      4. In the same way: $I_j = -t_it_jYV_i + t_j^2YV_j$.
+
+      **By limits:** for $t_i = t_j = 1$ it must be the simple line $\begin{bmatrix} Y & -Y \\ -Y & Y \end{bmatrix}$. And $Y_{ii}$ may contain only $t_i$. Only (C).
+
+      **Answer: (C).**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad5-diode-circuits
+    stem: |
+      Consider the diode circuit shown below. The diode, D, obeys the current-voltage characteristic $I_D = I_S\left(\exp\left(\dfrac{V_D}{nV_T}\right) - 1\right)$, where $n > 1$, $V_T > 0$, $V_D$ is the voltage across the diode and $I_D$ is the current through it. The
+      circuit is biased so that voltage, $V > 0$ and current, $I < 0$. If you had to design this circuit to transfer maximum power from the current source ($I_1$) to a resistive load (not shown) at the output, what values of $R_1$ and $R_2$ would you choose?
+
+      ![Current source I1, diode D and R2 in parallel, then R1 in series to the output terminals with voltage V and current I](fig:q-gate2020-q30)
+    options:
+      - {label: A, md: 'Large $R_1$ and large $R_2$.'}
+      - {label: B, md: 'Small $R_1$ and small $R_2$.'}
+      - {label: C, md: 'Large $R_1$ and small $R_2$.'}
+      - {label: D, md: 'Small $R_1$ and large $R_2$.', correct: true}
+    solution: |
+      **Idea used:** this is the equivalent circuit of a **solar cell**. The two resistors only waste power, so make their loss small.
+
+      1. $R_1$ is in series with the load. Its loss is $I^2R_1$. So $R_1$ must be small.
+      2. $R_2$ is in parallel. Its loss is $\dfrac{V^2}{R_2}$. So $R_2$ must be large.
+
+      **Remember:** a good solar cell has a small series resistance and a large shunt resistance.
+
+      **Answer: (D).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad5-diode-circuits
+    stem: |
+      A non-ideal diode is biased with a voltage of −0.03 V, and a diode current of $I_1$ is measured. The thermal voltage is 26 mV and the ideality factor for the diode is 15/13. The voltage, in V, at which the measured current increases to $1.5I_1$ is closest to:
+    options:
+      - {label: A, md: '−0.02'}
+      - {label: B, md: '−0.09', correct: true}
+      - {label: C, md: '−1.50'}
+      - {label: D, md: '−4.50'}
+    solution: |
+      **Idea used:** $I = I_S\left(e^{V/nV_T} - 1\right)$ with $nV_T = \dfrac{15}{13} \times 26 = 30$ mV.
+
+      1. At $-0.03$ V: $I_1 = I_S(e^{-1} - 1) = -0.632I_S$.
+      2. $1.5I_1 = -0.948I_S$.
+      3. $e^{V/0.03} = 1 - 0.948 = 0.052$.
+      4. $\dfrac{V}{0.03} = \ln0.052 = -2.96$.
+      5. $V = -0.089$ V.
+
+      **Without a calculator:** $e^{-3} = 0.05$, so $V \approx -3 \times 0.03 = -0.09$ V.
+
+      **Answer: (B) −0.09.**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct2-first-order
+    stem: |
+      Consider a permanent magnet dc (PMDC) motor which is initially at rest. At $t = 0$, a dc voltage of 5 V is applied to the motor. Its speed monotonically increases from 0 rad/s to 6.32 rad/s in 0.5 s and finally settles to 10 rad/s. Assuming that the armature
+      inductance of the motor is negligible, the transfer function for the motor is
+    options:
+      - {label: A, md: '$\dfrac{10}{0.5s + 1}$'}
+      - {label: B, md: '$\dfrac{2}{0.5s + 1}$', correct: true}
+      - {label: C, md: '$\dfrac{2}{s + 0.5}$'}
+      - {label: D, md: '$\dfrac{10}{s + 0.5}$'}
+    solution: |
+      **Idea used:** first order system: gain = final output ÷ input. At one time constant the output is 63.2% of the final value.
+
+      1. Gain: $\dfrac{10}{5} = 2$.
+      2. 6.32 is 63.2% of 10. So $\tau = 0.5$ s.
+      3. $G(s) = \dfrac{2}{0.5s + 1}$.
+
+      **Trap:** (C) has $\tau = 2$ s and gain 4.
+
+      **Answer: (B).**
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct3-routh
+    stem: |
+      Consider a negative unity feedback system with the forward path transfer function $\dfrac{s^2 + s + 1}{s^3 + 2s^2 + 2s + K}$, where K is a positive real number. The value of K for which the system will have some of its poles on the imaginary axis is ___________.
+    options:
+      - {label: A, md: '9'}
+      - {label: B, md: '8', correct: true}
+      - {label: C, md: '7'}
+      - {label: D, md: '6'}
+    solution: |
+      **Idea used:** for $s^3 + as^2 + bs + c$ the poles are on the imaginary axis when $ab = c$.
+
+      1. Characteristic equation = denominator + numerator: $s^3 + 3s^2 + 3s + (K + 1) = 0$.
+      2. $3 \times 3 = K + 1$.
+      3. $K = 8$.
+
+      **Trap:** (A) 9 forgets the +1 of the numerator.
+
+      **Answer: (B) 8.**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg2-convolution
+    stem: |
+      Suppose for input $x(t)$ a linear time-invariant system with impulse response $h(t)$ produces output $y(t)$, so that $x(t) * h(t) = y(t)$. Further, if $|x(t)| * |h(t)| = z(t)$, which of the following statements is true?
+    options:
+      - {label: A, md: 'For all $t \in (-\infty, \infty)$, $z(t) \le y(t)$'}
+      - {label: B, md: 'For some but not all $t \in (-\infty, \infty)$, $z(t) \le y(t)$'}
+      - {label: C, md: 'For all $t \in (-\infty, \infty)$, $z(t) \ge y(t)$', correct: true}
+      - {label: D, md: 'For some but not all $t \in (-\infty, \infty)$, $z(t) \ge y(t)$'}
+    solution: |
+      **Idea used:** a sum of absolute values is never smaller than the sum with signs.
+
+      1. $y(t) = \displaystyle\int x(\tau)h(t - \tau)\,d\tau$. Some products may be negative and cancel others.
+      2. $z(t) = \displaystyle\int|x(\tau)||h(t - \tau)|\,d\tau$. All products are positive. Nothing cancels.
+      3. So $z(t) \ge |y(t)| \ge y(t)$ for **every** $t$.
+
+      **Answer: (C).**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: sg5-properties
+    stem: |
+      The causal realization of a system transfer function $H(s)$ having poles at (2, −1), (−2, 1) and zeroes at (2, 1), (−2, −1) will be
+    options:
+      - {label: A, md: 'stable, real, allpass'}
+      - {label: B, md: 'unstable, complex, allpass', correct: true}
+      - {label: C, md: 'unstable, real, highpass'}
+      - {label: D, md: 'stable, complex, lowpass'}
+    solution: |
+      **Idea used:** write the points as complex numbers. Poles: $2 - j$, $-2 + j$. Zeros: $2 + j$, $-2 - j$. Then make three checks.
+
+      1. **Stable?** Causal needs all poles in the left half. $2 - j$ is in the right half: unstable.
+      2. **Real?** Complex poles of a real system come in conjugate pairs. $2 - j$ has no partner $2 + j$ among the poles. So the system is complex.
+      3. **Allpass?** Every pole must have a zero at its mirror image in the $j\omega$ axis. Pole $2 - j$ ↔ zero $-2 - j$. Pole $-2 + j$ ↔ zero $2 + j$. Yes: from every point on the $j\omega$ axis the distances are equal, so $|H| = $ constant.
+
+      **Answer: (B).**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: sg2-causality-stability
+    stem: |
+      Which of the following options is true for a linear time-invariant discrete time system that obeys the difference equation:
+
+      $$y[n] - ay[n - 1] = b_0x[n] - b_1x[n - 1]$$
+    options:
+      - {label: A, md: '$y[n]$ is unaffected by the values of $x[n - k]$; $k > 2$.'}
+      - {label: B, md: 'The system is necessarily causal.'}
+      - {label: C, md: 'The system impulse response is non-zero at infinitely many instants.', correct: true}
+      - {label: D, md: 'When $x[n] = 0, n < 0$, the function $y[n]; n > 0$ is solely determined by the function $x[n]$.'}
+    solution: |
+      **Idea used:** the term $ay[n - 1]$ feeds the output back. The system remembers everything.
+
+      1. The impulse response contains $a^nu[n]$ terms. It never ends. This is an **IIR** (infinite impulse response) system. (C) is true.
+      2. (A) False: old inputs live on inside $y[n - 1]$.
+      3. (B) False: the same equation can also describe a non-causal system (solve it backwards in time). Causality must be given extra.
+      4. (D) False: the start value of $y$ is also needed.
+
+      (It is taken that $a \ne 0$ and that the pole is not cancelled by the zero.)
+
+      **Answer: (C).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ct5-basics
+    stem: |
+      A stable real linear time-invariant system with single pole at $p$, has a transfer function $H(s) = \dfrac{s^2 + 100}{s - p}$ with a dc gain of 5. The smallest positive frequency, in rad/s, at unity gain is closest to:
+    options:
+      - {label: A, md: '8.84', correct: true}
+      - {label: B, md: '11.08'}
+      - {label: C, md: '78.13'}
+      - {label: D, md: '122.87'}
+    solution: |
+      **Idea used:** the DC gain gives the pole. Then set $|H(j\omega)| = 1$.
+
+      1. $H(0) = \dfrac{100}{-p} = 5$, so $p = -20$.
+      2. $|H(j\omega)| = \dfrac{|100 - \omega^2|}{\sqrt{\omega^2 + 400}} = 1$.
+      3. Put $x = \omega^2$: $(100 - x)^2 = x + 400$.
+      4. $x^2 - 201x + 9600 = 0$.
+      5. $x = \dfrac{201 \pm \sqrt{40401 - 38400}}{2} = \dfrac{201 \pm 44.7}{2}$: 78.13 or 122.87.
+      6. $\omega = \sqrt{78.13} = 8.84$ rad/s.
+
+      **Without a calculator:** the gain is zero at $\omega = 10$ and 5 at $\omega = 0$. So it becomes 1 just before 10. Only 8.84 fits.
+
+      **Trap:** (C) and (D) are $\omega^2$. (B) is the second crossing.
+
+      **Answer: (A) 8.84.**
+  - n: 43
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em8-regulation
+    key_note: 'The official key is (A). Two other readings of "unsaturated" give the options (B) and (C); see the end of the solution.'
+    stem: |
+      The figure below shows the per-phase Open Circuit Characteristics (measured in V) and Short Circuit Characteristics (measured in A) of a 14 kVA, 400 V, 50 Hz, 4-pole, 3-phase, delta connected alternator, driven at 1500 rpm. The field current, $I_f$ is measured in
+      A. Readings taken are marked as respective (x, y) coordinates in the figure. Ratio of the unsaturated and saturated synchronous impedances ($Z_{s(unsat)}/Z_{s(sat)}$) of the alternator is closest to:
+
+      ![OCC through (0, 10), (1, 110), (2, 210) and then bending to (8, 400). SCC a straight line through (0, 0) and (4, 20)](fig:q-gate2020-q43)
+    options:
+      - {label: A, md: '2.100', correct: true}
+      - {label: B, md: '2.025'}
+      - {label: C, md: '2.000'}
+      - {label: D, md: '1.000'}
+    solution: |
+      **Idea used:** $Z_s = \dfrac{V_{oc}}{I_{sc}}$ at the same field current. Unsaturated: on the straight part. Saturated: at rated voltage.
+
+      1. SCC: $\dfrac{20}{4} = 5$ A for every ampere of field current.
+      2. **Saturated:** rated phase voltage 400 V needs $I_f = 8$ A. $I_{sc} = 8 \times 5 = 40$ A. $Z = \dfrac{400}{40} = 10$ Ω.
+      3. **Unsaturated:** the last point on the straight part: $I_f = 2$ A, 210 V. $I_{sc} = 10$ A. $Z = \dfrac{210}{10} = 21$ Ω.
+      4. Ratio: $\dfrac{21}{10} = 2.1$.
+
+      **Why the other options exist:** the 10 V at zero field is residual magnetism. If you remove it, $Z = \dfrac{200}{10} = 20$ Ω and the ratio is 2.0. If you extend the straight line to 8 A, you get $\dfrac{810}{40} = 20.25$ Ω and 2.025. GATE uses the measured point directly.
+
+      **Answer: (A) 2.100** (official key).
+  - n: 45
+    marks: 2
+    type: NAT
+    nat: {min: 54, max: 56}
+    difficulty: 3
+    topic: ec5-first-order
+    stem: |
+      A resistor and a capacitor are connected in series to a 10 V dc supply through a switch. The switch is closed at $t = 0$, and the capacitor voltage is found to cross 0 V at $t = 0.4\tau$, where τ is the circuit time constant. The absolute value of percentage change
+      required in the initial capacitor voltage if the zero crossing has to happen at $t = 0.2\tau$ is ____________ (rounded off to 2 decimal places).
+    options:
+      - {label: A, md: '22.14'}
+      - {label: B, md: '45.02'}
+      - {label: C, md: '54.98', correct: true}
+      - {label: D, md: '81.87'}
+    solution: |
+      **Idea used:** $v(t) = 10 + (V_0 - 10)e^{-t/\tau}$. Set it to zero.
+
+      1. $V_0 = 10\left(1 - e^{t/\tau}\right)$ at the time of the zero crossing.
+      2. At $0.4\tau$: $e^{0.4} = 1.4918$, so $V_0 = -4.918$ V.
+      3. At $0.2\tau$: $e^{0.2} = 1.2214$, so $V_0 = -2.214$ V.
+      4. Change: $\dfrac{4.918 - 2.214}{4.918} \times 100 = 54.98\%$.
+
+      **Without a calculator:** $e^x \approx 1 + x + \dfrac{x^2}{2}$: 0.48 and 0.22. Change: $\dfrac{0.26}{0.48} = 54\%$.
+
+      **Trap:** (B) 45% is the ratio $\dfrac{2.214}{4.918}$, not the change.
+
+      **Answer: 54.98%** (official range 54 to 56).
+  - n: 46
+    marks: 2
+    type: NAT
+    nat: {min: 123, max: 127}
+    difficulty: 2
+    topic: em9-v-curves
+    stem: |
+      A cylindrical rotor synchronous generator with constant real power output and constant terminal voltage is supplying 100 A current to a 0.9 lagging power factor load. An ideal reactor is now connected in parallel with the load, as a result of which the total lagging
+      reactive power requirement of the load is twice the previous value while the real power remains unchanged. The armature current is now _____________ A (rounded off to 2 decimal places).
+    options:
+      - {label: A, md: '111.11'}
+      - {label: B, md: '125.29', correct: true}
+      - {label: C, md: '143.59'}
+      - {label: D, md: '200.00'}
+    solution: |
+      **Idea used:** at constant voltage the active part of the current goes with P, the reactive part with Q.
+
+      1. Active part: $100 \times 0.9 = 90$ A. It stays.
+      2. Reactive part: $\sqrt{100^2 - 90^2} = 43.59$ A. Now twice: 87.18 A.
+      3. New current: $\sqrt{90^2 + 87.18^2} = \sqrt{8100 + 7600} = \sqrt{15700} = 125.3$ A.
+
+      **Without a calculator:** $43.59^2 = 1900$, and four times this is 7600. $125^2 = 15625$. So 125.3.
+
+      **Answer: 125.29 A** (official range 123 to 127).
+  - n: 47
+    marks: 2
+    type: NAT
+    nat: {min: 1.11, max: 1.13}
+    difficulty: 2
+    topic: ps7-power-flow
+    stem: |
+      Bus 1 with voltage magnitude $V_1$ = 1.1 pu is sending reactive power $Q_{12}$ towards bus 2 with voltage magnitude $V_2$ = 1 pu through a lossless transmission line of reactance X. Keeping the voltage at bus 2 fixed at 1 pu, magnitude of voltage at bus 1 is changed,
+      so that the reactive power $Q_{12}$ sent from bus 1 is increased by 20%. Real power flow through the line under both the conditions is zero. The new value of the voltage magnitude, $V_1$, in pu (rounded off to 2 decimal places), at bus 1 is ___________.
+
+      ![Bus 1 and bus 2 joined by a line, Q12 leaves bus 1](fig:q-gate2020-q47)
+    options:
+      - {label: A, md: '1.10'}
+      - {label: B, md: '1.11'}
+      - {label: C, md: '1.12', correct: true}
+      - {label: D, md: '1.32'}
+    solution: |
+      **Idea used:** with $\delta = 0$: $Q_{12} = \dfrac{V_1(V_1 - V_2)}{X}$.
+
+      1. Before: $V_1(V_1 - 1) = 1.1 \times 0.1 = 0.11$.
+      2. After: $1.2 \times 0.11 = 0.132$.
+      3. $V_1^2 - V_1 - 0.132 = 0$.
+      4. $V_1 = \dfrac{1 + \sqrt{1 + 0.528}}{2} = \dfrac{1 + 1.236}{2} = 1.118$ pu.
+
+      **Quick check:** $1.12 \times 0.12 = 0.134$. Close to 0.132.
+
+      **Answer: 1.12 pu** (official range 1.11 to 1.13).
+  - n: 49
+    marks: 2
+    type: NAT
+    nat: {min: 1.01, max: 1.03}
+    difficulty: 2
+    topic: ps13-generator
+    stem: |
+      A cylindrical rotor synchronous generator has steady state synchronous reactance of 0.7 pu and subtransient reactance of 0.2 pu. It is operating at (1 + j0) pu terminal voltage with an internal emf of (1 + j0.7) pu. Following a three-phase solid short circuit fault
+      at the terminal of the generator, the magnitude of the subtransient internal emf (rounded off to 2 decimal places) is ___________ pu.
+    options:
+      - {label: A, md: '1.00'}
+      - {label: B, md: '1.02', correct: true}
+      - {label: C, md: '1.12'}
+      - {label: D, md: '1.22'}
+    solution: |
+      **Idea used:** the emf behind the subtransient reactance is found from the load current **before** the fault. $E'' = V + jX''I$.
+
+      1. Load current: $I = \dfrac{E - V}{jX_s} = \dfrac{j0.7}{j0.7} = 1$ pu.
+      2. $E'' = 1 + j0.2 \times 1 = 1 + j0.2$.
+      3. $|E''| = \sqrt{1 + 0.04} = 1.02$ pu.
+
+      **Trap:** (D) 1.22 is $\sqrt{1 + 0.49}$, the steady state emf.
+
+      **Answer: 1.02 pu** (official range 1.01 to 1.03).
+  - n: 52
+    marks: 2
+    type: NAT
+    nat: {min: 11.5, max: 12}
+    difficulty: 3
+    topic: me1-errors
+    stem: |
+      A non-ideal Si-based pn junction diode is tested by sweeping the bias applied across its terminals from −5 V to +5 V. The effective thermal voltage, $V_T$, for the diode is measured to be (29 ± 2) mV. The resolution of the voltage source in the measurement range is 1
+      mV. The percentage uncertainty (rounded off to 2 decimal places) in the measured current at a bias voltage of 0.02 V is _____________.
+    options:
+      - {label: A, md: '6.92'}
+      - {label: B, md: '9.55'}
+      - {label: C, md: '11.79', correct: true}
+      - {label: D, md: '16.47'}
+    solution: |
+      **Idea used:** $I = I_0\left(e^{V/V_T} - 1\right)$ depends on V and on $V_T$. Find the effect of each one. Then combine them as the square root of the sum of squares.
+
+      1. $\dfrac{V}{V_T} = \dfrac{20}{29} = 0.690$ and $e^{0.690} = 1.993$. So $I = 0.993I_0$.
+      2. **Effect of V** (±1 mV): $\Delta I = I_0 \times 1.993 \times \dfrac{1}{29} = 0.0687I_0$. In %: $\dfrac{0.0687}{0.993} = 6.92\%$.
+      3. **Effect of $V_T$** (±2 mV): $\Delta I = I_0 \times 1.993 \times \dfrac{V}{V_T} \times \dfrac{\Delta V_T}{V_T} = I_0 \times 1.993 \times 0.690 \times \dfrac{2}{29} = 0.0948I_0$. In %: 9.55%.
+      4. Together: $\sqrt{6.92^2 + 9.55^2} = \sqrt{139.1} = 11.79\%$.
+
+      **Trap:** (D) 16.47% simply adds the two. That is the worst case, not the uncertainty.
+
+      **Answer: 11.79%** (official range 11.50 to 12.00).
+  - n: 55
+    marks: 2
+    type: NAT
+    nat: {min: 138.1, max: 139.2}
+    difficulty: 2
+    topic: ef4-faraday
+    stem: |
+      A conducting square loop of side length 1 m is placed at a distance of 1 m from a long straight wire carrying a current I = 2 A as shown below. The mutual inductance, in nH (rounded off to 2 decimal places), between the conducting loop and the long wire is
+      __________.
+
+      ![Long straight wire along z with I = 2 A, and a square loop of side a = 1 m whose near side is d = 1 m away](fig:q-gate2020-q55)
+    options:
+      - {label: A, md: '100.00'}
+      - {label: B, md: '138.63', correct: true}
+      - {label: C, md: '200.00'}
+      - {label: D, md: '277.26'}
+    solution: |
+      **Idea used:** the field of the wire is $B = \dfrac{\mu_0I}{2\pi r}$. Add up the flux through the loop, then $M = \dfrac{\Phi}{I}$.
+
+      1. $\Phi = \displaystyle\int_1^2\dfrac{\mu_0I}{2\pi r} \times 1\,dr = \dfrac{\mu_0I}{2\pi}\ln2$.
+      2. $M = \dfrac{\mu_0}{2\pi}\ln2 = 2 \times 10^{-7} \times 0.6931$.
+      3. $M = 1.386 \times 10^{-7}$ H = 138.6 nH.
+
+      **Trap:** M does not depend on the current. (D) 277 nWb is the flux for 2 A.
+
+      **Answer: 138.63 nH** (official range 138.10 to 139.20).
+  - n: GA1
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-agreement-tense
+    stem: |
+      This book, including all its chapters, _____ interesting. The students as well as the instructor _____ in agreement about it.
+    options:
+      - {label: A, md: 'is, was'}
+      - {label: B, md: 'are, are'}
+      - {label: C, md: 'is, are', correct: true}
+      - {label: D, md: 'were, was'}
+    solution: |
+      **Idea used:** words like *including*, *as well as*, *with* do not change the subject. The verb follows the **first** noun.
+
+      1. "This book ... **is**" (singular).
+      2. "The students ... **are**" (plural).
+
+      **Answer: (C) is, are.**
+  - n: GA2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-prepositions
+    stem: |
+      People were prohibited _____ their vehicles near the entrance of the main administrative building.
+    options:
+      - {label: A, md: 'to park'}
+      - {label: B, md: 'from parking', correct: true}
+      - {label: C, md: 'parking'}
+      - {label: D, md: 'to have parked'}
+    solution: |
+      **Idea used:** prohibit somebody **from doing** something. (But: forbid somebody **to do** something.)
+
+      **Answer: (B) from parking.**
+  - n: GA3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Select the word that fits the analogy:
+
+      Do : Undo :: Trust : ______
+    options:
+      - {label: A, md: 'Entrust'}
+      - {label: B, md: 'Intrust'}
+      - {label: C, md: 'Distrust', correct: true}
+      - {label: D, md: 'Untrust'}
+    solution: |
+      **Idea used:** we need the opposite of *trust*.
+
+      1. **Distrust** = no trust. Correct.
+      2. *Entrust* = give something to a person to look after. *Intrust* is an old spelling of it. *Untrust* is not a word.
+
+      **Answer: (C) Distrust.**
+  - n: GA4
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Stock markets ______ at the news of the coup.
+    options:
+      - {label: A, md: 'poised'}
+      - {label: B, md: 'plunged', correct: true}
+      - {label: C, md: 'plugged'}
+      - {label: D, md: 'probed'}
+    solution: |
+      **Idea used:** a coup (army takes the government) is bad news. Markets fall.
+
+      1. **Plunged** = fell suddenly.
+      2. *Poised* = ready. *Plugged* = closed a hole. *Probed* = examined.
+
+      **Answer: (B) plunged.**
+  - n: GA5
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: prob-counting-basics
+    stem: |
+      If P, Q, R, S are four individuals, how many teams of size exceeding one can be formed, with Q as a member?
+    options:
+      - {label: A, md: '5'}
+      - {label: B, md: '6'}
+      - {label: C, md: '7', correct: true}
+      - {label: D, md: '8'}
+    solution: |
+      **Idea used:** Q is in. For each of the other three: in or out.
+
+      1. $2 \times 2 \times 2 = 8$ choices.
+      2. One of them is Q alone (size 1). Not allowed.
+      3. $8 - 1 = 7$.
+
+      **Answer: (C) 7.**
+  - n: GA6
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      Non-performing Assets (NPAs) of a bank in India is defined as an asset, which remains unpaid by a borrower for a certain period of time in terms of interest, principal, or both. Reserve Bank of India (RBI) has changed the definition of NPA thrice during 1993-2004,
+      in terms of the holding period of loans. The holding period was reduced by one quarter each time. In 1993, the holding period was four quarters (360 days).
+
+      Based on the above paragraph, the holding period of loans in 2004 after the third revision was _____ days.
+    options:
+      - {label: A, md: '45'}
+      - {label: B, md: '90', correct: true}
+      - {label: C, md: '135'}
+      - {label: D, md: '180'}
+    solution: |
+      **Idea used:** one quarter (of a year) = 90 days.
+
+      1. Three revisions, one quarter less each time: $4 - 3 = 1$ quarter.
+      2. 1 quarter = 90 days.
+
+      **Trap:** "by one quarter" is a quarter of the year here, not 25% of the last value.
+
+      **Answer: (B) 90.**
+  - n: GA7
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-series
+    stem: |
+      Select the next element of the series: Z, WV, RQP, _____
+    options:
+      - {label: A, md: 'LKJI'}
+      - {label: B, md: 'JIHG'}
+      - {label: C, md: 'KJIH', correct: true}
+      - {label: D, md: 'NMLK'}
+    solution: |
+      **Idea used:** the letters go backwards. Count the letters that are left out.
+
+      1. After Z: left out Y, X (2). Then WV.
+      2. After V: left out U, T, S (3). Then RQP.
+      3. After P: leave out O, N, M, L (4). Then four letters: KJIH.
+
+      **Answer: (C) KJIH.**
+  - n: GA8
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: prob-counting-basics
+    stem: |
+      In four-digit integer numbers from 1001 to 9999, the digit group "37" (in the same sequence) appears _____ times.
+    options:
+      - {label: A, md: '270'}
+      - {label: B, md: '279'}
+      - {label: C, md: '280', correct: true}
+      - {label: D, md: '299'}
+    solution: |
+      **Idea used:** count for each place where "37" can stand.
+
+      1. 37xx: $10 \times 10 = 100$.
+      2. x37x: the first digit 1 to 9, the last 0 to 9: $9 \times 10 = 90$.
+      3. xx37: $9 \times 10 = 90$.
+      4. Total: $100 + 90 + 90 = 280$.
+
+      **Trap:** 3737 has the group **two times**. The question asks how many times the group appears, so both count. (279 would be the number of integers.)
+
+      **Answer: (C) 280.**
+  - n: GA9
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      Given a semicircle with O as the centre, as shown in the figure, the ratio $\dfrac{\overline{AC} + \overline{CB}}{\overline{AB}}$ is _____, where $\overline{AC}$, $\overline{CB}$ and $\overline{AB}$ are chords.
+
+      ![Semicircle on diameter AB with centre O. C is the top point, OC is perpendicular to AB](fig:q-gate2020-qga9)
+    options:
+      - {label: A, md: '$\sqrt2$', correct: true}
+      - {label: B, md: '$\sqrt3$'}
+      - {label: C, md: '2'}
+      - {label: D, md: '3'}
+    solution: |
+      **Idea used:** take the radius as 1.
+
+      1. $AO = OC = 1$ with a right angle at O: $AC = \sqrt2$. In the same way $CB = \sqrt2$.
+      2. $AB = 2$.
+      3. Ratio: $\dfrac{2\sqrt2}{2} = \sqrt2$.
+
+      **Answer: (A).**
+  - n: GA10
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The revenue and expenditure of four different companies P, Q, R and S in 2015 are shown in the figure. If the revenue of company Q in 2015 was 20% more than that in 2014, and company Q had earned a profit of 10% on expenditure in 2014, then its expenditure (in million
+      rupees) in 2014 was ______.
+
+      ![Revenue and expenditure in 2015, million rupees. P: 35, 25. Q: 45, 35. R: 30, 40. S: 40, 50](fig:q-gate2020-qga10)
+    options:
+      - {label: A, md: '32.7'}
+      - {label: B, md: '33.7'}
+      - {label: C, md: '34.1', correct: true}
+      - {label: D, md: '35.1'}
+    solution: |
+      **Idea used:** go back in two steps: from the 2015 revenue to the 2014 revenue, then to the expenditure.
+
+      1. Revenue of Q in 2015: 45. In 2014: $\dfrac{45}{1.2} = 37.5$.
+      2. Profit 10% on expenditure: revenue $= 1.1 \times$ expenditure.
+      3. Expenditure: $\dfrac{37.5}{1.1} = 34.1$.
+
+      **Answer: (C) 34.1.**

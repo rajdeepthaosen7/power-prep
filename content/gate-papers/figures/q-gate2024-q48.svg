@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="513" viewBox="-12.2 -150.6 466.0 207.0" font-family="sans-serif">
+<circle cx="0.0" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="0.0" cy="-27.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="0.0,-92.0 73.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-27.6 73.6,-27.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="73.6,-0.0 174.8,-0.0 174.8,-119.6 73.6,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="124.2" y="-72.3" font-size="13" text-anchor="middle" fill="currentColor">Two-port</text>
+<text x="124.2" y="-55.3" font-size="13" text-anchor="middle" fill="currentColor">network</text>
+<text x="124.2" y="-38.3" font-size="13" text-anchor="middle" fill="currentColor">P</text>
+<polyline points="174.8,-92.0 266.8,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="174.8,-27.6 266.8,-27.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="220.8" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="220.8" cy="-27.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="266.8,-0.0 368.0,-0.0 368.0,-119.6 266.8,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="317.4" y="-72.3" font-size="13" text-anchor="middle" fill="currentColor">Two-port</text>
+<text x="317.4" y="-55.3" font-size="13" text-anchor="middle" fill="currentColor">network</text>
+<text x="317.4" y="-38.3" font-size="13" text-anchor="middle" fill="currentColor">Q</text>
+<polyline points="368.0,-92.0 441.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="368.0,-27.6 441.6,-27.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="441.6" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="441.6" cy="-27.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="46.0,23.0 395.6,23.0 395.6,-142.6 46.0,-142.6 46.0,23.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="220.8" y="45.9" font-size="13" text-anchor="middle" fill="currentColor">Two-port network R</text>
+</svg>

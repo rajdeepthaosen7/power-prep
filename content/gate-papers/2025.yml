@@ -1,6 +1,8 @@
 # GATE EE 2025. Source: GATE_EE_2025.pdf in sources-public/gate-ee (no answer key in our copy, so the answer is
 # solved by us: status UNVERIFIED).
 # Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# Added later: Q23, the two-mark questions that no chapter file holds, and General Aptitude (Q1 to Q10), with the official key,
+# https://gate2026.iitg.ac.in/doc/download/2025_Key/EE_Keys.pdf (not in our PDF copy).
 paper: {source: GATE-2025, q_prefix: "", key_prefix: gate2025, title: "GATE EE 2025"}
 questions:
   - n: 25
@@ -31,3 +33,962 @@ questions:
       5. This is the shape of Fig. (iii).
 
       **Answer: (C).**
+  - n: 23
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ct5-nyquist
+    key_note: 'Official key D. For a proper, strictly stable G(s) and the usual clockwise Nyquist contour, one anti-clockwise encirclement of −1 is impossible (it would mean −1 closed-loop poles in the right half). The answer D is still the only sensible one, because a stable G(s) gives a stable loop only with zero encirclements.'
+    stem: |
+      The Nyquist plot of a strictly stable $G(s)$ having the numerator polynomial as $(s-3)$ encircles the critical point $-1$ once in the anti-clockwise direction. Which one of the following statements on the closed-loop system shown in figure, is correct?
+
+      ![Unity negative feedback loop with the forward block G(s)](fig:q-gate2025-q23)
+    options:
+      - {label: A, md: 'The system stability cannot be ascertained.'}
+      - {label: B, md: 'The system is marginally stable.'}
+      - {label: C, md: 'The system is stable.'}
+      - {label: D, md: 'The system is unstable.', correct: true}
+    solution: |
+      **Idea used:** Nyquist criterion. $Z = P - N$, where $P$ = open-loop poles in the right half plane, $N$ = anti-clockwise encirclements of $-1$, and $Z$ = closed-loop poles in the right half plane. The closed loop is stable only when $Z = 0$.
+
+      1. $G(s)$ is strictly stable, so it has no pole in the right half: $P = 0$.
+      2. For a stable closed loop we need $Z = 0$.
+      3. Put these in: $0 = 0 - N$, so $N$ must be $0$.
+      4. That means: with a stable $G(s)$, the plot must **not** go round $-1$ at all.
+      5. Here the plot goes round $-1$ once. So the condition fails, and the closed loop is unstable.
+
+      **What is odd in this question:** with the usual clockwise contour, one anti-clockwise turn would give $Z = 0 - 1 = -1$, and a number of poles cannot be negative. If the contour is taken anti-clockwise, the same turn means $Z = +1$: one closed-loop pole in the right half. Either way the loop is not stable, so (D) is the official answer.
+
+      **Trap:** the zero at $s = 3$ is in the right half, but a zero of $G(s)$ does not count in $P$. Only poles count.
+
+      **Without a calculator:** stable $G$ + any encirclement of $-1$ = unstable loop.
+
+      **Answer: (D).**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-mosfet-feedback
+    stem: |
+      In the circuit, $I_{DC}$ is an ideal current source. The transistors $M_1$ and $M_2$ are assumed to be biased in saturation, wherein $V_{in}$ is the input signal and $V_{DC}$ is fixed DC voltage. Both transistors have a small signal resistance of $r_{ds}$ and trans-conductance of $g_m$. The small signal output impedance of this circuit is
+
+      ![An ideal current source I_DC from V_DD feeds the output node. Below the output node are M2 (gate at V_DC) and then M1 (gate at V_in), in series down to ground](fig:q-gate2025-q38)
+    options:
+      - {label: A, md: '$2r_{ds}$'}
+      - {label: B, md: '$\dfrac{1}{g_m} + r_{ds}$'}
+      - {label: C, md: '$g_m r_{ds}^2 + 2r_{ds}$', correct: true}
+      - {label: D, md: 'infinity'}
+    solution: |
+      **Idea used:** to find an output impedance, switch off the input signal, push a small test current $i$ into the output node and find the voltage $v$ there. This circuit is a **cascode** (one MOSFET standing on another).
+
+      **Small-signal picture**
+
+      - Ideal current source $I_{DC}$: open circuit (its current never changes).
+      - $V_{in}$ signal $= 0$, so the gate and source of $M_1$ are both at ground. $M_1$ is just the resistance $r_{ds}$.
+      - Gate of $M_2$ is at a fixed DC voltage, so its signal voltage is $0$.
+
+      **Steps**
+
+      1. The test current $i$ goes down through $M_2$ and then through $M_1$.
+      2. Voltage at the source of $M_2$: $v_x = i\,r_{ds}$.
+      3. Gate-to-source signal of $M_2$: $v_{gs} = 0 - v_x = -i\,r_{ds}$.
+      4. The controlled current of $M_2$ (drain to source): $g_m v_{gs} = -g_m r_{ds}\,i$.
+      5. The total current through $M_2$ is $i$, so the part through its own $r_{ds}$ is $i - (-g_m r_{ds}\,i) = i\,(1 + g_m r_{ds})$.
+      6. Voltage across $M_2$: $r_{ds} \times i\,(1 + g_m r_{ds}) = i\,(r_{ds} + g_m r_{ds}^2)$.
+      7. Total output voltage: $v = i\,r_{ds} + i\,(r_{ds} + g_m r_{ds}^2)$.
+      8. $R_{out} = \dfrac{v}{i} = g_m r_{ds}^2 + 2r_{ds}$.
+
+      **Quick check:** with $g_m = 0$ the MOSFETs are plain resistances and we get $2r_{ds}$, two in series. Right.
+
+      **Without a calculator:** a cascode multiplies the lower resistance by about $g_m r_{ds}$. Only (C) has the product $g_m r_{ds} \times r_{ds}$.
+
+      **Trap:** (D) forgets that the ideal current source is infinite but the transistors are in parallel with it.
+
+      **Answer: (C).**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec5-first-order
+    stem: |
+      In the circuit, shown below, if the values of $R$ and $C$ are very large, the form of the output voltage for a very high frequency square wave input, is best represented by
+
+      ![A variable resistor R in series, a capacitor C across the output. The input is a square wave between −1 V and 1 V](fig:q-gate2025-q39)
+
+      ![Four output sketches. A: a triangle wave between −1 V and 1 V. B: a square wave between −1 V and 1 V. C: a small triangle wave around 0 V, much smaller than ±1 V. D: thin spikes to 1 V and −1 V that die out](fig:q-gate2025-q39-2)
+    options:
+      - {label: A, md: 'Figure (A)'}
+      - {label: B, md: 'Figure (B)'}
+      - {label: C, md: 'Figure (C)', correct: true}
+      - {label: D, md: 'Figure (D)'}
+    solution: |
+      **Idea used:** an RC circuit with the output across $C$ is a low-pass filter. When the time constant $\tau = RC$ is much longer than the period of the input, the capacitor has no time to charge. The circuit then works as an **integrator**, and its output is small.
+
+      1. $R$ and $C$ are very large, so $\tau = RC$ is very large.
+      2. The frequency is very high, so the period $T$ is very small. Therefore $T \ll \tau$.
+      3. In one half period the capacitor voltage changes only a little, so almost the whole input stays across $R$: $i \approx \dfrac{V_{in}}{R}$, a constant $\pm\dfrac{1}{R}$.
+      4. A constant current makes the capacitor voltage change along a **straight line**: up in one half, down in the other. That is a triangle wave.
+      5. The size of the change in one half period is about $\dfrac{1}{RC} \times \dfrac{T}{2}$ volts, which is much smaller than 1 V.
+      6. The average of the input is 0, so the small triangle sits around 0 V.
+
+      **Quick check with numbers:** $RC = 1$ s and $T = 0.01$ s give a change of $1 \times 0.005 = 0.005$ V. Very small.
+
+      **Trap:** (A) has the right shape but the wrong size: it would need the capacitor to charge right up to ±1 V, and then the curve would be a bent exponential, not a straight line. (D) is the output across $R$ in a high-pass circuit with a small $RC$. (B) is what you get when $RC$ is very small.
+
+      **Answer: (C).**
+  - n: 40
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: sg2-convolution
+    stem: |
+      Let continuous-time signals $x_1(t)$ and $x_2(t)$ be
+
+      $$x_1(t) = \begin{cases} 1, & t \in [0,1] \\ 2-t, & t \in [1,2] \\ 0, & \text{otherwise} \end{cases} \qquad \text{and} \qquad x_2(t) = \begin{cases} t, & t \in [0,1] \\ 2-t, & t \in [1,2] \\ 0, & \text{otherwise} \end{cases}$$
+
+      Consider the convolution $y(t) = x_1(t) * x_2(t)$. Then $\int_{-\infty}^{\infty} y(t)\,dt$ is
+    options:
+      - {label: A, md: '1.5', correct: true}
+      - {label: B, md: '2.5'}
+      - {label: C, md: '3.5'}
+      - {label: D, md: '4'}
+    solution: |
+      **Idea used:** the area under a convolution is the product of the two areas. There is no need to find $y(t)$.
+
+      $$\int y\,dt = \left(\int x_1\,dt\right)\left(\int x_2\,dt\right)$$
+
+      **Why:** area is the Fourier transform at $\omega = 0$, and convolution in time is multiplication in frequency, so $Y(0) = X_1(0)\,X_2(0)$.
+
+      1. Area of $x_1$: a rectangle $1 \times 1 = 1$, plus a triangle $\dfrac{1}{2} \times 1 \times 1 = 0.5$. Total $1.5$.
+      2. Area of $x_2$: a triangle with base 2 and height 1: $\dfrac{1}{2} \times 2 \times 1 = 1$.
+      3. Area of $y$: $1.5 \times 1 = 1.5$.
+
+      **Trap:** do not add the areas ($1.5 + 1 = 2.5$, option B). They multiply.
+
+      **Without a calculator:** two small sketches and one multiplication are enough.
+
+      **Answer: (A).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct3-routh
+    stem: |
+      Let $G(s) = \dfrac{1}{(s+1)(s+2)}$. Then the closed-loop system shown in the figure below, is
+
+      ![Unity negative feedback loop with the forward block K(s−1)G(s)](fig:q-gate2025-q41)
+    options:
+      - {label: A, md: 'stable for all $K > 2$.'}
+      - {label: B, md: 'unstable for all $K > 2$.', correct: true}
+      - {label: C, md: 'unstable for all $K > 1$.'}
+      - {label: D, md: 'stable for all $K > 1$.'}
+    solution: |
+      **Idea used:** write $1 + $ (loop gain) $= 0$. A second-order characteristic equation is stable only when all three coefficients have the same sign.
+
+      1. Characteristic equation: $1 + \dfrac{K(s-1)}{(s+1)(s+2)} = 0$.
+      2. Multiply out: $(s+1)(s+2) + K(s-1) = 0$.
+      3. Open the brackets: $s^2 + 3s + 2 + Ks - K = 0$.
+      4. Collect terms: $s^2 + (3+K)s + (2-K) = 0$.
+      5. Stable needs $3 + K > 0$, so $K > -3$.
+      6. Stable also needs $2 - K > 0$, so $K < 2$.
+      7. So the loop is stable for $-3 < K < 2$ and unstable for every $K > 2$.
+
+      **Quick check:** at $K = 1.5$: $s^2 + 4.5s + 0.5 = 0$ is stable. So (C), "unstable for all $K > 1$", is wrong.
+
+      **Without a calculator:** as $K$ grows, one closed-loop pole moves towards the open-loop zero at $s = +1$. That zero is in the right half, so a large $K$ must be unstable. This removes (A) and (D) at once.
+
+      **Answer: (B).**
+  - n: 43
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em4-connections
+    stem: |
+      The transformer connection given in the figure is part of a balanced 3-phase circuit where the phase sequence is "$abc$". The primary to secondary turns ratio is 2:1. If $(I_a + I_b + I_c = 0)$, then the relationship between $I_A$ and $I_{ad}$ will be
+
+      ![Primary in star with line currents I_A, I_B, I_C. Secondary in delta with corners a, b, c: winding current I_a flows from b up to a, I_c flows from a to c, and I_b flows from c to b. The line currents I_ad, I_cd and I_bd leave at a, c and b](fig:q-gate2025-q43)
+    options:
+      - {label: A, md: '$\dfrac{|I_A|}{|I_{ad}|} = \dfrac{1}{2\sqrt{3}}$ and $I_{ad}$ lags $I_A$ by 30°.', correct: true}
+      - {label: B, md: '$\dfrac{|I_A|}{|I_{ad}|} = \dfrac{1}{2\sqrt{3}}$ and $I_{ad}$ leads $I_A$ by 30°.'}
+      - {label: C, md: '$\dfrac{|I_A|}{|I_{ad}|} = 2\sqrt{3}$ and $I_{ad}$ lags $I_A$ by 30°.'}
+      - {label: D, md: '$\dfrac{|I_A|}{|I_{ad}|} = 2\sqrt{3}$ and $I_{ad}$ leads $I_A$ by 30°.'}
+    solution: |
+      **Idea used:** the two windings on one leg have equal ampere-turns, so winding currents are related by the turns ratio and are in phase. The line current of a delta is the difference of two winding currents (KCL at the corner).
+
+      **Step 1: winding currents**
+
+      1. Turns ratio is 2:1, so $2 I_A = 1 \times I_a$.
+      2. $I_a = 2I_A$. In the same way $I_b = 2I_B$ and $I_c = 2I_C$.
+
+      **Step 2: KCL at corner a**
+
+      3. $I_a$ comes into corner a. $I_c$ and $I_{ad}$ leave it.
+      4. So $I_{ad} = I_a - I_c$.
+      5. $I_{ad} = 2(I_A - I_C)$.
+
+      **Step 3: phasors (sequence abc)**
+
+      6. Take $I_A = I\angle 0^\circ$. Then $I_C = I\angle +120^\circ = I(-0.5 + j0.866)$.
+      7. $I_A - I_C = I(1 + 0.5 - j0.866) = I(1.5 - j0.866)$.
+      8. Magnitude: $\sqrt{1.5^2 + 0.866^2} = \sqrt{2.25 + 0.75} = \sqrt{3}$.
+      9. Angle: $\tan^{-1}\dfrac{-0.866}{1.5} = -30^\circ$.
+      10. $I_{ad} = 2\sqrt{3}\, I\angle -30^\circ$.
+
+      So $\dfrac{|I_A|}{|I_{ad}|} = \dfrac{1}{2\sqrt{3}}$ and $I_{ad}$ lags $I_A$ by 30°.
+
+      **Quick check:** the secondary has fewer turns, so its current must be larger. $|I_A|/|I_{ad}|$ must be below 1. This removes (C) and (D).
+
+      **Trap:** the direction depends on which current is subtracted. $I_a - I_c$ lags by 30°. $I_a - I_b$ would lead by 30°. Read the arrows at the corner.
+
+      **Answer: (A).**
+  - n: 44
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em2-starting-control-braking
+    stem: |
+      A DC series motor with negligible series resistance is running at a certain speed driving a load, where the load torque varies as cube of the speed. The motor is fed from a 400 V DC source and draws 40 A armature current. Assume linear magnetic circuit. The external resistance, in Ω, that must be connected in series with the armature to reduce the speed of the motor by half, is closest to
+    options:
+      - {label: A, md: '23.28', correct: true}
+      - {label: B, md: '4.82'}
+      - {label: C, md: '46.7'}
+      - {label: D, md: '0'}
+    solution: |
+      **Idea used:** in a series motor with a linear magnetic circuit, flux ∝ current. So torque $T \propto I^2$ and back EMF $E \propto I N$.
+
+      **Step 1: new current**
+
+      1. The load torque varies as $N^3$. At half speed: $\left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$ of the old torque.
+      2. $T \propto I^2$, so $I_2^2 = \dfrac{40^2}{8} = \dfrac{1600}{8} = 200$.
+      3. $I_2 = \sqrt{200} = 14.14$ A.
+
+      **Step 2: new back EMF**
+
+      4. The motor resistance is negligible, so at first $E_1 = 400$ V.
+      5. $\dfrac{E_2}{E_1} = \dfrac{I_2 N_2}{I_1 N_1} = \dfrac{14.14}{40} \times \dfrac{1}{2} = 0.1768$.
+      6. $E_2 = 0.1768 \times 400 = 70.7$ V.
+
+      **Step 3: resistance**
+
+      7. The resistance must drop the rest: $400 - 70.7 = 329.3$ V.
+      8. $R = \dfrac{329.3}{14.14} = 23.28\ \Omega$.
+
+      **Without a calculator:** $I_2 = 10\sqrt{2}$. $\dfrac{400}{10\sqrt{2}} = 28.28$, and $\dfrac{E_2}{I_2} = \dfrac{400}{40} \times \dfrac{1}{2} = 5$. So $R = 28.28 - 5 = 23.28\ \Omega$. (For a series motor $E/I$ depends only on speed, so it halves from 10 to 5.)
+
+      **Trap:** do not keep the current at 40 A. The load torque falls with speed, so the current falls too.
+
+      **Answer: (A).**
+  - n: 49
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps12-equal-area
+    stem: |
+      In the system shown below, the generator was initially supplying power to the grid. A temporary LLLG bolted fault occurs at F very close to circuit breaker 1. The circuit breakers open to isolate the line. The fault self-clears. The circuit breakers reclose and restore the line. Which one of the following diagrams best indicates the rotor accelerating and decelerating areas?
+
+      ![A generator bus and a grid bus joined by two parallel lines. The upper line has CB1 at the generator end and CB2 at the grid end. The fault F is on this line just after CB1](fig:q-gate2025-q49)
+
+      ![Four power-angle sketches, each with a steep upper curve and a lower curve. Dark area = accelerating, light area = decelerating. Fig. (i): the dark area is only between the input power line and the lower curve, starting on the upper curve; the light area is up to the upper curve. Fig. (ii): starts on the upper curve; a dark strip goes down to zero power, then a small dark triangle down to the lower curve; the light area is below the lower curve and, near δmax, below the upper curve. Fig. (iii): starts on the lower curve, a dark strip down to zero; the light area first goes up to the upper curve and then drops to the lower curve. Fig. (iv): starts on the upper curve, a dark strip down to zero; the light area rises to a flat step and then to the upper curve](fig:q-gate2025-q49-2)
+    options:
+      - {label: A, md: 'Fig. (i)'}
+      - {label: B, md: 'Fig. (ii)', correct: true}
+      - {label: C, md: 'Fig. (iii)'}
+      - {label: D, md: 'Fig. (iv)'}
+    solution: |
+      **Idea used:** equal area criterion. Follow the electrical power $P_e$ in time and compare it with the constant mechanical input $P_m$. Where $P_e < P_m$ the rotor speeds up (accelerating area). Where $P_e > P_m$ it slows down (decelerating area).
+
+      **Which curve is used when?**
+
+      | Time | Line condition | $P_e$ |
+      |---|---|---|
+      | Before the fault | both lines in | upper curve |
+      | During the fault | bolted LLLG fault next to the generator bus | zero |
+      | Breakers open | one line only | lower curve |
+      | After reclosing | both lines in again | upper curve |
+
+      1. Before the fault both lines work, so $\delta_0$ is where the $P_m$ line meets the **upper** curve. Fig. (iii) starts on the lower curve, so it is out.
+      2. The fault is at the generator end, three phases to ground, with no fault resistance. The bus voltage is zero, so $P_e = 0$. The first accelerating area is a full strip from $P_m$ down to **zero**. Fig. (i) has no such strip, so it is out.
+      3. The breakers open. $P_e$ jumps to the **lower** curve. At this angle the lower curve is still below $P_m$, so there is a small extra accelerating area until the lower curve crosses $P_m$.
+      4. After that point the lower curve is above $P_m$: the decelerating area starts, bounded by the lower curve.
+      5. The breakers reclose. $P_e$ jumps to the **upper** curve, so the last part of the decelerating area goes up to the upper curve, until $\delta_{max}$.
+
+      Only Fig. (ii) shows all of this. In Fig. (iv) the first part of the decelerating area ends at a flat step that belongs to no curve.
+
+      **Trap:** do not stop the accelerating area when the fault is cleared. With one line out, $P_e$ can still be below $P_m$ for some time.
+
+      **Answer: (B).**
+  - n: 50
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ef2-capacitance
+    stem: |
+      An air filled cylindrical capacitor (capacitance $C_0$) of length $L$, with $a$ and $b$ as its inner and outer radii, respectively, consists of two coaxial conducting surfaces. Its cross-sectional view is shown in Fig. (i). In order to increase the capacitance, a dielectric material of relative permittivity $\varepsilon_r$ is inserted inside 50% of the annular region as shown in Fig. (ii). The value of $\varepsilon_r$ for which the capacitance of the capacitor in Fig. (ii), becomes $5C_0$ is
+
+      ![Two coaxial circles of radii a and b. In Fig. (i) the whole gap is air. In Fig. (ii) the right half of the gap is filled with the dielectric and the left half is air](fig:q-gate2025-q50)
+    options:
+      - {label: A, md: '4'}
+      - {label: B, md: '5'}
+      - {label: C, md: '9', correct: true}
+      - {label: D, md: '10'}
+    solution: |
+      **Idea used:** the dielectric fills half of the **angle** (180° out of 360°). Both halves join the same inner and outer conductors, so the two halves are capacitors in **parallel**, and parallel capacitances add.
+
+      1. Full air capacitor: $C_0$. Half of the angle gives half of the capacitance.
+      2. Air half: $\dfrac{C_0}{2}$.
+      3. Dielectric half: $\varepsilon_r \times \dfrac{C_0}{2}$.
+      4. Total: $C = \dfrac{C_0}{2}(1 + \varepsilon_r)$.
+      5. This must be $5C_0$: $\dfrac{1 + \varepsilon_r}{2} = 5$.
+      6. $1 + \varepsilon_r = 10$, so $\varepsilon_r = 9$.
+
+      **Quick check:** the average of the two permittivities is $\dfrac{1 + 9}{2} = 5$. Right.
+
+      **Trap:** if the dielectric were a ring (filling part of the radius), the two parts would be in series. Here it fills part of the angle, so parallel.
+
+      **Without a calculator:** the average of 1 and $\varepsilon_r$ must be 5, so $\varepsilon_r = 9$.
+
+      **Answer: (C).**
+  - n: 52
+    marks: 2
+    type: MSQ
+    difficulty: 2
+    topic: ec9-mutual
+    stem: |
+      Consider two coupled circuits, having self-inductances $L_1$ and $L_2$, that carry non-zero currents $I_1$ and $I_2$, respectively. The mutual inductance between the circuits is $M$ with unity coupling coefficient. The stored magnetic energy of the coupled circuits is minimum at which of the following value(s) of $\dfrac{I_1}{I_2}$?
+    options:
+      - {label: A, md: '$-\dfrac{M}{L_1}$', correct: true}
+      - {label: B, md: '$-\dfrac{M}{L_2}$'}
+      - {label: C, md: '$-\dfrac{L_1}{M}$'}
+      - {label: D, md: '$-\dfrac{L_2}{M}$', correct: true}
+    mcq_options:
+      - {label: A, md: '(A) and (D) only', correct: true}
+      - {label: B, md: '(A) only'}
+      - {label: C, md: '(B) and (C) only'}
+      - {label: D, md: '(B) and (D) only'}
+    solution: |
+      **Idea used:** the stored energy is $W = \dfrac{1}{2}L_1I_1^2 + \dfrac{1}{2}L_2I_2^2 + MI_1I_2$. Energy can never be negative, so the lowest possible value is zero. With unity coupling, $M^2 = L_1L_2$, and $W$ becomes a perfect square.
+
+      1. Put $M = \sqrt{L_1L_2}$:
+         $W = \dfrac{1}{2}\left(\sqrt{L_1}\,I_1 + \sqrt{L_2}\,I_2\right)^2$.
+      2. The minimum is $W = 0$, when $\sqrt{L_1}\,I_1 = -\sqrt{L_2}\,I_2$.
+      3. So $\dfrac{I_1}{I_2} = -\sqrt{\dfrac{L_2}{L_1}}$.
+      4. Check (A): $\dfrac{M}{L_1} = \dfrac{\sqrt{L_1L_2}}{L_1} = \sqrt{\dfrac{L_2}{L_1}}$. Right.
+      5. Check (D): $\dfrac{L_2}{M} = \dfrac{L_2}{\sqrt{L_1L_2}} = \sqrt{\dfrac{L_2}{L_1}}$. Right.
+      6. (B) and (C) both give $-\sqrt{\dfrac{L_1}{L_2}}$, the inverse. Wrong.
+
+      **Quick check with numbers:** $L_1 = 4$, $L_2 = 1$, $M = 2$. (A): $-2/4 = -0.5$. (D): $-1/2 = -0.5$. With $I_1 = -0.5$, $I_2 = 1$: $W = 0.5 + 0.5 - 1 = 0$. Right.
+
+      **Meaning:** the two currents make equal and opposite fluxes, and with perfect coupling they cancel completely.
+
+      **Trap:** the two right options look different, but with $k = 1$ they are the same number, because $M^2 = L_1L_2$.
+
+      **Answer: (A) and (D).**
+  - n: 56
+    marks: 2
+    type: NAT
+    nat: {min: 2, max: 2}
+    difficulty: 2
+    topic: ad7-circuits
+    stem: |
+      The op-amps in the following circuit are ideal. The voltage gain of the circuit is ____ (round off to the nearest integer).
+
+      ![Two op-amps. Four 10 kΩ resistors run in a chain from ground: ground to the inverting input of op-amp 1, that input to the output of op-amp 1, the output of op-amp 1 to the inverting input of op-amp 2, and that input to the output V_out of op-amp 2. V_in is applied between the two non-inverting inputs, with its + side at op-amp 2 and its − side at op-amp 1](fig:q-gate2025-q56)
+    options:
+      - {label: A, md: '1'}
+      - {label: B, md: '2', correct: true}
+      - {label: C, md: '3'}
+      - {label: D, md: '4'}
+    solution: |
+      **Idea used:** this is the two op-amp instrumentation (difference) amplifier. In an ideal op-amp with negative feedback the two inputs are at the same voltage and take no current. Work out each op-amp in turn.
+
+      Call the voltage at the + input of op-amp 1 $V_1$ and at the + input of op-amp 2 $V_2$. The marks show $V_{in} = V_2 - V_1$.
+
+      1. Op-amp 1 is a non-inverting amplifier with 10 kΩ to ground and 10 kΩ in feedback: gain $1 + \dfrac{10}{10} = 2$.
+      2. Its output: $V_{o1} = 2V_1$.
+      3. Op-amp 2: its − input is at $V_2$.
+      4. Current from $V_{o1}$ to this point through 10 kΩ equals the current on to $V_{out}$ through 10 kΩ: $\dfrac{V_{o1} - V_2}{10} = \dfrac{V_2 - V_{out}}{10}$.
+      5. So $V_{out} = 2V_2 - V_{o1}$.
+      6. Put in step 2: $V_{out} = 2V_2 - 2V_1 = 2(V_2 - V_1)$.
+      7. Gain $= \dfrac{V_{out}}{V_{in}} = 2$.
+
+      **Quick check:** if both inputs are the same (say 1 V), $V_{o1} = 2$ V and $V_{out} = 2 - 2 = 0$. A difference amplifier must give zero here. Right.
+
+      **Without a calculator:** all resistors are equal, so every gain is 1 or 2, and the answer is a small whole number.
+
+      **Answer: 2, option (B).**
+  - n: 57
+    marks: 2
+    type: NAT
+    nat: {min: 4.0, max: 4.2}
+    difficulty: 2
+    topic: ec5-first-order
+    stem: |
+      The switch (S) closes at $t = 0$ sec. The time, in sec, the capacitor takes to charge to 50 V is _____ (round off to one decimal place).
+
+      ![A 100 V source (+ on top) feeds a 5 F capacitor to the top node, and a 2 Ω resistor joins the bottom of the source to the bottom node. Between the top and bottom nodes are the switch S, a 25 Ω resistor and a 3 A current source pointing up](fig:q-gate2025-q57)
+    options:
+      - {label: A, md: '2.9'}
+      - {label: B, md: '3.5'}
+      - {label: C, md: '4.1', correct: true}
+      - {label: D, md: '6.9'}
+    solution: |
+      **Idea used:** find the capacitor voltage just before the switch closes, its final value, and the time constant. Then use $v(t) = v_{final} + (v_{start} - v_{final})e^{-t/\tau}$.
+
+      **Before $t = 0$ (switch open, steady state)**
+
+      1. In DC steady state no current flows through the capacitor.
+      2. All 3 A of the current source goes down through 25 Ω: $3 \times 25 = 75$ V, with + at the top node.
+      3. No current means no drop in 2 Ω. Go round the left loop: $v_C = 100 - 75 = 25$ V (+ on the source side).
+
+      **After $t = 0$ (switch closed)**
+
+      4. The switch joins the top node to the bottom node. The 25 Ω and 3 A are shorted and have no effect on the left loop.
+      5. The left loop is now 100 V, 2 Ω and 5 F: $\tau = 2 \times 5 = 10$ s.
+      6. Final value: 100 V. Start: 25 V.
+      7. $v_C(t) = 100 - 75e^{-t/10}$.
+
+      **Time to reach 50 V**
+
+      8. $50 = 100 - 75e^{-t/10}$.
+      9. $75e^{-t/10} = 50$, so $e^{t/10} = \dfrac{75}{50} = 1.5$.
+      10. $t = 10 \ln 1.5 = 10 \times 0.405 = 4.05$ s $\approx 4.1$ s.
+
+      **Trap:** starting from 0 V gives $10\ln 2 = 6.9$ s, which is wrong. The capacitor already has 25 V.
+
+      **Without a calculator:** $\ln 1.5 = \ln 3 - \ln 2 = 1.099 - 0.693 = 0.406$. (The official key accepts 4.0 to 4.2.)
+
+      **Answer: about 4.1 s, option (C).**
+  - n: 58
+    marks: 2
+    type: NAT
+    nat: {min: 78, max: 81}
+    difficulty: 2
+    topic: me3-wattmeter
+    stem: |
+      In an experiment to measure the active power drawn by a single-phase RL Load connected to an AC source through a 2 Ω resistor, three voltmeters are connected as shown in the figure below. The voltmeter readings are as follows: $V_{Source} = 200$ V, $V_R = 9$ V, $V_{Load} = 199$ V. Assuming perfect resistors and ideal voltmeters, the Load-active power measured in this experiment, in W, is ________ (round off to one decimal place).
+
+      ![An AC source feeds an RL load through a 2 Ω series resistor. One voltmeter is across the source, one across the 2 Ω resistor and one across the load](fig:q-gate2025-q58)
+    options:
+      - {label: A, md: '39.8'}
+      - {label: B, md: '79.5', correct: true}
+      - {label: C, md: '159.0'}
+      - {label: D, md: '895.5'}
+    solution: |
+      **Idea used:** the **three-voltmeter method**. The current is in phase with $V_R$. The source voltage is the phasor sum of $V_R$ and $V_{Load}$, so the power factor comes from the cosine rule.
+
+      1. Phasor sum: $V_S^2 = V_R^2 + V_L^2 + 2V_RV_L\cos\phi$.
+      2. $V_L\cos\phi$ is the part of the load voltage in phase with the current, and $I = \dfrac{V_R}{R}$. So the load power is $P = V_L I\cos\phi = \dfrac{V_RV_L\cos\phi}{R}$.
+      3. From step 1: $V_RV_L\cos\phi = \dfrac{V_S^2 - V_R^2 - V_L^2}{2}$.
+      4. So $P = \dfrac{V_S^2 - V_R^2 - V_L^2}{2R}$.
+      5. $V_S^2 - V_L^2 = 200^2 - 199^2 = (200 - 199)(200 + 199) = 399$.
+      6. $399 - V_R^2 = 399 - 81 = 318$.
+      7. $P = \dfrac{318}{2 \times 2} = \dfrac{318}{4} = 79.5$ W.
+
+      **Quick check:** $I = 9/2 = 4.5$ A and $VI = 199 \times 4.5 = 895.5$ VA. So the power factor is $79.5/895.5 \approx 0.09$: a very inductive load. This is possible.
+
+      **Without a calculator:** $a^2 - b^2 = (a-b)(a+b)$ makes step 5 a one-line job.
+
+      **Trap:** (D) is the apparent power of the load, not the active power. (C) forgets the 2 in $2R$.
+
+      **Answer: 79.5 W, option (B).**
+  - n: 59
+    marks: 2
+    type: NAT
+    nat: {min: 1.94, max: 2.00}
+    difficulty: 2
+    topic: me2-dc-bridges
+    key_note: 'The official key accepts −2.00 to −1.94 as well as 1.94 to 2.00, because the sign depends on which side of E is taken as positive.'
+    stem: |
+      In the Wheatstone bridge shown below, the sensitivity of the bridge in terms of change in balancing voltage $E$ for unit change in the resistance $R$, in mV/Ω, is ______________ (round off to two decimal places).
+
+      ![A Wheatstone bridge. The 10 V battery joins the top and bottom corners. R = 50 Ω is from the top to the left corner, S = 5 kΩ from the left to the bottom corner, P = 10 Ω from the top to the right corner, and Q = 1 kΩ from the right to the bottom corner. E is the voltage between the left and right corners](fig:q-gate2025-q59)
+    options:
+      - {label: A, md: '0.20'}
+      - {label: B, md: '0.99'}
+      - {label: C, md: '1.96', correct: true}
+      - {label: D, md: '9.80'}
+    solution: |
+      **Idea used:** the voltage $E$ is the difference of two voltage dividers. Only the divider with $R$ changes. The sensitivity is $\dfrac{dE}{dR}$ at the balance point.
+
+      1. Check the balance: $\dfrac{R}{S} = \dfrac{50}{5000} = 0.01$ and $\dfrac{P}{Q} = \dfrac{10}{1000} = 0.01$. Equal, so $E = 0$ at $R = 50\ \Omega$.
+      2. The voltage across $R$: $V_R = 10 \times \dfrac{R}{R + S}$.
+      3. Differentiate with respect to $R$: $\dfrac{dV_R}{dR} = 10 \times \dfrac{S}{(R+S)^2}$.
+      4. $R + S = 50 + 5000 = 5050\ \Omega$.
+      5. $\dfrac{dV_R}{dR} = \dfrac{10 \times 5000}{5050^2} = \dfrac{50000}{25502500}$.
+      6. $= 1.96 \times 10^{-3}$ V/Ω $= 1.96$ mV/Ω.
+
+      **Second way (small change):** make $R = 51\ \Omega$. $V_R = 10 \times \dfrac{51}{5051} = 100.97$ mV. Before it was $10 \times \dfrac{50}{5050} = 99.01$ mV. The change is $1.96$ mV.
+
+      **Without a calculator:** $R$ is much smaller than $S$, so the current in this arm is about $\dfrac{10}{5000} = 2$ mA and stays almost the same. One extra ohm adds about $2$ mA × 1 Ω = 2 mV. The exact value is a little less (about 2 % less): 1.96.
+
+      **Answer: 1.96 mV/Ω, option (C).**
+  - n: 61
+    marks: 2
+    type: NAT
+    nat: {min: 200, max: 200}
+    difficulty: 1
+    topic: sg4-filters
+    stem: |
+      An ideal low pass filter has frequency response given by
+
+      $$H(j\omega) = \begin{cases} 1, & |\omega| \le 200\pi \\ 0, & \text{otherwise} \end{cases}$$
+
+      Let $h(t)$ be its time domain representation. Then $h(0) =$ ________ (round off to the nearest integer).
+    options:
+      - {label: A, md: '50'}
+      - {label: B, md: '100'}
+      - {label: C, md: '400'}
+      - {label: D, md: '200', correct: true}
+    solution: |
+      **Idea used:** put $t = 0$ in the inverse Fourier transform. Then $h(0)$ is just the area under $H(j\omega)$ divided by $2\pi$.
+
+      1. $h(t) = \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{\infty} H(j\omega)e^{j\omega t}\,d\omega$.
+      2. At $t = 0$, $e^{0} = 1$: $h(0) = \dfrac{1}{2\pi} \times (\text{area under } H)$.
+      3. Area: height 1, width from $-200\pi$ to $200\pi = 400\pi$. Area $= 400\pi$.
+      4. $h(0) = \dfrac{400\pi}{2\pi} = 200$.
+
+      **Quick check:** the full answer is $h(t) = \dfrac{\sin 200\pi t}{\pi t}$. For small $t$ this becomes $\dfrac{200\pi t}{\pi t} = 200$. Same.
+
+      **Trap:** the band is two-sided. Using only $0$ to $200\pi$ gives 100, which is wrong.
+
+      **Answer: 200, option (D).**
+  - n: 62
+    marks: 2
+    type: NAT
+    nat: {min: 3, max: 3}
+    difficulty: 1
+    topic: ct7-model
+    stem: |
+      Consider the state-space model
+
+      $$\dot{\mathbf{x}}(t) = A\mathbf{x}(t) + Br(t), \qquad y(t) = C\mathbf{x}(t)$$
+
+      where $\mathbf{x}(t)$, $r(t)$, $y(t)$ are the state, input and output, respectively. The matrices $A$, $B$, $C$ are given below
+
+      $$A = \begin{bmatrix} 0 & 1 \\ -2 & -3 \end{bmatrix}, \quad B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad C = \begin{bmatrix} 1 & 0 \end{bmatrix}$$
+
+      The sum of the magnitudes of the poles is _______________ (round off to nearest integer).
+    options:
+      - {label: A, md: '3', correct: true}
+      - {label: B, md: '2'}
+      - {label: C, md: '5'}
+      - {label: D, md: '1'}
+    solution: |
+      **Idea used:** the poles are the eigenvalues of $A$, that is, the roots of $|sI - A| = 0$. This $A$ is in companion form, so the last row gives the equation directly.
+
+      1. $|sI - A| = \begin{vmatrix} s & -1 \\ 2 & s+3 \end{vmatrix}$.
+      2. $= s(s+3) + 2 = s^2 + 3s + 2$.
+      3. Factor: $(s+1)(s+2) = 0$.
+      4. Poles: $s = -1$ and $s = -2$.
+      5. Magnitudes: 1 and 2. The sum is $1 + 2 = 3$.
+
+      **Is any pole cancelled?** The transfer function is $\dfrac{1}{s^2 + 3s + 2}$. The numerator is 1, so nothing cancels.
+
+      **Without a calculator:** both poles are real and negative, so the sum of magnitudes is just minus the trace: $-(0 - 3) = 3$.
+
+      **Answer: 3, option (A).**
+  - n: 63
+    marks: 2
+    type: NAT
+    nat: {min: 8.5, max: 10.0}
+    difficulty: 2
+    topic: ps7-compensation
+    stem: |
+      Using shunt capacitors, the power factor of a 3-phase, 4 kV induction motor (drawing 390 kVA at 0.77 pf lag) is to be corrected to 0.85 pf lag. The line current of the capacitor bank, in A, is ____________ (round off to one decimal place).
+    options:
+      - {label: A, md: '5.2'}
+      - {label: B, md: '9.1', correct: true}
+      - {label: C, md: '15.7'}
+      - {label: D, md: '27.1'}
+    solution: |
+      **Idea used:** the capacitor gives reactive power only. The active power $P$ of the motor stays the same. So $Q_C = P(\tan\phi_1 - \tan\phi_2)$, and the line current is $\dfrac{Q_C}{\sqrt{3}\,V_L}$.
+
+      1. Active power: $P = 390 \times 0.77 = 300.3$ kW.
+      2. Old angle: $\cos\phi_1 = 0.77$, $\sin\phi_1 = \sqrt{1 - 0.5929} = 0.638$, so $\tan\phi_1 = \dfrac{0.638}{0.77} = 0.829$.
+      3. New angle: $\cos\phi_2 = 0.85$, $\sin\phi_2 = \sqrt{1 - 0.7225} = 0.527$, so $\tan\phi_2 = \dfrac{0.527}{0.85} = 0.620$.
+      4. $\tan\phi_1 - \tan\phi_2 = 0.829 - 0.620 = 0.209$.
+      5. $Q_C = 300.3 \times 0.209 = 62.7$ kVAR (three phases together).
+      6. Line current: $I_C = \dfrac{62.7}{\sqrt{3} \times 4} = \dfrac{62.7}{6.93} = 9.05 \approx 9.1$ A.
+
+      **Quick check:** the motor current is $\dfrac{390}{6.93} = 56$ A. A capacitor current of 9 A is a small part of it. Reasonable.
+
+      **Without a calculator:** $P \approx 300$ kW and the difference of tangents $\approx 0.21$, so $Q_C \approx 63$ kVAR and $I \approx 63/7 = 9$ A.
+
+      **Trap:** (C) is $62.7/4$: the $\sqrt{3}$ is missing. (A) is $9.05/\sqrt{3}$, the current inside a delta-connected bank, not the line current.
+
+      **Answer: about 9.1 A, option (B).**
+  - n: 64
+    marks: 2
+    type: NAT
+    nat: {min: 216, max: 216}
+    difficulty: 2
+    topic: ps10-eld
+    stem: |
+      Two units, rated at 100 MW and 150 MW, are enabled for economic load dispatch. When the overall incremental cost is 10,000 Rs./MWh, the units are dispatched to 50 MW and 80 MW respectively. At an overall incremental cost of 10,600 Rs./MWh, the power output of the units are 80 MW and 92 MW, respectively. The total plant MW-output (without overloading any unit) at an overall incremental cost of 11,800 Rs./MWh is ________ (round off to the nearest integer).
+    options:
+      - {label: A, md: '250'}
+      - {label: B, md: '256'}
+      - {label: C, md: '232'}
+      - {label: D, md: '216', correct: true}
+    solution: |
+      **Idea used:** the incremental cost of each unit is a straight line, $\lambda = b + cP$. Two points fix each line. When a unit reaches its limit it stays at the limit.
+
+      **Unit 1 (limit 100 MW)**
+
+      1. $\lambda$ rises by $10600 - 10000 = 600$ while $P_1$ rises by $80 - 50 = 30$ MW.
+      2. Slope: $\dfrac{600}{30} = 20$ Rs/MWh per MW.
+      3. From 10,000 to 11,800 is a rise of 1800. $P_1$ would rise by $\dfrac{1800}{20} = 90$ MW.
+      4. $P_1 = 50 + 90 = 140$ MW. This is more than the rating of 100 MW.
+      5. So unit 1 is held at $P_1 = 100$ MW.
+
+      **Unit 2 (limit 150 MW)**
+
+      6. $P_2$ rises by $92 - 80 = 12$ MW for 600.
+      7. Slope: $\dfrac{600}{12} = 50$.
+      8. For a rise of 1800: $\dfrac{1800}{50} = 36$ MW.
+      9. $P_2 = 80 + 36 = 116$ MW. Within the limit.
+
+      **Total:** $100 + 116 = 216$ MW.
+
+      **Without a calculator:** the rise 1800 is 3 times 600. So $P_1 = 50 + 3 \times 30 = 140 \to 100$, and $P_2 = 80 + 3 \times 12 = 116$.
+
+      **Trap:** (B) 256 forgets the 100 MW limit of unit 1.
+
+      **Answer: 216 MW, option (D).**
+  - n: 65
+    marks: 2
+    type: NAT
+    nat: {min: 0.1, max: 0.1}
+    difficulty: 2
+    topic: ct6-pid
+    stem: |
+      A controller $D(s)$ of the form $(1 + K_Ds)$ is to be designed for the plant $G(s) = \dfrac{1000\sqrt{2}}{s(s+10)^2}$ as shown in the figure. The value of $K_D$ that yields a phase margin of 45° at the gain cross-over frequency of 10 rad/sec is ________________ (round off to one decimal place).
+
+      ![Unity negative feedback loop with D(s) followed by G(s) in the forward path](fig:q-gate2025-q65)
+    options:
+      - {label: A, md: '0.01'}
+      - {label: B, md: '0.1', correct: true}
+      - {label: C, md: '0.5'}
+      - {label: D, md: '1.0'}
+    solution: |
+      **Idea used:** phase margin $= 180^\circ + $ phase of $D(j\omega)G(j\omega)$ at the gain cross-over frequency. Put $\omega = 10$ rad/s.
+
+      **Phase of the plant at $\omega = 10$**
+
+      1. $\dfrac{1}{s}$ gives $-90^\circ$.
+      2. Each $\dfrac{1}{s+10}$ gives $-\tan^{-1}\dfrac{10}{10} = -45^\circ$. Two of them give $-90^\circ$.
+      3. Total: $-180^\circ$. Without the controller the margin is zero.
+
+      **Phase needed from the controller**
+
+      4. Phase margin 45° means $D(j10)$ must add $+45^\circ$.
+      5. Phase of $1 + jK_D\omega$ is $\tan^{-1}(10K_D)$.
+      6. $\tan^{-1}(10K_D) = 45^\circ$, so $10K_D = 1$.
+      7. $K_D = 0.1$.
+
+      **Quick check of the gain:** $|G(j10)| = \dfrac{1000\sqrt{2}}{10 \times (\sqrt{200})^2} = \dfrac{1000\sqrt{2}}{2000} = \dfrac{1}{\sqrt{2}}$. $|D(j10)| = |1 + j1| = \sqrt{2}$. The product is 1, so 10 rad/s really is the cross-over frequency.
+
+      **Without a calculator:** all the angles are 45° and 90°, so everything is mental.
+
+      **Answer: 0.1, option (B).**
+  - n: 1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-agreement-tense
+    stem: |
+      Kavya _________ go to work yesterday as she __________ feeling well.
+
+      Select the most appropriate option to complete the above sentence.
+    options:
+      - {label: A, md: 'didn''t; isn''t'}
+      - {label: B, md: 'wouldn''t; wasn''t'}
+      - {label: C, md: 'wasn''t; wasn''t'}
+      - {label: D, md: 'couldn''t; wasn''t', correct: true}
+    solution: |
+      **Idea used:** "yesterday" puts the whole sentence in the past. The first blank also needs a helping verb that can stand before the base verb "go".
+
+      1. Second blank: "she ___ feeling well". In the past this is "wasn't". So (A) with "isn't" (present) is out.
+      2. First blank, (C): "wasn't go" is wrong grammar. "Was" needs "going", not "go". Out.
+      3. (B) "wouldn't go" means she refused or would not do it in an imagined case. It does not fit with being unwell.
+      4. (D) "couldn't go" means she was not able to go. The reason is that she wasn't feeling well. This fits.
+
+      The full sentence: Kavya **couldn't** go to work yesterday as she **wasn't** feeling well.
+
+      **Trap:** (A) starts well ("didn't go"), but "isn't" breaks the tense.
+
+      **Answer: (D).**
+  - n: 2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Good : Evil :: Genuine : _______
+
+      Select the most appropriate option to complete the analogy.
+    options:
+      - {label: A, md: 'Counterfeit', correct: true}
+      - {label: B, md: 'Contraband'}
+      - {label: C, md: 'Counterfoil'}
+      - {label: D, md: 'Counterpart'}
+    solution: |
+      **Idea used:** find the relation in the first pair and use the same relation in the second pair.
+
+      1. "Evil" is the opposite of "Good".
+      2. So we need the opposite of "Genuine" (real, true).
+      3. Counterfeit = fake, made to look real. This is the opposite of genuine.
+      4. Contraband = goods brought in or sold against the law. They may be quite real.
+      5. Counterfoil = the part of a cheque or ticket that you keep as a record.
+      6. Counterpart = a person or thing in the same position elsewhere.
+
+      **Trap:** three words start with "counter", but only one is about being fake.
+
+      **Answer: (A).**
+  - n: 3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-basics
+    stem: |
+      The relationship between two variables $x$ and $y$ is given by $x + py + q = 0$ and is shown in the figure. Find the values of $p$ and $q$.
+
+      *Note: The figure shown is representative.*
+
+      ![A straight line on x and y axes through the points (−2, 0), (0, 4) and (3, 10)](fig:q-gate2025-q3)
+    options:
+      - {label: A, md: '$p = -\dfrac{1}{2};\ q = 2$', correct: true}
+      - {label: B, md: '$p = 2;\ q = -2$'}
+      - {label: C, md: '$p = \dfrac{1}{2};\ q = 4$'}
+      - {label: D, md: '$p = 2;\ q = 4$'}
+    solution: |
+      **Idea used:** every point on the line must satisfy its equation. Put in the two easiest points, the ones with a zero.
+
+      1. Point $(-2, 0)$: $-2 + p \times 0 + q = 0$, so $q = 2$.
+      2. Point $(0, 4)$: $0 + 4p + 2 = 0$.
+      3. $4p = -2$, so $p = -\dfrac{1}{2}$.
+
+      **Quick check with the third point** $(3, 10)$: $3 - \dfrac{10}{2} + 2 = 3 - 5 + 2 = 0$. Right.
+
+      **Without a calculator:** after step 1, only option (A) has $q = 2$. You can stop there.
+
+      **Answer: (A).**
+  - n: 4
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-logic
+    stem: |
+      Each row of Column-I has three items and each item is represented by a circle in Column-II. The arrangement of circles in Column-II represents the relationship among the items in Column-I.
+
+      Identify the option that has the most appropriate match between Column-I and Column-II.
+
+      *Note: The figures shown are representative.*
+
+      | | Column-I |
+      |---|---|
+      | (1) | Animals, Zebra, Giraffe |
+      | (2) | Director, Producer, Actor |
+      | (3) | Word, Sentence, Novel |
+      | (4) | Pianist, Guitarist, Instrumentalist |
+
+      Column-II:
+
+      ![P: a big circle with two smaller circles inside it that overlap each other. Q: a big circle with two smaller circles inside it that do not touch. R: three circles that all overlap one another. S: three circles, one inside the other](fig:q-gate2025-q4)
+    options:
+      - {label: A, md: '(1)-(Q); (2)-(P); (3)-(S); (4)-(R)'}
+      - {label: B, md: '(1)-(Q); (2)-(R); (3)-(S); (4)-(P)', correct: true}
+      - {label: C, md: '(1)-(S); (2)-(P); (3)-(R); (4)-(Q)'}
+      - {label: D, md: '(1)-(R); (2)-(S); (3)-(Q); (4)-(P)'}
+    solution: |
+      **Idea used:** a circle inside another means "all of these are also that". Overlapping circles mean "some can be both". Separate circles mean "nothing can be both".
+
+      1. **Animals, Zebra, Giraffe:** every zebra and every giraffe is an animal, but no animal is both a zebra and a giraffe. Two separate circles inside a big one: **Q**.
+      2. **Director, Producer, Actor:** one person can be any one, any two or all three. Three overlapping circles: **R**.
+      3. **Word, Sentence, Novel:** words are inside a sentence, and sentences are inside a novel. One circle inside the other: **S**.
+      4. **Pianist, Guitarist, Instrumentalist:** both are instrumentalists, and one person can play both. Two overlapping circles inside a big one: **P**.
+
+      This is option (B).
+
+      **Trap:** P and Q look alike. Ask "can one thing be both?" Pianist and guitarist: yes (P). Zebra and giraffe: no (Q).
+
+      **Quick way:** (1)-(Q) leaves only (A) and (B). Then (2)-(R) decides (B).
+
+      **Answer: (B).**
+  - n: 5
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      The value of $\left(\dfrac{3^{81}}{27^4}\right)^{\frac{1}{3}}$ is:
+    options:
+      - {label: A, md: '$3^{13}$'}
+      - {label: B, md: '$3^{96}$'}
+      - {label: C, md: '$3^{23}$', correct: true}
+      - {label: D, md: '$3^{69}$'}
+    solution: |
+      **Idea used:** write everything as a power of 3, then use the rules of powers.
+
+      1. $27 = 3^3$, so $27^4 = 3^{3 \times 4} = 3^{12}$.
+      2. Dividing powers: subtract. $\dfrac{3^{81}}{3^{12}} = 3^{81 - 12} = 3^{69}$.
+      3. The cube root divides the power by 3: $3^{69/3} = 3^{23}$.
+
+      **Quick check:** the cube root of $3^{81}$ is $3^{27}$, and the cube root of $27^4$ is $3^4$. Then $3^{27-4} = 3^{23}$. Same.
+
+      **Trap:** (D) $3^{69}$ is the value before the cube root.
+
+      **Answer: (C).**
+  - n: 6
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-parts
+    stem: |
+      Identify the option that has the most appropriate sequence such that a coherent paragraph is formed:
+
+      P. It is because deer, like most of the animals that tigers normally prey on, run much faster! It simply means, another day of empty stomach for the big cats.
+
+      Q. Tigers spend most of their life searching for food.
+
+      R. If they trace the scent of deer, tigers follow the trail, chase the deer for a mile or two in the dark, and yet may not catch them.
+
+      S. For several nights, they relentlessly prowl through the forest, hunting for a trail that may lead to their prey.
+    options:
+      - {label: A, md: 'S→P→R→Q'}
+      - {label: B, md: 'R→P→S→Q'}
+      - {label: C, md: 'Q→S→R→P', correct: true}
+      - {label: D, md: 'P→Q→S→R'}
+    solution: |
+      **Idea used:** the first sentence must stand on its own. Words like "it", "they" and "because" point back to an earlier sentence, so such sentences cannot come first.
+
+      1. P starts with "It is because", so something must come before it.
+      2. R and S use "they". The reader must already know who "they" are.
+      3. Q names the tigers and gives the main topic. So **Q is first**.
+      4. S explains how they search: they look for a trail. So **S is second**.
+      5. R tells what happens when they find the scent: they chase and may still not catch the deer. So **R is third**.
+      6. P gives the reason they may not catch them: the deer run faster. So **P is last**.
+
+      Order: Q → S → R → P.
+
+      **Quick way:** only option (C) starts with Q.
+
+      **Answer: (C).**
+  - n: 7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-series
+    stem: |
+      In the given figure, EF and HJ are coded as 30 and 80, respectively. Which one among the given options is most appropriate for the entries marked (i) and (ii)?
+
+      ![A wheel cut into eight equal sectors. Clockwise from the top right: HJ, (i), (ii), 30, 80, 35, FG, EF. So the opposite pairs are HJ and 80, (i) and 35, (ii) and FG, 30 and EF](fig:q-gate2025-q7)
+    options:
+      - {label: A, md: '(i) = EH; (ii) = 40'}
+      - {label: B, md: '(i) = JK; (ii) = 36'}
+      - {label: C, md: '(i) = EG; (ii) = 42', correct: true}
+      - {label: D, md: '(i) = PS; (ii) = 14'}
+    solution: |
+      **Idea used:** each pair of letters and its code sit in opposite sectors. Find the rule from the two known codes: use the place of each letter in the alphabet.
+
+      1. EF: E is letter 5, F is letter 6. $5 \times 6 = 30$. This is the code.
+      2. HJ: H is letter 8, J is letter 10. $8 \times 10 = 80$. The rule works again.
+      3. So the code is the **product** of the two letter positions.
+      4. (ii) is opposite FG: F is 6 and G is 7. $6 \times 7 = 42$.
+      5. (i) is opposite 35: we need two letters with product 35. $5 \times 7$ gives E and G, so EG.
+
+      **Quick check:** only (C) has 42.
+
+      **Trap:** test the rule on both given codes. Two examples are given so that you do not guess a wrong rule from one.
+
+      **Answer: (C).**
+  - n: 8
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      Scores obtained by two students P and Q in seven courses are given in the table below. Based on the information given in the table, which one of the following statements is INCORRECT?
+
+      | Student | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+      |---|---|---|---|---|---|---|---|
+      | P | 22 | 89 | 50 | 45 | 78 | 60 | 39 |
+      | Q | 35 | 65 | 60 | 56 | 81 | 45 | 50 |
+    options:
+      - {label: A, md: 'Average score of P is less than the average score of Q.'}
+      - {label: B, md: 'Median score of P is same as the median score of Q.', correct: true}
+      - {label: C, md: 'Difference between the maximum and minimum scores of P is greater than the difference between the maximum and minimum scores of Q.'}
+      - {label: D, md: 'Median score and the average score of Q are same.'}
+    solution: |
+      **Idea used:** the average is the total divided by 7. The median is the middle (4th) score after putting the 7 scores in order.
+
+      1. P in order: 22, 39, 45, **50**, 60, 78, 89. Median 50.
+      2. Q in order: 35, 45, 50, **56**, 60, 65, 81. Median 56.
+      3. Total of P: $22 + 39 + 45 + 50 + 60 + 78 + 89 = 383$. Average $= 383/7 \approx 54.7$.
+      4. Total of Q: $35 + 45 + 50 + 56 + 60 + 65 + 81 = 392$. Average $= 392/7 = 56$.
+      5. (A) $54.7 < 56$: true.
+      6. (B) The medians are 50 and 56, not the same: **false**.
+      7. (C) Range of P: $89 - 22 = 67$. Range of Q: $81 - 35 = 46$. $67 > 46$: true.
+      8. (D) Median of Q $= 56$, average of Q $= 56$: true.
+
+      **Trap:** the question asks for the INCORRECT statement. Also, sort the scores first: the middle number of the unsorted table is not the median.
+
+      **Quick way:** check the medians first, because sorting is faster than adding. (B) is false straight away.
+
+      **Answer: (B).**
+  - n: 9
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      Spheres of unit diameter are centered at $(l, m, n)$ where $l$, $m$, and $n$ take every possible integer values. The distance between two spheres is computed from the center of one sphere to the center of the other sphere. For a given sphere, $x$ is the distance to its nearest sphere and $y$ is the distance to its next nearest sphere. The value of $\dfrac{y}{x}$ is:
+    options:
+      - {label: A, md: '$2\sqrt{2}$'}
+      - {label: B, md: '$\dfrac{1}{\sqrt{2}}$'}
+      - {label: C, md: '$\sqrt{2}$', correct: true}
+      - {label: D, md: '$2$'}
+    solution: |
+      **Idea used:** the centres are the corners of unit cubes stacked together. Take one sphere at $(0,0,0)$. The distance to $(l, m, n)$ is $\sqrt{l^2 + m^2 + n^2}$.
+
+      1. Nearest: change only one number by 1, for example $(1, 0, 0)$. Distance $x = \sqrt{1} = 1$ (one edge of the cube).
+      2. Next nearest: change two numbers by 1, for example $(1, 1, 0)$. Distance $y = \sqrt{1 + 1} = \sqrt{2}$ (a diagonal of a face).
+      3. After that comes $(1, 1, 1)$ at $\sqrt{3}$, and then $(2, 0, 0)$ at $2$.
+      4. $\dfrac{y}{x} = \dfrac{\sqrt{2}}{1} = \sqrt{2}$.
+
+      **Trap:** (D) takes $(2, 0, 0)$ as the next nearest, along the same line. The face diagonal is shorter.
+
+      **Quick way:** $y > x$, so the ratio must be more than 1. (B) is out at once.
+
+      **Answer: (C).**
+  - n: 10
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      In the triangle PQR, the lengths of PT and TR are in the ratio of 3:2. ST is parallel to QR. Two semicircles are drawn with PS and PQ as diameters, as shown in the figure. Which one of the following statements is true about the shaded area PQS?
+
+      *Note: The figure shown is representative.*
+
+      ![Triangle PQR with PQ upright, P at the top. S is on PQ and T is on PR, and ST is parallel to QR. Two semicircles are drawn to the left of PQ, a small one on PS and a large one on PQ. The area between the two semicircles is shaded](fig:q-gate2025-q10)
+    options:
+      - {label: A, md: 'The shaded area is $\dfrac{16}{9}$ times the area of the semicircle with the diameter PS.', correct: true}
+      - {label: B, md: 'The shaded area is equal to the area of the semicircle with the diameter PS.'}
+      - {label: C, md: 'The shaded area is $\dfrac{14}{9}$ times the area of the semicircle with the diameter PS.'}
+      - {label: D, md: 'The shaded area is $\dfrac{14}{25}$ times the area of the semicircle with the diameter PQ.'}
+    solution: |
+      **Idea used:** a line parallel to one side of a triangle cuts the other two sides in the same ratio. The area of a semicircle goes as the **square** of its diameter.
+
+      1. $PT : TR = 3 : 2$, so $PT : PR = 3 : 5$.
+      2. $ST \parallel QR$, so $PS : PQ = 3 : 5$ as well.
+      3. Areas go as squares: small semicircle : large semicircle $= 9 : 25$.
+      4. Shaded area = large − small $= 25 - 9 = 16$ parts.
+      5. Compared with the small one (on PS): $\dfrac{16}{9}$.
+      6. Compared with the large one (on PQ): $\dfrac{16}{25}$.
+
+      So (A) is true. (D) would need $\dfrac{16}{25}$, not $\dfrac{14}{25}$.
+
+      **Trap:** the ratio $PS : PQ$ is $3 : 5$, not $3 : 2$. PQ is the whole side.
+
+      **Answer: (A).**

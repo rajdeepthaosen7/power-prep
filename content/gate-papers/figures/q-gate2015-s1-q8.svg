@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="263" viewBox="18.6 -256.4 238.8 235.8" font-family="sans-serif">
+<circle cx="138.0" cy="-138.0" r="110.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="138.0,-138.0 138.0,-248.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="138.0,-138.0 202.9,-48.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="138.0,-138.0 33.1,-104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="138.0,-138.0 33.1,-172.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="202.4" y="-173.5" font-size="13" text-anchor="middle" fill="currentColor">Computer</text>
+<text x="202.4" y="-156.5" font-size="13" text-anchor="middle" fill="currentColor">Science</text>
+<text x="202.4" y="-139.5" font-size="13" text-anchor="middle" fill="currentColor">40%</text>
+<text x="119.6" y="-73.0" font-size="13" text-anchor="middle" fill="currentColor">Civil</text>
+<text x="119.6" y="-56.0" font-size="13" text-anchor="middle" fill="currentColor">30%</text>
+<text x="69.0" y="-142.0" font-size="13" text-anchor="middle" fill="currentColor">Mechanical</text>
+<text x="69.0" y="-125.0" font-size="13" text-anchor="middle" fill="currentColor">10%</text>
+<text x="96.6" y="-201.8" font-size="13" text-anchor="middle" fill="currentColor">Electrical</text>
+<text x="96.6" y="-184.8" font-size="13" text-anchor="middle" fill="currentColor">20%</text>
+</svg>

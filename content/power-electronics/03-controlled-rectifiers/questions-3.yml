@@ -163,7 +163,7 @@
   stem: |
     A solar energy installation utilizes a three-phase bridge converter to feed energy into power system through a transformer of 400 V/400 V, as shown below.
 
-    ![The power system (ac source) feeds a 400 V/400 V three-phase transformer, then a three-phase thyristor bridge; on its dc side a filter choke (an inductor with a resistance) connects it to a battery.](fig:q-gate2011-54)
+    ![The power system (ac source) feeds a 400 V/400 V three-phase transformer, then a three-phase thyristor bridge; on its dc side a filter choke (an inductor with a resistance) connects it to a battery.](fig:q-gate2011-54-s)
 
     The energy is collected in a bank of 400 V battery and is connected to converter through a large filter choke of resistance 10 Ω.
 

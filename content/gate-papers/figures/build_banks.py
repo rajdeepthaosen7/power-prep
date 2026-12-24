@@ -24,11 +24,17 @@ def fig(key, chapter):
     return deco
 
 
+LINKED = {"q-gate2011-54", "q-gate2013-48"}  # two linked questions use it; a figure belongs to one question, so a copy "-s" is written
+
+
 def save(key, d):
     out = os.path.join(CONTENT, CH[key], "figures")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, key + ".svg"), "w") as f:
         f.write(d)
+    if key in LINKED:
+        with open(os.path.join(out, key + "-s.svg"), "w") as f:
+            f.write(d)
 
 
 def circ(x, y, r):
