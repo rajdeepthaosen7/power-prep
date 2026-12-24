@@ -7,7 +7,6 @@ DECLARE qid int; subj int; tid int;
 BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
-INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1994', 'GATE', 'GATE', 1994, 'GATE EE 1994') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1995', 'GATE', 'GATE', 1995, 'GATE EE 1995') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('GATE-1997', 'GATE', 'GATE', 1997, 'GATE EE 1997') ON CONFLICT (code) DO NOTHING;
@@ -11915,7 +11914,7 @@ at the origin in the direction of the point $(1, 2)$ is __________ (round off to
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2007', '11'), ('EIPED-2024', '63')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '11')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -11953,9 +11952,8 @@ is
 **Trap:** $x^2 + y^2$ in the $\mathbf k$ component do not depend on $z$, so they drop out.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '11', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '63', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11', '63');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2z\cos z^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sin xy + 2z\cos z^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

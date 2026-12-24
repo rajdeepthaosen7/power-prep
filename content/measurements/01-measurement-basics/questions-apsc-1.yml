@@ -882,3 +882,147 @@
     **Steps:** 0.5 mA through 100 kΩ means 50 V across it, and the scale (calibrated in volts) reads 50 V **(B)**.
 
     **Trap:** the deflection angle goes as $I^2$ (a quarter of full scale), but the square-law scale is marked so the reading is still the voltage; (A) mixes up angle and reading.
+
+- key: eiped-2024-40
+  topic: me1-moving-iron
+  sources:
+  - code: EIPED-2024
+    q: '40'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A current of $0.5 + 0.3\sin\omega t - 0.2\sin2\omega t$ is passed through a moving coil and a moving iron ammeter which are in series. The reading of moving coil and moving iron ammeter will be respectively
+  options:
+  - label: A
+    md: 0.5 A and 0.561 A
+    correct: true
+  - label: B
+    md: 0.6 A and 0.561 A
+  - label: C
+    md: 0.561 A and 0.5 A
+  - label: D
+    md: 0.1 A and 0.5 A
+  solution: |
+    **Idea:** a moving-coil (PMMC) meter reads the average; a moving-iron meter reads the rms.
+
+    **Steps:**
+    1. Moving coil: 0.5 A.
+    2. Moving iron: $\sqrt{0.5^2 + \dfrac{0.3^2}{2} + \dfrac{0.2^2}{2}} = \sqrt{0.25 + 0.045 + 0.02} = 0.561$ A **(A)**.
+- key: eiped-2024-42
+  topic: me1-range-extension
+  sources:
+  - code: EIPED-2024
+    q: '42'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Two ammeters, one with full-scale current of 1 mA and internal resistance of 100 Ω and the other full-scale current of 10 mA and internal resistance of 25 Ω are in parallel. What is the total current these two meters can carry without any meter out of scale?
+  options:
+  - label: A
+    md: 1 mA
+  - label: B
+    md: 10 mA
+  - label: C
+    md: 11 mA
+  - label: D
+    md: 5 mA
+    correct: true
+  solution: |
+    **Idea:** in parallel both meters have the same voltage. The one with the smaller full-scale voltage sets the limit.
+
+    **Steps:**
+    1. Full-scale voltages: $1\ \text{mA} \times 100 = 0.1$ V; $10\ \text{mA} \times 25 = 0.25$ V. So the limit is 0.1 V.
+    2. At 0.1 V: meter 1 carries 1 mA, meter 2 carries $0.1/25 = 4$ mA. Total 5 mA **(D)**.
+
+    **Trap:** (C) adds the full-scale currents, but the second meter can never reach its full scale here.
+- key: eiped-2024-43
+  topic: me1-range-extension
+  sources:
+  - code: EIPED-2024
+    q: '43'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The full-scale deflection current of a meter is 1 mA and its internal resistance is 100 Ω. This meter is to have full deflection when 100 V is measured. What is the value of series resistor to be used?
+  options:
+  - label: A
+    md: 100 kΩ
+  - label: B
+    md: 99.90 kΩ
+    correct: true
+  - label: C
+    md: 99.99 Ω
+  - label: D
+    md: 100 Ω
+  solution: |
+    **Idea:** $R_s = \dfrac{V}{I_m} - R_m$.
+
+    **Steps:** $\dfrac{100}{0.001} - 100 = 99\,900\ \Omega = 99.90$ kΩ **(B)**.
+- key: eiped-2024-48
+  topic: me1-range-extension
+  sources:
+  - code: EIPED-2024
+    q: '48'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If two 500 V full-scale voltmeters $V_1$ and $V_2$ having resistances 200 kΩ/V and 250 kΩ/V, respectively, are connected in series to measure 900 V, then
+  options:
+  - label: A
+    md: $V_1$ and $V_2$ read 400 V each
+  - label: B
+    md: $V_1$ reads 400 V and $V_2$ reads 500 V
+    correct: true
+  - label: C
+    md: $V_1$ reads 500 V and $V_2$ reads 400 V
+  - label: D
+    md: $V_1$ and $V_2$ read 0 V
+  solution: |
+    **Idea:** in series the voltage divides in the ratio of the meter resistances.
+
+    **Steps:**
+    1. $R_1 = 500 \times 200$ kΩ $= 100$ MΩ; $R_2 = 500 \times 250$ kΩ $= 125$ MΩ.
+    2. $V_1 = 900 \times \dfrac{100}{225} = 400$ V; $V_2 = 500$ V **(B)**.
+- key: eiped-2024-98
+  topic: me1-instrument-torques
+  sources:
+  - code: EIPED-2024
+    q: '98'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Torque/weight ratio of an instrument indicates
+  options:
+  - label: A
+    md: selectivity
+  - label: B
+    md: accuracy
+  - label: C
+    md: fidelity
+  - label: D
+    md: sensitivity
+    correct: true
+  solution: |
+    **Idea:** a high deflecting torque compared with the weight of the moving parts means friction matters little, so the pointer responds to small changes.
+
+    **Steps:** the torque/weight ratio is a figure of merit for the instrument's sensitivity **(D)** (and for small frictional error).

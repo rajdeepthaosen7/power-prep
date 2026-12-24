@@ -141,7 +141,7 @@
 
 - key: gate-2007-11
   topic: vec-divergence-curl
-  sources: [{code: GATE-2007, q: "11", marks: 1}, {code: EIPED-2024, q: "63", marks: 1}]
+  sources: [{code: GATE-2007, q: "11", marks: 1}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

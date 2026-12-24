@@ -9,6 +9,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE',
 INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2017', 'ESE', 'ESE', 2017, 'UPSC ESE Prelims 2017, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2018', 'ESE', 'ESE', 2018, 'UPSC ESE Prelims 2018, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2019', 'ESE', 'ESE', 2019, 'UPSC ESE Prelims 2019, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
@@ -16122,6 +16123,40 @@ Both high **(A)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps1-load-curves-factors');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps1-renewables';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-32';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '32')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'is one of the most important materials that is also known as solar grade silicon.', '____ is one of the most important materials that is also known as solar grade silicon.
+', '**Idea:** solar cells are made from very pure silicon grown as crystals (single-crystal or multi-crystal wafers). This high-purity crystalline material is what the industry calls solar-grade silicon.
+
+**Steps:** crystalline silicon **(B)**. It makes up most of the solar panels sold today.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-32', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'is one of the most important materials that is also known as solar grade silicon.'), stem_md = '____ is one of the most important materials that is also known as solar grade silicon.
+', solution_md = '**Idea:** solar cells are made from very pure silicon grown as crystals (single-crystal or multi-crystal wafers). This high-purity crystalline material is what the industry calls solar-grade silicon.
+
+**Steps:** crystalline silicon **(B)**. It makes up most of the solar panels sold today.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Crushed silicon', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Crystalline silicon', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Powdered silicon', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Silicon', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps1-renewables');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps1-power-system-structure';
   SELECT id INTO qid FROM question WHERE content_key = 'ps1-p-001';
   IF qid IS NULL THEN
@@ -20003,7 +20038,7 @@ $\dfrac{60 + 25}{50 + 25} = \dfrac{85}{75} = 1.13$. (C) wrongly takes loss ∝ $
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2003', '11'), ('UTO-2025', '31')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2003', '11'), ('UTO-2025', '31'), ('EIPED-2024', '94')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -20027,7 +20062,8 @@ $\dfrac{60 + 25}{50 + 25} = \dfrac{85}{75} = 1.13$. (C) wrongly takes loss ∝ $
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '11', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '31', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11', '31');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '94', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11', '31', '94');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reduce transmission line losses', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'increase mechanical strength of the line', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -20682,6 +20718,40 @@ So 1 and 3 only **(D)**.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-sag');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps2-insulators';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-62';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '62')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'To test the insulator against HV surges caused by lightning, the test normally adopted is', 'To test the insulator against HV surges caused by lightning, the test normally adopted is
+', '**Idea:** lightning surges are very fast, short pulses, not 50 Hz voltages.
+
+**Steps:** an impulse generator gives a standard lightning-shaped pulse (1.2/50 µs), so the impulse flash-over test is used **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-62', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To test the insulator against HV surges caused by lightning, the test normally adopted is'), stem_md = 'To test the insulator against HV surges caused by lightning, the test normally adopted is
+', solution_md = '**Idea:** lightning surges are very fast, short pulses, not 50 Hz voltages.
+
+**Steps:** an impulse generator gives a standard lightning-shaped pulse (1.2/50 µs), so the impulse flash-over test is used **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('62');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '50 c/s dry flash-over test', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'impulse flash-over test', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50 c/s flash-over test', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50 c/s wet flash-over test', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-insulators');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps2-conductors-supports';
   SELECT id INTO qid FROM question WHERE content_key = 'ps2-p-001';
@@ -25767,6 +25837,86 @@ that should be opened is
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-medium-line');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-travelling-waves';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-58';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '58')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A transmission line having a surge impedance of 400 Ω is connected with a cable which has surge impedance of 40 Ω. A surge magnitude of 100 kV is travelling...', 'A transmission line having a surge impedance of 400 Ω is connected with a cable which has surge impedance of 40 Ω. A surge magnitude of 100 kV is travelling from the transmission line towards the cable. The transmitted voltage will be
+', '**Idea:** transmitted voltage $= \dfrac{2Z_2}{Z_1 + Z_2}V$.
+
+**Steps:** $\dfrac{2 \times 40}{400 + 40} \times 100 = 18.18$ kV **(C)**.
+
+**Note:** the voltage entering a low-impedance cable is much smaller than the incident surge.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-58', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transmission line having a surge impedance of 400 Ω is connected with a cable which has surge impedance of 40 Ω. A surge magnitude of 100 kV is travelling...'), stem_md = 'A transmission line having a surge impedance of 400 Ω is connected with a cable which has surge impedance of 40 Ω. A surge magnitude of 100 kV is travelling from the transmission line towards the cable. The transmitted voltage will be
+', solution_md = '**Idea:** transmitted voltage $= \dfrac{2Z_2}{Z_1 + Z_2}V$.
+
+**Steps:** $\dfrac{2 \times 40}{400 + 40} \times 100 = 18.18$ kV **(C)**.
+
+**Note:** the voltage entering a low-impedance cable is much smaller than the incident surge.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '58', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '30.6 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '18.18 kV', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '36.36 kV', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-travelling-waves');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-medium-line';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-97';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '97')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The line constants of a 200 km, 3-ϕ, 50 Hz transmission line are given as following: $A = D = 0.938\angle 1.2°$, $B = 131.2\angle 72.3°\ \Omega$/phase, $C =...', 'The line constants of a 200 km, 3-ϕ, 50 Hz transmission line are given as following: $A = D = 0.938\angle 1.2°$, $B = 131.2\angle 72.3°\ \Omega$/phase, $C = 0.001\angle 90°$ S/phase. The sending-end voltage is 230 kV. The value of the line charging current, when the load is disconnected, will be
+', '**Idea:** at no load $I_R = 0$, so $V_R = V_S/A$ and $I_S = CV_R$.
+
+**Steps:**
+1. Phase voltage $V_S = 230/\sqrt3 = 132.8$ kV; $|V_R| = 132.8/0.938 = 141.6$ kV.
+2. $I_S = 0.001 \times 141\,600 = 141.6$ A, the 141.5 A of **(D)**.
+
+**Trap:** (B) treats 132.8 kV as amperes.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-97', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The line constants of a 200 km, 3-ϕ, 50 Hz transmission line are given as following: $A = D = 0.938\angle 1.2°$, $B = 131.2\angle 72.3°\ \Omega$/phase, $C =...'), stem_md = 'The line constants of a 200 km, 3-ϕ, 50 Hz transmission line are given as following: $A = D = 0.938\angle 1.2°$, $B = 131.2\angle 72.3°\ \Omega$/phase, $C = 0.001\angle 90°$ S/phase. The sending-end voltage is 230 kV. The value of the line charging current, when the load is disconnected, will be
+', solution_md = '**Idea:** at no load $I_R = 0$, so $V_R = V_S/A$ and $I_S = CV_R$.
+
+**Steps:**
+1. Phase voltage $V_S = 230/\sqrt3 = 132.8$ kV; $|V_R| = 132.8/0.938 = 141.6$ kV.
+2. $I_S = 0.001 \times 141\,600 = 141.6$ A, the 141.5 A of **(D)**.
+
+**Trap:** (B) treats 132.8 kV as amperes.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('97');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '132.8 kA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100.5 kA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '141.5 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps6-medium-line');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps6-long-line';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2008-15';
   IF qid IS NULL THEN
@@ -26654,6 +26804,112 @@ that should be opened is
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps7-power-flow');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps7-power-flow';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-61';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '61')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The power is transmitted through a transmission line of impedance $(r + jx)$ at equal voltage at both ends. The maximum power can be transferred under the...', 'The power is transmitted through a transmission line of impedance $(r + jx)$ at equal voltage at both ends. The maximum power can be transferred under the steady-state condition if
+', '**Idea:** with equal end voltages, $P_{max} = \dfrac{V^2}{Z} - \dfrac{V^2r}{Z^2}$.
+
+**Steps:** $\dfrac{dP_{max}}{dZ} = 0$ gives $Z = 2r$, so $x = \sqrt{4r^2 - r^2} = \sqrt3r$ **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'eiped-2024-61', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The power is transmitted through a transmission line of impedance $(r + jx)$ at equal voltage at both ends. The maximum power can be transferred under the...'), stem_md = 'The power is transmitted through a transmission line of impedance $(r + jx)$ at equal voltage at both ends. The maximum power can be transferred under the steady-state condition if
+', solution_md = '**Idea:** with equal end voltages, $P_{max} = \dfrac{V^2}{Z} - \dfrac{V^2r}{Z^2}$.
+
+**Steps:** $\dfrac{dP_{max}}{dZ} = 0$ gives $Z = 2r$, so $x = \sqrt{4r^2 - r^2} = \sqrt3r$ **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$x = r$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$x = \sqrt2r$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x = \sqrt3r$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$x = 2r$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps7-power-flow');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps7-compensation';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-84';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '84')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by the shunt reactor rated for 50 MVAR, 400 kV connected at the bus is', 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by the shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
+', '**Idea:** a reactor is a fixed reactance, so $Q = V^2/X$ goes as $V^2$.
+
+**Steps:** $Q = 50 \times \left(\dfrac{360}{400}\right)^2 = 50 \times 0.81 = 40.5$ MVAR **(D)**.
+
+**Trap:** (C) scales linearly with voltage.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-84', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by the shunt reactor rated for 50 MVAR, 400 kV connected at the bus is'), stem_md = 'In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by the shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
+', solution_md = '**Idea:** a reactor is a fixed reactance, so $Q = V^2/X$ goes as $V^2$.
+
+**Steps:** $Q = 50 \times \left(\dfrac{360}{400}\right)^2 = 50 \times 0.81 = 40.5$ MVAR **(D)**.
+
+**Trap:** (C) scales linearly with voltage.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '84', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('84');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '61.73 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '55.56 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '45 MVAR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '40.5 MVAR', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps7-compensation');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps7-compensation';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-95';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '95')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Series capacitive compensation in EHV transmission lines is used to', 'Series capacitive compensation in EHV transmission lines is used to
+', '**Idea:** a series capacitor cancels part of the line''s reactance, and $P_{max} = \dfrac{V_SV_R}{X}$.
+
+**Steps:** a smaller $X$ raises $P_{max}$ and the stability margin **(B)**. It also raises the voltage, not lowers it, and it makes protection harder.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-95', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Series capacitive compensation in EHV transmission lines is used to'), stem_md = 'Series capacitive compensation in EHV transmission lines is used to
+', solution_md = '**Idea:** a series capacitor cancels part of the line''s reactance, and $P_{max} = \dfrac{V_SV_R}{X}$.
+
+**Steps:** a smaller $X$ raises $P_{max}$ and the stability margin **(B)**. It also raises the voltage, not lowers it, and it makes protection harder.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('95');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reduce the line loading', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'improve the stability of the system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce the voltage profile', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'improve the protection of the line', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps7-compensation');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps7-power-flow';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-17';
@@ -29046,6 +29302,40 @@ off to the nearest integer).
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'turbine', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'alternator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps11-lfc';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-93';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '93')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Load frequency control is achieved by properly matching the individual machine''s', 'Load frequency control is achieved by properly matching the individual machine''s
+', '**Idea:** frequency falls when the load takes more real power than the turbines put in, and rises when it takes less.
+
+**Steps:** LFC holds frequency by adjusting each turbine''s input (steam or water) through its governor **(C)**. Reactive power and voltage belong to the AVR loop.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-93', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Load frequency control is achieved by properly matching the individual machine''s'), stem_md = 'Load frequency control is achieved by properly matching the individual machine''s
+', solution_md = '**Idea:** frequency falls when the load takes more real power than the turbines put in, and rises when it takes less.
+
+**Steps:** LFC holds frequency by adjusting each turbine''s input (steam or water) through its governor **(C)**. Reactive power and voltage belong to the AVR loop.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '93', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('93');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'reactive power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'generated voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'turbine inputs', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'turbine and generator rating', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
@@ -32364,6 +32654,40 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-ratings');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-types';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-85';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '85')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A lightning arrester connected between the line and earth in a power system', 'A lightning arrester connected between the line and earth in a power system
+', '**Idea:** an arrester stays an open circuit at normal voltage and conducts the surge to earth when the voltage rises too high.
+
+**Steps:** it protects the equipment at the line terminals (transformers, switchgear) from travelling surges **(A)**. Direct strokes on the line are handled by the earth (shield) wire.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-85', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A lightning arrester connected between the line and earth in a power system'), stem_md = 'A lightning arrester connected between the line and earth in a power system
+', solution_md = '**Idea:** an arrester stays an open circuit at normal voltage and conducts the surge to earth when the voltage rises too high.
+
+**Steps:** it protects the equipment at the line terminals (transformers, switchgear) from travelling surges **(A)**. Direct strokes on the line are handled by the earth (shield) wire.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('85');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'protects the terminal equipment against travelling surges', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'protects the transmission line against direct lightning stroke', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'supresses high frequency oscillation in the line', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reflects back the travelling wave approaching it', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ps16-ratings';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2010-18';

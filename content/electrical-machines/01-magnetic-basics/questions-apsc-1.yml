@@ -333,3 +333,61 @@
     **Idea:** mmf $= NI$.
 
     **Steps:** $2000 \times 0.1 = 200$ AT **(B)**.
+
+- key: eiped-2024-59
+  topic: em1-core-losses
+  sources:
+  - code: EIPED-2024
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The total iron loss in a transformer core at normal flux density was measured at 25 Hz and at 50 Hz and was found to be 250 W and 800 W respectively. The hysteresis loss at 50 Hz would be
+  options:
+  - label: A
+    md: 100 W
+  - label: B
+    md: 150 W
+  - label: C
+    md: 200 W
+    correct: true
+  - label: D
+    md: 600 W
+  solution: |
+    **Idea:** at a fixed flux density, hysteresis loss $= Af$ and eddy loss $= Bf^2$.
+
+    **Steps:**
+    1. $25A + 625B = 250$ and $50A + 2500B = 800$.
+    2. Double the first: $50A + 1250B = 500$; subtract: $1250B = 300$, $B = 0.24$; then $A = 4$.
+    3. Hysteresis at 50 Hz $= 4 \times 50 = 200$ W **(C)** (eddy loss is 600 W).
+- key: eiped-2024-92
+  topic: em1-bh-hysteresis
+  sources:
+  - code: EIPED-2024
+    q: '92'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The magnetic field required to reduce the residual magnetization to zero is called
+  options:
+  - label: A
+    md: retentivity
+  - label: B
+    md: coercivity
+    correct: true
+  - label: C
+    md: hysteresis
+  - label: D
+    md: saturation magnetization
+  solution: |
+    **Idea:** on the hysteresis loop, the flux density left at $H = 0$ is the remanence (retentivity); the reverse $H$ needed to bring $B$ back to zero is the coercive force.
+
+    **Steps:** coercivity **(B)**.

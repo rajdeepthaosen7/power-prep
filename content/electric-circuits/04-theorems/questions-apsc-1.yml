@@ -305,3 +305,36 @@
     **Steps:** $|4 + j3| = 5\ \Omega$ **(C)**.
 
     **Trap:** (B) matches only the real part; that rule is for a load whose reactance can also be chosen.
+
+- key: eiped-2024-33
+  topic: ec4-thevenin-norton
+  sources:
+  - code: EIPED-2024
+    q: '33'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is
+
+    *(Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that node to the bottom wire; 0.8 Ω goes from the node to terminal $A$; terminal $B$ is the bottom wire.)*
+  options:
+  - label: A
+    md: 2 A and 2.5 Ω
+  - label: B
+    md: 0.5 A and 1 Ω
+  - label: C
+    md: 1 A and 2 Ω
+  - label: D
+    md: 0.4 A and 2 Ω
+    correct: true
+  solution: |
+    **Idea:** find $R_N$ with the source shorted, then $I_N$ as the short-circuit current (or $V_{th}/R_{th}$).
+
+    **Steps:**
+    1. $R_N = 0.8 + (3 \parallel 2) = 0.8 + 1.2 = 2\ \Omega$.
+    2. Open-circuit voltage: $2 \times \dfrac{2}{3 + 2} = 0.8$ V.
+    3. $I_N = 0.8/2 = 0.4$ A **(D)**.
