@@ -4555,6 +4555,88 @@ Two of the above relations are as per De Morgan''s law. They are
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-number-systems');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-number-systems';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-72';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '72')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The 2''s complement of 1010101 is', 'The 2''s complement of 1010101 is
+', '**Idea:** 2''s complement $=$ 1''s complement $+ 1$.
+
+**Steps:** invert $1010101 \to 0101010$, add 1: $0101011$ **(D)**.
+
+**Trap:** (A) is only the 1''s complement.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-72', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The 2''s complement of 1010101 is'), stem_md = 'The 2''s complement of 1010101 is
+', solution_md = '**Idea:** 2''s complement $=$ 1''s complement $+ 1$.
+
+**Steps:** invert $1010101 \to 0101010$, add 1: $0101011$ **(D)**.
+
+**Trap:** (A) is only the 1''s complement.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0101010', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1110011', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1101010', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0101011', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-number-systems');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-logic-gates';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-74';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '74')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The output of logic circuit shown in the figure below represents which gate? (Figure in words: input $A$ goes into a NOR gate with both its inputs tied...', 'The output of logic circuit shown in the figure below represents which gate?
+
+*(Figure in words: input $A$ goes into a NOR gate with both its inputs tied together, and so does input $B$. The two outputs feed a two-input NOR gate, whose output goes into another NOR gate with its inputs tied together, giving $Q$.)*
+', '**Idea:** a NOR gate with its inputs tied is an inverter.
+
+**Steps:**
+1. The first two gates give $\bar A$ and $\bar B$.
+2. NOR of them: $\overline{\bar A + \bar B} = AB$.
+3. The last inverter gives $Q = \overline{AB}$, a NAND gate **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-74', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of logic circuit shown in the figure below represents which gate? (Figure in words: input $A$ goes into a NOR gate with both its inputs tied...'), stem_md = 'The output of logic circuit shown in the figure below represents which gate?
+
+*(Figure in words: input $A$ goes into a NOR gate with both its inputs tied together, and so does input $B$. The two outputs feed a two-input NOR gate, whose output goes into another NOR gate with its inputs tied together, giving $Q$.)*
+', solution_md = '**Idea:** a NOR gate with its inputs tied is an inverter.
+
+**Steps:**
+1. The first two gates give $\bar A$ and $\bar B$.
+2. NOR of them: $\overline{\bar A + \bar B} = AB$.
+3. The last inverter gives $Q = \overline{AB}$, a NAND gate **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '74', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('74');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'OR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'NAND', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'NOR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'AND', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-number-systems';
   SELECT id INTO qid FROM question WHERE content_key = 'ad1-p-001';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -6727,6 +6809,40 @@ The output sequence at Q is
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-logic-families');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-converters';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-q73';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '73')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The number of comparisons carried out in a 4-bit flash-type A/D converter is', 'The number of comparisons carried out in a 4-bit flash-type A/D converter is
+', '**Idea:** an $n$-bit flash converter compares the input with every one of the $2^n - 1$ reference levels at once.
+
+**Steps:** $2^4 - 1 = 15$ comparators **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-q73', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The number of comparisons carried out in a 4-bit flash-type A/D converter is'), stem_md = 'The number of comparisons carried out in a 4-bit flash-type A/D converter is
+', solution_md = '**Idea:** an $n$-bit flash converter compares the input with every one of the $2^n - 1$ reference levels at once.
+
+**Steps:** $2^4 - 1 = 15$ comparators **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-q73', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '15', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-converters');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad4-logic-families';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-16';
   IF qid IS NULL THEN
@@ -6903,7 +7019,7 @@ The output sequence at Q is
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '73'), ('GATE-1994', '1.16')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-1994', '1.16')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -6929,9 +7045,8 @@ The output sequence at Q is
 **Also remember:** fastest ADC, but comparators double with every extra bit.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.16', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('73', '1.16');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.16');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '4', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -8202,6 +8317,146 @@ The transistor has $\beta = 150$ and $h_{ie} = 3$ kΩ. Which expression best app
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-82';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '82')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is', 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
+', '**Idea:** $\beta = \dfrac{\alpha}{1 - \alpha}$.
+
+**Steps:** $\dfrac{0.99}{0.01} = 99$ **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-82', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is'), stem_md = 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
+', solution_md = '**Idea:** $\beta = \dfrac{\alpha}{1 - \alpha}$.
+
+**Steps:** $\dfrac{0.99}{0.01} = 99$ **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('82');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.99', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '99', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10.1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-mosfet-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-83';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '83')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The threshold voltage of an $n$-channel MOSFET can be increased by', 'The threshold voltage of an $n$-channel MOSFET can be increased by
+', '**Idea:** to form the channel, the gate must first push away the holes of the p-type substrate. More doping means more charge to deplete before inversion.
+
+**Steps:** heavier substrate (channel) doping raises the threshold voltage **(A)**. A thinner oxide raises the oxide capacitance and lowers $V_T$.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-83', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The threshold voltage of an $n$-channel MOSFET can be increased by'), stem_md = 'The threshold voltage of an $n$-channel MOSFET can be increased by
+', solution_md = '**Idea:** to form the channel, the gate must first push away the holes of the p-type substrate. More doping means more charge to deplete before inversion.
+
+**Steps:** heavier substrate (channel) doping raises the threshold voltage **(A)**. A thinner oxide raises the oxide capacitance and lowers $V_T$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '83', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('83');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'increasing the channel doping concentration', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'reducing the channel doping concentration', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reducing the gate oxide thickness', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reducing the channel length', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-mosfet-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-86';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '86')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An amplifier has an open-loop gain of 1000. This gain varies by ±100 and feedback is introduced to ensure that the voltage gain varies by not more than...', 'An amplifier has an open-loop gain of 1000. This gain varies by ±100 and feedback is introduced to ensure that the voltage gain varies by not more than ±0.1%. The gain with feedback $A_F$ will be
+', '**Idea:** negative feedback divides the fractional change of gain by $(1 + A\beta)$, and also divides the gain itself by $(1 + A\beta)$.
+
+**Steps:**
+1. Open-loop change $= 100/1000 = 10\%$; it must fall to 0.1%, so $1 + A\beta = 100$.
+2. $A_F = \dfrac{1000}{100} = 10$ **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-86', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An amplifier has an open-loop gain of 1000. This gain varies by ±100 and feedback is introduced to ensure that the voltage gain varies by not more than...'), stem_md = 'An amplifier has an open-loop gain of 1000. This gain varies by ±100 and feedback is introduced to ensure that the voltage gain varies by not more than ±0.1%. The gain with feedback $A_F$ will be
+', solution_md = '**Idea:** negative feedback divides the fractional change of gain by $(1 + A\beta)$, and also divides the gain itself by $(1 + A\beta)$.
+
+**Steps:**
+1. Open-loop change $= 100/1000 = 10\%$; it must fall to 0.1%, so $1 + A\beta = 100$.
+2. $A_F = \dfrac{1000}{100} = 10$ **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('86');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-mosfet-feedback';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-90';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '90')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The FET transistor is much more ideal amplifier than BJT', 'The FET transistor is much more ideal amplifier than BJT
+', '**Idea:** an ideal voltage amplifier draws no input current. A FET''s gate draws almost none, so its input resistance is almost infinite.
+
+**Steps:** that holds at low frequencies; at high frequencies the gate capacitances lower the input impedance. So the FET is the more ideal amplifier at low frequencies **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-90', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The FET transistor is much more ideal amplifier than BJT'), stem_md = 'The FET transistor is much more ideal amplifier than BJT
+', solution_md = '**Idea:** an ideal voltage amplifier draws no input current. A FET''s gate draws almost none, so its input resistance is almost infinite.
+
+**Steps:** that holds at low frequencies; at high frequencies the gate capacitances lower the input impedance. So the FET is the more ideal amplifier at low frequencies **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('90');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'at high frequencies', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'at low frequencies', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'at high as well as low frequencies', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad6-bjt';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-25';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -8994,6 +9249,84 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-filters-oscillators');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-circuits';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-87';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '87')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'If the feedback network is purely resistive, then negative feedback is introduced as feedback voltage $Vf$ and output voltage $Vo$ are in phase, and such...', 'If the feedback network is purely resistive, then negative feedback is introduced as feedback voltage $V_f$ and output voltage $V_o$ are in phase, and such amplifier is called
+', '**Idea:** in a non-inverting amplifier the output is in phase with the input, and a resistive divider feeds back a part of $V_o$, in phase with it, to the inverting input.
+
+**Steps:** that is the non-inverting amplifier **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-87', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the feedback network is purely resistive, then negative feedback is introduced as feedback voltage $Vf$ and output voltage $Vo$ are in phase, and such...'), stem_md = 'If the feedback network is purely resistive, then negative feedback is introduced as feedback voltage $V_f$ and output voltage $V_o$ are in phase, and such amplifier is called
+', solution_md = '**Idea:** in a non-inverting amplifier the output is in phase with the input, and a resistive divider feeds back a part of $V_o$, in phase with it, to the inverting input.
+
+**Steps:** that is the non-inverting amplifier **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '87', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('87');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'summing amplifier', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'inverting amplifier', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'non-inverting amplifier', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'integrator amplifier', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-circuits');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-circuits';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-91';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '91')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is (Figure in words: a 2 mA current source (arrow up, from ground)...', 'An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is
+
+*(Figure in words: a 2 mA current source (arrow up, from ground) feeds the inverting input through 1 kΩ; the non-inverting input is grounded. The output goes through 1 kΩ (carrying $I$ away from the op-amp) to node X; 2 kΩ goes from X to ground, and a 1 kΩ feedback resistor goes from X back to the inverting input.)*
+', '**Idea:** the inverting input is a virtual ground and draws no current, so all of the 2 mA goes on through the feedback resistor to node X.
+
+**Steps:**
+1. $V_X = 0 - 2\ \text{mA} \times 1\ \text{k}\Omega = -2$ V.
+2. Current down the 2 kΩ: $-2/2 = -1$ mA.
+3. KCL at X: $I + 2 = -1$, so $I = -3$ mA **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'forest-2025-91', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is (Figure in words: a 2 mA current source (arrow up, from ground)...'), stem_md = 'An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is
+
+*(Figure in words: a 2 mA current source (arrow up, from ground) feeds the inverting input through 1 kΩ; the non-inverting input is grounded. The output goes through 1 kΩ (carrying $I$ away from the op-amp) to node X; 2 kΩ goes from X to ground, and a 1 kΩ feedback resistor goes from X back to the inverting input.)*
+', solution_md = '**Idea:** the inverting input is a virtual ground and draws no current, so all of the 2 mA goes on through the feedback resistor to node X.
+
+**Steps:**
+1. $V_X = 0 - 2\ \text{mA} \times 1\ \text{k}\Omega = -2$ V.
+2. Current down the 2 kΩ: $-2/2 = -1$ mA.
+3. KCL at X: $I + 2 = -1$, so $I = -3$ mA **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'forest-2025-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '91', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('91');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '−4 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−2 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−3 mA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−1 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-circuits');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad7-feedback';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-12';

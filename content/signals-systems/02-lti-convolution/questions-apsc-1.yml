@@ -32,3 +32,31 @@
     2. Output $= \dfrac{1}{2\sqrt2}\sin(2t - 45°)$ **(D)**.
 
     **Trap:** a pole gives a phase lag, so (A) and (C) with $+45°$ are wrong.
+
+- key: forest-2025-80
+  topic: sg2-convolution
+  sources:
+  - code: FOREST-2025
+    q: '80'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Suppose signal $y(t)$ is obtained by the time reversal of signal $x(t)$, i.e., $y(t) = x(-t)$, $-\infty < t < \infty$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
+  options:
+  - label: A
+    md: It is an even signal
+    correct: true
+  - label: B
+    md: It is an odd signal
+  - label: C
+    md: It is a causal signal
+  - label: D
+    md: It is an anti-causal signal
+  solution: |
+    **Idea:** $z(t) = x(t) * x(-t) = \displaystyle\int x(\tau)x(\tau - t)\,d\tau$, which is the autocorrelation of $x$.
+
+    **Steps:** replacing $t$ by $-t$ and shifting $\tau$ gives the same integral, so $z(-t) = z(t)$: always even **(A)**.

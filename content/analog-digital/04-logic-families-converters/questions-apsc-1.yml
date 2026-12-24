@@ -54,3 +54,31 @@
     **Idea:** in a CMOS gate one transistor of each p-n pair is always off, so no steady current flows from supply to ground. Power is drawn only while switching: very low power **(C)**.
 
     **Trap:** CMOS has high packing density and good noise immunity, so (B) and (D) are the opposite.
+
+- key: forest-2025-q73
+  topic: ad4-converters
+  sources:
+  - code: FOREST-2025
+    q: '73'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The number of comparisons carried out in a 4-bit flash-type A/D converter is
+  options:
+  - label: A
+    md: '16'
+  - label: B
+    md: '15'
+    correct: true
+  - label: C
+    md: '4'
+  - label: D
+    md: '3'
+  solution: |
+    **Idea:** an $n$-bit flash converter compares the input with every one of the $2^n - 1$ reference levels at once.
+
+    **Steps:** $2^4 - 1 = 15$ comparators **(B)**.

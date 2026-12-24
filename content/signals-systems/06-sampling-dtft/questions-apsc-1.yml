@@ -1,0 +1,57 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: forest-2025-75
+  topic: sg6-sampling
+  sources:
+  - code: FOREST-2025
+    q: '75'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The Nyquist frequency of the signal $x(t) = \cos(100\pi t) + 100\sin(600\pi t) + \cos(200\pi t)$ is
+  options:
+  - label: A
+    md: 600 Hz
+    correct: true
+  - label: B
+    md: 400 Hz
+  - label: C
+    md: 200 Hz
+  - label: D
+    md: 100 Hz
+  solution: |
+    **Idea:** the minimum sampling rate (Nyquist rate) is twice the highest frequency in the signal.
+
+    **Steps:** the components are 50 Hz, 300 Hz and 100 Hz, so $2 \times 300 = 600$ Hz **(A)** (the question's "Nyquist frequency" means this rate).
+- key: forest-2025-78
+  topic: sg6-dft
+  sources:
+  - code: FOREST-2025
+    q: '78'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The DFT is the Z-transform evaluated along the
+  options:
+  - label: A
+    md: imaginary axis of Z-plane
+  - label: B
+    md: real axis of Z-plane
+  - label: C
+    md: unit circle in Z-plane
+    correct: true
+  - label: D
+    md: entire Z-plane
+  solution: |
+    **Idea:** putting $z = e^{j\omega}$ in the Z-transform gives the DTFT; the DFT samples it at $N$ equally spaced points.
+
+    **Steps:** all those points lie on $|z| = 1$, the unit circle **(C)**.

@@ -552,14 +552,14 @@
     For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?
   options:
   - label: A
-    md: Overdamped, settling time 11 s
+    md: Overdamped and settling time 1.1 s
   - label: B
-    md: Underdamped, settling time 0.6 s
+    md: Underdamped and settling time 0.6 s
     correct: true
   - label: C
-    md: Critically damped, settling time 1.1 s
+    md: Critically damped and settling time 0.8 s
   - label: D
-    md: Undamped, settling time infinite
+    md: Underdamped and settling time 0.707 s
   solution: |
     **Idea:** Read $\omega_n$ and $\zeta$, then $T_s = 4/(\zeta\omega_n)$.
 

@@ -120,3 +120,114 @@
     **Steps:** $I_E = I_C + I_B$. Divide by $I_C$: $\dfrac{1}{\alpha} = 1 + \dfrac{1}{\beta}$, which gives $\beta = \dfrac{\alpha}{1 - \alpha}$ **(A)** (and $\alpha = \dfrac{\beta}{1 + \beta}$).
 
     **Check:** $\alpha = 0.99$ gives $\beta = 99$. ✓
+
+- key: forest-2025-82
+  topic: ad6-bjt
+  sources:
+  - code: FOREST-2025
+    q: '82'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
+  options:
+  - label: A
+    md: '0.99'
+  - label: B
+    md: '99'
+    correct: true
+  - label: C
+    md: '10.1'
+  - label: D
+    md: '100'
+  solution: |
+    **Idea:** $\beta = \dfrac{\alpha}{1 - \alpha}$.
+
+    **Steps:** $\dfrac{0.99}{0.01} = 99$ **(B)**.
+- key: forest-2025-83
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: FOREST-2025
+    q: '83'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The threshold voltage of an $n$-channel MOSFET can be increased by
+  options:
+  - label: A
+    md: increasing the channel doping concentration
+    correct: true
+  - label: B
+    md: reducing the channel doping concentration
+  - label: C
+    md: reducing the gate oxide thickness
+  - label: D
+    md: reducing the channel length
+  solution: |
+    **Idea:** to form the channel, the gate must first push away the holes of the p-type substrate. More doping means more charge to deplete before inversion.
+
+    **Steps:** heavier substrate (channel) doping raises the threshold voltage **(A)**. A thinner oxide raises the oxide capacitance and lowers $V_T$.
+- key: forest-2025-86
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: FOREST-2025
+    q: '86'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An amplifier has an open-loop gain of 1000. This gain varies by ±100 and feedback is introduced to ensure that the voltage gain varies by not more than ±0.1%. The gain with feedback $A_F$ will be
+  options:
+  - label: A
+    md: '5'
+  - label: B
+    md: '10'
+    correct: true
+  - label: C
+    md: '15'
+  - label: D
+    md: '20'
+  solution: |
+    **Idea:** negative feedback divides the fractional change of gain by $(1 + A\beta)$, and also divides the gain itself by $(1 + A\beta)$.
+
+    **Steps:**
+    1. Open-loop change $= 100/1000 = 10\%$; it must fall to 0.1%, so $1 + A\beta = 100$.
+    2. $A_F = \dfrac{1000}{100} = 10$ **(B)**.
+- key: forest-2025-90
+  topic: ad6-mosfet-feedback
+  sources:
+  - code: FOREST-2025
+    q: '90'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The FET transistor is much more ideal amplifier than BJT
+  options:
+  - label: A
+    md: at high frequencies
+  - label: B
+    md: at low frequencies
+    correct: true
+  - label: C
+    md: at high as well as low frequencies
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** an ideal voltage amplifier draws no input current. A FET's gate draws almost none, so its input resistance is almost infinite.
+
+    **Steps:** that holds at low frequencies; at high frequencies the gate capacitances lower the input impedance. So the FET is the more ideal amplifier at low frequencies **(B)**.

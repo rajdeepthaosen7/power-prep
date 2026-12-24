@@ -228,3 +228,60 @@
     **Idea:** moist air breaks down more easily than dry air, so corona starts at a lower voltage.
 
     **Steps:** more moisture lowers the disruptive critical voltage **(C)**. That is why corona loss is much higher in rain and fog.
+
+- key: forest-2025-44
+  topic: ps2-corona
+  sources:
+  - code: FOREST-2025
+    q: '44'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The corona loss on a particular system at 50 Hz is 1 kW/km per phase. What is the corona loss at 60 Hz in kW/km per phase?
+  options:
+  - label: A
+    md: '0.83'
+  - label: B
+    md: '1'
+  - label: C
+    md: '1.13'
+    correct: true
+  - label: D
+    md: '1.2'
+  solution: |
+    **Idea:** Peek's formula: corona loss $\propto (f + 25)$.
+
+    **Steps:** $1 \times \dfrac{60 + 25}{50 + 25} = \dfrac{85}{75} = 1.13$ kW/km per phase **(C)**.
+
+    **Trap:** (D) takes the loss as proportional to $f$.
+- key: forest-2025-55
+  topic: ps2-sag
+  sources:
+  - code: FOREST-2025
+    q: '55'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the span length is doubled with no change in other factors, the sag of the line will become
+  options:
+  - label: A
+    md: 0.5 time
+  - label: B
+    md: 2 times
+  - label: C
+    md: 4 times
+    correct: true
+  - label: D
+    md: 8 times
+  solution: |
+    **Idea:** sag $S = \dfrac{wl^2}{8T}$.
+
+    **Steps:** sag goes as $l^2$, so doubling the span gives 4 times the sag **(C)**.

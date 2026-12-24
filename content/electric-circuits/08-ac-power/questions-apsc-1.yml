@@ -146,3 +146,34 @@
     **Idea:** $S = \dfrac{P}{\cos\phi}$ and $Q = S\sin\phi$.
 
     **Steps:** $S = \dfrac{80}{0.8} = 100$ kVA; $\sin\phi = 0.6$, so $Q = 60$ kVAR **(C)**.
+
+- key: forest-2025-13
+  topic: ec8-power
+  sources:
+  - code: FOREST-2025
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The voltage across and the current through a load are expressed as follows: $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V, $i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A. The average power in watts (round off to one decimal place) consumed by the load is
+  options:
+  - label: A
+    md: 585.0 to 590.0
+    correct: true
+  - label: B
+    md: 701.0 to 740.0
+  - label: C
+    md: 625.0 to 685.0
+  - label: D
+    md: 850.1 to 862.0
+  solution: |
+    **Idea:** write both in the same form (cosine, positive amplitude), then $P = \dfrac{V_mI_m}{2}\cos(\theta_v - \theta_i)$.
+
+    **Steps:**
+    1. $-170\sin(377t - 30°) = 170\sin(377t + 150°) = 170\cos(377t + 60°)$.
+    2. $\theta_v - \theta_i = 60° - 30° = 30°$.
+    3. $P = \dfrac{170 \times 8}{2}\cos30° = 680 \times 0.866 = 588.9$ W **(A)**.

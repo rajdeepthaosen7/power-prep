@@ -6128,6 +6128,44 @@ All three **(A)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-capacitance';
+  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Determine the capacitance of a parallel-plate capacitor composed of thin foil sheets, 20 cm$^2$ for plates separated through a glass dielectric 0.4 cm thick...', 'Determine the capacitance of a parallel-plate capacitor composed of thin foil sheets, 20 cm$^2$ for plates separated through a glass dielectric 0.4 cm thick with relative permittivity 6.
+', '**Idea:** $C = \dfrac{\varepsilon_0\varepsilon_rA}{d}$, with everything in SI units.
+
+**Steps:**
+1. $A = 20\ \text{cm}^2 = 20 \times 10^{-4}$ m²; $d = 0.4 \times 10^{-2}$ m.
+2. $C = \dfrac{8.854 \times 10^{-12} \times 6 \times 20 \times 10^{-4}}{0.4 \times 10^{-2}} = 8.854 \times 10^{-12} \times 3 = 26.562 \times 10^{-12}$ F **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Determine the capacitance of a parallel-plate capacitor composed of thin foil sheets, 20 cm$^2$ for plates separated through a glass dielectric 0.4 cm thick...'), stem_md = 'Determine the capacitance of a parallel-plate capacitor composed of thin foil sheets, 20 cm$^2$ for plates separated through a glass dielectric 0.4 cm thick with relative permittivity 6.
+', solution_md = '**Idea:** $C = \dfrac{\varepsilon_0\varepsilon_rA}{d}$, with everything in SI units.
+
+**Steps:**
+1. $A = 20\ \text{cm}^2 = 20 \times 10^{-4}$ m²; $d = 0.4 \times 10^{-2}$ m.
+2. $C = \dfrac{8.854 \times 10^{-12} \times 6 \times 20 \times 10^{-4}}{0.4 \times 10^{-2}} = 8.854 \times 10^{-12} \times 3 = 26.562 \times 10^{-12}$ F **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$20.200 \times 10^{-12}$ F', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$26.562 \times 10^{-12}$ F', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$36.562 \times 10^{-12}$ F', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$46.562 \times 10^{-12}$ F', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-dielectrics';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-19';
   IF qid IS NULL THEN

@@ -506,3 +506,65 @@
     **Steps:** $1101 = 8 + 4 + 1 = 13$; $.101 = \dfrac12 + \dfrac18 = 0.625$. So 13.625 **(C)**.
 
     **Official key:** the provisional key gives (A) 13.622, a value no binary fraction of three places can give. We keep (C).
+
+- key: forest-2025-72
+  topic: ad1-number-systems
+  sources:
+  - code: FOREST-2025
+    q: '72'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The 2's complement of 1010101 is
+  options:
+  - label: A
+    md: '0101010'
+  - label: B
+    md: '1110011'
+  - label: C
+    md: '1101010'
+  - label: D
+    md: '0101011'
+    correct: true
+  solution: |
+    **Idea:** 2's complement $=$ 1's complement $+ 1$.
+
+    **Steps:** invert $1010101 \to 0101010$, add 1: $0101011$ **(D)**.
+
+    **Trap:** (A) is only the 1's complement.
+- key: forest-2025-74
+  topic: ad1-logic-gates
+  sources:
+  - code: FOREST-2025
+    q: '74'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The output of logic circuit shown in the figure below represents which gate?
+
+    *(Figure in words: input $A$ goes into a NOR gate with both its inputs tied together, and so does input $B$. The two outputs feed a two-input NOR gate, whose output goes into another NOR gate with its inputs tied together, giving $Q$.)*
+  options:
+  - label: A
+    md: OR
+  - label: B
+    md: NAND
+    correct: true
+  - label: C
+    md: NOR
+  - label: D
+    md: AND
+  solution: |
+    **Idea:** a NOR gate with its inputs tied is an inverter.
+
+    **Steps:**
+    1. The first two gates give $\bar A$ and $\bar B$.
+    2. NOR of them: $\overline{\bar A + \bar B} = AB$.
+    3. The last inverter gives $Q = \overline{AB}$, a NAND gate **(B)**.

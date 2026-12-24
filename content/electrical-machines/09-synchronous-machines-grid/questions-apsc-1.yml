@@ -287,3 +287,31 @@
     **Idea:** a synchronous motor runs only at $N_s = 120f/P$, whatever the load (up to its pull-out torque).
 
     **Steps:** so it is chosen where the speed must stay exactly constant **(C)**. It has no starting torque of its own, so (D) is wrong.
+
+- key: forest-2025-32
+  topic: em9-v-curves
+  sources:
+  - code: FOREST-2025
+    q: '32'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The variation of DC excitation of the synchronous motor causes variation in
+  options:
+  - label: A
+    md: speed of the motor
+  - label: B
+    md: power factor
+    correct: true
+  - label: C
+    md: power output
+  - label: D
+    md: Both (B) and (C)
+  solution: |
+    **Idea:** the speed is fixed by the supply frequency and the power by the mechanical load. The field only decides how much reactive power the motor takes or gives.
+
+    **Steps:** changing the excitation changes the power factor **(B)** (the V-curves).

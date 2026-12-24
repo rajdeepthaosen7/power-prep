@@ -244,3 +244,64 @@
     3. $P_{max} = \dfrac{24^2}{4 \times 3} = 48$ W at $R_L = 3\ \Omega$ **(C)**.
 
     **Trap:** (B) uses $V^2/R$ without the 4.
+
+- key: forest-2025-4
+  topic: ec4-thevenin-norton
+  sources:
+  - code: FOREST-2025
+    q: '4'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the linear circuit shown in the figure below, when $R = \infty$, $V = 20$ V; when $R = 0$, $I = 4$ A. When $R = 5\ \Omega$, the current $I$ is
+
+    *(Figure in words: a source $V$ feeds a box marked "Linear Network"; the box's output terminals are connected to a resistor $R$ that carries the current $I$.)*
+  options:
+  - label: A
+    md: 5 A
+  - label: B
+    md: 4 A
+  - label: C
+    md: 3 A
+  - label: D
+    md: 2 A
+    correct: true
+  solution: |
+    **Idea:** any linear network seen from two terminals is a Thevenin source. $R = \infty$ gives the open-circuit voltage; $R = 0$ gives the short-circuit current.
+
+    **Steps:**
+    1. $V_{th} = 20$ V, $I_{sc} = 4$ A, so $R_{th} = 20/4 = 5\ \Omega$.
+    2. With $R = 5\ \Omega$: $I = \dfrac{20}{5 + 5} = 2$ A **(D)**.
+- key: forest-2025-12
+  topic: ec4-max-power
+  sources:
+  - code: FOREST-2025
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A source $V_s(t) = V\cos100\pi t$ has an internal impedance of $(4 + j3)\ \Omega$. If a pure resistive load connected to this source has to extract the maximum power out of the source, its value in $\Omega$ should be
+  options:
+  - label: A
+    md: '3'
+  - label: B
+    md: '4'
+  - label: C
+    md: '5'
+    correct: true
+  - label: D
+    md: '7'
+  solution: |
+    **Idea:** when the load can only be a resistance, maximum power flows for $R_L = |Z_s|$.
+
+    **Steps:** $|4 + j3| = 5\ \Omega$ **(C)**.
+
+    **Trap:** (B) matches only the real part; that rule is for a load whose reactance can also be chosen.

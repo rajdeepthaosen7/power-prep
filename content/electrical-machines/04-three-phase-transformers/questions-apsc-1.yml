@@ -118,3 +118,31 @@
     **Idea:** parallel transformers share load in inverse ratio to their ohmic impedances. That matches their kVA ratio only if each has the same per-unit impedance on its own rating **(C)**.
 
     **Trap:** equal ohmic impedances (D) would make them share equally, overloading the smaller one.
+
+- key: forest-2025-37
+  topic: em4-parallel
+  sources:
+  - code: FOREST-2025
+    q: '37'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two transformers operating in parallel will share the load depending upon their
+  options:
+  - label: A
+    md: ratings
+  - label: B
+    md: per unit impedance
+    correct: true
+  - label: C
+    md: leakage reactance
+  - label: D
+    md: efficiency
+  solution: |
+    **Idea:** parallel transformers have the same voltage across them, so each takes a load in inverse proportion to its impedance.
+
+    **Steps:** they share load according to their per-unit impedances **(B)**; equal p.u. impedances make them share in proportion to their ratings.

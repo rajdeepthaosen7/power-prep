@@ -113,3 +113,31 @@
     **Idea:** if one unit's extra MW costs less than another's, move load to it. The total cost is least when every unit's incremental cost $dC/dP$ is the same **(A)** (losses neglected).
 
     **Trap:** the equal area criterion (B) is for transient stability.
+
+- key: forest-2025-61
+  topic: ps10-eld
+  sources:
+  - code: FOREST-2025
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The cost function of a 50 MW generator is given by ($P_i$ is the generator loading) $F(P_i) = 225 + 53P_i + 0.02P_i^2$. When 100% loading is applied, the incremental fuel cost will be
+  options:
+  - label: A
+    md: ₹55/MWh
+    correct: true
+  - label: B
+    md: ₹55/MW
+  - label: C
+    md: ₹33/MWh
+  - label: D
+    md: ₹33/MW
+  solution: |
+    **Idea:** incremental cost $= \dfrac{dF}{dP} = 53 + 0.04P_i$, in rupees per MWh.
+
+    **Steps:** at full load $P_i = 50$ MW: $53 + 2 = 55$ ₹/MWh **(A)**.

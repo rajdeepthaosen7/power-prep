@@ -62,3 +62,58 @@
     3. $\Delta = 1 - (-G_1G_2H_1 - G_2G_3H_2 - G_1G_2G_3) = 1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3$ **(B)**.
 
     **Trap:** (C) forgets that the minus signs are part of the loop gains.
+
+- key: forest-2025-63
+  topic: ct1-signal-flow-graphs
+  sources:
+  - code: FOREST-2025
+    q: '63'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Signal-flow graph is used to obtain the
+  options:
+  - label: A
+    md: stability of a system
+  - label: B
+    md: transfer function of a system
+    correct: true
+  - label: C
+    md: controllability of a system
+  - label: D
+    md: observability of a system
+  solution: |
+    **Idea:** a signal-flow graph with Mason's gain formula gives the ratio of output to input directly.
+
+    **Steps:** transfer function **(B)**.
+- key: forest-2025-69
+  topic: ct1-transfer-function
+  sources:
+  - code: FOREST-2025
+    q: '69'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The transfer function of a system is $G(s) = \dfrac{s + 1}{s^2 + 5s + 10}$. What is the order of the system?
+  options:
+  - label: A
+    md: '1'
+  - label: B
+    md: '2'
+    correct: true
+  - label: C
+    md: '4'
+  - label: D
+    md: '3'
+  solution: |
+    **Idea:** the order is the highest power of $s$ in the denominator.
+
+    **Steps:** $s^2$, so order 2 **(B)**.

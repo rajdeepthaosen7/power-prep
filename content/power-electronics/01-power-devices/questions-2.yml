@@ -29,7 +29,6 @@
   topic: pe1-scr
   sources:
     - {code: GATE-2012, q: "24", marks: 1, primary: true}
-    - {code: FOREST-2025, q: "93"}
   type: MCQ
   nature: THEORY
   difficulty: 1

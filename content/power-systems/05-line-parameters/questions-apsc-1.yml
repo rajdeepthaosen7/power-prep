@@ -30,3 +30,31 @@
     **Steps:** doubling the length doubles $C$ and halves the reactance: $2000/2 = 1000$ Ω **(C)**.
 
     **Trap:** series reactance ($\omega L$) doubles with length; the **charging** (shunt) reactance halves.
+
+- key: forest-2025-52
+  topic: ps5-gmd
+  sources:
+  - code: FOREST-2025
+    q: '52'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A conductor is composed of seven identical copper strands, each having a radius $r$. The self-GMD of the conductor will be
+  options:
+  - label: A
+    md: $r$
+  - label: B
+    md: $2r$
+  - label: C
+    md: $2.177r$
+    correct: true
+  - label: D
+    md: $3.177r$
+  solution: |
+    **Idea:** self-GMD (GMR) is the 49th root of the product of all the distances between strands, using $r' = 0.7788r$ for a strand with itself.
+
+    **Steps:** for one centre strand with six around it, this works out to $2.177r$ **(C)**, the standard result.

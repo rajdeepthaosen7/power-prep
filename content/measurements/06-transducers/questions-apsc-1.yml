@@ -26,3 +26,33 @@
     **Note on the wording:** the LVDT on its own gives 2 mV/mm, which is not among the options. The paper means the sensitivity of the whole set-up (LVDT plus amplifier), and the official key agrees.
 
     **Also remember:** the 0 to 2 V voltmeter can then show up to 2 mm of movement.
+
+- key: forest-2025-17
+  topic: me6-transducers
+  sources:
+  - code: FOREST-2025
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range (0-2) V is connected at the output of the LVDT through an amplifier having a gain of 500. Determine the sensitivity of LVDT if the output is 2 mV.
+  options:
+  - label: A
+    md: 0.1 V/mm
+  - label: B
+    md: 0.05 V/mm
+  - label: C
+    md: 0.5 V/mm
+  - label: D
+    md: 1 V/mm
+    correct: true
+  solution: |
+    **Idea:** sensitivity is output per unit displacement.
+
+    **Steps:**
+    1. The LVDT alone gives 2 mV for 1 mm, that is 2 mV/mm (not among the options).
+    2. After the amplifier of gain 500, the set-up gives $500 \times 2$ mV $= 1$ V for 1 mm, that is 1 V/mm **(D)**, the only option that fits; the question means the sensitivity of the LVDT with its amplifier.

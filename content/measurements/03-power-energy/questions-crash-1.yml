@@ -711,9 +711,9 @@
     md: 1237.5 W to 1262.5 W
     correct: true
   - label: C
-    md: 1247.5 W to 1252.5 W
+    md: 1245.0 W to 1275.0 W
   - label: D
-    md: 1240 W to 1260 W
+    md: 1200.0 W to 1300.0 W
   solution: |
     **Idea:** Here the error is a percentage of the **true value**.
 
