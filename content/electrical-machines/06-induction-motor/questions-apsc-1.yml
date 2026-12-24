@@ -189,3 +189,85 @@
     md: AC series motor
   solution: |
     **Idea:** a shaded-pole motor is just a main winding with copper shading rings on the poles: no starting winding, no capacitor, no centrifugal switch, no commutator. It is the cheapest (and the least efficient) **(A)**, used in table fans and hair dryers.
+
+- key: aephe-2024-64
+  topic: em6-slip-power
+  sources:
+  - code: AEPHE-2024
+    q: '64'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 4-pole, 50 Hz, 400 V, three-phase induction motor is running at 1440 r.p.m. The frequency of the rotor induced e.m.f. is
+  options:
+  - label: A
+    md: 2 Hz
+    correct: true
+  - label: B
+    md: 4 Hz
+  - label: C
+    md: 1 Hz
+  - label: D
+    md: 50 Hz
+  solution: |
+    **Steps:**
+    1. $N_s = \dfrac{120 \times 50}{4} = 1500$ r.p.m.; $s = \dfrac{1500 - 1440}{1500} = 0.04$.
+    2. $f_r = sf = 0.04 \times 50 = 2$ Hz **(A)**.
+- key: aephe-2024-67
+  topic: em6-equivalent-torque
+  sources:
+  - code: AEPHE-2024
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Cogging and crawling are phenomena associated with
+  options:
+  - label: A
+    md: cage induction machines and they are essentially the same
+  - label: B
+    md: squirrel-cage induction machines, the former at a fraction of its rated speed and the latter during starting
+  - label: C
+    md: squirrel-cage induction machines, the former during starting and the latter at a fraction of its rated speed
+    correct: true
+  - label: D
+    md: wound-rotor induction machines and they are reduced by skewing, chording and distribution of windings
+  solution: |
+    **Idea:** both trouble squirrel-cage motors.
+    - **Cogging** (magnetic locking): when stator and rotor slot numbers are equal or in a bad ratio, the rotor teeth lock under the stator teeth and the motor refuses to **start**.
+    - **Crawling**: harmonic fields (mainly the 7th) make the motor settle at a low speed, about **1/7 of synchronous speed**.
+
+    So the former during starting, the latter at a fraction of rated speed **(C)**. Skewing the rotor slots reduces both.
+- key: aephe-2024-73
+  topic: em6-single-phase
+  sources:
+  - code: AEPHE-2024
+    q: '73'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a split-phase capacitor-start induction motor, a time phase difference between the currents flowing through the two windings of the stator is produced by
+  options:
+  - label: A
+    md: placing the two windings at an angle of 90° in the stator slots
+  - label: B
+    md: applying two-phase supply across the two windings
+  - label: C
+    md: introducing capacitive reactance in the auxiliary winding circuit
+    correct: true
+  - label: D
+    md: connecting the two windings in series opposition across a single-phase supply
+  solution: |
+    **Idea:** the two windings are already 90° apart in **space** (that is (A), but it gives no time shift). The capacitor in series with the starting winding makes its current lead, so the two currents are nearly 90° apart in **time** **(C)**.

@@ -55,6 +55,21 @@ def apdcl2023_40():
     save("q-apdcl2023-40", svg(370, 255, '<g transform="translate(40,0)">', *g, "</g>"))
 
 
+def aephe2024_2():
+    """2 V cell (+ at top) on the left; 2 ohm along the top; 1 A source (arrow up) and 2 ohm down to the bottom wire; terminals a, b."""
+    yt, yb, xl = 40, 150, 40
+    g = [battery_h_v(xl, yt + 25, yb - 25, plus_top=True), ln(xl, yt, xl, yt + 25), ln(xl, yb - 25, xl, yb),
+         label(xl - 18, 100, "2 V", size=12, anchor="end"), label(xl - 10, 76, "+", size=12, anchor="end"),
+         ln(xl, yt, 70, yt), zig(70, yt, 150, yt, n=6, amp=5, lead=0.12), label(110, yt - 12, "2 Ω", size=12),
+         ln(150, yt, 330, yt), dot(180, yt), dot(260, yt), dot(180, yb), dot(260, yb),
+         ln(180, yt, 180, 81), csrc(180, 95), ln(180, 109, 180, yb), label(200, 100, "1 A", size=12, anchor="start"),
+         zig(260, yt, 260, yb, n=6, amp=5, lead=0.25), label(274, 100, "2 Ω", size=12, anchor="start"),
+         ln(xl, yb, 330, yb), odot(334, yt), odot(334, yb),
+         label(346, yt + 5, "a", size=13, anchor="start", italic=True), label(346, yb + 5, "b", size=13, anchor="start", italic=True)]
+    save("q-aephe2024-2", svg(380, 180, *g))
+
+
 if __name__ == "__main__":
     aegcl2023_80()
     apdcl2023_40()
+    aephe2024_2()

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 210">
+<line x1="50.0" y1="50.0" x2="50.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="100.0" x2="50.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="119.0" x2="50.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="37.0" y1="111.0" x2="63.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="43.0" y1="119.0" x2="57.0" y2="119.0" stroke="currentColor" stroke-width="3"/>
+<line x1="50.0" y1="130.0" x2="50.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="32.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 V</text>
+<line x1="50.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="80.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="83.0" y1="50.0" x2="116.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="100.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">t = 0</text>
+<line x1="120.0" y1="50.0" x2="140.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="140.0,50.0 148.4,50.0 152.8,55.0 161.7,45.0 170.6,55.0 179.4,45.0 188.3,55.0 197.2,45.0 201.6,50.0 210.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="175.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="210.0" y1="50.0" x2="320.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="50.0" r="3" fill="currentColor"/>
+<circle cx="230.0" cy="180.0" r="3" fill="currentColor"/>
+<line x1="230.0" y1="50.0" x2="230.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="108.0" x2="230.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="219.0" y1="111.0" x2="241.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="219.0" y1="119.0" x2="241.0" y2="119.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="230.0" y1="119.0" x2="230.0" y2="122.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="122.0" x2="230.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="216.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">10 μF</text>
+<polyline points="320.0,50.0 320.0,82.5 315.0,87.9 325.0,98.8 315.0,109.6 325.0,120.4 315.0,131.2 325.0,142.1 320.0,147.5 320.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="332.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="50.0" y1="180.0" x2="320.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>

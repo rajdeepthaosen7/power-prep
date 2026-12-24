@@ -172,3 +172,91 @@
     **Steps:** $\dfrac{240 - 220}{220} \times 100 = 9.09\%$ **(D)**.
 
     **Trap:** dividing by 240 gives 8.3%, which is not an option.
+
+- key: aephe-2024-62
+  topic: em2-windings-emf
+  sources:
+  - code: AEPHE-2024
+    q: '62'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 4-pole lap-wound DC generator has a developed power of $P$ watts and a voltage of $E$ volts. Two adjacent brushes of the machine are removed as they are worn out. If the machine operates with the remaining brushes, the developed voltage and power that can be obtained from the machine are
+  options:
+  - label: A
+    md: $\dfrac E2$ volts and $\dfrac P2$ watts
+  - label: B
+    md: $E$ volts and $\dfrac P2$ watts
+    correct: true
+  - label: C
+    md: $E$ volts and $\dfrac P4$ watts
+  - label: D
+    md: $E$ volts and $P$ watts
+  solution: |
+    **Idea:** a 4-pole lap winding has 4 parallel paths and 4 brushes. Each path makes the full emf $E$.
+
+    **Steps:**
+    1. With two adjacent brushes gone, the remaining two still sit across sections that make the full emf, so the voltage stays $E$.
+    2. Now only two parallel paths deliver current (the others are idle in series loops), so the current and the power halve: $P/2$ **(B)**.
+
+    **Note:** this is GATE 1999 Q1.20 with the options in a different order.
+- key: aephe-2024-69
+  topic: em2-construction
+  sources:
+  - code: AEPHE-2024
+    q: '69'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The e.m.f. induced in the armature of a DC generator is alternating in nature but in the output circuit, DC is made available by
+  options:
+  - label: A
+    md: brush and slip-ring arrangement
+  - label: B
+    md: brush and commutator arrangement
+    correct: true
+  - label: C
+    md: diode rectifiers
+  - label: D
+    md: converter circuit
+  solution: |
+    **Idea:** each armature coil's emf reverses as it passes from one pole to the next. The commutator reverses the coil's connection to the brushes at the same moment, so the brushes always see the same polarity: a mechanical rectifier **(B)**.
+
+    **Trap:** slip rings (A) take AC out as AC; that is an alternator.
+- key: aephe-2024-72
+  topic: em2-armature-reaction
+  sources:
+  - code: AEPHE-2024
+    q: '72'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a DC machine, which of the following statements is true?
+  options:
+  - label: A
+    md: Compensating winding is used for neutralizing armature reaction while inter-pole winding is used for producing residual flux.
+  - label: B
+    md: Compensating winding is used for neutralizing armature reaction while inter-pole winding is used for improving commutation.
+    correct: true
+  - label: C
+    md: Compensating winding is used for improving commutation while inter-pole winding is used for neutralizing armature reaction.
+  - label: D
+    md: Compensating winding is used for improving commutation while inter-pole winding is used for producing residual flux.
+  solution: |
+    **Idea:**
+    - The compensating winding sits in slots in the pole faces and carries armature current the opposite way, cancelling armature reaction under the poles.
+    - Interpoles sit between the main poles and induce, in the coil being commutated, an emf that cancels its reactance voltage: better commutation.
+
+    So **(B)**.

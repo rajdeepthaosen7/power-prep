@@ -143,7 +143,7 @@
 
 - key: gate-2006-5
   topic: ef1-gauss
-  sources: [{code: GATE-2006, q: "5", marks: 1}]
+  sources: [{code: GATE-2006, q: "5", marks: 1}, {code: AEPHE-2024, q: "17", marks: 1, primary: false}]
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -507,7 +507,7 @@
 
 - key: gate-1997-1-13
   topic: ef1-potential
-  sources: [{code: GATE-1997, q: "1.13", marks: 1}]
+  sources: [{code: GATE-1997, q: "1.13", marks: 1}, {code: AEPHE-2024, q: "18", marks: 1, primary: false}]
   type: MCQ
   nature: THEORY
   difficulty: 1

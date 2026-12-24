@@ -693,6 +693,7 @@ questions:
       **Answer: (D).**
   - n: "2.21"
     marks: 2
+    also: [{code: AEPHE-2024, q: "21", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: me3-three-phase

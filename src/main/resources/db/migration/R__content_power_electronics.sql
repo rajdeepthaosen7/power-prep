@@ -64,7 +64,7 @@ INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SE
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Controlled rectifiers', 'controlled-rectifiers', 3, 'Single-phase and three-phase phase-controlled converters, inversion, overlap, input power factor and harmonics, dual converters.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'DC-DC converters (choppers)', 'dc-dc-converters', 4, 'Buck, boost and buck-boost converters, ripple and the boundary of continuous conduction, chopper classes, thyristor choppers and their commutation.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Inverters', 'inverters', 5, 'Half-bridge and full-bridge voltage source inverters, square-wave harmonics, inductive loads and feedback diodes, single-pulse and sinusoidal PWM, three-phase 180 and 120 degree conduction, grid-connected converters, current source inverters, resonant converters and UPS.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
-INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'AC voltage controllers and static VAR compensation', 'ac-controllers-svc', 6, 'Anti-parallel thyristors and the TRIAC; phase control with R and R-L loads (why control is lost below the load angle), rms output and power factor; integral cycle (on-off) control; three-phase ac controllers and soft starters; cycloconverters; the thyristor-controlled reactor, thyristor-switched capacitor, SVC and STATCOM.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
+INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'AC voltage controllers and static VAR compensation', 'ac-controllers-svc', 6, 'Single-phase and three-phase ac voltage controllers, integral cycle control, TCR and TSC.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), 'Electric drives', 'drives', 7, 'Motor-load dynamics and stability, converter-fed dc drives, induction motor drives.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 -- topics
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'power-devices'), 'Start here: what the exams ask in Power Electronics', 'pe1-exam-map', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -92,10 +92,9 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Controlling the output voltage: pulse width and PWM', 'pe5-pwm', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Three-phase inverters', 'pe5-three-phase', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'inverters'), 'Current source inverters, resonant converters and UPS', 'pe5-csi-ups', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'Single-phase ac voltage controllers: phase control', 'pe6-ac-controllers', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'Integral cycle control and three-phase ac controllers', 'pe6-integral-cycle', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'Cycloconverters', 'pe6-cycloconverter', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'Static VAR compensators: TCR, TSC and STATCOM', 'pe6-svc', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'AC voltage controllers', 'pe6-ac-controllers', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), 'Static VAR compensators', 'pe6-svc', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'ac-controllers-svc'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('ac-voltage-controllers-202', 'static-var-compensation-tcr-tsc-22');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'drives'), 'Drive dynamics and quadrants', 'pe7-dynamics', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'power-electronics'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'drives'), 'Braking and converter-fed drives', 'pe7-dc-drives', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'drives'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug IN ('drives-motor-load-dynamics-132', 'drives-converter-fed-dc-motor-135');
@@ -9083,1674 +9082,148 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="360.0" y="263.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">with no break, because the inverter was already running</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers'), 1, 'Single-phase ac voltage controllers: phase control', 'Turn the knob of a fan regulator and the fan slows down. Turn a light dimmer and the bulb glows less. Inside both is the same small circuit: an **ac voltage controller**. It does not change the frequency and it does not make dc. It simply waits a little after each zero crossing of the supply before letting the sine wave through to the load. The longer it waits, the less of each half cycle reaches the load, and the lower the rms voltage. This note builds that circuit from its two switches, follows it through one cycle with a resistor and then with an inductive load, and derives every result from what happens in each interval.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers'), 1, 'AC voltage controllers', 'A light dimmer or a fan regulator is an ac voltage controller. It does not change the frequency; it just waits a little after each zero crossing before letting the sine through. The longer it waits (the bigger α), the less of each half-cycle reaches the load and the lower the rms voltage. A cycloconverter goes one step further and builds a lower-frequency ac out of pieces of the supply wave.
 
-## What an ac voltage controller does
-<!-- exam: apsc -->
-
-Think of a garden tap that you open only for the last part of each second. Water still comes out every second (the "frequency" is the same), but less of it. An ac voltage controller does the same with each half cycle of the ac supply.
+## AC voltage controller
 
 ```definition
-An **ac voltage controller** (also called an **ac regulator**) is a converter that takes ac of a fixed rms voltage and gives ac of a **variable rms voltage** at the **same frequency**.
-- It is an ac-to-ac converter with no dc stage in between.
-- Its switches are turned off by the supply itself: each one stops conducting when its current falls to zero (natural or line commutation, as in a controlled rectifier).
-- Uses: fan regulators, light dimmers, heater (oven, furnace) control, soft starters for induction motors, and the thyristor-controlled reactor of a static VAR compensator.
+**AC voltage controller (AC regulator):** changes the rms value of AC voltage at the **same frequency**, using two thyristors in **anti-parallel** (or one **TRIAC**, which behaves like two anti-parallel SCRs).
+Uses: fan regulators, light dimmers, soft starters for induction motors, heating control.
 ```
 
-Why not just use a resistor in series, or an autotransformer? A series resistor wastes power as heat. An autotransformer is heavy, has a moving brush and cannot be changed many times a second. A pair of thyristors is small, has no moving parts, wastes almost nothing (only a volt or so across the conducting device) and can be adjusted every half cycle.
+Two methods:
+- **Phase control:** each thyristor is fired at angle α in its half-cycle; the output is a "chopped" sine.
+- **Integral-cycle (on–off) control:** whole cycles are passed or blocked; used for heaters (slow thermal loads).
 
-There are two ways to control the switches:
-- **Phase control:** in every half cycle the switch is turned on at an angle $\alpha$ after the zero crossing. This note is about phase control.
-- **Integral cycle (on-off) control:** the switch passes a few whole cycles, then blocks a few whole cycles. The next note covers it.
-
-## The switch: two SCRs in anti-parallel, or one TRIAC
-
-**The problem.** A thyristor (SCR) conducts in only one direction, from anode to cathode. But an ac load needs current in both directions: positive in one half cycle, negative in the next.
-
-**The answer.** Use **two** thyristors connected **in anti-parallel** (also called inverse-parallel or back-to-back): T1 points from the supply to the load, T2 points from the load back to the supply. Put this pair in series with the load across the supply.
-- In the **positive** half cycle the supply''s top terminal is positive. T1 is forward biased; T2 is reverse biased. When T1 gets its gate pulse at $\omega t = \alpha$, it turns on and the load gets the supply voltage.
-- In the **negative** half cycle the supply''s top terminal is negative. Now T2 is forward biased. It is fired at $\omega t = \pi + \alpha$, half a cycle after T1.
-- Each thyristor turns off by itself when its current comes back to zero (natural commutation). No extra turn-off circuit is needed, because the ac supply reverses on its own.
-
-![Single-phase ac voltage controller: the supply vs, then T1 and T2 in anti-parallel (or one TRIAC), then the load; T1 carries the positive half cycle and T2 the negative one](fig:pe6-ckt)
-
-**The TRIAC.** A TRIAC is built as two thyristors in anti-parallel on one piece of silicon, with **one** gate (Chapter 1, *The thyristor family*). It conducts in both directions and can be triggered in either half cycle by a gate pulse of either polarity. So a single TRIAC can replace the T1-T2 pair. That is why the cheap fan regulator and the light dimmer use one TRIAC (usually fired through a DIAC).
-
-But the TRIAC has limits, and they decide where it can be used:
-- It turns off only when its current falls to zero, like a thyristor. So it needs an **ac supply** to turn it off. Circuits fed from dc (choppers, inverters) need forced turn-off, which a TRIAC cannot give.
-- It is slow to recover and has a low $dv/dt$ rating. Right after it stops conducting in one direction, the voltage immediately appears in the other direction; if this voltage rises too fast, the TRIAC turns on again by itself. So it works only at low frequency (50 or 60 Hz) and with modest loads.
-- A rectifier needs current in **one** direction only; a TRIAC conducts both ways, so it cannot rectify.
-
-So a TRIAC is used only in ac-to-ac converters at mains frequency: ac voltage controllers and cycloconverters.
-
-| Switch arrangement | What it is | Turned off by | Why it is used, or not |
-|---|---|---|---|
-| Two SCRs in anti-parallel | two separate devices, two gates | the supply (current zero) | high power: each SCR is rated for large currents and voltages and can be cooled separately |
-| One TRIAC | the two SCRs in one device, one gate | the supply (current zero) | low power (fans, lamps): one device, one gate circuit, cheapest |
-| One SCR with one diode in anti-parallel | only the positive half cycle is controlled | the supply | gives unequal half cycles, so the output has a **dc component**; not used for motors or transformers |
-
-```example Worked example 1: which device behaves like two SCRs
-:::given
-Four devices: TRIAC, MOSFET, JFET, UJT.
-:::find
-The device that behaves like two SCRs.
-:::step Think of the structure
-a TRIAC is two thyristors in anti-parallel on one chip with one gate
-:::step The others
-a MOSFET and a JFET are field-effect transistors (no latching); a UJT is a trigger device that makes firing pulses
-:::answer
-**TRIAC.** (It conducts in both directions, so it is the switch of the fan regulator and the dimmer.)
-```
-
-```example Worked example 2: where a TRIAC can be used
-:::given
-The circuits: inverter, rectifier, multiquadrant chopper, cycloconverter.
-:::find
-The only one of them in which a TRIAC can be used.
-:::step How a TRIAC turns off
-only when its current falls to zero; it needs an ac supply to bring the current to zero
-:::step Rule out the dc-fed circuits
-an inverter and a chopper are fed from dc: their switches must be turned off by force, so a TRIAC cannot be used
-:::step Rule out the rectifier
-a rectifier must conduct in one direction only; a TRIAC conducts in both
-:::answer
-**The cycloconverter** (an ac-to-ac converter, line commutated). The ac voltage controller is the other such circuit.
-```
-
-## Phase control with a resistive load
-
-Let the supply be $v_s = V_m\sin\omega t$, with rms value $V_s = V_m/\sqrt2$, and let the load be a resistor $R$. Follow one cycle, interval by interval.
-
-| Interval | T1 | T2 | Load voltage $v_o$ | Voltage across the pair |
-|---|---|---|---|---|
-| $0$ to $\alpha$ | off (forward biased, but no gate pulse yet) | off (reverse biased) | 0 | the whole $v_s$ |
-| $\alpha$ to $\pi$ | **on** (fired at $\alpha$) | off | $v_s$ | 0 |
-| at $\pi$ | current $v_s/R$ falls to zero, so T1 turns off | | | |
-| $\pi$ to $\pi + \alpha$ | off | off (forward biased, waiting for its pulse) | 0 | the whole $v_s$ |
-| $\pi + \alpha$ to $2\pi$ | off | **on** | $v_s$ | 0 |
-
-Why does T1 turn off exactly at $\pi$ with a resistor? Because the current through a resistor is $v_s/R$: it falls to zero at the same instant as the voltage. Nothing stores energy to keep it going.
-
-![Resistive load: the supply (dashed) and the load voltage (blue): each half cycle is cut off for the first α; the current has the same shape, divided by R](fig:pe6-r)
-
-So the load voltage is the supply sine with the first $\alpha$ of each half cycle "chopped" away. The two halves are equal and opposite, so:
-- the output has **no dc part** (its average over a cycle is zero);
-- the output frequency is the supply frequency;
-- at $\alpha = 0$ the load gets the full sine; at $\alpha = \pi$ it gets nothing. So with a resistive load the **control range is $0 \le \alpha \le \pi$**.
-
-### The rms output voltage
-
-The rms value is the square root of the mean of $v_o^2$. Both half cycles give the same area, so one half cycle is enough:
-$$V_o^2 = \frac{1}{\pi}\int_\alpha^\pi V_m^2\sin^2\omega t\; d(\omega t)$$
-Use $\sin^2\theta = \dfrac{1 - \cos2\theta}{2}$:
-$$V_o^2 = \frac{V_m^2}{2\pi}\int_\alpha^\pi (1 - \cos2\theta)\,d\theta = \frac{V_m^2}{2\pi}\Big[\theta - \frac{\sin2\theta}{2}\Big]_\alpha^\pi = \frac{V_m^2}{2\pi}\Big[(\pi - \alpha) + \frac{\sin2\alpha}{2}\Big]$$
-(At $\theta = \pi$, $\sin2\pi = 0$; at $\theta = \alpha$ we subtract $\alpha - \frac{\sin2\alpha}{2}$.) Since $\dfrac{V_m^2}{2} = V_s^2$:
+## Resistive load
 
 ```formula
-Resistive load, phase control:
-$$V_o = V_s\sqrt{\frac{1}{\pi}\Big[(\pi - \alpha) + \frac{\sin2\alpha}{2}\Big]}$$
-Check: $\alpha = 0$ gives $V_o = V_s$ (full sine); $\alpha = \pi$ gives $V_o = 0$; $\alpha = \pi/2$ gives $V_o = V_s/\sqrt2$ (half the area of $v^2$ is left).
+$$V_{o,rms} = V_s\sqrt{\frac1\pi\left[(\pi - \alpha) + \frac{\sin2\alpha}{2}\right]}$$
+α = 0 → full voltage; α = 180° → zero. Power $P = V_{o,rms}^2/R$.
+Integral cycle control (n cycles ON out of N): $V_{o,rms} = V_s\sqrt{n/N}$.
 ```
 
-```example Worked example 3: firing at 90 degrees
+```example Phase control at 90°
 :::given
-A single-phase ac voltage controller on 230 V, 50 Hz feeds a 10 Ω resistor. Both thyristors are fired at $\alpha = 90°$.
+230 V supply, resistive load 10 Ω, α = 90°.
 :::find
-The rms load voltage and the load power.
-:::step Inside the bracket
-$(\pi - \pi/2) + \dfrac{\sin180°}{2} = \dfrac{\pi}{2} + 0$
-:::step Divide by π
-$\dfrac{1}{\pi}\cdot\dfrac{\pi}{2} = \dfrac12$
-:::step rms voltage
-$V_o = 230\sqrt{0.5} = 230 \times 0.707 = 162.6$ V
-:::step Power
-$P = \dfrac{V_o^2}{R} = \dfrac{162.6^2}{10} = \dfrac{26450}{10} = 2645$ W
+Output rms voltage and power.
+:::step $(\pi - \pi/2) + \sin180^\circ/2$
+$\pi/2$
+:::step $V_o = 230\sqrt{\frac1\pi\cdot\frac\pi2}$
+$230/\sqrt2 = 162.6$ V
+:::step $P = 162.6^2/10$
+$2645$ W
 :::answer
-**162.6 V and 2645 W.** Full power ($\alpha = 0$) would be $230^2/10 = 5290$ W: firing at 90° gives exactly half, because each half cycle keeps exactly half of its $v^2$ area.
+**162.6 V, 2.65 kW** (half the full power of 5.29 kW).
 ```
 
-```example Worked example 4: firing at 60 degrees
-:::given
-230 V supply, resistive load, $\alpha = 60° = \pi/3$.
-:::find
-The rms output voltage.
-:::step The angle part
-$\pi - \pi/3 = 2\pi/3 = 2.094$
-:::step The sine part
-$\dfrac{\sin120°}{2} = \dfrac{0.866}{2} = 0.433$
-:::step Divide by π
-$\dfrac{2.094 + 0.433}{3.1416} = \dfrac{2.527}{3.1416} = 0.804$
-:::step Square root
-$\sqrt{0.804} = 0.897$
-:::answer
-$V_o = 0.897 \times 230 = $ **206.3 V**. (Sense check: firing at 60° removes only a small, low part of each half cycle, so the rms falls only about 10 %.)
-```
+![AC voltage controller with a resistive load](fig:pe6-acvc)
 
-### Power, power factor and the ratings of each thyristor
+## R–L load
 
-**Power.** All the power goes into the resistor: $P = V_o^2/R$.
-
-**Input power factor.** The supply current is the load current, so its rms value is $I_o = V_o/R$. The supply gives volt-amperes $V_sI_o$. So
-$$\text{pf} = \frac{P}{V_sI_o} = \frac{V_o^2/R}{V_s\,V_o/R} = \frac{V_o}{V_s} = \sqrt{\frac{1}{\pi}\Big[(\pi - \alpha) + \frac{\sin2\alpha}{2}\Big]}$$
-Even though the load is a pure resistor, the power factor is **less than 1** once $\alpha > 0$. Why? The chopped current is not a sine. Its fundamental is shifted later than the voltage (the current starts late in each half cycle), and it also carries harmonics. Both lower the power factor. At $\alpha = 90°$ the pf is $0.707$.
-
-![For a resistive load: the rms output Vo/Vs and the input power factor (the same curve) fall from 1 at α = 0 to 0 at α = 180°; the power P/P_full falls as the square](fig:pe6-power)
-
-**Peak values.** For $\alpha < 90°$ the thyristor is already on when the supply reaches its peak at $\omega t = 90°$. So the load sees the full peak $V_m$, and the peak power is $V_m^2/R$, whatever $\alpha$ is (as long as $\alpha \le 90°$). For $\alpha > 90°$ the peak of the output is $V_m\sin\alpha$.
-
-**Each thyristor''s current.** Each thyristor carries one half cycle only.
-- Average: $I_{T,avg} = \dfrac{1}{2\pi}\displaystyle\int_\alpha^\pi \frac{V_m}{R}\sin\theta\,d\theta = \frac{V_m}{2\pi R}(1 + \cos\alpha)$.
-- rms: the load current''s square is shared equally by the two thyristors, so $I_{T,rms}^2 = \dfrac{I_o^2}{2}$, that is $I_{T,rms} = \dfrac{I_o}{\sqrt2}$.
-- Each thyristor must block the peak supply voltage $V_m$ in both directions (forward while waiting for its pulse, reverse while its partner conducts).
-
-```example Worked example 5: peak power with a TRIAC
-:::given
-A TRIAC controls the power to a resistive load $R = 10$ Ω from a supply $230\sqrt2\sin\omega t$, with firing angle $\alpha = \pi/4$ in each half cycle.
-:::find
-The peak power dissipation in the load.
-:::step Is the peak reached?
-the TRIAC turns on at 45°, before the supply peak at 90°, so the load sees the full peak
-:::step Peak voltage
-$V_m = 230\sqrt2 = 325.3$ V
-:::step Peak power
-$\dfrac{V_m^2}{R} = \dfrac{(230\sqrt2)^2}{10} = \dfrac{2 \times 52900}{10} = 10580$ W
-:::answer
-**10580 W.** (Do not mix it up with the average power at full conduction, $230^2/10 = 5290$ W, or the average power at 45°, about 4.8 kW.)
-```
-
-```example Worked example 6: thyristor ratings at 60 degrees
-:::given
-230 V, 50 Hz supply, $R = 10$ Ω, $\alpha = 60°$.
-:::find
-The average and rms current of each thyristor, and the input power factor.
-:::step Peak current
-$\dfrac{V_m}{R} = \dfrac{325.3}{10} = 32.53$ A
-:::step Average per thyristor
-$\dfrac{32.53}{2\pi}(1 + \cos60°) = 5.177 \times 1.5 = 7.77$ A
-:::step rms load current
-$I_o = \dfrac{V_o}{R} = \dfrac{206.3}{10} = 20.63$ A (from Worked example 4)
-:::step rms per thyristor
-$\dfrac{20.63}{\sqrt2} = 14.59$ A
-:::answer
-**7.77 A average and 14.59 A rms per thyristor; power factor $206.3/230 = 0.897$ lagging.**
-```
-
-### What the chopped wave contains
-<!-- exam: gate -->
-
-The output is not a sine, so it carries harmonics. Its two half cycles are mirror images ($v_o(\omega t + \pi) = -v_o(\omega t)$), so it has **only odd harmonics** (3rd, 5th, 7th ...), and no dc. The supply current has the same shape, so these harmonics are drawn from the supply too. The 3rd harmonic is the largest; it is largest around $\alpha = 90°$.
-
-This is the price of phase control: a lagging power factor and harmonic currents, even with a resistive load. For a heater the harmonics do no harm to the heater itself, but they flow in the supply.
-
-## Phase control with an R-L load
-
-Most loads that need ac control (fans, motors, transformers) are inductive. An inductor changes one thing: **the current in an inductor cannot change suddenly**, so it does not stop when the voltage reaches zero.
-
-Let the load be $R$ in series with $L$. Call its impedance $Z = \sqrt{R^2 + (\omega L)^2}$ and its **load angle** $\phi = \tan^{-1}\dfrac{\omega L}{R}$. If the load were connected straight to the supply, its current would be a sine lagging the voltage by $\phi$:
-$$i_{ss} = \frac{V_m}{Z}\sin(\omega t - \phi)$$
-
-**What happens when T1 is fired at $\alpha$.** Before $\alpha$ the current is zero. When T1 turns on, the load is suddenly connected to the supply. The current must start from zero (an inductor will not jump), so it is the steady sine plus a dying exponential that makes it start at zero:
-$$i(\omega t) = \frac{V_m}{Z}\Big[\sin(\omega t - \phi) - \sin(\alpha - \phi)\,e^{-(\omega t - \alpha)/\tan\phi}\Big], \qquad \alpha \le \omega t \le \beta$$
-(Check: at $\omega t = \alpha$ the bracket is $\sin(\alpha - \phi) - \sin(\alpha - \phi) = 0$. The time constant of the exponential is $L/R$; in angle it is $\omega L/R = \tan\phi$.)
-
-**Why the current goes past $\pi$.** At $\omega t = \pi$ the supply voltage is zero, but the inductor still holds energy and keeps pushing current through T1. The current flows on, against a now-negative supply voltage, until the stored energy is used up and the current reaches zero. That angle is the **extinction angle** $\beta$, and $\beta > \pi$. T1 conducts for the **conduction angle** $\gamma = \beta - \alpha$.
-
-During $\pi$ to $\beta$ the load voltage equals the supply voltage, which is now negative. So the output now contains a **negative strip** after each positive half cycle.
-
-![R-L load with α greater than φ: the current starts at zero at α, rises, and goes on past π until β; the load voltage follows the supply from α to β, including a negative strip after π; then zero until T2 fires at π + α](fig:pe6-rl)
+The current lags by the load angle $\phi = \tan^{-1}(\omega L/R)$. A thyristor keeps conducting after the voltage zero until its current falls to zero.
 
 ```remember
-With an R-L load each thyristor conducts from $\alpha$ until its current falls to zero at the extinction angle $\beta$, where $\pi < \beta$. While it conducts, $v_o = v_s$, even when $v_s$ has gone negative. This is the same "inductor keeps the current going" story as the half-wave converter of Chapter 3.
+- If **α ≤ φ**, the current is a continuous full sine wave: the output voltage is **not controllable**.
+- Control range: **φ ≤ α ≤ 180°**.
+- With gate pulses (not continuous gate signal) and α < φ, one thyristor may not fire at all → DC current, unwanted; so a **pulse train** or wide pulse is used.
 ```
 
-### Why control is lost when the firing angle is less than the load angle
-
-**Case 1: fire exactly at $\alpha = \phi$.** Now $\sin(\alpha - \phi) = 0$, so the exponential term vanishes. The current is just the steady sine $\dfrac{V_m}{Z}\sin(\omega t - \phi)$. It reaches zero at $\omega t = \pi + \phi$, so $\beta = \pi + \phi$ and T1 conducts for exactly $180°$. At that very instant, $\pi + \phi = \pi + \alpha$, T2 is fired and takes over. The load current is a **full, continuous sine**, and the load voltage is the **full supply voltage**. The controller has disappeared: it is as if the load were connected straight to the supply.
-
-**Case 2: fire later, $\alpha > \phi$.** Now the current dies out before T2 is fired ($\beta < \pi + \alpha$). There is a gap with zero current and zero load voltage. The later the firing, the bigger the gap and the lower the rms voltage. **This is the useful control range.**
-
-**Case 3: fire earlier, $\alpha < \phi$.** T1 is fired before the steady current would have started. Its current now has the exponential term with the opposite sign, and T1 conducts for **more** than 180°: $\beta > \pi + \alpha$. So when T2''s gate pulse arrives at $\pi + \alpha$, T1 is still conducting. T1''s small on-state drop is across T2, in T2''s **reverse** direction, so T2 cannot turn on.
-- **With a short gate pulse**, the pulse is over before T1 stops. T2 never fires. Only T1 conducts, once every cycle: the load current flows in one direction only and has a large **dc component**. For a motor or a transformer this is harmful (the dc saturates the iron).
-- **With a long pulse or a pulse train** (a gate signal lasting until $\pi$), T2 turns on the moment T1''s current falls to zero. The current becomes the full continuous sine again, exactly as in Case 1. The output is the full supply voltage, **whatever $\alpha$ is below $\phi$.**
-
-![α smaller than φ: with a short pulse T2 misses its turn and only T1 conducts (a one-way current with a dc part); with a pulse train T2 starts the moment T1 stops and the load gets the full sine](fig:pe6-lost)
-
-So for any $\alpha \le \phi$ the output either stays the full sine (no control) or goes wrong (dc). Changing $\alpha$ between $0$ and $\phi$ changes nothing useful.
-
-```remember
-- R-L load: the output voltage can be controlled only for $\phi \le \alpha \le \pi$. The **minimum** firing angle is the **load angle** $\phi = \tan^{-1}(\omega L/R)$.
-- For $0 \le \alpha \le \phi$ the output voltage is **not controllable**: the load gets the full sine (with a pulse train) or a harmful one-way current (with short pulses).
-- So the gates of an ac controller with an inductive load are fed a **pulse train** or a wide pulse, not a single short pulse.
-- Pure resistor: $\phi = 0$, range $0$ to $\pi$. Pure inductor: $\phi = 90°$, range $90°$ to $180°$.
-```
-
-```example Worked example 7: the minimum firing angle
+```example Minimum firing angle
 :::given
-A single-phase TRIAC-based ac voltage controller feeds a series R-L load from 230 V, 50 Hz. $R = 10$ Ω and $L = 18.37$ mH.
+R = 10 Ω, L = 18.37 mH, 50 Hz.
 :::find
-The minimum triggering angle that gives a controllable output voltage.
-:::step Reactance
-$X_L = 2\pi \times 50 \times 0.01837 = 314.16 \times 0.01837 = 5.77$ Ω
-:::step Load angle
-$\tan\phi = \dfrac{5.77}{10} = 0.577$
-:::step Which angle has tan 0.577?
-$\tan30° = \dfrac{1}{\sqrt3} = 0.577$, so $\phi = 30°$
+Minimum α for control.
+:::step $X_L = 2\pi\times50\times0.01837$
+$5.77$ Ω
+:::step $\phi = \tan^{-1}(5.77/10)$
+$30^\circ$
 :::answer
-**30°.** Below 30° the output stays the full sine; control starts at $\alpha = \phi$. (The 230 V does not matter here.)
+**α must be at least 30°.**
 ```
 
-```example Worked example 8: the range where control is lost
-:::given
-A single-phase ac voltage controller (two anti-parallel thyristors) feeds a load of $50 + j50$ Ω.
-:::find
-The range of triggering angle $\alpha$ for which the output voltage is not controllable.
-:::step Load angle
-$\phi = \tan^{-1}\dfrac{50}{50} = \tan^{-1}1 = 45°$
-:::step Apply the rule
-for $\alpha < \phi$ the output stays the full sine
-:::answer
-**$0° < \alpha < 45°$.** Control works from 45° to 180°.
-```
+## Cycloconverter
 
-```example Worked example 9: the thyristor current at the edge of control
-:::given
-A single-phase SCR-based ac regulator feeds a load of 5 Ω in series with 16 mH from 230 V, 50 Hz.
-:::find
-The largest firing angle at which the voltage across the thyristors stays zero all the time, and the rms current of each SCR at that angle.
-:::step When is the voltage across the pair always zero?
-when one of the two SCRs is always conducting: the continuous-sine case, which needs $\alpha \le \phi$; the largest such angle is $\alpha = \phi$
-:::step Reactance
-$X_L = 314.16 \times 0.016 = 5.03$ Ω
-:::step Load angle
-$\tan\phi = 5.03/5 = 1.005$, so $\phi \approx 45°$
-:::step Load current (the full sine)
-$|Z| = \sqrt{5^2 + 5.03^2} = \sqrt{50.3} = 7.09$ Ω; $I = 230/7.09 = 32.4$ A rms
-:::step Each SCR carries one half cycle
-$I_{T,rms} = \dfrac{I}{\sqrt2} = \dfrac{32.4}{1.414} = 22.9$ A
-:::answer
-**45° and about 23 A.** (Trap: 32 A is the load current; each SCR carries only half of the cycle, so divide by $\sqrt2$, not by 2.)
-```
-
-```example Worked example 10: a pure inductor as the load
-:::given
-An ac voltage controller feeds a pure inductor $L$ (no resistance).
-:::find
-The range of firing angle over which the inductor current can be controlled, and the conduction angle of each thyristor at $\alpha = 120°$.
-:::step Load angle
-$\phi = \tan^{-1}(\omega L/0) = 90°$
-:::step Control range
-$90° \le \alpha \le 180°$
-:::step Conduction with a pure inductor
-with no resistance there is no loss, so the current rises and falls symmetrically about the voltage zero at $\pi$: it dies at $\beta = 2\pi - \alpha$
-:::step Conduction angle at 120°
-$\gamma = \beta - \alpha = 2\pi - 2\alpha = 360° - 240° = 120°$
-:::answer
-**Range 90° to 180°; each thyristor conducts for 120° at α = 120°** (in general $2(\pi - \alpha)$). This circuit is the thyristor-controlled reactor of the last note of this chapter.
-```
-
-### The rms output voltage with an R-L load
-<!-- exam: gate -->
-
-While a thyristor conducts, $v_o = v_s$; so the output is the supply from $\alpha$ to $\beta$ in each half cycle. Repeat the resistive-load integral with the upper limit $\beta$ in place of $\pi$:
-$$V_o^2 = \frac{V_m^2}{2\pi}\Big[\theta - \frac{\sin2\theta}{2}\Big]_\alpha^\beta$$
-
-```formula
-R-L load ($\phi \le \alpha \le \pi$):
-$$V_o = V_s\sqrt{\frac{1}{\pi}\Big[(\beta - \alpha) + \frac{\sin2\alpha - \sin2\beta}{2}\Big]}$$
-$\beta$ comes from $\sin(\beta - \phi) = \sin(\alpha - \phi)\,e^{-(\beta - \alpha)/\tan\phi}$ (the current falls to zero). It has no neat formula: it is read from a chart or found by trial. With $\beta = \pi$ the formula becomes the resistive one; with $\beta = \pi + \alpha$ (the edge, $\alpha = \phi$) the bracket becomes $\pi$ and $V_o = V_s$.
-```
-
-```example Worked example 11: rms output when β is known
-:::given
-A 230 V ac controller feeds an R-L load with $\phi = 45°$, fired at $\alpha = 90°$. Solving the current equation gives the extinction angle $\beta = 220.9°$.
-:::find
-The rms load voltage.
-:::step Conduction angle in radians
-$\beta - \alpha = 130.9° = 2.285$ rad
-:::step The sine terms
-$\sin2\alpha = \sin180° = 0$; $\sin2\beta = \sin441.8° = \sin81.8° = 0.990$
-:::step The bracket
-$2.285 + \dfrac{0 - 0.990}{2} = 2.285 - 0.495 = 1.790$
-:::step Divide by π and take the root
-$\sqrt{1.790/3.1416} = \sqrt{0.570} = 0.755$
-:::answer
-$V_o = 0.755 \times 230 = $ **173.6 V.** (A resistor at the same 90° would get 162.6 V: the inductor keeps the thyristor on past $\pi$, so the load gets a little more.)
-```
-
-### What changes with a capacitive load
-<!-- exam: gate -->
-
-With an R-C load the current **leads** the voltage, and a capacitor behaves very differently from an inductor: it **keeps its voltage** when the thyristors are off. So when a thyristor is fired, the voltage across the R-C load jumps from the capacitor''s stored voltage to the supply voltage, and the current **jumps** (limited only by $R$). The "$\alpha \ge \phi$" rule of the R-L load does not carry over: the power is no longer the smooth falling curve of the R-L case. Ac voltage controllers are not used with capacitive loads for this reason (and a thyristor fired into a capacitor sees a large current surge). The static VAR compensator therefore **switches** its capacitors only at the right instant, never phase-controls them (last note of this chapter).
-
-```example Worked example 12: an ac controller with a capacitive load
-:::given
-Thyristor T1 is triggered at $\alpha$ and T2 at $180° + \alpha$ in each cycle of a 200 V, 50 Hz supply. The load is $10\angle{-60°}$ Ω (R and C in series). The thyristors are ideal. We want to control the load power from 0 to 2 kW.
-:::find
-The minimum range of variation of $\alpha$.
-:::step Full-conduction power
-$I = 200/10 = 20$ A; $P = VI\cos\phi = 200 \times 20 \times 0.5 = 2000$ W: so 2 kW is the power of an always-on switch
-:::step The answer the R-L rule would give
-"no control below the load angle": $\alpha$ from $60°$ to $180°$
-:::step Why that rule fails here
-the current of a capacitive load leads, so a thyristor fired at $\alpha \ge 0$ always starts late; between pulses the capacitor holds its charge, so at each firing the current jumps; worked out cycle by cycle, the power is about 3 kW at $\alpha = 0$, rises to about 4 kW near $60°$, and falls to 2 kW only near $\alpha \approx 108°$
-:::answer
-None of the usual ranges is exactly right; GATE 2020 gave marks to all for this question. The answer its setters expected is **$60°$ to $180°$**, by the R-L rule with $|\phi| = 60°$. Learn the R-L rule, and remember that it is for **lagging** (inductive) loads.
-```
+Converts AC at one frequency directly to AC at a **lower** (usually) frequency, without a DC link. Used in large, slow drives (cement mills, ship propulsion). Output frequency typically below one-third of the input.
 
 ## How the exam asks it
 
-### What APSC asks
-<!-- exam: apsc -->
-
-APSC asks the one-line facts of this note:
-- which device behaves like two SCRs in anti-parallel (the TRIAC), and where a TRIAC is used (fan regulators, dimmers, ac-to-ac only);
-- that an ac voltage controller changes the rms voltage at the **same frequency** (a cycloconverter changes the frequency: third note);
-- the minimum firing angle of an R-L load, $\phi = \tan^{-1}(\omega L/R)$, often with numbers that give 30°, 45° or 60°.
-
 ```remember
-- Two SCRs in anti-parallel, or one TRIAC; output frequency = supply frequency.
-- R load: $V_o = V_s\sqrt{\frac1\pi[(\pi - \alpha) + \frac{\sin2\alpha}{2}]}$; at 90° it is $V_s/\sqrt2$ and the power is half.
-- R-L load: control only for $\phi \le \alpha \le \pi$.
+- Two SCRs in anti-parallel (or a TRIAC); output frequency = supply frequency.
+- R load: control range of α is 0 to 180°.
+- R–L load: control works only for α > φ (load angle); for α ≤ φ the output is the full sine.
+- Cycloconverter: ac to ac at **lower** frequency directly, without a dc link.
 ```
 
-### What GATE asks
-<!-- exam: gate -->
-
-GATE asks the R-L load from every side:
-- the minimum firing angle (2024) and the range of no control (2008): both are $\phi$;
-- the thyristor rms current at the edge of control: the full sine divided by $\sqrt2$ (2014);
-- the peak power with a resistive load (2004): $V_m^2/R$ when $\alpha < 90°$;
-- what a TRIAC can be used in (1996); and once a capacitive load (2020, marks to all).
-
-```watchout
-- The minimum angle uses $\tan^{-1}(X/R)$, not $\cos^{-1}$ or $\sin^{-1}$.
-- Each thyristor''s rms current is the load rms current divided by $\sqrt2$ (half the cycle), not by 2.
-- With a resistor the power factor is $V_o/V_s$, less than 1, even though the load is resistive.
-```
+**Typical GATE-style question:** For a single-phase ac voltage controller feeding an R–L load with load angle φ, the firing angle range over which the output can be controlled is (A) 0 to π (B) φ to π (C) 0 to φ (D) π/2 to π. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers') AND cs.slug = 'main'), 'pe6-ckt', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 260">
-<g transform="translate(20,0)"><circle cx="40" cy="130" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 32.3 130 q 3.9200000000000004 -7.700000000000001 7.700000000000001 0 t 7.700000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="40.0" y1="50.0" x2="40.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="40.0" y1="144.0" x2="40.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="7.4" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="10">s</tspan></text>
-<line x1="40.0" y1="50.0" x2="100.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="100.0" y1="50.0" x2="122.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="178.0" y1="50.0" x2="200.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="122.0" y1="32.0" x2="122.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="178.0" y1="32.0" x2="178.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="122.0" cy="50.0" r="3" fill="currentColor"/>
-<circle cx="178.0" cy="50.0" r="3" fill="currentColor"/>
-<line x1="122.0" y1="32.0" x2="143.4" y2="32.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="156.6" y1="32.0" x2="178.0" y2="32.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="143.4,39.7 143.4,24.3 156.6,32.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="156.6" y1="39.7" x2="156.6" y2="24.3" stroke="currentColor" stroke-width="1.8"/><line x1="156.6" y1="24.3" x2="162.6" y2="18.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="178.0" y1="68.0" x2="156.6" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="143.4" y1="68.0" x2="122.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="156.6,60.3 156.6,75.7 143.4,68.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="143.4" y1="60.3" x2="143.4" y2="75.7" stroke="currentColor" stroke-width="1.8"/><line x1="143.4" y1="75.7" x2="137.4" y2="81.7" stroke="currentColor" stroke-width="1.5"/>
-<text x="143.5" y="10.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
-<text x="143.5" y="92.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
-<line x1="200.0" y1="50.0" x2="280.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="280.0" y1="50.0" x2="280.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
-<rect x="267.0" y="105.0" width="26.0" height="50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<line x1="280.0" y1="155.0" x2="280.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="40.0" y1="210.0" x2="280.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="298.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
-<line x1="210.0" y1="50.0" x2="240.0" y2="50.0" stroke="currentColor" stroke-width="1.3"/><polygon points="240.0,50.0 233.6,52.9 233.6,47.1" fill="currentColor"/>
-<text x="218.5" y="64.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
-<line x1="246.0" y1="165.0" x2="246.0" y2="95.0" stroke="currentColor" stroke-width="1.3"/><polygon points="246.0,95.0 248.4,100.5 243.6,100.5" fill="currentColor"/>
-<text x="226.6" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
-<circle cx="400" cy="130" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 392.3 130 q 3.9200000000000004 -7.700000000000001 7.700000000000001 0 t 7.700000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="400.0" y1="50.0" x2="400.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="400.0" y1="144.0" x2="400.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="367.4" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="10">s</tspan></text>
-<line x1="400.0" y1="50.0" x2="475.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="475.0" y1="50.0" x2="499.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="521.0" y1="50.0" x2="545.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="499.0" y1="32.0" x2="499.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="521.0" y1="32.0" x2="521.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="499.0,34.0 521.0,42.0 499.0,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="521.0,50.0 499.0,58.0 521.0,66.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="521.0" y1="66.0" x2="533.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="535.0" y="84.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">G</text>
-<text x="510.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">TRIAC</text>
-<line x1="545.0" y1="50.0" x2="640.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="640.0" y1="50.0" x2="640.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
-<rect x="627.0" y="105.0" width="26.0" height="50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<line x1="640.0" y1="155.0" x2="640.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="400.0" y1="210.0" x2="640.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="658.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
-<line x1="570.0" y1="50.0" x2="600.0" y2="50.0" stroke="currentColor" stroke-width="1.3"/><polygon points="600.0,50.0 593.6,52.9 593.6,47.1" fill="currentColor"/>
-<text x="578.5" y="64.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i<tspan baseline-shift="sub" font-size="9">o</tspan></text>
-<line x1="606.0" y1="165.0" x2="606.0" y2="95.0" stroke="currentColor" stroke-width="1.3"/><polygon points="606.0,95.0 608.4,100.5 603.6,100.5" fill="currentColor"/>
-<text x="586.6" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
-<text x="11.2" y="245.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(a) two SCRs in anti-parallel: T<tspan baseline-shift="sub" font-size="9">1</tspan> for +, T<tspan baseline-shift="sub" font-size="9">2</tspan> for −</text>
-<text x="530.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b) one TRIAC does both</text></g>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers') AND cs.slug = 'main'), 'pe6-r', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 272">
-<line x1="60.0" y1="124.6" x2="583.0" y2="124.6" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="585.0,124.6 579.0,121.6 579.0,127.6" fill="currentColor"/>
-<line x1="60.0" y1="218.0" x2="60.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="60.0,16.0 57.0,22.0 63.0,22.0" fill="currentColor"/>
-<text x="591.0" y="124.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
-<line x1="141.6" y1="121.6" x2="141.6" y2="127.6" stroke="currentColor" stroke-width="1.2"/>
-<text x="141.6" y="137.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α</text>
-<line x1="304.7" y1="121.6" x2="304.7" y2="127.6" stroke="currentColor" stroke-width="1.2"/>
-<text x="304.7" y="137.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
-<line x1="386.3" y1="121.6" x2="386.3" y2="127.6" stroke="currentColor" stroke-width="1.2"/>
-<text x="386.3" y="137.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π+α</text>
-<line x1="549.4" y1="121.6" x2="549.4" y2="127.6" stroke="currentColor" stroke-width="1.2"/>
-<text x="549.4" y="137.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
-<line x1="57.0" y1="53.0" x2="63.0" y2="53.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="54.0" y="53.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vm</text>
-<line x1="57.0" y1="196.1" x2="63.0" y2="196.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="54.0" y="196.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vm</text>
-<polyline points="60.0,124.6 61.2,123.5 62.4,122.3 63.7,121.2 64.9,120.1 66.1,119.0 67.3,117.8 68.6,116.7 69.8,115.6 71.0,114.5 72.2,113.4 73.5,112.3 74.7,111.2 75.9,110.1 77.1,109.0 78.4,107.9 79.6,106.8 80.8,105.7 82.0,104.6 83.2,103.5 84.5,102.5 85.7,101.4 86.9,100.3 88.1,99.3 89.4,98.2 90.6,97.2 91.8,96.2 93.0,95.1 94.3,94.1 95.5,93.1 96.7,92.1 97.9,91.1 99.2,90.1 100.4,89.1 101.6,88.2 102.8,87.2 104.0,86.2 105.3,85.3 106.5,84.4 107.7,83.4 108.9,82.5 110.2,81.6 111.4,80.7 112.6,79.8 113.8,79.0 115.1,78.1 116.3,77.3 117.5,76.4 118.7,75.6 120.0,74.8 121.2,74.0 122.4,73.2 123.6,72.4 124.8,71.7 126.1,70.9 127.3,70.2 128.5,69.5 129.7,68.7 131.0,68.1 132.2,67.4 133.4,66.7 134.6,66.0 135.9,65.4 137.1,64.8 138.3,64.2 139.5,63.6 140.8,63.0 142.0,62.4 143.2,61.9 144.4,61.4 145.6,60.8 146.9,60.3 148.1,59.8 149.3,59.4 150.5,58.9 151.8,58.5 153.0,58.1 154.2,57.7 155.4,57.3 156.7,56.9 157.9,56.5 159.1,56.2 160.3,55.9 161.6,55.6 162.8,55.3 164.0,55.0 165.2,54.8 166.4,54.5 167.7,54.3 168.9,54.1 170.1,53.9 171.3,53.8 172.6,53.6 173.8,53.5 175.0,53.4 176.2,53.3 177.5,53.2 178.7,53.1 179.9,53.1 181.1,53.0 182.4,53.0 183.6,53.0 184.8,53.1 186.0,53.1 187.2,53.2 188.5,53.3 189.7,53.4 190.9,53.5 192.1,53.6 193.4,53.8 194.6,53.9 195.8,54.1 197.0,54.3 198.3,54.5 199.5,54.8 200.7,55.0 201.9,55.3 203.2,55.6 204.4,55.9 205.6,56.2 206.8,56.5 208.1,56.9 209.3,57.3 210.5,57.7 211.7,58.1 212.9,58.5 214.2,58.9 215.4,59.4 216.6,59.8 217.8,60.3 219.1,60.8 220.3,61.4 221.5,61.9 222.7,62.4 224.0,63.0 225.2,63.6 226.4,64.2 227.6,64.8 228.9,65.4 230.1,66.0 231.3,66.7 232.5,67.4 233.7,68.1 235.0,68.7 236.2,69.5 237.4,70.2 238.6,70.9 239.9,71.7 241.1,72.4 242.3,73.2 243.5,74.0 244.8,74.8 246.0,75.6 247.2,76.4 248.4,77.3 249.7,78.1 250.9,79.0 252.1,79.8 253.3,80.7 254.5,81.6 255.8,82.5 257.0,83.4 258.2,84.4 259.4,85.3 260.7,86.2 261.9,87.2 263.1,88.2 264.3,89.1 265.6,90.1 266.8,91.1 268.0,92.1 269.2,93.1 270.5,94.1 271.7,95.1 272.9,96.2 274.1,97.2 275.3,98.2 276.6,99.3 277.8,100.3 279.0,101.4 280.2,102.5 281.5,103.5 282.7,104.6 283.9,105.7 285.1,106.8 286.4,107.9 287.6,109.0 288.8,110.1 290.0,111.2 291.3,112.3 292.5,113.4 293.7,114.5 294.9,115.6 296.1,116.7 297.4,117.8 298.6,119.0 299.8,120.1 301.0,121.2 302.3,122.3 303.5,123.5 304.7,124.6 305.9,125.7 307.2,126.8 308.4,127.9 309.6,129.1 310.8,130.2 312.1,131.3 313.3,132.4 314.5,133.5 315.7,134.7 316.9,135.8 318.2,136.9 319.4,138.0 320.6,139.1 321.8,140.2 323.1,141.3 324.3,142.4 325.5,143.5 326.7,144.5 328.0,145.6 329.2,146.7 330.4,147.7 331.6,148.8 332.9,149.9 334.1,150.9 335.3,152.0 336.5,153.0 337.7,154.0 339.0,155.0 340.2,156.0 341.4,157.1 342.6,158.1 343.9,159.0 345.1,160.0 346.3,161.0 347.5,162.0 348.8,162.9 350.0,163.9 351.2,164.8 352.4,165.7 353.7,166.6 354.9,167.5 356.1,168.4 357.3,169.3 358.5,170.2 359.8,171.0 361.0,171.9 362.2,172.7 363.4,173.5 364.7,174.4 365.9,175.2 367.1,176.0 368.3,176.7 369.6,177.5 370.8,178.2 372.0,179.0 373.2,179.7 374.5,180.4 375.7,181.1 376.9,181.8 378.1,182.5 379.3,183.1 380.6,183.7 381.8,184.4 383.0,185.0 384.2,185.6 385.5,186.2 386.7,186.7 387.9,187.3 389.1,187.8 390.4,188.3 391.6,188.8 392.8,189.3 394.0,189.8 395.3,190.2 396.5,190.7 397.7,191.1 398.9,191.5 400.1,191.9 401.4,192.3 402.6,192.6 403.8,193.0 405.0,193.3 406.3,193.6 407.5,193.9 408.7,194.1 409.9,194.4 411.2,194.6 412.4,194.8 413.6,195.1 414.8,195.2 416.1,195.4 417.3,195.6 418.5,195.7 419.7,195.8 420.9,195.9 422.2,196.0 423.4,196.0 424.6,196.1 425.8,196.1 427.1,196.1 428.3,196.1 429.5,196.1 430.7,196.0 432.0,196.0 433.2,195.9 434.4,195.8 435.6,195.7 436.9,195.6 438.1,195.4 439.3,195.2 440.5,195.1 441.8,194.8 443.0,194.6 444.2,194.4 445.4,194.1 446.6,193.9 447.9,193.6 449.1,193.3 450.3,193.0 451.5,192.6 452.8,192.3 454.0,191.9 455.2,191.5 456.4,191.1 457.7,190.7 458.9,190.2 460.1,189.8 461.3,189.3 462.6,188.8 463.8,188.3 465.0,187.8 466.2,187.3 467.4,186.7 468.7,186.2 469.9,185.6 471.1,185.0 472.3,184.4 473.6,183.7 474.8,183.1 476.0,182.5 477.2,181.8 478.5,181.1 479.7,180.4 480.9,179.7 482.1,179.0 483.4,178.2 484.6,177.5 485.8,176.7 487.0,176.0 488.2,175.2 489.5,174.4 490.7,173.5 491.9,172.7 493.1,171.9 494.4,171.0 495.6,170.2 496.8,169.3 498.0,168.4 499.3,167.5 500.5,166.6 501.7,165.7 502.9,164.8 504.2,163.9 505.4,162.9 506.6,162.0 507.8,161.0 509.0,160.0 510.3,159.0 511.5,158.1 512.7,157.1 513.9,156.0 515.2,155.0 516.4,154.0 517.6,153.0 518.8,152.0 520.1,150.9 521.3,149.9 522.5,148.8 523.7,147.7 525.0,146.7 526.2,145.6 527.4,144.5 528.6,143.5 529.8,142.4 531.1,141.3 532.3,140.2 533.5,139.1 534.7,138.0 536.0,136.9 537.2,135.8 538.4,134.7 539.6,133.5 540.9,132.4 542.1,131.3 543.3,130.2 544.5,129.1 545.8,127.9 547.0,126.8 548.2,125.7 549.4,124.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="60.0,124.6 61.2,124.6 62.4,124.6 63.7,124.6 64.9,124.6 66.1,124.6 67.3,124.6 68.6,124.6 69.8,124.6 71.0,124.6 72.2,124.6 73.5,124.6 74.7,124.6 75.9,124.6 77.1,124.6 78.4,124.6 79.6,124.6 80.8,124.6 82.0,124.6 83.2,124.6 84.5,124.6 85.7,124.6 86.9,124.6 88.1,124.6 89.4,124.6 90.6,124.6 91.8,124.6 93.0,124.6 94.3,124.6 95.5,124.6 96.7,124.6 97.9,124.6 99.2,124.6 100.4,124.6 101.6,124.6 102.8,124.6 104.0,124.6 105.3,124.6 106.5,124.6 107.7,124.6 108.9,124.6 110.2,124.6 111.4,124.6 112.6,124.6 113.8,124.6 115.1,124.6 116.3,124.6 117.5,124.6 118.7,124.6 120.0,124.6 121.2,124.6 122.4,124.6 123.6,124.6 124.8,124.6 126.1,124.6 127.3,124.6 128.5,124.6 129.7,124.6 131.0,124.6 132.2,124.6 133.4,124.6 134.6,124.6 135.9,124.6 137.1,124.6 138.3,124.6 139.5,124.6 140.8,124.6 142.0,62.4 143.2,61.9 144.4,61.4 145.6,60.8 146.9,60.3 148.1,59.8 149.3,59.4 150.5,58.9 151.8,58.5 153.0,58.1 154.2,57.7 155.4,57.3 156.7,56.9 157.9,56.5 159.1,56.2 160.3,55.9 161.6,55.6 162.8,55.3 164.0,55.0 165.2,54.8 166.4,54.5 167.7,54.3 168.9,54.1 170.1,53.9 171.3,53.8 172.6,53.6 173.8,53.5 175.0,53.4 176.2,53.3 177.5,53.2 178.7,53.1 179.9,53.1 181.1,53.0 182.4,53.0 183.6,53.0 184.8,53.1 186.0,53.1 187.2,53.2 188.5,53.3 189.7,53.4 190.9,53.5 192.1,53.6 193.4,53.8 194.6,53.9 195.8,54.1 197.0,54.3 198.3,54.5 199.5,54.8 200.7,55.0 201.9,55.3 203.2,55.6 204.4,55.9 205.6,56.2 206.8,56.5 208.1,56.9 209.3,57.3 210.5,57.7 211.7,58.1 212.9,58.5 214.2,58.9 215.4,59.4 216.6,59.8 217.8,60.3 219.1,60.8 220.3,61.4 221.5,61.9 222.7,62.4 224.0,63.0 225.2,63.6 226.4,64.2 227.6,64.8 228.9,65.4 230.1,66.0 231.3,66.7 232.5,67.4 233.7,68.1 235.0,68.7 236.2,69.5 237.4,70.2 238.6,70.9 239.9,71.7 241.1,72.4 242.3,73.2 243.5,74.0 244.8,74.8 246.0,75.6 247.2,76.4 248.4,77.3 249.7,78.1 250.9,79.0 252.1,79.8 253.3,80.7 254.5,81.6 255.8,82.5 257.0,83.4 258.2,84.4 259.4,85.3 260.7,86.2 261.9,87.2 263.1,88.2 264.3,89.1 265.6,90.1 266.8,91.1 268.0,92.1 269.2,93.1 270.5,94.1 271.7,95.1 272.9,96.2 274.1,97.2 275.3,98.2 276.6,99.3 277.8,100.3 279.0,101.4 280.2,102.5 281.5,103.5 282.7,104.6 283.9,105.7 285.1,106.8 286.4,107.9 287.6,109.0 288.8,110.1 290.0,111.2 291.3,112.3 292.5,113.4 293.7,114.5 294.9,115.6 296.1,116.7 297.4,117.8 298.6,119.0 299.8,120.1 301.0,121.2 302.3,122.3 303.5,123.5 304.7,124.6 305.9,124.6 307.2,124.6 308.4,124.6 309.6,124.6 310.8,124.6 312.1,124.6 313.3,124.6 314.5,124.6 315.7,124.6 316.9,124.6 318.2,124.6 319.4,124.6 320.6,124.6 321.8,124.6 323.1,124.6 324.3,124.6 325.5,124.6 326.7,124.6 328.0,124.6 329.2,124.6 330.4,124.6 331.6,124.6 332.9,124.6 334.1,124.6 335.3,124.6 336.5,124.6 337.7,124.6 339.0,124.6 340.2,124.6 341.4,124.6 342.6,124.6 343.9,124.6 345.1,124.6 346.3,124.6 347.5,124.6 348.8,124.6 350.0,124.6 351.2,124.6 352.4,124.6 353.7,124.6 354.9,124.6 356.1,124.6 357.3,124.6 358.5,124.6 359.8,124.6 361.0,124.6 362.2,124.6 363.4,124.6 364.7,124.6 365.9,124.6 367.1,124.6 368.3,124.6 369.6,124.6 370.8,124.6 372.0,124.6 373.2,124.6 374.5,124.6 375.7,124.6 376.9,124.6 378.1,124.6 379.3,124.6 380.6,124.6 381.8,124.6 383.0,124.6 384.2,124.6 385.5,124.6 386.7,186.7 387.9,187.3 389.1,187.8 390.4,188.3 391.6,188.8 392.8,189.3 394.0,189.8 395.3,190.2 396.5,190.7 397.7,191.1 398.9,191.5 400.1,191.9 401.4,192.3 402.6,192.6 403.8,193.0 405.0,193.3 406.3,193.6 407.5,193.9 408.7,194.1 409.9,194.4 411.2,194.6 412.4,194.8 413.6,195.1 414.8,195.2 416.1,195.4 417.3,195.6 418.5,195.7 419.7,195.8 420.9,195.9 422.2,196.0 423.4,196.0 424.6,196.1 425.8,196.1 427.1,196.1 428.3,196.1 429.5,196.1 430.7,196.0 432.0,196.0 433.2,195.9 434.4,195.8 435.6,195.7 436.9,195.6 438.1,195.4 439.3,195.2 440.5,195.1 441.8,194.8 443.0,194.6 444.2,194.4 445.4,194.1 446.6,193.9 447.9,193.6 449.1,193.3 450.3,193.0 451.5,192.6 452.8,192.3 454.0,191.9 455.2,191.5 456.4,191.1 457.7,190.7 458.9,190.2 460.1,189.8 461.3,189.3 462.6,188.8 463.8,188.3 465.0,187.8 466.2,187.3 467.4,186.7 468.7,186.2 469.9,185.6 471.1,185.0 472.3,184.4 473.6,183.7 474.8,183.1 476.0,182.5 477.2,181.8 478.5,181.1 479.7,180.4 480.9,179.7 482.1,179.0 483.4,178.2 484.6,177.5 485.8,176.7 487.0,176.0 488.2,175.2 489.5,174.4 490.7,173.5 491.9,172.7 493.1,171.9 494.4,171.0 495.6,170.2 496.8,169.3 498.0,168.4 499.3,167.5 500.5,166.6 501.7,165.7 502.9,164.8 504.2,163.9 505.4,162.9 506.6,162.0 507.8,161.0 509.0,160.0 510.3,159.0 511.5,158.1 512.7,157.1 513.9,156.0 515.2,155.0 516.4,154.0 517.6,153.0 518.8,152.0 520.1,150.9 521.3,149.9 522.5,148.8 523.7,147.7 525.0,146.7 526.2,145.6 527.4,144.5 528.6,143.5 529.8,142.4 531.1,141.3 532.3,140.2 533.5,139.1 534.7,138.0 536.0,136.9 537.2,135.8 538.4,134.7 539.6,133.5 540.9,132.4 542.1,131.3 543.3,130.2 544.5,129.1 545.8,127.9 547.0,126.8 548.2,125.7 549.4,124.6" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<rect x="141.6" y="35.2" width="163.1" height="175.3" fill="#2f6bff" opacity="0.12"/>
-<rect x="386.3" y="35.2" width="163.1" height="175.3" fill="#2f6bff" opacity="0.12"/>
-<text x="221.5" y="42.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">T1 on</text>
-<text x="466.2" y="42.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">T2 on</text>
-<text x="100.8" y="146.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both off</text>
-<text x="345.5" y="103.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both off</text>
-<text x="194.6" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">vo</text>
-<text x="108.9" y="63.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">vs</text>
-<text x="320.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α = 60°: the first α of each half cycle is cut away; the current io = vo/R has the same shape</text>
-</svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers') AND cs.slug = 'main'), 'pe6-power', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 290">
-<line x1="60.0" y1="234.0" x2="505.5" y2="234.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="507.5,234.0 501.5,231.0 501.5,237.0" fill="currentColor"/>
-<line x1="60.0" y1="238.0" x2="60.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="60.0,16.0 57.0,22.0 63.0,22.0" fill="currentColor"/>
-<text x="513.5" y="234.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">α (deg)</text>
-<text x="53.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<line x1="196.3" y1="231.0" x2="196.3" y2="237.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="196.3" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60</text>
-<line x1="264.4" y1="231.0" x2="264.4" y2="237.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="264.4" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90</text>
-<line x1="332.5" y1="231.0" x2="332.5" y2="237.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="332.5" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">120</text>
-<line x1="468.8" y1="231.0" x2="468.8" y2="237.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="468.8" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180</text>
-<line x1="57.0" y1="50.1" x2="63.0" y2="50.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="54.0" y="50.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
-<line x1="57.0" y1="104.0" x2="63.0" y2="104.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="54.0" y="104.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.707</text>
-<line x1="57.0" y1="142.0" x2="63.0" y2="142.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="54.0" y="142.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.5</text>
-<polyline points="60.0,50.1 61.1,50.1 62.3,50.1 63.4,50.1 64.5,50.1 65.7,50.1 66.8,50.1 67.9,50.1 69.1,50.1 70.2,50.1 71.4,50.1 72.5,50.1 73.6,50.1 74.8,50.1 75.9,50.1 77.0,50.1 78.2,50.1 79.3,50.1 80.4,50.1 81.6,50.2 82.7,50.2 83.8,50.2 85.0,50.2 86.1,50.2 87.3,50.2 88.4,50.3 89.5,50.3 90.7,50.3 91.8,50.4 92.9,50.4 94.1,50.4 95.2,50.5 96.3,50.5 97.5,50.5 98.6,50.6 99.7,50.6 100.9,50.7 102.0,50.7 103.2,50.8 104.3,50.8 105.4,50.9 106.6,50.9 107.7,51.0 108.8,51.1 110.0,51.1 111.1,51.2 112.2,51.3 113.4,51.4 114.5,51.5 115.6,51.5 116.8,51.6 117.9,51.7 119.0,51.8 120.2,51.9 121.3,52.0 122.5,52.1 123.6,52.3 124.7,52.4 125.9,52.5 127.0,52.6 128.1,52.7 129.3,52.9 130.4,53.0 131.5,53.1 132.7,53.3 133.8,53.4 134.9,53.6 136.1,53.8 137.2,53.9 138.4,54.1 139.5,54.2 140.6,54.4 141.8,54.6 142.9,54.8 144.0,55.0 145.2,55.2 146.3,55.4 147.4,55.6 148.6,55.8 149.7,56.0 150.8,56.2 152.0,56.4 153.1,56.6 154.2,56.9 155.4,57.1 156.5,57.3 157.7,57.6 158.8,57.8 159.9,58.1 161.1,58.4 162.2,58.6 163.3,58.9 164.5,59.2 165.6,59.5 166.7,59.7 167.9,60.0 169.0,60.3 170.1,60.6 171.3,60.9 172.4,61.2 173.6,61.6 174.7,61.9 175.8,62.2 177.0,62.5 178.1,62.9 179.2,63.2 180.4,63.6 181.5,63.9 182.6,64.3 183.8,64.7 184.9,65.0 186.0,65.4 187.2,65.8 188.3,66.2 189.4,66.6 190.6,67.0 191.7,67.4 192.9,67.8 194.0,68.2 195.1,68.6 196.3,69.0 197.4,69.5 198.5,69.9 199.7,70.3 200.8,70.8 201.9,71.2 203.1,71.7 204.2,72.2 205.3,72.6 206.5,73.1 207.6,73.6 208.8,74.1 209.9,74.5 211.0,75.0 212.2,75.5 213.3,76.0 214.4,76.6 215.6,77.1 216.7,77.6 217.8,78.1 219.0,78.6 220.1,79.2 221.2,79.7 222.4,80.3 223.5,80.8 224.7,81.4 225.8,81.9 226.9,82.5 228.1,83.1 229.2,83.7 230.3,84.2 231.5,84.8 232.6,85.4 233.7,86.0 234.9,86.6 236.0,87.2 237.1,87.8 238.3,88.5 239.4,89.1 240.5,89.7 241.7,90.3 242.8,91.0 244.0,91.6 245.1,92.3 246.2,92.9 247.4,93.6 248.5,94.2 249.6,94.9 250.8,95.6 251.9,96.2 253.0,96.9 254.2,97.6 255.3,98.3 256.4,99.0 257.6,99.7 258.7,100.4 259.9,101.1 261.0,101.8 262.1,102.5 263.3,103.2 264.4,103.9 265.5,104.7 266.7,105.4 267.8,106.1 268.9,106.9 270.1,107.6 271.2,108.3 272.3,109.1 273.5,109.8 274.6,110.6 275.8,111.4 276.9,112.1 278.0,112.9 279.2,113.7 280.3,114.4 281.4,115.2 282.6,116.0 283.7,116.8 284.8,117.6 286.0,118.3 287.1,119.1 288.2,119.9 289.4,120.7 290.5,121.5 291.6,122.3 292.8,123.1 293.9,123.9 295.1,124.8 296.2,125.6 297.3,126.4 298.5,127.2 299.6,128.0 300.7,128.9 301.9,129.7 303.0,130.5 304.1,131.3 305.3,132.2 306.4,133.0 307.5,133.9 308.7,134.7 309.8,135.5 311.0,136.4 312.1,137.2 313.2,138.1 314.4,138.9 315.5,139.8 316.6,140.6 317.8,141.5 318.9,142.3 320.0,143.2 321.2,144.0 322.3,144.9 323.4,145.8 324.6,146.6 325.7,147.5 326.8,148.3 328.0,149.2 329.1,150.1 330.3,150.9 331.4,151.8 332.5,152.7 333.7,153.5 334.8,154.4 335.9,155.3 337.1,156.1 338.2,157.0 339.3,157.9 340.5,158.7 341.6,159.6 342.7,160.5 343.9,161.4 345.0,162.2 346.2,163.1 347.3,164.0 348.4,164.8 349.6,165.7 350.7,166.6 351.8,167.4 353.0,168.3 354.1,169.1 355.2,170.0 356.4,170.9 357.5,171.7 358.6,172.6 359.8,173.4 360.9,174.3 362.0,175.2 363.2,176.0 364.3,176.9 365.5,177.7 366.6,178.6 367.7,179.4 368.9,180.3 370.0,181.1 371.1,181.9 372.3,182.8 373.4,183.6 374.5,184.4 375.7,185.3 376.8,186.1 377.9,186.9 379.1,187.8 380.2,188.6 381.4,189.4 382.5,190.2 383.6,191.0 384.8,191.8 385.9,192.6 387.0,193.4 388.2,194.2 389.3,195.0 390.4,195.8 391.6,196.6 392.7,197.4 393.8,198.2 395.0,199.0 396.1,199.7 397.3,200.5 398.4,201.3 399.5,202.0 400.7,202.8 401.8,203.5 402.9,204.3 404.1,205.0 405.2,205.7 406.3,206.5 407.5,207.2 408.6,207.9 409.7,208.6 410.9,209.3 412.0,210.0 413.1,210.7 414.3,211.4 415.4,212.1 416.6,212.8 417.7,213.5 418.8,214.1 420.0,214.8 421.1,215.5 422.2,216.1 423.4,216.7 424.5,217.4 425.6,218.0 426.8,218.6 427.9,219.2 429.0,219.8 430.2,220.4 431.3,221.0 432.5,221.6 433.6,222.2 434.7,222.7 435.9,223.3 437.0,223.8 438.1,224.4 439.3,224.9 440.4,225.4 441.5,225.9 442.7,226.4 443.8,226.9 444.9,227.4 446.1,227.8 447.2,228.3 448.4,228.7 449.5,229.2 450.6,229.6 451.8,230.0 452.9,230.4 454.0,230.8 455.2,231.1 456.3,231.5 457.4,231.8 458.6,232.1 459.7,232.4 460.8,232.7 462.0,233.0 463.1,233.2 464.2,233.4 465.4,233.6 466.5,233.8 467.7,233.9 468.8,234.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<polyline points="60.0,50.1 61.1,50.1 62.3,50.1 63.4,50.1 64.5,50.1 65.7,50.1 66.8,50.1 67.9,50.1 69.1,50.1 70.2,50.1 71.4,50.1 72.5,50.1 73.6,50.1 74.8,50.1 75.9,50.1 77.0,50.2 78.2,50.2 79.3,50.2 80.4,50.2 81.6,50.2 82.7,50.3 83.8,50.3 85.0,50.3 86.1,50.4 87.3,50.4 88.4,50.5 89.5,50.5 90.7,50.6 91.8,50.6 92.9,50.7 94.1,50.8 95.2,50.8 96.3,50.9 97.5,51.0 98.6,51.1 99.7,51.2 100.9,51.3 102.0,51.4 103.2,51.5 104.3,51.6 105.4,51.7 106.6,51.8 107.7,51.9 108.8,52.1 110.0,52.2 111.1,52.4 112.2,52.5 113.4,52.7 114.5,52.8 115.6,53.0 116.8,53.2 117.9,53.4 119.0,53.6 120.2,53.8 121.3,54.0 122.5,54.2 123.6,54.4 124.7,54.6 125.9,54.9 127.0,55.1 128.1,55.4 129.3,55.6 130.4,55.9 131.5,56.2 132.7,56.5 133.8,56.8 134.9,57.0 136.1,57.4 137.2,57.7 138.4,58.0 139.5,58.3 140.6,58.7 141.8,59.0 142.9,59.4 144.0,59.7 145.2,60.1 146.3,60.5 147.4,60.9 148.6,61.3 149.7,61.7 150.8,62.1 152.0,62.5 153.1,63.0 154.2,63.4 155.4,63.9 156.5,64.3 157.7,64.8 158.8,65.3 159.9,65.8 161.1,66.3 162.2,66.8 163.3,67.3 164.5,67.8 165.6,68.4 166.7,68.9 167.9,69.4 169.0,70.0 170.1,70.6 171.3,71.2 172.4,71.7 173.6,72.3 174.7,72.9 175.8,73.6 177.0,74.2 178.1,74.8 179.2,75.4 180.4,76.1 181.5,76.7 182.6,77.4 183.8,78.1 184.9,78.8 186.0,79.5 187.2,80.2 188.3,80.9 189.4,81.6 190.6,82.3 191.7,83.0 192.9,83.8 194.0,84.5 195.1,85.3 196.3,86.0 197.4,86.8 198.5,87.6 199.7,88.4 200.8,89.2 201.9,90.0 203.1,90.8 204.2,91.6 205.3,92.4 206.5,93.2 207.6,94.1 208.8,94.9 209.9,95.8 211.0,96.6 212.2,97.5 213.3,98.3 214.4,99.2 215.6,100.1 216.7,101.0 217.8,101.9 219.0,102.8 220.1,103.7 221.2,104.6 222.4,105.5 223.5,106.4 224.7,107.4 225.8,108.3 226.9,109.2 228.1,110.2 229.2,111.1 230.3,112.1 231.5,113.0 232.6,114.0 233.7,115.0 234.9,115.9 236.0,116.9 237.1,117.9 238.3,118.8 239.4,119.8 240.5,120.8 241.7,121.8 242.8,122.8 244.0,123.8 245.1,124.8 246.2,125.8 247.4,126.8 248.5,127.8 249.6,128.8 250.8,129.8 251.9,130.8 253.0,131.8 254.2,132.9 255.3,133.9 256.4,134.9 257.6,135.9 258.7,136.9 259.9,138.0 261.0,139.0 262.1,140.0 263.3,141.0 264.4,142.0 265.5,143.1 266.7,144.1 267.8,145.1 268.9,146.1 270.1,147.1 271.2,148.2 272.3,149.2 273.5,150.2 274.6,151.2 275.8,152.2 276.9,153.2 278.0,154.3 279.2,155.3 280.3,156.3 281.4,157.3 282.6,158.3 283.7,159.3 284.8,160.3 286.0,161.3 287.1,162.3 288.2,163.3 289.4,164.2 290.5,165.2 291.6,166.2 292.8,167.2 293.9,168.2 295.1,169.1 296.2,170.1 297.3,171.0 298.5,172.0 299.6,173.0 300.7,173.9 301.9,174.8 303.0,175.8 304.1,176.7 305.3,177.6 306.4,178.6 307.5,179.5 308.7,180.4 309.8,181.3 311.0,182.2 312.1,183.1 313.2,184.0 314.4,184.9 315.5,185.7 316.6,186.6 317.8,187.5 318.9,188.3 320.0,189.2 321.2,190.0 322.3,190.8 323.4,191.7 324.6,192.5 325.7,193.3 326.8,194.1 328.0,194.9 329.1,195.7 330.3,196.5 331.4,197.3 332.5,198.0 333.7,198.8 334.8,199.6 335.9,200.3 337.1,201.0 338.2,201.8 339.3,202.5 340.5,203.2 341.6,203.9 342.7,204.6 343.9,205.3 345.0,206.0 346.2,206.7 347.3,207.3 348.4,208.0 349.6,208.6 350.7,209.3 351.8,209.9 353.0,210.5 354.1,211.1 355.2,211.7 356.4,212.3 357.5,212.9 358.6,213.5 359.8,214.1 360.9,214.6 362.0,215.2 363.2,215.7 364.3,216.3 365.5,216.8 366.6,217.3 367.7,217.8 368.9,218.3 370.0,218.8 371.1,219.3 372.3,219.7 373.4,220.2 374.5,220.6 375.7,221.1 376.8,221.5 377.9,222.0 379.1,222.4 380.2,222.8 381.4,223.2 382.5,223.6 383.6,224.0 384.8,224.3 385.9,224.7 387.0,225.1 388.2,225.4 389.3,225.7 390.4,226.1 391.6,226.4 392.7,226.7 393.8,227.0 395.0,227.3 396.1,227.6 397.3,227.9 398.4,228.2 399.5,228.4 400.7,228.7 401.8,228.9 402.9,229.2 404.1,229.4 405.2,229.7 406.3,229.9 407.5,230.1 408.6,230.3 409.7,230.5 410.9,230.7 412.0,230.9 413.1,231.1 414.3,231.2 415.4,231.4 416.6,231.6 417.7,231.7 418.8,231.9 420.0,232.0 421.1,232.1 422.2,232.3 423.4,232.4 424.5,232.5 425.6,232.6 426.8,232.7 427.9,232.8 429.0,232.9 430.2,233.0 431.3,233.1 432.5,233.2 433.6,233.2 434.7,233.3 435.9,233.4 437.0,233.4 438.1,233.5 439.3,233.5 440.4,233.6 441.5,233.6 442.7,233.7 443.8,233.7 444.9,233.8 446.1,233.8 447.2,233.8 448.4,233.8 449.5,233.9 450.6,233.9 451.8,233.9 452.9,233.9 454.0,233.9 455.2,234.0 456.3,234.0 457.4,234.0 458.6,234.0 459.7,234.0 460.8,234.0 462.0,234.0 463.1,234.0 464.2,234.0 465.4,234.0 466.5,234.0 467.7,234.0 468.8,234.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
-<line x1="264.4" y1="234.0" x2="264.4" y2="104.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="60.0" y1="104.0" x2="264.4" y2="104.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="60.0" y1="142.0" x2="264.4" y2="142.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="328.0" y="101.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Vo/Vs = pf</text>
-<text x="196.3" y="132.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">P/Pfull</text>
-<text x="290.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">at α = 90°: Vo = 0.707 Vs, pf = 0.707, power = half; at α = 180°: nothing</text>
-</svg>
-', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers') AND cs.slug = 'main'), 'pe6-rl', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 282">
-<line x1="60.0" y1="129.8" x2="623.0" y2="129.8" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="625.0,129.8 619.0,126.8 619.0,132.8" fill="currentColor"/>
-<line x1="60.0" y1="228.0" x2="60.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="60.0,16.0 57.0,22.0 63.0,22.0" fill="currentColor"/>
-<text x="631.0" y="129.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
-<line x1="182.0" y1="126.8" x2="182.0" y2="132.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="182.0" y="142.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α</text>
-<line x1="304.0" y1="126.8" x2="304.0" y2="132.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="304.0" y="142.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
-<line x1="359.4" y1="126.8" x2="359.4" y2="132.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="359.4" y="142.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">β</text>
-<line x1="426.0" y1="126.8" x2="426.0" y2="132.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="426.0" y="142.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π+α</text>
-<line x1="548.0" y1="126.8" x2="548.0" y2="132.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="548.0" y="142.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
-<line x1="57.0" y1="54.4" x2="63.0" y2="54.4" stroke="currentColor" stroke-width="1.2"/>
-<text x="54.0" y="54.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vm</text>
-<polyline points="60.0,129.8 60.9,128.9 61.8,128.0 62.7,127.2 63.6,126.3 64.5,125.4 65.4,124.6 66.3,123.7 67.2,122.8 68.1,122.0 68.9,121.1 69.8,120.2 70.7,119.4 71.6,118.5 72.5,117.7 73.4,116.8 74.3,116.0 75.2,115.1 76.1,114.3 77.0,113.4 77.9,112.6 78.8,111.7 79.7,110.9 80.6,110.0 81.5,109.2 82.4,108.4 83.3,107.5 84.2,106.7 85.1,105.9 85.9,105.1 86.8,104.2 87.7,103.4 88.6,102.6 89.5,101.8 90.4,101.0 91.3,100.2 92.2,99.4 93.1,98.6 94.0,97.8 94.9,97.0 95.8,96.3 96.7,95.5 97.6,94.7 98.5,93.9 99.4,93.2 100.3,92.4 101.2,91.7 102.0,90.9 102.9,90.2 103.8,89.4 104.7,88.7 105.6,88.0 106.5,87.3 107.4,86.6 108.3,85.8 109.2,85.1 110.1,84.4 111.0,83.8 111.9,83.1 112.8,82.4 113.7,81.7 114.6,81.1 115.5,80.4 116.4,79.7 117.3,79.1 118.2,78.5 119.0,77.8 119.9,77.2 120.8,76.6 121.7,76.0 122.6,75.4 123.5,74.8 124.4,74.2 125.3,73.6 126.2,73.0 127.1,72.4 128.0,71.9 128.9,71.3 129.8,70.8 130.7,70.3 131.6,69.7 132.5,69.2 133.4,68.7 134.3,68.2 135.2,67.7 136.0,67.2 136.9,66.7 137.8,66.2 138.7,65.8 139.6,65.3 140.5,64.9 141.4,64.4 142.3,64.0 143.2,63.6 144.1,63.2 145.0,62.8 145.9,62.4 146.8,62.0 147.7,61.6 148.6,61.3 149.5,60.9 150.4,60.6 151.3,60.2 152.2,59.9 153.0,59.6 153.9,59.3 154.8,58.9 155.7,58.7 156.6,58.4 157.5,58.1 158.4,57.8 159.3,57.6 160.2,57.3 161.1,57.1 162.0,56.9 162.9,56.7 163.8,56.4 164.7,56.3 165.6,56.1 166.5,55.9 167.4,55.7 168.3,55.6 169.1,55.4 170.0,55.3 170.9,55.1 171.8,55.0 172.7,54.9 173.6,54.8 174.5,54.7 175.4,54.7 176.3,54.6 177.2,54.5 178.1,54.5 179.0,54.4 179.9,54.4 180.8,54.4 181.7,54.4 182.6,54.4 183.5,54.4 184.4,54.4 185.3,54.5 186.1,54.5 187.0,54.5 187.9,54.6 188.8,54.7 189.7,54.8 190.6,54.8 191.5,54.9 192.4,55.1 193.3,55.2 194.2,55.3 195.1,55.5 196.0,55.6 196.9,55.8 197.8,55.9 198.7,56.1 199.6,56.3 200.5,56.5 201.4,56.7 202.3,56.9 203.1,57.2 204.0,57.4 204.9,57.6 205.8,57.9 206.7,58.2 207.6,58.4 208.5,58.7 209.4,59.0 210.3,59.3 211.2,59.6 212.1,60.0 213.0,60.3 213.9,60.6 214.8,61.0 215.7,61.4 216.6,61.7 217.5,62.1 218.4,62.5 219.3,62.9 220.1,63.3 221.0,63.7 221.9,64.1 222.8,64.6 223.7,65.0 224.6,65.5 225.5,65.9 226.4,66.4 227.3,66.8 228.2,67.3 229.1,67.8 230.0,68.3 230.9,68.8 231.8,69.3 232.7,69.9 233.6,70.4 234.5,70.9 235.4,71.5 236.2,72.0 237.1,72.6 238.0,73.2 238.9,73.7 239.8,74.3 240.7,74.9 241.6,75.5 242.5,76.1 243.4,76.7 244.3,77.4 245.2,78.0 246.1,78.6 247.0,79.3 247.9,79.9 248.8,80.6 249.7,81.2 250.6,81.9 251.5,82.6 252.4,83.3 253.2,83.9 254.1,84.6 255.0,85.3 255.9,86.0 256.8,86.7 257.7,87.5 258.6,88.2 259.5,88.9 260.4,89.6 261.3,90.4 262.2,91.1 263.1,91.9 264.0,92.6 264.9,93.4 265.8,94.1 266.7,94.9 267.6,95.7 268.5,96.5 269.4,97.2 270.2,98.0 271.1,98.8 272.0,99.6 272.9,100.4 273.8,101.2 274.7,102.0 275.6,102.8 276.5,103.6 277.4,104.5 278.3,105.3 279.2,106.1 280.1,106.9 281.0,107.8 281.9,108.6 282.8,109.4 283.7,110.3 284.6,111.1 285.5,111.9 286.4,112.8 287.2,113.6 288.1,114.5 289.0,115.3 289.9,116.2 290.8,117.0 291.7,117.9 292.6,118.8 293.5,119.6 294.4,120.5 295.3,121.3 296.2,122.2 297.1,123.1 298.0,123.9 298.9,124.8 299.8,125.7 300.7,126.5 301.6,127.4 302.5,128.3 303.3,129.1 304.2,130.0 305.1,130.9 306.0,131.7 306.9,132.6 307.8,133.5 308.7,134.3 309.6,135.2 310.5,136.1 311.4,136.9 312.3,137.8 313.2,138.7 314.1,139.5 315.0,140.4 315.9,141.2 316.8,142.1 317.7,143.0 318.6,143.8 319.5,144.7 320.3,145.5 321.2,146.4 322.1,147.2 323.0,148.1 323.9,148.9 324.8,149.7 325.7,150.6 326.6,151.4 327.5,152.2 328.4,153.1 329.3,153.9 330.2,154.7 331.1,155.5 332.0,156.3 332.9,157.2 333.8,158.0 334.7,158.8 335.6,159.6 336.5,160.4 337.3,161.2 338.2,161.9 339.1,162.7 340.0,163.5 340.9,164.3 341.8,165.0 342.7,165.8 343.6,166.6 344.5,167.3 345.4,168.1 346.3,168.8 347.2,169.6 348.1,170.3 349.0,171.0 349.9,171.7 350.8,172.5 351.7,173.2 352.6,173.9 353.5,174.6 354.3,175.3 355.2,176.0 356.1,176.7 357.0,177.3 357.9,178.0 358.8,178.7 359.7,179.3 360.6,180.0 361.5,180.6 362.4,181.3 363.3,181.9 364.2,182.5 365.1,183.1 366.0,183.7 366.9,184.3 367.8,184.9 368.7,185.5 369.6,186.1 370.4,186.7 371.3,187.2 372.2,187.8 373.1,188.4 374.0,188.9 374.9,189.4 375.8,190.0 376.7,190.5 377.6,191.0 378.5,191.5 379.4,192.0 380.3,192.5 381.2,192.9 382.1,193.4 383.0,193.9 383.9,194.3 384.8,194.8 385.7,195.2 386.6,195.6 387.4,196.1 388.3,196.5 389.2,196.9 390.1,197.3 391.0,197.6 391.9,198.0 392.8,198.4 393.7,198.7 394.6,199.1 395.5,199.4 396.4,199.7 397.3,200.1 398.2,200.4 399.1,200.7 400.0,201.0 400.9,201.2 401.8,201.5 402.7,201.8 403.6,202.0 404.4,202.3 405.3,202.5 406.2,202.7 407.1,202.9 408.0,203.1 408.9,203.3 409.8,203.5 410.7,203.7 411.6,203.9 412.5,204.0 413.4,204.2 414.3,204.3 415.2,204.4 416.1,204.5 417.0,204.6 417.9,204.7 418.8,204.8 419.7,204.9 420.6,205.0 421.4,205.0 422.3,205.1 423.2,205.1 424.1,205.1 425.0,205.1 425.9,205.2 426.8,205.1 427.7,205.1 428.6,205.1 429.5,205.1 430.4,205.0 431.3,205.0 432.2,204.9 433.1,204.8 434.0,204.8 434.9,204.7 435.8,204.6 436.7,204.4 437.5,204.3 438.4,204.2 439.3,204.0 440.2,203.9 441.1,203.7 442.0,203.6 442.9,203.4 443.8,203.2 444.7,203.0 445.6,202.8 446.5,202.5 447.4,202.3 448.3,202.1 449.2,201.8 450.1,201.6 451.0,201.3 451.9,201.0 452.8,200.7 453.7,200.4 454.5,200.1 455.4,199.8 456.3,199.5 457.2,199.1 458.1,198.8 459.0,198.4 459.9,198.1 460.8,197.7 461.7,197.3 462.6,196.9 463.5,196.5 464.4,196.1 465.3,195.7 466.2,195.3 467.1,194.9 468.0,194.4 468.9,194.0 469.8,193.5 470.7,193.0 471.5,192.6 472.4,192.1 473.3,191.6 474.2,191.1 475.1,190.6 476.0,190.1 476.9,189.5 477.8,189.0 478.7,188.5 479.6,187.9 480.5,187.3 481.4,186.8 482.3,186.2 483.2,185.6 484.1,185.0 485.0,184.5 485.9,183.8 486.8,183.2 487.7,182.6 488.5,182.0 489.4,181.4 490.3,180.7 491.2,180.1 492.1,179.4 493.0,178.8 493.9,178.1 494.8,177.5 495.7,176.8 496.6,176.1 497.5,175.4 498.4,174.7 499.3,174.0 500.2,173.3 501.1,172.6 502.0,171.9 502.9,171.2 503.8,170.4 504.6,169.7 505.5,169.0 506.4,168.2 507.3,167.5 508.2,166.7 509.1,165.9 510.0,165.2 510.9,164.4 511.8,163.6 512.7,162.9 513.6,162.1 514.5,161.3 515.4,160.5 516.3,159.7 517.2,158.9 518.1,158.1 519.0,157.3 519.9,156.5 520.8,155.7 521.6,154.9 522.5,154.0 523.4,153.2 524.3,152.4 525.2,151.6 526.1,150.7 527.0,149.9 527.9,149.1 528.8,148.2 529.7,147.4 530.6,146.5 531.5,145.7 532.4,144.8 533.3,144.0 534.2,143.1 535.1,142.3 536.0,141.4 536.9,140.5 537.8,139.7 538.6,138.8 539.5,138.0 540.4,137.1 541.3,136.2 542.2,135.4 543.1,134.5 544.0,133.6 544.9,132.8 545.8,131.9 546.7,131.0 547.6,130.2 548.5,129.3 549.4,128.4 550.3,127.6 551.2,126.7 552.1,125.8 553.0,125.0 553.9,124.1 554.8,123.2 555.6,122.4 556.5,121.5 557.4,120.6 558.3,119.8 559.2,118.9 560.1,118.1 561.0,117.2 561.9,116.3 562.8,115.5 563.7,114.6 564.6,113.8 565.5,112.9 566.4,112.1 567.3,111.3 568.2,110.4 569.1,109.6 570.0,108.7 570.9,107.9 571.7,107.1 572.6,106.2 573.5,105.4 574.4,104.6 575.3,103.8 576.2,103.0 577.1,102.2 578.0,101.4 578.9,100.6 579.8,99.8 580.7,99.0 581.6,98.2 582.5,97.4 583.4,96.6 584.3,95.8 585.2,95.1 586.1,94.3 587.0,93.5 587.9,92.8 588.7,92.0 589.6,91.3 590.5,90.5 591.4,89.8 592.3,89.0 593.2,88.3 594.1,87.6 595.0,86.9 595.9,86.2 596.8,85.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="60.0,129.8 60.9,128.9 61.8,128.0 62.7,127.2 63.6,126.3 64.5,125.4 65.4,124.6 66.3,123.7 67.2,122.8 68.1,122.0 68.9,121.1 69.8,120.2 70.7,119.4 71.6,118.5 72.5,117.7 73.4,116.8 74.3,116.0 75.2,115.1 76.1,114.3 77.0,113.4 77.9,112.6 78.8,111.7 79.7,110.9 80.6,110.0 81.5,109.2 82.4,108.4 83.3,107.5 84.2,106.7 85.1,105.9 85.9,105.1 86.8,104.2 87.7,103.4 88.6,102.6 89.5,101.8 90.4,101.0 91.3,100.2 92.2,99.4 93.1,98.6 94.0,97.8 94.9,97.0 95.8,96.3 96.7,95.5 97.6,94.7 98.5,93.9 99.4,93.2 100.3,92.4 101.2,91.7 102.0,90.9 102.9,90.2 103.8,89.4 104.7,88.7 105.6,88.0 106.5,87.3 107.4,86.6 108.3,85.8 109.2,85.1 110.1,84.4 111.0,83.8 111.9,83.1 112.8,82.4 113.7,81.7 114.6,81.1 115.5,129.8 116.4,129.8 117.3,129.8 118.2,129.8 119.0,129.8 119.9,129.8 120.8,129.8 121.7,129.8 122.6,129.8 123.5,129.8 124.4,129.8 125.3,129.8 126.2,129.8 127.1,129.8 128.0,129.8 128.9,129.8 129.8,129.8 130.7,129.8 131.6,129.8 132.5,129.8 133.4,129.8 134.3,129.8 135.2,129.8 136.0,129.8 136.9,129.8 137.8,129.8 138.7,129.8 139.6,129.8 140.5,129.8 141.4,129.8 142.3,129.8 143.2,129.8 144.1,129.8 145.0,129.8 145.9,129.8 146.8,129.8 147.7,129.8 148.6,129.8 149.5,129.8 150.4,129.8 151.3,129.8 152.2,129.8 153.0,129.8 153.9,129.8 154.8,129.8 155.7,129.8 156.6,129.8 157.5,129.8 158.4,129.8 159.3,129.8 160.2,129.8 161.1,129.8 162.0,129.8 162.9,129.8 163.8,129.8 164.7,129.8 165.6,129.8 166.5,129.8 167.4,129.8 168.3,129.8 169.1,129.8 170.0,129.8 170.9,129.8 171.8,129.8 172.7,129.8 173.6,129.8 174.5,129.8 175.4,129.8 176.3,129.8 177.2,129.8 178.1,129.8 179.0,129.8 179.9,129.8 180.8,129.8 181.7,129.8 182.6,54.4 183.5,54.4 184.4,54.4 185.3,54.5 186.1,54.5 187.0,54.5 187.9,54.6 188.8,54.7 189.7,54.8 190.6,54.8 191.5,54.9 192.4,55.1 193.3,55.2 194.2,55.3 195.1,55.5 196.0,55.6 196.9,55.8 197.8,55.9 198.7,56.1 199.6,56.3 200.5,56.5 201.4,56.7 202.3,56.9 203.1,57.2 204.0,57.4 204.9,57.6 205.8,57.9 206.7,58.2 207.6,58.4 208.5,58.7 209.4,59.0 210.3,59.3 211.2,59.6 212.1,60.0 213.0,60.3 213.9,60.6 214.8,61.0 215.7,61.4 216.6,61.7 217.5,62.1 218.4,62.5 219.3,62.9 220.1,63.3 221.0,63.7 221.9,64.1 222.8,64.6 223.7,65.0 224.6,65.5 225.5,65.9 226.4,66.4 227.3,66.8 228.2,67.3 229.1,67.8 230.0,68.3 230.9,68.8 231.8,69.3 232.7,69.9 233.6,70.4 234.5,70.9 235.4,71.5 236.2,72.0 237.1,72.6 238.0,73.2 238.9,73.7 239.8,74.3 240.7,74.9 241.6,75.5 242.5,76.1 243.4,76.7 244.3,77.4 245.2,78.0 246.1,78.6 247.0,79.3 247.9,79.9 248.8,80.6 249.7,81.2 250.6,81.9 251.5,82.6 252.4,83.3 253.2,83.9 254.1,84.6 255.0,85.3 255.9,86.0 256.8,86.7 257.7,87.5 258.6,88.2 259.5,88.9 260.4,89.6 261.3,90.4 262.2,91.1 263.1,91.9 264.0,92.6 264.9,93.4 265.8,94.1 266.7,94.9 267.6,95.7 268.5,96.5 269.4,97.2 270.2,98.0 271.1,98.8 272.0,99.6 272.9,100.4 273.8,101.2 274.7,102.0 275.6,102.8 276.5,103.6 277.4,104.5 278.3,105.3 279.2,106.1 280.1,106.9 281.0,107.8 281.9,108.6 282.8,109.4 283.7,110.3 284.6,111.1 285.5,111.9 286.4,112.8 287.2,113.6 288.1,114.5 289.0,115.3 289.9,116.2 290.8,117.0 291.7,117.9 292.6,118.8 293.5,119.6 294.4,120.5 295.3,121.3 296.2,122.2 297.1,123.1 298.0,123.9 298.9,124.8 299.8,125.7 300.7,126.5 301.6,127.4 302.5,128.3 303.3,129.1 304.2,130.0 305.1,130.9 306.0,131.7 306.9,132.6 307.8,133.5 308.7,134.3 309.6,135.2 310.5,136.1 311.4,136.9 312.3,137.8 313.2,138.7 314.1,139.5 315.0,140.4 315.9,141.2 316.8,142.1 317.7,143.0 318.6,143.8 319.5,144.7 320.3,145.5 321.2,146.4 322.1,147.2 323.0,148.1 323.9,148.9 324.8,149.7 325.7,150.6 326.6,151.4 327.5,152.2 328.4,153.1 329.3,153.9 330.2,154.7 331.1,155.5 332.0,156.3 332.9,157.2 333.8,158.0 334.7,158.8 335.6,159.6 336.5,160.4 337.3,161.2 338.2,161.9 339.1,162.7 340.0,163.5 340.9,164.3 341.8,165.0 342.7,165.8 343.6,166.6 344.5,167.3 345.4,168.1 346.3,168.8 347.2,169.6 348.1,170.3 349.0,171.0 349.9,171.7 350.8,172.5 351.7,173.2 352.6,173.9 353.5,174.6 354.3,175.3 355.2,176.0 356.1,176.7 357.0,177.3 357.9,178.0 358.8,178.7 359.7,129.8 360.6,129.8 361.5,129.8 362.4,129.8 363.3,129.8 364.2,129.8 365.1,129.8 366.0,129.8 366.9,129.8 367.8,129.8 368.7,129.8 369.6,129.8 370.4,129.8 371.3,129.8 372.2,129.8 373.1,129.8 374.0,129.8 374.9,129.8 375.8,129.8 376.7,129.8 377.6,129.8 378.5,129.8 379.4,129.8 380.3,129.8 381.2,129.8 382.1,129.8 383.0,129.8 383.9,129.8 384.8,129.8 385.7,129.8 386.6,129.8 387.4,129.8 388.3,129.8 389.2,129.8 390.1,129.8 391.0,129.8 391.9,129.8 392.8,129.8 393.7,129.8 394.6,129.8 395.5,129.8 396.4,129.8 397.3,129.8 398.2,129.8 399.1,129.8 400.0,129.8 400.9,129.8 401.8,129.8 402.7,129.8 403.6,129.8 404.4,129.8 405.3,129.8 406.2,129.8 407.1,129.8 408.0,129.8 408.9,129.8 409.8,129.8 410.7,129.8 411.6,129.8 412.5,129.8 413.4,129.8 414.3,129.8 415.2,129.8 416.1,129.8 417.0,129.8 417.9,129.8 418.8,129.8 419.7,129.8 420.6,129.8 421.4,129.8 422.3,129.8 423.2,129.8 424.1,129.8 425.0,129.8 425.9,129.8 426.8,205.1 427.7,205.1 428.6,205.1 429.5,205.1 430.4,205.0 431.3,205.0 432.2,204.9 433.1,204.8 434.0,204.8 434.9,204.7 435.8,204.6 436.7,204.4 437.5,204.3 438.4,204.2 439.3,204.0 440.2,203.9 441.1,203.7 442.0,203.6 442.9,203.4 443.8,203.2 444.7,203.0 445.6,202.8 446.5,202.5 447.4,202.3 448.3,202.1 449.2,201.8 450.1,201.6 451.0,201.3 451.9,201.0 452.8,200.7 453.7,200.4 454.5,200.1 455.4,199.8 456.3,199.5 457.2,199.1 458.1,198.8 459.0,198.4 459.9,198.1 460.8,197.7 461.7,197.3 462.6,196.9 463.5,196.5 464.4,196.1 465.3,195.7 466.2,195.3 467.1,194.9 468.0,194.4 468.9,194.0 469.8,193.5 470.7,193.0 471.5,192.6 472.4,192.1 473.3,191.6 474.2,191.1 475.1,190.6 476.0,190.1 476.9,189.5 477.8,189.0 478.7,188.5 479.6,187.9 480.5,187.3 481.4,186.8 482.3,186.2 483.2,185.6 484.1,185.0 485.0,184.5 485.9,183.8 486.8,183.2 487.7,182.6 488.5,182.0 489.4,181.4 490.3,180.7 491.2,180.1 492.1,179.4 493.0,178.8 493.9,178.1 494.8,177.5 495.7,176.8 496.6,176.1 497.5,175.4 498.4,174.7 499.3,174.0 500.2,173.3 501.1,172.6 502.0,171.9 502.9,171.2 503.8,170.4 504.6,169.7 505.5,169.0 506.4,168.2 507.3,167.5 508.2,166.7 509.1,165.9 510.0,165.2 510.9,164.4 511.8,163.6 512.7,162.9 513.6,162.1 514.5,161.3 515.4,160.5 516.3,159.7 517.2,158.9 518.1,158.1 519.0,157.3 519.9,156.5 520.8,155.7 521.6,154.9 522.5,154.0 523.4,153.2 524.3,152.4 525.2,151.6 526.1,150.7 527.0,149.9 527.9,149.1 528.8,148.2 529.7,147.4 530.6,146.5 531.5,145.7 532.4,144.8 533.3,144.0 534.2,143.1 535.1,142.3 536.0,141.4 536.9,140.5 537.8,139.7 538.6,138.8 539.5,138.0 540.4,137.1 541.3,136.2 542.2,135.4 543.1,134.5 544.0,133.6 544.9,132.8 545.8,131.9 546.7,131.0 547.6,130.2 548.5,129.3 549.4,128.4 550.3,127.6 551.2,126.7 552.1,125.8 553.0,125.0 553.9,124.1 554.8,123.2 555.6,122.4 556.5,121.5 557.4,120.6 558.3,119.8 559.2,118.9 560.1,118.1 561.0,117.2 561.9,116.3 562.8,115.5 563.7,114.6 564.6,113.8 565.5,112.9 566.4,112.1 567.3,111.3 568.2,110.4 569.1,109.6 570.0,108.7 570.9,107.9 571.7,107.1 572.6,106.2 573.5,105.4 574.4,104.6 575.3,103.8 576.2,103.0 577.1,102.2 578.0,101.4 578.9,100.6 579.8,99.8 580.7,99.0 581.6,98.2 582.5,97.4 583.4,96.6 584.3,95.8 585.2,95.1 586.1,94.3 587.0,93.5 587.9,92.8 588.7,92.0 589.6,91.3 590.5,90.5 591.4,89.8 592.3,89.0 593.2,88.3 594.1,87.6 595.0,86.9 595.9,86.2 596.8,85.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<polyline points="60.0,159.3 60.9,159.0 61.8,158.6 62.7,158.3 63.6,157.9 64.5,157.6 65.4,157.2 66.3,156.8 67.2,156.4 68.1,156.0 68.9,155.6 69.8,155.2 70.7,154.8 71.6,154.4 72.5,154.0 73.4,153.6 74.3,153.2 75.2,152.7 76.1,152.3 77.0,151.9 77.9,151.4 78.8,151.0 79.7,150.5 80.6,150.1 81.5,149.6 82.4,149.1 83.3,148.7 84.2,148.2 85.1,147.7 85.9,147.2 86.8,146.7 87.7,146.3 88.6,145.8 89.5,145.3 90.4,144.8 91.3,144.3 92.2,143.8 93.1,143.3 94.0,142.7 94.9,142.2 95.8,141.7 96.7,141.2 97.6,140.7 98.5,140.1 99.4,139.6 100.3,139.1 101.2,138.5 102.0,138.0 102.9,137.5 103.8,136.9 104.7,136.4 105.6,135.8 106.5,135.3 107.4,134.7 108.3,134.2 109.2,133.6 110.1,133.1 111.0,132.5 111.9,132.0 112.8,131.4 113.7,130.8 114.6,130.3 115.5,129.8 116.4,129.8 117.3,129.8 118.2,129.8 119.0,129.8 119.9,129.8 120.8,129.8 121.7,129.8 122.6,129.8 123.5,129.8 124.4,129.8 125.3,129.8 126.2,129.8 127.1,129.8 128.0,129.8 128.9,129.8 129.8,129.8 130.7,129.8 131.6,129.8 132.5,129.8 133.4,129.8 134.3,129.8 135.2,129.8 136.0,129.8 136.9,129.8 137.8,129.8 138.7,129.8 139.6,129.8 140.5,129.8 141.4,129.8 142.3,129.8 143.2,129.8 144.1,129.8 145.0,129.8 145.9,129.8 146.8,129.8 147.7,129.8 148.6,129.8 149.5,129.8 150.4,129.8 151.3,129.8 152.2,129.8 153.0,129.8 153.9,129.8 154.8,129.8 155.7,129.8 156.6,129.8 157.5,129.8 158.4,129.8 159.3,129.8 160.2,129.8 161.1,129.8 162.0,129.8 162.9,129.8 163.8,129.8 164.7,129.8 165.6,129.8 166.5,129.8 167.4,129.8 168.3,129.8 169.1,129.8 170.0,129.8 170.9,129.8 171.8,129.8 172.7,129.8 173.6,129.8 174.5,129.8 175.4,129.8 176.3,129.8 177.2,129.8 178.1,129.8 179.0,129.8 179.9,129.8 180.8,129.8 181.7,129.8 182.6,129.2 183.5,128.4 184.4,127.5 185.3,126.7 186.1,125.9 187.0,125.1 187.9,124.3 188.8,123.5 189.7,122.7 190.6,121.9 191.5,121.2 192.4,120.4 193.3,119.7 194.2,119.0 195.1,118.2 196.0,117.5 196.9,116.8 197.8,116.1 198.7,115.5 199.6,114.8 200.5,114.1 201.4,113.5 202.3,112.8 203.1,112.2 204.0,111.6 204.9,111.0 205.8,110.4 206.7,109.8 207.6,109.2 208.5,108.6 209.4,108.1 210.3,107.5 211.2,107.0 212.1,106.5 213.0,105.9 213.9,105.4 214.8,104.9 215.7,104.4 216.6,103.9 217.5,103.5 218.4,103.0 219.3,102.5 220.1,102.1 221.0,101.7 221.9,101.2 222.8,100.8 223.7,100.4 224.6,100.0 225.5,99.6 226.4,99.3 227.3,98.9 228.2,98.5 229.1,98.2 230.0,97.9 230.9,97.5 231.8,97.2 232.7,96.9 233.6,96.6 234.5,96.3 235.4,96.0 236.2,95.8 237.1,95.5 238.0,95.2 238.9,95.0 239.8,94.8 240.7,94.5 241.6,94.3 242.5,94.1 243.4,93.9 244.3,93.7 245.2,93.6 246.1,93.4 247.0,93.2 247.9,93.1 248.8,92.9 249.7,92.8 250.6,92.7 251.5,92.6 252.4,92.5 253.2,92.4 254.1,92.3 255.0,92.2 255.9,92.1 256.8,92.1 257.7,92.0 258.6,92.0 259.5,91.9 260.4,91.9 261.3,91.9 262.2,91.9 263.1,91.9 264.0,91.9 264.9,91.9 265.8,91.9 266.7,92.0 267.6,92.0 268.5,92.1 269.4,92.1 270.2,92.2 271.1,92.3 272.0,92.4 272.9,92.4 273.8,92.5 274.7,92.6 275.6,92.8 276.5,92.9 277.4,93.0 278.3,93.2 279.2,93.3 280.1,93.5 281.0,93.6 281.9,93.8 282.8,94.0 283.7,94.1 284.6,94.3 285.5,94.5 286.4,94.7 287.2,95.0 288.1,95.2 289.0,95.4 289.9,95.6 290.8,95.9 291.7,96.1 292.6,96.4 293.5,96.6 294.4,96.9 295.3,97.2 296.2,97.5 297.1,97.8 298.0,98.1 298.9,98.4 299.8,98.7 300.7,99.0 301.6,99.3 302.5,99.6 303.3,100.0 304.2,100.3 305.1,100.7 306.0,101.0 306.9,101.4 307.8,101.7 308.7,102.1 309.6,102.5 310.5,102.8 311.4,103.2 312.3,103.6 313.2,104.0 314.1,104.4 315.0,104.8 315.9,105.2 316.8,105.6 317.7,106.1 318.6,106.5 319.5,106.9 320.3,107.4 321.2,107.8 322.1,108.2 323.0,108.7 323.9,109.1 324.8,109.6 325.7,110.1 326.6,110.5 327.5,111.0 328.4,111.5 329.3,112.0 330.2,112.4 331.1,112.9 332.0,113.4 332.9,113.9 333.8,114.4 334.7,114.9 335.6,115.4 336.5,115.9 337.3,116.4 338.2,116.9 339.1,117.5 340.0,118.0 340.9,118.5 341.8,119.0 342.7,119.5 343.6,120.1 344.5,120.6 345.4,121.1 346.3,121.7 347.2,122.2 348.1,122.8 349.0,123.3 349.9,123.9 350.8,124.4 351.7,125.0 352.6,125.5 353.5,126.1 354.3,126.6 355.2,127.2 356.1,127.7 357.0,128.3 357.9,128.8 358.8,129.4 359.7,129.8 360.6,129.8 361.5,129.8 362.4,129.8 363.3,129.8 364.2,129.8 365.1,129.8 366.0,129.8 366.9,129.8 367.8,129.8 368.7,129.8 369.6,129.8 370.4,129.8 371.3,129.8 372.2,129.8 373.1,129.8 374.0,129.8 374.9,129.8 375.8,129.8 376.7,129.8 377.6,129.8 378.5,129.8 379.4,129.8 380.3,129.8 381.2,129.8 382.1,129.8 383.0,129.8 383.9,129.8 384.8,129.8 385.7,129.8 386.6,129.8 387.4,129.8 388.3,129.8 389.2,129.8 390.1,129.8 391.0,129.8 391.9,129.8 392.8,129.8 393.7,129.8 394.6,129.8 395.5,129.8 396.4,129.8 397.3,129.8 398.2,129.8 399.1,129.8 400.0,129.8 400.9,129.8 401.8,129.8 402.7,129.8 403.6,129.8 404.4,129.8 405.3,129.8 406.2,129.8 407.1,129.8 408.0,129.8 408.9,129.8 409.8,129.8 410.7,129.8 411.6,129.8 412.5,129.8 413.4,129.8 414.3,129.8 415.2,129.8 416.1,129.8 417.0,129.8 417.9,129.8 418.8,129.8 419.7,129.8 420.6,129.8 421.4,129.8 422.3,129.8 423.2,129.8 424.1,129.8 425.0,129.8 425.9,129.8 426.8,130.5 427.7,131.4 428.6,132.2 429.5,133.1 430.4,133.9 431.3,134.7 432.2,135.5 433.1,136.3 434.0,137.0 434.9,137.8 435.8,138.6 436.7,139.3 437.5,140.0 438.4,140.8 439.3,141.5 440.2,142.2 441.1,142.9 442.0,143.6 442.9,144.3 443.8,144.9 444.7,145.6 445.6,146.2 446.5,146.9 447.4,147.5 448.3,148.1 449.2,148.7 450.1,149.3 451.0,149.9 451.9,150.5 452.8,151.1 453.7,151.6 454.5,152.2 455.4,152.7 456.3,153.2 457.2,153.8 458.1,154.3 459.0,154.8 459.9,155.3 460.8,155.7 461.7,156.2 462.6,156.7 463.5,157.1 464.4,157.6 465.3,158.0 466.2,158.4 467.1,158.8 468.0,159.2 468.9,159.6 469.8,160.0 470.7,160.4 471.5,160.7 472.4,161.1 473.3,161.4 474.2,161.8 475.1,162.1 476.0,162.4 476.9,162.7 477.8,163.0 478.7,163.3 479.6,163.6 480.5,163.9 481.4,164.1 482.3,164.4 483.2,164.6 484.1,164.8 485.0,165.1 485.9,165.3 486.8,165.5 487.7,165.7 488.5,165.9 489.4,166.0 490.3,166.2 491.2,166.3 492.1,166.5 493.0,166.6 493.9,166.8 494.8,166.9 495.7,167.0 496.6,167.1 497.5,167.2 498.4,167.3 499.3,167.4 500.2,167.4 501.1,167.5 502.0,167.5 502.9,167.6 503.8,167.6 504.6,167.6 505.5,167.6 506.4,167.6 507.3,167.6 508.2,167.6 509.1,167.6 510.0,167.6 510.9,167.6 511.8,167.5 512.7,167.5 513.6,167.4 514.5,167.3 515.4,167.2 516.3,167.2 517.2,167.1 518.1,167.0 519.0,166.9 519.9,166.7 520.8,166.6 521.6,166.5 522.5,166.3 523.4,166.2 524.3,166.0 525.2,165.9 526.1,165.7 527.0,165.5 527.9,165.3 528.8,165.1 529.7,164.9 530.6,164.7 531.5,164.5 532.4,164.3 533.3,164.1 534.2,163.8 535.1,163.6 536.0,163.3 536.9,163.1 537.8,162.8 538.6,162.5 539.5,162.3 540.4,162.0 541.3,161.7 542.2,161.4 543.1,161.1 544.0,160.8 544.9,160.5 545.8,160.1 546.7,159.8 547.6,159.5 548.5,159.1 549.4,158.8 550.3,158.4 551.2,158.1 552.1,157.7 553.0,157.3 553.9,157.0 554.8,156.6 555.6,156.2 556.5,155.8 557.4,155.4 558.3,155.0 559.2,154.6 560.1,154.2 561.0,153.8 561.9,153.4 562.8,152.9 563.7,152.5 564.6,152.1 565.5,151.6 566.4,151.2 567.3,150.7 568.2,150.3 569.1,149.8 570.0,149.3 570.9,148.9 571.7,148.4 572.6,147.9 573.5,147.5 574.4,147.0 575.3,146.5 576.2,146.0 577.1,145.5 578.0,145.0 578.9,144.5 579.8,144.0 580.7,143.5 581.6,143.0 582.5,142.5 583.4,141.9 584.3,141.4 585.2,140.9 586.1,140.4 587.0,139.8 587.9,139.3 588.7,138.8 589.6,138.2 590.5,137.7 591.4,137.2 592.3,136.6 593.2,136.1 594.1,135.5 595.0,135.0 595.9,134.4 596.8,133.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
-<rect x="304.0" y="35.5" width="55.4" height="184.7" fill="#d9822b" opacity="0.15"/>
-<text x="211.3" y="45.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">vo = vs</text>
-<text x="182.0" y="107.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i</text>
-<text x="331.7" y="43.1" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">T1 still on</text>
-<text x="384.5" y="114.7" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gap</text>
-<text x="340.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">φ = 45°, α = 90°: the inductor keeps T1 on past π until β = 221°; vo follows vs (even negative) while T1 is on</text>
-</svg>
-', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers') AND cs.slug = 'main'), 'pe6-lost', '<svg xmlns="http://www.w3.org/2000/svg" width="710" viewBox="0 0 710 250">
-<line x1="40.0" y1="119.1" x2="323.0" y2="119.1" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="325.0,119.1 319.0,116.1 319.0,122.1" fill="currentColor"/>
-<line x1="40.0" y1="198.0" x2="40.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="40.0,26.0 37.0,32.0 43.0,32.0" fill="currentColor"/>
-<text x="331.0" y="119.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
-<line x1="59.9" y1="116.1" x2="59.9" y2="122.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="59.9" y="132.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α</text>
-<line x1="159.6" y1="116.1" x2="159.6" y2="122.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="159.6" y="132.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
-<line x1="279.1" y1="116.1" x2="279.1" y2="122.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="279.1" y="132.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
-<polyline points="40.0,119.1 40.4,118.4 40.9,117.7 41.3,117.0 41.8,116.2 42.2,115.5 42.6,114.8 43.1,114.1 43.5,113.4 43.9,112.7 44.4,111.9 44.8,111.2 45.3,110.5 45.7,109.8 46.1,109.1 46.6,108.4 47.0,107.7 47.5,107.0 47.9,106.3 48.3,105.6 48.8,104.9 49.2,104.2 49.6,103.5 50.1,102.8 50.5,102.1 51.0,101.4 51.4,100.7 51.8,100.0 52.3,99.3 52.7,98.7 53.2,98.0 53.6,97.3 54.0,96.6 54.5,96.0 54.9,95.3 55.3,94.6 55.8,94.0 56.2,93.3 56.7,92.7 57.1,92.0 57.5,91.4 58.0,90.7 58.4,90.1 58.8,89.5 59.3,88.8 59.7,88.2 60.2,87.6 60.6,87.0 61.0,86.3 61.5,85.7 61.9,85.1 62.4,84.5 62.8,83.9 63.2,83.3 63.7,82.8 64.1,82.2 64.5,81.6 65.0,81.0 65.4,80.5 65.9,79.9 66.3,79.3 66.7,78.8 67.2,78.2 67.6,77.7 68.1,77.2 68.5,76.6 68.9,76.1 69.4,75.6 69.8,75.1 70.2,74.6 70.7,74.1 71.1,73.6 71.6,73.1 72.0,72.6 72.4,72.1 72.9,71.7 73.3,71.2 73.8,70.7 74.2,70.3 74.6,69.9 75.1,69.4 75.5,69.0 75.9,68.6 76.4,68.1 76.8,67.7 77.3,67.3 77.7,66.9 78.1,66.5 78.6,66.2 79.0,65.8 79.5,65.4 79.9,65.0 80.3,64.7 80.8,64.3 81.2,64.0 81.6,63.7 82.1,63.3 82.5,63.0 83.0,62.7 83.4,62.4 83.8,62.1 84.3,61.8 84.7,61.5 85.2,61.3 85.6,61.0 86.0,60.7 86.5,60.5 86.9,60.3 87.3,60.0 87.8,59.8 88.2,59.6 88.7,59.4 89.1,59.2 89.5,59.0 90.0,58.8 90.4,58.6 90.9,58.4 91.3,58.3 91.7,58.1 92.2,58.0 92.6,57.8 93.0,57.7 93.5,57.6 93.9,57.5 94.4,57.4 94.8,57.3 95.2,57.2 95.7,57.1 96.1,57.0 96.5,56.9 97.0,56.9 97.4,56.8 97.9,56.8 98.3,56.8 98.7,56.7 99.2,56.7 99.6,56.7 100.1,56.7 100.5,56.7 100.9,56.7 101.4,56.8 101.8,56.8 102.2,56.9 102.7,56.9 103.1,57.0 103.6,57.0 104.0,57.1 104.4,57.2 104.9,57.3 105.3,57.4 105.8,57.5 106.2,57.6 106.6,57.7 107.1,57.9 107.5,58.0 107.9,58.2 108.4,58.3 108.8,58.5 109.3,58.6 109.7,58.8 110.1,59.0 110.6,59.2 111.0,59.4 111.5,59.6 111.9,59.9 112.3,60.1 112.8,60.3 113.2,60.6 113.6,60.8 114.1,61.1 114.5,61.3 115.0,61.6 115.4,61.9 115.8,62.2 116.3,62.5 116.7,62.8 117.2,63.1 117.6,63.4 118.0,63.8 118.5,64.1 118.9,64.4 119.3,64.8 119.8,65.1 120.2,65.5 120.7,65.9 121.1,66.3 121.5,66.6 122.0,67.0 122.4,67.4 122.9,67.8 123.3,68.3 123.7,68.7 124.2,69.1 124.6,69.5 125.0,70.0 125.5,70.4 125.9,70.9 126.4,71.3 126.8,71.8 127.2,72.3 127.7,72.7 128.1,73.2 128.6,73.7 129.0,74.2 129.4,74.7 129.9,75.2 130.3,75.7 130.7,76.3 131.2,76.8 131.6,77.3 132.1,77.9 132.5,78.4 132.9,78.9 133.4,79.5 133.8,80.1 134.2,80.6 134.7,81.2 135.1,81.8 135.6,82.3 136.0,82.9 136.4,83.5 136.9,84.1 137.3,84.7 137.8,85.3 138.2,85.9 138.6,86.5 139.1,87.1 139.5,87.8 139.9,88.4 140.4,89.0 140.8,89.6 141.3,90.3 141.7,90.9 142.1,91.6 142.6,92.2 143.0,92.8 143.5,93.5 143.9,94.2 144.3,94.8 144.8,95.5 145.2,96.1 145.6,96.8 146.1,97.5 146.5,98.2 147.0,98.8 147.4,99.5 147.8,100.2 148.3,100.9 148.7,101.6 149.2,102.3 149.6,103.0 150.0,103.7 150.5,104.4 150.9,105.1 151.3,105.8 151.8,106.5 152.2,107.2 152.7,107.9 153.1,108.6 153.5,109.3 154.0,110.0 154.4,110.7 154.9,111.4 155.3,112.1 155.7,112.9 156.2,113.6 156.6,114.3 157.0,115.0 157.5,115.7 157.9,116.4 158.4,117.2 158.8,117.9 159.2,118.6 159.7,119.3 160.1,120.0 160.6,120.8 161.0,121.5 161.4,122.2 161.9,122.9 162.3,123.6 162.7,124.3 163.2,125.1 163.6,125.8 164.1,126.5 164.5,127.2 164.9,127.9 165.4,128.6 165.8,129.3 166.3,130.0 166.7,130.7 167.1,131.5 167.6,132.2 168.0,132.9 168.4,133.6 168.9,134.3 169.3,135.0 169.8,135.6 170.2,136.3 170.6,137.0 171.1,137.7 171.5,138.4 171.9,139.1 172.4,139.8 172.8,140.4 173.3,141.1 173.7,141.8 174.1,142.5 174.6,143.1 175.0,143.8 175.5,144.4 175.9,145.1 176.3,145.7 176.8,146.4 177.2,147.0 177.6,147.7 178.1,148.3 178.5,149.0 179.0,149.6 179.4,150.2 179.8,150.8 180.3,151.4 180.7,152.1 181.2,152.7 181.6,153.3 182.0,153.9 182.5,154.5 182.9,155.1 183.3,155.6 183.8,156.2 184.2,156.8 184.7,157.4 185.1,157.9 185.5,158.5 186.0,159.0 186.4,159.6 186.9,160.1 187.3,160.7 187.7,161.2 188.2,161.7 188.6,162.3 189.0,162.8 189.5,163.3 189.9,163.8 190.4,164.3 190.8,164.8 191.2,165.3 191.7,165.8 192.1,166.2 192.6,166.7 193.0,167.2 193.4,167.6 193.9,168.1 194.3,168.5 194.7,168.9 195.2,169.4 195.6,169.8 196.1,170.2 196.5,170.6 196.9,171.0 197.4,171.4 197.8,171.8 198.3,172.2 198.7,172.6 199.1,172.9 199.6,173.3 200.0,173.6 200.4,174.0 200.9,174.3 201.3,174.7 201.8,175.0 202.2,175.3 202.6,175.6 203.1,175.9 203.5,176.2 204.0,176.5 204.4,176.8 204.8,177.0 205.3,177.3 205.7,177.6 206.1,177.8 206.6,178.0 207.0,178.3 207.5,178.5 207.9,178.7 208.3,178.9 208.8,179.1 209.2,179.3 209.6,179.5 210.1,179.7 210.5,179.9 211.0,180.0 211.4,180.2 211.8,180.3 212.3,180.5 212.7,180.6 213.2,180.7 213.6,180.8 214.0,180.9 214.5,181.0 214.9,181.1 215.3,181.2 215.8,181.2 216.2,181.3 216.7,181.4 217.1,181.4 217.5,181.5 218.0,181.5 218.4,181.5 218.9,181.5 219.3,181.5 219.7,181.5 220.2,181.5 220.6,181.5 221.0,181.5 221.5,181.4 221.9,181.4 222.4,181.3 222.8,181.3 223.2,181.2 223.7,181.1 224.1,181.0 224.6,180.9 225.0,180.8 225.4,180.7 225.9,180.6 226.3,180.5 226.7,180.3 227.2,180.2 227.6,180.0 228.1,179.9 228.5,179.7 228.9,179.5 229.4,179.4 229.8,179.2 230.3,179.0 230.7,178.8 231.1,178.5 231.6,178.3 232.0,178.1 232.4,177.9 232.9,177.6 233.3,177.4 233.8,177.1 234.2,176.8 234.6,176.5 235.1,176.3 235.5,176.0 236.0,175.7 236.4,175.4 236.8,175.0 237.3,174.7 237.7,174.4 238.1,174.1 238.6,173.7 239.0,173.4 239.5,173.0 239.9,172.6 240.3,172.3 240.8,171.9 241.2,171.5 241.7,171.1 242.1,170.7 242.5,170.3 243.0,169.9 243.4,169.4 243.8,169.0 244.3,168.6 244.7,168.1 245.2,167.7 245.6,167.2 246.0,166.8 246.5,166.3 246.9,165.8 247.3,165.4 247.8,164.9 248.2,164.4 248.7,163.9 249.1,163.4 249.5,162.9 250.0,162.4 250.4,161.8 250.9,161.3 251.3,160.8 251.7,160.2 252.2,159.7 252.6,159.1 253.0,158.6 253.5,158.0 253.9,157.5 254.4,156.9 254.8,156.3 255.2,155.7 255.7,155.2 256.1,154.6 256.6,154.0 257.0,153.4 257.4,152.8 257.9,152.2 258.3,151.6 258.7,150.9 259.2,150.3 259.6,149.7 260.1,149.1 260.5,148.4 260.9,147.8 261.4,147.2 261.8,146.5 262.3,145.9 262.7,145.2 263.1,144.6 263.6,143.9 264.0,143.2 264.4,142.6 264.9,141.9 265.3,141.2 265.8,140.6 266.2,139.9 266.6,139.2 267.1,138.5 267.5,137.8 268.0,137.2 268.4,136.5 268.8,135.8 269.3,135.1 269.7,134.4 270.1,133.7 270.6,133.0 271.0,132.3 271.5,131.6 271.9,130.9 272.3,130.2 272.8,129.5 273.2,128.8 273.7,128.0 274.1,127.3 274.5,126.6 275.0,125.9 275.4,125.2 275.8,124.5 276.3,123.8 276.7,123.0 277.2,122.3 277.6,121.6 278.0,120.9 278.5,120.2 278.9,119.4 279.4,118.7 279.8,118.0 280.2,117.3 280.7,116.6 281.1,115.9 281.5,115.1 282.0,114.4 282.4,113.7 282.9,113.0 283.3,112.3 283.7,111.6 284.2,110.8 284.6,110.1 285.0,109.4 285.5,108.7 285.9,108.0 286.4,107.3 286.8,106.6 287.2,105.9 287.7,105.2 288.1,104.5 288.6,103.8 289.0,103.1 289.4,102.4 289.9,101.7 290.3,101.0 290.7,100.3 291.2,99.7 291.6,99.0 292.1,98.3 292.5,97.6 292.9,96.9 293.4,96.3 293.8,95.6 294.3,94.9 294.7,94.3 295.1,93.6 295.6,93.0 296.0,92.3 296.4,91.7 296.9,91.0 297.3,90.4 297.8,89.7 298.2,89.1 298.6,88.5 299.1,87.9 299.5,87.2 300.0,86.6 300.4,86.0 300.8,85.4 301.3,84.8 301.7,84.2 302.1,83.6 302.6,83.0 303.0,82.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="40.0,119.1 40.4,119.1 40.9,119.1 41.3,119.1 41.8,119.1 42.2,119.1 42.6,119.1 43.1,119.1 43.5,119.1 43.9,119.1 44.4,119.1 44.8,119.1 45.3,119.1 45.7,119.1 46.1,119.1 46.6,119.1 47.0,119.1 47.5,119.1 47.9,119.1 48.3,119.1 48.8,119.1 49.2,119.1 49.6,119.1 50.1,119.1 50.5,119.1 51.0,119.1 51.4,119.1 51.8,119.1 52.3,119.1 52.7,119.1 53.2,119.1 53.6,119.1 54.0,119.1 54.5,119.1 54.9,119.1 55.3,119.1 55.8,119.1 56.2,119.1 56.7,119.1 57.1,119.1 57.5,119.1 58.0,119.1 58.4,119.1 58.8,119.1 59.3,119.1 59.7,119.1 60.2,119.0 60.6,118.7 61.0,118.4 61.5,118.1 61.9,117.8 62.4,117.5 62.8,117.1 63.2,116.8 63.7,116.5 64.1,116.2 64.5,115.9 65.0,115.5 65.4,115.2 65.9,114.9 66.3,114.5 66.7,114.2 67.2,113.8 67.6,113.5 68.1,113.1 68.5,112.8 68.9,112.4 69.4,112.1 69.8,111.7 70.2,111.4 70.7,111.0 71.1,110.6 71.6,110.3 72.0,109.9 72.4,109.5 72.9,109.1 73.3,108.8 73.8,108.4 74.2,108.0 74.6,107.6 75.1,107.2 75.5,106.9 75.9,106.5 76.4,106.1 76.8,105.7 77.3,105.3 77.7,104.9 78.1,104.5 78.6,104.1 79.0,103.7 79.5,103.3 79.9,102.9 80.3,102.5 80.8,102.1 81.2,101.8 81.6,101.4 82.1,101.0 82.5,100.6 83.0,100.2 83.4,99.8 83.8,99.4 84.3,99.0 84.7,98.6 85.2,98.2 85.6,97.8 86.0,97.4 86.5,97.0 86.9,96.6 87.3,96.2 87.8,95.8 88.2,95.4 88.7,95.0 89.1,94.6 89.5,94.2 90.0,93.8 90.4,93.4 90.9,93.0 91.3,92.6 91.7,92.2 92.2,91.8 92.6,91.5 93.0,91.1 93.5,90.7 93.9,90.3 94.4,89.9 94.8,89.5 95.2,89.2 95.7,88.8 96.1,88.4 96.5,88.0 97.0,87.7 97.4,87.3 97.9,86.9 98.3,86.6 98.7,86.2 99.2,85.8 99.6,85.5 100.1,85.1 100.5,84.8 100.9,84.4 101.4,84.1 101.8,83.7 102.2,83.4 102.7,83.0 103.1,82.7 103.6,82.4 104.0,82.0 104.4,81.7 104.9,81.4 105.3,81.1 105.8,80.7 106.2,80.4 106.6,80.1 107.1,79.8 107.5,79.5 107.9,79.2 108.4,78.9 108.8,78.6 109.3,78.3 109.7,78.0 110.1,77.7 110.6,77.4 111.0,77.2 111.5,76.9 111.9,76.6 112.3,76.3 112.8,76.1 113.2,75.8 113.6,75.6 114.1,75.3 114.5,75.1 115.0,74.8 115.4,74.6 115.8,74.4 116.3,74.1 116.7,73.9 117.2,73.7 117.6,73.5 118.0,73.2 118.5,73.0 118.9,72.8 119.3,72.6 119.8,72.4 120.2,72.2 120.7,72.1 121.1,71.9 121.5,71.7 122.0,71.5 122.4,71.4 122.9,71.2 123.3,71.1 123.7,70.9 124.2,70.8 124.6,70.6 125.0,70.5 125.5,70.3 125.9,70.2 126.4,70.1 126.8,70.0 127.2,69.9 127.7,69.8 128.1,69.7 128.6,69.6 129.0,69.5 129.4,69.4 129.9,69.3 130.3,69.2 130.7,69.2 131.2,69.1 131.6,69.0 132.1,69.0 132.5,68.9 132.9,68.9 133.4,68.9 133.8,68.8 134.2,68.8 134.7,68.8 135.1,68.8 135.6,68.8 136.0,68.8 136.4,68.8 136.9,68.8 137.3,68.8 137.8,68.8 138.2,68.8 138.6,68.8 139.1,68.9 139.5,68.9 139.9,69.0 140.4,69.0 140.8,69.1 141.3,69.1 141.7,69.2 142.1,69.3 142.6,69.3 143.0,69.4 143.5,69.5 143.9,69.6 144.3,69.7 144.8,69.8 145.2,69.9 145.6,70.0 146.1,70.2 146.5,70.3 147.0,70.4 147.4,70.6 147.8,70.7 148.3,70.8 148.7,71.0 149.2,71.2 149.6,71.3 150.0,71.5 150.5,71.7 150.9,71.9 151.3,72.0 151.8,72.2 152.2,72.4 152.7,72.6 153.1,72.8 153.5,73.0 154.0,73.3 154.4,73.5 154.9,73.7 155.3,73.9 155.7,74.2 156.2,74.4 156.6,74.7 157.0,74.9 157.5,75.2 157.9,75.5 158.4,75.7 158.8,76.0 159.2,76.3 159.7,76.6 160.1,76.8 160.6,77.1 161.0,77.4 161.4,77.7 161.9,78.0 162.3,78.3 162.7,78.7 163.2,79.0 163.6,79.3 164.1,79.6 164.5,80.0 164.9,80.3 165.4,80.6 165.8,81.0 166.3,81.3 166.7,81.7 167.1,82.1 167.6,82.4 168.0,82.8 168.4,83.2 168.9,83.5 169.3,83.9 169.8,84.3 170.2,84.7 170.6,85.1 171.1,85.5 171.5,85.9 171.9,86.3 172.4,86.7 172.8,87.1 173.3,87.5 173.7,87.9 174.1,88.3 174.6,88.8 175.0,89.2 175.5,89.6 175.9,90.1 176.3,90.5 176.8,90.9 177.2,91.4 177.6,91.8 178.1,92.3 178.5,92.7 179.0,93.2 179.4,93.6 179.8,94.1 180.3,94.6 180.7,95.0 181.2,95.5 181.6,96.0 182.0,96.4 182.5,96.9 182.9,97.4 183.3,97.9 183.8,98.4 184.2,98.8 184.7,99.3 185.1,99.8 185.5,100.3 186.0,100.8 186.4,101.3 186.9,101.8 187.3,102.3 187.7,102.8 188.2,103.3 188.6,103.8 189.0,104.3 189.5,104.8 189.9,105.3 190.4,105.8 190.8,106.3 191.2,106.8 191.7,107.3 192.1,107.9 192.6,108.4 193.0,108.9 193.4,109.4 193.9,109.9 194.3,110.4 194.7,111.0 195.2,111.5 195.6,112.0 196.1,112.5 196.5,113.0 196.9,113.6 197.4,114.1 197.8,114.6 198.3,115.1 198.7,115.6 199.1,116.2 199.6,116.7 200.0,117.2 200.4,117.7 200.9,118.2 201.3,118.8 201.8,119.1 202.2,119.1 202.6,119.1 203.1,119.1 203.5,119.1 204.0,119.1 204.4,119.1 204.8,119.1 205.3,119.1 205.7,119.1 206.1,119.1 206.6,119.1 207.0,119.1 207.5,119.1 207.9,119.1 208.3,119.1 208.8,119.1 209.2,119.1 209.6,119.1 210.1,119.1 210.5,119.1 211.0,119.1 211.4,119.1 211.8,119.1 212.3,119.1 212.7,119.1 213.2,119.1 213.6,119.1 214.0,119.1 214.5,119.1 214.9,119.1 215.3,119.1 215.8,119.1 216.2,119.1 216.7,119.1 217.1,119.1 217.5,119.1 218.0,119.1 218.4,119.1 218.9,119.1 219.3,119.1 219.7,119.1 220.2,119.1 220.6,119.1 221.0,119.1 221.5,119.1 221.9,119.1 222.4,119.1 222.8,119.1 223.2,119.1 223.7,119.1 224.1,119.1 224.6,119.1 225.0,119.1 225.4,119.1 225.9,119.1 226.3,119.1 226.7,119.1 227.2,119.1 227.6,119.1 228.1,119.1 228.5,119.1 228.9,119.1 229.4,119.1 229.8,119.1 230.3,119.1 230.7,119.1 231.1,119.1 231.6,119.1 232.0,119.1 232.4,119.1 232.9,119.1 233.3,119.1 233.8,119.1 234.2,119.1 234.6,119.1 235.1,119.1 235.5,119.1 236.0,119.1 236.4,119.1 236.8,119.1 237.3,119.1 237.7,119.1 238.1,119.1 238.6,119.1 239.0,119.1 239.5,119.1 239.9,119.1 240.3,119.1 240.8,119.1 241.2,119.1 241.7,119.1 242.1,119.1 242.5,119.1 243.0,119.1 243.4,119.1 243.8,119.1 244.3,119.1 244.7,119.1 245.2,119.1 245.6,119.1 246.0,119.1 246.5,119.1 246.9,119.1 247.3,119.1 247.8,119.1 248.2,119.1 248.7,119.1 249.1,119.1 249.5,119.1 250.0,119.1 250.4,119.1 250.9,119.1 251.3,119.1 251.7,119.1 252.2,119.1 252.6,119.1 253.0,119.1 253.5,119.1 253.9,119.1 254.4,119.1 254.8,119.1 255.2,119.1 255.7,119.1 256.1,119.1 256.6,119.1 257.0,119.1 257.4,119.1 257.9,119.1 258.3,119.1 258.7,119.1 259.2,119.1 259.6,119.1 260.1,119.1 260.5,119.1 260.9,119.1 261.4,119.1 261.8,119.1 262.3,119.1 262.7,119.1 263.1,119.1 263.6,119.1 264.0,119.1 264.4,119.1 264.9,119.1 265.3,119.1 265.8,119.1 266.2,119.1 266.6,119.1 267.1,119.1 267.5,119.1 268.0,119.1 268.4,119.1 268.8,119.1 269.3,119.1 269.7,119.1 270.1,119.1 270.6,119.1 271.0,119.1 271.5,119.1 271.9,119.1 272.3,119.1 272.8,119.1 273.2,119.1 273.7,119.1 274.1,119.1 274.5,119.1 275.0,119.1 275.4,119.1 275.8,119.1 276.3,119.1 276.7,119.1 277.2,119.1 277.6,119.1 278.0,119.1 278.5,119.1 278.9,119.1 279.4,119.1 279.8,119.1 280.2,119.1 280.7,119.1 281.1,119.1 281.5,119.1 282.0,119.1 282.4,119.1 282.9,119.1 283.3,119.1 283.7,119.1 284.2,119.1 284.6,119.1 285.0,119.1 285.5,119.1 285.9,119.1 286.4,119.1 286.8,119.1 287.2,119.1 287.7,119.1 288.1,119.1 288.6,119.1 289.0,119.1 289.4,119.1 289.9,119.1 290.3,119.1 290.7,119.1 291.2,119.1 291.6,119.1 292.1,119.1 292.5,119.1 292.9,119.1 293.4,119.1 293.8,119.1 294.3,119.1 294.7,119.1 295.1,119.1 295.6,119.1 296.0,119.1 296.4,119.1 296.9,119.1 297.3,119.1 297.8,119.1 298.2,119.1 298.6,119.1 299.1,119.1 299.5,118.8 300.0,118.5 300.4,118.2 300.8,117.9 301.3,117.6 301.7,117.3 302.1,117.0 302.6,116.6 303.0,116.3" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
-<line x1="390.0" y1="119.1" x2="673.0" y2="119.1" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="675.0,119.1 669.0,116.1 669.0,122.1" fill="currentColor"/>
-<line x1="390.0" y1="198.0" x2="390.0" y2="28.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="390.0,26.0 387.0,32.0 393.0,32.0" fill="currentColor"/>
-<text x="681.0" y="119.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
-<line x1="429.9" y1="116.1" x2="429.9" y2="122.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="429.9" y="132.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">φ</text>
-<line x1="509.6" y1="116.1" x2="509.6" y2="122.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="509.6" y="132.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
-<line x1="629.1" y1="116.1" x2="629.1" y2="122.1" stroke="currentColor" stroke-width="1.2"/>
-<text x="629.1" y="132.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
-<polyline points="390.0,119.1 390.4,118.4 390.9,117.7 391.3,117.0 391.8,116.2 392.2,115.5 392.6,114.8 393.1,114.1 393.5,113.4 393.9,112.7 394.4,111.9 394.8,111.2 395.3,110.5 395.7,109.8 396.1,109.1 396.6,108.4 397.0,107.7 397.5,107.0 397.9,106.3 398.3,105.6 398.8,104.9 399.2,104.2 399.6,103.5 400.1,102.8 400.5,102.1 401.0,101.4 401.4,100.7 401.8,100.0 402.3,99.3 402.7,98.7 403.2,98.0 403.6,97.3 404.0,96.6 404.5,96.0 404.9,95.3 405.3,94.6 405.8,94.0 406.2,93.3 406.7,92.7 407.1,92.0 407.5,91.4 408.0,90.7 408.4,90.1 408.8,89.5 409.3,88.8 409.7,88.2 410.2,87.6 410.6,87.0 411.0,86.3 411.5,85.7 411.9,85.1 412.4,84.5 412.8,83.9 413.2,83.3 413.7,82.8 414.1,82.2 414.5,81.6 415.0,81.0 415.4,80.5 415.9,79.9 416.3,79.3 416.7,78.8 417.2,78.2 417.6,77.7 418.1,77.2 418.5,76.6 418.9,76.1 419.4,75.6 419.8,75.1 420.2,74.6 420.7,74.1 421.1,73.6 421.6,73.1 422.0,72.6 422.4,72.1 422.9,71.7 423.3,71.2 423.8,70.7 424.2,70.3 424.6,69.9 425.1,69.4 425.5,69.0 425.9,68.6 426.4,68.1 426.8,67.7 427.3,67.3 427.7,66.9 428.1,66.5 428.6,66.2 429.0,65.8 429.5,65.4 429.9,65.0 430.3,64.7 430.8,64.3 431.2,64.0 431.6,63.7 432.1,63.3 432.5,63.0 433.0,62.7 433.4,62.4 433.8,62.1 434.3,61.8 434.7,61.5 435.2,61.3 435.6,61.0 436.0,60.7 436.5,60.5 436.9,60.3 437.3,60.0 437.8,59.8 438.2,59.6 438.7,59.4 439.1,59.2 439.5,59.0 440.0,58.8 440.4,58.6 440.9,58.4 441.3,58.3 441.7,58.1 442.2,58.0 442.6,57.8 443.0,57.7 443.5,57.6 443.9,57.5 444.4,57.4 444.8,57.3 445.2,57.2 445.7,57.1 446.1,57.0 446.5,56.9 447.0,56.9 447.4,56.8 447.9,56.8 448.3,56.8 448.7,56.7 449.2,56.7 449.6,56.7 450.1,56.7 450.5,56.7 450.9,56.7 451.4,56.8 451.8,56.8 452.2,56.9 452.7,56.9 453.1,57.0 453.6,57.0 454.0,57.1 454.4,57.2 454.9,57.3 455.3,57.4 455.8,57.5 456.2,57.6 456.6,57.7 457.1,57.9 457.5,58.0 457.9,58.2 458.4,58.3 458.8,58.5 459.3,58.6 459.7,58.8 460.1,59.0 460.6,59.2 461.0,59.4 461.5,59.6 461.9,59.9 462.3,60.1 462.8,60.3 463.2,60.6 463.6,60.8 464.1,61.1 464.5,61.3 465.0,61.6 465.4,61.9 465.8,62.2 466.3,62.5 466.7,62.8 467.2,63.1 467.6,63.4 468.0,63.8 468.5,64.1 468.9,64.4 469.3,64.8 469.8,65.1 470.2,65.5 470.7,65.9 471.1,66.3 471.5,66.6 472.0,67.0 472.4,67.4 472.9,67.8 473.3,68.3 473.7,68.7 474.2,69.1 474.6,69.5 475.0,70.0 475.5,70.4 475.9,70.9 476.4,71.3 476.8,71.8 477.2,72.3 477.7,72.7 478.1,73.2 478.6,73.7 479.0,74.2 479.4,74.7 479.9,75.2 480.3,75.7 480.7,76.3 481.2,76.8 481.6,77.3 482.1,77.9 482.5,78.4 482.9,78.9 483.4,79.5 483.8,80.1 484.2,80.6 484.7,81.2 485.1,81.8 485.6,82.3 486.0,82.9 486.4,83.5 486.9,84.1 487.3,84.7 487.8,85.3 488.2,85.9 488.6,86.5 489.1,87.1 489.5,87.8 489.9,88.4 490.4,89.0 490.8,89.6 491.3,90.3 491.7,90.9 492.1,91.6 492.6,92.2 493.0,92.8 493.5,93.5 493.9,94.2 494.3,94.8 494.8,95.5 495.2,96.1 495.6,96.8 496.1,97.5 496.5,98.2 497.0,98.8 497.4,99.5 497.8,100.2 498.3,100.9 498.7,101.6 499.2,102.3 499.6,103.0 500.0,103.7 500.5,104.4 500.9,105.1 501.3,105.8 501.8,106.5 502.2,107.2 502.7,107.9 503.1,108.6 503.5,109.3 504.0,110.0 504.4,110.7 504.9,111.4 505.3,112.1 505.7,112.9 506.2,113.6 506.6,114.3 507.0,115.0 507.5,115.7 507.9,116.4 508.4,117.2 508.8,117.9 509.2,118.6 509.7,119.3 510.1,120.0 510.6,120.8 511.0,121.5 511.4,122.2 511.9,122.9 512.3,123.6 512.7,124.3 513.2,125.1 513.6,125.8 514.1,126.5 514.5,127.2 514.9,127.9 515.4,128.6 515.8,129.3 516.3,130.0 516.7,130.7 517.1,131.5 517.6,132.2 518.0,132.9 518.4,133.6 518.9,134.3 519.3,135.0 519.8,135.6 520.2,136.3 520.6,137.0 521.1,137.7 521.5,138.4 521.9,139.1 522.4,139.8 522.8,140.4 523.3,141.1 523.7,141.8 524.1,142.5 524.6,143.1 525.0,143.8 525.5,144.4 525.9,145.1 526.3,145.7 526.8,146.4 527.2,147.0 527.6,147.7 528.1,148.3 528.5,149.0 529.0,149.6 529.4,150.2 529.8,150.8 530.3,151.4 530.7,152.1 531.2,152.7 531.6,153.3 532.0,153.9 532.5,154.5 532.9,155.1 533.3,155.6 533.8,156.2 534.2,156.8 534.7,157.4 535.1,157.9 535.5,158.5 536.0,159.0 536.4,159.6 536.9,160.1 537.3,160.7 537.7,161.2 538.2,161.7 538.6,162.3 539.0,162.8 539.5,163.3 539.9,163.8 540.4,164.3 540.8,164.8 541.2,165.3 541.7,165.8 542.1,166.2 542.6,166.7 543.0,167.2 543.4,167.6 543.9,168.1 544.3,168.5 544.7,168.9 545.2,169.4 545.6,169.8 546.1,170.2 546.5,170.6 546.9,171.0 547.4,171.4 547.8,171.8 548.3,172.2 548.7,172.6 549.1,172.9 549.6,173.3 550.0,173.6 550.4,174.0 550.9,174.3 551.3,174.7 551.8,175.0 552.2,175.3 552.6,175.6 553.1,175.9 553.5,176.2 554.0,176.5 554.4,176.8 554.8,177.0 555.3,177.3 555.7,177.6 556.1,177.8 556.6,178.0 557.0,178.3 557.5,178.5 557.9,178.7 558.3,178.9 558.8,179.1 559.2,179.3 559.6,179.5 560.1,179.7 560.5,179.9 561.0,180.0 561.4,180.2 561.8,180.3 562.3,180.5 562.7,180.6 563.2,180.7 563.6,180.8 564.0,180.9 564.5,181.0 564.9,181.1 565.3,181.2 565.8,181.2 566.2,181.3 566.7,181.4 567.1,181.4 567.5,181.5 568.0,181.5 568.4,181.5 568.9,181.5 569.3,181.5 569.7,181.5 570.2,181.5 570.6,181.5 571.0,181.5 571.5,181.4 571.9,181.4 572.4,181.3 572.8,181.3 573.2,181.2 573.7,181.1 574.1,181.0 574.6,180.9 575.0,180.8 575.4,180.7 575.9,180.6 576.3,180.5 576.7,180.3 577.2,180.2 577.6,180.0 578.1,179.9 578.5,179.7 578.9,179.5 579.4,179.4 579.8,179.2 580.3,179.0 580.7,178.8 581.1,178.5 581.6,178.3 582.0,178.1 582.4,177.9 582.9,177.6 583.3,177.4 583.8,177.1 584.2,176.8 584.6,176.5 585.1,176.3 585.5,176.0 586.0,175.7 586.4,175.4 586.8,175.0 587.3,174.7 587.7,174.4 588.1,174.1 588.6,173.7 589.0,173.4 589.5,173.0 589.9,172.6 590.3,172.3 590.8,171.9 591.2,171.5 591.7,171.1 592.1,170.7 592.5,170.3 593.0,169.9 593.4,169.4 593.8,169.0 594.3,168.6 594.7,168.1 595.2,167.7 595.6,167.2 596.0,166.8 596.5,166.3 596.9,165.8 597.3,165.4 597.8,164.9 598.2,164.4 598.7,163.9 599.1,163.4 599.5,162.9 600.0,162.4 600.4,161.8 600.9,161.3 601.3,160.8 601.7,160.2 602.2,159.7 602.6,159.1 603.0,158.6 603.5,158.0 603.9,157.5 604.4,156.9 604.8,156.3 605.2,155.7 605.7,155.2 606.1,154.6 606.6,154.0 607.0,153.4 607.4,152.8 607.9,152.2 608.3,151.6 608.7,150.9 609.2,150.3 609.6,149.7 610.1,149.1 610.5,148.4 610.9,147.8 611.4,147.2 611.8,146.5 612.3,145.9 612.7,145.2 613.1,144.6 613.6,143.9 614.0,143.2 614.4,142.6 614.9,141.9 615.3,141.2 615.8,140.6 616.2,139.9 616.6,139.2 617.1,138.5 617.5,137.8 618.0,137.2 618.4,136.5 618.8,135.8 619.3,135.1 619.7,134.4 620.1,133.7 620.6,133.0 621.0,132.3 621.5,131.6 621.9,130.9 622.3,130.2 622.8,129.5 623.2,128.8 623.7,128.0 624.1,127.3 624.5,126.6 625.0,125.9 625.4,125.2 625.8,124.5 626.3,123.8 626.7,123.0 627.2,122.3 627.6,121.6 628.0,120.9 628.5,120.2 628.9,119.4 629.4,118.7 629.8,118.0 630.2,117.3 630.7,116.6 631.1,115.9 631.5,115.1 632.0,114.4 632.4,113.7 632.9,113.0 633.3,112.3 633.7,111.6 634.2,110.8 634.6,110.1 635.0,109.4 635.5,108.7 635.9,108.0 636.4,107.3 636.8,106.6 637.2,105.9 637.7,105.2 638.1,104.5 638.6,103.8 639.0,103.1 639.4,102.4 639.9,101.7 640.3,101.0 640.7,100.3 641.2,99.7 641.6,99.0 642.1,98.3 642.5,97.6 642.9,96.9 643.4,96.3 643.8,95.6 644.3,94.9 644.7,94.3 645.1,93.6 645.6,93.0 646.0,92.3 646.4,91.7 646.9,91.0 647.3,90.4 647.8,89.7 648.2,89.1 648.6,88.5 649.1,87.9 649.5,87.2 650.0,86.6 650.4,86.0 650.8,85.4 651.3,84.8 651.7,84.2 652.1,83.6 652.6,83.0 653.0,82.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="390.0,156.9 390.4,156.7 390.9,156.4 391.3,156.2 391.8,155.9 392.2,155.6 392.6,155.3 393.1,155.1 393.5,154.8 393.9,154.5 394.4,154.2 394.8,153.9 395.3,153.6 395.7,153.3 396.1,153.0 396.6,152.6 397.0,152.3 397.5,152.0 397.9,151.6 398.3,151.3 398.8,151.0 399.2,150.6 399.6,150.3 400.1,149.9 400.5,149.6 401.0,149.2 401.4,148.8 401.8,148.4 402.3,148.1 402.7,147.7 403.2,147.3 403.6,146.9 404.0,146.5 404.5,146.1 404.9,145.7 405.3,145.3 405.8,144.9 406.2,144.5 406.7,144.1 407.1,143.7 407.5,143.3 408.0,142.9 408.4,142.4 408.8,142.0 409.3,141.6 409.7,141.2 410.2,140.7 410.6,140.3 411.0,139.8 411.5,139.4 411.9,139.0 412.4,138.5 412.8,138.0 413.2,137.6 413.7,137.1 414.1,136.7 414.5,136.2 415.0,135.8 415.4,135.3 415.9,134.8 416.3,134.3 416.7,133.9 417.2,133.4 417.6,132.9 418.1,132.4 418.5,132.0 418.9,131.5 419.4,131.0 419.8,130.5 420.2,130.0 420.7,129.5 421.1,129.0 421.6,128.6 422.0,128.1 422.4,127.6 422.9,127.1 423.3,126.6 423.8,126.1 424.2,125.6 424.6,125.1 425.1,124.6 425.5,124.1 425.9,123.6 426.4,123.1 426.8,122.6 427.3,122.1 427.7,121.6 428.1,121.1 428.6,120.6 429.0,120.1 429.5,119.6 429.9,119.1 430.3,118.6 430.8,118.1 431.2,117.6 431.6,117.1 432.1,116.6 432.5,116.1 433.0,115.6 433.4,115.1 433.8,114.6 434.3,114.1 434.7,113.6 435.2,113.1 435.6,112.6 436.0,112.1 436.5,111.6 436.9,111.1 437.3,110.6 437.8,110.1 438.2,109.6 438.7,109.1 439.1,108.6 439.5,108.1 440.0,107.6 440.4,107.2 440.9,106.7 441.3,106.2 441.7,105.7 442.2,105.2 442.6,104.8 443.0,104.3 443.5,103.8 443.9,103.3 444.4,102.9 444.8,102.4 445.2,101.9 445.7,101.5 446.1,101.0 446.5,100.6 447.0,100.1 447.4,99.7 447.9,99.2 448.3,98.8 448.7,98.3 449.2,97.9 449.6,97.4 450.1,97.0 450.5,96.6 450.9,96.1 451.4,95.7 451.8,95.3 452.2,94.9 452.7,94.5 453.1,94.0 453.6,93.6 454.0,93.2 454.4,92.8 454.9,92.4 455.3,92.0 455.8,91.6 456.2,91.2 456.6,90.9 457.1,90.5 457.5,90.1 457.9,89.7 458.4,89.4 458.8,89.0 459.3,88.6 459.7,88.3 460.1,87.9 460.6,87.6 461.0,87.2 461.5,86.9 461.9,86.5 462.3,86.2 462.8,85.9 463.2,85.6 463.6,85.2 464.1,84.9 464.5,84.6 465.0,84.3 465.4,84.0 465.8,83.7 466.3,83.4 466.7,83.1 467.2,82.8 467.6,82.6 468.0,82.3 468.5,82.0 468.9,81.8 469.3,81.5 469.8,81.2 470.2,81.0 470.7,80.8 471.1,80.5 471.5,80.3 472.0,80.1 472.4,79.8 472.9,79.6 473.3,79.4 473.7,79.2 474.2,79.0 474.6,78.8 475.0,78.6 475.5,78.4 475.9,78.2 476.4,78.1 476.8,77.9 477.2,77.7 477.7,77.6 478.1,77.4 478.6,77.3 479.0,77.1 479.4,77.0 479.9,76.9 480.3,76.7 480.7,76.6 481.2,76.5 481.6,76.4 482.1,76.3 482.5,76.2 482.9,76.1 483.4,76.0 483.8,75.9 484.2,75.9 484.7,75.8 485.1,75.7 485.6,75.7 486.0,75.6 486.4,75.6 486.9,75.6 487.3,75.5 487.8,75.5 488.2,75.5 488.6,75.5 489.1,75.4 489.5,75.4 489.9,75.4 490.4,75.4 490.8,75.5 491.3,75.5 491.7,75.5 492.1,75.5 492.6,75.6 493.0,75.6 493.5,75.7 493.9,75.7 494.3,75.8 494.8,75.8 495.2,75.9 495.6,76.0 496.1,76.1 496.5,76.2 497.0,76.2 497.4,76.3 497.8,76.5 498.3,76.6 498.7,76.7 499.2,76.8 499.6,76.9 500.0,77.1 500.5,77.2 500.9,77.3 501.3,77.5 501.8,77.6 502.2,77.8 502.7,78.0 503.1,78.1 503.5,78.3 504.0,78.5 504.4,78.7 504.9,78.9 505.3,79.1 505.7,79.3 506.2,79.5 506.6,79.7 507.0,79.9 507.5,80.2 507.9,80.4 508.4,80.6 508.8,80.9 509.2,81.1 509.7,81.4 510.1,81.6 510.6,81.9 511.0,82.1 511.4,82.4 511.9,82.7 512.3,83.0 512.7,83.3 513.2,83.5 513.6,83.8 514.1,84.1 514.5,84.4 514.9,84.7 515.4,85.1 515.8,85.4 516.3,85.7 516.7,86.0 517.1,86.4 517.6,86.7 518.0,87.0 518.4,87.4 518.9,87.7 519.3,88.1 519.8,88.4 520.2,88.8 520.6,89.2 521.1,89.5 521.5,89.9 521.9,90.3 522.4,90.6 522.8,91.0 523.3,91.4 523.7,91.8 524.1,92.2 524.6,92.6 525.0,93.0 525.5,93.4 525.9,93.8 526.3,94.2 526.8,94.6 527.2,95.1 527.6,95.5 528.1,95.9 528.5,96.3 529.0,96.8 529.4,97.2 529.8,97.6 530.3,98.1 530.7,98.5 531.2,99.0 531.6,99.4 532.0,99.9 532.5,100.3 532.9,100.8 533.3,101.2 533.8,101.7 534.2,102.2 534.7,102.6 535.1,103.1 535.5,103.6 536.0,104.0 536.4,104.5 536.9,105.0 537.3,105.4 537.7,105.9 538.2,106.4 538.6,106.9 539.0,107.4 539.5,107.9 539.9,108.3 540.4,108.8 540.8,109.3 541.2,109.8 541.7,110.3 542.1,110.8 542.6,111.3 543.0,111.8 543.4,112.3 543.9,112.8 544.3,113.3 544.7,113.8 545.2,114.3 545.6,114.8 546.1,115.3 546.5,115.8 546.9,116.3 547.4,116.8 547.8,117.3 548.3,117.8 548.7,118.3 549.1,118.8 549.6,119.3 550.0,119.8 550.4,120.3 550.9,120.8 551.3,121.3 551.8,121.8 552.2,122.3 552.6,122.8 553.1,123.3 553.5,123.8 554.0,124.3 554.4,124.8 554.8,125.3 555.3,125.8 555.7,126.3 556.1,126.8 556.6,127.3 557.0,127.8 557.5,128.3 557.9,128.8 558.3,129.3 558.8,129.8 559.2,130.2 559.6,130.7 560.1,131.2 560.5,131.7 561.0,132.2 561.4,132.7 561.8,133.1 562.3,133.6 562.7,134.1 563.2,134.6 563.6,135.0 564.0,135.5 564.5,136.0 564.9,136.4 565.3,136.9 565.8,137.3 566.2,137.8 566.7,138.3 567.1,138.7 567.5,139.2 568.0,139.6 568.4,140.0 568.9,140.5 569.3,140.9 569.7,141.4 570.2,141.8 570.6,142.2 571.0,142.6 571.5,143.1 571.9,143.5 572.4,143.9 572.8,144.3 573.2,144.7 573.7,145.1 574.1,145.5 574.6,145.9 575.0,146.3 575.4,146.7 575.9,147.1 576.3,147.5 576.7,147.9 577.2,148.2 577.6,148.6 578.1,149.0 578.5,149.4 578.9,149.7 579.4,150.1 579.8,150.4 580.3,150.8 580.7,151.1 581.1,151.5 581.6,151.8 582.0,152.1 582.4,152.5 582.9,152.8 583.3,153.1 583.8,153.4 584.2,153.7 584.6,154.0 585.1,154.3 585.5,154.6 586.0,154.9 586.4,155.2 586.8,155.5 587.3,155.8 587.7,156.0 588.1,156.3 588.6,156.6 589.0,156.8 589.5,157.1 589.9,157.3 590.3,157.6 590.8,157.8 591.2,158.0 591.7,158.2 592.1,158.5 592.5,158.7 593.0,158.9 593.4,159.1 593.8,159.3 594.3,159.5 594.7,159.7 595.2,159.9 595.6,160.0 596.0,160.2 596.5,160.4 596.9,160.5 597.3,160.7 597.8,160.9 598.2,161.0 598.7,161.1 599.1,161.3 599.5,161.4 600.0,161.5 600.4,161.6 600.9,161.8 601.3,161.9 601.7,162.0 602.2,162.1 602.6,162.1 603.0,162.2 603.5,162.3 603.9,162.4 604.4,162.4 604.8,162.5 605.2,162.6 605.7,162.6 606.1,162.7 606.6,162.7 607.0,162.7 607.4,162.8 607.9,162.8 608.3,162.8 608.7,162.8 609.2,162.8 609.6,162.8 610.1,162.8 610.5,162.8 610.9,162.8 611.4,162.7 611.8,162.7 612.3,162.7 612.7,162.6 613.1,162.6 613.6,162.5 614.0,162.4 614.4,162.4 614.9,162.3 615.3,162.2 615.8,162.1 616.2,162.1 616.6,162.0 617.1,161.9 617.5,161.8 618.0,161.6 618.4,161.5 618.8,161.4 619.3,161.3 619.7,161.1 620.1,161.0 620.6,160.9 621.0,160.7 621.5,160.5 621.9,160.4 622.3,160.2 622.8,160.0 623.2,159.9 623.7,159.7 624.1,159.5 624.5,159.3 625.0,159.1 625.4,158.9 625.8,158.7 626.3,158.5 626.7,158.2 627.2,158.0 627.6,157.8 628.0,157.6 628.5,157.3 628.9,157.1 629.4,156.8 629.8,156.6 630.2,156.3 630.7,156.0 631.1,155.8 631.5,155.5 632.0,155.2 632.4,154.9 632.9,154.6 633.3,154.3 633.7,154.0 634.2,153.7 634.6,153.4 635.0,153.1 635.5,152.8 635.9,152.5 636.4,152.1 636.8,151.8 637.2,151.5 637.7,151.1 638.1,150.8 638.6,150.4 639.0,150.1 639.4,149.7 639.9,149.4 640.3,149.0 640.7,148.6 641.2,148.2 641.6,147.9 642.1,147.5 642.5,147.1 642.9,146.7 643.4,146.3 643.8,145.9 644.3,145.5 644.7,145.1 645.1,144.7 645.6,144.3 646.0,143.9 646.4,143.5 646.9,143.1 647.3,142.6 647.8,142.2 648.2,141.8 648.6,141.4 649.1,140.9 649.5,140.5 650.0,140.0 650.4,139.6 650.8,139.2 651.3,138.7 651.7,138.3 652.1,137.8 652.6,137.3 653.0,136.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
-<text x="180.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a) short pulses: T2 misses its pulse</text>
-<text x="530.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b) pulse train: full sine, no control</text>
-<text x="225.3" y="84.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">i (one way only)</text>
-<text x="491.6" y="63.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i</text>
-<text x="350.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α = 30° &lt; φ = 60°: T1 is still on when T2''s pulse comes at π + α, so T2 cannot fire</text>
-</svg>
-', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-integral-cycle'), 1, 'Integral cycle control and three-phase ac controllers', 'Phase control chops every half cycle. There is a second, gentler way to give a load less power: let a few **whole cycles** through, then block a few whole cycles, and repeat. An electric oven does not care whether its power comes in chopped half cycles or in bursts of whole cycles, because its temperature changes over minutes. This note explains this **integral cycle control**, derives its rms voltage and power factor, shows where it can and cannot be used, and then builds the **three-phase** ac voltage controller from three single-phase ones.
-
-## Switching whole cycles: integral cycle control
-
-**How it works.** The same pair of anti-parallel thyristors (or a TRIAC) is used, but they are fired differently:
-- For $n$ cycles they are fired at $\alpha = 0$, right at each zero crossing. The load gets $n$ full, clean sine cycles.
-- For the next $m$ cycles they get no gate pulses at all. The load gets nothing.
-- Then the pattern repeats. One control period is $N = n + m$ cycles.
-
-This is also called **on-off control**, **burst firing** or **zero-crossing (zero-voltage) switching**. Think of a person pressing a doorbell for 3 seconds out of every 5: the bell rings fully when it rings, and the share of time decides how much it rings in all.
-
-![Integral cycle control: 3 cycles on and 2 cycles off (N = 5, k = 0.6); every cycle that passes is a complete sine wave, switched on and off at a zero crossing](fig:pe6-icc)
-
-**Why switch at the zero crossing?** At a zero crossing the voltage is zero, so the current starts from zero smoothly (with a resistor). There is no sudden jump of current, so there is very little radio interference (EMI) and no stress on the thyristor. Phase control, in contrast, switches the current on suddenly in the middle of each half cycle.
-
-### The rms voltage, power and power factor of on-off control
-
-Call $k = \dfrac{n}{N} = \dfrac{n}{n + m}$ the **duty cycle** (the share of cycles that are on).
-
-**rms voltage.** During the on cycles $v_o^2$ has its full mean value $V_s^2$; during the off cycles it is 0. Averaged over the whole period of $N$ cycles:
-$$V_o^2 = \frac{n\,V_s^2 + m \times 0}{n + m} = kV_s^2 \qquad\Rightarrow\qquad V_o = V_s\sqrt{k}$$
-
-**Power** (resistive load): $P = \dfrac{V_o^2}{R} = k\,\dfrac{V_s^2}{R} = k\,P_{full}$. The power is simply proportional to the share of on cycles. That is the attraction: the heater power can be set in neat steps.
-
-**Power factor.** The supply current has rms value $I_o = V_o/R = \sqrt{k}\,V_s/R$, so the supply gives $V_sI_o$ volt-amperes:
-$$\text{pf} = \frac{P}{V_sI_o} = \frac{kV_s^2/R}{V_s \cdot \sqrt{k}V_s/R} = \sqrt{k}$$
-
-```formula
-Integral cycle control, $n$ cycles on out of $N = n + m$, duty $k = n/N$ (resistive load):
-$$V_o = V_s\sqrt{k}, \qquad P = kP_{full}, \qquad \text{pf} = \sqrt{k}$$
-```
-
-Notice: the power factor is below 1 even though every cycle that passes is a perfect sine in phase with the voltage. The reason is that the supply current is "lumpy": it flows for some cycles and not others, so its rms value is bigger than the steady current that would carry the same power.
-
-```example Worked example 1: a heater with 3 cycles on and 2 off
-:::given
-A 230 V, 50 Hz supply feeds a 23 Ω heater through an ac switch with integral cycle control: 3 cycles on, 2 cycles off.
-:::find
-The rms load voltage, the power and the input power factor.
-:::step Duty cycle
-$k = \dfrac{3}{3 + 2} = 0.6$
-:::step rms voltage
-$V_o = 230\sqrt{0.6} = 230 \times 0.775 = 178.2$ V
-:::step Full power
-$P_{full} = \dfrac{230^2}{23} = \dfrac{52900}{23} = 2300$ W
-:::step Power
-$P = 0.6 \times 2300 = 1380$ W
-:::answer
-**178.2 V, 1380 W, power factor $\sqrt{0.6} = 0.775$.**
-```
-
-```example Worked example 2: choosing the cycles for a quarter of the power
-:::given
-The same 2300 W heater.
-:::find
-An on-off pattern that gives 575 W, and the power factor then.
-:::step Required duty
-$k = \dfrac{575}{2300} = 0.25$
-:::step A pattern
-1 cycle on out of 4 (1 on, 3 off), or 5 on out of 20
-:::step Power factor
-$\sqrt{0.25} = 0.5$
-:::answer
-**1 cycle on, 3 off; pf = 0.5.** (Low power settings give a poor power factor.)
-```
-
-```example Worked example 3: the same power by the two methods
-:::given
-A resistive load is to get half its full power, (a) by phase control and (b) by integral cycle control.
-:::find
-The firing angle or duty needed, and the input power factor in each case.
-:::step Phase control
-half the $v^2$ area of each half cycle is needed: $\alpha = 90°$ (previous note, Worked example 3); pf $= V_o/V_s = \sqrt{0.5}$
-:::step Integral cycle
-$k = 0.5$, e.g. 1 on, 1 off; pf $= \sqrt{0.5}$
-:::step Why the same
-for any resistive load $P = V_o^2/R$ and pf $= P/(V_sI_o) = V_o/V_s = \sqrt{P/P_{full}}$, whatever the method
-:::answer
-**Both give pf = 0.707.** The methods differ in their harmonics, not in the power factor: phase control gives harmonics of the supply frequency (150 Hz, 250 Hz ...); on-off control gives none of those, but gives slow, **sub-harmonic** flicker below 50 Hz.
-```
-
-### Where on-off control can and cannot be used
-
-The output of on-off control is "bursty". Its pattern repeats every $N$ cycles, that is at a frequency of $f/N$, which is **below** the supply frequency. These low frequencies (sub-harmonics) decide where it can be used.
-- **Good:** loads with a large **thermal time constant**: ovens, furnaces, water heaters, soldering irons. Their temperature takes minutes to change, so a burst pattern repeating every fraction of a second averages out completely.
-- **Bad:** lamps (they would visibly flicker at $f/N$), motors (the torque would pulse; the speed would wobble), and loads that need a smooth voltage. These use phase control.
-
-```example Worked example 4: how fast the pattern repeats
-:::given
-A 50 Hz supply, integral cycle control with 4 cycles on and 6 off.
-:::find
-The power share, the repetition frequency of the pattern, and whether it suits a lamp.
-:::step Duty
-$k = 4/10 = 0.4$, so 40 % power
-:::step One period
-10 cycles of 20 ms $= 200$ ms
-:::step Repetition frequency
-$1/0.2 = 5$ Hz
-:::answer
-**40 % power, repeating at 5 Hz.** A lamp would flicker 5 times a second, which the eye sees clearly: fine for a heater, not for a lamp.
-```
-
-## Three-phase ac voltage controllers
-
-To control a three-phase load (a heater bank, or an induction motor while it starts), put a pair of anti-parallel thyristors in each line. There are three common ways to connect them.
-
-![Three-phase ac voltage controller: a pair of anti-parallel thyristors in each of the three lines (T1-T4 in line a, T3-T6 in line b, T5-T2 in line c) feeding a star-connected load with no neutral wire](fig:pe6-3ph)
-
-| Connection | How it is made | What happens | Why it is chosen |
-|---|---|---|---|
-| Star load **with** neutral | three single-phase controllers, each between a line and the neutral | each phase works on its own, exactly as in the first note | simple; but the 3rd harmonic currents of the three phases are in phase and **add up in the neutral** (the neutral may carry more than a line) |
-| Star load **without** neutral (three-wire, full-wave, six thyristors) | one pair in each line, load star point not connected | current needs a path in **two** lines at once: at least two thyristors in different lines must conduct together | no neutral, no triplen currents in the lines; the usual circuit, e.g. the induction-motor **soft starter** |
-| Thyristor pairs **inside** a delta load | one pair in series with each branch of the delta | each branch is a single-phase controller on the **line** voltage | the triplen harmonic currents **circulate inside the delta** and do not reach the supply lines; this is how a three-phase thyristor-controlled reactor is connected |
-
-### How the six-thyristor controller is fired
-
-In the three-wire controller, current flows out through one line and back through another. So **two** thyristors must be on at once, one passing current out of a line and one passing it back into another line.
-- The six thyristors are numbered in the order they are fired (T1 to T6, like a three-phase bridge), and their pulses are **60° apart**.
-- Each thyristor gets **two** pulses, 60° apart (or one long pulse), so that a partner in another line is always fired along with it.
-- The firing angle $\alpha$ of T1 is measured from the zero crossing of the **phase** voltage $v_a$.
-
-**Why the control range ends at 150° for a resistive load.** T1 (line a) can pass current only together with a thyristor in line b or line c, and only while the line voltage between them pushes current forward.
-- The line voltage $v_{ab} = v_a - v_b$ leads $v_a$ by 30°, so it is $\sqrt3V_m\sin(\omega t + 30°)$: it falls to zero at $\omega t = 150°$.
-- The line voltage $v_{ac}$ lags $v_a$ by 30°: $\sqrt3V_m\sin(\omega t - 30°)$; it falls to zero at $\omega t = 210°$.
-- T1''s first pulse at $\alpha$ is paired with line b, and its second pulse, 60° later, with line c. If $\alpha \ge 150°$, at the first pulse $v_{ab}$ is already negative, and at the second pulse ($\alpha + 60° \ge 210°$) $v_{ac}$ is already negative too. Nothing can conduct.
-
-So with a resistive load the output falls to zero at $\alpha = 150°$: the **control range is $0 \le \alpha \le 150°$** (not 180° as in the single-phase controller). With an inductive load it starts at the load angle $\phi$, as before.
-
-```remember
-- Three-phase, three-wire (six thyristors), resistive star load: control range $0$ to $150°$, measured from the phase voltage zero; pulses 60° apart, each thyristor fired twice (double pulsing) or with a long pulse.
-- Star with neutral: triplen currents flow in the neutral. Thyristors inside a delta: triplen currents circulate in the delta, not in the lines.
-- Main use: **soft starting** of induction motors, and lamp, heater and reactor control.
-```
-
-### The soft starter
-
-An induction motor switched straight onto the supply takes 5 to 7 times its full-load current while it starts. A three-phase ac voltage controller can start it gently: it begins with a large firing angle (low voltage) and reduces $\alpha$ step by step until the motor gets the full voltage; then a bypass contactor usually shorts out the thyristors so they do not waste power while the motor runs.
-
-Why it works: in an induction motor at standstill the current is proportional to the applied voltage, and the torque is proportional to the **square** of the voltage. So lowering the voltage lowers the current in proportion, and the torque even faster.
-
-```example Worked example 5: starting an induction motor at reduced voltage
-:::given
-An induction motor started directly on full voltage draws 6 times full-load current and gives 1.8 times full-load torque. A soft starter applies 50 % voltage at the start.
-:::find
-The starting current and starting torque.
-:::step Current follows the voltage
-$6 \times 0.5 = 3$ times full-load current
-:::step Torque follows the square of the voltage
-$1.8 \times 0.5^2 = 1.8 \times 0.25 = 0.45$ times full-load torque
-:::answer
-**3 times full-load current and 0.45 times full-load torque.** The current halves, but the torque falls to a quarter: the motor must have a light load at starting (a fan or a pump, not a loaded conveyor).
-```
-
-```example Worked example 6: why the three-phase range ends at 150 degrees
-:::given
-A three-phase, three-wire ac voltage controller with a resistive star load; T1 in line a is fired at $\alpha$ (from the zero of $v_a$) with a second pulse 60° later.
-:::find
-The largest firing angle that still gives an output.
-:::step The line voltage T1 can use first
-$v_{ab} = \sqrt3V_m\sin(\omega t + 30°)$ is positive only up to $\omega t = 150°$
-:::step The line voltage for the second pulse
-$v_{ac} = \sqrt3V_m\sin(\omega t - 30°)$ is positive only up to $210°$
-:::step Both closed at the same α
-at $\alpha = 150°$ the first pulse meets $v_{ab} = 0$ and the second, at $210°$, meets $v_{ac} = 0$
-:::answer
-**150°.** The full range is $0 \le \alpha \le 150°$ for a resistive load.
-```
-
-## How the exam asks it
-
-### What APSC asks
-<!-- exam: apsc -->
-
-APSC asks the uses and the one-line facts:
-- integral cycle (on-off) control is used for **heaters and furnaces** (large thermal time constant), not for lamps or motors;
-- $V_o = V_s\sqrt{k}$ and power $\propto k$;
-- the soft starter of an induction motor is a three-phase ac voltage controller.
-
-```remember
-- On-off control: $n$ whole cycles on, $m$ off; switched at zero voltage (little EMI); $V_o = V_s\sqrt{n/(n + m)}$, pf $= \sqrt{k}$.
-- Phase control and on-off control give the same pf for the same power with a resistor; they differ in harmonics.
-```
-
-### What GATE asks
-<!-- exam: gate -->
-
-GATE has not asked integral cycle control or the three-phase controller in recent papers, but the textbook questions are:
-- rms voltage, power and power factor for a given on-off pattern ($\sqrt{k}$);
-- the range of $\alpha$ of the three-phase controller with a resistive load ($0$ to $150°$);
-- where triplen harmonics go (neutral, or inside the delta).
-
-```watchout
-- The power is proportional to $k$, but the voltage to $\sqrt{k}$.
-- The three-phase controller''s range is 150°, not 180°.
-```
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-integral-cycle') AND cs.slug = 'main'), 'pe6-icc', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 242">
-<line x1="50.0" y1="109.0" x2="633.0" y2="109.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="635.0,109.0 629.0,106.0 629.0,112.0" fill="currentColor"/>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-ac-controllers') AND cs.slug = 'main'), 'pe6-acvc', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 262">
+<line x1="50.0" y1="109.1" x2="543.0" y2="109.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="545.0,109.1 539.0,106.1 539.0,112.1" fill="currentColor"/>
 <line x1="50.0" y1="188.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
-<text x="641.0" y="109.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">cycles</text>
-<text x="43.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<line x1="215.7" y1="106.0" x2="215.7" y2="112.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="215.7" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
-<line x1="326.2" y1="106.0" x2="326.2" y2="112.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="326.2" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
-<line x1="491.9" y1="106.0" x2="491.9" y2="112.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="491.9" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
-<line x1="602.4" y1="106.0" x2="602.4" y2="112.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="602.4" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
-<polyline points="50.0,109.0 50.6,105.2 51.1,101.5 51.7,97.8 52.2,94.1 52.8,90.5 53.3,86.9 53.9,83.5 54.4,80.1 55.0,76.9 55.5,73.7 56.1,70.8 56.6,67.9 57.2,65.3 57.7,62.8 58.3,60.5 58.8,58.3 59.4,56.4 59.9,54.7 60.5,53.2 61.0,51.9 61.6,50.9 62.2,50.1 62.7,49.5 63.3,49.1 63.8,49.0 64.4,49.1 64.9,49.5 65.5,50.1 66.0,50.9 66.6,51.9 67.1,53.2 67.7,54.7 68.2,56.4 68.8,58.3 69.3,60.5 69.9,62.8 70.4,65.3 71.0,67.9 71.5,70.8 72.1,73.7 72.6,76.9 73.2,80.1 73.8,83.5 74.3,86.9 74.9,90.5 75.4,94.1 76.0,97.8 76.5,101.5 77.1,105.2 77.6,109.0 78.2,112.8 78.7,116.5 79.3,120.2 79.8,123.9 80.4,127.5 80.9,131.1 81.5,134.5 82.0,137.9 82.6,141.1 83.1,144.3 83.7,147.2 84.3,150.1 84.8,152.7 85.4,155.2 85.9,157.5 86.5,159.7 87.0,161.6 87.6,163.3 88.1,164.8 88.7,166.1 89.2,167.1 89.8,167.9 90.3,168.5 90.9,168.9 91.4,169.0 92.0,168.9 92.5,168.5 93.1,167.9 93.6,167.1 94.2,166.1 94.7,164.8 95.3,163.3 95.9,161.6 96.4,159.7 97.0,157.5 97.5,155.2 98.1,152.7 98.6,150.1 99.2,147.2 99.7,144.3 100.3,141.1 100.8,137.9 101.4,134.5 101.9,131.1 102.5,127.5 103.0,123.9 103.6,120.2 104.1,116.5 104.7,112.8 105.2,109.0 105.8,105.2 106.3,101.5 106.9,97.8 107.5,94.1 108.0,90.5 108.6,86.9 109.1,83.5 109.7,80.1 110.2,76.9 110.8,73.7 111.3,70.8 111.9,67.9 112.4,65.3 113.0,62.8 113.5,60.5 114.1,58.3 114.6,56.4 115.2,54.7 115.7,53.2 116.3,51.9 116.8,50.9 117.4,50.1 117.9,49.5 118.5,49.1 119.1,49.0 119.6,49.1 120.2,49.5 120.7,50.1 121.3,50.9 121.8,51.9 122.4,53.2 122.9,54.7 123.5,56.4 124.0,58.3 124.6,60.5 125.1,62.8 125.7,65.3 126.2,67.9 126.8,70.8 127.3,73.7 127.9,76.9 128.4,80.1 129.0,83.5 129.5,86.9 130.1,90.5 130.7,94.1 131.2,97.8 131.8,101.5 132.3,105.2 132.9,109.0 133.4,112.8 134.0,116.5 134.5,120.2 135.1,123.9 135.6,127.5 136.2,131.1 136.7,134.5 137.3,137.9 137.8,141.1 138.4,144.3 138.9,147.2 139.5,150.1 140.0,152.7 140.6,155.2 141.2,157.5 141.7,159.7 142.3,161.6 142.8,163.3 143.4,164.8 143.9,166.1 144.5,167.1 145.0,167.9 145.6,168.5 146.1,168.9 146.7,169.0 147.2,168.9 147.8,168.5 148.3,167.9 148.9,167.1 149.4,166.1 150.0,164.8 150.5,163.3 151.1,161.6 151.6,159.7 152.2,157.5 152.8,155.2 153.3,152.7 153.9,150.1 154.4,147.2 155.0,144.3 155.5,141.1 156.1,137.9 156.6,134.5 157.2,131.1 157.7,127.5 158.3,123.9 158.8,120.2 159.4,116.5 159.9,112.8 160.5,109.0 161.0,105.2 161.6,101.5 162.1,97.8 162.7,94.1 163.2,90.5 163.8,86.9 164.4,83.5 164.9,80.1 165.5,76.9 166.0,73.7 166.6,70.8 167.1,67.9 167.7,65.3 168.2,62.8 168.8,60.5 169.3,58.3 169.9,56.4 170.4,54.7 171.0,53.2 171.5,51.9 172.1,50.9 172.6,50.1 173.2,49.5 173.7,49.1 174.3,49.0 174.8,49.1 175.4,49.5 176.0,50.1 176.5,50.9 177.1,51.9 177.6,53.2 178.2,54.7 178.7,56.4 179.3,58.3 179.8,60.5 180.4,62.8 180.9,65.3 181.5,67.9 182.0,70.8 182.6,73.7 183.1,76.9 183.7,80.1 184.2,83.5 184.8,86.9 185.3,90.5 185.9,94.1 186.4,97.8 187.0,101.5 187.6,105.2 188.1,109.0 188.7,112.8 189.2,116.5 189.8,120.2 190.3,123.9 190.9,127.5 191.4,131.1 192.0,134.5 192.5,137.9 193.1,141.1 193.6,144.3 194.2,147.2 194.7,150.1 195.3,152.7 195.8,155.2 196.4,157.5 196.9,159.7 197.5,161.6 198.1,163.3 198.6,164.8 199.2,166.1 199.7,167.1 200.3,167.9 200.8,168.5 201.4,168.9 201.9,169.0 202.5,168.9 203.0,168.5 203.6,167.9 204.1,167.1 204.7,166.1 205.2,164.8 205.8,163.3 206.3,161.6 206.9,159.7 207.4,157.5 208.0,155.2 208.5,152.7 209.1,150.1 209.7,147.2 210.2,144.3 210.8,141.1 211.3,137.9 211.9,134.5 212.4,131.1 213.0,127.5 213.5,123.9 214.1,120.2 214.6,116.5 215.2,112.8 215.7,109.0 216.3,105.2 216.8,101.5 217.4,97.8 217.9,94.1 218.5,90.5 219.0,86.9 219.6,83.5 220.1,80.1 220.7,76.9 221.3,73.7 221.8,70.8 222.4,67.9 222.9,65.3 223.5,62.8 224.0,60.5 224.6,58.3 225.1,56.4 225.7,54.7 226.2,53.2 226.8,51.9 227.3,50.9 227.9,50.1 228.4,49.5 229.0,49.1 229.5,49.0 230.1,49.1 230.6,49.5 231.2,50.1 231.7,50.9 232.3,51.9 232.9,53.2 233.4,54.7 234.0,56.4 234.5,58.3 235.1,60.5 235.6,62.8 236.2,65.3 236.7,67.9 237.3,70.8 237.8,73.7 238.4,76.9 238.9,80.1 239.5,83.5 240.0,86.9 240.6,90.5 241.1,94.1 241.7,97.8 242.2,101.5 242.8,105.2 243.3,109.0 243.9,112.8 244.5,116.5 245.0,120.2 245.6,123.9 246.1,127.5 246.7,131.1 247.2,134.5 247.8,137.9 248.3,141.1 248.9,144.3 249.4,147.2 250.0,150.1 250.5,152.7 251.1,155.2 251.6,157.5 252.2,159.7 252.7,161.6 253.3,163.3 253.8,164.8 254.4,166.1 255.0,167.1 255.5,167.9 256.1,168.5 256.6,168.9 257.2,169.0 257.7,168.9 258.3,168.5 258.8,167.9 259.4,167.1 259.9,166.1 260.5,164.8 261.0,163.3 261.6,161.6 262.1,159.7 262.7,157.5 263.2,155.2 263.8,152.7 264.3,150.1 264.9,147.2 265.4,144.3 266.0,141.1 266.6,137.9 267.1,134.5 267.7,131.1 268.2,127.5 268.8,123.9 269.3,120.2 269.9,116.5 270.4,112.8 271.0,109.0 271.5,105.2 272.1,101.5 272.6,97.8 273.2,94.1 273.7,90.5 274.3,86.9 274.8,83.5 275.4,80.1 275.9,76.9 276.5,73.7 277.0,70.8 277.6,67.9 278.2,65.3 278.7,62.8 279.3,60.5 279.8,58.3 280.4,56.4 280.9,54.7 281.5,53.2 282.0,51.9 282.6,50.9 283.1,50.1 283.7,49.5 284.2,49.1 284.8,49.0 285.3,49.1 285.9,49.5 286.4,50.1 287.0,50.9 287.5,51.9 288.1,53.2 288.6,54.7 289.2,56.4 289.8,58.3 290.3,60.5 290.9,62.8 291.4,65.3 292.0,67.9 292.5,70.8 293.1,73.7 293.6,76.9 294.2,80.1 294.7,83.5 295.3,86.9 295.8,90.5 296.4,94.1 296.9,97.8 297.5,101.5 298.0,105.2 298.6,109.0 299.1,112.8 299.7,116.5 300.2,120.2 300.8,123.9 301.4,127.5 301.9,131.1 302.5,134.5 303.0,137.9 303.6,141.1 304.1,144.3 304.7,147.2 305.2,150.1 305.8,152.7 306.3,155.2 306.9,157.5 307.4,159.7 308.0,161.6 308.5,163.3 309.1,164.8 309.6,166.1 310.2,167.1 310.7,167.9 311.3,168.5 311.9,168.9 312.4,169.0 313.0,168.9 313.5,168.5 314.1,167.9 314.6,167.1 315.2,166.1 315.7,164.8 316.3,163.3 316.8,161.6 317.4,159.7 317.9,157.5 318.5,155.2 319.0,152.7 319.6,150.1 320.1,147.2 320.7,144.3 321.2,141.1 321.8,137.9 322.3,134.5 322.9,131.1 323.5,127.5 324.0,123.9 324.6,120.2 325.1,116.5 325.7,112.8 326.2,109.0 326.8,105.2 327.3,101.5 327.9,97.8 328.4,94.1 329.0,90.5 329.5,86.9 330.1,83.5 330.6,80.1 331.2,76.9 331.7,73.7 332.3,70.8 332.8,67.9 333.4,65.3 333.9,62.8 334.5,60.5 335.1,58.3 335.6,56.4 336.2,54.7 336.7,53.2 337.3,51.9 337.8,50.9 338.4,50.1 338.9,49.5 339.5,49.1 340.0,49.0 340.6,49.1 341.1,49.5 341.7,50.1 342.2,50.9 342.8,51.9 343.3,53.2 343.9,54.7 344.4,56.4 345.0,58.3 345.5,60.5 346.1,62.8 346.7,65.3 347.2,67.9 347.8,70.8 348.3,73.7 348.9,76.9 349.4,80.1 350.0,83.5 350.5,86.9 351.1,90.5 351.6,94.1 352.2,97.8 352.7,101.5 353.3,105.2 353.8,109.0 354.4,112.8 354.9,116.5 355.5,120.2 356.0,123.9 356.6,127.5 357.1,131.1 357.7,134.5 358.3,137.9 358.8,141.1 359.4,144.3 359.9,147.2 360.5,150.1 361.0,152.7 361.6,155.2 362.1,157.5 362.7,159.7 363.2,161.6 363.8,163.3 364.3,164.8 364.9,166.1 365.4,167.1 366.0,167.9 366.5,168.5 367.1,168.9 367.6,169.0 368.2,168.9 368.8,168.5 369.3,167.9 369.9,167.1 370.4,166.1 371.0,164.8 371.5,163.3 372.1,161.6 372.6,159.7 373.2,157.5 373.7,155.2 374.3,152.7 374.8,150.1 375.4,147.2 375.9,144.3 376.5,141.1 377.0,137.9 377.6,134.5 378.1,131.1 378.7,127.5 379.2,123.9 379.8,120.2 380.4,116.5 380.9,112.8 381.5,109.0 382.0,105.2 382.6,101.5 383.1,97.8 383.7,94.1 384.2,90.5 384.8,86.9 385.3,83.5 385.9,80.1 386.4,76.9 387.0,73.7 387.5,70.8 388.1,67.9 388.6,65.3 389.2,62.8 389.7,60.5 390.3,58.3 390.8,56.4 391.4,54.7 392.0,53.2 392.5,51.9 393.1,50.9 393.6,50.1 394.2,49.5 394.7,49.1 395.3,49.0 395.8,49.1 396.4,49.5 396.9,50.1 397.5,50.9 398.0,51.9 398.6,53.2 399.1,54.7 399.7,56.4 400.2,58.3 400.8,60.5 401.3,62.8 401.9,65.3 402.4,67.9 403.0,70.8 403.6,73.7 404.1,76.9 404.7,80.1 405.2,83.5 405.8,86.9 406.3,90.5 406.9,94.1 407.4,97.8 408.0,101.5 408.5,105.2 409.1,109.0 409.6,112.8 410.2,116.5 410.7,120.2 411.3,123.9 411.8,127.5 412.4,131.1 412.9,134.5 413.5,137.9 414.0,141.1 414.6,144.3 415.2,147.2 415.7,150.1 416.3,152.7 416.8,155.2 417.4,157.5 417.9,159.7 418.5,161.6 419.0,163.3 419.6,164.8 420.1,166.1 420.7,167.1 421.2,167.9 421.8,168.5 422.3,168.9 422.9,169.0 423.4,168.9 424.0,168.5 424.5,167.9 425.1,167.1 425.7,166.1 426.2,164.8 426.8,163.3 427.3,161.6 427.9,159.7 428.4,157.5 429.0,155.2 429.5,152.7 430.1,150.1 430.6,147.2 431.2,144.3 431.7,141.1 432.3,137.9 432.8,134.5 433.4,131.1 433.9,127.5 434.5,123.9 435.0,120.2 435.6,116.5 436.1,112.8 436.7,109.0 437.3,105.2 437.8,101.5 438.4,97.8 438.9,94.1 439.5,90.5 440.0,86.9 440.6,83.5 441.1,80.1 441.7,76.9 442.2,73.7 442.8,70.8 443.3,67.9 443.9,65.3 444.4,62.8 445.0,60.5 445.5,58.3 446.1,56.4 446.6,54.7 447.2,53.2 447.7,51.9 448.3,50.9 448.9,50.1 449.4,49.5 450.0,49.1 450.5,49.0 451.1,49.1 451.6,49.5 452.2,50.1 452.7,50.9 453.3,51.9 453.8,53.2 454.4,54.7 454.9,56.4 455.5,58.3 456.0,60.5 456.6,62.8 457.1,65.3 457.7,67.9 458.2,70.8 458.8,73.7 459.3,76.9 459.9,80.1 460.5,83.5 461.0,86.9 461.6,90.5 462.1,94.1 462.7,97.8 463.2,101.5 463.8,105.2 464.3,109.0 464.9,112.8 465.4,116.5 466.0,120.2 466.5,123.9 467.1,127.5 467.6,131.1 468.2,134.5 468.7,137.9 469.3,141.1 469.8,144.3 470.4,147.2 470.9,150.1 471.5,152.7 472.1,155.2 472.6,157.5 473.2,159.7 473.7,161.6 474.3,163.3 474.8,164.8 475.4,166.1 475.9,167.1 476.5,167.9 477.0,168.5 477.6,168.9 478.1,169.0 478.7,168.9 479.2,168.5 479.8,167.9 480.3,167.1 480.9,166.1 481.4,164.8 482.0,163.3 482.6,161.6 483.1,159.7 483.7,157.5 484.2,155.2 484.8,152.7 485.3,150.1 485.9,147.2 486.4,144.3 487.0,141.1 487.5,137.9 488.1,134.5 488.6,131.1 489.2,127.5 489.7,123.9 490.3,120.2 490.8,116.5 491.4,112.8 491.9,109.0 492.5,105.2 493.0,101.5 493.6,97.8 494.2,94.1 494.7,90.5 495.3,86.9 495.8,83.5 496.4,80.1 496.9,76.9 497.5,73.7 498.0,70.8 498.6,67.9 499.1,65.3 499.7,62.8 500.2,60.5 500.8,58.3 501.3,56.4 501.9,54.7 502.4,53.2 503.0,51.9 503.5,50.9 504.1,50.1 504.6,49.5 505.2,49.1 505.8,49.0 506.3,49.1 506.9,49.5 507.4,50.1 508.0,50.9 508.5,51.9 509.1,53.2 509.6,54.7 510.2,56.4 510.7,58.3 511.3,60.5 511.8,62.8 512.4,65.3 512.9,67.9 513.5,70.8 514.0,73.7 514.6,76.9 515.1,80.1 515.7,83.5 516.2,86.9 516.8,90.5 517.4,94.1 517.9,97.8 518.5,101.5 519.0,105.2 519.6,109.0 520.1,112.8 520.7,116.5 521.2,120.2 521.8,123.9 522.3,127.5 522.9,131.1 523.4,134.5 524.0,137.9 524.5,141.1 525.1,144.3 525.6,147.2 526.2,150.1 526.7,152.7 527.3,155.2 527.8,157.5 528.4,159.7 529.0,161.6 529.5,163.3 530.1,164.8 530.6,166.1 531.2,167.1 531.7,167.9 532.3,168.5 532.8,168.9 533.4,169.0 533.9,168.9 534.5,168.5 535.0,167.9 535.6,167.1 536.1,166.1 536.7,164.8 537.2,163.3 537.8,161.6 538.3,159.7 538.9,157.5 539.5,155.2 540.0,152.7 540.6,150.1 541.1,147.2 541.7,144.3 542.2,141.1 542.8,137.9 543.3,134.5 543.9,131.1 544.4,127.5 545.0,123.9 545.5,120.2 546.1,116.5 546.6,112.8 547.2,109.0 547.7,105.2 548.3,101.5 548.8,97.8 549.4,94.1 549.9,90.5 550.5,86.9 551.1,83.5 551.6,80.1 552.2,76.9 552.7,73.7 553.3,70.8 553.8,67.9 554.4,65.3 554.9,62.8 555.5,60.5 556.0,58.3 556.6,56.4 557.1,54.7 557.7,53.2 558.2,51.9 558.8,50.9 559.3,50.1 559.9,49.5 560.4,49.1 561.0,49.0 561.5,49.1 562.1,49.5 562.7,50.1 563.2,50.9 563.8,51.9 564.3,53.2 564.9,54.7 565.4,56.4 566.0,58.3 566.5,60.5 567.1,62.8 567.6,65.3 568.2,67.9 568.7,70.8 569.3,73.7 569.8,76.9 570.4,80.1 570.9,83.5 571.5,86.9 572.0,90.5 572.6,94.1 573.1,97.8 573.7,101.5 574.3,105.2 574.8,109.0 575.4,112.8 575.9,116.5 576.5,120.2 577.0,123.9 577.6,127.5 578.1,131.1 578.7,134.5 579.2,137.9 579.8,141.1 580.3,144.3 580.9,147.2 581.4,150.1 582.0,152.7 582.5,155.2 583.1,157.5 583.6,159.7 584.2,161.6 584.7,163.3 585.3,164.8 585.9,166.1 586.4,167.1 587.0,167.9 587.5,168.5 588.1,168.9 588.6,169.0 589.2,168.9 589.7,168.5 590.3,167.9 590.8,167.1 591.4,166.1 591.9,164.8 592.5,163.3 593.0,161.6 593.6,159.7 594.1,157.5 594.7,155.2 595.2,152.7 595.8,150.1 596.4,147.2 596.9,144.3 597.5,141.1 598.0,137.9 598.6,134.5 599.1,131.1 599.7,127.5 600.2,123.9 600.8,120.2 601.3,116.5 601.9,112.8 602.4,109.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="50.0,109.0 50.6,105.2 51.1,101.5 51.7,97.8 52.2,94.1 52.8,90.5 53.3,86.9 53.9,83.5 54.4,80.1 55.0,76.9 55.5,73.7 56.1,70.8 56.6,67.9 57.2,65.3 57.7,62.8 58.3,60.5 58.8,58.3 59.4,56.4 59.9,54.7 60.5,53.2 61.0,51.9 61.6,50.9 62.2,50.1 62.7,49.5 63.3,49.1 63.8,49.0 64.4,49.1 64.9,49.5 65.5,50.1 66.0,50.9 66.6,51.9 67.1,53.2 67.7,54.7 68.2,56.4 68.8,58.3 69.3,60.5 69.9,62.8 70.4,65.3 71.0,67.9 71.5,70.8 72.1,73.7 72.6,76.9 73.2,80.1 73.8,83.5 74.3,86.9 74.9,90.5 75.4,94.1 76.0,97.8 76.5,101.5 77.1,105.2 77.6,109.0 78.2,112.8 78.7,116.5 79.3,120.2 79.8,123.9 80.4,127.5 80.9,131.1 81.5,134.5 82.0,137.9 82.6,141.1 83.1,144.3 83.7,147.2 84.3,150.1 84.8,152.7 85.4,155.2 85.9,157.5 86.5,159.7 87.0,161.6 87.6,163.3 88.1,164.8 88.7,166.1 89.2,167.1 89.8,167.9 90.3,168.5 90.9,168.9 91.4,169.0 92.0,168.9 92.5,168.5 93.1,167.9 93.6,167.1 94.2,166.1 94.7,164.8 95.3,163.3 95.9,161.6 96.4,159.7 97.0,157.5 97.5,155.2 98.1,152.7 98.6,150.1 99.2,147.2 99.7,144.3 100.3,141.1 100.8,137.9 101.4,134.5 101.9,131.1 102.5,127.5 103.0,123.9 103.6,120.2 104.1,116.5 104.7,112.8 105.2,109.0 105.8,105.2 106.3,101.5 106.9,97.8 107.5,94.1 108.0,90.5 108.6,86.9 109.1,83.5 109.7,80.1 110.2,76.9 110.8,73.7 111.3,70.8 111.9,67.9 112.4,65.3 113.0,62.8 113.5,60.5 114.1,58.3 114.6,56.4 115.2,54.7 115.7,53.2 116.3,51.9 116.8,50.9 117.4,50.1 117.9,49.5 118.5,49.1 119.1,49.0 119.6,49.1 120.2,49.5 120.7,50.1 121.3,50.9 121.8,51.9 122.4,53.2 122.9,54.7 123.5,56.4 124.0,58.3 124.6,60.5 125.1,62.8 125.7,65.3 126.2,67.9 126.8,70.8 127.3,73.7 127.9,76.9 128.4,80.1 129.0,83.5 129.5,86.9 130.1,90.5 130.7,94.1 131.2,97.8 131.8,101.5 132.3,105.2 132.9,109.0 133.4,112.8 134.0,116.5 134.5,120.2 135.1,123.9 135.6,127.5 136.2,131.1 136.7,134.5 137.3,137.9 137.8,141.1 138.4,144.3 138.9,147.2 139.5,150.1 140.0,152.7 140.6,155.2 141.2,157.5 141.7,159.7 142.3,161.6 142.8,163.3 143.4,164.8 143.9,166.1 144.5,167.1 145.0,167.9 145.6,168.5 146.1,168.9 146.7,169.0 147.2,168.9 147.8,168.5 148.3,167.9 148.9,167.1 149.4,166.1 150.0,164.8 150.5,163.3 151.1,161.6 151.6,159.7 152.2,157.5 152.8,155.2 153.3,152.7 153.9,150.1 154.4,147.2 155.0,144.3 155.5,141.1 156.1,137.9 156.6,134.5 157.2,131.1 157.7,127.5 158.3,123.9 158.8,120.2 159.4,116.5 159.9,112.8 160.5,109.0 161.0,105.2 161.6,101.5 162.1,97.8 162.7,94.1 163.2,90.5 163.8,86.9 164.4,83.5 164.9,80.1 165.5,76.9 166.0,73.7 166.6,70.8 167.1,67.9 167.7,65.3 168.2,62.8 168.8,60.5 169.3,58.3 169.9,56.4 170.4,54.7 171.0,53.2 171.5,51.9 172.1,50.9 172.6,50.1 173.2,49.5 173.7,49.1 174.3,49.0 174.8,49.1 175.4,49.5 176.0,50.1 176.5,50.9 177.1,51.9 177.6,53.2 178.2,54.7 178.7,56.4 179.3,58.3 179.8,60.5 180.4,62.8 180.9,65.3 181.5,67.9 182.0,70.8 182.6,73.7 183.1,76.9 183.7,80.1 184.2,83.5 184.8,86.9 185.3,90.5 185.9,94.1 186.4,97.8 187.0,101.5 187.6,105.2 188.1,109.0 188.7,112.8 189.2,116.5 189.8,120.2 190.3,123.9 190.9,127.5 191.4,131.1 192.0,134.5 192.5,137.9 193.1,141.1 193.6,144.3 194.2,147.2 194.7,150.1 195.3,152.7 195.8,155.2 196.4,157.5 196.9,159.7 197.5,161.6 198.1,163.3 198.6,164.8 199.2,166.1 199.7,167.1 200.3,167.9 200.8,168.5 201.4,168.9 201.9,169.0 202.5,168.9 203.0,168.5 203.6,167.9 204.1,167.1 204.7,166.1 205.2,164.8 205.8,163.3 206.3,161.6 206.9,159.7 207.4,157.5 208.0,155.2 208.5,152.7 209.1,150.1 209.7,147.2 210.2,144.3 210.8,141.1 211.3,137.9 211.9,134.5 212.4,131.1 213.0,127.5 213.5,123.9 214.1,120.2 214.6,116.5 215.2,112.8 215.7,109.0 216.3,109.0 216.8,109.0 217.4,109.0 217.9,109.0 218.5,109.0 219.0,109.0 219.6,109.0 220.1,109.0 220.7,109.0 221.3,109.0 221.8,109.0 222.4,109.0 222.9,109.0 223.5,109.0 224.0,109.0 224.6,109.0 225.1,109.0 225.7,109.0 226.2,109.0 226.8,109.0 227.3,109.0 227.9,109.0 228.4,109.0 229.0,109.0 229.5,109.0 230.1,109.0 230.6,109.0 231.2,109.0 231.7,109.0 232.3,109.0 232.9,109.0 233.4,109.0 234.0,109.0 234.5,109.0 235.1,109.0 235.6,109.0 236.2,109.0 236.7,109.0 237.3,109.0 237.8,109.0 238.4,109.0 238.9,109.0 239.5,109.0 240.0,109.0 240.6,109.0 241.1,109.0 241.7,109.0 242.2,109.0 242.8,109.0 243.3,109.0 243.9,109.0 244.5,109.0 245.0,109.0 245.6,109.0 246.1,109.0 246.7,109.0 247.2,109.0 247.8,109.0 248.3,109.0 248.9,109.0 249.4,109.0 250.0,109.0 250.5,109.0 251.1,109.0 251.6,109.0 252.2,109.0 252.7,109.0 253.3,109.0 253.8,109.0 254.4,109.0 255.0,109.0 255.5,109.0 256.1,109.0 256.6,109.0 257.2,109.0 257.7,109.0 258.3,109.0 258.8,109.0 259.4,109.0 259.9,109.0 260.5,109.0 261.0,109.0 261.6,109.0 262.1,109.0 262.7,109.0 263.2,109.0 263.8,109.0 264.3,109.0 264.9,109.0 265.4,109.0 266.0,109.0 266.6,109.0 267.1,109.0 267.7,109.0 268.2,109.0 268.8,109.0 269.3,109.0 269.9,109.0 270.4,109.0 271.0,109.0 271.5,109.0 272.1,109.0 272.6,109.0 273.2,109.0 273.7,109.0 274.3,109.0 274.8,109.0 275.4,109.0 275.9,109.0 276.5,109.0 277.0,109.0 277.6,109.0 278.2,109.0 278.7,109.0 279.3,109.0 279.8,109.0 280.4,109.0 280.9,109.0 281.5,109.0 282.0,109.0 282.6,109.0 283.1,109.0 283.7,109.0 284.2,109.0 284.8,109.0 285.3,109.0 285.9,109.0 286.4,109.0 287.0,109.0 287.5,109.0 288.1,109.0 288.6,109.0 289.2,109.0 289.8,109.0 290.3,109.0 290.9,109.0 291.4,109.0 292.0,109.0 292.5,109.0 293.1,109.0 293.6,109.0 294.2,109.0 294.7,109.0 295.3,109.0 295.8,109.0 296.4,109.0 296.9,109.0 297.5,109.0 298.0,109.0 298.6,109.0 299.1,109.0 299.7,109.0 300.2,109.0 300.8,109.0 301.4,109.0 301.9,109.0 302.5,109.0 303.0,109.0 303.6,109.0 304.1,109.0 304.7,109.0 305.2,109.0 305.8,109.0 306.3,109.0 306.9,109.0 307.4,109.0 308.0,109.0 308.5,109.0 309.1,109.0 309.6,109.0 310.2,109.0 310.7,109.0 311.3,109.0 311.9,109.0 312.4,109.0 313.0,109.0 313.5,109.0 314.1,109.0 314.6,109.0 315.2,109.0 315.7,109.0 316.3,109.0 316.8,109.0 317.4,109.0 317.9,109.0 318.5,109.0 319.0,109.0 319.6,109.0 320.1,109.0 320.7,109.0 321.2,109.0 321.8,109.0 322.3,109.0 322.9,109.0 323.5,109.0 324.0,109.0 324.6,109.0 325.1,109.0 325.7,109.0 326.2,109.0 326.8,105.2 327.3,101.5 327.9,97.8 328.4,94.1 329.0,90.5 329.5,86.9 330.1,83.5 330.6,80.1 331.2,76.9 331.7,73.7 332.3,70.8 332.8,67.9 333.4,65.3 333.9,62.8 334.5,60.5 335.1,58.3 335.6,56.4 336.2,54.7 336.7,53.2 337.3,51.9 337.8,50.9 338.4,50.1 338.9,49.5 339.5,49.1 340.0,49.0 340.6,49.1 341.1,49.5 341.7,50.1 342.2,50.9 342.8,51.9 343.3,53.2 343.9,54.7 344.4,56.4 345.0,58.3 345.5,60.5 346.1,62.8 346.7,65.3 347.2,67.9 347.8,70.8 348.3,73.7 348.9,76.9 349.4,80.1 350.0,83.5 350.5,86.9 351.1,90.5 351.6,94.1 352.2,97.8 352.7,101.5 353.3,105.2 353.8,109.0 354.4,112.8 354.9,116.5 355.5,120.2 356.0,123.9 356.6,127.5 357.1,131.1 357.7,134.5 358.3,137.9 358.8,141.1 359.4,144.3 359.9,147.2 360.5,150.1 361.0,152.7 361.6,155.2 362.1,157.5 362.7,159.7 363.2,161.6 363.8,163.3 364.3,164.8 364.9,166.1 365.4,167.1 366.0,167.9 366.5,168.5 367.1,168.9 367.6,169.0 368.2,168.9 368.8,168.5 369.3,167.9 369.9,167.1 370.4,166.1 371.0,164.8 371.5,163.3 372.1,161.6 372.6,159.7 373.2,157.5 373.7,155.2 374.3,152.7 374.8,150.1 375.4,147.2 375.9,144.3 376.5,141.1 377.0,137.9 377.6,134.5 378.1,131.1 378.7,127.5 379.2,123.9 379.8,120.2 380.4,116.5 380.9,112.8 381.5,109.0 382.0,105.2 382.6,101.5 383.1,97.8 383.7,94.1 384.2,90.5 384.8,86.9 385.3,83.5 385.9,80.1 386.4,76.9 387.0,73.7 387.5,70.8 388.1,67.9 388.6,65.3 389.2,62.8 389.7,60.5 390.3,58.3 390.8,56.4 391.4,54.7 392.0,53.2 392.5,51.9 393.1,50.9 393.6,50.1 394.2,49.5 394.7,49.1 395.3,49.0 395.8,49.1 396.4,49.5 396.9,50.1 397.5,50.9 398.0,51.9 398.6,53.2 399.1,54.7 399.7,56.4 400.2,58.3 400.8,60.5 401.3,62.8 401.9,65.3 402.4,67.9 403.0,70.8 403.6,73.7 404.1,76.9 404.7,80.1 405.2,83.5 405.8,86.9 406.3,90.5 406.9,94.1 407.4,97.8 408.0,101.5 408.5,105.2 409.1,109.0 409.6,112.8 410.2,116.5 410.7,120.2 411.3,123.9 411.8,127.5 412.4,131.1 412.9,134.5 413.5,137.9 414.0,141.1 414.6,144.3 415.2,147.2 415.7,150.1 416.3,152.7 416.8,155.2 417.4,157.5 417.9,159.7 418.5,161.6 419.0,163.3 419.6,164.8 420.1,166.1 420.7,167.1 421.2,167.9 421.8,168.5 422.3,168.9 422.9,169.0 423.4,168.9 424.0,168.5 424.5,167.9 425.1,167.1 425.7,166.1 426.2,164.8 426.8,163.3 427.3,161.6 427.9,159.7 428.4,157.5 429.0,155.2 429.5,152.7 430.1,150.1 430.6,147.2 431.2,144.3 431.7,141.1 432.3,137.9 432.8,134.5 433.4,131.1 433.9,127.5 434.5,123.9 435.0,120.2 435.6,116.5 436.1,112.8 436.7,109.0 437.3,105.2 437.8,101.5 438.4,97.8 438.9,94.1 439.5,90.5 440.0,86.9 440.6,83.5 441.1,80.1 441.7,76.9 442.2,73.7 442.8,70.8 443.3,67.9 443.9,65.3 444.4,62.8 445.0,60.5 445.5,58.3 446.1,56.4 446.6,54.7 447.2,53.2 447.7,51.9 448.3,50.9 448.9,50.1 449.4,49.5 450.0,49.1 450.5,49.0 451.1,49.1 451.6,49.5 452.2,50.1 452.7,50.9 453.3,51.9 453.8,53.2 454.4,54.7 454.9,56.4 455.5,58.3 456.0,60.5 456.6,62.8 457.1,65.3 457.7,67.9 458.2,70.8 458.8,73.7 459.3,76.9 459.9,80.1 460.5,83.5 461.0,86.9 461.6,90.5 462.1,94.1 462.7,97.8 463.2,101.5 463.8,105.2 464.3,109.0 464.9,112.8 465.4,116.5 466.0,120.2 466.5,123.9 467.1,127.5 467.6,131.1 468.2,134.5 468.7,137.9 469.3,141.1 469.8,144.3 470.4,147.2 470.9,150.1 471.5,152.7 472.1,155.2 472.6,157.5 473.2,159.7 473.7,161.6 474.3,163.3 474.8,164.8 475.4,166.1 475.9,167.1 476.5,167.9 477.0,168.5 477.6,168.9 478.1,169.0 478.7,168.9 479.2,168.5 479.8,167.9 480.3,167.1 480.9,166.1 481.4,164.8 482.0,163.3 482.6,161.6 483.1,159.7 483.7,157.5 484.2,155.2 484.8,152.7 485.3,150.1 485.9,147.2 486.4,144.3 487.0,141.1 487.5,137.9 488.1,134.5 488.6,131.1 489.2,127.5 489.7,123.9 490.3,120.2 490.8,116.5 491.4,112.8 491.9,109.0 492.5,109.0 493.0,109.0 493.6,109.0 494.2,109.0 494.7,109.0 495.3,109.0 495.8,109.0 496.4,109.0 496.9,109.0 497.5,109.0 498.0,109.0 498.6,109.0 499.1,109.0 499.7,109.0 500.2,109.0 500.8,109.0 501.3,109.0 501.9,109.0 502.4,109.0 503.0,109.0 503.5,109.0 504.1,109.0 504.6,109.0 505.2,109.0 505.8,109.0 506.3,109.0 506.9,109.0 507.4,109.0 508.0,109.0 508.5,109.0 509.1,109.0 509.6,109.0 510.2,109.0 510.7,109.0 511.3,109.0 511.8,109.0 512.4,109.0 512.9,109.0 513.5,109.0 514.0,109.0 514.6,109.0 515.1,109.0 515.7,109.0 516.2,109.0 516.8,109.0 517.4,109.0 517.9,109.0 518.5,109.0 519.0,109.0 519.6,109.0 520.1,109.0 520.7,109.0 521.2,109.0 521.8,109.0 522.3,109.0 522.9,109.0 523.4,109.0 524.0,109.0 524.5,109.0 525.1,109.0 525.6,109.0 526.2,109.0 526.7,109.0 527.3,109.0 527.8,109.0 528.4,109.0 529.0,109.0 529.5,109.0 530.1,109.0 530.6,109.0 531.2,109.0 531.7,109.0 532.3,109.0 532.8,109.0 533.4,109.0 533.9,109.0 534.5,109.0 535.0,109.0 535.6,109.0 536.1,109.0 536.7,109.0 537.2,109.0 537.8,109.0 538.3,109.0 538.9,109.0 539.5,109.0 540.0,109.0 540.6,109.0 541.1,109.0 541.7,109.0 542.2,109.0 542.8,109.0 543.3,109.0 543.9,109.0 544.4,109.0 545.0,109.0 545.5,109.0 546.1,109.0 546.6,109.0 547.2,109.0 547.7,109.0 548.3,109.0 548.8,109.0 549.4,109.0 549.9,109.0 550.5,109.0 551.1,109.0 551.6,109.0 552.2,109.0 552.7,109.0 553.3,109.0 553.8,109.0 554.4,109.0 554.9,109.0 555.5,109.0 556.0,109.0 556.6,109.0 557.1,109.0 557.7,109.0 558.2,109.0 558.8,109.0 559.3,109.0 559.9,109.0 560.4,109.0 561.0,109.0 561.5,109.0 562.1,109.0 562.7,109.0 563.2,109.0 563.8,109.0 564.3,109.0 564.9,109.0 565.4,109.0 566.0,109.0 566.5,109.0 567.1,109.0 567.6,109.0 568.2,109.0 568.7,109.0 569.3,109.0 569.8,109.0 570.4,109.0 570.9,109.0 571.5,109.0 572.0,109.0 572.6,109.0 573.1,109.0 573.7,109.0 574.3,109.0 574.8,109.0 575.4,109.0 575.9,109.0 576.5,109.0 577.0,109.0 577.6,109.0 578.1,109.0 578.7,109.0 579.2,109.0 579.8,109.0 580.3,109.0 580.9,109.0 581.4,109.0 582.0,109.0 582.5,109.0 583.1,109.0 583.6,109.0 584.2,109.0 584.7,109.0 585.3,109.0 585.9,109.0 586.4,109.0 587.0,109.0 587.5,109.0 588.1,109.0 588.6,109.0 589.2,109.0 589.7,109.0 590.3,109.0 590.8,109.0 591.4,109.0 591.9,109.0 592.5,109.0 593.0,109.0 593.6,109.0 594.1,109.0 594.7,109.0 595.2,109.0 595.8,109.0 596.4,109.0 596.9,109.0 597.5,109.0 598.0,109.0 598.6,109.0 599.1,109.0 599.7,109.0 600.2,109.0 600.8,109.0 601.3,109.0 601.9,109.0 602.4,109.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<rect x="50.0" y="34.0" width="165.7" height="147.0" fill="#2f6bff" opacity="0.1"/>
-<rect x="326.2" y="34.0" width="165.7" height="147.0" fill="#2f6bff" opacity="0.1"/>
-<text x="132.9" y="38.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">n = 3 on</text>
-<text x="271.0" y="38.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">m = 2 off</text>
-<text x="409.1" y="38.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">on</text>
-<text x="547.2" y="38.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">off</text>
-<text x="360.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">k = n/(n + m) = 3/5: Vo = Vs √k, P = k Pfull, pf = √k; switched at zero voltage</text>
+<text x="551.0" y="109.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="129.8" y1="106.1" x2="129.8" y2="112.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="129.8" y="122.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α</text>
+<line x1="289.5" y1="106.1" x2="289.5" y2="112.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="289.5" y="122.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="369.3" y1="106.1" x2="369.3" y2="112.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="369.3" y="122.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π+α</text>
+<line x1="529.0" y1="106.1" x2="529.0" y2="112.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="529.0" y="122.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<polyline points="50.0,109.1 51.2,108.1 52.4,107.2 53.6,106.2 54.8,105.2 56.0,104.2 57.2,103.2 58.4,102.3 59.6,101.3 60.8,100.3 62.0,99.4 63.2,98.4 64.4,97.4 65.6,96.5 66.8,95.5 68.0,94.6 69.2,93.6 70.4,92.7 71.6,91.7 72.8,90.8 74.0,89.8 75.1,88.9 76.3,88.0 77.5,87.1 78.7,86.1 79.9,85.2 81.1,84.3 82.3,83.4 83.5,82.6 84.7,81.7 85.9,80.8 87.1,79.9 88.3,79.1 89.5,78.2 90.7,77.4 91.9,76.5 93.1,75.7 94.3,74.9 95.5,74.0 96.7,73.2 97.9,72.4 99.1,71.7 100.3,70.9 101.5,70.1 102.7,69.3 103.9,68.6 105.1,67.9 106.3,67.1 107.5,66.4 108.7,65.7 109.9,65.0 111.1,64.3 112.3,63.6 113.5,63.0 114.7,62.3 115.9,61.7 117.1,61.0 118.3,60.4 119.5,59.8 120.7,59.2 121.8,58.6 123.0,58.1 124.2,57.5 125.4,57.0 126.6,56.4 127.8,55.9 129.0,55.4 130.2,54.9 131.4,54.4 132.6,54.0 133.8,53.5 135.0,53.1 136.2,52.7 137.4,52.2 138.6,51.9 139.8,51.5 141.0,51.1 142.2,50.7 143.4,50.4 144.6,50.1 145.8,49.8 147.0,49.5 148.2,49.2 149.4,48.9 150.6,48.7 151.8,48.4 153.0,48.2 154.2,48.0 155.4,47.8 156.6,47.6 157.8,47.5 159.0,47.3 160.2,47.2 161.4,47.1 162.6,47.0 163.8,46.9 165.0,46.8 166.2,46.8 167.4,46.8 168.6,46.7 169.8,46.7 170.9,46.7 172.1,46.8 173.3,46.8 174.5,46.8 175.7,46.9 176.9,47.0 178.1,47.1 179.3,47.2 180.5,47.3 181.7,47.5 182.9,47.6 184.1,47.8 185.3,48.0 186.5,48.2 187.7,48.4 188.9,48.7 190.1,48.9 191.3,49.2 192.5,49.5 193.7,49.8 194.9,50.1 196.1,50.4 197.3,50.7 198.5,51.1 199.7,51.5 200.9,51.9 202.1,52.2 203.3,52.7 204.5,53.1 205.7,53.5 206.9,54.0 208.1,54.4 209.3,54.9 210.5,55.4 211.7,55.9 212.9,56.4 214.1,57.0 215.3,57.5 216.5,58.1 217.6,58.6 218.8,59.2 220.0,59.8 221.2,60.4 222.4,61.0 223.6,61.7 224.8,62.3 226.0,63.0 227.2,63.6 228.4,64.3 229.6,65.0 230.8,65.7 232.0,66.4 233.2,67.1 234.4,67.9 235.6,68.6 236.8,69.3 238.0,70.1 239.2,70.9 240.4,71.7 241.6,72.4 242.8,73.2 244.0,74.0 245.2,74.9 246.4,75.7 247.6,76.5 248.8,77.4 250.0,78.2 251.2,79.1 252.4,79.9 253.6,80.8 254.8,81.7 256.0,82.6 257.2,83.4 258.4,84.3 259.6,85.2 260.8,86.1 262.0,87.1 263.2,88.0 264.4,88.9 265.6,89.8 266.7,90.8 267.9,91.7 269.1,92.7 270.3,93.6 271.5,94.6 272.7,95.5 273.9,96.5 275.1,97.4 276.3,98.4 277.5,99.4 278.7,100.3 279.9,101.3 281.1,102.3 282.3,103.2 283.5,104.2 284.7,105.2 285.9,106.2 287.1,107.2 288.3,108.1 289.5,109.1 290.7,110.1 291.9,111.1 293.1,112.1 294.3,113.0 295.5,114.0 296.7,115.0 297.9,116.0 299.1,116.9 300.3,117.9 301.5,118.9 302.7,119.8 303.9,120.8 305.1,121.8 306.3,122.7 307.5,123.7 308.7,124.6 309.9,125.6 311.1,126.5 312.3,127.5 313.5,128.4 314.6,129.3 315.8,130.3 317.0,131.2 318.2,132.1 319.4,133.0 320.6,133.9 321.8,134.8 323.0,135.7 324.2,136.6 325.4,137.4 326.6,138.3 327.8,139.2 329.0,140.0 330.2,140.9 331.4,141.7 332.6,142.6 333.8,143.4 335.0,144.2 336.2,145.0 337.4,145.8 338.6,146.6 339.8,147.4 341.0,148.1 342.2,148.9 343.4,149.6 344.6,150.4 345.8,151.1 347.0,151.8 348.2,152.5 349.4,153.2 350.6,153.9 351.8,154.6 353.0,155.3 354.2,155.9 355.4,156.6 356.6,157.2 357.8,157.8 359.0,158.4 360.2,159.0 361.4,159.6 362.5,160.2 363.7,160.7 364.9,161.3 366.1,161.8 367.3,162.3 368.5,162.8 369.7,163.3 370.9,163.8 372.1,164.3 373.3,164.7 374.5,165.2 375.7,165.6 376.9,166.0 378.1,166.4 379.3,166.8 380.5,167.1 381.7,167.5 382.9,167.8 384.1,168.2 385.3,168.5 386.5,168.8 387.7,169.0 388.9,169.3 390.1,169.6 391.3,169.8 392.5,170.0 393.7,170.2 394.9,170.4 396.1,170.6 397.3,170.8 398.5,170.9 399.7,171.0 400.9,171.1 402.1,171.2 403.3,171.3 404.5,171.4 405.7,171.5 406.9,171.5 408.1,171.5 409.2,171.5 410.4,171.5 411.6,171.5 412.8,171.5 414.0,171.4 415.2,171.3 416.4,171.2 417.6,171.1 418.8,171.0 420.0,170.9 421.2,170.8 422.4,170.6 423.6,170.4 424.8,170.2 426.0,170.0 427.2,169.8 428.4,169.6 429.6,169.3 430.8,169.0 432.0,168.8 433.2,168.5 434.4,168.2 435.6,167.8 436.8,167.5 438.0,167.1 439.2,166.8 440.4,166.4 441.6,166.0 442.8,165.6 444.0,165.2 445.2,164.7 446.4,164.3 447.6,163.8 448.8,163.3 450.0,162.8 451.2,162.3 452.4,161.8 453.6,161.3 454.8,160.7 456.0,160.2 457.1,159.6 458.3,159.0 459.5,158.4 460.7,157.8 461.9,157.2 463.1,156.6 464.3,155.9 465.5,155.3 466.7,154.6 467.9,153.9 469.1,153.2 470.3,152.5 471.5,151.8 472.7,151.1 473.9,150.4 475.1,149.6 476.3,148.9 477.5,148.1 478.7,147.4 479.9,146.6 481.1,145.8 482.3,145.0 483.5,144.2 484.7,143.4 485.9,142.6 487.1,141.7 488.3,140.9 489.5,140.0 490.7,139.2 491.9,138.3 493.1,137.4 494.3,136.6 495.5,135.7 496.7,134.8 497.9,133.9 499.1,133.0 500.3,132.1 501.5,131.2 502.7,130.3 503.9,129.3 505.0,128.4 506.2,127.5 507.4,126.5 508.6,125.6 509.8,124.6 511.0,123.7 512.2,122.7 513.4,121.8 514.6,120.8 515.8,119.8 517.0,118.9 518.2,117.9 519.4,116.9 520.6,116.0 521.8,115.0 523.0,114.0 524.2,113.0 525.4,112.1 526.6,111.1 527.8,110.1 529.0,109.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="50.0,109.1 51.2,109.1 52.4,109.1 53.6,109.1 54.8,109.1 56.0,109.1 57.2,109.1 58.4,109.1 59.6,109.1 60.8,109.1 62.0,109.1 63.2,109.1 64.4,109.1 65.6,109.1 66.8,109.1 68.0,109.1 69.2,109.1 70.4,109.1 71.6,109.1 72.8,109.1 74.0,109.1 75.1,109.1 76.3,109.1 77.5,109.1 78.7,109.1 79.9,109.1 81.1,109.1 82.3,109.1 83.5,109.1 84.7,109.1 85.9,109.1 87.1,109.1 88.3,109.1 89.5,109.1 90.7,109.1 91.9,109.1 93.1,109.1 94.3,109.1 95.5,109.1 96.7,109.1 97.9,109.1 99.1,109.1 100.3,109.1 101.5,109.1 102.7,109.1 103.9,109.1 105.1,109.1 106.3,109.1 107.5,109.1 108.7,109.1 109.9,109.1 111.1,109.1 112.3,109.1 113.5,109.1 114.7,109.1 115.9,109.1 117.1,109.1 118.3,109.1 119.5,109.1 120.7,109.1 121.8,109.1 123.0,109.1 124.2,109.1 125.4,109.1 126.6,109.1 127.8,109.1 129.0,109.1 130.2,54.9 131.4,54.4 132.6,54.0 133.8,53.5 135.0,53.1 136.2,52.7 137.4,52.2 138.6,51.9 139.8,51.5 141.0,51.1 142.2,50.7 143.4,50.4 144.6,50.1 145.8,49.8 147.0,49.5 148.2,49.2 149.4,48.9 150.6,48.7 151.8,48.4 153.0,48.2 154.2,48.0 155.4,47.8 156.6,47.6 157.8,47.5 159.0,47.3 160.2,47.2 161.4,47.1 162.6,47.0 163.8,46.9 165.0,46.8 166.2,46.8 167.4,46.8 168.6,46.7 169.8,46.7 170.9,46.7 172.1,46.8 173.3,46.8 174.5,46.8 175.7,46.9 176.9,47.0 178.1,47.1 179.3,47.2 180.5,47.3 181.7,47.5 182.9,47.6 184.1,47.8 185.3,48.0 186.5,48.2 187.7,48.4 188.9,48.7 190.1,48.9 191.3,49.2 192.5,49.5 193.7,49.8 194.9,50.1 196.1,50.4 197.3,50.7 198.5,51.1 199.7,51.5 200.9,51.9 202.1,52.2 203.3,52.7 204.5,53.1 205.7,53.5 206.9,54.0 208.1,54.4 209.3,54.9 210.5,55.4 211.7,55.9 212.9,56.4 214.1,57.0 215.3,57.5 216.5,58.1 217.6,58.6 218.8,59.2 220.0,59.8 221.2,60.4 222.4,61.0 223.6,61.7 224.8,62.3 226.0,63.0 227.2,63.6 228.4,64.3 229.6,65.0 230.8,65.7 232.0,66.4 233.2,67.1 234.4,67.9 235.6,68.6 236.8,69.3 238.0,70.1 239.2,70.9 240.4,71.7 241.6,72.4 242.8,73.2 244.0,74.0 245.2,74.9 246.4,75.7 247.6,76.5 248.8,77.4 250.0,78.2 251.2,79.1 252.4,79.9 253.6,80.8 254.8,81.7 256.0,82.6 257.2,83.4 258.4,84.3 259.6,85.2 260.8,86.1 262.0,87.1 263.2,88.0 264.4,88.9 265.6,89.8 266.7,90.8 267.9,91.7 269.1,92.7 270.3,93.6 271.5,94.6 272.7,95.5 273.9,96.5 275.1,97.4 276.3,98.4 277.5,99.4 278.7,100.3 279.9,101.3 281.1,102.3 282.3,103.2 283.5,104.2 284.7,105.2 285.9,106.2 287.1,107.2 288.3,108.1 289.5,109.1 290.7,109.1 291.9,109.1 293.1,109.1 294.3,109.1 295.5,109.1 296.7,109.1 297.9,109.1 299.1,109.1 300.3,109.1 301.5,109.1 302.7,109.1 303.9,109.1 305.1,109.1 306.3,109.1 307.5,109.1 308.7,109.1 309.9,109.1 311.1,109.1 312.3,109.1 313.5,109.1 314.6,109.1 315.8,109.1 317.0,109.1 318.2,109.1 319.4,109.1 320.6,109.1 321.8,109.1 323.0,109.1 324.2,109.1 325.4,109.1 326.6,109.1 327.8,109.1 329.0,109.1 330.2,109.1 331.4,109.1 332.6,109.1 333.8,109.1 335.0,109.1 336.2,109.1 337.4,109.1 338.6,109.1 339.8,109.1 341.0,109.1 342.2,109.1 343.4,109.1 344.6,109.1 345.8,109.1 347.0,109.1 348.2,109.1 349.4,109.1 350.6,109.1 351.8,109.1 353.0,109.1 354.2,109.1 355.4,109.1 356.6,109.1 357.8,109.1 359.0,109.1 360.2,109.1 361.4,109.1 362.5,109.1 363.7,109.1 364.9,109.1 366.1,109.1 367.3,109.1 368.5,109.1 369.7,163.3 370.9,163.8 372.1,164.3 373.3,164.7 374.5,165.2 375.7,165.6 376.9,166.0 378.1,166.4 379.3,166.8 380.5,167.1 381.7,167.5 382.9,167.8 384.1,168.2 385.3,168.5 386.5,168.8 387.7,169.0 388.9,169.3 390.1,169.6 391.3,169.8 392.5,170.0 393.7,170.2 394.9,170.4 396.1,170.6 397.3,170.8 398.5,170.9 399.7,171.0 400.9,171.1 402.1,171.2 403.3,171.3 404.5,171.4 405.7,171.5 406.9,171.5 408.1,171.5 409.2,171.5 410.4,171.5 411.6,171.5 412.8,171.5 414.0,171.4 415.2,171.3 416.4,171.2 417.6,171.1 418.8,171.0 420.0,170.9 421.2,170.8 422.4,170.6 423.6,170.4 424.8,170.2 426.0,170.0 427.2,169.8 428.4,169.6 429.6,169.3 430.8,169.0 432.0,168.8 433.2,168.5 434.4,168.2 435.6,167.8 436.8,167.5 438.0,167.1 439.2,166.8 440.4,166.4 441.6,166.0 442.8,165.6 444.0,165.2 445.2,164.7 446.4,164.3 447.6,163.8 448.8,163.3 450.0,162.8 451.2,162.3 452.4,161.8 453.6,161.3 454.8,160.7 456.0,160.2 457.1,159.6 458.3,159.0 459.5,158.4 460.7,157.8 461.9,157.2 463.1,156.6 464.3,155.9 465.5,155.3 466.7,154.6 467.9,153.9 469.1,153.2 470.3,152.5 471.5,151.8 472.7,151.1 473.9,150.4 475.1,149.6 476.3,148.9 477.5,148.1 478.7,147.4 479.9,146.6 481.1,145.8 482.3,145.0 483.5,144.2 484.7,143.4 485.9,142.6 487.1,141.7 488.3,140.9 489.5,140.0 490.7,139.2 491.9,138.3 493.1,137.4 494.3,136.6 495.5,135.7 496.7,134.8 497.9,133.9 499.1,133.0 500.3,132.1 501.5,131.2 502.7,130.3 503.9,129.3 505.0,128.4 506.2,127.5 507.4,126.5 508.6,125.6 509.8,124.6 511.0,123.7 512.2,122.7 513.4,121.8 514.6,120.8 515.8,119.8 517.0,118.9 518.2,117.9 519.4,116.9 520.6,116.0 521.8,115.0 523.0,114.0 524.2,113.0 525.4,112.1 526.6,111.1 527.8,110.1 529.0,109.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="300.0" y="232.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ac voltage controller, resistive load: each SCR is fired α after its zero crossing</text>
+<text x="300.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the rms output falls as α grows; the frequency stays the same</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-integral-cycle') AND cs.slug = 'main'), 'pe6-3ph', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 280">
-<g transform="translate(30,0)"><circle cx="40.0" cy="50.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="30.0" y="50.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">a</text>
-<line x1="43.0" y1="50.0" x2="120.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="120.0" y1="50.0" x2="142.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="208.0" y1="50.0" x2="230.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="142.0" y1="32.0" x2="142.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="208.0" y1="32.0" x2="208.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="142.0" cy="50.0" r="3" fill="currentColor"/>
-<circle cx="208.0" cy="50.0" r="3" fill="currentColor"/>
-<line x1="142.0" y1="32.0" x2="168.4" y2="32.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="181.6" y1="32.0" x2="208.0" y2="32.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="168.4,39.7 168.4,24.3 181.6,32.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="181.6" y1="39.7" x2="181.6" y2="24.3" stroke="currentColor" stroke-width="1.8"/><line x1="181.6" y1="24.3" x2="187.6" y2="18.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="208.0" y1="68.0" x2="181.6" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="168.4" y1="68.0" x2="142.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="181.6,60.3 181.6,75.7 168.4,68.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="168.4" y1="60.3" x2="168.4" y2="75.7" stroke="currentColor" stroke-width="1.8"/><line x1="168.4" y1="75.7" x2="162.4" y2="81.7" stroke="currentColor" stroke-width="1.5"/>
-<text x="150.7" y="22.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="8">1</tspan></text>
-<text x="192.0" y="82.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="8">4</tspan></text>
-<line x1="230.0" y1="50.0" x2="300.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="40.0" cy="130.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="30.0" y="130.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">b</text>
-<line x1="43.0" y1="130.0" x2="120.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="120.0" y1="130.0" x2="142.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="208.0" y1="130.0" x2="230.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="142.0" y1="112.0" x2="142.0" y2="148.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="208.0" y1="112.0" x2="208.0" y2="148.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="142.0" cy="130.0" r="3" fill="currentColor"/>
-<circle cx="208.0" cy="130.0" r="3" fill="currentColor"/>
-<line x1="142.0" y1="112.0" x2="168.4" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="181.6" y1="112.0" x2="208.0" y2="112.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="168.4,119.7 168.4,104.3 181.6,112.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="181.6" y1="119.7" x2="181.6" y2="104.3" stroke="currentColor" stroke-width="1.8"/><line x1="181.6" y1="104.3" x2="187.6" y2="98.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="208.0" y1="148.0" x2="181.6" y2="148.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="168.4" y1="148.0" x2="142.0" y2="148.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="181.6,140.3 181.6,155.7 168.4,148.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="168.4" y1="140.3" x2="168.4" y2="155.7" stroke="currentColor" stroke-width="1.8"/><line x1="168.4" y1="155.7" x2="162.4" y2="161.7" stroke="currentColor" stroke-width="1.5"/>
-<text x="150.7" y="102.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="8">3</tspan></text>
-<text x="192.0" y="162.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="8">6</tspan></text>
-<line x1="230.0" y1="130.0" x2="300.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="40.0" cy="210.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="30.0" y="210.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">c</text>
-<line x1="43.0" y1="210.0" x2="120.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="120.0" y1="210.0" x2="142.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="208.0" y1="210.0" x2="230.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="142.0" y1="192.0" x2="142.0" y2="228.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="208.0" y1="192.0" x2="208.0" y2="228.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="142.0" cy="210.0" r="3" fill="currentColor"/>
-<circle cx="208.0" cy="210.0" r="3" fill="currentColor"/>
-<line x1="142.0" y1="192.0" x2="168.4" y2="192.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="181.6" y1="192.0" x2="208.0" y2="192.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="168.4,199.7 168.4,184.3 181.6,192.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="181.6" y1="199.7" x2="181.6" y2="184.3" stroke="currentColor" stroke-width="1.8"/><line x1="181.6" y1="184.3" x2="187.6" y2="178.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="208.0" y1="228.0" x2="181.6" y2="228.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="168.4" y1="228.0" x2="142.0" y2="228.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="181.6,220.3 181.6,235.7 168.4,228.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="168.4" y1="220.3" x2="168.4" y2="235.7" stroke="currentColor" stroke-width="1.8"/><line x1="168.4" y1="235.7" x2="162.4" y2="241.7" stroke="currentColor" stroke-width="1.5"/>
-<text x="150.7" y="182.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="8">5</tspan></text>
-<text x="192.0" y="242.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="8">2</tspan></text>
-<line x1="230.0" y1="210.0" x2="300.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="300.0,50.0 332.5,68.5 336.5,76.5 354.5,75.3 362.5,91.3 380.5,90.1 388.5,106.1 397.5,105.5 430.0,124.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="300.0,130.0 330.5,130.0 336.6,135.0 348.8,125.0 361.0,135.0 373.2,125.0 385.4,135.0 391.5,130.0 422.0,130.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<polyline points="300.0,210.0 332.5,191.5 341.5,192.1 349.5,176.1 367.5,177.3 375.5,161.3 393.5,162.5 397.5,154.5 430.0,136.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<circle cx="430.0" cy="130.0" r="3" fill="currentColor"/>
-<text x="440.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">n (not connected)</text>
-<text x="360.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
-<text x="360.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
-<text x="360.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
-<text x="250.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current goes out in one line and back in another: two thyristors conduct together</text></g>
-</svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-cycloconverter'), 1, 'Cycloconverters', 'An ac voltage controller changes the voltage but keeps the frequency. Sometimes we need a **different frequency**: a huge cement-mill motor must turn very slowly, so it needs ac at only a few hertz. One way is to rectify the 50 Hz supply to dc and then invert the dc to the new frequency (two converters with a dc link, Chapters 3 and 5). A **cycloconverter** does it in **one stage**: it builds the new, lower-frequency wave directly out of pieces of the supply wave. This note shows how, starting from the simplest single-phase circuit.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-svc'), 1, 'Static VAR compensators', 'When the voltage on a long line sags or swells, someone has to supply or soak up reactive power fast. An SVC is a bank of capacitors and reactors whose share is set by thyristors many times a second, so the bus voltage stays steady without anyone switching anything by hand.
 
-## What a cycloconverter does
-<!-- exam: apsc -->
+## Static VAR compensator (SVC)
 
 ```definition
-A **cycloconverter** (also called a **frequency changer**) converts ac at one frequency **directly** into ac at another (usually **lower**) frequency, with **no dc link** in between.
-- Its thyristors are turned off by the supply itself (line commutation), like those of a controlled rectifier.
-- Uses: very large, slow ac motor drives (cement and ball mills, rolling mills, mine winders, ship propulsion), and constant-frequency supplies fed from a variable-speed generator.
+**SVC:** a shunt-connected device made of thyristor-switched or thyristor-controlled reactors and capacitors that supplies or absorbs reactive power quickly, to hold the bus voltage and improve power factor and stability.
 ```
 
-| Converter | Input | Output | Changes |
-|---|---|---|---|
-| Rectifier | ac | dc | ac to dc |
-| Inverter | dc | ac | dc to ac (any frequency) |
-| Chopper | dc | dc | the dc level |
-| Ac voltage controller | ac | ac | the rms voltage only (same frequency) |
-| **Cycloconverter** | ac | ac | the **frequency** (and the voltage), in one stage |
+## Building blocks
 
-```example Worked example 1: naming the direct frequency changer
-:::given
-Thyristor circuits that directly convert polyphase ac voltage from one frequency to another frequency.
-:::find
-Their name.
-:::step Direct means
-ac in, ac out, no dc link in between
-:::step Which converter changes the frequency in one stage?
-not an ac voltage controller (same frequency), not a rectifier or inverter (each has dc on one side)
-:::answer
-**Cycloconverters.**
+```remember
+- **TCR (thyristor-controlled reactor):** a reactor with anti-parallel thyristors. Firing angle α from 90° (full conduction) to 180° (off) varies the current smoothly → **continuously variable inductive** VARs. Produces harmonics (3rd, 5th, 7th…); delta connection traps triplens; filters needed.
+- **TSC (thyristor-switched capacitor):** capacitors switched in steps by thyristors, switched at the instant when the capacitor voltage equals the supply voltage (no transient). Gives **capacitive** VARs in steps, no harmonics.
+- **FC–TCR:** fixed capacitor + TCR: smooth control from capacitive to inductive, but the reactor must cancel the capacitor at light output → higher losses.
+- **TSC–TCR:** the **most versatile**: TSC gives coarse capacitive steps, TCR fine-tunes; low losses.
 ```
-
-## The single-phase midpoint cycloconverter
-
-**How it is connected.** A transformer has a **centre-tapped** secondary: two equal halves, with the load connected between the centre tap and the thyristors. There are two groups of thyristors:
-- the **positive group (P)**: T1 from the top end and T2 from the bottom end, both pointing **towards** the load. This group is a full-wave midpoint rectifier: it can only push current **out** into the load, so it makes the output **positive**.
-- the **negative group (N)**: T3 and T4, the same two ends but pointing **away from** the load. This group can only pull current back, so it makes the output **negative**.
-
-![Single-phase midpoint cycloconverter: a centre-tapped transformer; the positive group T1, T2 points towards the load and the negative group T3, T4 points away from it; the load sits between the thyristors and the centre tap](fig:pe6-cyclo-ckt)
-
-**How it works, for one-third of the supply frequency** (take a resistive load and fire at $\alpha = 0$ to keep it simple):
-- **Half cycles 1, 2, 3 of the supply:** only the P group gets gate pulses. In half cycle 1 the top end is positive, so T1 conducts; in half cycle 2 the bottom end is positive, so T2 conducts; in half cycle 3, T1 again. Each time the load gets a **positive** half sine (like a full-wave rectifier).
-- **Half cycles 4, 5, 6:** now only the N group gets pulses. T3 and T4 conduct in turn and the load gets three **negative** half sines.
-- Then it repeats.
-
-![Input (dashed) and output (blue): three positive humps from the P group, then three negative humps from the N group; the output completes one cycle in three input cycles, so it is a 50/3 = 16.7 Hz wave](fig:pe6-cyclo)
-
-So the output goes positive for three supply half cycles and negative for the next three: **one output cycle takes three input cycles**. With 50 Hz in, the output is $50/3 = 16.7$ Hz. Choose a different number of humps per output half cycle and you get a different frequency.
 
 ```formula
-Step-down cycloconverter: if each output half cycle is made of $n$ supply half cycles, then
-output period $= n \times$ (supply period), so $f_o = \dfrac{f_s}{n}$.
+TCR effective susceptance (α from 90° to 180°, measured from voltage zero):
+$$B_{TCR}(\alpha) = \frac{2(\pi - \alpha) + \sin2\alpha}{\pi\omega L}$$
+At α = 90° full $1/\omega L$; at α = 180° zero.
 ```
 
-**Why the thyristors turn off by themselves.** In each hump the thyristor''s current falls to zero at the end of the supply half cycle (with a resistive load), and the next thyristor takes over from the other half of the winding. The supply does the switching off, exactly as in a rectifier. That is why the common cycloconverter is a **step-down** one ($f_o < f_s$). A step-up cycloconverter ($f_o > f_s$) would need to switch thyristors off in the middle of a supply half cycle, so it needs forced commutation; it is rarely used.
+## Other FACTS devices (brief)
 
-```example Worked example 2: output frequency from the number of humps
-:::given
-A single-phase midpoint cycloconverter on a 50 Hz supply passes 4 positive half cycles, then 4 negative half cycles, again and again.
-:::find
-The output frequency.
-:::step One output cycle
-$4 + 4 = 8$ supply half cycles $= 4$ supply cycles
-:::step Time
-$4 \times 20$ ms $= 80$ ms
-:::answer
-$f_o = 1/0.08 = $ **12.5 Hz** ($= 50/4$).
-```
+| Device | Connection | Does |
+|---|---|---|
+| **STATCOM** | shunt, voltage-source converter | reactive power like a synchronous condenser; full current even at low voltage |
+| **TCSC** | series | controllable series capacitance → power flow control, damping |
+| **UPFC** | series + shunt | controls voltage, impedance and angle together |
 
-## Making a smooth output: varying the firing angle
-
-The square-humped output above is a poor sine. Real cycloconverters do better by **phase control**: each group is a controlled rectifier (Chapter 3), and its average output is
-$$V_{avg} = V_{d0}\cos\alpha$$
-where $V_{d0}$ is the group''s average output at $\alpha = 0$.
-
-So if the firing angle is changed **during** the output cycle, the average output can be made to follow a sine:
-- near the zero of the wanted output, fire at $\alpha$ close to $90°$ (average close to 0);
-- near its positive peak, fire the P group early (small $\alpha$, large average);
-- for the negative half, the N group does the same with the opposite sign.
-
-To make the output $v_o = rV_{d0}\sin\omega_ot$ (where $r \le 1$ sets the output voltage), choose $\alpha$ at each moment so that
-$$\cos\alpha = r\sin\omega_ot$$
-This is called **cosine-wave crossing** control.
-
-Two more facts follow from this picture:
-- **The output frequency must stay well below the input frequency.** The output is built from pieces of the supply wave; if the output cycle contains only a few pieces, it cannot look like a sine. A 6-pulse (three-phase bridge) cycloconverter is normally used up to about **one third to one half** of the supply frequency (about 16 to 25 Hz from 50 Hz).
-- **The input power factor is poor and always lagging.** Every thyristor is phase controlled, and a firing delay $\alpha$ always makes the supply current lag (as in a controlled rectifier). At low output voltage $\alpha$ stays near $90°$ most of the time, so the power factor is very low.
-
-**Changing from the P group to the N group.** If both groups conducted at once, they would short the transformer. Either the control waits until the load current is zero and only then fires the other group (a short dead time, the **non-circulating-current** mode), or a reactor is placed between the two groups so that a small current may circulate between them (the **circulating-current** mode). This is the same idea as the dual converter of Chapter 3.
-
-```example Worked example 3: the firing angle at the output peak
-:::given
-Each group of a cycloconverter gives $V_{d0} = 300$ V average at $\alpha = 0$. The wanted output has a peak of 150 V.
-:::find
-The firing angle at the output peak, and at the output''s zero crossing.
-:::step Ratio
-$r = 150/300 = 0.5$
-:::step At the peak
-$\cos\alpha = 0.5 \times 1 = 0.5$, so $\alpha = 60°$
-:::step At the zero crossing
-$\cos\alpha = 0$, so $\alpha = 90°$
-:::answer
-**60° at the peak, 90° at the zero.** Between them $\alpha$ moves smoothly, following $\cos\alpha = 0.5\sin\omega_ot$.
-```
-
-### Three-phase cycloconverters
-<!-- exam: gate -->
-
-A three-phase motor needs three output phases. Each output phase needs its own **pair** of groups (P and N), that is its own dual converter.
-- With three-pulse (half-wave) groups: each group has 3 thyristors, so one output phase needs $3 + 3 = 6$, and three phases need $3 \times 6 = 18$ thyristors.
-- With six-pulse (bridge) groups: each group has 6 thyristors, one output phase needs 12, and three phases need **36** thyristors.
-
-That large number of thyristors, plus the poor input power factor, is why cycloconverters are used only where nothing else does the job: very large, very slow drives.
-
-```example Worked example 4: counting thyristors
-:::given
-A three-phase to three-phase cycloconverter made of six-pulse bridge groups.
-:::find
-The number of thyristors.
-:::step One group
-a three-phase bridge: 6 thyristors
-:::step One output phase
-P group + N group: $6 + 6 = 12$
-:::step Three output phases
-$3 \times 12 = 36$
-:::answer
-**36 thyristors** (18 with three-pulse groups).
-```
-
-## Where cycloconverters are used
-
-A cycloconverter is the natural choice when the motor is **very large** and turns **very slowly**:
-- It needs no dc link (no big capacitor or inductor), and no forced commutation: the thyristors are turned off by the supply, so they can be big, cheap, rugged thyristors.
-- It can pass power in **both directions**, so the motor can brake and reverse (the P and N groups act like a dual converter).
-- Its weakness, the low output frequency limit, does not matter for a mill that needs only a few hertz.
-
-So cement and ball mills, rolling mills, mine winders and ship propellers (gearless, low-speed, several megawatts) use cycloconverter-fed ac motors.
-
-```example Worked example 5: the drive for a low-speed, high-power, reversible load
-:::given
-The choices: voltage source inverter-fed ac drives, current source inverter-fed ac drives, dual converter-fed dc drives, cycloconverter-fed ac drives.
-:::find
-The most suitable for low-speed, high-power, reversible operation.
-:::step Low speed
-needs a low output frequency: a cycloconverter''s natural range
-:::step High power
-thyristors with natural commutation are the largest, cheapest switches; no dc link to build
-:::step Reversible
-the P and N groups give both directions of current and power
-:::answer
-**Cycloconverter-fed ac drives.** (A dual converter-fed dc drive is also reversible, but a dc motor of many megawatts needs a commutator, which limits its size and speed.)
-```
-
-```example Worked example 6: what a four-quadrant chopper cannot be
-:::given
-A four-quadrant chopper (an H-bridge of four switches fed from dc).
-:::find
-Which of these it cannot work as: a one-quadrant chopper, a cycloconverter, an inverter, a bidirectional rectifier.
-:::step One-quadrant chopper
-use only one switch and one diode of the bridge: yes
-:::step Inverter
-switch the diagonal pairs alternately and the load gets ac: yes (it is the full-bridge inverter of Chapter 5)
-:::step Bidirectional rectifier
-with an ac source on the bridge side, the same bridge passes power from ac to dc and back: yes (the grid-connected converter of Chapter 5)
-:::step Cycloconverter
-needs an **ac input** and gives ac at a new frequency with no dc link; a chopper works from a dc input
-:::answer
-**A cycloconverter.**
+```watchout
+An SVC''s capacitive output falls with $V^2$ (it is still made of passive elements); a STATCOM''s falls only with $V$, so it supports voltage better during faults.
 ```
 
 ## How the exam asks it
 
-### What APSC asks
-<!-- exam: apsc -->
-
-APSC asks the definition and the use:
-- "converts ac of one frequency directly to ac of another frequency": a **cycloconverter**;
-- low-speed, high-power, reversible drives: **cycloconverter-fed ac drives**;
-- which converter is ac to ac (ac voltage controller: same frequency; cycloconverter: new frequency).
-
 ```remember
-- Cycloconverter: ac to ac, new (usually lower) frequency, one stage, no dc link, line commutated.
-- Step-down output: $f_o = f_s/n$; practical limit about $f_s/3$ to $f_s/2$.
-- Poor, lagging input power factor; many thyristors (18 or 36 for three phase).
+- SVC = TCR (thyristor-controlled reactor) + TSC (thyristor-switched capacitor), connected in **shunt**.
+- TCR: firing angle from 90° (full inductor) to 180° (no current).
+- STATCOM: a voltage-source converter; gives more reactive current at low voltage than an SVC.
+- TCSC is a **series** device; UPFC controls both series and shunt.
 ```
 
-### What GATE asks
-<!-- exam: gate -->
-
-GATE has asked only the name (1994) and the TRIAC''s use in a cycloconverter (1996). Textbook questions: the output frequency from the firing pattern, the number of thyristors, and why the output frequency is limited.
-
-```watchout
-- A cycloconverter changes the **frequency**; an ac voltage controller does not.
-- "Step-up" cycloconverters need forced commutation; the usual (step-down) one does not.
-```
+**Typical GATE-style question:** In a thyristor-controlled reactor, the reactor current is maximum when the firing angle is (A) 0° (B) 90° (C) 180° (D) 120°. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-cycloconverter') AND cs.slug = 'main'), 'pe6-cyclo-ckt', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 340">
-<g transform="translate(30,0)"><circle cx="40" cy="140" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 32.3 140 q 3.9200000000000004 -7.700000000000001 7.700000000000001 0 t 7.700000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="40.0" y1="60.0" x2="40.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="40.0" y1="154.0" x2="40.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="40.0" y1="60.0" x2="90.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="40.0" y1="220.0" x2="90.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 100 60 C 112 62.7, 112 84.0, 100 86.7 C 112 89.3, 112 110.7, 100 113.3 C 112 116.0, 112 137.3, 100 140.0 C 112 142.7, 112 164.0, 100 166.7 C 112 169.3, 112 190.7, 100 193.3 C 112 196.0, 112 217.3, 100 220.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
-<line x1="90.0" y1="60.0" x2="100.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="90.0" y1="220.0" x2="100.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="122.0" y1="50.0" x2="122.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
-<line x1="127.0" y1="50.0" x2="127.0" y2="230.0" stroke="currentColor" stroke-width="1.2"/>
-<path d="M 150 60 C 138 62.7, 138 84.0, 150 86.7 C 138 89.3, 138 110.7, 150 113.3 C 138 116.0, 138 137.3, 150 140.0 C 138 142.7, 138 164.0, 150 166.7 C 138 169.3, 138 190.7, 150 193.3 C 138 196.0, 138 217.3, 150 220.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
-<text x="5.4" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="10">s</tspan></text>
-<text x="70.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 Hz</text>
-<line x1="150.0" y1="60.0" x2="220.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="150.0" y1="220.0" x2="220.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="150.0" y1="140.0" x2="200.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="150.0" cy="140.0" r="3" fill="currentColor"/>
-<text x="162.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">O</text>
-<line x1="220.0" y1="30.0" x2="220.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="220.0" y1="190.0" x2="220.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="220.0" cy="60.0" r="3" fill="currentColor"/>
-<circle cx="220.0" cy="220.0" r="3" fill="currentColor"/>
-<line x1="220.0" y1="30.0" x2="268.4" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="281.6" y1="30.0" x2="330.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="268.4,37.7 268.4,22.3 281.6,30.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="281.6" y1="37.7" x2="281.6" y2="22.3" stroke="currentColor" stroke-width="1.8"/><line x1="281.6" y1="22.3" x2="287.6" y2="16.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="330.0" y1="90.0" x2="281.6" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="268.4" y1="90.0" x2="220.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="281.6,82.3 281.6,97.7 268.4,90.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="268.4" y1="82.3" x2="268.4" y2="97.7" stroke="currentColor" stroke-width="1.8"/><line x1="268.4" y1="82.3" x2="262.4" y2="76.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="220.0" y1="190.0" x2="268.4" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="281.6" y1="190.0" x2="330.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="268.4,197.7 268.4,182.3 281.6,190.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="281.6" y1="197.7" x2="281.6" y2="182.3" stroke="currentColor" stroke-width="1.8"/><line x1="281.6" y1="182.3" x2="287.6" y2="176.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="330.0" y1="250.0" x2="281.6" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="268.4" y1="250.0" x2="220.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="281.6,242.3 281.6,257.7 268.4,250.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="268.4" y1="242.3" x2="268.4" y2="257.7" stroke="currentColor" stroke-width="1.8"/><line x1="268.4" y1="242.3" x2="262.4" y2="236.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="330.0" y1="30.0" x2="420.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="330.0" y1="190.0" x2="360.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="360.0" y1="190.0" x2="360.0" y2="30.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="330.0" y1="90.0" x2="380.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="330.0" y1="250.0" x2="380.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="380.0" y1="250.0" x2="380.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="360.0" cy="30.0" r="3" fill="currentColor"/>
-<circle cx="380.0" cy="90.0" r="3" fill="currentColor"/>
-<line x1="380.0" y1="90.0" x2="420.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="420.0" y1="30.0" x2="420.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="420.0" cy="60.0" r="3" fill="currentColor"/>
-<line x1="420.0" y1="30.0" x2="420.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="236.0" y="16.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">1</tspan> (P)</text>
-<text x="255.6" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">3</tspan> (N)</text>
-<text x="236.0" y="176.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">2</tspan> (P)</text>
-<text x="255.6" y="272.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">4</tspan> (N)</text>
-<line x1="420.0" y1="60.0" x2="470.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="470.0" y1="60.0" x2="470.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
-<rect x="457.0" y="115.0" width="26.0" height="50.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<line x1="470.0" y1="165.0" x2="470.0" y2="300.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="470.0" y1="300.0" x2="200.0" y2="300.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="200.0" y1="300.0" x2="200.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="490.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
-<text x="428.0" y="48.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">X</text>
-<text x="-14.3" y="325.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P group (T<tspan baseline-shift="sub" font-size="9">1,</tspan> T<tspan baseline-shift="sub" font-size="9">2)</tspan> pushes current into the load: + output; N group (T<tspan baseline-shift="sub" font-size="9">3,</tspan> T<tspan baseline-shift="sub" font-size="9">4)</tspan> pulls it back: − output</text></g>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-cycloconverter') AND cs.slug = 'main'), 'pe6-cyclo', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 272">
-<line x1="50.0" y1="124.3" x2="663.0" y2="124.3" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="665.0,124.3 659.0,121.3 659.0,127.3" fill="currentColor"/>
-<line x1="50.0" y1="218.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
-<text x="671.0" y="124.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
-<line x1="146.6" y1="121.3" x2="146.6" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
-<text x="146.6" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
-<line x1="243.2" y1="121.3" x2="243.2" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
-<text x="243.2" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
-<line x1="339.8" y1="121.3" x2="339.8" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
-<text x="339.8" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
-<line x1="436.5" y1="121.3" x2="436.5" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
-<text x="436.5" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
-<line x1="629.7" y1="121.3" x2="629.7" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
-<text x="629.7" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6π</text>
-<polyline points="50.0,124.3 50.6,122.9 51.3,121.5 51.9,120.2 52.6,118.8 53.2,117.4 53.9,116.0 54.5,114.6 55.2,113.2 55.8,111.9 56.4,110.5 57.1,109.2 57.7,107.8 58.4,106.5 59.0,105.1 59.7,103.8 60.3,102.5 60.9,101.2 61.6,99.9 62.2,98.6 62.9,97.3 63.5,96.0 64.2,94.8 64.8,93.5 65.5,92.3 66.1,91.1 66.7,89.9 67.4,88.7 68.0,87.6 68.7,86.4 69.3,85.3 70.0,84.2 70.6,83.1 71.3,82.0 71.9,80.9 72.5,79.9 73.2,78.8 73.8,77.8 74.5,76.9 75.1,75.9 75.8,75.0 76.4,74.0 77.1,73.1 77.7,72.3 78.3,71.4 79.0,70.6 79.6,69.8 80.3,69.0 80.9,68.2 81.6,67.5 82.2,66.8 82.8,66.1 83.5,65.5 84.1,64.8 84.8,64.2 85.4,63.6 86.1,63.1 86.7,62.6 87.4,62.1 88.0,61.6 88.6,61.1 89.3,60.7 89.9,60.3 90.6,60.0 91.2,59.6 91.9,59.3 92.5,59.1 93.2,58.8 93.8,58.6 94.4,58.4 95.1,58.3 95.7,58.1 96.4,58.0 97.0,58.0 97.7,57.9 98.3,57.9 99.0,57.9 99.6,58.0 100.2,58.0 100.9,58.1 101.5,58.3 102.2,58.4 102.8,58.6 103.5,58.8 104.1,59.1 104.7,59.3 105.4,59.6 106.0,60.0 106.7,60.3 107.3,60.7 108.0,61.1 108.6,61.6 109.3,62.1 109.9,62.6 110.5,63.1 111.2,63.6 111.8,64.2 112.5,64.8 113.1,65.5 113.8,66.1 114.4,66.8 115.1,67.5 115.7,68.2 116.3,69.0 117.0,69.8 117.6,70.6 118.3,71.4 118.9,72.3 119.6,73.1 120.2,74.0 120.8,75.0 121.5,75.9 122.1,76.9 122.8,77.8 123.4,78.8 124.1,79.9 124.7,80.9 125.4,82.0 126.0,83.1 126.6,84.2 127.3,85.3 127.9,86.4 128.6,87.6 129.2,88.7 129.9,89.9 130.5,91.1 131.2,92.3 131.8,93.5 132.4,94.8 133.1,96.0 133.7,97.3 134.4,98.6 135.0,99.9 135.7,101.2 136.3,102.5 137.0,103.8 137.6,105.1 138.2,106.5 138.9,107.8 139.5,109.2 140.2,110.5 140.8,111.9 141.5,113.2 142.1,114.6 142.7,116.0 143.4,117.4 144.0,118.8 144.7,120.2 145.3,121.5 146.0,122.9 146.6,124.3 147.3,125.7 147.9,127.1 148.5,128.5 149.2,129.9 149.8,131.3 150.5,132.6 151.1,134.0 151.8,135.4 152.4,136.8 153.1,138.1 153.7,139.5 154.3,140.8 155.0,142.2 155.6,143.5 156.3,144.8 156.9,146.2 157.6,147.5 158.2,148.8 158.9,150.1 159.5,151.3 160.1,152.6 160.8,153.9 161.4,155.1 162.1,156.3 162.7,157.5 163.4,158.7 164.0,159.9 164.6,161.1 165.3,162.2 165.9,163.4 166.6,164.5 167.2,165.6 167.9,166.7 168.5,167.7 169.2,168.8 169.8,169.8 170.4,170.8 171.1,171.8 171.7,172.7 172.4,173.7 173.0,174.6 173.7,175.5 174.3,176.4 175.0,177.2 175.6,178.1 176.2,178.9 176.9,179.7 177.5,180.4 178.2,181.1 178.8,181.9 179.5,182.5 180.1,183.2 180.7,183.8 181.4,184.4 182.0,185.0 182.7,185.6 183.3,186.1 184.0,186.6 184.6,187.1 185.3,187.5 185.9,187.9 186.5,188.3 187.2,188.7 187.8,189.0 188.5,189.3 189.1,189.6 189.8,189.8 190.4,190.0 191.1,190.2 191.7,190.4 192.3,190.5 193.0,190.6 193.6,190.7 194.3,190.7 194.9,190.8 195.6,190.7 196.2,190.7 196.9,190.6 197.5,190.5 198.1,190.4 198.8,190.2 199.4,190.0 200.1,189.8 200.7,189.6 201.4,189.3 202.0,189.0 202.6,188.7 203.3,188.3 203.9,187.9 204.6,187.5 205.2,187.1 205.9,186.6 206.5,186.1 207.2,185.6 207.8,185.0 208.4,184.4 209.1,183.8 209.7,183.2 210.4,182.5 211.0,181.9 211.7,181.1 212.3,180.4 213.0,179.7 213.6,178.9 214.2,178.1 214.9,177.2 215.5,176.4 216.2,175.5 216.8,174.6 217.5,173.7 218.1,172.7 218.8,171.8 219.4,170.8 220.0,169.8 220.7,168.8 221.3,167.7 222.0,166.7 222.6,165.6 223.3,164.5 223.9,163.4 224.5,162.2 225.2,161.1 225.8,159.9 226.5,158.7 227.1,157.5 227.8,156.3 228.4,155.1 229.1,153.9 229.7,152.6 230.3,151.3 231.0,150.1 231.6,148.8 232.3,147.5 232.9,146.2 233.6,144.8 234.2,143.5 234.9,142.2 235.5,140.8 236.1,139.5 236.8,138.1 237.4,136.8 238.1,135.4 238.7,134.0 239.4,132.6 240.0,131.3 240.6,129.9 241.3,128.5 241.9,127.1 242.6,125.7 243.2,124.3 243.9,122.9 244.5,121.5 245.2,120.2 245.8,118.8 246.4,117.4 247.1,116.0 247.7,114.6 248.4,113.2 249.0,111.9 249.7,110.5 250.3,109.2 251.0,107.8 251.6,106.5 252.2,105.1 252.9,103.8 253.5,102.5 254.2,101.2 254.8,99.9 255.5,98.6 256.1,97.3 256.8,96.0 257.4,94.8 258.0,93.5 258.7,92.3 259.3,91.1 260.0,89.9 260.6,88.7 261.3,87.6 261.9,86.4 262.5,85.3 263.2,84.2 263.8,83.1 264.5,82.0 265.1,80.9 265.8,79.9 266.4,78.8 267.1,77.8 267.7,76.9 268.3,75.9 269.0,75.0 269.6,74.0 270.3,73.1 270.9,72.3 271.6,71.4 272.2,70.6 272.9,69.8 273.5,69.0 274.1,68.2 274.8,67.5 275.4,66.8 276.1,66.1 276.7,65.5 277.4,64.8 278.0,64.2 278.7,63.6 279.3,63.1 279.9,62.6 280.6,62.1 281.2,61.6 281.9,61.1 282.5,60.7 283.2,60.3 283.8,60.0 284.4,59.6 285.1,59.3 285.7,59.1 286.4,58.8 287.0,58.6 287.7,58.4 288.3,58.3 289.0,58.1 289.6,58.0 290.2,58.0 290.9,57.9 291.5,57.9 292.2,57.9 292.8,58.0 293.5,58.0 294.1,58.1 294.8,58.3 295.4,58.4 296.0,58.6 296.7,58.8 297.3,59.1 298.0,59.3 298.6,59.6 299.3,60.0 299.9,60.3 300.5,60.7 301.2,61.1 301.8,61.6 302.5,62.1 303.1,62.6 303.8,63.1 304.4,63.6 305.1,64.2 305.7,64.8 306.3,65.5 307.0,66.1 307.6,66.8 308.3,67.5 308.9,68.2 309.6,69.0 310.2,69.8 310.9,70.6 311.5,71.4 312.1,72.3 312.8,73.1 313.4,74.0 314.1,75.0 314.7,75.9 315.4,76.9 316.0,77.8 316.7,78.8 317.3,79.9 317.9,80.9 318.6,82.0 319.2,83.1 319.9,84.2 320.5,85.3 321.2,86.4 321.8,87.6 322.4,88.7 323.1,89.9 323.7,91.1 324.4,92.3 325.0,93.5 325.7,94.8 326.3,96.0 327.0,97.3 327.6,98.6 328.2,99.9 328.9,101.2 329.5,102.5 330.2,103.8 330.8,105.1 331.5,106.5 332.1,107.8 332.8,109.2 333.4,110.5 334.0,111.9 334.7,113.2 335.3,114.6 336.0,116.0 336.6,117.4 337.3,118.8 337.9,120.2 338.6,121.5 339.2,122.9 339.8,124.3 340.5,125.7 341.1,127.1 341.8,128.5 342.4,129.9 343.1,131.3 343.7,132.6 344.3,134.0 345.0,135.4 345.6,136.8 346.3,138.1 346.9,139.5 347.6,140.8 348.2,142.2 348.9,143.5 349.5,144.8 350.1,146.2 350.8,147.5 351.4,148.8 352.1,150.1 352.7,151.3 353.4,152.6 354.0,153.9 354.7,155.1 355.3,156.3 355.9,157.5 356.6,158.7 357.2,159.9 357.9,161.1 358.5,162.2 359.2,163.4 359.8,164.5 360.4,165.6 361.1,166.7 361.7,167.7 362.4,168.8 363.0,169.8 363.7,170.8 364.3,171.8 365.0,172.7 365.6,173.7 366.2,174.6 366.9,175.5 367.5,176.4 368.2,177.2 368.8,178.1 369.5,178.9 370.1,179.7 370.8,180.4 371.4,181.1 372.0,181.9 372.7,182.5 373.3,183.2 374.0,183.8 374.6,184.4 375.3,185.0 375.9,185.6 376.6,186.1 377.2,186.6 377.8,187.1 378.5,187.5 379.1,187.9 379.8,188.3 380.4,188.7 381.1,189.0 381.7,189.3 382.3,189.6 383.0,189.8 383.6,190.0 384.3,190.2 384.9,190.4 385.6,190.5 386.2,190.6 386.9,190.7 387.5,190.7 388.1,190.8 388.8,190.7 389.4,190.7 390.1,190.6 390.7,190.5 391.4,190.4 392.0,190.2 392.7,190.0 393.3,189.8 393.9,189.6 394.6,189.3 395.2,189.0 395.9,188.7 396.5,188.3 397.2,187.9 397.8,187.5 398.5,187.1 399.1,186.6 399.7,186.1 400.4,185.6 401.0,185.0 401.7,184.4 402.3,183.8 403.0,183.2 403.6,182.5 404.2,181.9 404.9,181.1 405.5,180.4 406.2,179.7 406.8,178.9 407.5,178.1 408.1,177.2 408.8,176.4 409.4,175.5 410.0,174.6 410.7,173.7 411.3,172.7 412.0,171.8 412.6,170.8 413.3,169.8 413.9,168.8 414.6,167.7 415.2,166.7 415.8,165.6 416.5,164.5 417.1,163.4 417.8,162.2 418.4,161.1 419.1,159.9 419.7,158.7 420.3,157.5 421.0,156.3 421.6,155.1 422.3,153.9 422.9,152.6 423.6,151.3 424.2,150.1 424.9,148.8 425.5,147.5 426.1,146.2 426.8,144.8 427.4,143.5 428.1,142.2 428.7,140.8 429.4,139.5 430.0,138.1 430.7,136.8 431.3,135.4 431.9,134.0 432.6,132.6 433.2,131.3 433.9,129.9 434.5,128.5 435.2,127.1 435.8,125.7 436.5,124.3 437.1,122.9 437.7,121.5 438.4,120.2 439.0,118.8 439.7,117.4 440.3,116.0 441.0,114.6 441.6,113.2 442.2,111.9 442.9,110.5 443.5,109.2 444.2,107.8 444.8,106.5 445.5,105.1 446.1,103.8 446.8,102.5 447.4,101.2 448.0,99.9 448.7,98.6 449.3,97.3 450.0,96.0 450.6,94.8 451.3,93.5 451.9,92.3 452.6,91.1 453.2,89.9 453.8,88.7 454.5,87.6 455.1,86.4 455.8,85.3 456.4,84.2 457.1,83.1 457.7,82.0 458.4,80.9 459.0,79.9 459.6,78.8 460.3,77.8 460.9,76.9 461.6,75.9 462.2,75.0 462.9,74.0 463.5,73.1 464.1,72.3 464.8,71.4 465.4,70.6 466.1,69.8 466.7,69.0 467.4,68.2 468.0,67.5 468.7,66.8 469.3,66.1 469.9,65.5 470.6,64.8 471.2,64.2 471.9,63.6 472.5,63.1 473.2,62.6 473.8,62.1 474.5,61.6 475.1,61.1 475.7,60.7 476.4,60.3 477.0,60.0 477.7,59.6 478.3,59.3 479.0,59.1 479.6,58.8 480.2,58.6 480.9,58.4 481.5,58.3 482.2,58.1 482.8,58.0 483.5,58.0 484.1,57.9 484.8,57.9 485.4,57.9 486.0,58.0 486.7,58.0 487.3,58.1 488.0,58.3 488.6,58.4 489.3,58.6 489.9,58.8 490.6,59.1 491.2,59.3 491.8,59.6 492.5,60.0 493.1,60.3 493.8,60.7 494.4,61.1 495.1,61.6 495.7,62.1 496.4,62.6 497.0,63.1 497.6,63.6 498.3,64.2 498.9,64.8 499.6,65.5 500.2,66.1 500.9,66.8 501.5,67.5 502.1,68.2 502.8,69.0 503.4,69.8 504.1,70.6 504.7,71.4 505.4,72.3 506.0,73.1 506.7,74.0 507.3,75.0 507.9,75.9 508.6,76.9 509.2,77.8 509.9,78.8 510.5,79.9 511.2,80.9 511.8,82.0 512.5,83.1 513.1,84.2 513.7,85.3 514.4,86.4 515.0,87.6 515.7,88.7 516.3,89.9 517.0,91.1 517.6,92.3 518.3,93.5 518.9,94.8 519.5,96.0 520.2,97.3 520.8,98.6 521.5,99.9 522.1,101.2 522.8,102.5 523.4,103.8 524.0,105.1 524.7,106.5 525.3,107.8 526.0,109.2 526.6,110.5 527.3,111.9 527.9,113.2 528.6,114.6 529.2,116.0 529.8,117.4 530.5,118.8 531.1,120.2 531.8,121.5 532.4,122.9 533.1,124.3 533.7,125.7 534.4,127.1 535.0,128.5 535.6,129.9 536.3,131.3 536.9,132.6 537.6,134.0 538.2,135.4 538.9,136.8 539.5,138.1 540.1,139.5 540.8,140.8 541.4,142.2 542.1,143.5 542.7,144.8 543.4,146.2 544.0,147.5 544.7,148.8 545.3,150.1 545.9,151.3 546.6,152.6 547.2,153.9 547.9,155.1 548.5,156.3 549.2,157.5 549.8,158.7 550.5,159.9 551.1,161.1 551.7,162.2 552.4,163.4 553.0,164.5 553.7,165.6 554.3,166.7 555.0,167.7 555.6,168.8 556.3,169.8 556.9,170.8 557.5,171.8 558.2,172.7 558.8,173.7 559.5,174.6 560.1,175.5 560.8,176.4 561.4,177.2 562.0,178.1 562.7,178.9 563.3,179.7 564.0,180.4 564.6,181.1 565.3,181.9 565.9,182.5 566.6,183.2 567.2,183.8 567.8,184.4 568.5,185.0 569.1,185.6 569.8,186.1 570.4,186.6 571.1,187.1 571.7,187.5 572.4,187.9 573.0,188.3 573.6,188.7 574.3,189.0 574.9,189.3 575.6,189.6 576.2,189.8 576.9,190.0 577.5,190.2 578.2,190.4 578.8,190.5 579.4,190.6 580.1,190.7 580.7,190.7 581.4,190.8 582.0,190.7 582.7,190.7 583.3,190.6 583.9,190.5 584.6,190.4 585.2,190.2 585.9,190.0 586.5,189.8 587.2,189.6 587.8,189.3 588.5,189.0 589.1,188.7 589.7,188.3 590.4,187.9 591.0,187.5 591.7,187.1 592.3,186.6 593.0,186.1 593.6,185.6 594.3,185.0 594.9,184.4 595.5,183.8 596.2,183.2 596.8,182.5 597.5,181.9 598.1,181.1 598.8,180.4 599.4,179.7 600.0,178.9 600.7,178.1 601.3,177.2 602.0,176.4 602.6,175.5 603.3,174.6 603.9,173.7 604.6,172.7 605.2,171.8 605.8,170.8 606.5,169.8 607.1,168.8 607.8,167.7 608.4,166.7 609.1,165.6 609.7,164.5 610.4,163.4 611.0,162.2 611.6,161.1 612.3,159.9 612.9,158.7 613.6,157.5 614.2,156.3 614.9,155.1 615.5,153.9 616.2,152.6 616.8,151.3 617.4,150.1 618.1,148.8 618.7,147.5 619.4,146.2 620.0,144.8 620.7,143.5 621.3,142.2 621.9,140.8 622.6,139.5 623.2,138.1 623.9,136.8 624.5,135.4 625.2,134.0 625.8,132.6 626.5,131.3 627.1,129.9 627.7,128.5 628.4,127.1 629.0,125.7 629.7,124.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="50.0,124.3 50.6,123.8 51.3,123.2 51.9,122.6 52.6,122.1 53.2,121.5 53.9,121.0 54.5,120.4 55.2,119.8 55.8,119.3 56.4,118.7 57.1,118.2 57.7,117.6 58.4,117.0 59.0,116.5 59.7,115.9 60.3,115.4 60.9,114.8 61.6,114.3 62.2,113.7 62.9,113.1 63.5,112.6 64.2,112.0 64.8,111.5 65.5,110.9 66.1,110.4 66.7,109.8 67.4,109.3 68.0,108.7 68.7,108.2 69.3,107.6 70.0,107.1 70.6,106.5 71.3,106.0 71.9,105.4 72.5,104.9 73.2,104.3 73.8,103.8 74.5,103.3 75.1,102.7 75.8,102.2 76.4,101.6 77.1,101.1 77.7,100.6 78.3,100.0 79.0,99.5 79.6,99.0 80.3,98.4 80.9,97.9 81.6,97.4 82.2,96.8 82.8,96.3 83.5,95.8 84.1,95.3 84.8,94.7 85.4,94.2 86.1,93.7 86.7,93.2 87.4,92.7 88.0,92.2 88.6,91.6 89.3,91.1 89.9,90.6 90.6,90.1 91.2,89.6 91.9,89.1 92.5,88.6 93.2,88.1 93.8,87.6 94.4,87.1 95.1,86.6 95.7,86.1 96.4,85.6 97.0,85.1 97.7,84.6 98.3,84.1 99.0,83.7 99.6,83.2 100.2,82.7 100.9,82.2 101.5,81.7 102.2,81.3 102.8,80.8 103.5,80.3 104.1,79.9 104.7,79.4 105.4,78.9 106.0,78.5 106.7,78.0 107.3,77.5 108.0,77.1 108.6,76.6 109.3,76.2 109.9,75.7 110.5,75.3 111.2,74.9 111.8,74.4 112.5,74.0 113.1,73.5 113.8,73.1 114.4,72.7 115.1,72.2 115.7,71.8 116.3,71.4 117.0,71.0 117.6,70.6 118.3,70.1 118.9,69.7 119.6,69.3 120.2,68.9 120.8,68.5 121.5,68.1 122.1,67.7 122.8,67.3 123.4,66.9 124.1,66.5 124.7,66.1 125.4,65.7 126.0,65.4 126.6,65.0 127.3,64.6 127.9,64.2 128.6,63.9 129.2,63.5 129.9,63.1 130.5,62.8 131.2,62.4 131.8,62.1 132.4,61.7 133.1,61.4 133.7,61.0 134.4,60.7 135.0,60.3 135.7,60.0 136.3,59.6 137.0,59.3 137.6,59.0 138.2,58.7 138.9,58.3 139.5,58.0 140.2,57.7 140.8,57.4 141.5,57.1 142.1,56.8 142.7,56.5 143.4,56.2 144.0,55.9 144.7,55.6 145.3,55.3 146.0,55.0 146.6,54.7 147.3,54.5 147.9,54.2 148.5,53.9 149.2,53.6 149.8,53.4 150.5,53.1 151.1,52.9 151.8,52.6 152.4,52.4 153.1,52.1 153.7,51.9 154.3,51.6 155.0,51.4 155.6,51.1 156.3,50.9 156.9,50.7 157.6,50.5 158.2,50.2 158.9,50.0 159.5,49.8 160.1,49.6 160.8,49.4 161.4,49.2 162.1,49.0 162.7,48.8 163.4,48.6 164.0,48.4 164.6,48.3 165.3,48.1 165.9,47.9 166.6,47.7 167.2,47.6 167.9,47.4 168.5,47.2 169.2,47.1 169.8,46.9 170.4,46.8 171.1,46.6 171.7,46.5 172.4,46.4 173.0,46.2 173.7,46.1 174.3,46.0 175.0,45.8 175.6,45.7 176.2,45.6 176.9,45.5 177.5,45.4 178.2,45.3 178.8,45.2 179.5,45.1 180.1,45.0 180.7,44.9 181.4,44.8 182.0,44.8 182.7,44.7 183.3,44.6 184.0,44.5 184.6,44.5 185.3,44.4 185.9,44.4 186.5,44.3 187.2,44.3 187.8,44.2 188.5,44.2 189.1,44.1 189.8,44.1 190.4,44.1 191.1,44.0 191.7,44.0 192.3,44.0 193.0,44.0 193.6,44.0 194.3,44.0 194.9,44.0 195.6,44.0 196.2,44.0 196.9,44.0 197.5,44.0 198.1,44.0 198.8,44.0 199.4,44.1 200.1,44.1 200.7,44.1 201.4,44.2 202.0,44.2 202.6,44.3 203.3,44.3 203.9,44.4 204.6,44.4 205.2,44.5 205.9,44.5 206.5,44.6 207.2,44.7 207.8,44.8 208.4,44.8 209.1,44.9 209.7,45.0 210.4,45.1 211.0,45.2 211.7,45.3 212.3,45.4 213.0,45.5 213.6,45.6 214.2,45.7 214.9,45.8 215.5,46.0 216.2,46.1 216.8,46.2 217.5,46.4 218.1,46.5 218.8,46.6 219.4,46.8 220.0,46.9 220.7,47.1 221.3,47.2 222.0,47.4 222.6,47.6 223.3,47.7 223.9,47.9 224.5,48.1 225.2,48.3 225.8,48.4 226.5,48.6 227.1,48.8 227.8,49.0 228.4,49.2 229.1,49.4 229.7,49.6 230.3,49.8 231.0,50.0 231.6,50.2 232.3,50.5 232.9,50.7 233.6,50.9 234.2,51.1 234.9,51.4 235.5,51.6 236.1,51.9 236.8,52.1 237.4,52.4 238.1,52.6 238.7,52.9 239.4,53.1 240.0,53.4 240.6,53.6 241.3,53.9 241.9,54.2 242.6,54.5 243.2,54.7 243.9,55.0 244.5,55.3 245.2,55.6 245.8,55.9 246.4,56.2 247.1,56.5 247.7,56.8 248.4,57.1 249.0,57.4 249.7,57.7 250.3,58.0 251.0,58.3 251.6,58.7 252.2,59.0 252.9,59.3 253.5,59.6 254.2,60.0 254.8,60.3 255.5,60.7 256.1,61.0 256.8,61.4 257.4,61.7 258.0,62.1 258.7,62.4 259.3,62.8 260.0,63.1 260.6,63.5 261.3,63.9 261.9,64.2 262.5,64.6 263.2,65.0 263.8,65.4 264.5,65.7 265.1,66.1 265.8,66.5 266.4,66.9 267.1,67.3 267.7,67.7 268.3,68.1 269.0,68.5 269.6,68.9 270.3,69.3 270.9,69.7 271.6,70.1 272.2,70.6 272.9,71.0 273.5,71.4 274.1,71.8 274.8,72.2 275.4,72.7 276.1,73.1 276.7,73.5 277.4,74.0 278.0,74.4 278.7,74.9 279.3,75.3 279.9,75.7 280.6,76.2 281.2,76.6 281.9,77.1 282.5,77.5 283.2,78.0 283.8,78.5 284.4,78.9 285.1,79.4 285.7,79.9 286.4,80.3 287.0,80.8 287.7,81.3 288.3,81.7 289.0,82.2 289.6,82.7 290.2,83.2 290.9,83.7 291.5,84.1 292.2,84.6 292.8,85.1 293.5,85.6 294.1,86.1 294.8,86.6 295.4,87.1 296.0,87.6 296.7,88.1 297.3,88.6 298.0,89.1 298.6,89.6 299.3,90.1 299.9,90.6 300.5,91.1 301.2,91.6 301.8,92.2 302.5,92.7 303.1,93.2 303.8,93.7 304.4,94.2 305.1,94.7 305.7,95.3 306.3,95.8 307.0,96.3 307.6,96.8 308.3,97.4 308.9,97.9 309.6,98.4 310.2,99.0 310.9,99.5 311.5,100.0 312.1,100.6 312.8,101.1 313.4,101.6 314.1,102.2 314.7,102.7 315.4,103.3 316.0,103.8 316.7,104.3 317.3,104.9 317.9,105.4 318.6,106.0 319.2,106.5 319.9,107.1 320.5,107.6 321.2,108.2 321.8,108.7 322.4,109.3 323.1,109.8 323.7,110.4 324.4,110.9 325.0,111.5 325.7,112.0 326.3,112.6 327.0,113.1 327.6,113.7 328.2,114.3 328.9,114.8 329.5,115.4 330.2,115.9 330.8,116.5 331.5,117.0 332.1,117.6 332.8,118.2 333.4,118.7 334.0,119.3 334.7,119.8 335.3,120.4 336.0,121.0 336.6,121.5 337.3,122.1 337.9,122.6 338.6,123.2 339.2,123.8 339.8,124.3 340.5,124.9 341.1,125.4 341.8,126.0 342.4,126.6 343.1,127.1 343.7,127.7 344.3,128.2 345.0,128.8 345.6,129.4 346.3,129.9 346.9,130.5 347.6,131.0 348.2,131.6 348.9,132.2 349.5,132.7 350.1,133.3 350.8,133.8 351.4,134.4 352.1,134.9 352.7,135.5 353.4,136.1 354.0,136.6 354.7,137.2 355.3,137.7 355.9,138.3 356.6,138.8 357.2,139.4 357.9,139.9 358.5,140.5 359.2,141.0 359.8,141.6 360.4,142.1 361.1,142.7 361.7,143.2 362.4,143.8 363.0,144.3 363.7,144.8 364.3,145.4 365.0,145.9 365.6,146.5 366.2,147.0 366.9,147.5 367.5,148.1 368.2,148.6 368.8,149.2 369.5,149.7 370.1,150.2 370.8,150.7 371.4,151.3 372.0,151.8 372.7,152.3 373.3,152.9 374.0,153.4 374.6,153.9 375.3,154.4 375.9,154.9 376.6,155.5 377.2,156.0 377.8,156.5 378.5,157.0 379.1,157.5 379.8,158.0 380.4,158.5 381.1,159.0 381.7,159.5 382.3,160.0 383.0,160.5 383.6,161.0 384.3,161.5 384.9,162.0 385.6,162.5 386.2,163.0 386.9,163.5 387.5,164.0 388.1,164.5 388.8,165.0 389.4,165.5 390.1,165.9 390.7,166.4 391.4,166.9 392.0,167.4 392.7,167.8 393.3,168.3 393.9,168.8 394.6,169.3 395.2,169.7 395.9,170.2 396.5,170.6 397.2,171.1 397.8,171.6 398.5,172.0 399.1,172.5 399.7,172.9 400.4,173.3 401.0,173.8 401.7,174.2 402.3,174.7 403.0,175.1 403.6,175.5 404.2,176.0 404.9,176.4 405.5,176.8 406.2,177.2 406.8,177.7 407.5,178.1 408.1,178.5 408.8,178.9 409.4,179.3 410.0,179.7 410.7,180.1 411.3,180.5 412.0,180.9 412.6,181.3 413.3,181.7 413.9,182.1 414.6,182.5 415.2,182.9 415.8,183.3 416.5,183.7 417.1,184.0 417.8,184.4 418.4,184.8 419.1,185.1 419.7,185.5 420.3,185.9 421.0,186.2 421.6,186.6 422.3,186.9 422.9,187.3 423.6,187.6 424.2,188.0 424.9,188.3 425.5,188.7 426.1,189.0 426.8,189.3 427.4,189.7 428.1,190.0 428.7,190.3 429.4,190.6 430.0,190.9 430.7,191.2 431.3,191.6 431.9,191.9 432.6,192.2 433.2,192.5 433.9,192.8 434.5,193.1 435.2,193.3 435.8,193.6 436.5,193.9 437.1,194.2 437.7,194.5 438.4,194.7 439.0,195.0 439.7,195.3 440.3,195.5 441.0,195.8 441.6,196.0 442.2,196.3 442.9,196.5 443.5,196.8 444.2,197.0 444.8,197.3 445.5,197.5 446.1,197.7 446.8,198.0 447.4,198.2 448.0,198.4 448.7,198.6 449.3,198.8 450.0,199.0 450.6,199.2 451.3,199.4 451.9,199.6 452.6,199.8 453.2,200.0 453.8,200.2 454.5,200.4 455.1,200.6 455.8,200.7 456.4,200.9 457.1,201.1 457.7,201.2 458.4,201.4 459.0,201.6 459.6,201.7 460.3,201.9 460.9,202.0 461.6,202.1 462.2,202.3 462.9,202.4 463.5,202.5 464.1,202.7 464.8,202.8 465.4,202.9 466.1,203.0 466.7,203.1 467.4,203.2 468.0,203.4 468.7,203.5 469.3,203.5 469.9,203.6 470.6,203.7 471.2,203.8 471.9,203.9 472.5,204.0 473.2,204.0 473.8,204.1 474.5,204.2 475.1,204.2 475.7,204.3 476.4,204.3 477.0,204.4 477.7,204.4 478.3,204.5 479.0,204.5 479.6,204.5 480.2,204.6 480.9,204.6 481.5,204.6 482.2,204.6 482.8,204.7 483.5,204.7 484.1,204.7 484.8,204.7 485.4,204.7 486.0,204.7 486.7,204.7 487.3,204.6 488.0,204.6 488.6,204.6 489.3,204.6 489.9,204.5 490.6,204.5 491.2,204.5 491.8,204.4 492.5,204.4 493.1,204.3 493.8,204.3 494.4,204.2 495.1,204.2 495.7,204.1 496.4,204.0 497.0,204.0 497.6,203.9 498.3,203.8 498.9,203.7 499.6,203.6 500.2,203.5 500.9,203.5 501.5,203.4 502.1,203.2 502.8,203.1 503.4,203.0 504.1,202.9 504.7,202.8 505.4,202.7 506.0,202.5 506.7,202.4 507.3,202.3 507.9,202.1 508.6,202.0 509.2,201.9 509.9,201.7 510.5,201.6 511.2,201.4 511.8,201.2 512.5,201.1 513.1,200.9 513.7,200.7 514.4,200.6 515.0,200.4 515.7,200.2 516.3,200.0 517.0,199.8 517.6,199.6 518.3,199.4 518.9,199.2 519.5,199.0 520.2,198.8 520.8,198.6 521.5,198.4 522.1,198.2 522.8,198.0 523.4,197.7 524.0,197.5 524.7,197.3 525.3,197.0 526.0,196.8 526.6,196.5 527.3,196.3 527.9,196.0 528.6,195.8 529.2,195.5 529.8,195.3 530.5,195.0 531.1,194.7 531.8,194.5 532.4,194.2 533.1,193.9 533.7,193.6 534.4,193.3 535.0,193.1 535.6,192.8 536.3,192.5 536.9,192.2 537.6,191.9 538.2,191.6 538.9,191.2 539.5,190.9 540.1,190.6 540.8,190.3 541.4,190.0 542.1,189.7 542.7,189.3 543.4,189.0 544.0,188.7 544.7,188.3 545.3,188.0 545.9,187.6 546.6,187.3 547.2,186.9 547.9,186.6 548.5,186.2 549.2,185.9 549.8,185.5 550.5,185.1 551.1,184.8 551.7,184.4 552.4,184.0 553.0,183.7 553.7,183.3 554.3,182.9 555.0,182.5 555.6,182.1 556.3,181.7 556.9,181.3 557.5,180.9 558.2,180.5 558.8,180.1 559.5,179.7 560.1,179.3 560.8,178.9 561.4,178.5 562.0,178.1 562.7,177.7 563.3,177.2 564.0,176.8 564.6,176.4 565.3,176.0 565.9,175.5 566.6,175.1 567.2,174.7 567.8,174.2 568.5,173.8 569.1,173.3 569.8,172.9 570.4,172.5 571.1,172.0 571.7,171.6 572.4,171.1 573.0,170.6 573.6,170.2 574.3,169.7 574.9,169.3 575.6,168.8 576.2,168.3 576.9,167.8 577.5,167.4 578.2,166.9 578.8,166.4 579.4,165.9 580.1,165.5 580.7,165.0 581.4,164.5 582.0,164.0 582.7,163.5 583.3,163.0 583.9,162.5 584.6,162.0 585.2,161.5 585.9,161.0 586.5,160.5 587.2,160.0 587.8,159.5 588.5,159.0 589.1,158.5 589.7,158.0 590.4,157.5 591.0,157.0 591.7,156.5 592.3,156.0 593.0,155.5 593.6,154.9 594.3,154.4 594.9,153.9 595.5,153.4 596.2,152.9 596.8,152.3 597.5,151.8 598.1,151.3 598.8,150.7 599.4,150.2 600.0,149.7 600.7,149.2 601.3,148.6 602.0,148.1 602.6,147.5 603.3,147.0 603.9,146.5 604.6,145.9 605.2,145.4 605.8,144.8 606.5,144.3 607.1,143.8 607.8,143.2 608.4,142.7 609.1,142.1 609.7,141.6 610.4,141.0 611.0,140.5 611.6,139.9 612.3,139.4 612.9,138.8 613.6,138.3 614.2,137.7 614.9,137.2 615.5,136.6 616.2,136.1 616.8,135.5 617.4,134.9 618.1,134.4 618.7,133.8 619.4,133.3 620.0,132.7 620.7,132.2 621.3,131.6 621.9,131.0 622.6,130.5 623.2,129.9 623.9,129.4 624.5,128.8 625.2,128.2 625.8,127.7 626.5,127.1 627.1,126.6 627.7,126.0 628.4,125.4 629.0,124.9 629.7,124.3" fill="none" stroke="#1f9d55" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="50.0,124.3 50.6,122.9 51.3,121.5 51.9,120.2 52.6,118.8 53.2,117.4 53.9,116.0 54.5,114.6 55.2,113.2 55.8,111.9 56.4,110.5 57.1,109.2 57.7,107.8 58.4,106.5 59.0,105.1 59.7,103.8 60.3,102.5 60.9,101.2 61.6,99.9 62.2,98.6 62.9,97.3 63.5,96.0 64.2,94.8 64.8,93.5 65.5,92.3 66.1,91.1 66.7,89.9 67.4,88.7 68.0,87.6 68.7,86.4 69.3,85.3 70.0,84.2 70.6,83.1 71.3,82.0 71.9,80.9 72.5,79.9 73.2,78.8 73.8,77.8 74.5,76.9 75.1,75.9 75.8,75.0 76.4,74.0 77.1,73.1 77.7,72.3 78.3,71.4 79.0,70.6 79.6,69.8 80.3,69.0 80.9,68.2 81.6,67.5 82.2,66.8 82.8,66.1 83.5,65.5 84.1,64.8 84.8,64.2 85.4,63.6 86.1,63.1 86.7,62.6 87.4,62.1 88.0,61.6 88.6,61.1 89.3,60.7 89.9,60.3 90.6,60.0 91.2,59.6 91.9,59.3 92.5,59.1 93.2,58.8 93.8,58.6 94.4,58.4 95.1,58.3 95.7,58.1 96.4,58.0 97.0,58.0 97.7,57.9 98.3,57.9 99.0,57.9 99.6,58.0 100.2,58.0 100.9,58.1 101.5,58.3 102.2,58.4 102.8,58.6 103.5,58.8 104.1,59.1 104.7,59.3 105.4,59.6 106.0,60.0 106.7,60.3 107.3,60.7 108.0,61.1 108.6,61.6 109.3,62.1 109.9,62.6 110.5,63.1 111.2,63.6 111.8,64.2 112.5,64.8 113.1,65.5 113.8,66.1 114.4,66.8 115.1,67.5 115.7,68.2 116.3,69.0 117.0,69.8 117.6,70.6 118.3,71.4 118.9,72.3 119.6,73.1 120.2,74.0 120.8,75.0 121.5,75.9 122.1,76.9 122.8,77.8 123.4,78.8 124.1,79.9 124.7,80.9 125.4,82.0 126.0,83.1 126.6,84.2 127.3,85.3 127.9,86.4 128.6,87.6 129.2,88.7 129.9,89.9 130.5,91.1 131.2,92.3 131.8,93.5 132.4,94.8 133.1,96.0 133.7,97.3 134.4,98.6 135.0,99.9 135.7,101.2 136.3,102.5 137.0,103.8 137.6,105.1 138.2,106.5 138.9,107.8 139.5,109.2 140.2,110.5 140.8,111.9 141.5,113.2 142.1,114.6 142.7,116.0 143.4,117.4 144.0,118.8 144.7,120.2 145.3,121.5 146.0,122.9 146.6,124.3 147.3,122.9 147.9,121.5 148.5,120.2 149.2,118.8 149.8,117.4 150.5,116.0 151.1,114.6 151.8,113.2 152.4,111.9 153.1,110.5 153.7,109.2 154.3,107.8 155.0,106.5 155.6,105.1 156.3,103.8 156.9,102.5 157.6,101.2 158.2,99.9 158.9,98.6 159.5,97.3 160.1,96.0 160.8,94.8 161.4,93.5 162.1,92.3 162.7,91.1 163.4,89.9 164.0,88.7 164.6,87.6 165.3,86.4 165.9,85.3 166.6,84.2 167.2,83.1 167.9,82.0 168.5,80.9 169.2,79.9 169.8,78.8 170.4,77.8 171.1,76.9 171.7,75.9 172.4,75.0 173.0,74.0 173.7,73.1 174.3,72.3 175.0,71.4 175.6,70.6 176.2,69.8 176.9,69.0 177.5,68.2 178.2,67.5 178.8,66.8 179.5,66.1 180.1,65.5 180.7,64.8 181.4,64.2 182.0,63.6 182.7,63.1 183.3,62.6 184.0,62.1 184.6,61.6 185.3,61.1 185.9,60.7 186.5,60.3 187.2,60.0 187.8,59.6 188.5,59.3 189.1,59.1 189.8,58.8 190.4,58.6 191.1,58.4 191.7,58.3 192.3,58.1 193.0,58.0 193.6,58.0 194.3,57.9 194.9,57.9 195.6,57.9 196.2,58.0 196.9,58.0 197.5,58.1 198.1,58.3 198.8,58.4 199.4,58.6 200.1,58.8 200.7,59.1 201.4,59.3 202.0,59.6 202.6,60.0 203.3,60.3 203.9,60.7 204.6,61.1 205.2,61.6 205.9,62.1 206.5,62.6 207.2,63.1 207.8,63.6 208.4,64.2 209.1,64.8 209.7,65.5 210.4,66.1 211.0,66.8 211.7,67.5 212.3,68.2 213.0,69.0 213.6,69.8 214.2,70.6 214.9,71.4 215.5,72.3 216.2,73.1 216.8,74.0 217.5,75.0 218.1,75.9 218.8,76.9 219.4,77.8 220.0,78.8 220.7,79.9 221.3,80.9 222.0,82.0 222.6,83.1 223.3,84.2 223.9,85.3 224.5,86.4 225.2,87.6 225.8,88.7 226.5,89.9 227.1,91.1 227.8,92.3 228.4,93.5 229.1,94.8 229.7,96.0 230.3,97.3 231.0,98.6 231.6,99.9 232.3,101.2 232.9,102.5 233.6,103.8 234.2,105.1 234.9,106.5 235.5,107.8 236.1,109.2 236.8,110.5 237.4,111.9 238.1,113.2 238.7,114.6 239.4,116.0 240.0,117.4 240.6,118.8 241.3,120.2 241.9,121.5 242.6,122.9 243.2,124.3 243.9,122.9 244.5,121.5 245.2,120.2 245.8,118.8 246.4,117.4 247.1,116.0 247.7,114.6 248.4,113.2 249.0,111.9 249.7,110.5 250.3,109.2 251.0,107.8 251.6,106.5 252.2,105.1 252.9,103.8 253.5,102.5 254.2,101.2 254.8,99.9 255.5,98.6 256.1,97.3 256.8,96.0 257.4,94.8 258.0,93.5 258.7,92.3 259.3,91.1 260.0,89.9 260.6,88.7 261.3,87.6 261.9,86.4 262.5,85.3 263.2,84.2 263.8,83.1 264.5,82.0 265.1,80.9 265.8,79.9 266.4,78.8 267.1,77.8 267.7,76.9 268.3,75.9 269.0,75.0 269.6,74.0 270.3,73.1 270.9,72.3 271.6,71.4 272.2,70.6 272.9,69.8 273.5,69.0 274.1,68.2 274.8,67.5 275.4,66.8 276.1,66.1 276.7,65.5 277.4,64.8 278.0,64.2 278.7,63.6 279.3,63.1 279.9,62.6 280.6,62.1 281.2,61.6 281.9,61.1 282.5,60.7 283.2,60.3 283.8,60.0 284.4,59.6 285.1,59.3 285.7,59.1 286.4,58.8 287.0,58.6 287.7,58.4 288.3,58.3 289.0,58.1 289.6,58.0 290.2,58.0 290.9,57.9 291.5,57.9 292.2,57.9 292.8,58.0 293.5,58.0 294.1,58.1 294.8,58.3 295.4,58.4 296.0,58.6 296.7,58.8 297.3,59.1 298.0,59.3 298.6,59.6 299.3,60.0 299.9,60.3 300.5,60.7 301.2,61.1 301.8,61.6 302.5,62.1 303.1,62.6 303.8,63.1 304.4,63.6 305.1,64.2 305.7,64.8 306.3,65.5 307.0,66.1 307.6,66.8 308.3,67.5 308.9,68.2 309.6,69.0 310.2,69.8 310.9,70.6 311.5,71.4 312.1,72.3 312.8,73.1 313.4,74.0 314.1,75.0 314.7,75.9 315.4,76.9 316.0,77.8 316.7,78.8 317.3,79.9 317.9,80.9 318.6,82.0 319.2,83.1 319.9,84.2 320.5,85.3 321.2,86.4 321.8,87.6 322.4,88.7 323.1,89.9 323.7,91.1 324.4,92.3 325.0,93.5 325.7,94.8 326.3,96.0 327.0,97.3 327.6,98.6 328.2,99.9 328.9,101.2 329.5,102.5 330.2,103.8 330.8,105.1 331.5,106.5 332.1,107.8 332.8,109.2 333.4,110.5 334.0,111.9 334.7,113.2 335.3,114.6 336.0,116.0 336.6,117.4 337.3,118.8 337.9,120.2 338.6,121.5 339.2,122.9 339.8,124.3 340.5,125.7 341.1,127.1 341.8,128.5 342.4,129.9 343.1,131.3 343.7,132.6 344.3,134.0 345.0,135.4 345.6,136.8 346.3,138.1 346.9,139.5 347.6,140.8 348.2,142.2 348.9,143.5 349.5,144.8 350.1,146.2 350.8,147.5 351.4,148.8 352.1,150.1 352.7,151.3 353.4,152.6 354.0,153.9 354.7,155.1 355.3,156.3 355.9,157.5 356.6,158.7 357.2,159.9 357.9,161.1 358.5,162.2 359.2,163.4 359.8,164.5 360.4,165.6 361.1,166.7 361.7,167.7 362.4,168.8 363.0,169.8 363.7,170.8 364.3,171.8 365.0,172.7 365.6,173.7 366.2,174.6 366.9,175.5 367.5,176.4 368.2,177.2 368.8,178.1 369.5,178.9 370.1,179.7 370.8,180.4 371.4,181.1 372.0,181.9 372.7,182.5 373.3,183.2 374.0,183.8 374.6,184.4 375.3,185.0 375.9,185.6 376.6,186.1 377.2,186.6 377.8,187.1 378.5,187.5 379.1,187.9 379.8,188.3 380.4,188.7 381.1,189.0 381.7,189.3 382.3,189.6 383.0,189.8 383.6,190.0 384.3,190.2 384.9,190.4 385.6,190.5 386.2,190.6 386.9,190.7 387.5,190.7 388.1,190.8 388.8,190.7 389.4,190.7 390.1,190.6 390.7,190.5 391.4,190.4 392.0,190.2 392.7,190.0 393.3,189.8 393.9,189.6 394.6,189.3 395.2,189.0 395.9,188.7 396.5,188.3 397.2,187.9 397.8,187.5 398.5,187.1 399.1,186.6 399.7,186.1 400.4,185.6 401.0,185.0 401.7,184.4 402.3,183.8 403.0,183.2 403.6,182.5 404.2,181.9 404.9,181.1 405.5,180.4 406.2,179.7 406.8,178.9 407.5,178.1 408.1,177.2 408.8,176.4 409.4,175.5 410.0,174.6 410.7,173.7 411.3,172.7 412.0,171.8 412.6,170.8 413.3,169.8 413.9,168.8 414.6,167.7 415.2,166.7 415.8,165.6 416.5,164.5 417.1,163.4 417.8,162.2 418.4,161.1 419.1,159.9 419.7,158.7 420.3,157.5 421.0,156.3 421.6,155.1 422.3,153.9 422.9,152.6 423.6,151.3 424.2,150.1 424.9,148.8 425.5,147.5 426.1,146.2 426.8,144.8 427.4,143.5 428.1,142.2 428.7,140.8 429.4,139.5 430.0,138.1 430.7,136.8 431.3,135.4 431.9,134.0 432.6,132.6 433.2,131.3 433.9,129.9 434.5,128.5 435.2,127.1 435.8,125.7 436.5,124.3 437.1,125.7 437.7,127.1 438.4,128.5 439.0,129.9 439.7,131.3 440.3,132.6 441.0,134.0 441.6,135.4 442.2,136.8 442.9,138.1 443.5,139.5 444.2,140.8 444.8,142.2 445.5,143.5 446.1,144.8 446.8,146.2 447.4,147.5 448.0,148.8 448.7,150.1 449.3,151.3 450.0,152.6 450.6,153.9 451.3,155.1 451.9,156.3 452.6,157.5 453.2,158.7 453.8,159.9 454.5,161.1 455.1,162.2 455.8,163.4 456.4,164.5 457.1,165.6 457.7,166.7 458.4,167.7 459.0,168.8 459.6,169.8 460.3,170.8 460.9,171.8 461.6,172.7 462.2,173.7 462.9,174.6 463.5,175.5 464.1,176.4 464.8,177.2 465.4,178.1 466.1,178.9 466.7,179.7 467.4,180.4 468.0,181.1 468.7,181.9 469.3,182.5 469.9,183.2 470.6,183.8 471.2,184.4 471.9,185.0 472.5,185.6 473.2,186.1 473.8,186.6 474.5,187.1 475.1,187.5 475.7,187.9 476.4,188.3 477.0,188.7 477.7,189.0 478.3,189.3 479.0,189.6 479.6,189.8 480.2,190.0 480.9,190.2 481.5,190.4 482.2,190.5 482.8,190.6 483.5,190.7 484.1,190.7 484.8,190.8 485.4,190.7 486.0,190.7 486.7,190.6 487.3,190.5 488.0,190.4 488.6,190.2 489.3,190.0 489.9,189.8 490.6,189.6 491.2,189.3 491.8,189.0 492.5,188.7 493.1,188.3 493.8,187.9 494.4,187.5 495.1,187.1 495.7,186.6 496.4,186.1 497.0,185.6 497.6,185.0 498.3,184.4 498.9,183.8 499.6,183.2 500.2,182.5 500.9,181.9 501.5,181.1 502.1,180.4 502.8,179.7 503.4,178.9 504.1,178.1 504.7,177.2 505.4,176.4 506.0,175.5 506.7,174.6 507.3,173.7 507.9,172.7 508.6,171.8 509.2,170.8 509.9,169.8 510.5,168.8 511.2,167.7 511.8,166.7 512.5,165.6 513.1,164.5 513.7,163.4 514.4,162.2 515.0,161.1 515.7,159.9 516.3,158.7 517.0,157.5 517.6,156.3 518.3,155.1 518.9,153.9 519.5,152.6 520.2,151.3 520.8,150.1 521.5,148.8 522.1,147.5 522.8,146.2 523.4,144.8 524.0,143.5 524.7,142.2 525.3,140.8 526.0,139.5 526.6,138.1 527.3,136.8 527.9,135.4 528.6,134.0 529.2,132.6 529.8,131.3 530.5,129.9 531.1,128.5 531.8,127.1 532.4,125.7 533.1,124.3 533.7,125.7 534.4,127.1 535.0,128.5 535.6,129.9 536.3,131.3 536.9,132.6 537.6,134.0 538.2,135.4 538.9,136.8 539.5,138.1 540.1,139.5 540.8,140.8 541.4,142.2 542.1,143.5 542.7,144.8 543.4,146.2 544.0,147.5 544.7,148.8 545.3,150.1 545.9,151.3 546.6,152.6 547.2,153.9 547.9,155.1 548.5,156.3 549.2,157.5 549.8,158.7 550.5,159.9 551.1,161.1 551.7,162.2 552.4,163.4 553.0,164.5 553.7,165.6 554.3,166.7 555.0,167.7 555.6,168.8 556.3,169.8 556.9,170.8 557.5,171.8 558.2,172.7 558.8,173.7 559.5,174.6 560.1,175.5 560.8,176.4 561.4,177.2 562.0,178.1 562.7,178.9 563.3,179.7 564.0,180.4 564.6,181.1 565.3,181.9 565.9,182.5 566.6,183.2 567.2,183.8 567.8,184.4 568.5,185.0 569.1,185.6 569.8,186.1 570.4,186.6 571.1,187.1 571.7,187.5 572.4,187.9 573.0,188.3 573.6,188.7 574.3,189.0 574.9,189.3 575.6,189.6 576.2,189.8 576.9,190.0 577.5,190.2 578.2,190.4 578.8,190.5 579.4,190.6 580.1,190.7 580.7,190.7 581.4,190.8 582.0,190.7 582.7,190.7 583.3,190.6 583.9,190.5 584.6,190.4 585.2,190.2 585.9,190.0 586.5,189.8 587.2,189.6 587.8,189.3 588.5,189.0 589.1,188.7 589.7,188.3 590.4,187.9 591.0,187.5 591.7,187.1 592.3,186.6 593.0,186.1 593.6,185.6 594.3,185.0 594.9,184.4 595.5,183.8 596.2,183.2 596.8,182.5 597.5,181.9 598.1,181.1 598.8,180.4 599.4,179.7 600.0,178.9 600.7,178.1 601.3,177.2 602.0,176.4 602.6,175.5 603.3,174.6 603.9,173.7 604.6,172.7 605.2,171.8 605.8,170.8 606.5,169.8 607.1,168.8 607.8,167.7 608.4,166.7 609.1,165.6 609.7,164.5 610.4,163.4 611.0,162.2 611.6,161.1 612.3,159.9 612.9,158.7 613.6,157.5 614.2,156.3 614.9,155.1 615.5,153.9 616.2,152.6 616.8,151.3 617.4,150.1 618.1,148.8 618.7,147.5 619.4,146.2 620.0,144.8 620.7,143.5 621.3,142.2 621.9,140.8 622.6,139.5 623.2,138.1 623.9,136.8 624.5,135.4 625.2,134.0 625.8,132.6 626.5,131.3 627.1,129.9 627.7,128.5 628.4,127.1 629.0,125.7 629.7,124.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<rect x="50.0" y="34.6" width="289.8" height="176.0" fill="#2f6bff" opacity="0.08"/>
-<rect x="339.8" y="34.6" width="289.8" height="176.0" fill="#d9822b" opacity="0.08"/>
-<text x="194.9" y="32.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">P group: T1, T2, T1</text>
-<text x="484.8" y="44.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">N group: T3, T4, T3</text>
-<text x="194.9" y="205.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">dashed green: output fundamental</text>
-<text x="360.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one output cycle = three input cycles: 50 Hz in, 50/3 = 16.7 Hz out</text>
-</svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-svc'), 1, 'Static VAR compensators: TCR, TSC and STATCOM', 'The voltage at a substation does not stay still. At night, when a long line carries little load, its own capacitance pushes the voltage up. In the evening, when everyone switches on, the voltage sags. The voltage at a bus is held by **reactive power**: give the bus reactive power (from capacitors) and its voltage rises; take reactive power away (with reactors) and it falls. A **static VAR compensator (SVC)** is a bank of reactors and capacitors whose share is set by thyristors every half cycle, so the bus voltage is held steady with no moving parts. It is built from the ac voltage controller of the first note of this chapter.
-
-## Why a power system needs fast reactive power
-<!-- exam: apsc -->
-
-A shunt element across a bus of voltage $V$ takes reactive power $Q = V^2/X$:
-- a **capacitor** supplies reactive power (raises the voltage);
-- a **reactor** (inductor) absorbs reactive power (lowers the voltage).
-
-The old ways to change this were a **mechanically switched** capacitor or reactor bank (slow: a breaker takes cycles to close, and wears out if switched often) and the **synchronous condenser** (a synchronous motor running with no load, over- or under-excited: smooth, but a big rotating machine with losses and maintenance). Thyristors can switch every half cycle, with nothing moving. That is the SVC.
-
-```definition
-A **static VAR compensator (SVC)** is a **shunt**-connected set of thyristor-controlled reactors and thyristor-switched capacitors (often with filters) that supplies or absorbs reactive power quickly and smoothly, to hold the bus voltage, improve the power factor and help the system stay stable.
-"Static": no rotating parts. "VAR": volt-ampere reactive.
-```
-
-Because each element is a plain L or C, the reactive power it gives depends on the **square** of the bus voltage: $Q = V^2/X$. Remember this; it is the SVC''s main weakness (last section).
-
-```example Worked example 1: a reactor at a lower voltage
-:::given
-A shunt reactor is rated 10 Mvar at 33 kV. It is used on a bus at 30 kV.
-:::find
-The reactive power it absorbs.
-:::step A fixed reactance
-$X$ does not change, so $Q \propto V^2$
-:::step Ratio
-$\left(\dfrac{30}{33}\right)^2 = 0.909^2 = 0.826$
-:::answer
-$Q = 0.826 \times 10 = $ **8.26 Mvar.** (Every passive shunt element follows $V^2$: this matters when the voltage dips.)
-```
-
-## The thyristor-controlled reactor (TCR)
-
-**How it is connected.** A reactor $L$ in series with a pair of anti-parallel thyristors, across the bus. It is exactly the ac voltage controller of the first note with a **pure inductor** as the load.
-
-From that note (Worked example 10): with a pure inductor the load angle is $\phi = 90°$, so the useful range of the firing angle (from the voltage zero) is
-$$90° \le \alpha \le 180°$$
-- At $\alpha = 90°$ the thyristors conduct all the time: the reactor gets the full voltage and absorbs its full rated VARs.
-- At $\alpha = 180°$ they never conduct: zero VARs.
-- In between, the current is **smoothly** controlled. So the TCR is a **continuously variable inductor**.
-
-**The current, interval by interval.** Let $v = V_m\sin\omega t$ and fire T1 at $\alpha$ (with $\alpha \ge 90°$). While T1 conducts, $v = L\,di/dt$, so
-$$i = \frac{1}{\omega L}\int_\alpha^{\omega t} V_m\sin\theta\,d\theta = \frac{V_m}{\omega L}\Big[-\cos\theta\Big]_\alpha^{\omega t} = \frac{V_m}{\omega L}(\cos\alpha - \cos\omega t)$$
-- At $\omega t = \alpha$: $i = 0$ (it starts from zero, as an inductor current must).
-- It is largest at $\omega t = \pi$, where $-\cos\pi = 1$: $i_{peak} = \dfrac{V_m}{\omega L}(1 + \cos\alpha)$.
-- It returns to zero when $\cos\omega t = \cos\alpha$ again, that is at $\omega t = 2\pi - \alpha$: the current is symmetrical about $\pi$ (no resistance, so no loss).
-
-So each thyristor conducts for $\sigma = 2(\pi - \alpha)$, and T2 does the same half a cycle later with a negative current.
-
-![TCR at α = 120°: the bus voltage (dashed) and the reactor current (red): two pulses per cycle, each centred on a voltage zero at π and 2π, each lasting 2(π − α) = 120°](fig:pe6-tcr)
-
-**The fundamental current and the TCR''s susceptance.** The current pulses are not a sine, but their fundamental is a sine lagging the voltage by exactly $90°$ (each pulse is centred on a voltage zero). Its amplitude is (the Fourier integral over the two pulses):
-$$I_{1,peak} = \frac{2}{\pi}\int_\alpha^{2\pi - \alpha}\frac{V_m}{\omega L}(\cos\omega t - \cos\alpha)\cos\omega t\;d(\omega t)$$
-The two pieces are $\displaystyle\int_\alpha^{2\pi - \alpha}\cos^2\theta\,d\theta = (\pi - \alpha) - \frac{\sin2\alpha}{2}$ and $\displaystyle\int_\alpha^{2\pi - \alpha}\cos\alpha\cos\theta\,d\theta = -\sin2\alpha$. Subtracting:
-$$I_{1,peak} = \frac{V_m}{\omega L}\cdot\frac{2(\pi - \alpha) + \sin2\alpha}{\pi}$$
-So the TCR behaves, at the fundamental, like a variable susceptance:
-
-```formula
-TCR (α measured from the voltage zero, $90° \le \alpha \le 180°$):
-$$i = \frac{V_m}{\omega L}(\cos\alpha - \cos\omega t)\ \text{ for } \alpha \le \omega t \le 2\pi - \alpha$$
-$$B_{TCR}(\alpha) = \frac{1}{\omega L}\cdot\frac{2(\pi - \alpha) + \sin2\alpha}{\pi}, \qquad Q = V^2B_{TCR}$$
-Check: $\alpha = 90°$ gives $\dfrac{\pi + 0}{\pi} = 1$ (full $1/\omega L$); $\alpha = 180°$ gives 0. Conduction angle of each thyristor $\sigma = 2(\pi - \alpha)$.
-```
-
-![The TCR''s susceptance as a share of its full value: 1 at α = 90°, 0.5 near 114°, 0.39 at 120°, 0.06 at 150°, 0 at 180°: smooth, but not a straight line](fig:pe6-bvar)
-
-```example Worked example 2: the reactor current of a TCR
-:::given
-A single-phase supply $V_s\sin\omega t$ feeds an inductance $L$ through an anti-parallel pair of thyristors. The forward thyristor is fired at $\alpha \ge \pi/2$ after the positive-going zero crossing, the reverse one at $\alpha$ after the negative-going zero crossing. The thyristor drops are negligible.
-:::find
-The inductor current in each cycle.
-:::step While the forward thyristor conducts
-$L\dfrac{di}{dt} = V_s\sin\omega t$, starting from $i = 0$ at $\omega t = \alpha$
-:::step Integrate
-$i = \dfrac{V_s}{\omega L}\Big[-\cos\theta\Big]_\alpha^{\omega t} = \dfrac{V_s}{\omega L}(\cos\alpha - \cos\omega t)$
-:::step When it stops
-$i = 0$ again when $\cos\omega t = \cos\alpha$, at $\omega t = 2\pi - \alpha$
-:::step The reverse thyristor
-the same shape, negative, half a cycle later: $i = -\dfrac{V_s}{\omega L}(\cos\alpha + \cos\omega t)$ for $\pi + \alpha \le \omega t \le 3\pi - \alpha$
-:::answer
-$i = \dfrac{V_s}{\omega L}(\cos\alpha - \cos\omega t)$ for $\alpha \le \omega t \le 2\pi - \alpha$, zero until $\pi + \alpha$, then the mirror pulse. **Peak $\dfrac{V_s}{\omega L}(1 + \cos\alpha)$ at $\omega t = \pi$.**
-```
-
-```example Worked example 3: numbers for one TCR
-:::given
-A TCR on a 230 V (rms), 50 Hz supply has $\omega L = 10$ Ω, fired at $\alpha = 120°$.
-:::find
-The peak current, the conduction angle of each thyristor, and the fundamental reactive power.
-:::step Peak voltage
-$V_m = 230\sqrt2 = 325.3$ V
-:::step Peak current
-$\dfrac{325.3}{10}(1 + \cos120°) = 32.53 \times 0.5 = 16.3$ A
-:::step Conduction angle
-$2(180° - 120°) = 120°$
-:::step Susceptance share
-$\dfrac{2(\pi - 2\pi/3) + \sin240°}{\pi} = \dfrac{2.094 - 0.866}{3.1416} = \dfrac{1.228}{3.1416} = 0.391$
-:::step Reactive power
-full $Q = \dfrac{230^2}{10} = 5290$ var; at 120°: $0.391 \times 5290 = 2068$ var
-:::answer
-**16.3 A peak, 120° conduction, about 2.07 kvar** (39 % of full).
-```
-
-```example Worked example 4: the firing angle for half the VARs
-:::given
-A TCR is to absorb half of its rated reactive power.
-:::find
-The firing angle.
-:::step Equation
-$\dfrac{2(\pi - \alpha) + \sin2\alpha}{\pi} = 0.5$
-:::step Try 120°
-gives 0.391: too small, so fire earlier
-:::step Try 110°
-$\dfrac{2(1.222) + \sin220°}{\pi} = \dfrac{2.443 - 0.643}{3.1416} = 0.573$: too big
-:::step Between them
-about $114°$ gives 0.50
-:::answer
-**About 114°**, not 135° (the midpoint of 90° and 180°): the susceptance is not a straight line in $\alpha$.
-```
-
-### Harmonics of the TCR
-<!-- exam: gate -->
-
-The TCR current is a train of pulses, not a sine, so it carries harmonics.
-- The two pulses of a cycle are equal and opposite, so there is no dc and **only odd harmonics** (3rd, 5th, 7th ...).
-- At $\alpha = 90°$ the current is a full sine: no harmonics. At $\alpha = 180°$ there is no current. In between, the harmonics rise and fall. The largest is the **3rd**, which reaches about **13.8 %** of the full fundamental near $\alpha = 120°$; the 5th reaches about 5 % and the 7th about 2.6 %.
-
-How a real SVC gets rid of them:
-- **Delta connection.** The three single-phase TCRs are connected in delta. The 3rd, 9th, 15th ... (triplen) currents of the three branches are in phase with each other, so they go round and round inside the delta and never reach the lines.
-- **Twelve-pulse arrangement:** two TCR banks fed from transformer windings 30° apart cancel the 5th and 7th as well.
-- **Filters:** small tuned L-C branches for the 5th and 7th. At 50 Hz these filters are capacitive, so they also supply some of the SVC''s capacitive VARs.
-
-```example Worked example 5: harmonics reaching the line
-:::given
-A delta-connected three-phase TCR whose full fundamental branch current is 100 A. It is operated at the angles where each harmonic is largest.
-:::find
-The largest 3rd, 5th and 7th harmonic currents in a branch, and which reach the supply lines.
-:::step Branch values
-3rd: $0.138 \times 100 = 13.8$ A; 5th: about 5 A; 7th: about 2.6 A
-:::step Triplens in delta
-the three branches'' 3rd harmonics are in phase, so they circulate inside the delta
-:::answer
-**About 13.8 A of 3rd, 5 A of 5th and 2.6 A of 7th in each branch; only the 5th and 7th (and higher non-triplen) reach the lines**, which is why the 5th and 7th filters are fitted.
-```
-
-## The thyristor-switched capacitor (TSC)
-
-**How it is connected.** A capacitor bank in series with a pair of anti-parallel thyristors and a small reactor (to limit any current surge), across the bus. Several such branches are used.
-
-**Why a capacitor is switched, never phase-controlled.** A capacitor''s current is $i = C\,dv/dt$. If the thyristors were fired at a moment when the bus voltage differs from the voltage already on the capacitor, the capacitor voltage would have to jump, and the current would be a huge spike (limited only by the small reactor and the wiring). Phase control would do this in every half cycle. So a TSC branch is used **only fully on or fully off**: it adds capacitive VARs in **steps**.
-
-**When to switch it on.** Switch on at the instant when the bus voltage **equals** the capacitor''s voltage, and preferably at the **peak** of the bus voltage (where $dv/dt = 0$, so the capacitor current starts from zero). Then there is no transient at all.
-
-**When to switch it off.** A thyristor stops when its current falls to zero. A capacitor''s current is zero at the **peak** of the voltage. So the capacitor is left **charged to the peak voltage**, and it stays charged, ready to be switched on again at the next matching peak with no transient.
-
-![TSC: a capacitor C with a small series reactor and an anti-parallel thyristor pair across the bus; switched on at a voltage peak, when the bus voltage equals the capacitor''s stored voltage](fig:pe6-tsc)
-
-Because each branch is either fully on (a plain capacitor across a sine) or off, a TSC makes **no harmonics**. But it can change its VARs only in steps, and only once per cycle per branch.
-
-```example Worked example 6: one TSC step
-:::given
-A TSC branch has $C = 100$ µF on a 400 V (rms), 50 Hz single-phase bus.
-:::find
-The reactive power of the branch when it is switched on, and the capacitor voltage after it is switched off.
-:::step Reactance
-$X_C = \dfrac{1}{\omega C} = \dfrac{1}{314.16 \times 10^{-4}} = 31.8$ Ω
-:::step Reactive power
-$Q = \dfrac{V^2}{X_C} = \dfrac{400^2}{31.8} = \dfrac{160000}{31.8} = 5027$ var (capacitive)
-:::step After turn-off
-the thyristor stops at a current zero, which is a voltage peak: $400\sqrt2 = 566$ V
-:::answer
-**About 5.0 kvar per step; the capacitor stays charged to 566 V**, ready for a transient-free switch-on at the next peak of the same polarity.
-```
-
-## Putting them together: FC-TCR and TSC-TCR
-
-A TCR alone can only **absorb** VARs. To give both capacitive and inductive VARs, it is combined with capacitors.
-
-**FC-TCR (fixed capacitor + TCR).** A fixed capacitor bank (often the harmonic filters) supplies a constant $Q_C$. The TCR absorbs a variable $Q_L(\alpha)$. The net output is
-$$Q_{net} = Q_C - Q_L(\alpha)$$
-- $\alpha = 180°$ (TCR off): full capacitive output $Q_C$.
-- As $\alpha$ moves towards $90°$, the TCR cancels more and more of the capacitor, and finally (if the TCR is larger) the output becomes inductive.
-- Drawback: to give **zero** output, the TCR must run at a large current just to cancel the capacitor. Large currents flow inside the SVC doing nothing useful: high losses at light output.
-
-**TSC-TCR.** Several TSC branches give the capacitive VARs in **coarse steps**; one TCR fills the gaps **smoothly**. At zero output all capacitors are off and the TCR carries little, so the losses are low. It covers the whole range, from capacitive to inductive, smoothly and with low losses: it is the **most versatile** arrangement.
-
-![FC-TCR and TSC-TCR side by side: a fixed capacitor with a TCR, and several switched capacitor branches with one TCR, all across the bus](fig:pe6-svc-types)
-
-| Arrangement | Range | Control | Losses at zero output | Why |
-|---|---|---|---|---|
-| TCR alone | inductive only | smooth | low | only a reactor |
-| TSC alone | capacitive only | in steps | low | capacitors cannot be phase-controlled |
-| FC-TCR | capacitive to inductive | smooth | **high** | the TCR must cancel the fixed capacitor |
-| **TSC-TCR** | capacitive to inductive | smooth | **low** | capacitors switched in only as needed; the TCR only trims |
-
-```example Worked example 7: an FC-TCR''s range
-:::given
-An FC-TCR has a 50 Mvar fixed capacitor and a TCR rated 60 Mvar (at rated voltage).
-:::find
-Its output range, and the TCR''s firing angle for zero output.
-:::step TCR off (α = 180°)
-$Q_{net} = 50 - 0 = 50$ Mvar capacitive
-:::step TCR full (α = 90°)
-$Q_{net} = 50 - 60 = -10$ Mvar, i.e. 10 Mvar inductive
-:::step Zero output
-the TCR must absorb 50 Mvar: share $50/60 = 0.833$ of full, which needs $\alpha \approx 97.5°$
-:::answer
-**From 50 Mvar capacitive to 10 Mvar inductive; zero output at α ≈ 97.5°**, where the TCR carries 83 % of its full current just to cancel the capacitor: that is the FC-TCR''s loss problem.
-```
-
-```example Worked example 8: the most versatile combination
-:::given
-Four ways of compensating reactive power in parallel: TCR with a fixed capacitor; TCR with a capacitor bank; a TCR bank with a TSC bank; TCR banks with TSC banks.
-:::find
-The most accurate and versatile method.
-:::step What a TCR gives
-smooth control, inductive only
-:::step What a TSC gives
-capacitive steps, fast, no harmonics, no transient
-:::step Banks of both
-coarse capacitive steps from several TSCs, fine smooth trimming from TCRs, inductive range from the TCRs, low losses
-:::answer
-**TCR banks and TSC banks (TSC-TCR).**
-```
-
-### The SVC''s voltage-current characteristic
-
-The SVC''s controller watches the bus voltage and sets the TCR''s firing angle (and the TSC steps):
-- if the voltage is low, it gives more capacitive VARs;
-- if the voltage is high, it gives more inductive VARs.
-
-Plot the bus voltage against the SVC current. Inside its range, the SVC holds the voltage almost constant: the line is nearly flat, with a small **slope** (typically 1 to 5 %) on purpose, so that several compensators share the load. At the ends of its range, the SVC is just a fixed capacitor (all capacitors on, TCR off) or a fixed reactor (TCR fully on), and the current simply follows $I = BV$: a straight line through the origin.
-
-![SVC V-I characteristic: a nearly flat control range with a small slope between the capacitive limit (a straight line through the origin, I = B_C V) and the inductive limit (I = B_L V)](fig:pe6-svc-vi)
-
-## STATCOM and other FACTS devices
-
-**STATCOM (static synchronous compensator).** Instead of thyristor-switched L and C, a STATCOM is a **voltage source converter** (the grid-connected inverter of Chapter 5, built of IGBTs or GTOs) with a dc capacitor. It makes its own ac voltage $E$ behind a small reactance $X$:
-- If $E > V$ (the bus voltage), current flows **out** to the bus, leading: it supplies VARs, like a capacitor.
-- If $E < V$, current flows in, lagging: it absorbs VARs, like a reactor.
-- $Q = \dfrac{V(E - V)}{X}$, changed smoothly by changing $E$.
-
-Its big advantage shows when the bus voltage **dips** (during a fault). An SVC at its capacitive limit is just a capacitor, so its output falls as $V^2$. A STATCOM is limited only by its **current** rating; it can keep its full current at low voltage, so its output falls only as $V$. It also responds faster and is smaller (no big capacitor and reactor banks).
-
-| Device | Connection | Built from | What it controls | Why it is used |
-|---|---|---|---|---|
-| **SVC** | shunt | TCR + TSC (thyristors, L, C) | bus voltage via reactive power | proven, cheap per Mvar |
-| **STATCOM** | shunt | voltage source converter | bus voltage via reactive power | better at low voltage ($Q \propto V$), faster, smaller |
-| **TCSC** (thyristor-controlled series capacitor) | **series** | a capacitor in parallel with a TCR | the line''s series reactance | controls power flow, damps oscillations |
-| **UPFC** (unified power flow controller) | series + shunt | two converters sharing a dc link | voltage, line impedance and angle together | the most flexible |
-
-These are all **FACTS** devices (flexible ac transmission systems): power electronic controllers that make the transmission network itself controllable.
-
-```example Worked example 9: SVC and STATCOM in a voltage dip
-:::given
-An SVC and a STATCOM are each rated 100 Mvar capacitive at 1.0 pu voltage. A fault makes the bus voltage fall to 0.5 pu. Each is at its capacitive limit.
-:::find
-The reactive power each can give.
-:::step SVC at its limit
-a fixed capacitor: $Q \propto V^2$, so $100 \times 0.5^2 = 25$ Mvar
-:::step STATCOM at its limit
-rated current at any voltage: $Q = VI \propto V$, so $100 \times 0.5 = 50$ Mvar
-:::answer
-**SVC 25 Mvar, STATCOM 50 Mvar.** The STATCOM gives twice as much exactly when the voltage needs the most support.
-```
-
-## How the exam asks it
-
-### What APSC asks
-<!-- exam: apsc -->
-
-APSC asks what the parts are and which combination is best:
-- the most accurate and versatile method of reactive power compensation: **TCR banks + TSC banks** (APDCL 2023);
-- an SVC is **shunt** connected; TCR gives inductive VARs smoothly; TSC gives capacitive VARs in steps;
-- STATCOM, TCSC, UPFC: what each is (one line).
-
-```remember
-- TCR: $90° \le \alpha \le 180°$; full VARs at 90°, none at 180°; $B = \dfrac{2(\pi - \alpha) + \sin2\alpha}{\pi\omega L}$; odd harmonics, 3rd largest (13.8 % at 120°), trapped by a delta.
-- TSC: switched on at a voltage peak when $v_{bus} = v_C$; off at current zero (capacitor stays charged to the peak); steps, no harmonics.
-- FC-TCR: smooth but lossy at zero output. TSC-TCR: smooth and low loss: most versatile.
-- SVC output $\propto V^2$ at its limit; STATCOM $\propto V$.
-```
-
-### What GATE asks
-<!-- exam: gate -->
-
-GATE asked the TCR''s current once, in the old descriptive part of GATE 2000 (Worked example 2). The shunt reactor''s VARs at a lower voltage (the $V^2$ law) are asked in the Power Systems chapter on compensation. Expect: the TCR''s firing range, its current and conduction angle, the susceptance at a given $\alpha$, and SVC versus STATCOM.
-
-```watchout
-- The TCR''s $\alpha$ is measured from the **voltage zero**: 90° is full conduction, not zero. (Some books measure from the voltage peak; then the range is 0 to 90°.)
-- The TCR''s VARs are not linear in $\alpha$: half the VARs needs about 114°, not 135°.
-- A TSC is switched, never phase-controlled.
-```
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-svc') AND cs.slug = 'main'), 'pe6-tcr', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 260">
-<line x1="50.0" y1="119.5" x2="623.0" y2="119.5" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="625.0,119.5 619.0,116.5 619.0,122.5" fill="currentColor"/>
-<line x1="50.0" y1="208.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
-<text x="631.0" y="119.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
-<line x1="215.6" y1="116.5" x2="215.6" y2="122.5" stroke="currentColor" stroke-width="1.2"/>
-<text x="215.6" y="132.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α</text>
-<line x1="298.4" y1="116.5" x2="298.4" y2="122.5" stroke="currentColor" stroke-width="1.2"/>
-<text x="298.4" y="132.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
-<line x1="381.3" y1="116.5" x2="381.3" y2="122.5" stroke="currentColor" stroke-width="1.2"/>
-<text x="381.3" y="132.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π−α</text>
-<line x1="464.1" y1="116.5" x2="464.1" y2="122.5" stroke="currentColor" stroke-width="1.2"/>
-<text x="464.1" y="132.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π+α</text>
-<line x1="546.9" y1="116.5" x2="546.9" y2="122.5" stroke="currentColor" stroke-width="1.2"/>
-<text x="546.9" y="132.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
-<polyline points="50.0,119.5 50.8,118.8 51.6,118.1 52.3,117.4 53.1,116.7 53.9,116.0 54.7,115.4 55.5,114.7 56.2,114.0 57.0,113.3 57.8,112.6 58.6,111.9 59.4,111.2 60.2,110.5 60.9,109.8 61.7,109.1 62.5,108.4 63.3,107.8 64.1,107.1 64.8,106.4 65.6,105.7 66.4,105.0 67.2,104.3 68.0,103.7 68.7,103.0 69.5,102.3 70.3,101.6 71.1,101.0 71.9,100.3 72.6,99.6 73.4,99.0 74.2,98.3 75.0,97.6 75.8,97.0 76.5,96.3 77.3,95.7 78.1,95.0 78.9,94.4 79.7,93.7 80.5,93.1 81.2,92.4 82.0,91.8 82.8,91.2 83.6,90.5 84.4,89.9 85.1,89.3 85.9,88.6 86.7,88.0 87.5,87.4 88.3,86.8 89.0,86.2 89.8,85.5 90.6,84.9 91.4,84.3 92.2,83.7 92.9,83.1 93.7,82.5 94.5,82.0 95.3,81.4 96.1,80.8 96.8,80.2 97.6,79.6 98.4,79.1 99.2,78.5 100.0,77.9 100.8,77.4 101.5,76.8 102.3,76.3 103.1,75.7 103.9,75.2 104.7,74.6 105.4,74.1 106.2,73.6 107.0,73.1 107.8,72.5 108.6,72.0 109.3,71.5 110.1,71.0 110.9,70.5 111.7,70.0 112.5,69.5 113.2,69.0 114.0,68.5 114.8,68.1 115.6,67.6 116.4,67.1 117.2,66.7 117.9,66.2 118.7,65.8 119.5,65.3 120.3,64.9 121.1,64.4 121.8,64.0 122.6,63.6 123.4,63.2 124.2,62.8 125.0,62.3 125.7,61.9 126.5,61.5 127.3,61.2 128.1,60.8 128.9,60.4 129.6,60.0 130.4,59.6 131.2,59.3 132.0,58.9 132.8,58.6 133.5,58.2 134.3,57.9 135.1,57.6 135.9,57.2 136.7,56.9 137.5,56.6 138.2,56.3 139.0,56.0 139.8,55.7 140.6,55.4 141.4,55.1 142.1,54.8 142.9,54.6 143.7,54.3 144.5,54.0 145.3,53.8 146.0,53.5 146.8,53.3 147.6,53.1 148.4,52.8 149.2,52.6 149.9,52.4 150.7,52.2 151.5,52.0 152.3,51.8 153.1,51.6 153.8,51.4 154.6,51.3 155.4,51.1 156.2,50.9 157.0,50.8 157.8,50.6 158.5,50.5 159.3,50.4 160.1,50.2 160.9,50.1 161.7,50.0 162.4,49.9 163.2,49.8 164.0,49.7 164.8,49.6 165.6,49.5 166.3,49.5 167.1,49.4 167.9,49.3 168.7,49.3 169.5,49.2 170.2,49.2 171.0,49.2 171.8,49.2 172.6,49.1 173.4,49.1 174.2,49.1 174.9,49.1 175.7,49.1 176.5,49.1 177.3,49.2 178.1,49.2 178.8,49.2 179.6,49.3 180.4,49.3 181.2,49.4 182.0,49.5 182.7,49.5 183.5,49.6 184.3,49.7 185.1,49.8 185.9,49.9 186.6,50.0 187.4,50.1 188.2,50.2 189.0,50.3 189.8,50.5 190.5,50.6 191.3,50.8 192.1,50.9 192.9,51.1 193.7,51.2 194.5,51.4 195.2,51.6 196.0,51.8 196.8,52.0 197.6,52.2 198.4,52.4 199.1,52.6 199.9,52.8 200.7,53.0 201.5,53.3 202.3,53.5 203.0,53.7 203.8,54.0 204.6,54.3 205.4,54.5 206.2,54.8 206.9,55.1 207.7,55.3 208.5,55.6 209.3,55.9 210.1,56.2 210.9,56.5 211.6,56.9 212.4,57.2 213.2,57.5 214.0,57.8 214.8,58.2 215.5,58.5 216.3,58.9 217.1,59.2 217.9,59.6 218.7,59.9 219.4,60.3 220.2,60.7 221.0,61.1 221.8,61.5 222.6,61.9 223.3,62.3 224.1,62.7 224.9,63.1 225.7,63.5 226.5,63.9 227.2,64.4 228.0,64.8 228.8,65.2 229.6,65.7 230.4,66.1 231.2,66.6 231.9,67.0 232.7,67.5 233.5,68.0 234.3,68.5 235.1,68.9 235.8,69.4 236.6,69.9 237.4,70.4 238.2,70.9 239.0,71.4 239.7,71.9 240.5,72.4 241.3,73.0 242.1,73.5 242.9,74.0 243.6,74.5 244.4,75.1 245.2,75.6 246.0,76.2 246.8,76.7 247.5,77.3 248.3,77.8 249.1,78.4 249.9,79.0 250.7,79.5 251.5,80.1 252.2,80.7 253.0,81.3 253.8,81.9 254.6,82.4 255.4,83.0 256.1,83.6 256.9,84.2 257.7,84.8 258.5,85.4 259.3,86.0 260.0,86.7 260.8,87.3 261.6,87.9 262.4,88.5 263.2,89.1 263.9,89.8 264.7,90.4 265.5,91.0 266.3,91.7 267.1,92.3 267.9,93.0 268.6,93.6 269.4,94.3 270.2,94.9 271.0,95.6 271.8,96.2 272.5,96.9 273.3,97.5 274.1,98.2 274.9,98.8 275.7,99.5 276.4,100.2 277.2,100.9 278.0,101.5 278.8,102.2 279.6,102.9 280.3,103.5 281.1,104.2 281.9,104.9 282.7,105.6 283.5,106.3 284.2,106.9 285.0,107.6 285.8,108.3 286.6,109.0 287.4,109.7 288.2,110.4 288.9,111.1 289.7,111.8 290.5,112.5 291.3,113.1 292.1,113.8 292.8,114.5 293.6,115.2 294.4,115.9 295.2,116.6 296.0,117.3 296.7,118.0 297.5,118.7 298.3,119.4 299.1,120.1 299.9,120.8 300.6,121.5 301.4,122.2 302.2,122.9 303.0,123.6 303.8,124.3 304.5,124.9 305.3,125.6 306.1,126.3 306.9,127.0 307.7,127.7 308.5,128.4 309.2,129.1 310.0,129.8 310.8,130.5 311.6,131.2 312.4,131.8 313.1,132.5 313.9,133.2 314.7,133.9 315.5,134.6 316.3,135.2 317.0,135.9 317.8,136.6 318.6,137.3 319.4,137.9 320.2,138.6 320.9,139.3 321.7,139.9 322.5,140.6 323.3,141.3 324.1,141.9 324.9,142.6 325.6,143.2 326.4,143.9 327.2,144.6 328.0,145.2 328.8,145.8 329.5,146.5 330.3,147.1 331.1,147.8 331.9,148.4 332.7,149.0 333.4,149.7 334.2,150.3 335.0,150.9 335.8,151.5 336.6,152.2 337.3,152.8 338.1,153.4 338.9,154.0 339.7,154.6 340.5,155.2 341.2,155.8 342.0,156.4 342.8,157.0 343.6,157.6 344.4,158.1 345.2,158.7 345.9,159.3 346.7,159.9 347.5,160.4 348.3,161.0 349.1,161.6 349.8,162.1 350.6,162.7 351.4,163.2 352.2,163.8 353.0,164.3 353.7,164.8 354.5,165.4 355.3,165.9 356.1,166.4 356.9,166.9 357.6,167.4 358.4,167.9 359.2,168.4 360.0,168.9 360.8,169.4 361.5,169.9 362.3,170.4 363.1,170.9 363.9,171.4 364.7,171.8 365.5,172.3 366.2,172.7 367.0,173.2 367.8,173.6 368.6,174.1 369.4,174.5 370.1,175.0 370.9,175.4 371.7,175.8 372.5,176.2 373.3,176.6 374.0,177.0 374.8,177.4 375.6,177.8 376.4,178.2 377.2,178.6 377.9,179.0 378.7,179.3 379.5,179.7 380.3,180.1 381.1,180.4 381.9,180.7 382.6,181.1 383.4,181.4 384.2,181.8 385.0,182.1 385.8,182.4 386.5,182.7 387.3,183.0 388.1,183.3 388.9,183.6 389.7,183.9 390.4,184.2 391.2,184.4 392.0,184.7 392.8,185.0 393.6,185.2 394.3,185.5 395.1,185.7 395.9,185.9 396.7,186.2 397.5,186.4 398.2,186.6 399.0,186.8 399.8,187.0 400.6,187.2 401.4,187.4 402.2,187.6 402.9,187.7 403.7,187.9 404.5,188.1 405.3,188.2 406.1,188.4 406.8,188.5 407.6,188.6 408.4,188.8 409.2,188.9 410.0,189.0 410.7,189.1 411.5,189.2 412.3,189.3 413.1,189.4 413.9,189.5 414.6,189.6 415.4,189.6 416.2,189.7 417.0,189.7 417.8,189.8 418.5,189.8 419.3,189.9 420.1,189.9 420.9,189.9 421.7,189.9 422.5,189.9 423.2,189.9 424.0,189.9 424.8,189.9 425.6,189.9 426.4,189.8 427.1,189.8 427.9,189.8 428.7,189.7 429.5,189.7 430.3,189.6 431.0,189.5 431.8,189.4 432.6,189.4 433.4,189.3 434.2,189.2 434.9,189.1 435.7,189.0 436.5,188.8 437.3,188.7 438.1,188.6 438.9,188.5 439.6,188.3 440.4,188.2 441.2,188.0 442.0,187.8 442.8,187.7 443.5,187.5 444.3,187.3 445.1,187.1 445.9,186.9 446.7,186.7 447.4,186.5 448.2,186.3 449.0,186.1 449.8,185.8 450.6,185.6 451.3,185.3 452.1,185.1 452.9,184.8 453.7,184.6 454.5,184.3 455.2,184.0 456.0,183.7 456.8,183.5 457.6,183.2 458.4,182.9 459.2,182.6 459.9,182.2 460.7,181.9 461.5,181.6 462.3,181.3 463.1,180.9 463.8,180.6 464.6,180.2 465.4,179.9 466.2,179.5 467.0,179.2 467.7,178.8 468.5,178.4 469.3,178.0 470.1,177.6 470.9,177.2 471.6,176.8 472.4,176.4 473.2,176.0 474.0,175.6 474.8,175.2 475.5,174.8 476.3,174.3 477.1,173.9 477.9,173.4 478.7,173.0 479.5,172.5 480.2,172.1 481.0,171.6 481.8,171.1 482.6,170.7 483.4,170.2 484.1,169.7 484.9,169.2 485.7,168.7 486.5,168.2 487.3,167.7 488.0,167.2 488.8,166.7 489.6,166.2 490.4,165.6 491.2,165.1 491.9,164.6 492.7,164.1 493.5,163.5 494.3,163.0 495.1,162.4 495.9,161.9 496.6,161.3 497.4,160.7 498.2,160.2 499.0,159.6 499.8,159.0 500.5,158.5 501.3,157.9 502.1,157.3 502.9,156.7 503.7,156.1 504.4,155.5 505.2,154.9 506.0,154.3 506.8,153.7 507.6,153.1 508.3,152.5 509.1,151.9 509.9,151.3 510.7,150.6 511.5,150.0 512.2,149.4 513.0,148.7 513.8,148.1 514.6,147.5 515.4,146.8 516.2,146.2 516.9,145.6 517.7,144.9 518.5,144.3 519.3,143.6 520.1,143.0 520.8,142.3 521.6,141.6 522.4,141.0 523.2,140.3 524.0,139.6 524.7,139.0 525.5,138.3 526.3,137.6 527.1,137.0 527.9,136.3 528.6,135.6 529.4,134.9 530.2,134.3 531.0,133.6 531.8,132.9 532.6,132.2 533.3,131.5 534.1,130.8 534.9,130.2 535.7,129.5 536.5,128.8 537.2,128.1 538.0,127.4 538.8,126.7 539.6,126.0 540.4,125.3 541.1,124.6 541.9,123.9 542.7,123.2 543.5,122.6 544.3,121.9 545.0,121.2 545.8,120.5 546.6,119.8 547.4,119.1 548.2,118.4 548.9,117.7 549.7,117.0 550.5,116.3 551.3,115.6 552.1,114.9 552.9,114.2 553.6,113.5 554.4,112.8 555.2,112.1 556.0,111.4 556.8,110.8 557.5,110.1 558.3,109.4 559.1,108.7 559.9,108.0 560.7,107.3 561.4,106.6 562.2,106.0 563.0,105.3 563.8,104.6 564.6,103.9 565.3,103.2 566.1,102.6 566.9,101.9 567.7,101.2 568.5,100.5 569.2,99.9 570.0,99.2 570.8,98.5 571.6,97.9 572.4,97.2 573.2,96.6 573.9,95.9 574.7,95.3 575.5,94.6 576.3,94.0 577.1,93.3 577.8,92.7 578.6,92.0 579.4,91.4 580.2,90.8 581.0,90.1 581.7,89.5 582.5,88.9 583.3,88.2 584.1,87.6 584.9,87.0 585.6,86.4 586.4,85.8 587.2,85.2 588.0,84.6 588.8,84.0 589.6,83.4 590.3,82.8 591.1,82.2 591.9,81.6 592.7,81.0 593.5,80.4 594.2,79.8 595.0,79.3 595.8,78.7 596.6,78.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="50.0,168.8 50.8,168.8 51.6,168.8 52.3,168.8 53.1,168.7 53.9,168.7 54.7,168.6 55.5,168.6 56.2,168.5 57.0,168.4 57.8,168.3 58.6,168.2 59.4,168.1 60.2,168.0 60.9,167.9 61.7,167.7 62.5,167.6 63.3,167.4 64.1,167.2 64.8,167.1 65.6,166.9 66.4,166.7 67.2,166.5 68.0,166.3 68.7,166.0 69.5,165.8 70.3,165.6 71.1,165.3 71.9,165.1 72.6,164.8 73.4,164.5 74.2,164.2 75.0,163.9 75.8,163.6 76.5,163.3 77.3,163.0 78.1,162.6 78.9,162.3 79.7,161.9 80.5,161.6 81.2,161.2 82.0,160.8 82.8,160.4 83.6,160.0 84.4,159.6 85.1,159.2 85.9,158.8 86.7,158.4 87.5,157.9 88.3,157.5 89.0,157.0 89.8,156.6 90.6,156.1 91.4,155.6 92.2,155.1 92.9,154.6 93.7,154.1 94.5,153.6 95.3,153.1 96.1,152.5 96.8,152.0 97.6,151.5 98.4,150.9 99.2,150.3 100.0,149.8 100.8,149.2 101.5,148.6 102.3,148.0 103.1,147.4 103.9,146.8 104.7,146.2 105.4,145.6 106.2,144.9 107.0,144.3 107.8,143.6 108.6,143.0 109.3,142.3 110.1,141.7 110.9,141.0 111.7,140.3 112.5,139.6 113.2,138.9 114.0,138.2 114.8,137.5 115.6,136.8 116.4,136.1 117.2,135.4 117.9,134.6 118.7,133.9 119.5,133.1 120.3,132.4 121.1,131.6 121.8,130.9 122.6,130.1 123.4,129.3 124.2,128.5 125.0,127.7 125.7,126.9 126.5,126.2 127.3,125.3 128.1,124.5 128.9,123.7 129.6,122.9 130.4,122.1 131.2,121.2 132.0,120.4 132.8,119.6 133.5,119.5 134.3,119.5 135.1,119.5 135.9,119.5 136.7,119.5 137.5,119.5 138.2,119.5 139.0,119.5 139.8,119.5 140.6,119.5 141.4,119.5 142.1,119.5 142.9,119.5 143.7,119.5 144.5,119.5 145.3,119.5 146.0,119.5 146.8,119.5 147.6,119.5 148.4,119.5 149.2,119.5 149.9,119.5 150.7,119.5 151.5,119.5 152.3,119.5 153.1,119.5 153.8,119.5 154.6,119.5 155.4,119.5 156.2,119.5 157.0,119.5 157.8,119.5 158.5,119.5 159.3,119.5 160.1,119.5 160.9,119.5 161.7,119.5 162.4,119.5 163.2,119.5 164.0,119.5 164.8,119.5 165.6,119.5 166.3,119.5 167.1,119.5 167.9,119.5 168.7,119.5 169.5,119.5 170.2,119.5 171.0,119.5 171.8,119.5 172.6,119.5 173.4,119.5 174.2,119.5 174.9,119.5 175.7,119.5 176.5,119.5 177.3,119.5 178.1,119.5 178.8,119.5 179.6,119.5 180.4,119.5 181.2,119.5 182.0,119.5 182.7,119.5 183.5,119.5 184.3,119.5 185.1,119.5 185.9,119.5 186.6,119.5 187.4,119.5 188.2,119.5 189.0,119.5 189.8,119.5 190.5,119.5 191.3,119.5 192.1,119.5 192.9,119.5 193.7,119.5 194.5,119.5 195.2,119.5 196.0,119.5 196.8,119.5 197.6,119.5 198.4,119.5 199.1,119.5 199.9,119.5 200.7,119.5 201.5,119.5 202.3,119.5 203.0,119.5 203.8,119.5 204.6,119.5 205.4,119.5 206.2,119.5 206.9,119.5 207.7,119.5 208.5,119.5 209.3,119.5 210.1,119.5 210.9,119.5 211.6,119.5 212.4,119.5 213.2,119.5 214.0,119.5 214.8,119.5 215.5,119.5 216.3,118.8 217.1,117.9 217.9,117.1 218.7,116.3 219.4,115.5 220.2,114.7 221.0,113.8 221.8,113.0 222.6,112.2 223.3,111.4 224.1,110.7 224.9,109.9 225.7,109.1 226.5,108.3 227.2,107.6 228.0,106.8 228.8,106.0 229.6,105.3 230.4,104.6 231.2,103.8 231.9,103.1 232.7,102.4 233.5,101.7 234.3,100.9 235.1,100.2 235.8,99.5 236.6,98.9 237.4,98.2 238.2,97.5 239.0,96.8 239.7,96.2 240.5,95.5 241.3,94.9 242.1,94.2 242.9,93.6 243.6,93.0 244.4,92.4 245.2,91.7 246.0,91.1 246.8,90.5 247.5,90.0 248.3,89.4 249.1,88.8 249.9,88.2 250.7,87.7 251.5,87.1 252.2,86.6 253.0,86.1 253.8,85.5 254.6,85.0 255.4,84.5 256.1,84.0 256.9,83.5 257.7,83.0 258.5,82.6 259.3,82.1 260.0,81.6 260.8,81.2 261.6,80.7 262.4,80.3 263.2,79.9 263.9,79.5 264.7,79.1 265.5,78.7 266.3,78.3 267.1,77.9 267.9,77.5 268.6,77.2 269.4,76.8 270.2,76.5 271.0,76.1 271.8,75.8 272.5,75.5 273.3,75.2 274.1,74.9 274.9,74.6 275.7,74.3 276.4,74.0 277.2,73.8 278.0,73.5 278.8,73.3 279.6,73.0 280.3,72.8 281.1,72.6 281.9,72.4 282.7,72.2 283.5,72.0 284.2,71.8 285.0,71.7 285.8,71.5 286.6,71.3 287.4,71.2 288.2,71.1 288.9,71.0 289.7,70.8 290.5,70.7 291.3,70.6 292.1,70.6 292.8,70.5 293.6,70.4 294.4,70.4 295.2,70.3 296.0,70.3 296.7,70.3 297.5,70.2 298.3,70.2 299.1,70.2 299.9,70.3 300.6,70.3 301.4,70.3 302.2,70.4 303.0,70.4 303.8,70.5 304.5,70.5 305.3,70.6 306.1,70.7 306.9,70.8 307.7,70.9 308.5,71.0 309.2,71.2 310.0,71.3 310.8,71.4 311.6,71.6 312.4,71.8 313.1,71.9 313.9,72.1 314.7,72.3 315.5,72.5 316.3,72.7 317.0,73.0 317.8,73.2 318.6,73.4 319.4,73.7 320.2,73.9 320.9,74.2 321.7,74.5 322.5,74.8 323.3,75.1 324.1,75.4 324.9,75.7 325.6,76.0 326.4,76.3 327.2,76.7 328.0,77.0 328.8,77.4 329.5,77.8 330.3,78.1 331.1,78.5 331.9,78.9 332.7,79.3 333.4,79.7 334.2,80.2 335.0,80.6 335.8,81.0 336.6,81.5 337.3,81.9 338.1,82.4 338.9,82.9 339.7,83.3 340.5,83.8 341.2,84.3 342.0,84.8 342.8,85.3 343.6,85.9 344.4,86.4 345.2,86.9 345.9,87.5 346.7,88.0 347.5,88.6 348.3,89.2 349.1,89.7 349.8,90.3 350.6,90.9 351.4,91.5 352.2,92.1 353.0,92.7 353.7,93.4 354.5,94.0 355.3,94.6 356.1,95.3 356.9,95.9 357.6,96.6 358.4,97.3 359.2,97.9 360.0,98.6 360.8,99.3 361.5,100.0 362.3,100.7 363.1,101.4 363.9,102.1 364.7,102.8 365.5,103.6 366.2,104.3 367.0,105.0 367.8,105.8 368.6,106.5 369.4,107.3 370.1,108.0 370.9,108.8 371.7,109.6 372.5,110.4 373.3,111.2 374.0,111.9 374.8,112.7 375.6,113.5 376.4,114.4 377.2,115.2 377.9,116.0 378.7,116.8 379.5,117.6 380.3,118.5 381.1,119.3 381.9,119.5 382.6,119.5 383.4,119.5 384.2,119.5 385.0,119.5 385.8,119.5 386.5,119.5 387.3,119.5 388.1,119.5 388.9,119.5 389.7,119.5 390.4,119.5 391.2,119.5 392.0,119.5 392.8,119.5 393.6,119.5 394.3,119.5 395.1,119.5 395.9,119.5 396.7,119.5 397.5,119.5 398.2,119.5 399.0,119.5 399.8,119.5 400.6,119.5 401.4,119.5 402.2,119.5 402.9,119.5 403.7,119.5 404.5,119.5 405.3,119.5 406.1,119.5 406.8,119.5 407.6,119.5 408.4,119.5 409.2,119.5 410.0,119.5 410.7,119.5 411.5,119.5 412.3,119.5 413.1,119.5 413.9,119.5 414.6,119.5 415.4,119.5 416.2,119.5 417.0,119.5 417.8,119.5 418.5,119.5 419.3,119.5 420.1,119.5 420.9,119.5 421.7,119.5 422.5,119.5 423.2,119.5 424.0,119.5 424.8,119.5 425.6,119.5 426.4,119.5 427.1,119.5 427.9,119.5 428.7,119.5 429.5,119.5 430.3,119.5 431.0,119.5 431.8,119.5 432.6,119.5 433.4,119.5 434.2,119.5 434.9,119.5 435.7,119.5 436.5,119.5 437.3,119.5 438.1,119.5 438.9,119.5 439.6,119.5 440.4,119.5 441.2,119.5 442.0,119.5 442.8,119.5 443.5,119.5 444.3,119.5 445.1,119.5 445.9,119.5 446.7,119.5 447.4,119.5 448.2,119.5 449.0,119.5 449.8,119.5 450.6,119.5 451.3,119.5 452.1,119.5 452.9,119.5 453.7,119.5 454.5,119.5 455.2,119.5 456.0,119.5 456.8,119.5 457.6,119.5 458.4,119.5 459.2,119.5 459.9,119.5 460.7,119.5 461.5,119.5 462.3,119.5 463.1,119.5 463.8,119.5 464.6,120.1 465.4,120.9 466.2,121.8 467.0,122.6 467.7,123.4 468.5,124.2 469.3,125.1 470.1,125.9 470.9,126.7 471.6,127.5 472.4,128.2 473.2,129.0 474.0,129.8 474.8,130.6 475.5,131.3 476.3,132.1 477.1,132.9 477.9,133.6 478.7,134.4 479.5,135.1 480.2,135.8 481.0,136.5 481.8,137.3 482.6,138.0 483.4,138.7 484.1,139.4 484.9,140.1 485.7,140.7 486.5,141.4 487.3,142.1 488.0,142.7 488.8,143.4 489.6,144.1 490.4,144.7 491.2,145.3 491.9,146.0 492.7,146.6 493.5,147.2 494.3,147.8 495.1,148.4 495.9,149.0 496.6,149.6 497.4,150.1 498.2,150.7 499.0,151.3 499.8,151.8 500.5,152.3 501.3,152.9 502.1,153.4 502.9,153.9 503.7,154.4 504.4,154.9 505.2,155.4 506.0,155.9 506.8,156.4 507.6,156.9 508.3,157.3 509.1,157.8 509.9,158.2 510.7,158.7 511.5,159.1 512.2,159.5 513.0,159.9 513.8,160.3 514.6,160.7 515.4,161.1 516.2,161.4 516.9,161.8 517.7,162.2 518.5,162.5 519.3,162.9 520.1,163.2 520.8,163.5 521.6,163.8 522.4,164.1 523.2,164.4 524.0,164.7 524.7,165.0 525.5,165.2 526.3,165.5 527.1,165.7 527.9,166.0 528.6,166.2 529.4,166.4 530.2,166.6 531.0,166.8 531.8,167.0 532.6,167.2 533.3,167.4 534.1,167.5 534.9,167.7 535.7,167.8 536.5,167.9 537.2,168.1 538.0,168.2 538.8,168.3 539.6,168.4 540.4,168.5 541.1,168.5 541.9,168.6 542.7,168.7 543.5,168.7 544.3,168.7 545.0,168.8 545.8,168.8 546.6,168.8 547.4,168.8 548.2,168.8 548.9,168.8 549.7,168.7 550.5,168.7 551.3,168.6 552.1,168.6 552.9,168.5 553.6,168.4 554.4,168.4 555.2,168.3 556.0,168.2 556.8,168.0 557.5,167.9 558.3,167.8 559.1,167.6 559.9,167.5 560.7,167.3 561.4,167.1 562.2,167.0 563.0,166.8 563.8,166.6 564.6,166.3 565.3,166.1 566.1,165.9 566.9,165.7 567.7,165.4 568.5,165.2 569.2,164.9 570.0,164.6 570.8,164.3 571.6,164.0 572.4,163.7 573.2,163.4 573.9,163.1 574.7,162.8 575.5,162.4 576.3,162.1 577.1,161.7 577.8,161.3 578.6,161.0 579.4,160.6 580.2,160.2 581.0,159.8 581.7,159.4 582.5,159.0 583.3,158.5 584.1,158.1 584.9,157.7 585.6,157.2 586.4,156.7 587.2,156.3 588.0,155.8 588.8,155.3 589.6,154.8 590.3,154.3 591.1,153.8 591.9,153.3 592.7,152.7 593.5,152.2 594.2,151.7 595.0,151.1 595.8,150.5 596.6,150.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
-<rect x="215.6" y="35.0" width="165.6" height="165.4" fill="#e5484d" opacity="0.08"/>
-<text x="298.4" y="52.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">T1: σ = 2(π − α)</text>
-<text x="79.8" y="75.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">v</text>
-<text x="328.3" y="87.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">i</text>
-<text x="330.0" y="246.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α = 120°: i = (Vm/ωL)(cos α − cos ωt), peak at the voltage zero, lagging v by 90° at the fundamental</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-svc') AND cs.slug = 'main'), 'pe6-bvar', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 282">
-<line x1="60.0" y1="224.0" x2="465.5" y2="224.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="467.5,224.0 461.5,221.0 461.5,227.0" fill="currentColor"/>
-<line x1="60.0" y1="228.0" x2="60.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="60.0,16.0 57.0,22.0 63.0,22.0" fill="currentColor"/>
-<text x="473.5" y="224.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">α (deg)</text>
-<line x1="60.0" y1="221.0" x2="60.0" y2="227.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="60.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90</text>
-<line x1="158.9" y1="221.0" x2="158.9" y2="227.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="158.9" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">114</text>
-<line x1="183.6" y1="221.0" x2="183.6" y2="227.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="183.6" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">120</text>
-<line x1="307.3" y1="221.0" x2="307.3" y2="227.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="307.3" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">150</text>
-<line x1="430.9" y1="221.0" x2="430.9" y2="227.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="430.9" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180</text>
-<line x1="57.0" y1="45.8" x2="63.0" y2="45.8" stroke="currentColor" stroke-width="1.2"/>
-<text x="54.0" y="45.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
-<line x1="57.0" y1="134.9" x2="63.0" y2="134.9" stroke="currentColor" stroke-width="1.2"/>
-<text x="54.0" y="134.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.5</text>
-<line x1="57.0" y1="154.3" x2="63.0" y2="154.3" stroke="currentColor" stroke-width="1.2"/>
-<text x="54.0" y="154.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.39</text>
-<polyline points="60.0,45.8 62.1,47.8 64.1,49.8 66.2,51.8 68.2,53.7 70.3,55.7 72.4,57.7 74.4,59.7 76.5,61.6 78.5,63.6 80.6,65.6 82.7,67.5 84.7,69.5 86.8,71.4 88.8,73.4 90.9,75.3 93.0,77.3 95.0,79.2 97.1,81.2 99.2,83.1 101.2,85.0 103.3,86.9 105.3,88.8 107.4,90.7 109.5,92.6 111.5,94.5 113.6,96.4 115.6,98.3 117.7,100.2 119.8,102.0 121.8,103.9 123.9,105.7 125.9,107.6 128.0,109.4 130.1,111.2 132.1,113.0 134.2,114.8 136.2,116.6 138.3,118.4 140.4,120.1 142.4,121.9 144.5,123.6 146.5,125.3 148.6,127.1 150.7,128.8 152.7,130.5 154.8,132.2 156.8,133.8 158.9,135.5 161.0,137.1 163.0,138.8 165.1,140.4 167.1,142.0 169.2,143.6 171.3,145.2 173.3,146.7 175.4,148.3 177.4,149.8 179.5,151.3 181.6,152.8 183.6,154.3 185.7,155.8 187.8,157.3 189.8,158.7 191.9,160.1 193.9,161.6 196.0,163.0 198.1,164.3 200.1,165.7 202.2,167.1 204.2,168.4 206.3,169.7 208.4,171.0 210.4,172.3 212.5,173.6 214.5,174.8 216.6,176.1 218.7,177.3 220.7,178.5 222.8,179.7 224.8,180.9 226.9,182.0 229.0,183.2 231.0,184.3 233.1,185.4 235.1,186.5 237.2,187.5 239.3,188.6 241.3,189.6 243.4,190.6 245.4,191.6 247.5,192.6 249.6,193.6 251.6,194.5 253.7,195.4 255.8,196.4 257.8,197.3 259.9,198.1 261.9,199.0 264.0,199.8 266.1,200.7 268.1,201.5 270.2,202.3 272.2,203.0 274.3,203.8 276.4,204.5 278.4,205.3 280.5,206.0 282.5,206.7 284.6,207.3 286.7,208.0 288.7,208.6 290.8,209.3 292.8,209.9 294.9,210.5 297.0,211.1 299.0,211.6 301.1,212.2 303.1,212.7 305.2,213.2 307.3,213.7 309.3,214.2 311.4,214.7 313.4,215.1 315.5,215.6 317.6,216.0 319.6,216.4 321.7,216.8 323.7,217.2 325.8,217.6 327.9,218.0 329.9,218.3 332.0,218.6 334.0,219.0 336.1,219.3 338.2,219.6 340.2,219.8 342.3,220.1 344.4,220.4 346.4,220.6 348.5,220.9 350.5,221.1 352.6,221.3 354.7,221.5 356.7,221.7 358.8,221.9 360.8,222.1 362.9,222.2 365.0,222.4 367.0,222.5 369.1,222.7 371.1,222.8 373.2,222.9 375.3,223.0 377.3,223.1 379.4,223.2 381.4,223.3 383.5,223.4 385.6,223.5 387.6,223.5 389.7,223.6 391.7,223.7 393.8,223.7 395.9,223.8 397.9,223.8 400.0,223.8 402.0,223.9 404.1,223.9 406.2,223.9 408.2,223.9 410.3,223.9 412.4,224.0 414.4,224.0 416.5,224.0 418.5,224.0 420.6,224.0 422.7,224.0 424.7,224.0 426.8,224.0 428.8,224.0 430.9,224.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<line x1="60.0" y1="134.9" x2="158.1" y2="134.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="158.1" y1="224.0" x2="158.1" y2="134.9" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="60.0" y1="154.3" x2="183.6" y2="154.3" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<line x1="183.6" y1="224.0" x2="183.6" y2="154.3" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="307.3" y="117.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">B(α) / B_full = [2(π − α) + sin 2α] / π</text>
-<text x="270.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">full VARs at 90°, half near 114°, none at 180°</text>
-</svg>
-', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-svc') AND cs.slug = 'main'), 'pe6-tsc', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 270">
-<g transform="translate(50,0)"><line x1="40.0" y1="40.0" x2="300.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="40.0" y1="230.0" x2="300.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="30.0" y="40.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">bus</text>
-<text x="30.0" y="230.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">return</text>
-<circle cx="170.0" cy="40.0" r="3" fill="currentColor"/>
-<circle cx="170.0" cy="230.0" r="3" fill="currentColor"/>
-<line x1="170.0" y1="40.0" x2="170.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="170.0" y1="102.0" x2="170.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="154.0" y1="58.0" x2="186.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="154.0" y1="102.0" x2="186.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="170.0" cy="58.0" r="3" fill="currentColor"/>
-<circle cx="170.0" cy="102.0" r="3" fill="currentColor"/>
-<line x1="154.0" y1="58.0" x2="154.0" y2="74.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="154.0" y1="86.0" x2="154.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="147.0,74.0 161.0,74.0 154.0,86.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="147.0" y1="86.0" x2="161.0" y2="86.0" stroke="currentColor" stroke-width="1.8"/><line x1="147.0" y1="86.0" x2="141.0" y2="92.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="186.0" y1="102.0" x2="186.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="186.0" y1="74.0" x2="186.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="193.0,86.0 179.0,86.0 186.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="193.0" y1="74.0" x2="179.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/><line x1="193.0" y1="74.0" x2="199.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 170 125 C 182 126.5, 182 138.5, 170 140.0 C 182 141.5, 182 153.5, 170 155.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
-<line x1="170.0" y1="120.0" x2="170.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="170.0" y1="155.0" x2="170.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="170.0" y1="170.0" x2="170.0" y2="174.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="159.0" y1="174.0" x2="181.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="159.0" y1="182.0" x2="181.0" y2="182.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="170.0" y1="182.0" x2="170.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="170.0" y1="186.0" x2="170.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="206.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">thyristor pair</text>
-<text x="196.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">small reactor</text>
-<text x="196.0" y="178.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
-<text x="-34.1" y="258.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">on only at a voltage peak when v<tspan baseline-shift="sub" font-size="9">bus</tspan> = v<tspan baseline-shift="sub" font-size="9">C;</tspan> off at a current zero</text></g>
-</svg>
-', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-svc') AND cs.slug = 'main'), 'pe6-svc-types', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 275">
-<line x1="20.0" y1="40.0" x2="260.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="20.0" y1="230.0" x2="260.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="80.0" y1="40.0" x2="80.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="80.0" y1="120.0" x2="80.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="69.0" y1="126.0" x2="91.0" y2="126.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="69.0" y1="134.0" x2="91.0" y2="134.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="80.0" y1="134.0" x2="80.0" y2="140.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="80.0" y1="140.0" x2="80.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="190.0" y1="40.0" x2="190.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="190.0" y1="102.0" x2="190.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="174.0" y1="58.0" x2="206.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="174.0" y1="102.0" x2="206.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="190.0" cy="58.0" r="3" fill="currentColor"/>
-<circle cx="190.0" cy="102.0" r="3" fill="currentColor"/>
-<line x1="174.0" y1="58.0" x2="174.0" y2="74.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="174.0" y1="86.0" x2="174.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="167.0,74.0 181.0,74.0 174.0,86.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="167.0" y1="86.0" x2="181.0" y2="86.0" stroke="currentColor" stroke-width="1.8"/><line x1="167.0" y1="86.0" x2="161.0" y2="92.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="206.0" y1="102.0" x2="206.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="206.0" y1="74.0" x2="206.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="213.0,86.0 199.0,86.0 206.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="213.0" y1="74.0" x2="199.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/><line x1="213.0" y1="74.0" x2="219.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 190 130 C 202 131.5, 202 143.5, 190 145.0 C 202 146.5, 202 158.5, 190 160.0 C 202 161.5, 202 173.5, 190 175.0 C 202 176.5, 202 188.5, 190 190.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
-<line x1="190.0" y1="120.0" x2="190.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="190.0" y1="190.0" x2="190.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="80.0" cy="40.0" r="3" fill="currentColor"/>
-<circle cx="80.0" cy="230.0" r="3" fill="currentColor"/>
-<circle cx="190.0" cy="40.0" r="3" fill="currentColor"/>
-<circle cx="190.0" cy="230.0" r="3" fill="currentColor"/>
-<text x="100.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
-<text x="212.0" y="195.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L</text>
-<text x="140.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a) FC-TCR: fixed C, TCR</text>
-<line x1="330.0" y1="40.0" x2="690.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="330.0" y1="230.0" x2="690.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="390.0" y1="40.0" x2="390.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="390.0" y1="102.0" x2="390.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="374.0" y1="58.0" x2="406.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="374.0" y1="102.0" x2="406.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="390.0" cy="58.0" r="3" fill="currentColor"/>
-<circle cx="390.0" cy="102.0" r="3" fill="currentColor"/>
-<line x1="374.0" y1="58.0" x2="374.0" y2="74.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="374.0" y1="86.0" x2="374.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="367.0,74.0 381.0,74.0 374.0,86.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="367.0" y1="86.0" x2="381.0" y2="86.0" stroke="currentColor" stroke-width="1.8"/><line x1="367.0" y1="86.0" x2="361.0" y2="92.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="406.0" y1="102.0" x2="406.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="406.0" y1="74.0" x2="406.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="413.0,86.0 399.0,86.0 406.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="413.0" y1="74.0" x2="399.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/><line x1="413.0" y1="74.0" x2="419.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 390 125 C 402 126.5, 402 138.5, 390 140.0 C 402 141.5, 402 153.5, 390 155.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
-<line x1="390.0" y1="120.0" x2="390.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="390.0" y1="155.0" x2="390.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="390.0" y1="170.0" x2="390.0" y2="174.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="379.0" y1="174.0" x2="401.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="379.0" y1="182.0" x2="401.0" y2="182.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="390.0" y1="182.0" x2="390.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="390.0" y1="186.0" x2="390.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="390.0" cy="40.0" r="3" fill="currentColor"/>
-<circle cx="390.0" cy="230.0" r="3" fill="currentColor"/>
-<line x1="500.0" y1="40.0" x2="500.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="500.0" y1="102.0" x2="500.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="484.0" y1="58.0" x2="516.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="484.0" y1="102.0" x2="516.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="500.0" cy="58.0" r="3" fill="currentColor"/>
-<circle cx="500.0" cy="102.0" r="3" fill="currentColor"/>
-<line x1="484.0" y1="58.0" x2="484.0" y2="74.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="484.0" y1="86.0" x2="484.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="477.0,74.0 491.0,74.0 484.0,86.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="477.0" y1="86.0" x2="491.0" y2="86.0" stroke="currentColor" stroke-width="1.8"/><line x1="477.0" y1="86.0" x2="471.0" y2="92.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="516.0" y1="102.0" x2="516.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="516.0" y1="74.0" x2="516.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="523.0,86.0 509.0,86.0 516.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="523.0" y1="74.0" x2="509.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/><line x1="523.0" y1="74.0" x2="529.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 500 125 C 512 126.5, 512 138.5, 500 140.0 C 512 141.5, 512 153.5, 500 155.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
-<line x1="500.0" y1="120.0" x2="500.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="500.0" y1="155.0" x2="500.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="500.0" y1="170.0" x2="500.0" y2="174.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="489.0" y1="174.0" x2="511.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="489.0" y1="182.0" x2="511.0" y2="182.0" stroke="currentColor" stroke-width="1.8"/>
-<line x1="500.0" y1="182.0" x2="500.0" y2="186.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="500.0" y1="186.0" x2="500.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="500.0" cy="40.0" r="3" fill="currentColor"/>
-<circle cx="500.0" cy="230.0" r="3" fill="currentColor"/>
-<line x1="620.0" y1="40.0" x2="620.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="620.0" y1="102.0" x2="620.0" y2="120.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="604.0" y1="58.0" x2="636.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="604.0" y1="102.0" x2="636.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="620.0" cy="58.0" r="3" fill="currentColor"/>
-<circle cx="620.0" cy="102.0" r="3" fill="currentColor"/>
-<line x1="604.0" y1="58.0" x2="604.0" y2="74.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="604.0" y1="86.0" x2="604.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="597.0,74.0 611.0,74.0 604.0,86.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="597.0" y1="86.0" x2="611.0" y2="86.0" stroke="currentColor" stroke-width="1.8"/><line x1="597.0" y1="86.0" x2="591.0" y2="92.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="636.0" y1="102.0" x2="636.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="636.0" y1="74.0" x2="636.0" y2="58.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="643.0,86.0 629.0,86.0 636.0,74.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="643.0" y1="74.0" x2="629.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/><line x1="643.0" y1="74.0" x2="649.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 620 130 C 632 131.5, 632 143.5, 620 145.0 C 632 146.5, 632 158.5, 620 160.0 C 632 161.5, 632 173.5, 620 175.0 C 632 176.5, 632 188.5, 620 190.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
-<line x1="620.0" y1="120.0" x2="620.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="620.0" y1="190.0" x2="620.0" y2="230.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="620.0" cy="40.0" r="3" fill="currentColor"/>
-<circle cx="620.0" cy="230.0" r="3" fill="currentColor"/>
-<text x="445.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">TSC</text>
-<text x="555.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">TSC</text>
-<text x="660.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">TCR</text>
-<text x="510.0" y="260.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b) TSC-TCR: switched C steps, one TCR trims</text>
-</svg>
-', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe6-svc') AND cs.slug = 'main'), 'pe6-svc-vi', '<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 312">
-<line x1="289.4" y1="264.0" x2="550.5" y2="264.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="552.5,264.0 546.5,261.0 546.5,267.0" fill="currentColor"/>
-<line x1="289.4" y1="268.0" x2="289.4" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="289.4,16.0 286.4,22.0 292.4,22.0" fill="currentColor"/>
-<text x="558.5" y="264.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">I</text>
-<line x1="112.9" y1="261.0" x2="112.9" y2="267.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="112.9" y="277.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">capacitive</text>
-<line x1="465.9" y1="261.0" x2="465.9" y2="267.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="465.9" y="277.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inductive</text>
-<polyline points="289.4,264.0 112.9,94.4" fill="none" stroke="#1f9d55" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="289.4,264.0 465.9,83.9 501.2,47.9" fill="none" stroke="#d9822b" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="112.9,94.4 465.9,83.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<polyline points="112.9,94.4 183.5,162.3" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
-<polyline points="465.9,83.9 501.2,47.9" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
-<text x="303.4" y="36.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
-<text x="319.4" y="103.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">≈ 1 pu</text>
-<text x="298.2" y="71.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">control range (small slope)</text>
-<text x="130.6" y="185.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">capacitive limit: I = B_C V</text>
-<text x="457.1" y="167.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">inductive limit: I = B_L V</text>
-<text x="290.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inside its range the SVC holds V nearly constant; at a limit it is just a fixed C or L</text>
-</svg>
-', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND slug = 'pe7-dynamics'), 1, 'Drive dynamics and quadrants', 'A drive is everything that makes a motor do what the machine wants: start, run at the right speed, slow down, reverse. The whole subject rests on one balance: the motor''s torque minus the load''s torque is what speeds the shaft up. If that is positive the drive accelerates, if negative it slows down, and the point where they are equal is where it settles, if that point is stable.
 
 ## What is an electric drive?
@@ -14594,7 +13067,7 @@ The larger resistor takes the smaller current. (C) 144 A comes from multiplying 
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '31')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '32')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -14616,8 +13089,8 @@ The larger resistor takes the smaller current. (C) 144 A comes from multiplying 
 **Answer: (D).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('31');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('32');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -27081,49 +25554,35 @@ where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulati
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-csi-ups');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
-  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-76';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-45';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '76')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '45')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Which semiconductor device behaves like two SCRs?', 'Which semiconductor device behaves like two SCRs?
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 1, which is this question.
+    VALUES (subj, tid, 'THEORY', 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called', 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called
+', '**Idea:** a cycloconverter makes AC of a new (usually lower) frequency straight from the AC supply, by switching between the supply phases, with no DC link in between **(D)**.
 
-1. A TRIAC is two thyristors in anti-parallel on one chip with one gate: it conducts in both directions.
-2. A MOSFET and a JFET are transistors (no latching); a UJT only makes firing pulses.
-
-**Asked before:** SSC JE (Electrical) 2014, 25 May shift 1, the same question.
-
-**Trap:** the UJT is in the thyristor family''s chapter, but it is a trigger device, not a power switch.
-
-**Answer: (A) TRIAC.** *(Our solution.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-76', 'PYQ') RETURNING id INTO qid;
+**Note:** GATE 1994 Q4.18 asked the same thing as a fill-in-the-blank.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-45', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 1, which is this question.
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called'), stem_md = 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called
+', solution_md = '**Idea:** a cycloconverter makes AC of a new (usually lower) frequency straight from the AC supply, by switching between the supply phases, with no DC link in between **(D)**.
 
-1. A TRIAC is two thyristors in anti-parallel on one chip with one gate: it conducts in both directions.
-2. A MOSFET and a JFET are transistors (no latching); a UJT only makes firing pulses.
-
-**Asked before:** SSC JE (Electrical) 2014, 25 May shift 1, the same question.
-
-**Trap:** the UJT is in the thyristor family''s chapter, but it is a trigger device, not a power switch.
-
-**Answer: (A) TRIAC.** *(Our solution.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
+**Note:** GATE 1994 Q4.18 asked the same thing as a fill-in-the-blank.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '45', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'TRIAC', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'MOSFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'JFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'regulator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'converter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'bidirectional converter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'cycloconverter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
@@ -27139,75 +25598,34 @@ where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulati
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'In the single phase voltage controller circuit shown in the figure, for what range of triggering angle ($\alpha$), the output voltage ($vo$) is not...', 'In the single phase voltage controller circuit shown in the figure, for what range of triggering angle ($\alpha$), the output voltage ($v_o$) is not controllable?
+    VALUES (subj, tid, 'NUMERICAL', 'In a single phase AC voltage controller (two antiparallel thyristors) feeding a load of $(50 + j50)$ Ω, for what range of triggering angle α is the output...', 'In a single phase AC voltage controller (two antiparallel thyristors) feeding a load of $(50 + j50)$ Ω, for what range of triggering angle α is the output voltage not controllable?
+', '**Idea:** With an R–L load, current lags by $\phi$; firing before $\phi$ just gives full sine-wave conduction.
 
-![An ac source v_s feeds, through two thyristors in anti-parallel in the top wire, a load of 50 ohm in series with j50 ohm; the output voltage v_o is taken across the load.](fig:q-gate2008-17)
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 8, which is this question.
+**Steps:** $\phi = \tan^{-1}(50/50) = 45^\circ$. For **α < 45°** the output stays the full sine: no control.
 
-1. Load angle $\phi = \tan^{-1}\dfrac{50}{50} = 45°$.
-2. Fired before $\phi$, each thyristor''s current runs on until the other one takes over: the load gets the full sine (or, with short pulses, a one-way current). Changing $\alpha$ below $\phi$ changes nothing useful.
-3. So the output is not controllable for $0° < \alpha < 45°$; control works from 45° to 180°.
+**Trap:** Thinking control starts at α = 0 as with a resistive load.
 
-**Trap:** with a resistive load control starts at $\alpha = 0$; with an R-L load it starts at $\phi$.
-
-**Answer: (A).** *(Our solution.)*
+**Also remember:** control range for R–L load: $\phi \le \alpha \le 180^\circ$.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-17', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the single phase voltage controller circuit shown in the figure, for what range of triggering angle ($\alpha$), the output voltage ($vo$) is not...'), stem_md = 'In the single phase voltage controller circuit shown in the figure, for what range of triggering angle ($\alpha$), the output voltage ($v_o$) is not controllable?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a single phase AC voltage controller (two antiparallel thyristors) feeding a load of $(50 + j50)$ Ω, for what range of triggering angle α is the output...'), stem_md = 'In a single phase AC voltage controller (two antiparallel thyristors) feeding a load of $(50 + j50)$ Ω, for what range of triggering angle α is the output voltage not controllable?
+', solution_md = '**Idea:** With an R–L load, current lags by $\phi$; firing before $\phi$ just gives full sine-wave conduction.
 
-![An ac source v_s feeds, through two thyristors in anti-parallel in the top wire, a load of 50 ohm in series with j50 ohm; the output voltage v_o is taken across the load.](fig:q-gate2008-17)
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 8, which is this question.
+**Steps:** $\phi = \tan^{-1}(50/50) = 45^\circ$. For **α < 45°** the output stays the full sine: no control.
 
-1. Load angle $\phi = \tan^{-1}\dfrac{50}{50} = 45°$.
-2. Fired before $\phi$, each thyristor''s current runs on until the other one takes over: the load gets the full sine (or, with short pulses, a one-way current). Changing $\alpha$ below $\phi$ changes nothing useful.
-3. So the output is not controllable for $0° < \alpha < 45°$; control works from 45° to 180°.
+**Trap:** Thinking control starts at α = 0 as with a resistive load.
 
-**Trap:** with a resistive load control starts at $\alpha = 0$; with an R-L load it starts at $\phi$.
-
-**Answer: (A).** *(Our solution.)*
+**Also remember:** control range for R–L load: $\phi \le \alpha \le 180^\circ$.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$0° < \alpha < 45°$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$45° < \alpha < 135°$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$90° < \alpha < 180°$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$135° < \alpha < 180°$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0° < α < 45°', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '45° < α < 135°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '90° < α < 180°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '135° < α < 180°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2008-17', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 230">
-<circle cx="60" cy="130" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 52.3 130 q 3.9200000000000004 -7.700000000000001 7.700000000000001 0 t 7.700000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="60.0" y1="50.0" x2="60.0" y2="116.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="60.0" y1="144.0" x2="60.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="25.4" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="10">s</tspan></text>
-<text x="54.0" y="106.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">+</text>
-<text x="54.0" y="158.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−</text>
-<line x1="60.0" y1="50.0" x2="82.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="308.0" y1="50.0" x2="330.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="82.0" y1="32.0" x2="82.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="308.0" y1="32.0" x2="308.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="82.0" cy="50.0" r="3" fill="currentColor"/>
-<circle cx="308.0" cy="50.0" r="3" fill="currentColor"/>
-<line x1="82.0" y1="32.0" x2="188.4" y2="32.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="201.6" y1="32.0" x2="308.0" y2="32.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="188.4,39.7 188.4,24.3 201.6,32.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="201.6" y1="39.7" x2="201.6" y2="24.3" stroke="currentColor" stroke-width="1.8"/><line x1="201.6" y1="24.3" x2="207.6" y2="18.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="308.0" y1="68.0" x2="201.6" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="188.4" y1="68.0" x2="82.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="201.6,60.3 201.6,75.7 188.4,68.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="188.4" y1="60.3" x2="188.4" y2="75.7" stroke="currentColor" stroke-width="1.8"/><line x1="188.4" y1="75.7" x2="182.4" y2="81.7" stroke="currentColor" stroke-width="1.5"/>
-<line x1="330.0" y1="50.0" x2="330.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
-<polyline points="330.0,80.0 330.0,90.5 325.0,92.2 335.0,95.8 325.0,99.2 335.0,102.8 325.0,106.2 335.0,109.8 330.0,111.5 330.0,122.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 330 132 C 342 133.2, 342 142.8, 330 144.0 C 342 145.2, 342 154.8, 330 156.0 C 342 157.2, 342 166.8, 330 168.0 C 342 169.2, 342 178.8, 330 180.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
-<line x1="330.0" y1="122.0" x2="330.0" y2="132.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="330.0" y1="180.0" x2="330.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="60.0" y1="210.0" x2="330.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="352.0" y="101.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">50 Ω</text>
-<text x="352.0" y="156.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">j50 Ω</text>
-<line x1="290.0" y1="190.0" x2="290.0" y2="72.0" stroke="currentColor" stroke-width="1.3"/><polygon points="290.0,72.0 292.4,77.5 287.6,77.5" fill="currentColor"/>
-<text x="268.6" y="132.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">v<tspan baseline-shift="sub" font-size="9">o</tspan></text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -27223,27 +25641,23 @@ where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulati
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH,...', 'A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH, respectively. The minimum triggering angle of the triac to obtain controllable output voltage is
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 7, which is this question.
+', '**Idea:** Minimum controllable α = load angle $\phi$.
 
-1. $X_L = 2\pi \times 50 \times 0.01837 = 5.77$ Ω.
-2. $\tan\phi = 5.77/10 = 0.577 = \tan30°$, so $\phi = 30°$.
-3. The minimum firing angle for control is the load angle: 30°.
+**Steps:** $X_L = 314.16\times0.01837 = 5.77$ Ω. $\phi = \tan^{-1}(5.77/10) = $ **30°**.
 
-**Trap:** the 230 V plays no part; and use $\tan^{-1}(X/R)$, not $\cos^{-1}$.
+**Trap:** Using $\cos^{-1}$ of something.
 
-**Answer: (B) 30°.** *(Our solution.)*
+**Also remember:** $\tan30^\circ = 0.577$.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2024-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH,...'), stem_md = 'A single-phase triac based AC voltage controller feeds a series RL load. The input AC supply is 230 V, 50 Hz. The values of R and L are 10 Ω and 18.37 mH, respectively. The minimum triggering angle of the triac to obtain controllable output voltage is
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 7, which is this question.
+', solution_md = '**Idea:** Minimum controllable α = load angle $\phi$.
 
-1. $X_L = 2\pi \times 50 \times 0.01837 = 5.77$ Ω.
-2. $\tan\phi = 5.77/10 = 0.577 = \tan30°$, so $\phi = 30°$.
-3. The minimum firing angle for control is the load angle: 30°.
+**Steps:** $X_L = 314.16\times0.01837 = 5.77$ Ω. $\phi = \tan^{-1}(5.77/10) = $ **30°**.
 
-**Trap:** the 230 V plays no part; and use $\tan^{-1}(X/R)$, not $\cos^{-1}$.
+**Trap:** Using $\cos^{-1}$ of something.
 
-**Answer: (B) 30°.** *(Our solution.)*
+**Also remember:** $\tan30^\circ = 0.577$.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27257,267 +25671,6 @@ where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulati
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2014-s2-54';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S2-Q54')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A single-phase SCR based ac regulator is feeding power to a load consisting of 5 Ω resistance and 16 mH inductance. The input supply is 230 V, 50 Hz ac. The...', 'A single-phase SCR based ac regulator is feeding power to a load consisting of 5 Ω resistance and 16 mH inductance. The input supply is 230 V, 50 Hz ac. The maximum firing angle at which the voltage across the device becomes zero all throughout and the rms value of current through SCR, under this operating condition, are
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 9, which is this question.
-
-1. The voltage across the thyristor pair is zero all the time only if one SCR is always conducting: the continuous-sine case, $\alpha \le \phi$. The largest such angle is $\alpha = \phi$.
-2. $X_L = 314.16 \times 0.016 = 5.03$ Ω, so $\tan\phi = 1.005$ and $\phi \approx 45°$.
-3. Then the load current is the full sine: $|Z| = \sqrt{5^2 + 5.03^2} = 7.09$ Ω, $I = 230/7.09 = 32.4$ A.
-4. Each SCR carries one half cycle: $I_{T,rms} = 32.4/\sqrt2 = 22.9 \approx 23$ A.
-
-**Trap:** 32 A (option D) is the load current, not the SCR current.
-
-**Answer: (C) 45° and 23 A.** *(Official GATE 2014 key.)*
-', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s2-54', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase SCR based ac regulator is feeding power to a load consisting of 5 Ω resistance and 16 mH inductance. The input supply is 230 V, 50 Hz ac. The...'), stem_md = 'A single-phase SCR based ac regulator is feeding power to a load consisting of 5 Ω resistance and 16 mH inductance. The input supply is 230 V, 50 Hz ac. The maximum firing angle at which the voltage across the device becomes zero all throughout and the rms value of current through SCR, under this operating condition, are
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → Why control is lost when the firing angle is less than the load angle*, Worked example 9, which is this question.
-
-1. The voltage across the thyristor pair is zero all the time only if one SCR is always conducting: the continuous-sine case, $\alpha \le \phi$. The largest such angle is $\alpha = \phi$.
-2. $X_L = 314.16 \times 0.016 = 5.03$ Ω, so $\tan\phi = 1.005$ and $\phi \approx 45°$.
-3. Then the load current is the full sine: $|Z| = \sqrt{5^2 + 5.03^2} = 7.09$ Ω, $I = 230/7.09 = 32.4$ A.
-4. Each SCR carries one half cycle: $I_{T,rms} = 32.4/\sqrt2 = 22.9 \approx 23$ A.
-
-**Trap:** 32 A (option D) is the load current, not the SCR current.
-
-**Answer: (C) 45° and 23 A.** *(Official GATE 2014 key.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q54', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S2-Q54');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '30° and 46 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '30° and 23 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '45° and 23 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '45° and 32 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
-  SELECT id INTO qid FROM question WHERE content_key = 'gate-2020-12';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2020', '12')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'Thyristor $T1$ is triggered at an angle $\alpha$ (in degree), and $T2$ at angle $180° + \alpha$, in each cycle of the sinusoidal input voltage. Assume both...', 'Thyristor $T_1$ is triggered at an angle $\alpha$ (in degree), and $T_2$ at angle $180° + \alpha$, in each cycle of the sinusoidal input voltage. Assume both thyristors to be ideal. To control the load power over the range 0 to 2 kW, the minimum range of variation in $\alpha$ is:
-
-![A 200 V, 50 Hz ac source (plus at the top) feeds, through thyristors T1 and T2 connected in anti-parallel in the top wire, a load of 10 at an angle of minus 60 degrees ohm.](fig:q-gate2020-12)
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → What changes with a capacitive load*, Worked example 12, which is this question.
-
-1. Always on, the load takes $I = 200/10 = 20$ A and $P = 200 \times 20 \times \cos60° = 2000$ W: the 2 kW is full conduction.
-2. By the R-L rule (no control below the load angle), control would run from $|\phi| = 60°$ (2 kW) to 180° (zero): option D, the answer the setters expected.
-3. But this load is **capacitive** (the current leads), and a capacitor keeps its charge while the thyristors are off, so the current jumps at every firing; worked out cycle by cycle, the power at small $\alpha$ is more than 2 kW and comes down to 2 kW only near $\alpha \approx 108°$. So none of the four ranges is exactly right.
-
-**Note:** the official GATE 2020 key gave **marks to all** for this question.
-
-**Answer: (D).** *(Our solution; the official GATE 2020 key gave marks to all for this question.)*
-', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2020-12', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Thyristor $T1$ is triggered at an angle $\alpha$ (in degree), and $T2$ at angle $180° + \alpha$, in each cycle of the sinusoidal input voltage. Assume both...'), stem_md = 'Thyristor $T_1$ is triggered at an angle $\alpha$ (in degree), and $T_2$ at angle $180° + \alpha$, in each cycle of the sinusoidal input voltage. Assume both thyristors to be ideal. To control the load power over the range 0 to 2 kW, the minimum range of variation in $\alpha$ is:
-
-![A 200 V, 50 Hz ac source (plus at the top) feeds, through thyristors T1 and T2 connected in anti-parallel in the top wire, a load of 10 at an angle of minus 60 degrees ohm.](fig:q-gate2020-12)
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → What changes with a capacitive load*, Worked example 12, which is this question.
-
-1. Always on, the load takes $I = 200/10 = 20$ A and $P = 200 \times 20 \times \cos60° = 2000$ W: the 2 kW is full conduction.
-2. By the R-L rule (no control below the load angle), control would run from $|\phi| = 60°$ (2 kW) to 180° (zero): option D, the answer the setters expected.
-3. But this load is **capacitive** (the current leads), and a capacitor keeps its charge while the thyristors are off, so the current jumps at every firing; worked out cycle by cycle, the power at small $\alpha$ is more than 2 kW and comes down to 2 kW only near $\alpha \approx 108°$. So none of the four ranges is exactly right.
-
-**Note:** the official GATE 2020 key gave **marks to all** for this question.
-
-**Answer: (D).** *(Our solution; the official GATE 2020 key gave marks to all for this question.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2020-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0° to 60°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0° to 120°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '60° to 120°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '60° to 180°', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2020-12', '<svg xmlns="http://www.w3.org/2000/svg" width="500" viewBox="0 0 500 240">
-<circle cx="90" cy="140" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 82.3 140 q 3.9200000000000004 -7.700000000000001 7.700000000000001 0 t 7.700000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="90.0" y1="60.0" x2="90.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="90.0" y1="154.0" x2="90.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="70.0" y="132.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">200 V</text>
-<text x="70.0" y="150.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">50 Hz</text>
-<text x="100.0" y="116.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">+</text>
-<text x="100.0" y="166.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">−</text>
-<line x1="170.0" y1="60.0" x2="192.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="268.0" y1="60.0" x2="290.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="192.0" y1="42.0" x2="192.0" y2="78.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="268.0" y1="42.0" x2="268.0" y2="78.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="192.0" cy="60.0" r="3" fill="currentColor"/>
-<circle cx="268.0" cy="60.0" r="3" fill="currentColor"/>
-<line x1="192.0" y1="42.0" x2="223.4" y2="42.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="236.6" y1="42.0" x2="268.0" y2="42.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="223.4,49.7 223.4,34.3 236.6,42.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="236.6" y1="49.7" x2="236.6" y2="34.3" stroke="currentColor" stroke-width="1.8"/><line x1="236.6" y1="34.3" x2="242.6" y2="28.3" stroke="currentColor" stroke-width="1.5"/>
-<line x1="268.0" y1="78.0" x2="236.6" y2="78.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="223.4" y1="78.0" x2="192.0" y2="78.0" stroke="currentColor" stroke-width="1.5"/>
-<polygon points="236.6,70.3 236.6,85.7 223.4,78.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="223.4" y1="70.3" x2="223.4" y2="85.7" stroke="currentColor" stroke-width="1.8"/><line x1="223.4" y1="85.7" x2="217.4" y2="91.7" stroke="currentColor" stroke-width="1.5"/>
-<text x="223.5" y="20.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
-<text x="223.5" y="102.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
-<line x1="90.0" y1="60.0" x2="170.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="290.0" y1="60.0" x2="380.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="380.0" y1="60.0" x2="380.0" y2="115.0" stroke="currentColor" stroke-width="1.5"/>
-<rect x="373" y="115" width="14" height="50" fill="currentColor"/>
-<line x1="380.0" y1="165.0" x2="380.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="90.0" y1="220.0" x2="380.0" y2="220.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="396.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">10∠−60° Ω</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-cycloconverter';
-  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-45';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '45')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called', 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called
-', '**Idea used:** see *Cycloconverters → What a cycloconverter does*, Worked example 1, which is this question.
-
-1. "Directly" means ac in, ac out, with no dc link in between.
-2. The converter that changes the frequency in one stage is the cycloconverter. A regulator (ac voltage controller) keeps the frequency.
-
-**Asked before:** GATE EE 1994 Q4.18, as a fill-in-the-blank.
-
-**Answer: (D) cycloconverter.** *(Our solution.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-45', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called'), stem_md = 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called
-', solution_md = '**Idea used:** see *Cycloconverters → What a cycloconverter does*, Worked example 1, which is this question.
-
-1. "Directly" means ac in, ac out, with no dc link in between.
-2. The converter that changes the frequency in one stage is the cycloconverter. A regulator (ac voltage controller) keeps the frequency.
-
-**Asked before:** GATE EE 1994 Q4.18, as a fill-in-the-blank.
-
-**Answer: (D) cycloconverter.** *(Our solution.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '45', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('45');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'regulator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'converter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'bidirectional converter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'cycloconverter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-cycloconverter');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-cycloconverter';
-  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-71';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '71')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A four-quadrant chopper cannot be operated as', 'A four-quadrant chopper cannot be operated as
-', '**Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 6, which is this question.
-
-1. A four-quadrant chopper is an H-bridge fed from dc. Using one switch and one diode it is a one-quadrant chopper; switching its diagonal pairs it is a full-bridge inverter; with an ac source on its ac side it passes power both ways between ac and dc.
-2. A cycloconverter needs an **ac input** and gives ac at a new frequency with no dc link. A dc-fed chopper cannot be one.
-
-**Answer: (B) cycloconverter.** *(Our solution.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-71', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A four-quadrant chopper cannot be operated as'), stem_md = 'A four-quadrant chopper cannot be operated as
-', solution_md = '**Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 6, which is this question.
-
-1. A four-quadrant chopper is an H-bridge fed from dc. Using one switch and one diode it is a one-quadrant chopper; switching its diagonal pairs it is a full-bridge inverter; with an ac source on its ac side it passes power both ways between ac and dc.
-2. A cycloconverter needs an **ac input** and gives ac at a new frequency with no dc link. A dc-fed chopper cannot be one.
-
-**Answer: (B) cycloconverter.** *(Our solution.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '71', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('71');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'one-quadrant chopper', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'cycloconverter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'inverter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'bidirectional rectifier', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-cycloconverter');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-cycloconverter';
-  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-72';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '72')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'For low-speed, high-power reversible drives, the most suitable are', 'For low-speed, high-power reversible drives, the most suitable are
-', '**Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 5, which is this question.
-
-1. Low speed needs a low output frequency: the natural range of a cycloconverter.
-2. High power: its thyristors are turned off by the supply, so large, cheap thyristors can be used, and there is no dc link to build.
-3. Reversible: its positive and negative groups carry current and power in both directions.
-
-**Trap:** a dual converter-fed dc drive is reversible too, but a dc motor of many megawatts is limited by its commutator.
-
-**Answer: (D).** *(Our solution.)*
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-72', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For low-speed, high-power reversible drives, the most suitable are'), stem_md = 'For low-speed, high-power reversible drives, the most suitable are
-', solution_md = '**Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 5, which is this question.
-
-1. Low speed needs a low output frequency: the natural range of a cycloconverter.
-2. High power: its thyristors are turned off by the supply, so large, cheap thyristors can be used, and there is no dc link to build.
-3. Reversible: its positive and negative groups carry current and power in both directions.
-
-**Trap:** a dual converter-fed dc drive is reversible too, but a dc motor of many megawatts is limited by its commutator.
-
-**Answer: (D).** *(Our solution.)*
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('72');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'voltage source inverter-fed AC drives', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'current source inverter-fed AC drives', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'dual converter-fed DC drives', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'cycloconverter-fed AC drives', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-cycloconverter');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-svc';
   SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-26';
   IF qid IS NULL THEN
@@ -27530,23 +25683,27 @@ where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulati
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,', 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
-', '**Idea used:** see *Static VAR compensators: TCR, TSC and STATCOM → Putting them together: FC-TCR and TSC-TCR*, Worked example 8, which is this question.
+', '**Idea:** A TCR gives smooth control of **absorbed** VARs; a TSC adds capacitive VARs in steps, quickly and without transients.
 
-1. A TCR absorbs VARs and is smoothly controlled; a TSC adds capacitive VARs in steps, fast and with no switching transient.
-2. With **banks** of both, the TSCs give coarse capacitive steps and the TCRs trim smoothly and give the inductive range, with low losses at light output.
-3. A TCR with a fixed capacitor (option A) works, but wastes reactor current cancelling the capacitor at low output.
+**Steps:** **TCR banks + TSC banks** (option D) cover the whole range, smoothly, with low losses at light compensation → most versatile.
 
-**Answer: (D) TCR banks and TSC banks.** *(APDCL 2023 key.)*
+**Trap:** FC–TCR works but the fixed capacitor wastes reactor current (losses) at low output.
+
+**Also remember:** STATCOM (VSC based) is the modern alternative.
+
+**Official key:** APSC''s provisional answer key for this paper agrees: (D).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,'), stem_md = 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
-', solution_md = '**Idea used:** see *Static VAR compensators: TCR, TSC and STATCOM → Putting them together: FC-TCR and TSC-TCR*, Worked example 8, which is this question.
+', solution_md = '**Idea:** A TCR gives smooth control of **absorbed** VARs; a TSC adds capacitive VARs in steps, quickly and without transients.
 
-1. A TCR absorbs VARs and is smoothly controlled; a TSC adds capacitive VARs in steps, fast and with no switching transient.
-2. With **banks** of both, the TSCs give coarse capacitive steps and the TCRs trim smoothly and give the inductive range, with low losses at light output.
-3. A TCR with a fixed capacitor (option A) works, but wastes reactor current cancelling the capacitor at low output.
+**Steps:** **TCR banks + TSC banks** (option D) cover the whole range, smoothly, with low losses at light compensation → most versatile.
 
-**Answer: (D) TCR banks and TSC banks.** *(APDCL 2023 key.)*
+**Trap:** FC–TCR works but the fixed capacitor wastes reactor current (losses) at low output.
+
+**Also remember:** STATCOM (VSC based) is the modern alternative.
+
+**Official key:** APSC''s provisional answer key for this paper agrees: (D).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '26', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27559,6 +25716,52 @@ where $\omega = 2\pi \times 40$ rad/s is the fundamental frequency. The modulati
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-svc');
+  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe6-ac-controllers';
+  SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-76';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('JMAPGCL-2023', '76')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which semiconductor device behaves like two SCRs?', 'Which semiconductor device behaves like two SCRs?
+', '**Idea:** A TRIAC conducts in **both** directions and can be triggered in either half-cycle.
+
+**Steps:** Equivalent to **two SCRs in anti-parallel** with one gate: **TRIAC**.
+
+**Trap:** UJT is a trigger device, not a power switch.
+
+**Also remember:** TRIACs are used in fan regulators and light dimmers (AC voltage controllers).
+
+**Asked before:** SSC JE (Electrical) 2014, 25 May shift 1, the same question.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-76', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
+', solution_md = '**Idea:** A TRIAC conducts in **both** directions and can be triggered in either half-cycle.
+
+**Steps:** Equivalent to **two SCRs in anti-parallel** with one gate: **TRIAC**.
+
+**Trap:** UJT is a trigger device, not a power switch.
+
+**Also remember:** TRIACs are used in fan regulators and light dimmers (AC voltage controllers).
+
+**Asked before:** SSC JE (Electrical) 2014, 25 May shift 1, the same question.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('76');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'TRIAC', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'MOSFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'JFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe7-dynamics';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-94';
@@ -27944,7 +26147,7 @@ INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELEC
 -- clean-up
 DELETE FROM question_link l WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.gate_question_id) OR NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = l.state_question_id);
 DELETE FROM question q WHERE q.origin = 'PYQ' AND NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM user_question_state u WHERE u.question_id = q.id) AND NOT EXISTS (SELECT 1 FROM test_question tq WHERE tq.question_id = q.id);
-DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352', 'controlled-rectifiers-output-v-pf-overlap-18', 'harmonics-input-power-factor-234', 'input-power-factor-with-harmonics-distortion-factor-339', 'dual-converter-four-quadrant-20', 'dc-dc-choppers-buck-boost-19', 'inverters-21', 'ac-voltage-controllers-202', 'static-var-compensation-tcr-tsc-22');
-DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352', 'controlled-rectifiers-output-v-pf-overlap-18', 'harmonics-input-power-factor-234', 'input-power-factor-with-harmonics-distortion-factor-339', 'dual-converter-four-quadrant-20', 'dc-dc-choppers-buck-boost-19', 'inverters-21', 'ac-voltage-controllers-202', 'static-var-compensation-tcr-tsc-22') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
+DELETE FROM syllabus_item_topic st USING topic t WHERE st.topic_id = t.id AND t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352', 'controlled-rectifiers-output-v-pf-overlap-18', 'harmonics-input-power-factor-234', 'input-power-factor-with-harmonics-distortion-factor-339', 'dual-converter-four-quadrant-20', 'dc-dc-choppers-buck-boost-19', 'inverters-21');
+DELETE FROM topic t WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.slug IN ('scr-characteristics-triggering-commutation-17', 'power-devices-conduction-loss-290', 'power-devices-diode-reverse-recovery-326', 'power-devices-selection-mosfet-igbt-scr-126', 'power-devices-switch-quadrants-characteristics-161', 'power-devices-switching-loss-295', 'power-devices-switching-transients-368', 'diode-rectifiers-with-r-load-338', 'diode-rectifiers-with-l-load-130', 'diode-rectifiers-battery-charging-187', 'diode-rectifiers-input-power-factor-307', 'diode-switch-circuit-states-352', 'controlled-rectifiers-output-v-pf-overlap-18', 'harmonics-input-power-factor-234', 'input-power-factor-with-harmonics-distortion-factor-339', 'dual-converter-four-quadrant-20', 'dc-dc-choppers-buck-boost-19', 'inverters-21') AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM syllabus_item_topic st WHERE st.topic_id = t.id);
 UPDATE topic t SET chapter_id = NULL, updated_at = now() WHERE t.subject_id = (SELECT id FROM subject WHERE slug = 'power-electronics') AND t.chapter_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM question x WHERE x.topic_id = t.id) AND NOT EXISTS (SELECT 1 FROM concept_section c WHERE c.topic_id = t.id);
 END $ppimport$;

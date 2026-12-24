@@ -110,3 +110,29 @@
     **Idea:** spacing must grow with the sag $S$ (in metres; conductors swinging in the wind) and with the voltage $V$ (in kV). The usual formula is spacing $= \sqrt S + \dfrac{V}{150}$ m **(A)**.
 
     **Trap:** any formula where spacing falls as voltage rises (B, C, D) cannot be right.
+
+- key: aephe-2024-96
+  topic: ps2-sag
+  sources:
+  - code: AEPHE-2024
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The knowledge of maximum sag is essential in determining the
+  options:
+  - label: A
+    md: ground clearance of the conductor
+    correct: true
+  - label: B
+    md: maximum span of the conductor
+  - label: C
+    md: maximum stress of the conductor
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the lowest point of the conductor (on the hottest day, when sag is largest) must stay at least the legal height above the ground. So the maximum sag fixes the tower height for the required ground clearance **(A)**.

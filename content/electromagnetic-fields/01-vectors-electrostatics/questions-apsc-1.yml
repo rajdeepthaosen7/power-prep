@@ -1,0 +1,30 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: aephe-2024-14
+  topic: ef1-coulomb-field
+  sources:
+  - code: AEPHE-2024
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The electric field strength between two charges $-5Q$ and $+2Q$ separated by 50 cm is zero
+  options:
+  - label: A
+    md: at midway between them
+  - label: B
+    md: at perpendicular bisector
+  - label: C
+    md: beyond the positive charge
+    correct: true
+  - label: D
+    md: beyond the negative charge
+  solution: |
+    **Idea:** for unlike charges the fields add between them, so the zero point is outside, on the line. It must be nearer the **smaller** charge, so that the smaller charge's field can match the bigger, farther one.
+
+    **Steps:** the smaller charge is $+2Q$, so the null point lies beyond the positive charge **(C)**. (It is about 86 cm beyond it: $\dfrac{2}{x^2} = \dfrac{5}{(x + 0.5)^2}$ gives $x = 0.86$ m.)

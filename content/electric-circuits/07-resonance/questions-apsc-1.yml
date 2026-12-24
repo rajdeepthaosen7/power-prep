@@ -32,3 +32,31 @@
     2. $L = \dfrac{X_L}{2\pi f} = \dfrac{12.56}{314} = 0.04$ H = **40 mH (B)**.
 
     **Trap:** the 230 V supply is not needed; it is there to tempt you into finding $Z$.
+
+- key: aephe-2024-11
+  topic: ec7-series
+  sources:
+  - code: AEPHE-2024
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A circuit with resistor, inductor and capacitor in series is resonant at $f_0$ Hz. If all the component values are now halved, the new resonant frequency is
+  options:
+  - label: A
+    md: $2f_0$ Hz
+    correct: true
+  - label: B
+    md: still $f_0$ Hz
+  - label: C
+    md: $f_0/4$ Hz
+  - label: D
+    md: $f_0/2$ Hz
+  solution: |
+    **Idea:** $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$. R does not enter.
+
+    **Steps:** $LC$ becomes $\dfrac L2 \cdot \dfrac C2 = \dfrac{LC}{4}$, so $\sqrt{LC}$ halves and $f$ doubles: $2f_0$ **(A)**.

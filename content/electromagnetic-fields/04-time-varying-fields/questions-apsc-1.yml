@@ -1,0 +1,30 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: aephe-2024-15
+  topic: ef4-maxwell
+  sources:
+  - code: AEPHE-2024
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Identify the Maxwell's equation from the following.
+  options:
+  - label: A
+    md: $\nabla\cdot\vec D = \rho_v$
+  - label: B
+    md: $\nabla\times\vec E = 0$
+  - label: C
+    md: $\oint\vec E\cdot d\vec l = 0$
+  - label: D
+    md: All of the above
+    correct: true
+  solution: |
+    **Idea:** (A) is Gauss's law. (B) and (C) are Faraday's law in its form for static fields, $\nabla\times\vec E = -\partial\vec B/\partial t = 0$, written once in point form and once in integral form. For electrostatics all three are Maxwell's equations **(D)**.
+
+    **Note:** for time-varying fields, (B) and (C) become $\nabla\times\vec E = -\partial\vec B/\partial t$.

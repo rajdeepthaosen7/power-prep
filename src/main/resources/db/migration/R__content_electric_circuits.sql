@@ -30353,6 +30353,77 @@ $$R_B = 1 \parallel R_A = \frac{1\times R_A}{1 + R_A} = \frac{R_A}{1 + R_A}$$
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec2-series-parallel');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec2-series-parallel';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the given circuit, the value of $V$ is', 'In the given circuit, the value of $V$ is
+
+![V (positive at the top) drives 2 A through 5 ohm and then 2 ohm down to the bottom wire. From the bottom end of the 2 ohm, a 12 ohm runs up to the top of a 4 ohm, whose lower end is on the bottom wire.](fig:q-aephe2024-3)
+', '**Idea:** look where each resistor''s two ends go before adding anything up.
+
+**Steps:**
+1. The 12 Ω starts on the bottom wire, and the 4 Ω ends on the bottom wire. They form a loop of their own with no source in it, so no current flows in them.
+2. The 2 A flows through 5 Ω and 2 Ω only: $V = 2 \times (5 + 2) = 14$ V **(C)**.
+
+**Trap:** putting 12 Ω and 4 Ω in parallel with the 2 Ω gives $2 \times 6.2 = 12.4$ V, which is not an option and is the hint that they are shorted out.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the given circuit, the value of $V$ is'), stem_md = 'In the given circuit, the value of $V$ is
+
+![V (positive at the top) drives 2 A through 5 ohm and then 2 ohm down to the bottom wire. From the bottom end of the 2 ohm, a 12 ohm runs up to the top of a 4 ohm, whose lower end is on the bottom wire.](fig:q-aephe2024-3)
+', solution_md = '**Idea:** look where each resistor''s two ends go before adding anything up.
+
+**Steps:**
+1. The 12 Ω starts on the bottom wire, and the 4 Ω ends on the bottom wire. They form a loop of their own with no source in it, so no current flows in them.
+2. The 2 A flows through 5 Ω and 2 Ω only: $V = 2 \times (5 + 2) = 14$ V **(C)**.
+
+**Trap:** putting 12 Ω and 4 Ω in parallel with the 2 Ω gives $2 \times 6.2 = 12.4$ V, which is not an option and is the hint that they are shorted out.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '10 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '14 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-aephe2024-3', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 200">
+<line x1="40.0" y1="40.0" x2="40.0" y2="85.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="85.0" x2="40.0" y2="101.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="109.0" x2="40.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="27.0" y1="101.0" x2="53.0" y2="101.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="33.0" y1="109.0" x2="47.0" y2="109.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="125.0" x2="40.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="110.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<text x="32.0" y="82.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="40.0" y1="40.0" x2="70.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="70.0,40.0 79.6,40.0 84.7,45.0 94.8,35.0 104.9,45.0 115.1,35.0 125.2,45.0 135.3,35.0 140.4,40.0 150.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="110.0" y="64.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5 Ω</text>
+<line x1="150.0" y1="40.0" x2="185.0" y2="40.0" stroke="currentColor" stroke-width="1.3"/><polygon points="185.0,40.0 179.5,42.4 179.5,37.6" fill="currentColor"/>
+<text x="160.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 A</text>
+<line x1="185.0" y1="40.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="200.0,40.0 200.0,79.0 195.0,83.3 205.0,92.0 195.0,100.7 205.0,109.3 195.0,118.0 205.0,126.7 200.0,131.0 200.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="212.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<line x1="40.0" y1="170.0" x2="380.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="200.0" cy="170.0" r="3" fill="currentColor"/>
+<polyline points="200.0,170.0 245.0,137.5 255.4,136.1 264.6,117.2 285.4,114.5 294.6,95.5 315.4,92.8 324.6,73.9 335.0,72.5 380.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="300.0" y="118.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">12 Ω</text>
+<polyline points="380.0,40.0 380.0,72.5 375.0,77.9 385.0,88.8 375.0,99.6 385.0,110.4 375.0,121.2 385.0,132.1 380.0,137.5 380.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="392.0" y="108.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">4 Ω</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec2-series-parallel');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec2-kirchhoffs-laws';
   SELECT id INTO qid FROM question WHERE content_key = 'ec2-p-001';
   IF qid IS NULL THEN
@@ -33126,6 +33197,118 @@ The Thevenin''s equivalent voltage source and resistance across terminals A and 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-max-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-thevenin-norton';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The Thevenin voltage and resistance of the given circuit seen from terminals $a$ and $b$ are', 'The Thevenin voltage and resistance of the given circuit seen from terminals $a$ and $b$ are
+
+![A 2 V cell (positive at the top) feeds the top wire through 2 ohm. From the top wire to the bottom wire: a 1 A current source pointing up, and a 2 ohm resistor. Terminals a (top) and b (bottom) on the right.](fig:q-aephe2024-2)
+', '**Idea:** $V_{th}$ is the open-circuit voltage at a-b; $R_{th}$ is the resistance seen with the voltage source shorted and the current source opened.
+
+**Steps:**
+1. Call the top wire $V$ (bottom = 0). KCL at the top: $\dfrac{2 - V}{2} + 1 = \dfrac{V}{2}$, so $2 - V + 2 = V$ and $V = 2$ V.
+2. Short the 2 V cell, open the 1 A source: the two 2 Ω resistors are in parallel, $R_{th} = 1$ Ω.
+3. **(A) 2 V and 1 Ω.**
+
+**Trap:** forgetting the current source gives $V = 1$ V (the plain divider), which is option (D)''s voltage.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Thevenin voltage and resistance of the given circuit seen from terminals $a$ and $b$ are'), stem_md = 'The Thevenin voltage and resistance of the given circuit seen from terminals $a$ and $b$ are
+
+![A 2 V cell (positive at the top) feeds the top wire through 2 ohm. From the top wire to the bottom wire: a 1 A current source pointing up, and a 2 ohm resistor. Terminals a (top) and b (bottom) on the right.](fig:q-aephe2024-2)
+', solution_md = '**Idea:** $V_{th}$ is the open-circuit voltage at a-b; $R_{th}$ is the resistance seen with the voltage source shorted and the current source opened.
+
+**Steps:**
+1. Call the top wire $V$ (bottom = 0). KCL at the top: $\dfrac{2 - V}{2} + 1 = \dfrac{V}{2}$, so $2 - V + 2 = V$ and $V = 2$ V.
+2. Short the 2 V cell, open the 1 A source: the two 2 Ω resistors are in parallel, $R_{th} = 1$ Ω.
+3. **(A) 2 V and 1 Ω.**
+
+**Trap:** forgetting the current source gives $V = 1$ V (the plain divider), which is option (D)''s voltage.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2 V and 1 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '4 V and 1 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac12$ V and 1 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 V and 2 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-aephe2024-2', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 180">
+<line x1="40.0" y1="65.0" x2="40.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="99.0" x2="40.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="27.0" y1="91.0" x2="53.0" y2="91.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="33.0" y1="99.0" x2="47.0" y2="99.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="40.0" x2="40.0" y2="65.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="125.0" x2="40.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="100.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2 V</text>
+<text x="30.0" y="76.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="40.0" y1="40.0" x2="70.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="70.0,40.0 79.6,40.0 84.7,45.0 94.8,35.0 104.9,45.0 115.1,35.0 125.2,45.0 135.3,35.0 140.4,40.0 150.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="110.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<line x1="150.0" y1="40.0" x2="330.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="180.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="260.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="180.0" cy="150.0" r="3" fill="currentColor"/>
+<circle cx="260.0" cy="150.0" r="3" fill="currentColor"/>
+<line x1="180.0" y1="40.0" x2="180.0" y2="81.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="180" cy="95" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="180.0" y1="103.4" x2="180.0" y2="85.9" stroke="currentColor" stroke-width="1.3"/><polygon points="180.0,85.9 182.4,91.4 177.6,91.4" fill="currentColor"/>
+<line x1="180.0" y1="109.0" x2="180.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="200.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 A</text>
+<polyline points="260.0,40.0 260.0,67.5 255.0,72.1 265.0,81.2 255.0,90.4 265.0,99.6 255.0,108.8 265.0,117.9 260.0,122.5 260.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="274.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<line x1="40.0" y1="150.0" x2="330.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="334.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="334.0" cy="150.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="346.0" y="45.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">a</text>
+<text x="346.0" y="155.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">b</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-thevenin-norton');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-thevenin-norton';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A resistance of 5 Ω is connected in a branch of a network. The current in this branch is 2 A. If this 5 Ω resistor is replaced by a 10 Ω resistor, the...', 'A resistance of 5 Ω is connected in a branch of a network. The current in this branch is 2 A. If this 5 Ω resistor is replaced by a 10 Ω resistor, the current in the branch
+', '**Idea:** the rest of the network looks like a Thevenin source $V_{th}$ behind $R_{th}$. The branch current is $I = \dfrac{V_{th}}{R_{th} + R}$.
+
+**Steps:** raising $R$ from 5 Ω to 10 Ω makes the denominator bigger, so the current falls below 2 A **(C)**. (It does not halve unless $R_{th} = 0$.)
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A resistance of 5 Ω is connected in a branch of a network. The current in this branch is 2 A. If this 5 Ω resistor is replaced by a 10 Ω resistor, the...'), stem_md = 'A resistance of 5 Ω is connected in a branch of a network. The current in this branch is 2 A. If this 5 Ω resistor is replaced by a 10 Ω resistor, the current in the branch
+', solution_md = '**Idea:** the rest of the network looks like a Thevenin source $V_{th}$ behind $R_{th}$. The branch current is $I = \dfrac{V_{th}}{R_{th} + R}$.
+
+**Steps:** raising $R$ from 5 Ω to 10 Ω makes the denominator bigger, so the current falls below 2 A **(C)**. (It does not halve unless $R_{th} = 0$.)
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'may be more or less than 2 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'will be more than 2 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'will be less than 2 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'will be 2 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-thevenin-norton');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-dependent';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-7';
   IF qid IS NULL THEN
@@ -33899,6 +34082,79 @@ In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and 
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the given circuit, the initial capacitor voltage is zero. The switch is closed at $t = 0$. The final steady-state voltage across the capacitor is', 'In the given circuit, the initial capacitor voltage is zero. The switch is closed at $t = 0$. The final steady-state voltage across the capacitor is
+
+![100 V cell, a switch that closes at t = 0, then 10 ohm in series; after it, a 10 uF capacitor in parallel with a 10 ohm resistor.](fig:q-aephe2024-10)
+', '**Idea:** in DC steady state a capacitor carries no current, so treat it as an open circuit.
+
+**Steps:** the 100 V divides between the two 10 Ω resistors; the capacitor sits across the second one: $V_C = 100 \times \dfrac{10}{10 + 10} = 50$ V **(B)**.
+
+**Trap:** (A) forgets the parallel 10 Ω; (D) is the voltage at $t = 0^+$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the given circuit, the initial capacitor voltage is zero. The switch is closed at $t = 0$. The final steady-state voltage across the capacitor is'), stem_md = 'In the given circuit, the initial capacitor voltage is zero. The switch is closed at $t = 0$. The final steady-state voltage across the capacitor is
+
+![100 V cell, a switch that closes at t = 0, then 10 ohm in series; after it, a 10 uF capacitor in parallel with a 10 ohm resistor.](fig:q-aephe2024-10)
+', solution_md = '**Idea:** in DC steady state a capacitor carries no current, so treat it as an open circuit.
+
+**Steps:** the 100 V divides between the two 10 Ω resistors; the capacitor sits across the second one: $V_C = 100 \times \dfrac{10}{10 + 10} = 50$ V **(B)**.
+
+**Trap:** (A) forgets the parallel 10 Ω; (D) is the voltage at $t = 0^+$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '100 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '50 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '25 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-aephe2024-10', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 210">
+<line x1="50.0" y1="50.0" x2="50.0" y2="100.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="100.0" x2="50.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="119.0" x2="50.0" y2="130.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="37.0" y1="111.0" x2="63.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="43.0" y1="119.0" x2="57.0" y2="119.0" stroke="currentColor" stroke-width="3"/>
+<line x1="50.0" y1="130.0" x2="50.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="32.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 V</text>
+<line x1="50.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="80.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="120.0" cy="50.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="83.0" y1="50.0" x2="116.0" y2="62.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="100.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">t = 0</text>
+<line x1="120.0" y1="50.0" x2="140.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="140.0,50.0 148.4,50.0 152.8,55.0 161.7,45.0 170.6,55.0 179.4,45.0 188.3,55.0 197.2,45.0 201.6,50.0 210.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="175.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="210.0" y1="50.0" x2="320.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="230.0" cy="50.0" r="3" fill="currentColor"/>
+<circle cx="230.0" cy="180.0" r="3" fill="currentColor"/>
+<line x1="230.0" y1="50.0" x2="230.0" y2="108.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="108.0" x2="230.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="219.0" y1="111.0" x2="241.0" y2="111.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="219.0" y1="119.0" x2="241.0" y2="119.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="230.0" y1="119.0" x2="230.0" y2="122.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="230.0" y1="122.0" x2="230.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="216.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">10 μF</text>
+<polyline points="320.0,50.0 320.0,82.5 315.0,87.9 325.0,98.8 315.0,109.6 325.0,120.4 315.0,131.2 325.0,142.1 320.0,147.5 320.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="332.0" y="120.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<line x1="50.0" y1="180.0" x2="320.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-3';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -34524,6 +34780,44 @@ For time $t < 0$, the circuit is at steady state with the switch K in closed con
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-phasors';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In the given circuit (an AC source feeds a resistor and a pure inductor in parallel; ammeter $A1$ is in the supply line, $A2$ in the resistor branch and...', 'In the given circuit (an AC source feeds a resistor and a pure inductor in parallel; ammeter $A_1$ is in the supply line, $A_2$ in the resistor branch and $A_3$ in the inductor branch), ammeter $A_2$ reads 4 A and $A_3$ reads 3 A. Then $A_1$ will read
+', '**Idea:** the resistor current is in phase with the voltage and the inductor current lags it by 90°. Currents 90° apart add like the sides of a right triangle.
+
+**Steps:** $I_1 = \sqrt{4^2 + 3^2} = 5$ A **(D)**.
+
+**Trap:** $4 + 3 = 7$ A (A) adds them as if they were in phase.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the given circuit (an AC source feeds a resistor and a pure inductor in parallel; ammeter $A1$ is in the supply line, $A2$ in the resistor branch and...'), stem_md = 'In the given circuit (an AC source feeds a resistor and a pure inductor in parallel; ammeter $A_1$ is in the supply line, $A_2$ in the resistor branch and $A_3$ in the inductor branch), ammeter $A_2$ reads 4 A and $A_3$ reads 3 A. Then $A_1$ will read
+', solution_md = '**Idea:** the resistor current is in phase with the voltage and the inductor current lags it by 90°. Currents 90° apart add like the sides of a right triangle.
+
+**Steps:** $I_1 = \sqrt{4^2 + 3^2} = 5$ A **(D)**.
+
+**Trap:** $4 + 3 = 7$ A (A) adds them as if they were in phase.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '7 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec6-phasors';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2011-15';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -34855,6 +35149,40 @@ For time $t < 0$, the circuit is at steady state with the switch K in closed con
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '40', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec7-series');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec7-series';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A circuit with resistor, inductor and capacitor in series is resonant at $f0$ Hz. If all the component values are now halved, the new resonant frequency is', 'A circuit with resistor, inductor and capacitor in series is resonant at $f_0$ Hz. If all the component values are now halved, the new resonant frequency is
+', '**Idea:** $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$. R does not enter.
+
+**Steps:** $LC$ becomes $\dfrac L2 \cdot \dfrac C2 = \dfrac{LC}{4}$, so $\sqrt{LC}$ halves and $f$ doubles: $2f_0$ **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A circuit with resistor, inductor and capacitor in series is resonant at $f0$ Hz. If all the component values are now halved, the new resonant frequency is'), stem_md = 'A circuit with resistor, inductor and capacitor in series is resonant at $f_0$ Hz. If all the component values are now halved, the new resonant frequency is
+', solution_md = '**Idea:** $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$. R does not enter.
+
+**Steps:** $LC$ becomes $\dfrac L2 \cdot \dfrac C2 = \dfrac{LC}{4}$, so $\sqrt{LC}$ halves and $f$ doubles: $2f_0$ **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2f_0$ Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'still $f_0$ Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$f_0/4$ Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$f_0/2$ Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec7-series');
@@ -35437,7 +35765,7 @@ As the frequency of current $i$ is increased, the impedance ($Z$) of the network
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.4')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2001', '1.4'), ('AEPHE-2024', '13')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -35464,7 +35792,8 @@ As the frequency of current $i$ is increased, the impedance ($Z$) of the network
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.4');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '13', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1.4', '13');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$M = \sqrt{L_1^2 + L_2^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$M > \dfrac{L_1 + L_2}{2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

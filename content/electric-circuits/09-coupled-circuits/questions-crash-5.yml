@@ -41,6 +41,10 @@
     q: '1.4'
     marks: 1
     primary: true
+  - code: AEPHE-2024
+    q: '13'
+    marks: 1
+    primary: false
   type: MCQ
   nature: THEORY
   difficulty: 1

@@ -173,3 +173,33 @@
     **Steps:** $230\sqrt2/\sqrt2 = 230$ V **(A)**.
 
     **Trap:** (C) is the peak value; (D) is $\omega$.
+
+- key: aephe-2024-12
+  topic: ec6-phasors
+  sources:
+  - code: AEPHE-2024
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In the given circuit (an AC source feeds a resistor and a pure inductor in parallel; ammeter $A_1$ is in the supply line, $A_2$ in the resistor branch and $A_3$ in the inductor branch), ammeter $A_2$ reads 4 A and $A_3$ reads 3 A. Then $A_1$ will read
+  options:
+  - label: A
+    md: 7 A
+  - label: B
+    md: 1 A
+  - label: C
+    md: 4 A
+  - label: D
+    md: 5 A
+    correct: true
+  solution: |
+    **Idea:** the resistor current is in phase with the voltage and the inductor current lags it by 90°. Currents 90° apart add like the sides of a right triangle.
+
+    **Steps:** $I_1 = \sqrt{4^2 + 3^2} = 5$ A **(D)**.
+
+    **Trap:** $4 + 3 = 7$ A (A) adds them as if they were in phase.

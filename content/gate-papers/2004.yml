@@ -206,6 +206,7 @@ questions:
       **Answer: (A) Field energy is equal to the co-energy.**
   - n: 11
     marks: 1
+    also: [{code: AEPHE-2024, q: "77", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ec11-balanced

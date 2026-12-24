@@ -130,3 +130,54 @@
     **Idea:** at a fixed load, as the field current is raised, the armature current first falls (to a minimum at unity power factor) and then rises again. Plotted as armature current against field current, it looks like a "V" **(C)**.
 
     **Also remember:** power factor against field current gives an upside-down V (the inverted V-curve), option (D)'s pair.
+
+- key: aephe-2024-70
+  topic: em9-power-angle
+  sources:
+  - code: AEPHE-2024
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For synchronizing an alternator with the bus bar, which of the following conditions is **not** applicable?
+  options:
+  - label: A
+    md: The generated voltage of the alternator should be equal to the bus bar voltage
+  - label: B
+    md: The frequency of the generated voltage should be equal to the bus bar frequency
+  - label: C
+    md: The phase sequence of the voltage generated should be the same as that of the bus bar voltage
+  - label: D
+    md: The kVA rating of the alternator should be equal to the kVA rating of the other alternators already connected to the bus bar
+    correct: true
+  solution: |
+    **Idea:** synchronizing needs equal voltage, equal frequency, the same phase sequence (and the voltages in phase at the moment of closing). Machines of any size can run in parallel; the ratings need not match **(D)**.
+- key: aephe-2024-71
+  topic: em9-v-curves
+  sources:
+  - code: AEPHE-2024
+    q: '71'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements is **not** true for a synchronous motor?
+  options:
+  - label: A
+    md: An over-excited synchronous motor draws lagging power factor.
+    correct: true
+  - label: B
+    md: An over-excited synchronous motor draws leading power factor.
+  - label: C
+    md: At normal excitation, the current drawn by a synchronous motor is the minimum.
+  - label: D
+    md: At normal excitation, the power factor of the current drawn is unity.
+  solution: |
+    **Idea:** over-excited, the motor makes more flux than it needs and sends reactive power back: it draws a **leading** current. So (B), (C) and (D) are true, and (A) is the false one **(A)**.

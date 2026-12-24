@@ -1,0 +1,61 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: aephe-2024-5
+  topic: sg1-average-rms
+  sources:
+  - code: AEPHE-2024
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A complex current wave is given by $i = 5 + 5\sin100\pi t$ A. The average value will be
+  options:
+  - label: A
+    md: 10 A
+  - label: B
+    md: 0 A
+  - label: C
+    md: $\sqrt{50}$ A
+  - label: D
+    md: 5 A
+    correct: true
+  solution: |
+    **Idea:** over a full cycle the sine part averages to zero; only the DC part is left.
+
+    **Steps:** average $= 5$ A **(D)**.
+
+    **Trap:** $\sqrt{5^2 + 5^2/2} = \sqrt{37.5}$ would be the r.m.s. value, not the average.
+- key: aephe-2024-76
+  topic: sg1-average-rms
+  sources:
+  - code: AEPHE-2024
+    q: '76'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The r.m.s. value of a half-wave rectified symmetrical square-wave voltage of 2 V is
+  options:
+  - label: A
+    md: $\sqrt2$ V
+    correct: true
+  - label: B
+    md: 1 V
+  - label: C
+    md: $\dfrac{1}{\sqrt2}$ V
+  - label: D
+    md: $\sqrt3$ V
+  solution: |
+    **Idea:** after half-wave rectification the wave is 2 V for half the period and 0 for the other half.
+
+    **Steps:** $V_{rms} = \sqrt{\dfrac{2^2 \times T/2}{T}} = \sqrt2$ V **(A)**.
+
+    **Trap:** 1 V (B) is the average value.
