@@ -237,7 +237,7 @@
 
 - key: gate-2001-1-20
   topic: ad1-logic-gates
-  sources: [{code: GATE-2001, q: "1.20", marks: 1}]
+  sources: [{code: GATE-2001, q: "1.20", marks: 1}, {code: JEPHE-2025, q: "90", marks: 1, primary: false}]
   type: MCQ
   nature: THEORY
   difficulty: 1

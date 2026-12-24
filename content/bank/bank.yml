@@ -57,7 +57,7 @@ papers:
 - {source: JMAPGCL-2023, file: 'Google Drive (dump) and owner''s PC (dump/ folder): EE_JR_Manager_APGCL_12_2023_dated_25_04_2023.pdf', total: 100, note: No official answer key in hand; answers are solved by us.}
 - {source: JMAEGCL-2023, file: 'Google Drive (dump) and owner''s PC (dump/ folder): EE_JR_Manager_AEGCL_14_2023_dated_28_04_2023.pdf', total: 100, note: No official answer key in hand; answers are solved by us.}
 - {source: AEPHE-2024, file: 'Google Drive (dump) and owner''s PC (dump/ folder): Elect_Engg_AE_PHE_28_2023_14062024.pdf', total: 100, note: No official answer key in hand; answers are solved by us.}
-- {source: JEPHE-2025, file: 'Owner''s PC (dump/ folder): JE_PHE_Elec_QP_27_2025.pdf', note: Only the questions used in chapters are in the portal so far.}
+- {source: JEPHE-2025, file: 'Google Drive (dump) and owner''s PC (dump/ folder): JE_PHE_Elec_QP_27_2025.pdf', total: 100, note: 'Answers checked against the APSC provisional key (content/official-keys/jephe.json, series A).'}
 - {source: UTO-2025, file: 'Owner''s PC (dump/ folder): UTO_Elect_Engg_Question_Paper_29_2025.pdf', note: Only the questions used in chapters are in the portal so far.}
 - {source: EIPED-2024, file: 'Owner''s PC (dump/ folder): GS&EI_ElectEngg_14_2024_16012025.pdf', note: Only the questions used in chapters are in the portal so far.}
 - {source: FOREST-2025, file: 'Owner''s PC (dump/ folder): Forest_Ranger_Elec_Engg_QP_22_2025.pdf', note: Only the questions used in chapters are in the portal so far.}
@@ -226,3 +226,5 @@ gaps:
 - {source: AEPHE-2024, q: '47', marks: 1, why: MISPRINT, reason: 'The universal gates are NAND and NOR, but no option gives that set: every option adds or swaps a gate (NOT and NAND; XNOR, NOR and NAND; NOT, OR and AND; XOR, NOR and NAND).', topic: ad1-logic-gates, summary: 'The complete set of only those logic gates designated as universal gates'}
 - {source: AEPHE-2024, q: '56', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers communication (frequency modulation) yet.'}
 - {source: AEPHE-2024, q: '58', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers communication (over-modulation) yet.'}
+- {source: JEPHE-2025, q: '25', marks: 1, why: MISPRINT, reason: 'The dots on the three coupled coils (4 H, 5 H, 6 H; mutuals 1 H, 2 H, 3 H) are not drawn clearly at coil ends. Read as printed, the series inductance is 4 + 5 + 6 + 2(1) - 2(3) - 2(2) = 7 H, which is not an option; the provisional key gives 11 H.', topic: ec9-mutual, summary: 'Effective inductance of three series coils with mutual inductances 1 H, 2 H and 3 H (dot positions unclear in the paper)'}
+- {source: JEPHE-2025, q: '87', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers house wiring systems (cleat wiring) yet.'}

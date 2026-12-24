@@ -450,3 +450,240 @@
     **Steps:** reading $= 3$ A **(A)**.
 
     **Trap:** (B) is the r.m.s. value $\sqrt{3^2 + 4^2} = 5$ A, which a moving-iron meter would show.
+
+- key: jephe-2025-13
+  topic: me1-pmmc
+  sources:
+  - code: JEPHE-2025
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The scale of voltmeter is uniform. Its type is
+  options:
+  - label: A
+    md: moving iron
+  - label: B
+    md: induction-type instrument
+  - label: C
+    md: moving-coil permanent magnet
+    correct: true
+  - label: D
+    md: moving-coil dynamometer
+  solution: |
+    **Idea:** a PMMC meter's torque is proportional to $I$ (fixed field), so deflection is linear and the scale uniform **(C)**. Moving-iron and dynamometer meters have torque $\propto I^2$, so their scales are crowded at the start.
+- key: jephe-2025-14
+  topic: me1-range-extension
+  sources:
+  - code: JEPHE-2025
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The range of an ammeter is extended by connecting a
+  options:
+  - label: A
+    md: high resistance in parallel
+  - label: B
+    md: low resistance in parallel
+    correct: true
+  - label: C
+    md: high resistance in series
+  - label: D
+    md: low resistance in series
+  solution: |
+    **Idea:** a shunt, a low resistance in parallel, carries most of the current around the meter **(B)**. A high series resistance (multiplier) extends a voltmeter.
+- key: jephe-2025-22
+  topic: me1-pmmc
+  sources:
+  - code: JEPHE-2025
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A small swamping resistance is put in series with operating coil of a moving-coil ammeter in order to compensate for the effect of
+  options:
+  - label: A
+    md: temperature variation
+    correct: true
+  - label: B
+    md: external magnetic fields
+  - label: C
+    md: hysteresis loss
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the copper coil's resistance rises with temperature, which would change how the current splits between coil and shunt. A swamping resistor of manganin (almost zero temperature coefficient) in series with the coil makes the copper's change a small part of the total **(A)**.
+- key: jephe-2025-23
+  topic: me1-moving-iron
+  sources:
+  - code: JEPHE-2025
+    q: '23'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If the current through the operating coil of a moving-iron instrument is doubled, the operating force becomes
+  options:
+  - label: A
+    md: two times
+  - label: B
+    md: four times
+    correct: true
+  - label: C
+    md: one-half time
+  - label: D
+    md: three times
+  solution: |
+    **Idea:** the deflecting torque is $\dfrac12 I^2\dfrac{dL}{d\theta}$, proportional to $I^2$. Doubling $I$ gives **four times (B)**.
+- key: jephe-2025-26
+  topic: me1-range-extension
+  sources:
+  - code: JEPHE-2025
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A moving-coil instrument gives a full-scale deflection of 10 mA, when the potential difference across its terminals is 100 mV. What is the value of the shunt resistance for full-scale deflection corresponding to 100 A?
+  options:
+  - label: A
+    md: 0.0001 Ω
+  - label: B
+    md: 0.001 Ω
+    correct: true
+  - label: C
+    md: 0.01 Ω
+  - label: D
+    md: 0.1 Ω
+  solution: |
+    **Steps:** the shunt carries $100 - 0.01 = 99.99$ A at 0.1 V: $R_{sh} = \dfrac{0.1}{99.99} \approx 0.001$ Ω **(B)**.
+- key: jephe-2025-q27
+  topic: me1-range-extension
+  sources:
+  - code: JEPHE-2025
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Two ammeters are connected in parallel with the current scale of 10 A and 15 A, respectively and their corresponding resistances are 0.01 Ω and 0.005 Ω. The maximum current of this combination will be
+  options:
+  - label: A
+    md: 22.5 A
+    correct: true
+  - label: B
+    md: 15 A
+  - label: C
+    md: 12.5 A
+  - label: D
+    md: 10 A
+  solution: |
+    **Idea:** in parallel the currents split in inverse ratio to the resistances; the combination is full as soon as **either** meter reaches its full scale.
+
+    **Steps:**
+    1. $I_1 : I_2 = 0.005 : 0.01 = 1 : 2$, so $I_1 = I/3$ and $I_2 = 2I/3$.
+    2. Meter 1 is full at $I = 30$ A; meter 2 at $I = \dfrac32 \times 15 = 22.5$ A.
+    3. The smaller limit wins: **22.5 A (A)** (meter 1 then reads 7.5 A).
+
+    **Official key:** the provisional key gives (C) 12.5 A, which does not follow from the values given. We keep (A).
+- key: jephe-2025-29
+  topic: me1-moving-iron
+  sources:
+  - code: JEPHE-2025
+    q: '29'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A moving-iron instrument and a moving-coil instrument are connected in series with a resistive load. The load current is $i(t) = 8 + 6\sqrt2\cos(2\pi ft + 30°)$ A. The ammeter readings are respectively
+  options:
+  - label: A
+    md: $10\sqrt2$ A and 8 A
+  - label: B
+    md: $15\sqrt2$ A and 8 A
+  - label: C
+    md: 10 A and 8 A
+    correct: true
+  - label: D
+    md: 8 A and 10 A
+  solution: |
+    **Idea:** moving iron reads r.m.s.; moving coil reads the average (DC part).
+
+    **Steps:** the AC part has r.m.s. $6$ A. MI: $\sqrt{8^2 + 6^2} = 10$ A; MC: 8 A **(C)**.
+- key: jephe-2025-31
+  topic: me1-instrument-torques
+  sources:
+  - code: JEPHE-2025
+    q: '31'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A (0-10) ampere permanent magnet moving-coil instrument reads 5 A when it is connected in series with the load resistance of 50 Ω. What will be the meter reading if its bottom control spring snaps suddenly?
+  options:
+  - label: A
+    md: 10 A
+  - label: B
+    md: 5 A
+  - label: C
+    md: 2.5 A
+  - label: D
+    md: 0 A
+    correct: true
+  solution: |
+    **Idea:** in a PMMC meter the two control springs also carry the current into and out of the coil. If one snaps, the coil circuit is open, no current flows in the coil, so there is no deflecting torque: the reading is **0 (D)**.
+
+    **Trap:** (A) imagines the pointer swinging to full scale for want of a control torque; but with the lead broken there is no torque to swing it.
+- key: jephe-2025-33
+  topic: me1-pmmc
+  sources:
+  - code: JEPHE-2025
+    q: '33'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The instrument which has a linear scale is
+  options:
+  - label: A
+    md: MI instrument
+  - label: B
+    md: electrostatic instrument
+  - label: C
+    md: PMMC instrument
+    correct: true
+  - label: D
+    md: dynamometer instrument
+  solution: |
+    **Idea:** only the PMMC meter has torque proportional to $I$ (not $I^2$ or $V^2$), so its scale is linear **(C)**.

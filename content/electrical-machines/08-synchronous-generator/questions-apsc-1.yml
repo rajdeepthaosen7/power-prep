@@ -105,3 +105,31 @@
     correct: true
   solution: |
     **Idea:** an alternator supplies whatever current the load draws; how much that current lags or leads the voltage is set by the load (lights, motors, capacitors) **(D)**. The prime mover decides the real power, not the power factor.
+
+- key: jephe-2025-64
+  topic: em8-armature-reaction
+  sources:
+  - code: JEPHE-2025
+    q: '64'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A 50 Hz, 10-pole, 3-phase IM is used to drive a 60 Hz, 3-phase alternator. The number of poles of the alternator is
+  options:
+  - label: A
+    md: '10'
+  - label: B
+    md: '6'
+  - label: C
+    md: '16'
+  - label: D
+    md: '12'
+    correct: true
+  solution: |
+    **Steps:**
+    1. Motor speed ≈ $N_s = \dfrac{120 \times 50}{10} = 600$ r.p.m. (slip neglected).
+    2. Alternator: $P = \dfrac{120f}{N} = \dfrac{120 \times 60}{600} = 12$ **(D)**.

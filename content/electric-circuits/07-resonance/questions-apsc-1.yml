@@ -60,3 +60,54 @@
     **Idea:** $f_0 = \dfrac{1}{2\pi\sqrt{LC}}$. R does not enter.
 
     **Steps:** $LC$ becomes $\dfrac L2 \cdot \dfrac C2 = \dfrac{LC}{4}$, so $\sqrt{LC}$ halves and $f$ doubles: $2f_0$ **(A)**.
+
+- key: jephe-2025-q43
+  topic: ec7-series
+  sources:
+  - code: JEPHE-2025
+    q: '43'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    An $R$-$L$-$C$ series circuit remains predominantly inductive
+  options:
+  - label: A
+    md: at resonant frequency
+  - label: B
+    md: below resonant frequency
+  - label: C
+    md: above resonant frequency
+    correct: true
+  - label: D
+    md: at the lower half power frequency
+  solution: |
+    **Idea:** $X_L = \omega L$ grows with frequency and $X_C = 1/\omega C$ shrinks. Above resonance $X_L > X_C$, so the circuit is inductive **(C)**; below it, capacitive.
+- key: jephe-2025-44
+  topic: ec7-series
+  sources:
+  - code: JEPHE-2025
+    q: '44'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The power factor of a series $R$-$L$-$C$ circuit at the time of resonance is
+  options:
+  - label: A
+    md: unity
+    correct: true
+  - label: B
+    md: zero
+  - label: C
+    md: 0.5 lagging
+  - label: D
+    md: 0.5 leading
+  solution: |
+    **Idea:** at resonance $X_L = X_C$, so the impedance is just $R$ and the current is in phase with the voltage: power factor **unity (A)**.

@@ -89,7 +89,7 @@
 
 - key: gate-1995-1-16
   topic: ps3-insulation-resistance
-  sources: [{code: GATE-1995, q: "1.16", marks: 1}]
+  sources: [{code: GATE-1995, q: "1.16", marks: 1}, {code: JEPHE-2025, q: "75", marks: 1, primary: false}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

@@ -54,3 +54,29 @@
     md: optimal control error
   solution: |
     **Idea:** AGC acts on the area control error, ACE $= \Delta P_{tie} + B\Delta f$. For a single area there is no tie line, so the ACE is just the frequency error **(A)**.
+
+- key: jephe-2025-73
+  topic: ps11-lfc
+  sources:
+  - code: JEPHE-2025
+    q: '73'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If the normal system frequency is 50 Hz and if it is operating at 53 Hz, the equipment on the system most adversely affected is
+  options:
+  - label: A
+    md: power transformer
+  - label: B
+    md: turbine
+    correct: true
+  - label: C
+    md: alternator
+  - label: D
+    md: All of the above
+  solution: |
+    **Idea:** a steam turbine's long blades are tuned away from their natural (resonant) frequencies at rated speed. Running 6% fast brings blade vibration near resonance and raises stress, so the turbine suffers most **(B)**. Transformers actually run cooler at higher frequency.

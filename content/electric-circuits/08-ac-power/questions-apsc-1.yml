@@ -32,3 +32,60 @@
     **Note:** the unit of reactive power is kVAR; the paper prints kVA on all four options.
 
     **Trap:** $10 - 8 = 2$ is not an option for a reason: powers add as a right triangle, not in a straight line.
+
+- key: jephe-2025-32
+  topic: ec8-power
+  sources:
+  - code: JEPHE-2025
+    q: '32'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A water boiler at home is switched ON to the a.c. mains supplying power at 230 V, 50 Hz. The frequency of instantaneous power consumed by the boiler is
+  options:
+  - label: A
+    md: 50 Hz
+  - label: B
+    md: 100 Hz
+    correct: true
+  - label: C
+    md: 150 Hz
+  - label: D
+    md: 200 Hz
+  solution: |
+    **Idea:** for a resistor $p = vi = V_mI_m\sin^2\omega t = \dfrac{V_mI_m}{2}(1 - \cos2\omega t)$.
+
+    **Steps:** the power pulses at twice the supply frequency: **100 Hz (B)**.
+
+    **Note:** GATE 1996 Q1.7 asked the same thing with other options.
+- key: jephe-2025-45
+  topic: ec8-power
+  sources:
+  - code: JEPHE-2025
+    q: '45'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In a circuit, the instantaneous voltage and current are given by $v(t) = 10\sin(\omega t + 30°)$ V and $i(t) = 10\sin(\omega t - 30°)$ A. The power consumed in the circuit is
+  options:
+  - label: A
+    md: 100 W
+  - label: B
+    md: 50 W
+  - label: C
+    md: 25 W
+    correct: true
+  - label: D
+    md: 12.5 W
+  solution: |
+    **Idea:** $P = \dfrac{V_mI_m}{2}\cos\phi$, with $\phi$ the angle between $v$ and $i$.
+
+    **Steps:** $\phi = 60°$; $P = \dfrac{10 \times 10}{2} \times 0.5 = 25$ W **(C)**.

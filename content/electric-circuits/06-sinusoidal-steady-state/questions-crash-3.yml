@@ -162,7 +162,7 @@
   topic: ec6-power
   sources:
   - code: JEPHE-2025
-    q: '43'
+    q: '47'
     marks: 1
     primary: true
   type: MCQ

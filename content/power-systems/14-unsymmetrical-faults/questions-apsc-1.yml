@@ -127,3 +127,29 @@
     md: line to line fault
   solution: |
     **Idea:** about 70-80% of line faults are single line to ground (a flashover across one insulator string, a branch touching one conductor) **(A)**. The three-phase fault is the rarest but the most severe.
+
+- key: jephe-2025-11
+  topic: ps14-grounding
+  sources:
+  - code: JEPHE-2025
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The resistance of a human body is about
+  options:
+  - label: A
+    md: 10 Ω
+  - label: B
+    md: 50 Ω
+  - label: C
+    md: 200 Ω
+  - label: D
+    md: 1000 Ω
+    correct: true
+  solution: |
+    **Idea:** for shock calculations (earthing, step and touch potential) the body is taken as about 1000 Ω hand to feet **(D)**. Dry skin gives much more; that figure is the safe, low value used in design.

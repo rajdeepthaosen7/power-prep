@@ -90,3 +90,31 @@
     2. Output $= 720 \times 125 = 90\,000$ VA = **90 kVA (B)**.
 
     **Why so much:** only 15 kVA is passed through by transformer action; the other 75 kVA goes straight across by conduction.
+
+- key: jephe-2025-70
+  topic: em4-parallel
+  sources:
+  - code: JEPHE-2025
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    When two transformers of different kVA ratings are connected in parallel, they share the load in proportion to their respective kVA rating only when their
+  options:
+  - label: A
+    md: kVA ratings are identical
+  - label: B
+    md: efficiencies are equal
+  - label: C
+    md: p.u. impedances are equal
+    correct: true
+  - label: D
+    md: equivalent impedances are equal
+  solution: |
+    **Idea:** parallel transformers share load in inverse ratio to their ohmic impedances. That matches their kVA ratio only if each has the same per-unit impedance on its own rating **(C)**.
+
+    **Trap:** equal ohmic impedances (D) would make them share equally, overloading the smaller one.

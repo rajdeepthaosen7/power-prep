@@ -918,7 +918,7 @@
 
 - key: gate-2012-45
   topic: me1-range-extension
-  sources: [{code: GATE-2012, q: "45", marks: 2}]
+  sources: [{code: GATE-2012, q: "45", marks: 2}, {code: JEPHE-2025, q: "37", marks: 1, primary: false}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 3
@@ -1151,7 +1151,7 @@
 
 - key: gate-1998-1-18
   topic: me1-range-extension
-  sources: [{code: GATE-1998, q: "1.18", marks: 1}]
+  sources: [{code: GATE-1998, q: "1.18", marks: 1}, {code: JEPHE-2025, q: "38", marks: 1, primary: false}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

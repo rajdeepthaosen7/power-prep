@@ -1,0 +1,30 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: jephe-2025-66
+  topic: ps7-power-flow
+  sources:
+  - code: JEPHE-2025
+    q: '66'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: OFFICIAL_KEY
+  stem: |
+    If $X$ is the system reactance and $R$ its resistance, the power transferred is maximum when
+  options:
+  - label: A
+    md: $X = R$
+  - label: B
+    md: $X = \sqrt2R$
+  - label: C
+    md: $X = \sqrt3R$
+    correct: true
+  - label: D
+    md: $X = 2R$
+  solution: |
+    **Idea:** the largest power a line can deliver is $P_{max} = \dfrac{V_sV_r}{Z} - \dfrac{V_r^2R}{Z^2}$. For a given $X$ and fixed voltages, finding the $R$ that makes it largest gives $Z = 2R$.
+
+    **Steps:** $Z^2 = R^2 + X^2 = 4R^2$, so $X = \sqrt3R$ **(C)**.

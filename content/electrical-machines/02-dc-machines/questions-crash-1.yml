@@ -420,9 +420,6 @@
   - code: JMAEGCL-2023
     q: '32'
     marks: 1
-  - code: JEPHE-2025
-    q: '60'
-    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -684,9 +681,6 @@
     q: '74'
     marks: 1.5
     primary: true
-  - code: JEPHE-2025
-    q: '59'
-    marks: 1
   - code: FOREST-2025
     q: '29'
     marks: 1
@@ -726,9 +720,6 @@
     q: '29'
     marks: 1.5
     primary: true
-  - code: JEPHE-2025
-    q: '61'
-    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1

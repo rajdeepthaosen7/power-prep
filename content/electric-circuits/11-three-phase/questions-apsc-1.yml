@@ -59,3 +59,60 @@
     **Idea:** in delta, each resistor sits directly across two lines, so its voltage is the full line voltage.
 
     **Steps:** $I_{ph} = 400/8 = 50$ A **(B)**. (The line current is $\sqrt3 \times 50 = 86.6$ A.)
+
+- key: jephe-2025-20
+  topic: ec11-unbalanced
+  sources:
+  - code: JEPHE-2025
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Three 50-Ω resistors are connected in star (Y) across 400 V, 3-phase supply. If one of the resistors is disconnected, then the line current will be
+  options:
+  - label: A
+    md: 8 A
+  - label: B
+    md: 4 A
+    correct: true
+  - label: C
+    md: $8\sqrt3$ A
+  - label: D
+    md: $8/\sqrt3$ A
+  solution: |
+    **Idea:** with one arm open (and no neutral), the other two resistors are in series directly across one line voltage.
+
+    **Steps:** $I = \dfrac{400}{50 + 50} = 4$ A **(B)**. (Before, each line carried $\dfrac{400/\sqrt3}{50} = 4.62$ A.)
+
+    **Official key:** the provisional key gives (A) 8 A, which would need 400 V across a single 50 Ω resistor. We keep (B).
+- key: jephe-2025-21
+  topic: ec11-balanced
+  sources:
+  - code: JEPHE-2025
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Three identical resistances are connected in star (Y) consumed 4 kW power. If the resistances are in delta (Δ) across the same supply, the power consumed will be
+  options:
+  - label: A
+    md: 4 kW
+  - label: B
+    md: 6 kW
+  - label: C
+    md: 8 kW
+  - label: D
+    md: 12 kW
+    correct: true
+  solution: |
+    **Idea:** in delta each resistor gets the line voltage, $\sqrt3$ times its star voltage, so each takes 3 times the power.
+
+    **Steps:** $4 \times 3 = 12$ kW **(D)**.

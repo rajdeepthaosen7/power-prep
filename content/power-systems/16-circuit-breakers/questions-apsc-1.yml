@@ -212,3 +212,81 @@
     md: All of the above
   solution: |
     **Idea:** a circuit breaker opens a circuit and breaks the current, normal or fault, by drawing out and quenching the arc: a current-interrupting device **(B)**. It does not control or limit the current while it is closed.
+
+- key: jephe-2025-74
+  topic: ps16-types
+  sources:
+  - code: JEPHE-2025
+    q: '74'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A fuse wire is a wire of
+  options:
+  - label: A
+    md: high resistance and low melting point
+    correct: true
+  - label: B
+    md: high resistance and high melting point
+  - label: C
+    md: low resistance and low melting point
+  - label: D
+    md: low resistance and high melting point
+  solution: |
+    **Idea:** the fuse must heat up quickly ($I^2R$) and melt at a modest temperature when the current is too large: high resistance and low melting point **(A)**.
+
+    **Note:** in practice its total resistance stays small so it wastes little power; "high resistance" here means high resistivity compared with copper.
+- key: jephe-2025-78
+  topic: ps16-types
+  sources:
+  - code: JEPHE-2025
+    q: '78'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    An isolator is designed to open a circuit under
+  options:
+  - label: A
+    md: half load condition
+  - label: B
+    md: normal condition
+  - label: C
+    md: no-load condition
+    correct: true
+  - label: D
+    md: full load condition
+  solution: |
+    **Idea:** an isolator has no arc-quenching means, so it is opened only when no current flows (after the breaker has opened): no-load **(C)**. It provides a visible break for safe maintenance.
+- key: jephe-2025-86
+  topic: ps16-types
+  sources:
+  - code: JEPHE-2025
+    q: '86'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The material best suited for manufacturing of fuse wire is
+  options:
+  - label: A
+    md: silver
+    correct: true
+  - label: B
+    md: copper
+  - label: C
+    md: aluminium
+  - label: D
+    md: zinc
+  solution: |
+    **Idea:** silver does not oxidise, so its melting current stays the same over the years, and it has low resistivity so a thin element works. It is used in HRC fuses **(A)**. (Tin-lead alloy is the cheap choice for rewirable fuses.)

@@ -104,3 +104,33 @@
     md: Silicon
   solution: |
     **Idea:** a dielectric is an insulator that holds an electric field. Silver and carbon conduct, silicon is a semiconductor. Mica is a classic dielectric, used in capacitors and in machine insulation **(B)**.
+
+- key: jephe-2025-8
+  topic: ef2-capacitance
+  sources:
+  - code: JEPHE-2025
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    Three parallel plates each of area $A$ with separation $d_1$ between first and second and $d_2$ between second and third are arranged to form a capacitor. If dielectric constants are $K_1$ and $K_2$, the capacitance of the capacitor is
+  options:
+  - label: A
+    md: $\dfrac{\varepsilon_0K_1K_2}{A(d_1 + d_2)}$
+  - label: B
+    md: $\dfrac{\varepsilon_0}{A\left(\dfrac{d_1}{K_1} + \dfrac{d_2}{K_2}\right)}$
+  - label: C
+    md: $\dfrac{\varepsilon_0AK_1K_2}{d_1 + d_2}$
+  - label: D
+    md: $\dfrac{\varepsilon_0A}{\dfrac{d_1}{K_1} + \dfrac{d_2}{K_2}}$
+    correct: true
+  solution: |
+    **Idea:** the outer plates form the capacitor and the middle plate splits it into two capacitors in series, $C_1 = \dfrac{\varepsilon_0K_1A}{d_1}$ and $C_2 = \dfrac{\varepsilon_0K_2A}{d_2}$.
+
+    **Steps:** $\dfrac1C = \dfrac{d_1}{\varepsilon_0K_1A} + \dfrac{d_2}{\varepsilon_0K_2A}$, so $C = \dfrac{\varepsilon_0A}{d_1/K_1 + d_2/K_2}$ **(D)**.
+
+    **Check:** with $K_1 = K_2 = 1$ it becomes $\varepsilon_0A/(d_1 + d_2)$. ✓

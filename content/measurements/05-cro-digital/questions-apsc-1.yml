@@ -25,3 +25,31 @@
     3. Cycles $= 50 / 20 = 2.5$ **(B)**.
 
     **Trap:** the amplitude 5 and the phase 45° have nothing to do with the count.
+
+- key: jephe-2025-36
+  topic: me5-digital
+  sources:
+  - code: JEPHE-2025
+    q: '36'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The resolutions of a $3\frac12$ digital voltmeter display on 1 V and 50 V ranges are
+  options:
+  - label: A
+    md: 0.01 V and 0.05 V
+  - label: B
+    md: 0.001 V and 0.05 V
+    correct: true
+  - label: C
+    md: 0.001 V and 0.005 V
+  - label: D
+    md: 0.01 V and 0.005 V
+  solution: |
+    **Idea:** a $3\frac12$ digit meter counts up to 1999; there are 3 full digits, so it resolves 1 part in $10^3$ of the range.
+
+    **Steps:** 1 V range: $1/1000 = 0.001$ V; 50 V range: $50/1000 = 0.05$ V **(B)**.

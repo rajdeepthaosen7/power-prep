@@ -149,3 +149,31 @@
     **Idea:** the rest of the network looks like a Thevenin source $V_{th}$ behind $R_{th}$. The branch current is $I = \dfrac{V_{th}}{R_{th} + R}$.
 
     **Steps:** raising $R$ from 5 Ω to 10 Ω makes the denominator bigger, so the current falls below 2 A **(C)**. (It does not halve unless $R_{th} = 0$.)
+
+- key: jephe-2025-18
+  topic: ec4-max-power
+  sources:
+  - code: JEPHE-2025
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    What percentage of the maximum power is delivered to a load if the load resistance is 10 times greater than the Thevenin resistance of the source to which it is connected?
+  options:
+  - label: A
+    md: 25%
+  - label: B
+    md: 40%
+  - label: C
+    md: 35%
+  - label: D
+    md: 33%
+    correct: true
+  solution: |
+    **Idea:** $\dfrac{P}{P_{max}} = \dfrac{4R_LR_{th}}{(R_L + R_{th})^2}$.
+
+    **Steps:** with $R_L = 10R_{th}$: $\dfrac{4 \times 10}{11^2} = \dfrac{40}{121} = 0.33$, i.e. **33% (D)**.
