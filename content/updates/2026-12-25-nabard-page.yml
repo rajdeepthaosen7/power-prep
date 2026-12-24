@@ -1,0 +1,9 @@
+title: A page for the NABARD Grade A (Electrical) exam
+lines:
+  - Dates, which marks count, and the electrical syllabus with links to the chapters you already have.
+  - A to-do list you can tick. Ticks are saved on your study board under NABARD, and you can add your own lines.
+  - It also lists what the portal does not have yet, such as farming, the economy and lighting design.
+links:
+  - page: /exams/nabard
+    label: NABARD exam
+web_prs: [59]
