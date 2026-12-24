@@ -10645,8 +10645,8 @@ frequency component ($\alpha_h < 1$). The load current would then have an h-th o
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-2000', '2.19')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe7-dc-drives' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q2.19: unknown topic pe7-dc-drives'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe7-chopper-drives' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q2.19: unknown topic pe7-chopper-drives'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2000-q2.19: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
@@ -10654,7 +10654,7 @@ frequency component ($\alpha_h < 1$). The load current would then have an h-th o
     VALUES (subj, tid, 'A step down chopper operates from a dc voltage source $Vs$ and feeds a dc motor armature with a back emf $Eb$. From oscilloscope traces, the current...', 'A step down chopper operates from a dc voltage source $V_s$ and feeds a dc motor armature with a back emf $E_b$. From
 oscilloscope traces, the current increases for time $t_r$, falls to zero over time $t_f$, and remains zero for time
 $t_0$, in every chopping cycle. Then the average dc voltage across the freewheeling diode is
-', '**Idea used:** the diode voltage equals the motor terminal voltage; find it in each interval.
+', '**Idea used:** see *Chopper-fed dc drives → When the armature current stops*, Worked example 3, which is this question. The diode sits across the motor, so its voltage is the motor terminal voltage; find it in each interval.
 
 1. $t_r$ (switch on): $V_s$.
 2. $t_f$ (diode freewheeling): 0 V.
@@ -10667,7 +10667,7 @@ $t_0$, in every chopping cycle. Then the average dc voltage across the freewheel
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A step down chopper operates from a dc voltage source $Vs$ and feeds a dc motor armature with a back emf $Eb$. From oscilloscope traces, the current...'), stem_md = 'A step down chopper operates from a dc voltage source $V_s$ and feeds a dc motor armature with a back emf $E_b$. From
 oscilloscope traces, the current increases for time $t_r$, falls to zero over time $t_f$, and remains zero for time
 $t_0$, in every chopping cycle. Then the average dc voltage across the freewheeling diode is
-', solution_md = '**Idea used:** the diode voltage equals the motor terminal voltage; find it in each interval.
+', solution_md = '**Idea used:** see *Chopper-fed dc drives → When the armature current stops*, Worked example 3, which is this question. The diode sits across the motor, so its voltage is the motor terminal voltage; find it in each interval.
 
 1. $t_r$ (switch on): $V_s$.
 2. $t_f$ (diode freewheeling): 0 V.
@@ -11508,7 +11508,7 @@ angles ($\alpha_1$ and $\alpha_2$):
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In an armature controlled separately excited dc motor drive with closed-loop speed control, an inner current loop is useful because it', 'In an armature controlled separately excited dc motor drive with closed-loop speed control, an inner current loop is
 useful because it
-', '**Idea used:** the speed controller''s output is the current (torque) reference, and the inner loop makes the actual current follow it.
+', '**Idea used:** see *Converter-fed dc drives and braking → Closed-loop speed control*, Worked example 10, which is this question. The speed controller''s output is the current (torque) reference, and the inner loop makes the actual current follow it.
 
 1. Clamping that reference keeps the armature current within its safe limit during starting, braking or sudden load changes.
 2. It also gives faster response, but its main purpose is **current limiting**.
@@ -11518,7 +11518,7 @@ useful because it
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In an armature controlled separately excited dc motor drive with closed-loop speed control, an inner current loop is useful because it'), stem_md = 'In an armature controlled separately excited dc motor drive with closed-loop speed control, an inner current loop is
 useful because it
-', solution_md = '**Idea used:** the speed controller''s output is the current (torque) reference, and the inner loop makes the actual current follow it.
+', solution_md = '**Idea used:** see *Converter-fed dc drives and braking → Closed-loop speed control*, Worked example 10, which is this question. The speed controller''s output is the current (torque) reference, and the inner loop makes the actual current follow it.
 
 1. Clamping that reference keeps the armature current within its safe limit during starting, braking or sudden load changes.
 2. It also gives faster response, but its main purpose is **current limiting**.
@@ -11659,7 +11659,7 @@ terminals B and C with A open is 11 Ω, and between terminals C and A with B ope
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An electric motor with ''constant output power'' will have a torque speed characteristic in the form of a', 'An electric motor with ''constant output power'' will have a torque speed characteristic in the form of a
-', '**Idea used:** $P = T\omega$.
+', '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → What the load asks for: load torque types*, Worked example 8, which is this question. $P = T\omega$.
 
 1. Constant P means $T = P/\omega$: torque times speed is constant, which is a **rectangular hyperbola**.
 
@@ -11669,7 +11669,7 @@ terminals B and C with A open is 11 Ω, and between terminals C and A with B ope
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q2.6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An electric motor with ''constant output power'' will have a torque speed characteristic in the form of a'), stem_md = 'An electric motor with ''constant output power'' will have a torque speed characteristic in the form of a
-', solution_md = '**Idea used:** $P = T\omega$.
+', solution_md = '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → What the load asks for: load torque types*, Worked example 8, which is this question. $P = T\omega$.
 
 1. Constant P means $T = P/\omega$: torque times speed is constant, which is a **rectangular hyperbola**.
 
@@ -19381,7 +19381,7 @@ state is
 of 0.5 V/rpm. The armature current is 5 A without any ripple. The armature resistance is 2 Ω. The converter is working
 from a 230 V, single-phase ac source with a firing angle of 30°. Under this operating condition, the speed of the
 motor will be
-', '**Idea used:** half-controlled bridge: $V_{dc} = \dfrac{V_m}{\pi}(1 + \cos\alpha)$; then $E = V_{dc} - I_aR_a$.
+', '**Idea used:** see *Converter-fed dc drives and braking → The semi-converter drive*, Worked example 5, which is this question. Half-controlled bridge: $V_{dc} = \dfrac{V_m}{\pi}(1 + \cos\alpha)$; then $E = V_{dc} - I_aR_a$.
 
 1. $V_m = 230\sqrt2 = 325.3$ V; $V_m/\pi = 103.5$ V.
 2. $V_{dc} = 103.5 \times (1 + 0.866) = 193.2$ V.
@@ -19397,7 +19397,7 @@ motor will be
 of 0.5 V/rpm. The armature current is 5 A without any ripple. The armature resistance is 2 Ω. The converter is working
 from a 230 V, single-phase ac source with a firing angle of 30°. Under this operating condition, the speed of the
 motor will be
-', solution_md = '**Idea used:** half-controlled bridge: $V_{dc} = \dfrac{V_m}{\pi}(1 + \cos\alpha)$; then $E = V_{dc} - I_aR_a$.
+', solution_md = '**Idea used:** see *Converter-fed dc drives and braking → The semi-converter drive*, Worked example 5, which is this question. Half-controlled bridge: $V_{dc} = \dfrac{V_m}{\pi}(1 + \cos\alpha)$; then $E = V_{dc} - I_aR_a$.
 
 1. $V_m = 230\sqrt2 = 325.3$ V; $V_m/\pi = 103.5$ V.
 2. $V_{dc} = 103.5 \times (1 + 0.866) = 193.2$ V.
@@ -19432,7 +19432,7 @@ motor will be
     VALUES (subj, tid, 'A variable speed drive rated for 1500 rpm, 40 Nm is reversing under no load. A constant reversing torque of +20 Nm is applied for 0.5 s, and during that...', 'A variable speed drive rated for 1500 rpm, 40 Nm is reversing under no load. A constant reversing torque of +20 Nm is
 applied for 0.5 s, and during that time the speed rises in a straight line from −1500 rpm to +500 rpm. The moment of
 inertia of the drive is
-', '**Idea used:** at no load, $T = J\dfrac{d\omega}{dt}$.
+', '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → The torque balance*, Worked example 3, which is this question. At no load, $T = J\dfrac{d\omega}{dt}$.
 
 1. Speed change $= 500 - (-1500) = 2000$ rpm $= 2000 \times 2\pi/60 = 209.4$ rad/s.
 2. $\dfrac{d\omega}{dt} = 209.4/0.5 = 418.9$ rad/s².
@@ -19446,7 +19446,7 @@ inertia of the drive is
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A variable speed drive rated for 1500 rpm, 40 Nm is reversing under no load. A constant reversing torque of +20 Nm is applied for 0.5 s, and during that...'), stem_md = 'A variable speed drive rated for 1500 rpm, 40 Nm is reversing under no load. A constant reversing torque of +20 Nm is
 applied for 0.5 s, and during that time the speed rises in a straight line from −1500 rpm to +500 rpm. The moment of
 inertia of the drive is
-', solution_md = '**Idea used:** at no load, $T = J\dfrac{d\omega}{dt}$.
+', solution_md = '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → The torque balance*, Worked example 3, which is this question. At no load, $T = J\dfrac{d\omega}{dt}$.
 
 1. Speed change $= 500 - (-1500) = 2000$ rpm $= 2000 \times 2\pi/60 = 209.4$ rad/s.
 2. $\dfrac{d\omega}{dt} = 209.4/0.5 = 418.9$ rad/s².

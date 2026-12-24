@@ -1,0 +1,8 @@
+title: "Power Electronics Chapter 7 rewritten: Electric drives"
+lines:
+  - Electric drives is now taught step by step in five parts (drive basics and the torque balance, stability of a motor and its load, converter-fed dc drives and braking, chopper-fed dc drives, induction and synchronous motor drives), with 32 worked examples.
+  - Each drive starts from how it is connected and what the converter does in each interval, with 23 new pictures of circuits, waveforms and torque-speed curves; every speed, firing angle and duty ratio formula is worked out.
+  - Every GATE and APSC drives question is in it, including 6 GATE questions that were missing, with 3 new question figures. This finishes the full rewrite of Power Electronics.
+links:
+  - chapter: power-electronics/drives
+prs: []
