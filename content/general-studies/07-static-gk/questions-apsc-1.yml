@@ -1,0 +1,545 @@
+# APSC EI/PED 2024 paper (Q1-Q30, General Studies part) questions of this chapter.
+# No official answer key in hand: answers are our own, with news facts checked against official sources (status UNVERIFIED).
+- key: eiped-2024-1
+  topic: gs-st-science
+  sources:
+  - code: EIPED-2024
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding the Vigyan Dhara Scheme of the Government of India:
+
+    (i). It aims to enhance the S & T infrastructure by fostering well-equipped R & D laboratory in academic institutions.
+    (ii). It aims to promote research in key areas such as sustainable energy, water and other critical sectors.
+    (iii). It aims to enhance the participation of women in the field of S & T, with the goal of achieving gender parity in Science, Technology and Innovation (STI).
+    (iv). It aims to reinforce innovation at all levels, from school education to industry and startups.
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: (i) and (ii) are correct
+  - label: B
+    md: (ii) and (iii) are correct
+  - label: C
+    md: (ii), (iii) and (iv) are correct
+  - label: D
+    md: All statements are correct
+    correct: true
+  solution: |
+    **Idea:** Vigyan Dhara (approved by the Union Cabinet in August 2024) merges three older Department of Science and Technology schemes: institution and human capacity building, research and development, and innovation and technology deployment.
+
+    **Steps:** the government's own description (PIB, 24 Aug 2024) lists all four aims: well-equipped R&D labs in academic institutions, research in areas such as sustainable energy and water, focused steps for women's participation with the goal of gender parity in STI, and innovation from school level to industry and startups. So all four are correct **(D)**.
+- key: eiped-2024-2
+  topic: gs-st-science
+  sources:
+  - code: EIPED-2024
+    q: '2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements in connection with India's participation and achievements in the Paris Summer Olympics held in 2024:
+
+    (i). The Indian contingent consisted of 117 athletes.
+    (ii). Indian athletes won a total of 12 medals which included 2 silver and 10 bronze.
+    (iii). Manu Bhaker won the first medal for India.
+    (iv). One Indian athlete was disqualified for not fulfilling the weight restrictions of an event.
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: (i), (ii) and (iii) are correct
+  - label: B
+    md: (ii), (iii) and (iv) are correct
+  - label: C
+    md: (i), (iii) and (iv) are correct
+    correct: true
+  - label: D
+    md: All statements are correct
+  solution: |
+    **Idea:** check each fact about Paris 2024.
+
+    **Steps:**
+    1. India sent 117 athletes: true.
+    2. India won 6 medals (1 silver, Neeraj Chopra in javelin, and 5 bronze), not 12: false.
+    3. Manu Bhaker's bronze in the 10 m air pistol was India's first medal of the Games: true.
+    4. Wrestler Vinesh Phogat was disqualified before the 50 kg final for being 100 g over the weight limit: true.
+
+    So (i), (iii) and (iv) **(C)**.
+- key: eiped-2024-3
+  topic: gs-st-everyday-science
+  sources:
+  - code: EIPED-2024
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following statements is correct regarding RHUMI-1?
+  options:
+  - label: A
+    md: It is the first reusable hybrid rocket launched by India.
+    correct: true
+  - label: B
+    md: It is India's first fast breeder nuclear reactor.
+  - label: C
+    md: It is the name of India's first indigenously built submarine.
+  - label: D
+    md: It is a lightweight tank designed and fabricated by DRDO for the Indian army.
+  solution: |
+    **Idea:** RHUMI-1 was launched on 24 August 2024 from Thiruvidandhai near Chennai by the Chennai start-up Space Zone India with the Martin Group.
+
+    **Steps:** it is India's first reusable hybrid rocket (it burns a mix of solid and liquid propellants and its parts are recovered by parachute) **(A)**. India's fast breeder reactor is the PFBR at Kalpakkam; the light tank is Zorawar.
+- key: eiped-2024-5
+  topic: gs-st-everyday-science
+  sources:
+  - code: EIPED-2024
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding the 'Action Plan for Introduction of Cheetah' in India:
+
+    (i). The first batch of 8 cheetahs was received from Namibia.
+    (ii). The second batch of 20 cheetahs will be procured from South Sudan.
+    (iii). The first batch of cheetahs received were released in Kuno National Park.
+    (iv). The second batch will be released in Manas National Park.
+
+    Select the correct statements from the codes given below.
+  options:
+  - label: A
+    md: (i), (iii) and (iv)
+  - label: B
+    md: (ii) and (iii)
+  - label: C
+    md: (i) and (iii)
+    correct: true
+  - label: D
+    md: (ii) and (iv)
+  solution: |
+    **Idea:** Project Cheetah brought cheetahs back to India, 70 years after they died out here.
+
+    **Steps:**
+    1. The first 8 came from Namibia on 17 September 2022 and were released in Kuno National Park, Madhya Pradesh: (i) and (iii) true.
+    2. The second batch of 12 came from South Africa in February 2023 (not 20 from South Sudan), also to Kuno; the next site is Gandhi Sagar Wildlife Sanctuary, not Manas: (ii) and (iv) false.
+
+    So **(C)**.
+- key: eiped-2024-8
+  topic: gs-st-days-awards
+  sources:
+  - code: EIPED-2024
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding the National Sports Day of India:
+
+    (i). It is celebrated on 29th of September, every year.
+    (ii). It is celebrated to commemorate the birth anniversary of Major Dhyan Chand.
+    (iii). It is celebrated to commemorate the birth anniversary of Milkha Singh.
+    (iv). It is celebrated to commemorate the birth anniversary of Ranjitsinhji Vibhaji Jadeja.
+
+    Select the correct statement/statements from the codes given below.
+  options:
+  - label: A
+    md: (i) and (ii)
+  - label: B
+    md: (i) and (iii)
+  - label: C
+    md: (i) and (iv)
+  - label: D
+    md: Only (ii)
+    correct: true
+  solution: |
+    **Idea:** National Sports Day marks the birthday of hockey player Major Dhyan Chand, born on 29 August 1905.
+
+    **Steps:** it falls on 29 August, not 29 September, so (i) is false; only (ii) is true **(D)**.
+- key: eiped-2024-11
+  topic: gs-st-days-awards
+  sources:
+  - code: EIPED-2024
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Arrange the following events of the Indian National Movements in the correct sequence of their happening from the codes given below:
+
+    (i). Formation of Muslim League
+    (ii). Cripps Mission
+    (iii). Rowlatt Act
+    (iv). Partition of Bengal
+  options:
+  - label: A
+    md: (iv)-(iii)-(ii)-(i)
+  - label: B
+    md: (iv)-(i)-(iii)-(ii)
+    correct: true
+  - label: C
+    md: (i)-(iv)-(ii)-(iii)
+  - label: D
+    md: (i)-(iv)-(iii)-(ii)
+  solution: |
+    **Idea:** put the years in order.
+
+    **Steps:** Partition of Bengal 1905 → Muslim League 1906 → Rowlatt Act 1919 → Cripps Mission 1942. So (iv)-(i)-(iii)-(ii) **(B)**.
+- key: eiped-2024-12
+  topic: gs-st-abbrev
+  sources:
+  - code: EIPED-2024
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements and select the correct answer from the codes given below:
+
+    (i). The Brahmo Samaj was founded by Raja Ram Mohan Roy.
+    (ii). The Arya Samaj was founded by Dr. Atmaram Pandurang.
+    (iii). Prarthana Samaj was founded by Dayananda Saraswati.
+    (iv). Ramkrishna Mission was founded by Swami Vivekananda.
+  options:
+  - label: A
+    md: Only (i) is correct
+  - label: B
+    md: (i) and (iv) are correct
+    correct: true
+  - label: C
+    md: (ii) and (iii) are correct
+  - label: D
+    md: All statements are correct
+  solution: |
+    **Idea:** the names in (ii) and (iii) are swapped.
+
+    **Steps:** Brahmo Samaj: Raja Ram Mohan Roy (1828). Arya Samaj: Swami Dayananda Saraswati (1875). Prarthana Samaj: Dr. Atmaram Pandurang (1867). Ramakrishna Mission: Swami Vivekananda (1897). So (i) and (iv) **(B)**.
+- key: eiped-2024-13
+  topic: gs-st-abbrev
+  sources:
+  - code: EIPED-2024
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding the 'Drain of Wealth Theory':
+
+    (i). This theory was put forward by Dadabhai Naoroji.
+    (ii). Lala Lajpat Rai submitted this theory to the Simon Commission as an explanation of India's poverty.
+    (iii). Mahatma Gandhi launched the Swadeshi Movement to establish the truth of this theory.
+    (iv). The theory highlighted how British economic policies exploited India.
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: (i), (ii) and (iv) are correct
+  - label: B
+    md: (ii) and (iii) are correct
+  - label: C
+    md: (i) and (iv) are correct
+    correct: true
+  - label: D
+    md: (iii) and (iv) are correct
+  solution: |
+    **Idea:** Dadabhai Naoroji set out the drain theory in *Poverty and Un-British Rule in India* (1901): India's wealth flowed to Britain through home charges, salaries, pensions and profits.
+
+    **Steps:** (i) and (iv) are true. Lajpat Rai did not submit it to the Simon Commission, and the Swadeshi Movement (1905) began against the Partition of Bengal, not to prove the theory. So **(C)**.
+- key: eiped-2024-14
+  topic: gs-st-science
+  sources:
+  - code: EIPED-2024
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statement/statements is/are correct?
+
+    (i). *Charaka Samhita* deals mainly with surgery.
+    (ii). One of the oldest palm leaf manuscripts of *Sushruta Samhita* is preserved at the Kaiser Library of Nepal.
+    (iii). The three 'doshas' (faults) central to Ayurveda are 'vata' (wind), 'pitta' (bile) and 'kapha' (phlegm).
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: Only (i) is correct
+  - label: B
+    md: (i) and (ii) are correct
+  - label: C
+    md: (ii) and (iii) are correct
+    correct: true
+  - label: D
+    md: All statements are correct
+  solution: |
+    **Idea:** the two classic Ayurveda texts: *Charaka Samhita* on medicine (kaya chikitsa), *Sushruta Samhita* on surgery.
+
+    **Steps:** (i) is false, because surgery is Sushruta's subject. One of the oldest surviving palm-leaf copies of the *Sushruta Samhita* is in the Kaiser Library, Kathmandu, and the three doshas are vata, pitta and kapha. So (ii) and (iii) **(C)**.
+- key: eiped-2024-16
+  topic: gs-st-culture
+  sources:
+  - code: EIPED-2024
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    List-I gives the names of some temples/monastries in India and List-II gives the names of places where these are situated. Match List-I and List-II and select the correct match from the codes given below:
+
+    | List-I (Temples/Monastries) | List-II (Places) |
+    |---|---|
+    | (a) Lingaraj Temple | (i) New Delhi |
+    | (b) Rumtek Dharma Chakra | (ii) Bhubaneswar |
+    | (c) Lakshmi Narayan Temple | (iii) Thiruvananthapuram |
+    | (d) Padmanabhaswamy Temple | (iv) Gangtok |
+  options:
+  - label: A
+    md: (a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)
+  - label: B
+    md: (a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)
+  - label: C
+    md: (a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)
+  - label: D
+    md: (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)
+    correct: true
+  solution: |
+    **Steps:** Lingaraj Temple: Bhubaneswar. Rumtek Dharma Chakra Centre (monastery): near Gangtok, Sikkim. Lakshmi Narayan Temple (Birla Mandir): New Delhi. Padmanabhaswamy Temple: Thiruvananthapuram. So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(D)**.
+- key: eiped-2024-17
+  topic: gs-st-science
+  sources:
+  - code: EIPED-2024
+    q: '17'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following pairs:
+
+    | Famous places | Banks of the river where situated |
+    |---|---|
+    | (a) Ayodhya | Ganga |
+    | (b) Ahmedabad | Sabarmati |
+    | (c) Sambalpur | Mahanadi |
+    | (d) Siliguri | Teesta |
+
+    Which of the pairs given above is/are **incorrectly** matched?
+  options:
+  - label: A
+    md: Only (a)
+    correct: true
+  - label: B
+    md: (a) and (c)
+  - label: C
+    md: Only (c)
+  - label: D
+    md: (b) and (c)
+  solution: |
+    **Idea:** check each city's river.
+
+    **Steps:** Ayodhya stands on the Sarayu (Ghaghara), not the Ganga, so (a) is wrong. Ahmedabad is on the Sabarmati and Sambalpur on the Mahanadi. So **(A)**.
+
+    **Note:** strictly, Siliguri lies on the Mahananda, with the Teesta flowing just to its east; the paper treats (d) as correct, and (A) is the only option that fits.
+- key: eiped-2024-18
+  topic: gs-st-everyday-science
+  sources:
+  - code: EIPED-2024
+    q: '18'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding Andaman and Nicobar Islands:
+
+    (i). A city in these islands is named as Sri Vijaya Puram.
+    (ii). One of the islands has a national park called Mount Manipur.
+    (iii). One of the aboriginal tribes who live there are known as the Uyghur.
+    (iv). These islands have the only active volcano in the Indian subcontinent.
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: (i), (ii) and (iii) are correct
+  - label: B
+    md: (iii) and (iv) are correct
+  - label: C
+    md: Only (i) and (ii) are correct
+  - label: D
+    md: (i), (ii) and (iv) are correct
+    correct: true
+  solution: |
+    **Idea:** recent renamings and basic geography of the islands.
+
+    **Steps:**
+    1. Port Blair was renamed Sri Vijaya Puram in September 2024: true.
+    2. Mount Harriet National Park was renamed Mount Manipur National Park in 2021: true.
+    3. The Uyghurs live in Xinjiang, China; the islands' tribes include the Great Andamanese, Onge, Jarawa, Sentinelese, Shompen and Nicobarese: false.
+    4. Barren Island is India's (and South Asia's) only active volcano: true.
+
+    So **(D)**.
+- key: eiped-2024-19
+  topic: gs-st-days-awards
+  sources:
+  - code: EIPED-2024
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    As per judgement of the Supreme Court of India, which of the following constitutes the basic structure of the Indian Constitution?
+
+    (i). Federalism
+    (ii). Social justice
+    (iii). Fundamental Duties
+    (iv). Freedom and dignity of the individual
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: (i) and (iii) are correct
+  - label: B
+    md: (ii), (iii) and (iv) are correct
+  - label: C
+    md: (i), (ii) and (iv) are correct
+    correct: true
+  - label: D
+    md: Only (ii) and (iv) are correct
+  solution: |
+    **Idea:** the basic structure doctrine began with *Kesavananda Bharati* (1973); later cases added more features.
+
+    **Steps:** federalism (*S. R. Bommai*, 1994), social justice (*Indra Sawhney*, 1992) and the freedom and dignity of the individual (*Kesavananda*) have all been named part of the basic structure. Fundamental Duties (Part IVA, added in 1976) have not. So **(C)**.
+- key: eiped-2024-21
+  topic: gs-st-days-awards
+  sources:
+  - code: EIPED-2024
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following statements with regard to the Constitution of India are correct?
+
+    (i). The 4th Schedule of the Constitution deals with allocation of seats in the Council of States.
+    (ii). The 6th Schedule deals with provisions relating to the administration of tribal areas in some States.
+    (iii). The 7th Schedule deals with special status for the States of Nagaland and Jammu and Kashmir.
+    (iv). The 10th Schedule deals with and elaborates Fundamental Duties of citizens.
+
+    Select the correct answer from the codes given below.
+  options:
+  - label: A
+    md: (ii) and (iv) are correct
+  - label: B
+    md: (iii) and (iv) are correct
+  - label: C
+    md: (i) and (ii) are correct
+    correct: true
+  - label: D
+    md: (ii) and (iii) are correct
+  solution: |
+    **Steps:** 4th Schedule: seats of states and UTs in the Rajya Sabha (Council of States), true. 6th Schedule: tribal areas of Assam, Meghalaya, Tripura and Mizoram, true. 7th Schedule: the Union, State and Concurrent Lists, so (iii) is false. 10th Schedule: anti-defection law, so (iv) is false. So **(C)**.
+- key: eiped-2024-22
+  topic: gs-st-science
+  sources:
+  - code: EIPED-2024
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Consider the following statements regarding the RESET programme of the Government of India:
+
+    (i). It aims to empower the rural youth.
+    (ii). It aims to empower the retired government employees.
+    (iii). It aims to rehabilitate drug-addicted persons.
+    (iv). It aims to empower retired sportspersons.
+
+    Select the correct statement from the codes given below.
+  options:
+  - label: A
+    md: (i) and (iii)
+  - label: B
+    md: (ii) and (iv)
+  - label: C
+    md: Only (iii)
+  - label: D
+    md: Only (iv)
+    correct: true
+  solution: |
+    **Idea:** RESET stands for Retired Sportsperson Empowerment Training, launched by the Union Sports Ministry on 29 August 2024 (National Sports Day).
+
+    **Steps:** it trains retired sportspersons for new careers (coaching, sports management and similar roles), so only (iv) **(D)**.
+- key: eiped-2024-26
+  topic: gs-st-everyday-science
+  sources:
+  - code: EIPED-2024
+    q: '26'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Identify the most appropriate substance that can be added to the given list from the codes given below:
+
+    carbon dioxide, methane, nitrous oxide, CFC-12, ___
+  options:
+  - label: A
+    md: acetic acid
+  - label: B
+    md: xenon dioxide
+  - label: C
+    md: formaldehyde
+  - label: D
+    md: HFC-23
+    correct: true
+  solution: |
+    **Idea:** the list is of greenhouse gases.
+
+    **Steps:** HFC-23 (trifluoromethane) is a very strong greenhouse gas, covered by the Kyoto Protocol and the Kigali Amendment **(D)**. The others are not greenhouse gases of this group.

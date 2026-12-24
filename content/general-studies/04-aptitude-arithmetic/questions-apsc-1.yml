@@ -1,0 +1,61 @@
+# APSC EI/PED 2024 paper (Q1-Q30, General Studies part) questions of this chapter.
+# No official answer key in hand: answers are our own, with news facts checked against official sources (status UNVERIFIED).
+- key: eiped-2024-27
+  topic: gs-apt-basics
+  sources:
+  - code: EIPED-2024
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The combined age of four persons is 80 years at present. What was the combined age of the same four persons 3 years ago?
+  options:
+  - label: A
+    md: 77 years
+  - label: B
+    md: 74 years
+  - label: C
+    md: 71 years
+  - label: D
+    md: 68 years
+    correct: true
+  solution: |
+    **Idea:** each person was 3 years younger.
+
+    **Steps:** $80 - 4 \times 3 = 68$ years **(D)**.
+
+    **Trap:** (A) takes 3 years off only once.
+- key: eiped-2024-28
+  topic: gs-apt-work
+  sources:
+  - code: EIPED-2024
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    Naren can type 100 pages in 10 hours, Rani can do the same work in 15 hours. Both Naren and Rani work together for 5 hours. The remaining job was done by Rakhi in 2 hours. If Naren and Rani got ₹2,400 for the whole work, how much did Rakhi get for the work done by her?
+  options:
+  - label: A
+    md: ₹300
+  - label: B
+    md: ₹400
+    correct: true
+  - label: C
+    md: ₹500
+  - label: D
+    md: ₹600
+  solution: |
+    **Idea:** pay is shared in proportion to the work done. Read ₹2,400 as the pay for the whole job.
+
+    **Steps:**
+    1. Together Naren and Rani do $\dfrac{1}{10} + \dfrac{1}{15} = \dfrac{1}{6}$ of the job per hour, so in 5 hours they do $\dfrac56$.
+    2. Rakhi does the remaining $\dfrac16$.
+    3. Her share $= \dfrac16 \times 2400 = ₹400$ **(B)**.

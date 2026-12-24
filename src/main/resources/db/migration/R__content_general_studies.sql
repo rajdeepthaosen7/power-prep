@@ -8,6 +8,7 @@ BEGIN
 INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCLGS-2023', 'STATE', 'AEGCLGS', 2023, 'APSC AEGCL Assistant Manager 2023, Paper II (General Studies)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCLGS-2023', 'STATE', 'APDCLGS', 2023, 'APSC APDCL Assistant Manager 2023, Paper II (General Studies)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCLGS-2023', 'STATE', 'APGCLGS', 2023, 'APSC APGCL Assistant Manager 2023, Paper II (General Studies)') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Emotional intelligence and psychology', 'emotional-intelligence', 1, 'Emotion, mood and the emotional brain; ability, trait and mixed EI models (Mayer-Salovey, Petrides, Goleman, Bar-On, Genos); criticism and measures of EI; intelligence and personality; personality disorders and the autism spectrum; EQ in relationships and at work; improving EI.', 'Emotional intelligence') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'English grammar and sentence skills', 'english-grammar', 2, 'Agreement and tenses, conditionals and mood, voice and narration, prepositions and phrasal verbs; sentence completion, improvement, error spotting, rearranging and transformation; nouns, articles, pronouns and confusing words; comprehension, cloze, instructions, verbal deduction and word groups.', 'English') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
@@ -28068,6 +28069,84 @@ A lady''s man
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-en-idioms');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-apt-basics';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The combined age of four persons is 80 years at present. What was the combined age of the same four persons 3 years ago?', 'The combined age of four persons is 80 years at present. What was the combined age of the same four persons 3 years ago?
+', '**Idea:** each person was 3 years younger.
+
+**Steps:** $80 - 4 \times 3 = 68$ years **(D)**.
+
+**Trap:** (A) takes 3 years off only once.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The combined age of four persons is 80 years at present. What was the combined age of the same four persons 3 years ago?'), stem_md = 'The combined age of four persons is 80 years at present. What was the combined age of the same four persons 3 years ago?
+', solution_md = '**Idea:** each person was 3 years younger.
+
+**Steps:** $80 - 4 \times 3 = 68$ years **(D)**.
+
+**Trap:** (A) takes 3 years off only once.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '77 years', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '74 years', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '71 years', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '68 years', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-apt-basics');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-apt-work';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Naren can type 100 pages in 10 hours, Rani can do the same work in 15 hours. Both Naren and Rani work together for 5 hours. The remaining job was done by...', 'Naren can type 100 pages in 10 hours, Rani can do the same work in 15 hours. Both Naren and Rani work together for 5 hours. The remaining job was done by Rakhi in 2 hours. If Naren and Rani got ₹2,400 for the whole work, how much did Rakhi get for the work done by her?
+', '**Idea:** pay is shared in proportion to the work done. Read ₹2,400 as the pay for the whole job.
+
+**Steps:**
+1. Together Naren and Rani do $\dfrac{1}{10} + \dfrac{1}{15} = \dfrac{1}{6}$ of the job per hour, so in 5 hours they do $\dfrac56$.
+2. Rakhi does the remaining $\dfrac16$.
+3. Her share $= \dfrac16 \times 2400 = ₹400$ **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Naren can type 100 pages in 10 hours, Rani can do the same work in 15 hours. Both Naren and Rani work together for 5 hours. The remaining job was done by...'), stem_md = 'Naren can type 100 pages in 10 hours, Rani can do the same work in 15 hours. Both Naren and Rani work together for 5 hours. The remaining job was done by Rakhi in 2 hours. If Naren and Rani got ₹2,400 for the whole work, how much did Rakhi get for the work done by her?
+', solution_md = '**Idea:** pay is shared in proportion to the work done. Read ₹2,400 as the pay for the whole job.
+
+**Steps:**
+1. Together Naren and Rani do $\dfrac{1}{10} + \dfrac{1}{15} = \dfrac{1}{6}$ of the job per hour, so in 5 hours they do $\dfrac56$.
+2. Rakhi does the remaining $\dfrac16$.
+3. Her share $= \dfrac16 \times 2400 = ₹400$ **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '₹300', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '₹400', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '₹500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '₹600', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-apt-work');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-apt-speed';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-1';
   IF qid IS NULL THEN
@@ -30591,6 +30670,230 @@ A lady''s man
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-apt-numbers');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-re-logic';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-23';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '23')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the midterm examination, Rabin and Rubul scored more than Haren. Paban scored more than Rubul in the same examination. Based on the above information,...', 'In the midterm examination, Rabin and Rubul scored more than Haren. Paban scored more than Rubul in the same examination. Based on the above information, one concludes that among Rabin, Rubul, Haren and Paban, Haren''s score is the lowest.
+
+Identify the nature of the conclusion.
+', '**Steps:** Rabin > Haren and Rubul > Haren. Paban > Rubul > Haren. So all three scored more than Haren, and Haren is the lowest: the conclusion is true **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-23', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the midterm examination, Rabin and Rubul scored more than Haren. Paban scored more than Rubul in the same examination. Based on the above information,...'), stem_md = 'In the midterm examination, Rabin and Rubul scored more than Haren. Paban scored more than Rubul in the same examination. Based on the above information, one concludes that among Rabin, Rubul, Haren and Paban, Haren''s score is the lowest.
+
+Identify the nature of the conclusion.
+', solution_md = '**Steps:** Rabin > Haren and Rubul > Haren. Paban > Rubul > Haren. So all three scored more than Haren, and Haren is the lowest: the conclusion is true **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('23');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'The conclusion is true', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'The conclusion is false', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The conclusion is uncertain', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Data are not sufficient to arrive at a conclusion', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-logic');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-re-logic';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-24';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '24')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements: (i). While going out for morning walk, Mr. Bhuyan took the umbrella with him after checking the weather report. (ii)....', 'Consider the following statements:
+
+(i). While going out for morning walk, Mr. Bhuyan took the umbrella with him after checking the weather report.
+(ii). Anticipating a traffic congestion on account of the scheduled protest rally of the local trade union, Mr. Gupta decided to leave the office early.
+(iii). Mr. Borah bought a particular brand of smartphone after referring to several favourable reviews posted by satisfied customers.
+(iv). Mr. Das usually buys lottery tickets on Sunday because one of his close friends had told him that Sunday is his lucky day.
+
+Identify the speculative activity from those narrated above from the codes given below.
+', '**Idea:** a speculative act rests on a guess with no evidence behind it.
+
+**Steps:** (i), (ii) and (iii) are based on information (a weather report, a known rally, reviews). Buying lottery tickets because a friend called Sunday a lucky day rests on no evidence at all **(D)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-24', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements: (i). While going out for morning walk, Mr. Bhuyan took the umbrella with him after checking the weather report. (ii)....'), stem_md = 'Consider the following statements:
+
+(i). While going out for morning walk, Mr. Bhuyan took the umbrella with him after checking the weather report.
+(ii). Anticipating a traffic congestion on account of the scheduled protest rally of the local trade union, Mr. Gupta decided to leave the office early.
+(iii). Mr. Borah bought a particular brand of smartphone after referring to several favourable reviews posted by satisfied customers.
+(iv). Mr. Das usually buys lottery tickets on Sunday because one of his close friends had told him that Sunday is his lucky day.
+
+Identify the speculative activity from those narrated above from the codes given below.
+', solution_md = '**Idea:** a speculative act rests on a guess with no evidence behind it.
+
+**Steps:** (i), (ii) and (iii) are based on information (a weather report, a known rally, reviews). Buying lottery tickets because a friend called Sunday a lucky day rests on no evidence at all **(D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(ii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(iv)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-logic');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-re-series';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-25';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '25')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Identify the missing letter from the codes given below: | P | M | J | |---|---|---| | Y | V | S | | H | E | ? |', 'Identify the missing letter from the codes given below:
+
+| P | M | J |
+|---|---|---|
+| Y | V | S |
+| H | E | ? |
+', '**Idea:** look at the letter positions in each row.
+
+**Steps:** P(16) → M(13) → J(10) and Y(25) → V(22) → S(19): each step goes back 3. H(8) → E(5) → B(2). The missing letter is **B (B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-25', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Identify the missing letter from the codes given below: | P | M | J | |---|---|---| | Y | V | S | | H | E | ? |'), stem_md = 'Identify the missing letter from the codes given below:
+
+| P | M | J |
+|---|---|---|
+| Y | V | S |
+| H | E | ? |
+', solution_md = '**Idea:** look at the letter positions in each row.
+
+**Steps:** P(16) → M(13) → J(10) and Y(25) → V(22) → S(19): each step goes back 3. H(8) → E(5) → B(2). The missing letter is **B (B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'B', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'C', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'D', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-series');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-re-logic';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-29';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '29')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'There are twenty people working in an office. The first group of five people works between 8 AM and 2 PM. The second group of ten people works between 10 AM...', 'There are twenty people working in an office. The first group of five people works between 8 AM and 2 PM. The second group of ten people works between 10 AM to 4 PM. The third group of five people works between 12 noon to 6 PM. There are three computers in the office which all employees frequently use. During which of the following hours, the computers are likely to be used most?
+', '**Idea:** the computers are busiest when the most people are in the office.
+
+**Steps:** from 12 noon to 2 PM all three groups overlap, so all 20 people are present **(B)**. From 2 PM to 4 PM only the second and third groups (15 people) are there.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-29', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'There are twenty people working in an office. The first group of five people works between 8 AM and 2 PM. The second group of ten people works between 10 AM...'), stem_md = 'There are twenty people working in an office. The first group of five people works between 8 AM and 2 PM. The second group of ten people works between 10 AM to 4 PM. The third group of five people works between 12 noon to 6 PM. There are three computers in the office which all employees frequently use. During which of the following hours, the computers are likely to be used most?
+', solution_md = '**Idea:** the computers are busiest when the most people are in the office.
+
+**Steps:** from 12 noon to 2 PM all three groups overlap, so all 20 people are present **(B)**. From 2 PM to 4 PM only the second and third groups (15 people) are there.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('29');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 PM to 3 PM', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '12 noon to 2 PM', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2 PM to 4 PM', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Cannot be ascertained', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-logic');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-re-logic';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-30';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '30')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Read the following statements and conclusions carefully. Select the set of conclusions which logically follows from the given statements. Choose the correct...', 'Read the following statements and conclusions carefully. Select the set of conclusions which logically follows from the given statements. Choose the correct option from the codes given below:
+
+Statements:
+1. Some cubes are squares.
+2. All squares are circles.
+
+Conclusions:
+(a) All cubes are circles.
+(b) Some circles are cubes.
+(c) Some circles are squares.
+(d) All squares are cubes.
+', '**Idea:** use Venn diagrams.
+
+**Steps:**
+1. The cubes that are squares are also circles, so some circles are cubes: (b) follows.
+2. All squares are circles, so some circles are squares: (c) follows.
+3. Nothing says all cubes are squares or all squares are cubes, so (a) and (d) do not follow.
+
+So **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-30', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Read the following statements and conclusions carefully. Select the set of conclusions which logically follows from the given statements. Choose the correct...'), stem_md = 'Read the following statements and conclusions carefully. Select the set of conclusions which logically follows from the given statements. Choose the correct option from the codes given below:
+
+Statements:
+1. Some cubes are squares.
+2. All squares are circles.
+
+Conclusions:
+(a) All cubes are circles.
+(b) Some circles are cubes.
+(c) Some circles are squares.
+(d) All squares are cubes.
+', solution_md = '**Idea:** use Venn diagrams.
+
+**Steps:**
+1. The cubes that are squares are also circles, so some circles are cubes: (b) follows.
+2. All squares are circles, so some circles are squares: (c) follows.
+3. Nothing says all cubes are squares or all squares are cubes, so (a) and (d) do not follow.
+
+So **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('30');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Only conclusion (a) follows', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Conclusions (a), (b) and (c) follow', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Only conclusions (b) and (c) follow', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Conclusions (c) and (d) follow', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-logic');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-re-series';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-6';
@@ -33773,6 +34076,350 @@ Which statement must be true?
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-logic');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-schemes';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-4';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '4')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements regarding ''Mission Basundhara'' launched by the Government of Assam: (i). It is a flagship programme launched by the...', 'Consider the following statements regarding ''Mission Basundhara'' launched by the Government of Assam:
+
+(i). It is a flagship programme launched by the Revenue and Disaster Management Department.
+(ii). Its aim is to ensure employment generation in the State.
+(iii). It aims to make land revenue services more accessible to citizens.
+(iv). It is a programme designed to ensure sustainable development of the tea gardens.
+
+Select the correct answer from the codes given below.
+', '**Idea:** Mission Basundhara (launched in 2021, with Basundhara 2.0 and 3.0 later) is the Revenue and Disaster Management Department''s drive to clear land-record work.
+
+**Steps:** it lets people apply online for land services such as mutation, partition, conversion and settlement, so (i) and (iii) are true **(B)**. It is not an employment or tea-garden programme.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-4', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding ''Mission Basundhara'' launched by the Government of Assam: (i). It is a flagship programme launched by the...'), stem_md = 'Consider the following statements regarding ''Mission Basundhara'' launched by the Government of Assam:
+
+(i). It is a flagship programme launched by the Revenue and Disaster Management Department.
+(ii). Its aim is to ensure employment generation in the State.
+(iii). It aims to make land revenue services more accessible to citizens.
+(iv). It is a programme designed to ensure sustainable development of the tea gardens.
+
+Select the correct answer from the codes given below.
+', solution_md = '**Idea:** Mission Basundhara (launched in 2021, with Basundhara 2.0 and 3.0 later) is the Revenue and Disaster Management Department''s drive to clear land-record work.
+
+**Steps:** it lets people apply online for land services such as mutation, partition, conversion and settlement, so (i) and (iii) are true **(B)**. It is not an employment or tea-garden programme.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('4');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i) and (ii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(i) and (iii) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(ii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(i) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-schemes');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-after-1947';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-6';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '6')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following statements is/are not correct with regard to National Register of Citizens, Assam: (i). The present NRC has its root in the Assam...', 'Which of the following statements is/are **not correct** with regard to National Register of Citizens, Assam:
+
+(i). The present NRC has its root in the Assam Accord signed in the year 1985.
+(ii). The NRC is a list of all the legal citizens of Assam.
+(iii). NRC updation basically means the process of enlisting the names of citizens based on Electoral Rolls up to 1971 and 1951 NRC.
+(iv). The NRC is governed by the National Register of Citizens Act, 1985.
+
+Select the statement/statements which is/are **not correct**.
+', '**Idea:** the NRC update in Assam follows the Assam Accord''s cut-off date of 24 March 1971, using the 1951 NRC and electoral rolls up to 1971 as "legacy data".
+
+**Steps:** (i), (ii) and (iii) describe it correctly. There is no "National Register of Citizens Act, 1985": the NRC works under the Citizenship Act, 1955 and the Citizenship (Registration of Citizens and Issue of National Identity Cards) Rules, 2003. So only (iv) is not correct **(D)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-6', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements is/are not correct with regard to National Register of Citizens, Assam: (i). The present NRC has its root in the Assam...'), stem_md = 'Which of the following statements is/are **not correct** with regard to National Register of Citizens, Assam:
+
+(i). The present NRC has its root in the Assam Accord signed in the year 1985.
+(ii). The NRC is a list of all the legal citizens of Assam.
+(iii). NRC updation basically means the process of enlisting the names of citizens based on Electoral Rolls up to 1971 and 1951 NRC.
+(iv). The NRC is governed by the National Register of Citizens Act, 1985.
+
+Select the statement/statements which is/are **not correct**.
+', solution_md = '**Idea:** the NRC update in Assam follows the Assam Accord''s cut-off date of 24 March 1971, using the 1951 NRC and electoral rolls up to 1971 as "legacy data".
+
+**Steps:** (i), (ii) and (iii) describe it correctly. There is no "National Register of Citizens Act, 1985": the NRC works under the Citizenship Act, 1955 and the Citizenship (Registration of Citizens and Issue of National Identity Cards) Rules, 2003. So only (iv) is not correct **(D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i) only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(iii) and (iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i) and (iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(iv) only', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-after-1947');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-ca-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-7';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '7')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the pairs given below and choose the correct match from the codes given below: | Names (Sportsperson) | Sports associated with | |---|---| | (a)...', 'Match the pairs given below and choose the correct match from the codes given below:
+
+| Names (Sportsperson) | Sports associated with |
+|---|---|
+| (a) Jamuna Boro | (i) Cricket |
+| (b) Nayanmoni Saikia | (ii) Boxing |
+| (c) Jintimani Kalita | (iii) Athletics |
+| (d) Amlan Borgohain | (iv) Lawn Ball |
+', '**Idea:** four sportspersons from Assam.
+
+**Steps:** Jamuna Boro is a boxer (world championship medallist); Nayanmoni Saikia won gold in women''s fours lawn bowls at the 2022 Commonwealth Games; Jintimani Kalita is a cricketer (Assam, Mumbai Indians in the WPL); Amlan Borgohain is a sprinter (athletics). So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-7', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the pairs given below and choose the correct match from the codes given below: | Names (Sportsperson) | Sports associated with | |---|---| | (a)...'), stem_md = 'Match the pairs given below and choose the correct match from the codes given below:
+
+| Names (Sportsperson) | Sports associated with |
+|---|---|
+| (a) Jamuna Boro | (i) Cricket |
+| (b) Nayanmoni Saikia | (ii) Boxing |
+| (c) Jintimani Kalita | (iii) Athletics |
+| (d) Amlan Borgohain | (iv) Lawn Ball |
+', solution_md = '**Idea:** four sportspersons from Assam.
+
+**Steps:** Jamuna Boro is a boxer (world championship medallist); Nayanmoni Saikia won gold in women''s fours lawn bowls at the 2022 Commonwealth Games; Jintimani Kalita is a cricketer (Assam, Mumbai Indians in the WPL); Amlan Borgohain is a sprinter (athletics). So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('7');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(a)-(ii), (b)-(i), (c)-(iv), (d)-(iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(a)-(iii), (b)-(i), (c)-(iv), (d)-(ii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-ca-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-9';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '9')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'List-I gives the names of persons associated with music and List-II gives the names of musical instruments. Match List-I and List-II and select the correct...', 'List-I gives the names of persons associated with music and List-II gives the names of musical instruments. Match List-I and List-II and select the correct match from the codes given below:
+
+| List-I | List-II |
+|---|---|
+| (a) Tanmoy Bose | (i) Classical Vocalist |
+| (b) Indira P. P. Bora | (ii) Flutist |
+| (c) Prabhat Sharma | (iii) Tabla |
+| (d) Parween Sultana | (iv) Classical Dance |
+', '**Idea:** match each artist with the art they are known for.
+
+**Steps:** Tanmoy Bose is a tabla player; Indira P. P. Bora is a classical dancer (Sattriya and Bharatanatyam); Prabhat Sharma is a flautist from Assam; Parween Sultana is a Hindustani classical vocalist born in Nagaon, Assam. So **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-9', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'List-I gives the names of persons associated with music and List-II gives the names of musical instruments. Match List-I and List-II and select the correct...'), stem_md = 'List-I gives the names of persons associated with music and List-II gives the names of musical instruments. Match List-I and List-II and select the correct match from the codes given below:
+
+| List-I | List-II |
+|---|---|
+| (a) Tanmoy Bose | (i) Classical Vocalist |
+| (b) Indira P. P. Bora | (ii) Flutist |
+| (c) Prabhat Sharma | (iii) Tabla |
+| (d) Parween Sultana | (iv) Classical Dance |
+', solution_md = '**Idea:** match each artist with the art they are known for.
+
+**Steps:** Tanmoy Bose is a tabla player; Indira P. P. Bora is a classical dancer (Sattriya and Bharatanatyam); Prabhat Sharma is a flautist from Assam; Parween Sultana is a Hindustani classical vocalist born in Nagaon, Assam. So **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('9');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(a)-(iii), (b)-(iv), (c)-(ii), (d)-(i)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(a)-(ii), (b)-(iii), (c)-(iv), (d)-(i)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-10';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '10')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following awards were conferred on Dr. Bhupen Hazarika? (i). Dada Saheb Phalke Award (ii). Bharat Ratna (iii). Padma Bhushan (iv). Padma...', 'Which of the following awards were conferred on Dr. Bhupen Hazarika?
+
+(i). Dada Saheb Phalke Award
+(ii). Bharat Ratna
+(iii). Padma Bhushan
+(iv). Padma Vibhushan
+
+Select the correct answer from the codes given below.
+', '**Idea:** Bhupen Hazarika (1926-2011), the bard of the Brahmaputra.
+
+**Steps:** he received the Dadasaheb Phalke Award (1992), the Padma Bhushan (2001), the Padma Vibhushan (2012, after his death) and the Bharat Ratna (2019). All four **(D)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-10', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following awards were conferred on Dr. Bhupen Hazarika? (i). Dada Saheb Phalke Award (ii). Bharat Ratna (iii). Padma Bhushan (iv). Padma...'), stem_md = 'Which of the following awards were conferred on Dr. Bhupen Hazarika?
+
+(i). Dada Saheb Phalke Award
+(ii). Bharat Ratna
+(iii). Padma Bhushan
+(iv). Padma Vibhushan
+
+Select the correct answer from the codes given below.
+', solution_md = '**Idea:** Bhupen Hazarika (1926-2011), the bard of the Brahmaputra.
+
+**Steps:** he received the Dadasaheb Phalke Award (1992), the Padma Bhushan (2001), the Padma Vibhushan (2012, after his death) and the Bharat Ratna (2019). All four **(D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('10');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i), (ii) and (iii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(i), (ii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(ii), (iii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-literature';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-15';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '15')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Assamese language has been declared as a Dhrupadi language. Consequent to this declaration, the Union Government is required to (i). offer financial grant...', 'Assamese language has been declared as a Dhrupadi language. Consequent to this declaration, the Union Government is required to
+
+(i). offer financial grant to universities in other countries to open study centres to popularize the language
+(ii). institute professional chair in all central universities
+(iii). institute two international awards in the language
+(iv). take necessary steps to provide safeguard to the language
+
+Select the correct answer from the codes given below.
+', '**Idea:** "Dhrupadi" means classical. Assamese, with Marathi, Pali, Prakrit and Bengali, was declared a classical language on 3 October 2024.
+
+**Steps:**
+1. The Ministry of Education''s list of benefits: two major international awards every year for eminent scholars, a Centre of Excellence for studies in the language, and professional chairs for classical languages in central universities. So (ii) and (iii) are true.
+2. Grants to foreign universities (i) are not part of the scheme, so every option with (i) is out. That leaves **(B)**, which reads (iv) as the general duty to protect and promote the language.
+
+**Note:** (iv) is not one of the listed benefits in so many words; (B) is the only option without the false statement (i).
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-15', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assamese language has been declared as a Dhrupadi language. Consequent to this declaration, the Union Government is required to (i). offer financial grant...'), stem_md = 'Assamese language has been declared as a Dhrupadi language. Consequent to this declaration, the Union Government is required to
+
+(i). offer financial grant to universities in other countries to open study centres to popularize the language
+(ii). institute professional chair in all central universities
+(iii). institute two international awards in the language
+(iv). take necessary steps to provide safeguard to the language
+
+Select the correct answer from the codes given below.
+', solution_md = '**Idea:** "Dhrupadi" means classical. Assamese, with Marathi, Pali, Prakrit and Bengali, was declared a classical language on 3 October 2024.
+
+**Steps:**
+1. The Ministry of Education''s list of benefits: two major international awards every year for eminent scholars, a Centre of Excellence for studies in the language, and professional chairs for classical languages in central universities. So (ii) and (iii) are true.
+2. Grants to foreign universities (i) are not part of the scheme, so every option with (i) is out. That leaves **(B)**, which reads (iv) as the general duty to protect and promote the language.
+
+**Note:** (iv) is not one of the listed benefits in so many words; (B) is the only option without the false statement (i).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('15');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i), (ii) and (iii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(ii), (iii) and (iv) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i), (iii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-literature');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-schemes';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-20';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '20')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements and select the statement/statements which is/are not correct: (i). e-Prastuti is a project by the National Information...', 'Consider the following statements and select the statement/statements which is/are **not correct**:
+
+(i). e-Prastuti is a project by the National Information Centre, Assam, to standardize and digitize Government Websites and public administration system.
+(ii). e-Prastuti ensures uniformity in all Assam Government Websites.
+(iii). e-Prastuti ensures consistent, accurate and updated content in the Government Websites.
+(iv). e-Prastuti ensures upgradation of Website development skills of Government employees through training and workshop.
+', '**Idea:** ePrastuti is the Government of Assam''s flagship project to standardise the websites of all its departments, districts and bodies on one website framework (nodal department: Information Technology; built by NIC Assam).
+
+**Steps:**
+1. Uniform websites (ii), regularly updated content (iii) and training of master trainers and content managers through workshops (iv) are what the project''s own guidelines describe.
+2. (i) is the odd one out: it is a state government project about websites, not a project to digitise the public administration system. So only (i) is not correct **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-20', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements and select the statement/statements which is/are not correct: (i). e-Prastuti is a project by the National Information...'), stem_md = 'Consider the following statements and select the statement/statements which is/are **not correct**:
+
+(i). e-Prastuti is a project by the National Information Centre, Assam, to standardize and digitize Government Websites and public administration system.
+(ii). e-Prastuti ensures uniformity in all Assam Government Websites.
+(iii). e-Prastuti ensures consistent, accurate and updated content in the Government Websites.
+(iv). e-Prastuti ensures upgradation of Website development skills of Government employees through training and workshop.
+', solution_md = '**Idea:** ePrastuti is the Government of Assam''s flagship project to standardise the websites of all its departments, districts and bodies on one website framework (nodal department: Information Technology; built by NIC Assam).
+
+**Steps:**
+1. Uniform websites (ii), regularly updated content (iii) and training of master trainers and content managers through workshops (iv) are what the project''s own guidelines describe.
+2. (i) is the odd one out: it is a state government project about websites, not a project to digitise the public administration system. So only (i) is not correct **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('20');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Only (i)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Only (i) and (ii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i), (ii) and (iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(ii), (iii) and (iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-schemes');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-tea-1857';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-56';
@@ -57211,6 +57858,772 @@ Which are correct?
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-ca-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-1';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '1')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements regarding the Vigyan Dhara Scheme of the Government of India: (i). It aims to enhance the S & T infrastructure by...', 'Consider the following statements regarding the Vigyan Dhara Scheme of the Government of India:
+
+(i). It aims to enhance the S & T infrastructure by fostering well-equipped R & D laboratory in academic institutions.
+(ii). It aims to promote research in key areas such as sustainable energy, water and other critical sectors.
+(iii). It aims to enhance the participation of women in the field of S & T, with the goal of achieving gender parity in Science, Technology and Innovation (STI).
+(iv). It aims to reinforce innovation at all levels, from school education to industry and startups.
+
+Select the correct answer from the codes given below.
+', '**Idea:** Vigyan Dhara (approved by the Union Cabinet in August 2024) merges three older Department of Science and Technology schemes: institution and human capacity building, research and development, and innovation and technology deployment.
+
+**Steps:** the government''s own description (PIB, 24 Aug 2024) lists all four aims: well-equipped R&D labs in academic institutions, research in areas such as sustainable energy and water, focused steps for women''s participation with the goal of gender parity in STI, and innovation from school level to industry and startups. So all four are correct **(D)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-1', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding the Vigyan Dhara Scheme of the Government of India: (i). It aims to enhance the S & T infrastructure by...'), stem_md = 'Consider the following statements regarding the Vigyan Dhara Scheme of the Government of India:
+
+(i). It aims to enhance the S & T infrastructure by fostering well-equipped R & D laboratory in academic institutions.
+(ii). It aims to promote research in key areas such as sustainable energy, water and other critical sectors.
+(iii). It aims to enhance the participation of women in the field of S & T, with the goal of achieving gender parity in Science, Technology and Innovation (STI).
+(iv). It aims to reinforce innovation at all levels, from school education to industry and startups.
+
+Select the correct answer from the codes given below.
+', solution_md = '**Idea:** Vigyan Dhara (approved by the Union Cabinet in August 2024) merges three older Department of Science and Technology schemes: institution and human capacity building, research and development, and innovation and technology deployment.
+
+**Steps:** the government''s own description (PIB, 24 Aug 2024) lists all four aims: well-equipped R&D labs in academic institutions, research in areas such as sustainable energy and water, focused steps for women''s participation with the goal of gender parity in STI, and innovation from school level to industry and startups. So all four are correct **(D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('1');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i) and (ii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(ii) and (iii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(ii), (iii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All statements are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-2';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '2')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements in connection with India''s participation and achievements in the Paris Summer Olympics held in 2024: (i). The Indian...', 'Consider the following statements in connection with India''s participation and achievements in the Paris Summer Olympics held in 2024:
+
+(i). The Indian contingent consisted of 117 athletes.
+(ii). Indian athletes won a total of 12 medals which included 2 silver and 10 bronze.
+(iii). Manu Bhaker won the first medal for India.
+(iv). One Indian athlete was disqualified for not fulfilling the weight restrictions of an event.
+
+Select the correct answer from the codes given below.
+', '**Idea:** check each fact about Paris 2024.
+
+**Steps:**
+1. India sent 117 athletes: true.
+2. India won 6 medals (1 silver, Neeraj Chopra in javelin, and 5 bronze), not 12: false.
+3. Manu Bhaker''s bronze in the 10 m air pistol was India''s first medal of the Games: true.
+4. Wrestler Vinesh Phogat was disqualified before the 50 kg final for being 100 g over the weight limit: true.
+
+So (i), (iii) and (iv) **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-2', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements in connection with India''s participation and achievements in the Paris Summer Olympics held in 2024: (i). The Indian...'), stem_md = 'Consider the following statements in connection with India''s participation and achievements in the Paris Summer Olympics held in 2024:
+
+(i). The Indian contingent consisted of 117 athletes.
+(ii). Indian athletes won a total of 12 medals which included 2 silver and 10 bronze.
+(iii). Manu Bhaker won the first medal for India.
+(iv). One Indian athlete was disqualified for not fulfilling the weight restrictions of an event.
+
+Select the correct answer from the codes given below.
+', solution_md = '**Idea:** check each fact about Paris 2024.
+
+**Steps:**
+1. India sent 117 athletes: true.
+2. India won 6 medals (1 silver, Neeraj Chopra in javelin, and 5 bronze), not 12: false.
+3. Manu Bhaker''s bronze in the 10 m air pistol was India''s first medal of the Games: true.
+4. Wrestler Vinesh Phogat was disqualified before the 50 kg final for being 100 g over the weight limit: true.
+
+So (i), (iii) and (iv) **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('2');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i), (ii) and (iii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(ii), (iii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i), (iii) and (iv) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All statements are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-3';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '3')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which one of the following statements is correct regarding RHUMI-1?', 'Which one of the following statements is correct regarding RHUMI-1?
+', '**Idea:** RHUMI-1 was launched on 24 August 2024 from Thiruvidandhai near Chennai by the Chennai start-up Space Zone India with the Martin Group.
+
+**Steps:** it is India''s first reusable hybrid rocket (it burns a mix of solid and liquid propellants and its parts are recovered by parachute) **(A)**. India''s fast breeder reactor is the PFBR at Kalpakkam; the light tank is Zorawar.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-3', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements is correct regarding RHUMI-1?'), stem_md = 'Which one of the following statements is correct regarding RHUMI-1?
+', solution_md = '**Idea:** RHUMI-1 was launched on 24 August 2024 from Thiruvidandhai near Chennai by the Chennai start-up Space Zone India with the Martin Group.
+
+**Steps:** it is India''s first reusable hybrid rocket (it burns a mix of solid and liquid propellants and its parts are recovered by parachute) **(A)**. India''s fast breeder reactor is the PFBR at Kalpakkam; the light tank is Zorawar.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '3', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('3');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It is the first reusable hybrid rocket launched by India.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It is India''s first fast breeder nuclear reactor.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'It is the name of India''s first indigenously built submarine.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It is a lightweight tank designed and fabricated by DRDO for the Indian army.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-5';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '5')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements regarding the ''Action Plan for Introduction of Cheetah'' in India: (i). The first batch of 8 cheetahs was received from...', 'Consider the following statements regarding the ''Action Plan for Introduction of Cheetah'' in India:
+
+(i). The first batch of 8 cheetahs was received from Namibia.
+(ii). The second batch of 20 cheetahs will be procured from South Sudan.
+(iii). The first batch of cheetahs received were released in Kuno National Park.
+(iv). The second batch will be released in Manas National Park.
+
+Select the correct statements from the codes given below.
+', '**Idea:** Project Cheetah brought cheetahs back to India, 70 years after they died out here.
+
+**Steps:**
+1. The first 8 came from Namibia on 17 September 2022 and were released in Kuno National Park, Madhya Pradesh: (i) and (iii) true.
+2. The second batch of 12 came from South Africa in February 2023 (not 20 from South Sudan), also to Kuno; the next site is Gandhi Sagar Wildlife Sanctuary, not Manas: (ii) and (iv) false.
+
+So **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-5', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding the ''Action Plan for Introduction of Cheetah'' in India: (i). The first batch of 8 cheetahs was received from...'), stem_md = 'Consider the following statements regarding the ''Action Plan for Introduction of Cheetah'' in India:
+
+(i). The first batch of 8 cheetahs was received from Namibia.
+(ii). The second batch of 20 cheetahs will be procured from South Sudan.
+(iii). The first batch of cheetahs received were released in Kuno National Park.
+(iv). The second batch will be released in Manas National Park.
+
+Select the correct statements from the codes given below.
+', solution_md = '**Idea:** Project Cheetah brought cheetahs back to India, 70 years after they died out here.
+
+**Steps:**
+1. The first 8 came from Namibia on 17 September 2022 and were released in Kuno National Park, Madhya Pradesh: (i) and (iii) true.
+2. The second batch of 12 came from South Africa in February 2023 (not 20 from South Sudan), also to Kuno; the next site is Gandhi Sagar Wildlife Sanctuary, not Manas: (ii) and (iv) false.
+
+So **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('5');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i), (iii) and (iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(ii) and (iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i) and (iii)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(ii) and (iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-8';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '8')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements regarding the National Sports Day of India: (i). It is celebrated on 29th of September, every year. (ii). It is celebrated...', 'Consider the following statements regarding the National Sports Day of India:
+
+(i). It is celebrated on 29th of September, every year.
+(ii). It is celebrated to commemorate the birth anniversary of Major Dhyan Chand.
+(iii). It is celebrated to commemorate the birth anniversary of Milkha Singh.
+(iv). It is celebrated to commemorate the birth anniversary of Ranjitsinhji Vibhaji Jadeja.
+
+Select the correct statement/statements from the codes given below.
+', '**Idea:** National Sports Day marks the birthday of hockey player Major Dhyan Chand, born on 29 August 1905.
+
+**Steps:** it falls on 29 August, not 29 September, so (i) is false; only (ii) is true **(D)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-8', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding the National Sports Day of India: (i). It is celebrated on 29th of September, every year. (ii). It is celebrated...'), stem_md = 'Consider the following statements regarding the National Sports Day of India:
+
+(i). It is celebrated on 29th of September, every year.
+(ii). It is celebrated to commemorate the birth anniversary of Major Dhyan Chand.
+(iii). It is celebrated to commemorate the birth anniversary of Milkha Singh.
+(iv). It is celebrated to commemorate the birth anniversary of Ranjitsinhji Vibhaji Jadeja.
+
+Select the correct statement/statements from the codes given below.
+', solution_md = '**Idea:** National Sports Day marks the birthday of hockey player Major Dhyan Chand, born on 29 August 1905.
+
+**Steps:** it falls on 29 August, not 29 September, so (i) is false; only (ii) is true **(D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('8');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i) and (ii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(i) and (iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i) and (iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Only (ii)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-11';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '11')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Arrange the following events of the Indian National Movements in the correct sequence of their happening from the codes given below: (i). Formation of...', 'Arrange the following events of the Indian National Movements in the correct sequence of their happening from the codes given below:
+
+(i). Formation of Muslim League
+(ii). Cripps Mission
+(iii). Rowlatt Act
+(iv). Partition of Bengal
+', '**Idea:** put the years in order.
+
+**Steps:** Partition of Bengal 1905 → Muslim League 1906 → Rowlatt Act 1919 → Cripps Mission 1942. So (iv)-(i)-(iii)-(ii) **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-11', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange the following events of the Indian National Movements in the correct sequence of their happening from the codes given below: (i). Formation of...'), stem_md = 'Arrange the following events of the Indian National Movements in the correct sequence of their happening from the codes given below:
+
+(i). Formation of Muslim League
+(ii). Cripps Mission
+(iii). Rowlatt Act
+(iv). Partition of Bengal
+', solution_md = '**Idea:** put the years in order.
+
+**Steps:** Partition of Bengal 1905 → Muslim League 1906 → Rowlatt Act 1919 → Cripps Mission 1942. So (iv)-(i)-(iii)-(ii) **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('11');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(iv)-(iii)-(ii)-(i)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(iv)-(i)-(iii)-(ii)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i)-(iv)-(ii)-(iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(i)-(iv)-(iii)-(ii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-12';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '12')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements and select the correct answer from the codes given below: (i). The Brahmo Samaj was founded by Raja Ram Mohan Roy. (ii)....', 'Consider the following statements and select the correct answer from the codes given below:
+
+(i). The Brahmo Samaj was founded by Raja Ram Mohan Roy.
+(ii). The Arya Samaj was founded by Dr. Atmaram Pandurang.
+(iii). Prarthana Samaj was founded by Dayananda Saraswati.
+(iv). Ramkrishna Mission was founded by Swami Vivekananda.
+', '**Idea:** the names in (ii) and (iii) are swapped.
+
+**Steps:** Brahmo Samaj: Raja Ram Mohan Roy (1828). Arya Samaj: Swami Dayananda Saraswati (1875). Prarthana Samaj: Dr. Atmaram Pandurang (1867). Ramakrishna Mission: Swami Vivekananda (1897). So (i) and (iv) **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-12', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements and select the correct answer from the codes given below: (i). The Brahmo Samaj was founded by Raja Ram Mohan Roy. (ii)....'), stem_md = 'Consider the following statements and select the correct answer from the codes given below:
+
+(i). The Brahmo Samaj was founded by Raja Ram Mohan Roy.
+(ii). The Arya Samaj was founded by Dr. Atmaram Pandurang.
+(iii). Prarthana Samaj was founded by Dayananda Saraswati.
+(iv). Ramkrishna Mission was founded by Swami Vivekananda.
+', solution_md = '**Idea:** the names in (ii) and (iii) are swapped.
+
+**Steps:** Brahmo Samaj: Raja Ram Mohan Roy (1828). Arya Samaj: Swami Dayananda Saraswati (1875). Prarthana Samaj: Dr. Atmaram Pandurang (1867). Ramakrishna Mission: Swami Vivekananda (1897). So (i) and (iv) **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Only (i) is correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(i) and (iv) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(ii) and (iii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All statements are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-abbrev';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-13';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '13')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements regarding the ''Drain of Wealth Theory'': (i). This theory was put forward by Dadabhai Naoroji. (ii). Lala Lajpat Rai...', 'Consider the following statements regarding the ''Drain of Wealth Theory'':
+
+(i). This theory was put forward by Dadabhai Naoroji.
+(ii). Lala Lajpat Rai submitted this theory to the Simon Commission as an explanation of India''s poverty.
+(iii). Mahatma Gandhi launched the Swadeshi Movement to establish the truth of this theory.
+(iv). The theory highlighted how British economic policies exploited India.
+
+Select the correct answer from the codes given below.
+', '**Idea:** Dadabhai Naoroji set out the drain theory in *Poverty and Un-British Rule in India* (1901): India''s wealth flowed to Britain through home charges, salaries, pensions and profits.
+
+**Steps:** (i) and (iv) are true. Lajpat Rai did not submit it to the Simon Commission, and the Swadeshi Movement (1905) began against the Partition of Bengal, not to prove the theory. So **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-13', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding the ''Drain of Wealth Theory'': (i). This theory was put forward by Dadabhai Naoroji. (ii). Lala Lajpat Rai...'), stem_md = 'Consider the following statements regarding the ''Drain of Wealth Theory'':
+
+(i). This theory was put forward by Dadabhai Naoroji.
+(ii). Lala Lajpat Rai submitted this theory to the Simon Commission as an explanation of India''s poverty.
+(iii). Mahatma Gandhi launched the Swadeshi Movement to establish the truth of this theory.
+(iv). The theory highlighted how British economic policies exploited India.
+
+Select the correct answer from the codes given below.
+', solution_md = '**Idea:** Dadabhai Naoroji set out the drain theory in *Poverty and Un-British Rule in India* (1901): India''s wealth flowed to Britain through home charges, salaries, pensions and profits.
+
+**Steps:** (i) and (iv) are true. Lajpat Rai did not submit it to the Simon Commission, and the Swadeshi Movement (1905) began against the Partition of Bengal, not to prove the theory. So **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('13');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i), (ii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(ii) and (iii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i) and (iv) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(iii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-abbrev');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-14';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '14')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following statement/statements is/are correct? (i). Charaka Samhita deals mainly with surgery. (ii). One of the oldest palm leaf manuscripts of...', 'Which of the following statement/statements is/are correct?
+
+(i). *Charaka Samhita* deals mainly with surgery.
+(ii). One of the oldest palm leaf manuscripts of *Sushruta Samhita* is preserved at the Kaiser Library of Nepal.
+(iii). The three ''doshas'' (faults) central to Ayurveda are ''vata'' (wind), ''pitta'' (bile) and ''kapha'' (phlegm).
+
+Select the correct answer from the codes given below.
+', '**Idea:** the two classic Ayurveda texts: *Charaka Samhita* on medicine (kaya chikitsa), *Sushruta Samhita* on surgery.
+
+**Steps:** (i) is false, because surgery is Sushruta''s subject. One of the oldest surviving palm-leaf copies of the *Sushruta Samhita* is in the Kaiser Library, Kathmandu, and the three doshas are vata, pitta and kapha. So (ii) and (iii) **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-14', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statement/statements is/are correct? (i). Charaka Samhita deals mainly with surgery. (ii). One of the oldest palm leaf manuscripts of...'), stem_md = 'Which of the following statement/statements is/are correct?
+
+(i). *Charaka Samhita* deals mainly with surgery.
+(ii). One of the oldest palm leaf manuscripts of *Sushruta Samhita* is preserved at the Kaiser Library of Nepal.
+(iii). The three ''doshas'' (faults) central to Ayurveda are ''vata'' (wind), ''pitta'' (bile) and ''kapha'' (phlegm).
+
+Select the correct answer from the codes given below.
+', solution_md = '**Idea:** the two classic Ayurveda texts: *Charaka Samhita* on medicine (kaya chikitsa), *Sushruta Samhita* on surgery.
+
+**Steps:** (i) is false, because surgery is Sushruta''s subject. One of the oldest surviving palm-leaf copies of the *Sushruta Samhita* is in the Kaiser Library, Kathmandu, and the three doshas are vata, pitta and kapha. So (ii) and (iii) **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('14');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Only (i) is correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(i) and (ii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(ii) and (iii) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All statements are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-culture';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-16';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '16')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'List-I gives the names of some temples/monastries in India and List-II gives the names of places where these are situated. Match List-I and List-II and...', 'List-I gives the names of some temples/monastries in India and List-II gives the names of places where these are situated. Match List-I and List-II and select the correct match from the codes given below:
+
+| List-I (Temples/Monastries) | List-II (Places) |
+|---|---|
+| (a) Lingaraj Temple | (i) New Delhi |
+| (b) Rumtek Dharma Chakra | (ii) Bhubaneswar |
+| (c) Lakshmi Narayan Temple | (iii) Thiruvananthapuram |
+| (d) Padmanabhaswamy Temple | (iv) Gangtok |
+', '**Steps:** Lingaraj Temple: Bhubaneswar. Rumtek Dharma Chakra Centre (monastery): near Gangtok, Sikkim. Lakshmi Narayan Temple (Birla Mandir): New Delhi. Padmanabhaswamy Temple: Thiruvananthapuram. So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(D)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-16', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'List-I gives the names of some temples/monastries in India and List-II gives the names of places where these are situated. Match List-I and List-II and...'), stem_md = 'List-I gives the names of some temples/monastries in India and List-II gives the names of places where these are situated. Match List-I and List-II and select the correct match from the codes given below:
+
+| List-I (Temples/Monastries) | List-II (Places) |
+|---|---|
+| (a) Lingaraj Temple | (i) New Delhi |
+| (b) Rumtek Dharma Chakra | (ii) Bhubaneswar |
+| (c) Lakshmi Narayan Temple | (iii) Thiruvananthapuram |
+| (d) Padmanabhaswamy Temple | (iv) Gangtok |
+', solution_md = '**Steps:** Lingaraj Temple: Bhubaneswar. Rumtek Dharma Chakra Centre (monastery): near Gangtok, Sikkim. Lakshmi Narayan Temple (Birla Mandir): New Delhi. Padmanabhaswamy Temple: Thiruvananthapuram. So (a)-(ii), (b)-(iv), (c)-(i), (d)-(iii) **(D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(a)-(i), (b)-(ii), (c)-(iii), (d)-(iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(a)-(iii), (b)-(iv), (c)-(i), (d)-(ii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(a)-(iv), (b)-(i), (c)-(ii), (d)-(iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(a)-(ii), (b)-(iv), (c)-(i), (d)-(iii)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-culture');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-17';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '17')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following pairs: | Famous places | Banks of the river where situated | |---|---| | (a) Ayodhya | Ganga | | (b) Ahmedabad | Sabarmati | | (c)...', 'Consider the following pairs:
+
+| Famous places | Banks of the river where situated |
+|---|---|
+| (a) Ayodhya | Ganga |
+| (b) Ahmedabad | Sabarmati |
+| (c) Sambalpur | Mahanadi |
+| (d) Siliguri | Teesta |
+
+Which of the pairs given above is/are **incorrectly** matched?
+', '**Idea:** check each city''s river.
+
+**Steps:** Ayodhya stands on the Sarayu (Ghaghara), not the Ganga, so (a) is wrong. Ahmedabad is on the Sabarmati and Sambalpur on the Mahanadi. So **(A)**.
+
+**Note:** strictly, Siliguri lies on the Mahananda, with the Teesta flowing just to its east; the paper treats (d) as correct, and (A) is the only option that fits.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-17', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following pairs: | Famous places | Banks of the river where situated | |---|---| | (a) Ayodhya | Ganga | | (b) Ahmedabad | Sabarmati | | (c)...'), stem_md = 'Consider the following pairs:
+
+| Famous places | Banks of the river where situated |
+|---|---|
+| (a) Ayodhya | Ganga |
+| (b) Ahmedabad | Sabarmati |
+| (c) Sambalpur | Mahanadi |
+| (d) Siliguri | Teesta |
+
+Which of the pairs given above is/are **incorrectly** matched?
+', solution_md = '**Idea:** check each city''s river.
+
+**Steps:** Ayodhya stands on the Sarayu (Ghaghara), not the Ganga, so (a) is wrong. Ahmedabad is on the Sabarmati and Sambalpur on the Mahanadi. So **(A)**.
+
+**Note:** strictly, Siliguri lies on the Mahananda, with the Teesta flowing just to its east; the paper treats (d) as correct, and (A) is the only option that fits.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Only (a)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(a) and (c)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Only (c)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(b) and (c)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-18';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '18')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements regarding Andaman and Nicobar Islands: (i). A city in these islands is named as Sri Vijaya Puram. (ii). One of the islands...', 'Consider the following statements regarding Andaman and Nicobar Islands:
+
+(i). A city in these islands is named as Sri Vijaya Puram.
+(ii). One of the islands has a national park called Mount Manipur.
+(iii). One of the aboriginal tribes who live there are known as the Uyghur.
+(iv). These islands have the only active volcano in the Indian subcontinent.
+
+Select the correct answer from the codes given below.
+', '**Idea:** recent renamings and basic geography of the islands.
+
+**Steps:**
+1. Port Blair was renamed Sri Vijaya Puram in September 2024: true.
+2. Mount Harriet National Park was renamed Mount Manipur National Park in 2021: true.
+3. The Uyghurs live in Xinjiang, China; the islands'' tribes include the Great Andamanese, Onge, Jarawa, Sentinelese, Shompen and Nicobarese: false.
+4. Barren Island is India''s (and South Asia''s) only active volcano: true.
+
+So **(D)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-18', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding Andaman and Nicobar Islands: (i). A city in these islands is named as Sri Vijaya Puram. (ii). One of the islands...'), stem_md = 'Consider the following statements regarding Andaman and Nicobar Islands:
+
+(i). A city in these islands is named as Sri Vijaya Puram.
+(ii). One of the islands has a national park called Mount Manipur.
+(iii). One of the aboriginal tribes who live there are known as the Uyghur.
+(iv). These islands have the only active volcano in the Indian subcontinent.
+
+Select the correct answer from the codes given below.
+', solution_md = '**Idea:** recent renamings and basic geography of the islands.
+
+**Steps:**
+1. Port Blair was renamed Sri Vijaya Puram in September 2024: true.
+2. Mount Harriet National Park was renamed Mount Manipur National Park in 2021: true.
+3. The Uyghurs live in Xinjiang, China; the islands'' tribes include the Great Andamanese, Onge, Jarawa, Sentinelese, Shompen and Nicobarese: false.
+4. Barren Island is India''s (and South Asia''s) only active volcano: true.
+
+So **(D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i), (ii) and (iii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(iii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Only (i) and (ii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(i), (ii) and (iv) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'As per judgement of the Supreme Court of India, which of the following constitutes the basic structure of the Indian Constitution? (i). Federalism (ii)....', 'As per judgement of the Supreme Court of India, which of the following constitutes the basic structure of the Indian Constitution?
+
+(i). Federalism
+(ii). Social justice
+(iii). Fundamental Duties
+(iv). Freedom and dignity of the individual
+
+Select the correct answer from the codes given below.
+', '**Idea:** the basic structure doctrine began with *Kesavananda Bharati* (1973); later cases added more features.
+
+**Steps:** federalism (*S. R. Bommai*, 1994), social justice (*Indra Sawhney*, 1992) and the freedom and dignity of the individual (*Kesavananda*) have all been named part of the basic structure. Fundamental Duties (Part IVA, added in 1976) have not. So **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'As per judgement of the Supreme Court of India, which of the following constitutes the basic structure of the Indian Constitution? (i). Federalism (ii)....'), stem_md = 'As per judgement of the Supreme Court of India, which of the following constitutes the basic structure of the Indian Constitution?
+
+(i). Federalism
+(ii). Social justice
+(iii). Fundamental Duties
+(iv). Freedom and dignity of the individual
+
+Select the correct answer from the codes given below.
+', solution_md = '**Idea:** the basic structure doctrine began with *Kesavananda Bharati* (1973); later cases added more features.
+
+**Steps:** federalism (*S. R. Bommai*, 1994), social justice (*Indra Sawhney*, 1992) and the freedom and dignity of the individual (*Kesavananda*) have all been named part of the basic structure. Fundamental Duties (Part IVA, added in 1976) have not. So **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i) and (iii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(ii), (iii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i), (ii) and (iv) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Only (ii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-days-awards';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-21';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '21')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following statements with regard to the Constitution of India are correct? (i). The 4th Schedule of the Constitution deals with allocation of...', 'Which of the following statements with regard to the Constitution of India are correct?
+
+(i). The 4th Schedule of the Constitution deals with allocation of seats in the Council of States.
+(ii). The 6th Schedule deals with provisions relating to the administration of tribal areas in some States.
+(iii). The 7th Schedule deals with special status for the States of Nagaland and Jammu and Kashmir.
+(iv). The 10th Schedule deals with and elaborates Fundamental Duties of citizens.
+
+Select the correct answer from the codes given below.
+', '**Steps:** 4th Schedule: seats of states and UTs in the Rajya Sabha (Council of States), true. 6th Schedule: tribal areas of Assam, Meghalaya, Tripura and Mizoram, true. 7th Schedule: the Union, State and Concurrent Lists, so (iii) is false. 10th Schedule: anti-defection law, so (iv) is false. So **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-21', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements with regard to the Constitution of India are correct? (i). The 4th Schedule of the Constitution deals with allocation of...'), stem_md = 'Which of the following statements with regard to the Constitution of India are correct?
+
+(i). The 4th Schedule of the Constitution deals with allocation of seats in the Council of States.
+(ii). The 6th Schedule deals with provisions relating to the administration of tribal areas in some States.
+(iii). The 7th Schedule deals with special status for the States of Nagaland and Jammu and Kashmir.
+(iv). The 10th Schedule deals with and elaborates Fundamental Duties of citizens.
+
+Select the correct answer from the codes given below.
+', solution_md = '**Steps:** 4th Schedule: seats of states and UTs in the Rajya Sabha (Council of States), true. 6th Schedule: tribal areas of Assam, Meghalaya, Tripura and Mizoram, true. 7th Schedule: the Union, State and Concurrent Lists, so (iii) is false. 10th Schedule: anti-defection law, so (iv) is false. So **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('21');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(ii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(iii) and (iv) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i) and (ii) are correct', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(ii) and (iii) are correct', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-days-awards');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-22';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '22')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Consider the following statements regarding the RESET programme of the Government of India: (i). It aims to empower the rural youth. (ii). It aims to...', 'Consider the following statements regarding the RESET programme of the Government of India:
+
+(i). It aims to empower the rural youth.
+(ii). It aims to empower the retired government employees.
+(iii). It aims to rehabilitate drug-addicted persons.
+(iv). It aims to empower retired sportspersons.
+
+Select the correct statement from the codes given below.
+', '**Idea:** RESET stands for Retired Sportsperson Empowerment Training, launched by the Union Sports Ministry on 29 August 2024 (National Sports Day).
+
+**Steps:** it trains retired sportspersons for new careers (coaching, sports management and similar roles), so only (iv) **(D)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-22', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements regarding the RESET programme of the Government of India: (i). It aims to empower the rural youth. (ii). It aims to...'), stem_md = 'Consider the following statements regarding the RESET programme of the Government of India:
+
+(i). It aims to empower the rural youth.
+(ii). It aims to empower the retired government employees.
+(iii). It aims to rehabilitate drug-addicted persons.
+(iv). It aims to empower retired sportspersons.
+
+Select the correct statement from the codes given below.
+', solution_md = '**Idea:** RESET stands for Retired Sportsperson Empowerment Training, launched by the Union Sports Ministry on 29 August 2024 (National Sports Day).
+
+**Steps:** it trains retired sportspersons for new careers (coaching, sports management and similar roles), so only (iv) **(D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('22');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i) and (iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(ii) and (iv)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Only (iii)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Only (iv)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-everyday-science';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Identify the most appropriate substance that can be added to the given list from the codes given below: carbon dioxide, methane, nitrous oxide, CFC-12,', 'Identify the most appropriate substance that can be added to the given list from the codes given below:
+
+carbon dioxide, methane, nitrous oxide, CFC-12, ___
+', '**Idea:** the list is of greenhouse gases.
+
+**Steps:** HFC-23 (trifluoromethane) is a very strong greenhouse gas, covered by the Kyoto Protocol and the Kigali Amendment **(D)**. The others are not greenhouse gases of this group.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the most appropriate substance that can be added to the given list from the codes given below: carbon dioxide, methane, nitrous oxide, CFC-12,'), stem_md = 'Identify the most appropriate substance that can be added to the given list from the codes given below:
+
+carbon dioxide, methane, nitrous oxide, CFC-12, ___
+', solution_md = '**Idea:** the list is of greenhouse gases.
+
+**Steps:** HFC-23 (trifluoromethane) is a very strong greenhouse gas, covered by the Kyoto Protocol and the Kigali Amendment **(D)**. The others are not greenhouse gases of this group.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'acetic acid', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'xenon dioxide', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'formaldehyde', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'HFC-23', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-everyday-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-st-science';
   SELECT id INTO qid FROM question WHERE content_key = 'aegcl-gs-2023-51';
