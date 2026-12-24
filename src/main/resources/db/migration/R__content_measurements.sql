@@ -6907,6 +6907,74 @@ Spiral springs are used in instruments to
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-pmmc');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-pmmc';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-39';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '39')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The scale of a voltmeter is uniform. Its type is', 'The scale of a voltmeter is uniform. Its type is
+', '**Idea:** in a PMMC instrument the deflecting torque is proportional to the current ($T = BINA$) and the spring torque to the angle, so $\theta \propto I$.
+
+**Steps:** deflection proportional to the quantity gives a uniform scale **(B)**. Moving-iron and dynamometer instruments have $\theta \propto I^2$, a cramped scale.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-39', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The scale of a voltmeter is uniform. Its type is'), stem_md = 'The scale of a voltmeter is uniform. Its type is
+', solution_md = '**Idea:** in a PMMC instrument the deflecting torque is proportional to the current ($T = BINA$) and the spring torque to the angle, so $\theta \propto I$.
+
+**Steps:** deflection proportional to the quantity gives a uniform scale **(B)**. Moving-iron and dynamometer instruments have $\theta \propto I^2$, a cramped scale.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'moving-coil dynamometer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'moving-coil permanent magnet', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'induction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'moving-iron', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-pmmc');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-moving-iron';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-66';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '66')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Moving-iron instruments will not give erroneous readings up to the frequency of', 'Moving-iron instruments will not give erroneous readings up to the frequency of
+', '**Idea:** a moving-iron meter''s coil inductance and eddy currents make its reading change with frequency. A capacitor across the series (swamping) resistance cancels the inductive effect, so a compensated meter can be used to a few kHz.
+
+**Steps:** the key gives 5 kHz **(B)**. Textbooks quote different limits (about 125 Hz for an uncompensated meter), so this is a fact to remember as the key gives it.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-66', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Moving-iron instruments will not give erroneous readings up to the frequency of'), stem_md = 'Moving-iron instruments will not give erroneous readings up to the frequency of
+', solution_md = '**Idea:** a moving-iron meter''s coil inductance and eddy currents make its reading change with frequency. A capacitor across the series (swamping) resistance cancels the inductive effect, so a compensated meter can be used to a few kHz.
+
+**Steps:** the key gives 5 kHz **(B)**. Textbooks quote different limits (about 125 Hz for an uncompensated meter), so this is a fact to remember as the key gives it.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('66');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1000 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5 kHz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1500 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2000 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-moving-iron');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me1-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'me1-p-001';
   IF qid IS NULL THEN
@@ -10382,6 +10450,150 @@ $125 - 100 = 25$ V
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-potentiometer';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-40';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '40')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A potentiometer is basically a', 'A potentiometer is basically a
+', '**Idea:** a potentiometer compares the unknown voltage with a known voltage drop along a slide wire and is adjusted until the galvanometer reads zero.
+
+**Steps:** a reading taken at zero deflection is a null method **(B)**. At balance it draws no current from the source being measured.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-40', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A potentiometer is basically a'), stem_md = 'A potentiometer is basically a
+', solution_md = '**Idea:** a potentiometer compares the unknown voltage with a known voltage drop along a slide wire and is adjusted until the galvanometer reads zero.
+
+**Steps:** a reading taken at zero deflection is a null method **(B)**. At balance it draws no current from the source being measured.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('40');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'deflecting type instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'null type instrument', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'deflection as well as null type instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'digital instrument', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-potentiometer');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-dc-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-41';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '41')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', '$R1$ and $R2$ are the opposite arms of a Wheatstone bridge as are $R3$ and $R4$. The source voltage is applied across $R1$ and $R2$. Under balanced...', '$R_1$ and $R_2$ are the opposite arms of a Wheatstone bridge as are $R_3$ and $R_4$. The source voltage is applied across $R_1$ and $R_2$. Under balanced condition, which one of the following is true?
+', '**Idea:** a Wheatstone bridge is balanced when the products of opposite arms are equal.
+
+**Steps:** the opposite pairs are $R_1, R_2$ and $R_3, R_4$, so $R_1R_2 = R_3R_4$, giving $R_1 = \dfrac{R_3R_4}{R_2}$ **(A)**.
+
+**Official key:** the provisional key gives (B). That is the answer to the GATE 2006 version of this question, where the opposite pairs are $R_1, R_4$ and $R_2, R_3$. This paper names the pairs differently, so we keep (A).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'uto-2025-41', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$R1$ and $R2$ are the opposite arms of a Wheatstone bridge as are $R3$ and $R4$. The source voltage is applied across $R1$ and $R2$. Under balanced...'), stem_md = '$R_1$ and $R_2$ are the opposite arms of a Wheatstone bridge as are $R_3$ and $R_4$. The source voltage is applied across $R_1$ and $R_2$. Under balanced condition, which one of the following is true?
+', solution_md = '**Idea:** a Wheatstone bridge is balanced when the products of opposite arms are equal.
+
+**Steps:** the opposite pairs are $R_1, R_2$ and $R_3, R_4$, so $R_1R_2 = R_3R_4$, giving $R_1 = \dfrac{R_3R_4}{R_2}$ **(A)**.
+
+**Official key:** the provisional key gives (B). That is the answer to the GATE 2006 version of this question, where the opposite pairs are $R_1, R_4$ and $R_2, R_3$. This paper names the pairs differently, so we keep (A).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'uto-2025-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '41', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('41');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$R_1 = R_3R_4/R_2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$R_1 = R_2R_3/R_4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$R_1 = R_2R_4/R_3$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$R_1 = R_2 + R_3 + R_4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-dc-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-dc-bridges';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-q54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A high resistance cannot be measured by simple ammeter-voltmeter principle because', 'A high resistance cannot be measured by simple ammeter-voltmeter principle because
+', '**Idea:** with a resistance of megohms, the current through it is tiny, about the same as the leakage current over the surface and through the insulation.
+
+**Steps:** the ammeter then reads leakage as well as the true current, so the result is wrong **(C)**. High resistances are measured with a guard terminal or a megger for this reason.
+', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-q54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A high resistance cannot be measured by simple ammeter-voltmeter principle because'), stem_md = 'A high resistance cannot be measured by simple ammeter-voltmeter principle because
+', solution_md = '**Idea:** with a resistance of megohms, the current through it is tiny, about the same as the leakage current over the surface and through the insulation.
+
+**Steps:** the ammeter then reads leakage as well as the true current, so the result is wrong **(C)**. High resistances are measured with a guard terminal or a megger for this reason.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-q54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'voltmeter rating will be too high', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'ammeter rating will be too low', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'leakage current cannot be neglected', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'power loss will be high', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-dc-bridges');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-potentiometer';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-62';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '62')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The method used for precision measurement of resistance is', 'The method used for precision measurement of resistance is
+', '**Idea:** the most accurate way to measure a (low) resistance is to compare the voltage across it with the voltage across a standard resistor carrying the same current. The comparison is done with a potentiometer, a null method.
+
+**Steps:** potentiometer method **(B)**. A voltmeter loads the circuit, a megger is for insulation resistance, and a CRO is not a precision resistance instrument.
+
+**Official key:** the provisional key gives (D) CRO method, which no textbook uses for precision resistance measurement. We keep (B).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'uto-2025-62', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The method used for precision measurement of resistance is'), stem_md = 'The method used for precision measurement of resistance is
+', solution_md = '**Idea:** the most accurate way to measure a (low) resistance is to compare the voltage across it with the voltage across a standard resistor carrying the same current. The comparison is done with a potentiometer, a null method.
+
+**Steps:** potentiometer method **(B)**. A voltmeter loads the circuit, a megger is for insulation resistance, and a CRO is not a precision resistance instrument.
+
+**Official key:** the provisional key gives (D) CRO method, which no textbook uses for precision resistance measurement. We keep (B).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'uto-2025-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('62');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'voltmeter method', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'potentiometer method', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Megger test', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'CRO method', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-potentiometer');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me2-ac-bridges';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2012-13';
   IF qid IS NULL THEN
@@ -11090,6 +11302,74 @@ left and right corners.)
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-three-phase';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-56';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '56')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Suppose the readings of wattmeters in the two-wattmeter method of power measurement are 4 kW and 3 kW respectively, and the latter reading is obtained after...', 'Suppose the readings of wattmeters in the two-wattmeter method of power measurement are 4 kW and 3 kW respectively, and the latter reading is obtained after reversing the connections of the current coil of the wattmeter. What will be the total power in kW?
+', '**Idea:** a wattmeter that reads only after its current coil is reversed is really reading a negative value (this happens when the power factor is below 0.5).
+
+**Steps:** $P = 4 + (-3) = 1$ kW **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-56', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Suppose the readings of wattmeters in the two-wattmeter method of power measurement are 4 kW and 3 kW respectively, and the latter reading is obtained after...'), stem_md = 'Suppose the readings of wattmeters in the two-wattmeter method of power measurement are 4 kW and 3 kW respectively, and the latter reading is obtained after reversing the connections of the current coil of the wattmeter. What will be the total power in kW?
+', solution_md = '**Idea:** a wattmeter that reads only after its current coil is reversed is really reading a negative value (this happens when the power factor is below 0.5).
+
+**Steps:** $P = 4 + (-3) = 1$ kW **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '56', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('56');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-energy-meter';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-98';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '98')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The universally accepted energy meter to measure AC energy in kWh is', 'The universally accepted energy meter to measure AC energy in kWh is
+', '**Idea:** the induction energy meter works only on AC, is cheap and robust, and its disc speed is proportional to power, so its revolutions count energy.
+
+**Steps:** induction type **(A)** (today''s digital meters do the same job electronically). The mercury motor meter is a DC meter.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-98', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The universally accepted energy meter to measure AC energy in kWh is'), stem_md = 'The universally accepted energy meter to measure AC energy in kWh is
+', solution_md = '**Idea:** the induction energy meter works only on AC, is cheap and robust, and its disc speed is proportional to power, so its revolutions count energy.
+
+**Steps:** induction type **(A)** (today''s digital meters do the same job electronically). The mercury motor meter is a DC meter.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '98', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('98');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'an induction type meter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a mercury motor meter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'an electrostatic meter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a motor meter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me3-wattmeter';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2009-1';
@@ -12055,6 +12335,40 @@ left and right corners.)
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me4-ct';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-64';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '64')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'When current is flowing through the primary of a current transformer, what will happen if the secondary is open circuited?', 'When current is flowing through the primary of a current transformer, what will happen if the secondary is open circuited?
+', '**Idea:** the CT primary current is fixed by the line. Normally the secondary''s ampere-turns cancel almost all of it. With the secondary open, nothing cancels it and the whole primary mmf magnetises the core.
+
+**Steps:** the flux rises to saturation and a very high voltage is induced in the many-turn secondary **(B)**, dangerous to people and the insulation. So a CT secondary is always shorted before the meter is removed.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-64', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When current is flowing through the primary of a current transformer, what will happen if the secondary is open circuited?'), stem_md = 'When current is flowing through the primary of a current transformer, what will happen if the secondary is open circuited?
+', solution_md = '**Idea:** the CT primary current is fixed by the line. Normally the secondary''s ampere-turns cancel almost all of it. With the secondary open, nothing cancels it and the whole primary mmf magnetises the core.
+
+**Steps:** the flux rises to saturation and a very high voltage is induced in the many-turn secondary **(B)**, dangerous to people and the insulation. So a CT secondary is always shorted before the meter is removed.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '64', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('64');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'High current in the secondary circuit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Very high voltage is induced in the secondary', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'There will be a very weak flux density in the core', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The transformer will burn immediately', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me4-ct');
+  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me4-ct';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s1-33';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -12147,7 +12461,7 @@ left and right corners.)
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('UTO-2025', '54')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '58')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -12161,9 +12475,7 @@ left and right corners.)
 **Trap:** Dividing by the ratio.
 
 **Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
-
-**Official key:** APSC''s provisional key gives (C) $2.5\times(5/100)$ A = 0.125 A. That divides instead of multiplies; the line current must be larger than the meter current, so we keep (B) = 50 A.
-', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'uto-2025-54', 'PYQ') RETURNING id INTO qid;
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be'), stem_md = 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be
 ', solution_md = '**Idea:** Line current = ammeter reading × CT ratio.
@@ -12173,12 +12485,10 @@ left and right corners.)
 **Trap:** Dividing by the ratio.
 
 **Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
-
-**Official key:** APSC''s provisional key gives (C) $2.5\times(5/100)$ A = 0.125 A. That divides instead of multiplies; the line current must be larger than the meter current, so we keep (B) = 50 A.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'uto-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '58', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('58');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2.5\times(5/100)^2$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$2.5\times(100/5)$ A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -12483,7 +12793,7 @@ left and right corners.)
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '12')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2017_1', '12'), ('UTO-2025', '44')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -12510,7 +12820,8 @@ left and right corners.)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '44', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('12', '44');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '150 ns has to be inserted into the y-channel', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '150 ns has to be inserted into the x-channel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

@@ -162,3 +162,31 @@
     **Steps:** $200I_1 = 400I_2$, so $I_2 = 0.5I_1$ **(B)**.
 
     **Also remember:** with the same loss ($I^2R$), the 400 V line can have 4 times the resistance, so it needs only a quarter of the copper.
+
+- key: uto-2025-53
+  topic: ps4-design
+  sources:
+  - code: UTO-2025
+    q: '53'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    As per the electricity regulations in India, the maximum permissible voltage change at the consumer end should be
+  options:
+  - label: A
+    md: $\pm 5\%$ of declared voltage
+  - label: B
+    md: $\pm 6\%$ of declared voltage
+    correct: true
+  - label: C
+    md: $\pm 7\%$ of declared voltage
+  - label: D
+    md: $\pm 10\%$ of declared voltage
+  solution: |
+    **Idea:** the Indian Electricity Rules (Rule 54) limit how far the supply voltage may move from the declared voltage.
+
+    **Steps:** for low voltage the limit is $\pm 6\%$ **(B)**. (High voltage: $+6\%$ to $-9\%$; extra high voltage: $\pm 12.5\%$.)

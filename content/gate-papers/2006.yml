@@ -710,6 +710,7 @@ questions:
       **Answer: (B).**
   - n: "36"
     marks: 2
+    also: [{code: UTO-2025, q: "23", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: em2-motor

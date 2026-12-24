@@ -507,3 +507,244 @@
     correct: true
   solution: |
     **Idea:** $\rho = \dfrac{RA}{l}$, units $\dfrac{\Omega \cdot \text{m}^2}{\text{m}} = \Omega$-m **(D)**.
+
+- key: uto-2025-1
+  topic: ec1-charge-current-voltage
+  sources:
+  - code: UTO-2025
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Which of the following numbers of electrons is equivalent to $-3.941$ C of charge?
+  options:
+  - label: A
+    md: $1.628 \times 10^{20}$
+  - label: B
+    md: $1.24 \times 10^{18}$
+  - label: C
+    md: $6.482 \times 10^{17}$
+  - label: D
+    md: $2.46 \times 10^{19}$
+    correct: true
+  solution: |
+    **Idea:** each electron carries $1.602 \times 10^{-19}$ C, so the number of electrons is $n = \dfrac{|Q|}{e}$.
+
+    **Steps:** $n = \dfrac{3.941}{1.602 \times 10^{-19}} = 2.46 \times 10^{19}$ **(D)**.
+- key: uto-2025-2
+  topic: ec1-power-energy
+  sources:
+  - code: UTO-2025
+    q: '2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Match List-I ($V$, $I$) with List-II (Power):
+
+    | | List-I | | List-II |
+    |---|---|---|---|
+    | P. | $V = 5$ V, $I = 3$ A | 1. | 15 watt supplied |
+    | Q. | $V = 5$ V, $I = -3$ A | 2. | 16 watt absorbed |
+    | R. | $V = -8$ V, $I = 2$ A | 3. | 15 watt absorbed |
+    | S. | $V = -8$ V, $I = -2$ A | 4. | 16 watt supplied |
+
+    Select the correct option.
+  options:
+  - label: A
+    md: P-1, Q-3, R-2, S-4
+  - label: B
+    md: P-1, Q-3, R-4, S-2
+  - label: C
+    md: P-3, Q-1, R-4, S-2
+    correct: true
+  - label: D
+    md: P-3, Q-1, R-2, S-4
+  solution: |
+    **Idea:** with the passive sign convention (current entering the + terminal), $P = VI$. A positive $P$ means the element absorbs power; a negative $P$ means it supplies power.
+
+    **Steps:**
+    1. P: $5 \times 3 = +15$ W, absorbed (3).
+    2. Q: $5 \times (-3) = -15$ W, supplied (1).
+    3. R: $(-8) \times 2 = -16$ W, supplied (4).
+    4. S: $(-8) \times (-2) = +16$ W, absorbed (2).
+
+    So P-3, Q-1, R-4, S-2 **(C)**.
+- key: uto-2025-3
+  topic: ec1-resistor
+  sources:
+  - code: UTO-2025
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Two resistances $R_1$ and $R_2$ are connected across the same voltage source. The length and diameter of $R_1$ are $L_1$ and $d_1$ respectively. The resistance $R_2$ has a length of $4L_1$ and diameter $0.5d_1$. The ratio of the currents through $R_1$ and $R_2$ would be
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '16'
+    correct: true
+  - label: C
+    md: '0.625'
+  - label: D
+    md: '0.25'
+  solution: |
+    **Idea:** $R = \rho\dfrac{L}{A}$ with $A \propto d^2$. With the same voltage, current is inversely proportional to resistance.
+
+    **Steps:**
+    1. $\dfrac{R_2}{R_1} = \dfrac{4L_1}{L_1} \times \left(\dfrac{d_1}{0.5d_1}\right)^2 = 4 \times 4 = 16$.
+    2. $\dfrac{I_1}{I_2} = \dfrac{R_2}{R_1} = 16$ **(B)**.
+
+    **Trap:** (A) forgets that halving the diameter makes the area a quarter.
+- key: uto-2025-7
+  topic: ec1-capacitor
+  sources:
+  - code: UTO-2025
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Three capacitors $C_1 = 60\ \mu$F, $C_2 = 20\ \mu$F and $C_3 = 30\ \mu$F are connected in series with a 150 V source. The voltages across $C_1$, $C_2$ and $C_3$ are respectively
+  options:
+  - label: A
+    md: 50 V, 150 V, 100 V
+  - label: B
+    md: 25 V, 75 V, 50 V
+    correct: true
+  - label: C
+    md: 10 V, 30 V, 110 V
+  - label: D
+    md: 150 V, 100 V, 150 V
+  solution: |
+    **Idea:** in series every capacitor holds the same charge $Q$, so $V = Q/C$: the smallest capacitor takes the largest voltage.
+
+    **Steps:**
+    1. $\dfrac{1}{C} = \dfrac{1}{60} + \dfrac{1}{20} + \dfrac{1}{30} = \dfrac{1 + 3 + 2}{60}$, so $C = 10\ \mu$F.
+    2. $Q = 10\ \mu\text{F} \times 150 = 1500\ \mu$C.
+    3. $V_1 = 1500/60 = 25$ V, $V_2 = 1500/20 = 75$ V, $V_3 = 1500/30 = 50$ V **(B)**. Check: $25 + 75 + 50 = 150$ V.
+- key: uto-2025-21
+  topic: ec1-inductor
+  sources:
+  - code: UTO-2025
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A voltage waveform $v(t) = 12t^2$ V is applied across a 1 H inductor for $t \ge 0$ with initial current through it being zero. The current through the inductor for $t \ge 0$ is given by
+  options:
+  - label: A
+    md: $12t$
+  - label: B
+    md: $24t$
+  - label: C
+    md: $12t^3$
+  - label: D
+    md: $4t^2$
+    correct: true
+  solution: |
+    **Idea:** $i(t) = \dfrac{1}{L}\displaystyle\int_0^t v\,dt + i(0)$.
+
+    **Steps:** $i(t) = \displaystyle\int_0^t 12t^2\,dt = 4t^3$ A.
+
+    **Note:** the paper prints option (D) as $4t^2$; it is a misprint of $4t^3$ (the same question in GATE 2000 has $4t^3$). The key gives (D), so mark **(D)**.
+- key: uto-2025-90
+  topic: ec1-capacitor
+  sources:
+  - code: UTO-2025
+    q: '90'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A specific DC voltage is applied to a capacitor. After it charges to battery voltage, the current in the circuit
+  options:
+  - label: A
+    md: depends on the current rating of the battery
+  - label: B
+    md: is greater for large value of capacitance
+  - label: C
+    md: is smaller for large value of capacitance
+  - label: D
+    md: is zero for any value of capacitance
+    correct: true
+  solution: |
+    **Idea:** $i = C\dfrac{dv}{dt}$. Once the capacitor voltage equals the battery voltage, $v$ no longer changes.
+
+    **Steps:** $\dfrac{dv}{dt} = 0$, so $i = 0$ whatever the capacitance **(D)**. A charged capacitor blocks DC.
+- key: uto-2025-94
+  topic: ec1-inductor
+  sources:
+  - code: UTO-2025
+    q: '94'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    An inductive coil of 10 H develops a countervoltage of 50 V. The rate of change of current in the coil is
+  options:
+  - label: A
+    md: 5 A/second
+    correct: true
+  - label: B
+    md: 10 A/second
+  - label: C
+    md: 1 A/second
+  - label: D
+    md: 100 A/second
+  solution: |
+    **Idea:** $e = L\dfrac{di}{dt}$.
+
+    **Steps:** $\dfrac{di}{dt} = \dfrac{50}{10} = 5$ A/s **(A)**.
+- key: uto-2025-97
+  topic: ec1-resistor
+  sources:
+  - code: UTO-2025
+    q: '97'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The larger space is occupied by
+  options:
+  - label: A
+    md: 1 $\Omega$, 54 W resistor
+    correct: true
+  - label: B
+    md: 500 $\Omega$, 5 W resistor
+  - label: C
+    md: 600 $\Omega$, 6 W resistor
+  - label: D
+    md: 400 $\Omega$, 4 W resistor
+  solution: |
+    **Idea:** the physical size of a resistor depends on its power rating, not on its resistance: it must have enough surface to get rid of its heat.
+
+    **Steps:** the 54 W resistor has by far the largest power rating, so it is the biggest **(A)**.

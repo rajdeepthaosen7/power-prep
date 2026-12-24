@@ -58,7 +58,7 @@ papers:
 - {source: JMAEGCL-2023, file: 'Google Drive (dump) and owner''s PC (dump/ folder): EE_JR_Manager_AEGCL_14_2023_dated_28_04_2023.pdf', total: 100, note: No official answer key in hand; answers are solved by us.}
 - {source: AEPHE-2024, file: 'Google Drive (dump) and owner''s PC (dump/ folder): Elect_Engg_AE_PHE_28_2023_14062024.pdf', total: 100, note: No official answer key in hand; answers are solved by us.}
 - {source: JEPHE-2025, file: 'Google Drive (dump) and owner''s PC (dump/ folder): JE_PHE_Elec_QP_27_2025.pdf', total: 100, note: 'Answers checked against the APSC provisional key (content/official-keys/jephe.json, series A).'}
-- {source: UTO-2025, file: 'Owner''s PC (dump/ folder): UTO_Elect_Engg_Question_Paper_29_2025.pdf', note: Only the questions used in chapters are in the portal so far.}
+- {source: UTO-2025, file: 'Google Drive (dump) and owner''s PC (dump/ folder): UTO_Elect_Engg_Question_Paper_29_2025.pdf', total: 100, note: 'Answers checked against the APSC provisional key (content/official-keys/uto.json, series A).'}
 - {source: EIPED-2024, file: 'Owner''s PC (dump/ folder): GS&EI_ElectEngg_14_2024_16012025.pdf', note: Only the questions used in chapters are in the portal so far.}
 - {source: FOREST-2025, file: 'Owner''s PC (dump/ folder): Forest_Ranger_Elec_Engg_QP_22_2025.pdf', note: Only the questions used in chapters are in the portal so far.}
 - {source: ESE-2017, file: No copy stored, note: Only questions found to match ours are listed.}
@@ -228,3 +228,13 @@ gaps:
 - {source: AEPHE-2024, q: '58', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers communication (over-modulation) yet.'}
 - {source: JEPHE-2025, q: '25', marks: 1, why: MISPRINT, reason: 'The dots on the three coupled coils (4 H, 5 H, 6 H; mutuals 1 H, 2 H, 3 H) are not drawn clearly at coil ends. Read as printed, the series inductance is 4 + 5 + 6 + 2(1) - 2(3) - 2(2) = 7 H, which is not an option; the provisional key gives 11 H.', topic: ec9-mutual, summary: 'Effective inductance of three series coils with mutual inductances 1 H, 2 H and 3 H (dot positions unclear in the paper)'}
 - {source: JEPHE-2025, q: '87', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers house wiring systems (cleat wiring) yet.'}
+- {source: UTO-2025, q: '6', marks: 1, why: MISPRINT, reason: 'Solved as printed (4 V and 2 V sources, 10 k, 20 k and 10 k ohm), the middle node sits at 2 V, so R2 carries no current and only R1 and R3 absorb power. No option says R1 and R3; the provisional key gives (B) R2, which absorbs nothing.', topic: ec3-nodal, summary: 'Which resistors absorb power in a two-source resistor network (no option is correct as printed)'}
+- {source: UTO-2025, q: '45', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers the house-wiring rules (load and points per sub-circuit) yet.'}
+- {source: UTO-2025, q: '48', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers house wiring (the earth pin of a plug) yet.'}
+- {source: UTO-2025, q: '52', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers illumination (efficiency of lamps) yet.'}
+- {source: UTO-2025, q: '55', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers earthing practice (filling around the earth electrode) yet.'}
+- {source: UTO-2025, q: '63', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers batteries (ampere-hour efficiency of a lead-acid cell) yet.'}
+- {source: UTO-2025, q: '73', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers batteries (gassing in cells) yet.'}
+- {source: UTO-2025, q: '81', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers earthing practice (resistance of an earth rod) yet.'}
+- {source: UTO-2025, q: '89', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers batteries (charging a lead-acid cell) yet.'}
+- {source: UTO-2025, q: '100', marks: 1, why: NO_TOPIC, reason: 'No chapter of the portal covers the house-wiring rules (IS 732 conductor sizes) yet.'}

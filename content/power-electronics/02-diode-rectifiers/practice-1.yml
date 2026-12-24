@@ -1,0 +1,20 @@
+# Our own practice questions for this chapter (no exam source).
+# uto-2025-73 was filed as UTO 2025 Q73, but that paper's Q73 is about gassing in cells; this arc-back version is kept as practice.
+
+- key: uto-2025-73
+  topic: pe2-single-phase
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Arc-back is a phenomenon that occurs in
+  options:
+    - {label: A, md: "cells"}
+    - {label: B, md: "oil transformers"}
+    - {label: C, md: "mercury arc rectifiers", correct: true}
+    - {label: D, md: "oil cylinders"}
+  solution: |
+    **Idea used:** see *Single-phase diode rectifiers → Mercury arc rectifiers and arc-back*. Arc-back is the fault in which the arc of a mercury arc rectifier conducts in the reverse direction, from the cathode to an anode.
+
+    **Answer: (C).** *(Our solution.)*

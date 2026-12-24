@@ -48,6 +48,25 @@ def aephe2024_3():
     save("q-aephe2024-3", svg(430, 200, *g))
 
 
+def uto2025_4():
+    """Left resistor; source V_s (+ at top); top wire carries 4 A to the left between them; resistor on the top wire
+    carrying I_1 to the right; two resistors down on the right, 2 A and I_2 downwards; 5 A to the left on the bottom wire."""
+    yt, yb, x0, xs, xa, xb = 50, 200, 40, 120, 260, 330
+    circ = (f'<circle cx="{xs}" cy="125" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+            label(xs, 130, "V_s", size=12, italic=True))
+    g = [ln(x0, yt, xs, yt), ln(xs, yt, 160, yt), zig(160, yt, 220, yt, n=6, amp=5, lead=0.1), ln(220, yt, xb, yt),
+         zig(x0, yt, x0, yb, n=6, amp=5, lead=0.3), ln(x0, yb, xb, yb),
+         ln(xs, yt, xs, 108), circ, ln(xs, 142, xs, yb), label(xs - 8, 100, "+", size=12, anchor="end"), label(xs - 8, 158, "−", size=12, anchor="end"),
+         arrowto(95, yt - 12, 55, yt - 12), label(100, yt - 8, "4 A", size=12, anchor="start"),
+         arrowto(170, yt - 22, 205, yt - 22), label(160, yt - 18, "I_1", size=12, anchor="end", italic=True),
+         dot(xa, yt), dot(xa, yb),
+         zig(xa, yt, xa, yb, n=6, amp=5, lead=0.3), arrowto(xa - 14, 100, xa - 14, 130), label(xa - 18, 160, "2 A", size=12, anchor="end"),
+         zig(xb, yt, xb, yb, n=6, amp=5, lead=0.3), arrowto(xb + 14, 100, xb + 14, 130), label(xb + 8, 150, "I_2", size=12, anchor="start", italic=True),
+         arrowto(220, yb + 16, 180, yb + 16), label(225, yb + 20, "5 A", size=12, anchor="start")]
+    save("q-uto2025-4", svg(380, 235, *g))
+
+
 if __name__ == "__main__":
     jmapgcl2023_6()
     aephe2024_3()
+    uto2025_4()

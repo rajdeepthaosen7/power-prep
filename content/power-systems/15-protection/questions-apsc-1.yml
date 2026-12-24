@@ -372,3 +372,31 @@
     md: None of the above
   solution: |
     **Idea:** a differential relay compares the current entering and leaving the protected item. Overloads and outside faults pass straight through and balance out; only a fault inside the zone upsets the balance **(C)**.
+
+- key: uto-2025-35
+  topic: ps15-distance
+  sources:
+  - code: UTO-2025
+    q: '35'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In a 3-step distance protection, the reach of the three zones of the relay at the beginning of the first line typically extends up to
+  options:
+  - label: A
+    md: 100% of the first line, 50% of the second line and 20% of the third line
+  - label: B
+    md: 80% of the first line, 50% of the second line and 20% of the third line
+    correct: true
+  - label: C
+    md: 100% of the first line, 50% of the second line and 100% of the third line
+  - label: D
+    md: 100% of the first line, 80% of the second line and 50% of the third line
+  solution: |
+    **Idea:** zone 1 must not overreach into the next line because of errors in CTs, VTs and line data, so it is set short of 100%. Zones 2 and 3 back up the next lines with time delays.
+
+    **Steps:** zone 1 about 80% of the first line; zone 2 the whole first line plus about 50% of the second; zone 3 also reaches about 20% into the third line **(B)**.

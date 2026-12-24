@@ -69,7 +69,39 @@ def aephe2024_2():
     save("q-aephe2024-2", svg(380, 180, *g))
 
 
+def uto2025_8():
+    """18 V source on the left; 1 kohm along the top to node A; 6 mA source (arrow up) from the bottom to A;
+    1 kohm to node B; 2 kohm from B down; 1 kohm to the output terminals across R_L."""
+    yt, yb, xl, xa, xb, xo = 40, 190, 40, 140, 240, 340
+    g = [ln(xl, yt, 60, yt), zig(60, yt, 120, yt, n=6, amp=5, lead=0.12), ln(120, yt, 160, yt), zig(160, yt, 220, yt, n=6, amp=5, lead=0.12),
+         ln(220, yt, 260, yt), zig(260, yt, 320, yt, n=6, amp=5, lead=0.12), ln(320, yt, xo, yt),
+         label(90, yt - 14, "1 kΩ", size=12), label(190, yt - 14, "1 kΩ", size=12), label(290, yt - 14, "1 kΩ", size=12),
+         ln(xl, yt, xl, 102), dcsrc(xl, 115), ln(xl, 128, xl, yb), label(xl - 18, 120, "18 V", size=12, anchor="end"),
+         dot(xa, yt), ln(xa, yt, xa, 101), csrc(xa, 115, up=True), ln(xa, 129, xa, yb), label(xa + 20, 120, "6 mA", size=12, anchor="start"),
+         dot(xb, yt), zig(xb, yt, xb, yb, n=6, amp=5, lead=0.3), label(xb + 12, 120, "2 kΩ", size=12, anchor="start"),
+         odot(xo, yt), odot(xo, yb), ln(xo, yt, 390, yt), zig(390, yt, 390, yb, n=6, amp=5, lead=0.3), ln(xo, yb, 390, yb),
+         label(402, 120, "R_L", size=12, anchor="start", italic=True),
+         ln(xl, yb, xo, yb), dot(xa, yb), dot(xb, yb)]
+    save("q-uto2025-8", svg(470, 215, '<g transform="translate(30,0)">', *g, "</g>"))
+
+
+def uto2025_9():
+    """24 V source on the left; 6 ohm along the top to node A; R_L from A down; 2 ohm along the top to node B;
+    4 ohm from B down; 6 A source (arrow up) on the right from the bottom to B."""
+    yt, yb, xl, xa, xb, xr = 40, 190, 40, 150, 250, 330
+    g = [ln(xl, yt, 60, yt), zig(60, yt, 130, yt, n=6, amp=5, lead=0.12), ln(130, yt, 170, yt), zig(170, yt, 230, yt, n=6, amp=5, lead=0.12),
+         ln(230, yt, xr, yt), label(95, yt - 14, "6 Ω", size=12), label(200, yt - 14, "2 Ω", size=12),
+         ln(xl, yt, xl, 102), dcsrc(xl, 115), ln(xl, 128, xl, yb), label(xl - 18, 120, "24 V", size=12, anchor="end"),
+         dot(xa, yt), zig(xa, yt, xa, yb, n=6, amp=5, lead=0.3), label(xa + 12, 120, "R_L", size=12, anchor="start", italic=True),
+         dot(xb, yt), zig(xb, yt, xb, yb, n=6, amp=5, lead=0.3), label(xb + 12, 120, "4 Ω", size=12, anchor="start"),
+         ln(xr, yt, xr, 101), csrc(xr, 115, up=True), ln(xr, 129, xr, yb), label(xr + 20, 120, "6 A", size=12, anchor="start"),
+         ln(xl, yb, xr, yb), dot(xa, yb), dot(xb, yb)]
+    save("q-uto2025-9", svg(420, 215, '<g transform="translate(30,0)">', *g, "</g>"))
+
+
 if __name__ == "__main__":
     aegcl2023_80()
     apdcl2023_40()
     aephe2024_2()
+    uto2025_8()
+    uto2025_9()

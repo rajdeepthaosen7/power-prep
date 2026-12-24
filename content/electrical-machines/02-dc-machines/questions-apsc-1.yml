@@ -494,3 +494,58 @@
     **Idea:** torque $\propto \phi I_a$. Reverse **one** of them: reversing the armature connection does it **(A)**.
 
     **Trap:** reversing the supply terminals (D) reverses both field and armature currents, so the direction stays the same.
+
+- key: uto-2025-61
+  topic: em2-starting-control-braking
+  sources:
+  - code: UTO-2025
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If the terminals of a DC machine are interchanged, the braking action in the machine is called
+  options:
+  - label: A
+    md: plugging
+    correct: true
+  - label: B
+    md: regenerative
+  - label: C
+    md: dynamic braking
+  - label: D
+    md: Any one of the above
+  solution: |
+    **Idea:** reversing the armature supply of a running motor makes the supply voltage and the back emf add, so a large reverse current flows and produces a strong braking torque.
+
+    **Steps:** this is plugging (counter-current braking) **(A)**. The motor must be disconnected at zero speed, or it starts running backwards.
+- key: uto-2025-99
+  topic: em2-generators
+  sources:
+  - code: UTO-2025
+    q: '99'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The preferred machine used to charge batteries is
+  options:
+  - label: A
+    md: a series generator
+  - label: B
+    md: a shunt generator
+    correct: true
+  - label: C
+    md: a compound generator
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** a battery charger needs a nearly constant voltage. A shunt generator gives that, and if the battery voltage rises above the generator's, the current reverses without reversing the shunt field.
+
+    **Steps:** a shunt generator **(B)**. A series generator's field would reverse with the current, and its voltage changes greatly with load.

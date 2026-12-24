@@ -133,3 +133,31 @@
     **Steps:**
     1. Motor speed ≈ $N_s = \dfrac{120 \times 50}{10} = 600$ r.p.m. (slip neglected).
     2. Alternator: $P = \dfrac{120f}{N} = \dfrac{120 \times 60}{600} = 12$ **(D)**.
+
+- key: uto-2025-74
+  topic: em8-armature-reaction
+  sources:
+  - code: UTO-2025
+    q: '74'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The maximum speed of an alternator at power frequency is
+  options:
+  - label: A
+    md: 3600 r.p.m.
+  - label: B
+    md: 3000 r.p.m.
+    correct: true
+  - label: C
+    md: 3300 r.p.m.
+  - label: D
+    md: 1500 r.p.m.
+  solution: |
+    **Idea:** $N_s = \dfrac{120f}{P}$, and the fewest poles a machine can have is 2.
+
+    **Steps:** at India's power frequency of 50 Hz, $N_s = \dfrac{120 \times 50}{2} = 3000$ rpm **(B)**. (3600 rpm is the 60 Hz value.)

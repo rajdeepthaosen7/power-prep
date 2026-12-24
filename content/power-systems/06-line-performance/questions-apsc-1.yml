@@ -82,3 +82,61 @@
     md: None of the above
   solution: |
     **Idea:** at no load the line's charging current flows through its series inductance and makes a voltage **rise** along the line. This is the Ferranti effect: the receiving end is above the sending end **(B)**.
+
+- key: uto-2025-76
+  topic: ps6-line-models
+  sources:
+  - code: UTO-2025
+    q: '76'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    A single-phase load of 200 kVA, with 0.87 p.f. lagging, is delivered at 2500 V over a transmission line with $R = 1.4\ \Omega$ and $X = 0.8\ \Omega$. The sending-end voltage will be
+  options:
+  - label: A
+    md: 2.627 kV
+    correct: true
+  - label: B
+    md: 2.069 kV
+  - label: C
+    md: 2.84 kV
+  - label: D
+    md: 3.54 kV
+  solution: |
+    **Idea:** for a short line, $V_S \approx V_R + I(R\cos\phi + X\sin\phi)$.
+
+    **Steps:**
+    1. $I = \dfrac{200\,000}{2500} = 80$ A; $\cos\phi = 0.87$, $\sin\phi = 0.493$.
+    2. Drop $= 80(1.4 \times 0.87 + 0.8 \times 0.493) = 80 \times 1.612 = 129$ V.
+    3. $V_S \approx 2500 + 129 = 2629$ V, which is the 2.627 kV of **(A)**.
+- key: uto-2025-79
+  topic: ps6-sil-ferranti
+  sources:
+  - code: UTO-2025
+    q: '79'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The power transmission capacity of a transmission line is
+  options:
+  - label: A
+    md: proportional to the square of the voltage at which it operates
+    correct: true
+  - label: B
+    md: inversely proportional to the voltage at which it operates
+  - label: C
+    md: proportional to the voltage at which it operates
+  - label: D
+    md: inversely proportional to the square of the voltage at which it operates
+  solution: |
+    **Idea:** $P_{max} = \dfrac{V_SV_R}{X}$ and the surge impedance loading $= \dfrac{V^2}{Z_c}$.
+
+    **Steps:** both grow as $V^2$ **(A)**. Doubling the voltage gives four times the capacity.
