@@ -742,3 +742,143 @@
     **Idea:** a moving-iron meter's coil inductance and eddy currents make its reading change with frequency. A capacitor across the series (swamping) resistance cancels the inductive effect, so a compensated meter can be used to a few kHz.
 
     **Steps:** the key gives 5 kHz **(B)**. Textbooks quote different limits (about 125 Hz for an uncompensated meter), so this is a fact to remember as the key gives it.
+
+- key: forest-2025-14
+  topic: me1-range-extension
+  sources:
+  - code: FOREST-2025
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A moving-coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series resistance, so that it can be used as a voltmeter for measuring potential difference up to 100 V?
+  options:
+  - label: A
+    md: 9 Ω
+  - label: B
+    md: 99 Ω
+  - label: C
+    md: 990 Ω
+  - label: D
+    md: 9990 Ω
+    correct: true
+  solution: |
+    **Idea:** the multiplier must drop the rest of the voltage at full-scale current: $R_s = \dfrac{V}{I_m} - R_m$.
+
+    **Steps:** $\dfrac{100}{0.01} - 10 = 10\,000 - 10 = 9990\ \Omega$ **(D)**.
+- key: forest-2025-15
+  topic: me1-range-extension
+  sources:
+  - code: FOREST-2025
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A moving-coil instrument of resistance 5 Ω requires a potential difference of 70 mV to give full-scale deflection (FSD) of 75 mV. The value of shunt resistance needed to give FSD of 30 A is
+  options:
+  - label: A
+    md: 2.5 mΩ
+    correct: true
+  - label: B
+    md: 9.99 Ω
+  - label: C
+    md: 5 Ω
+  - label: D
+    md: 9.95 Ω
+  solution: |
+    **Idea:** the shunt carries the line current minus the meter current, at the meter's full-scale voltage: $R_{sh} = \dfrac{V_m}{I - I_m}$.
+
+    **Steps:** the wording is garbled; take the full-scale voltage as 75 mV. Then $I_m = 75/5 = 15$ mA and $R_{sh} = \dfrac{0.075}{30 - 0.015} = 2.5$ mΩ **(A)**. (With 70 mV it is 2.33 mΩ, still nearest to (A).)
+- key: forest-2025-16
+  topic: me1-instrument-torques
+  sources:
+  - code: FOREST-2025
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A PMMC ammeter of (0-10) A range is used to measure a current of 4 A. While measuring, it is observed that the pointer is fixed at the maximum scale when the meter is connected. The possible reason could be that the
+  options:
+  - label: A
+    md: instrument has very high deflecting torque
+  - label: B
+    md: measured current is AC in nature
+  - label: C
+    md: control spring of the instrument is faulty
+    correct: true
+  - label: D
+    md: moving coil of the instrument is shorted
+  solution: |
+    **Idea:** the pointer settles where the deflecting torque is balanced by the controlling (spring) torque.
+
+    **Steps:** with a broken or weak spring, even a small current swings the pointer to full scale **(C)**. AC (B) or a shorted coil (D) would give almost no deflection.
+- key: forest-2025-21
+  topic: me1-moving-iron
+  sources:
+  - code: FOREST-2025
+    q: '21'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The current flowing in a circuit is $i(t) = (18 + 10\sin\omega t + 7\sin2\omega t)$ A. A PMMC and a moving-iron ammeter are connected in series with the circuit to measure this current. The respective readings of the meters will be approximately
+  options:
+  - label: A
+    md: 18 A and 28 A
+  - label: B
+    md: 18 A and 20 A
+    correct: true
+  - label: C
+    md: 20 A and 18 A
+  - label: D
+    md: 35 A and 18 A
+  solution: |
+    **Idea:** a PMMC meter reads the average (the DC part); a moving-iron meter reads the true rms.
+
+    **Steps:**
+    1. PMMC: 18 A.
+    2. Moving iron: $\sqrt{18^2 + \dfrac{10^2}{2} + \dfrac{7^2}{2}} = \sqrt{324 + 50 + 24.5} = \sqrt{398.5} = 19.96 \approx 20$ A **(B)**.
+- key: forest-2025-22
+  topic: me1-moving-iron
+  sources:
+  - code: FOREST-2025
+    q: '22'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A spring controlled moving-iron voltmeter draws a current of 1 mA for FSD value of 100 V. If it draws a current of 0.5 mA, the meter reading is
+  options:
+  - label: A
+    md: 25 V
+  - label: B
+    md: 50 V
+    correct: true
+  - label: C
+    md: 100 V
+  - label: D
+    md: 200 V
+  solution: |
+    **Idea:** the voltmeter is a fixed resistance ($100\ \text{V}/1\ \text{mA} = 100$ kΩ), and its scale is marked in volts.
+
+    **Steps:** 0.5 mA through 100 kΩ means 50 V across it, and the scale (calibrated in volts) reads 50 V **(B)**.
+
+    **Trap:** the deflection angle goes as $I^2$ (a quarter of full scale), but the square-law scale is marked so the reading is still the voltage; (A) mixes up angle and reading.

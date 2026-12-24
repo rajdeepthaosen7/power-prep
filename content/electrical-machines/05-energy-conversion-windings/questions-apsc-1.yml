@@ -1,0 +1,61 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: forest-2025-q30
+  topic: em5-windings
+  sources:
+  - code: FOREST-2025
+    q: '30'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The pitch factor for a full-pitched winding of a synchronous machine is
+  options:
+  - label: A
+    md: '0.5'
+  - label: B
+    md: '0.9'
+  - label: C
+    md: '0.0'
+  - label: D
+    md: '1.0'
+    correct: true
+  solution: |
+    **Idea:** pitch factor $k_p = \cos\dfrac{\alpha}{2}$, where $\alpha$ is the angle by which the coil is short of a full pitch.
+
+    **Steps:** for a full-pitched coil $\alpha = 0$, so $k_p = 1$ **(D)**.
+- key: forest-2025-43
+  topic: em5-windings
+  sources:
+  - code: FOREST-2025
+    q: '43'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    A 3-phase, 4-pole alternator has a winding with 8 conductors per slot. The armature has a total of 36 slots. The induced voltage per phase when the alternator is driven at 1800 RPM, with flux of 0.041 Wb in each pole, is
+  options:
+  - label: A
+    md: 296 V
+  - label: B
+    md: 124 V
+  - label: C
+    md: 503.197 V
+    correct: true
+  - label: D
+    md: 548 V
+  solution: |
+    **Idea:** $E_{ph} = 4.44fN_{ph}\phi k_d k_p$ (take full pitch, $k_p = 1$).
+
+    **Steps:**
+    1. $f = \dfrac{PN}{120} = \dfrac{4 \times 1800}{120} = 60$ Hz.
+    2. Conductors per phase $= 36 \times 8/3 = 96$, so $N_{ph} = 48$ turns.
+    3. Slots per pole per phase $m = 3$; slot angle $= \dfrac{4 \times 180°}{36} = 20°$; $k_d = \dfrac{\sin(3 \times 10°)}{3\sin10°} = 0.960$.
+    4. $E_{ph} = 4.44 \times 60 \times 48 \times 0.041 \times 0.960 = 503.2$ V **(C)**.

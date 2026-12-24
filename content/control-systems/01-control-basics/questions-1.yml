@@ -54,7 +54,7 @@
 
 - key: gate-2000-1-25
   topic: ct1-transfer-function
-  sources: [{code: GATE-2000, q: "1.25", marks: 1}]
+  sources: [{code: GATE-2000, q: "1.25", marks: 1}, {code: FOREST-2025, q: "71", marks: 1, primary: false}]
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

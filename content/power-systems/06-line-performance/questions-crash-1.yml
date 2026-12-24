@@ -603,14 +603,14 @@
     For a loss-free transmission line with inductance $L$ and capacitance $C$ per unit length, the surge impedance is
   options:
   - label: A
-    md: $\sqrt{L/C}$
-    correct: true
+    md: '$Z_0 = \dfrac{1}{LC}$'
   - label: B
-    md: $\sqrt{C/L}$
+    md: '$Z_0 = \sqrt{\dfrac{1}{LC}}$'
   - label: C
-    md: $\sqrt{LC}$
+    md: '$Z_0 = \sqrt{\dfrac{C}{L}}$'
   - label: D
-    md: $1/\sqrt{LC}$
+    md: '$Z_0 = \sqrt{\dfrac{L}{C}}$'
+    correct: true
   solution: |
     **Idea:** $Z_c = \sqrt{z/y}$; lossless: $\sqrt{j\omega L / j\omega C} = \sqrt{L/C}$.
 

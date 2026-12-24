@@ -748,3 +748,60 @@
     **Idea:** the physical size of a resistor depends on its power rating, not on its resistance: it must have enough surface to get rid of its heat.
 
     **Steps:** the 54 W resistor has by far the largest power rating, so it is the biggest **(A)**.
+
+- key: forest-2025-1
+  topic: ec1-independent-sources
+  sources:
+  - code: FOREST-2025
+    q: '1'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An ideal current source has ____ source resistance.
+  options:
+  - label: A
+    md: zero
+  - label: B
+    md: small
+  - label: C
+    md: infinite
+    correct: true
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** an ideal current source gives the same current whatever load is connected. Its internal resistance sits in parallel with it, so none of the current may leak through it.
+
+    **Steps:** that needs an infinite parallel (source) resistance **(C)**. An ideal voltage source is the opposite: zero series resistance.
+- key: forest-2025-3
+  topic: ec1-power-energy
+  sources:
+  - code: FOREST-2025
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    How many 200 W, 230 V incandescent lamps connected in series would consume the same total power as a single 100 W, 230 V incandescent lamp?
+  options:
+  - label: A
+    md: '2'
+    correct: true
+  - label: B
+    md: '3'
+  - label: C
+    md: '4'
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** treat each lamp as a fixed resistance $R = V^2/P$. At the same 230 V supply, equal power means equal total resistance.
+
+    **Steps:**
+    1. 200 W lamp: $R = 230^2/200 = 264.5\ \Omega$. 100 W lamp: $R = 230^2/100 = 529\ \Omega$.
+    2. $n \times 264.5 = 529$, so $n = 2$ **(A)**.

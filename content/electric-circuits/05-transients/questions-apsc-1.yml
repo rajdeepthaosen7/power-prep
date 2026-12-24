@@ -97,3 +97,62 @@
     3. The nearest option is 31.482 A **(B)**.
 
     **Official key:** the provisional key gives (A) 30.45 A. One time constant always gives 63.2% of the final value, 31.6 A, so we keep (B), the closest option.
+
+- key: forest-2025-6
+  topic: ec5-first-order
+  sources:
+  - code: FOREST-2025
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The time constant of the network shown in the figure below is
+
+    *(Figure in words: two identical branches are connected in parallel across the supply; each branch is a resistor $R$ in series with a capacitor $C$.)*
+  options:
+  - label: A
+    md: $CR$
+    correct: true
+  - label: B
+    md: $2CR$
+  - label: C
+    md: $CR/2$
+  - label: D
+    md: $CR/4$
+  solution: |
+    **Idea:** the two branches are identical, so they charge exactly alike; joining their midpoints changes nothing. The network is then $R/2$ in series with $2C$.
+
+    **Steps:** $\tau = \dfrac{R}{2} \times 2C = CR$ **(A)**. (Each branch alone also has $\tau = RC$.)
+- key: forest-2025-7
+  topic: ec5-initial-final
+  sources:
+  - code: FOREST-2025
+    q: '7'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For the circuit shown in the figure below, the voltage across the capacitor during steady-state condition is
+
+    *(Figure in words: a 12 V DC source in series with a 2 Ω resistor and a 1 F capacitor.)*
+  options:
+  - label: A
+    md: 0 V
+  - label: B
+    md: 4 V
+  - label: C
+    md: 6 V
+  - label: D
+    md: 12 V
+    correct: true
+  solution: |
+    **Idea:** in DC steady state a capacitor is an open circuit, so no current flows.
+
+    **Steps:** no current means no drop across 2 Ω, so the capacitor has the full 12 V **(D)**.

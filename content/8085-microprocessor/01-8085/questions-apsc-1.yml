@@ -153,3 +153,195 @@
     md: general-purpose register
   solution: |
     **Idea:** the program counter always points at the next instruction to fetch **(C)**. The stack pointer points at the top of the stack.
+
+- key: forest-2025-94
+  topic: mp1-architecture
+  sources:
+  - code: FOREST-2025
+    q: '94'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a microprocessor, the address of the next instruction to be executed is stored in
+  options:
+  - label: A
+    md: stack pointer
+  - label: B
+    md: address latch
+  - label: C
+    md: program counter
+    correct: true
+  - label: D
+    md: general-purpose register
+  solution: |
+    **Idea:** the program counter always holds the address of the next byte to be fetched.
+
+    **Steps:** program counter **(C)**. The stack pointer holds the top-of-stack address.
+- key: forest-2025-95
+  topic: mp1-instructions
+  sources:
+  - code: FOREST-2025
+    q: '95'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The instruction that exchanges stack-top with HL pair is
+  options:
+  - label: A
+    md: PUSH H
+  - label: B
+    md: SPHL
+  - label: C
+    md: XTHL
+    correct: true
+  - label: D
+    md: PCHL
+  solution: |
+    **Idea:** XTHL swaps L with the byte at (SP) and H with the byte at (SP + 1).
+
+    **Steps:** XTHL **(C)**. SPHL copies HL into SP; PCHL copies HL into PC; PUSH H only stores HL.
+- key: forest-2025-96
+  topic: mp1-architecture
+  sources:
+  - code: FOREST-2025
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In 8085 microprocessor, if the clock frequency is 5 MHz, the time required to execute an instruction of 18 T-state in µs is
+  options:
+  - label: A
+    md: '2.6'
+  - label: B
+    md: '3.6'
+    correct: true
+  - label: C
+    md: '4.6'
+  - label: D
+    md: '6.6'
+  solution: |
+    **Idea:** one T-state is one clock period.
+
+    **Steps:** $T = 1/5\ \text{MHz} = 0.2\ \mu$s, so $18 \times 0.2 = 3.6\ \mu$s **(B)**.
+- key: forest-2025-97
+  topic: mp1-instructions
+  sources:
+  - code: FOREST-2025
+    q: '97'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The contents of the accumulator and register C are 2EH and 6CH respectively. The instruction ADD C is used. The values of AC and P flags are
+  options:
+  - label: A
+    md: 1 and 1
+    correct: true
+  - label: B
+    md: 1 and 0
+  - label: C
+    md: 0 and 1
+  - label: D
+    md: 0 and 0
+  solution: |
+    **Idea:** AC is the carry out of bit 3 (the low nibbles); P is 1 when the result has an even number of 1s.
+
+    **Steps:**
+    1. Low nibbles: $E + C = 14 + 12 = 26 > 15$, so AC $= 1$.
+    2. $2E + 6C = 9A\text{H} = 1001\ 1010$: four 1s, even, so P $= 1$ **(A)**.
+- key: forest-2025-98
+  topic: mp1-instructions
+  sources:
+  - code: FOREST-2025
+    q: '98'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the register B contains 26H, then the value of B after the execution of INR B is
+  options:
+  - label: A
+    md: 25H
+  - label: B
+    md: FFH
+  - label: C
+    md: 00H
+  - label: D
+    md: 27H
+    correct: true
+  solution: |
+    **Idea:** INR adds 1 to the register.
+
+    **Steps:** $26\text{H} + 1 = 27\text{H}$ **(D)**.
+- key: forest-2025-99
+  topic: mp1-interfacing
+  sources:
+  - code: FOREST-2025
+    q: '99'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which one of the following is **not** a vectored interrupt?
+  options:
+  - label: A
+    md: TRAP
+  - label: B
+    md: INTR
+    correct: true
+  - label: C
+    md: RST 7.5
+  - label: D
+    md: RST 3
+  solution: |
+    **Idea:** a vectored interrupt jumps to a fixed address by itself. INTR does not: the device must put an instruction (such as RST n) on the data bus.
+
+    **Steps:** INTR **(B)**. TRAP, RST 7.5 and the RST 3 instruction all go to fixed addresses.
+- key: forest-2025-100
+  topic: mp1-instructions
+  sources:
+  - code: FOREST-2025
+    q: '100'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The contents of the accumulator in an 8085 microprocessor are altered after the execution of the instruction
+  options:
+  - label: A
+    md: CMP C
+  - label: B
+    md: CPI 3A
+  - label: C
+    md: ANI 5C
+    correct: true
+  - label: D
+    md: ORA A
+  solution: |
+    **Idea:** compare instructions subtract only to set the flags; ORing A with itself gives A back.
+
+    **Steps:** only ANI 5C (A AND 5CH) puts a new value in A **(C)**.

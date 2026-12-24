@@ -439,3 +439,58 @@
     2. 940 rpm: $60/1000 = 6\%$. 690 rpm: $60/750 = 8\%$.
 
     The 690 rpm motor has the highest slip **(A)**.
+
+- key: forest-2025-27
+  topic: em6-single-phase
+  sources:
+  - code: FOREST-2025
+    q: '27'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The direction of rotation of a single-phase capacitor-run induction motor is reversed by
+  options:
+  - label: A
+    md: interchanging the terminals of the AC supply
+  - label: B
+    md: interchanging the terminals of the capacitor
+  - label: C
+    md: interchanging the terminals of the auxiliary winding
+    correct: true
+  - label: D
+    md: interchanging the terminals of both the windings
+  solution: |
+    **Idea:** the rotating field turns from the leading winding current towards the lagging one. Reversing one winding reverses that order.
+
+    **Steps:** reverse the auxiliary (or the main) winding alone **(C)**. Reversing the supply or both windings changes both currents together, so nothing changes.
+- key: forest-2025-33
+  topic: em6-slip-power
+  sources:
+  - code: FOREST-2025
+    q: '33'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following is preferred RPM for 4-pole induction motor?
+  options:
+  - label: A
+    md: '1320'
+  - label: B
+    md: '1470'
+    correct: true
+  - label: C
+    md: '1485'
+  - label: D
+    md: '1400'
+  solution: |
+    **Idea:** a 4-pole motor on 50 Hz has $N_s = 1500$ rpm and normally runs at a full-load slip of a few per cent.
+
+    **Steps:** slips: 1320 rpm is 12%, 1400 rpm 6.7%, 1470 rpm 2% and 1485 rpm 1%. A normal full-load slip of about 2% gives 1470 rpm **(B)**; 1485 rpm is nearer no load.

@@ -26,3 +26,31 @@
     md: UJT
   solution: |
     **Idea:** a TRIAC is like two SCRs connected in anti-parallel with one gate, so it can conduct in both directions **(A)**. That is why it is used for AC control such as fan regulators and light dimmers.
+
+- key: forest-2025-93
+  topic: pe1-scr
+  sources:
+  - code: FOREST-2025
+    q: '93'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The typical ratio of latching current to holding current in a 20 A thyristor is
+  options:
+  - label: A
+    md: '5.0'
+  - label: B
+    md: '0.5'
+  - label: C
+    md: '2.0'
+    correct: true
+  - label: D
+    md: '1.0'
+  solution: |
+    **Idea:** latching current (needed to stay on just after the gate pulse is removed) is always larger than holding current (the least current that keeps it on once conducting).
+
+    **Steps:** typically $I_L \approx 2$ to $3 \times I_H$, so the ratio is 2.0 **(C)**.

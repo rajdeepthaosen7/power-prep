@@ -49,7 +49,7 @@ INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Driv
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Drive (dump) and owner''s PC (dump/ folder): JE_PHE_Elec_QP_27_2025.pdf', 100, 'Answers checked against the APSC provisional key (content/official-keys/jephe.json, series A).' FROM source WHERE code = 'JEPHE-2025';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Drive (dump) and owner''s PC (dump/ folder): UTO_Elect_Engg_Question_Paper_29_2025.pdf', 100, 'Answers checked against the APSC provisional key (content/official-keys/uto.json, series A).' FROM source WHERE code = 'UTO-2025';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): GS&EI_ElectEngg_14_2024_16012025.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'EIPED-2024';
-INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Owner''s PC (dump/ folder): Forest_Ranger_Elec_Engg_QP_22_2025.pdf', NULL, 'Only the questions used in chapters are in the portal so far.' FROM source WHERE code = 'FOREST-2025';
+INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'Google Drive (dump) and owner''s PC (dump/ folder): Forest_Ranger_Elec_Engg_QP_22_2025.pdf', 100, 'No official answer key in hand; every answer is our own solution (status UNVERIFIED).' FROM source WHERE code = 'FOREST-2025';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'No copy stored', NULL, 'Only questions found to match ours are listed.' FROM source WHERE code = 'ESE-2017';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'No copy stored', NULL, 'Only questions found to match ours are listed.' FROM source WHERE code = 'ESE-2018';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'No copy stored', NULL, 'Only questions found to match ours are listed.' FROM source WHERE code = 'ESE-2019';
@@ -226,6 +226,11 @@ INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '73', 1, 'N
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '81', 1, 'NO_TOPIC', 'No chapter of the portal covers earthing practice (resistance of an earth rod) yet.' FROM source WHERE code = 'UTO-2025';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '89', 1, 'NO_TOPIC', 'No chapter of the portal covers batteries (charging a lead-acid cell) yet.' FROM source WHERE code = 'UTO-2025';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '100', 1, 'NO_TOPIC', 'No chapter of the portal covers the house-wiring rules (IS 732 conductor sizes) yet.' FROM source WHERE code = 'UTO-2025';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '11', 1, 'NO_TOPIC', 'No chapter of the portal covers electrical materials (heating-element alloys) yet.' FROM source WHERE code = 'FOREST-2025';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '40', 1, 'MISPRINT', 'With all losses neglected and the terminal voltage constant, a separately excited motor runs at constant speed, so its torque is directly proportional to its power. None of the four options says that.' FROM source WHERE code = 'FOREST-2025';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '57', 1, 'NO_TOPIC', 'No chapter of the portal covers electrical materials (insulation classes and their temperature limits) yet.' FROM source WHERE code = 'FOREST-2025';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '81', 1, 'MISPRINT', 'The collector-feedback bias circuit (8 kilo-ohm, 230 ohm, beta 45, VCE 5 V, VBE 0.7 V) gives no supply voltage, so R cannot be found from the data printed.' FROM source WHERE code = 'FOREST-2025';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '84', 1, 'MISPRINT', 'The circuit for the Q-point (5 mA, 5 V, beta 50) shows no supply voltage and no values for the collector and emitter resistors, so Rb cannot be found from the data printed.' FROM source WHERE code = 'FOREST-2025';
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec2-bridges-symmetry' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.1: unknown topic ec2-bridges-symmetry'; END IF;
@@ -2385,4 +2390,55 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     WHERE s.id = qs.source_id AND s.code = 'UTO-2025' AND qs.q_no = '6' AND qs.marks IS NULL;
   END IF;
 END $$;
-DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 166 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;
+DO $$ DECLARE qid int; tid int; subj int; BEGIN
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-motor' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap FOREST-2025 40: unknown topic em2-motor'; END IF;
+  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'FOREST-2025' AND qs.q_no = '40';
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, summary, status, origin)
+    VALUES (subj, tid, 'How torque varies with power in a lossless separately excited DC motor at constant voltage (no option fits)', 'TAGGED', 'PYQ') RETURNING id INTO qid;
+    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
+    SELECT id, '40', qid, 1, TRUE FROM source WHERE code = 'FOREST-2025';
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'How torque varies with power in a lossless separately excited DC motor at constant voltage (no option fits)', updated_at = now()
+    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
+      AND (topic_id, summary) IS DISTINCT FROM (tid, 'How torque varies with power in a lossless separately excited DC motor at constant voltage (no option fits)');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'FOREST-2025' AND qs.q_no = '40' AND qs.marks IS NULL;
+  END IF;
+END $$;
+DO $$ DECLARE qid int; tid int; subj int; BEGIN
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad6-bjt' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap FOREST-2025 81: unknown topic ad6-bjt'; END IF;
+  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'FOREST-2025' AND qs.q_no = '81';
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, summary, status, origin)
+    VALUES (subj, tid, 'Base resistor of a collector-feedback bias circuit (supply voltage missing in the paper)', 'TAGGED', 'PYQ') RETURNING id INTO qid;
+    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
+    SELECT id, '81', qid, 1, TRUE FROM source WHERE code = 'FOREST-2025';
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Base resistor of a collector-feedback bias circuit (supply voltage missing in the paper)', updated_at = now()
+    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
+      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Base resistor of a collector-feedback bias circuit (supply voltage missing in the paper)');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'FOREST-2025' AND qs.q_no = '81' AND qs.marks IS NULL;
+  END IF;
+END $$;
+DO $$ DECLARE qid int; tid int; subj int; BEGIN
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad6-bjt' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap FOREST-2025 84: unknown topic ad6-bjt'; END IF;
+  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'FOREST-2025' AND qs.q_no = '84';
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, summary, status, origin)
+    VALUES (subj, tid, 'Base resistor for a given Q-point (supply and resistor values missing in the paper)', 'TAGGED', 'PYQ') RETURNING id INTO qid;
+    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
+    SELECT id, '84', qid, 1, TRUE FROM source WHERE code = 'FOREST-2025';
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Base resistor for a given Q-point (supply and resistor values missing in the paper)', updated_at = now()
+    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
+      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Base resistor for a given Q-point (supply and resistor values missing in the paper)');
+    UPDATE question_source qs SET marks = 1 FROM source s
+    WHERE s.id = qs.source_id AND s.code = 'FOREST-2025' AND qs.q_no = '84' AND qs.marks IS NULL;
+  END IF;
+END $$;
+DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 171 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;

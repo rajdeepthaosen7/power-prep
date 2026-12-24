@@ -259,3 +259,87 @@
     **Steps:** all-day efficiency $= \dfrac{\text{kWh output in 24 h}}{\text{kWh input in 24 h}}$ **(B)** (the key's choice of wording).
 
     **Trap:** (C) is the ordinary (power) efficiency.
+
+- key: forest-2025-10
+  topic: em3-no-load
+  sources:
+  - code: FOREST-2025
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    An inductor with a ferromagnetic core is supplied from a sinusoidal voltage source with frequency $f$. The current drawn by the inductor will be
+  options:
+  - label: A
+    md: sinusoidal with frequency $f$
+  - label: B
+    md: sinusoidal with frequency $2f$
+  - label: C
+    md: a sawtooth wave
+  - label: D
+    md: non-sinusoidal with frequency $f$
+    correct: true
+  solution: |
+    **Idea:** a sinusoidal voltage forces a sinusoidal flux. Because the B-H curve of iron bends (saturation and hysteresis), the current needed for that flux is peaky.
+
+    **Steps:** the current is non-sinusoidal (mainly a third harmonic is added) but still repeats at $f$ **(D)**. The same thing happens in a transformer's magnetising current.
+- key: forest-2025-28
+  topic: em3-efficiency
+  sources:
+  - code: FOREST-2025
+    q: '28'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
+  options:
+  - label: A
+    md: 50.0%
+  - label: B
+    md: 70.7%
+    correct: true
+  - label: C
+    md: 141.1%
+  - label: D
+    md: 200.0%
+  solution: |
+    **Idea:** maximum efficiency occurs when copper loss ($x^2 \times$ full-load copper loss) equals iron loss.
+
+    **Steps:** $x = \sqrt{300/600} = 0.707$, that is 70.7% load **(B)**.
+
+    **Trap:** (C) inverts the ratio.
+- key: forest-2025-31
+  topic: em3-tests
+  sources:
+  - code: FOREST-2025
+    q: '31'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The open-circuit test of a transformer is always made on
+  options:
+  - label: A
+    md: low-voltage winding
+    correct: true
+  - label: B
+    md: high-voltage winding
+  - label: C
+    md: either low- or high-voltage winding
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the OC test needs rated voltage on one winding with the other open.
+
+    **Steps:** rated voltage of the LV side is easy and safe to supply and measure, and the no-load current there is large enough to read, so the test is done on the LV winding **(A)**. (The SC test is done on the HV side.)

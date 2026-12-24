@@ -116,3 +116,58 @@
     - Row 3: $2.5 + 2.5 - 9 + 4 = 0$. Row 4: $0 + 4 + 4 - 8 = 0$.
 
     Buses 1 and 2 **(C)**.
+
+- key: forest-2025-48
+  topic: ps9-ybus
+  sources:
+  - code: FOREST-2025
+    q: '48'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For a load-flow solution, the quantities normally specified at the voltage-controlled bus are
+  options:
+  - label: A
+    md: $P$ and $Q$
+  - label: B
+    md: $Q$ and $|V|$
+  - label: C
+    md: $P$ and $|V|$
+    correct: true
+  - label: D
+    md: $P$ and $\delta$
+  solution: |
+    **Idea:** a generator's governor sets its real power and its AVR holds its voltage.
+
+    **Steps:** a PV (voltage-controlled) bus has $P$ and $|V|$ specified **(C)**; $Q$ and $\delta$ are found by the load flow.
+- key: forest-2025-49
+  topic: ps9-nr
+  sources:
+  - code: FOREST-2025
+    q: '49'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In a power system, there are 100 buses as follows: Slack bus = 1, generator buses = 28, load buses = 71. By the Newton-Raphson method, the size of the Jacobian matrix is
+  options:
+  - label: A
+    md: $170 \times 170$
+    correct: true
+  - label: B
+    md: $172 \times 172$
+  - label: C
+    md: $200 \times 200$
+  - label: D
+    md: $190 \times 190$
+  solution: |
+    **Idea:** unknown $\delta$ at every bus but the slack; unknown $|V|$ only at load (PQ) buses.
+
+    **Steps:** $99 + 71 = 170$ unknowns, so the Jacobian is $170 \times 170$ **(A)**. (Same as $2(n - 1) - n_{PV} = 198 - 28$.)
