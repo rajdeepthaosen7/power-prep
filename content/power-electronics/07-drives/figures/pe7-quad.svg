@@ -1,15 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 330">
-<line x1="100.0" y1="160.0" x2="492.0" y2="160.0" stroke="currentColor" stroke-width="1.4"/><polygon points="500.0,160.0 492.0,163.6 492.0,156.4" fill="currentColor"/>
-<line x1="300.0" y1="290.0" x2="300.0" y2="33.0" stroke="currentColor" stroke-width="1.4"/><polygon points="300.0,25.0 303.6,33.0 296.4,33.0" fill="currentColor"/>
-<text x="506.0" y="164.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">torque T</text>
-<text x="308.0" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">speed ω</text>
-<text x="400.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">I: forward motoring</text>
-<text x="400.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">T and ω both +</text>
-<text x="200.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">II: forward braking</text>
-<text x="200.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">ω +, T −</text>
-<text x="200.0" y="224.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">III: reverse motoring</text>
-<text x="200.0" y="242.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">T and ω both −</text>
-<text x="400.0" y="224.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">IV: reverse braking</text>
-<text x="400.0" y="242.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">ω −, T +</text>
-<text x="300.0" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">motoring: power flows into the load (P = Tω positive); braking: power flows back</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 350">
+<line x1="100.0" y1="170.0" x2="512.0" y2="170.0" stroke="currentColor" stroke-width="1.4"/><polygon points="520.0,170.0 512.0,173.6 512.0,166.4" fill="currentColor"/>
+<line x1="310.0" y1="310.0" x2="310.0" y2="33.0" stroke="currentColor" stroke-width="1.4"/><polygon points="310.0,25.0 313.6,33.0 306.4,33.0" fill="currentColor"/>
+<text x="526.0" y="174.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">torque T</text>
+<text x="318.0" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">speed ω</text>
+<text x="415.0" y="67.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">I: forward motoring</text>
+<text x="415.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">T +, ω +, power +</text>
+<text x="415.0" y="103.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">hoist raising a load</text>
+<text x="205.0" y="67.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">II: forward braking</text>
+<text x="205.0" y="85.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">T −, ω +, power −</text>
+<text x="205.0" y="103.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">train braking forward</text>
+<text x="205.0" y="227.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">III: reverse motoring</text>
+<text x="205.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">T −, ω −, power +</text>
+<text x="205.0" y="263.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">empty hook driven down</text>
+<text x="415.0" y="227.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">IV: reverse braking</text>
+<text x="415.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">T +, ω −, power −</text>
+<text x="415.0" y="263.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">hoist lowering a heavy load</text>
+<text x="310.0" y="338.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">motoring: T and ω the same sign (power into the load); braking: opposite signs (power comes back)</text>
 </svg>

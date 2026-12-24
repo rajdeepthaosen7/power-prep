@@ -2675,6 +2675,301 @@ def pe6_svc_types():
     save("pe6-svc-types", svg(720, 275, *g))
 
 
+# ---------------------------------------------------------------- Power Electronics Chapter 7: electric drives
+PE7 = "power-electronics/07-drives"
+
+
+def _c7_arm(x, y1, y2, plus_top=True, lab=True, emf="E"):
+    """Motor armature on a vertical wire from y1 (top) to y2: La (coil), Ra (zig-zag), back emf E (a dc source circle)."""
+    h = y2 - y1
+    a, b, c, d = y1 + 0.08 * h, y1 + 0.32 * h, y1 + 0.38 * h, y1 + 0.6 * h
+    ey = y1 + 0.8 * h
+    g = [ln(x, y1, x, a), coil(x, a, b, turns=4, side=1), ln(x, b, x, c), zig(x, c, x, d), ln(x, d, x, ey - 14),
+         dcsrc(x, ey, 14, plus_top=plus_top), ln(x, ey + 14, x, y2)]
+    if lab:
+        g += [_lab(x + 18, (a + b) / 2, "L_a", size=12, anchor="start", italic=True),
+              _lab(x + 18, (c + d) / 2, "R_a", size=12, anchor="start", italic=True),
+              _lab(x + 20, ey, emf, size=12, anchor="start", italic=True)]
+    return g
+
+
+def _c7_hop(x, y, r=6):
+    """A horizontal wire hopping over a vertical wire at x."""
+    return path(f"M {x - r} {y} A {r} {r} 0 0 1 {x + r} {y}", w=1.5)
+
+
+def _c7_bridge(xs, x1, x2, top, bot, src_lab="v_s", names=("T_1", "T_4", "T_3", "T_2"), src=True):
+    """Single-phase thyristor bridge: legs at x1 and x2 between the top (+) and bottom (-) rails; the ac source at xs
+    feeds the left mid node (yL) and, hopping over the left leg, the right mid node (yR)."""
+    yL, yR = top + 0.38 * (bot - top), top + 0.62 * (bot - top)
+    g = [ln(x1, top, x2, top), ln(x1, bot, x2, bot),
+         scr(x1, yL, x1, top, size=11, gate_side=-1), scr(x1, bot, x1, yL, size=11, gate_side=-1),
+         scr(x2, yR, x2, top, size=11, gate_side=1), scr(x2, bot, x2, yR, size=11, gate_side=1), dot(x1, yL), dot(x2, yR)]
+    if names:
+        g += [_lab(x1 - 18, (top + yL) / 2, names[0], size=11, anchor="end", italic=True),
+              _lab(x1 - 18, (yL + bot) / 2, names[1], size=11, anchor="end", italic=True),
+              _lab(x2 + 18, (top + yR) / 2, names[2], size=11, anchor="start", italic=True),
+              _lab(x2 + 18, (yR + bot) / 2, names[3], size=11, anchor="start", italic=True)]
+    if src:
+        ym = (yL + yR) / 2
+        g += [vsrc(xs, ym), ln(xs, ym - 14, xs, yL), ln(xs, yL, x1, yL), ln(xs, ym + 14, xs, yR), ln(xs, yR, x1 - 6, yR),
+              _c7_hop(x1, yR), ln(x1 + 6, yR, x2, yR), _lab(xs - 20, ym, src_lab, size=12, anchor="end", italic=True)]
+    return g
+
+
+def _c7_block(cx, cy, w, h, lines, size=12):
+    """A labelled box (one or two lines of text)."""
+    g = [box(cx, cy, w, h)]
+    n = len(lines)
+    for i, s in enumerate(lines):
+        g.append(_lab(cx, cy + (i - (n - 1) / 2) * (size + 3), s, size=size))
+    return g
+
+
+def _c7_igbt_h(x1, x2, y, below=True):
+    """A transistor switch on a horizontal wire from x1 to x2 (drawn like the GATE figures: two slanted leads to a bar, gate below)."""
+    c = (x1 + x2) / 2
+    yb = y + 18 if below else y - 18
+    g = [ln(x1, y, c - 22, y), ln(x2, y, c + 22, y), ln(c - 22, y, c - 10, yb - (4 if below else -4)),
+         arrowto(c + 10, yb - (4 if below else -4), c + 22, y, size=6), ln(c - 16, yb, c + 16, yb, w=2),
+         ln(c - 12, yb + (5 if below else -5), c + 12, yb + (5 if below else -5)), ln(c, yb + (5 if below else -5), c, yb + (14 if below else -14))]
+    return g
+
+
+@fig("pe7-drive-block", PE7)
+def pe7_drive_block():
+    """Lesson figure: supply -> power converter -> motor -> load, with sensors and a controller."""
+    g = []
+    g += _c7_block(70, 70, 100, 44, ["Supply", "(ac or dc)"])
+    g += _c7_block(230, 70, 120, 44, ["Power", "converter"])
+    g += [circ(380, 70, 26), _lab(380, 70, "M", size=14)]
+    g += _c7_block(530, 70, 100, 44, ["Load", "(fan, hoist...)"])
+    g += [arrowto(120, 70, 168, 70, size=7), arrowto(290, 70, 352, 70, size=7), ln(406, 70, 440, 70, w=3),
+          ln(440, 70, 478, 70, w=3), _lab(442, 56, "shaft", size=11)]
+    g += _c7_block(230, 175, 120, 44, ["Controller"])
+    g += [arrowto(230, 153, 230, 94, size=7), _lab(238, 124, "firing / switching", size=11, anchor="start"),
+          ln(380, 96, 380, 175), arrowto(380, 175, 292, 175, size=7), _lab(388, 140, "speed, current", size=11, anchor="start"),
+          _lab(388, 154, "(sensors)", size=11, anchor="start"),
+          arrowto(80, 175, 168, 175, size=7), _lab(76, 175, "wanted speed", size=12, anchor="end")]
+    save("pe7-drive-block", svg(620, 210, '<g transform="translate(15,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe7-sep-motor", PE7)
+def pe7_sep_motor():
+    """Lesson figure: converter output Va across the armature (La, Ra, E); field winding with its own supply Vf."""
+    t, b = 40, 220
+    g = _c7_block(70, 130, 90, 60, ["converter", "sets V_a"])
+    g += [ln(115, 110, 200, 110), ln(200, 110, 200, t), ln(200, t, 300, t), ln(115, 150, 200, 150), ln(200, 150, 200, b), ln(200, b, 300, b)]
+    g += _c7_arm(300, t, b)
+    g += [arrowto(220, t, 262, t, size=7), _lab(242, t - 14, "I_a", size=12, italic=True),
+          arrowto(160, 190, 160, 70, size=6), _lab(152, 130, "V_a", size=12, anchor="end", italic=True)]
+    g += [_lab(300, b + 22, "armature", size=12)]
+    # field
+    fx = 470
+    g += [dcsrc(fx - 60, 130, 14), ln(fx - 60, 116, fx - 60, 70), ln(fx - 60, 70, fx, 70), coil(fx, 85, 175, turns=6, side=1),
+          ln(fx, 70, fx, 85), ln(fx, 175, fx, 190), ln(fx, 190, fx - 60, 190), ln(fx - 60, 190, fx - 60, 144),
+          _lab(fx - 80, 130, "V_f", size=12, anchor="end", italic=True), _lab(fx + 18, 130, "field (flux φ)", size=12, anchor="start"),
+          _lab(fx - 30, b + 22, "field winding", size=12)]
+    save("pe7-sep-motor", svg(620, 260, '<g transform="translate(10,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe7-1ph-drive", PE7)
+def pe7_1ph_drive():
+    """Lesson figure: single-phase full converter (T1..T4) feeding the armature."""
+    top, bot = 40, 230
+    g = _c7_bridge(50, 140, 240, top, bot)
+    g += [ln(240, top, 360, top), ln(240, bot, 360, bot)]
+    g += _c7_arm(360, top, bot)
+    g += [arrowto(275, top, 320, top, size=7), _lab(298, top - 14, "i_a", size=12, italic=True),
+          arrowto(310, 205, 310, 70, size=6), _lab(302, 140, "v_a", size=12, anchor="end", italic=True)]
+    g += [_lab(250, 262, "T_1, T_2 fired at α; T_3, T_4 at π + α", size=12)]
+    save("pe7-1ph-drive", svg(480, 280, *g))
+
+
+@fig("pe7-regen", PE7)
+def pe7_regen():
+    """Lesson figure: regenerative braking: armature reversed (E + at the bottom), alpha > 90, Va negative, power to the ac side."""
+    top, bot = 40, 230
+    g = _c7_bridge(50, 140, 240, top, bot, names=None)
+    g += [ln(240, top, 360, top), ln(240, bot, 360, bot)]
+    g += _c7_arm(360, top, bot, plus_top=False)
+    g += [arrowto(275, top, 320, top, size=7), _lab(298, top - 14, "I_a", size=12, italic=True),
+          _lab(300, top + 16, "+", size=12), _lab(300, bot - 12, "−", size=12),
+          _lab(300, 135, "V_a < 0", size=12),
+          arrowto(120, 255, 40, 255, size=7), _lab(130, 255, "power flows back to the ac supply", size=12, anchor="start")]
+    g += [_lab(210, 282, "armature reversed: E now drives I_a through the bridge; α > 90°", size=12)]
+    save("pe7-regen", svg(500, 300, *g))
+
+
+@fig("pe7-dual", PE7)
+def pe7_dual():
+    """Lesson figure: dual converter: converter 1 (+ to the armature top) and converter 2 (connected the other way round)."""
+    xP, xN, xm = 250, 300, 400
+    g = []
+    g += _c7_block(130, 90, 140, 56, ["Converter 1", "carries +I_a"])
+    g += _c7_block(130, 210, 140, 56, ["Converter 2", "carries −I_a"])
+    g += [_lab(207, 68, "+", size=12), _lab(207, 114, "−", size=12), _lab(207, 188, "+", size=12), _lab(207, 234, "−", size=12)]
+    # converter 1: + to P, - to N (hop over P);  converter 2: + to N (hop over P), - to P
+    g += [ln(200, 75, xP, 75), dot(xP, 75), ln(200, 105, xP - 6, 105), _c7_hop(xP, 105), ln(xP + 6, 105, xN, 105), dot(xN, 105),
+          ln(200, 195, xP - 6, 195), _c7_hop(xP, 195), ln(xP + 6, 195, xN, 195), dot(xN, 195), ln(200, 225, xP, 225), dot(xP, 225),
+          ln(xP, 50, xP, 225), ln(xN, 105, xN, 250), ln(xP, 50, xm, 50), ln(xN, 250, xm, 250), dot(xP, 50) if False else ""]
+    g += _c7_arm(xm, 50, 250)
+    g += [ln(60, 90, 30, 90), ln(30, 90, 30, 210), ln(30, 210, 60, 210), ln(30, 150, 10, 150), _lab(14, 138, "ac", size=12)]
+    g += [_lab(230, 285, "converter 2 is connected the other way round, so it carries the reverse current", size=12)]
+    save("pe7-dual", svg(480, 300, *[x for x in g if x]))
+
+
+@fig("pe7-loops", PE7)
+def pe7_loops():
+    """Lesson figure: speed loop outside, current loop inside, limiter on the current reference."""
+    y = 70
+    def summ(x):
+        return [circ(x, y, 12), _lab(x - 6, y - 6, "+", size=10), _lab(x + 2, y + 18, "−", size=11)]
+    g = [_lab(10, y - 16, "ω*", size=12, anchor="start", italic=True), arrowto(10, y, 48, y, size=6)] + summ(60)
+    g += [arrowto(72, y, 98, y, size=6)] + _c7_block(145, y, 90, 40, ["speed", "controller"])
+    g += [arrowto(190, y, 212, y, size=6)] + _c7_block(240, y, 52, 34, ["limit"], size=11)
+    g += [arrowto(266, y, 298, y, size=6), _lab(282, y - 14, "I*", size=12, italic=True)] + summ(310)
+    g += [arrowto(322, y, 348, y, size=6)] + _c7_block(395, y, 90, 40, ["current", "controller"])
+    g += [arrowto(440, y, 462, y, size=6), _lab(451, y - 14, "α", size=12, italic=True)] + _c7_block(505, y, 80, 40, ["converter"])
+    g += [arrowto(545, y, 572, y, size=6), circ(595, y, 22), _lab(595, y, "M", size=13)]
+    # current feedback
+    g += [ln(560, y, 560, 130), ln(560, 130, 310, 130), arrowto(310, 130, 310, 82, size=6), _lab(430, 144, "measured current I_a", size=12)]
+    g += [ln(617, y, 640, y), ln(640, y, 640, 180), ln(640, 180, 60, 180), arrowto(60, 180, 60, 82, size=6), _lab(350, 194, "measured speed ω", size=12)]
+    save("pe7-loops", svg(660, 210, *g))
+
+
+@fig("pe7-chop-ckt", PE7)
+def pe7_chop_ckt():
+    """Lesson figure: step-down chopper drive: Vs, switch S, free-wheeling diode D, armature."""
+    t, b = 40, 220
+    xs, xd, xm = 50, 230, 340
+    g = [battery_v(xs, t, b, plus_top=True), _lab(xs - 18, (t + b) / 2, "V_s", size=12, anchor="end", italic=True),
+         ln(xs, t, 110, t), switch(110, t, 160, t), ln(163, t, xm, t), _lab(135, t - 22, "S", size=12, italic=True),
+         dot(xd, t), dot(xd, b), diode(xd, b, xd, t), _lab(xd - 16, (t + b) / 2, "D", size=12, anchor="end", italic=True),
+         ln(xs, b, xm, b)]
+    g += _c7_arm(xm, t, b)
+    g += [arrowto(260, t, 305, t, size=7), _lab(282, t - 14, "i_a", size=12, italic=True),
+          arrowto(290, 195, 290, 70, size=6), _lab(282, 132, "v_a", size=12, anchor="end", italic=True)]
+    save("pe7-chop-ckt", svg(440, 240, *g))
+
+
+@fig("pe7-chop-regen", PE7)
+def pe7_chop_regen():
+    """Lesson figure: regenerative braking with a step-up chopper: S across the motor, D from the motor to the supply."""
+    t, b = 40, 220
+    xs, xsw, xm = 50, 230, 340
+    g = [battery_v(xs, t, b, plus_top=True), _lab(xs - 18, (t + b) / 2, "V_s", size=12, anchor="end", italic=True),
+         ln(xs, t, 100, t), diode(170, t, 100, t), ln(170, t, xm, t), _lab(135, t - 20, "D", size=12, italic=True),
+         dot(xsw, t), dot(xsw, b), ln(xsw, t, xsw, 105), switch(xsw, 105, xsw, 155), ln(xsw, 158, xsw, b),
+         _lab(xsw - 22, 130, "S", size=12, anchor="end", italic=True), ln(xs, b, xm, b)]
+    g += _c7_arm(xm, t, b)
+    g += [arrowto(305, t, 260, t, size=7), _lab(282, t - 14, "i_a", size=12, italic=True),
+          arrowto(160, t + 16, 110, t + 16, size=6), _lab(135, t + 30, "to supply", size=11)]
+    g += [_lab(220, 250, "S on: E drives a rising current through L_a and S", size=12),
+          _lab(220, 268, "S off: L_a pushes the current through D into V_s", size=12)]
+    save("pe7-chop-regen", svg(460, 285, *g))
+
+
+@fig("pe7-vfd", PE7)
+def pe7_vfd():
+    """Lesson figure: VFD: 3-phase mains -> diode rectifier -> dc link C (+ braking chopper and R) -> PWM inverter -> IM."""
+    g = []
+    for i, y in enumerate((50, 70, 90)):
+        g += [odot(20, y), ln(23, y, 60, y)]
+    g += [_lab(14, 30, "mains", size=12, anchor="start")]
+    g += _c7_block(110, 70, 100, 70, ["diode", "rectifier"])
+    top, bot = 45, 175
+    g += [ln(160, 50, 200, 50), ln(160, 90, 180, 90), ln(180, 90, 180, 165), ln(180, 165, 200, 165)]
+    g += [ln(200, 50, 400, 50), ln(200, 165, 400, 165)]
+    # dc link capacitor
+    g += [dot(240, 50), dot(240, 165), ln(240, 50, 240, 100), cap_v(240, 100, 114), ln(240, 114, 240, 165), _lab(256, 107, "C", size=12, italic=True, anchor="start")]
+    # braking chopper: resistor + switch in series across the link
+    g += [dot(320, 50), dot(320, 165), ln(320, 50, 320, 62), zig(320, 62, 320, 100), ln(320, 100, 320, 112), switch(320, 112, 320, 150), ln(320, 153, 320, 165),
+          _lab(336, 81, "R", size=12, italic=True, anchor="start"), _lab(336, 131, "braking", size=11, anchor="start"), _lab(336, 144, "chopper", size=11, anchor="start")]
+    g += [ln(400, 50, 420, 50), ln(400, 165, 420, 165), ln(420, 50, 420, 75), ln(420, 165, 420, 140)]
+    g += _c7_block(470, 108, 100, 70, ["PWM", "inverter"])
+    for y in (88, 108, 128):
+        g += [ln(520, y, 560, y)]
+    g += [circ(585, 108, 24), _lab(585, 108, "IM", size=13)]
+    g += [_lab(240, 200, "dc link", size=12), _lab(470, 160, "variable f and V", size=11)]
+    save("pe7-vfd", svg(630, 215, *g))
+
+
+@fig("pe7-rotor-chop", PE7)
+def pe7_rotor_chop():
+    """Lesson figure: slip rings -> diode bridge -> Ld -> R shunted by a chopper switch."""
+    g = [circ(70, 110, 30), _lab(70, 110, "IM", size=13), ln(70, 80, 70, 40), _lab(78, 36, "stator from mains", size=11, anchor="start")]
+    for y in (95, 110, 125):
+        g += [ln(100, y, 150, y)]
+    g += [_lab(125, 145, "slip rings", size=11)]
+    g += _c7_block(200, 110, 90, 60, ["diode", "bridge"])
+    g += [ln(245, 90, 290, 90), bumps(290, 90, 350, n=4), ln(350, 90, 400, 90), _lab(320, 72, "L_d", size=12, italic=True),
+          ln(245, 130, 400, 130), dot(400, 90), dot(400, 130), zig(400, 90, 400, 130), _lab(386, 110, "R", size=12, italic=True, anchor="end"),
+          ln(400, 90, 450, 90), ln(400, 130, 450, 130), ln(450, 90, 450, 95), switch(450, 95, 450, 125), ln(450, 128, 450, 130),
+          _lab(464, 110, "chopper switch", size=11, anchor="start")]
+    g += [_lab(280, 175, "R_eff = (1 − D) R: raise D, less resistance, higher speed", size=12)]
+    save("pe7-rotor-chop", svg(580, 190, *g))
+
+
+@fig("pe7-kramer", PE7)
+def pe7_kramer():
+    """Lesson figure: static Kramer drive."""
+    g = [ln(20, 30, 600, 30), _lab(20, 18, "3-phase mains", size=12, anchor="start")]
+    g += [ln(70, 30, 70, 70), circ(70, 100, 30), _lab(70, 100, "IM", size=13), _lab(108, 70, "stator", size=11, anchor="start")]
+    for y in (88, 100, 112):
+        g += [ln(100, y, 140, y)]
+    g += [_lab(118, 132, "rotor", size=11)]
+    g += _c7_block(190, 100, 90, 56, ["diode", "bridge"])
+    g += [ln(235, 82, 270, 82), bumps(270, 82, 320, n=4), ln(320, 82, 350, 82), _lab(295, 66, "L_d", size=12, italic=True), ln(235, 118, 350, 118)]
+    g += _c7_block(410, 100, 120, 56, ["thyristor", "inverter (α > 90°)"], size=11)
+    # transformer back to the mains: primary (from the inverter) and secondary (to the mains bus)
+    g += [ln(470, 100, 530, 100), coil(530, 100, 140, turns=3, side=1), ln(530, 140, 530, 150), ln(530, 150, 470, 150), ln(470, 150, 470, 118),
+          coil(552, 140, 100, turns=3, side=-1), ln(552, 100, 552, 30), dot(552, 30), ln(552, 140, 552, 150), ln(552, 150, 575, 150),
+          _lab(578, 150, "return", size=10, anchor="start"), _lab(562, 120, "transformer", size=11, anchor="start")]
+    g += [_lab(300, 175, "slip power: rotor → dc link → inverter → back to the mains", size=12)]
+    save("pe7-kramer", svg(660, 195, *g))
+
+
+@fig("q-gate2008-61", PE7)
+def g2008_61():
+    """GATE 2008 Q61: 230 V 50 Hz single-phase full bridge; output Io through L, 2 ohm and a 150 V battery (+ at the bottom)."""
+    top, bot = 40, 230
+    g = _c7_bridge(50, 140, 240, top, bot, src_lab="", names=None)
+    g += [_lab(20, 125, "230 V,", size=12, anchor="end"), _lab(20, 143, "50 Hz", size=12, anchor="end")]
+    g += [ln(240, top, 280, top), bumps(280, top, 340, n=4), ln(340, top, 370, top), arrowto(250, top - 12, 272, top - 12, size=6),
+          _lab(262, top - 26, "I_o", size=12, italic=True), ln(370, top, 370, 90), zig(370, 90, 370, 140), ln(370, 140, 370, 170),
+          battery_v(370, 170, 200, plus_top=False), ln(370, 200, 370, bot), ln(240, bot, 370, bot),
+          _lab(388, 115, "2 Ω", size=12, anchor="start"), _lab(388, 185, "150 V", size=12, anchor="start")]
+    save("q-gate2008-61", svg(460, 250, '<g transform="translate(40,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("q-gate2013-32", PE7)
+def g2013_32():
+    """GATE 2013 Q32: 200 V source, transistor chopper in the top line, diode across the motor (cathode up), motor La Ra."""
+    t, b = 40, 200
+    xs, xd, xm = 60, 260, 360
+    g = [dcsrc(xs, 120, 16), ln(xs, 104, xs, t), ln(xs, 136, xs, b), _lab(xs + 24, 124, "200 V", size=12, anchor="start")]
+    g += [ln(xs, t, 120, t)] + _c7_igbt_h(120, 210, t) + [ln(210, t, xm, t)]
+    g += [dot(xd, t), dot(xd, b), diode(xd, b, xd, t), ln(xs, b, xm, b), ln(xm, t, xm, 96), circ(xm, 120, 24), ln(xm, 144, xm, b),
+          _lab(xm + 34, 120, "L_a, R_a", size=12, anchor="start", italic=True)]
+    save("q-gate2013-32", svg(470, 220, *g))
+
+
+@fig("q-gate2022-63", PE7)
+def g2022_63():
+    """GATE 2022 Q63: speed 1000 rpm until 4 s, linear rise to 1500 rpm at 8 s, then constant."""
+    ox, oy = 80, 190
+    X = lambda t: ox + t * 32
+    Y = lambda n: oy - (n - 800) * 0.2
+    g = [arrowto(ox - 15, oy, 420, oy, size=7), arrowto(ox, oy + 12, ox, 20, size=7), _lab(426, oy, "Time (s)", size=12, anchor="start"),
+         _lab(ox - 8, 70, "Speed (rpm)", size=12, anchor="end"),
+         poly([(ox + 4, Y(1000)), (X(4), Y(1000)), (X(8), Y(1500)), (X(11), Y(1500))], w=2.2),
+         ln(X(4), Y(1000), X(4), oy, dash=True), ln(X(8), Y(1500), X(8), oy, dash=True), ln(ox, Y(1500), X(8), Y(1500), dash=True),
+         _lab(X(4), oy + 16, "4", size=12), _lab(X(8), oy + 16, "8", size=12), _lab(ox - 8, Y(1000), "1000", size=12, anchor="end"),
+         _lab(ox - 8, Y(1500), "1500", size=12, anchor="end")]
+    save("q-gate2022-63", svg(500, 220, *g))
+
+
 if __name__ == "__main__":
     keys = sys.argv[1:] or list(FIGS)
     for k in keys:

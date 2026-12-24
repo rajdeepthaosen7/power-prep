@@ -570,8 +570,11 @@ sections:
     - pe3-three-phase
     - pe3-converters
     - pe4-commutation
-    - drives-converter-fed-dc-motor-135
-    - drives-motor-load-dynamics-132
+    - pe7-dynamics
+    - pe7-stability
+    - pe7-dc-drives
+    - pe7-chopper-drives
+    - pe7-ac-drives
     - pe6-ac-controllers
     - pe6-integral-cycle
     - pe6-cycloconverter

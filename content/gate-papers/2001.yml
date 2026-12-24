@@ -278,7 +278,7 @@ questions:
       - {label: C, md: 'limits the peak current of the motor to the permissible value', correct: true}
       - {label: D, md: 'reduces the steady state speed error'}
     solution: |
-      **Idea used:** the speed controller's output is the current (torque) reference, and the inner loop makes the actual current follow it.
+      **Idea used:** see *Converter-fed dc drives and braking → Closed-loop speed control*, Worked example 10, which is this question. The speed controller's output is the current (torque) reference, and the inner loop makes the actual current follow it.
 
       1. Clamping that reference keeps the armature current within its safe limit during starting, braking or sudden load changes.
       2. It also gives faster response, but its main purpose is **current limiting**.
@@ -346,7 +346,7 @@ questions:
       - {label: C, md: 'circle about the origin'}
       - {label: D, md: 'rectangular hyperbola', correct: true}
     solution: |
-      **Idea used:** $P = T\omega$.
+      **Idea used:** see *Drive basics: torque balance, load torques and quadrants → What the load asks for: load torque types*, Worked example 8, which is this question. $P = T\omega$.
 
       1. Constant P means $T = P/\omega$: torque times speed is constant, which is a **rectangular hyperbola**.
 

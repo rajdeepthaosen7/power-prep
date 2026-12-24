@@ -1,0 +1,94 @@
+# Power Electronics Chapter 7 PYQs, part 1: drive basics (torque balance, inertia, energy, load types, quadrants).
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+# Also on this topic, kept in content/gate-papers: GATE 2001 Q2.6 (constant-power curve), GATE 2004 Q90 (inertia of a reversing drive).
+
+- key: apgcl-2023-94
+  topic: pe7-dynamics
+  sources:
+    - {code: APGCL-2023, q: "94", marks: 1.5, primary: true}
+    - {code: GATE-2005, q: "79", marks: 2}
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting friction)
+  options:
+    - {label: A, md: "2 kg-m²"}
+    - {label: B, md: "3.5 kg-m²"}
+    - {label: C, md: "4 kg-m²", correct: true}
+    - {label: D, md: "7.5 kg-m²"}
+  solution: |
+    **Idea used:** see *Drive basics: torque balance, load torques and quadrants → The torque balance*, Worked example 2, which is this question.
+
+    1. $T - T_L = J\dfrac{d\omega}{dt}$.
+    2. Accelerating torque $= 15 - 7 = 8$ N m.
+    3. $J = 8 \div 2 = 4$ kg m².
+
+    **Trap:** dividing the motor torque alone by the acceleration gives 7.5 kg m² (option D). The load torque fights the acceleration.
+
+    **Answer: (C) 4 kg-m².** *(APGCL 2023 key.)*
+
+- key: gate-2025-26
+  topic: pe7-dynamics
+  sources: [{code: GATE-2025, q: "26", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The operating region of the developed torque ($T_{em}$) and speed ($\omega$) of an induction motor drive is given by the
+    shaded region OQRE in the figure. The load torque ($T_L$) characteristic is also shown. The motor drive moves from the
+    initial operating point O to the final operating point S. Which one of the following trajectories will take the shortest
+    time?
+
+    ![Operating region OQRE and load curve](fig:q-gate2025-26)
+
+    (In words: torque up, speed right. The allowed region is the rectangle O (origin), Q (maximum torque at zero speed),
+    R (maximum torque at the final speed), E (zero torque at the final speed). P is a lower torque level on the torque axis.
+    The load curve starts at F (a small torque at zero speed) and rises to S, which is at the final speed, just below R.)
+  options:
+    - {label: A, md: "O – Q – R – S", correct: true}
+    - {label: B, md: "O – P – S"}
+    - {label: C, md: "O – E – S"}
+    - {label: D, md: "O – F – S"}
+  solution: |
+    **Idea used:** see *Drive basics: torque balance, load torques and quadrants → Time to change speed*, Worked example 5, which is this question.
+
+    1. Acceleration $= \dfrac{T_{em} - T_L}{J}$, and the time is $J\displaystyle\int\dfrac{d\omega}{T_{em} - T_L}$.
+    2. O – Q: raise the torque at once to its maximum. Q – R: accelerate at maximum torque, which gives the largest $T_{em} - T_L$ at every speed. R – S: at the final speed drop the torque to the load value.
+    3. O – P – S uses less torque; O – E – S has zero torque while the speed must rise (impossible); O – F – S follows the load curve, where the accelerating torque is zero.
+
+    **Trap:** O – F – S looks "efficient", but $T_{em} = T_L$ means no acceleration at all.
+
+    **Answer: (A).** *(Our solution.)*
+
+- key: gate-2022-63
+  topic: pe7-dynamics
+  sources: [{code: GATE-2022, q: "63", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 4-pole induction motor with inertia of 0.1 kg-m² drives a constant load torque of 2 Nm. The speed of the motor is increased linearly from 1000 rpm to 1500 rpm in 4 seconds as shown in the figure below. Neglect losses in the motor. The energy, in joules, consumed by the motor during the speed change is ____________. (round off to nearest integer)
+
+    ![Speed in rpm against time in seconds: the speed is 1000 rpm up to t = 4 s, rises in a straight line to 1500 rpm at t = 8 s, and stays at 1500 rpm after that](fig:q-gate2022-63)
+  nat: {min: 1730, max: 1735}
+  options:
+    - {label: A, md: "685"}
+    - {label: B, md: "1047"}
+    - {label: C, md: "1733", correct: true}
+    - {label: D, md: "2094"}
+  solution: |
+    **Idea used:** see *Drive basics: torque balance, load torques and quadrants → Energy during a speed change*, Worked example 6, which is this question.
+
+    1. $\omega_1 = 1000 \times 2\pi/60 = 104.72$ rad/s; $\omega_2 = 157.08$ rad/s.
+    2. Kinetic energy gained $= \tfrac12 \times 0.1 \times (157.08^2 - 104.72^2) = 0.05 \times 13708 = 685.4$ J.
+    3. The ramp is linear, so the average speed is $130.9$ rad/s and the shaft turns $130.9 \times 4 = 523.6$ rad.
+    4. Work on the load $= 2 \times 523.6 = 1047.2$ J.
+    5. Energy from the motor $= 685.4 + 1047.2 = 1732.6 \approx 1733$ J.
+
+    **Trap:** the kinetic energy alone (685 J) or the load work alone (1047 J). The 4 poles are not needed.
+
+    **Answer: 1733 J** (accepted range 1730 to 1735). *(Our solution.)*

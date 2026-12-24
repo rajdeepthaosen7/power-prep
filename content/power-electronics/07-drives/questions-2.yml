@@ -1,0 +1,108 @@
+# Power Electronics Chapter 7 PYQs, part 2: steady-state stability of a motor and its load.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+
+- key: gate-2007-19
+  topic: pe7-stability
+  sources: [{code: GATE-2007, q: "19", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The electromagnetic torque $T_e$ of a drive, and its connected load torque $T_L$ are as shown below. Out of the operating
+    points A, B, C and D, the stable ones are
+
+    ![Four torque-speed sketches](fig:q-gate2007-19)
+
+    (In words, torque on the vertical axis and speed on the horizontal axis:
+    A: $T_e$ falls with speed, $T_L$ rises with speed.
+    B: both rise; at B the $T_e$ curve is steeper than the $T_L$ curve.
+    C: both rise; at C the $T_L$ line is steeper than the $T_e$ curve, which is bending over.
+    D: both fall; at D the $T_e$ curve falls more steeply than the $T_L$ line.)
+  options:
+    - {label: A, md: "A, C, D", correct: true}
+    - {label: B, md: "B, C"}
+    - {label: C, md: "A, D"}
+    - {label: D, md: "B, C, D"}
+  solution: |
+    **Idea used:** see *Steady-state stability of a motor and its load → Reading the four classic pictures*, Worked example 2, which is this question.
+
+    1. A point is stable if $\dfrac{dT_L}{d\omega} > \dfrac{dT_e}{d\omega}$ there: after a small speed rise the load wins and pulls the speed back.
+    2. A: $T_L$ rises, $T_e$ falls → stable.
+    3. B: $T_e$ rises faster than $T_L$ → a speed rise gives extra accelerating torque → unstable.
+    4. C: $T_L$ rises faster → stable.
+    5. D: $T_e$ falls faster, so $T_L$'s slope is the larger (less negative) one → stable.
+
+    **Trap:** thinking "both rising" or "both falling" is always unstable: only the difference of slopes at the crossing matters.
+
+    **Answer: (A) A, C, D.** *(Our solution.)*
+
+- key: gate-2009-15
+  topic: pe7-stability
+  sources: [{code: GATE-2009, q: "15", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 3-phase squirrel cage induction motor supplied from a balanced 3-phase source drives a mechanical load. The torque-speed
+    characteristics of the motor (solid curve) and of the load (dotted curve) are shown. Of the two equilibrium points A and
+    B, which of the following options correctly describes the stability of A and B?
+
+    ![Motor (solid) and load (dotted) curves](fig:q-gate2009-15)
+
+    (In words: the solid motor curve rises from standstill to its peak and falls to zero at $N/N_{sync} = 1$. The dotted load
+    curve crosses it at A, on the rising part of the motor curve, going upwards more steeply; it peaks above the motor curve
+    and comes down steeply to cross the motor curve again at B, on the falling part, reaching zero before synchronous speed.)
+  options:
+    - {label: A, md: "A is stable, B is unstable", correct: true}
+    - {label: B, md: "A is unstable, B is stable"}
+    - {label: C, md: "Both are stable"}
+    - {label: D, md: "Both are unstable"}
+  solution: |
+    **Idea used:** see *Steady-state stability of a motor and its load → Induction motor with a constant-torque load*, Worked example 3, which is this question.
+
+    1. Just below A the load curve is under the motor curve (the motor wins and the speed rises to A); just above A the load is above the motor (the drive slows back to A): **A is stable**.
+    2. Just below B the load is above the motor (the drive slows, away from B); just above B the load is below the motor (it speeds up, away from B): **B is unstable**.
+
+    **Trap:** the usual rule "the rising part of an induction motor curve is unstable" assumes a load that changes little with speed. Here the load rises faster than the motor torque at A.
+
+    **Answer: (A).** *(Our solution.)*
+
+- key: gate-2014-s3-25
+  topic: pe7-stability
+  sources: [{code: GATE-2014, q: S3-Q25, marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The torque-speed characteristics of motor ($T_M$) and load ($T_L$) for two cases are shown in the figures (a) and (b).
+    The load torque is equal to motor torque at points P, Q, R and S.
+
+    ![Cases (a) and (b)](fig:q-gate2014-s3-25)
+
+    (In words, speed on the vertical axis and torque on the horizontal axis.
+    (a) $T_L$ is constant (a vertical line). $T_M$ is an induction-motor curve: zero torque at the top (synchronous speed),
+    torque rising as speed falls to a maximum, then falling. P is the crossing on the upper part (near synchronous speed), Q the
+    crossing on the lower part.
+    (b) $T_M$ is a straight line through the origin. $T_L$ is a curve that crosses it at R (lower speed) and S (higher speed);
+    between R and S the $T_L$ curve lies at smaller torque than the $T_M$ line, and outside R and S it lies at larger torque.)
+
+    The stable operating points are
+  options:
+    - {label: A, md: "P and R"}
+    - {label: B, md: "P and S", correct: true}
+    - {label: C, md: "Q and R"}
+    - {label: D, md: "Q and S"}
+  solution: |
+    **Idea used:** see *Steady-state stability of a motor and its load → Induction motor with a constant-torque load*, Worked example 4, which is this question.
+
+    1. P: a speed rise moves towards synchronous speed, where $T_M$ falls below the constant $T_L$ → it slows back. Stable.
+    2. Q: a speed rise moves towards the peak, where $T_M$ grows above $T_L$ → it runs away. Unstable.
+    3. R: just above R, $T_M > T_L$ → it speeds away. Unstable.
+    4. S: just above S, $T_L > T_M$ (slows back); just below S, $T_M > T_L$ (speeds back up). Stable.
+
+    **Trap:** the speed axis is vertical here. "A little faster" means "a little higher"; compare the torques left-right.
+
+    **Answer: (B) P and S.** *(Our solution.)*
