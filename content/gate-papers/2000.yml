@@ -649,7 +649,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 2
-    topic: pe7-dc-drives
+    topic: pe7-chopper-drives
     status: REVIEWED
     stem: |
       A step down chopper operates from a dc voltage source $V_s$ and feeds a dc motor armature with a back emf $E_b$. From
@@ -661,7 +661,7 @@ questions:
       - {label: C, md: '$\dfrac{V_st_r + E_bt_0}{t_r + t_f + t_0}$', correct: true}
       - {label: D, md: '$\dfrac{V_st_r + E_b(t_f + t_0)}{t_r + t_f + t_0}$'}
     solution: |
-      **Idea used:** the diode voltage equals the motor terminal voltage; find it in each interval.
+      **Idea used:** see *Chopper-fed dc drives → When the armature current stops*, Worked example 3, which is this question. The diode sits across the motor, so its voltage is the motor terminal voltage; find it in each interval.
 
       1. $t_r$ (switch on): $V_s$.
       2. $t_f$ (diode freewheeling): 0 V.

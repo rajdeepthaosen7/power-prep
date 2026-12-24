@@ -1,0 +1,121 @@
+# Power Electronics Chapter 7 PYQs, part 3: converter-fed dc drives, supply power factor, regenerative braking, dual converter.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+# Also on this topic, kept in content/gate-papers: GATE 2001 Q1.25 (inner current loop), GATE 2004 Q89 (half-controlled rectifier drive).
+# In Chapter 3 (written with the converter theory): GATE 2008 Q58 (dual converter firing angles), GATE 2000 Q1.17 = APGCL 2023 Q99
+#   (semi-converter feeding a motor), AEGCL 2023 Q76 (maximum dc voltage of a converter feeding a motor).
+
+- key: apdcl-2023-21
+  topic: pe7-dc-drives
+  sources: [{code: APDCL-2023, q: "21", marks: 1.5, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A four-quadrant operation (of a DC drive fed from AC) requires
+  options:
+    - {label: A, md: "two fully controlled converters in series"}
+    - {label: B, md: "two fully controlled converters connected back-to-back", correct: true}
+    - {label: C, md: "two fully controlled converters connected in parallel"}
+    - {label: D, md: "two half-controlled converters connected back-to-back"}
+  solution: |
+    **Idea used:** see *Converter-fed dc drives and braking → Four quadrants: the dual converter*, Worked example 9, which is this question.
+
+    1. One full converter gives both voltage polarities but only one current direction: quadrants I and IV.
+    2. A second full converter connected the other way round (back to back) carries the reverse current: quadrants II and III too. This is the **dual converter**.
+    3. In series or in parallel the current direction stays the same; half-controlled converters cannot even give a negative voltage.
+
+    **Answer: (B).** *(APDCL 2023 key.)*
+
+- key: gate-2007-43
+  topic: pe7-dc-drives
+  sources: [{code: GATE-2007, q: "43", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A three-phase, 440 V, 50 Hz ac mains fed thyristor bridge is feeding a 440 V dc, 15 kW, 1500 rpm separately excited dc motor with a ripple free continuous current in the dc link under all operating conditions. Neglecting the losses, the power factor of the ac mains at half the rated speed, is
+  options:
+    - {label: A, md: "0.354", correct: true}
+    - {label: B, md: "0.372"}
+    - {label: C, md: "0.90"}
+    - {label: D, md: "0.955"}
+  solution: |
+    **Idea used:** see *Converter-fed dc drives and braking → Supply power factor of a converter drive*, Worked example 6, which is this question.
+
+    1. Losses neglected, so the armature voltage equals the back emf; at half speed it is $440/2 = 220$ V.
+    2. The bridge's maximum output is $1.35 \times 440 = 594.2$ V, so $\cos\alpha = 220/594.2 = 0.370$.
+    3. With ripple-free current, the supply power factor is $\dfrac{3}{\pi}\cos\alpha = 0.955 \times 0.370 = 0.354$.
+
+    **Trap:** stopping at $\cos\alpha \approx 0.37$, which is not the power factor; 0.955 is the power factor at $\alpha = 0$.
+
+    **Answer: (A) 0.354.** *(Our solution.)*
+
+- key: gate-2008-61
+  topic: pe7-dc-drives
+  sources: [{code: GATE-2008, q: "61", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A single phase fully controlled converter bridge is used for electrical braking of a separately excited dc motor. The dc motor load is represented by an equivalent circuit as shown in the figure.
+
+    ![A 230 V, 50 Hz source feeds a single-phase bridge of four thyristors; its output current Io flows out of the top through an inductor, a 2 ohm resistor and a 150 V battery back into the bridge; the battery's positive plate is at the bottom, so it pushes current round in the same direction as Io](fig:q-gate2008-61)
+
+    Assume that the load inductance is sufficient to ensure continuous and ripple free load current. The firing angle of the bridge for a load current of $I_0 = 10$ A will be
+  options:
+    - {label: A, md: "44°"}
+    - {label: B, md: "51°"}
+    - {label: C, md: "129°", correct: true}
+    - {label: D, md: "136°"}
+  solution: |
+    **Idea used:** see *Converter-fed dc drives and braking → Regenerative braking with a full converter*, Worked example 7, which is this question.
+
+    1. The 150 V emf drives the current through the bridge in its forward direction, so the bridge must take power: it inverts, with a negative average voltage.
+    2. Round the loop: $V_o = I_0R - E = 10 \times 2 - 150 = -130$ V.
+    3. $0.9 \times 230\cos\alpha = -130$, so $\cos\alpha = -130/207 = -0.628$ and $\alpha = 128.9° \approx 129°$.
+
+    **Trap:** 44° and 51° are motoring angles (positive bridge voltage). 136° comes from forgetting the 2 Ω drop ($-150/207$).
+
+    **Answer: (C) 129°.** *(Our solution.)*
+
+- key: gate-2024-65
+  topic: pe7-dc-drives
+  sources: [{code: GATE-2024, q: "65", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A single-phase full-controlled thyristor converter bridge is used for regenerative braking of a separately excited DC motor with the following specifications:
+
+    | | |
+    |---|---|
+    | Rated armature voltage | 210 V |
+    | Rated armature current | 10 A |
+    | Rated speed | 1200 rpm |
+    | Armature resistance | 1 Ω |
+    | Input to the converter bridge | 240 V at 50 Hz |
+
+    The armature of the DC motor is fed from the full-controlled bridge and the field current is kept constant.
+
+    Assume that the motor is running at 600 rpm and the armature terminals of the motor are suitably reversed for regenerative braking. If the armature current of the motor is to be maintained at the rated value, the triggering angle of the converter bridge in degrees should be ____________ (rounded off to 2 decimal places).
+  nat: {min: 114.5, max: 114.75}
+  options:
+    - {label: A, md: "65.38"}
+    - {label: B, md: "109.47"}
+    - {label: C, md: "114.62", correct: true}
+    - {label: D, md: "119.95"}
+  solution: |
+    **Idea used:** see *Converter-fed dc drives and braking → Regenerative braking with a full converter*, Worked example 8, which is this question.
+
+    1. Back emf at rated speed: $E = 210 - 10 \times 1 = 200$ V; at 600 rpm (half speed, same field) $E = 100$ V.
+    2. The bridge must take the emf less the armature drop: $V_a = -(100 - 10 \times 1) = -90$ V.
+    3. $0.9 \times 240\cos\alpha = 216\cos\alpha = -90$, so $\cos\alpha = -0.41667$.
+    4. $\alpha = 180° - 65.38° = 114.62°$.
+
+    **Trap:** adding the drop instead ($-110$ V) gives 120.6°; ignoring it ($-100$ V) gives 117.6°; 65.38° is the motoring angle for +90 V.
+
+    **Answer: 114.62°** (accepted range about 114.5 to 114.75). *(Our solution.)*

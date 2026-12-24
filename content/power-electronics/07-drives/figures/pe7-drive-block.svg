@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 210">
+<g transform="translate(15,0)"><rect x="20.0" y="48.0" width="100.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="70.0" y="62.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Supply</text>
+<text x="70.0" y="77.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(ac or dc)</text>
+<rect x="170.0" y="48.0" width="120.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="230.0" y="62.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Power</text>
+<text x="230.0" y="77.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">converter</text>
+<circle cx="380" cy="70" r="26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="380.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">M</text>
+<rect x="480.0" y="48.0" width="100.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="530.0" y="62.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Load</text>
+<text x="530.0" y="77.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(fan, hoist...)</text>
+<line x1="120.0" y1="70.0" x2="168.0" y2="70.0" stroke="currentColor" stroke-width="1.3"/><polygon points="168.0,70.0 161.6,72.9 161.6,67.1" fill="currentColor"/>
+<line x1="290.0" y1="70.0" x2="352.0" y2="70.0" stroke="currentColor" stroke-width="1.3"/><polygon points="352.0,70.0 345.6,72.9 345.6,67.1" fill="currentColor"/>
+<line x1="406.0" y1="70.0" x2="440.0" y2="70.0" stroke="currentColor" stroke-width="3"/>
+<line x1="440.0" y1="70.0" x2="478.0" y2="70.0" stroke="currentColor" stroke-width="3"/>
+<text x="442.0" y="56.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shaft</text>
+<rect x="170.0" y="153.0" width="120.0" height="44.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="230.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Controller</text>
+<line x1="230.0" y1="153.0" x2="230.0" y2="94.0" stroke="currentColor" stroke-width="1.3"/><polygon points="230.0,94.0 232.9,100.4 227.1,100.4" fill="currentColor"/>
+<text x="238.0" y="124.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">firing / switching</text>
+<line x1="380.0" y1="96.0" x2="380.0" y2="175.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="380.0" y1="175.0" x2="292.0" y2="175.0" stroke="currentColor" stroke-width="1.3"/><polygon points="292.0,175.0 298.4,172.1 298.4,177.9" fill="currentColor"/>
+<text x="388.0" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">speed, current</text>
+<text x="388.0" y="154.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">(sensors)</text>
+<line x1="80.0" y1="175.0" x2="168.0" y2="175.0" stroke="currentColor" stroke-width="1.3"/><polygon points="168.0,175.0 161.6,177.9 161.6,172.1" fill="currentColor"/>
+<text x="76.0" y="175.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">wanted speed</text></g>
+</svg>

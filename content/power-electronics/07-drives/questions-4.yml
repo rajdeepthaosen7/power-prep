@@ -1,0 +1,57 @@
+# Power Electronics Chapter 7 PYQs, part 4: chopper-fed dc drives.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+# Also on this topic, kept in content/gate-papers: GATE 2000 Q2.19 (voltage across the free-wheeling diode, discontinuous current).
+# In Chapter 4 (with the thyristor chopper theory): GATE 2006 Q84 and Q85 (voltage-commutated chopper for a dc motor).
+
+- key: gate-2008-57
+  topic: pe7-chopper-drives
+  sources: [{code: GATE-2008, q: "57", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 220 V, 20 A, 1000 rpm, separately excited dc motor has an armature resistance of 2.5 Ω. The motor is controlled by a step down chopper with a frequency of 1 kHz. The input dc voltage to the chopper is 250 V. The duty cycle of the chopper for the motor to operate at a speed of 600 rpm delivering the rated torque will be
+  options:
+    - {label: A, md: "0.518"}
+    - {label: B, md: "0.608", correct: true}
+    - {label: C, md: "0.852"}
+    - {label: D, md: "0.902"}
+  solution: |
+    **Idea used:** see *Chopper-fed dc drives → The step-down chopper driving a motor*, Worked example 1, which is this question.
+
+    1. Rated back emf: $E = 220 - 20 \times 2.5 = 170$ V.
+    2. At 600 rpm (same field): $E = 170 \times 600/1000 = 102$ V.
+    3. Rated torque means rated current, 20 A: $V_a = 102 + 20 \times 2.5 = 152$ V.
+    4. $D = V_a/V_s = 152/250 = 0.608$.
+
+    **Trap:** the 1 kHz only sets the ripple. Forgetting the $I_aR_a$ drop gives $102/250 = 0.408$.
+
+    **Answer: (B) 0.608.** *(Our solution.)*
+
+- key: gate-2013-32
+  topic: pe7-chopper-drives
+  sources: [{code: GATE-2013, q: "32", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The separately excited dc motor in the figure below has a rated armature current of 20 A and a rated armature voltage of 150 V. An ideal chopper switching at 5 kHz is used to control the armature voltage. If $L_a$ = 0.1 mH, $R_a$ = 1 Ω, neglecting armature reaction, the duty ratio of the chopper to obtain 50% of the rated torque at the rated speed and the rated field current is
+
+    ![A 200 V dc source (+ at the top) feeds the motor (a circle marked La, Ra) through a transistor switch, the chopper, in the top line; a diode across the motor, cathode at the top, carries the free-wheeling current](fig:q-gate2013-32)
+  options:
+    - {label: A, md: "0.4"}
+    - {label: B, md: "0.5"}
+    - {label: C, md: "0.6"}
+    - {label: D, md: "0.7", correct: true}
+  solution: |
+    **Idea used:** see *Chopper-fed dc drives → The step-down chopper driving a motor*, Worked example 2, which is this question.
+
+    1. At rated speed and field the back emf is $E = 150 - 20 \times 1 = 130$ V, and it stays 130 V (same speed, same field).
+    2. Half torque needs half current: $I_a = 10$ A.
+    3. $V_a = 130 + 10 \times 1 = 140$ V, so $D = 140/200 = 0.7$.
+
+    **Trap:** halving the voltage (or the duty ratio) for half torque. Torque follows the current; at the same speed only the small $I_aR_a$ drop changes. $L_a$ and the 5 kHz do not enter the average.
+
+    **Answer: (D) 0.7.** *(Our solution.)*

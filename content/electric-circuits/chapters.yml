@@ -165,7 +165,7 @@ fixes:
      summary: "1-phase full-bridge VSI, 100 V DC, square wave at 50 Hz, purely inductive 20 mH load: peak-to-peak load current"}
   - {source: GATE-2024, q: "64", subject: power-electronics, topic: pe4-boost,
      summary: "DC-DC converter, continuous inductor current, 500 Hz switching, ripple-free Vo: peak inductor current"}
-  - {source: GATE-2024, q: "65", subject: power-electronics, topic: drives-converter-fed-dc-motor-135,
+  - {source: GATE-2024, q: "65", subject: power-electronics, topic: pe7-dc-drives,
      summary: "1-phase full converter for regenerative braking of a separately excited DC motor (210 V, 10 A, 1200 rpm, Ra 1 ohm)"}
   - {source: GATE-2026, q: "62", subject: engineering-maths, topic: complex-variables-contour-integral-186,
      summary: "Contour integral of (z+1)^2 / ((z-i)(z-2)) over |z - 2 - i| = 3/2: magnitude"}
