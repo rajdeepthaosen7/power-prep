@@ -142,3 +142,58 @@
     **Idea:** the closed-loop equation is $s^2 + s + K = 0$. Critical damping means a repeated real root.
 
     **Steps:** discriminant $1 - 4K = 0$ gives $K = 0.25$, and the roots are $s = -0.5, -0.5$ **(A)**.
+
+- key: eiped-2024-53
+  topic: ct2-steady-state-error
+  sources:
+  - code: EIPED-2024
+    q: '53'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A control system is defined by the following mathematical relationship: $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system at $t \to \infty$ is
+  options:
+  - label: A
+    md: $x = 6$
+  - label: B
+    md: $x = 2$
+  - label: C
+    md: $x = 2.4$
+    correct: true
+  - label: D
+    md: $x = -2$
+  solution: |
+    **Idea:** the system is stable (roots −1 and −5), so at $t \to \infty$ all derivatives are zero and the input has settled to 12.
+
+    **Steps:** $5x = 12$, $x = 2.4$ **(C)**.
+- key: eiped-2024-57
+  topic: ct2-second-order
+  sources:
+  - code: EIPED-2024
+    q: '57'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A transfer function of a system is given as $\dfrac{100}{s^2 + 20s + 100}$. The system is
+  options:
+  - label: A
+    md: an overdamped system
+  - label: B
+    md: an underdamped system
+  - label: C
+    md: a critical damped system
+    correct: true
+  - label: D
+    md: an unstable system
+  solution: |
+    **Idea:** match with $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_ns + \omega_n^2}$.
+
+    **Steps:** $\omega_n = 10$, $2\zeta \times 10 = 20$, so $\zeta = 1$: critically damped **(C)** (double pole at $-10$).

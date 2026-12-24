@@ -156,3 +156,33 @@
     **Idea:** in DC steady state a capacitor is an open circuit, so no current flows.
 
     **Steps:** no current means no drop across 2 Ω, so the capacitor has the full 12 V **(D)**.
+
+- key: eiped-2024-37
+  topic: ec5-second-order
+  sources:
+  - code: EIPED-2024
+    q: '37'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a given circuit in Fig. 4, the value of $R$ that will give critical damping is
+
+    *(Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F capacitor, a 1 H inductor and a resistor $R$, all in series.)*
+  options:
+  - label: A
+    md: 2 Ω
+  - label: B
+    md: 1 Ω
+    correct: true
+  - label: C
+    md: 4 Ω
+  - label: D
+    md: 10 Ω
+  solution: |
+    **Idea:** a series RLC circuit is critically damped when $R = 2\sqrt{L/C}$.
+
+    **Steps:** $R = 2\sqrt{1/4} = 1\ \Omega$ **(B)**.

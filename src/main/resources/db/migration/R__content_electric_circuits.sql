@@ -33689,6 +33689,50 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-graph');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec3-nodal';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-34';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '34')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is (Figure in words: a 20 A source pushes current up into node $a$ from the...', 'The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is
+
+*(Figure in words: a 20 A source pushes current up into node $a$ from the bottom node $o$; 2 Ω from $a$ to $o$; 2 Ω from $a$ to node $b$; 1 Ω from $b$ to $o$; a 10 A source draws current down from $b$ to $o$.)*
+', '**Idea:** write KCL at $a$ and $b$ with $o$ as reference.
+
+**Steps:**
+1. Node $a$: $20 = \dfrac{V_a}{2} + \dfrac{V_a - V_b}{2}$, so $2V_a - V_b = 40$.
+2. Node $b$: $\dfrac{V_a - V_b}{2} = \dfrac{V_b}{1} + 10$, so $V_a = 3V_b + 20$.
+3. Then $6V_b + 40 - V_b = 40$: $V_b = 0$ and $V_a = 20$ V **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-34', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is (Figure in words: a 20 A source pushes current up into node $a$ from the...'), stem_md = 'The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is
+
+*(Figure in words: a 20 A source pushes current up into node $a$ from the bottom node $o$; 2 Ω from $a$ to $o$; 2 Ω from $a$ to node $b$; 1 Ω from $b$ to $o$; a 10 A source draws current down from $b$ to $o$.)*
+', solution_md = '**Idea:** write KCL at $a$ and $b$ with $o$ as reference.
+
+**Steps:**
+1. Node $a$: $20 = \dfrac{V_a}{2} + \dfrac{V_a - V_b}{2}$, so $2V_a - V_b = 40$.
+2. Node $b$: $\dfrac{V_a - V_b}{2} = \dfrac{V_b}{1} + 10$, so $V_a = 3V_b + 20$.
+3. Then $6V_b + 40 - V_b = 40$: $V_b = 0$ and $V_a = 20$ V **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('34');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '20 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '40 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '60 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-nodal');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec3-graph';
   SELECT id INTO qid FROM question WHERE content_key = 'apgcl-2023-9';
   IF qid IS NULL THEN
@@ -34704,6 +34748,50 @@ The Thevenin''s equivalent voltage source and resistance across terminals A and 
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-max-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-thevenin-norton';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-33';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '33')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is (Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that...', 'Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is
+
+*(Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that node to the bottom wire; 0.8 Ω goes from the node to terminal $A$; terminal $B$ is the bottom wire.)*
+', '**Idea:** find $R_N$ with the source shorted, then $I_N$ as the short-circuit current (or $V_{th}/R_{th}$).
+
+**Steps:**
+1. $R_N = 0.8 + (3 \parallel 2) = 0.8 + 1.2 = 2\ \Omega$.
+2. Open-circuit voltage: $2 \times \dfrac{2}{3 + 2} = 0.8$ V.
+3. $I_N = 0.8/2 = 0.4$ A **(D)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-33', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is (Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that...'), stem_md = 'Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is
+
+*(Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that node to the bottom wire; 0.8 Ω goes from the node to terminal $A$; terminal $B$ is the bottom wire.)*
+', solution_md = '**Idea:** find $R_N$ with the source shorted, then $I_N$ as the short-circuit current (or $V_{th}/R_{th}$).
+
+**Steps:**
+1. $R_N = 0.8 + (3 \parallel 2) = 0.8 + 1.2 = 2\ \Omega$.
+2. Open-circuit voltage: $2 \times \dfrac{2}{3 + 2} = 0.8$ V.
+3. $I_N = 0.8/2 = 0.4$ A **(D)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('33');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2 A and 2.5 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.5 A and 1 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1 A and 2 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.4 A and 2 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-thevenin-norton');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec4-dependent';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2007-7';
   IF qid IS NULL THEN
@@ -35668,6 +35756,44 @@ In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and 
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-initial-final');
+  SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-second-order';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-37';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '37')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In a given circuit in Fig. 4, the value of $R$ that will give critical damping is (Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F...', 'In a given circuit in Fig. 4, the value of $R$ that will give critical damping is
+
+*(Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F capacitor, a 1 H inductor and a resistor $R$, all in series.)*
+', '**Idea:** a series RLC circuit is critically damped when $R = 2\sqrt{L/C}$.
+
+**Steps:** $R = 2\sqrt{1/4} = 1\ \Omega$ **(B)**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-37', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a given circuit in Fig. 4, the value of $R$ that will give critical damping is (Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F...'), stem_md = 'In a given circuit in Fig. 4, the value of $R$ that will give critical damping is
+
+*(Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F capacitor, a 1 H inductor and a resistor $R$, all in series.)*
+', solution_md = '**Idea:** a series RLC circuit is critically damped when $R = 2\sqrt{L/C}$.
+
+**Steps:** $R = 2\sqrt{1/4} = 1\ \Omega$ **(B)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '37', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('37');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '2 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ec5-initial-final';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2001-1-3';

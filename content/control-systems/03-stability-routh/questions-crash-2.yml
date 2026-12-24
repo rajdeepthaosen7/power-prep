@@ -75,6 +75,10 @@
   - code: GATE-2003
     q: '75'
     marks: 2
+  - code: EIPED-2024
+    q: '55'
+    marks: 1
+    primary: false
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

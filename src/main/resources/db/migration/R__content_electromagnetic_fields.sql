@@ -9,6 +9,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('AEGCL-2023', 'STATE',
 INSERT INTO source(code, kind, exam, year, title) VALUES ('AEPHE-2024', 'STATE', 'AEPHE', 2024, 'APSC Assistant Engineer PHE (Electrical) 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APDCL-2023', 'STATE', 'APDCL', 2023, 'APSC APDCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('APGCL-2023', 'STATE', 'APGCL', 2023, 'APSC APGCL Assistant Manager (Electrical) 2023') ON CONFLICT (code) DO NOTHING;
+INSERT INTO source(code, kind, exam, year, title) VALUES ('EIPED-2024', 'STATE', 'EIPED', 2024, 'APSC Electrical Inspector, PED 2024') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2017', 'ESE', 'ESE', 2017, 'UPSC ESE Prelims 2017, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2018', 'ESE', 'ESE', 2018, 'UPSC ESE Prelims 2018, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
 INSERT INTO source(code, kind, exam, year, title) VALUES ('ESE-2020', 'ESE', 'ESE', 2020, 'UPSC ESE Prelims 2020, Paper II (Electrical)') ON CONFLICT (code) DO NOTHING;
@@ -3351,7 +3352,7 @@ $\rho_v = 2.25 \times 4\,\varepsilon_0$
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2007', '25'), ('AEGCL-2023', '91')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2007', '25'), ('AEGCL-2023', '91'), ('EIPED-2024', '64')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -3403,7 +3404,8 @@ APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '25', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '91', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25', '91');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '64', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('25', '91', '64');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{3}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4303,6 +4305,48 @@ $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-gauss');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef1-del-operator';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-63';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '63')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is', 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is
+', '**Idea:** $\nabla \cdot \mathbf V = \dfrac{\partial V_x}{\partial x} + \dfrac{\partial V_y}{\partial y} + \dfrac{\partial V_z}{\partial z}$.
+
+**Steps:**
+1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
+2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
+3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
+4. Sum: $2z\cos z^2$. The paper prints option (A) as "$22\cos z^2$", a misprint of $2z\cos z^2$, so **(A)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-63', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is'), stem_md = 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is
+', solution_md = '**Idea:** $\nabla \cdot \mathbf V = \dfrac{\partial V_x}{\partial x} + \dfrac{\partial V_y}{\partial y} + \dfrac{\partial V_z}{\partial z}$.
+
+**Steps:**
+1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
+2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
+3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
+4. Sum: $2z\cos z^2$. The paper prints option (A) as "$22\cos z^2$", a misprint of $2z\cos z^2$, so **(A)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$22\cos z^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sin xy + 2z\cos z^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x\sin xy - \cos z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sin xy$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-del-operator');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef1-vectors';
   SELECT id INTO qid FROM question WHERE content_key = 'ef1-p-001';
@@ -6207,6 +6251,40 @@ All three **(A)**.
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
+  SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-conductors';
+  SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-36';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('EIPED-2024', '36')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A charge of 1 coulomb is placed near a grounded conducting plate at a distance of 1 m. What is the force between them?', 'A charge of 1 coulomb is placed near a grounded conducting plate at a distance of 1 m. What is the force between them?
+', '**Idea:** method of images: the grounded plate acts like an equal and opposite charge at the mirror point, 1 m behind the plate.
+
+**Steps:** the two charges are 2 m apart, so $F = \dfrac{1 \times 1}{4\pi\varepsilon_0 \times 2^2} = \dfrac{1}{16\pi\varepsilon_0}$ N (attractive) **(C)**.
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-36', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A charge of 1 coulomb is placed near a grounded conducting plate at a distance of 1 m. What is the force between them?'), stem_md = 'A charge of 1 coulomb is placed near a grounded conducting plate at a distance of 1 m. What is the force between them?
+', solution_md = '**Idea:** method of images: the grounded plate acts like an equal and opposite charge at the mirror point, 1 m behind the plate.
+
+**Steps:** the two charges are 2 m apart, so $F = \dfrac{1 \times 1}{4\pi\varepsilon_0 \times 2^2} = \dfrac{1}{16\pi\varepsilon_0}$ N (attractive) **(C)**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('36');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{4\pi\varepsilon_0}$ N', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\dfrac{1}{8\pi\varepsilon_0}$ N', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{16\pi\varepsilon_0}$ N', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$16\pi\varepsilon_0$ N', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-conductors');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ef2-dielectrics';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2015-s2-19';

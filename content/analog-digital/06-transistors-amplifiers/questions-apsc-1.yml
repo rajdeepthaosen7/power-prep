@@ -231,3 +231,90 @@
     **Idea:** an ideal voltage amplifier draws no input current. A FET's gate draws almost none, so its input resistance is almost infinite.
 
     **Steps:** that holds at low frequencies; at high frequencies the gate capacitances lower the input impedance. So the FET is the more ideal amplifier at low frequencies **(B)**.
+
+- key: eiped-2024-66
+  topic: ad6-bjt
+  sources:
+  - code: EIPED-2024
+    q: '66'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which of the following specifications is **not** correct for a common-collector amplifier?
+  options:
+  - label: A
+    md: High i/p impedance
+  - label: B
+    md: Low o/p impedance
+  - label: C
+    md: High voltage gain
+    correct: true
+  - label: D
+    md: High current gain
+  solution: |
+    **Idea:** the common-collector stage is the emitter follower: the emitter follows the base.
+
+    **Steps:** its voltage gain is just under 1, so "high voltage gain" is wrong **(C)**. It does have high input impedance, low output impedance and high current gain ($\beta + 1$).
+- key: eiped-2024-67
+  topic: ad6-bjt
+  sources:
+  - code: EIPED-2024
+    q: '67'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In a transistor circuit shown in Fig. 7 below, the collector to ground voltage is +20 V. The possible condition is
+
+    *(Figure in words: the collector goes through 10 kΩ to +20 V; the base goes through 47 kΩ to +10 V; the emitter goes to ground.)*
+  options:
+  - label: A
+    md: collector-emitter terminal shorted
+  - label: B
+    md: emitter to ground connection open
+    correct: true
+  - label: C
+    md: 10 kΩ resistor open
+  - label: D
+    md: collector-based terminal shorted
+  solution: |
+    **Idea:** the collector sits at the full +20 V only if no current flows through the 10 kΩ resistor.
+
+    **Steps:**
+    1. With the base drive from +10 V the transistor should conduct, so something has stopped the collector current.
+    2. An open emitter lead breaks the current path: $I_C = 0$ and $V_C = 20$ V **(B)**.
+    3. A shorted C-E would give 0 V; an open 10 kΩ would leave the collector with no supply (about 0 V); a C-B short would pull the collector down towards the base.
+- key: eiped-2024-73
+  topic: ad6-bjt
+  sources:
+  - code: EIPED-2024
+    q: '73'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The total gain of a multistage amplifier is less than the product of the gains of individual stages due to
+  options:
+  - label: A
+    md: power loss in the coupling device
+  - label: B
+    md: loading effect of the next stage
+    correct: true
+  - label: C
+    md: the use of many transistors
+  - label: D
+    md: the use of many capacitors
+  solution: |
+    **Idea:** each stage's gain is quoted on its own (unloaded). In the chain, the next stage's input resistance appears in parallel with the previous stage's load.
+
+    **Steps:** that loading lowers each stage's gain, so the total is less than the product of the separate gains **(B)**.

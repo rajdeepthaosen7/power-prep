@@ -63,3 +63,62 @@
     **Trap:** $s^2 + 16 = 0$ (giving $\pm j4$) comes from a sign slip; the product $2 \times 8$ enters with a minus sign, $s^2 - 16$.
 
     **Also remember:** one pole at $+4$ means this system is unstable.
+
+- key: eiped-2024-50
+  topic: ct7-model
+  sources:
+  - code: EIPED-2024
+    q: '50'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For the system $\dot X = \begin{bmatrix} 2 & 3 \\ 0 & 5 \end{bmatrix}X + \begin{bmatrix} 1 \\ 0 \end{bmatrix}u$, which of the following statements is true?
+  options:
+  - label: A
+    md: The system is controllable but unstable.
+  - label: B
+    md: The system is uncontrollable and unstable.
+    correct: true
+  - label: C
+    md: The system is controllable and stable.
+  - label: D
+    md: The system is uncontrollable and stable.
+  solution: |
+    **Idea:** controllable if $[B\ \ AB]$ has full rank; stable if every eigenvalue has a negative real part.
+
+    **Steps:**
+    1. $AB = \begin{bmatrix} 2 \\ 0 \end{bmatrix}$, so $[B\ \ AB] = \begin{bmatrix} 1 & 2 \\ 0 & 0 \end{bmatrix}$, rank 1: uncontrollable.
+    2. Eigenvalues (diagonal of a triangular matrix) are 2 and 5: unstable.
+
+    So **(B)**.
+- key: eiped-2024-52
+  topic: ct7-model
+  sources:
+  - code: EIPED-2024
+    q: '52'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The eigenvalues of the system represented by $\dot X = \begin{bmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 \end{bmatrix}X$ are
+  options:
+  - label: A
+    md: 0, 0, 0, 0
+  - label: B
+    md: 1, 1, 1, 1
+  - label: C
+    md: 0, 0, 0, −1
+  - label: D
+    md: 1, 0, 0, 0
+    correct: true
+  solution: |
+    **Idea:** the eigenvalues of a triangular matrix are its diagonal entries.
+
+    **Steps:** the diagonal is 0, 0, 0, 1, so the eigenvalues are 1, 0, 0, 0 **(D)**.

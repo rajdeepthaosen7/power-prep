@@ -202,3 +202,31 @@
     **Steps:**
     1. $A = 20\ \text{cm}^2 = 20 \times 10^{-4}$ m²; $d = 0.4 \times 10^{-2}$ m.
     2. $C = \dfrac{8.854 \times 10^{-12} \times 6 \times 20 \times 10^{-4}}{0.4 \times 10^{-2}} = 8.854 \times 10^{-12} \times 3 = 26.562 \times 10^{-12}$ F **(B)**.
+
+- key: eiped-2024-36
+  topic: ef2-conductors
+  sources:
+  - code: EIPED-2024
+    q: '36'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A charge of 1 coulomb is placed near a grounded conducting plate at a distance of 1 m. What is the force between them?
+  options:
+  - label: A
+    md: $\dfrac{1}{4\pi\varepsilon_0}$ N
+  - label: B
+    md: $\dfrac{1}{8\pi\varepsilon_0}$ N
+  - label: C
+    md: $\dfrac{1}{16\pi\varepsilon_0}$ N
+    correct: true
+  - label: D
+    md: $16\pi\varepsilon_0$ N
+  solution: |
+    **Idea:** method of images: the grounded plate acts like an equal and opposite charge at the mirror point, 1 m behind the plate.
+
+    **Steps:** the two charges are 2 m apart, so $F = \dfrac{1 \times 1}{4\pi\varepsilon_0 \times 2^2} = \dfrac{1}{16\pi\varepsilon_0}$ N (attractive) **(C)**.

@@ -454,3 +454,31 @@
     **Idea:** breaking capacity $= \sqrt3 \times V \times I_{break}$.
 
     **Steps:** $I = \dfrac{2000 \times 10^6}{\sqrt3 \times 33 \times 10^3} = 35$ kA **(C)**.
+
+- key: eiped-2024-85
+  topic: ps16-types
+  sources:
+  - code: EIPED-2024
+    q: '85'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A lightning arrester connected between the line and earth in a power system
+  options:
+  - label: A
+    md: protects the terminal equipment against travelling surges
+    correct: true
+  - label: B
+    md: protects the transmission line against direct lightning stroke
+  - label: C
+    md: supresses high frequency oscillation in the line
+  - label: D
+    md: reflects back the travelling wave approaching it
+  solution: |
+    **Idea:** an arrester stays an open circuit at normal voltage and conducts the surge to earth when the voltage rises too high.
+
+    **Steps:** it protects the equipment at the line terminals (transformers, switchgear) from travelling surges **(A)**. Direct strokes on the line are handled by the earth (shield) wire.

@@ -97,3 +97,36 @@
     **Steps:**
     1. Here $n = 4$ and $b = 6$, so every set of links has $6 - 4 + 1 = 3$ branches. Only (D) has three.
     2. Check (D): removing $c$, $d$, $f$ leaves $a$, $b$, $e$. These join left to bottom, left to middle and right to bottom: all four nodes, no loop. So $a$, $b$, $e$ is a tree and $c$, $d$, $f$ are its links **(D)**.
+
+- key: eiped-2024-34
+  topic: ec3-nodal
+  sources:
+  - code: EIPED-2024
+    q: '34'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is
+
+    *(Figure in words: a 20 A source pushes current up into node $a$ from the bottom node $o$; 2 Ω from $a$ to $o$; 2 Ω from $a$ to node $b$; 1 Ω from $b$ to $o$; a 10 A source draws current down from $b$ to $o$.)*
+  options:
+  - label: A
+    md: 20 V
+    correct: true
+  - label: B
+    md: 40 V
+  - label: C
+    md: 50 V
+  - label: D
+    md: 60 V
+  solution: |
+    **Idea:** write KCL at $a$ and $b$ with $o$ as reference.
+
+    **Steps:**
+    1. Node $a$: $20 = \dfrac{V_a}{2} + \dfrac{V_a - V_b}{2}$, so $2V_a - V_b = 40$.
+    2. Node $b$: $\dfrac{V_a - V_b}{2} = \dfrac{V_b}{1} + 10$, so $V_a = 3V_b + 20$.
+    3. Then $6V_b + 40 - V_b = 40$: $V_b = 0$ and $V_a = 20$ V **(A)**.

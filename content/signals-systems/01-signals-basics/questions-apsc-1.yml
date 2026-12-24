@@ -175,3 +175,33 @@
     **Idea:** a system is dynamic (has memory) if the output depends on inputs at any other time than the present.
 
     **Steps:** $x(n + 2)$ is a pure shift of the input, so it is linear; it uses a future input, so it is dynamic (and non-causal). Both: **(C)**.
+
+- key: eiped-2024-35
+  topic: sg1-average-rms
+  sources:
+  - code: EIPED-2024
+    q: '35'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is
+
+    *(Figure in words: a sawtooth current that rises in a straight line from 0 to 9 A in 3 s, falls at once to 0, and repeats.)*
+  options:
+  - label: A
+    md: 270 W
+    correct: true
+  - label: B
+    md: 135 W
+  - label: C
+    md: 52 W
+  - label: D
+    md: 7 W
+  solution: |
+    **Idea:** $P = I_{rms}^2R$, and a sawtooth of peak $I_m$ has $I_{rms} = I_m/\sqrt3$.
+
+    **Steps:** $I_{rms}^2 = 81/3 = 27$; $P = 27 \times 10 = 270$ W **(A)**.

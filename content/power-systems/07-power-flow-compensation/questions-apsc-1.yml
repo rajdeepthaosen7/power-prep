@@ -58,3 +58,87 @@
     **Steps:**
     1. For a fixed $R$, set $\dfrac{dP_{max}}{dZ} = -\dfrac{1}{Z^2} + \dfrac{2R}{Z^3} = 0$, so $Z = 2R$.
     2. Then $X = \sqrt{Z^2 - R^2} = \sqrt3R$ **(C)**.
+
+- key: eiped-2024-61
+  topic: ps7-power-flow
+  sources:
+  - code: EIPED-2024
+    q: '61'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The power is transmitted through a transmission line of impedance $(r + jx)$ at equal voltage at both ends. The maximum power can be transferred under the steady-state condition if
+  options:
+  - label: A
+    md: $x = r$
+  - label: B
+    md: $x = \sqrt2r$
+  - label: C
+    md: $x = \sqrt3r$
+    correct: true
+  - label: D
+    md: $x = 2r$
+  solution: |
+    **Idea:** with equal end voltages, $P_{max} = \dfrac{V^2}{Z} - \dfrac{V^2r}{Z^2}$.
+
+    **Steps:** $\dfrac{dP_{max}}{dZ} = 0$ gives $Z = 2r$, so $x = \sqrt{4r^2 - r^2} = \sqrt3r$ **(C)**.
+- key: eiped-2024-84
+  topic: ps7-compensation
+  sources:
+  - code: EIPED-2024
+    q: '84'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a 400 kV network, 360 kV is recorded at a 400 kV bus. The reactive power absorbed by the shunt reactor rated for 50 MVAR, 400 kV connected at the bus is
+  options:
+  - label: A
+    md: 61.73 MVAR
+  - label: B
+    md: 55.56 MVAR
+  - label: C
+    md: 45 MVAR
+  - label: D
+    md: 40.5 MVAR
+    correct: true
+  solution: |
+    **Idea:** a reactor is a fixed reactance, so $Q = V^2/X$ goes as $V^2$.
+
+    **Steps:** $Q = 50 \times \left(\dfrac{360}{400}\right)^2 = 50 \times 0.81 = 40.5$ MVAR **(D)**.
+
+    **Trap:** (C) scales linearly with voltage.
+- key: eiped-2024-95
+  topic: ps7-compensation
+  sources:
+  - code: EIPED-2024
+    q: '95'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Series capacitive compensation in EHV transmission lines is used to
+  options:
+  - label: A
+    md: reduce the line loading
+  - label: B
+    md: improve the stability of the system
+    correct: true
+  - label: C
+    md: reduce the voltage profile
+  - label: D
+    md: improve the protection of the line
+  solution: |
+    **Idea:** a series capacitor cancels part of the line's reactance, and $P_{max} = \dfrac{V_SV_R}{X}$.
+
+    **Steps:** a smaller $X$ raises $P_{max}$ and the stability margin **(B)**. It also raises the voltage, not lowers it, and it makes protection harder.

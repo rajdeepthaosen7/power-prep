@@ -289,6 +289,7 @@
   sources:
     - {code: GATE-2007, q: "25", marks: 2, primary: true}
     - {code: AEGCL-2023, q: "91"}
+    - {code: EIPED-2024, q: "64", marks: 1, primary: false}
   type: MCQ
   nature: THEORY
   difficulty: 2

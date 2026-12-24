@@ -328,3 +328,33 @@
     **Steps:** potentiometer method **(B)**. A voltmeter loads the circuit, a megger is for insulation resistance, and a CRO is not a precision resistance instrument.
 
     **Official key:** the provisional key gives (D) CRO method, which no textbook uses for precision resistance measurement. We keep (B).
+
+- key: eiped-2024-96
+  topic: me2-ac-bridges
+  sources:
+  - code: EIPED-2024
+    q: '96'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In a Schering bridge balance, the following values are obtained: $C_2 = 100\ \mu$F, $R_3 = 100\ \Omega$, $R_4 = 300\ \Omega$, $C_4 = 0.5\ \mu$F, $f = 50$ Hz. The unknown capacitance $C_1$ and its loss angle $\delta$ are respectively
+  options:
+  - label: A
+    md: 300 µF, 0.27°
+  - label: B
+    md: 300 pF, 2.7°
+  - label: C
+    md: 300 µF, 2.7°
+    correct: true
+  - label: D
+    md: 100 µF, 2.5°
+  solution: |
+    **Idea:** at balance $C_1 = C_2\dfrac{R_4}{R_3}$ and $\tan\delta = \omega C_4R_4$.
+
+    **Steps:**
+    1. $C_1 = 100 \times \dfrac{300}{100} = 300\ \mu$F.
+    2. $\tan\delta = 2\pi \times 50 \times 0.5 \times 10^{-6} \times 300 = 0.0471$, so $\delta = 2.7°$ **(C)**.

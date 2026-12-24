@@ -80,3 +80,31 @@
     md: All of the above
   solution: |
     **Idea:** a steam turbine's long blades are tuned away from their natural (resonant) frequencies at rated speed. Running 6% fast brings blade vibration near resonance and raises stress, so the turbine suffers most **(B)**. Transformers actually run cooler at higher frequency.
+
+- key: eiped-2024-93
+  topic: ps11-lfc
+  sources:
+  - code: EIPED-2024
+    q: '93'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Load frequency control is achieved by properly matching the individual machine's
+  options:
+  - label: A
+    md: reactive power
+  - label: B
+    md: generated voltage
+  - label: C
+    md: turbine inputs
+    correct: true
+  - label: D
+    md: turbine and generator rating
+  solution: |
+    **Idea:** frequency falls when the load takes more real power than the turbines put in, and rises when it takes less.
+
+    **Steps:** LFC holds frequency by adjusting each turbine's input (steam or water) through its governor **(C)**. Reactive power and voltage belong to the AVR loop.

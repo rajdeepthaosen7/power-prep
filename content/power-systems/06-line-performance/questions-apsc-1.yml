@@ -168,3 +168,64 @@
     **Idea:** $V_S = AV_R + BI_R$. At no load $I_R = 0$, so $V_R = V_S/|A|$.
 
     **Steps:** $V_R = 400/0.8 = 500$ kV **(B)**. The rise is the Ferranti effect.
+
+- key: eiped-2024-58
+  topic: ps6-travelling-waves
+  sources:
+  - code: EIPED-2024
+    q: '58'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A transmission line having a surge impedance of 400 Ω is connected with a cable which has surge impedance of 40 Ω. A surge magnitude of 100 kV is travelling from the transmission line towards the cable. The transmitted voltage will be
+  options:
+  - label: A
+    md: 100 kV
+  - label: B
+    md: 30.6 kV
+  - label: C
+    md: 18.18 kV
+    correct: true
+  - label: D
+    md: 36.36 kV
+  solution: |
+    **Idea:** transmitted voltage $= \dfrac{2Z_2}{Z_1 + Z_2}V$.
+
+    **Steps:** $\dfrac{2 \times 40}{400 + 40} \times 100 = 18.18$ kV **(C)**.
+
+    **Note:** the voltage entering a low-impedance cable is much smaller than the incident surge.
+- key: eiped-2024-97
+  topic: ps6-medium-line
+  sources:
+  - code: EIPED-2024
+    q: '97'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The line constants of a 200 km, 3-ϕ, 50 Hz transmission line are given as following: $A = D = 0.938\angle 1.2°$, $B = 131.2\angle 72.3°\ \Omega$/phase, $C = 0.001\angle 90°$ S/phase. The sending-end voltage is 230 kV. The value of the line charging current, when the load is disconnected, will be
+  options:
+  - label: A
+    md: 0 A
+  - label: B
+    md: 132.8 kA
+  - label: C
+    md: 100.5 kA
+  - label: D
+    md: 141.5 A
+    correct: true
+  solution: |
+    **Idea:** at no load $I_R = 0$, so $V_R = V_S/A$ and $I_S = CV_R$.
+
+    **Steps:**
+    1. Phase voltage $V_S = 230/\sqrt3 = 132.8$ kV; $|V_R| = 132.8/0.938 = 141.6$ kV.
+    2. $I_S = 0.001 \times 141\,600 = 141.6$ A, the 141.5 A of **(D)**.
+
+    **Trap:** (B) treats 132.8 kV as amperes.
