@@ -5,4 +5,4 @@ lines:
   - Every GATE and APSC drives question is in it, including 6 GATE questions that were missing, with 3 new question figures. This finishes the full rewrite of Power Electronics.
 links:
   - chapter: power-electronics/drives
-prs: []
+prs: [125]
