@@ -296,14 +296,14 @@
   type: MCQ
   nature: THEORY
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The pole-zero plots of three discrete-time systems P, Q and R on the z-plane are shown below.
 
     ![Pole-zero plots of P, Q, R](fig:q-gate2017-2-04)
 
-    (In words: P has two poles at $z = 0$ and a zero at $z = -1$. Q has poles at $z = \pm j0.5$ and zeros at $z = +1$ and
-    $z = -1$. R has poles at $z = \pm j$ on the unit circle and a zero at $z = +1$.)
+    (In words: P has two poles at $z = 0$. Q has poles at $z = \pm j0.5$. R has poles at $z = \pm j$, on the unit circle.
+    Each of the three has zeros at $z = +1$ and $z = -1$.)
 
     Which one of the following is TRUE about the frequency selectivity of these systems?
   options:
@@ -311,20 +311,22 @@
     md: All three are high-pass filters.
   - label: B
     md: All three are band-pass filters.
+    correct: true
   - label: C
     md: All three are low-pass filters.
   - label: D
     md: P is a low-pass filter, Q is a band-pass filter and R is a high-pass filter.
-    correct: true
   solution: |
-    **Idea:** On the unit circle, $z = 1$ is $\omega = 0$ (DC), $z = -1$ is $\omega = \pi$ (highest frequency), $z = \pm j$ is $\omega = \pi/2$. A zero there kills that frequency; a pole near there boosts it.
+    **Idea:** On the unit circle, $z = 1$ is $\omega = 0$ (DC), $z = -1$ is $\omega = \pi$ (highest frequency), $z = \pm j$ is $\omega = \pi/2$ (the middle). A zero on the circle kills that frequency; a pole near the circle boosts it.
 
     **Steps:**
-    1. P: zero at $z = -1$ kills the highest frequency; poles at the centre do not favour any frequency → **low-pass**.
-    2. Q: zeros at $z = \pm1$ kill both DC and the highest frequency; poles near $\pm j$ boost the middle → **band-pass**.
-    3. R: zero at $z = 1$ kills DC → passes high frequencies → **high-pass** (as the answer choices intend).
-    4. Option **D**.
+    1. All three plots have zeros at $z = +1$ **and** $z = -1$. So all three block DC and the highest frequency.
+    2. What is left is the middle, around $\omega = \pi/2$: a **band-pass** shape.
+    3. P: $H(z) = \dfrac{z^2 - 1}{z^2}$, so $|H| = |z^2 - 1|$. At $z = j$ this is $|-1 - 1| = 2$, the maximum. Band-pass.
+    4. Q: poles at $\pm j0.5$ point towards $\pm j$ and boost the middle. Band-pass, sharper than P.
+    5. R: poles at $\pm j$ are on the circle, so the gain there is very large. Band-pass, the sharpest.
+    6. Answer **(B)**.
 
-    **Trap:** Reading a zero at $z = -1$ as "kills DC"; $z = -1$ is $\omega = \pi$.
+    **Trap:** looking only at the poles. The poles differ, but the zeros already decide the type of filter.
 
     **Also remember:** in the s-plane the frequency axis is the $j\omega$ axis; in the z-plane it is the unit circle.

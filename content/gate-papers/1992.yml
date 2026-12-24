@@ -1,11 +1,12 @@
 # GATE EE 1992. Source: GATE-Electrical-Engineering-1992.pdf in the owner's dump (an examrace.com scan with a heavy watermark,
 # no answer key). Here: Q1 (one-mark MCQ, Part A), the Q2 short answers 2.8 to 2.11 (no options were given: the four
 # options are ours, and number answers are NAT) and the matching items 3.2 and 3.3 (the combined options are ours). The file also carries pages of the 1993 and 1994 papers (used for those years).
-# Left out of Q2: 2.1, 2.2, 2.4, 2.7 (figure too faint or under the watermark), 2.6 (figure missing from our copy);
+# Left out of Q2: 2.4, 2.7 (a transfer function or an input label cannot be read), 2.6 (figure missing from our copy);
 # 2.12 is power electronics: written in Power Electronics Ch3 (questions-1.yml). Left out of Q3: 3.1 (item (a) matches none of the drawn responses).
 # IIT did not publish an answer key for GATE 1992, so every answer here was solved by us (status REVIEWED).
 # The SFG question once labelled "GATE 1992 Q6.6" in a chapter file is really GATE 1993 Q6.6 and was relabelled.
-# Left out: 1.1, 1.2, 1.4, 1.5, 1.6, 1.7, 1.13, 1.25 (the figure, the transfer function or the numbers are hidden by the
+# Read again from an enlarged scan on 24 Dec 2026 and added: 1.1, 1.2, 1.4, 1.7, 1.13, 1.25, 2.1, 2.2 (1.5 is in Control Ch1, as APGCL 2023 Q51).
+# Left out: 1.6 (pole and zero marks of the root loci cannot be told apart under the
 #   watermark); 1.12 (dc stray field on a moving iron meter: books differ); 1.16 (two options,
 #   the integral and the point form of Gauss's law, are both correct); 1.21 (options B and C state the same condition).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.11.
@@ -352,7 +353,7 @@ questions:
       Match the following sets of operating conditions with the given characteristics. Disregard the effects of
       saliency, saturation and stator resistance.
 
-      ![Per-unit terminal or excitation voltage against per-unit stator current. All four curves start at 1: P is a straight line rising; Q rises to a peak and bends back down; R dips below 1 and then rises; S is a straight line falling to zero a little beyond 1.0 pu current](fig:q-gate1992-q3_2)
+      ![Per-unit terminal or excitation voltage against per-unit stator current. All four curves start at 1: P is a straight line rising; Q rises to a peak and bends back down; R dips below 1 and then rises; S is a straight line falling to zero a little beyond 1.0 pu current](fig:q-gate1992-q3-2)
 
       (a) Constant excitation and non-zero leading power-factor
       (b) Constant excitation and zero power-factor, leading
@@ -407,3 +408,233 @@ questions:
       4. An exciter sets the field current, so it controls the generated voltage (and reactive power): **P**.
 
       **Answer: (A).**
+  - n: "1.1"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec2-bridges-symmetry
+    status: REVIEWED
+    stem: |
+      All resistances in the circuit in the figure are of $R$ ohms each. The switch is initially open. What happens to the lamp's intensity when the switch is closed?
+
+      ![A 220 V battery feeds a lamp in series with a bridge of five equal resistors R: two from the left corner to the top and bottom corners, two from the top and bottom corners to the right corner, and one between top and bottom. An open switch is connected between the top and the bottom corner](fig:q-gate1992-1-1)
+    options:
+      - {label: A, md: 'increases'}
+      - {label: B, md: 'decreases'}
+      - {label: C, md: 'remains the same', correct: true}
+      - {label: D, md: 'answer depends on the value of $R$'}
+    solution: |
+      **Idea used:** a **balanced bridge** has no voltage between its two middle points, so joining those points changes nothing.
+
+      1. Top corner: it sits between two equal resistors $R$ and $R$, so it is at half of the bridge voltage.
+      2. Bottom corner: also between $R$ and $R$, so it is also at half of the bridge voltage.
+      3. The voltage between the top and the bottom corner is therefore zero.
+      4. The switch connects these two corners. With zero voltage across it, no current flows through it when it closes.
+      5. So the bridge resistance, the battery current and the lamp current do not change.
+
+      **Quick check:** switch open: $(R+R)\parallel(R+R) = R$. Switch closed: $(R\parallel R)+(R\parallel R) = \dfrac{R}{2}+\dfrac{R}{2} = R$. Same.
+
+      **Trap:** closing a switch does not always lower the resistance. Look for balance first.
+
+      **Answer: (C).**
+  - n: "1.2"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ec2-series-parallel
+    status: REVIEWED
+    stem: |
+      All the resistances in the figure are 1 Ω each. The value of the current $I$ (the current supplied by the 1 V source) is
+
+      ![A 1 V source feeds one 1 ohm resistor, which splits into two branches of 1 ohm; each of these splits into two more, and each of those into two more. The eight last resistors all end on one common wire that returns to the source](fig:q-gate1992-1-2)
+    options:
+      - {label: A, md: '$\dfrac{1}{15}$ A'}
+      - {label: B, md: '$\dfrac{2}{15}$ A'}
+      - {label: C, md: '$\dfrac{4}{15}$ A'}
+      - {label: D, md: '$\dfrac{8}{15}$ A', correct: true}
+    solution: |
+      **Idea used:** the network is symmetrical, so all points at the same level are at the same voltage. Equal-voltage points can be joined. Each level then becomes equal resistors in parallel.
+
+      1. Level 1: one resistor: $1$ Ω.
+      2. Level 2: two resistors in parallel: $\dfrac{1}{2}$ Ω.
+      3. Level 3: four in parallel: $\dfrac{1}{4}$ Ω.
+      4. Level 4: eight in parallel: $\dfrac{1}{8}$ Ω.
+      5. Add the levels in series: $1 + \dfrac{1}{2} + \dfrac{1}{4} + \dfrac{1}{8} = \dfrac{8+4+2+1}{8} = \dfrac{15}{8}$ Ω.
+      6. $I = \dfrac{1}{15/8} = \dfrac{8}{15}$ A.
+
+      **Without a calculator:** the total resistance is a little less than 2 Ω, so the current is a little more than 0.5 A. Only $\dfrac{8}{15} = 0.533$ A fits.
+
+      **Answer: (D).**
+  - n: "1.4"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ct5-nyquist
+    status: REVIEWED
+    key_note: 'The sign in the first factor is partly under the watermark in our scan. We read it as (s − 1); the printed remark in the same paper ("encloses the origin only once") agrees with that.'
+    stem: |
+      A unity feedback system has the open loop transfer function
+
+      $$G(s) = \frac{1}{(s-1)(s+2)(s+3)}$$
+
+      The Nyquist plot of $G$ encircles the origin
+    options:
+      - {label: A, md: 'Never'}
+      - {label: B, md: 'Once', correct: true}
+      - {label: C, md: 'Twice'}
+      - {label: D, md: 'Thrice'}
+    solution: |
+      **Idea used:** the principle of the argument. When $s$ goes once around the whole right half plane, the number of times $G(s)$ goes around the **origin** is $Z - P$. Here $Z$ and $P$ are the zeros and poles of $G(s)$ itself inside the right half plane.
+
+      1. Zeros of $G(s)$: none, so $Z = 0$.
+      2. Poles of $G(s)$: $s = +1,\ -2,\ -3$. Only $s = +1$ is in the right half plane, so $P = 1$.
+      3. Number of encirclements $= Z - P = 0 - 1 = -1$.
+      4. The minus sign gives only the direction (opposite to that of the $s$ contour). So the plot goes around the origin **once**.
+
+      **Trap:** for stability we count encirclements of $-1$, where $Z$ means zeros of $1 + G$. This question asks about the **origin**, so the zeros and poles of $G$ itself are used.
+
+      **Answer: (B).**
+  - n: "1.7"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ct2-steady-state-error
+    status: REVIEWED
+    key_note: 'Option (a) is faint in our scan; we read it as "a > 0". With any sign it is wrong, because only a = 0 gives zero error.'
+    stem: |
+      For what values of $a$ does the system shown in the figure have a zero steady state error [i.e., $\lim\limits_{t\to\infty} \varepsilon(t) = 0$] for a step input?
+
+      ![A loop with forward block (s + 1)/(s² + 5s + a) and negative feedback block 1/(s + 4). The error epsilon(t) is the output of the summing point](fig:q-gate1992-1-7)
+    options:
+      - {label: A, md: '$a > 0$'}
+      - {label: B, md: '$a = 0$', correct: true}
+      - {label: C, md: '$a \ge 4$'}
+      - {label: D, md: 'for no value of $a$'}
+    solution: |
+      **Idea used:** for a unit step, $\varepsilon(\infty) = \dfrac{1}{1 + G(0)H(0)}$. It is zero only when $G(0)H(0)$ is infinite, that is, when the loop has a pole at $s = 0$.
+
+      1. $G(0) = \dfrac{0+1}{0+0+a} = \dfrac{1}{a}$.
+      2. $H(0) = \dfrac{1}{4}$.
+      3. $\varepsilon(\infty) = \dfrac{1}{1 + \frac{1}{4a}} = \dfrac{4a}{4a+1}$.
+      4. This is zero only for $a = 0$.
+      5. Check that the loop is stable for $a = 0$. Characteristic equation: $s(s+5)(s+4) + (s+1) = 0$.
+      6. Multiply out: $s^3 + 9s^2 + 21s + 1 = 0$. All coefficients are positive and $9 \times 21 > 1 \times 1$, so it is stable (Routh).
+
+      **Trap:** always check stability. A zero steady-state error has a meaning only in a stable loop.
+
+      **Answer: (B).**
+  - n: "1.13"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: me1-errors
+    status: REVIEWED
+    stem: |
+      A resistance is measured by the voltmeter-ammeter method employing d.c. excitation and a voltmeter of very high resistance connected directly across the unknown resistance. If the voltmeter and ammeter readings are subject to maximum possible errors of ±2.4% and ±1.0% respectively, then the magnitude of the maximum possible percentage error in the value of resistance deduced from the measurement is nearly
+    options:
+      - {label: A, md: '1.4%'}
+      - {label: B, md: '1.7%'}
+      - {label: C, md: '2.4%'}
+      - {label: D, md: '3.4%', correct: true}
+    solution: |
+      **Idea used:** $R = \dfrac{V}{I}$. When quantities are multiplied or divided, their **percentage** limiting errors add up in the worst case.
+
+      1. The voltmeter resistance is very high, so it takes almost no current. There is no extra error from the connection.
+      2. Worst case: $V$ is read 2.4% high while $I$ is read 1.0% low (or the reverse).
+      3. Maximum error in $R = 2.4\% + 1.0\% = 3.4\%$.
+
+      **Trap:** do not subtract the errors (1.4%). The signs are unknown, so for the **maximum** error we take the worst case and add.
+
+      **Answer: (D).**
+  - n: "1.25"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ec5-second-order
+    status: REVIEWED
+    stem: |
+      In the circuit of the figure the switch S is closed at $t = 0$ with $i_L(0) = 0$ and $v_c(0) = 0$. In the steady state $v_c$ equals
+
+      ![A 100 V dc supply, a switch S, a diode pointing away from the supply, an inductor L and a capacitor C, all in series. v_c is the capacitor voltage, positive at the top](fig:q-gate1992-1-25)
+    options:
+      - {label: A, md: '200 V', correct: true}
+      - {label: B, md: '100 V'}
+      - {label: C, md: 'zero'}
+      - {label: D, md: '−100 V'}
+    solution: |
+      **Idea used:** an L-C circuit without resistance swings. The diode allows only the first forward half swing and then blocks, so the capacitor keeps its peak voltage.
+
+      1. Without the diode, $v_c = V(1 - \cos\omega_0 t)$ with $V = 100$ V.
+      2. The current is $i_L = V\sqrt{\dfrac{C}{L}}\,\sin\omega_0 t$. It is positive for the first half cycle.
+      3. At $\omega_0 t = \pi$ the current reaches zero and tries to reverse. The diode stops it.
+      4. At that moment $v_c = 100(1 - \cos\pi) = 100(1 + 1) = 200$ V.
+      5. No current can flow after that, so the capacitor holds 200 V.
+
+      **Quick check (energy):** source energy $= VQ = V C v_c$. Capacitor energy $= \dfrac{1}{2}Cv_c^2$. With no loss they are equal, so $v_c = 2V = 200$ V.
+
+      **Trap:** "steady state means the capacitor equals the supply" is true only when there is resistance to damp the swing.
+
+      **Answer: (A).**
+  - n: "2.1"
+    marks: 1
+    type: NAT
+    nat: {min: 115, max: 116}
+    difficulty: 2
+    topic: ec11-unbalanced
+    status: REVIEWED
+    key_note: 'The three star resistors are faint in our scan; we read them as 300 Ω (the stem singles out "the 100 ohm resistor", and 300 Ω makes the numbers exact).'
+    stem: |
+      Using the Thevenin equivalent circuit, determine the rms value of the voltage across the 100 ohm resistor after the switch is closed in the 3-phase circuit shown in the figure. (Answer in volts. The paper gave no options; the four options are ours.)
+
+      ![A 400 V, 3-phase balanced star source R, Y, B feeds three 300 ohm resistors in star. A switch P connects a 100 ohm resistor between line R and the star point Q of the resistors](fig:q-gate1992-2-1)
+    options:
+      - {label: A, md: '57.7'}
+      - {label: B, md: '115.5', correct: true}
+      - {label: C, md: '173.2'}
+      - {label: D, md: '230.9'}
+    solution: |
+      **Idea used:** Thevenin across the open switch side: find the voltage between R and Q with the 100 Ω resistor disconnected, and the resistance seen from there with the sources dead.
+
+      1. Switch open: the load is a balanced star, so its star point Q is at the source neutral.
+      2. $V_{th} = V_{RQ} =$ phase voltage $= \dfrac{400}{\sqrt3} = 230.9$ V.
+      3. Make the three sources zero. Then R, Y and B all join together.
+      4. Seen between R and Q, the three 300 Ω resistors are in parallel: $R_{th} = \dfrac{300}{3} = 100$ Ω.
+      5. Close the switch: $V = V_{th} \times \dfrac{100}{R_{th} + 100} = 230.9 \times \dfrac{100}{200}$.
+      6. $V = 115.5$ V.
+
+      **Without a calculator:** $R_{th}$ equals the load, so the voltage is exactly half of the phase voltage. Half of 231 is 115.5.
+
+      **Trap:** after closing the switch the star is unbalanced, so Q is no longer at the neutral. Do not take the full 230.9 V.
+
+      **Answer: 115.5 V.**
+  - n: "2.2"
+    marks: 1
+    type: NAT
+    nat: {min: 8, max: 8}
+    difficulty: 2
+    topic: ec9-mutual
+    status: REVIEWED
+    stem: |
+      The equivalent inductance seen at terminals A-B in the figure is ______ H. (The paper gave no options; the four options are ours.)
+
+      ![Three 4 H coils in series from A to B: top coil, right coil, bottom coil. Dots: right end of the top coil, top end of the right coil, right end of the bottom coil. Mutual inductances: top and right 2 H, top and bottom 1 H, right and bottom 1 H](fig:q-gate1992-2-2)
+    options:
+      - {label: A, md: '4'}
+      - {label: B, md: '16'}
+      - {label: C, md: '8', correct: true}
+      - {label: D, md: '12'}
+    solution: |
+      **Idea used:** for coils in series, $L = L_1 + L_2 + L_3 \pm 2M_{12} \pm 2M_{23} \pm 2M_{13}$. A mutual term is **plus** when the current enters both coils at the dot (or leaves both at the dot), and **minus** otherwise.
+
+      1. Let the current enter at A. Follow it through each coil.
+      2. Top coil: it enters at the left and leaves at the right, where the dot is. So it **leaves** at the dot.
+      3. Right coil: it enters at the top, where the dot is. So it **enters** at the dot.
+      4. Bottom coil: it enters at the right, where the dot is. So it **enters** at the dot.
+      5. Top and right are opposite: $-2 \times 2 = -4$ H.
+      6. Top and bottom are opposite: $-2 \times 1 = -2$ H.
+      7. Right and bottom agree: $+2 \times 1 = +2$ H.
+      8. $L = 4 + 4 + 4 - 4 - 2 + 2 = 8$ H.
+
+      **Trap:** each pair counts **twice** ($2M$), because each coil induces a voltage in the other.
+
+      **Answer: 8 H.**

@@ -1123,7 +1123,9 @@ def gate2019_42():
     for x, (r, v) in zip(xs, parts):
         if v:
             d += elm.Resistor().at((x, 5.2)).down().length(2.6).label(r, loc="bottom")
-            d += elm.SourceV().at((x, 2.6)).down().length(2.6).reverse().label(v, loc="bottom")
+            src = elm.SourceV().at((x, 2.6)).down().length(2.6)
+            # as printed: 200 V and 160 V have + at the top, 100 V and 80 V have + at the bottom
+            d += (src.reverse() if v in ("200 V", "160 V") else src).label(v, loc="bottom")
         else:
             d += elm.Resistor().at((x, 5.2)).down().length(5.2).label(r, loc="bottom")
     d += elm.Line().at((0, 5.2)).right().tox(10.4)

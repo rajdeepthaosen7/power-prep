@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="359" viewBox="5.2 -241.6 326.1 228.8" font-family="sans-serif">
+<polygon points="170.2,-174.8 230.0,-138.0 170.2,-101.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="156.4,-156.4 170.2,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="179.2" y="-151.9" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+<polyline points="156.4,-119.6 170.2,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="179.2" y="-115.1" font-size="13" text-anchor="middle" fill="currentColor">+</text>
+<circle cx="36.8" cy="-156.4" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="27.8" y="-151.9" font-size="13" text-anchor="end" fill="currentColor">V<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="36.8,-156.4 71.4,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="103.4,-156.4 138.0,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="71.4,-156.4 74.1,-162.4 79.4,-150.4 84.7,-162.4 90.1,-150.4 95.4,-162.4 100.7,-150.4 103.4,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="87.4" y="-166.9" font-size="13" text-anchor="middle" fill="currentColor">10 kΩ</text>
+<polyline points="138.0,-156.4 156.4,-156.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="36.8" cy="-119.6" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="27.8" y="-115.1" font-size="13" text-anchor="end" fill="currentColor">V<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="36.8,-119.6 71.4,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="103.4,-119.6 138.0,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="71.4,-119.6 74.1,-125.6 79.4,-113.6 84.7,-125.6 90.1,-113.6 95.4,-125.6 100.7,-113.6 103.4,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="87.4" y="-100.1" font-size="13" text-anchor="middle" fill="currentColor">10 kΩ</text>
+<polyline points="138.0,-119.6 156.4,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="138.0,-156.4 138.0,-211.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="138.0,-211.6 177.2,-211.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="209.2,-211.6 248.4,-211.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="177.2,-211.6 179.9,-217.6 185.2,-205.6 190.5,-217.6 195.9,-205.6 201.2,-217.6 206.5,-205.6 209.2,-211.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="193.2" y="-222.1" font-size="13" text-anchor="middle" fill="currentColor">100 kΩ</text>
+<polyline points="248.4,-211.6 248.4,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="230.0,-138.0 285.2,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="285.2" cy="-138.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="294.2" y="-133.5" font-size="13" text-anchor="start" fill="currentColor">V<tspan dy="4" font-size="10">out</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="138.0,-119.6 138.0,-94.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="138.0,-62.2 138.0,-36.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="138.0,-94.2 144.0,-91.5 132.0,-86.2 144.0,-80.9 132.0,-75.5 144.0,-70.2 132.0,-64.9 138.0,-62.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="153.0" y="-73.7" font-size="13" text-anchor="start" fill="currentColor">100 kΩ</text>
+<polyline points="138.0,-36.8 138.0,-28.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="128.0,-28.8 148.0,-28.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="132.0,-24.8 144.0,-24.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="135.0,-20.8 141.0,-20.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="138.0" cy="-156.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="138.0" cy="-119.6" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="248.4" cy="-138.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+</svg>

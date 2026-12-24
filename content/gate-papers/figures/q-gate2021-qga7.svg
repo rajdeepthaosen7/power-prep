@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" viewBox="-251.6 -192.0 445.6 414.0" font-family="sans-serif">
+<polygon points="-184.0,184.0 184.0,184.0 184.0,-184.0 -184.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-184.0 184.0,-0.0 0.0,184.0 -184.0,-0.0 0.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="-92.0,92.0 92.0,92.0 92.0,-92.0 -92.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-92.0 92.0,-0.0 0.0,92.0 -92.0,-0.0 0.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="-46.0,46.0 46.0,46.0 46.0,-46.0 -46.0,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="0.0,-46.0 46.0,-0.0 0.0,46.0 -46.0,-0.0" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0.0" y="211.5" font-size="13" text-anchor="middle" fill="currentColor">10 cm</text>
+<text x="-225.4" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">10 cm</text>
+</svg>

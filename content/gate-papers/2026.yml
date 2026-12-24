@@ -1,0 +1,1052 @@
+# GATE EE 2026. Source: GATE_EE_2026.pdf in sources-public/gate-ee (no answer key in our copy). Answers are checked against the
+# official key, https://gate2026.iitg.ac.in/doc/download/2026/Keys/EE_Keys.pdf
+# Here: the two-mark questions that no chapter file holds, and General Aptitude (Q1 to Q10). The rest are written in the chapters.
+paper: {source: GATE-2026, q_prefix: "", key_prefix: gate2026, title: "GATE EE 2026"}
+questions:
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg3-series
+    stem: |
+      A time-limited waveform $g(x)$ is specified as follows:
+
+      $$g(x) = \begin{cases} -k, & -\pi < x \le 0 \\ +k, & 0 < x \le \pi \\ 0, & \text{otherwise} \end{cases}$$
+
+      A new waveform $f(x)$ is constructed from $g(x)$ as follows:
+
+      $$f(x) = \sum_{m=-\infty}^{\infty} g(x + 2\pi m), \quad \text{for all } x \in R$$
+
+      The sum of the coefficients of the third harmonics of the sine and cosine terms in the trigonometric Fourier series expansion of $f(x)$ is $\dfrac{2}{3\pi}$.
+
+      What is the value of $k$?
+    options:
+      - {label: A, md: '1'}
+      - {label: B, md: '$\dfrac{1}{2}$', correct: true}
+      - {label: C, md: '$\dfrac{1}{3}$'}
+      - {label: D, md: '$\dfrac{1}{4}$'}
+    solution: |
+      **Idea used:** adding copies of $g(x)$ shifted by $2\pi$ gives a repeating **square wave** between $-k$ and $+k$. It is an odd function, so it has only sine terms.
+
+      1. $f(-x) = -f(x)$: odd. So every cosine coefficient is zero, and $a_3 = 0$.
+      2. For an odd wave of period $2\pi$: $b_n = \dfrac{2}{\pi}\displaystyle\int_0^{\pi} k\sin nx\,dx$.
+      3. The integral: $\displaystyle\int_0^{\pi}\sin nx\,dx = \dfrac{1 - \cos n\pi}{n}$. For odd $n$ this is $\dfrac{2}{n}$.
+      4. So $b_n = \dfrac{4k}{n\pi}$ for odd $n$.
+      5. Third harmonic: $b_3 = \dfrac{4k}{3\pi}$.
+      6. Sum of the two coefficients: $a_3 + b_3 = 0 + \dfrac{4k}{3\pi}$.
+      7. This is given as $\dfrac{2}{3\pi}$, so $4k = 2$ and $k = \dfrac{1}{2}$.
+
+      **Quick check:** the well-known square wave $\pm 1$ has the fundamental $\dfrac{4}{\pi}$ and the third harmonic $\dfrac{4}{3\pi}$. We are given half of that, so $k$ is half of 1.
+
+      **Trap:** do not lose time on the cosine term. Odd wave means no cosine term.
+
+      **Answer: (B).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    stem: |
+      In the circuit shown, the open loop gain of the operational amplifier is $A_0 = 105$.
+
+      ![An inverting amplifier: V_in = 100 mV through 5 kΩ to the inverting input, 100 kΩ from the output back to the inverting input, and the non-inverting input at ground. Supplies ±15 V. A0 = 105, input resistance infinite, output resistance zero](fig:q-gate2026-q37)
+
+      What is the voltage gain of the circuit?
+
+      *(Round off to two decimal places)*
+    options:
+      - {label: A, md: '−16.67', correct: true}
+      - {label: B, md: '−20.00'}
+      - {label: C, md: '−21.00'}
+      - {label: D, md: '−12.67'}
+    solution: |
+      **Idea used:** the gain of the op-amp is only 105, not infinite. So the inverting input is **not** exactly at ground (no perfect virtual ground), and the gain is a little less than the ideal $-\dfrac{R_f}{R_1}$.
+
+      Let the voltage at the inverting input be $v_x$.
+
+      1. The op-amp: $V_{out} = -A_0 v_x$, so $v_x = -\dfrac{V_{out}}{105}$.
+      2. KCL at the inverting input (no current into the op-amp): $\dfrac{V_{in} - v_x}{5} = \dfrac{v_x - V_{out}}{100}$.
+      3. Multiply by 100: $20(V_{in} - v_x) = v_x - V_{out}$.
+      4. $20V_{in} = 21v_x - V_{out}$.
+      5. Put in step 1: $20V_{in} = -\dfrac{21}{105}V_{out} - V_{out}$.
+      6. $\dfrac{21}{105} = 0.2$, so $20V_{in} = -1.2V_{out}$.
+      7. Gain: $\dfrac{V_{out}}{V_{in}} = -\dfrac{20}{1.2} = -16.67$.
+
+      **Quick check:** the output is $16.67 \times 0.1 = 1.67$ V, far below the ±15 V supply, so the op-amp is not saturated.
+
+      **Formula to remember:** gain $= \dfrac{-R_f/R_1}{1 + \dfrac{1 + R_f/R_1}{A_0}}$. Here $\dfrac{-20}{1 + 21/105}$.
+
+      **Trap:** (B) $-20$ is the gain of an ideal op-amp. A small $A_0$ is given on purpose.
+
+      **Without a calculator:** $105 = 5 \times 21$, so the correction is exactly $1/5$, and $20/1.2 = 16.67$.
+
+      **Answer: (A).**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em4-connections
+    stem: |
+      Three single-phase 11 kV/3.3 kV transformers are connected to form a three-phase transformer bank with connections as shown.
+
+      ![HV side: winding 1 from A (dot) to B, winding 2 from B (dot) to C, winding 3 from C (dot) to A. LV side: winding 1 has its dot end at a and its other end at c, winding 2 has its dot end at b and its other end at a, winding 3 has its dot end at c and its other end at b. Windings in the same row are on the same core](fig:q-gate2026-q38)
+
+      Considering ABC phase sequence, the vector group of the transformer is:
+    options:
+      - {label: A, md: 'Dd0'}
+      - {label: B, md: 'Dd4'}
+      - {label: C, md: 'Dd6'}
+      - {label: D, md: 'Dd10', correct: true}
+    solution: |
+      **Idea used:** the voltages of two windings on the same core are in phase when both are read from the dot end to the other end. So read which two terminals each winding joins, then compare the phasors of A and a. In the clock number, the HV phasor points to 12 and each hour is 30°. A lead of 30° moves the LV hand back by one hour.
+
+      **Step 1: read the windings (dot end minus other end)**
+
+      | Core | HV winding | LV winding |
+      |---|---|---|
+      | 1 | $V_A - V_B$ | $V_a - V_c$ |
+      | 2 | $V_B - V_C$ | $V_b - V_a$ |
+      | 3 | $V_C - V_A$ | $V_c - V_b$ |
+
+      So $V_{ac}$ is in phase with $V_{AB}$.
+
+      **Step 2: angles on the HV side**
+
+      1. Take $V_A$ at $0^\circ$ (sequence ABC, so $V_B$ is at $-120^\circ$).
+      2. The line voltage $V_{AB}$ leads $V_A$ by 30°: it is at $+30^\circ$.
+
+      **Step 3: angles on the LV side**
+
+      3. $V_{ac}$ is also at $+30^\circ$.
+      4. $V_{ac} = V_a - V_c$ **lags** $V_a$ by 30°. (Here $V_c$ is at $+120^\circ$ from $V_a$: $1 - 1\angle120^\circ = \sqrt{3}\angle-30^\circ$.)
+      5. So $V_a$ is at $30^\circ + 30^\circ = +60^\circ$.
+
+      **Step 4: clock number**
+
+      6. The LV phasor leads the HV phasor by 60°, which is $60/30 = 2$ hours before 12.
+      7. $12 - 2 = 10$ o'clock: **Dd10**.
+
+      **Quick check:** a Dd connection can only have an even clock number, and all options are even. If the LV winding 1 were joined from a to b, we would get Dd0.
+
+      **Trap:** the LV winding 1 ends at **c**, not at b. If you miss this you choose Dd0.
+
+      **Answer: (D).**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps15-equipment
+    stem: |
+      In the circuit shown, the phase currents are
+
+      $$I_A = 572.812 + j50.115 \text{ A}, \quad I_B = -254.525 - j459.175 \text{ A}, \quad I_C = -207.083 + j444.091 \text{ A}$$
+
+      ![Main CTs (300:5) on the three phases A, B and C feed three equal star-connected resistors R. The three CT secondaries also feed the star-connected primary (neutral grounded) of an auxiliary transformer, whose secondary windings are joined in a closed delta. I_AR is the current in the R of phase A](fig:q-gate2026-q39)
+
+      Given that the CTs are ideal with no saturation, and the turns ratio of the Main CT is 300:5 and that of the Auxiliary Transformer (YnΔ) is 2:1 on every phase, the value of $I_{AR}$, rounded off to three decimal places, is:
+    options:
+      - {label: A, md: '0 A'}
+      - {label: B, md: '0.653 ∠17.556° A'}
+      - {label: C, md: '537.240 ∠4.105° A'}
+      - {label: D, md: '8.954 ∠4.105° A', correct: true}
+    solution: |
+      **Idea used:** the auxiliary transformer has a grounded star on one side and a **closed delta** on the other. This is a zero-sequence trap: it is a very low impedance for the equal (zero-sequence) part of the three currents and an open circuit for the rest. So the zero-sequence current goes into the auxiliary transformer, and only the remaining part goes to the resistors.
+
+      **Step 1: zero-sequence part of phase A**
+
+      1. Real parts: $572.812 - 254.525 - 207.083 = 111.204$.
+      2. Imaginary parts: $50.115 - 459.175 + 444.091 = 35.031$.
+      3. $I_0 = \dfrac{111.204 + j35.031}{3} = 37.068 + j11.677$ A.
+
+      **Step 2: what is left in phase A**
+
+      4. $I_A - I_0 = (572.812 - 37.068) + j(50.115 - 11.677) = 535.744 + j38.438$ A.
+      5. Magnitude: $\sqrt{535.744^2 + 38.438^2} \approx 537.1$ A.
+      6. Angle: $\tan^{-1}\dfrac{38.438}{535.744} \approx 4.10^\circ$.
+
+      **Step 3: go to the CT secondary**
+
+      7. CT ratio: $\dfrac{300}{5} = 60$.
+      8. $I_{AR} = \dfrac{537.1}{60} \approx 8.95$ A at $4.1^\circ$.
+
+      The closest option is (D). (The printed option is about 0.002 A higher because of rounding in the question data.)
+
+      **Why the 2:1 ratio does not matter:** in a closed delta, the same current flows in all three secondary windings. This forces the three primary currents to be equal, whatever the turns ratio is. Equal currents = zero-sequence currents only.
+
+      **Without a calculator:** the resistors get a secondary current, so 537 A is impossible: (C) is out. $573/60 \approx 9.5$ A minus the zero-sequence part ($37/60 \approx 0.6$) gives about $8.9$ A: (D).
+
+      **Trap:** (B) 0.65 A is close to the zero-sequence current itself, which flows in the auxiliary transformer and not in R.
+
+      **Answer: (D).**
+  - n: 40
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps15-distance
+    stem: |
+      The operating characteristic of a reactance relay is given by $X \le 1\ \Omega$, where $X$ is the reactance calculated by the relay. Its operating characteristic in the admittance plane ($G$-$B$ plane, where $G$ and $B$ denote conductance and susceptance, respectively, expressed in ℧) is given by:
+    options:
+      - {label: A, md: '$G^2 + (B + 0.5)^2 \ge \dfrac{1}{4}$', correct: true}
+      - {label: B, md: '$B \ge 1$'}
+      - {label: C, md: '$(G - 1)^2 + B^2 \le \dfrac{1}{2}$'}
+      - {label: D, md: '$G^2 + (B - 1)^2 \ge \dfrac{1}{2}$'}
+    solution: |
+      **Idea used:** $Z = \dfrac{1}{Y}$. Write $X$ in terms of $G$ and $B$, then put it into $X \le 1$.
+
+      1. $Z = \dfrac{1}{G + jB}$.
+      2. Multiply top and bottom by $G - jB$: $Z = \dfrac{G - jB}{G^2 + B^2}$.
+      3. The imaginary part is the reactance: $X = \dfrac{-B}{G^2 + B^2}$.
+      4. Condition: $\dfrac{-B}{G^2 + B^2} \le 1$.
+      5. Multiply by the positive number $G^2 + B^2$: $-B \le G^2 + B^2$.
+      6. So $G^2 + B^2 + B \ge 0$.
+      7. Complete the square: $B^2 + B = (B + 0.5)^2 - 0.25$.
+      8. $G^2 + (B + 0.5)^2 \ge \dfrac{1}{4}$.
+
+      This is the area **outside** a circle with centre $(0, -0.5)$ and radius $0.5$.
+
+      **Quick check with a point:** a fault at $Z = j0.5$ must operate the relay. $Y = \dfrac{1}{j0.5} = -j2$, so $G = 0$, $B = -2$: $(−2 + 0.5)^2 = 2.25 \ge 0.25$. It operates. For $Z = j2$: $B = -0.5$, and $0 \ge 0.25$ is false. It does not operate. Right.
+
+      **Trap:** an inductive reactance has a **negative** susceptance. So the circle centre is at $B = -0.5$, and options with $B - 1$ or $B \ge 1$ are out.
+
+      **Without a calculator:** a straight line in the Z plane that does not pass through the origin always becomes a circle through the origin in the Y plane. Only (A) is a circle through $(0,0)$ with its centre on the negative $B$ axis.
+
+      **Answer: (A).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps9-ybus
+    stem: |
+      A three-phase two-winding transformer has a voltage transformation ratio $\dfrac{V_P}{V_S} = 0.866 + j0.5$, where $V_P$ is the primary side voltage in p.u., and $V_S$ is the secondary side voltage in p.u. $I_P$ and $I_S$ represent the currents injected into the primary and secondary sides of the transformer, respectively. The admittance corresponding to the leakage impedance of the transformer referred to the secondary is $y_t$ p.u. Neglect the magnetizing branch.
+
+      ![A transformer between bus P and bus S. I_P flows into the transformer from the primary bus and I_S flows into it from the secondary bus](fig:q-gate2026-q41)
+
+      The Y bus representation of this transformer is:
+    options:
+      - {label: A, md: '$\begin{bmatrix} I_P \\ I_S \end{bmatrix} = \begin{bmatrix} \dfrac{y_t}{0.866+j0.5} & -\dfrac{y_t}{0.866+j0.5} \\ -\dfrac{y_t}{0.866+j0.5} & \dfrac{y_t}{0.866+j0.5} \end{bmatrix}\begin{bmatrix} V_P \\ V_S \end{bmatrix}$'}
+      - {label: B, md: '$\begin{bmatrix} I_P \\ I_S \end{bmatrix} = \begin{bmatrix} y_t & -y_t \\ -y_t & y_t \end{bmatrix}\begin{bmatrix} V_P \\ V_S \end{bmatrix}$'}
+      - {label: C, md: '$\begin{bmatrix} I_P \\ I_S \end{bmatrix} = \begin{bmatrix} y_t & -\dfrac{y_t}{0.866+j0.5} \\ -\dfrac{y_t}{0.866+j0.5} & y_t \end{bmatrix}\begin{bmatrix} V_P \\ V_S \end{bmatrix}$'}
+      - {label: D, md: '$\begin{bmatrix} I_P \\ I_S \end{bmatrix} = \begin{bmatrix} y_t & -\dfrac{y_t}{0.866-j0.5} \\ -\dfrac{y_t}{0.866+j0.5} & y_t \end{bmatrix}\begin{bmatrix} V_P \\ V_S \end{bmatrix}$', correct: true}
+    solution: |
+      **Idea used:** draw the transformer as an ideal transformer with complex ratio $a$, followed by the admittance $y_t$ on the secondary side. An ideal transformer loses no power, so the current ratio uses the **conjugate** of $a$.
+
+      Let $a = 0.866 + j0.5 = 1\angle30^\circ$. So $|a| = 1$ and $a^* = 0.866 - j0.5$.
+
+      **Secondary current**
+
+      1. The ideal transformer turns $V_P$ into $\dfrac{V_P}{a}$ on the secondary side.
+      2. The current injected at S flows through $y_t$ towards this point: $I_S = y_t\left(V_S - \dfrac{V_P}{a}\right)$.
+      3. So the second row is $\left[-\dfrac{y_t}{a},\ \ y_t\right]$.
+
+      **Primary current**
+
+      4. Power into the ideal transformer equals power out: $V_PI_P^* = \dfrac{V_P}{a}(-I_S)^*$.
+      5. This gives $I_P = -\dfrac{I_S}{a^*}$.
+      6. Put in step 2: $I_P = -\dfrac{y_t}{a^*}V_S + \dfrac{y_t}{a\,a^*}V_P$.
+      7. $a\,a^* = |a|^2 = 0.75 + 0.25 = 1$.
+      8. So the first row is $\left[y_t,\ \ -\dfrac{y_t}{a^*}\right]$, with $a^* = 0.866 - j0.5$.
+
+      This is option (D).
+
+      **Quick check:** with a phase-shifting ratio the Y bus is **not symmetric**, because $a$ and $a^*$ are different. Only option (D) is not symmetric.
+
+      **Trap:** (C) uses $a$ in both places. That is right only for a real ratio.
+
+      **Answer: (D).**
+  - n: 42
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ec6-power
+    stem: |
+      An electrical component has voltage drop $v = V_m\sin(\omega t)$, when the current through it is $i = I_m\sin(\omega t - \theta)$.
+
+      What is the average power dissipated over a half cycle corresponding to $\omega$?
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '$V_mI_m\cos\theta$'}
+      - {label: C, md: '$\dfrac{V_mI_m}{2}\cos\theta$', correct: true}
+      - {label: D, md: '$\dfrac{V_mI_m}{4}\cos\theta$'}
+    solution: |
+      **Idea used:** the instantaneous power $p = vi$ repeats at **twice** the supply frequency. So half a cycle of $\omega$ is one full cycle of the power, and the average over it is the same as the usual average.
+
+      1. $p = V_mI_m\sin(\omega t)\sin(\omega t - \theta)$.
+      2. Use $\sin A\sin B = \dfrac{1}{2}[\cos(A-B) - \cos(A+B)]$.
+      3. $p = \dfrac{V_mI_m}{2}[\cos\theta - \cos(2\omega t - \theta)]$.
+      4. The first part is constant. The second part has frequency $2\omega$.
+      5. Over a half cycle of $\omega$ (time $\pi/\omega$), the second part completes one full cycle. Its average is zero.
+      6. Average power $= \dfrac{V_mI_m}{2}\cos\theta$.
+
+      **Quick check:** for a resistor, $\theta = 0$ and $P = \dfrac{V_mI_m}{2} = V_{rms}I_{rms}$. Right.
+
+      **Trap:** (D) divides by two once more for "half cycle". Half the energy is spread over half the time, so the average does not change.
+
+      **Answer: (C).**
+  - n: 43
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec5-first-order
+    stem: |
+      The electrical network shown has an independent voltage source (10 V) and a current source (1 u(t) mA).
+
+      ![A 10 V source in series with 25 kΩ feeds the top node. From the top node to the bottom there are a 10 µF capacitor, a step current source pointing up (0 to 1 mA at t = 0) and a 100 kΩ resistor](fig:q-gate2026-q43)
+
+      The voltage across the capacitor at time instants (in seconds) $t = 0^+$, $t = 0.50$, and $t = \infty$, respectively, is:
+    options:
+      - {label: A, md: '8.00 V, 28.00 V, 26.36 V'}
+      - {label: B, md: '8.00 V, 26.36 V, 28.00 V', correct: true}
+      - {label: C, md: '10.00 V, 26.36 V, 28.00 V'}
+      - {label: D, md: '10.00 V, 28.00 V, 26.36 V'}
+    solution: |
+      **Idea used:** a capacitor voltage cannot jump. Find the value before the step, the final value and the time constant, then use $v(t) = v_\infty + (v_0 - v_\infty)e^{-t/\tau}$.
+
+      **At $t = 0^+$**
+
+      1. Before the step only the 10 V source works. The capacitor is open in DC.
+      2. Voltage divider: $v = 10 \times \dfrac{100}{25 + 100} = 8$ V.
+      3. No jump, so $v(0^+) = 8$ V.
+
+      **At $t = \infty$**
+
+      4. The capacitor is open again. The two resistors seen from the node: $25 \parallel 100 = \dfrac{2500}{125} = 20$ kΩ.
+      5. The 1 mA source adds $1 \text{ mA} \times 20 \text{ k}\Omega = 20$ V.
+      6. $v_\infty = 8 + 20 = 28$ V.
+
+      **At $t = 0.5$ s**
+
+      7. $\tau = 20 \text{ k}\Omega \times 10\ \mu\text{F} = 0.2$ s.
+      8. $\dfrac{t}{\tau} = \dfrac{0.5}{0.2} = 2.5$.
+      9. $v = 28 + (8 - 28)e^{-2.5} = 28 - 20 \times 0.0821 = 28 - 1.64 = 26.36$ V.
+
+      **Without a calculator:** the start is 8 V, so (C) and (D) are out. The voltage rises steadily to its final value, so the value at 0.5 s must be smaller than the final value. This leaves (B).
+
+      **Trap:** 10 V is the source voltage, not the capacitor voltage. The 100 kΩ load pulls it down to 8 V.
+
+      **Answer: (B).**
+  - n: 44
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-thevenin-norton
+    stem: |
+      The terminal voltage and current of a linear electrical network shown in Figure (a) are given in the table.
+
+      | Terminal voltage ($v_t$) | Terminal current ($i_t$) |
+      |---|---|
+      | 18 V | −0.5 A |
+      | 30 V | 0.5 A |
+      | 36 V | 1.0 A |
+
+      ![Figure (a): a box marked Electrical Network with terminals X (+) and Y (−); the current i_t flows into the network at X. Figure (b): a current source I_N pointing up in parallel with R_N, with terminals X (+) and Y (−)](fig:q-gate2026-q44)
+
+      The correct choice for the parameters ($I_N$, $R_N$) of the Norton equivalent circuit shown in Figure (b) is:
+    options:
+      - {label: A, md: '$I_N$ = 3.0 A, $R_N$ = 24.0 Ω'}
+      - {label: B, md: '$I_N$ = 12.0 A, $R_N$ = 2.0 Ω'}
+      - {label: C, md: '$I_N$ = 2.0 A, $R_N$ = 12.0 Ω', correct: true}
+      - {label: D, md: '$I_N$ = 2.0 A, $R_N$ = 24.0 Ω'}
+    solution: |
+      **Idea used:** a linear network has a straight-line $v$-$i$ relation. In Figure (a) the current $i_t$ goes **into** the network, so $v_t = V_{oc} + i_tR_N$. The slope gives $R_N$ and the voltage at zero current gives $V_{oc}$.
+
+      1. Slope from the first two rows: $R_N = \dfrac{30 - 18}{0.5 - (-0.5)} = \dfrac{12}{1} = 12\ \Omega$.
+      2. Open-circuit voltage, from the second row: $30 = V_{oc} + 0.5 \times 12$.
+      3. $V_{oc} = 30 - 6 = 24$ V.
+      4. Norton current: $I_N = \dfrac{V_{oc}}{R_N} = \dfrac{24}{12} = 2$ A.
+
+      **Quick check with the third row:** $24 + 1 \times 12 = 36$ V. Right.
+
+      **Without a calculator:** the current $0$ is halfway between $-0.5$ and $+0.5$, so $V_{oc}$ is halfway between 18 and 30: 24 V. Only (C) has $I_NR_N = 24$ V.
+
+      | Option | $I_NR_N$ |
+      |---|---|
+      | A | 72 V |
+      | B | 24 V, but $R_N$ = 2 Ω gives the wrong slope |
+      | C | 24 V |
+      | D | 48 V |
+
+      So (B) also has 24 V; the slope of 12 Ω removes it.
+
+      **Trap:** watch the direction of $i_t$. It enters the network, so the voltage **rises** with $i_t$.
+
+      **Answer: (C).**
+  - n: 46
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad4-logic-families
+    stem: |
+      The MOSFET switches shown in the circuit are ideal.
+
+      ![A 5 V supply feeds two branches. Branch 1: 5 kΩ to the node OUT, and from OUT two NMOS switches in series (gates A and B) go to ground; a third NMOS also joins OUT to ground. Branch 2: 10 kΩ to a node that drives the gate of the third NMOS, and an NMOS with gate C joins this node to ground](fig:q-gate2026-q46)
+
+      Which of the following is the correct option for Boolean logical expression of the output (OUT), and the maximum possible power (P) consumed by the circuit?
+    options:
+      - {label: A, md: 'OUT = $\overline{AB + \overline{C}}$, P = 5 mW'}
+      - {label: B, md: 'OUT = $\overline{(A + B)\overline{C}}$, P = 5 mW'}
+      - {label: C, md: 'OUT = $\overline{AB\overline{C}} + \overline{C}$, P = 7.5 mW'}
+      - {label: D, md: 'OUT = $\overline{AB}\,C$, P = 7.5 mW', correct: true}
+    solution: |
+      **Idea used:** an ideal NMOS is a closed switch when its gate is 1 and an open switch when its gate is 0. OUT is 0 when there is any closed path from OUT to ground, otherwise the resistor pulls it up to 1. Power is taken from the supply only when a resistor has a closed path to ground.
+
+      **Logic**
+
+      1. Transistor C with the 10 kΩ resistor is an inverter. Its output node is $\overline{C}$.
+      2. This node drives the third NMOS. So the third NMOS is closed when $\overline{C} = 1$, that is $C = 0$.
+      3. OUT is pulled to 0 by A and B in series (when $AB = 1$) **or** by the third NMOS (when $\overline{C} = 1$).
+      4. OUT $= \overline{AB + \overline{C}}$.
+      5. De Morgan: OUT $= \overline{AB}\cdot C$.
+
+      **Maximum power**
+
+      6. The 5 kΩ branch takes power when OUT = 0: $\dfrac{5^2}{5\text{ k}} = 5$ mW.
+      7. The 10 kΩ branch takes power when $C = 1$: $\dfrac{5^2}{10\text{ k}} = 2.5$ mW.
+      8. Can both happen together? $C = 1$ opens the third NMOS, but $A = B = 1$ still pulls OUT to 0. Yes, for $A = B = C = 1$.
+      9. Maximum power $= 5 + 2.5 = 7.5$ mW.
+
+      So the logic of step 5 together with 7.5 mW is option (D).
+
+      **Trap:** option (A) has the **same logic** as (D), written in another form. The power decides: 5 mW is not the maximum.
+
+      **Without a calculator:** $25/5 = 5$ and $25/10 = 2.5$, in mW because V²/kΩ = mW.
+
+      **Answer: (D).**
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ef4-faraday
+    stem: |
+      The figure shows an arbitrarily shaped planar conducting loop A in the XY plane. Two nonintersecting regions with areas $a_1$ and $a_2$ within the loop are subjected to magnetic fields
+
+      $$\vec{B}_1 = \dfrac{m}{\sqrt{2}}\sin(\omega t)\,(1\hat{x} + 0\hat{y} + 1\hat{z}) \quad \text{and} \quad \vec{B}_2 = -\dfrac{n}{\sqrt{2}}\cos(2\omega t + \pi/4)\,(0\hat{x} + 1\hat{y} + 1\hat{z}), \text{ respectively.}$$
+
+      ![X, Y and Z axes. A closed loop A of irregular shape lies in the XY plane. Inside it are two separate small regions marked a1 and a2](fig:q-gate2026-q51)
+
+      What is the expression for the induced rms voltage in loop A?
+    options:
+      - {label: A, md: '$\sqrt{\dfrac{a_1^2\omega^2m^2 + 4a_2^2\omega^2n^2}{4}}$', correct: true}
+      - {label: B, md: '$\sqrt{\dfrac{a_1^2\omega^2m^2 + 4a_2^2\omega^2n^2}{2}}$'}
+      - {label: C, md: '$\sqrt{\dfrac{a_1^2\omega^2m^2 - 2a_2^2\omega^2n^2}{2}}$'}
+      - {label: D, md: '$\sqrt{a_1^2\omega^2m^2 + 2a_2^2\omega^2n^2}$'}
+    solution: |
+      **Idea used:** the loop lies in the XY plane, so its normal is along $z$. Only the $z$ part of each field passes through it. EMF = rate of change of flux. For two EMFs of **different frequencies**, the rms values add as squares.
+
+      **Region 1 (frequency $\omega$)**
+
+      1. $z$ part of the field: $\dfrac{m}{\sqrt{2}}\sin\omega t$.
+      2. Flux: $\phi_1 = \dfrac{a_1m}{\sqrt{2}}\sin\omega t$.
+      3. EMF size: $\dfrac{d\phi_1}{dt} = \dfrac{a_1m\omega}{\sqrt{2}}\cos\omega t$. Peak $= \dfrac{a_1m\omega}{\sqrt{2}}$.
+      4. RMS: divide the peak by $\sqrt{2}$: $E_1 = \dfrac{a_1m\omega}{2}$.
+
+      **Region 2 (frequency $2\omega$)**
+
+      5. $z$ part: $-\dfrac{n}{\sqrt{2}}\cos(2\omega t + \pi/4)$.
+      6. EMF peak: $a_2 \times \dfrac{n}{\sqrt{2}} \times 2\omega = \sqrt{2}\,a_2n\omega$.
+      7. RMS: $E_2 = a_2n\omega$.
+
+      **Together**
+
+      8. $E = \sqrt{E_1^2 + E_2^2} = \sqrt{\dfrac{a_1^2\omega^2m^2}{4} + a_2^2\omega^2n^2}$.
+      9. $= \sqrt{\dfrac{a_1^2\omega^2m^2 + 4a_2^2\omega^2n^2}{4}}$.
+
+      **Quick check:** put $n = 0$. We must get $\dfrac{a_1\omega m}{2}$. Option (A) gives this. (B) gives $\dfrac{a_1\omega m}{\sqrt{2}}$: wrong.
+
+      **Trap:** the $x$ and $y$ parts of the fields give no flux through this loop. The phase angle $\pi/4$ also has no effect on the rms value.
+
+      **Answer: (A).**
+  - n: 52
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ct7-model
+    stem: |
+      A system is characterized by the following state equation and output equation ($u$: input, $\mathbf{x}$: state vector, $y$: output)
+
+      $$\dot{\mathbf{x}} = \begin{bmatrix} a & b \\ -a & 0 \end{bmatrix}\mathbf{x} + \begin{bmatrix} 1 \\ 0 \end{bmatrix}u, \qquad y = \begin{bmatrix} 1 & 2 \end{bmatrix}\mathbf{x}$$
+
+      What are the values of $a$ and $b$ for which the poles of the transfer function are at $-2 + j3$ and $-2 - j3$?
+    options:
+      - {label: A, md: '$a = 4$, $b = 3.25$'}
+      - {label: B, md: '$a = -4$, $b = 3.25$'}
+      - {label: C, md: '$a = 4$, $b = -3.25$'}
+      - {label: D, md: '$a = -4$, $b = -3.25$', correct: true}
+    solution: |
+      **Idea used:** the poles are the eigenvalues of the matrix. For a 2 × 2 matrix, sum of eigenvalues = trace, and product of eigenvalues = determinant.
+
+      1. Sum of the poles: $(-2 + j3) + (-2 - j3) = -4$.
+      2. Trace of the matrix: $a + 0 = a$.
+      3. So $a = -4$.
+      4. Product of the poles: $(-2)^2 + 3^2 = 4 + 9 = 13$.
+      5. Determinant: $a \times 0 - b \times (-a) = ab$.
+      6. $ab = 13$, so $b = \dfrac{13}{-4} = -3.25$.
+
+      **Quick check:** the characteristic equation is $s^2 - as + ab = s^2 + 4s + 13$. Its roots are $-2 \pm \sqrt{4 - 13} = -2 \pm j3$. Right.
+
+      **Without a calculator:** the poles are in the left half, so the trace must be negative: $a = -4$. The product $ab$ must be positive, so $b$ is negative too. Only (D) fits.
+
+      **Answer: (D).**
+  - n: 53
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-model
+    stem: |
+      A system is represented in state-space form as follows: ($u$: input, $\mathbf{x}$: state vector, $y$: output)
+
+      $$\dot{\mathbf{x}} = \begin{bmatrix} 1 & 2 \\ -3 & 0 \end{bmatrix}\mathbf{x} + \begin{bmatrix} 1 \\ 2 \end{bmatrix}u, \qquad y = \begin{bmatrix} 1 & 2 \end{bmatrix}\mathbf{x}$$
+
+      Consider the new state vector $\mathbf{z} = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}\mathbf{x}$
+
+      What is the state-space representation of the system in terms of the new state vector $\mathbf{z}$?
+    options:
+      - {label: A, md: '$\dot{\mathbf{z}} = \begin{bmatrix} -1 & 4 \\ -1 & -2 \end{bmatrix}\mathbf{z} + \begin{bmatrix} 4 \\ -1 \end{bmatrix}u$, $y = \begin{bmatrix} 2 & 3 \end{bmatrix}\mathbf{z}$'}
+      - {label: B, md: '$\dot{\mathbf{z}} = \begin{bmatrix} 2 & 3 \\ 0 & 3 \end{bmatrix}\mathbf{z} + \begin{bmatrix} 3 \\ 5 \end{bmatrix}u$, $y = \begin{bmatrix} 2 & 3 \end{bmatrix}\mathbf{z}$'}
+      - {label: C, md: '$\dot{\mathbf{z}} = \begin{bmatrix} 4 & 9 \\ -2 & -3 \end{bmatrix}\mathbf{z} + \begin{bmatrix} 4 \\ -1 \end{bmatrix}u$, $y = \begin{bmatrix} 2 & 3 \end{bmatrix}\mathbf{z}$', correct: true}
+      - {label: D, md: '$\dot{\mathbf{z}} = \begin{bmatrix} 2 & 1 \\ -4 & 1 \end{bmatrix}\mathbf{z} + \begin{bmatrix} 4 \\ -1 \end{bmatrix}u$, $y = \begin{bmatrix} 4 & -1 \end{bmatrix}\mathbf{z}$'}
+    solution: |
+      **Idea used:** if $\mathbf{z} = T\mathbf{x}$, then $\mathbf{x} = T^{-1}\mathbf{z}$. Put this in: the new matrices are $TAT^{-1}$, $TB$ and $CT^{-1}$.
+
+      **Inverse of T**
+
+      1. $T = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}$, determinant $= 2 \times 0 - 1 \times (-1) = 1$.
+      2. $T^{-1} = \begin{bmatrix} 0 & -1 \\ 1 & 2 \end{bmatrix}$.
+
+      **New A matrix**
+
+      3. $TA = \begin{bmatrix} 2 & 1 \\ -1 & 0 \end{bmatrix}\begin{bmatrix} 1 & 2 \\ -3 & 0 \end{bmatrix} = \begin{bmatrix} 2-3 & 4+0 \\ -1 & -2 \end{bmatrix} = \begin{bmatrix} -1 & 4 \\ -1 & -2 \end{bmatrix}$.
+      4. $TAT^{-1} = \begin{bmatrix} -1 & 4 \\ -1 & -2 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 4 & 1+8 \\ -2 & 1-4 \end{bmatrix} = \begin{bmatrix} 4 & 9 \\ -2 & -3 \end{bmatrix}$.
+
+      **New B and C**
+
+      5. $TB = \begin{bmatrix} 2+2 \\ -1 \end{bmatrix} = \begin{bmatrix} 4 \\ -1 \end{bmatrix}$.
+      6. $CT^{-1} = \begin{bmatrix} 1 & 2 \end{bmatrix}\begin{bmatrix} 0 & -1 \\ 1 & 2 \end{bmatrix} = \begin{bmatrix} 2 & -1+4 \end{bmatrix} = \begin{bmatrix} 2 & 3 \end{bmatrix}$.
+
+      This is option (C).
+
+      **Quick way (no matrix products):** a change of state does not change the poles, so trace and determinant stay the same. The old matrix has trace 1 and determinant $0 + 6 = 6$.
+
+      | Option | Trace | Determinant |
+      |---|---|---|
+      | A | −3 | 6 |
+      | B | 5 | 6 |
+      | C | 1 | $-12 + 18 = 6$ |
+      | D | 3 | 6 |
+
+      Only (C) has trace 1.
+
+      **Trap:** (A) stops at $TA$ and forgets $T^{-1}$.
+
+      **Answer: (C).**
+  - n: 54
+    marks: 2
+    type: MSQ
+    difficulty: 2
+    topic: ps7-power-flow
+    stem: |
+      For the balanced 3-phase transmission line shown, consider the following cases:
+
+      **Case-1:** $|V_1| = 1.1$ p.u., $|V_2| = 0.9$ p.u., $Z = 0.75\angle0^\circ$ p.u. and $\theta_{12} = \theta_1 - \theta_2 = 0^\circ$
+
+      **Case-2:** $|V_1| = 1.1$ p.u., $|V_2| = 0.9$ p.u., $Z = 0.75\angle90^\circ$ p.u. and $\theta_{12} = \theta_1 - \theta_2 = 90^\circ$
+
+      ![Generator G1 at a bus with voltage V1∠θ1 and generator G2 at a bus with voltage V2∠θ2, joined by a line of impedance Z](fig:q-gate2026-q54)
+
+      Which of the following statements is/are correct about real power loss and reactive power loss in the line?
+    options:
+      - {label: A, md: 'Real power loss in Case-1 is more than that in Case-2', correct: true}
+      - {label: B, md: 'Real power loss in Case-2 is more than that in Case-1'}
+      - {label: C, md: 'Reactive power loss in Case-1 is more than that in Case-2'}
+      - {label: D, md: 'Reactive power loss in Case-2 is more than that in Case-1', correct: true}
+    mcq_options:
+      - {label: A, md: '(A) and (D) only', correct: true}
+      - {label: B, md: '(A) only'}
+      - {label: C, md: '(B) and (C) only'}
+      - {label: D, md: '(B) and (D) only'}
+    solution: |
+      **Idea used:** loss in a line is $I^2Z$. The resistance part takes real power $I^2R$. The reactance part takes reactive power $I^2X$. So look first at what $Z$ is in each case.
+
+      **Case-1: $Z = 0.75\angle0^\circ$ is a pure resistance** ($R = 0.75$, $X = 0$)
+
+      1. The two voltages are in phase: $I = \dfrac{1.1 - 0.9}{0.75} = \dfrac{0.2}{0.75} = 0.267$ p.u.
+      2. Real loss: $0.267^2 \times 0.75 = 0.053$ p.u.
+      3. Reactive loss: $0$.
+
+      **Case-2: $Z = 0.75\angle90^\circ$ is a pure reactance** ($R = 0$, $X = 0.75$)
+
+      4. The voltages are 90° apart: $|V_1 - V_2| = \sqrt{1.1^2 + 0.9^2} = \sqrt{2.02} = 1.42$ p.u.
+      5. $I^2 = \dfrac{2.02}{0.75^2}$.
+      6. Reactive loss: $I^2X = \dfrac{2.02}{0.75} = 2.69$ p.u.
+      7. Real loss: $0$, because $R = 0$.
+
+      **Compare**
+
+      - Real loss: Case-1 ($0.053$) > Case-2 ($0$). (A) is right.
+      - Reactive loss: Case-2 ($2.69$) > Case-1 ($0$). (D) is right.
+
+      **Without a calculator:** no numbers are needed. A pure resistance has only real loss, and a pure reactance has only reactive loss.
+
+      **Trap:** the current is much larger in Case-2, but the real loss is still zero there.
+
+      **Answer: (A) and (D).**
+  - n: 57
+    marks: 2
+    type: NAT
+    nat: {min: 750, max: 750}
+    difficulty: 1
+    topic: me2-dc-bridges
+    stem: |
+      The resistance values of the Wheatstone bridge shown are: P = 2000 Ω, Q = 500 Ω, R = 3000 Ω. The battery voltage E = 50 V. The battery has an internal resistance of 1 Ω and the Galvanometer (G) has a resistance of 50 Ω.
+
+      ![A Wheatstone bridge. P is from the left corner to the top, Q from the top to the right corner, R from the left corner to the bottom, and S (variable) from the bottom to the right corner. The galvanometer G joins the top and the bottom. The battery E joins the left and right corners](fig:q-gate2026-q57)
+
+      The value of the resistance S for balanced condition is _____________ Ω *(Answer in integer)*
+    options:
+      - {label: A, md: '333'}
+      - {label: B, md: '1200'}
+      - {label: C, md: '750', correct: true}
+      - {label: D, md: '12000'}
+    solution: |
+      **Idea used:** at balance no current flows in the galvanometer. Then the top and bottom points are at the same voltage, so $\dfrac{P}{R} = \dfrac{Q}{S}$.
+
+      1. No galvanometer current: $P$ and $Q$ carry the same current $I_1$; $R$ and $S$ carry the same current $I_2$.
+      2. The top and bottom points are at the same voltage: $I_1P = I_2R$ and $I_1Q = I_2S$.
+      3. Divide: $\dfrac{P}{Q} = \dfrac{R}{S}$.
+      4. $S = \dfrac{QR}{P} = \dfrac{500 \times 3000}{2000} = 750\ \Omega$.
+
+      **Quick check:** $\dfrac{P}{Q} = \dfrac{2000}{500} = 4$ and $\dfrac{R}{S} = \dfrac{3000}{750} = 4$. Same.
+
+      **Trap:** the battery voltage, its internal resistance and the galvanometer resistance do not change the balance. They change only the sensitivity. They are given to confuse you.
+
+      **Without a calculator:** $Q$ is one fourth of $P$, so $S$ is one fourth of $R$: $3000/4 = 750$.
+
+      **Answer: 750 Ω, option (C).**
+  - n: 58
+    marks: 2
+    type: NAT
+    nat: {min: 19.8, max: 20.1}
+    difficulty: 3
+    topic: ps10-eld
+    status: UNVERIFIED
+    key_note: 'The official key gives marks to all for this question. The paper prints the units of the cost functions C1 and C2 as Rs/MWh; they should be Rs/h. With that change the data agree with each other and give 20.0 MW, which is our answer.'
+    stem: |
+      A system with two generators G1 and G2 (without generator limits) is shown.
+
+      ![Generator G1 with output P_G1 at bus 1, where the load is 1000 MW, and generator G2 with output P_G2 at bus 2, where the load is 184 MW. A line joins the two buses](fig:q-gate2026-q58)
+
+      The total load on the system is 1184 MW. The expressions for the cost of generation ($C_1$ and $C_2$) and real power loss ($P_{Loss}$) are as follows:
+
+      $C_1(P_{G1}) = 1000 + 50P_{G1} + 0.01(P_{G1})^2$ Rs/MWh
+
+      $C_2(P_{G2}) = 2000 + 50P_{G2} + 0.001(P_{G2})^2$ Rs/MWh
+
+      $P_{Loss} = 0.001(P_{G2} - 50)^2$ MW
+
+      When the generators are operating at their optimal generation, meeting the total load requirement, the real power loss in the system is ________ MW *(Round off to one decimal place)*
+
+      Consider the Lagrange multiplier $\lambda = 70.25$ for optimal generation.
+    options:
+      - {label: A, md: '10.0'}
+      - {label: B, md: '20.0', correct: true}
+      - {label: C, md: '36.6'}
+      - {label: D, md: '141.4'}
+    solution: |
+      **Idea used:** with line losses, the condition for the cheapest generation is $\dfrac{dC_i}{dP_i} = \lambda\left(1 - \dfrac{\partial P_{Loss}}{\partial P_i}\right)$ for each unit. $\lambda$ is given, so solve each unit alone.
+
+      **Unit 2 (the loss depends only on $P_{G2}$)**
+
+      1. Incremental cost: $\dfrac{dC_2}{dP_{G2}} = 50 + 0.002P_{G2}$.
+      2. Incremental loss: $\dfrac{\partial P_{Loss}}{\partial P_{G2}} = 0.002(P_{G2} - 50) = 0.002P_{G2} - 0.1$.
+      3. $1 - $ incremental loss $= 1.1 - 0.002P_{G2}$.
+      4. Condition: $50 + 0.002P_{G2} = 70.25(1.1 - 0.002P_{G2})$.
+      5. Right side: $77.275 - 0.1405P_{G2}$.
+      6. Collect: $0.1425P_{G2} = 27.275$.
+      7. $P_{G2} = \dfrac{27.275}{0.1425} = 191.4$ MW.
+
+      **Loss**
+
+      8. $P_{G2} - 50 = 141.4$.
+      9. $P_{Loss} = 0.001 \times 141.4^2 = 0.001 \times 19994 = 20.0$ MW.
+
+      **Check with unit 1 and the power balance**
+
+      10. Unit 1 has no effect on the loss: $50 + 0.02P_{G1} = 70.25$, so $P_{G1} = \dfrac{20.25}{0.02} = 1012.5$ MW.
+      11. Total generation: $1012.5 + 191.4 = 1203.9$ MW.
+      12. Load + loss: $1184 + 20.0 = 1204.0$ MW. They agree.
+
+      **Without a calculator:** use the power balance. $P_{G1} = 1012.5$ is easy. Then $P_{G2} = 1184 + P_{Loss} - 1012.5 = 171.5 + P_{Loss}$. Try 20: $P_{G2} = 191.5$, and $0.001 \times 141.5^2 \approx 20.0$. It fits.
+
+      **About the official key:** marks were given to all. The paper prints the cost in Rs/MWh, but a cost function of this form is in Rs/h.
+
+      **Trap:** do not put $\dfrac{dC_2}{dP_{G2}} = \lambda$ without the loss term. That gives a very large $P_{G2}$.
+
+      **Answer: 20.0 MW, option (B).**
+  - n: 59
+    marks: 2
+    type: NAT
+    nat: {min: 0.09, max: 0.09}
+    difficulty: 2
+    topic: em7-speed-control
+    stem: |
+      A balanced three-phase supply is given to a 30 kW, 4-pole, 400 V, 50 Hz, wound rotor induction motor with Y-connected stator and rotor windings. The motor is driving a constant torque load. With shorted sliprings, the machine runs at 1476 rpm.
+
+      When an external non-inductive resistance of 0.27 Ω per phase is connected in series in the rotor circuit, the steady-state speed drops to 1404 rpm.
+
+      Neglecting rotational losses, the actual per phase rotor winding resistance is ____ Ω *(Round off to two decimal places)*
+    options:
+      - {label: A, md: '0.09', correct: true}
+      - {label: B, md: '0.07'}
+      - {label: C, md: '0.36'}
+      - {label: D, md: '0.25'}
+    solution: |
+      **Idea used:** the torque of an induction motor depends on $\dfrac{R_2}{s}$ (with the supply unchanged). The load torque is constant, so $\dfrac{R_2}{s}$ must stay the same when resistance is added.
+
+      1. Synchronous speed: $N_s = \dfrac{120 \times 50}{4} = 1500$ rpm.
+      2. First slip: $s_1 = \dfrac{1500 - 1476}{1500} = \dfrac{24}{1500} = 0.016$.
+      3. Second slip: $s_2 = \dfrac{1500 - 1404}{1500} = \dfrac{96}{1500} = 0.064$.
+      4. Same torque: $\dfrac{R_2}{s_1} = \dfrac{R_2 + 0.27}{s_2}$.
+      5. $\dfrac{s_2}{s_1} = \dfrac{96}{24} = 4$.
+      6. So $R_2 + 0.27 = 4R_2$.
+      7. $3R_2 = 0.27$, and $R_2 = 0.09\ \Omega$.
+
+      **Quick check:** total resistance after adding: $0.09 + 0.27 = 0.36\ \Omega$, four times 0.09. The slip is also four times. Right.
+
+      **Why this is exact:** the full torque formula contains only $\dfrac{R_2}{s}$ and constants (voltage and reactances), so it holds even when the slip is not small.
+
+      **Without a calculator:** you need only the slip speeds 24 and 96 rpm. Their ratio is 4, so the added part is 3 times $R_2$.
+
+      **Trap:** (C) 0.36 Ω is the total rotor circuit resistance, not the winding alone.
+
+      **Answer: 0.09 Ω, option (A).**
+  - n: 60
+    marks: 2
+    type: NAT
+    nat: {min: 2.81, max: 2.91}
+    difficulty: 1
+    topic: ec4-max-power
+    stem: |
+      Consider the two-port network shown. For maximum power transfer to the resistive load ($R_L$), the value of $R_L$ should be __________ Ω *(Round off to two decimal places)*
+
+      ![A 10 V source at port 1. The two-port network is a π network: 5 Ω across port 1, 10 Ω in series, 4 Ω across port 2. The load R_L is at port 2](fig:q-gate2026-q60)
+    options:
+      - {label: A, md: '4.00'}
+      - {label: B, md: '2.86', correct: true}
+      - {label: C, md: '3.16'}
+      - {label: D, md: '14.00'}
+    solution: |
+      **Idea used:** maximum power goes to $R_L$ when $R_L$ equals the Thevenin resistance seen from its terminals, with the independent sources switched off.
+
+      1. Switch off the 10 V source: a voltage source becomes a short circuit.
+      2. The 5 Ω resistor is directly across this short, so it has no effect.
+      3. The left end of the 10 Ω resistor is now joined to the bottom wire.
+      4. From the load terminals: 10 Ω in parallel with 4 Ω.
+      5. $R_{th} = \dfrac{10 \times 4}{10 + 4} = \dfrac{40}{14} = 2.857\ \Omega$.
+      6. So $R_L = 2.86\ \Omega$.
+
+      **Quick check:** the parallel value must be less than the smaller resistor (4 Ω). It is.
+
+      **Trap:** (C) comes from adding 5 Ω to 10 Ω: $15 \parallel 4 = 3.16$. The ideal source shorts the 5 Ω, so it must be left out.
+
+      **Without a calculator:** $\dfrac{40}{14} = \dfrac{20}{7} = 2.857$ (remember $1/7 = 0.1429$).
+
+      **Answer: 2.86 Ω, option (B).**
+  - n: 1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-parts
+    stem: |
+      'The shopkeeper sells lemons.'
+
+      In this sentence, the word 'lemons' is the ________.
+    options:
+      - {label: A, md: 'object', correct: true}
+      - {label: B, md: 'subject'}
+      - {label: C, md: 'predicate'}
+      - {label: D, md: 'verb'}
+    solution: |
+      **Idea used:** find the verb first. Then ask "who does it?" for the subject and "what?" for the object.
+
+      1. Verb: **sells**.
+      2. Who sells? **The shopkeeper**. This is the subject.
+      3. Sells what? **Lemons**. This is the object: the thing the action is done to.
+      4. The predicate is everything said about the subject: "sells lemons", two words together, not only "lemons".
+
+      **Trap:** "lemons" is a part of the predicate, but the word alone is the object.
+
+      **Answer: (A).**
+  - n: 2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-directions
+    stem: |
+      The figure below is supposed to show three non-overlapping shapes – one oval and two triangles. Which one of the following figures P, Q, R, or S fits the missing portion indicated by '?' and completes the oval and the two triangles?
+
+      ![An oval at the top left, a triangle at the top right and a triangle at the bottom, partly hidden by a blank rectangle marked with a question mark](fig:q-gate2026-q2)
+
+      ![Four rectangles. P: a rounded piece at the top left, a narrow pointed piece at the top right touching the right side, and a triangle with its base on the lower side, right of the middle. Q: the same, but the lower triangle is at the left corner. R: like P, but the top piece is a triangle pointing down that does not touch the right side. S: like P, but the rounded piece is lower down and does not touch the top side](fig:q-gate2026-q2-2)
+    options:
+      - {label: A, md: 'P', correct: true}
+      - {label: B, md: 'Q'}
+      - {label: C, md: 'R'}
+      - {label: D, md: 'S'}
+    solution: |
+      **Idea used:** every shape edge must continue smoothly across the border of the missing rectangle. So look at which places on the border the black areas touch.
+
+      1. **Oval:** it is cut by the top side and the left side of the rectangle, at the upper left corner. So the missing piece must be black at this corner and touch the top side. In S the rounded piece is lower and does not touch the top side. S is out.
+      2. **Upper triangle:** it is cut by the top side near the right end and by the **right side**. So the missing piece must touch both. In R the piece touches only the top side. R is out.
+      3. **Lower triangle:** it is cut by the bottom side, a little to the right of the middle. In Q the triangle is at the bottom left corner. Q is out.
+      4. **P** matches in all three places.
+
+      **Quick way:** check one shape at a time and remove options. Do not try to see the full picture at once.
+
+      **Answer: (A).**
+  - n: 3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-basics
+    stem: |
+      At how many points will the curves $y = x^2$ and $y = -x^2 - 2x - 1$ intersect in the real $(x, y)$ plane?
+    options:
+      - {label: A, md: '0', correct: true}
+      - {label: B, md: '1'}
+      - {label: C, md: '2'}
+      - {label: D, md: '3'}
+    solution: |
+      **Idea used:** at a common point both $y$ values are the same. Make them equal and count the real roots.
+
+      1. $x^2 = -x^2 - 2x - 1$.
+      2. Bring everything to one side: $2x^2 + 2x + 1 = 0$.
+      3. Discriminant: $b^2 - 4ac = 2^2 - 4 \times 2 \times 1 = 4 - 8 = -4$.
+      4. It is negative, so there is no real root. The curves do not meet.
+
+      **Quick way (no algebra):** the second curve is $y = -(x+1)^2$. It is never above zero, and $y = x^2$ is never below zero. They could meet only where both are zero. The first is zero at $x = 0$ and the second at $x = -1$: different points. So they never meet.
+
+      **Trap:** two parabolas often meet at two points, but always check the discriminant.
+
+      **Answer: (A).**
+  - n: 4
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-reading
+    stem: |
+      'If Anish had scored hundred runs in today's match, he would have been made the captain of his team. He would have then become the youngest captain in his team's history. Unfortunately, he got out without scoring any runs. Hence, there won't be any change in the captaincy for now.'
+
+      Based on the paragraph above, which one of the following statements is true?
+    options:
+      - {label: A, md: 'Anish made hundred runs but was denied captaincy.'}
+      - {label: B, md: 'Anish was the captain of his team before the game today.'}
+      - {label: C, md: 'The current captain is older than Anish.', correct: true}
+      - {label: D, md: 'Anish is the youngest player in his team.'}
+    solution: |
+      **Idea used:** choose only what the paragraph says or what must follow from it.
+
+      1. (A) "He got out without scoring any runs." So he did not make a hundred. False.
+      2. (B) He "would have been made the captain", so he was not the captain. False.
+      3. (C) He would have become the **youngest captain in the history** of the team. So every captain, and also the present one, was older when made captain. The present captain was older than Anish is now when he or she took over, so is older than Anish now. True.
+      4. (D) Youngest **captain** does not mean youngest **player**. There can be younger players who were never captain. Not given.
+
+      **Trap:** (D) mixes up "youngest captain" and "youngest player".
+
+      **Answer: (C).**
+  - n: 5
+    marks: 1
+    type: MCQ
+    difficulty: 3
+    topic: gs-re-directions
+    stem: |
+      Which one of the following figures P, Q, R, or S, correctly shows the 45° clockwise-rotated version of figure (I)?
+
+      ![A square pattern of black and white cells, marked (I)](fig:q-gate2026-q5)
+
+      ![Four diamond-shaped patterns marked P, Q, R and S. Each looks like figure (I) turned by 45°, but only one has every cell the same](fig:q-gate2026-q5-2)
+    options:
+      - {label: A, md: 'P'}
+      - {label: B, md: 'Q', correct: true}
+      - {label: C, md: 'R'}
+      - {label: D, md: 'S'}
+    solution: |
+      **Idea used:** in a clockwise turn of 45°, the top left corner of the square goes to the **top** of the diamond, the top right corner goes to the **right**, the bottom right corner goes to the **bottom**, and the bottom left corner goes to the **left**. Compare one corner or one edge at a time, and also the middle.
+
+      1. **Right corner (top right corner of the square):** in figure (I) the cell at the top right corner is white. In R the cell at the right corner of the diamond is black. R is out.
+      2. **Lower left side (bottom edge of the square):** in figure (I) the bottom left part has the same hook shape as the top left part: a black corner cell, with a bar of four cells under it. In S this part of the pattern is different: the corner cell has moved. R has the same fault. S is out.
+      3. **Middle of the figure:** in figure (I) a long black bar starts at the middle and goes to the right edge, joined to a vertical bar that goes down. In P this long bar is broken by a white cell. P is out.
+      4. **Q** has every part in the right place.
+
+      We also checked this by reading the figures cell by cell on a 12 × 12 grid: Q has no wrong cell, P has 12, R has 16 and S has 8.
+
+      **Quick way in the exam:** do not turn the whole picture in your mind. Pick one small piece near a corner, find it in each option, and drop the options where it is different. Then do the same with a piece in the middle.
+
+      **Answer: (B).**
+  - n: 6
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Match the words in Column I with their synonyms in Column II.
+
+      | Column I | Column II |
+      |---|---|
+      | (i) Lonely | (p) Verbatim |
+      | (ii) Literal | (q) Solitary |
+      | (iii) Lousy | (r) Deadly |
+      | (iv) Lethal | (s) Terrible |
+    options:
+      - {label: A, md: '(i)-(q); (ii)-(p); (iii)-(s); (iv)-(r)', correct: true}
+      - {label: B, md: '(i)-(q); (ii)-(s); (iii)-(r); (iv)-(p)'}
+      - {label: C, md: '(i)-(s); (ii)-(p); (iii)-(q); (iv)-(r)'}
+      - {label: D, md: '(i)-(r); (ii)-(s); (iii)-(p); (iv)-(q)'}
+    solution: |
+      **Idea used:** synonyms are words with nearly the same meaning. Start with the pair you are most sure of.
+
+      1. **Lonely** = alone, without company = **solitary** (q).
+      2. **Literal** = exactly as the words say, word for word = **verbatim** (p).
+      3. **Lousy** = very bad = **terrible** (s).
+      4. **Lethal** = able to cause death = **deadly** (r).
+
+      So: (i)-(q), (ii)-(p), (iii)-(s), (iv)-(r).
+
+      **Quick way:** "lethal = deadly" leaves (A) and (C). Then "lonely = solitary" leaves (A).
+
+      **Answer: (A).**
+  - n: 7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      In the given figure, $\overline{PQ}$ is the diameter of a circle with center $O$. Two points $R$ and $S$ are chosen on the circle such that $\angle ROS = 80^\circ$. When $\overline{PR}$ and $\overline{QS}$ are extended, they meet at $T$. The value of $\angle RTS$ is _________________
+
+      ![A circle with centre O and diameter PQ. R and S are on the upper half of the circle, with angle ROS = 80°. The lines PR and QS meet at T above the circle](fig:q-gate2026-q7)
+    options:
+      - {label: A, md: '40°'}
+      - {label: B, md: '50°', correct: true}
+      - {label: C, md: '60°'}
+      - {label: D, md: '80°'}
+    solution: |
+      **Idea used:** the angle at the edge of a circle is half of the angle at the centre on the same arc. The angle in a semicircle is 90°.
+
+      1. Join P and S. PQ is a diameter, so $\angle PSQ = 90^\circ$.
+      2. T is on the line QS extended, so $\angle PST = 180^\circ - 90^\circ = 90^\circ$.
+      3. The arc RS makes 80° at the centre, so it makes half of that at P: $\angle RPS = 40^\circ$.
+      4. In triangle PST: the angle at P is $40^\circ$ (T is on the line PR), the angle at S is $90^\circ$.
+      5. Angle at T: $180^\circ - 90^\circ - 40^\circ = 50^\circ$.
+
+      **Quick check with a special case:** let the figure be symmetric. Then the angles ROP and SOQ are $50^\circ$ each. Triangle OPR has two equal sides, so the angle at P is $\dfrac{180 - 50}{2} = 65^\circ$, and the same at Q. The angle at T is $180 - 65 - 65 = 50^\circ$. Same.
+
+      **Formula:** $\angle T = 90^\circ - \dfrac{1}{2}\angle ROS$.
+
+      **Trap:** (A) 40° is the angle at P, not at T.
+
+      **Answer: (B).**
+  - n: 8
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-series
+    stem: |
+      Based on the relationship between each polygon and the number inside it, the value of 'X' is ______
+
+      ![A triangle with 6 inside, a rectangle with 24 inside, a pentagon with 120 inside and a hexagon with X inside](fig:q-gate2026-q8)
+    options:
+      - {label: A, md: '720', correct: true}
+      - {label: B, md: '596'}
+      - {label: C, md: '24'}
+      - {label: D, md: '240'}
+    solution: |
+      **Idea used:** link the number to the number of sides.
+
+      1. Triangle: 3 sides, number 6. $3! = 3 \times 2 \times 1 = 6$.
+      2. Rectangle: 4 sides, number 24. $4! = 24$.
+      3. Pentagon: 5 sides, number 120. $5! = 120$.
+      4. Hexagon: 6 sides, so $X = 6! = 720$.
+
+      **Second way:** look at the steps: $6 \times 4 = 24$, $24 \times 5 = 120$, so next $120 \times 6 = 720$.
+
+      **Trap:** (D) 240 comes from doubling 120. The multiplier is not constant: it is 4, then 5, then 6.
+
+      **Answer: (A).**
+  - n: 9
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      Consider a linear arrangement of seven bulbs, each of which can be in the ON or OFF states. The initial configuration of the bulbs is shown in the figure. In every Step, the states of the bulbs are changed based on the following rules:
+
+      - Any OFF bulb with exactly one ON neighbor at the end of the previous Step is turned ON.
+      - Any ON bulb with both neighbors ON at the end of the previous Step is turned OFF.
+      - The state of any bulb not meeting the conditions above is left unchanged.
+
+      The state of bulbs at the end of Step 1 and Step 2 are also shown in the figure. The number of bulbs which are ON at the end of Step 8 is ______
+
+      ![Seven bulbs in a row. Initial: only the 4th is ON. After Step 1: the 3rd, 4th and 5th are ON. After Step 2: the 2nd, 3rd, 5th and 6th are ON](fig:q-gate2026-q9)
+    options:
+      - {label: A, md: '5'}
+      - {label: B, md: '4', correct: true}
+      - {label: C, md: '3'}
+      - {label: D, md: '0'}
+    solution: |
+      **Idea used:** write 1 for ON and 0 for OFF and apply the rules step by step. Always use the row of the **previous** step for all seven bulbs. The pattern soon stops changing.
+
+      | After | Bulbs 1 to 7 | ON |
+      |---|---|---|
+      | Initial | 0 0 0 1 0 0 0 | 1 |
+      | Step 1 | 0 0 1 1 1 0 0 | 3 |
+      | Step 2 | 0 1 1 0 1 1 0 | 4 |
+      | Step 3 | 1 1 1 0 1 1 1 | 6 |
+      | Step 4 | 1 0 1 0 1 0 1 | 4 |
+      | Step 5 | 1 0 1 0 1 0 1 | 4 |
+
+      **How step 3 is made**
+
+      1. Bulb 1 is OFF and its only neighbour (bulb 2) is ON: exactly one ON neighbour, so it turns ON. Bulb 7 the same.
+      2. Bulb 4 is OFF with **two** ON neighbours: not exactly one, so it stays OFF.
+      3. The others stay the same.
+
+      **How step 4 is made**
+
+      4. Bulb 2 is ON and both its neighbours are ON, so it turns OFF. Bulb 6 the same.
+      5. Bulbs 1, 3, 5 and 7 do not have two ON neighbours, so they stay ON.
+
+      **After step 4**
+
+      6. Every OFF bulb has two ON neighbours, so it stays OFF. Every ON bulb has no ON neighbour, so it stays ON. Nothing changes any more.
+      7. So after step 8 the row is still 1 0 1 0 1 0 1: **4 bulbs ON**.
+
+      **Quick way:** the pattern is symmetric about bulb 4, so work out only bulbs 1 to 4.
+
+      **Trap:** an end bulb has only one neighbour. It can never have both neighbours ON.
+
+      **Answer: (B).**
+  - n: 10
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      $P$ and $Q$ are two positive integers such that $P^2 = Q^2 + 13$. The product of the numbers $P$ and $Q$ is _________
+    options:
+      - {label: A, md: '13'}
+      - {label: B, md: '26'}
+      - {label: C, md: '39'}
+      - {label: D, md: '42', correct: true}
+    solution: |
+      **Idea used:** $P^2 - Q^2 = (P - Q)(P + Q)$. And 13 is a prime number, so it has only one pair of factors.
+
+      1. $P^2 - Q^2 = 13$.
+      2. $(P - Q)(P + Q) = 13 = 1 \times 13$.
+      3. $P + Q$ is the bigger factor: $P + Q = 13$ and $P - Q = 1$.
+      4. Add: $2P = 14$, so $P = 7$.
+      5. $Q = 13 - 7 = 6$.
+      6. Product: $7 \times 6 = 42$.
+
+      **Quick check:** $7^2 = 49$ and $6^2 + 13 = 36 + 13 = 49$. Right.
+
+      **Without a calculator:** the squares of neighbouring numbers differ by their sum. $13 = 6 + 7$, so the numbers are 6 and 7.
+
+      **Answer: (D).**

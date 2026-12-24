@@ -5,8 +5,8 @@
 #   is already in a chapter as 1.17.
 # Already in chapter files, so not here: 1.1, 1.2, 1.8, 1.12, 1.14, 1.17, 1.18, 1.24, 1.25, 2.16; and two that APSC
 #   copied word for word, now sources of the APSC questions: 2.14 (APGCL 2023 Q45), 2.15 (AEGCL 2023 Q41).
-# Left out: 1.19 (two options are printed the same in our copy); 2.6 (the emitter resistor's
-#   value is missing from the figure).
+# Left out: 1.19 (two options are printed the same in our copy). Added on 24 Dec 2026: 2.6 (the emitter resistor's
+#   value is missing from the figure; 10 kΩ is used, see its note).
 # 8085 questions are in the 8085 chapter (content/8085-microprocessor), so not here: 1.4.
 # Figures are drawn from the original paper (figures/build_2000.py); each keeps its old word description as alt text.
 #   Q2.19 has no figure in the original paper (its words are the whole question), so nothing is drawn for it.
@@ -806,3 +806,35 @@ questions:
       3. 55° at 6.32 rad/s matches none of (A), (B), (C).
 
       **Answer: (D) None of the answers is correct.**
+  - n: "2.6"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    status: REVIEWED
+    key_note: 'The value of the emitter resistor is missing in our copy of the figure. 10 kΩ is used here: it is the round value that gives exactly one of the options.'
+    stem: |
+      In the circuit of the figure, the value of the base current $I_B$ will be
+
+      ![An npn transistor with beta 50. The base is connected to ground. 5 kilo-ohm goes from the collector to +5 V, and 10 kilo-ohm goes from the emitter to −10 V. The base-emitter voltage is 0.7 V](fig:q-gate2000-2-6)
+    options:
+      - {label: A, md: '0.0 micro amperes'}
+      - {label: B, md: '18.2 micro amperes', correct: true}
+      - {label: C, md: '26.7 micro amperes'}
+      - {label: D, md: '40.0 micro amperes'}
+    solution: |
+      **Idea used:** the emitter voltage is fixed by the base voltage and the 0.7 V drop. So find the emitter current first, then divide by $(\beta + 1)$.
+
+      1. Base voltage: 0 V (it is grounded).
+      2. Emitter voltage: $0 - 0.7 = -0.7$ V.
+      3. Voltage across the emitter resistor: $-0.7 - (-10) = 9.3$ V.
+      4. Emitter current: $\dfrac{9.3}{10\times10^3} = 0.93$ mA.
+      5. Base current: $I_B = \dfrac{I_E}{\beta + 1} = \dfrac{0.93\ \text{mA}}{51} = 18.2$ μA.
+
+      **Check that it is in the active region:** $I_C = 50 \times 18.2 = 912$ μA. Collector voltage $= 5 - 0.912 \times 5 = 0.44$ V. This is above the emitter ($-0.7$ V) by 1.14 V, so the transistor is active and $\beta = 50$ holds.
+
+      **Without a calculator:** $\dfrac{930}{51} \approx \dfrac{930}{50} = 18.6$, a little less because of 51. So 18.2.
+
+      **Trap:** a grounded base does **not** mean zero base current. The emitter is pulled down to −10 V, so the junction is forward biased.
+
+      **Answer: (B).**

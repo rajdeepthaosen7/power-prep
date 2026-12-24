@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" viewBox="-37.1 -146.6 356.0 161.6" font-family="sans-serif">
+<circle cx="0.0" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="9.0" y="-87.5" font-size="13" text-anchor="start" fill="currentColor">+</text>
+<circle cx="0.0" cy="-0.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="9.0" y="4.5" font-size="13" text-anchor="start" fill="currentColor">−</text>
+<text x="0.0" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">100 V dc</text>
+<polyline points="0.0,-92.0 18.4,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="18.4,-92.0 38.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="62.6,-92.0 82.8,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="38.6" cy="-92.0" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="62.6" cy="-92.0" r="2.0" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="38.6,-92.0 59.6,-104.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="50.6" y="-111.5" font-size="13" text-anchor="middle" fill="currentColor">S</text>
+<polyline points="82.8,-92.0 104.4,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="116.4,-92.0 138.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="104.4,-100.0 104.4,-84.0 116.4,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="116.4,-100.0 116.4,-84.0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+<text x="110.4" y="-108.5" font-size="13" text-anchor="middle" fill="currentColor">D</text>
+<polyline points="138.0,-92.0 166.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="202.0,-92.0 230.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 166.0 -92.0 C 166.9 -103.0 174.1 -103.0 175.0 -92.0 C 175.9 -103.0 183.1 -103.0 184.0 -92.0 C 184.9 -103.0 192.1 -103.0 193.0 -92.0 C 193.9 -103.0 201.1 -103.0 202.0 -92.0 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="184.0" y="-105.5" font-size="13" text-anchor="middle" fill="currentColor">L</text>
+<polyline points="230.0,-92.0 257.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="257.6,-0.0 257.6,-43.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="257.6,-49.0 257.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="246.6,-43.0 268.6,-43.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="246.6,-49.0 268.6,-49.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="278.6" y="-41.5" font-size="13" text-anchor="start" fill="currentColor">C</text>
+<polyline points="257.6,-0.0 0.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="138.0,-119.6 170.2,-119.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="170.2,-119.6 162.8,-122.7 162.8,-116.5" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="154.1" y="-127.1" font-size="13" text-anchor="middle" fill="currentColor">i<tspan dy="4" font-size="10">L</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="303.6" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">+</text>
+<text x="303.6" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">v<tspan dy="4" font-size="10">c</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="303.6" y="-18.5" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+</svg>

@@ -1,0 +1,726 @@
+# GATE EE 2014 Set 1 (EE01, General Aptitude GA07). Source: GATE_EE_2014.pdf in sources-public/gate-ee. The answers and
+# answer ranges are the official key printed after the paper in that PDF.
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). GA1 to GA10 are General Aptitude.
+paper: {source: GATE-2014, q_prefix: "S1-Q", key_prefix: gate2014-s1, title: "GATE EE 2014, Set 1"}
+questions:
+  - n: 23
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    key_note: 'The paper does not give $h_{ie}$. The official key (D) follows when $h_{ie}$ is neglected beside the 10 kΩ in the base.'
+    stem: |
+      The magnitude of the mid-band voltage gain of the circuit shown in figure is (assuming $h_{fe}$ of the transistor to be 100)
+
+      ![Common emitter amplifier: source vi, capacitor C and 10 kΩ to the base, 10 kΩ from the collector to +Vcc, 1 kΩ in the emitter with a bypass capacitor C, output vo through a capacitor C from the collector](fig:q-gate2014-s1-q23)
+    options:
+      - {label: A, md: '1'}
+      - {label: B, md: '10'}
+      - {label: C, md: '20'}
+      - {label: D, md: '100', correct: true}
+    solution: |
+      **Idea used:** in the mid band every capacitor is a short. So the 1 kΩ in the emitter is by-passed and the emitter is at ground for the signal.
+
+      1. Base current: $i_b = \dfrac{v_i}{10\text{k} + h_{ie}} \approx \dfrac{v_i}{10\text{k}}$ (we neglect $h_{ie}$, which the paper does not give).
+      2. Collector current: $i_c = h_{fe}i_b = 100\,i_b$.
+      3. Output: $v_o = -i_c \times 10\text{k}$.
+      4. Gain: $\left|\dfrac{v_o}{v_i}\right| = \dfrac{100 \times 10\text{k}}{10\text{k}} = 100$.
+
+      **Be careful:** with a real $h_{ie}$ of 1 or 2 kΩ the gain would be about 85 to 90. The nearest option is still 100.
+
+      **Trap:** (B) 10 is $R_C/R_E$. It holds only when the emitter resistor is **not** by-passed (and the base has no series resistor).
+
+      **Answer: (D) 100.**
+  - n: 26
+    marks: 2
+    type: NAT
+    nat: {min: 0.5, max: 0.5}
+    difficulty: 2
+    topic: sg3-series
+    stem: |
+      Let $g: [0, \infty) \to [0, \infty)$ be a function defined by $g(x) = x - [x]$, where $[x]$ represents the integer part of $x$. (That is, it is the largest integer which is less than or equal to $x$).
+
+      The value of the constant term in the Fourier series expansion of $g(x)$ is _______
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '0.5', correct: true}
+      - {label: C, md: '1'}
+      - {label: D, md: '2'}
+    solution: |
+      **Idea used:** the constant term of a Fourier series is the **average** value over one period.
+
+      1. $x - [x]$ is the part after the decimal point. For example $g(2.7) = 0.7$.
+      2. It climbs from 0 to 1, then falls back to 0 at each whole number. It is a saw-tooth with period 1.
+      3. The area of one tooth (a triangle): $\dfrac{1}{2} \times 1 \times 1 = 0.5$.
+      4. Average $= \dfrac{0.5}{1} = 0.5$.
+
+      **Answer: 0.5.**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps14-components
+    stem: |
+      In an unbalanced three phase system, phase current $I_a = 1\angle(-90^\circ)$ pu, negative sequence current $I_{b2} = 4\angle(-150^\circ)$ pu, zero sequence current $I_{c0} = 3\angle 90^\circ$ pu. The magnitude of phase current $I_b$ in pu is
+    options:
+      - {label: A, md: '1.00'}
+      - {label: B, md: '7.81'}
+      - {label: C, md: '11.53', correct: true}
+      - {label: D, md: '13.00'}
+    solution: |
+      **Idea used:** each phase current is the sum of its three components: $I_a = I_{a0} + I_{a1} + I_{a2}$. Find the missing positive sequence part from phase $a$, then build phase $b$.
+
+      1. Zero sequence is the same in all phases: $I_{a0} = I_{b0} = 3\angle 90^\circ = j3$.
+      2. In negative sequence, phase $b$ leads phase $a$ by 120°. So $I_{a2} = I_{b2}\angle{-120^\circ} = 4\angle{-270^\circ} = 4\angle 90^\circ = j4$.
+      3. $I_{a1} = I_a - I_{a0} - I_{a2} = -j1 - j3 - j4 = -j8 = 8\angle{-90^\circ}$.
+      4. In positive sequence, phase $b$ lags phase $a$ by 120°: $I_{b1} = 8\angle{-210^\circ} = 8\angle 150^\circ = -6.93 + j4$.
+      5. $I_{b2} = 4\angle{-150^\circ} = -3.46 - j2$.
+      6. $I_b = j3 + (-6.93 + j4) + (-3.46 - j2) = -10.39 + j5$.
+      7. $|I_b| = \sqrt{10.39^2 + 5^2} = \sqrt{108 + 25} = \sqrt{133} = 11.53$.
+
+      **Without a calculator:** $10.39 = 6\sqrt3$, so its square is exactly 108. $\sqrt{133}$ lies between 11.5 and 12.
+
+      **Answer: (C) 11.53.**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ef4-maxwell
+    stem: |
+      The following four vector fields are given in Cartesian co-ordinate system. The vector field which does not satisfy the property of magnetic flux density is
+    options:
+      - {label: A, md: '$y^2\mathbf{a}_x + z^2\mathbf{a}_y + x^2\mathbf{a}_z$'}
+      - {label: B, md: '$z^2\mathbf{a}_x + x^2\mathbf{a}_y + y^2\mathbf{a}_z$'}
+      - {label: C, md: '$x^2\mathbf{a}_x + y^2\mathbf{a}_y + z^2\mathbf{a}_z$', correct: true}
+      - {label: D, md: '$y^2z^2\mathbf{a}_x + x^2z^2\mathbf{a}_y + x^2y^2\mathbf{a}_z$'}
+    solution: |
+      **Idea used:** there are no magnetic charges, so magnetic field lines are closed loops: $\nabla \cdot \mathbf{B} = 0$ always.
+
+      1. Divergence $= \dfrac{\partial B_x}{\partial x} + \dfrac{\partial B_y}{\partial y} + \dfrac{\partial B_z}{\partial z}$.
+      2. In (A), (B) and (D) the x-part has no $x$, the y-part has no $y$, the z-part has no $z$. All three derivatives are 0.
+      3. In (C): $2x + 2y + 2z$, which is not zero everywhere.
+
+      **Fast way:** look for the field whose x-part contains $x$.
+
+      **Answer: (C).**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg7-transform
+    stem: |
+      Let $X(z) = \dfrac{1}{1 - z^{-3}}$ be the Z-transform of a causal signal $x[n]$. Then, the values of $x[2]$ and $x[3]$ are
+    options:
+      - {label: A, md: '0 and 0'}
+      - {label: B, md: '0 and 1', correct: true}
+      - {label: C, md: '1 and 0'}
+      - {label: D, md: '1 and 1'}
+    solution: |
+      **Idea used:** open it as a series: $\dfrac{1}{1 - r} = 1 + r + r^2 + \dots$ with $r = z^{-3}$. The number in front of $z^{-n}$ is $x[n]$.
+
+      1. $X(z) = 1 + z^{-3} + z^{-6} + z^{-9} + \dots$
+      2. There is no $z^{-2}$ term: $x[2] = 0$.
+      3. The $z^{-3}$ term has coefficient 1: $x[3] = 1$.
+
+      **Answer: (B) 0 and 1.**
+  - n: 37
+    marks: 2
+    type: NAT
+    nat: {min: 1239, max: 1242}
+    difficulty: 2
+    topic: em2-motor
+    stem: |
+      A 15 kW, 230 V dc shunt motor has armature circuit resistance of 0.4 Ω and field circuit resistance of 230 Ω. At no load and rated voltage, the motor runs at 1400 rpm and the line current drawn by the motor is 5 A. At full load, the motor draws a line
+      current of 70 A. Neglect armature reaction. The full load speed of the motor in rpm is __________.
+    options:
+      - {label: A, md: '1100'}
+      - {label: B, md: '1174'}
+      - {label: C, md: '1240', correct: true}
+      - {label: D, md: '1400'}
+    solution: |
+      **Idea used:** the field current is the same in both cases, so the speed is proportional to the back emf.
+
+      1. Field current: $\dfrac{230}{230} = 1$ A.
+      2. No load: $I_a = 5 - 1 = 4$ A, $E_0 = 230 - 4 \times 0.4 = 228.4$ V.
+      3. Full load: $I_a = 70 - 1 = 69$ A, $E = 230 - 69 \times 0.4 = 230 - 27.6 = 202.4$ V.
+      4. $N = 1400 \times \dfrac{202.4}{228.4} = 1240.6$ rpm.
+
+      **Without a calculator:** the emf falls by 26 V out of 228.4, about 11.4%. $11.4\%$ of 1400 is 160, so the speed is about 1240 rpm.
+
+      **Answer: 1240.6 rpm** (official range 1239 to 1242).
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em6-equivalent-torque
+    stem: |
+      A 3 phase, 50 Hz, six pole induction motor has a rotor resistance of 0.1 Ω and reactance of 0.92 Ω. Neglect the voltage drop in stator and assume that the rotor resistance is constant. Given that the full load slip is 3%, the ratio of maximum torque to
+      full load torque is
+    options:
+      - {label: A, md: '1.567'}
+      - {label: B, md: '1.712'}
+      - {label: C, md: '1.948', correct: true}
+      - {label: D, md: '2.134'}
+    solution: |
+      **Idea used:** $\dfrac{T_{max}}{T} = \dfrac{s_m^2 + s^2}{2s_ms}$, where $s_m = R_2/X_2$ is the slip at maximum torque.
+
+      1. $s_m = \dfrac{0.1}{0.92} = 0.1087$.
+      2. Write it as $\dfrac{1}{2}\left(\dfrac{s_m}{s} + \dfrac{s}{s_m}\right)$.
+      3. $\dfrac{s_m}{s} = \dfrac{0.1087}{0.03} = 3.623$ and $\dfrac{s}{s_m} = 0.276$.
+      4. $\dfrac{T_{max}}{T} = \dfrac{3.623 + 0.276}{2} = 1.95$.
+
+      The nearest option is 1.948.
+
+      **Answer: (C).**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em9-power-angle
+    stem: |
+      A three phase synchronous generator is to be connected to the infinite bus. The lamps are connected as shown in the figure for the synchronization. The phase sequence of bus voltage is R-Y-B and that of incoming generator voltage is R′-Y′-B′.
+
+      ![Bus lines R, Y, B on the left and generator terminals R′, Y′, B′ on the right, with a three pole switch between them. Lamp La is across the R–R′ pole, Lb across Y–Y′ and Lc across B–B′](fig:q-gate2014-s1-q39)
+
+      It was found that the lamps are becoming dark in the sequence $L_a$-$L_b$-$L_c$. It means that the phase sequence of incoming generator is
+    options:
+      - {label: A, md: 'opposite to infinite bus and its frequency is more than infinite bus', correct: true}
+      - {label: B, md: 'opposite to infinite bus but its frequency is less than infinite bus'}
+      - {label: C, md: 'same as infinite bus and its frequency is more than infinite bus'}
+      - {label: D, md: 'same as infinite bus and its frequency is less than infinite bus'}
+    solution: |
+      **Idea used:** a lamp is dark when the two voltages at its ends are equal. Follow the angle between the generator voltage and the bus voltage in each pole.
+
+      1. **Same sequence:** the angle difference is the same in all three poles. All lamps would go dark **together**. Here they go dark one after another, so the sequence is **opposite**. (C) and (D) are out.
+      2. Bus angles: R: 0°, Y: −120°, B: +120°. Generator with the opposite sequence: R′: 0°, Y′: +120°, B′: −120°. Let the generator run ahead by an angle $x$.
+      3. Generator − bus: $L_a$: $x$. $\;L_b$: $x + 240^\circ$, which is the same as $x - 120^\circ$. $\;L_c$: $x - 240^\circ$.
+      4. The lamps go dark at $x = 0^\circ$ ($L_a$), $x = 120^\circ$ ($L_b$) and $x = 240^\circ$ ($L_c$).
+      5. The order $L_a, L_b, L_c$ means that $x$ is **increasing**. So the generator gains on the bus: its frequency is **higher**.
+
+      **Answer: (A).**
+  - n: 40
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps4-systems
+    stem: |
+      A distribution feeder of 1 km length having resistance, but negligible reactance, is fed from both the ends by 400 V, 50 Hz balanced sources. Both voltage sources $S_1$ and $S_2$ are in phase. The feeder supplies concentrated loads of unity power factor as
+      shown in the figure.
+
+      ![Feeder from S1 to S2. From S1: 400 m to a 200 A load, 200 m more to a 100 A load at P, 200 m more to a 200 A load, 200 m more to S2](fig:q-gate2014-s1-q40)
+
+      The contributions of $S_1$ and $S_2$ in 100 A current supplied at location P respectively, are
+    options:
+      - {label: A, md: '75 A and 25 A'}
+      - {label: B, md: '50 A and 50 A'}
+      - {label: C, md: '25 A and 75 A'}
+      - {label: D, md: '0 A and 100 A', correct: true}
+    solution: |
+      **Idea used:** the two ends have the same voltage. So take moments about one end, like reactions of a beam: each load is shared in the ratio of the distances to the far end.
+
+      1. Current from $S_1$ = sum of (load × distance from $S_2$) ÷ 1000 m.
+      2. Distances from $S_2$: 600 m, 400 m, 200 m.
+      3. $I_1 = \dfrac{200 \times 600 + 100 \times 400 + 200 \times 200}{1000} = \dfrac{120000 + 40000 + 40000}{1000} = 200$ A.
+      4. The first load (200 A) takes all of this. So nothing from $S_1$ goes on to P.
+      5. $S_2$ supplies $500 - 200 = 300$ A: 200 A for the last load and 100 A for P.
+
+      So P gets 0 A from $S_1$ and 100 A from $S_2$.
+
+      **Answer: (D).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps7-power-flow
+    stem: |
+      A two bus power system shown in the figure supplies load of $1.0 + j0.5$ p.u.
+
+      ![Generator G1 at bus 1 with voltage V1∠0°, a shunt reactor j2 at bus 1, a line j0.1 to bus 2 with voltage 1∠δ2 and a load 1.0 + j0.5](fig:q-gate2014-s1-q41)
+
+      The values of $V_1$ in p.u. and $\delta_2$ respectively are
+    options:
+      - {label: A, md: '0.95 and 6.00°'}
+      - {label: B, md: '1.05 and −5.44°', correct: true}
+      - {label: C, md: '1.1 and −6.00°'}
+      - {label: D, md: '1.1 and −27.12°'}
+    solution: |
+      **Idea used:** start from the load. $V_1 = V_2 + (\text{line drop})$. Take $V_2$ as the reference first.
+
+      1. Load current: $I = \left(\dfrac{1 + j0.5}{1}\right)^* = 1 - j0.5$ pu.
+      2. Line drop: $j0.1(1 - j0.5) = 0.05 + j0.1$.
+      3. $V_1 = 1 + 0.05 + j0.1 = 1.05 + j0.1$.
+      4. Size: $\sqrt{1.05^2 + 0.1^2} = 1.055$. Angle: $\tan^{-1}\dfrac{0.1}{1.05} = 5.44^\circ$.
+      5. Bus 1 is ahead of bus 2 by 5.44°. With bus 1 at 0°, $\delta_2 = -5.44^\circ$.
+
+      The reactor $j2$ is directly at bus 1. It loads the generator but does not change this answer.
+
+      **Without a calculator:** power flows from bus 1 to bus 2, so $\delta_2$ is negative, and $\sin\delta \approx \dfrac{PX}{V_1V_2} \approx 0.1$ gives between 5° and 6°. The drop of about 5% ($0.5 \times 0.1$) gives 1.05.
+
+      **Answer: (B).**
+  - n: 42
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps10-eld
+    stem: |
+      The fuel cost functions of two power plants are
+
+      Plant $P_1$: $C_1 = 0.05P_{g1}^2 + AP_{g1} + B$
+
+      Plant $P_2$: $C_2 = 0.10P_{g2}^2 + 3AP_{g2} + 2B$
+
+      where, $P_{g1}$ and $P_{g2}$ are the generated powers of two plants, and A and B are the constants. If the two plants optimally share 1000 MW load at incremental fuel cost of 100 Rs/MWh, the ratio of load shared by plants $P_1$ and $P_2$ is
+    options:
+      - {label: A, md: '1:4'}
+      - {label: B, md: '2:3'}
+      - {label: C, md: '3:2'}
+      - {label: D, md: '4:1', correct: true}
+    solution: |
+      **Idea used:** at the best sharing both plants have the same incremental cost $\dfrac{dC}{dP}$. Here it is 100.
+
+      1. Plant 1: $0.1P_{g1} + A = 100$, so $P_{g1} = 10(100 - A)$.
+      2. Plant 2: $0.2P_{g2} + 3A = 100$, so $P_{g2} = 5(100 - 3A)$.
+      3. Total: $1000 - 10A + 500 - 15A = 1000$, so $25A = 500$ and $A = 20$.
+      4. $P_{g1} = 10 \times 80 = 800$ MW and $P_{g2} = 5 \times 40 = 200$ MW.
+      5. Ratio $800 : 200 = 4 : 1$.
+
+      **By testing options:** (D) 800 and 200: $A = 100 - 80 = 20$, then $0.2 \times 200 + 60 = 100$. It fits.
+
+      **Answer: (D) 4:1.**
+  - n: 43
+    marks: 2
+    type: NAT
+    nat: {min: 0.21, max: 0.23}
+    difficulty: 2
+    topic: ps15-basics
+    key_note: 'The paper does not print the CT ratio. A 5 A plug setting for the 100 A load of the line means a 100/5 A CT, so a plug setting multiplier of 2000/100 = 20. This gives the official range.'
+    stem: |
+      The overcurrent relays for the line protection and loads connected at the buses are shown in the figure.
+
+      ![Source, bus A with relay RA and a 300 A load, bus B with relay RB and a 200 A load, bus C with a 100 A load, all in one line](fig:q-gate2014-s1-q43)
+
+      The relays are IDMT in nature having the characteristic $t_{op} = \dfrac{0.14 \times \text{Time Multiplier Setting}}{(\text{Plug Setting Multiplier})^{0.02} - 1}$
+
+      The maximum and minimum fault currents at bus B are 2000 A and 500 A respectively. Assuming the time multiplier setting and plug setting for relay $R_B$ to be 0.1 and 5A respectively, the operating time of $R_B$ (in seconds) is _____________
+    options:
+      - {label: A, md: '0.10'}
+      - {label: B, md: '0.227', correct: true}
+      - {label: C, md: '0.50'}
+      - {label: D, md: '1.00'}
+    solution: |
+      **Idea used:** the plug setting multiplier (PSM) tells how many times the fault current is larger than the current at which the relay just starts.
+
+      1. $R_B$ protects the line from B to C, which carries 100 A. A plug setting of 5 A on a 100/5 A CT means the relay starts at 100 A in the line.
+      2. Largest fault current: 2000 A. $PSM = \dfrac{2000}{100} = 20$.
+      3. $20^{0.02} = e^{0.02 \times \ln 20} = e^{0.02 \times 3} = e^{0.06} = 1.062$.
+      4. $t = \dfrac{0.14 \times 0.1}{1.062 - 1} = \dfrac{0.014}{0.0617} = 0.227$ s.
+
+      **Without a calculator:** for a small power, $x^{0.02} - 1 \approx 0.02\ln x$. So $t \approx \dfrac{0.014}{0.06} = 0.23$ s.
+
+      **Remember:** IDMT (inverse definite minimum time) relay: a larger current gives a shorter time.
+
+      **Answer: 0.227 s** (official range 0.21 to 0.23).
+  - n: 44
+    marks: 2
+    type: NAT
+    nat: {min: 0.61, max: 0.63}
+    difficulty: 2
+    topic: ct3-routh
+    stem: |
+      For the given system, it is desired that the system be stable. The minimum value of $\alpha$ for this condition is _______________.
+
+      ![Unity negative feedback system with forward transfer function (s + α)/(s³ + (1 + α)s² + (α − 1)s + (1 − α))](fig:q-gate2014-s1-q44)
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '0.38'}
+      - {label: C, md: '0.618', correct: true}
+      - {label: D, md: '1.618'}
+    solution: |
+      **Idea used:** write the characteristic equation, then use the Routh rule for a cubic $s^3 + as^2 + bs + c$: all positive and $ab > c$.
+
+      1. Characteristic equation: $s^3 + (1 + \alpha)s^2 + (\alpha - 1)s + (1 - \alpha) + s + \alpha = 0$.
+      2. Collect: $s^3 + (1 + \alpha)s^2 + \alpha s + 1 = 0$.
+      3. Condition: $(1 + \alpha)\alpha > 1$, that is $\alpha^2 + \alpha - 1 > 0$.
+      4. Roots of $\alpha^2 + \alpha - 1 = 0$: $\alpha = \dfrac{-1 \pm \sqrt5}{2}$. The positive one is $\dfrac{2.236 - 1}{2} = 0.618$.
+
+      So the system is stable for $\alpha > 0.618$.
+
+      **Answer: 0.618** (official range 0.61 to 0.63).
+  - n: 45
+    marks: 2
+    type: NAT
+    nat: {min: 0.7, max: 0.8}
+    difficulty: 2
+    topic: ct5-bode
+    stem: |
+      The Bode magnitude plot of the transfer function $G(s) = \dfrac{K(1 + 0.5s)(1 + as)}{s\left(1 + \frac{s}{8}\right)(1 + bs)\left(1 + \frac{s}{36}\right)}$ is shown below:
+
+      Note that −6 dB/octave = −20 dB/decade. The value of $\dfrac{a}{bK}$ is ______________.
+
+      ![Bode magnitude plot: −6 dB/octave from 0.01 to 2 rad/s, 0 dB/octave from 2 to 4, +6 dB/octave from 4 to 8, 0 dB/octave from 8 to 24, −6 dB/octave from 24 to 36, then −12 dB/octave. The first slope drawn on (dashed) meets the 0 dB axis at 8 rad/s](fig:q-gate2014-s1-q45)
+    options:
+      - {label: A, md: '0.25'}
+      - {label: B, md: '0.5'}
+      - {label: C, md: '0.75', correct: true}
+      - {label: D, md: '1.5'}
+    solution: |
+      **Idea used:** every change of slope is a corner. +6 dB/octave more means a zero, −6 dB/octave more means a pole. K comes from the first slope.
+
+      1. Corner at 2: slope goes up: zero $(1 + 0.5s)$. Known.
+      2. Corner at 4: slope goes up: the other zero, $(1 + as)$. So $a = \dfrac{1}{4}$.
+      3. Corner at 8: slope goes down: pole $(1 + s/8)$. Known.
+      4. Corner at 24: slope goes down: pole $(1 + bs)$. So $b = \dfrac{1}{24}$.
+      5. The first part is $\dfrac{K}{s}$. Its line meets 0 dB where $\dfrac{K}{\omega} = 1$, that is $\omega = K$. In the plot this is at 8: $K = 8$.
+      6. $\dfrac{a}{bK} = \dfrac{1/4}{(1/24) \times 8} = \dfrac{0.25}{0.333} = 0.75$.
+
+      **Answer: 0.75** (official range 0.7 to 0.8).
+  - n: 47
+    marks: 2
+    type: NAT
+    nat: {min: 140, max: 142}
+    difficulty: 2
+    topic: ec7-series
+    stem: |
+      The reading of the voltmeter (rms) in volts, for the circuit shown in the figure is __________
+
+      ![100 sin(ωt) source, R = 0.5 Ω in series, then two parallel branches. Left branch: inductor j1 Ω on top, capacitor 1/j Ω below. Right branch: capacitor 1/j Ω on top, inductor j1 Ω below. The voltmeter V joins the two middle points](fig:q-gate2014-s1-q47)
+    options:
+      - {label: A, md: '70.7'}
+      - {label: B, md: '100'}
+      - {label: C, md: '141.4', correct: true}
+      - {label: D, md: '200'}
+    solution: |
+      **Idea used:** each branch is an L and a C in series with equal reactances. $j1 - j1 = 0$: series resonance. Both branches are short circuits, so only R limits the current.
+
+      1. Total current (peak): $\dfrac{100}{0.5} = 200$ A.
+      2. The two branches are equal: 100 A (peak) in each.
+      3. Left middle point, measured from the top: $-j1 \times 100 = -j100$ V.
+      4. Right middle point, measured from the top: $-(-j1) \times 100 = +j100$ V.
+      5. Voltmeter: the difference is 200 V (peak).
+      6. rms: $\dfrac{200}{\sqrt2} = 141.4$ V.
+
+      **Trap:** the source is given as a peak value (100 sin ωt), but the voltmeter reads rms.
+
+      **Answer: 141.4 V** (official range 140 to 142).
+  - n: 49
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    stem: |
+      Given that the op-amps in the figure are ideal, the output voltage $V_0$ is
+
+      ![Instrumentation amplifier. V2 goes to the + input of the upper op-amp and V1 to the + input of the lower op-amp. Their − inputs are joined by 2R, and each has a feedback resistor R. The outputs go through R to a difference amplifier with all resistors R: the upper one to its − input, the lower one to its + input](fig:q-gate2014-s1-q49)
+    options:
+      - {label: A, md: '$(V_1 - V_2)$'}
+      - {label: B, md: '$2(V_1 - V_2)$', correct: true}
+      - {label: C, md: '$(V_1 - V_2)/2$'}
+      - {label: D, md: '$(V_1 + V_2)$'}
+    solution: |
+      **Idea used:** this is the instrumentation amplifier. The first two op-amps multiply the difference, the last one subtracts.
+
+      1. No voltage between the inputs of an ideal op-amp. So the top of 2R is at $V_2$ and the bottom at $V_1$.
+      2. Current down through 2R: $I = \dfrac{V_2 - V_1}{2R}$.
+      3. The same current flows in both feedback resistors R. So the difference of the two outputs is $I(R + 2R + R) = \dfrac{V_2 - V_1}{2R} \times 4R = 2(V_2 - V_1)$.
+      4. The last stage has all resistors equal: it gives (lower output) − (upper output).
+      5. $V_0 = -2(V_2 - V_1) = 2(V_1 - V_2)$.
+
+      **Formula:** gain $= 1 + \dfrac{2R_{feedback}}{R_{middle}} = 1 + \dfrac{2R}{2R} = 2$.
+
+      **Answer: (B).**
+  - n: 50
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad1-k-maps
+    stem: |
+      Which of the following logic circuits is a realization of the function F whose Karnaugh map is shown in figure
+
+      | C \ AB | 00 | 01 | 11 | 10 |
+      |---|---|---|---|---|
+      | **0** | 1 | 1 |  |  |
+      | **1** |  | 1 | 1 |  |
+
+      ![Four logic circuits. A: (A inverted by a NAND) AND (B AND C). B: (A inverted) OR (B AND C). C: (A inverted AND C inverted) OR (B AND C). D: (A inverted AND C) OR (B AND C)](fig:q-gate2014-s1-q50)
+    options:
+      - {label: A, md: 'Circuit (A)'}
+      - {label: B, md: 'Circuit (B)'}
+      - {label: C, md: 'Circuit (C)', correct: true}
+      - {label: D, md: 'Circuit (D)'}
+    solution: |
+      **Idea used:** first read the shortest expression from the map, then find the circuit that gives it.
+
+      1. Row C = 0: the 1s are at AB = 00 and 01. Common: $A = 0$. Term: $\overline{A}\,\overline{C}$.
+      2. Row C = 1: the 1s are at AB = 01 and 11. Common: $B = 1$. Term: $BC$.
+      3. $F = \overline{A}\,\overline{C} + BC$.
+      4. A NAND gate with both inputs joined is an inverter. So circuit (C) gives $\overline{A} \cdot \overline{C}$ in the upper AND gate and $B \cdot C$ in the lower one, and an OR gate adds them. It matches.
+
+      **The others:** (A) $\overline{A}BC$. (B) $\overline{A} + BC$. (D) $\overline{A}C + BC$.
+
+      **Answer: (C).**
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-filters-oscillators
+    stem: |
+      In the figure shown, assume the op-amp to be ideal. Which of the alternatives gives the correct Bode plots for the transfer function $\dfrac{V_o(\omega)}{V_i(\omega)}$?
+
+      ![Vi through 1 kΩ to the non-inverting input, with 1 μF from this input to ground. The output Vo is fed back to the inverting input through Rf](fig:q-gate2014-s1-q51)
+
+      | Option | Magnitude plot | Phase plot |
+      |---|---|---|
+      | (A) | 0 dB up to $\omega = 10^3$, then falling | from 0 to $-\pi/2$, middle at $10^3$ |
+      | (B) | 0 dB up to $\omega = 10^3$, then falling | from $+\pi/4$ to $-\pi/4$, zero at $10^3$ |
+      | (C) | 0 dB up to $\omega = 10^2$, then falling | from 0 to $-\pi/2$ |
+      | (D) | 0 dB up to $\omega = 10^2$, then rising | from $+\pi/2$ to 0 |
+    options:
+      - {label: A, md: '(A)', correct: true}
+      - {label: B, md: '(B)'}
+      - {label: C, md: '(C)'}
+      - {label: D, md: '(D)'}
+    solution: |
+      **Idea used:** the op-amp is a voltage follower: no current flows in $R_f$, so $V_o$ = voltage at the + input. What is left is a simple RC low pass filter.
+
+      1. $\dfrac{V_o}{V_i} = \dfrac{1}{1 + j\omega RC}$.
+      2. Corner: $\omega = \dfrac{1}{RC} = \dfrac{1}{10^3 \times 10^{-6}} = 10^3$ rad/s.
+      3. Magnitude: 0 dB up to $10^3$, then it falls at 20 dB/decade.
+      4. Phase: $-\tan^{-1}(\omega RC)$: from 0 to $-\dfrac{\pi}{2}$, and $-\dfrac{\pi}{4}$ at $10^3$.
+
+      This is (A). (C) has the corner at the wrong place, (B) has the wrong phase, and (D) rises.
+
+      (In the paper the four options are drawn as graphs. Here each graph is described in the table.)
+
+      **Answer: (A).**
+  - n: GA1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Which of the following options is the closest in meaning to the phrase in bold in the sentence below?
+
+      It is fascinating to see life forms **cope with** varied environmental conditions.
+    options:
+      - {label: A, md: 'adopt to'}
+      - {label: B, md: 'adapt to', correct: true}
+      - {label: C, md: 'adept in'}
+      - {label: D, md: 'accept with'}
+    solution: |
+      **Idea used:** *cope with* = manage in a difficult situation. Three of the options are look-alike words; know them apart.
+
+      1. **Adapt to** = change oneself to fit new conditions. This is what living things do.
+      2. *Adopt* = take as one's own (adopt a child, adopt a plan). *Adept* = very skilled (adept **at** or **in** something). *Accept* = agree to take; "accept with" is not correct English.
+
+      **Answer: (B) adapt to.**
+  - n: GA2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Choose the most appropriate word from the options given below to complete the following sentence.
+
+      He could not understand the judges awarding her the first prize, because he thought that her performance was quite __________.
+    options:
+      - {label: A, md: 'superb'}
+      - {label: B, md: 'medium'}
+      - {label: C, md: 'mediocre', correct: true}
+      - {label: D, md: 'exhilarating'}
+    solution: |
+      **Idea used:** he is surprised by the prize. So he must think that the performance was **not good**.
+
+      1. **Mediocre** = only average, not good. It fits.
+      2. *Superb* (excellent) and *exhilarating* (very exciting) would explain the prize, not make it a surprise.
+      3. *Medium* is used for size or level (medium height), not for the quality of a performance.
+
+      **Answer: (C) mediocre.**
+  - n: GA3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-idioms
+    stem: |
+      In a press meet on the recent scam, the minister said, "The buck stops here". What did the minister convey by the statement?
+    options:
+      - {label: A, md: 'He wants all the money'}
+      - {label: B, md: 'He will return the money'}
+      - {label: C, md: 'He will assume final responsibility', correct: true}
+      - {label: D, md: 'He will resist all enquiries'}
+    solution: |
+      **Idea used:** "to pass the buck" = to push the responsibility on to someone else.
+
+      1. So "the buck stops here" = the responsibility is not passed on any more; **I take it**.
+      2. "Buck" also means a dollar. (A) and (B) are made from that meaning to mislead you.
+
+      **Answer: (C).**
+  - n: GA4
+    marks: 1
+    type: NAT
+    nat: {min: 96, max: 96}
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      If $(z + 1/z)^2 = 98$, compute $(z^2 + 1/z^2)$.
+    options:
+      - {label: A, md: '94'}
+      - {label: B, md: '96', correct: true}
+      - {label: C, md: '98'}
+      - {label: D, md: '100'}
+    solution: |
+      **Idea used:** $(a + b)^2 = a^2 + 2ab + b^2$. Here $ab = z \times \dfrac{1}{z} = 1$.
+
+      1. $\left(z + \dfrac{1}{z}\right)^2 = z^2 + 2 + \dfrac{1}{z^2} = 98$.
+      2. $z^2 + \dfrac{1}{z^2} = 98 - 2 = 96$.
+
+      **Answer: 96.**
+  - n: GA5
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      The roots of $ax^2 + bx + c = 0$ are real and positive. $a$, $b$ and $c$ are real. Then $ax^2 + b|x| + c = 0$ has
+    options:
+      - {label: A, md: 'no roots'}
+      - {label: B, md: '2 real roots'}
+      - {label: C, md: '3 real roots'}
+      - {label: D, md: '4 real roots', correct: true}
+    solution: |
+      **Idea used:** $x^2 = |x|^2$. So the second equation is the first one with $|x|$ in place of $x$.
+
+      1. Let the roots of the first equation be $p$ and $q$, both positive.
+      2. Then $|x| = p$ or $|x| = q$.
+      3. $|x| = p$ gives $x = +p$ and $x = -p$. $|x| = q$ gives $x = +q$ and $x = -q$.
+      4. Four real roots.
+
+      **Example:** $x^2 - 5x + 6 = 0$ has roots 2, 3. $x^2 - 5|x| + 6 = 0$ has roots 2, −2, 3, −3.
+
+      **Answer: (D) 4 real roots.**
+  - n: GA6
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-reading
+    stem: |
+      The Palghat Gap (or Palakkad Gap), a region about 30 km wide in the southern part of the Western Ghats in India, is lower than the hilly terrain to its north and south. The exact reasons for the formation of this gap are not clear. It results in the
+      neighbouring regions of Tamil Nadu getting more rainfall from the South West monsoon and the neighbouring regions of Kerala having higher summer temperatures.
+
+      What can be inferred from this passage?
+    options:
+      - {label: A, md: 'The Palghat gap is caused by high rainfall and high temperatures in southern Tamil Nadu and Kerala'}
+      - {label: B, md: 'The regions in Tamil Nadu and Kerala that are near the Palghat Gap are low-lying'}
+      - {label: C, md: 'The low terrain of the Palghat Gap has a significant impact on weather patterns in neighbouring parts of Tamil Nadu and Kerala', correct: true}
+      - {label: D, md: 'Higher summer temperatures result in higher rainfall near the Palghat Gap area'}
+    solution: |
+      **Idea used:** find what is the cause and what is the result. "It results in ..." shows this: the gap is the cause; rainfall and temperature are the results.
+
+      1. (C) says exactly this: the gap affects the weather around it.
+      2. (A) turns cause and result around. The passage also says that the reason for the gap is not clear.
+      3. (B): the **gap** is low. Nothing is said about the height of the regions near it.
+      4. (D) joins two results as if one caused the other. The passage does not say so.
+
+      **Answer: (C).**
+  - n: GA7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      Geneticists say that they are very close to confirming the genetic roots of psychiatric illnesses such as depression and schizophrenia, and consequently, that doctors will be able to eradicate these diseases through early identification and gene therapy.
+
+      On which of the following assumptions does the statement above rely?
+    options:
+      - {label: A, md: 'Strategies are now available for eliminating psychiatric illnesses'}
+      - {label: B, md: 'Certain psychiatric illnesses have a genetic basis', correct: true}
+      - {label: C, md: 'All human diseases can be traced back to genes and how they are expressed'}
+      - {label: D, md: 'In the future, genetics will become the only relevant field for identifying psychiatric illnesses'}
+    solution: |
+      **Idea used:** an assumption is something the speaker takes as true without saying it. Test: if it were false, the argument would fall.
+
+      1. The plan is to cure these illnesses with gene therapy. If they had **no** genetic basis, this could not work. So (B) is needed.
+      2. (A): the statement speaks of the future ("will be able"), so strategies are not needed now.
+      3. (C) "all human diseases" and (D) "the only relevant field" are far stronger than what is needed.
+
+      **Exam tip:** options with *all*, *only*, *never* are usually too strong.
+
+      **Answer: (B).**
+  - n: GA8
+    marks: 2
+    type: NAT
+    nat: {min: 850, max: 850}
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      Round-trip tickets to a tourist destination are eligible for a discount of 10% on the total fare. In addition, groups of 4 or more get a discount of 5% on the total fare. If the one way single person fare is Rs 100, a group of 5 tourists purchasing
+      round-trip tickets will be charged Rs _________.
+    options:
+      - {label: A, md: '425'}
+      - {label: B, md: '800'}
+      - {label: C, md: '850', correct: true}
+      - {label: D, md: '855'}
+    solution: |
+      **Idea used:** both discounts are on the **total fare**, so the two percentages simply add.
+
+      1. Total fare: 5 persons × 2 ways × Rs 100 = Rs 1000.
+      2. Round-trip discount: 10% of 1000 = Rs 100.
+      3. Group discount: 5% of 1000 = Rs 50.
+      4. Charge: $1000 - 100 - 50 =$ Rs 850.
+
+      **Trap:** (D) 855 takes the 5% on the reduced fare of 900. The question says "on the total fare" both times.
+
+      **Answer: Rs 850.**
+  - n: GA9
+    marks: 2
+    type: NAT
+    nat: {min: 48, max: 48}
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      In a survey, 300 respondents were asked whether they own a vehicle or not. If yes, they were further asked to mention whether they own a car or scooter or both. Their responses are tabulated below. What percent of respondents do not own a scooter?
+
+      |  | Men | Women |
+      |---|---|---|
+      | Own vehicle: Car | 40 | 34 |
+      | Own vehicle: Scooter | 30 | 20 |
+      | Own vehicle: Both | 60 | 46 |
+      | Do not own vehicle | 20 | 50 |
+    options:
+      - {label: A, md: '23.3'}
+      - {label: B, md: '24.7'}
+      - {label: C, md: '48', correct: true}
+      - {label: D, md: '52'}
+    solution: |
+      **Idea used:** a person without a scooter either has only a car or has no vehicle. "Both" includes a scooter, so leave it out.
+
+      1. Only a car: $40 + 34 = 74$.
+      2. No vehicle: $20 + 50 = 70$.
+      3. Total without a scooter: $74 + 70 = 144$.
+      4. Percentage: $\dfrac{144}{300} \times 100 = 48\%$.
+
+      **Trap:** (A) counts only the people with no vehicle, and (B) only the people with a car.
+
+      **Answer: 48%.**
+  - n: GA10
+    marks: 2
+    type: NAT
+    nat: {min: 6, max: 6}
+    difficulty: 3
+    topic: gs-re-directions
+    stem: |
+      When a point inside of a tetrahedron (a solid with four triangular surfaces) is connected by straight lines to its corners, how many (new) internal planes are created with these lines? _____________
+    options:
+      - {label: A, md: '3'}
+      - {label: B, md: '4'}
+      - {label: C, md: '6', correct: true}
+      - {label: D, md: '8'}
+    solution: |
+      **Idea used:** a plane is fixed by two lines that meet. All the new lines meet at the inside point. So count the pairs of lines.
+
+      1. A tetrahedron has 4 corners, so there are 4 new lines.
+      2. Each pair of lines makes one plane (it passes through the point and one edge of the solid).
+      3. Pairs of 4 lines: $\dfrac{4 \times 3}{2} = 6$.
+
+      **Check:** a tetrahedron has 6 edges, and each new plane contains one edge.
+
+      **Answer: 6.**

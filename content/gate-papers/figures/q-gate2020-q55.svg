@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="309" viewBox="-13.1 -210.5 281.2 236.9" font-family="sans-serif">
+<polyline points="0.0,18.4 0.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-138.0 0.0,-165.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="0.0,-165.6 -3.1,-158.2 3.1,-158.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="32.2" y="-151.9" font-size="13" text-anchor="middle" fill="currentColor">I = 2 A</text>
+<text x="0.0" y="-191.0" font-size="13" text-anchor="middle" fill="currentColor">z</text>
+<polygon points="92.0,-36.8 184.0,-36.8 184.0,-128.8 92.0,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="46.0,-82.8 0.0,-82.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="0.0,-82.8 7.4,-79.7 7.4,-85.9" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="46.0,-82.8 92.0,-82.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="92.0,-82.8 84.6,-85.9 84.6,-79.7" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="46.0" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">d = 1 m</text>
+<polyline points="138.0,-18.4 92.0,-18.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="92.0,-18.4 99.4,-15.3 99.4,-21.5" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="138.0,-18.4 184.0,-18.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="184.0,-18.4 176.6,-21.5 176.6,-15.3" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="138.0" y="-0.1" font-size="13" text-anchor="middle" fill="currentColor">a = 1 m</text>
+<polyline points="202.4,-82.8 202.4,-128.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="202.4,-128.8 199.3,-121.4 205.5,-121.4" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="202.4,-82.8 202.4,-36.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="202.4,-36.8 205.5,-44.2 199.3,-44.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="234.6" y="-78.3" font-size="13" text-anchor="middle" fill="currentColor">a = 1 m</text>
+</svg>

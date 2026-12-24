@@ -3,8 +3,9 @@
 # Only Section A (Q1 one-mark and Q2 two-mark objective questions) is here; Section B was descriptive (5-mark).
 # Already in chapter files, so not here: 1.2, 1.7, 1.9, 1.10 (also APGCL 2023 Q6), 1.11, 1.13, 1.14, 1.15, 1.16, 1.25,
 #   2.4, 2.10, 2.20, 2.21, 2.23.
-# Written in Dec 2026 with drawn figures: 1.5 (the four symbols are drawn) and 1.12.
-# Left out: 1.8 and 1.24 (more than one option can be argued and no key exists); 2.6 (complement bars lost); 2.7 (options (b) and (c) have the same magnitude plot, so the Bode plot cannot pick one); 2.9 ("voltage drop" can be read three ways, giving
+# Written in Dec 2026 with drawn figures: 1.5 (the four symbols are drawn) and 1.12. Added on 24 Dec 2026 from an enlarged
+#   copy (the bars are readable there): 2.6 and 2.7.
+# Left out: 1.8 and 1.24 (more than one option can be argued and no key exists); 2.9 ("voltage drop" can be read three ways, giving
 #   different options).
 # Figures are drawn from the original paper (figures/build_1999.py); each keeps its old word description as alt text.
 #   Q2.22 has no figure in the original paper (its words are the whole question), so nothing is drawn for it.
@@ -658,3 +659,56 @@ questions:
       **Trap:** treating them as peak values halves both (option B).
 
       **Answer: (A).**
+  - n: "2.6"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ad1-boolean-algebra
+    status: REVIEWED
+    stem: |
+      The logic function $f = (x \cdot \bar y) + (\bar x \cdot y)$ is the same as
+    options:
+      - {label: A, md: '$f = (x + y)(\bar x + \bar y)$', correct: true}
+      - {label: B, md: '$f = \overline{(\bar x + \bar y) + (x + y)}$'}
+      - {label: C, md: '$f = \overline{(x \cdot y)} \cdot (\bar x \cdot \bar y)$'}
+      - {label: D, md: 'None of (a), (b), (c)'}
+    solution: |
+      **Idea used:** $x\bar y + \bar x y$ is the **XOR** function: it is 1 when exactly one input is 1. Test each option.
+
+      1. Option (A): multiply out: $(x + y)(\bar x + \bar y) = x\bar x + x\bar y + \bar x y + y\bar y$.
+      2. $x\bar x = 0$ and $y\bar y = 0$. So it is $x\bar y + \bar x y$. This is $f$.
+      3. Option (B): inside the long bar, $\bar x + x = 1$, so the whole sum is 1. Its complement is always 0. Not $f$.
+      4. Option (C): $\bar x \bar y$ is 1 only for $x = y = 0$. There XOR is 0. Not $f$.
+
+      **In words:** (A) says "at least one input is 1" AND "not both are 1". That is exactly one input, which is XOR.
+
+      **Quick check:** put $x = 1,\ y = 0$: (A) gives $1 \times 1 = 1$. Put $x = y = 1$: (A) gives $1 \times 0 = 0$. Good.
+
+      **Answer: (A).**
+  - n: "2.7"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-bode
+    status: REVIEWED
+    stem: |
+      The function corresponding to the Bode plot in the figure is
+
+      ![Magnitude A in dB against frequency f. The plot is flat at 0 dB up to the frequency f1 and then rises at 6 dB per octave](fig:q-gate1999-2-7)
+    options:
+      - {label: A, md: '$A = \dfrac{jf}{f_1}$'}
+      - {label: B, md: '$A = \dfrac{1}{1 - jf_1/f}$'}
+      - {label: C, md: '$A = \dfrac{1}{1 + jf_1/f}$'}
+      - {label: D, md: '$A = 1 + \dfrac{jf}{f_1}$', correct: true}
+    solution: |
+      **Idea used:** look at the two ends of the plot. At low frequency the gain is 1 (0 dB). At high frequency the gain grows in proportion to $f$ (6 dB per octave).
+
+      1. Low frequency, $f \ll f_1$: option (D) gives $A \approx 1$, which is 0 dB. Good.
+      2. High frequency, $f \gg f_1$: option (D) gives $|A| \approx \dfrac{f}{f_1}$. When $f$ doubles, $|A|$ doubles, which is $20\log 2 = 6$ dB per octave. Good.
+      3. The bend is where the two parts are equal: $f = f_1$. Good.
+      4. Option (A): it keeps falling below 0 dB for $f < f_1$. It is not flat there.
+      5. Options (B) and (C): at high frequency they go to 1 (flat), and at low frequency they fall. This is the opposite shape.
+
+      **Trap:** (B) and (C) also have a slope of 6 dB per octave, but **below** $f_1$, not above it.
+
+      **Answer: (D).**

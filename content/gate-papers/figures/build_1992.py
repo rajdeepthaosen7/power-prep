@@ -45,7 +45,7 @@ def q3_2():
          label(X(0.62), Y(0.8), "R", size=12),
          poly([(X(0), Y(1)), (X(1.1), Y(0))], w=1.8), label(X(1.08), Y(0.2), "S", size=12, anchor="start")]
     g[8] = label(ox + 10, 14, "pu terminal or excitation voltage", size=12, anchor="start")
-    save("q-gate1992-q3_2", svg(340, 270, *g))
+    save("q-gate1992-q3-2", svg(340, 270, *g))
 
 
 if __name__ == "__main__":

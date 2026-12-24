@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" viewBox="-81.6 -247.2 494.4 262.2" font-family="sans-serif">
+<text x="13.8" y="-50.7" font-size="13" text-anchor="end" fill="currentColor">3-phase,</text>
+<text x="13.8" y="-32.3" font-size="13" text-anchor="end" fill="currentColor">50 Hz supply</text>
+<polyline points="18.4,-59.8 36.8,-59.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="18.4,-46.0 36.8,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="18.4,-32.2 36.8,-32.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="36.8,-18.4 59.8,-18.4 59.8,-73.6 36.8,-73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="46.0" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">Auto transformer</text>
+<polyline points="59.8,-59.8 78.2,-59.8 78.2,-105.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="59.8,-46.0 92.0,-46.0 92.0,-105.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="59.8,-32.2 105.8,-32.2 105.8,-105.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="73.6,-105.8 82.8,-105.8 82.8,-133.4 73.6,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="87.4,-105.8 96.6,-105.8 96.6,-133.4 87.4,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="101.2,-105.8 110.4,-105.8 110.4,-133.4 101.2,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="87.4" y="-142.7" font-size="13" text-anchor="middle" fill="currentColor">slip rings</text>
+<polyline points="110.4,-119.6 128.8,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="128.8,-92.0 230.0,-92.0 230.0,-147.2 128.8,-147.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="179.4" y="-115.1" font-size="13" text-anchor="middle" fill="currentColor">Induction motor</text>
+<polyline points="165.6,-147.2 165.6,-225.4 184.0,-225.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="174.8,-147.2 174.8,-207.0 184.0,-207.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="184.0,-147.2 184.0,-188.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="184.0,-225.4 197.9,-225.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="229.9,-225.4 243.8,-225.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="197.9,-225.4 200.6,-231.4 205.9,-219.4 211.2,-231.4 216.6,-219.4 221.9,-231.4 227.2,-219.4 229.9,-225.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="184.0,-207.0 197.9,-207.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="229.9,-207.0 243.8,-207.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="197.9,-207.0 200.6,-213.0 205.9,-201.0 211.2,-213.0 216.6,-201.0 221.9,-213.0 227.2,-201.0 229.9,-207.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="184.0,-188.6 197.9,-188.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="229.9,-188.6 243.8,-188.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="197.9,-188.6 200.6,-194.6 205.9,-182.6 211.2,-194.6 216.6,-182.6 221.9,-194.6 227.2,-182.6 229.9,-188.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="243.8,-225.4 243.8,-188.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="193.2,-174.8 234.6,-239.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="234.6,-239.2 228.0,-234.7 233.2,-231.3" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="230.0,-119.6 266.8,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="289.8" cy="-119.6" r="23.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="289.8" y="-115.1" font-size="13" text-anchor="middle" fill="currentColor">G</text>
+<polyline points="289.8,-142.6 289.8,-170.2 368.0,-170.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="368.0,-170.2 368.0,-135.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="368.0,-103.6 368.0,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="368.0,-135.6 374.0,-132.9 362.0,-127.6 374.0,-122.3 362.0,-116.9 374.0,-111.6 362.0,-106.3 368.0,-103.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="383.0" y="-115.1" font-size="13" text-anchor="start" fill="currentColor">R<tspan dy="4" font-size="10">ex</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="368.0,-69.0 289.8,-69.0 289.8,-96.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="262.2,-36.8 274.1,-36.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.1,-36.8 322.0,-36.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 274.1 -36.8 C 275.0 -47.8 282.2 -47.8 283.1 -36.8 C 284.0 -47.8 291.2 -47.8 292.1 -36.8 C 293.0 -47.8 300.2 -47.8 301.1 -36.8 C 302.0 -47.8 309.2 -47.8 310.1 -36.8 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="292.1" y="-50.3" font-size="13" text-anchor="middle" fill="currentColor">220 V</text>
+<circle cx="262.2" cy="-36.8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="253.2" y="-32.3" font-size="13" text-anchor="end" fill="currentColor">+</text>
+<circle cx="322.0" cy="-36.8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="331.0" y="-32.3" font-size="13" text-anchor="start" fill="currentColor">−</text>
+</svg>

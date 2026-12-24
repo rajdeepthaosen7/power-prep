@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="273" viewBox="-55.0 -172.6 248.0 225.6" font-family="sans-serif">
+<circle cx="0.0" cy="-119.6" r="46.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="138.0" cy="-119.6" r="46.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="69.0" cy="-0.0" r="46.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="0.0,-119.6 138.0,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="0.0,-119.6 69.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="138.0,-119.6 69.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="0.0,-133.4 138.0,-133.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="138.0,-133.4 130.6,-136.5 130.6,-130.3" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="0.0,-133.4 7.4,-130.3 7.4,-136.5" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="69.0" y="-140.4" font-size="13" text-anchor="middle" fill="currentColor">3R</text>
+<polyline points="0.0,-119.6 -32.2,-87.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="-32.2,-87.4 -24.8,-90.4 -29.2,-94.8" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="-23.0" y="-108.2" font-size="13" text-anchor="middle" fill="currentColor">R</text>
+<text x="112.7" y="-101.3" font-size="13" text-anchor="middle" fill="currentColor">60°</text>
+</svg>

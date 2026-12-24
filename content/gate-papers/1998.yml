@@ -5,9 +5,10 @@
 # Already in chapter files, so not here: 1.1, 1.3, 1.4, 1.5, 1.8, 1.9, 1.11, 1.12, 1.14, 1.18, 1.19, 1.23, 1.24, 1.25,
 #   2.6, 2.13; and these three, which APSC copied word for word, are now sources of the APSC questions:
 #   1.20 (APGCL 2023 Q82), 1.21 (APGCL 2023 Q16), 2.9 (UTO 2025 Q32).
-# Maths 1.15, 1.16, 1.17 are in the GATE maths book (Engineering Maths Ch1). Left out: maths 2.15, 2.16 (not yet written); 2.1 (with the source polarities
-#   printed in our copy no option is right, so the figure cannot be trusted); 2.2 (the dot marks of the coupled coils
-#   cannot be read); 2.17 (with the printed resistor values no option is right).
+# Maths 1.15, 1.16, 1.17 are in the GATE maths book (Engineering Maths Ch1). Added on 24 Dec 2026: maths 2.15, 2.16, and 2.1, 2.2, 2.17, each with a note:
+#   2.1 (with the source polarities
+#   printed in our copy no option is right; one source is turned over); 2.2 (the dot marks of the coupled coils
+#   cannot be read, but only one option is possible); 2.17 (the 12 MΩ must be 1.2 MΩ).
 # 2.21 to 2.25 were matching questions with no options in the paper; we added four options (the right match plus three
 #   wrong ones) so they can be asked as MCQ.
 # Figures are drawn from the original paper (figures/build_1998.py); each keeps its old word description as alt text.
@@ -550,3 +551,145 @@ questions:
       4. 0.7 V is $V_{BE}$ when conducting, not asked.
 
       **Answer: (C) A-R, B-S, C-Q.**
+  - n: "2.1"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-thevenin-norton
+    status: REVIEWED
+    key_note: 'Our copy prints both sources with + at the top. That gives 7 V and 2.4 Ω, which is not an option. With the 5 V source turned over the result is exactly option (b), so the figure is drawn that way here.'
+    stem: |
+      Viewed from the terminals A, B the circuit shown in the figure can be reduced to an equivalent circuit of a single voltage source in series with a single resistor with the following parameters:
+
+      ![Two branches in parallel between A and B: 10 V (positive at the top) in series with 6 ohm, and 4 ohm in series with 5 V (positive at the bottom)](fig:q-gate1998-2-1)
+    options:
+      - {label: A, md: '5 volt source in series with 10 Ω resistor'}
+      - {label: B, md: '1 volt source in series with 2.4 Ω resistor', correct: true}
+      - {label: C, md: '15 volt source in series with 2.4 Ω resistor'}
+      - {label: D, md: '1 volt source in series with 10 Ω resistor'}
+    solution: |
+      **Idea used:** Millman's theorem for parallel branches: $V_{AB} = \dfrac{\sum V_k/R_k}{\sum 1/R_k}$, and the resistance is the parallel value of the branch resistances.
+
+      1. Resistance with the sources dead: $6 \parallel 4 = \dfrac{6 \times 4}{6 + 4} = 2.4$ Ω.
+      2. Current from the 10 V branch: $\dfrac{10}{6} = 1.667$ A, towards A.
+      3. Current from the 5 V branch: $\dfrac{5}{4} = 1.25$ A, away from A (its + is at the bottom).
+      4. Net current: $1.667 - 1.25 = 0.4167$ A.
+      5. $V_{AB} = 0.4167 \times 2.4 = 1$ V.
+
+      **Quick elimination:** the resistance is $6 \parallel 4 = 2.4$ Ω, so only (B) and (C) are left. The voltage between A and B can never be larger than the biggest source, 10 V. So 15 V is impossible, and (B) remains.
+
+      **Trap:** the resistors are **not** in series as seen from A and B. So 10 Ω is wrong.
+
+      **Answer: (B).**
+  - n: "2.2"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec9-mutual
+    status: REVIEWED
+    key_note: 'It is not clear in our copy which end of each coil the dots belong to. But of the four possible results only one, 11 H, is among the options.'
+    stem: |
+      The effective inductance of the circuit across the terminals A, B in the figure is
+
+      ![Three coils in series from A to B: 4 H at the top, 5 H at the right, 6 H at the bottom. Mutual inductances: 1 H between the 4 H and 5 H coils, 2 H between the 5 H and 6 H coils, 3 H between the 4 H and 6 H coils](fig:q-gate1998-2-2)
+    options:
+      - {label: A, md: '9 H'}
+      - {label: B, md: '21 H'}
+      - {label: C, md: '11 H', correct: true}
+      - {label: D, md: '6 H'}
+    solution: |
+      **Idea used:** for series coils, $L = L_1 + L_2 + L_3 \pm 2M_{12} \pm 2M_{23} \pm 2M_{31}$. The signs come from the dots. But the three signs are not free: if you reverse one coil, **two** of them change together.
+
+      1. Sum of the self inductances: $4 + 5 + 6 = 15$ H.
+      2. All three coils aiding: $15 + 2(1 + 2 + 3) = 27$ H.
+      3. The 4 H coil opposing the other two: its two mutual terms (1 and 3) become minus. $15 + 2(-1 + 2 - 3) = 15 - 4 = 11$ H.
+      4. The 5 H coil opposing: the terms 1 and 2 become minus. $15 + 2(-1 - 2 + 3) = 15$ H.
+      5. The 6 H coil opposing: the terms 2 and 3 become minus. $15 + 2(1 - 2 - 3) = 15 - 8 = 7$ H.
+      6. The four possible answers are 27, 11, 15 and 7 H. Only **11 H** is in the options.
+
+      **Exam tip:** when a coupled-coil figure is hard to read, list the four possible values. Usually only one of them is among the options.
+
+      **Trap:** 21 H and 9 H come from counting each mutual term once ($15 \pm 6$) instead of twice.
+
+      **Answer: (C).**
+  - n: "2.15"
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: la-determinants-inverse
+    status: REVIEWED
+    stem: |
+      $A = \begin{bmatrix} 5 & 0 & 2 \\ 0 & 3 & 0 \\ 2 & 0 & 1 \end{bmatrix}$. The inverse of $A$ is
+    options:
+      - {label: A, md: '$\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac{1}{3} & 0 \\ -2 & 0 & 5 \end{bmatrix}$', correct: true}
+      - {label: B, md: '$\begin{bmatrix} 5 & 0 & 2 \\ 0 & -\frac{1}{3} & 0 \\ 2 & 0 & 1 \end{bmatrix}$'}
+      - {label: C, md: '$\begin{bmatrix} \frac{1}{5} & 0 & \frac{1}{2} \\ 0 & \frac{1}{3} & 0 \\ \frac{1}{2} & 0 & 1 \end{bmatrix}$'}
+      - {label: D, md: '$\begin{bmatrix} \frac{1}{5} & 0 & -\frac{1}{2} \\ 0 & \frac{1}{3} & 0 \\ -\frac{1}{2} & 0 & 1 \end{bmatrix}$'}
+    solution: |
+      **Idea used:** the middle row and column stand alone (all other entries are zero). So the matrix splits into a single number 3 and the 2 × 2 matrix $\begin{bmatrix} 5 & 2 \\ 2 & 1 \end{bmatrix}$. Invert each part separately.
+
+      1. Inverse of 3: $\dfrac{1}{3}$.
+      2. Determinant of the 2 × 2 part: $5 \times 1 - 2 \times 2 = 1$.
+      3. Its inverse: exchange the diagonal entries, change the sign of the others, divide by the determinant: $\begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix}$.
+      4. Put the parts back in their places: $\begin{bmatrix} 1 & 0 & -2 \\ 0 & \frac{1}{3} & 0 \\ -2 & 0 & 5 \end{bmatrix}$.
+
+      **Quick check:** first row of $A$ times first column of the answer: $5 \times 1 + 0 + 2 \times (-2) = 1$. Good.
+
+      **Trap:** you cannot invert a matrix by inverting each entry. That gives (C) or (D).
+
+      **Answer: (A).**
+  - n: "2.16"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: nm-integration
+    status: REVIEWED
+    stem: |
+      The value of $\displaystyle\int_1^2 \left(\frac{1}{x}\right) dx$ computed using Simpson's rule with a step size of $h = 0.25$ is
+    options:
+      - {label: A, md: '0.69430'}
+      - {label: B, md: '0.69385'}
+      - {label: C, md: '0.69325', correct: true}
+      - {label: D, md: '0.69415'}
+    solution: |
+      **Idea used:** Simpson's rule: $\displaystyle\int = \dfrac{h}{3}\left[y_0 + 4y_1 + 2y_2 + 4y_3 + y_4\right]$. The weights are 1, 4, 2, 4, 1.
+
+      1. Points: $x = 1,\ 1.25,\ 1.5,\ 1.75,\ 2$.
+      2. Values of $\dfrac{1}{x}$: $1,\ 0.8,\ 0.66667,\ 0.57143,\ 0.5$.
+      3. $4y_1 = 3.2$, $\ 2y_2 = 1.33333$, $\ 4y_3 = 2.28571$.
+      4. Sum: $1 + 3.2 + 1.33333 + 2.28571 + 0.5 = 8.31905$.
+      5. Multiply by $\dfrac{h}{3} = \dfrac{0.25}{3} = \dfrac{1}{12}$: $\dfrac{8.31905}{12} = 0.69325$.
+
+      **Without a calculator:** the exact value is $\ln 2 = 0.69315$. Simpson's rule is very accurate, so choose the option closest to 0.69315: that is 0.69325.
+
+      **Answer: (C).**
+  - n: "2.17"
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: me1-range-extension
+    status: REVIEWED
+    key_note: 'Our copy prints the second resistor as 12 MΩ, which gives none of the options. 1.2 MΩ makes the whole chain exactly 10 MΩ with the probe and gives option (c), so 1.2 MΩ is used here.'
+    stem: |
+      The figure shows the input attenuator of a multimeter. The meter reads full scale with 12 V at M, with the range switch at position 'q'. What is the required voltage at M to obtain full-scale deflection with the range switch at position 's'?
+
+      ![A chain of resistors from M to ground: 2 megohm dc probe, tap p, 6 megohm, tap q, 1.2 megohm, tap r, 600 kilo-ohm, tap s, 120 kilo-ohm, tap t, 60 kilo-ohm, tap v, 20 kilo-ohm, ground](fig:q-gate1998-2-17)
+    options:
+      - {label: A, md: '1 V'}
+      - {label: B, md: '150 V'}
+      - {label: C, md: '120 V', correct: true}
+      - {label: D, md: '147 V'}
+    solution: |
+      **Idea used:** the meter itself always needs the same voltage for full scale. The switch only chooses which part of the input voltage reaches it. That part is $\dfrac{\text{resistance from the tap to ground}}{\text{total resistance}}$.
+
+      1. Resistance from s to ground: $120 + 60 + 20 = 200$ kΩ.
+      2. Resistance from q to ground: $1200 + 600 + 200 = 2000$ kΩ.
+      3. The total resistance is the same for both positions, so it cancels.
+      4. Full-scale voltage at the meter is the same: $12 \times 2000 = V_M \times 200$.
+      5. $V_M = 12 \times \dfrac{2000}{200} = 120$ V.
+
+      **Quick check:** total $= 2 + 6 + 2 = 10$ MΩ, a usual input resistance of electronic voltmeters. The voltage at the meter is $12 \times \dfrac{2}{10} = 2.4$ V, and $120 \times \dfrac{0.2}{10} = 2.4$ V.
+
+      **Trap:** going down the chain gives a **smaller** part of the input, so the range gets larger. 1 V cannot be right.
+
+      **Answer: (C).**

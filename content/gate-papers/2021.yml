@@ -1,5 +1,6 @@
 # GATE EE 2021. Source: GATE_EE_2021.pdf in sources-public/gate-ee, with the official answer key at its end.
 # Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# Added later: the two-mark questions that no chapter file holds, and GA1 to GA10 (General Aptitude), with the official key.
 paper: {source: GATE-2021, q_prefix: "", key_prefix: gate2021, title: "GATE EE 2021"}
 questions:
   - n: 14
@@ -80,3 +81,761 @@ questions:
       6. $R_2 = \dfrac{9.464}{0.5548} = 17.06$ kΩ.
 
       **Answer: 17.06 kΩ.**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec5-first-order
+    stem: |
+      In the circuit, switch 'S' is in the closed position for a very long time. If the switch is opened at time $t = 0$, then $i_L(t)$ in amperes, for $t \ge 0$ is
+
+      ![10 V battery, then the switch S in parallel with 4 Ω in series with a 30 V battery, then 1 Ω and 0.5 H back to the 10 V battery](fig:q-gate2021-q29)
+    options:
+      - {label: A, md: '$8e^{-10t}$'}
+      - {label: B, md: '$10$'}
+      - {label: C, md: '$8 + 2e^{-10t}$', correct: true}
+      - {label: D, md: '$10(1 - e^{-2t})$'}
+    solution: |
+      **Idea used:** $i(t) = i_\infty + (i_0 - i_\infty)e^{-t/\tau}$.
+
+      1. **Before:** S is closed and shorts the branch of 4 Ω and 30 V. The inductor is a short. $i_0 = \dfrac{10}{1} = 10$ A.
+      2. **After a long time:** S is open. Both batteries push in the same direction: $i_\infty = \dfrac{10 + 30}{4 + 1} = 8$ A.
+      3. $\tau = \dfrac{L}{R} = \dfrac{0.5}{5} = 0.1$ s.
+      4. $i_L = 8 + (10 - 8)e^{-10t} = 8 + 2e^{-10t}$ A.
+
+      **Quick way:** at $t = 0$ it must be 10: (B) or (C). It must change after the switch opens: (C).
+
+      **Answer: (C).**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec9-transformer
+    stem: |
+      The input impedance, $Z_{in}(s)$, for the network shown is
+
+      ![4 Ω in series with a 6 H coil, coupled by M = 1 H to a 4 H coil which feeds 5 Ω](fig:q-gate2021-q30)
+    options:
+      - {label: A, md: '$\dfrac{23s^2 + 46s + 20}{4s + 5}$', correct: true}
+      - {label: B, md: '$6s + 4$'}
+      - {label: C, md: '$7s + 4$'}
+      - {label: D, md: '$\dfrac{25s^2 + 46s + 20}{4s + 5}$'}
+    solution: |
+      **Idea used:** coupled coils: $Z_{in} = R_1 + sL_1 - \dfrac{(sM)^2}{sL_2 + R_L}$.
+
+      1. $Z_{in} = 4 + 6s - \dfrac{s^2}{4s + 5}$.
+      2. $(6s + 4)(4s + 5) = 24s^2 + 30s + 16s + 20 = 24s^2 + 46s + 20$.
+      3. Take away $s^2$: $\dfrac{23s^2 + 46s + 20}{4s + 5}$.
+
+      **Trap:** (D) adds $s^2$. The reflected term is $-(sM)^2 = +(\omega M)^2$ for $s = j\omega$, but with $s$ it has a minus sign. The dots do not matter here, because M is squared.
+
+      **Answer: (A).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg7-transform
+    stem: |
+      The causal signal with z-transform $z^2(z - a)^{-2}$ is ($u[n]$ is the unit step signal)
+    options:
+      - {label: A, md: '$a^{2n}u[n]$'}
+      - {label: B, md: '$(n + 1)a^nu[n]$', correct: true}
+      - {label: C, md: '$n^{-1}a^nu[n]$'}
+      - {label: D, md: '$n^2a^nu[n]$'}
+    solution: |
+      **Idea used:** a product in z = a convolution in n.
+
+      1. $\dfrac{z^2}{(z - a)^2} = \dfrac{z}{z - a} \times \dfrac{z}{z - a}$, and $\dfrac{z}{z - a} \leftrightarrow a^nu[n]$.
+      2. $a^nu[n] * a^nu[n] = \sum_{k=0}^na^ka^{n - k} = (n + 1)a^n$.
+
+      **Quick test with the first values:** $\dfrac{1}{(1 - az^{-1})^2} = 1 + 2az^{-1} + 3a^2z^{-2} + \dots$. The values 1, 2a, 3a² fit only (B).
+
+      **Answer: (B).**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: sg4-properties
+    stem: |
+      Let $f(t)$ be an even function, i.e. $f(-t) = f(t)$ for all t. Let the Fourier transform of $f(t)$ be defined as $F(\omega) = \displaystyle\int_{-\infty}^{\infty}f(t)e^{-j\omega t}dt$. Suppose $\dfrac{dF(\omega)}{d\omega} = -\omega F(\omega)$ for all ω, and
+      $F(0) = 1$. Then
+    options:
+      - {label: A, md: '$f(0) < 1$', correct: true}
+      - {label: B, md: '$f(0) > 1$'}
+      - {label: C, md: '$f(0) = 1$'}
+      - {label: D, md: '$f(0) = 0$'}
+    solution: |
+      **Idea used:** solve for $F(\omega)$. Then $f(0) = \dfrac{1}{2\pi}\displaystyle\int F(\omega)\,d\omega$ (area ÷ 2π).
+
+      1. $\dfrac{dF}{F} = -\omega\,d\omega$, so $F(\omega) = e^{-\omega^2/2}$ (with $F(0) = 1$).
+      2. Area of this Gaussian: $\sqrt{2\pi} = 2.507$.
+      3. $f(0) = \dfrac{2.507}{6.283} = 0.4$.
+      4. $0.4 < 1$.
+
+      **Answer: (A).**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps7-power-flow
+    stem: |
+      In the figure shown, self-impedances of the two transmission lines are 1.5j p.u each, and $Z_m$ = 0.5j p.u is the mutual impedance. Bus voltages shown in the figure are in p.u. Given that δ > 0, the maximum steady-state real power that can be transferred in p.u from
+      Bus-1 to Bus-2 is
+
+      ![Two parallel lines between bus 1 (|E|∠δ) and bus 2 (|V|∠0°). Both dots are at the bus 2 end, mutual impedance 0.5j](fig:q-gate2021-q34)
+    options:
+      - {label: A, md: '$|E||V|$', correct: true}
+      - {label: B, md: '$\dfrac{|E||V|}{2}$'}
+      - {label: C, md: '$2|E||V|$'}
+      - {label: D, md: '$\dfrac{3|E||V|}{2}$'}
+    solution: |
+      **Idea used:** the two lines are equal and in parallel. So they carry equal currents in the same direction, and the mutual voltage adds.
+
+      1. Both currents go into the coil at the end without a dot. So the mutual term has the same sign as the self term.
+      2. Voltage of one line: $(1.5j + 0.5j)I = 2jI$.
+      3. Total current is $2I$. Equivalent reactance: $\dfrac{2}{2} = 1$ p.u.
+      4. $P_{max} = \dfrac{|E||V|}{1} = |E||V|$.
+
+      **Trap:** without the mutual part X would be 0.75. With a minus sign it would be 0.5, which gives (C).
+
+      **Answer: (A).**
+  - n: 35
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps9-ybus
+    stem: |
+      A 3-Bus network is shown. Consider generators as ideal voltage sources. If rows 1, 2 and 3 of the $Y_{Bus}$ matrix correspond to Bus 1, 2 and 3, respectively, then $Y_{Bus}$ of the network is
+
+      ![Buses 1, 2 and 3, each with a generator, are joined through j Ω each to a common point. The common point is joined to ground through j Ω](fig:q-gate2021-q35)
+    options:
+      - {label: A, md: '$\begin{bmatrix} -4j & j & j \\ j & -4j & j \\ j & j & -4j \end{bmatrix}$'}
+      - {label: B, md: '$\begin{bmatrix} -4j & 2j & 2j \\ 2j & -4j & 2j \\ 2j & 2j & -4j \end{bmatrix}$'}
+      - {label: C, md: '$\begin{bmatrix} -\frac{3}{4}j & \frac{1}{4}j & \frac{1}{4}j \\ \frac{1}{4}j & -\frac{3}{4}j & \frac{1}{4}j \\ \frac{1}{4}j & \frac{1}{4}j & -\frac{3}{4}j \end{bmatrix}$', correct: true}
+      - {label: D, md: '$\begin{bmatrix} -\frac{1}{2}j & \frac{1}{4}j & \frac{1}{4}j \\ \frac{1}{4}j & -\frac{1}{2}j & \frac{1}{4}j \\ \frac{1}{4}j & \frac{1}{4}j & -\frac{1}{2}j \end{bmatrix}$'}
+    solution: |
+      **Idea used:** the common point is not a bus. So it must be removed. $Y_{11}$ = admittance seen from bus 1 with buses 2 and 3 shorted to ground.
+
+      1. With buses 2 and 3 grounded, three branches of $j$ go from the common point to ground: $\dfrac{j}{3}$.
+      2. Impedance from bus 1: $j + \dfrac{j}{3} = \dfrac{4j}{3}$. So $Y_{11} = \dfrac{3}{4j} = -\dfrac{3}{4}j$.
+      3. The current from bus 1 divides equally into three branches. The part to bus 2 is $\dfrac{1}{3}$ of it: $Y_{21} = +\dfrac{1}{3} \times \dfrac{3}{4}j = \dfrac{1}{4}j$.
+      4. All the others follow by symmetry.
+
+      **Check of a row:** $-\dfrac{3}{4} + \dfrac{1}{4} + \dfrac{1}{4} = -\dfrac{1}{4}$. The rest is the way to ground through $Z_4$. With all three buses at 1 V, each gives $\dfrac{1}{4}$: total impedance $\dfrac{j}{3} + j = \dfrac{4j}{3}$, and $\dfrac{1}{3} \times \dfrac{3}{4} = \dfrac{1}{4}$. Correct.
+
+      **Answer: (C).**
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps14-components
+    stem: |
+      Suppose $I_A$, $I_B$ and $I_C$ are a set of unbalanced current phasors in a three-phase system. The phase-B zero-sequence current $I_{B0} = 0.1\angle0^\circ$ p.u. If phase-A current $I_A = 1.1\angle0^\circ$ p.u and phase-C current
+      $I_C = (1\angle120^\circ + 0.1)$ p.u, then $I_B$ in p.u is
+    options:
+      - {label: A, md: '$1\angle240^\circ - 0.1\angle0^\circ$'}
+      - {label: B, md: '$1.1\angle240^\circ - 0.1\angle0^\circ$'}
+      - {label: C, md: '$1.1\angle-120^\circ + 0.1\angle0^\circ$'}
+      - {label: D, md: '$1\angle-120^\circ + 0.1\angle0^\circ$', correct: true}
+    solution: |
+      **Idea used:** the zero sequence current is the same in all three phases: $I_A + I_B + I_C = 3I_0$.
+
+      1. $3I_0 = 0.3$.
+      2. $I_B = 0.3 - 1.1 - 0.1 - 1\angle120^\circ = -0.9 - 1\angle120^\circ$.
+      3. $= -0.9 + 0.5 - j0.866 = -0.4 - j0.866$.
+      4. $= (-0.5 - j0.866) + 0.1 = 1\angle-120^\circ + 0.1$.
+
+      **Quick way:** take 0.1 away from every phase. A: $1\angle0^\circ$. C: $1\angle120^\circ$. The sum must now be zero, so B is $1\angle-120^\circ$. Then add 0.1 again.
+
+      **Answer: (D).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad3-counters
+    stem: |
+      A counter is constructed with three D flip-flops. The input-output pairs are named (D₀, Q₀), (D₁, Q₁), and (D₂, Q₂), where the subscript 0 denotes the least significant bit. The output sequence is desired to be the Gray-code sequence 000, 001, 011, 010, 110, 111,
+      101, and 100, repeating periodically. Note that the bits are listed in the Q₂ Q₁ Q₀ format. The combinational logic expression for D₁ is
+    options:
+      - {label: A, md: '$Q_2Q_1Q_0$'}
+      - {label: B, md: '$Q_2Q_0 + Q_1\bar Q_0$'}
+      - {label: C, md: '$\bar Q_2Q_0 + Q_1\bar Q_0$', correct: true}
+      - {label: D, md: '$Q_2Q_1 + \bar Q_2\bar Q_1$'}
+    solution: |
+      **Idea used:** for a D flip-flop, D = the next value of Q. Write the next value of the middle bit.
+
+      | $Q_2Q_1Q_0$ | Next | $D_1$ |
+      |---|---|---|
+      | 000 | 001 | 0 |
+      | 001 | 011 | 1 |
+      | 011 | 010 | 1 |
+      | 010 | 110 | 1 |
+      | 110 | 111 | 1 |
+      | 111 | 101 | 0 |
+      | 101 | 100 | 0 |
+      | 100 | 000 | 0 |
+
+      1. $D_1 = 1$ for 001, 011, 010, 110.
+      2. 001 and 011: $\bar Q_2Q_0$.
+      3. 010 and 110: $Q_1\bar Q_0$.
+      4. $D_1 = \bar Q_2Q_0 + Q_1\bar Q_0$.
+
+      **Quick test:** state 101 must give 0. (B) gives $1 \cdot 1 = 1$, wrong. State 000 must give 0. (D) gives 1, wrong.
+
+      **Answer: (C).**
+  - n: 39
+    marks: 2
+    type: NAT
+    nat: {min: 1, max: 1}
+    difficulty: 3
+    topic: ec11-unbalanced
+    stem: |
+      A three-phase balanced voltage is applied to the load shown. The phase sequence is RYB. The ratio $\dfrac{|I_B|}{|I_R|}$ is _______.
+
+      ![Line R goes through −j10 Ω to a common point. Line Y goes through j10 Ω to the same point. Line B goes directly to it](fig:q-gate2021-q39)
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '0.577'}
+      - {label: C, md: '1', correct: true}
+      - {label: D, md: '1.732'}
+    solution: |
+      **Idea used:** the capacitor sees the line voltage $V_{RB}$. The inductor sees $V_{YB}$. Then $I_B = -(I_R + I_Y)$.
+
+      1. Take $V_{RN} = 1\angle0^\circ$. Then $V_{RB} = \sqrt3\angle-30^\circ$ and $V_{YB} = \sqrt3\angle-90^\circ$.
+      2. $I_R = \dfrac{\sqrt3\angle-30^\circ}{10\angle-90^\circ} = 0.173\angle60^\circ$.
+      3. $I_Y = \dfrac{\sqrt3\angle-90^\circ}{10\angle90^\circ} = 0.173\angle-180^\circ$.
+      4. The two currents are equal and 120° apart. Their sum has the same size: 0.173.
+      5. Ratio: 1.
+
+      **Remember:** two equal phasors at 120° add to the same length. (With the other phase sequence they would be 60° apart, and the ratio would be $\sqrt3$.)
+
+      **Answer: 1.**
+  - n: 40
+    marks: 2
+    type: NAT
+    nat: {min: 1.40, max: 1.42}
+    difficulty: 2
+    topic: ec4-max-power
+    stem: |
+      In the given circuit, for maximum power to be delivered to $R_L$, its value should be ________ Ω. (Round off to 2 decimal places.)
+
+      ![AC source with ω = 1k rad/s, 4 mH in the upper line, 0.5 mF in the lower line, 2 Ω across, then RL](fig:q-gate2021-q40)
+    options:
+      - {label: A, md: '1.00'}
+      - {label: B, md: '1.41', correct: true}
+      - {label: C, md: '2.00'}
+      - {label: D, md: '2.83'}
+    solution: |
+      **Idea used:** when only a resistor can be chosen, maximum power needs $R_L = |Z_{th}|$.
+
+      1. $\omega L = 1000 \times 4 \times 10^{-3} = 4$ Ω. $\dfrac{1}{\omega C} = \dfrac{1}{1000 \times 0.5 \times 10^{-3}} = 2$ Ω.
+      2. Series part: $j4 - j2 = j2$ Ω.
+      3. $Z_{th} = 2 \parallel j2 = \dfrac{j4}{2 + j2} = 1 + j1$ Ω.
+      4. $R_L = |1 + j1| = \sqrt2 = 1.41$ Ω.
+
+      **Trap:** (A) 1 is only the real part. It is right only when the load can also have a reactance.
+
+      **Answer: 1.41 Ω** (official range 1.40 to 1.42).
+  - n: 41
+    marks: 2
+    type: NAT
+    nat: {min: 100, max: 100}
+    difficulty: 2
+    topic: ef3-lorentz
+    stem: |
+      One coulomb of point charge moving with a uniform velocity $10\hat x$ m/s enters the region $x \ge 0$ having a magnetic flux density $\vec B = (10y\hat x + 10x\hat y + 10\hat z)$ T. The magnitude of force on the charge at $x = 0^+$ is ________ N.
+
+      ($\hat x$, $\hat y$, and $\hat z$ are unit vectors along x-axis, y-axis, and z-axis, respectively.)
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '100', correct: true}
+      - {label: C, md: '141'}
+      - {label: D, md: '173'}
+    solution: |
+      **Idea used:** $\vec F = q\vec v \times \vec B$. The part of B along the velocity gives no force.
+
+      1. $x$ part ($10y$): along the velocity. No force.
+      2. $y$ part: $10x = 0$ at $x = 0^+$.
+      3. $z$ part: 10 T, at a right angle to the velocity.
+      4. $F = 1 \times 10 \times 10 = 100$ N (in the $-y$ direction, because $\hat x \times \hat z = -\hat y$).
+
+      **Answer: 100 N.**
+  - n: 42
+    marks: 2
+    type: NAT
+    nat: {min: 5, max: 5}
+    difficulty: 2
+    topic: ef2-dielectrics
+    stem: |
+      Consider a large parallel plate capacitor. The gap $d$ between the two plates is filled entirely with a dielectric slab of relative permittivity 5. The plates are initially charged to a potential difference of V volts and then disconnected from the source. If the
+      dielectric slab is pulled out completely, then the ratio of the new electric field $E_2$ in the gap to the original electric field $E_1$ is _________.
+    options:
+      - {label: A, md: '0.2'}
+      - {label: B, md: '1'}
+      - {label: C, md: '5', correct: true}
+      - {label: D, md: '25'}
+    solution: |
+      **Idea used:** the source is disconnected, so the **charge** cannot change.
+
+      1. $E = \dfrac{D}{\varepsilon} = \dfrac{\sigma}{\varepsilon_0\varepsilon_r}$. σ is constant.
+      2. $\varepsilon_r$ goes from 5 to 1. So E becomes 5 times.
+
+      **Trap:** (B) 1 is right when the source stays connected (V constant).
+
+      **Answer: 5.**
+  - n: 43
+    marks: 2
+    type: NAT
+    nat: {min: 1, max: 1}
+    difficulty: 2
+    topic: sg4-transform
+    stem: |
+      Consider a continuous-time signal $x(t)$ defined by $x(t) = 0$ for $|t| > 1$, and $x(t) = 1 - |t|$ for $|t| \le 1$. Let the Fourier transform of $x(t)$ be defined as $X(\omega) = \displaystyle\int_{-\infty}^{\infty}x(t)e^{-j\omega t}dt$. The maximum magnitude of
+      $X(\omega)$ is ______.
+    options:
+      - {label: A, md: '0.5'}
+      - {label: B, md: '1', correct: true}
+      - {label: C, md: '2'}
+      - {label: D, md: '6.28'}
+    solution: |
+      **Idea used:** for a signal that is never negative, $|X(\omega)|$ is largest at $\omega = 0$. There it is the area of $x(t)$.
+
+      1. Triangle: base 2, height 1.
+      2. Area: $\dfrac{1}{2} \times 2 \times 1 = 1$.
+
+      (The full transform is $\left(\dfrac{\sin(\omega/2)}{\omega/2}\right)^2$, with maximum 1.)
+
+      **Answer: 1.**
+  - n: 44
+    marks: 2
+    type: NAT
+    nat: {min: 273, max: 277}
+    difficulty: 3
+    topic: em2-generators
+    stem: |
+      A belt-driven DC shunt generator running at 300 RPM delivers 100 kW to a 200 V DC grid. It continues to run as a motor when the belt breaks, taking 10 kW from the DC grid. The armature resistance is 0.025 Ω, field resistance is 50 Ω, and brush drop is 2 V.
+      Ignoring armature reaction, the speed of the motor is ___________ RPM. (Round off to 2 decimal places.)
+    options:
+      - {label: A, md: '247.5'}
+      - {label: B, md: '264.2'}
+      - {label: C, md: '275.2', correct: true}
+      - {label: D, md: '327.0'}
+    solution: |
+      **Idea used:** the grid keeps V and the field current constant. So speed ∝ emf. Generator: $E = V + \text{drops}$. Motor: $E = V - \text{drops}$.
+
+      1. Field current: $\dfrac{200}{50} = 4$ A.
+      2. **Generator:** line current $\dfrac{100000}{200} = 500$ A, $I_a = 504$ A. $E_g = 200 + 504 \times 0.025 + 2 = 214.6$ V.
+      3. **Motor:** line current $\dfrac{10000}{200} = 50$ A, $I_a = 46$ A. $E_m = 200 - 46 \times 0.025 - 2 = 196.85$ V.
+      4. $N = 300 \times \dfrac{196.85}{214.6} = 275.2$ rpm.
+
+      **Remember:** the field current is added for the generator and taken away for the motor.
+
+      **Answer: 275.19 rpm** (official range 273 to 277).
+  - n: 45
+    marks: 2
+    type: NAT
+    nat: {min: 0.50, max: 0.54}
+    difficulty: 2
+    topic: em6-slip-power
+    stem: |
+      An 8-pole, 50 Hz, three-phase, slip-ring induction motor has an effective rotor resistance of 0.08 Ω per phase. Its speed at maximum torque is 650 RPM. The additional resistance per phase that must be inserted in the rotor to achieve maximum torque at start is
+      ________ Ω. (Round off to 2 decimal places.) Neglect magnetizing current and stator leakage impedance. Consider equivalent circuit parameters referred to stator.
+    options:
+      - {label: A, md: '0.07'}
+      - {label: B, md: '0.52', correct: true}
+      - {label: C, md: '0.60'}
+      - {label: D, md: '0.68'}
+    solution: |
+      **Idea used:** maximum torque at slip $s_m = \dfrac{R_2}{X_2}$. For maximum torque at start: $R_2 + R_{ext} = X_2$.
+
+      1. $N_s = \dfrac{120 \times 50}{8} = 750$ rpm.
+      2. $s_m = \dfrac{750 - 650}{750} = \dfrac{2}{15}$.
+      3. $X_2 = \dfrac{0.08 \times 15}{2} = 0.6$ Ω.
+      4. $R_{ext} = 0.6 - 0.08 = 0.52$ Ω.
+
+      **Trap:** (C) 0.60 is the total.
+
+      **Answer: 0.52 Ω** (official range 0.50 to 0.54).
+  - n: 46
+    marks: 2
+    type: NAT
+    nat: {min: 10.80, max: 11.00}
+    difficulty: 2
+    topic: ct2-second-order
+    stem: |
+      Consider a closed-loop system as shown. $G_p(s) = \dfrac{14.4}{s(1 + 0.1s)}$ is the plant transfer function and $G_c(s) = 1$ is the compensator. For a unit-step input, the output response has damped oscillations. The damped natural frequency is _______________
+      rad/s. (Round off to 2 decimal places.)
+
+      ![Unity feedback loop with Gc(s) and Gp(s) in series](fig:q-gate2021-q46)
+    options:
+      - {label: A, md: '5.00'}
+      - {label: B, md: '10.91', correct: true}
+      - {label: C, md: '12.00'}
+      - {label: D, md: '13.00'}
+    solution: |
+      **Idea used:** find the closed loop denominator, then $\omega_d = \omega_n\sqrt{1 - \zeta^2}$.
+
+      1. $s(1 + 0.1s) + 14.4 = 0$. Times 10: $s^2 + 10s + 144 = 0$.
+      2. $\omega_n = 12$ rad/s. The real part of the poles is $-5$.
+      3. $\omega_d = \sqrt{144 - 25} = \sqrt{119} = 10.91$ rad/s.
+
+      **Without a calculator:** $11^2 = 121$, so $\sqrt{119}$ is a little below 11.
+
+      **Answer: 10.91 rad/s** (official range 10.80 to 11.00).
+  - n: 47
+    marks: 2
+    type: NAT
+    nat: {min: 9.50, max: 9.60}
+    difficulty: 3
+    topic: ct2-steady-state-error
+    stem: |
+      In the given figure, plant $G_p(s) = \dfrac{2.2}{(1 + 0.1s)(1 + 0.4s)(1 + 1.2s)}$ and compensator $G_c(s) = K\left(\dfrac{1 + T_1s}{1 + T_2s}\right)$. The external disturbance input is D(s). It is desired that when the disturbance is a unit step, the steady-state error
+      should not exceed 0.1 unit. The minimum value of K is __________. (Round off to 2 decimal places.)
+
+      ![Unity feedback loop. The disturbance D(s) is added between Gc(s) and Gp(s)](fig:q-gate2021-q47)
+    options:
+      - {label: A, md: '4.09'}
+      - {label: B, md: '4.55'}
+      - {label: C, md: '9.55', correct: true}
+      - {label: D, md: '10.00'}
+    solution: |
+      **Idea used:** with R = 0 the output made by the disturbance is the error. In steady state use the DC gains.
+
+      1. $\dfrac{C}{D} = \dfrac{G_p}{1 + G_cG_p}$.
+      2. DC gains: $G_p(0) = 2.2$ and $G_c(0) = K$.
+      3. $\dfrac{2.2}{1 + 2.2K} \le 0.1$.
+      4. $1 + 2.2K \ge 22$, so $K \ge \dfrac{21}{2.2} = 9.545$.
+
+      **Trap:** the time constants do not matter in the steady state.
+
+      **Answer: 9.55** (official range 9.50 to 9.60).
+  - n: 49
+    marks: 2
+    type: NAT
+    nat: {min: 1, max: 1}
+    difficulty: 1
+    topic: ct7-model
+    stem: |
+      The state space representation of a first-order system is given as
+
+      $$\dot x = -x + u, \qquad y = x$$
+
+      where, $x$ is the state variable, $u$ is the control input and $y$ is the controlled output. Let $u = -Kx$ be the control law, where K is the controller gain. To place a closed-loop pole at −2, the value of K is ______________.
+    options:
+      - {label: A, md: '1', correct: true}
+      - {label: B, md: '2'}
+      - {label: C, md: '3'}
+      - {label: D, md: '−1'}
+    solution: |
+      **Idea used:** put the control law in the equation.
+
+      1. $\dot x = -x - Kx = -(1 + K)x$.
+      2. Pole: $s = -(1 + K) = -2$.
+      3. $K = 1$.
+
+      **Answer: 1.**
+  - n: 50
+    marks: 2
+    type: NAT
+    nat: {min: 50, max: 52}
+    difficulty: 2
+    topic: ec9-mutual
+    stem: |
+      An air-core radio-frequency transformer as shown has a primary winding and a secondary winding. The mutual inductance M between the windings of the transformer is ______ μH. (Round off to 2 decimal places.)
+
+      ![100 kHz source feeds the primary in series with 22 Ω. The voltage across 22 Ω is 5.0 V p-p. The open secondary has 7.3 V p-p](fig:q-gate2021-q50)
+    options:
+      - {label: A, md: '16.1'}
+      - {label: B, md: '51.1', correct: true}
+      - {label: C, md: '102.2'}
+      - {label: D, md: '321.2'}
+    solution: |
+      **Idea used:** the 22 Ω resistor measures the primary current. The open secondary voltage is $\omega MI$.
+
+      1. $I = \dfrac{5.0}{22} = 0.2273$ A p-p.
+      2. $\omega = 2\pi \times 10^5 = 6.283 \times 10^5$ rad/s.
+      3. $M = \dfrac{7.3}{6.283 \times 10^5 \times 0.2273} = 51.1 \times 10^{-6}$ H.
+
+      **Note:** both voltages are peak to peak, so no change to rms is needed.
+
+      **Trap:** (D) 321 forgets the $2\pi$.
+
+      **Answer: 51.12 μH** (official range 50 to 52).
+  - n: 51
+    marks: 2
+    type: NAT
+    nat: {min: 12.30, max: 12.60}
+    difficulty: 3
+    topic: ec5-first-order
+    stem: |
+      A 100 Hz square wave, switching between 0 V and 5 V, is applied to a CR high-pass filter circuit as shown. The output voltage waveform across the resistor is 6.2 V peak-to-peak. If the resistance R is 820 Ω, then the value C is ______ μF. (Round off to 2 decimal
+      places.)
+
+      ![Series capacitor C, then R across the output](fig:q-gate2021-q51)
+    options:
+      - {label: A, md: '6.23'}
+      - {label: B, md: '8.65'}
+      - {label: C, md: '12.46', correct: true}
+      - {label: D, md: '24.92'}
+    solution: |
+      **Idea used:** a capacitor cannot change its voltage at once. So every jump of 5 V at the input appears fully at the output. Between the jumps the output decays.
+
+      1. In the steady state the output is symmetric: it jumps up to $+3.1$ V and down to $-3.1$ V (6.2 V p-p).
+      2. After a half period the positive part has decayed to $3.1x$, with $x = e^{-T/2RC}$.
+      3. Then it falls by 5 V: $3.1x - 5 = -3.1$. So $x = \dfrac{1.9}{3.1} = 0.613$.
+      4. $\dfrac{T}{2RC} = \ln\dfrac{3.1}{1.9} = 0.4895$.
+      5. Half period: $\dfrac{1}{2 \times 100} = 5$ ms. $RC = \dfrac{5}{0.4895} = 10.21$ ms.
+      6. $C = \dfrac{10.21 \times 10^{-3}}{820} = 12.46 \times 10^{-6}$ F.
+
+      **Answer: 12.46 μF** (official range 12.30 to 12.60).
+  - n: 52
+    marks: 2
+    type: NAT
+    nat: {min: 3150, max: 3170}
+    difficulty: 3
+    topic: ad7-filters-oscillators
+    stem: |
+      A CMOS Schmitt-trigger inverter has a low output level of 0 V and a high output level of 5 V. It has input thresholds of 1.6 V and 2.4 V. The input capacitance and output resistance of the Schmitt-trigger are negligible. The frequency of the oscillator shown is
+      ________ Hz. (Round off to 2 decimal places.)
+
+      ![Schmitt-trigger inverter with 10 kΩ from the output to the input, and 47 nF from the input to ground](fig:q-gate2021-q52)
+    options:
+      - {label: A, md: '1579'}
+      - {label: B, md: '2128'}
+      - {label: C, md: '3158', correct: true}
+      - {label: D, md: '5247'}
+    solution: |
+      **Idea used:** the capacitor goes up and down between 1.6 V and 2.4 V. Time for an RC change: $t = RC\ln\dfrac{V_{final} - V_{start}}{V_{final} - V_{end}}$.
+
+      1. $RC = 10^4 \times 47 \times 10^{-9} = 0.47$ ms.
+      2. **Up** (towards 5 V): $\ln\dfrac{5 - 1.6}{5 - 2.4} = \ln\dfrac{3.4}{2.6} = 0.268$.
+      3. **Down** (towards 0 V): $\ln\dfrac{2.4}{1.6} = 0.405$.
+      4. $T = 0.47 \times (0.268 + 0.405) = 0.3167$ ms.
+      5. $f = \dfrac{1}{0.3167\ \text{ms}} = 3158$ Hz.
+
+      **Trap:** (D) 5247 Hz counts only the falling part.
+
+      **Answer: 3158 Hz** (official range 3150 to 3170).
+  - n: GA1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-agreement-tense
+    stem: |
+      The people _____________ were at the demonstration were from all sections of society.
+    options:
+      - {label: A, md: 'whose'}
+      - {label: B, md: 'which'}
+      - {label: C, md: 'who', correct: true}
+      - {label: D, md: 'whom'}
+    solution: |
+      **Idea used:** the missing word is the **subject** of "were at the demonstration", and it stands for people.
+
+      1. For people as subject: **who**.
+      2. *Whom* is for the object. *Which* is for things. *Whose* shows possession.
+
+      **Answer: (C) who.**
+  - n: GA2
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-series
+    stem: |
+      A transparent square sheet shown above is folded along the dotted line. The folded sheet will look like _________.
+
+      ![Square sheet with the letter K. The dotted vertical fold line cuts the two slanted arms of K in the middle](fig:q-gate2021-qga2)
+
+      ![Four options for the folded sheet](fig:q-gate2021-qga2-2)
+    options:
+      - {label: A, md: '(A)'}
+      - {label: B, md: '(B)'}
+      - {label: C, md: '(C)', correct: true}
+      - {label: D, md: '(D)'}
+    solution: |
+      **Idea used:** folding makes a mirror image on the other side of the fold line. The sheet is transparent, so all lines are still seen.
+
+      1. The left part does not move: the vertical line of K and the first half of both arms.
+      2. The outer half of each arm goes away from the middle. After folding it comes back towards the left, but **keeps going up** (upper arm) or **down** (lower arm).
+      3. So the upper arm makes a triangle with the vertical line above the middle. The lower arm makes one below. The result looks like the letter **B** with sharp corners.
+
+      (The options are redrawn in a simple form.)
+
+      **Answer: (C).**
+  - n: GA3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      For a regular polygon having 10 sides, the interior angle between the sides of the polygon, in degrees, is:
+    options:
+      - {label: A, md: '396'}
+      - {label: B, md: '324'}
+      - {label: C, md: '216'}
+      - {label: D, md: '144', correct: true}
+    solution: |
+      **Idea used:** the outside angles of any polygon add up to 360°.
+
+      1. Outside angle: $\dfrac{360}{10} = 36^\circ$.
+      2. Interior angle: $180 - 36 = 144^\circ$.
+
+      **Quick elimination:** an interior angle of a regular polygon is always below 180°. Only (D).
+
+      **Answer: (D) 144.**
+  - n: GA4
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      Which one of the following numbers is exactly divisible by $(11^{13} + 1)$?
+    options:
+      - {label: A, md: '$11^{26} + 1$'}
+      - {label: B, md: '$11^{33} + 1$'}
+      - {label: C, md: '$11^{39} - 1$'}
+      - {label: D, md: '$11^{52} - 1$', correct: true}
+    solution: |
+      **Idea used:** put $a = 11^{13}$. Then $a + 1 = 0$ means $a = -1$. The number is divisible if it becomes 0 for $a = -1$.
+
+      1. (A) $a^2 + 1 = 2$. No.
+      2. (C) $a^3 - 1 = -2$. No.
+      3. (D) $a^4 - 1 = 0$. Yes.
+      4. (B) 33 is not a multiple of 13: no.
+
+      **Same thing:** $a^4 - 1 = (a^2 + 1)(a - 1)(a + 1)$.
+
+      **Answer: (D).**
+  - n: GA5
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      *Oasis* is to *sand* as *island* is to ________
+
+      Which one of the following options maintains a similar logical relation in the above sentence?
+    options:
+      - {label: A, md: 'Stone'}
+      - {label: B, md: 'Land'}
+      - {label: C, md: 'Water', correct: true}
+      - {label: D, md: 'Mountain'}
+    solution: |
+      **Idea used:** an oasis (green place with water) has sand all around it. What is all around an island?
+
+      1. **Water.**
+
+      **Answer: (C).**
+  - n: GA6
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-reading
+    stem: |
+      The importance of sleep is often overlooked by students when they are preparing for exams. Research has consistently shown that sleep deprivation greatly reduces the ability to recall the material learnt. Hence, cutting down on sleep to study longer hours can be
+      counterproductive.
+
+      Which one of the following statements is the CORRECT inference from the above passage?
+    options:
+      - {label: A, md: 'Sleeping well alone is enough to prepare for an exam. Studying has lesser benefit.'}
+      - {label: B, md: 'Students are efficient and are not wrong in thinking that sleep is a waste of time.'}
+      - {label: C, md: 'If a student is extremely well prepared for an exam, he needs little or no sleep.'}
+      - {label: D, md: 'To do well in an exam, adequate sleep must be part of the preparation.', correct: true}
+    solution: |
+      **Idea used:** the message is: with too little sleep you forget what you studied.
+
+      1. (D) says the same: enough sleep is a part of the preparation.
+      2. (A) goes too far: "alone is enough" is not said.
+      3. (B) and (C) say the opposite of the passage.
+
+      **Answer: (D).**
+  - n: GA7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      In the figure shown, each inside square is formed by joining the midpoints of the sides of the next larger square. The area of the smallest square (shaded) as shown, in cm² is:
+
+      ![Square of side 10 cm with five more squares inside, each joining the midpoints of the one before. The smallest is shaded](fig:q-gate2021-qga7)
+    options:
+      - {label: A, md: '12.50'}
+      - {label: B, md: '6.25'}
+      - {label: C, md: '3.125', correct: true}
+      - {label: D, md: '1.5625'}
+    solution: |
+      **Idea used:** joining the midpoints gives a square with **half** of the area.
+
+      1. Count the squares after the largest: 5 (the last one is shaded).
+      2. $100 \to 50 \to 25 \to 12.5 \to 6.25 \to 3.125$.
+
+      **Answer: (C) 3.125.**
+  - n: GA8
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: prob-continuous-distributions
+    stem: |
+      Let X be a continuous random variable denoting the temperature measured. The range of temperature is [0, 100] degree Celsius and let the probability density function of X be $f(x) = 0.01$ for $0 \le X \le 100$.
+
+      The mean of X is ______
+    options:
+      - {label: A, md: '2.5'}
+      - {label: B, md: '5.0'}
+      - {label: C, md: '25.0'}
+      - {label: D, md: '50.0', correct: true}
+    solution: |
+      **Idea used:** constant density = uniform distribution. The mean is the middle of the range.
+
+      1. $\dfrac{0 + 100}{2} = 50$.
+
+      **Answer: (D) 50.0.**
+  - n: GA9
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The number of students passing or failing in an exam for a particular subject are presented in the bar chart. Students who pass the exam cannot appear for the exam again. Students who fail the exam in the first attempt must appear for the exam in the following year.
+      Students always pass the exam in their second attempt.
+
+      ![Year 1: 50 pass, 10 fail. Year 2: 60 pass, 5 fail. Year 3: 50 pass, 3 fail](fig:q-gate2021-qga9)
+
+      The number of students who took the exam for the first time in the year 2 and the year 3 respectively, are ___________.
+    options:
+      - {label: A, md: '65 and 53'}
+      - {label: B, md: '60 and 50'}
+      - {label: C, md: '55 and 53'}
+      - {label: D, md: '55 and 48', correct: true}
+    solution: |
+      **Idea used:** first timers = all students of that year − those who failed in the year before.
+
+      1. Year 2: $60 + 5 = 65$ students. 10 of them are from year 1. First time: 55.
+      2. Year 3: $50 + 3 = 53$ students. 5 of them are from year 2. First time: 48.
+
+      **Answer: (D) 55 and 48.**
+  - n: GA10
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: gs-re-logic
+    stem: |
+      Seven cars P, Q, R, S, T, U and V are parked in a row not necessarily in that order. The cars T and U should be parked next to each other. The cars S and V also should be parked next to each other, whereas P and Q cannot be parked next to each other. Q and S must be
+      parked next to each other. R is parked to the immediate right of V. T is parked to the left of U.
+
+      Based on the above statements, the only INCORRECT option given below is:
+    options:
+      - {label: A, md: 'There are two cars parked in between Q and V.', correct: true}
+      - {label: B, md: 'Q and R are not parked together.'}
+      - {label: C, md: 'V is the only car parked in between S and R.'}
+      - {label: D, md: 'Car P is parked at the extreme end.'}
+    solution: |
+      **Idea used:** build one block from the rules.
+
+      1. R is directly right of V: V R.
+      2. S is next to V. The right side is taken, so: S V R.
+      3. Q is next to S: Q S V R.
+      4. (A) Between Q and V there is only one car, S. "Two cars" is always **wrong**.
+      5. (B) Q and R have S and V between them: right. (C) Between S and R there is only V: right.
+      6. (D) The other parts are T U and P, and P may not stand next to Q. P can be at the end, for example Q S V R T U P. So (D) is possible (it is not forced: Q S V R P T U is also allowed).
+
+      **Answer: (A).**

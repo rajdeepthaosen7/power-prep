@@ -279,7 +279,7 @@
   stem: |
     In the figure shown below, the chopper feeds a resistive load from a battery source. MOSFET Q is switched at 250 kHz, with a duty ratio of 0.4. All elements of the circuit are assumed to be ideal.
 
-    ![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48)
+    ![A boost converter: a 12 V battery, a 100 μH inductor on the top wire, MOSFET Q to the bottom rail, a diode, a 470 μF capacitor and a 20 Ω load.](fig:q-gate2013-48-s)
 
     The PEAK-TO-PEAK source current ripple in Amps is
   options:

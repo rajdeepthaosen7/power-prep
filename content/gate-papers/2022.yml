@@ -1,0 +1,677 @@
+# GATE EE 2022: the two-mark questions that no chapter file holds, and General Aptitude (Q1 to Q10).
+# Text and figures checked against sources-public/gate-ee/GATE_EE_2022.pdf (figures redrawn).
+# Answers: official key, https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/ee_2022.pdf (not in our PDF copy).
+paper: {source: GATE-2022, q_prefix: "", key_prefix: gate2022, title: "GATE EE 2022"}
+questions:
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad7-feedback
+    stem: |
+      The output impedance of a non-ideal operational amplifier is denoted by $Z_{out}$. The variation in the magnitude of $Z_{out}$ with increasing frequency, f, in the circuit shown below, is best represented by
+
+      ![Voltage follower: Vin at the + input, output tied to the − input](fig:q-gate2022-q36)
+
+      ![Four plots of log|Zout| against log f](fig:q-gate2022-q36-2)
+    options:
+      - {label: A, md: '(A) constant at all frequencies'}
+      - {label: B, md: '(B) rising all the time'}
+      - {label: C, md: '(C) low and constant, then rising, then constant at a higher value', correct: true}
+      - {label: D, md: '(D) high and constant, then falling, then constant at a lower value'}
+    solution: |
+      **Idea used:** voltage feedback divides the output impedance by $1 + A\beta$. Here $\beta = 1$: $Z_{out} = \dfrac{Z_o}{1 + A(f)}$.
+
+      1. **Low frequency:** A is very large and constant. $Z_{out}$ is very small and constant.
+      2. **Middle:** A falls by 20 dB per decade above its corner frequency. So $Z_{out}$ rises.
+      3. **Very high frequency:** A is almost 0. No feedback is left. $Z_{out} = Z_o$, constant again.
+
+      **Answer: (C).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-basics
+    key_note: 'The PDF prints the denominator as s² + 0.1s + 10, which fits none of the options. The official answer (A) needs s² + 0.1s + 100. The solution says so.'
+    stem: |
+      An LTI system is shown in the figure where $G(s) = \dfrac{100}{s^2 + 0.1s + 10}$ (the paper prints 10 as the last term; it must be read as **100**, see the solution).
+
+      The steady state output of the system, to the input $r(t)$, is given as $y(t) = a + b\sin(10t + \theta)$. The values of 'a' and 'b' will be
+
+      ![Input r(t) = 1 + 0.1 sin(10t) goes through G(s) and gives y(t)](fig:q-gate2022-q37)
+    options:
+      - {label: A, md: '$a = 1, b = 10$', correct: true}
+      - {label: B, md: '$a = 10, b = 1$'}
+      - {label: C, md: '$a = 1, b = 100$'}
+      - {label: D, md: '$a = 100, b = 1$'}
+    solution: |
+      **Idea used:** in steady state each part of the input is multiplied by the gain at its own frequency.
+
+      **With the denominator $s^2 + 0.1s + 100$:**
+
+      1. Constant part ($\omega = 0$): $G(0) = \dfrac{100}{100} = 1$. So $a = 1 \times 1 = 1$.
+      2. Sine part ($\omega = 10$): $(j10)^2 = -100$. This cancels the +100. $G(j10) = \dfrac{100}{j1}$, size 100.
+      3. $b = 0.1 \times 100 = 10$.
+
+      **About the misprint:** with 10 as printed, $a = \dfrac{100}{10} = 10$ and $b = 0.1 \times \dfrac{100}{90} = 0.11$. No option has these values. The official answer is (A), so the paper meant 100: the sine is then exactly at the resonance of the system.
+
+      **Answer: (A).**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ct5-nyquist
+    stem: |
+      The open loop transfer function of a unity gain negative feedback system is given as $G(s) = \dfrac{1}{s(s + 1)}$.
+
+      The Nyquist contour in the $s$-plane encloses the entire right half plane and a small neighbourhood around the origin in the left half plane, as shown in the figure below. The number of encirclements of the point $(-1 + j0)$ by the Nyquist plot of $G(s)$,
+      corresponding to the Nyquist contour, is denoted as $N$. Then $N$ equals to
+
+      ![Nyquist contour: up the imaginary axis, passing the origin on its left side, and closing by a large half circle on the right](fig:q-gate2022-q38)
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '1', correct: true}
+      - {label: C, md: '2'}
+      - {label: D, md: '3'}
+    solution: |
+      **Idea used:** encirclements = difference between the poles and the zeros of $1 + G(s)$ inside the contour: $|N| = |P - Z|$.
+
+      1. Poles of G: $s = 0$ and $s = -1$.
+      2. The contour goes around the origin on the **left** side. So the pole at $s = 0$ is **inside**: $P = 1$. (The pole at $-1$ is outside.)
+      3. Zeros of $1 + G$: $s^2 + s + 1 = 0$. Both roots are in the left half plane: $Z = 0$.
+      4. $N = P - Z = 1$ (counter-clockwise).
+
+      **Trap:** the usual contour leaves the pole at the origin outside. Then $P = 0$ and $N = 0$. The closed loop is stable in both cases.
+
+      **Answer: (B).**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct2-second-order
+    stem: |
+      The damping ratio and undamped natural frequency of a closed loop system as shown in the figure, are denoted as ζ and $\omega_n$, respectively. The values of ζ and $\omega_n$ are
+
+      ![Two blocks 10/s in series. Unity feedback around the first block, and unity feedback around everything](fig:q-gate2022-q39)
+    options:
+      - {label: A, md: '$\zeta = 0.5$ and $\omega_n = 10$ rad/s', correct: true}
+      - {label: B, md: '$\zeta = 0.1$ and $\omega_n = 10$ rad/s'}
+      - {label: C, md: '$\zeta = 0.707$ and $\omega_n = 10$ rad/s'}
+      - {label: D, md: '$\zeta = 0.707$ and $\omega_n = 100$ rad/s'}
+    solution: |
+      **Idea used:** solve the inner loop first, then the outer loop.
+
+      1. Inner loop: $\dfrac{10/s}{1 + 10/s} = \dfrac{10}{s + 10}$.
+      2. Forward path: $\dfrac{10}{s + 10} \times \dfrac{10}{s} = \dfrac{100}{s^2 + 10s}$.
+      3. Outer loop: $\dfrac{100}{s^2 + 10s + 100}$.
+      4. $\omega_n = \sqrt{100} = 10$ rad/s. $2\zeta\omega_n = 10$, so $\zeta = 0.5$.
+
+      **Answer: (A).**
+  - n: 43
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps10-eld
+    stem: |
+      The fuel cost functions in rupees/hour for two 600 MW thermal power plants are given by
+
+      Plant 1: $C_1 = 350 + 6P_1 + 0.004P_1^2$
+
+      Plant 2: $C_2 = 450 + aP_2 + 0.003P_2^2$
+
+      where $P_1$ and $P_2$ are power generated by plant 1 and plant 2, respectively, in MW and $a$ is constant. The incremental cost of power (λ) is 8 rupees per MWh. The two thermal power plants together meet a total power demand of 550 MW. The optimal generation of
+      plant 1 and plant 2 in MW, respectively, are
+    options:
+      - {label: A, md: '200, 350'}
+      - {label: B, md: '250, 300', correct: true}
+      - {label: C, md: '325, 225'}
+      - {label: D, md: '350, 200'}
+    solution: |
+      **Idea used:** at the best sharing, the incremental cost of each plant equals λ.
+
+      1. Plant 1: $\dfrac{dC_1}{dP_1} = 6 + 0.008P_1 = 8$.
+      2. $P_1 = \dfrac{2}{0.008} = 250$ MW.
+      3. $P_2 = 550 - 250 = 300$ MW.
+
+      **Note:** the unknown $a$ is not needed. It comes out as $8 - 0.006 \times 300 = 6.2$.
+
+      **Answer: (B).**
+  - n: 44
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    stem: |
+      The current gain ($I_{out}/I_{in}$) in the circuit with an ideal current amplifier given below is
+
+      ![Current source Iin takes current from the − input to ground. Cf from the output to the − input. The output drives Cc to ground with the current Iout](fig:q-gate2022-q44)
+    options:
+      - {label: A, md: '$\dfrac{C_f}{C_c}$'}
+      - {label: B, md: '$\dfrac{-C_f}{C_c}$'}
+      - {label: C, md: '$\dfrac{C_c}{C_f}$', correct: true}
+      - {label: D, md: '$\dfrac{-C_c}{C_f}$'}
+    solution: |
+      **Idea used:** the − input is at 0 V and takes no current. So $I_{in}$ must come through $C_f$ from the output.
+
+      1. $I_{in}$ flows from the output, through $C_f$, to the − input: $V_{out} - 0 = \dfrac{I_{in}}{sC_f}$. It is positive.
+      2. $C_c$ is between the output and ground: $I_{out} = sC_cV_{out}$.
+      3. $I_{out} = sC_c \times \dfrac{I_{in}}{sC_f} = \dfrac{C_c}{C_f}I_{in}$.
+
+      **Trap:** look at the arrow of $I_{in}$. It goes **down** to ground. If it pushed current into the − input, the sign would be minus: (D).
+
+      **Answer: (C).**
+  - n: 45
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ef4-maxwell
+    stem: |
+      If the magnetic field intensity (**H**) in a conducting region is given by the expression, $\mathbf H = x^2\hat i + x^2y^2\hat j + x^2y^2z^2\hat k$ A/m. The magnitude of the current density, in A/m², at $x = 1$ m, $y = 2$ m, and $z = 1$ m, is
+    options:
+      - {label: A, md: '8'}
+      - {label: B, md: '12', correct: true}
+      - {label: C, md: '16'}
+      - {label: D, md: '20'}
+    solution: |
+      **Idea used:** $\vec J = \nabla \times \vec H$ (Ampere's law for steady currents).
+
+      1. $J_x = \dfrac{\partial H_z}{\partial y} - \dfrac{\partial H_y}{\partial z} = 2x^2yz^2 - 0 = 4$.
+      2. $J_y = \dfrac{\partial H_x}{\partial z} - \dfrac{\partial H_z}{\partial x} = 0 - 2xy^2z^2 = -8$.
+      3. $J_z = \dfrac{\partial H_y}{\partial x} - \dfrac{\partial H_x}{\partial y} = 2xy^2 - 0 = 8$.
+      4. $|J| = \sqrt{4^2 + 8^2 + 8^2} = \sqrt{144} = 12$ A/m².
+
+      **Without a calculator:** $4(1, 2, 2)$, and $\sqrt{1 + 4 + 4} = 3$. So $4 \times 3 = 12$.
+
+      **Answer: (B).**
+  - n: 46
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg5-lti-response
+    stem: |
+      Let a causal LTI system be governed by the following differential equation $y(t) + \dfrac{1}{4}\dfrac{dy}{dt} = 2x(t)$, where $x(t)$ and $y(t)$ are the input and output respectively. Its impulse response is
+    options:
+      - {label: A, md: '$2e^{-\frac{1}{4}t}u(t)$'}
+      - {label: B, md: '$2e^{-4t}u(t)$'}
+      - {label: C, md: '$8e^{-\frac{1}{4}t}u(t)$'}
+      - {label: D, md: '$8e^{-4t}u(t)$', correct: true}
+    solution: |
+      **Idea used:** take the Laplace transform. $H(s) = \dfrac{Y}{X}$, then invert.
+
+      1. $Y\left(1 + \dfrac{s}{4}\right) = 2X$.
+      2. $H(s) = \dfrac{2}{1 + s/4} = \dfrac{8}{s + 4}$.
+      3. $h(t) = 8e^{-4t}u(t)$.
+
+      **Quick check:** the area of $h(t)$ is $\dfrac{8}{4} = 2$. This is the DC gain, as in the equation.
+
+      **Answer: (D).**
+  - n: 47
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: sg4-filters
+    stem: |
+      Let an input $x(t) = 2\sin(10\pi t) + 5\cos(15\pi t) + 7\sin(42\pi t) + 4\cos(45\pi t)$ is passed through an LTI system having an impulse response, $h(t) = 2\left(\dfrac{\sin(10\pi t)}{\pi t}\right)\cos(40\pi t)$. The output of the system is
+    options:
+      - {label: A, md: '$2\sin(10\pi t) + 5\cos(15\pi t)$'}
+      - {label: B, md: '$5\cos(15\pi t) + 7\sin(42\pi t)$'}
+      - {label: C, md: '$7\sin(42\pi t) + 4\cos(45\pi t)$', correct: true}
+      - {label: D, md: '$2\sin(10\pi t) + 4\cos(45\pi t)$'}
+    solution: |
+      **Idea used:** $\dfrac{\sin(Wt)}{\pi t}$ is an ideal low pass filter (gain 1, cut-off W). Multiplying it by $2\cos(\omega_0t)$ moves it to $\pm\omega_0$ with gain 1.
+
+      1. Low pass: from $-10\pi$ to $10\pi$.
+      2. Moved to $40\pi$: it passes from $30\pi$ to $50\pi$ rad/s.
+      3. The input has $10\pi$, $15\pi$, $42\pi$, $45\pi$. Only $42\pi$ and $45\pi$ are in the band.
+      4. $y(t) = 7\sin(42\pi t) + 4\cos(45\pi t)$.
+
+      **Answer: (C).**
+  - n: 49
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: sg6-dtft
+    stem: |
+      The discrete time Fourier series representation of a signal $x[n]$ with period $N$ is written as $x[n] = \sum_{k=0}^{N-1}a_ke^{j(2kn\pi/N)}$. A discrete time periodic signal with period $N = 3$, has the non-zero Fourier series coefficients: $a_{-3} = 2$ and $a_4 = 1$. The signal is
+    options:
+      - {label: A, md: '$2 + 2e^{-\left(j\frac{2\pi}{6}n\right)}\cos\left(\frac{2\pi}{6}n\right)$'}
+      - {label: B, md: '$1 + 2e^{\left(j\frac{2\pi}{6}n\right)}\cos\left(\frac{2\pi}{6}n\right)$', correct: true}
+      - {label: C, md: '$1 + 2e^{\left(j\frac{2\pi}{3}n\right)}\cos\left(\frac{2\pi}{6}n\right)$'}
+      - {label: D, md: '$2 + 2e^{\left(j\frac{2\pi}{6}n\right)}\cos\left(\frac{2\pi}{6}n\right)$'}
+    solution: |
+      **Idea used:** the coefficients repeat with period N: $a_{k+N} = a_k$.
+
+      1. $a_{-3} = a_0 = 2$. $a_4 = a_1 = 1$. $a_2 = 0$.
+      2. $x[n] = 2 + e^{j2\pi n/3}$.
+      3. Write $\theta = \dfrac{2\pi n}{6}$. Then $e^{j2\pi n/3} = e^{j2\theta}$.
+      4. $1 + e^{j2\theta} = e^{j\theta}(e^{-j\theta} + e^{j\theta}) = 2e^{j\theta}\cos\theta$.
+      5. $x[n] = 1 + (1 + e^{j2\theta}) = 1 + 2e^{j\theta}\cos\theta$.
+
+      **Quick test:** at $n = 0$ the signal is $2 + 1 = 3$. (A) and (D) give 4. Then (B) or (C).
+
+      **Answer: (B).**
+  - n: 53
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ef2-conductors
+    stem: |
+      As shown in the figure below, two concentric conducting spherical shells, centered at $r = 0$ and having radii $r = c$ and $r = d$ are maintained at potentials such that the potential $V(r)$ at $r = c$ is $V_1$ and $V(r)$ at $r = d$ is $V_2$. Assume that $V(r)$ depends only on $r$, where $r$ is
+      the radial distance. The expression for $V(r)$ in the region between $r = c$ and $r = d$ is
+
+      ![Two concentric spheres: the inner one of radius c at V1, the outer one of radius d at V2](fig:q-gate2022-q53)
+    options:
+      - {label: A, md: '$V(r) = \dfrac{cd(V_2 - V_1)}{(d - c)r} - \dfrac{V_1c + V_2d - 2V_1d}{d - c}$'}
+      - {label: B, md: '$V(r) = \dfrac{cd(V_1 - V_2)}{(d - c)r} + \dfrac{V_2d - V_1c}{d - c}$', correct: true}
+      - {label: C, md: '$V(r) = \dfrac{cd(V_1 - V_2)}{(d - c)r} - \dfrac{V_1c - V_2c}{d - c}$'}
+      - {label: D, md: '$V(r) = \dfrac{cd(V_2 - V_1)}{(d - c)r} - \dfrac{V_2c - V_1c}{d - c}$'}
+    solution: |
+      **Idea used:** between the shells there is no charge. For a sphere: $V(r) = \dfrac{A}{r} + B$.
+
+      1. $\dfrac{A}{c} + B = V_1$ and $\dfrac{A}{d} + B = V_2$.
+      2. Subtract: $A\left(\dfrac{1}{c} - \dfrac{1}{d}\right) = V_1 - V_2$. So $A = \dfrac{cd(V_1 - V_2)}{d - c}$.
+      3. $B = V_2 - \dfrac{A}{d} = V_2 - \dfrac{c(V_1 - V_2)}{d - c} = \dfrac{V_2d - V_1c}{d - c}$.
+
+      **Quick test by substitution:** put $V_2 = 0$ and $r = d$. The answer must be 0. (B): $\dfrac{cV_1}{d - c} - \dfrac{cV_1}{d - c} = 0$. For $r = c$: $\dfrac{dV_1 - cV_1}{d - c} = V_1$. Correct.
+
+      **Answer: (B).**
+  - n: 55
+    marks: 2
+    type: NAT
+    nat: {min: 98, max: 102}
+    difficulty: 2
+    topic: ec4-dependent
+    stem: |
+      In the circuit shown below, the magnitude of the voltage $V_1$ in volts, across the 8 kΩ resistor is ______________. (round off to nearest integer)
+
+      ![75 V, 2 kΩ carrying I, dependent source 0.5 V1, then a wire to the return line. On the right a dependent current source I feeds 8 kΩ, with the voltage V1](fig:q-gate2022-q55)
+    options:
+      - {label: A, md: '50'}
+      - {label: B, md: '75'}
+      - {label: C, md: '100', correct: true}
+      - {label: D, md: '200'}
+    solution: |
+      **Idea used:** the wire in the middle separates the circuit into two loops. They are linked only by $I$ and $V_1$.
+
+      1. Right loop: $V_1 = 8I$ (I in mA, V in volts).
+      2. Left loop: $75 = 2I + 0.5V_1 = 2I + 4I = 6I$.
+      3. $I = 12.5$ mA.
+      4. $V_1 = 8 \times 12.5 = 100$ V.
+
+      **Answer: 100 V** (official range 98 to 102).
+  - n: 56
+    marks: 2
+    type: NAT
+    nat: {min: 198, max: 202}
+    difficulty: 2
+    topic: ps11-lfc
+    key_note: 'The official key also accepts 188 to 192. The standard droop formula gives 200.'
+    stem: |
+      Two generating units rated for 250 MW and 400 MW have governor speed regulations of 6% and 6.4%, respectively, from no load to full load. Both the generating units are operating in parallel to share a load of 500 MW. Assuming free governor action, the load
+      shared in MW, by the 250 MW generating unit is _________. (round off to nearest integer)
+    options:
+      - {label: A, md: '192'}
+      - {label: B, md: '200', correct: true}
+      - {label: C, md: '250'}
+      - {label: D, md: '300'}
+    solution: |
+      **Idea used:** both units have the same frequency. So their frequency drops are equal: $\dfrac{P_1}{250} \times 6 = \dfrac{P_2}{400} \times 6.4$.
+
+      1. $0.024P_1 = 0.016P_2$, so $P_2 = 1.5P_1$.
+      2. $P_1 + P_2 = 2.5P_1 = 500$.
+      3. $P_1 = 200$ MW, $P_2 = 300$ MW.
+
+      **Trap:** (A) 192 shares the load in the ratio of the ratings only ($500 \times 250/650$). That is right only when the two regulations are equal.
+
+      **Note:** the official key accepts 188 to 192 or 198 to 202.
+
+      **Answer: 200 MW.**
+  - n: 57
+    marks: 2
+    type: NAT
+    nat: {min: 74, max: 76}
+    difficulty: 2
+    topic: ps12-swing
+    stem: |
+      A 20 MVA, 11.2 kV, 4-pole, 50 Hz alternator has an inertia constant of 15 MJ/MVA. If the input and output powers of the alternator are 15 MW and 10 MW, respectively, the angular acceleration in mechanical degree/s² is __________. (round off to nearest integer)
+    options:
+      - {label: A, md: '37.5'}
+      - {label: B, md: '75', correct: true}
+      - {label: C, md: '150'}
+      - {label: D, md: '300'}
+    solution: |
+      **Idea used:** swing equation: $M\alpha = P_m - P_e$, with $M = \dfrac{GH}{180f}$ in MJ·s per electrical degree.
+
+      1. $M = \dfrac{20 \times 15}{180 \times 50} = \dfrac{300}{9000} = \dfrac{1}{30}$.
+      2. $\alpha = \dfrac{15 - 10}{1/30} = 150$ electrical degrees/s².
+      3. Mechanical degrees = electrical degrees ÷ pole pairs: $\dfrac{150}{2} = 75$.
+
+      **Trap:** (C) 150 is in electrical degrees.
+
+      **Answer: 75** (official range 74 to 76).
+  - n: 62
+    marks: 2
+    type: NAT
+    nat: {min: 480, max: 485}
+    difficulty: 2
+    topic: em2-starting-control-braking
+    stem: |
+      A 280 V, separately excited DC motor with armature resistance of 1 Ω and constant field excitation drives a load. The load torque is proportional to the speed. The motor draws a current of 30 A when running at a speed of 1000 rpm. Neglect frictional losses in
+      the motor. The speed, in rpm, at which the motor will run, if an additional resistance of value 10 Ω is connected in series with the armature, is __________. (round off to nearest integer)
+    options:
+      - {label: A, md: '400'}
+      - {label: B, md: '483', correct: true}
+      - {label: C, md: '520'}
+      - {label: D, md: '700'}
+    solution: |
+      **Idea used:** constant field: torque ∝ $I_a$ and emf ∝ speed. Load torque ∝ speed. So $I_a$ ∝ speed too.
+
+      1. At 1000 rpm: $E = 280 - 30 \times 1 = 250$ V.
+      2. Let the new speed be $1000n$ rpm. Then $E = 250n$ and $I_a = 30n$.
+      3. New resistance: $1 + 10 = 11$ Ω.
+      4. $280 = 250n + 30n \times 11 = 580n$.
+      5. $n = \dfrac{280}{580} = 0.483$. Speed: 483 rpm.
+
+      **Trap:** the current does not stay at 30 A. (With 30 A the emf would be negative.)
+
+      **Answer: 483 rpm** (official range 480 to 485).
+  - n: 64
+    marks: 2
+    type: NAT
+    nat: {min: 240, max: 248}
+    difficulty: 3
+    topic: em9-v-curves
+    stem: |
+      A star-connected 3-phase, 400 V, 50 kVA, 50 Hz synchronous motor has a synchronous reactance of 1 ohm per phase with negligible armature resistance. The shaft load on the motor is 10 kW while the power factor is 0.8 leading. The loss in the motor is 2 kW. The
+      magnitude of the per phase excitation emf of the motor, in volts, is ___________. (round off to nearest integer)
+    options:
+      - {label: A, md: '219'}
+      - {label: B, md: '244', correct: true}
+      - {label: C, md: '253'}
+      - {label: D, md: '400'}
+    solution: |
+      **Idea used:** motor: $\vec E = \vec V - jX_s\vec I$. With a leading current E becomes larger than V.
+
+      1. Electrical input: $10 + 2 = 12$ kW.
+      2. $I = \dfrac{12000}{\sqrt3 \times 400 \times 0.8} = 21.65$ A.
+      3. $V = \dfrac{400}{\sqrt3} = 230.9$ V. Drop: $IX_s = 21.65$ V.
+      4. $E^2 = (V\cos\phi)^2 + (V\sin\phi + IX_s)^2$ for a leading motor.
+      5. $V\cos\phi = 184.8$. $V\sin\phi + IX_s = 138.6 + 21.65 = 160.2$.
+      6. $E = \sqrt{184.8^2 + 160.2^2} = 244.5$ V.
+
+      **Without a calculator:** the drop is small. $E \approx V + IX_s\sin\phi = 231 + 21.65 \times 0.6 = 244$ V.
+
+      **Answer: 244.5 V** (official range 240 to 248).
+  - n: 65
+    marks: 2
+    type: NAT
+    nat: {min: 0.61, max: 0.65}
+    difficulty: 2
+    topic: em7-starting
+    stem: |
+      A 3-phase, 415 V, 4-pole, 50 Hz induction motor draws 5 times the rated current at rated voltage at starting. It is required to bring down the starting current from the supply to 2 times of the rated current using a 3-phase autotransformer. If the magnetizing
+      impedance of the induction motor and no load current of the autotransformer is neglected, then the transformation ratio of the autotransformer is given by _____________. (round off to two decimal places).
+    options:
+      - {label: A, md: '0.16'}
+      - {label: B, md: '0.40'}
+      - {label: C, md: '0.63', correct: true}
+      - {label: D, md: '0.80'}
+    solution: |
+      **Idea used:** with a tapping $x$ the motor current falls to $x$ times. The supply current is again $x$ times the motor current. So the **supply** current falls to $x^2$ times.
+
+      1. $x^2 \times 5I = 2I$.
+      2. $x = \sqrt{0.4} = 0.632$.
+
+      **Trap:** (B) 0.40 uses $x$ in place of $x^2$.
+
+      **Answer: 0.63** (official range 0.61 to 0.65).
+  - n: 1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      As you grow older, an injury to your __________ may take longer to _________.
+    options:
+      - {label: A, md: 'heel / heel'}
+      - {label: B, md: 'heal / heel'}
+      - {label: C, md: 'heal / heal'}
+      - {label: D, md: 'heel / heal', correct: true}
+    solution: |
+      **Idea used:** two words with the same sound. *Heel* = back part of the foot. *Heal* = to become healthy again.
+
+      1. An injury to a part of the body: **heel**.
+      2. It takes longer to become healthy: **heal**.
+
+      **Answer: (D) heel / heal.**
+  - n: 2
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-speed
+    stem: |
+      In a 500 m race, P and Q have speeds in the ratio of 3 : 4. Q starts the race when P has already covered 140 m.
+
+      What is the distance between P and Q (in m) when P wins the race?
+    options:
+      - {label: A, md: '20', correct: true}
+      - {label: B, md: '40'}
+      - {label: C, md: '60'}
+      - {label: D, md: '140'}
+    solution: |
+      **Idea used:** in the same time the distances are in the ratio of the speeds.
+
+      1. P still has to run $500 - 140 = 360$ m.
+      2. In this time Q runs $360 \times \dfrac{4}{3} = 480$ m.
+      3. P is at 500 m, Q at 480 m. Distance: 20 m.
+
+      **Answer: (A) 20.**
+  - n: 3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      Three bells P, Q, and R are rung periodically in a school. P is rung every 20 minutes; Q is rung every 30 minutes and R is rung every 50 minutes.
+
+      If all the three bells are rung at 12:00 PM, when will the three bells ring together again the next time?
+    options:
+      - {label: A, md: '5:00 PM', correct: true}
+      - {label: B, md: '5:30 PM'}
+      - {label: C, md: '6:00 PM'}
+      - {label: D, md: '6:30 PM'}
+    solution: |
+      **Idea used:** they ring together after the LCM of the three times.
+
+      1. LCM of 20, 30, 50 = 300 minutes.
+      2. 300 minutes = 5 hours. Time: 5:00 PM.
+
+      **Answer: (A) 5:00 PM.**
+  - n: 4
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-logic
+    stem: |
+      Given below are two statements and four conclusions drawn based on the statements.
+
+      Statement 1: Some bottles are cups.
+
+      Statement 2: All cups are knives.
+
+      Conclusion I: Some bottles are knives.
+
+      Conclusion II: Some knives are cups.
+
+      Conclusion III: All cups are bottles.
+
+      Conclusion IV: All knives are cups.
+
+      Which one of the following options can be logically inferred?
+    options:
+      - {label: A, md: 'Only conclusion I and conclusion II are correct', correct: true}
+      - {label: B, md: 'Only conclusion II and conclusion III are correct'}
+      - {label: C, md: 'Only conclusion II and conclusion IV are correct'}
+      - {label: D, md: 'Only conclusion III and conclusion IV are correct'}
+    solution: |
+      **Idea used:** draw circles: the circle "cups" is inside "knives". The circle "bottles" cuts "cups".
+
+      1. I: the bottles that are cups are also knives. True.
+      2. II: all cups are knives, so some knives are cups. True.
+      3. III: only *some* bottles are cups. "All cups are bottles" does not follow.
+      4. IV: "All cups are knives" cannot be turned around. Does not follow.
+
+      **Answer: (A).**
+  - n: 5
+    marks: 1
+    type: MCQ
+    difficulty: 3
+    topic: gs-re-series
+    stem: |
+      The figure below shows the front and rear view of a disc, which is shaded with identical patterns. The disc is flipped once with respect to any one of the fixed axes 1-1, 2-2 or 3-3 chosen uniformly at random.
+
+      What is the probability that the disc **DOES NOT** retain the same front and rear views after the flipping operation?
+
+      ![Front and rear view of the disc. Both show the same picture: left sector with vertical lines, right sector and bottom sector with horizontal lines. Axis 1-1 is vertical, 2-2 and 3-3 are slanted](fig:q-gate2022-q5)
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '$\frac{1}{3}$'}
+      - {label: C, md: '$\frac{2}{3}$', correct: true}
+      - {label: D, md: '1'}
+    solution: |
+      **Idea used:** flipping about the vertical axis shows exactly the rear view. Flipping about another axis shows the rear view turned by some angle.
+
+      1. **Axis 1-1 (vertical):** the rear side comes to the front, as in the rear view picture. This picture is the same as the front view. So nothing changes.
+      2. **Axis 2-2 or 3-3 (slanted):** the rear picture comes to the front but turned by 90°. The bottom sector goes to a side. The view changes.
+      3. 2 of the 3 axes change the view: $\dfrac{2}{3}$.
+
+      **Answer: (C).**
+  - n: 6
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-reading
+    stem: |
+      Altruism is the human concern for the wellbeing of others. Altruism has been shown to be motivated more by social bonding, familiarity and identification of belongingness to a group. The notion that altruism may be attributed to empathy or guilt has now been
+      rejected.
+
+      Which one of the following is the CORRECT logical inference based on the information in the above passage?
+    options:
+      - {label: A, md: 'Humans engage in altruism due to guilt but not empathy'}
+      - {label: B, md: 'Humans engage in altruism due to empathy but not guilt'}
+      - {label: C, md: 'Humans engage in altruism due to group identification but not empathy', correct: true}
+      - {label: D, md: 'Humans engage in altruism due to empathy but not familiarity'}
+    solution: |
+      **Idea used:** make two lists from the passage.
+
+      1. **Reasons that are true:** social bonding, familiarity, belonging to a group.
+      2. **Reasons that are rejected:** empathy, guilt.
+      3. (A) uses guilt, (B) and (D) use empathy: rejected.
+      4. (C) group identification (true), not empathy (rejected). Fits.
+
+      **Answer: (C).**
+  - n: 7
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: prob-counting-basics
+    stem: |
+      There are two identical dice with a single letter on each of the faces. The following six letters: Q, R, S, T, U, and V, one on each of the faces. Any of the six outcomes are equally likely.
+
+      The two dice are thrown once independently at random.
+
+      What is the probability that the outcomes on the dice were composed only of any combination of the following possible outcomes: Q, U and V?
+    options:
+      - {label: A, md: '$\frac{1}{4}$', correct: true}
+      - {label: B, md: '$\frac{3}{4}$'}
+      - {label: C, md: '$\frac{1}{6}$'}
+      - {label: D, md: '$\frac{5}{36}$'}
+    solution: |
+      **Idea used:** each dice must show one of the three letters. The dice are independent: multiply.
+
+      1. One dice: $\dfrac{3}{6} = \dfrac{1}{2}$.
+      2. Both: $\dfrac{1}{2} \times \dfrac{1}{2} = \dfrac{1}{4}$.
+
+      **Answer: (A).**
+  - n: 8
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The price of an item is 10% cheaper in an online store S compared to the price at another online store M. Store S charges ₹ 150 for delivery. There are no delivery charges for orders from the store M. A person bought the item from the store S and saved ₹ 100.
+
+      What is the price of the item at the online store S (in ₹) if there are no other charges than what is described above?
+    options:
+      - {label: A, md: '2500'}
+      - {label: B, md: '2250', correct: true}
+      - {label: C, md: '1750'}
+      - {label: D, md: '1500'}
+    solution: |
+      **Idea used:** saving = discount − delivery charge.
+
+      1. Discount $= 100 + 150 = 250$.
+      2. This is 10% of the price at M. So M: ₹ 2500.
+      3. Price at S: $2500 - 250 = 2250$.
+
+      **Trap:** (A) 2500 is the price at store M.
+
+      **Answer: (B) 2250.**
+  - n: 9
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: gs-re-logic
+    stem: |
+      The letters P, Q, R, S, T and U are to be placed one per vertex on a regular convex hexagon, but not necessarily in the same order.
+
+      Consider the following statements:
+
+      - The line segment joining R and S is longer than the line segment joining P and Q.
+      - The line segment joining R and S is perpendicular to the line segment joining P and Q.
+      - The line segment joining R and U is parallel to the line segment joining T and Q.
+
+      Based on the above statements, which one of the following options is CORRECT?
+    options:
+      - {label: A, md: 'The line segment joining R and T is parallel to the line segment joining Q and S', correct: true}
+      - {label: B, md: 'The line segment joining T and Q is parallel to the line joining P and U'}
+      - {label: C, md: 'The line segment joining R and P is perpendicular to the line segment joining U and Q'}
+      - {label: D, md: 'The line segment joining Q and S is perpendicular to the line segment joining R and P'}
+    solution: |
+      **Idea used:** a hexagon has three kinds of lines: side, short diagonal, long diagonal. Number the corners 1 to 6 in order.
+
+      1. RS is longer than PQ and at a right angle to it. A long diagonal is at a right angle to a **short** diagonal. So RS is a long diagonal and PQ is a short diagonal.
+      2. Take R = 1 and S = 4. The short diagonals at a right angle to it are 2-6 and 3-5.
+      3. The other corners are for T and U. RU must be parallel to TQ.
+      4. Try Q = 3, P = 5. Left: 2 and 6. If U = 6 and T = 2: RU is the side 1-6, TQ is the side 2-3. They are not parallel (1-6 is parallel to 3-4). If U = 2 and T = 6: RU is the side 1-2, TQ is the long diagonal 6-3. A long diagonal 3-6 **is** parallel to the side 1-2. This works.
+      5. So: R 1, U 2, Q 3, S 4, P 5, T 6.
+      6. (A) RT is the side 1-6 and QS is the side 3-4: opposite sides, parallel. Correct.
+      7. (With Q = 2 or 6 the third statement cannot hold. Q = 5 gives the mirror image of this order.)
+
+      **Answer: (A).**
+  - n: 10
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-directions
+    stem: |
+      An ant is at the bottom-left corner of a grid (point P) as shown above. It aims to move to the top-right corner of the grid. The ant moves only along the lines marked in the grid such that the current distance to the top-right corner strictly decreases.
+
+      Which one of the following is a part of a possible trajectory of the ant during the movement?
+
+      ![Grid of 4 by 4 squares with P at the bottom left corner](fig:q-gate2022-q10)
+
+      ![Four paths starting at P](fig:q-gate2022-q10-2)
+    options:
+      - {label: A, md: '(A)'}
+      - {label: B, md: '(B)'}
+      - {label: C, md: '(C)', correct: true}
+      - {label: D, md: '(D)'}
+    solution: |
+      **Idea used:** the distance to the top-right corner must get smaller at every moment. So the ant may only go **right** or **up**.
+
+      1. (A) and (B) have a part that goes down at the end, and two lines leaving P.
+      2. (D) is a closed square: the ant would come back.
+      3. (C) goes up, right, up, right. Always allowed.
+
+      **Answer: (C).**

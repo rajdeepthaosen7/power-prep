@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="409" viewBox="-98.5 -201.6 371.4 225.6" font-family="sans-serif">
+<polyline points="0.0,-0.0 0.0,-41.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-69.2 0.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-55.2" r="14.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="0.0" y="-57.7" font-size="13" text-anchor="middle" fill="currentColor">+</text>
+<text x="0.0" y="-43.7" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+<text x="-25.0" y="-50.7" font-size="13" text-anchor="end" fill="currentColor">V<tspan dy="4" font-size="10">i</tspan><tspan dy="-4">&#8203;</tspan> = 1 mV</text>
+<polyline points="0.0,-110.4 30.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="62.0,-110.4 92.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="30.0,-110.4 32.7,-116.4 38.0,-104.4 43.3,-116.4 48.7,-104.4 54.0,-116.4 59.3,-104.4 62.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="46.0" y="-120.9" font-size="13" text-anchor="middle" fill="currentColor">1 kΩ</text>
+<polyline points="92.0,-110.4 119.6,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="133.4,-128.8 193.2,-92.0 133.4,-55.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="119.6,-110.4 133.4,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="142.4" y="-105.9" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+<polyline points="119.6,-73.6 133.4,-73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="142.4" y="-69.1" font-size="13" text-anchor="middle" fill="currentColor">+</text>
+<text x="154.1" y="-87.5" font-size="13" text-anchor="middle" fill="currentColor">A</text>
+<polyline points="119.6,-73.6 105.8,-73.6 105.8,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-110.4 101.2,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-165.6 151.1,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="157.1,-165.6 207.0,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="151.1,-176.6 151.1,-154.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="157.1,-176.6 157.1,-154.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="154.1" y="-182.1" font-size="13" text-anchor="middle" fill="currentColor">1 μF</text>
+<polyline points="207.0,-165.6 207.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="193.2,-92.0 248.4,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="248.4" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="248.4" cy="-0.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="257.6" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">V<tspan dy="4" font-size="10">o</tspan><tspan dy="-4">&#8203;</tspan></text>
+<polyline points="0.0,-0.0 248.4,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="55.2,-0.0 55.2,8.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="45.2,8.0 65.2,8.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="49.2,12.0 61.2,12.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="52.2,16.0 58.2,16.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="101.2" cy="-110.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="207.0" cy="-92.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="105.8" cy="-0.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="55.2" cy="-0.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+</svg>

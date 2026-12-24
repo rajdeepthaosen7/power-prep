@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="261" viewBox="-24.3 -107.0 237.2 122.0" font-family="sans-serif">
+<circle cx="0.0" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="-9.0" y="-87.5" font-size="13" text-anchor="end" fill="currentColor">A</text>
+<circle cx="0.0" cy="-0.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="-9.0" y="4.5" font-size="13" text-anchor="end" fill="currentColor">B</text>
+<polyline points="0.0,-92.0 73.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="73.6,-92.0 73.6,-64.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="73.6,-28.0 73.6,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 73.6 -64.0 C 84.6 -63.1 84.6 -55.9 73.6 -55.0 C 84.6 -54.1 84.6 -46.9 73.6 -46.0 C 84.6 -45.1 84.6 -37.9 73.6 -37.0 C 84.6 -36.1 84.6 -28.9 73.6 -28.0 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-0.0 73.6,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="92.0,-87.4 92.0,-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="96.6,-87.4 96.6,-4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="115.0,-0.0 115.0,-28.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="115.0,-64.0 115.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 115.0 -28.0 C 104.0 -28.9 104.0 -36.1 115.0 -37.0 C 104.0 -37.9 104.0 -45.1 115.0 -46.0 C 104.0 -46.9 104.0 -54.1 115.0 -55.0 C 104.0 -55.9 104.0 -63.1 115.0 -64.0 " fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="115.0,-92.0 188.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="115.0,-0.0 188.6,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="188.6" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="197.6" y="-87.5" font-size="13" text-anchor="start" fill="currentColor">C</text>
+<circle cx="188.6" cy="-0.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="197.6" y="4.5" font-size="13" text-anchor="start" fill="currentColor">D</text>
+<circle cx="62.1" cy="-80.5" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="126.5" cy="-80.5" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<text x="36.8" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">Coil 1</text>
+<text x="151.8" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">Coil 2</text>
+</svg>

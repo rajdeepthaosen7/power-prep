@@ -1,0 +1,846 @@
+# GATE EE 2017 Set 1 (11 Feb, Session 1). Source: GATE_EE_2017_Set-1.pdf in sources-public/gate-ee. The answers and
+# answer ranges are the official key printed after the paper in that PDF.
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). Q56 to Q65 are General Aptitude.
+# Q16 is not written: GATE gave marks to all, because the signal in it is not periodic (see content/bank/bank.yml).
+paper: {source: GATE-2017_1, q_prefix: "", key_prefix: gate2017-s1, title: "GATE EE 2017, Set 1"}
+questions:
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec10-parameters
+    stem: |
+      Two passive two-port networks are connected in cascade as shown in figure. A voltage source is connected at port 1.
+
+      ![Source V1 at port 1, two-port network 1, port 2 with V2 and I2, two-port network 2, port 3 with V3 and I3 leaving](fig:q-gate2017-s1-q29)
+
+      Given
+
+      $V_1 = A_1V_2 + B_1I_2$
+
+      $I_1 = C_1V_2 + D_1I_2$
+
+      $V_2 = A_2V_3 + B_2I_3$
+
+      $I_2 = C_2V_3 + D_2I_3$
+
+      $A_1, B_1, C_1, D_1, A_2, B_2, C_2$, and $D_2$ are the generalized circuit constants. If the Thevenin equivalent circuit at port 3 consists of a voltage source $V_T$ and an impedance $Z_T$, connected in series, then
+    options:
+      - {label: A, md: '$V_T = \dfrac{V_1}{A_1A_2},\ Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1A_2 + B_1C_2}$'}
+      - {label: B, md: '$V_T = \dfrac{V_1}{A_1A_2 + B_1C_2},\ Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1A_2}$'}
+      - {label: C, md: '$V_T = \dfrac{V_1}{A_1 + A_2},\ Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1 + A_2}$'}
+      - {label: D, md: '$V_T = \dfrac{V_1}{A_1A_2 + B_1C_2},\ Z_T = \dfrac{A_1B_2 + B_1D_2}{A_1A_2 + B_1C_2}$', correct: true}
+    solution: |
+      **Idea used:** for cascaded networks the ABCD matrices are multiplied. Then use open circuit for $V_T$ and short circuit for $Z_T$.
+
+      1. $V_1 = AV_3 + BI_3$, with $A = A_1A_2 + B_1C_2$ and $B = A_1B_2 + B_1D_2$ (first row × columns).
+      2. Open port 3 ($I_3 = 0$): $V_1 = AV_3$, so $V_T = \dfrac{V_1}{A}$.
+      3. Short port 3 ($V_3 = 0$): $I_{sc} = \dfrac{V_1}{B}$.
+      4. $Z_T = \dfrac{V_T}{I_{sc}} = \dfrac{B}{A}$.
+
+      **Remember:** for any ABCD network fed by a source $V_1$: $V_T = V_1/A$ and $Z_T = B/A$. Both have the same denominator. Only (C) and (D) do, and (C) has no product.
+
+      **Answer: (D).**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg5-lti-response
+    stem: |
+      Let a causal LTI system be characterized by the following differential equation, with initial rest condition
+
+      $$\frac{d^2y}{dt^2} + 7\frac{dy}{dt} + 10y(t) = 4x(t) + 5\frac{dx(t)}{dt}$$
+
+      where, $x(t)$ and $y(t)$ are the input and output respectively. The impulse response of the system is ($u(t)$ is the unit step function)
+    options:
+      - {label: A, md: '$2e^{-2t}u(t) - 7e^{-5t}u(t)$'}
+      - {label: B, md: '$-2e^{-2t}u(t) + 7e^{-5t}u(t)$', correct: true}
+      - {label: C, md: '$7e^{-2t}u(t) - 2e^{-5t}u(t)$'}
+      - {label: D, md: '$-7e^{-2t}u(t) + 2e^{-5t}u(t)$'}
+    solution: |
+      **Idea used:** write the transfer function, then partial fractions.
+
+      1. $H(s) = \dfrac{5s + 4}{s^2 + 7s + 10} = \dfrac{5s + 4}{(s + 2)(s + 5)}$.
+      2. At $s = -2$: $\dfrac{-10 + 4}{-2 + 5} = \dfrac{-6}{3} = -2$.
+      3. At $s = -5$: $\dfrac{-25 + 4}{-5 + 2} = \dfrac{-21}{-3} = 7$.
+      4. $h(t) = -2e^{-2t}u(t) + 7e^{-5t}u(t)$.
+
+      **Quick way:** $h(0^+) = \lim sH(s) = 5$. $-2 + 7 = 5$ and $7 - 2 = 5$, so (B) or (C). Then one coefficient (step 2) decides.
+
+      **Answer: (B).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: sg3-series
+    stem: |
+      Let the signal
+
+      $$x(t) = \sum_{k=-\infty}^{+\infty}(-1)^k\delta\left(t - \frac{k}{2000}\right)$$
+
+      be passed through an LTI system with frequency response $H(\omega)$, as given in the figure below
+
+      ![Ideal low pass filter: H(ω) = 1 from −5000π to 5000π](fig:q-gate2017-s1-q31)
+
+      The Fourier series representation of the output is given as
+    options:
+      - {label: A, md: '$4000 + 4000\cos(2000\pi t) + 4000\cos(4000\pi t)$'}
+      - {label: B, md: '$2000 + 2000\cos(2000\pi t) + 2000\cos(4000\pi t)$'}
+      - {label: C, md: '$4000\cos(2000\pi t)$', correct: true}
+      - {label: D, md: '$2000\cos(2000\pi t)$'}
+    solution: |
+      **Idea used:** find the period and the harmonics of the impulse train. Then keep only those below $5000\pi$.
+
+      1. The impulses alternate +1, −1. The pattern repeats after two of them: $T = \dfrac{2}{2000} = \dfrac{1}{1000}$ s. $\omega_0 = 2000\pi$.
+      2. Coefficients: in one period there is +1 at 0 and −1 at $T/2$: $c_k = \dfrac{1}{T}\left(1 - e^{-jk\pi}\right)$.
+      3. Even $k$ (also $k = 0$): 0. Odd $k$: $\dfrac{2}{T} = 2000$.
+      4. Harmonics present: $2000\pi$, $6000\pi$, ... Only $2000\pi$ passes the filter.
+      5. Output: $2000e^{j2000\pi t} + 2000e^{-j2000\pi t} = 4000\cos(2000\pi t)$.
+
+      **Quick elimination:** the average of +1, −1 is zero, so there is no constant: (A) and (B) are out.
+
+      **Answer: (C).**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct1-signal-flow-graphs
+    stem: |
+      In the system whose signal flow graph is shown in the figure, $U_1(s)$ and $U_2(s)$ are inputs. The transfer function $\dfrac{Y(s)}{U_1(s)}$ is
+
+      ![Signal flow graph: U1 to a node with gain 1, then 1/L, 1/s, k1, 1/J, 1/s, then 1 to Y. A branch −R goes back from after the first 1/s to the first node. A branch −k2 goes back from after the second 1/s to the first node. U2 enters with −1 before the second 1/s](fig:q-gate2017-s1-q32)
+    options:
+      - {label: A, md: '$\dfrac{k_1}{JLs^2 + JRs + k_1k_2}$', correct: true}
+      - {label: B, md: '$\dfrac{k_1}{JLs^2 - JRs - k_1k_2}$'}
+      - {label: C, md: '$\dfrac{k_1 - U_2(R + sL)}{JLs^2 + (JR - U_2L)s + k_1k_2 - U_2R}$'}
+      - {label: D, md: '$\dfrac{k_1 - U_2(sL - R)}{JLs^2 - (JR + U_2L)s - k_1k_2 + U_2R}$'}
+    solution: |
+      **Idea used:** put $U_2 = 0$ and use Mason's rule. (It is a DC motor: U₁ = voltage, U₂ = load torque.)
+
+      1. Forward path: $\dfrac{1}{L} \cdot \dfrac{1}{s} \cdot k_1 \cdot \dfrac{1}{J} \cdot \dfrac{1}{s} = \dfrac{k_1}{JLs^2}$.
+      2. Loop 1: $-\dfrac{R}{Ls}$. Loop 2: $-\dfrac{k_1k_2}{JLs^2}$. They touch each other and the forward path.
+      3. $\dfrac{Y}{U_1} = \dfrac{k_1/JLs^2}{1 + \dfrac{R}{Ls} + \dfrac{k_1k_2}{JLs^2}}$.
+      4. Multiply by $JLs^2$: $\dfrac{k_1}{JLs^2 + JRs + k_1k_2}$.
+
+      **By elimination:** a transfer function of a linear system can never contain an input, so (C) and (D) are out. With negative feedback all signs are plus, so (B) is out.
+
+      **Answer: (A).**
+  - n: 33
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-model
+    stem: |
+      The transfer function of the system Y(s)/U(s) whose state-space equations are given below is:
+
+      $$\begin{bmatrix} \dot x_1(t) \\ \dot x_2(t) \end{bmatrix} = \begin{bmatrix} 1 & 2 \\ 2 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix} + \begin{bmatrix} 1 \\ 2 \end{bmatrix}u(t)$$
+
+      $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix}$$
+    options:
+      - {label: A, md: '$\dfrac{(s + 2)}{(s^2 - 2s - 2)}$'}
+      - {label: B, md: '$\dfrac{(s - 2)}{(s^2 + s - 4)}$'}
+      - {label: C, md: '$\dfrac{(s - 4)}{(s^2 + s - 4)}$'}
+      - {label: D, md: '$\dfrac{(s + 4)}{(s^2 - s - 4)}$', correct: true}
+    solution: |
+      **Idea used:** the denominator is $s^2 - (\text{trace})s + (\text{determinant})$.
+
+      1. Trace: $1 + 0 = 1$. Determinant: $1 \times 0 - 2 \times 2 = -4$. Denominator: $s^2 - s - 4$. Only (D) has it.
+      2. **Full working:** $sX_2 = 2X_1 + 2U$ and $(s - 1)X_1 = 2X_2 + U$.
+      3. Put $X_2$: $(s - 1)X_1 = \dfrac{4X_1 + 4U}{s} + U$.
+      4. Times $s$: $(s^2 - s - 4)X_1 = (s + 4)U$.
+
+      **Answer: (D).**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: me3-three-phase
+    stem: |
+      The load shown in the figure is supplied by a 400 V (line-to-line), 3-phase source (RYB sequence). The load is balanced and inductive, drawing 3464 VA. When the switch S is in position N, the three watt-meters W₁, W₂ and W₃ read 577.35 W each. If the switch is
+      moved to position Y, the readings of the watt-meters in watts will be:
+
+      ![Three wattmeters W1, W2, W3 in lines R, Y, B. Each pressure coil goes from its own line to a common point. The switch S joins this common point either to the neutral N or to line Y](fig:q-gate2017-s1-q34)
+    options:
+      - {label: A, md: 'W₁ = 1732 and W₂ = W₃ = 0'}
+      - {label: B, md: 'W₁ = 0, W₂ = 1732 and W₃ = 0'}
+      - {label: C, md: 'W₁ = 866, W₂ = 0, W₃ = 866'}
+      - {label: D, md: 'W₁ = W₂ = 0 and W₃ = 1732', correct: true}
+    solution: |
+      **Idea used:** in position Y all pressure coils are connected to line Y. W₂ then has no voltage. W₁ and W₃ become the well known **two-wattmeter method**.
+
+      1. Total power: $3 \times 577.35 = 1732$ W. Power factor: $\dfrac{1732}{3464} = 0.5$, so $\phi = 60^\circ$ lagging.
+      2. W₂: voltage from Y to Y = 0. It reads 0.
+      3. W₁ and W₃ together must read the total 1732 W.
+      4. Line current: $\dfrac{3464}{\sqrt3 \times 400} = 5$ A.
+      5. W₁ (voltage $V_{RY}$, current $I_R$): angle $30^\circ + 60^\circ = 90^\circ$. It reads 0.
+      6. W₃ (voltage $V_{BY}$, current $I_B$): angle $60^\circ - 30^\circ = 30^\circ$. It reads $400 \times 5 \times \cos30^\circ = 1732$ W.
+
+      **Remember:** in the two-wattmeter method one meter reads zero exactly at power factor 0.5. For a lagging load it is the meter whose voltage leads its phase voltage (here R, with $V_{RY}$).
+
+      **Answer: (D).**
+  - n: 35
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    stem: |
+      The approximate transfer characteristic for the circuit shown below with an ideal operational amplifier and diode will be
+
+      ![Op-amp with Vin at the + input. A diode from the op-amp output conducts towards Vo. Vo goes back to the − input and through R to ground](fig:q-gate2017-s1-q35)
+
+      | Option | For $V_{in} < 0$ | For $V_{in} > 0$ |
+      |---|---|---|
+      | (A) | $V_o = 0$ | line of slope +1 |
+      | (B) | line of slope −1 ($V_o$ positive) | $V_o = 0$ |
+      | (C) | line of slope −1 ($V_o$ positive) | line of slope +1 |
+      | (D) | constant positive $V_o$ | constant positive $V_o$ |
+    options:
+      - {label: A, md: '(A)', correct: true}
+      - {label: B, md: '(B)'}
+      - {label: C, md: '(C)'}
+      - {label: D, md: '(D)'}
+    solution: |
+      **Idea used:** the diode is inside the feedback loop. This is a **precision half-wave rectifier**.
+
+      1. $V_{in} > 0$: the op-amp output goes positive and the diode conducts. The loop is closed, so $V_o = V_{in}$ (a follower). Slope +1. The 0.7 V of the diode does not appear.
+      2. $V_{in} < 0$: the op-amp output goes negative and the diode is off. No current in R, so $V_o = 0$.
+
+      (In the paper the options are drawn as graphs. Here each graph is described in the table.)
+
+      **Answer: (A).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad4-logic-families
+    stem: |
+      The logical gate implemented using the circuit shown below where, V₁ and V₂ are inputs (with 0 V as digital 0 and 5 V as digital 1) and V_OUT is the output, is
+
+      ![Two npn transistors with grounded emitters and joined collectors. 1 kΩ from 5 V to the collectors, which are VOUT. V1 and V2 drive the bases through 1 kΩ each](fig:q-gate2017-s1-q37)
+    options:
+      - {label: A, md: 'NOT'}
+      - {label: B, md: 'NOR', correct: true}
+      - {label: C, md: 'NAND'}
+      - {label: D, md: 'XOR'}
+    solution: |
+      **Idea used:** a high input switches its transistor on. Then it pulls the output to ground.
+
+      | V₁ | V₂ | Transistors | V_OUT |
+      |---|---|---|---|
+      | 0 | 0 | both off | 1 |
+      | 0 | 1 | Q₂ on | 0 |
+      | 1 | 0 | Q₁ on | 0 |
+      | 1 | 1 | both on | 0 |
+
+      The output is 1 only when both inputs are 0: **NOR**.
+
+      **Remember:** transistors in parallel → NOR. Transistors in series → NAND.
+
+      **Answer: (B).**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec6-power
+    stem: |
+      A load is supplied by a 230 V, 50 Hz source. The active power P and the reactive power Q consumed by the load are such that 1 kW ≤ P ≤ 2 kW and 1 kVAR ≤ Q ≤ 2 kVAR. A capacitor connected across the load for power factor correction generates 1 kVAR reactive
+      power. The worst case power factor after power factor correction is
+    options:
+      - {label: A, md: '0.447 lag'}
+      - {label: B, md: '0.707 lag', correct: true}
+      - {label: C, md: '0.894 lag'}
+      - {label: D, md: '1'}
+    solution: |
+      **Idea used:** after correction the source gives P and $Q - 1$. The power factor is worst when Q is large and P is small.
+
+      1. Net Q goes from $1 - 1 = 0$ to $2 - 1 = 1$ kVAR.
+      2. Worst case: net Q = 1 kVAR and P = 1 kW.
+      3. $\tan\phi = \dfrac{1}{1} = 1$, so $\phi = 45^\circ$ and $\cos\phi = 0.707$ lag.
+
+      **Trap:** (A) 0.447 is the worst case without the capacitor ($P = 1$, $Q = 2$).
+
+      **Answer: (B).**
+  - n: 40
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps9-ybus
+    stem: |
+      The bus admittance matrix for a power system network is
+
+      $$\begin{bmatrix} -j39.9 & j20 & j20 \\ j20 & -j39.9 & j20 \\ j20 & j20 & -j39.9 \end{bmatrix}\ \text{pu.}$$
+
+      There is a transmission line, connected between buses 1 and 3, which is represented by the circuit shown in figure.
+
+      ![π circuit of the line: series reactance 0.05 pu, shunt susceptance 0.05 pu at each end](fig:q-gate2017-s1-q40)
+
+      If this transmission line is removed from service, what is the modified bus admittance matrix?
+    options:
+      - {label: A, md: '$\begin{bmatrix} -j19.9 & j20 & 0 \\ j20 & -j39.9 & j20 \\ 0 & j20 & -j19.9 \end{bmatrix}$ pu'}
+      - {label: B, md: '$\begin{bmatrix} -j39.95 & j20 & 0 \\ j20 & -j39.9 & j20 \\ 0 & j20 & -j39.95 \end{bmatrix}$ pu'}
+      - {label: C, md: '$\begin{bmatrix} -j19.95 & j20 & 0 \\ j20 & -j39.9 & j20 \\ 0 & j20 & -j19.95 \end{bmatrix}$ pu', correct: true}
+      - {label: D, md: '$\begin{bmatrix} -j19.95 & j20 & j20 \\ j20 & -j39.9 & j20 \\ j20 & j20 & -j19.95 \end{bmatrix}$ pu'}
+    solution: |
+      **Idea used:** a line changes only four elements: the two diagonal ones of its buses and the two between them. Take away its part.
+
+      1. Series admittance: $\dfrac{1}{j0.05} = -j20$. Shunt at each end: $+j0.05$.
+      2. The line gives to $Y_{11}$: $-j20 + j0.05 = -j19.95$.
+      3. New $Y_{11} = -j39.9 - (-j19.95) = -j19.95$. The same for $Y_{33}$.
+      4. $Y_{13} = Y_{31} = j20 - j20 = 0$.
+      5. Bus 2 does not change: $-j39.9$.
+
+      **Trap:** (A) forgets the shunt part.
+
+      **Answer: (C).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec5-first-order
+    stem: |
+      The switch in the figure below was closed for a long time. It is opened at $t = 0$. The current in the inductor of 2 H for $t \ge 0$, is
+
+      ![50 V source, 6 Ω and a switch to node a. 8 Ω from node a to the return line, 8 Ω from node a to node b. From node b to the return line: 32 Ω, another 32 Ω and the 2 H inductor in parallel](fig:q-gate2017-s1-q41)
+    options:
+      - {label: A, md: '$2.5e^{-4t}$', correct: true}
+      - {label: B, md: '$5e^{-4t}$'}
+      - {label: C, md: '$2.5e^{-0.25t}$'}
+      - {label: D, md: '$5e^{-0.25t}$'}
+    solution: |
+      **Idea used:** $i(t) = i(0)e^{-t/\tau}$ with $\tau = \dfrac{L}{R}$. Before $t = 0$ the inductor is a short.
+
+      1. **Before:** the short makes node b the return line. Both 32 Ω carry nothing. The two 8 Ω are in parallel: 4 Ω.
+      2. Source current: $\dfrac{50}{6 + 4} = 5$ A. Half of it goes through the 8 Ω to b and the inductor: $i(0) = 2.5$ A.
+      3. **After:** the inductor sees $32 \parallel 32 \parallel (8 + 8) = 16 \parallel 16 = 8$ Ω.
+      4. $\tau = \dfrac{2}{8} = 0.25$ s, so the exponent is $-4t$.
+      5. $i(t) = 2.5e^{-4t}$ A.
+
+      **Trap:** (C) uses $\tau$ in place of $1/\tau$.
+
+      **Answer: (A).**
+  - n: 43
+    marks: 2
+    type: NAT
+    nat: {min: 3, max: 3.1}
+    difficulty: 3
+    topic: ec4-max-power
+    stem: |
+      In the circuit shown below, the maximum power transferred to the resistor R is _______ W.
+
+      ![5 V source with 5 Ω to node a. R from node a to the return line. From node a to node b a 6 V source, + at b, with 3 Ω across it. From node b to the return line: 5 Ω and a 2 A source pointing down](fig:q-gate2017-s1-q43)
+    options:
+      - {label: A, md: '1.51'}
+      - {label: B, md: '3.03', correct: true}
+      - {label: C, md: '6.05'}
+      - {label: D, md: '12.10'}
+    solution: |
+      **Idea used:** find the Thevenin voltage and resistance seen by R. Maximum power $= \dfrac{V_{th}^2}{4R_{th}}$.
+
+      1. The 3 Ω is directly across the 6 V source. It changes nothing outside. Remove it.
+      2. **Open circuit** (R removed): let node a be $V$. Then node b is $V + 6$.
+      3. KCL for a and b together: $\dfrac{V - 5}{5} + \dfrac{V + 6}{5} + 2 = 0$.
+      4. Multiply by 5: $2V + 1 + 10 = 0$, so $V_{th} = -5.5$ V.
+      5. **Resistance:** short the voltage sources, open the current source: $5 \parallel 5 = 2.5$ Ω.
+      6. $P = \dfrac{5.5^2}{4 \times 2.5} = \dfrac{30.25}{10} = 3.025$ W.
+
+      **Answer: 3.025 W** (official range 3 to 3.1).
+  - n: 44
+    marks: 2
+    type: NAT
+    nat: {min: 0.65, max: 0.75}
+    difficulty: 2
+    topic: ef3-biot-savart
+    stem: |
+      The magnitude of magnetic flux density (B) in micro Teslas (μT), at the center of a loop of wire wound as a regular hexagon of side length 1 m carrying a current (I = 1 A), and placed in vacuum as shown in the figure is _______. (Give the answer up to two
+      decimal places.)
+
+      ![Regular hexagon loop with side 1 m carrying the current I, with its centre marked](fig:q-gate2017-s1-q44)
+    options:
+      - {label: A, md: '0.35'}
+      - {label: B, md: '0.69', correct: true}
+      - {label: C, md: '1.20'}
+      - {label: D, md: '2.08'}
+    solution: |
+      **Idea used:** field of a straight piece of wire at distance $d$: $B = \dfrac{\mu_0I}{4\pi d}(\sin\theta_1 + \sin\theta_2)$. The six sides give equal fields in the same direction.
+
+      1. The centre and one side make an equilateral triangle of side 1 m. Its height: $d = \dfrac{\sqrt3}{2} = 0.866$ m.
+      2. The two ends are at 30° from the perpendicular: $\sin30^\circ + \sin30^\circ = 1$.
+      3. One side: $B = \dfrac{\mu_0I}{4\pi d} = \dfrac{10^{-7} \times 1}{0.866} = 1.155 \times 10^{-7}$ T.
+      4. Six sides: $6.93 \times 10^{-7}$ T = 0.69 μT.
+
+      **Quick check:** a circle of radius 0.95 m (between the inner and outer circle) gives $\dfrac{4\pi \times 10^{-7}}{2 \times 0.95} = 0.66$ μT. Close.
+
+      **Answer: 0.69 μT** (official range 0.65 to 0.75).
+  - n: 45
+    marks: 2
+    type: NAT
+    nat: {min: 145, max: 155}
+    difficulty: 3
+    topic: em6-single-phase
+    stem: |
+      A 375 W, 230 V, 50 Hz, capacitor start single-phase induction motor has the following constants for the main and auxiliary windings (at starting): $Z_m = (12.50 + j15.75)$ Ω (main winding), $Z_a = (24.50 + j12.75)$ Ω (auxiliary winding). Neglecting the
+      magnetizing branch, the value of the capacitance (in μF) to be added in series with the auxiliary winding to obtain maximum torque at starting is ________.
+    options:
+      - {label: A, md: '98'}
+      - {label: B, md: '110'}
+      - {label: C, md: '149.5', correct: true}
+      - {label: D, md: '249.7'}
+    solution: |
+      **Idea used:** the starting torque is $T \propto I_mI_a\sin\alpha$, where $\alpha$ is the angle between the currents. We must find the net reactance $X$ of the auxiliary branch which makes it largest.
+
+      1. $I_m$ does not change. $T \propto \dfrac{X_mR_a - R_mX}{R_a^2 + X^2}$.
+      2. Set the derivative to zero. The result: $X = -\dfrac{R_aR_m}{Z_m + X_m}$ (negative: capacitive).
+      3. $Z_m = \sqrt{12.5^2 + 15.75^2} = \sqrt{156.25 + 248.06} = 20.1$ Ω.
+      4. $X = -\dfrac{24.5 \times 12.5}{20.1 + 15.75} = -\dfrac{306.25}{35.85} = -8.54$ Ω.
+      5. $X = X_a - X_C$, so $X_C = 12.75 + 8.54 = 21.29$ Ω.
+      6. $C = \dfrac{1}{2\pi \times 50 \times 21.29} = \dfrac{1}{6689} = 149.5 \times 10^{-6}$ F.
+
+      **Formula to remember:** $X_C = X_a + \dfrac{R_aR_m}{Z_m + X_m}$ for maximum starting torque.
+
+      **Trap:** (A) 98 μF makes the two currents exactly 90° apart ($X_C = X_a + \dfrac{R_aR_m}{X_m}$). That gives a better angle but a smaller current, so not the largest torque.
+
+      **Answer: 149.5 μF** (official range 145 to 155).
+  - n: 46
+    marks: 2
+    type: NAT
+    nat: {min: 0.7, max: 0.79}
+    difficulty: 2
+    topic: em9-v-curves
+    stem: |
+      Two parallel connected, three-phase, 50 Hz, 11 kV, star-connected synchronous machines A and B, are operating as synchronous condensers. They together supply 50 MVAR to a 11 kV grid. Current supplied by both the machines are equal. Synchronous reactances of
+      machine A and machine B are 1 Ω and 3 Ω, respectively. Assuming the magnetic circuit to be linear, the ratio of excitation current of machine A to that of machine B is _______. (Give the answer up to two decimal places.)
+    options:
+      - {label: A, md: '0.33'}
+      - {label: B, md: '0.74', correct: true}
+      - {label: C, md: '1.00'}
+      - {label: D, md: '1.34'}
+    solution: |
+      **Idea used:** a synchronous condenser gives only reactive power. So E, V and $IX_s$ are in one line: $E = V + IX_s$. With a linear magnetic circuit, excitation current $\propto E$.
+
+      1. Phase voltage: $\dfrac{11000}{\sqrt3} = 6351$ V.
+      2. Each machine gives 25 MVAR: $I = \dfrac{25 \times 10^6}{\sqrt3 \times 11000} = 1312$ A.
+      3. $E_A = 6351 + 1312 \times 1 = 7663$ V.
+      4. $E_B = 6351 + 1312 \times 3 = 10287$ V.
+      5. Ratio: $\dfrac{7663}{10287} = 0.745$.
+
+      **Answer: 0.745** (official range 0.7 to 0.79).
+  - n: 47
+    marks: 2
+    type: NAT
+    nat: {min: 9.5, max: 12}
+    difficulty: 3
+    topic: em2-starting-control-braking
+    stem: |
+      A 220 V DC series motor runs drawing a current of 30 A from the supply. Armature and field circuit resistances are 0.4 Ω and 0.1 Ω, respectively. The load torque varies as the square of the speed. The flux in the motor may be taken as being proportional to the
+      armature current. To reduce the speed of the motor by 50%, the resistance in ohms that should be added in series with the armature is _______. (Give the answer up to two decimal places.)
+    options:
+      - {label: A, md: '3.42'}
+      - {label: B, md: '10.75', correct: true}
+      - {label: C, md: '11.25'}
+      - {label: D, md: '13.67'}
+    solution: |
+      **Idea used:** series motor: $\phi \propto I$, so $T \propto I^2$ and $E_b \propto IN$. The load: $T \propto N^2$. So $I \propto N$.
+
+      1. Half speed: $I_2 = 15$ A.
+      2. First case: $E_1 = 220 - 30 \times 0.5 = 205$ V.
+      3. $\dfrac{E_2}{E_1} = \dfrac{I_2N_2}{I_1N_1} = \dfrac{1}{2} \times \dfrac{1}{2} = \dfrac{1}{4}$, so $E_2 = 51.25$ V.
+      4. Total resistance: $\dfrac{220 - 51.25}{15} = \dfrac{168.75}{15} = 11.25$ Ω.
+      5. Added: $11.25 - 0.5 = 10.75$ Ω.
+
+      **Trap:** (C) is the total, not the added resistance.
+
+      **Answer: 10.75 Ω** (official range 9.5 to 12).
+  - n: 48
+    marks: 2
+    type: NAT
+    nat: {min: 620, max: 630}
+    difficulty: 2
+    topic: em4-connections
+    stem: |
+      A three-phase, three winding Δ/Δ/Y (1.1 kV/6.6 kV/400 V) transformer is energized from AC mains at the 1.1 kV side. It supplies 900 kVA load at 0.8 power factor lag from the 6.6 kV winding and 300 kVA load at 0.6 power factor lag from the 400 V winding. The
+      RMS line current in ampere drawn by the 1.1 kV winding from the mains is _______. (Give the answer up to one decimal place.)
+    options:
+      - {label: A, md: '472.4'}
+      - {label: B, md: '511.4'}
+      - {label: C, md: '625.1', correct: true}
+      - {label: D, md: '629.8'}
+    solution: |
+      **Idea used:** kVA with different power factors cannot be added directly. Add kW and kVAR separately.
+
+      1. kW: $900 \times 0.8 + 300 \times 0.6 = 720 + 180 = 900$.
+      2. kVAR: $900 \times 0.6 + 300 \times 0.8 = 540 + 240 = 780$.
+      3. kVA: $\sqrt{900^2 + 780^2} = 1191$.
+      4. $I = \dfrac{1191}{\sqrt3 \times 1.1} = 625.1$ A.
+
+      **Trap:** (D) 629.8 A adds 900 + 300 = 1200 kVA directly.
+
+      **Answer: 625.1 A** (official range 620 to 630).
+  - n: 49
+    marks: 2
+    type: NAT
+    nat: {min: 548, max: 552}
+    difficulty: 2
+    topic: em2-generators
+    stem: |
+      A separately excited DC generator supplies 150 A to a 145 V DC grid. The generator is running at 800 RPM. The armature resistance of the generator is 0.1 Ω. If the speed of the generator is increased to 1000 RPM, the current in amperes supplied by the generator
+      to the DC grid is _______. (Give the answer up to one decimal place.)
+    options:
+      - {label: A, md: '187.5'}
+      - {label: B, md: '363.0'}
+      - {label: C, md: '550.0', correct: true}
+      - {label: D, md: '850.0'}
+    solution: |
+      **Idea used:** the grid keeps the terminal voltage at 145 V. The emf rises with speed. The current is $\dfrac{E - V}{R_a}$.
+
+      1. At 800 rpm: $E_1 = 145 + 150 \times 0.1 = 160$ V.
+      2. At 1000 rpm: $E_2 = 160 \times \dfrac{1000}{800} = 200$ V.
+      3. $I = \dfrac{200 - 145}{0.1} = 550$ A.
+
+      **Trap:** the current is not proportional to speed (187.5). A small rise of E over the grid voltage makes a big change of current.
+
+      **Answer: 550 A** (official range 548 to 552).
+  - n: 50
+    marks: 2
+    type: NAT
+    nat: {min: 0.550, max: 0.556}
+    difficulty: 2
+    topic: ct2-first-order
+    stem: |
+      For a system having transfer function $G(s) = \dfrac{-s + 1}{s + 1}$, a unit step input is applied at time $t = 0$. The value of the response of the system at $t = 1.5$ sec (rounded off to three decimal places) is ________
+    options:
+      - {label: A, md: '0.223'}
+      - {label: B, md: '0.446'}
+      - {label: C, md: '0.554', correct: true}
+      - {label: D, md: '0.777'}
+    solution: |
+      **Idea used:** a first order response goes from its start value to its final value with $e^{-t/\tau}$.
+
+      1. Start: $y(0^+) = G(\infty) = -1$. Final: $G(0) = 1$. $\tau = 1$ s.
+      2. $y(t) = 1 + (-1 - 1)e^{-t} = 1 - 2e^{-t}$.
+      3. At 1.5 s: $e^{-1.5} = 0.2231$. $y = 1 - 0.4463 = 0.554$.
+
+      **Trap:** (D) 0.777 is $1 - e^{-1.5}$: it forgets the zero.
+
+      **Answer: 0.554** (official range 0.550 to 0.556).
+  - n: 51
+    marks: 2
+    type: NAT
+    nat: {min: 0.09, max: 0.1}
+    difficulty: 3
+    topic: sg7-transform
+    stem: |
+      Consider a causal and stable LTI system with rational transfer function $H(z)$, whose corresponding impulse response begins at $n = 0$. Furthermore, $H(1) = \dfrac{5}{4}$. The poles of $H(z)$ are $p_k = \dfrac{1}{\sqrt2}\exp\left(j\dfrac{(2k - 1)\pi}{4}\right)$
+      for $k = 1,2,3,4$. The zeros of $H(z)$ are all at $z = 0$. Let $g[n] = j^nh[n]$. The value of $g[8]$ equals ______________. (Give the answer up to three decimal places.)
+    options:
+      - {label: A, md: '0.063'}
+      - {label: B, md: '0.098', correct: true}
+      - {label: C, md: '0.391'}
+      - {label: D, md: '1.563'}
+    solution: |
+      **Idea used:** the four poles are the four roots of one simple equation. Find $H(z)$, then expand it as a geometric series.
+
+      1. For every pole: $p_k^4 = \dfrac{1}{4}e^{j(2k - 1)\pi} = -\dfrac{1}{4}$. So the denominator is $z^4 + \dfrac{1}{4}$.
+      2. $H(z) = \dfrac{Kz^4}{z^4 + \frac{1}{4}} = \dfrac{K}{1 + \frac{1}{4}z^{-4}}$.
+      3. $H(1) = \dfrac{K}{5/4} = \dfrac{5}{4}$, so $K = \dfrac{25}{16}$.
+      4. Series: $H(z) = K\left(1 - \dfrac{1}{4}z^{-4} + \dfrac{1}{16}z^{-8} - \dots\right)$. So $h[8] = \dfrac{25}{16} \times \dfrac{1}{16} = \dfrac{25}{256}$.
+      5. $j^8 = 1$, so $g[8] = \dfrac{25}{256} = 0.098$.
+
+      **Answer: 0.098** (official range 0.09 to 0.1).
+  - n: 52
+    marks: 2
+    type: NAT
+    nat: {min: 170, max: 174}
+    difficulty: 2
+    topic: ad6-bjt
+    stem: |
+      The circuit shown in the figure uses matched transistors with a thermal voltage $V_T = 25$ mV. The base currents of the transistors are negligible. The value of the resistance R in kΩ that is required to provide 1 μA bias current for the differential amplifier
+      block shown is _______. (Give the answer up to one decimal place.)
+
+      ![Current source: left transistor with collector joined to its base carries 1 mA, its emitter goes to −12 V. The right transistor has the same base voltage, and its emitter goes to −12 V through R. Its collector current is 1 μA from the differential amplifier](fig:q-gate2017-s1-q52)
+    options:
+      - {label: A, md: '11.3'}
+      - {label: B, md: '25.0'}
+      - {label: C, md: '172.7', correct: true}
+      - {label: D, md: '700.0'}
+    solution: |
+      **Idea used:** this is a **Widlar current source**. The drop across R is the difference of the two base-emitter voltages.
+
+      1. $V_{BE1} = V_{BE2} + I_2R$.
+      2. $V_{BE1} - V_{BE2} = V_T\ln\dfrac{I_1}{I_2} = 25\ \text{mV} \times \ln\dfrac{1\ \text{mA}}{1\ \mu\text{A}} = 25 \times \ln1000$.
+      3. $\ln1000 = 6.908$, so the drop is 172.7 mV.
+      4. $R = \dfrac{172.7\ \text{mV}}{1\ \mu\text{A}} = 172.7$ kΩ.
+
+      **Without a calculator:** $\ln10 = 2.303$, so $\ln1000 = 6.9$, and $25 \times 6.9 = 172.5$.
+
+      **Answer: 172.7 kΩ** (official range 170 to 174).
+  - n: 54
+    marks: 2
+    type: NAT
+    nat: {min: 0.1, max: 0.1}
+    difficulty: 2
+    topic: ps14-grounding
+    stem: |
+      The positive, negative, and zero sequence reactances of a wye-connected synchronous generator are 0.2 pu, 0.2 pu, and 0.1 pu, respectively. The generator is on open circuit with a terminal voltage of 1 pu. The minimum value of the inductive reactance, in pu,
+      required to be connected between neutral and ground so that the fault current does not exceed 3.75 pu if a single line to ground fault occurs at the terminals is ______ (assume fault impedance to be zero). (Give the answer up to one decimal place.)
+    options:
+      - {label: A, md: '0.1', correct: true}
+      - {label: B, md: '0.2'}
+      - {label: C, md: '0.3'}
+      - {label: D, md: '0.8'}
+    solution: |
+      **Idea used:** line to ground fault: $I_f = \dfrac{3E}{X_1 + X_2 + X_0 + 3X_n}$. The neutral reactance counts three times.
+
+      1. Total needed: $\dfrac{3 \times 1}{3.75} = 0.8$ pu.
+      2. Machine: $0.2 + 0.2 + 0.1 = 0.5$ pu.
+      3. $3X_n = 0.8 - 0.5 = 0.3$, so $X_n = 0.1$ pu.
+
+      **Trap:** (C) 0.3 forgets to divide by 3.
+
+      **Answer: 0.1 pu.**
+  - n: 55
+    marks: 2
+    type: NAT
+    nat: {min: 1.20, max: 1.24}
+    difficulty: 3
+    topic: ps12-equal-area
+    stem: |
+      The figure shows the single line diagram of a power system with a double circuit transmission line. The expression for electrical power is $1.5\sin\delta$, where $\delta$ is the rotor angle. The system is operating at the stable equilibrium point with
+      mechanical power equal to 1 pu. If one of the transmission line circuits is removed, the maximum value of $\delta$, as the rotor swings, is 1.221 radian. If the expression for electrical power with one transmission line circuit removed is
+      $P_{max}\sin\delta$, the value of $P_{max}$, in pu is ______. (Give the answer up to three decimal places.)
+
+      ![Generator, transformer, double circuit line and a second machine](fig:q-gate2017-s1-q55)
+    options:
+      - {label: A, md: '1.064'}
+      - {label: B, md: '1.220', correct: true}
+      - {label: C, md: '1.342'}
+      - {label: D, md: '1.500'}
+    solution: |
+      **Idea used:** equal area. From the start angle $\delta_0$ to the largest angle $\delta_m$, the work of $P_m$ is equal to the work of $P_e$.
+
+      1. Start: $1.5\sin\delta_0 = 1$, so $\delta_0 = \sin^{-1}0.6667 = 0.7297$ rad. $\cos\delta_0 = 0.7454$.
+      2. Work of $P_m$: $1 \times (1.221 - 0.7297) = 0.4913$.
+      3. Work of $P_e$: $P_{max}(\cos\delta_0 - \cos\delta_m) = P_{max}(0.7454 - 0.3428) = 0.4026P_{max}$.
+      4. $P_{max} = \dfrac{0.4913}{0.4026} = 1.22$ pu.
+
+      **Trap:** (A) $1.064 = 1/\sin(1.221)$ takes 1.221 rad as a rest position. At the end of the swing the speed is zero, but the power is **not** balanced.
+
+      **Answer: 1.22 pu** (official range 1.20 to 1.24).
+  - n: 56
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-agreement-tense
+    stem: |
+      After Rajendra Chola returned from his voyage to Indonesia, he ________ to visit the temple in Thanjavur.
+    options:
+      - {label: A, md: 'was wishing'}
+      - {label: B, md: 'is wishing'}
+      - {label: C, md: 'wished', correct: true}
+      - {label: D, md: 'had wished'}
+    solution: |
+      **Idea used:** first he returned, then he wished. For actions in order in the past, use the simple past.
+
+      1. *Wish* is a verb of feeling. It is normally not used in the *-ing* form: (A) and (B) are out.
+      2. *Had wished* (D) would put the wish before the return.
+
+      **Answer: (C) wished.**
+  - n: 57
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-prepositions
+    stem: |
+      Research in the workplace reveals that people work for many reasons _______________________.
+    options:
+      - {label: A, md: 'money beside'}
+      - {label: B, md: 'beside money'}
+      - {label: C, md: 'money besides'}
+      - {label: D, md: 'besides money', correct: true}
+    solution: |
+      **Idea used:** **besides** = in addition to. **Beside** = at the side of.
+
+      1. The meaning: "for many reasons in addition to money".
+      2. A preposition comes before its noun: "besides money".
+
+      **Answer: (D) besides money.**
+  - n: 58
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-directions
+    stem: |
+      Rahul, Murali, Srinivas and Arul are seated around a square table. Rahul is sitting to the left of Murali. Srinivas is sitting to the right of Arul. Which of the following pairs are seated opposite each other?
+    options:
+      - {label: A, md: 'Rahul and Murali'}
+      - {label: B, md: 'Srinivas and Arul'}
+      - {label: C, md: 'Srinivas and Murali', correct: true}
+      - {label: D, md: 'Srinivas and Rahul'}
+    solution: |
+      **Idea used:** neighbours cannot be opposite. Then place the four people on the four sides.
+
+      1. Rahul–Murali are neighbours and Srinivas–Arul are neighbours. So (A) and (B) are out.
+      2. Facing the table, the left hand side is the next seat going clockwise. Put Murali at seat 1. Rahul is on his left: seat 2.
+      3. Seats 3 and 4 are left. Srinivas is to the right of Arul, so Arul is the next seat clockwise after Srinivas. Srinivas 3, Arul 4.
+      4. Opposite: 1–3 (Murali–Srinivas) and 2–4 (Rahul–Arul).
+
+      **Answer: (C).**
+  - n: 59
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      Find the smallest number $y$ such that $y \times 162$ is a perfect cube.
+    options:
+      - {label: A, md: '24'}
+      - {label: B, md: '27'}
+      - {label: C, md: '32'}
+      - {label: D, md: '36', correct: true}
+    solution: |
+      **Idea used:** in a perfect cube every prime has a power that is a multiple of 3.
+
+      1. $162 = 2 \times 81 = 2^1 \times 3^4$.
+      2. $2^1$ needs $2^2 = 4$ more to become $2^3$.
+      3. $3^4$ needs $3^2 = 9$ more to become $3^6$.
+      4. $y = 4 \times 9 = 36$.
+
+      **Check:** $36 \times 162 = 5832 = 18^3$.
+
+      **Answer: (D) 36.**
+  - n: 60
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: prob-counting-basics
+    stem: |
+      The probability that a $k$-digit number does NOT contain the digits 0, 5, or 9 is
+    options:
+      - {label: A, md: '$0.3^k$'}
+      - {label: B, md: '$0.6^k$'}
+      - {label: C, md: '$0.7^k$', correct: true}
+      - {label: D, md: '$0.9^k$'}
+    solution: |
+      **Idea used:** every digit is chosen independently from 10 digits.
+
+      1. Allowed digits: $10 - 3 = 7$. For one digit: $\dfrac{7}{10} = 0.7$.
+      2. For $k$ digits: $0.7^k$.
+
+      (The paper takes every digit, also the first, as any of 0 to 9.)
+
+      **Answer: (C).**
+  - n: 61
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-reading
+    stem: |
+      "The hold of the nationalist imagination on our colonial past is such that anything inadequately or improperly nationalist is just not history."
+
+      Which of the following statements best reflects the author's opinion?
+    options:
+      - {label: A, md: 'Nationalists are highly imaginative.'}
+      - {label: B, md: 'History is viewed through the filter of nationalism.', correct: true}
+      - {label: C, md: 'Our colonial past never happened.'}
+      - {label: D, md: 'Nationalism has to be both adequately and properly imagined.'}
+    solution: |
+      **Idea used:** say the sentence in simple words.
+
+      1. "Anything which is not nationalist enough is not accepted as history."
+      2. So people look at the past only through nationalism, as through a coloured glass. This is (B).
+      3. (A), (C) and (D) take single words (*imagination*, *past*, *inadequately*) and change the meaning.
+
+      **Answer: (B).**
+  - n: 62
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: gs-re-logic
+    stem: |
+      Six people are seated around a circular table. There are at least two men and two women. There are at least three right-handed persons. Every woman has a left-handed person to her immediate right. None of the women are right-handed. The number of women at the
+      table is
+    options:
+      - {label: A, md: '2', correct: true}
+      - {label: B, md: '3'}
+      - {label: C, md: '4'}
+      - {label: D, md: 'Cannot be determined'}
+    solution: |
+      **Idea used:** count the left-handed people.
+
+      1. At least 3 of the 6 are right-handed. So **at most 3 are left-handed**.
+      2. All women are left-handed.
+      3. Every woman has a left-handed person on her right. Go to the right along a group of women: after the last woman comes a man, and he must be left-handed. So there is at least one left-handed man.
+      4. Women + 1 ≤ 3, so women ≤ 2.
+      5. There are at least two women. So there are exactly 2.
+
+      **Answer: (A) 2.**
+  - n: 63
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      The expression $\dfrac{(x + y) - |x - y|}{2}$ is equal to
+    options:
+      - {label: A, md: 'the maximum of x and y'}
+      - {label: B, md: 'the minimum of x and y', correct: true}
+      - {label: C, md: '1'}
+      - {label: D, md: 'none of the above'}
+    solution: |
+      **Idea used:** try two easy numbers.
+
+      1. $x = 5$, $y = 3$: $\dfrac{8 - 2}{2} = 3$: the smaller.
+      2. $x = 3$, $y = 5$: $\dfrac{8 - 2}{2} = 3$: again the smaller.
+
+      **In general:** if $x > y$: $\dfrac{x + y - x + y}{2} = y$. (With a plus sign before the bars you get the maximum.)
+
+      **Answer: (B).**
+  - n: 64
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: prob-counting-basics
+    stem: |
+      Arun, Gulab, Neel and Shweta must choose one shirt each from a pile of four shirts coloured red, pink, blue and white respectively. Arun dislikes the colour red and Shweta dislikes the colour white. Gulab and Neel like all the colours. In how many different ways
+      can they choose the shirts so that no one has a shirt with a colour he or she dislikes?
+    options:
+      - {label: A, md: '21'}
+      - {label: B, md: '18'}
+      - {label: C, md: '16'}
+      - {label: D, md: '14', correct: true}
+    solution: |
+      **Idea used:** all ways − bad ways. Do not take away the double bad ways twice.
+
+      1. All ways: $4! = 24$.
+      2. Arun has red: $3! = 6$. Shweta has white: $3! = 6$.
+      3. Both at the same time: $2! = 2$.
+      4. Bad ways: $6 + 6 - 2 = 10$.
+      5. Good ways: $24 - 10 = 14$.
+
+      **Answer: (D) 14.**
+  - n: 65
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      A contour line joins locations having the same height above the mean sea level. The following is a contour plot of a geographical region. Contour lines are shown at 25 m intervals in this plot. If in a flood, the water level rises to 525 m, which of the villages
+      P, Q, R, S, T get submerged?
+
+      ![Contour plot (redrawn). P is on a hill, inside the 575 m line. Q is on a second hill, between the 525 m and 550 m lines. R is between the two hills, outside both 500 m lines. T is between the 500 m and 525 m lines of the second hill. S is in a hollow near the 450 m line](fig:q-gate2017-s1-q65)
+    options:
+      - {label: A, md: 'P, Q'}
+      - {label: B, md: 'P, Q, T'}
+      - {label: C, md: 'R, S, T', correct: true}
+      - {label: D, md: 'Q, R, S'}
+    solution: |
+      **Idea used:** a village is under water if its height is below 525 m. Read the height from the lines around it.
+
+      1. **P** is inside the lines 550 and higher: above 550 m. Safe.
+      2. **Q** is inside the 525 m line: above 525 m. Safe.
+      3. **R** is outside the 500 m lines, towards the lower side: below 500 m. Submerged.
+      4. **S** is near the 450 m line: submerged.
+      5. **T** is between the 500 m and the 525 m line: submerged.
+
+      (The plot is redrawn in a simple form. The villages are at the same heights as in the paper.)
+
+      **Answer: (C) R, S, T.**

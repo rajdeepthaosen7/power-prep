@@ -125,33 +125,33 @@
   type: NAT
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     The current $I$ flowing in the circuit shown below in amperes is ______.
 
-    ![Figure](fig:q-gate2019-42)
-  nat: {min: 4.3, max: 4.35}
+    ![Five branches between a top and a bottom wire: 50 Ω with 200 V (+ at the top), 40 Ω with 160 V (+ at the top), 25 Ω with 100 V (+ at the bottom), 20 Ω with 80 V (+ at the bottom), and 20 Ω alone carrying I downwards](fig:q-gate2019-42)
+  nat: {min: 0, max: 0}
   # APSC form: in mock tests this question is asked as an MCQ with these options.
   options:
-    - {label: A, md: "3.24 A"}
-    - {label: B, md: "4.32 A", correct: true}
+    - {label: A, md: "0 A", correct: true}
+    - {label: B, md: "4.32 A"}
     - {label: C, md: "5.93 A"}
     - {label: D, md: "16 A"}
   solution: |
-    **Idea used:** source transformation of every branch (Millman) — see *Source transformation → Millman's theorem*.
+    **Idea used:** source transformation of every branch (Millman) — see *Source transformation → Millman's theorem*. Watch which way each battery points: the **long plate is +**.
 
-    Each battery branch becomes a current source $E/R$ in parallel with $R$:
-    $200/50 = 160/40 = 100/25 = 80/20 = 4$ A. Total current into the top wire: 16 A.
+    1. 200 V and 160 V have + at the top. They push current **up** into the top wire: $\dfrac{200}{50} = 4$ A and $\dfrac{160}{40} = 4$ A.
+    2. 100 V and 80 V have + at the bottom. They pull current **down** from the top wire: $\dfrac{100}{25} = 4$ A and $\dfrac{80}{20} = 4$ A.
+    3. Total source current into the top wire: $4 + 4 - 4 - 4 = 0$ A.
+    4. So the voltage between the two wires is $0$ V, and $I = \dfrac{0}{20} = 0$ A.
 
-    Total conductance between the wires: $\tfrac1{50} + \tfrac1{40} + \tfrac1{25} + \tfrac1{20} + \tfrac1{20} = 0.02 + 0.025 + 0.04 + 0.05 + 0.05 = 0.185$ S.
+    **Check:** with 0 V between the wires, each branch carries $E/R = 4$ A; two up and two down balance, and nothing is left for the 20 Ω.
 
-    $V = 16/0.185 \approx 86.5$ V, and $I = V/20 \approx 4.32$ A.
+    **Trap:** taking all four batteries the same way gives $\dfrac{16}{0.185} \approx 86.5$ V and 4.32 A.
 
-    Traps: 16 A is the total source current; 5.93 A forgets the plain 20 Ω in the conductance sum.
+    **Without a calculator:** all four $E/R$ are 4 A, so only the directions matter.
 
-    **Without a calculator:** in 200ths: $4 + 5 + 8 + 10 + 10 = 37$, so $V = 16\times\dfrac{200}{37} = \dfrac{3200}{37} \approx 86.5$; $I = \dfrac{160}{37} \approx 4.3$.
-
-    **Answer: about 4.32 A.**
+    **Answer: 0 A.**
 
 - key: gate-2004-33
   topic: ec2-star-delta

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" viewBox="-10.0 -484.2 664.0 536.0" font-family="sans-serif">
+<polygon points="0.0,-276.0 276.0,-276.0 276.0,-441.6 0.0,-441.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="64.4,-441.6 128.8,-441.6 128.8,-455.4 64.4,-455.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="96.6" y="-464.7" font-size="13" text-anchor="middle" fill="currentColor">Window</text>
+<polygon points="78.2,-409.4 128.8,-409.4 128.8,-441.6 78.2,-441.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="103.5" y="-421.0" font-size="13" text-anchor="middle" fill="currentColor">Table</text>
+<polygon points="0.0,-363.4 73.6,-363.4 73.6,-400.2 0.0,-400.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="36.8" y="-377.3" font-size="13" text-anchor="middle" fill="currentColor">Bed Q</text>
+<circle cx="101.2" cy="-372.6" r="20.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="101.2" y="-368.1" font-size="13" text-anchor="middle" fill="currentColor">Fan</text>
+<polygon points="0.0,-276.0 73.6,-276.0 73.6,-312.8 0.0,-312.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="36.8" y="-289.9" font-size="13" text-anchor="middle" fill="currentColor">Bed P</text>
+<polygon points="193.2,-409.4 276.0,-409.4 276.0,-441.6 193.2,-441.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="234.6" y="-421.0" font-size="13" text-anchor="middle" fill="currentColor">Almirah</text>
+<text x="230.0" y="-257.7" font-size="13" text-anchor="middle" fill="currentColor">Door</text>
+<text x="138.0" y="-234.7" font-size="13" text-anchor="middle" fill="currentColor">(A)</text>
+<polygon points="368.0,-276.0 644.0,-276.0 644.0,-441.6 368.0,-441.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="432.4,-441.6 496.8,-441.6 496.8,-455.4 432.4,-455.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="464.6" y="-464.7" font-size="13" text-anchor="middle" fill="currentColor">Window</text>
+<polygon points="446.2,-409.4 496.8,-409.4 496.8,-441.6 446.2,-441.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="471.5" y="-421.0" font-size="13" text-anchor="middle" fill="currentColor">Table</text>
+<polygon points="368.0,-368.0 432.4,-368.0 432.4,-441.6 368.0,-441.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="400.2" y="-400.3" font-size="13" text-anchor="middle" fill="currentColor">Almirah</text>
+<circle cx="469.2" cy="-372.6" r="20.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="469.2" y="-368.1" font-size="13" text-anchor="middle" fill="currentColor">Fan</text>
+<polygon points="368.0,-276.0 441.6,-276.0 441.6,-312.8 368.0,-312.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="404.8" y="-289.9" font-size="13" text-anchor="middle" fill="currentColor">Bed P</text>
+<polygon points="570.4,-404.8 644.0,-404.8 644.0,-441.6 570.4,-441.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="607.2" y="-418.7" font-size="13" text-anchor="middle" fill="currentColor">Bed Q</text>
+<text x="598.0" y="-257.7" font-size="13" text-anchor="middle" fill="currentColor">Door</text>
+<text x="506.0" y="-234.7" font-size="13" text-anchor="middle" fill="currentColor">(B)</text>
+<polygon points="0.0,-0.0 276.0,-0.0 276.0,-165.6 0.0,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="64.4,-165.6 128.8,-165.6 128.8,-179.4 64.4,-179.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="96.6" y="-188.7" font-size="13" text-anchor="middle" fill="currentColor">Window</text>
+<polygon points="0.0,-119.6 50.6,-119.6 50.6,-165.6 0.0,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="25.3" y="-138.1" font-size="13" text-anchor="middle" fill="currentColor">Table</text>
+<polygon points="128.8,-133.4 207.0,-133.4 207.0,-165.6 128.8,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="167.9" y="-145.0" font-size="13" text-anchor="middle" fill="currentColor">Almirah</text>
+<polygon points="220.8,-87.4 276.0,-87.4 276.0,-165.6 220.8,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="248.4" y="-122.0" font-size="13" text-anchor="middle" fill="currentColor">Bed Q</text>
+<circle cx="101.2" cy="-92.0" r="20.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="101.2" y="-87.5" font-size="13" text-anchor="middle" fill="currentColor">Fan</text>
+<polygon points="0.0,-36.8 69.0,-36.8 69.0,-73.6 0.0,-73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="34.5" y="-50.7" font-size="13" text-anchor="middle" fill="currentColor">Bed P</text>
+<text x="230.0" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">Door</text>
+<text x="138.0" y="41.3" font-size="13" text-anchor="middle" fill="currentColor">(C)</text>
+<polygon points="368.0,-0.0 644.0,-0.0 644.0,-165.6 368.0,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="432.4,-165.6 496.8,-165.6 496.8,-179.4 432.4,-179.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="464.6" y="-188.7" font-size="13" text-anchor="middle" fill="currentColor">Window</text>
+<polygon points="368.0,-87.4 423.2,-87.4 423.2,-165.6 368.0,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="395.6" y="-122.0" font-size="13" text-anchor="middle" fill="currentColor">Bed P</text>
+<polygon points="450.8,-128.8 524.4,-128.8 524.4,-165.6 450.8,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="487.6" y="-142.7" font-size="13" text-anchor="middle" fill="currentColor">Bed Q</text>
+<polygon points="593.4,-119.6 644.0,-119.6 644.0,-165.6 593.4,-165.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="618.7" y="-138.1" font-size="13" text-anchor="middle" fill="currentColor">Table</text>
+<circle cx="469.2" cy="-69.0" r="20.7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="469.2" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">Fan</text>
+<polygon points="368.0,-0.0 446.2,-0.0 446.2,-32.2 368.0,-32.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="407.1" y="-11.6" font-size="13" text-anchor="middle" fill="currentColor">Almirah</text>
+<text x="598.0" y="18.3" font-size="13" text-anchor="middle" fill="currentColor">Door</text>
+<text x="506.0" y="41.3" font-size="13" text-anchor="middle" fill="currentColor">(D)</text>
+</svg>

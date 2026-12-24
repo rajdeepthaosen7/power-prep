@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="461" viewBox="-27.4 -130.0 419.5 145.0" font-family="sans-serif">
+<circle cx="0.0" cy="-69.0" r="18.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="0.0" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">G</text>
+<polyline points="18.4,-69.0 82.8,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="55.2,-36.8 55.2,-101.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="55.2" y="-13.9" font-size="13" text-anchor="middle" fill="currentColor">Generator bus</text>
+<circle cx="96.6" cy="-69.0" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="115.0" cy="-69.0" r="13.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="128.8,-69.0 174.8,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="174.8,-18.4 174.8,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="174.8,-101.2 340.4,-101.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="174.8,-36.8 340.4,-36.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="340.4,-18.4 340.4,-119.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="257.6" y="-110.5" font-size="13" text-anchor="middle" fill="currentColor">Line 1</text>
+<text x="257.6" y="-18.5" font-size="13" text-anchor="middle" fill="currentColor">Line 2</text>
+<text x="363.4" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">∞</text>
+<text x="340.4" y="4.5" font-size="13" text-anchor="middle" fill="currentColor">Infinite bus</text>
+</svg>

@@ -1,12 +1,14 @@
 # GATE EE 1996. Source: the scanned GATE 1996 EE paper in the owner's dump (prepp.in copy, no answer key); read page by page.
 # IIT did not publish an answer key for GATE 1996, so every answer here was solved by us (status REVIEWED).
-# Only Section A objective parts are here: Q1 (one-mark MCQ) and Q2 (two-mark MCQ). Q3 (matching) and Section B are not.
+# Only Section A objective parts are here: Q1 (one-mark MCQ), Q2 (two-mark MCQ) and Q3.2 to 3.5 (matching; the combined
+#   options are ours). Section B is not.
+# Read again from an enlarged scan on 24 Dec 2026 and added: 1.19, 1.45, 1.47, 3.2, 3.3, 3.4, 3.5.
 # Already in chapter files, so not here: 1.10, 1.13, 1.36, 1.31 (Power Electronics Chapter 4, thyristor choppers).
-# Left out: 1.19, 1.45, 1.47, 1.48 (the figure cannot be read safely in our scan); 1.15 (two options can be
+# Left out: 1.48 (options (a) and (b) are printed the same, and both are right); 1.15 (two options can be
 #   argued: Dy and Yd banks of the same vector group can also run in parallel); 1.16 (pole pitch in slots or in coil sides
 #   gives different options); 1.33 (more than one option can be argued);
 #   1.41 ("across the supply" and "across the load" are both used for the pressure coil); 2.4 (an item is missing from the
-#   list in our copy); Q3 (matching sets).
+#   list in our copy); 3.1 (item S is missing from the list in our copy).
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: 1.4, 1.17.
 paper: {source: GATE-1996, q_prefix: "", key_prefix: gate1996, title: "GATE EE 1996"}
 questions:
@@ -826,3 +828,233 @@ questions:
       2. (B) and (D) have the input resistance going the wrong way; (C) has distortion going the wrong way.
 
       **Answer: (A).**
+  - n: "1.19"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em8-regulation
+    status: REVIEWED
+    stem: |
+      In the figure, the characteristic that corresponds to the variation of synchronous reactance of a synchronous motor with field current is
+
+      ![Four curves of synchronous reactance X_s against field current I_f. I: a constant horizontal line. II: constant at first, then falling to a lower level. III: almost constant at first, then rising. IV: rising from zero, steeper and steeper](fig:q-gate1996-1-19)
+    options:
+      - {label: A, md: 'curve I'}
+      - {label: B, md: 'curve II', correct: true}
+      - {label: C, md: 'curve III'}
+      - {label: D, md: 'curve IV'}
+    solution: |
+      **Idea used:** $X_s = \dfrac{\text{open-circuit voltage}}{\text{short-circuit current}}$ at the **same** field current. It follows the slope of the open-circuit characteristic (OCC).
+
+      1. Small field current: the iron is not saturated. The OCC is a straight line, and the short-circuit current is also a straight line. Their ratio is constant.
+      2. Larger field current: the iron saturates. The open-circuit voltage now rises only slowly.
+      3. The short-circuit characteristic stays straight, because on short circuit the net flux is small and the iron does not saturate.
+      4. So the ratio **falls** when saturation begins.
+      5. The curve that is flat first and then falls is curve II.
+
+      **Trap:** curve I (constant) is only the unsaturated value, the "air-gap line" value.
+
+      **Answer: (B).**
+  - n: "1.45"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    status: REVIEWED
+    stem: |
+      A non-inverting op-amp amplifier is shown in the figure. The output voltage $V_o$ is
+
+      ![The inverting input goes to ground through R and to the output through 2R. The non-inverting input is fed by −2 V through R and by [2 + sin(100t)] V through another R](fig:q-gate1996-1-45)
+    options:
+      - {label: A, md: '$\dfrac{3}{2}\sin(100t)$', correct: true}
+      - {label: B, md: '$3\sin(100t)$'}
+      - {label: C, md: '$2\sin(100t)$'}
+      - {label: D, md: 'None of these'}
+    solution: |
+      **Idea used:** two equal resistors feeding the + input give the **average** of the two input voltages. Then multiply by the gain $1 + \dfrac{R_f}{R_1}$.
+
+      1. $V_+ = \dfrac{-2 + 2 + \sin(100t)}{2} = \dfrac{1}{2}\sin(100t)$.
+      2. Gain $= 1 + \dfrac{2R}{R} = 3$.
+      3. $V_o = 3 \times \dfrac{1}{2}\sin(100t) = \dfrac{3}{2}\sin(100t)$.
+
+      **Trap:** forgetting to divide by 2 gives option (B). The gain is $1 + 2$, not 2, otherwise you get only $\sin(100t)$.
+
+      **Answer: (A).**
+  - n: "1.47"
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: ad7-circuits
+    status: REVIEWED
+    stem: |
+      Let the magnitude of the gain in the inverting op-amp amplifier circuit shown be $x$ with switch S1 open. When the switch S1 is closed, the magnitude of gain becomes
+
+      ![Inverting amplifier with input resistor R. The feedback path is two resistors R in series; switch S1 is across the second one](fig:q-gate1996-1-47)
+    options:
+      - {label: A, md: '$x/2$', correct: true}
+      - {label: B, md: '$-x$'}
+      - {label: C, md: '$2x$'}
+      - {label: D, md: '$-2x$'}
+    solution: |
+      **Idea used:** the inverting gain has the magnitude $\dfrac{R_f}{R_1}$, where $R_f$ is the total resistance in the feedback path.
+
+      1. S1 open: $R_f = R + R = 2R$. Gain $x = \dfrac{2R}{R} = 2$.
+      2. S1 closed: the second resistor is shorted. $R_f = R$.
+      3. New gain $= \dfrac{R}{R} = 1$.
+      4. $1 = \dfrac{x}{2}$.
+
+      **Quick elimination:** a **magnitude** cannot be negative, so (B) and (D) are out. Closing the switch lowers $R_f$, so the gain falls: (A).
+
+      **Answer: (A).**
+  - n: "3.2"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: em6-equivalent-torque
+    status: REVIEWED
+    key_note: 'The label V is not printed on the figure in our copy. Curves I, II, III and IV are marked, so the fifth curve is taken as V.'
+    stem: |
+      Out of the several characteristics shown in the figure, identify the appropriate ones for a 3-phase induction motor. (The paper asked for matched pairs; the four combined options are ours.)
+
+      ![Five curves on an axis from 0 to 100 percent. I falls from a high value and flattens out. II starts at zero, rises to a peak near 80 percent and falls a little. III is constant and high up to about half way, then falls faster and faster. IV rises from zero, steeper and steeper. V starts at a medium value, rises to a peak near 80 percent and falls a little](fig:q-gate1996-3-2)
+
+      (a) x-axis: load, y-axis: efficiency
+
+      (b) x-axis: speed, y-axis: current
+
+      (c) x-axis: speed, y-axis: power factor
+    options:
+      - {label: A, md: 'a-IV, b-I, c-II'}
+      - {label: B, md: 'a-V, b-III, c-II'}
+      - {label: C, md: 'a-II, b-III, c-V', correct: true}
+      - {label: D, md: 'a-II, b-I, c-IV'}
+    solution: |
+      **Idea used:** check each curve at its two ends. The ends are easy to know without any formula.
+
+      1. **Efficiency against load.** At no load the output is zero, so the efficiency is **zero**. It rises, reaches its maximum near full load, and then falls a little. The curve that starts at zero and has a peak is **II**.
+      2. **Current against speed.** At standstill the slip is 1 and the motor draws its large starting current. The current stays high over most of the speed range and falls quickly near synchronous speed. This is **III**.
+      3. **Power factor against speed.** At standstill the power factor is low but **not zero** (the motor still has resistance). It rises with speed, has a maximum near full-load speed, and falls again close to synchronous speed, where only the magnetising current is left. This is **V**.
+
+      **Trap:** II and V look alike. Look at the left end: efficiency must start from zero, power factor does not.
+
+      **Answer: (C).**
+  - n: "3.3"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: ps7-power-flow
+    status: REVIEWED
+    stem: |
+      The per unit voltages of two synchronous machines connected through a lossless line are $0.95\angle10°$ (Machine 1) and $1.0\angle0°$ (Machine 2). Match the two sides for Machine 1. (The paper asked for matched pairs; the four combined options are ours.)
+
+      (a) Real power of Machine 1
+
+      (b) Reactive power of Machine 1
+
+      (c) Power factor of Machine 1
+
+      (P) Positive real power
+
+      (Q) Positive reactive power
+
+      (R) Negative real power
+
+      (S) Negative reactive power
+
+      (T) Leading power factor
+
+      (U) Lagging power factor
+    options:
+      - {label: A, md: 'a-P, b-Q, c-U'}
+      - {label: B, md: 'a-P, b-S, c-T', correct: true}
+      - {label: C, md: 'a-R, b-Q, c-T'}
+      - {label: D, md: 'a-R, b-S, c-U'}
+    solution: |
+      **Idea used:** on a lossless line of reactance $X$, real power flows from the **larger angle** to the smaller angle. Reactive power flows from the **higher voltage** to the lower voltage.
+
+      1. Real power sent by Machine 1: $P_1 = \dfrac{V_1V_2}{X}\sin10°$. The angle is $+10°$, so $P_1$ is positive: **P**.
+      2. Reactive power sent by Machine 1: $Q_1 = \dfrac{V_1}{X}\left(V_1 - V_2\cos10°\right)$.
+      3. $\cos10° = 0.985$. So $V_1 - V_2\cos10° = 0.95 - 0.985 = -0.035$.
+      4. This is negative, so $Q_1$ is negative: **S**. Machine 1 takes in reactive power.
+      5. A generator that gives real power and takes in reactive power works at a **leading** power factor: **T**.
+
+      **Without a calculator:** for small angles $\cos\delta \approx 1$. Since $0.95 < 1$, Machine 1 is the low-voltage end and receives reactive power.
+
+      **Trap:** for a **motor**, taking in reactive power means lagging. Machine 1 sends out real power, so it is a generator, and the word is leading.
+
+      **Answer: (B).**
+  - n: "3.4"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: mp1-instructions
+    status: REVIEWED
+    key_note: 'For CMP r, the 8085 can also change the AC flag. Row P ("unchanged, may be SET, unchanged") is the only listed row in which the carry depends on the data, so it is the intended match.'
+    stem: |
+      In an 8085 microprocessor, the following instructions may result in a change of accumulator contents and a change in status flags. Choose the correct match for each instruction. (The paper asked for matched pairs; the four combined options are ours.)
+
+      Instructions: (a) ANA r, (b) XRA r, (c) CMP r
+
+      | | Contents of ACC | CY flag | AC flag |
+      |---|---|---|---|
+      | (P) | unchanged | may be SET | unchanged |
+      | (Q) | unchanged | SET | SET |
+      | (R) | unchanged | SET | RESET |
+      | (S) | may change | RESET | RESET |
+      | (T) | may change | RESET | SET |
+    options:
+      - {label: A, md: 'a-T, b-S, c-P', correct: true}
+      - {label: B, md: 'a-S, b-T, c-P'}
+      - {label: C, md: 'a-T, b-S, c-Q'}
+      - {label: D, md: 'a-S, b-T, c-R'}
+    solution: |
+      **Idea used:** ANA and XRA put their result in the accumulator. CMP only compares: it subtracts inside, sets the flags and throws the result away.
+
+      1. **ANA r** (AND with the accumulator): the accumulator may change. CY is always reset. In the 8085, AC is always **set**. This is **T**.
+      2. **XRA r** (XOR with the accumulator): the accumulator may change. CY and AC are both reset. This is **S**.
+      3. **CMP r** (compare): the accumulator is unchanged. CY is set only when A is less than r, so it **may be** set. This is **P**.
+
+      **Memory aid:** in the 8085, **A**ND sets **A**C. OR and XOR clear both flags.
+
+      **Trap:** rows Q and R say that CY is always SET. A comparison can go either way, so they cannot be right for CMP.
+
+      **Answer: (A).**
+  - n: "3.5"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: me5-cro
+    status: REVIEWED
+    stem: |
+      In an oscilloscope, the input to the horizontal plates is a 100 Hz voltage signal. The Lissajous patterns (a), (b) and (c) are generated when different frequency voltage signals are applied to the vertical plates. Match each Lissajous pattern to the corresponding frequency $f_y$. (The paper asked for matched pairs; the four combined options are ours.)
+
+      ![Three patterns in squares. (a) touches the top once and each side twice. (b) touches the top three times and each side twice. (c) touches the top three times and each side once](fig:q-gate1996-3-5)
+
+      (P) $f_y$ = 50 Hz
+
+      (Q) $f_y$ = 66.66 Hz
+
+      (R) $f_y$ = 125 Hz
+
+      (S) $f_y$ = 150 Hz
+
+      (T) $f_y$ = 200 Hz
+
+      (U) $f_y$ = 300 Hz
+    options:
+      - {label: A, md: 'a-T, b-S, c-U'}
+      - {label: B, md: 'a-P, b-Q, c-S'}
+      - {label: C, md: 'a-Q, b-S, c-T'}
+      - {label: D, md: 'a-P, b-S, c-U', correct: true}
+    solution: |
+      **Idea used:** $\dfrac{f_y}{f_x} = \dfrac{\text{number of touches on the top edge}}{\text{number of touches on one side edge}}$.
+
+      1. (a): top 1, side 2. $f_y = 100 \times \dfrac{1}{2} = 50$ Hz: **P**.
+      2. (b): top 3, side 2. $f_y = 100 \times \dfrac{3}{2} = 150$ Hz: **S**.
+      3. (c): top 3, side 1. $f_y = 100 \times \dfrac{3}{1} = 300$ Hz: **U**.
+
+      **Memory aid:** while the spot goes up and down once, it touches the top once. So touches on the **top** count the **vertical** frequency.
+
+      **Trap:** turning the ratio over gives 200 Hz for (a), which is also in the list.
+
+      **Answer: (D).**

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="387" viewBox="-65.5 -146.0 351.5 144.8" font-family="sans-serif">
+<polygon points="92.0,-92.0 138.0,-92.0 138.0,-138.0 92.0,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="115.0" y="-110.5" font-size="13" text-anchor="middle" fill="currentColor">1</text>
+<polygon points="138.0,-92.0 184.0,-92.0 184.0,-138.0 138.0,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="161.0" y="-110.5" font-size="13" text-anchor="middle" fill="currentColor">0</text>
+<polygon points="184.0,-92.0 230.0,-92.0 230.0,-138.0 184.0,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="207.0" y="-110.5" font-size="13" text-anchor="middle" fill="currentColor">1</text>
+<polygon points="230.0,-92.0 276.0,-92.0 276.0,-138.0 230.0,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="253.0" y="-110.5" font-size="13" text-anchor="middle" fill="currentColor">0</text>
+<polyline points="27.6,-126.5 92.0,-126.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="92.0,-126.5 84.6,-129.6 84.6,-123.4" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="4.6" y="-122.0" font-size="13" text-anchor="middle" fill="currentColor">Clock</text>
+<polyline points="27.6,-103.5 92.0,-103.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="92.0,-103.5 84.6,-106.6 84.6,-100.4" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="-13.8" y="-99.0" font-size="13" text-anchor="middle" fill="currentColor">Serial input</text>
+<polygon points="202.4,-9.2 257.6,-9.2 257.6,-46.0 202.4,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="230.0" y="-23.1" font-size="13" text-anchor="middle" fill="currentColor">XOR</text>
+<polygon points="101.2,-9.2 156.4,-9.2 156.4,-46.0 101.2,-46.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="128.8" y="-23.1" font-size="13" text-anchor="middle" fill="currentColor">XOR</text>
+<polyline points="216.2,-92.0 216.2,-46.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="216.2,-46.0 219.3,-53.4 213.1,-53.4" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="248.4,-92.0 248.4,-46.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="248.4,-46.0 251.5,-53.4 245.3,-53.4" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="202.4,-27.6 156.4,-27.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="156.4,-27.6 163.8,-24.5 163.8,-30.7" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="161.0,-92.0 161.0,-69.0 142.6,-69.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="142.6,-69.0 142.6,-46.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="142.6,-46.0 145.7,-53.4 139.5,-53.4" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="101.2,-27.6 27.6,-27.6 27.6,-103.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

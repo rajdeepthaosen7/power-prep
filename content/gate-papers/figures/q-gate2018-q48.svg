@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" viewBox="-13.4 -119.0 170.6 129.2" font-family="sans-serif">
+<circle cx="0.0" cy="-92.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="0.0,-92.0 73.6,-92.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="73.6,-92.0 66.2,-95.1 66.2,-88.9" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="36.8" y="-99.5" font-size="13" text-anchor="middle" fill="currentColor">i(t)</text>
+<polyline points="73.6,-92.0 110.4,-92.0 110.4,-73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="73.6,-18.4 147.2,-18.4 147.2,-73.6 73.6,-73.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="110.4" y="-50.0" font-size="13" text-anchor="middle" fill="currentColor">Electrical</text>
+<text x="110.4" y="-33.0" font-size="13" text-anchor="middle" fill="currentColor">circuit</text>
+<polyline points="110.4,-18.4 110.4,-0.0 0.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-0.0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="9.2" y="-69.1" font-size="13" text-anchor="middle" fill="currentColor">+</text>
+<text x="9.2" y="-41.5" font-size="13" text-anchor="middle" fill="currentColor">v(t)</text>
+<text x="9.2" y="-13.9" font-size="13" text-anchor="middle" fill="currentColor">−</text>
+</svg>

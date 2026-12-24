@@ -87,6 +87,7 @@ $H_{inside} = H_0$
 $\mu_0\mu_rH_0$, uniform
 :::answer
 The lines stay **straight and uniform** inside (same $H$, $B$ is $\mu_r$ times larger). Bending would happen only where lines cross a surface at an angle.
+This is for a very long cylinder. A real one has ends, and there the lines from the air bend **in towards the axis** to enter the iron. GATE 2017 (Set 1, Q4) asked for this and took "bend closer to the cylinder axis" as the answer.
 ```
 
 ```example Toroid round a wire

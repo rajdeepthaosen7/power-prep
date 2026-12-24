@@ -1,6 +1,6 @@
-# GATE EE 2017, Set 2. Source: GATE_EE_2017_Set-2.pdf in sources-public/gate-ee (the question-paper copy; it marks
-# no correct option, so the answer is solved by us: status UNVERIFIED).
+# GATE EE 2017, Set 2. Source: GATE_EE_2017_Set-2.pdf in sources-public/gate-ee. The official key is on its last two pages.
 # Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# Added later: the two-mark questions that no chapter file holds, and Q56 to Q65 (General Aptitude), with the official key.
 paper: {source: GATE-2017_2, q_prefix: "", key_prefix: gate2017-s2, title: "GATE EE 2017, Set 2"}
 questions:
   - n: 3
@@ -30,3 +30,764 @@ questions:
       4. Only (C) has all three as "not zero".
 
       **Answer: (C).**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec11-balanced
+    stem: |
+      For the balanced Y-Y connected 3-phase circuit shown in the figure below, the line-line voltage is 208 V rms and the total power absorbed by the load is 432 W at a power factor of 0.6 leading.
+
+      ![Star connected source van, vbn, vcn joined to a star connected load with impedance Z in each phase, neutrals n and N joined](fig:q-gate2017-s2-q29)
+
+      The approximate value of the impedance $Z$ is
+    options:
+      - {label: A, md: '$33\angle-53.1^\circ\ \Omega$'}
+      - {label: B, md: '$60\angle53.1^\circ\ \Omega$'}
+      - {label: C, md: '$60\angle-53.1^\circ\ \Omega$', correct: true}
+      - {label: D, md: '$180\angle-53.1^\circ\ \Omega$'}
+    solution: |
+      **Idea used:** for a star load, total apparent power $S = \dfrac{V_L^2}{|Z|}$.
+
+      1. $S = \dfrac{P}{\cos\phi} = \dfrac{432}{0.6} = 720$ VA.
+      2. $|Z| = \dfrac{208^2}{720} = \dfrac{43264}{720} = 60$ Ω.
+      3. Angle: $\cos^{-1}0.6 = 53.1^\circ$. Leading power factor = capacitive load, so the angle of Z is **negative**.
+
+      **Trap:** (D) 180 Ω is the value for a delta load (three times).
+
+      **Answer: (C).**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ec4-max-power
+    stem: |
+      In the circuit shown below, the value of capacitor C required for maximum power to be transferred to the load is
+
+      ![Source v(t) = 10 sin(100t), Rs = 0.5 Ω, load = 5 mH in series with the parallel combination of 1 Ω and C](fig:q-gate2017-s2-q30)
+    options:
+      - {label: A, md: '1 nF'}
+      - {label: B, md: '1 μF'}
+      - {label: C, md: '1 mF'}
+      - {label: D, md: '10 mF', correct: true}
+    solution: |
+      **Idea used:** maximum power goes to the load when $Z_{load} = Z_s^* = 0.5 + j0$ Ω.
+
+      1. Inductor: $\omega L = 100 \times 5 \times 10^{-3} = 0.5$ Ω.
+      2. Let $b = \omega C \times 1$. Then $1 \parallel C = \dfrac{1}{1 + jb} = \dfrac{1 - jb}{1 + b^2}$.
+      3. Real part must be 0.5: $\dfrac{1}{1 + b^2} = 0.5$, so $b = 1$.
+      4. Imaginary part: $-\dfrac{1}{2} + 0.5 = 0$. Good, it cancels the inductor.
+      5. $\omega C = 1$, so $C = \dfrac{1}{100} = 10$ mF.
+
+      **Answer: (D).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg6-sampling
+    stem: |
+      The output $y(t)$ of the following system is to be sampled, so as to reconstruct it from its samples uniquely. The required minimum sampling rate is
+
+      ![x(t) with a triangular spectrum from −1000π to 1000π is multiplied by cos(1000πt) and then filtered by h(t) = sin(1500πt)/(πt) to give y(t)](fig:q-gate2017-s2-q31)
+    options:
+      - {label: A, md: '1000 samples/s'}
+      - {label: B, md: '1500 samples/s', correct: true}
+      - {label: C, md: '2000 samples/s'}
+      - {label: D, md: '3000 samples/s'}
+    solution: |
+      **Idea used:** follow the highest frequency through the system. Then sampling rate = 2 × highest frequency.
+
+      1. $x(t)$: up to $1000\pi$ rad/s.
+      2. Multiplying by $\cos1000\pi t$ shifts the spectrum by $\pm1000\pi$. Now it goes up to $2000\pi$.
+      3. $h(t) = \dfrac{\sin1500\pi t}{\pi t}$ is an ideal low pass filter with cut-off $1500\pi$.
+      4. So $y(t)$ goes up to $1500\pi$ rad/s = 750 Hz.
+      5. Minimum rate: $2 \times 750 = 1500$ samples/s.
+
+      **Trap:** (C) forgets the filter.
+
+      **Answer: (B).**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg2-convolution
+    stem: |
+      A cascade system having the impulse responses $h_1(n) = \{\underset{\uparrow}{1}, -1\}$ and $h_2(n) = \{\underset{\uparrow}{1}, 1\}$ is shown in the figure below, where symbol ↑ denotes the time origin.
+
+      ![x(n) goes through h1(n) and h2(n) to give y(n)](fig:q-gate2017-s2-q32)
+
+      The input sequence $x(n)$ for which the cascade system produces an output sequence $y(n) = \{\underset{\uparrow}{1}, 2, 1, -1, -2, -1\}$ is
+    options:
+      - {label: A, md: '$x(n) = \{\underset{\uparrow}{1}, 2, 1, 1\}$'}
+      - {label: B, md: '$x(n) = \{\underset{\uparrow}{1}, 1, 2, 2\}$'}
+      - {label: C, md: '$x(n) = \{\underset{\uparrow}{1}, 1, 1, 1\}$'}
+      - {label: D, md: '$x(n) = \{\underset{\uparrow}{1}, 2, 2, 1\}$', correct: true}
+    solution: |
+      **Idea used:** combine the two systems first. Then find $x$ step by step.
+
+      1. $(1 - z^{-1})(1 + z^{-1}) = 1 - z^{-2}$. So $y(n) = x(n) - x(n - 2)$.
+      2. $x(0) = y(0) = 1$.
+      3. $x(1) = y(1) = 2$.
+      4. $x(2) = y(2) + x(0) = 1 + 1 = 2$.
+      5. $x(3) = y(3) + x(1) = -1 + 2 = 1$.
+      6. Check: $y(4) = 0 - x(2) = -2$ and $y(5) = 0 - x(3) = -1$. Correct.
+
+      **Answer: (D).**
+  - n: 33
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em2-motor
+    stem: |
+      A 220 V, 10 kW, 900 rpm separately excited DC motor has an armature resistance $R_a$ = 0.02 Ω. When the motor operates at rated speed and with rated terminal voltage, the electromagnetic torque developed by the motor is 70 Nm. Neglecting the rotational losses of
+      the machine, the current drawn by the motor from the 220 V supply is
+    options:
+      - {label: A, md: '34.2 A'}
+      - {label: B, md: '30 A', correct: true}
+      - {label: C, md: '22 A'}
+      - {label: D, md: '4.84 A'}
+    solution: |
+      **Idea used:** developed power $E_bI_a = T\omega$.
+
+      1. $\omega = \dfrac{2\pi \times 900}{60} = 30\pi = 94.25$ rad/s.
+      2. $E_bI_a = 70 \times 94.25 = 6597$ W.
+      3. The drop $0.02I_a$ is below 1 V, so $E_b \approx 220$ V.
+      4. $I_a \approx \dfrac{6597}{220} = 30$ A.
+      5. Check: drop $= 30 \times 0.02 = 0.6$ V. $E_b = 219.4$ V, and $\dfrac{6597}{219.4} = 30.07$ A. Correct.
+
+      **Answer: (B) 30 A.**
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: ct2-specs
+    stem: |
+      Which of the following systems has maximum peak overshoot due to a unit step input?
+    options:
+      - {label: A, md: '$\dfrac{100}{s^2 + 10s + 100}$'}
+      - {label: B, md: '$\dfrac{100}{s^2 + 15s + 100}$'}
+      - {label: C, md: '$\dfrac{100}{s^2 + 5s + 100}$', correct: true}
+      - {label: D, md: '$\dfrac{100}{s^2 + 20s + 100}$'}
+    solution: |
+      **Idea used:** the overshoot depends only on $\zeta$. Small $\zeta$ → large overshoot.
+
+      1. All have $\omega_n = 10$. The middle term is $2\zeta\omega_n = 20\zeta$.
+      2. $\zeta$: (A) 0.5, (B) 0.75, (C) 0.25, (D) 1.
+      3. (C) has the smallest $\zeta$.
+
+      **Answer: (C).**
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    stem: |
+      For the circuit shown in the figure below, it is given that $V_{CE} = \dfrac{V_{CC}}{2}$. The transistor has β = 29 and $V_{BE}$ = 0.7 V when the B-E junction is forward biased.
+
+      ![npn transistor, VCC = 10 V, 4R from VCC to the collector, RB from collector to base, R from emitter to ground](fig:q-gate2017-s2-q37)
+
+      For this circuit, the value of $\dfrac{R_B}{R}$ is
+    options:
+      - {label: A, md: '43'}
+      - {label: B, md: '92'}
+      - {label: C, md: '121'}
+      - {label: D, md: '129', correct: true}
+    solution: |
+      **Idea used:** the 4R carries $I_C + I_B = I_E$, the same current as R.
+
+      1. $V_{CE} = 5$ V. Loop: $10 = 4RI_E + 5 + RI_E$.
+      2. $5RI_E = 5$, so $RI_E = 1$ V.
+      3. $R_B$ is between collector and base: $I_BR_B = V_{CE} - V_{BE} = 5 - 0.7 = 4.3$ V.
+      4. $I_B = \dfrac{I_E}{\beta + 1} = \dfrac{I_E}{30}$.
+      5. $R_B = \dfrac{4.3 \times 30}{I_E} = \dfrac{129}{I_E}$ and $R = \dfrac{1}{I_E}$. Ratio: 129.
+
+      **Answer: (D) 129.**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-circuits
+    stem: |
+      For the circuit shown below, assume that the OPAMP is ideal.
+
+      ![Op-amp. The + input is joined to ground through 2R and to vS through 2R. The − input is joined to ground through R and to node T through R. Node T is joined to ground through R and to the output through R](fig:q-gate2017-s2-q38)
+
+      Which one of the following is TRUE?
+    options:
+      - {label: A, md: '$v_o = v_s$'}
+      - {label: B, md: '$v_o = 1.5v_s$'}
+      - {label: C, md: '$v_o = 2.5v_s$', correct: true}
+      - {label: D, md: '$v_o = 5v_s$'}
+    solution: |
+      **Idea used:** no current goes into the inputs and $v_- = v_+$. Then go from the − input to the output, node by node.
+
+      1. The two 2R divide $v_s$: $v_+ = \dfrac{v_s}{2}$. So $v_- = \dfrac{v_s}{2}$.
+      2. Current in R from the − input to ground: $\dfrac{v_s}{2R}$. It comes from T through the next R.
+      3. $v_T = \dfrac{v_s}{2} + \dfrac{v_s}{2R} \times R = v_s$.
+      4. Current from T to ground: $\dfrac{v_s}{R}$. Current from the output to T: $\dfrac{v_s}{2R} + \dfrac{v_s}{R} = \dfrac{1.5v_s}{R}$.
+      5. $v_o = v_T + 1.5v_s = 2.5v_s$.
+
+      **Answer: (C).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-thevenin-norton
+    stem: |
+      For the network given in figure below, the Thevenin's voltage $V_{ab}$ is
+
+      ![6 A source pointing down in parallel with 5 Ω, 10 Ω to node a. From node a to the return line (b): 10 Ω, and 10 Ω in series with a 16 V source](fig:q-gate2017-s2-q41)
+    options:
+      - {label: A, md: '−1.5 V', correct: true}
+      - {label: B, md: '−0.5 V'}
+      - {label: C, md: '0.5 V'}
+      - {label: D, md: '1.5 V'}
+    solution: |
+      **Idea used:** change the current source to a voltage source. Then one node equation is enough.
+
+      1. 6 A down with 5 Ω: a source of $-30$ V in series with 5 Ω. With the 10 Ω: 15 Ω.
+      2. KCL at a: $\dfrac{V + 30}{15} + \dfrac{V}{10} + \dfrac{V - 16}{10} = 0$.
+      3. Multiply by 30: $2V + 60 + 3V + 3V - 48 = 0$.
+      4. $8V = -12$, so $V = -1.5$ V.
+
+      **Answer: (A).**
+  - n: 42
+    marks: 2
+    type: NAT
+    nat: {min: 1235, max: 1250}
+    difficulty: 2
+    topic: em2-motor
+    stem: |
+      A 120 V DC shunt motor takes 2 A at no load. It takes 7 A on full load while running at 1200 rpm. The armature resistance is 0.8 Ω, and the shunt field resistance is 240 Ω. The no load speed, in rpm, is _______________.
+    options:
+      - {label: A, md: '1160'}
+      - {label: B, md: '1200'}
+      - {label: C, md: '1242', correct: true}
+      - {label: D, md: '1254'}
+    solution: |
+      **Idea used:** the flux of a shunt motor is constant, so the speed is proportional to the back emf.
+
+      1. Field current: $\dfrac{120}{240} = 0.5$ A.
+      2. No load: $I_a = 2 - 0.5 = 1.5$ A. $E_0 = 120 - 1.5 \times 0.8 = 118.8$ V.
+      3. Full load: $I_a = 7 - 0.5 = 6.5$ A. $E = 120 - 6.5 \times 0.8 = 114.8$ V.
+      4. $N_0 = 1200 \times \dfrac{118.8}{114.8} = 1241.8$ rpm.
+
+      **Without a calculator:** the emf rises by 4 V in 114.8 V, that is 3.5%. $1200 \times 1.035 = 1242$.
+
+      **Answer: 1242 rpm** (official range 1235 to 1250).
+  - n: 43
+    marks: 2
+    type: NAT
+    nat: {min: 69, max: 71}
+    difficulty: 2
+    topic: em7-starting
+    stem: |
+      A star-connected, 12.5 kW, 208 V (line), 3-phase, 60 Hz squirrel cage induction motor has following equivalent circuit parameters per phase referred to the stator: R₁ = 0.3 Ω, R₂ = 0.3 Ω, X₁ = 0.41 Ω, X₂ = 0.41 Ω. Neglect shunt branch in the equivalent
+      circuit. The starting current (in Ampere) for this motor when connected to an 80 V (line), 20 Hz, 3-phase AC source is ________.
+    options:
+      - {label: A, md: '45.5'}
+      - {label: B, md: '56.3'}
+      - {label: C, md: '70.1', correct: true}
+      - {label: D, md: '121.3'}
+    solution: |
+      **Idea used:** at start, slip = 1. Resistance does not change with frequency, but reactance is proportional to it.
+
+      1. Frequency ratio: $\dfrac{20}{60} = \dfrac{1}{3}$. Total reactance: $\dfrac{0.82}{3} = 0.273$ Ω.
+      2. Total resistance: $0.6$ Ω.
+      3. $Z = \sqrt{0.6^2 + 0.273^2} = \sqrt{0.36 + 0.0747} = 0.659$ Ω.
+      4. Phase voltage: $\dfrac{80}{\sqrt3} = 46.19$ V.
+      5. $I = \dfrac{46.19}{0.659} = 70.1$ A.
+
+      **Traps:** (A) keeps the 60 Hz reactance. (D) uses 80 V as the phase voltage.
+
+      **Answer: 70.1 A** (official range 69 to 71).
+  - n: 44
+    marks: 2
+    type: NAT
+    nat: {min: -15, max: -14}
+    difficulty: 3
+    topic: em8-regulation
+    stem: |
+      A 25 kVA, 400 V, Δ-connected, 3-phase, cylindrical rotor synchronous generator requires a field current of 5 A to maintain the rated armature current under short-circuit condition. For the same field current, the open-circuit voltage is 360 V. Neglecting the
+      armature resistance and magnetic saturation, its voltage regulation (in % with respect to terminal voltage), when the generator delivers the rated load at 0.8 pf leading, at rated terminal voltage is __________.
+    options:
+      - {label: A, md: '−14.6', correct: true}
+      - {label: B, md: '−7.1'}
+      - {label: C, md: '14.6'}
+      - {label: D, md: '70.0'}
+    solution: |
+      **Idea used:** at the same field current, the open-circuit voltage is equal to $I_{sc}X_s$. So at rated current the drop $IX_s$ is simply 360 V per phase.
+
+      1. Delta: phase voltage = 400 V. $IX_s = 360$ V at rated current.
+      2. Leading power factor: $E = \sqrt{(V\cos\phi)^2 + (V\sin\phi - IX_s)^2}$.
+      3. $V\cos\phi = 320$. $V\sin\phi = 240$. $240 - 360 = -120$.
+      4. $E = \sqrt{320^2 + 120^2} = \sqrt{116800} = 341.8$ V.
+      5. Regulation: $\dfrac{341.8 - 400}{400} \times 100 = -14.56\%$.
+
+      **Sense check:** with a leading load the voltage rises on load, so the regulation can be negative.
+
+      **Trap:** (D) +70% is for lagging power factor.
+
+      **Answer: −14.56%** (official range −15 to −14).
+  - n: 45
+    marks: 2
+    type: NAT
+    nat: {min: 37, max: 39}
+    difficulty: 2
+    topic: em4-connections
+    stem: |
+      If the primary line voltage rating is 3.3 kV (Y side) of a 25 kVA, Y-Δ transformer (the per phase turns ratio is 5:1), then the line current rating of the secondary side (in Ampere) is _____.
+    options:
+      - {label: A, md: '21.9'}
+      - {label: B, md: '37.9', correct: true}
+      - {label: C, md: '65.6'}
+      - {label: D, md: '113.6'}
+    solution: |
+      **Idea used:** the turns ratio is between the **phase** voltages.
+
+      1. Primary phase voltage: $\dfrac{3300}{\sqrt3} = 1905$ V.
+      2. Secondary phase voltage: $\dfrac{1905}{5} = 381$ V. In delta this is also the line voltage.
+      3. Line current: $\dfrac{25000}{\sqrt3 \times 381} = \dfrac{25000}{660} = 37.9$ A.
+
+      **Without a calculator:** $\sqrt3 \times \dfrac{3300}{5\sqrt3} = 660$. The $\sqrt3$ cancels.
+
+      **Trap:** (A) 21.9 A is the current inside the delta.
+
+      **Answer: 37.9 A** (official range 37 to 39).
+  - n: 46
+    marks: 2
+    type: NAT
+    nat: {min: 1.280, max: 1.287}
+    difficulty: 2
+    topic: ct7-solution
+    stem: |
+      Consider the system described by the following state space representation
+
+      $$\begin{bmatrix} \dot x_1(t) \\ \dot x_2(t) \end{bmatrix} = \begin{bmatrix} 0 & 1 \\ 0 & -2 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix} + \begin{bmatrix} 0 \\ 1 \end{bmatrix}u(t)$$
+
+      $$y(t) = \begin{bmatrix} 1 & 0 \end{bmatrix}\begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix}$$
+
+      If $u(t)$ is a unit step input and $\begin{bmatrix} x_1(0) \\ x_2(0) \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix}$, the value of output $y(t)$ at $t = 1$ sec (rounded off to three decimal places) is __________
+    options:
+      - {label: A, md: '0.284'}
+      - {label: B, md: '1.216'}
+      - {label: C, md: '1.284', correct: true}
+      - {label: D, md: '1.500'}
+    solution: |
+      **Idea used:** the second equation contains only $x_2$. Solve it first, then integrate to get $x_1$.
+
+      1. $\dot x_2 = -2x_2 + 1$ with $x_2(0) = 0$: $x_2 = \dfrac{1}{2}(1 - e^{-2t})$.
+      2. $\dot x_1 = x_2$, so $x_1(1) = 1 + \displaystyle\int_0^1\dfrac{1}{2}(1 - e^{-2t})\,dt$.
+      3. The integral: $\dfrac{1}{2}\left[1 - \dfrac{1 - e^{-2}}{2}\right] = \dfrac{1}{2}\left[1 - 0.4323\right] = 0.284$.
+      4. $y(1) = 1.284$.
+
+      **Trap:** (A) forgets the start value $x_1(0) = 1$.
+
+      **Answer: 1.284** (official range 1.280 to 1.287).
+  - n: 47
+    marks: 2
+    type: NAT
+    nat: {min: 10000, max: 10000}
+    difficulty: 2
+    topic: me5-digital
+    stem: |
+      A 10½ digit timer counter possesses a base clock of frequency 100 MHz. When measuring a particular input, the reading obtained is the same in: (i) Frequency mode of operation with a gating time of one second and (ii) Period mode of operation (in the × 10 ns scale).
+      The frequency of the unknown input (reading obtained) in Hz is ______.
+    options:
+      - {label: A, md: '1000'}
+      - {label: B, md: '10000', correct: true}
+      - {label: C, md: '100000'}
+      - {label: D, md: '1000000'}
+    solution: |
+      **Idea used:** write the reading in both modes.
+
+      1. Frequency mode: the counter counts input cycles in 1 s. Reading $= f$.
+      2. Period mode: the counter counts clock pulses (10 ns each) in one input period. Reading $= \dfrac{1/f}{10^{-8}} = \dfrac{10^8}{f}$.
+      3. Equal: $f = \dfrac{10^8}{f}$, so $f^2 = 10^8$ and $f = 10^4$ Hz.
+
+      **Remember:** below this frequency the period mode gives more digits. Above it, the frequency mode is better.
+
+      **Answer: 10000 Hz.**
+  - n: 49
+    marks: 2
+    type: NAT
+    nat: {min: 6, max: 6}
+    difficulty: 3
+    topic: ad3-counters
+    stem: |
+      For the synchronous sequential circuit shown below, the output Z is zero for the initial conditions $Q_AQ_BQ_C = Q'_AQ'_BQ'_C = 100$.
+
+      ![Two shift registers with three D flip-flops each and a common clock. Upper one: QC goes back to the first D. Lower one: the inverted output of the last flip-flop goes back to the first D. Three XOR gates compare QA with Q'A, QB with Q'B, QC with Q'C. An OR gate joins them to Z](fig:q-gate2017-s2-q49)
+
+      The minimum number of clock cycles after which the output Z would again become zero is ________
+    options:
+      - {label: A, md: '3'}
+      - {label: B, md: '4'}
+      - {label: C, md: '6', correct: true}
+      - {label: D, md: '9'}
+    solution: |
+      **Idea used:** Z = 0 only when both registers hold the same word. Upper = **ring counter** (repeats after 3). Lower = **Johnson counter** (repeats after 6).
+
+      | Clock | $Q_AQ_BQ_C$ | $Q'_AQ'_BQ'_C$ | Same? |
+      |---|---|---|---|
+      | 0 | 100 | 100 | yes |
+      | 1 | 010 | 110 | no |
+      | 2 | 001 | 111 | no |
+      | 3 | 100 | 011 | no |
+      | 4 | 010 | 001 | no |
+      | 5 | 001 | 000 | no |
+      | 6 | 100 | 100 | **yes** |
+
+      **Remember:** with $n$ flip-flops, a ring counter has $n$ states and a Johnson counter has $2n$ states.
+
+      **Answer: 6.**
+  - n: 51
+    marks: 2
+    type: NAT
+    nat: {min: 0.271, max: 0.301}
+    difficulty: 2
+    topic: ps5-inductance
+    stem: |
+      Consider an overhead transmission line with 3-phase, 50 Hz balanced system with conductors located at the vertices of an equilateral triangle of length $D_{ab} = D_{bc} = D_{ca}$ = 1 m as shown in figure below. The resistances of the conductors are neglected. The
+      geometric mean radius (GMR) of each conductor is 0.01 m. Neglecting the effect of ground, the magnitude of positive sequence reactance in Ω/km (rounded off to three decimal places) is __________
+
+      ![Conductors a, b, c at the corners of an equilateral triangle](fig:q-gate2017-s2-q51)
+    options:
+      - {label: A, md: '0.126'}
+      - {label: B, md: '0.289', correct: true}
+      - {label: C, md: '0.579'}
+      - {label: D, md: '0.868'}
+    solution: |
+      **Idea used:** $L = 2 \times 10^{-7}\ln\dfrac{GMD}{GMR}$ H/m.
+
+      1. $\ln\dfrac{1}{0.01} = \ln100 = 4.605$.
+      2. $L = 2 \times 10^{-7} \times 4.605 = 9.21 \times 10^{-7}$ H/m $= 9.21 \times 10^{-4}$ H/km.
+      3. $X = 314.16 \times 9.21 \times 10^{-4} = 0.289$ Ω/km.
+
+      **Remember:** overhead lines have about 0.3 to 0.4 Ω/km at 50 Hz.
+
+      **Answer: 0.289 Ω/km** (official range 0.271 to 0.301).
+  - n: 52
+    marks: 2
+    type: NAT
+    nat: {min: 0.75, max: 0.85}
+    difficulty: 3
+    topic: ps6-line-models
+    stem: |
+      A 3-phase, 50 Hz generator supplies power of 3 MW at 17.32 kV to a balanced 3-phase inductive load through an overhead line. The per phase line resistance and reactance are 0.25 Ω and 3.925 Ω respectively. If the voltage at the generator terminal is 17.87 kV,
+      the power factor of the load is ________.
+    options:
+      - {label: A, md: '0.60'}
+      - {label: B, md: '0.71'}
+      - {label: C, md: '0.80', correct: true}
+      - {label: D, md: '0.95'}
+    solution: |
+      **Idea used:** voltage drop per phase $\approx I(R\cos\phi + X\sin\phi)$.
+
+      1. Phase voltages: load $\dfrac{17.32}{\sqrt3} = 10$ kV. Generator $\dfrac{17.87}{\sqrt3} = 10.317$ kV. Drop: 317 V.
+      2. Power per phase: 1 MW. So $I\cos\phi = \dfrac{10^6}{10^4} = 100$ A.
+      3. $I\sin\phi = 100\tan\phi$.
+      4. Drop: $100 \times 0.25 + 100\tan\phi \times 3.925 = 317$.
+      5. $\tan\phi = \dfrac{317 - 25}{392.5} = 0.745$.
+      6. $\cos\phi = \dfrac{1}{\sqrt{1 + 0.745^2}} = 0.80$.
+
+      **Without a calculator:** $\tan\phi \approx 0.75$ is the 3-4-5 triangle, so $\cos\phi = 0.8$.
+
+      **Answer: 0.80 lagging** (official range 0.75 to 0.85).
+  - n: 53
+    marks: 2
+    type: NAT
+    nat: {min: 395, max: 405}
+    difficulty: 2
+    topic: ps11-lfc
+    stem: |
+      Two generating units rated 300 MW and 400 MW have governor speed regulation of 6% and 4% respectively from no load to full load. Both the generating units are operating in parallel to share a load of 600 MW. Assuming free governor action, the load shared by the
+      larger unit is ______ MW.
+    options:
+      - {label: A, md: '200'}
+      - {label: B, md: '343'}
+      - {label: C, md: '400', correct: true}
+      - {label: D, md: '450'}
+    solution: |
+      **Idea used:** in parallel both have the same frequency, so the same % drop in speed. Load = rating × (drop ÷ regulation).
+
+      1. Let the common drop be $x$ %.
+      2. 300 MW unit: $300 \times \dfrac{x}{6} = 50x$.
+      3. 400 MW unit: $400 \times \dfrac{x}{4} = 100x$.
+      4. $150x = 600$, so $x = 4$.
+      5. Larger unit: $100 \times 4 = 400$ MW. (The other gives 200 MW.)
+
+      **Trap:** (B) 343 MW divides the load by rating. That is right only for equal % regulation.
+
+      **Answer: 400 MW** (official range 395 to 405).
+  - n: 54
+    marks: 2
+    type: NAT
+    nat: {min: 12.5, max: 12.9}
+    difficulty: 3
+    topic: ps12-swing
+    stem: |
+      A 3-phase, 2-pole, 50 Hz, synchronous generator has a rating of 250 MVA, 0.8 pf lagging. The kinetic energy of the machine at synchronous speed is 1000 MJ. The machine is running steadily at synchronous speed and delivering 60 MW power at a power angle of 10
+      electrical degrees. If the load is suddenly removed, assuming the acceleration is constant for 10 cycles, the value of the power angle after 5 cycles is ________________ electrical degrees.
+    options:
+      - {label: A, md: '11.4'}
+      - {label: B, md: '12.7', correct: true}
+      - {label: C, md: '15.4'}
+      - {label: D, md: '20.8'}
+    solution: |
+      **Idea used:** swing equation: $M\dfrac{d^2\delta}{dt^2} = P_a$ with $M = \dfrac{GH}{180f}$ in MJ·s per electrical degree.
+
+      1. $GH$ = stored energy = 1000 MJ. $M = \dfrac{1000}{180 \times 50} = \dfrac{1}{9}$.
+      2. The load is removed: $P_a = 60 - 0 = 60$ MW.
+      3. Acceleration: $60 \times 9 = 540$ degrees/s².
+      4. 5 cycles: $t = \dfrac{5}{50} = 0.1$ s.
+      5. Change of angle: $\dfrac{1}{2} \times 540 \times 0.1^2 = 2.7^\circ$.
+      6. $\delta = 10 + 2.7 = 12.7^\circ$.
+
+      **Trap:** (D) uses 10 cycles (0.2 s).
+
+      **Answer: 12.7°** (official range 12.5 to 12.9).
+  - n: 55
+    marks: 2
+    type: NAT
+    nat: {min: 9.5, max: 10.5}
+    difficulty: 3
+    topic: ef2-conductors
+    stem: |
+      A thin soap bubble of radius $R$ = 1 cm, and thickness $a$ = 3.3 μm ($a \ll R$), is at a potential of 1 V with respect to a reference point at infinity. The bubble bursts and becomes a single spherical drop of soap (assuming all the soap is contained in the drop)
+      of radius $r$. The volume of the soap in the thin bubble is $4\pi R^2a$ and that of the drop is $\dfrac{4}{3}\pi r^3$. The potential in volts, of the resulting single spherical drop with respect to the same reference point at infinity is _____________. (Give the
+      answer up to two decimal places.)
+
+      ![A thin bubble of radius R and wall thickness a bursts and becomes a small drop of radius r](fig:q-gate2017-s2-q55)
+    options:
+      - {label: A, md: '0.10'}
+      - {label: B, md: '1.00'}
+      - {label: C, md: '10.03', correct: true}
+      - {label: D, md: '100.0'}
+    solution: |
+      **Idea used:** the charge stays the same. The potential of a sphere is $V = \dfrac{Q}{4\pi\varepsilon_0 \times \text{radius}}$, so a smaller radius gives a higher potential.
+
+      1. The soap volume is the same: $\dfrac{4}{3}\pi r^3 = 4\pi R^2a$, so $r^3 = 3R^2a$.
+      2. $r^3 = 3 \times (10^{-2})^2 \times 3.3 \times 10^{-6} = 9.9 \times 10^{-10}$ m³.
+      3. $r = 0.997 \times 10^{-3}$ m, about 1 mm.
+      4. $V = 1 \times \dfrac{R}{r} = \dfrac{10}{0.997} = 10.03$ V.
+
+      **Without a calculator:** $9.9 \times 10^{-10} \approx 10^{-9}$, so $r \approx 1$ mm and the ratio is 10.
+
+      **Answer: 10.03 V** (official range 9.50 to 10.50).
+  - n: 56
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Choose the option with words that are **not** synonyms.
+    options:
+      - {label: A, md: 'aversion, dislike'}
+      - {label: B, md: 'luminous, radiant'}
+      - {label: C, md: 'plunder, loot'}
+      - {label: D, md: 'yielding, resistant', correct: true}
+    solution: |
+      **Idea used:** synonyms have the same meaning.
+
+      1. *Aversion* = strong dislike. Same.
+      2. *Luminous*, *radiant* = giving light. Same.
+      3. *Plunder*, *loot* = steal by force. Same.
+      4. *Yielding* = gives way easily. *Resistant* = does not give way. Opposite.
+
+      **Answer: (D).**
+  - n: 57
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-sentence
+    stem: |
+      Saturn is ___________ to be seen on a clear night with the naked eye.
+    options:
+      - {label: A, md: 'enough bright'}
+      - {label: B, md: 'bright enough', correct: true}
+      - {label: C, md: 'as enough bright'}
+      - {label: D, md: 'bright as enough'}
+    solution: |
+      **Idea used:** *enough* comes **after** an adjective (bright enough) and **before** a noun (enough light).
+
+      **Answer: (B) bright enough.**
+  - n: 58
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-directions
+    stem: |
+      There are five buildings called V, W, X, Y and Z in a row (not necessarily in that order). V is to the West of W. Z is to the East of X and the West of V. W is to the West of Y. Which is the building in the middle?
+    options:
+      - {label: A, md: 'V', correct: true}
+      - {label: B, md: 'W'}
+      - {label: C, md: 'X'}
+      - {label: D, md: 'Y'}
+    solution: |
+      **Idea used:** write the order from West to East.
+
+      1. V before W.
+      2. X before Z, and Z before V: X, Z, V, W.
+      3. W before Y: X, Z, V, W, Y.
+      4. The middle one is V.
+
+      **Answer: (A) V.**
+  - n: 59
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      A test has twenty questions worth 100 marks in total. There are two types of questions. Multiple choice questions are worth 3 marks each and essay questions are worth 11 marks each. How many multiple choice questions does the exam have?
+    options:
+      - {label: A, md: '12'}
+      - {label: B, md: '15', correct: true}
+      - {label: C, md: '18'}
+      - {label: D, md: '19'}
+    solution: |
+      **Idea used:** first suppose that all are multiple choice.
+
+      1. Then the marks are $20 \times 3 = 60$. Missing: 40.
+      2. Every essay question adds $11 - 3 = 8$. Essays: $\dfrac{40}{8} = 5$.
+      3. Multiple choice: $20 - 5 = 15$.
+
+      **Check:** $15 \times 3 + 5 \times 11 = 45 + 55 = 100$.
+
+      **Answer: (B) 15.**
+  - n: 60
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: prob-counting-basics
+    stem: |
+      There are 3 red socks, 4 green socks and 3 blue socks. You choose 2 socks. The probability that they are of the same colour is
+    options:
+      - {label: A, md: '1/5'}
+      - {label: B, md: '7/30'}
+      - {label: C, md: '1/4'}
+      - {label: D, md: '4/15', correct: true}
+    solution: |
+      **Idea used:** good pairs ÷ all pairs.
+
+      1. All pairs: $^{10}C_2 = 45$.
+      2. Same colour: $^3C_2 + ^4C_2 + ^3C_2 = 3 + 6 + 3 = 12$.
+      3. $\dfrac{12}{45} = \dfrac{4}{15}$.
+
+      **Answer: (D) 4/15.**
+  - n: 61
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-reading
+    stem: |
+      "We lived in a culture that denied any merit to literary works, considering them important only when they were handmaidens to something seemingly more urgent – namely ideology. This was a country where all gestures, even the most private, were interpreted in
+      political terms."
+
+      The author's belief that ideology is not as important as literature is revealed by the word:
+    options:
+      - {label: A, md: '''culture'''}
+      - {label: B, md: '''seemingly''', correct: true}
+      - {label: C, md: '''urgent'''}
+      - {label: D, md: '''political'''}
+    solution: |
+      **Idea used:** find the word which shows doubt.
+
+      1. "**Seemingly** more urgent" = it looks more urgent, but the author does not agree.
+      2. The other words only describe the country.
+
+      **Answer: (B).**
+  - n: 62
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      There are three boxes. One contains apples, another contains oranges and the last one contains both apples and oranges. All three are known to be incorrectly labelled. If you are permitted to open just one box and then pull out and inspect only one fruit, which
+      box would you open to determine the contents of all three boxes?
+    options:
+      - {label: A, md: 'The box labelled ''Apples'''}
+      - {label: B, md: 'The box labelled ''Apples and Oranges''', correct: true}
+      - {label: C, md: 'The box labelled ''Oranges'''}
+      - {label: D, md: 'Cannot be determined'}
+    solution: |
+      **Idea used:** open the box where one fruit tells everything.
+
+      1. The box "Apples and Oranges" has a wrong label. So it has only apples or only oranges. One fruit decides.
+      2. Suppose it is an apple: this box = apples.
+      3. The box "Oranges" cannot be oranges and cannot be apples (used). So it is the mixed box. The box "Apples" is oranges.
+      4. If you open the box "Apples" and get an orange, it may be oranges or mixed. You do not know. So (A) and (C) fail.
+
+      **Answer: (B).**
+  - n: 63
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      X is a 30 digit number starting with the digit 4 followed by the digit 7. Then the number X³ will have
+    options:
+      - {label: A, md: '90 digits', correct: true}
+      - {label: B, md: '91 digits'}
+      - {label: C, md: '92 digits'}
+      - {label: D, md: '93 digits'}
+    solution: |
+      **Idea used:** write X in powers of ten. $10^n$ has $n + 1$ digits.
+
+      1. $X = 4.7\ldots \times 10^{29}$ (30 digits).
+      2. $X^3 = (4.7\ldots)^3 \times 10^{87}$.
+      3. $4.7^3 = 103.8$ and $4.8^3 = 110.6$. So $X^3$ is between $1.03 \times 10^{89}$ and $1.11 \times 10^{89}$.
+      4. $10^{89}$ has 90 digits.
+
+      **Why the digit 7 is given:** $4.6^3 = 97.3$ would give only 89 digits.
+
+      **Answer: (A) 90 digits.**
+  - n: 64
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      The number of roots of $e^x + 0.5x^2 - 2 = 0$ in the range [−5, 5] is
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '1'}
+      - {label: C, md: '2', correct: true}
+      - {label: D, md: '3'}
+    solution: |
+      **Idea used:** write it as $e^x = 2 - 0.5x^2$ and see how often the two curves meet.
+
+      1. $2 - 0.5x^2$ is a hill with its top at (0, 2). It is zero at $x = \pm2$.
+      2. $e^x$ always rises. At $x = 0$ it is 1, below the top of the hill.
+      3. At $x = -2$: $e^{-2} = 0.14 > 0$. At $x = 2$: $e^2 = 7.4 > 0$. So outside the hill $e^x$ is higher.
+      4. So the curves meet once on the left side and once on the right side: 2 roots.
+
+      **With signs:** $f(-2) = +0.14$, $f(0) = -1$, $f(1) = +1.2$. Two changes of sign.
+
+      **Answer: (C) 2.**
+  - n: 65
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      An air pressure contour line joins locations in a region having the same atmospheric pressure. The following is an air pressure contour plot of a geographical region. Contour lines are shown at 0.05 bar intervals in this plot.
+
+      ![Pressure contour plot (redrawn). Four contour lines pass very close together through region R. Regions P and S have two or three lines. Region Q lies in an open part with almost no lines](fig:q-gate2017-s2-q65)
+
+      If the possibility of a thunderstorm is given by how fast air pressure rises or drops over a region, which of the following regions is most likely to have a thunderstorm?
+    options:
+      - {label: A, md: 'P'}
+      - {label: B, md: 'Q'}
+      - {label: C, md: 'R', correct: true}
+      - {label: D, md: 'S'}
+    solution: |
+      **Idea used:** lines close together = the pressure changes quickly over a short distance.
+
+      1. All circles have the same size. Count the lines inside each circle.
+      2. In **R** four lines pass very close together: the fastest change.
+      3. P and S have fewer lines. Q has almost none.
+
+      (The plot is redrawn in a simple form. The lines in the four regions are as in the paper.)
+
+      **Answer: (C) R.**

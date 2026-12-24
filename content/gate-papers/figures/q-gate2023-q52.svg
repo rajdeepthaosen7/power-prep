@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="509" viewBox="-59.1 -214.0 462.4 223.6" font-family="sans-serif">
+<polyline points="0.0,-0.0 0.0,-52.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-58.2 0.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="-6.0,-52.2 6.0,-52.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="-13.0,-58.2 13.0,-58.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="10.0" y="-61.7" font-size="12" text-anchor="middle" fill="currentColor">+</text>
+<text x="-22.0" y="-50.7" font-size="13" text-anchor="end" fill="currentColor">20 V</text>
+<polyline points="0.0,-110.4 92.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="92.0,-55.2 230.0,-55.2 230.0,-138.0 92.0,-138.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="161.0" y="-109.1" font-size="13" text-anchor="middle" fill="currentColor">Resistive</text>
+<text x="161.0" y="-92.1" font-size="13" text-anchor="middle" fill="currentColor">two-port</text>
+<text x="161.0" y="-75.1" font-size="13" text-anchor="middle" fill="currentColor">network</text>
+<polyline points="230.0,-110.4 322.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-110.4 322.0,-71.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-39.2 322.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="322.0,-71.2 328.0,-68.5 316.0,-63.2 328.0,-57.9 316.0,-52.5 328.0,-47.2 316.0,-41.9 322.0,-39.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="337.0" y="-50.7" font-size="13" text-anchor="start" fill="currentColor">R<tspan dy="4" font-size="10">L</tspan><tspan dy="-4">&#8203;</tspan> = 6 Ω</text>
+<polyline points="0.0,-0.0 322.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="161.0,-55.2 161.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="46.0,-110.4 46.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="46.0,-184.0 145.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="177.0,-184.0 276.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="145.0,-184.0 147.7,-190.0 153.0,-178.0 158.3,-190.0 163.7,-178.0 169.0,-190.0 174.3,-178.0 177.0,-184.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="161.0" y="-194.5" font-size="13" text-anchor="middle" fill="currentColor">3 Ω</text>
+<polyline points="276.0,-184.0 276.0,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="46.0" cy="-110.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="276.0" cy="-110.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="161.0" cy="-0.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<text x="73.6" y="-119.7" font-size="13" text-anchor="middle" fill="currentColor">1</text>
+<text x="248.4" y="-119.7" font-size="13" text-anchor="middle" fill="currentColor">2</text>
+</svg>

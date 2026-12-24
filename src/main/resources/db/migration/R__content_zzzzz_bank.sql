@@ -60,22 +60,13 @@ INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'No copy sto
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'No copy stored', NULL, 'Only questions found to match ours are listed.' FROM source WHERE code = 'ESE-2024';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'No copy stored', NULL, 'Only questions found to match ours are listed.' FROM source WHERE code = 'ESE-2025';
 INSERT INTO bank_paper(source_id, file_ref, total, note) SELECT id, 'No copy stored', NULL, 'Only questions found to match ours are listed.' FROM source WHERE code = 'ESE-2026';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.1', 1, 'FIGURE', 'The figure, transfer function or numbers are hidden by the watermark in our scan.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.2', 1, 'FIGURE', 'The figure, transfer function or numbers are hidden by the watermark in our scan.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.4', 1, 'FIGURE', 'The figure, transfer function or numbers are hidden by the watermark in our scan.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.5', 1, 'FIGURE', 'The figure, transfer function or numbers are hidden by the watermark in our scan.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.6', 1, 'FIGURE', 'The figure, transfer function or numbers are hidden by the watermark in our scan.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.7', 1, 'FIGURE', 'The figure, transfer function or numbers are hidden by the watermark in our scan.' FROM source WHERE code = 'GATE-1992';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.6', 1, 'FIGURE', 'The pole and zero marks look the same in our scan, so the sketches cannot be judged.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.12', 1, 'TWO_ANSWERS', 'DC stray field on a moving-iron meter: books differ.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.13', 1, 'FIGURE', 'The figure, transfer function or numbers are hidden by the watermark in our scan.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.16', 1, 'TWO_ANSWERS', 'Two options (integral and point form of Gauss''s law) are both correct.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.21', 1, 'TWO_ANSWERS', 'Options B and C state the same condition.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.25', 1, 'FIGURE', 'The figure, transfer function or numbers are hidden by the watermark in our scan.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.1', 1, 'FIGURE', 'Our copy is a low-resolution scan: the figure is too faint or hidden by the watermark to copy.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.2', 1, 'FIGURE', 'Our copy is a low-resolution scan: the figure is too faint or hidden by the watermark to copy.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.4', 1, 'FIGURE', 'Our copy is a low-resolution scan: the figure is too faint or hidden by the watermark to copy.' FROM source WHERE code = 'GATE-1992';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.4', 1, 'FIGURE', 'The transfer function in the figure cannot be read in our scan.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.6', 1, 'FIGURE', 'The circuit figure is missing from our copy, so the resistor value cannot be read.' FROM source WHERE code = 'GATE-1992';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.7', 1, 'FIGURE', 'Our copy is a low-resolution scan: the figure is too faint or hidden by the watermark to copy.' FROM source WHERE code = 'GATE-1992';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.7', 1, 'FIGURE', 'The label of the input in the figure cannot be read in our scan.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.1', 1, 'MISPRINT', 'Item (a) s/(s+1) has the impulse response delta(t) - e^-t, which matches none of the drawn responses.' FROM source WHERE code = 'GATE-1992';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '6.7', 1, 'TWO_ANSWERS', 'More than one answer is correct (the publisher list itself gives two or three).' FROM source WHERE code = 'GATE-1993';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '6.12', 1, 'MISPRINT', 'The correct value, 2.4 mΩ, is not among the printed options.' FROM source WHERE code = 'GATE-1993';
@@ -83,10 +74,7 @@ INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '6.15', 1, 
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '6.17', 1, 'TWO_ANSWERS', 'More than one answer is correct (the publisher list itself gives two or three).' FROM source WHERE code = 'GATE-1993';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '6.19', 1, 'TWO_ANSWERS', 'Two options are true or can be argued.' FROM source WHERE code = 'GATE-1993';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '6.21', 1, 'TWO_ANSWERS', 'Two options are true or can be argued.' FROM source WHERE code = 'GATE-1993';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.8', 1, 'MISPRINT', 'Our copy prints 350 kV, which gives none of the options (they fit 360 kV).' FROM source WHERE code = 'GATE-1994';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.11', 1, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1994';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.15', 1, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1994';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.20', 1, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1994';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.11', 1, 'FIGURE', 'The pole and zero marks look the same in our copy, so two options cannot be told apart.' FROM source WHERE code = 'GATE-1994';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.1', 1, 'NO_FORM', 'True/false with a written reason: no single-answer form.' FROM source WHERE code = 'GATE-1994';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.2', 1, 'NO_FORM', 'True/false with a written reason: no single-answer form.' FROM source WHERE code = 'GATE-1994';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.3', 1, 'NO_FORM', 'True/false with a written reason: no single-answer form.' FROM source WHERE code = 'GATE-1994';
@@ -102,93 +90,41 @@ INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.12', 1, 
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.13', 1, 'NO_FORM', 'True/false with a written reason: no single-answer form.' FROM source WHERE code = 'GATE-1994';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.14', 1, 'NO_FORM', 'True/false with a written reason: no single-answer form.' FROM source WHERE code = 'GATE-1994';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.15', 1, 'NO_FORM', 'True/false with a written reason: no single-answer form.' FROM source WHERE code = 'GATE-1994';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.1', 1, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1994';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.3', 1, 'TWO_ANSWERS', 'Matching with drawings, or more than one item fits.' FROM source WHERE code = 'GATE-1994';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.4', 1, 'TWO_ANSWERS', 'Matching with drawings, or more than one item fits.' FROM source WHERE code = 'GATE-1994';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '4.15', 1, 'MISPRINT', 'Where the grounded resistor connects is unclear in our copy.' FROM source WHERE code = 'GATE-1994';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.10', 1, 'MISPRINT', 'The angle symbols are garbled in our copy.' FROM source WHERE code = 'GATE-1995';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.6', 1, 'MISPRINT', 'C is printed as 100 mF, which gives an odd Q (likely 100 μF; cannot check).' FROM source WHERE code = 'GATE-1995';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.3', 1, 'MISPRINT', 'Some of the listed functions match none of the drawn polar plots.' FROM source WHERE code = 'GATE-1994';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.21', 1, 'TWO_ANSWERS', 'A figure 8 gives 500 Hz upright and 2 kHz on its side, and the paper shows no drawing.' FROM source WHERE code = 'GATE-1995';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.2', 1, 'FIGURE', 'Matching with drawings.' FROM source WHERE code = 'GATE-1995';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.4', 1, 'TWO_ANSWERS', 'Two items can be argued for ''Anderson bridge''.' FROM source WHERE code = 'GATE-1995';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.15', 1, 'TWO_ANSWERS', 'Two options can be argued (Dy and Yd banks of the same vector group can also run in parallel).' FROM source WHERE code = 'GATE-1996';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.16', 1, 'TWO_ANSWERS', 'Pole pitch in slots or in coil sides gives different options.' FROM source WHERE code = 'GATE-1996';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.19', 1, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1996';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.33', 1, 'TWO_ANSWERS', 'More than one option can be argued, and no official key exists.' FROM source WHERE code = 'GATE-1996';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.41', 1, 'TWO_ANSWERS', '''Across the supply'' and ''across the load'' are both used for the pressure coil.' FROM source WHERE code = 'GATE-1996';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.45', 1, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1996';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.47', 1, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1996';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.48', 1, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1996';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.1', 1, 'FIGURE', 'Matching sets (Q3): not loaded.' FROM source WHERE code = 'GATE-1996';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.2', 1, 'FIGURE', 'Matching sets (Q3): not loaded.' FROM source WHERE code = 'GATE-1996';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.3', 1, 'FIGURE', 'Matching sets (Q3): not loaded.' FROM source WHERE code = 'GATE-1996';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.4', 1, 'FIGURE', 'Matching sets (Q3): not loaded.' FROM source WHERE code = 'GATE-1996';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.5', 1, 'FIGURE', 'Matching sets (Q3): not loaded.' FROM source WHERE code = 'GATE-1996';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.48', 1, 'MISPRINT', 'Options (a) and (b) are printed the same in our copy.' FROM source WHERE code = 'GATE-1996';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '3.1', 1, 'MISPRINT', 'Item S is missing from the list in our copy.' FROM source WHERE code = 'GATE-1996';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.4', 2, 'MISPRINT', 'An item is missing from the list in our copy.' FROM source WHERE code = 'GATE-1996';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.3', 1, 'REPEAT', 'Taken out as a repeat of a question already in a chapter (our copy''s numbering for 1.1 and 1.3 is unclear).' FROM source WHERE code = 'GATE-1997';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.25', 1, 'MISPRINT', 'Options misprinted in our copy (they repeat those of 1.24).' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.2', 2, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.4', 2, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.6', 2, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.9', 2, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.10', 2, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.11', 2, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.13', 2, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.14', 2, 'FIGURE', 'The figure or drawn options cannot be read safely in our copy.' FROM source WHERE code = 'GATE-1997';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.13', 2, 'FIGURE', 'The figure does not settle which resistor is R, nor the op-amp input signs.' FROM source WHERE code = 'GATE-1997';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.18', 2, 'TWO_ANSWERS', 'Whether ''conductors'' means armature or compensating conductors changes the answer.' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.22', 2, 'UNKNOWN', 'Not loaded, and no reason was written down when the paper was loaded. Needs a look.' FROM source WHERE code = 'GATE-1997';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.1', 2, 'MISPRINT', 'With the source polarities printed in our copy no option is right.' FROM source WHERE code = 'GATE-1998';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.2', 2, 'FIGURE', 'The dot marks of the coupled coils cannot be read.' FROM source WHERE code = 'GATE-1998';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.15', 2, 'MATHS', 'Engineering maths: not yet written in the maths book.' FROM source WHERE code = 'GATE-1998';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.16', 2, 'MATHS', 'Engineering maths: not yet written in the maths book.' FROM source WHERE code = 'GATE-1998';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.17', 2, 'MISPRINT', 'With the printed resistor values no option is right.' FROM source WHERE code = 'GATE-1998';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.22', 2, 'NOT_IN_COPY', 'Our copy of the paper goes from 2.21 to 2.23; 2.22 is not printed.' FROM source WHERE code = 'GATE-1997';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.8', 1, 'TWO_ANSWERS', 'More than one option can be argued, and no official key exists.' FROM source WHERE code = 'GATE-1999';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.24', 1, 'TWO_ANSWERS', 'More than one option can be argued, and no official key exists.' FROM source WHERE code = 'GATE-1999';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.6', 2, 'MISPRINT', 'Complement bars lost in our copy.' FROM source WHERE code = 'GATE-1999';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.7', 2, 'TWO_ANSWERS', 'Options (b) and (c) have the same magnitude plot, so the Bode plot cannot pick one.' FROM source WHERE code = 'GATE-1999';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.9', 2, 'TWO_ANSWERS', '''Voltage drop'' can be read three ways, giving different options.' FROM source WHERE code = 'GATE-1999';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '1.19', 1, 'MISPRINT', 'Two options are printed the same in our copy.' FROM source WHERE code = 'GATE-2000';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.6', 2, 'MISPRINT', 'The emitter resistor''s value is missing from the figure.' FROM source WHERE code = 'GATE-2000';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.4', 2, 'MISPRINT', 'The options are garbled in our copy.' FROM source WHERE code = 'GATE-2001';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.11', 2, 'MISPRINT', 'With the given data no option fits.' FROM source WHERE code = 'GATE-2001';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.12', 2, 'TWO_ANSWERS', 'P1 and P3 come out equal, so the figure in our copy does not settle one answer.' FROM source WHERE code = 'GATE-2001';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.10', 2, 'FIGURE', 'Figure that words cannot carry safely, or options that are drawings: left out for now.' FROM source WHERE code = 'GATE-2002';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.11', 2, 'FIGURE', 'Figure that words cannot carry safely, or options that are drawings: left out for now.' FROM source WHERE code = 'GATE-2002';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.16', 2, 'FIGURE', 'Figure that words cannot carry safely, or options that are drawings: left out for now.' FROM source WHERE code = 'GATE-2002';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.18', 2, 'FIGURE', 'Figure that words cannot carry safely, or options that are drawings: left out for now.' FROM source WHERE code = 'GATE-2002';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '2.24', 2, 'FIGURE', 'Figure that words cannot carry safely, or options that are drawings: left out for now.' FROM source WHERE code = 'GATE-2002';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '31', 2, 'MISPRINT', 'The source frequency is not given.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '32', 2, 'FIGURE', 'Circuit too involved to describe safely in words.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '34', 2, 'FIGURE', 'Circuit too involved to describe safely in words.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '36', 2, 'FIGURE', 'Circuit too involved to describe safely in words.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '37', 2, 'FIGURE', 'Circuit too involved to describe safely in words.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '41', 2, 'FIGURE', 'Options are drawings.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '43', 2, 'FIGURE', 'Circuit too involved to describe safely in words.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '46', 2, 'UNKNOWN', 'Not loaded, and no reason was written down when the paper was loaded. Needs a look.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '63', 2, 'FIGURE', 'Circuit too involved to describe safely in words.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '66', 2, 'MISPRINT', 'Complement bars lost in our copy.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '67', 2, 'FIGURE', 'Circuit too involved to describe safely in words.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '68', 2, 'MISPRINT', 'Complement bars lost in our copy.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '69', 2, 'MISPRINT', 'No option is right with the printed numbers.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '73', 2, 'MISPRINT', 'The printed options lost their minus signs.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '79', 2, 'MISPRINT', 'No option is right with the printed numbers.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '84', 2, 'FIGURE', 'Options are drawings.' FROM source WHERE code = 'GATE-2003';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '85', 2, 'FIGURE', 'Circuit too involved to describe safely in words.' FROM source WHERE code = 'GATE-2003';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '79', 2, 'MISPRINT', 'Options (b) and (c) are printed the same (89.93), and the k of the kilo-ohms is lost. The right value is 89.93 kΩ.' FROM source WHERE code = 'GATE-2003';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '12', 1, 'FIGURE', 'The figure shows no source voltages, so the sequence cannot be read from it.' FROM source WHERE code = 'GATE-2004';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '68', 2, 'FIGURE', 'The options are waveform drawings.' FROM source WHERE code = 'GATE-2004';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '70', 2, 'MISPRINT', '8085 program: as printed the loop never ends with any option''s value.' FROM source WHERE code = 'GATE-2004';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '43', 2, 'MATHS', 'Engineering maths: not yet written in the maths book.' FROM source WHERE code = 'GATE-2005';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '44', 2, 'MATHS', 'Engineering maths: not yet written in the maths book.' FROM source WHERE code = 'GATE-2005';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '45', 2, 'MATHS', 'Engineering maths: not yet written in the maths book.' FROM source WHERE code = 'GATE-2005';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '46', 2, 'MATHS', 'Engineering maths: not yet written in the maths book.' FROM source WHERE code = 'GATE-2005';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '73', 2, 'FIGURE', 'Both the waveforms and the four option circuits are drawings.' FROM source WHERE code = 'GATE-2005';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '73', 2, 'FIGURE', 'None of the four circuits, as drawn in our copy, gives the drawn output Q.' FROM source WHERE code = 'GATE-2005';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '22', 2, 'MISPRINT', 'Engineering maths: no option is correct as printed in any copy we have.' FROM source WHERE code = 'GATE-2006';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '76', 2, 'MISPRINT', 'Engineering maths: no option is correct as printed in any copy we have.' FROM source WHERE code = 'GATE-2006';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '77', 2, 'MISPRINT', 'Engineering maths: no option is correct as printed in any copy we have.' FROM source WHERE code = 'GATE-2006';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, 'S1-Q23', 1, 'MISPRINT', 'Needs h_ie, which the paper does not give.' FROM source WHERE code = 'GATE-2014';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '16', 1, 'TWO_ANSWERS', 'Ambiguous as printed.' FROM source WHERE code = 'GATE-2017_1';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '32', 1, 'FIGURE', 'The crossing wires in the figure cannot be traced with certainty.' FROM source WHERE code = 'GATE-2023';
-INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '23', 1, 'MISPRINT', 'The data in the question contradict each other.' FROM source WHERE code = 'GATE-2025';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '16', 1, 'MISPRINT', 'The signal in the question is not periodic, so it has no Fourier series. GATE gave the marks to all.' FROM source WHERE code = 'GATE-2017_1';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, 'GA8', 2, 'MISPRINT', 'The right value, 4/11, is not among the options. IIT gave the marks to all.' FROM source WHERE code = 'GATE-2018';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '42', 2, 'MISPRINT', 'The right count, 7 of the 9 numbers, is not among the options. IIT gave the marks to all.' FROM source WHERE code = 'GATE-2020';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '48', 2, 'MISPRINT', 'The data contradict each other (three ideal voltages of different phase on one common core). IIT gave the marks to all.' FROM source WHERE code = 'GATE-2020';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '53', 2, 'MISPRINT', 'The given thermistor formula makes the resistance negative at 150 °C. IIT gave the marks to all.' FROM source WHERE code = 'GATE-2020';
+INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '7', 2, 'MISPRINT', 'General Aptitude: the lengths in the figure contradict each other. IIT gave the marks to all.' FROM source WHERE code = 'GATE-2024';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '52', 1, 'MISPRINT', 'The paper prints dx/dt = Ax + Bu but never gives the matrix A, so the state transition matrix cannot be found. The official key (D) fits A = [[0, 2], [-2, 0]].' FROM source WHERE code = 'AEGCL-2023';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '82', 1, 'MISPRINT', 'With the values printed (6 A source with 5 ohm, two 10 ohm resistors, 16 V source), the Thevenin voltage across AB works out to -2.4 V, which is none of the options; the official key gives -1.5 V.' FROM source WHERE code = 'AEGCL-2023';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '23', 1, 'NO_TOPIC', 'No chapter of the portal covers the house-wiring rules (points per sub-circuit) yet.' FROM source WHERE code = 'JMAPGCL-2023';
@@ -243,74 +179,6 @@ INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '83', 1, 'N
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '41', 1, 'MISPRINT', 'With r = 400 ohm, 24 V and S = 80 ohm the current is 0.05 A; the same current from 12 V would need r + R = 240 ohm, a negative R. The data as printed cannot give any of the options.' FROM source WHERE code = 'EIPED-2024';
 INSERT INTO bank_gap(source_id, q_no, marks, why, reason) SELECT id, '99', 1, 'TWO_ANSWERS', 'Books differ on whether a sampled-data system is more or less accurate than the continuous one; all agree it is less stable, but two options say less stable.' FROM source WHERE code = 'EIPED-2024';
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec2-bridges-symmetry' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.1: unknown topic ec2-bridges-symmetry'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '1.1';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Lamp fed through a resistor bridge: effect on the lamp when the switch closes', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.1', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Lamp fed through a resistor bridge: effect on the lamp when the switch closes', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Lamp fed through a resistor bridge: effect on the lamp when the switch closes');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.1' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec2-series-parallel' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.2: unknown topic ec2-series-parallel'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '1.2';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Current I in a ladder of 1 ohm resistors fed by 5 V', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.2', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Current I in a ladder of 1 ohm resistors fed by 5 V', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Current I in a ladder of 1 ohm resistors fed by 5 V');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.2' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct5-nyquist' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.4: unknown topic ct5-nyquist'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '1.4';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Nyquist plot of G(s) = 1/((s-1)(s+2)(s+3)): encirclements of the origin', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.4', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Nyquist plot of G(s) = 1/((s-1)(s+2)(s+3)): encirclements of the origin', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Nyquist plot of G(s) = 1/((s-1)(s+2)(s+3)): encirclements of the origin');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.4' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct1-block-diagrams' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.5: unknown topic ct1-block-diagrams'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '1.5';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Overall transfer function of a block diagram with blocks G and H', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.5', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Overall transfer function of a block diagram with blocks G and H', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Overall transfer function of a block diagram with blocks G and H');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.5' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct4-rules' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.6: unknown topic ct4-rules'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '1.6';
@@ -328,23 +196,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct2-steady-state-error' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.7: unknown topic ct2-steady-state-error'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '1.7';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Values of a that give zero steady-state error for a step input', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.7', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Values of a that give zero steady-state error for a step input', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Values of a that give zero steady-state error for a step input');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.7' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-moving-iron' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.12: unknown topic me1-moving-iron'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '1.12';
@@ -359,23 +210,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Unshielded moving-iron voltmeter on AC with a stray DC field: effect on the reading');
     UPDATE question_source qs SET marks = 1 FROM source s
     WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.12' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-errors' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.13: unknown topic me1-errors'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '1.13';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Voltmeter-ammeter method with plus-minus errors: maximum error in the measured resistance', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.13', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Voltmeter-ammeter method with plus-minus errors: maximum error in the measured resistance', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Voltmeter-ammeter method with plus-minus errors: maximum error in the measured resistance');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.13' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -410,57 +244,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Two transformers of different kVA share load in proportion to rating when');
     UPDATE question_source qs SET marks = 1 FROM source s
     WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.21' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec5-second-order' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 1.25: unknown topic ec5-second-order'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '1.25';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'L-C circuit with a diode and switch: steady-state capacitor voltage', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.25', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'L-C circuit with a diode and switch: steady-state capacitor voltage', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'L-C circuit with a diode and switch: steady-state capacitor voltage');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '1.25' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec11-unbalanced' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 2.1: unknown topic ec11-unbalanced'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '2.1';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Thevenin equivalent: rms voltage across a 100 ohm resistor switched into a 3-phase circuit', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.1', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Thevenin equivalent: rms voltage across a 100 ohm resistor switched into a 3-phase circuit', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Thevenin equivalent: rms voltage across a 100 ohm resistor switched into a 3-phase circuit');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '2.1' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec9-mutual' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1992 2.2: unknown topic ec9-mutual'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1992' AND qs.q_no = '2.2';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Equivalent inductance of coupled coils between terminals A and B', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.2', qid, 1, TRUE FROM source WHERE code = 'GATE-1992';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Equivalent inductance of coupled coils between terminals A and B', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Equivalent inductance of coupled coils between terminals A and B');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1992' AND qs.q_no = '2.2' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -634,23 +417,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps7-compensation' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1994 1.8: unknown topic ps7-compensation'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1994' AND qs.q_no = '1.8';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Shunt reactor rated 50 MVAR at 400 kV used at 350 kV: reactive power absorbed', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.8', qid, 1, TRUE FROM source WHERE code = 'GATE-1994';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Shunt reactor rated 50 MVAR at 400 kV used at 350 kV: reactive power absorbed', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Shunt reactor rated 50 MVAR at 400 kV used at 350 kV: reactive power absorbed');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '1.8' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct6-lead-lag' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1994 1.11: unknown topic ct6-lead-lag'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1994' AND qs.q_no = '1.11';
@@ -665,40 +431,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Pole-zero plot of a phase-lead compensator');
     UPDATE question_source qs SET marks = 1 FROM source s
     WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '1.11' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me5-cro' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1994 1.15: unknown topic me5-cro'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1994' AND qs.q_no = '1.15';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Lissajous pattern on a CRO: ratio fx : fy', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.15', qid, 1, TRUE FROM source WHERE code = 'GATE-1994';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Lissajous pattern on a CRO: ratio fx : fy', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Lissajous pattern on a CRO: ratio fx : fy');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '1.15' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe2-single-phase' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1994 1.20: unknown topic pe2-single-phase'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1994' AND qs.q_no = '1.20';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Diode rectifier output waveform: which type of load it shows', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.20', qid, 1, TRUE FROM source WHERE code = 'GATE-1994';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Diode rectifier output waveform: which type of load it shows', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Diode rectifier output waveform: which type of load it shows');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '1.20' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -940,23 +672,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'sg1-basic-signals' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1994 3.1: unknown topic sg1-basic-signals'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1994' AND qs.q_no = '3.1';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Matching: ramp and step waveforms with their mathematical expressions', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '3.1', qid, 1, TRUE FROM source WHERE code = 'GATE-1994';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: ramp and step waveforms with their mathematical expressions', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: ramp and step waveforms with their mathematical expressions');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '3.1' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct5-nyquist' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1994 3.3: unknown topic ct5-nyquist'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1994' AND qs.q_no = '3.3';
@@ -971,74 +686,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: polar plots with their transfer functions');
     UPDATE question_source qs SET marks = 1 FROM source s
     WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '3.3' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad6-bjt' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1994 3.4: unknown topic ad6-bjt'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1994' AND qs.q_no = '3.4';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Matching: faults in a two-stage transistor amplifier with their effect on the output', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '3.4', qid, 1, TRUE FROM source WHERE code = 'GATE-1994';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: faults in a two-stage transistor amplifier with their effect on the output', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: faults in a two-stage transistor amplifier with their effect on the output');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '3.4' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad7-circuits' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1994 4.15: unknown topic ad7-circuits'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1994' AND qs.q_no = '4.15';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Non-inverting op-amp summer with V1 = 2 V and V2 = -1 V: output voltage', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '4.15', qid, 1, TRUE FROM source WHERE code = 'GATE-1994';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Non-inverting op-amp summer with V1 = 2 V and V2 = -1 V: output voltage', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Non-inverting op-amp summer with V1 = 2 V and V2 = -1 V: output voltage');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1994' AND qs.q_no = '4.15' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'synchronous-machines-salient-pole-two-reaction-296' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1995 1.10: unknown topic synchronous-machines-salient-pole-two-reaction-296'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1995' AND qs.q_no = '1.10';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Synchronous motor at leading pf: angle by which the air-gap excitation mmf lags the armature mmf', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.10', qid, 1, TRUE FROM source WHERE code = 'GATE-1995';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Synchronous motor at leading pf: angle by which the air-gap excitation mmf lags the armature mmf', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Synchronous motor at leading pf: angle by which the air-gap excitation mmf lags the armature mmf');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1995' AND qs.q_no = '1.10' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec7-series' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1995 2.6: unknown topic ec7-series'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1995' AND qs.q_no = '2.6';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Series R-L-C (R = 10 ohm, L = 0.01 H, C = 100 mF): Q factor at resonance', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.6', qid, 1, TRUE FROM source WHERE code = 'GATE-1995';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Series R-L-C (R = 10 ohm, L = 0.01 H, C = 100 mF): Q factor at resonance', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Series R-L-C (R = 10 ohm, L = 0.01 H, C = 100 mF): Q factor at resonance');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1995' AND qs.q_no = '2.6' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1127,23 +774,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em8-regulation' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1996 1.19: unknown topic em8-regulation'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1996' AND qs.q_no = '1.19';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Curve showing how the synchronous reactance varies with field current', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.19', qid, 1, TRUE FROM source WHERE code = 'GATE-1996';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Curve showing how the synchronous reactance varies with field current', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Curve showing how the synchronous reactance varies with field current');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.19' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps12-equal-area' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1996 1.33: unknown topic ps12-equal-area'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1996' AND qs.q_no = '1.33';
@@ -1175,40 +805,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'How the moving coil of a dynamometer wattmeter is connected');
     UPDATE question_source qs SET marks = 1 FROM source s
     WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.41' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad7-circuits' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1996 1.45: unknown topic ad7-circuits'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1996' AND qs.q_no = '1.45';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Non-inverting op-amp summer with -2 V and (2 + sin 100t) V inputs: output voltage', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.45', qid, 1, TRUE FROM source WHERE code = 'GATE-1996';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Non-inverting op-amp summer with -2 V and (2 + sin 100t) V inputs: output voltage', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Non-inverting op-amp summer with -2 V and (2 + sin 100t) V inputs: output voltage');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.45' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad7-circuits' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1996 1.47: unknown topic ad7-circuits'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1996' AND qs.q_no = '1.47';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Inverting op-amp amplifier: gain when switch S1 across a feedback resistor is closed', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '1.47', qid, 1, TRUE FROM source WHERE code = 'GATE-1996';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Inverting op-amp amplifier: gain when switch S1 across a feedback resistor is closed', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Inverting op-amp amplifier: gain when switch S1 across a feedback resistor is closed');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '1.47' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1246,74 +842,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em6-equivalent-torque' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1996 3.2: unknown topic em6-equivalent-torque'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1996' AND qs.q_no = '3.2';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Matching: 3-phase induction motor curves of efficiency, current and power factor', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '3.2', qid, 1, TRUE FROM source WHERE code = 'GATE-1996';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: 3-phase induction motor curves of efficiency, current and power factor', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: 3-phase induction motor curves of efficiency, current and power factor');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '3.2' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps7-power-flow' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1996 3.3: unknown topic ps7-power-flow'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1996' AND qs.q_no = '3.3';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Matching: two synchronous machines at 0.95 at 10 degrees and 1.0 at 0 degrees: real and reactive power, pf', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '3.3', qid, 1, TRUE FROM source WHERE code = 'GATE-1996';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: two synchronous machines at 0.95 at 10 degrees and 1.0 at 0 degrees: real and reactive power, pf', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: two synchronous machines at 0.95 at 10 degrees and 1.0 at 0 degrees: real and reactive power, pf');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '3.3' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'mp1-instructions' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1996 3.4: unknown topic mp1-instructions'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1996' AND qs.q_no = '3.4';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Matching: 8085 ANA, XRA, CMP effect on the accumulator and the CY and AC flags', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '3.4', qid, 1, TRUE FROM source WHERE code = 'GATE-1996';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: 8085 ANA, XRA, CMP effect on the accumulator and the CY and AC flags', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: 8085 ANA, XRA, CMP effect on the accumulator and the CY and AC flags');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '3.4' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me5-cro' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1996 3.5: unknown topic me5-cro'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1996' AND qs.q_no = '3.5';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Matching: Lissajous patterns with the vertical-input frequency for a 100 Hz horizontal input', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '3.5', qid, 1, TRUE FROM source WHERE code = 'GATE-1996';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: Lissajous patterns with the vertical-input frequency for a 100 Hz horizontal input', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: Lissajous patterns with the vertical-input frequency for a 100 Hz horizontal input');
-    UPDATE question_source qs SET marks = 1 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1996' AND qs.q_no = '3.5' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-generators' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1996 2.4: unknown topic em2-generators'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1996' AND qs.q_no = '2.4';
@@ -1348,108 +876,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec4-thevenin-norton' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1997 2.2: unknown topic ec4-thevenin-norton'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1997' AND qs.q_no = '2.2';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Norton equivalent current source and resistance at terminals A, B of a circuit', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.2', qid, 2, TRUE FROM source WHERE code = 'GATE-1997';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Norton equivalent current source and resistance at terminals A, B of a circuit', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Norton equivalent current source and resistance at terminals A, B of a circuit');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.2' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec2-kirchhoffs-laws' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1997 2.4: unknown topic ec2-kirchhoffs-laws'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1997' AND qs.q_no = '2.4';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Values of E and I in a resistive ladder circuit with a known 3 A branch current', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.4', qid, 2, TRUE FROM source WHERE code = 'GATE-1997';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Values of E and I in a resistive ladder circuit with a known 3 A branch current', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Values of E and I in a resistive ladder circuit with a known 3 A branch current');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.4' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ef2-capacitance' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1997 2.6: unknown topic ef2-capacitance'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1997' AND qs.q_no = '2.6';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Capacitance of two square conducting plates with two dielectric layers', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.6', qid, 2, TRUE FROM source WHERE code = 'GATE-1997';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Capacitance of two square conducting plates with two dielectric layers', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Capacitance of two square conducting plates with two dielectric layers');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.6' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-errors' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1997 2.9: unknown topic me1-errors'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1997' AND qs.q_no = '2.9';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Voltmeter-ammeter method: R from 100 V and 1 A, and the percentage error from instrument resistance', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.9', qid, 2, TRUE FROM source WHERE code = 'GATE-1997';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Voltmeter-ammeter method: R from 100 V and 1 A, and the percentage error from instrument resistance', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Voltmeter-ammeter method: R from 100 V and 1 A, and the percentage error from instrument resistance');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.9' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me3-wattmeter-errors' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1997 2.10: unknown topic me3-wattmeter-errors'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1997' AND qs.q_no = '2.10';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Wattmeter reading and power in the load for a circuit with the pressure coil across the supply', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.10', qid, 2, TRUE FROM source WHERE code = 'GATE-1997';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Wattmeter reading and power in the load for a circuit with the pressure coil across the supply', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Wattmeter reading and power in the load for a circuit with the pressure coil across the supply');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.10' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-range-extension' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1997 2.11: unknown topic me1-range-extension'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1997' AND qs.q_no = '2.11';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Capacitor divider for high voltage: minimum voltmeter resistance for 1 percent error and the reading', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.11', qid, 2, TRUE FROM source WHERE code = 'GATE-1997';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Capacitor divider for high voltage: minimum voltmeter resistance for 1 percent error and the reading', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Capacitor divider for high voltage: minimum voltmeter resistance for 1 percent error and the reading');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.11' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad7-circuits' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1997 2.13: unknown topic ad7-circuits'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1997' AND qs.q_no = '2.13';
@@ -1467,23 +893,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'mp1-interfacing' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1997 2.14: unknown topic mp1-interfacing'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1997' AND qs.q_no = '2.14';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Range of addresses that selects the memory chip through a decoder', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.14', qid, 2, TRUE FROM source WHERE code = 'GATE-1997';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Range of addresses that selects the memory chip through a decoder', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Range of addresses that selects the memory chip through a decoder');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.14' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em2-armature-reaction' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1997 2.18: unknown topic em2-armature-reaction'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1997' AND qs.q_no = '2.18';
@@ -1498,91 +907,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Compensating winding of a 10-pole DC generator: conductors per pole face needed');
     UPDATE question_source qs SET marks = 2 FROM source s
     WHERE s.id = qs.source_id AND s.code = 'GATE-1997' AND qs.q_no = '2.18' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec4-thevenin-norton' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1998 2.1: unknown topic ec4-thevenin-norton'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1998' AND qs.q_no = '2.1';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Thevenin equivalent of a two-source resistive circuit seen from terminals A, B', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.1', qid, 2, TRUE FROM source WHERE code = 'GATE-1998';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Thevenin equivalent of a two-source resistive circuit seen from terminals A, B', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Thevenin equivalent of a two-source resistive circuit seen from terminals A, B');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.1' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec9-mutual' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1998 2.2: unknown topic ec9-mutual'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1998' AND qs.q_no = '2.2';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Effective inductance of coupled coils between terminals A and B', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.2', qid, 2, TRUE FROM source WHERE code = 'GATE-1998';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Effective inductance of coupled coils between terminals A and B', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Effective inductance of coupled coils between terminals A and B');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.2' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'la-determinants-inverse' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1998 2.15: unknown topic la-determinants-inverse'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1998' AND qs.q_no = '2.15';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Inverse of a 3x3 matrix', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.15', qid, 2, TRUE FROM source WHERE code = 'GATE-1998';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Inverse of a 3x3 matrix', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Inverse of a 3x3 matrix');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.15' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'nm-integration' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1998 2.16: unknown topic nm-integration'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1998' AND qs.q_no = '2.16';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Integral of 1/x from 1 to 2 by Simpson''s rule with h = 0.25', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.16', qid, 2, TRUE FROM source WHERE code = 'GATE-1998';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Integral of 1/x from 1 to 2 by Simpson''s rule with h = 0.25', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Integral of 1/x from 1 to 2 by Simpson''s rule with h = 0.25');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.16' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-range-extension' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1998 2.17: unknown topic me1-range-extension'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1998' AND qs.q_no = '2.17';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Multimeter input attenuator: voltage at M for full-scale deflection on another range', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.17', qid, 2, TRUE FROM source WHERE code = 'GATE-1998';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Multimeter input attenuator: voltage at M for full-scale deflection on another range', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Multimeter input attenuator: voltage at M for full-scale deflection on another range');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1998' AND qs.q_no = '2.17' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1620,40 +944,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad1-boolean-algebra' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1999 2.6: unknown topic ad1-boolean-algebra'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1999' AND qs.q_no = '2.6';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Simplify a Boolean function f of x and y', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.6', qid, 2, TRUE FROM source WHERE code = 'GATE-1999';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Simplify a Boolean function f of x and y', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Simplify a Boolean function f of x and y');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1999' AND qs.q_no = '2.6' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct5-bode' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1999 2.7: unknown topic ct5-bode'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1999' AND qs.q_no = '2.7';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Transfer function matching a Bode magnitude plot (6 dB per octave)', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.7', qid, 2, TRUE FROM source WHERE code = 'GATE-1999';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Transfer function matching a Bode magnitude plot (6 dB per octave)', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Transfer function matching a Bode magnitude plot (6 dB per octave)');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-1999' AND qs.q_no = '2.7' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps4-design' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-1999 2.9: unknown topic ps4-design'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-1999' AND qs.q_no = '2.9';
@@ -1685,40 +975,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Harmonics introduced by triangular PWM in a three-phase BJT voltage source inverter');
     UPDATE question_source qs SET marks = 1 FROM source s
     WHERE s.id = qs.source_id AND s.code = 'GATE-2000' AND qs.q_no = '1.19' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad6-bjt' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2000 2.6: unknown topic ad6-bjt'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2000' AND qs.q_no = '2.6';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Base current of a biased BJT (beta = 50) from the circuit', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.6', qid, 2, TRUE FROM source WHERE code = 'GATE-2000';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Base current of a biased BJT (beta = 50) from the circuit', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Base current of a biased BJT (beta = 50) from the circuit');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2000' AND qs.q_no = '2.6' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ef1-potential' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2001 2.4: unknown topic ef1-potential'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2001' AND qs.q_no = '2.4';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Electric field from the potential V = 50x^2 + 50y^2 + 50z^2 at (1, -1, 1)', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.4', qid, 2, TRUE FROM source WHERE code = 'GATE-2001';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Electric field from the potential V = 50x^2 + 50y^2 + 50z^2 at (1, -1, 1)', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Electric field from the potential V = 50x^2 + 50y^2 + 50z^2 at (1, -1, 1)');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2001' AND qs.q_no = '2.4' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -1756,329 +1012,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad1-logic-gates' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2002 2.10: unknown topic ad1-logic-gates'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2002' AND qs.q_no = '2.10';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Boolean expression for the output Y of a gate circuit with inputs P, Q, R, S', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.10', qid, 2, TRUE FROM source WHERE code = 'GATE-2002';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Boolean expression for the output Y of a gate circuit with inputs P, Q, R, S', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Boolean expression for the output Y of a gate circuit with inputs P, Q, R, S');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.10' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec9-mutual' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2002 2.11: unknown topic ec9-mutual'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2002' AND qs.q_no = '2.11';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Coupled coils with v and i in phase: coupling coefficient K and the dot position', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.11', qid, 2, TRUE FROM source WHERE code = 'GATE-2002';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Coupled coils with v and i in phase: coupling coefficient K and the dot position', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Coupled coils with v and i in phase: coupling coefficient K and the dot position');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.11' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ps14-sequence-impedances' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2002 2.16: unknown topic ps14-sequence-impedances'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2002' AND qs.q_no = '2.16';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Thevenin zero-sequence impedance at bus B for a generator-transformer-feeder system', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.16', qid, 2, TRUE FROM source WHERE code = 'GATE-2002';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Thevenin zero-sequence impedance at bus B for a generator-transformer-feeder system', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Thevenin zero-sequence impedance at bus B for a generator-transformer-feeder system');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.16' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct4-rules' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2002 2.18: unknown topic ct4-rules'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2002' AND qs.q_no = '2.18';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Root locus plot of a unity feedback system G(s) with poles at the origin', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.18', qid, 2, TRUE FROM source WHERE code = 'GATE-2002';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Root locus plot of a unity feedback system G(s) with poles at the origin', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Root locus plot of a unity feedback system G(s) with poles at the origin');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.18' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec5-second-order' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2002 2.24: unknown topic ec5-second-order'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2002' AND qs.q_no = '2.24';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Steady-state capacitor voltage after closing a switch in an R-L-C circuit', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '2.24', qid, 2, TRUE FROM source WHERE code = 'GATE-2002';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Steady-state capacitor voltage after closing a switch in an R-L-C circuit', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Steady-state capacitor voltage after closing a switch in an R-L-C circuit');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2002' AND qs.q_no = '2.24' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec6-phasors' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 31: unknown topic ec6-phasors'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '31';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Series circuit where VL and VC are twice VR: find the coil inductance', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '31', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Series circuit where VL and VC are twice VR: find the coil inductance', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Series circuit where VL and VC are twice VR: find the coil inductance');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '31' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec2-kirchhoffs-laws' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 32: unknown topic ec2-kirchhoffs-laws'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '32';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Potential difference between points P and Q in a DC circuit', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '32', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Potential difference between points P and Q in a DC circuit', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Potential difference between points P and Q in a DC circuit');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '32' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec3-mesh' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 34: unknown topic ec3-mesh'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '34';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Find R in a DC circuit with 100 V and 40 V sources and known branch currents', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '34', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Find R in a DC circuit with 100 V and 40 V sources and known branch currents', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Find R in a DC circuit with 100 V and 40 V sources and known branch currents');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '34' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec5-initial-final' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 36: unknown topic ec5-initial-final'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '36';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Inductor voltage at t = 0+ after a switch closes in an R-L-C circuit', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '36', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Inductor voltage at t = 0+ after a switch closes in an R-L-C circuit', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Inductor voltage at t = 0+ after a switch closes in an R-L-C circuit');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '36' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ec10-parameters' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 37: unknown topic ec10-parameters'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '37';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'h-parameter h12 of a resistive two-port network', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '37', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'h-parameter h12 of a resistive two-port network', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'h-parameter h12 of a resistive two-port network');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '37' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em3-principle' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 41: unknown topic em3-principle'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '41';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Phasor diagram of an ideal single-phase transformer with turns ratio 2', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '41', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Phasor diagram of an ideal single-phase transformer with turns ratio 2', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Phasor diagram of an ideal single-phase transformer with turns ratio 2');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '41' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em4-connections' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 43: unknown topic em4-connections'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '43';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Delta-star 11 kV/415 V distribution transformer with two switches: effect on voltages', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '43', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Delta-star 11 kV/415 V distribution transformer with two switches: effect on voltages', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Delta-star 11 kV/415 V distribution transformer with two switches: effect on voltages');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '43' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'em5-energy' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 46: unknown topic em5-energy'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '46';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Torque between sinusoidal stator and rotor mmfs at space angle delta in a 2-pole machine', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '46', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Torque between sinusoidal stator and rotor mmfs at space angle delta in a 2-pole machine', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Torque between sinusoidal stator and rotor mmfs at space angle delta in a 2-pole machine');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '46' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad5-diode-circuits' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 63: unknown topic ad5-diode-circuits'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '63';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Maximum and minimum output of a diode clipper circuit with a 10 sin wt input', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '63', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Maximum and minimum output of a diode clipper circuit with a 10 sin wt input', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Maximum and minimum output of a diode clipper circuit with a 10 sin wt input');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '63' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad1-k-maps' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 66: unknown topic ad1-k-maps'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '66';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Simplify a five-term Boolean expression in X, Y, Z', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '66', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Simplify a five-term Boolean expression in X, Y, Z', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Simplify a five-term Boolean expression in X, Y, Z');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '66' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad3-counters' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 67: unknown topic ad3-counters'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '67';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Shift register loaded with 1010: clock pulses until the pattern repeats', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '67', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Shift register loaded with 1010: clock pulses until the pattern repeats', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Shift register loaded with 1010: clock pulses until the pattern repeats');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '67' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad3-flip-flops' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 68: unknown topic ad3-flip-flops'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '68';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Implement an X-Y flip-flop (characteristic table given) with a J-K flip-flop', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '68', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Implement an X-Y flip-flop (characteristic table given) with a J-K flip-flop', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Implement an X-Y flip-flop (characteristic table given) with a J-K flip-flop');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '68' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'mp1-interfacing' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 69: unknown topic mp1-interfacing'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '69';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Size of a memory system of 8 chips with 12 address and 4 data lines', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '69', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Size of a memory system of 8 chips with 12 address and 4 data lines', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Size of a memory system of 8 chips with 12 address and 4 data lines');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '69' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ct3-stability' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 73: unknown topic ct3-stability'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '73';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Roots of the closed-loop characteristic equation of a feedback system', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '73', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Roots of the closed-loop characteristic equation of a feedback system', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Roots of the closed-loop characteristic equation of a feedback system');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '73' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me1-pmmc' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 79: unknown topic me1-pmmc'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '79';
@@ -2093,40 +1026,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, 'Series resistance of a rectifier-type AC voltmeter for full scale at 100 V rms');
     UPDATE question_source qs SET marks = 2 FROM source s
     WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '79' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'me5-cro' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 84: unknown topic me5-cro'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '84';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Matching: phase difference with the Lissajous figure on a CRO', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '84', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Matching: phase difference with the Lissajous figure on a CRO', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Matching: phase difference with the Lissajous figure on a CRO');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '84' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad6-bjt' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2003 85: unknown topic ad6-bjt'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2003' AND qs.q_no = '85';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Operating point (VCE, IC) of a transistor with beta = 10', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '85', qid, 2, TRUE FROM source WHERE code = 'GATE-2003';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Operating point (VCE, IC) of a transistor with beta = 10', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Operating point (VCE, IC) of a transistor with beta = 10');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2003' AND qs.q_no = '85' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -2147,23 +1046,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'ad3-flip-flops' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2004 68: unknown topic ad3-flip-flops'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2004' AND qs.q_no = '68';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Output waveform of a J-K flip-flop clock-modifying circuit', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '68', qid, 2, TRUE FROM source WHERE code = 'GATE-2004';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Output waveform of a J-K flip-flop clock-modifying circuit', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Output waveform of a J-K flip-flop clock-modifying circuit');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2004' AND qs.q_no = '68' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
   SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'mp1-instructions' ORDER BY t.id LIMIT 1;
   IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2004 70: unknown topic mp1-instructions'; END IF;
   SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2004' AND qs.q_no = '70';
@@ -2178,74 +1060,6 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
       AND (topic_id, summary) IS DISTINCT FROM (tid, '8085 program with RLC and JNZ: number of instruction cycles from START to HALT');
     UPDATE question_source qs SET marks = 2 FROM source s
     WHERE s.id = qs.source_id AND s.code = 'GATE-2004' AND qs.q_no = '70' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'prob-conditional-bayes' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2005 43: unknown topic prob-conditional-bayes'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2005' AND qs.q_no = '43';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Coin tossed three times, first is a head: probability of exactly two heads', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '43', qid, 2, TRUE FROM source WHERE code = 'GATE-2005';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Coin tossed three times, first is a head: probability of exactly two heads', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Coin tossed three times, first is a head: probability of exactly two heads');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2005' AND qs.q_no = '43' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'cal-maxima-minima' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2005 44: unknown topic cal-maxima-minima'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2005' AND qs.q_no = '44';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Where f(x) = x^2 e^-x has its maximum', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '44', qid, 2, TRUE FROM source WHERE code = 'GATE-2005';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Where f(x) = x^2 e^-x has its maximum', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Where f(x) = x^2 e^-x has its maximum');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2005' AND qs.q_no = '44' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'vec-gradient' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2005 45: unknown topic vec-gradient'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2005' AND qs.q_no = '45';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Magnitude of the gradient of u = x^2/2 + y^2/3 at (1, 3)', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '45', qid, 2, TRUE FROM source WHERE code = 'GATE-2005';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Magnitude of the gradient of u = x^2/2 + y^2/3 at (1, 3)', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Magnitude of the gradient of u = x^2/2 + y^2/3 at (1, 3)');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2005' AND qs.q_no = '45' AND qs.marks IS NULL;
-  END IF;
-END $$;
-DO $$ DECLARE qid int; tid int; subj int; BEGIN
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'de-constant-coefficients' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'bank gap GATE-2005 46: unknown topic de-constant-coefficients'; END IF;
-  SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id WHERE s.code = 'GATE-2005' AND qs.q_no = '46';
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, summary, status, origin)
-    VALUES (subj, tid, 'Limit as t tends to infinity of the solution of x'''' + 3x'' + 2x = 5', 'TAGGED', 'PYQ') RETURNING id INTO qid;
-    INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary)
-    SELECT id, '46', qid, 2, TRUE FROM source WHERE code = 'GATE-2005';
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, summary = 'Limit as t tends to infinity of the solution of x'''' + 3x'' + 2x = 5', updated_at = now()
-    WHERE id = qid AND status = 'TAGGED' AND content_key IS NULL AND origin = 'PYQ'
-      AND (topic_id, summary) IS DISTINCT FROM (tid, 'Limit as t tends to infinity of the solution of x'''' + 3x'' + 2x = 5');
-    UPDATE question_source qs SET marks = 2 FROM source s
-    WHERE s.id = qs.source_id AND s.code = 'GATE-2005' AND qs.q_no = '46' AND qs.marks IS NULL;
   END IF;
 END $$;
 DO $$ DECLARE qid int; tid int; subj int; BEGIN
@@ -2486,4 +1300,4 @@ DO $$ DECLARE qid int; tid int; subj int; BEGIN
     WHERE s.id = qs.source_id AND s.code = 'EIPED-2024' AND qs.q_no = '99' AND qs.marks IS NULL;
   END IF;
 END $$;
-DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 182 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;
+DO $$ BEGIN IF (SELECT count(*) FROM bank_paper) <> 59 OR (SELECT count(*) FROM bank_gap) <> 118 THEN RAISE EXCEPTION 'bank.yml names a source code that is not in the source table'; END IF; END $$;

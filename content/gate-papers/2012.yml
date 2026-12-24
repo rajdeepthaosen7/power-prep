@@ -1,6 +1,6 @@
-# GATE EE 2012. Source: GATE_EE_2012.pdf in sources-public/gate-ee (no answer key in our copy, so the answer is
-# solved by us: status UNVERIFIED).
-# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# GATE EE 2012. Source: GATE_EE_2012.pdf in sources-public/gate-ee. The official answer key (code A) is on the last
+# two pages of that PDF. Questions marked UNVERIFIED were written before that key was used.
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). Q56 to Q65 are General Aptitude.
 paper: {source: GATE-2012, q_prefix: "", key_prefix: gate2012, title: "GATE EE 2012"}
 questions:
   - n: 4
@@ -30,3 +30,707 @@ questions:
       5. The bottom node does not matter here; it is a separate loop through the other sources.
 
       **Answer: (C).**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    stem: |
+      The voltage gain $A_v$ of the circuit shown below is
+
+      ![NPN transistor with β = 100, emitter grounded, 12 kΩ from the collector to 13.7 V, 100 kΩ from collector to base. The source vi drives the base through a capacitor C and 10 kΩ. The output vo is taken from the collector through a capacitor C](fig:q-gate2012-q29)
+    options:
+      - {label: A, md: '$|A_v| \approx 200$'}
+      - {label: B, md: '$|A_v| \approx 100$'}
+      - {label: C, md: '$|A_v| \approx 20$'}
+      - {label: D, md: '$|A_v| \approx 10$', correct: true}
+    solution: |
+      **Idea used:** the 100 kΩ from collector to base feeds the output back to the input. With a high-gain transistor this works like an inverting op-amp: gain ≈ $R_F/R_S$.
+
+      1. First see that the transistor itself has a high gain. DC: $13.7 = (I_C + I_B) \times 12 + I_B \times 100 + 0.7$ (in mA and kΩ).
+      2. $13 = I_B(101 \times 12 + 100) = 1312\,I_B$, so $I_B \approx 0.01$ mA and $I_C \approx 1$ mA.
+      3. $r_e = \dfrac{26\ \text{mV}}{1\ \text{mA}} = 26$ Ω. The gain without feedback is about $\dfrac{12000}{26} \approx 460$. This is large.
+      4. So the base stays almost still (a virtual ground), and the input current $v_i/10\text{k}$ flows through the 100 kΩ.
+      5. $|A_v| \approx \dfrac{R_F}{R_S} = \dfrac{100}{10} = 10$.
+
+      **Answer: (D).**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad3-flip-flops
+    stem: |
+      The state transition diagram for the logic circuit shown is
+
+      ![D flip-flop whose Q goes to input X1 and whose Q-bar goes to input X0 of a 2-1 MUX with select A. The MUX output Y goes back to D](fig:q-gate2012-q30)
+
+      ![Four state diagrams with states Q = 0 and Q = 1. A: Q=0 stays for A=1, 0 to 1 for A=0, Q=1 stays for A=0, 1 to 0 for A=1. B: both states stay for A=0 and change for A=1. C: Q=0 stays for A=0, 0 to 1 for A=1, Q=1 stays for A=1, 1 to 0 for A=0. D: both states stay for A=1 and change for A=0](fig:q-gate2012-q30-2)
+    options:
+      - {label: A, md: 'Diagram (A)'}
+      - {label: B, md: 'Diagram (B)'}
+      - {label: C, md: 'Diagram (C)'}
+      - {label: D, md: 'Diagram (D)', correct: true}
+    solution: |
+      **Idea used:** a D flip-flop copies D at the clock. So find what D is for A = 1 and for A = 0.
+
+      1. A = 1: the MUX passes X1, which is $Q$. So $D = Q$: the state **does not change**.
+      2. A = 0: the MUX passes X0, which is $\bar Q$. So $D = \bar Q$: the state **toggles**.
+      3. In the diagram: both self-loops must be marked A = 1, and both crossing arrows A = 0. This is (D).
+
+      **Trap:** (B) is the same with A = 0 and A = 1 exchanged.
+
+      **Answer: (D).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg2-convolution
+    stem: |
+      Let $y[n]$ denote the convolution of $h[n]$ and $g[n]$, where $h[n] = (1/2)^nu[n]$ and $g[n]$ is a causal sequence. If $y[0] = 1$ and $y[1] = 1/2$, then $g[1]$ equals
+    options:
+      - {label: A, md: '0', correct: true}
+      - {label: B, md: '1/2'}
+      - {label: C, md: '1'}
+      - {label: D, md: '3/2'}
+    solution: |
+      **Idea used:** write the first two terms of the convolution sum. For causal sequences only a few products are left.
+
+      1. $h[0] = 1$ and $h[1] = \frac{1}{2}$.
+      2. $y[0] = h[0]\,g[0] \Rightarrow 1 = 1 \times g[0]$, so $g[0] = 1$.
+      3. $y[1] = h[0]\,g[1] + h[1]\,g[0]$.
+      4. $\frac{1}{2} = g[1] + \frac{1}{2} \times 1$.
+      5. $g[1] = 0$.
+
+      **Answer: (A) 0.**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad7-filters-oscillators
+    stem: |
+      The circuit shown is a
+
+      ![Inverting op-amp: the input goes through C and R1 in series to the inverting input, R2 is the feedback resistor, the non-inverting input is grounded](fig:q-gate2012-q32)
+    options:
+      - {label: A, md: 'low pass filter with $f_{3dB} = \dfrac{1}{(R_1 + R_2)C}$ rad/s'}
+      - {label: B, md: 'high pass filter with $f_{3dB} = \dfrac{1}{R_1C}$ rad/s', correct: true}
+      - {label: C, md: 'low pass filter with $f_{3dB} = \dfrac{1}{R_1C}$ rad/s'}
+      - {label: D, md: 'high pass filter with $f_{3dB} = \dfrac{1}{(R_1 + R_2)C}$ rad/s'}
+    solution: |
+      **Idea used:** test the circuit at very low and very high frequency. Then find the corner from the part that contains C.
+
+      1. Low frequency: C is open, no input current, output zero. High frequency: C is a short, gain $-R_2/R_1$. So it is a **high pass** filter. (A) and (C) are out.
+      2. Gain: $-\dfrac{R_2}{R_1 + \frac{1}{sC}} = -\dfrac{sR_2C}{1 + sR_1C}$.
+      3. The corner is where $\omega R_1C = 1$: $\omega = \dfrac{1}{R_1C}$ rad/s.
+
+      **Why not $R_1 + R_2$?** The inverting input is a virtual ground. So C sees only $R_1$ to ground; $R_2$ does not add to its time constant.
+
+      **Answer: (B).**
+  - n: 33
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps7-compensation
+    stem: |
+      For the system shown below, $S_{D1}$ and $S_{D2}$ are complex power demands at bus 1 and bus 2 respectively. If $|V_2| = 1$ pu, the VAR rating of the capacitor ($Q_{G2}$) connected at bus 2 is
+
+      ![Generator SG1 at bus 1 with V1 = 1∠0 pu and load SD1 = 1 pu. A line Z = j0.5 pu to bus 2, which has a load SD2 = 1 pu and a capacitor QG2](fig:q-gate2012-q33)
+    options:
+      - {label: A, md: '0.2 pu'}
+      - {label: B, md: '0.268 pu', correct: true}
+      - {label: C, md: '0.312 pu'}
+      - {label: D, md: '0.4 pu'}
+    solution: |
+      **Idea used:** the load at bus 2 takes only real power (1 pu). All of it comes over the line. Find the angle from this, then the reactive power that the line brings to bus 2. The capacitor must supply what is missing.
+
+      1. Real power: $P = \dfrac{V_1V_2}{X}\sin\delta$, so $1 = \dfrac{1 \times 1}{0.5}\sin\delta$ and $\sin\delta = 0.5$, $\delta = 30^\circ$.
+      2. Reactive power arriving at bus 2: $Q = \dfrac{V_1V_2\cos\delta - V_2^2}{X} = \dfrac{0.866 - 1}{0.5}$.
+      3. $Q = \dfrac{-0.134}{0.5} = -0.268$ pu. The minus sign means that the line **takes** 0.268 pu from bus 2.
+      4. The load needs no reactive power, so the capacitor must give 0.268 pu.
+
+      **Without a calculator:** $2 \times (1 - 0.866) = 2 \times 0.134 = 0.268$.
+
+      **Answer: (B) 0.268 pu.**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps12-equal-area
+    stem: |
+      A cylindrical rotor generator delivers 0.5 pu power in the steady-state to an infinite bus through a transmission line of reactance 0.5 pu. The generator no-load voltage is 1.5 pu and the infinite bus voltage is 1 pu. The inertia constant of the
+      generator is 5 MW-s/MVA and the generator reactance is 1 pu. The critical clearing angle, in degrees, for a three-phase dead short circuit fault at the generator terminal is
+    options:
+      - {label: A, md: '53.5'}
+      - {label: B, md: '60.2'}
+      - {label: C, md: '70.8'}
+      - {label: D, md: '79.6', correct: true}
+    solution: |
+      **Idea used:** equal area. During a dead short at the terminals no power goes out. After the fault is cleared the old curve comes back. Then
+      $\cos\delta_c = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$.
+
+      1. Total reactance: $1 + 0.5 = 1.5$ pu. $P_{max} = \dfrac{1.5 \times 1}{1.5} = 1$ pu.
+      2. Starting angle: $\sin\delta_0 = \dfrac{0.5}{1} = 0.5$, so $\delta_0 = 30^\circ$.
+      3. $\pi - 2\delta_0 = 180^\circ - 60^\circ = 120^\circ = 2.094$ rad.
+      4. $\cos\delta_c = 2.094 \times 0.5 - 0.866 = 1.047 - 0.866 = 0.181$.
+      5. $\delta_c = 79.6^\circ$.
+
+      **Without a calculator:** $\cos 80^\circ \approx 0.17$. So the angle is just below 80°: only (D) fits.
+
+      **Where the formula comes from:** accelerating area $P_m(\delta_c - \delta_0)$ = decelerating area $\int_{\delta_c}^{\pi - \delta_0}(P_{max}\sin\delta - P_m)\,d\delta$. The inertia constant is needed for the *time*, not for the angle.
+
+      **Answer: (D) 79.6°.**
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em2-motor
+    stem: |
+      A 220 V, 15 kW, 1000 rpm shunt motor with armature resistance of 0.25 Ω has a rated line current of 68 A and a rated field current of 2.2 A. The change in field flux required to obtain a speed of 1600 rpm while drawing a line current of 52.8 A and a
+      field current of 1.8 A is
+    options:
+      - {label: A, md: '18.18% increase'}
+      - {label: B, md: '18.18% decrease'}
+      - {label: C, md: '36.36% increase'}
+      - {label: D, md: '36.36% decrease', correct: true}
+    solution: |
+      **Idea used:** back emf $E \propto \phi N$, so $\phi \propto E/N$. In a shunt motor, armature current = line current − field current.
+
+      1. First case: $I_a = 68 - 2.2 = 65.8$ A. $E_1 = 220 - 65.8 \times 0.25 = 220 - 16.45 = 203.55$ V.
+      2. Second case: $I_a = 52.8 - 1.8 = 51$ A. $E_2 = 220 - 51 \times 0.25 = 220 - 12.75 = 207.25$ V.
+      3. $\dfrac{\phi_2}{\phi_1} = \dfrac{E_2}{E_1} \times \dfrac{N_1}{N_2} = \dfrac{207.25}{203.55} \times \dfrac{1000}{1600} = 1.018 \times 0.625 = 0.636$.
+      4. The flux falls by $1 - 0.636 = 0.364$, that is 36.36%.
+
+      **Without a calculator:** a higher speed needs a weaker field, so it is a decrease. $1000/1600 = 0.625$, a fall of about 37%: (D).
+
+      **Trap:** the field current falls by 18.18% (2.2 → 1.8). The flux does not follow it, because of saturation. That is why (B) is offered.
+
+      **Answer: (D) 36.36% decrease.**
+  - n: 40
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-max-power
+    stem: |
+      Assuming both the voltage sources are in phase, the value of R for which maximum power is transferred from circuit A to circuit B is
+
+      ![Circuit A: a 10 V source in series with 2 Ω. Circuit B: R in series, then a capacitor of −j1 Ω in parallel with a 3 V source](fig:q-gate2012-q40)
+    options:
+      - {label: A, md: '0.8 Ω', correct: true}
+      - {label: B, md: '1.4 Ω'}
+      - {label: C, md: '2 Ω'}
+      - {label: D, md: '2.8 Ω'}
+    solution: |
+      **Idea used:** the source side (10 V, 2 Ω) is fixed. It gives the most power when its terminal voltage is **half** of its open circuit voltage, whatever is connected.
+
+      1. The capacitor is directly across the ideal 3 V source. It does not change the 3 V, so forget it.
+      2. For maximum power the voltage between the two circuits must be $\dfrac{10}{2} = 5$ V.
+      3. The current is then $\dfrac{10 - 5}{2} = 2.5$ A.
+      4. The 5 V must be made by R and the 3 V source: $5 = 2.5R + 3$.
+      5. $R = \dfrac{2}{2.5} = 0.8$ Ω.
+
+      **Trap:** "R = 2 Ω" (equal to the source resistance) forgets the 3 V source in circuit B.
+
+      **Answer: (A) 0.8 Ω.**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-solution
+    stem: |
+      The state variable description of an LTI system is given by
+
+      $$\begin{bmatrix} \dot x_1 \\ \dot x_2 \\ \dot x_3 \end{bmatrix} = \begin{bmatrix} 0 & a_1 & 0 \\ 0 & 0 & a_2 \\ a_3 & 0 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}u, \qquad y = \begin{bmatrix} 1 & 0 & 0 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}$$
+
+      where $y$ is the output and $u$ is the input. The system is controllable for
+    options:
+      - {label: A, md: '$a_1 \ne 0,\ a_2 = 0,\ a_3 \ne 0$'}
+      - {label: B, md: '$a_1 = 0,\ a_2 \ne 0,\ a_3 \ne 0$'}
+      - {label: C, md: '$a_1 = 0,\ a_2 \ne 0,\ a_3 = 0$'}
+      - {label: D, md: '$a_1 \ne 0,\ a_2 \ne 0,\ a_3 = 0$', correct: true}
+    solution: |
+      **Idea used:** the system is controllable if the matrix $[B\ \ AB\ \ A^2B]$ has a non-zero determinant.
+
+      1. $B = \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}$, $\;AB = \begin{bmatrix} 0 \\ a_2 \\ 0 \end{bmatrix}$ (the third column of $A$), $\;A^2B = \begin{bmatrix} a_1a_2 \\ 0 \\ 0 \end{bmatrix}$.
+      2. Determinant (size only): $1 \times a_2 \times a_1a_2 = a_1a_2^2$.
+      3. It is not zero when $a_1 \ne 0$ **and** $a_2 \ne 0$. $a_3$ does not matter.
+      4. Only (D) has both non-zero.
+
+      **Follow the input:** $u$ drives $x_3$. $x_3$ drives $x_2$ through $a_2$. $x_2$ drives $x_1$ through $a_1$. If $a_1$ or $a_2$ is zero, the chain is cut.
+
+      **Answer: (D).**
+  - n: 42
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg4-properties
+    stem: |
+      The Fourier transform of a signal $h(t)$ is $H(j\omega) = (2\cos\omega)(\sin 2\omega)/\omega$. The value of $h(0)$ is
+    options:
+      - {label: A, md: '1/4'}
+      - {label: B, md: '1/2'}
+      - {label: C, md: '1', correct: true}
+      - {label: D, md: '2'}
+    solution: |
+      **Idea used:** $\dfrac{2\sin\omega T}{\omega}$ is the transform of a pulse of height 1 from $-T$ to $T$. Multiplying by $2\cos\omega$ makes two copies, moved by $\pm 1$.
+
+      1. $\dfrac{\sin 2\omega}{\omega}$ is a pulse $p(t)$ of height $\dfrac{1}{2}$ from $-2$ to $2$.
+      2. $2\cos\omega = e^{j\omega} + e^{-j\omega}$. So $h(t) = p(t + 1) + p(t - 1)$.
+      3. At $t = 0$: $h(0) = p(1) + p(-1)$.
+      4. Both 1 and $-1$ lie inside the pulse, so $h(0) = \dfrac{1}{2} + \dfrac{1}{2} = 1$.
+
+      **Answer: (C) 1.**
+  - n: 43
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct3-routh
+    stem: |
+      The feedback system shown below oscillates at 2 rad/s when
+
+      ![Unity negative feedback system with forward transfer function K(s + 1)/(s³ + as² + 2s + 1)](fig:q-gate2012-q43)
+    options:
+      - {label: A, md: '$K = 2$ and $a = 0.75$', correct: true}
+      - {label: B, md: '$K = 3$ and $a = 0.75$'}
+      - {label: C, md: '$K = 4$ and $a = 0.5$'}
+      - {label: D, md: '$K = 2$ and $a = 0.5$'}
+    solution: |
+      **Idea used:** if the system oscillates at 2 rad/s, then $s = j2$ is a root of the characteristic equation. Put it in; the real part and the imaginary part must both be zero.
+
+      1. Characteristic equation: $s^3 + as^2 + 2s + 1 + K(s + 1) = 0$, or $s^3 + as^2 + (2 + K)s + (1 + K) = 0$.
+      2. Odd powers: $s^3 + (2 + K)s = 0 \Rightarrow s^2 = -(2 + K)$, so $\omega^2 = 2 + K$.
+      3. $4 = 2 + K$, so $K = 2$.
+      4. Even powers: $as^2 + (1 + K) = 0 \Rightarrow a\omega^2 = 1 + K$.
+      5. $4a = 3$, so $a = 0.75$.
+
+      **Answer: (A).**
+  - n: 47
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em3-no-load
+    stem: |
+      A single phase 10 kVA, 50 Hz transformer with 1 kV primary winding draws 0.5 A and 55 W, at rated voltage and frequency, on no load. A second transformer has a core with all its linear dimensions $\sqrt2$ times the corresponding dimensions of the first
+      transformer. The core material and lamination thickness are the same in both transformers. The primary windings of both the transformers have the same number of turns. If a rated voltage of 2 kV at 50 Hz is applied to the primary of the second
+      transformer, then the no load current and power, respectively, are
+    options:
+      - {label: A, md: '0.7 A, 77.8 W'}
+      - {label: B, md: '0.7 A, 155.6 W', correct: true}
+      - {label: C, md: '1 A, 110 W'}
+      - {label: D, md: '1 A, 220 W'}
+    solution: |
+      **Idea used:** first compare the flux density. Then loss goes with the core **volume**, and no-load current goes with the core **length**.
+
+      1. Core area: $(\sqrt2)^2 = 2$ times. Voltage: 2 times. Turns and frequency are the same.
+      2. $V = 4.44fNB_mA$, so $B_m \propto \dfrac{V}{A} = \dfrac{2}{2} = 1$. The flux density is the same, so H and the loss per kg are also the same.
+      3. Volume: $(\sqrt2)^3 = 2.828$ times. Loss: $55 \times 2.828 = 155.6$ W.
+      4. Current: $NI = H \times l$. The length is $\sqrt2$ times, so $I = 0.5 \times 1.414 = 0.707$ A.
+
+      **Check:** loss $= V \times (\text{loss part of current})$. The voltage is 2 times and the current 1.414 times, so the loss is 2.828 times. It agrees.
+
+      **Answer: (B) 0.7 A, 155.6 W.**
+  - n: 50
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-thevenin-norton
+    stem: |
+      **Common Data for Questions 50 and 51:** With 10 V dc connected at port A in the linear nonreciprocal two-port network shown below, the following were observed:
+
+      (i) 1 Ω connected at port B draws a current of 3 A
+
+      (ii) 2.5 Ω connected at port B draws a current of 2 A
+
+      ![A box with port A (+ at the top) on the left and port B on the right](fig:q-gate2012-q50)
+
+      For the same network, with 6 V dc connected at port A, 1 Ω connected at port B draws 7/3 A. If 8 V dc is connected to port A, the open circuit voltage at port B is
+    options:
+      - {label: A, md: '6 V'}
+      - {label: B, md: '7 V'}
+      - {label: C, md: '8 V', correct: true}
+      - {label: D, md: '9 V'}
+    solution: |
+      **Idea used:** seen from port B the network is a Thevenin source $V_{oc}$ with a resistance $R_{th}$. $R_{th}$ does not change with the input. $V_{oc}$ changes with the input along a **straight line** (which need not pass through zero,
+      because there can be sources inside).
+
+      1. With 10 V: $V_{oc} = 3(R_{th} + 1)$ and $V_{oc} = 2(R_{th} + 2.5)$.
+      2. $3R_{th} + 3 = 2R_{th} + 5$, so $R_{th} = 2$ Ω and $V_{oc} = 9$ V.
+      3. With 6 V: $V_{oc} = \dfrac{7}{3}(2 + 1) = 7$ V.
+      4. Straight line: 10 V gives 9 V and 6 V gives 7 V. 8 V is exactly in the middle.
+      5. So $V_{oc} = \dfrac{9 + 7}{2} = 8$ V.
+
+      **Trap:** simple proportion from 10 V gives $9 \times 0.8 = 7.2$ V. It is wrong, because the line does not pass through zero ($V_{oc} = 0.5V_A + 4$).
+
+      **Answer: (C) 8 V.**
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-thevenin-norton
+    stem: |
+      **Common Data for Questions 50 and 51:** With 10 V dc connected at port A in the linear nonreciprocal two-port network shown below, the following were observed:
+
+      (i) 1 Ω connected at port B draws a current of 3 A
+
+      (ii) 2.5 Ω connected at port B draws a current of 2 A
+
+      ![A box with port A (+ at the top) on the left and port B on the right](fig:q-gate2012-q51-s)
+
+      With 10 V dc connected at port A, the current drawn by 7 Ω connected at port B is
+    options:
+      - {label: A, md: '3/7 A'}
+      - {label: B, md: '5/7 A'}
+      - {label: C, md: '1 A', correct: true}
+      - {label: D, md: '9/7 A'}
+    solution: |
+      **Idea used:** seen from port B the network is a Thevenin source. Two readings give its two unknowns.
+
+      1. $V_{oc} = 3(R_{th} + 1)$.
+      2. $V_{oc} = 2(R_{th} + 2.5)$.
+      3. Equal: $3R_{th} + 3 = 2R_{th} + 5$, so $R_{th} = 2$ Ω.
+      4. $V_{oc} = 3 \times 3 = 9$ V.
+      5. With 7 Ω: $I = \dfrac{9}{2 + 7} = 1$ A.
+
+      **Trap:** (D) 9/7 forgets $R_{th}$.
+
+      **Answer: (C) 1 A.**
+  - n: 52
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec6-power
+    stem: |
+      **Statement for Linked Answer Questions 52 and 53:** In the circuit shown, the three voltmeter readings are $V_1 = 220$ V, $V_2 = 122$ V, $V_3 = 136$ V.
+
+      ![AC source with voltage V1, a resistor R with voltage V2 in series, then a load of RL and X in series with voltage V3](fig:q-gate2012-q52)
+
+      The power factor of the load is
+    options:
+      - {label: A, md: '0.45', correct: true}
+      - {label: B, md: '0.50'}
+      - {label: C, md: '0.55'}
+      - {label: D, md: '0.60'}
+    solution: |
+      **Idea used:** three-voltmeter method. $V_1$ is the phasor sum of $V_2$ (in phase with the current) and $V_3$ (at the load angle $\phi$):
+      $V_1^2 = V_2^2 + V_3^2 + 2V_2V_3\cos\phi$.
+
+      1. $V_1^2 = 48400$, $\;V_2^2 = 14884$, $\;V_3^2 = 18496$.
+      2. $48400 - 14884 - 18496 = 15020$.
+      3. $2V_2V_3 = 2 \times 122 \times 136 = 33184$.
+      4. $\cos\phi = \dfrac{15020}{33184} = 0.453$.
+
+      **Without a calculator:** $15/33 = 5/11 \approx 0.455$.
+
+      **Answer: (A) 0.45.**
+  - n: 53
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec6-power
+    stem: |
+      **Statement for Linked Answer Questions 52 and 53:** In the circuit shown, the three voltmeter readings are $V_1 = 220$ V, $V_2 = 122$ V, $V_3 = 136$ V.
+
+      ![AC source with voltage V1, a resistor R with voltage V2 in series, then a load of RL and X in series with voltage V3](fig:q-gate2012-q53-s)
+
+      If $R_L = 5$ Ω, the approximate power consumption in the load is
+    options:
+      - {label: A, md: '700 W'}
+      - {label: B, md: '750 W', correct: true}
+      - {label: C, md: '800 W'}
+      - {label: D, md: '850 W'}
+    solution: |
+      **Idea used:** only $R_L$ uses power. The voltage across $R_L$ is $V_3\cos\phi$, so $P = \dfrac{(V_3\cos\phi)^2}{R_L}$.
+
+      1. Power factor of the load: $\cos\phi = \dfrac{V_1^2 - V_2^2 - V_3^2}{2V_2V_3} = \dfrac{15020}{33184} = 0.453$.
+      2. $V_3\cos\phi = 136 \times 0.453 = 61.6$ V.
+      3. $P = \dfrac{61.6^2}{5} = \dfrac{3790}{5} = 758$ W.
+
+      The nearest option is 750 W.
+
+      **Without a calculator:** $136 \times 0.45 \approx 61$, and $61^2 = 3721$, so $P \approx 744$ W.
+
+      **Answer: (B) 750 W.**
+  - n: 54
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct6-lead-lag
+    stem: |
+      **Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
+
+      $G_c(s)$ is a lead compensator if
+    options:
+      - {label: A, md: '$a = 1,\ b = 2$', correct: true}
+      - {label: B, md: '$a = 3,\ b = 2$'}
+      - {label: C, md: '$a = -3,\ b = -1$'}
+      - {label: D, md: '$a = 3,\ b = 1$'}
+    solution: |
+      **Idea used:** the phase is $\tan^{-1}\dfrac{\omega}{a} - \tan^{-1}\dfrac{\omega}{b}$. For a lead it must be positive, so the zero must be **nearer the origin** than the pole: $a < b$ (both positive).
+
+      1. (A) $a = 1 < b = 2$: lead.
+      2. (B) and (D): $a > b$: lag.
+      3. (C) the pole is at $s = +1$, in the right half plane. The compensator would be unstable, so it is not used.
+
+      **Remember:** lead: zero first, then pole (going away from the origin).
+
+      **Answer: (A).**
+  - n: 55
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct6-lead-lag
+    stem: |
+      **Statement for Linked Answer Questions 54 and 55:** The transfer function of a compensator is given as $G_c(s) = \dfrac{s + a}{s + b}$.
+
+      The phase of the above lead compensator is maximum at (use the lead values $a = 1$, $b = 2$ of Question 54)
+    options:
+      - {label: A, md: '$\sqrt2$ rad/s', correct: true}
+      - {label: B, md: '$\sqrt3$ rad/s'}
+      - {label: C, md: '$\sqrt6$ rad/s'}
+      - {label: D, md: '$1/\sqrt3$ rad/s'}
+    solution: |
+      **Idea used:** the phase of a lead compensator is largest at the geometric mean of its two corner frequencies: $\omega_m = \sqrt{ab}$.
+
+      1. The lead compensator of Question 54 has $a = 1$ and $b = 2$.
+      2. $\omega_m = \sqrt{1 \times 2} = \sqrt2$ rad/s.
+
+      **Trap:** (C) $\sqrt6$ and (B) $\sqrt3$ come from the lag choices $a = 3, b = 2$ and $a = 3, b = 1$.
+
+      (The words in brackets are ours. In the paper the answer of Question 54 has to be used.)
+
+      **Answer: (A) $\sqrt2$ rad/s.**
+  - n: 56
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-parts
+    stem: |
+      One of the parts (A, B, C, D) in the sentence given below contains an ERROR. Which one of the following is **INCORRECT**?
+
+      **I requested that he should be given the driving test today instead of tomorrow.**
+    options:
+      - {label: A, md: 'requested that'}
+      - {label: B, md: 'should be given', correct: true}
+      - {label: C, md: 'the driving test'}
+      - {label: D, md: 'instead of tomorrow'}
+    solution: |
+      **Idea used:** after verbs like *request, demand, suggest, insist, recommend* + "that", formal English uses the plain verb, without "should" and without "-s".
+
+      1. Correct: "I requested that he **be given** the driving test today ..."
+      2. So "should be given" is the wrong part.
+
+      **More examples:** "I suggest that she **go** home." "They demanded that he **resign**."
+
+      **Answer: (B).**
+  - n: 57
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      If $(1.001)^{1259} = 3.52$ and $(1.001)^{2062} = 7.85$, then $(1.001)^{3321} =$
+    options:
+      - {label: A, md: '2.23'}
+      - {label: B, md: '4.33'}
+      - {label: C, md: '11.37'}
+      - {label: D, md: '27.64', correct: true}
+    solution: |
+      **Idea used:** same base: when we multiply, the powers add.
+
+      1. $1259 + 2062 = 3321$.
+      2. So $(1.001)^{3321} = 3.52 \times 7.85$.
+      3. $3.5 \times 8 = 28$, so the answer is a little below 28. Exactly: 27.63.
+
+      **Trap:** (C) 11.37 is the sum of the two values and (B) 4.33 is their difference.
+
+      **Answer: (D) 27.64.**
+  - n: 58
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-conditionals
+    stem: |
+      Choose the most appropriate alternative from the options given below to complete the following sentence:
+
+      **If the tired soldier wanted to lie down, he ___ the mattress out on the balcony.**
+    options:
+      - {label: A, md: 'should take', correct: true}
+      - {label: B, md: 'shall take'}
+      - {label: C, md: 'should have taken'}
+      - {label: D, md: 'will have taken'}
+    solution: |
+      **Idea used:** the "if" part is in the past form (**wanted**). The other part then needs would / should / could + plain verb.
+
+      1. "If he wanted to lie down, he **should take** the mattress out" gives this pattern.
+      2. *Shall take* and *will have taken* go with a present "if" part (If he wants ...).
+      3. *Should have taken* needs "If he **had wanted** ...".
+
+      **Answer: (A) should take.**
+  - n: 59
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Choose the most appropriate word from the options given below to complete the following sentence:
+
+      **Given the seriousness of the situation that he had to face, his ___ was impressive.**
+    options:
+      - {label: A, md: 'beggary'}
+      - {label: B, md: 'nomenclature'}
+      - {label: C, md: 'jealousy'}
+      - {label: D, md: 'nonchalance', correct: true}
+    solution: |
+      **Idea used:** in a serious situation, something **good** about him impressed people.
+
+      1. **Nonchalance** means calmness, not looking worried. Staying calm in a serious situation is impressive.
+      2. *Beggary* = being very poor. *Nomenclature* = a system of names. *Jealousy* = envy. None of them is impressive here.
+
+      **Answer: (D) nonchalance.**
+  - n: 60
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-words
+    stem: |
+      Which one of the following options is the closest in meaning to the word given below?
+
+      **Latitude**
+    options:
+      - {label: A, md: 'Eligibility'}
+      - {label: B, md: 'Freedom', correct: true}
+      - {label: C, md: 'Coercion'}
+      - {label: D, md: 'Meticulousness'}
+    solution: |
+      **Idea used:** besides the lines on a map, *latitude* means **freedom to act or choose**: "The manager gave us wide latitude in planning the work."
+
+      1. *Coercion* (forcing someone) is almost the opposite.
+      2. *Eligibility* = being qualified. *Meticulousness* = great care with small details.
+
+      **Answer: (B) Freedom.**
+  - n: 61
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: prob-continuous-distributions
+    stem: |
+      A and B are friends. They decide to meet between 1 PM and 2 PM on a given day. There is a condition that whoever arrives first will not wait for the other for more than 15 minutes. The probability that they will meet on that day is
+    options:
+      - {label: A, md: '1/4'}
+      - {label: B, md: '1/16'}
+      - {label: C, md: '7/16', correct: true}
+      - {label: D, md: '9/16'}
+    solution: |
+      **Idea used:** draw a square: arrival time of A on one side, arrival time of B on the other. Every point of the square is equally likely. They meet when the two times differ by 15 minutes or less.
+
+      1. Take 1 hour as 1. Then 15 minutes is $\frac{1}{4}$. They meet if $|x - y| \le \frac{1}{4}$.
+      2. They do **not** meet in two corner triangles, each with sides $1 - \frac{1}{4} = \frac{3}{4}$.
+      3. Area of the two triangles together: $2 \times \frac{1}{2} \times \left(\frac{3}{4}\right)^2 = \frac{9}{16}$.
+      4. Probability of meeting: $1 - \frac{9}{16} = \frac{7}{16}$.
+
+      **Trap:** (D) 9/16 is the probability of **not** meeting.
+
+      **Answer: (C) 7/16.**
+  - n: 62
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-reading
+    stem: |
+      **One of the legacies of the Roman legions was discipline. In the legions, military law prevailed and discipline was brutal. Discipline on the battlefield kept units obedient, intact and fighting, even when the odds and conditions were against them.**
+
+      Which one of the following statements best sums up the meaning of the above passage?
+    options:
+      - {label: A, md: 'Thorough regimentation was the main reason for the efficiency of the Roman legions even in adverse circumstances.', correct: true}
+      - {label: B, md: 'The legions were treated inhumanly as if the men were animals.'}
+      - {label: C, md: 'Discipline was the armies'' inheritance from their seniors.'}
+      - {label: D, md: 'The harsh discipline to which the legions were subjected to led to the odds and conditions being against them.'}
+    solution: |
+      **Idea used:** the best summary covers the **whole** passage: strict discipline → the legions kept fighting well, even in bad conditions.
+
+      1. (A) says exactly this ("regimentation" = strict discipline, "adverse" = bad).
+      2. (B) takes only the word "brutal" and makes it stronger than the passage.
+      3. (C) is not said. The passage says that discipline is what the legions left behind.
+      4. (D) turns cause and effect around. Discipline helped **in spite of** the bad conditions; it did not create them.
+
+      **Answer: (A).**
+  - n: 63
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      Raju has 14 currency notes in his pocket consisting of only Rs. 20 notes and Rs. 10 notes. The total money value of the notes is Rs. 230. The number of Rs. 10 notes that Raju has is
+    options:
+      - {label: A, md: '5', correct: true}
+      - {label: B, md: '6'}
+      - {label: C, md: '9'}
+      - {label: D, md: '10'}
+    solution: |
+      **Idea used:** suppose all notes are of one kind, then correct the difference.
+
+      1. If all 14 were Rs. 20 notes, the value would be Rs. 280.
+      2. This is $280 - 230 = 50$ too much.
+      3. Each Rs. 10 note in place of a Rs. 20 note lowers the value by 10. So there are $50 \div 10 = 5$ notes of Rs. 10.
+
+      **Check:** $5 \times 10 + 9 \times 20 = 50 + 180 = 230$. Correct.
+
+      **Trap:** (C) 9 is the number of Rs. 20 notes.
+
+      **Answer: (A) 5.**
+  - n: 64
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      There are eight bags of rice looking alike, seven of which have equal weight and one is slightly heavier. The weighing balance is of unlimited capacity. Using this balance, the minimum number of weighings required to identify the heavier bag is
+    options:
+      - {label: A, md: '2', correct: true}
+      - {label: B, md: '3'}
+      - {label: C, md: '4'}
+      - {label: D, md: '8'}
+    solution: |
+      **Idea used:** a balance has three results: left heavy, right heavy, equal. So each weighing can cut the bags into **three** groups.
+
+      1. Put 3 bags against 3 bags, and keep 2 aside.
+      2. If one side is heavier, the bag is among those 3. Weigh one of them against another: the heavier one is found, or, if they balance, it is the third.
+      3. If the first weighing balances, the bag is one of the 2 kept aside. Weigh them against each other.
+      4. In every case 2 weighings are enough. One weighing can separate at most 3 bags, so 1 is not enough.
+
+      **Rule:** $n$ weighings can handle up to $3^n$ bags (9 bags with 2 weighings).
+
+      **Trap:** halving 8 → 4 → 2 → 1 takes 3 weighings, option (B).
+
+      **Answer: (A) 2.**
+  - n: 65
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The data given in the following table summarizes the monthly budget of an average household.
+
+      | Category | Amount (Rs.) |
+      |---|---|
+      | Food | 4000 |
+      | Clothing | 1200 |
+      | Rent | 2000 |
+      | Savings | 1500 |
+      | Other expenses | 1800 |
+
+      The approximate percentage of the monthly budget **NOT** spent on savings is
+    options:
+      - {label: A, md: '10%'}
+      - {label: B, md: '14%'}
+      - {label: C, md: '81%'}
+      - {label: D, md: '86%', correct: true}
+    solution: |
+      **Idea used:** find the total, then the share that is **not** savings.
+
+      1. Total: $4000 + 1200 + 2000 + 1500 + 1800 = 10500$.
+      2. Savings share: $\dfrac{1500}{10500} = \dfrac{1}{7} \approx 14\%$.
+      3. Not savings: $100 - 14 = 86\%$.
+
+      **Trap:** (B) 14% is the savings share. Read the word NOT.
+
+      **Answer: (D) 86%.**

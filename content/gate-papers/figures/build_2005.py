@@ -314,6 +314,7 @@ def q81a():
          ln(150, 78.5, 150, 130), zig(150, 130, 150, yb), label(162, 180, "R", italic=True, anchor="start"),
          ln(40, yb, 330, yb), dot(150, yb)]
     save("q-gate2005-81a", svg(430, 250, '<g transform="translate(30,0)">', *g, "</g>"))
+    save("q-gate2005-81a-s", svg(430, 250, '<g transform="translate(30,0)">', *g, "</g>"))  # the linked question: a figure belongs to one question
 
 
 if __name__ == "__main__":

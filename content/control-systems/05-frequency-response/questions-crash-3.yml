@@ -368,25 +368,30 @@
   type: MCQ
   nature: THEORY
   difficulty: 1
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     A single-input single-output feedback system has forward transfer function $G(s)$ and feedback transfer function $H(s)$. It is given that $|G(s)H(s)| < 1$. Which of the following is true about the stability of the system?
   options:
   - label: A
     md: The system is always stable
+    correct: true
   - label: B
     md: The system is stable if all zeros of $G(s)H(s)$ are in left half of the s-plane
   - label: C
     md: The system is stable if all poles of $G(s)H(s)$ are in left half of the s-plane
-    correct: true
   - label: D
     md: It is not possible to say whether or not the system is stable from the information given
   solution: |
-    **Idea:** With $|GH| < 1$ the Nyquist plot stays inside the unit circle, so it can **never** encircle −1: $N = 0$.
+    **Idea:** the closed-loop poles are the roots of $1 + G(s)H(s) = 0$, that is, points where $G(s)H(s) = -1$.
 
-    **Steps:** $Z = N + P = P$. Closed loop stable iff $P = 0$, i.e. **all poles of $GH$ in the LHP**.
+    **Steps:**
+    1. At such a point $|G(s)H(s)|$ must be exactly 1.
+    2. The question says $|G(s)H(s)| < 1$. Read for the whole right half of the s-plane, it can never be 1 there.
+    3. So there is no closed-loop pole in the right half: the system is **always stable (A)**, the official answer.
 
-    **Trap:** (A) ignores open-loop unstable poles.
+    **Same result from Nyquist:** the plot stays inside the unit circle, so it never reaches $-1$ and never goes round it ($N = 0$).
+
+    **Trap:** (C) sounds safer, because $Z = N + P$ also needs $P = 0$. But near a pole $|GH|$ grows without limit, so the condition $|GH| < 1$ already rules out poles of $GH$ in the right half. If the condition were given only on the $j\omega$ axis, (C) would be the careful answer.
 
     **Also remember:** this is the "small gain" idea.
 - key: gate-2023-13

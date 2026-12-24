@@ -1,5 +1,6 @@
-# GATE EE 2014, Set 2. Source: GATE_EE_2014.pdf in sources-public/gate-ee, with the official answer key printed in it.
-# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# GATE EE 2014 Set 2 (EE02, General Aptitude GA08). Source: GATE_EE_2014.pdf in sources-public/gate-ee. The answers and
+# answer ranges are the official key printed after the paper in that PDF.
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). GA1 to GA10 are General Aptitude.
 paper: {source: GATE-2014, q_prefix: "S2-Q", key_prefix: gate2014-s2, title: "GATE EE 2014, Set 2"}
 questions:
   - n: 12
@@ -29,3 +30,714 @@ questions:
          conduction.
 
       **Answer: 550 kVA.**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad5-diode-circuits
+    stem: |
+      Assuming the diodes to be ideal in the figure, for the output to be clipped, the input voltage $v_i$ must be outside the range
+
+      ![Source vi with 10 kΩ in series and a 10 kΩ load across the output. Across the output: a diode pointing down in series with a 1 V battery whose + is at the bottom, and a diode pointing up in series with a 2 V battery whose + is also at the bottom](fig:q-gate2014-s2-q29)
+    options:
+      - {label: A, md: '−1 V to −2 V'}
+      - {label: B, md: '−2 V to −4 V', correct: true}
+      - {label: C, md: '+1 V to −2 V'}
+      - {label: D, md: '+2 V to −4 V'}
+    solution: |
+      **Idea used:** find the output range in which both diodes are off. Then the circuit is only a divider with two equal resistors, so $v_o = v_i/2$.
+
+      1. Look at the batteries: in both, the longer plate (+) is at the **bottom**. So the cathode of the first diode is at −1 V, and the anode of the second is at −2 V.
+      2. First diode (pointing down) conducts when $v_o > -1$ V.
+      3. Second diode (pointing up) conducts when $v_o < -2$ V.
+      4. Both are off, and the output is **not** clipped, for $-2 < v_o < -1$ V.
+      5. $v_i = 2v_o$, so this is $v_i$ from −4 V to −2 V. Outside this range the output is clipped.
+
+      **Trap:** (D) would be right if the 1 V battery were turned the other way. Always look at the plates. (A) forgets the divider.
+
+      **Answer: (B).**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec4-superposition
+    stem: |
+      The voltage across the capacitor, as shown in the figure, is expressed as $v_c(t) = A_1\sin(\omega_1t - \theta_1) + A_2\sin(\omega_2t - \theta_2)$
+
+      ![Voltage source 20 sin 10t with 1 Ω in series, a 1 F capacitor to the return line, then 1 H in series with a current source 10 sin 5t pointing up](fig:q-gate2014-s2-q30)
+
+      The values of $A_1$ and $A_2$ respectively, are
+    options:
+      - {label: A, md: '2.0 and 1.98', correct: true}
+      - {label: B, md: '2.0 and 4.20'}
+      - {label: C, md: '2.5 and 3.50'}
+      - {label: D, md: '5.0 and 6.40'}
+    solution: |
+      **Idea used:** the two sources have different frequencies. Take them one at a time (superposition).
+
+      1. **Voltage source only** ($\omega = 10$): open the current source. No current in the inductor.
+      2. Capacitor: $\dfrac{1}{\omega C} = 0.1$ Ω. $A_1 = 20 \times \dfrac{0.1}{\sqrt{1^2 + 0.1^2}} = \dfrac{2}{1.005} = 1.99 \approx 2.0$ V.
+      3. **Current source only** ($\omega = 5$): short the voltage source. The 10 A goes into 1 Ω in parallel with the capacitor (0.2 Ω).
+      4. $A_2 = \dfrac{10}{\sqrt{1^2 + 5^2}} = \dfrac{10}{5.1} = 1.96$ V. (The inductor in series with a current source changes nothing.)
+
+      The nearest option is 2.0 and 1.98.
+
+      **Without a calculator:** the capacitor is almost a short, so the voltages are about $20 \times 0.1 = 2$ and $10 \times 0.2 = 2$. Only (A) has both near 2.
+
+      **Answer: (A).**
+  - n: 31
+    marks: 2
+    type: NAT
+    nat: {min: 17.3, max: 17.4}
+    difficulty: 2
+    topic: ec6-power
+    stem: |
+      The total power dissipated in the circuit, shown in the figure, is 1 kW.
+
+      ![AC source giving 10 A. The current divides: 2 A flows in 1 Ω in series with XC1, the rest in XC2 in parallel. Then the load, XL in series with R, with a 200 V voltmeter across it](fig:q-gate2014-s2-q31)
+
+      The voltmeter, across the load, reads 200 V. The value of $X_L$ is ___________.
+    options:
+      - {label: A, md: '9.96'}
+      - {label: B, md: '17.34', correct: true}
+      - {label: C, md: '19.60'}
+      - {label: D, md: '20.00'}
+    solution: |
+      **Idea used:** only the resistances use power. Take away the power of the 1 Ω, and the rest is in R of the load.
+
+      1. Power in 1 Ω: $2^2 \times 1 = 4$ W.
+      2. Power in R: $1000 - 4 = 996$ W. The load current is 10 A, so $R = \dfrac{996}{10^2} = 9.96$ Ω.
+      3. Load impedance: $\dfrac{200}{10} = 20$ Ω.
+      4. $X_L = \sqrt{20^2 - 9.96^2} = \sqrt{400 - 99.2} = \sqrt{300.8} = 17.34$ Ω.
+
+      **Without a calculator:** R is about 10, half of 20. So the angle is 60°, and $X_L \approx 20 \times 0.866 = 17.3$ Ω.
+
+      **Answer: 17.34 Ω** (official range 17.3 to 17.4).
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ef3-biot-ampere
+    stem: |
+      The magnitude of magnetic flux density $(\vec B)$ at a point having normal distance $d$ meters from an infinitely extended wire carrying current of $I$ A is $\dfrac{\mu_0I}{2\pi d}$ (in SI units). An infinitely extended wire is laid along the x-axis and
+      is carrying current of 4 A in the +ve x direction. Another infinitely extended wire is laid along the y-axis and is carrying 2 A current in the +ve y direction. $\mu_0$ is permeability of free space. Assume $\hat i, \hat j, \hat k$ to be unit vectors
+      along x, y and z axes respectively.
+
+      ![x and y axes with 4 A along +x and 2 A along +y. The point (2, 1, 0) is marked](fig:q-gate2014-s2-q32)
+
+      Assuming right handed coordinate system, magnetic field intensity, $\vec H$ at coordinate (2,1,0) will be
+    options:
+      - {label: A, md: '$\dfrac{3}{2\pi}\hat k$ weber/m²'}
+      - {label: B, md: '$\dfrac{4}{3\pi}\hat i$ A/m'}
+      - {label: C, md: '$\dfrac{3}{2\pi}\hat k$ A/m', correct: true}
+      - {label: D, md: '0 A/m'}
+    solution: |
+      **Idea used:** $H = \dfrac{I}{2\pi d}$ for each wire. The right hand rule (thumb along the current, fingers show H) gives the direction. Then add.
+
+      1. Wire on the x-axis: distance to (2, 1) is $d = 1$ m. $H_1 = \dfrac{4}{2\pi \times 1}$. Above a wire that carries current to the right, H comes out of the page: $+\hat k$.
+      2. Wire on the y-axis: distance is $d = 2$ m. $H_2 = \dfrac{2}{2\pi \times 2} = \dfrac{1}{2\pi}$. To the right of a wire that carries current upwards, H goes into the page: $-\hat k$.
+      3. $H = \dfrac{4 - 1}{2\pi}\hat k = \dfrac{3}{2\pi}\hat k$ A/m.
+
+      **Trap:** (A) has the same number but the unit of B. H is in A/m.
+
+      **Answer: (C).**
+  - n: 33
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-discrete
+    stem: |
+      A discrete system is represented by the difference equation
+
+      $$\begin{bmatrix} X_1(k + 1) \\ X_2(k + 1) \end{bmatrix} = \begin{bmatrix} a & a - 1 \\ a + 1 & a \end{bmatrix}\begin{bmatrix} X_1(k) \\ X_2(k) \end{bmatrix}$$
+
+      It has initial conditions $X_1(0) = 1$; $X_2(0) = 0$. The pole locations of the system for $a = 1$, are
+    options:
+      - {label: A, md: '$1 \pm j0$', correct: true}
+      - {label: B, md: '$-1 \pm j0$'}
+      - {label: C, md: '$\pm 1 + j0$'}
+      - {label: D, md: '$0 \pm j1$'}
+    solution: |
+      **Idea used:** the poles are the eigenvalues of the system matrix. The initial conditions do not matter.
+
+      1. For $a = 1$: $A = \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}$.
+      2. This matrix is triangular, so its eigenvalues are the diagonal values: 1 and 1.
+      3. Poles: $1 \pm j0$ (a double pole at 1).
+
+      **Answer: (A).**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg7-transform
+    stem: |
+      An input signal $x(t) = 2 + 5\sin(100\pi t)$ is sampled with a sampling frequency of 400 Hz and applied to the system whose transfer function is represented by
+
+      $$\frac{Y(z)}{X(z)} = \frac{1}{N}\left(\frac{1 - z^{-N}}{1 - z^{-1}}\right)$$
+
+      where, N represents the number of samples per cycle. The output $y(n)$ of the system under steady state is
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '1'}
+      - {label: C, md: '2', correct: true}
+      - {label: D, md: '5'}
+    solution: |
+      **Idea used:** $\dfrac{1 - z^{-N}}{1 - z^{-1}} = 1 + z^{-1} + \dots + z^{-(N-1)}$. So the system gives the **average of the last N samples**.
+
+      1. Signal frequency: $100\pi = 2\pi f$, so $f = 50$ Hz. Samples per cycle: $N = \dfrac{400}{50} = 8$.
+      2. The system averages exactly one full cycle.
+      3. The average of the sine over a full cycle is 0. The average of the constant 2 is 2.
+      4. $y(n) = 2$.
+
+      **Answer: (C) 2.**
+  - n: 35
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg4-filters
+    stem: |
+      A 10 kHz even-symmetric square wave is passed through a bandpass filter with centre frequency at 30 kHz and 3 dB passband of 6 kHz. The filter output is
+    options:
+      - {label: A, md: 'a highly attenuated square wave at 10 kHz.'}
+      - {label: B, md: 'nearly zero.'}
+      - {label: C, md: 'a nearly perfect cosine wave at 30 kHz.', correct: true}
+      - {label: D, md: 'a nearly perfect sine wave at 30 kHz.'}
+    solution: |
+      **Idea used:** list the harmonics of the square wave, and see which ones pass.
+
+      1. A square wave has only odd harmonics: 10, 30, 50, 70 ... kHz.
+      2. The filter passes from $30 - 3 = 27$ kHz to $30 + 3 = 33$ kHz. Only the 3rd harmonic (30 kHz) passes.
+      3. **Even** symmetry means that the series has only cosine terms.
+      4. So the output is a cosine wave at 30 kHz.
+
+      **Remember:** even function → cosines; odd function → sines.
+
+      **Answer: (C).**
+  - n: 36
+    marks: 2
+    type: NAT
+    nat: {min: 1.22, max: 1.32}
+    difficulty: 2
+    topic: em2-generators
+    stem: |
+      A 250 V dc shunt machine has armature circuit resistance of 0.6 Ω and field circuit resistance of 125 Ω. The machine is connected to 250 V supply mains. The motor is operated as a generator and then as a motor separately. The line current of the machine in
+      both the cases is 50 A. The ratio of the speed as a generator to the speed as a motor is ____________.
+    options:
+      - {label: A, md: '1.00'}
+      - {label: B, md: '1.27', correct: true}
+      - {label: C, md: '1.50'}
+      - {label: D, md: '0.79'}
+    solution: |
+      **Idea used:** the field current is the same, so speed $\propto$ emf. A generator has $E = V + I_aR_a$, a motor has $E = V - I_aR_a$.
+
+      1. Field current: $\dfrac{250}{125} = 2$ A.
+      2. Generator: the armature feeds the line **and** the field: $I_a = 50 + 2 = 52$ A. $E_g = 250 + 52 \times 0.6 = 281.2$ V.
+      3. Motor: the line feeds both: $I_a = 50 - 2 = 48$ A. $E_m = 250 - 48 \times 0.6 = 221.2$ V.
+      4. Ratio: $\dfrac{281.2}{221.2} = 1.271$.
+
+      **Without a calculator:** about $\dfrac{250 + 30}{250 - 30} = \dfrac{28}{22} = 1.27$.
+
+      **Answer: 1.27** (official range 1.22 to 1.32).
+  - n: 37
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em6-rotating-field
+    stem: |
+      A three-phase slip-ring induction motor, provided with a commutator winding, is shown in the figure. The motor rotates in clockwise direction when the rotor windings are closed.
+
+      ![A slip ring induction motor with three phase supply of frequency f on the stator. A prime mover turns the shaft at fr. The slip rings give frequency f1, and the brushes on the commutator give frequency f2](fig:q-gate2014-s2-q37)
+
+      If the rotor winding is open circuited and the system is made to run at rotational speed $f_r$ with the help of prime-mover in anti-clockwise direction, then the frequency of voltage across slip rings is $f_1$ and frequency of voltage across commutator
+      brushes is $f_2$. The values of $f_1$ and $f_2$ respectively are
+    options:
+      - {label: A, md: '$f + f_r$ and $f$', correct: true}
+      - {label: B, md: '$f - f_r$ and $f$'}
+      - {label: C, md: '$f - f_r$ and $f + f_r$'}
+      - {label: D, md: '$f + f_r$ and $f - f_r$'}
+    solution: |
+      **Idea used:** slip rings turn with the rotor, so they show the frequency **as the rotor sees it**. Commutator brushes stand still, so they show the frequency **as a person standing outside sees it**.
+
+      1. With closed rotor windings the motor follows the stator field. It turned clockwise, so the stator field turns clockwise with speed $f$.
+      2. Now the rotor is driven anti-clockwise with speed $f_r$, against the field.
+      3. The rotor windings are cut by the field at the sum of the two speeds: $f_1 = f + f_r$.
+      4. The brushes are fixed in space. The commutator always joins them to the conductors which are at that place, so they show the speed of the field in space: $f_2 = f$.
+
+      **Answer: (A).**
+  - n: 38
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: em8-armature-reaction
+    stem: |
+      A 20-pole alternator is having 180 identical stator slots with 6 conductors in each slot. All the coils of a phase are in series. If the coils are connected to realize single-phase winding, the generated voltage is $V_1$. If the coils are reconnected to
+      realize three-phase star-connected winding, the generated phase voltage is $V_2$. Assuming full pitch, single-layer winding, the ratio $V_1/V_2$ is
+    options:
+      - {label: A, md: '$\dfrac{1}{\sqrt3}$'}
+      - {label: B, md: '$\dfrac{1}{2}$'}
+      - {label: C, md: '$\sqrt3$'}
+      - {label: D, md: '2', correct: true}
+    solution: |
+      **Idea used:** phase voltage $\propto$ (turns in series) × (distribution factor $k_d$). With $q$ slots per pole per phase and slot angle $\gamma$: $k_d = \dfrac{\sin(q\gamma/2)}{q\sin(\gamma/2)}$.
+
+      1. Slots per pole: $\dfrac{180}{20} = 9$. Slot angle: $\dfrac{180^\circ}{9} = 20^\circ$.
+      2. **Single phase:** all 9 slots of a pole are in one phase. $k_{d1} = \dfrac{\sin 90^\circ}{9\sin 10^\circ}$.
+      3. **Three phase:** 3 slots per pole per phase. $k_{d2} = \dfrac{\sin 30^\circ}{3\sin 10^\circ}$.
+      4. Turns: the single phase winding has 3 times the turns of one phase.
+      5. $\dfrac{V_1}{V_2} = 3 \times \dfrac{\sin 90^\circ}{9\sin 10^\circ} \times \dfrac{3\sin 10^\circ}{\sin 30^\circ} = \dfrac{\sin 90^\circ}{\sin 30^\circ} = \dfrac{1}{0.5} = 2$.
+
+      **Picture:** three phasors 60° apart in a chain (three adjacent phase belts) reach a total length of 2, not 3.
+
+      **Answer: (D) 2.**
+  - n: 40
+    marks: 2
+    type: NAT
+    nat: {min: 0.10, max: 0.12}
+    difficulty: 2
+    topic: em9-power-angle
+    stem: |
+      A synchronous generator is connected to an infinite bus with excitation voltage $E_f = 1.3$ pu. The generator has a synchronous reactance of 1.1 pu and is delivering real power (P) of 0.6 pu to the bus. Assume the infinite bus voltage to be 1.0 pu. Neglect
+      stator resistance. The reactive power (Q) in pu supplied by the generator to the bus under this condition is __________.
+    options:
+      - {label: A, md: '0.109', correct: true}
+      - {label: B, md: '0.273'}
+      - {label: C, md: '0.508'}
+      - {label: D, md: '1.018'}
+    solution: |
+      **Idea used:** $P = \dfrac{EV}{X}\sin\delta$ gives the angle. Then $Q = \dfrac{V(E\cos\delta - V)}{X}$.
+
+      1. $E\sin\delta = \dfrac{PX}{V} = 0.6 \times 1.1 = 0.66$.
+      2. $E\cos\delta = \sqrt{1.3^2 - 0.66^2} = \sqrt{1.69 - 0.4356} = \sqrt{1.2544} = 1.12$.
+      3. $Q = \dfrac{1.12 - 1}{1.1} = \dfrac{0.12}{1.1} = 0.109$ pu.
+
+      **Tip:** you never need the angle itself. $E\cos\delta$ comes straight from the right-angled triangle ($1.12^2 = 1.2544$ exactly).
+
+      **Answer: 0.109 pu** (official range 0.10 to 0.12).
+  - n: 41
+    marks: 2
+    type: NAT
+    nat: {min: 49.9, max: 50.1}
+    difficulty: 2
+    topic: ps11-lfc
+    stem: |
+      There are two generators in a power system. No-load frequencies of the generators are 51.5 Hz and 51 Hz, respectively, and both are having droop constant of 1 Hz/MW. Total load in the system is 2.5 MW. Assuming that the generators are operating under
+      their respective droop characteristics, the frequency of the power system in Hz in the steady state is __________.
+    options:
+      - {label: A, md: '48.75'}
+      - {label: B, md: '49.50'}
+      - {label: C, md: '50.00', correct: true}
+      - {label: D, md: '51.25'}
+    solution: |
+      **Idea used:** both generators run at the same frequency $f$. With a droop of 1 Hz/MW, each gives as many MW as the frequency has fallen (in Hz) from its no-load value.
+
+      1. $P_1 = 51.5 - f$ and $P_2 = 51 - f$.
+      2. $P_1 + P_2 = 102.5 - 2f = 2.5$.
+      3. $2f = 100$, so $f = 50$ Hz.
+
+      **Check:** $P_1 = 1.5$ MW, $P_2 = 1$ MW, together 2.5 MW.
+
+      **Answer: 50 Hz.**
+  - n: 42
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps5-gmd
+    stem: |
+      The horizontally placed conductors of a single phase line operating at 50 Hz are having outside diameter of 1.6 cm, and the spacing between centers of the conductors is 6 m. The permittivity of free space is $8.854 \times 10^{-12}$ F/m. The capacitance to
+      ground per kilometer of each line is
+    options:
+      - {label: A, md: '$4.2 \times 10^{-9}$ F'}
+      - {label: B, md: '$8.4 \times 10^{-9}$ F', correct: true}
+      - {label: C, md: '$4.2 \times 10^{-12}$ F'}
+      - {label: D, md: '$8.4 \times 10^{-12}$ F'}
+    solution: |
+      **Idea used:** capacitance of one conductor to ground (neutral): $C_n = \dfrac{2\pi\varepsilon_0}{\ln(D/r)}$ F/m. It is twice the capacitance between the two conductors.
+
+      1. Radius: $r = 0.8$ cm. Spacing: $D = 600$ cm. $\dfrac{D}{r} = 750$.
+      2. $\ln 750 = 6.62$.
+      3. $2\pi\varepsilon_0 = 6.283 \times 8.854 \times 10^{-12} = 55.6 \times 10^{-12}$.
+      4. $C_n = \dfrac{55.6 \times 10^{-12}}{6.62} = 8.4 \times 10^{-12}$ F/m.
+      5. Per kilometre: $\times 1000 = 8.4 \times 10^{-9}$ F.
+
+      **Traps:** (A) is the capacitance between the lines. (D) is per metre, not per kilometre.
+
+      **Answer: (B).**
+  - n: 43
+    marks: 2
+    type: NAT
+    nat: {min: 15300, max: 15500}
+    difficulty: 2
+    topic: ps14-faults
+    stem: |
+      A three phase, 100 MVA, 25 kV generator has solidly grounded neutral. The positive, negative, and the zero sequence reactances of the generator are 0.2 pu, 0.2 pu, and 0.05 pu, respectively, at the machine base quantities. If a bolted single phase to
+      ground fault occurs at the terminal of the unloaded generator, the fault current in amperes immediately after the fault is _________.
+    options:
+      - {label: A, md: '5132'}
+      - {label: B, md: '8889'}
+      - {label: C, md: '11547'}
+      - {label: D, md: '15396', correct: true}
+    solution: |
+      **Idea used:** for a line to ground fault the three sequence networks are in series, and $I_f = 3I_{a0} = \dfrac{3E}{X_1 + X_2 + X_0}$.
+
+      1. $I_f = \dfrac{3 \times 1}{0.2 + 0.2 + 0.05} = \dfrac{3}{0.45} = 6.667$ pu.
+      2. Base current: $\dfrac{100 \times 10^6}{\sqrt3 \times 25 \times 10^3} = \dfrac{4000}{1.732} = 2309.4$ A.
+      3. $I_f = 6.667 \times 2309.4 = 15396$ A.
+
+      **Trap:** (A) 5132 A forgets the factor 3. (C) 11547 A is the three-phase fault current ($1/0.2 = 5$ pu).
+
+      **Answer: 15396 A** (official range 15300 to 15500).
+  - n: 44
+    marks: 2
+    type: NAT
+    nat: {min: 5, max: 5}
+    difficulty: 2
+    topic: ct3-routh
+    stem: |
+      A system with the open loop transfer function $G(s) = \dfrac{K}{s(s + 2)(s^2 + 2s + 2)}$ is connected in a negative feedback configuration with a feedback gain of unity. For the closed loop system to be marginally stable, the value of K is ______
+    options:
+      - {label: A, md: '4'}
+      - {label: B, md: '5', correct: true}
+      - {label: C, md: '6'}
+      - {label: D, md: '8'}
+    solution: |
+      **Idea used:** at marginal stability $s = j\omega$ is a root. The odd powers and the even powers must both add to zero.
+
+      1. $s(s + 2) = s^2 + 2s$. Multiply by $s^2 + 2s + 2$: $s^4 + 4s^3 + 6s^2 + 4s$.
+      2. Characteristic equation: $s^4 + 4s^3 + 6s^2 + 4s + K = 0$.
+      3. Odd powers: $4s^3 + 4s = 0$, so $s^2 = -1$ ($\omega = 1$ rad/s).
+      4. Even powers: $s^4 + 6s^2 + K = 1 - 6 + K = 0$, so $K = 5$.
+
+      **Answer: 5.**
+  - n: 45
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct5-bode
+    stem: |
+      For the transfer function $G(s) = \dfrac{5(s + 4)}{s(s + 0.25)(s^2 + 4s + 25)}$. The values of the constant gain term and the highest corner frequency of the Bode plot respectively are
+    options:
+      - {label: A, md: '3.2, 5.0', correct: true}
+      - {label: B, md: '16.0, 4.0'}
+      - {label: C, md: '3.2, 4.0'}
+      - {label: D, md: '16.0, 5.0'}
+    solution: |
+      **Idea used:** write every factor in the form $(1 + \dots)$. The number left in front is the gain term. The corner of a quadratic factor is $\omega_n$.
+
+      1. $5(s + 4) = 20\left(1 + \dfrac{s}{4}\right)$.
+      2. $(s + 0.25) = 0.25(1 + 4s)$ and $(s^2 + 4s + 25) = 25(1 + \dots)$.
+      3. Gain term: $\dfrac{20}{0.25 \times 25} = \dfrac{20}{6.25} = 3.2$.
+      4. Corners: 0.25, 4 and $\sqrt{25} = 5$ rad/s. The highest is 5.
+
+      **Answer: (A) 3.2, 5.0.**
+  - n: 46
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct7-solution
+    stem: |
+      The second order dynamic system $\dfrac{dX}{dt} = PX + Qu$, $\;y = RX$ has the matrices P, Q and R as follows:
+
+      $$P = \begin{bmatrix} -1 & 1 \\ 0 & -3 \end{bmatrix} \quad Q = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \quad R = \begin{bmatrix} 0 & 1 \end{bmatrix}$$
+
+      The system has the following controllability and observability properties:
+    options:
+      - {label: A, md: 'Controllable and observable'}
+      - {label: B, md: 'Not controllable but observable'}
+      - {label: C, md: 'Controllable but not observable', correct: true}
+      - {label: D, md: 'Not controllable and not observable'}
+    solution: |
+      **Idea used:** controllable if $|Q\ \ PQ| \ne 0$. Observable if $\begin{vmatrix} R \\ RP \end{vmatrix} \ne 0$.
+
+      1. $PQ = \begin{bmatrix} 1 \\ -3 \end{bmatrix}$. $\begin{vmatrix} 0 & 1 \\ 1 & -3 \end{vmatrix} = -1 \ne 0$: **controllable**.
+      2. $RP = \begin{bmatrix} 0 & -3 \end{bmatrix}$. $\begin{vmatrix} 0 & 1 \\ 0 & -3 \end{vmatrix} = 0$: **not observable**.
+
+      **By looking:** the output is $x_2$, and $\dot x_2 = -3x_2 + u$ has no $x_1$ in it. So the output can never tell us about $x_1$. The input drives $x_2$, and $x_2$ drives $x_1$, so both can be controlled.
+
+      **Answer: (C).**
+  - n: 49
+    marks: 2
+    type: NAT
+    nat: {min: 0.79, max: 0.81}
+    difficulty: 3
+    topic: ad7-filters-oscillators
+    status: UNVERIFIED
+    key_note: 'The official key is 1.2 to 1.3. That is the value of $e^{(\Delta t_2 - \Delta t_1)/RC}$, with the exponent the other way round. For the exponent as printed, the circuit gives 2/2.5 = 0.8.'
+    stem: |
+      An oscillator circuit using ideal op-amp and diodes is shown in the figure.
+
+      ![Op-amp with ±5 V supply. R from the output to the inverting input, and C from the inverting input to ground. From the output to the + input: 3 kΩ with a diode that conducts towards the + input, in parallel with 1 kΩ with a diode that conducts towards the output. 1 kΩ from the + input to ground](fig:q-gate2014-s2-q49)
+
+      The time duration for +ve part of the cycle is $\Delta t_1$ and for −ve part is $\Delta t_2$. The value of $e^{\frac{\Delta t_1 - \Delta t_2}{RC}}$ will be ______________.
+    options:
+      - {label: A, md: '0.8', correct: true}
+      - {label: B, md: '1.0'}
+      - {label: C, md: '2.0'}
+      - {label: D, md: '2.5'}
+    solution: |
+      **Idea used:** the + input sets a switching level. It is different for the two output levels, because a different diode conducts. The capacitor moves between the two levels.
+
+      1. Output +5 V: the 3 kΩ branch conducts. Level at the + input: $5 \times \dfrac{1}{1 + 3} = +1.25$ V.
+      2. Output −5 V: the 1 kΩ branch conducts. Level: $-5 \times \dfrac{1}{1 + 1} = -2.5$ V.
+      3. **Positive part:** C goes from −2.5 V to +1.25 V, aiming at +5 V. The distance to the aim falls from 7.5 V to 3.75 V. $e^{\Delta t_1/RC} = \dfrac{7.5}{3.75} = 2$.
+      4. **Negative part:** C goes from +1.25 V to −2.5 V, aiming at −5 V. The distance falls from 6.25 V to 2.5 V. $e^{\Delta t_2/RC} = \dfrac{6.25}{2.5} = 2.5$.
+      5. $e^{(\Delta t_1 - \Delta t_2)/RC} = \dfrac{2}{2.5} = 0.8$.
+
+      **About the official key:** it gives 1.2 to 1.3. This is $\dfrac{2.5}{2} = 1.25$, the value with $\Delta t_2 - \Delta t_1$ in the exponent. The working is the same; only the exponent in the paper is printed the other way round.
+
+      **Answer: 0.8 as printed** (1.25 in the official key).
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad3-flip-flops
+    stem: |
+      A JK flip flop can be implemented by T flip-flops. Identify the correct implementation.
+
+      ![Four gate circuits that make the T input of a T flip-flop from J, K and the outputs. A: (J AND Q-bar) NOR (K AND Q). B: (J OR Q) AND (K OR Q-bar). C: (J AND Q) OR (K AND Q-bar). D: (J OR Q-bar) AND (K OR Q)](fig:q-gate2014-s2-q51)
+    options:
+      - {label: A, md: 'Circuit (A)'}
+      - {label: B, md: 'Circuit (B)', correct: true}
+      - {label: C, md: 'Circuit (C)'}
+      - {label: D, md: 'Circuit (D)'}
+    solution: |
+      **Idea used:** a T flip-flop toggles when T = 1. So ask: when must a JK flip-flop change its state?
+
+      1. If $Q = 0$, it must change when $J = 1$. If $Q = 1$, it must change when $K = 1$.
+      2. So $T = J\overline{Q} + KQ$.
+      3. (B): $(J + Q)(K + \overline{Q}) = JK + J\overline{Q} + KQ + 0$. The term $JK$ adds nothing new (when J = K = 1, one of the other two terms is already 1). So it equals $J\overline{Q} + KQ$. Correct.
+      4. (A) has this expression but then **inverts** it (NOR). (C) is $JQ + K\overline{Q}$. (D) is $JK + JQ + K\overline{Q}$, the same as (C). They toggle at the wrong times.
+
+      **Test one case:** $Q = 0$, $J = 1$, $K = 0$ must toggle. (A): 0. (B): $1 \cdot 1 = 1$. (C): 0. (D): $1 \cdot 0 = 0$. Only (B) works.
+
+      (In the paper each circuit also shows the T flip-flop. Here we show the gates and name the feedback signals.)
+
+      **Answer: (B).**
+  - n: GA1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Choose the most appropriate phrase from the options given below to complete the following sentence.
+
+      India is a post-colonial country because
+    options:
+      - {label: A, md: 'it was a former British colony', correct: true}
+      - {label: B, md: 'Indian Information Technology professionals have colonized the world'}
+      - {label: C, md: 'India does not follow any colonial practices'}
+      - {label: D, md: 'India has helped other countries gain freedom'}
+    solution: |
+      **Idea used:** *post* = after. *Post-colonial* = after the time of being a colony.
+
+      1. India was ruled by the British and then became free. So it is a country "after colonial rule".
+      2. (B), (C) and (D) use words like colony and freedom, but they do not explain "post-colonial".
+
+      **Answer: (A).**
+  - n: GA2
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-sentence
+    stem: |
+      Who ___________ was coming to see us this evening?
+    options:
+      - {label: A, md: 'you said'}
+      - {label: B, md: 'did you say', correct: true}
+      - {label: C, md: 'did you say that'}
+      - {label: D, md: 'had you said'}
+    solution: |
+      **Idea used:** a question starts with question word + helping verb + subject + verb: "Who **did you say** ...?"
+
+      1. "Who did you say was coming?" is the question form of "You said that X was coming."
+      2. (A) has no question form.
+      3. (C): *that* must be left out when the question word (*who*) is the subject of the second part ("who ... was coming").
+      4. (D) *had said* (past perfect) is not needed; there is no earlier past.
+
+      **Answer: (B) did you say.**
+  - n: GA3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Match the columns.
+
+      | Column 1 | Column 2 |
+      |---|---|
+      | 1) eradicate | P) misrepresent |
+      | 2) distort | Q) soak completely |
+      | 3) saturate | R) use |
+      | 4) utilize | S) destroy utterly |
+    options:
+      - {label: A, md: '1:S, 2:P, 3:Q, 4:R', correct: true}
+      - {label: B, md: '1:P, 2:Q, 3:R, 4:S'}
+      - {label: C, md: '1:Q, 2:R, 3:S, 4:P'}
+      - {label: D, md: '1:S, 2:P, 3:R, 4:Q'}
+    solution: |
+      **Idea used:** start with the easiest pair and cross out options.
+
+      1. *Utilize* = use: 4:R. Only (A) has this.
+      2. Check: *eradicate* = destroy completely (eradicate a disease): 1:S. *Distort* = twist, misrepresent (distort the facts): 2:P. *Saturate* = soak completely: 3:Q.
+
+      **Answer: (A).**
+  - n: GA4
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-basics
+    stem: |
+      What is the average of all multiples of 10 from 2 to 198?
+    options:
+      - {label: A, md: '90'}
+      - {label: B, md: '100', correct: true}
+      - {label: C, md: '110'}
+      - {label: D, md: '120'}
+    solution: |
+      **Idea used:** for equally spaced numbers, average = (first + last) ÷ 2.
+
+      1. Multiples of 10 between 2 and 198: 10, 20, ..., 190.
+      2. Average: $\dfrac{10 + 190}{2} = 100$.
+
+      **Answer: (B) 100.**
+  - n: GA5
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      The value of $\sqrt{12 + \sqrt{12 + \sqrt{12 + \dots}}}$ is
+    options:
+      - {label: A, md: '3.464'}
+      - {label: B, md: '3.932'}
+      - {label: C, md: '4.000', correct: true}
+      - {label: D, md: '4.444'}
+    solution: |
+      **Idea used:** the chain never ends, so the part under the first root is again the same number.
+
+      1. Let the value be $x$. Then $x = \sqrt{12 + x}$.
+      2. Square: $x^2 = 12 + x$, or $x^2 - x - 12 = 0$.
+      3. $(x - 4)(x + 3) = 0$. A root is positive, so $x = 4$.
+
+      **Shortcut:** 12 = 4 × 3 (two numbers next to each other): the answer with a + sign is the larger one, 4.
+
+      **Trap:** (A) 3.464 is only $\sqrt{12}$.
+
+      **Answer: (C) 4.000.**
+  - n: GA6
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-reading
+    stem: |
+      The old city of Koenigsberg, which had a German majority population before World War 2, is now called Kaliningrad. After the events of the war, Kaliningrad is now a Russian territory and has a predominantly Russian population. It is bordered by the Baltic
+      Sea on the north and the countries of Poland to the south and west and Lithuania to the east respectively. Which of the statements below can be inferred from this passage?
+    options:
+      - {label: A, md: 'Kaliningrad was historically Russian in its ethnic make up'}
+      - {label: B, md: 'Kaliningrad is a part of Russia despite it not being contiguous with the rest of Russia', correct: true}
+      - {label: C, md: 'Koenigsberg was renamed Kaliningrad, as that was its original Russian name'}
+      - {label: D, md: 'Poland and Lithuania are on the route from Kaliningrad to the rest of Russia'}
+    solution: |
+      **Idea used:** *contiguous* = touching, sharing a border. Go round the borders in the passage.
+
+      1. North: sea. South and west: Poland. East: Lithuania. No side touches Russia. Yet it is Russian territory. So (B) follows.
+      2. (A) is wrong: the majority was German before the war.
+      3. (C): the passage does not say why this name was chosen.
+      4. (D): the passage says nothing about routes (one can also go by sea).
+
+      **Answer: (B).**
+  - n: GA7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      The number of people diagnosed with dengue fever (contracted from the bite of a mosquito) in north India is twice the number diagnosed last year. Municipal authorities have concluded that measures to control the mosquito population have failed in this region.
+
+      Which one of the following statements, if true, does **not** contradict this conclusion?
+    options:
+      - {label: A, md: 'A high proportion of the affected population has returned from neighbouring countries where dengue is prevalent'}
+      - {label: B, md: 'More cases of dengue are now reported because of an increase in the Municipal Office''s administrative efficiency'}
+      - {label: C, md: 'Many more cases of dengue are being diagnosed this year since the introduction of a new and effective diagnostic test'}
+      - {label: D, md: 'The number of people with malarial fever (also contracted from mosquito bites) has increased this year', correct: true}
+    solution: |
+      **Idea used:** the conclusion is "mosquito control has failed". A statement contradicts it if it gives **another reason** for the higher number.
+
+      1. (A) other reason: people caught it abroad.
+      2. (B) other reason: better reporting.
+      3. (C) other reason: a better test finds more cases.
+      4. (D) malaria also comes from mosquitoes. If it has also increased, there are more mosquitoes. This **supports** the conclusion.
+
+      **Answer: (D).**
+  - n: GA8
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      If $x$ is real and $|x^2 - 2x + 3| = 11$, then possible values of $|-x^3 + x^2 - x|$ include
+    options:
+      - {label: A, md: '2, 4'}
+      - {label: B, md: '2, 14'}
+      - {label: C, md: '4, 52'}
+      - {label: D, md: '14, 52', correct: true}
+    solution: |
+      **Idea used:** first find $x$, then put it in the second expression.
+
+      1. $x^2 - 2x + 3 = (x - 1)^2 + 2$ is always positive. So the bars can go: $x^2 - 2x + 3 = 11$.
+      2. $x^2 - 2x - 8 = 0$, or $(x - 4)(x + 2) = 0$. So $x = 4$ or $x = -2$.
+      3. $x = 4$: $|-64 + 16 - 4| = |-52| = 52$.
+      4. $x = -2$: $|8 + 4 + 2| = 14$.
+
+      **Answer: (D) 14, 52.**
+  - n: GA9
+    marks: 2
+    type: NAT
+    nat: {min: 140, max: 140}
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students doubled in 2009, by what percent did the number of male students increase in 2009?
+
+      ![Line graph of the ratio of male to female students: 2008: 2.5, 2009: 3, 2010: 2, 2011: 1, 2012: 1.5](fig:q-gate2014-s2-qga9)
+    options:
+      - {label: A, md: '20'}
+      - {label: B, md: '100'}
+      - {label: C, md: '140', correct: true}
+      - {label: D, md: '240'}
+    solution: |
+      **Idea used:** take an easy number of female students in 2008 and work out the males.
+
+      1. 2008: let there be 10 females. Ratio 2.5, so 25 males.
+      2. 2009: females double to 20. Ratio 3, so $3 \times 20 = 60$ males.
+      3. Increase: $60 - 25 = 35$.
+      4. Per cent: $\dfrac{35}{25} \times 100 = 140\%$.
+
+      **Traps:** 20% is the increase of the *ratio* only (2.5 to 3). 240% is the new number as a per cent of the old one ($60/25$).
+
+      **Answer: 140%.**
+  - n: GA10
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: gs-apt-numbers
+    stem: |
+      At what time between 6 a.m. and 7 a.m. will the minute hand and hour hand of a clock make an angle closest to 60°?
+    options:
+      - {label: A, md: '6:22 a.m.', correct: true}
+      - {label: B, md: '6:27 a.m.'}
+      - {label: C, md: '6:38 a.m.'}
+      - {label: D, md: '6:45 a.m.'}
+    solution: |
+      **Idea used:** the minute hand moves 6° per minute, the hour hand $\frac{1}{2}$° per minute. At 6 o'clock the angle is 180°, and it closes by $5\frac{1}{2}$° every minute.
+
+      1. Angle at $m$ minutes past 6: $|180 - 5.5m|$.
+      2. (A) $m = 22$: $180 - 121 = 59^\circ$.
+      3. (B) $m = 27$: $180 - 148.5 = 31.5^\circ$.
+      4. (C) $m = 38$: $209 - 180 = 29^\circ$.
+      5. (D) $m = 45$: $247.5 - 180 = 67.5^\circ$.
+
+      The closest to 60° is (A).
+
+      **Direct way:** $180 - 5.5m = 60$ gives $m = 21.8$ minutes.
+
+      **Answer: (A) 6:22 a.m.**

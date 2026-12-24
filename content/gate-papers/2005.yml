@@ -4,8 +4,8 @@
 #   Where the options were drawings, they are described in words. Q38's gain follows the GATE solved-paper copy (3; the gatehelp copy prints 3/s).
 # Already written in chapter files, so not here: Q1, Q2, Q4, Q5, Q18, Q26, Q30, Q33, Q65, Q67.
 # Engineering mathematics Q9, Q41 and Q42 are in the GATE maths book (Engineering Maths Ch1). Maths Q10-Q12 were added there in
-#   Dec 2026. Left out: maths Q43-Q46 (not yet written in the maths book);
-#   Q73 (both the input/output waveforms and the four option circuits are drawings that words cannot carry safely).
+#   Dec 2026. Maths Q43-Q45 were added here on 24 Dec 2026 (Q46 is in Signals Ch5, as AEPHE 2024 Q59). Left out:
+#   Q73 (none of the four circuits, as drawn in our copy, gives the drawn output Q).
 # Kept from the maths part because they are Signals topics: Q47 (final value), Q48 (Fourier series), Q49 (inverse z-transform).
 # Q58: the GATE Forum copy prints the self reactance as 0.5 Ω/km; the paper's value is 0.4 Ω/km (examside.com copy), the
 #   value that gives the options.
@@ -1271,7 +1271,7 @@ questions:
       (Statement as in the previous question.) For the value as obtained in (a), the time taken for 95% of the stored
       energy to be dissipated is close to
 
-      ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a)
+      ![Switch S at point 1 connects a 120 V source across 20 ohm in series with the coil (10 H, 40 ohm); at point 2 the source is replaced by a resistor R](fig:q-gate2005-81a-s)
     options:
       - {label: A, md: '0.10 s'}
       - {label: B, md: '0.15 s', correct: true}
@@ -1465,3 +1465,76 @@ questions:
       **Check:** a common-source stage inverts, so the gain must be negative: (B) or (D).
 
       **Answer: (D) −10.**
+  - n: 43
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: prob-conditional-bayes
+    status: REVIEWED
+    stem: |
+      A fair coin is tossed three times in succession. If the first toss produces a head, then the probability of getting exactly two heads in three tosses is
+    options:
+      - {label: A, md: '$\dfrac{1}{8}$'}
+      - {label: B, md: '$\dfrac{1}{2}$', correct: true}
+      - {label: C, md: '$\dfrac{3}{8}$'}
+      - {label: D, md: '$\dfrac{3}{4}$'}
+    solution: |
+      **Idea used:** the first result is already known. So only the last two tosses are uncertain.
+
+      1. We have one head. For exactly two heads, the last two tosses must give **exactly one** head.
+      2. Possible results of two tosses: HH, HT, TH, TT. Four, all equally likely.
+      3. Exactly one head: HT and TH. Two results.
+      4. Probability $= \dfrac{2}{4} = \dfrac{1}{2}$.
+
+      **Trap:** $\dfrac{3}{8}$ is the probability of two heads in three tosses when we know nothing about the first toss.
+
+      **Answer: (B).**
+  - n: 44
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: cal-maxima-minima
+    status: REVIEWED
+    stem: |
+      For the function $f(x) = x^2e^{-x}$, the maximum occurs when $x$ is equal to
+    options:
+      - {label: A, md: '2', correct: true}
+      - {label: B, md: '1'}
+      - {label: C, md: '0'}
+      - {label: D, md: '−1'}
+    solution: |
+      **Idea used:** at a maximum the first derivative is zero, and it changes from plus to minus.
+
+      1. Product rule: $f'(x) = 2xe^{-x} - x^2e^{-x} = x(2 - x)e^{-x}$.
+      2. $e^{-x}$ is never zero, so $f'(x) = 0$ at $x = 0$ and $x = 2$.
+      3. Near $x = 0$: $f'$ is negative for $x < 0$ and positive for $x > 0$. So $x = 0$ is a **minimum** ($f = 0$).
+      4. Near $x = 2$: $f'$ is positive before 2 and negative after 2. So $x = 2$ is a **maximum**.
+
+      **Shortcut:** $x^ne^{-ax}$ has its maximum at $x = \dfrac{n}{a}$. Here $\dfrac{2}{1} = 2$.
+
+      **Trap:** for negative $x$ the function grows without limit, so $x = 2$ is a local maximum. The question means this one.
+
+      **Answer: (A).**
+  - n: 45
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: vec-gradient
+    status: REVIEWED
+    stem: |
+      For the scalar field $u = \dfrac{x^2}{2} + \dfrac{y^2}{3}$, the magnitude of the gradient at the point (1, 3) is
+    options:
+      - {label: A, md: '$\sqrt{\dfrac{13}{9}}$'}
+      - {label: B, md: '$\sqrt{\dfrac{9}{2}}$'}
+      - {label: C, md: '$\sqrt{5}$', correct: true}
+      - {label: D, md: '$\dfrac{9}{2}$'}
+    solution: |
+      **Idea used:** the gradient is the vector of the partial derivatives: $\nabla u = \dfrac{\partial u}{\partial x}\,\hat i + \dfrac{\partial u}{\partial y}\,\hat j$.
+
+      1. $\dfrac{\partial u}{\partial x} = \dfrac{2x}{2} = x$. At $x = 1$: $1$.
+      2. $\dfrac{\partial u}{\partial y} = \dfrac{2y}{3}$. At $y = 3$: $\dfrac{2 \times 3}{3} = 2$.
+      3. $|\nabla u| = \sqrt{1^2 + 2^2} = \sqrt5$.
+
+      **Trap:** do not put the point into $u$ itself. $u(1, 3) = 3.5$ is the value of the field, not its gradient.
+
+      **Answer: (C).**

@@ -3,8 +3,8 @@
 # Figures are drawn from the original paper (figures/build_2004.py); each keeps its old word description as alt text.
 # Already written in chapter files, so not here: Q3, Q9, Q13, Q14, Q15, Q19, Q20, Q22, Q24, Q25, Q26, Q28, Q29, Q30,
 #   Q31, Q32, Q33, Q35, Q37, Q52, Q66, Q72, Q79, Q81, Q85.
-# Left out: Q12 (the figure shows no source voltages, so the sequence cannot be read from it), Q68 (the options are
-#   waveform drawings), Q70 (8085 program: RLC does not change the
+# Q68 was added on 24 Dec 2026 with its waveforms drawn (Q is taken as 0 at the start).
+# Left out: Q12 (the figure shows no source voltages, so the sequence cannot be read from it), Q70 (8085 program: RLC does not change the
 #   Z flag, so as printed the loop never ends with any option's value).
 # Q64: the GATE Forum copy prints option (a) as 1000 rad/s; the paper's option is 10000 rad/s (examside.com copy), and
 #   that is the value the circuit gives.
@@ -1469,3 +1469,37 @@ questions:
       **Trap:** taking only 1500 rpm as the change gives 0.064 kg·m² (option B).
 
       **Answer: (A) 0.048 kg m².**
+  - n: 68
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad3-flip-flops
+    status: REVIEWED
+    key_note: 'The question does not give the starting state. Q = 0 is assumed, which is the usual choice. If Q started at 1, the output would be the 1st, 3rd and 5th pulses, as in (d).'
+    stem: |
+      The digital circuit shown in the figure generates a modified clock pulse at the output. Choose the correct output waveform from the options given below. (Take Q = 0 at the start.)
+
+      ![A J-K flip-flop with J = K = 1, PR = 1 and CL = 1. The clock input has a bubble, so it acts on the falling edge. Q and the clock CLK go to an AND gate; its output is O/P](fig:q-gate2004-q68)
+
+      ![Five clock pulses and four output waveforms. (a) a square wave of double the period, high first. (b) narrow pulses at the 2nd and 4th clock pulses. (c) a square wave of double the period, low first. (d) narrow pulses at the 1st, 3rd and 5th clock pulses](fig:q-gate2004-q68-2)
+    options:
+      - {label: A, md: 'Waveform (a)'}
+      - {label: B, md: 'Waveform (b)', correct: true}
+      - {label: C, md: 'Waveform (c)'}
+      - {label: D, md: 'Waveform (d)'}
+    solution: |
+      **Idea used:** with J = K = 1 the flip-flop **toggles** (changes state) at every active clock edge. PR and CL are active-low, so with both at 1 they do nothing. The bubble on the clock input means the **falling** edge is active.
+
+      1. Start with Q = 0. During the 1st clock pulse, Q = 0, so the output is $0 \cdot 1 = 0$.
+      2. At the end of the 1st pulse (falling edge), Q becomes 1.
+      3. During the 2nd clock pulse, Q = 1, so the output is $1 \cdot 1 = 1$. The pulse passes through.
+      4. At the end of the 2nd pulse, Q goes back to 0. The 3rd pulse is blocked.
+      5. The 4th pulse passes, the 5th is blocked, and so on.
+
+      So the output has narrow pulses at the 2nd and 4th clock pulses: waveform (b).
+
+      **Quick elimination:** the output of an AND gate cannot be 1 when CLK is 0. So it can never be wider than a clock pulse. This removes (a) and (c).
+
+      **Trap:** (c) is the waveform of Q itself, not of the output.
+
+      **Answer: (B).**

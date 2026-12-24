@@ -10,6 +10,7 @@
 # Q6 is written in Engineering Maths Ch5 (questions-1.yml), so it is not here.
 # Q8 and Q30 are written in Engineering Maths Ch6 (questions-2.yml), so they are not here.
 # Also written in chapter files (from APSC papers or another GATE item), so removed here as repeats: Q14.
+# GA1 to GA10 are the General Aptitude questions (GA Set 8, page 21-23 of the PDF), with the official key.
 paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GATE EE 2016, Set 2"}
 questions:
   - n: 2
@@ -1083,3 +1084,231 @@ questions:
       **Without a calculator:** two steps of easy division. Slip: 1 kW takes 30 s as 1/60 h.
 
       **Answer: 2 kW.**
+  - n: GA1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      The chairman requested the aggrieved shareholders to _________________ him.
+    options:
+      - {label: A, md: 'bare with'}
+      - {label: B, md: 'bore with'}
+      - {label: C, md: 'bear with', correct: true}
+      - {label: D, md: 'bare'}
+    solution: |
+      **Idea used:** *bear with* somebody = be patient with them.
+
+      1. After "to" we need the base form: **bear**. (*Bore* is its past form.)
+      2. *Bare* = without cover. It only sounds the same.
+
+      **Answer: (C) bear with.**
+  - n: GA2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      Identify the correct spelling out of the given options:
+    options:
+      - {label: A, md: 'Managable'}
+      - {label: B, md: 'Manageable', correct: true}
+      - {label: C, md: 'Mangaeble'}
+      - {label: D, md: 'Managible'}
+    solution: |
+      **Idea used:** manage + able. After a soft *g* the letter **e** stays, so that the *g* keeps its "j" sound.
+
+      1. manage → manageable; change → changeable; notice → noticeable.
+
+      **Answer: (B) Manageable.**
+  - n: GA3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-series
+    stem: |
+      Pick the odd one out in the following:
+
+      13, 23, 33, 43, 53
+    options:
+      - {label: A, md: '23'}
+      - {label: B, md: '33', correct: true}
+      - {label: C, md: '43'}
+      - {label: D, md: '53'}
+    solution: |
+      **Idea used:** all end in 3, so test for prime numbers.
+
+      1. 13, 23, 43 and 53 are prime.
+      2. $33 = 3 \times 11$. Not prime.
+
+      **Answer: (B) 33.**
+  - n: GA4
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-logic
+    stem: |
+      R2D2 is a robot. R2D2 can repair aeroplanes. No other robot can repair aeroplanes.
+
+      Which of the following can be logically inferred from the above statements?
+    options:
+      - {label: A, md: 'R2D2 is a robot which can only repair aeroplanes.'}
+      - {label: B, md: 'R2D2 is the only robot which can repair aeroplanes.', correct: true}
+      - {label: C, md: 'R2D2 is a robot which can repair only aeroplanes.'}
+      - {label: D, md: 'Only R2D2 is a robot.'}
+    solution: |
+      **Idea used:** look at the place of the word *only*.
+
+      1. "No other robot can repair aeroplanes" = R2D2 is the **only robot** that can. This is (B).
+      2. (A) and (C) say that R2D2 can do nothing else. Not given.
+      3. (D) says that there is no other robot. But the text speaks of "other robots".
+
+      **Answer: (B).**
+  - n: GA5
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      If $|9y - 6| = 3$, then $y^2 - 4y/3$ is _______.
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '+1/3'}
+      - {label: C, md: '−1/3', correct: true}
+      - {label: D, md: 'undefined'}
+    solution: |
+      **Idea used:** the bars give two cases.
+
+      1. $9y - 6 = 3$: $y = 1$. Then $1 - \dfrac{4}{3} = -\dfrac{1}{3}$.
+      2. $9y - 6 = -3$: $y = \dfrac{1}{3}$. Then $\dfrac{1}{9} - \dfrac{4}{9} = -\dfrac{3}{9} = -\dfrac{1}{3}$.
+      3. Both give the same value.
+
+      **Answer: (C) −1/3.**
+  - n: GA6
+    marks: 2
+    type: NAT
+    nat: {min: 120, max: 120}
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      The following graph represents the installed capacity for cement production (in tonnes) and the actual production (in tonnes) of nine cement plants of a cement company. Capacity utilization of a plant is defined as ratio of actual production of cement to
+      installed capacity. A plant with installed capacity of at least 200 tonnes is called a large plant and a plant with lesser capacity is called a small plant. The difference between total production of large plants and small plants, in tonnes is ____.
+
+      ![Bar chart, capacity and production for each plant. 1: 220, 160. 2: 180, 150. 3: 190, 160. 4: 200, 190. 5: 160, 120. 6: 150, 100. 7: 140, 120. 8: 250, 230. 9: 200, 190](fig:q-gate2016-s2-qga6)
+    options:
+      - {label: A, md: '60'}
+      - {label: B, md: '100'}
+      - {label: C, md: '120', correct: true}
+      - {label: D, md: '650'}
+    solution: |
+      **Idea used:** sort the plants by **capacity**, then add their **production**.
+
+      1. Large plants (capacity 200 or more): 1, 4, 8, 9. Production: $160 + 190 + 230 + 190 = 770$.
+      2. Small plants: 2, 3, 5, 6, 7. Production: $150 + 160 + 120 + 100 + 120 = 650$.
+      3. Difference: $770 - 650 = 120$ tonnes.
+
+      **Trap:** "at least 200" includes the plants with exactly 200 (4 and 9).
+
+      **Answer: 120.**
+  - n: GA7
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-logic
+    stem: |
+      A poll of students appearing for masters in engineering indicated that 60 % of the students believed that mechanical engineering is a profession unsuitable for women. A research study on women with masters or higher degrees in mechanical engineering found that
+      99 % of such women were successful in their professions.
+
+      Which of the following can be logically inferred from the above paragraph?
+    options:
+      - {label: A, md: 'Many students have misconceptions regarding various engineering disciplines.'}
+      - {label: B, md: 'Men with advanced degrees in mechanical engineering believe women are well suited to be mechanical engineers.'}
+      - {label: C, md: 'Mechanical engineering is a profession well suited for women with masters or higher degrees in mechanical engineering.', correct: true}
+      - {label: D, md: 'The number of women pursuing higher degrees in mechanical engineering is small.'}
+    solution: |
+      **Idea used:** keep only what the facts support, with the same limits as in the text.
+
+      1. (C) 99% of women with these degrees are successful. So the profession suits **them**. This follows.
+      2. (A) says "various disciplines". The text speaks only about mechanical engineering.
+      3. (B) Nothing is said about what men believe.
+      4. (D) Nothing is said about the number of women.
+
+      **Answer: (C).**
+  - n: GA8
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: gs-re-logic
+    stem: |
+      Sourya committee had proposed the establishment of Sourya Institutes of Technology (SITs) in line with Indian Institutes of Technology (IITs) to cater to the technological and industrial needs of a developing country.
+
+      Which of the following can be logically inferred from the above sentence?
+
+      Based on the proposal,
+
+      (i) In the initial years, SIT students will get degrees from IIT.
+
+      (ii) SITs will have a distinct national objective.
+
+      (iii) SIT like institutions can only be established in consultation with IIT.
+
+      (iv) SITs will serve technological needs of a developing country.
+    options:
+      - {label: A, md: '(iii) and (iv) only.'}
+      - {label: B, md: '(i) and (iv) only.'}
+      - {label: C, md: '(ii) and (iv) only.', correct: true}
+      - {label: D, md: '(ii) and (iii) only.'}
+    solution: |
+      **Idea used:** compare each point with the words of the sentence.
+
+      1. (iv) "to cater to the technological ... needs of a developing country": directly given. True.
+      2. (ii) Serving the needs of the country is a national objective. True.
+      3. (i) Degrees are not mentioned.
+      4. (iii) "In line with" means similar to. It does not mean "in consultation with".
+
+      **Answer: (C).**
+  - n: GA9
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: prob-discrete-distributions
+    stem: |
+      Shaquille O' Neal is a 60% career free throw shooter, meaning that he successfully makes 60 free throws out of 100 attempts on average. What is the probability that he will successfully make exactly 6 free throws in 10 attempts?
+    options:
+      - {label: A, md: '0.2508', correct: true}
+      - {label: B, md: '0.2816'}
+      - {label: C, md: '0.2934'}
+      - {label: D, md: '0.6000'}
+    solution: |
+      **Idea used:** binomial distribution: $P(r) = ^nC_r\,p^r(1 - p)^{n - r}$.
+
+      1. $n = 10$, $r = 6$, $p = 0.6$.
+      2. $^{10}C_6 = {}^{10}C_4 = \dfrac{10 \times 9 \times 8 \times 7}{24} = 210$.
+      3. $0.6^6 = 0.046656$ and $0.4^4 = 0.0256$.
+      4. $P = 210 \times 0.046656 \times 0.0256 = 0.2508$.
+
+      **Without a calculator:** $0.6^6 \times 0.4^4 = \dfrac{6^6 \times 4^4}{10^{10}} = \dfrac{46656 \times 256}{10^{10}}$. $46656 \times 256 \approx 1.194 \times 10^7$. Times 210: $2.508 \times 10^9$. So 0.2508.
+
+      **Answer: (A) 0.2508.**
+  - n: GA10
+    marks: 2
+    type: NAT
+    nat: {min: 7, max: 7}
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      The numeral in the units position of $211^{870} + 146^{127} \times 3^{424}$ is _____.
+    options:
+      - {label: A, md: '1'}
+      - {label: B, md: '6'}
+      - {label: C, md: '7', correct: true}
+      - {label: D, md: '9'}
+    solution: |
+      **Idea used:** only the last digits matter.
+
+      1. $211^{870}$: 1 to any power ends in **1**.
+      2. $146^{127}$: 6 to any power ends in **6**.
+      3. $3^{424}$: the last digits of powers of 3 repeat after 4: 3, 9, 7, 1. $424 = 4 \times 106$, so it ends in **1**.
+      4. $1 + 6 \times 1 = 7$.
+
+      **Answer: 7.**

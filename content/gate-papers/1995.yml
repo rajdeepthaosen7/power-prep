@@ -5,8 +5,8 @@
 # Q2 had blanks and no options. Number answers are NAT (with four options we added, for APSC-style practice); word answers
 # are MCQ with four options we added. Q3.3 is a matching set; the four options are ours too.
 # Already in chapter files, so not here: 1.1, 1.2, 1.3, 1.5, 1.6, 1.11, 1.12, 1.14, 1.15, 1.16, 1.17, 1.18, 2.17.
-# Left out: 1.10 (the angle symbols are garbled in our copy); 1.25 (mathematics: it is in the GATE maths book, Engineering Maths Ch1); 2.6 (C
-#   printed as "100 mF", which gives an odd Q; likely 100 μF, cannot check); 2.21 (a "figure 8" gives 500 Hz upright and
+# Added on 24 Dec 2026 with a note on each: 1.10 (garbled angle symbols) and 2.6 (100 mF is 100 μF in this font).
+# Left out: 1.25 (mathematics: it is in the GATE maths book, Engineering Maths Ch1);  2.21 (a "figure 8" gives 500 Hz upright and
 #   2 kHz on its side, and the paper shows no drawing); 2.25 (power electronics: left for the PE chapters);
 #   3.5 is written in Power Electronics Ch3 (questions-2.yml);
 #   3.2 (matching with drawings that are muddled in our copy); 3.4 (two items can be argued for "Anderson bridge").
@@ -755,3 +755,57 @@ questions:
       5. Negative sequence: protects **generators** from unbalanced loading (rotor heating) (E-S).
 
       **Answer: (A).**
+  - n: "1.10"
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: synchronous-machines-salient-pole-two-reaction-296
+    status: REVIEWED
+    key_note: 'The angle symbols are garbled in our copy (ψ is printed as Ω in the stem). The options use ψ, so the internal power factor angle is taken as ψ.'
+    stem: |
+      A synchronous motor on load draws a current at a leading power factor angle $\phi$. If the internal power factor angle, which is the phase angle between the excitation e.m.f. and the current in the time phasor diagram, is $\psi$, then the air gap excitation m.m.f. lags the armature m.m.f. by
+    options:
+      - {label: A, md: '$\psi$'}
+      - {label: B, md: '$\dfrac{\pi}{2} + \psi$', correct: true}
+      - {label: C, md: '$\dfrac{\pi}{2} - \psi$'}
+      - {label: D, md: '$\psi + \phi$'}
+    solution: |
+      **Idea used:** place everything on one phasor diagram. The armature mmf $F_a$ is in phase with the armature current $I_a$. The excitation emf $E$ leads the field (excitation) mmf $F_f$ by 90°, because an emf balances the rate of change of flux.
+
+      1. Take $E$ as the reference (angle 0).
+      2. $F_f$ lags $E$ by $\dfrac{\pi}{2}$, so $F_f$ is at $-\dfrac{\pi}{2}$.
+      3. The motor works at a leading power factor. The current leads the supply voltage by $\phi$, and in a motor $E$ lags the supply voltage by the load angle $\delta$. So the current leads $E$ by $\psi = \phi + \delta$.
+      4. $F_a$ is in phase with the current, so $F_a$ is at $+\psi$.
+      5. Angle by which $F_f$ lags $F_a$: $\psi - \left(-\dfrac{\pi}{2}\right) = \dfrac{\pi}{2} + \psi$.
+
+      **Quick check:** at a leading power factor a synchronous motor is over-excited and its armature reaction **demagnetises**. Demagnetising means that the two mmfs are more than 90° apart. Only $\dfrac{\pi}{2} + \psi$ is always more than 90°.
+
+      **Answer: (B).**
+  - n: "2.6"
+    marks: 1
+    type: NAT
+    nat: {min: 1, max: 1}
+    difficulty: 1
+    topic: ec7-series
+    status: REVIEWED
+    key_note: 'Our copy prints C = 100 mF. In this paper''s font the letter m stands for μ. 100 μF gives the clean value Q = 1; 100 mF would give 0.03.'
+    stem: |
+      A series R-L-C circuit has the following parameter values: $R = 10\ \Omega$, $L = 0.01$ H, $C = 100\ \mu$F. The Q factor of the circuit at resonance is ______. (The paper gave no options; the four options are ours.)
+    options:
+      - {label: A, md: '0.1'}
+      - {label: B, md: '1', correct: true}
+      - {label: C, md: '10'}
+      - {label: D, md: '100'}
+    solution: |
+      **Idea used:** for a series circuit, $Q = \dfrac{\omega_0 L}{R}$, with $\omega_0 = \dfrac{1}{\sqrt{LC}}$.
+
+      1. $LC = 0.01 \times 100\times10^{-6} = 10^{-6}$.
+      2. $\sqrt{LC} = 10^{-3}$, so $\omega_0 = 1000$ rad/s.
+      3. $\omega_0 L = 1000 \times 0.01 = 10$ Ω.
+      4. $Q = \dfrac{10}{10} = 1$.
+
+      **Quick check:** $\dfrac{1}{\omega_0 C} = \dfrac{1}{1000 \times 10^{-4}} = 10$ Ω. The two reactances are equal, as they must be at resonance.
+
+      **Trap:** for a **parallel** R-L-C circuit the formula is turned over: $Q = \dfrac{R}{\omega_0 L}$. Here both would give 1, but only by chance.
+
+      **Answer: 1.**

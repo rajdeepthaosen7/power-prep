@@ -244,7 +244,7 @@
   type: MCQ
   nature: NUMERICAL
   difficulty: 2
-  status: UNVERIFIED
+  status: OFFICIAL_KEY
   stem: |
     For the circuit shown, which one of the following options correctly identifies the Thevenin's equivalent parameters between nodes Y and Z?
 
@@ -254,19 +254,26 @@
     md: $V_{TH} = 100$ V, $R_{TH} = 10$ kΩ
   - label: B
     md: $V_{TH} = 140$ V, $R_{TH} = 0$ Ω
+    correct: true
   - label: C
     md: $V_{TH} = 100$ V, $R_{TH} = 0$ Ω
-    correct: true
   - label: D
     md: $V_{TH} = 140$ V, $R_{TH} = 10$ kΩ
   solution: |
-    **Idea:** Ideal voltage sources fix node voltages directly.
+    **Idea:** ideal voltage sources fix the node voltages directly. Read the + and − marks with care.
 
-    **Steps:** Taking W as reference: X = 100 V, Y = X + 20 = 120 V, Z = 20 V. So $V_{YZ} = 100$ V. Killing the sources shorts Y to X to W and Z to W, so $R_{TH} = 0$. **100 V, 0 Ω**.
+    **Steps:** take W as 0 V.
+    1. 100 V source, + towards X: $V_X = 100$ V.
+    2. Top 20 V source, + towards Y: $V_Y = 100 + 20 = 120$ V.
+    3. Right 20 V source, + towards **W** and − towards **Z**: $V_Z = 0 - 20 = -20$ V.
+    4. $V_{TH} = V_Y - V_Z = 120 - (-20) = 140$ V.
+    5. For $R_{TH}$, replace each ideal source by a short. Then Y joins X, X joins W and Z joins W, so Y and Z are the same point: $R_{TH} = 0$.
 
-    **Trap:** The resistors are all in parallel with ideal sources, so they do not appear in $R_{TH}$.
+    Answer: **140 V, 0 Ω (B)**.
 
-    **Also remember:** an ideal voltage source has zero internal resistance.
+    **Trap:** taking Z as $+20$ V gives 100 V (option C).
+
+    **Also remember:** the resistors do not matter here, because the ideal sources alone fix X, Y and Z.
 - key: gate-1998-1-1
   topic: ec4-max-power
   sources:

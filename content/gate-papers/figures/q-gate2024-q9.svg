@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="417" viewBox="-46.8 -274.8 378.8 301.2" font-family="sans-serif">
+<polygon points="64.4,-248.4 257.6,-248.4 257.6,-266.8 64.4,-266.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="161.0" y="-253.1" font-size="13" text-anchor="middle" fill="currentColor">Object A</text>
+<polyline points="271.4,-257.6 322.0,-257.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="322.0,-257.6 314.6,-260.7 314.6,-254.5" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<circle cx="138.0" cy="-193.2" r="55.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="138.0" y="-188.7" font-size="13" text-anchor="middle" fill="currentColor">P</text>
+<circle cx="64.4" cy="-119.6" r="48.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="64.4" y="-115.1" font-size="13" text-anchor="middle" fill="currentColor">Q</text>
+<circle cx="110.4" cy="-41.4" r="41.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="110.4" y="-36.9" font-size="13" text-anchor="middle" fill="currentColor">R</text>
+<polygon points="-36.8,18.4 138.0,18.4 138.0,-0.0 -36.8,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="50.6" y="13.7" font-size="13" text-anchor="middle" fill="currentColor">Object B</text>
+</svg>

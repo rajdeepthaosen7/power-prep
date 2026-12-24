@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="295" viewBox="-90.5 -199.0 267.7 223.2" font-family="sans-serif">
+<polygon points="-0.0,-161.0 -8.3,-160.5 -16.6,-159.2 -24.8,-156.9 -32.7,-154.1 -40.0,-150.4 -47.4,-145.8 -53.8,-140.3 -59.8,-134.3 -65.3,-127.9 -69.9,-120.5 -73.6,-113.2 -76.4,-105.3 -78.7,-97.1 -80.0,-88.8 -80.5,-80.5 -80.0,-72.2 -78.7,-63.9 -76.4,-55.7 -73.6,-47.8 -69.9,-40.5 -65.3,-33.1 -59.8,-26.7 -53.8,-20.7 -47.4,-15.2 -40.0,-10.6 -32.7,-6.9 -24.8,-4.1 -16.6,-1.8 -8.3,-0.5 -0.0,-0.0 -0.0,-64.4 -5.1,-64.9 -10.1,-65.3 -14.7,-66.7 -19.8,-68.5 -23.9,-70.8 -28.5,-73.6 -32.2,-76.8 -35.9,-80.5 -39.1,-84.2 -41.9,-88.8 -44.2,-92.9 -46.0,-98.0 -47.4,-102.6 -47.8,-107.6 -48.3,-112.7 -47.8,-117.8 -47.4,-122.8 -46.0,-127.4 -44.2,-132.5 -41.9,-137.1 -39.1,-141.2 -35.9,-144.9 -32.2,-148.6 -28.5,-151.8 -23.9,-154.6 -19.8,-156.9 -14.7,-158.7 -10.1,-160.1 -5.1,-160.5 -0.0,-161.0" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-161.0 156.4,-179.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="156.4,-179.4 0.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-161.0 0.0,-0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-64.4 93.8,-172.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="0.0" y="-170.3" font-size="13" text-anchor="middle" fill="currentColor">P</text>
+<text x="9.2" y="13.7" font-size="13" text-anchor="middle" fill="currentColor">Q</text>
+<text x="11.5" y="-57.6" font-size="13" text-anchor="middle" fill="currentColor">S</text>
+<text x="92.0" y="-179.5" font-size="13" text-anchor="middle" fill="currentColor">T</text>
+<text x="165.6" y="-179.5" font-size="13" text-anchor="middle" fill="currentColor">R</text>
+</svg>

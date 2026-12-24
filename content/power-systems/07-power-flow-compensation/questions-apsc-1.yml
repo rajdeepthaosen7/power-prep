@@ -93,6 +93,9 @@
     q: '84'
     marks: 1
     primary: true
+  - code: GATE-1994
+    q: '1.8'
+    marks: 1
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

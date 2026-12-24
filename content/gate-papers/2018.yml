@@ -1,0 +1,705 @@
+# GATE EE 2018 (11 Feb). Source: GATE_EE_2018.pdf in sources-public/gate-ee. The answers and answer ranges are the
+# official key printed after the paper in that PDF.
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). GA1 to GA10 are General
+# Aptitude (GA Set 6). GA8 is not written: GATE gave marks to all, because the right value (4/11) is not in the options.
+paper: {source: GATE-2018, q_prefix: "", key_prefix: gate2018, title: "GATE EE 2018"}
+questions:
+  - n: 28
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps14-faults
+    stem: |
+      The positive, negative and zero sequence impedances of a three phase generator are $Z_1$, $Z_2$ and $Z_0$ respectively. For a line-to-line fault with fault impedance $Z_f$, the fault current is $I_{f1} = kI_f$, where $I_f$ is the fault current with zero fault
+      impedance. The relation between $Z_f$ and $k$ is
+    options:
+      - {label: A, md: '$Z_f = \dfrac{(Z_1 + Z_2)(1 - k)}{k}$', correct: true}
+      - {label: B, md: '$Z_f = \dfrac{(Z_1 + Z_2)(1 + k)}{k}$'}
+      - {label: C, md: '$Z_f = \dfrac{(Z_1 + Z_2)k}{1 - k}$'}
+      - {label: D, md: '$Z_f = \dfrac{(Z_1 + Z_2)k}{1 + k}$'}
+    solution: |
+      **Idea used:** line-to-line fault: $I_f = \dfrac{\sqrt3E}{Z_1 + Z_2 + Z_f}$. The zero sequence takes no part.
+
+      1. Without fault impedance: $I_f = \dfrac{\sqrt3E}{Z_1 + Z_2}$.
+      2. Ratio: $k = \dfrac{Z_1 + Z_2}{Z_1 + Z_2 + Z_f}$.
+      3. $Z_1 + Z_2 + Z_f = \dfrac{Z_1 + Z_2}{k}$.
+      4. $Z_f = (Z_1 + Z_2)\left(\dfrac{1}{k} - 1\right) = \dfrac{(Z_1 + Z_2)(1 - k)}{k}$.
+
+      **By limits:** $k = 1$ must give $Z_f = 0$: only (A). 
+
+      **Answer: (A).**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ps7-power-flow
+    stem: |
+      Consider the two bus power system network with given loads as shown in the figure. All the values shown in the figure are in per unit. The reactive power supplied by generator G₁ and G₂ are $Q_{G1}$ and $Q_{G2}$ respectively. The per unit values of $Q_{G1}$,
+      $Q_{G2}$, and line reactive power loss ($Q_{loss}$) respectively are
+
+      ![Bus 1 at 1.0∠δ with generator 20 + jQG1 and load 15 + j5. Line j0.1. Bus 2 at 1.0∠0 with generator 15 + jQG2 and load 20 + j10](fig:q-gate2018-q29)
+    options:
+      - {label: A, md: '5.00, 12.68, 2.68'}
+      - {label: B, md: '6.34, 10.00, 1.34'}
+      - {label: C, md: '6.34, 11.34, 2.68', correct: true}
+      - {label: D, md: '5.00, 11.34, 1.34'}
+    solution: |
+      **Idea used:** the active power gives δ. With equal voltages both ends of the line supply the same reactive power into it.
+
+      1. Line active power: $20 - 15 = 5$ pu.
+      2. $\dfrac{1 \times 1}{0.1}\sin\delta = 5$, so $\sin\delta = 0.5$ and $\delta = 30^\circ$.
+      3. Q sent into the line at each end: $\dfrac{1 - \cos30^\circ}{0.1} = \dfrac{0.134}{0.1} = 1.34$ pu.
+      4. $Q_{loss} = 2 \times 1.34 = 2.68$ pu.
+      5. $Q_{G1} = 5 + 1.34 = 6.34$ and $Q_{G2} = 10 + 1.34 = 11.34$.
+
+      **Quick elimination:** total generation − total load = loss. (C): $6.34 + 11.34 - 15 = 2.68$. Correct. (B) gives 1.34 but both ends would not be equal.
+
+      **Answer: (C).**
+  - n: 30
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: nm-newton-raphson
+    stem: |
+      The per-unit power output of a salient-pole generator which is connected to an infinite bus, is given by the expression, $P = 1.4\sin\delta + 0.15\sin2\delta$, where δ is the load angle. Newton-Raphson method is used to calculate the value of δ for P = 0.8 pu. If
+      the initial guess is 30°, then its value (in degree) at the end of the first iteration is
+    options:
+      - {label: A, md: '15°'}
+      - {label: B, md: '28.48°'}
+      - {label: C, md: '28.74°', correct: true}
+      - {label: D, md: '31.20°'}
+    solution: |
+      **Idea used:** $\delta_1 = \delta_0 - \dfrac{f(\delta_0)}{f'(\delta_0)}$. The correction comes out in **radian**.
+
+      1. $f(\delta) = 1.4\sin\delta + 0.15\sin2\delta - 0.8$.
+      2. At 30°: $0.7 + 0.1299 - 0.8 = 0.0299$.
+      3. $f'(\delta) = 1.4\cos\delta + 0.3\cos2\delta$. At 30°: $1.2124 + 0.15 = 1.3624$.
+      4. Correction: $\dfrac{0.0299}{1.3624} = 0.02195$ rad $= 1.26^\circ$.
+      5. $\delta_1 = 30 - 1.26 = 28.74^\circ$.
+
+      **Trap:** forgetting the 0.15 in $f'$ or the change from radian to degree.
+
+      **Answer: (C).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec5-second-order
+    stem: |
+      A DC voltage source is connected to a series L-C circuit by turning on the switch S at time $t = 0$ as shown in the figure. Assume $i(0) = 0$, $v(0) = 0$. Which one of the following circular loci represents the plot of $i(t)$ versus $v(t)$?
+
+      ![5 V source, switch S, L = 1 H and C = 1 F in series. v(t) is the capacitor voltage](fig:q-gate2018-q31)
+    options:
+      - {label: A, md: 'A circle with centre at $v = 0$, $i = -5$, passing through the origin'}
+      - {label: B, md: 'A circle with centre at $v = 5$, $i = 0$, passing through the origin', correct: true}
+      - {label: C, md: 'A circle with centre at $v = 0$, $i = 5$, passing through the origin'}
+      - {label: D, md: 'A circle with centre at $v = -5$, $i = 0$, passing through the origin'}
+    solution: |
+      **Idea used:** a lossless LC circuit oscillates. The capacitor voltage swings around the source voltage.
+
+      1. $\omega = \dfrac{1}{\sqrt{LC}} = 1$ rad/s.
+      2. $v(t) = 5(1 - \cos t)$. It goes from 0 to 10 V, with the middle at 5 V.
+      3. $i(t) = C\dfrac{dv}{dt} = 5\sin t$. The middle is 0.
+      4. $(v - 5)^2 + i^2 = 25$: a circle with centre (5, 0) and radius 5.
+
+      (In the paper the four options are drawings of these circles.)
+
+      **Quick way:** $v$ never becomes negative, so (D) is out. The average current of a capacitor is 0, so (A) and (C) are out.
+
+      **Answer: (B).**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec2-ladders
+    stem: |
+      The equivalent impedance $Z_{eq}$ for the infinite ladder circuit shown in the figure is
+
+      ![Infinite ladder: series j9 Ω, shunt j5 Ω in series with −j1 Ω, repeated](fig:q-gate2018-q32)
+    options:
+      - {label: A, md: 'j12 Ω', correct: true}
+      - {label: B, md: '−j12 Ω'}
+      - {label: C, md: 'j13 Ω'}
+      - {label: D, md: '13 Ω'}
+    solution: |
+      **Idea used:** taking away one section from an infinite ladder changes nothing. So behind the first section we see $Z_{eq}$ again.
+
+      1. Shunt branch: $j5 - j1 = j4$ Ω.
+      2. $Z = j9 + (j4 \parallel Z)$. All are reactances, so put $Z = jx$: $x = 9 + \dfrac{4x}{4 + x}$.
+      3. $x^2 + 4x = 36 + 9x + 4x$, so $x^2 - 9x - 36 = 0$.
+      4. $(x - 12)(x + 3) = 0$. All elements are net inductive, so $x = 12$.
+
+      **Quick check:** $j4 \parallel j12 = j3$, and $j9 + j3 = j12$. Correct.
+
+      **Answer: (A).**
+  - n: 33
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: de-constant-coefficients
+    stem: |
+      Consider a system governed by the following equations
+
+      $$\frac{dx_1(t)}{dt} = x_2(t) - x_1(t), \qquad \frac{dx_2(t)}{dt} = x_1(t) - x_2(t)$$
+
+      The initial conditions are such that $x_1(0) < x_2(0) < \infty$. Let $x_{1f} = \lim\limits_{t \to \infty}x_1(t)$ and $x_{2f} = \lim\limits_{t \to \infty}x_2(t)$. Which one of the following is true?
+    options:
+      - {label: A, md: '$x_{1f} < x_{2f} < \infty$'}
+      - {label: B, md: '$x_{2f} < x_{1f} < \infty$'}
+      - {label: C, md: '$x_{1f} = x_{2f} < \infty$', correct: true}
+      - {label: D, md: '$x_{1f} = x_{2f} = \infty$'}
+    solution: |
+      **Idea used:** look at the sum and the difference.
+
+      1. Add the equations: $\dfrac{d(x_1 + x_2)}{dt} = 0$. The sum is constant, so nothing goes to infinity.
+      2. Subtract: $\dfrac{d(x_1 - x_2)}{dt} = -2(x_1 - x_2)$. The difference dies as $e^{-2t}$.
+      3. At the end both are equal: $\dfrac{x_1(0) + x_2(0)}{2}$.
+
+      **Picture:** two equal water tanks joined by a pipe. In the end the levels are equal.
+
+      **Answer: (C).**
+  - n: 34
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ct3-routh
+    stem: |
+      The number of roots of the polynomial, $s^7 + s^6 + 7s^5 + 14s^4 + 31s^3 + 73s^2 + 25s + 200$, in the open left half of the complex plane is
+    options:
+      - {label: A, md: '3', correct: true}
+      - {label: B, md: '4'}
+      - {label: C, md: '5'}
+      - {label: D, md: '6'}
+    solution: |
+      **Idea used:** Routh table. Every sign change in the first column = one root in the right half.
+
+      | | | | | |
+      |---|---|---|---|---|
+      | $s^7$ | 1 | 7 | 31 | 25 |
+      | $s^6$ | 1 | 14 | 73 | 200 |
+      | $s^5$ | −7 | −42 | −175 | |
+      | ÷ 7 | −1 | −6 | −25 | |
+      | $s^4$ | 8 | 48 | 200 | |
+      | ÷ 8 | 1 | 6 | 25 | |
+      | $s^3$ | 0 | 0 | | row of zeros |
+      | new | 4 | 12 | | from $\dfrac{d}{ds}(s^4 + 6s^2 + 25)$ |
+      | ÷ 4 | 1 | 3 | | |
+      | $s^2$ | 3 | 25 | | |
+      | $s^1$ | −16/3 | | | |
+      | $s^0$ | 25 | | | |
+
+      1. First column signs: +, +, −, +, +, +, −, +. That is 4 changes: 4 roots in the right half.
+      2. Is any root on the imaginary axis? The auxiliary equation $s^4 + 6s^2 + 25 = 0$ gives $s^2 = -3 \pm j4$, so $s = \pm(1 \pm j2)$. None is on the axis.
+      3. Left half: $7 - 4 = 3$.
+
+      **Answer: (A) 3.**
+  - n: 36
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: ad3-counters
+    stem: |
+      Which one of the following statements is true about the digital circuit shown in the figure
+
+      ![Three D flip-flops in a chain with common clock fIN. The outputs of the second and third flip-flops go to a NAND gate, and its output goes to the first D. fOUT is the third output](fig:q-gate2018-q36)
+    options:
+      - {label: A, md: 'It can be used for dividing the input frequency by 3.'}
+      - {label: B, md: 'It can be used for dividing the input frequency by 5.', correct: true}
+      - {label: C, md: 'It can be used for dividing the input frequency by 7.'}
+      - {label: D, md: 'It cannot be reliably used as a frequency divider due to disjoint internal cycles.'}
+    solution: |
+      **Idea used:** write the states one by one. $D_1 = \overline{Q_2Q_3}$, $D_2 = Q_1$, $D_3 = Q_2$.
+
+      | Now $Q_1Q_2Q_3$ | $D_1$ | Next |
+      |---|---|---|
+      | 000 | 1 | 100 |
+      | 100 | 1 | 110 |
+      | 110 | 1 | 111 |
+      | 111 | 0 | 011 |
+      | 011 | 0 | 001 |
+      | 001 | 1 | 100 |
+
+      1. The cycle is 100 → 110 → 111 → 011 → 001 → 100: 5 states.
+      2. The other states: 000 → 100, 010 → 101 → 110. All go into the same cycle. So there is no second cycle, and (D) is wrong.
+      3. The output repeats after 5 clock pulses: divide by 5.
+
+      **Answer: (B).**
+  - n: 40
+    marks: 2
+    type: NAT
+    nat: {min: 9.5, max: 10.5}
+    difficulty: 2
+    topic: sg4-transform
+    stem: |
+      The Fourier transform of a continuous-time signal $x(t)$ is given by $X(\omega) = \dfrac{1}{(10 + j\omega)^2}$, $-\infty < \omega < \infty$, where $j = \sqrt{-1}$ and ω denotes frequency. Then the value of $|\ln x(t)|$ at $t = 1$ is ___________ (up to 1
+      decimal place). (ln denotes the logarithm to base e)
+    options:
+      - {label: A, md: '1.0'}
+      - {label: B, md: '2.3'}
+      - {label: C, md: '10.0', correct: true}
+      - {label: D, md: '20.0'}
+    solution: |
+      **Idea used:** $te^{-at}u(t) \leftrightarrow \dfrac{1}{(a + j\omega)^2}$.
+
+      1. $a = 10$: $x(t) = te^{-10t}$ for $t > 0$.
+      2. $x(1) = e^{-10}$.
+      3. $\ln x(1) = -10$, so $|\ln x(1)| = 10$.
+
+      **Answer: 10.0** (official range 9.5 to 10.5).
+  - n: 41
+    marks: 2
+    type: NAT
+    nat: {min: 89, max: 91.5}
+    difficulty: 3
+    topic: ad6-bjt
+    stem: |
+      In the circuit shown in the figure, the bipolar junction transistor (BJT) has a current gain β = 100. The base-emitter voltage drop is a constant, $V_{BE}$ = 0.7 V. The value of the Thevenin equivalent resistance $R_{Th}$ (in Ω) as shown in the figure is ______ (up
+      to 2 decimal places).
+
+      ![npn transistor: collector to 15 V through 10 Ω, base to 10.7 V through 10 kΩ, emitter to terminal a. 1 kΩ between a and b](fig:q-gate2018-q41)
+    options:
+      - {label: A, md: '9.90'}
+      - {label: B, md: '90.09', correct: true}
+      - {label: C, md: '99.01'}
+      - {label: D, md: '909.09'}
+    solution: |
+      **Idea used:** looking into the emitter, a resistance in the base looks $(\beta + 1)$ times smaller. For $R_{Th}$ short the DC sources.
+
+      1. The drop $V_{BE}$ is constant: it is like a battery, so a short for changes.
+      2. The transistor is active: $V_a$ is about 9.1 V and the collector is near 14.9 V. So the 10 Ω in the collector does not matter.
+      3. Emitter side: $\dfrac{10000}{101} = 99.01$ Ω.
+      4. In parallel with 1 kΩ: $\dfrac{99.01 \times 1000}{1099.01} = 90.09$ Ω.
+
+      **Trap:** (C) forgets the 1 kΩ.
+
+      **Answer: 90.09 Ω** (official range 89.0 to 91.5).
+  - n: 45
+    marks: 2
+    type: NAT
+    nat: {min: 2.50, max: 2.55}
+    difficulty: 2
+    topic: ef2-capacitance
+    stem: |
+      The capacitance of an air-filled parallel-plate capacitor is 60 pF. When a dielectric slab whose thickness is half the distance between the plates, is placed on one of the plates covering it entirely, the capacitance becomes 86 pF. Neglecting the fringing effects,
+      the relative permittivity of the dielectric is ____________ (up to 2 decimal places).
+    options:
+      - {label: A, md: '1.43'}
+      - {label: B, md: '1.87'}
+      - {label: C, md: '2.53', correct: true}
+      - {label: D, md: '5.06'}
+    solution: |
+      **Idea used:** two capacitors in series, each with half of the distance.
+
+      1. Air half: half the distance, so $2 \times 60 = 120$ pF.
+      2. Dielectric half: $120\varepsilon_r$ pF.
+      3. Series: $\dfrac{1}{86} = \dfrac{1}{120} + \dfrac{1}{120\varepsilon_r}$.
+      4. Multiply by 120: $1.395 = 1 + \dfrac{1}{\varepsilon_r}$.
+      5. $\varepsilon_r = \dfrac{1}{0.395} = 2.53$.
+
+      **Check of the limit:** even a very large $\varepsilon_r$ can give at most 120 pF.
+
+      **Trap:** (B) 1.87 is for a slab that covers half of the **area** (parallel): $\dfrac{1 + \varepsilon_r}{2} = 1.433$.
+
+      **Answer: 2.53** (official range 2.50 to 2.55).
+  - n: 46
+    marks: 2
+    type: NAT
+    nat: {min: 8, max: 8}
+    difficulty: 2
+    topic: ct2-steady-state-error
+    stem: |
+      The unit step response $y(t)$ of a unity feedback system with open loop transfer function $G(s)H(s) = \dfrac{K}{(s + 1)^2(s + 2)}$ is shown in the figure. The value of K is _______ (up to 2 decimal places).
+
+      ![Step response: first peak 1.2 at about 2 s, then a decaying oscillation around the final value 0.8](fig:q-gate2018-q46)
+    options:
+      - {label: A, md: '0.8'}
+      - {label: B, md: '4.0'}
+      - {label: C, md: '8.0', correct: true}
+      - {label: D, md: '10.0'}
+    solution: |
+      **Idea used:** final value of a unity feedback system for a unit step: $\dfrac{K_p}{1 + K_p}$, with $K_p = G(0)$.
+
+      1. $K_p = \dfrac{K}{1^2 \times 2} = \dfrac{K}{2}$.
+      2. The graph settles at 0.8: $\dfrac{K_p}{1 + K_p} = 0.8$, so $K_p = \dfrac{0.8}{0.2} = 4$.
+      3. $K = 8$.
+
+      **Trap:** (B) 4 is $K_p$, not K. The peak 1.2 is not needed.
+
+      **Answer: 8.0.**
+  - n: 47
+    marks: 2
+    type: NAT
+    nat: {min: 5.70, max: 5.85}
+    difficulty: 3
+    topic: ec11-unbalanced
+    stem: |
+      A three-phase load is connected to a three-phase balanced supply as shown in the figure. If $V_{an} = 100\angle0^\circ$ V, $V_{bn} = 100\angle-120^\circ$ V and $V_{cn} = 100\angle-240^\circ$ V (angles are considered positive in the anti-clockwise direction), the
+      value of R for zero current in the neutral wire is ___________ Ω (up to 2 decimal places).
+
+      ![Star connected load: R in phase a, j10 in phase b, −j10 in phase c, star point joined to the neutral n](fig:q-gate2018-q47)
+    options:
+      - {label: A, md: '3.33'}
+      - {label: B, md: '5.77', correct: true}
+      - {label: C, md: '10.00'}
+      - {label: D, md: '17.32'}
+    solution: |
+      **Idea used:** the neutral current is the sum of the three phase currents. It must be zero.
+
+      1. $I_b = \dfrac{100\angle-120^\circ}{10\angle90^\circ} = 10\angle-210^\circ = -8.66 + j5$.
+      2. $I_c = \dfrac{100\angle-240^\circ}{10\angle-90^\circ} = 10\angle-150^\circ = -8.66 - j5$.
+      3. Sum: $-17.32$ A.
+      4. $I_a = \dfrac{100}{R}$ must be $+17.32$ A: $R = 5.77$ Ω.
+
+      **Remember:** $R = \dfrac{X}{\sqrt3}$ for this arrangement (L in phase b, C in phase c). If L and C are exchanged, no positive R is possible.
+
+      **Answer: 5.77 Ω** (official range 5.70 to 5.85).
+  - n: 48
+    marks: 2
+    type: NAT
+    nat: {min: 10, max: 10}
+    difficulty: 2
+    topic: ec6-power
+    stem: |
+      The voltage across the circuit in the figure, and the current through it, are given by the following expressions:
+
+      $v(t) = 5 - 10\cos(\omega t + 60^\circ)$ V
+
+      $i(t) = 5 + X\cos(\omega t)$ A
+
+      where ω = 100π radian/s. If the average power delivered to the circuit is zero, then the value of X (in Ampere) is _____ (up to 2 decimal places).
+
+      ![Two-terminal electrical circuit with voltage v(t) and current i(t) entering at the + terminal](fig:q-gate2018-q48)
+    options:
+      - {label: A, md: '2.50'}
+      - {label: B, md: '5.00'}
+      - {label: C, md: '10.00', correct: true}
+      - {label: D, md: '20.00'}
+    solution: |
+      **Idea used:** DC gives power only with DC. AC gives power only with AC of the same frequency.
+
+      1. DC part: $5 \times 5 = 25$ W.
+      2. AC part: $-\dfrac{10 \times X}{2}\cos60^\circ = -2.5X$.
+      3. Sum zero: $25 - 2.5X = 0$, so $X = 10$ A.
+
+      **Trap:** forgetting the $\dfrac{1}{2}$ for peak values gives 5.
+
+      **Answer: 10 A.**
+  - n: 51
+    marks: 2
+    type: NAT
+    nat: {min: 97.20, max: 97.55}
+    difficulty: 3
+    topic: em3-efficiency
+    stem: |
+      A 3-phase 900 kVA, 3 kV/√3 kV (Δ/Y), 50 Hz transformer has primary (high voltage side) resistance per phase of 0.3 Ω and secondary (low voltage side) resistance per phase of 0.02 Ω. Iron loss of the transformer is 10 kW. The full load % efficiency of the
+      transformer operated at unity power factor is ________ (up to 2 decimal places).
+    options:
+      - {label: A, md: '94.32'}
+      - {label: B, md: '96.52'}
+      - {label: C, md: '97.36', correct: true}
+      - {label: D, md: '98.90'}
+    solution: |
+      **Idea used:** the copper loss needs the **phase** currents: in the delta and in the star.
+
+      1. Per phase: 300 kVA.
+      2. HV (delta): phase voltage 3 kV. Phase current: $\dfrac{300}{3} = 100$ A.
+      3. LV (star): phase voltage $\dfrac{\sqrt3}{\sqrt3} = 1$ kV. Phase current: 300 A.
+      4. HV loss: $3 \times 100^2 \times 0.3 = 9000$ W.
+      5. LV loss: $3 \times 300^2 \times 0.02 = 5400$ W.
+      6. All losses: $10 + 9 + 5.4 = 24.4$ kW.
+      7. Efficiency: $\dfrac{900}{924.4} = 97.36\%$.
+
+      **Without a calculator:** the loss is $\dfrac{24.4}{924.4} \approx 2.64\%$, so 97.36%.
+
+      **Answer: 97.36%** (official range 97.20 to 97.55).
+  - n: 52
+    marks: 2
+    type: NAT
+    nat: {min: 823, max: 827}
+    difficulty: 2
+    topic: em2-motor
+    stem: |
+      A 200 V DC series motor, when operating from rated voltage while driving a certain load, draws 10 A current and runs at 1000 r.p.m. The total series resistance is 1 Ω. The magnetic circuit is assumed to be linear. At the same supply voltage, the load torque is
+      increased by 44%. The speed of the motor in r.p.m. (rounded to the nearest integer) is _________.
+    options:
+      - {label: A, md: '694'}
+      - {label: B, md: '825', correct: true}
+      - {label: C, md: '833'}
+      - {label: D, md: '989'}
+    solution: |
+      **Idea used:** series motor with linear magnetics: $T \propto I^2$ and $E_b \propto IN$.
+
+      1. $\dfrac{I_2}{I_1} = \sqrt{1.44} = 1.2$, so $I_2 = 12$ A.
+      2. $E_1 = 200 - 10 = 190$ V. $E_2 = 200 - 12 = 188$ V.
+      3. $N_2 = 1000 \times \dfrac{188}{190} \times \dfrac{10}{12} = 824.6$ rpm.
+
+      **Without a calculator:** $\dfrac{1000}{1.2} = 833$, less about 1% = 825.
+
+      **Trap:** (C) 833 forgets the change of the back emf.
+
+      **Answer: 825 rpm** (official range 823 to 827).
+  - n: 54
+    marks: 2
+    type: NAT
+    nat: {min: 0.104, max: 0.112}
+    difficulty: 3
+    topic: em6-single-phase
+    stem: |
+      The equivalent circuit of a single phase induction motor is shown in the figure, where the parameters are $R_1 = R'_2 = X_{l1} = X'_{l2} = 12$ Ω, $X_M = 240$ Ω and $s$ is the slip. At no-load, the motor speed can be approximated to be the synchronous speed. The
+      no-load lagging power factor of the motor is ____________ (up to 3 decimal places).
+
+      ![Equivalent circuit: R1 and jXl1 in series, then the forward branch jXM/2 in parallel with R2'/2s + jXl2'/2, then the backward branch jXM/2 in parallel with R2'/2(2−s) + jXl2'/2](fig:q-gate2018-q54)
+    options:
+      - {label: A, md: '0.087'}
+      - {label: B, md: '0.106', correct: true}
+      - {label: C, md: '0.213'}
+      - {label: D, md: '0.994'}
+    solution: |
+      **Idea used:** at synchronous speed $s = 0$. The forward rotor branch is open and the backward one has $2 - s = 2$.
+
+      1. Forward part: only $j\dfrac{X_M}{2} = j120$ Ω.
+      2. Backward rotor: $\dfrac{12}{2 \times 2} + j6 = 3 + j6$ Ω, in parallel with $j120$.
+      3. $\dfrac{(3 + j6)(j120)}{3 + j126} = 2.72 + j5.78$ Ω.
+      4. Total: $Z = 12 + j12 + j120 + 2.72 + j5.78 = 14.72 + j137.78$ Ω.
+      5. $|Z| = 138.6$ Ω. Power factor: $\dfrac{14.72}{138.6} = 0.106$ lagging.
+
+      **Without a calculator:** $j120$ is much bigger than $3 + j6$, so the parallel part is about $3 + j6$: $\dfrac{15}{138} = 0.109$. Good enough.
+
+      **Trap:** (A) 0.087 forgets the backward rotor resistance.
+
+      **Answer: 0.106 lagging** (official range 0.104 to 0.112).
+  - n: 55
+    marks: 2
+    type: NAT
+    nat: {min: 50, max: 50}
+    difficulty: 2
+    topic: ec7-series
+    stem: |
+      The voltage $v(t)$ across the terminals $a$ and $b$ as shown in the figure, is a sinusoidal voltage having a frequency ω = 100 radian/s. When the inductor current $i(t)$ is in phase with the voltage $v(t)$, the magnitude of the impedance Z (in Ω) seen between the
+      terminals $a$ and $b$ is ________ (up to 2 decimal places).
+
+      ![Inductor L from terminal a, then 100 μF in parallel with 100 Ω to terminal b](fig:q-gate2018-q55)
+    options:
+      - {label: A, md: '25.00'}
+      - {label: B, md: '50.00', correct: true}
+      - {label: C, md: '70.71'}
+      - {label: D, md: '100.00'}
+    solution: |
+      **Idea used:** voltage and current in phase = resonance. Z is purely resistive, so it is only the real part of the R-C part.
+
+      1. $X_C = \dfrac{1}{100 \times 100 \times 10^{-6}} = 100$ Ω.
+      2. $100 \parallel (-j100) = \dfrac{-j10000}{100 - j100} = 50 - j50$ Ω.
+      3. L cancels $-j50$. Left: $Z = 50$ Ω.
+
+      **Answer: 50.00 Ω.**
+  - n: GA1
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      "Since you have gone off the _________, the _________ sand is likely to damage the car."
+
+      The words that best fill the blanks in the above sentence are
+    options:
+      - {label: A, md: 'course, coarse', correct: true}
+      - {label: B, md: 'course, course'}
+      - {label: C, md: 'coarse, course'}
+      - {label: D, md: 'coarse, coarse'}
+    solution: |
+      **Idea used:** two words with the same sound.
+
+      1. **Course** = the way or track. "Gone off the course."
+      2. **Coarse** = rough, with big grains. "Coarse sand."
+
+      **Answer: (A).**
+  - n: GA2
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    stem: |
+      "A common misconception among writers is that sentence structure mirrors thought; the more __________ the structure, the more complicated the ideas."
+
+      The word that best fills the blank in the above sentence is
+    options:
+      - {label: A, md: 'detailed'}
+      - {label: B, md: 'simple'}
+      - {label: C, md: 'clear'}
+      - {label: D, md: 'convoluted', correct: true}
+    solution: |
+      **Idea used:** "mirrors" means that both sides are alike. So we need a word which means *complicated*.
+
+      1. **Convoluted** = very complicated and hard to follow. Correct.
+      2. *Simple* and *clear* are the opposite. *Detailed* does not mean complicated.
+
+      **Answer: (D) convoluted.**
+  - n: GA3
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      The three roots of the equation $f(x) = 0$ are $x = \{-2, 0, 3\}$. What are the three values of $x$ for which $f(x - 3) = 0$?
+    options:
+      - {label: A, md: '−5, −3, 0'}
+      - {label: B, md: '−2, 0, 3'}
+      - {label: C, md: '0, 6, 8'}
+      - {label: D, md: '1, 3, 6', correct: true}
+    solution: |
+      **Idea used:** the thing inside the bracket must be a root.
+
+      1. $x - 3 = -2$: $x = 1$.
+      2. $x - 3 = 0$: $x = 3$.
+      3. $x - 3 = 3$: $x = 6$.
+
+      **Trap:** (A) subtracts 3. $f(x - 3)$ is the graph moved to the **right**.
+
+      **Answer: (D) 1, 3, 6.**
+  - n: GA4
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    stem: |
+      For what values of $k$ given below is $\dfrac{(k + 2)^2}{k - 3}$ an integer?
+    options:
+      - {label: A, md: '4, 8, 18'}
+      - {label: B, md: '4, 10, 16'}
+      - {label: C, md: '4, 8, 28', correct: true}
+      - {label: D, md: '8, 26, 28'}
+    solution: |
+      **Idea used:** put $k + 2 = (k - 3) + 5$.
+
+      1. $(k + 2)^2 = (k - 3)^2 + 10(k - 3) + 25$.
+      2. Divide by $k - 3$: $(k - 3) + 10 + \dfrac{25}{k - 3}$. So $k - 3$ must divide 25.
+      3. $k - 3 = 1, 5, 25$: $k = 4, 8, 28$.
+
+      **Quick test:** $k = 18$: $\dfrac{400}{15}$, not an integer. $k = 10$: $\dfrac{144}{7}$, no. $k = 26$: $\dfrac{784}{23}$, no.
+
+      **Answer: (C).**
+  - n: GA5
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-apt-numbers
+    stem: |
+      Functions $F(a, b)$ and $G(a, b)$ are defined as follows:
+
+      $F(a, b) = (a - b)^2$ and $G(a, b) = |a - b|$, where $|x|$ represents the absolute value of $x$. What would be the value of $G(F(1, 3), G(1, 3))$?
+    options:
+      - {label: A, md: '2', correct: true}
+      - {label: B, md: '4'}
+      - {label: C, md: '6'}
+      - {label: D, md: '36'}
+    solution: |
+      **Idea used:** work from the inside to the outside.
+
+      1. $F(1, 3) = (1 - 3)^2 = 4$.
+      2. $G(1, 3) = |1 - 3| = 2$.
+      3. $G(4, 2) = |4 - 2| = 2$.
+
+      **Answer: (A) 2.**
+  - n: GA6
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: prob-counting-basics
+    stem: |
+      An e-mail password must contain three characters. The password has to contain one numeral from 0 to 9, one upper case and one lower case character from the English alphabet. How many distinct passwords are possible?
+    options:
+      - {label: A, md: '6,760'}
+      - {label: B, md: '13,520'}
+      - {label: C, md: '40,560', correct: true}
+      - {label: D, md: '1,05,456'}
+    solution: |
+      **Idea used:** first choose the characters, then their order.
+
+      1. Choice: $10 \times 26 \times 26 = 6760$.
+      2. The three different types can stand in $3! = 6$ orders.
+      3. $6760 \times 6 = 40560$.
+
+      **Trap:** (A) forgets the order.
+
+      **Answer: (C) 40,560.**
+  - n: GA7
+    marks: 2
+    type: MCQ
+    difficulty: 1
+    topic: gs-re-series
+    stem: |
+      In a certain code, AMCF is written as EQGJ and NKUF is written as ROYJ. How will DHLP be written in that code?
+    options:
+      - {label: A, md: 'RSTN'}
+      - {label: B, md: 'TLPH'}
+      - {label: C, md: 'HLPT', correct: true}
+      - {label: D, md: 'XSVR'}
+    solution: |
+      **Idea used:** compare letter by letter.
+
+      1. A→E, M→Q, C→G, F→J: every letter moves 4 forward.
+      2. Check: N→R, K→O, U→Y, F→J. Also +4.
+      3. D→H, H→L, L→P, P→T: HLPT.
+
+      **Answer: (C) HLPT.**
+  - n: GA9
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    stem: |
+      A designer uses marbles of four different colours for his designs. The cost of each marble is the same, irrespective of the colour. The table below shows the percentage of marbles of each colour used in the current design. The cost of each marble increased by 25%.
+      Therefore, the designer decided to reduce equal numbers of marbles of each colour to keep the total cost unchanged. What is the percentage of blue marbles in the new design?
+
+      | Blue | Black | Red | Yellow |
+      |---|---|---|---|
+      | 40% | 25% | 20% | 15% |
+    options:
+      - {label: A, md: '35.75'}
+      - {label: B, md: '40.25'}
+      - {label: C, md: '43.75', correct: true}
+      - {label: D, md: '46.25'}
+    solution: |
+      **Idea used:** take 100 marbles.
+
+      1. The price is 1.25 times, so the number must be $\dfrac{100}{1.25} = 80$.
+      2. Reduce by 20 marbles: 5 of each colour.
+      3. Blue: $40 - 5 = 35$.
+      4. Percentage: $\dfrac{35}{80} \times 100 = 43.75\%$.
+
+      **Answer: (C) 43.75.**
+  - n: GA10
+    marks: 2
+    type: MCQ
+    difficulty: 3
+    topic: gs-re-logic
+    stem: |
+      P, Q, R and S crossed a lake in a boat that can hold a maximum of two persons, with only one set of oars. The following additional facts are available.
+
+      (i) The boat held two persons on each of the three forward trips across the lake and one person on each of the two return trips.
+
+      (ii) P is unable to row when someone else is in the boat.
+
+      (iii) Q is unable to row with anyone else except R.
+
+      (iv) Each person rowed for at least one trip.
+
+      (v) Only one person can row during a trip.
+
+      Who rowed twice?
+    options:
+      - {label: A, md: 'P'}
+      - {label: B, md: 'Q'}
+      - {label: C, md: 'R', correct: true}
+      - {label: D, md: 'S'}
+    solution: |
+      **Idea used:** five trips and four people, everybody rows. So exactly one person rows twice. Start with the person who has the hardest rule.
+
+      1. P rows only alone, so P rowed one of the **return** trips. P therefore went forward two times, each time as a passenger.
+      2. The partner who rows P must be R or S (Q does not row with P). So the pairs are P+R and P+S (or the same one twice).
+      3. The other return trip was rowed by X, who also went forward two times. So the six forward seats are P, P, X, X and the two others.
+      4. X = Q: the seats left are Q, Q, R, S. P goes with R and with S, then Q would have to go with Q. Not possible.
+      5. X = S: Q can row only with R, so one pair is Q+R. The others are P+S and P+S. S rows both and one return: three times, and R never rows. Not possible.
+      6. X = R: pairs Q+R (Q rows), P+S (S rows), P+R (R rows). R also rows one return. Everybody rows, and **R rows twice**. It works.
+
+      **Answer: (C) R.**

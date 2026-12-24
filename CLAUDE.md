@@ -71,8 +71,8 @@ single-answer MCQ. Self-mark (knew / guessed / didn't know) feeds the retest lis
 most APSC 2023 copies first. Second source: GATE EC (Signals, Control, Analog & Digital, Maths only).
 Backend (phase 1) is in: package `pyq` (papers, sets, start), `mocktest` modes/styles (`TestMode`, `TestStyle`, `AskedQuestion`,
 `TestScore.gate`), `attempt.SelfMark`, `mistakes.RetestRule`; API list in `docs/pyq-plan.md`. A paper is "ready" only as far as
-its questions are written (status READY with a stem); the GATE 2007-2026 skeleton rows (topic + marks, no text) are filled
-by writing the questions in chapter YAML with their GATE `sources`.
+its questions are written (status READY with a stem). Since 24 Dec 2026 every paper 1992-2026 is written, General Aptitude
+included (lessons `gs-*`; numbered `GA1`-`GA10` where the paper numbers them apart); gaps and reasons are in `content/bank/bank.yml`.
 
 ## Portal features (Nov 2026)
 - Today (`/today`, home): next chapter per track, revisions due, open mistakes, mixed mocks below 85 %. API `/api/today`.

@@ -1,6 +1,6 @@
-# GATE EE 2011. Source: GATE_EE_2011.pdf in sources-public/gate-ee (a scan with no answer key, so the answer is
+# GATE EE 2011. Source: GATE_EE_2011.pdf in sources-public/gate-ee (a scan with no answer key, so the answers are
 # solved by us: status UNVERIFIED).
-# Only the one-mark questions that no chapter file holds yet are here (the rest are written in the chapters).
+# Only the questions that no chapter file holds are here (the rest are written in the chapters). Q56 to Q65 are General Aptitude.
 paper: {source: GATE-2011, q_prefix: "", key_prefix: gate2011, title: "GATE EE 2011"}
 questions:
   - n: 3
@@ -28,3 +28,775 @@ questions:
       5. r.m.s. value $= \dfrac{1}{\sqrt 2}$ A.
 
       **Answer: (B).**
+  - n: 26
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps9-nr
+    status: UNVERIFIED
+    stem: |
+      Solution of the variables $x_1$ and $x_2$ for the following equations is to be obtained by employing the Newton-Raphson iterative method.
+
+      equation (i): $10x_2\sin x_1 - 0.8 = 0$
+
+      equation (ii): $10x_2^2 - 10x_2\cos x_1 - 0.6 = 0$
+
+      Assuming the initial values $x_1 = 0.0$ and $x_2 = 1.0$, the Jacobian matrix is
+    options:
+      - {label: A, md: '$\begin{bmatrix} 10 & -0.8 \\ 0 & -0.6 \end{bmatrix}$'}
+      - {label: B, md: '$\begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$', correct: true}
+      - {label: C, md: '$\begin{bmatrix} 0 & -0.8 \\ 10 & -0.6 \end{bmatrix}$'}
+      - {label: D, md: '$\begin{bmatrix} 10 & 0 \\ 10 & -10 \end{bmatrix}$'}
+    solution: |
+      **Idea used:** the Jacobian holds the slopes: row = equation, column = variable. Differentiate each equation with respect to $x_1$ and $x_2$, then put the starting values.
+
+      1. $\dfrac{\partial f_1}{\partial x_1} = 10x_2\cos x_1 = 10 \times 1 \times 1 = 10$.
+      2. $\dfrac{\partial f_1}{\partial x_2} = 10\sin x_1 = 10 \times 0 = 0$.
+      3. $\dfrac{\partial f_2}{\partial x_1} = 10x_2\sin x_1 = 0$.
+      4. $\dfrac{\partial f_2}{\partial x_2} = 20x_2 - 10\cos x_1 = 20 - 10 = 10$.
+
+      $J = \begin{bmatrix} 10 & 0 \\ 0 & 10 \end{bmatrix}$
+
+      **Shortcut:** the constants −0.8 and −0.6 vanish on differentiating, so (A) and (C), which contain them, are out at once.
+
+      **Answer: (B).**
+  - n: 28
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ef2-dielectrics
+    status: UNVERIFIED
+    stem: |
+      A lossy capacitor $C_X$, rated for operation at 5 kV, 50 Hz is represented by an equivalent circuit with an ideal capacitor $C_P$ in parallel with a resistor $R_P$. The value of $C_P$ is found to be 0.102 μF
+      and the value of $R_P = 1.25$ MΩ. Then the power loss and $\tan\delta$ of the lossy capacitor operating at the rated voltage, respectively, are
+    options:
+      - {label: A, md: '10 W and 0.0002'}
+      - {label: B, md: '10 W and 0.0025'}
+      - {label: C, md: '20 W and 0.025', correct: true}
+      - {label: D, md: '20 W and 0.04'}
+    solution: |
+      **Idea used:** all the loss is in the resistor. $\tan\delta$ is (resistor current)/(capacitor current) for the parallel circuit.
+
+      1. Loss: $P = \dfrac{V^2}{R_P} = \dfrac{(5000)^2}{1.25 \times 10^6} = \dfrac{25}{1.25} = 20$ W.
+      2. $\tan\delta = \dfrac{V/R_P}{V\omega C_P} = \dfrac{1}{\omega C_PR_P}$.
+      3. $\omega C_P = 314.16 \times 0.102 \times 10^{-6} = 32 \times 10^{-6}$ S.
+      4. $\omega C_PR_P = 32 \times 10^{-6} \times 1.25 \times 10^6 = 40$.
+      5. $\tan\delta = \dfrac{1}{40} = 0.025$.
+
+      **Trap:** (D) 0.04 is $1/25$, a slip in the last division.
+
+      **Answer: (C) 20 W and 0.025.**
+  - n: 29
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg5-properties
+    status: UNVERIFIED
+    stem: |
+      Let the Laplace transform of a function $f(t)$ which exists for $t > 0$ be $F_1(s)$ and the Laplace transform of its delayed version $f(t - \tau)$ be $F_2(s)$. Let $F_1^*(s)$ be the complex conjugate of
+      $F_1(s)$ with the Laplace variable set as $s = \sigma + j\omega$. If $G(s) = \dfrac{F_2(s) \cdot F_1^*(s)}{|F_1(s)|^2}$, then the inverse Laplace transform of $G(s)$ is
+    options:
+      - {label: A, md: 'an ideal impulse $\delta(t)$'}
+      - {label: B, md: 'an ideal delayed impulse $\delta(t - \tau)$', correct: true}
+      - {label: C, md: 'an ideal step function $u(t)$'}
+      - {label: D, md: 'an ideal delayed step function $u(t - \tau)$'}
+    solution: |
+      **Idea used:** a number times its conjugate is its magnitude squared: $F_1F_1^* = |F_1|^2$. And a delay of $\tau$ multiplies the transform by $e^{-s\tau}$.
+
+      1. $F_2(s) = e^{-s\tau}F_1(s)$.
+      2. $G(s) = \dfrac{e^{-s\tau}F_1(s)F_1^*(s)}{|F_1(s)|^2} = e^{-s\tau}$.
+      3. The transform of $\delta(t)$ is 1, so $e^{-s\tau}$ is $\delta(t)$ delayed by $\tau$: $\delta(t - \tau)$.
+
+      **Answer: (B).**
+  - n: 31
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em2-motor
+    status: UNVERIFIED
+    stem: |
+      A 220 V, DC shunt motor is operating at a speed of 1440 rpm. The armature resistance is 1.0 Ω and armature current is 10 A. If the excitation of the machine is reduced by 10%, the extra resistance to be put in the armature circuit to
+      maintain the same speed and torque will be
+    options:
+      - {label: A, md: '1.79 Ω', correct: true}
+      - {label: B, md: '2.1 Ω'}
+      - {label: C, md: '3.1 Ω'}
+      - {label: D, md: '18.9 Ω'}
+    solution: |
+      **Idea used:** torque $\propto \phi I_a$ and back emf $\propto \phi N$. Follow what 10% less flux does to each.
+
+      1. Back emf at first: $E_1 = 220 - 10 \times 1 = 210$ V.
+      2. Same torque with $0.9\phi$: $I_{a2} = \dfrac{10}{0.9} = 11.11$ A.
+      3. Same speed with $0.9\phi$: $E_2 = 0.9 \times 210 = 189$ V.
+      4. Voltage left for the resistances: $220 - 189 = 31$ V.
+      5. Total resistance: $\dfrac{31}{11.11} = 31 \times 0.09 = 2.79$ Ω.
+      6. Extra resistance: $2.79 - 1 = 1.79$ Ω.
+
+      **Trap:** forgetting that the current rises gives $31/10 = 3.1$ Ω (C) or $2.1$ Ω (B).
+
+      **Answer: (A) 1.79 Ω.**
+  - n: 32
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps10-eld
+    status: UNVERIFIED
+    stem: |
+      A load center of 120 MW derives power from two power stations connected by 220 kV transmission lines of 25 km and 75 km as shown in the figure below. The three generators G1, G2 and G3 are of 100 MW capacity each and have identical fuel
+      cost characteristics. The *minimum loss generation schedule* for supplying the 120 MW load is
+
+      ![G1 on the left, 25 km line to the load bus of 120 MW, then a 75 km line to a bus with generators G2 and G3](fig:q-gate2011-q32)
+    options:
+      - {label: A, md: 'P1 = 80 MW + losses; P2 = 20 MW; P3 = 20 MW', correct: true}
+      - {label: B, md: 'P1 = 60 MW; P2 = 30 MW + losses; P3 = 30 MW'}
+      - {label: C, md: 'P1 = 40 MW; P2 = 40 MW; P3 = 40 MW + losses'}
+      - {label: D, md: 'P1 = 30 MW + losses; P2 = 45 MW; P3 = 45 MW'}
+    solution: |
+      **Idea used:** line loss is $I^2R$. The resistance goes with the length, and at the same voltage the current goes with the power. So compare
+      $25 \times P_1^2 + 75 \times (P_2 + P_3)^2$.
+
+      1. Divide by 25: compare $P_1^2 + 3(P_2 + P_3)^2$.
+      2. (A): $80^2 + 3 \times 40^2 = 6400 + 4800 = 11200$.
+      3. (B): $60^2 + 3 \times 60^2 = 3600 + 10800 = 14400$.
+      4. (C): $40^2 + 3 \times 80^2 = 1600 + 19200 = 20800$.
+      5. (D): $30^2 + 3 \times 90^2 = 900 + 24300 = 25200$.
+
+      The smallest is (A).
+
+      **Without numbers:** send most of the power over the short line. The near station G1 should give the largest share, and it should also supply the losses.
+
+      **Answer: (A).**
+  - n: 33
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct4-rules
+    status: UNVERIFIED
+    stem: |
+      The open loop transfer function $G(s)$ of a unity feedback control system is given as, $G(s) = \dfrac{k\left(s + \frac{2}{3}\right)}{s^2(s + 2)}$. From the root locus, it can be inferred that when $k$ tends to positive infinity,
+    options:
+      - {label: A, md: 'three roots with nearly equal real parts exist on the left half of the s-plane', correct: true}
+      - {label: B, md: 'one real root is found on the right half of the s-plane'}
+      - {label: C, md: 'the root loci cross the $j\omega$ axis for a finite value of $k$; $k \ne 0$'}
+      - {label: D, md: 'three real roots are found on the right half of the s-plane'}
+    solution: |
+      **Idea used:** when $k \to \infty$, some roots go to the zeros and the rest go along the asymptotes.
+
+      1. Poles: 0, 0, −2. Zero: $-\frac{2}{3}$.
+      2. One root goes to the zero, so its real part tends to $-\frac{2}{3}$.
+      3. The other two go to infinity along vertical asymptotes ($\pm 90^\circ$). These cross the real axis at
+         $\dfrac{(0 + 0 - 2) - \left(-\frac{2}{3}\right)}{3 - 1} = \dfrac{-\frac{4}{3}}{2} = -\dfrac{2}{3}$.
+      4. So all three roots have a real part near $-\frac{2}{3}$, in the left half plane. Statement (A) is true.
+
+      **Check of (C):** the characteristic equation is $s^3 + 2s^2 + ks + \frac{2}{3}k = 0$. Routh: $2k > \frac{2}{3}k$ for every $k > 0$. So the locus never crosses the $j\omega$ axis.
+
+      **Answer: (A).**
+  - n: 35
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad6-bjt
+    status: UNVERIFIED
+    stem: |
+      The transistor used in the circuit shown below has a $\beta$ of 30 and $I_{CBO}$ is negligible.
+
+      ![Ground at the top and −12 V at the bottom. 15 kΩ in series with a 5 V Zener from ground to −12 V. From their junction, 1 kΩ and diode D lead to the base of an NPN transistor whose emitter is at −12 V and whose collector goes through 2.2 kΩ to ground](fig:q-gate2011-q35)
+
+      If the forward voltage drop of diode is 0.7 V, then the current through collector will be ($V_{BE} = 0.7$ V, $V_{CE(sat)} = 0.2$ V)
+    options:
+      - {label: A, md: '168 mA'}
+      - {label: B, md: '108 mA'}
+      - {label: C, md: '20.54 mA'}
+      - {label: D, md: '5.36 mA', correct: true}
+    solution: |
+      **Idea used:** find the base current first. Then check whether the collector can really carry $\beta I_B$, or whether the transistor is saturated.
+
+      1. Take −12 V as the reference. The Zener holds the junction at 5 V above it.
+      2. Base loop: $5 = I_B \times 1\ \text{k} + 0.7\ (\text{diode}) + 0.7\ (V_{BE})$.
+      3. $I_B = \dfrac{5 - 1.4}{1} = 3.6$ mA.
+      4. If the transistor were active: $I_C = 30 \times 3.6 = 108$ mA.
+      5. The largest current the collector resistor allows: $\dfrac{12 - 0.2}{2.2\ \text{k}} = 5.36$ mA.
+      6. 108 mA is far more than 5.36 mA, so the transistor is **saturated** and $I_C = 5.36$ mA.
+
+      **Trap:** (B) 108 mA is $\beta I_B$, which is not possible here. Always compare it with $V_{CC}/R_C$.
+
+      **Answer: (D) 5.36 mA.**
+  - n: 39
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em6-rotating-field
+    status: UNVERIFIED
+    key_note: 'The second value in options (A) and (C) is misprinted in the paper: at 5% slip it is 50 rpm (5% of 1000 rpm), not 5 rpm. (A) is the option meant.'
+    stem: |
+      A three-phase 440 V, 6 pole, 50 Hz, squirrel cage induction motor is running at a slip of 5%. The speed of stator magnetic field with respect to rotor magnetic field and speed of rotor with respect to stator magnetic field are
+    options:
+      - {label: A, md: 'zero, −5 rpm', correct: true}
+      - {label: B, md: 'zero, 955 rpm'}
+      - {label: C, md: '1000 rpm, −5 rpm'}
+      - {label: D, md: '1000 rpm, 955 rpm'}
+    solution: |
+      **Idea used:** the stator field and the rotor field turn together at synchronous speed. The rotor itself is slower by the slip speed.
+
+      1. Synchronous speed: $\dfrac{120 \times 50}{6} = 1000$ rpm.
+      2. Rotor field with respect to the stator: rotor speed + (slip speed) $= 950 + 50 = 1000$ rpm. The same as the stator field. So the first answer is **zero**. This leaves (A) and (B).
+      3. Rotor speed: $0.95 \times 1000 = 950$ rpm.
+      4. Rotor with respect to the stator field: $950 - 1000 = -50$ rpm. It is negative (the rotor falls behind).
+
+      Only (A) has zero and a negative second value.
+
+      **Misprint in the paper:** the correct second value is **−50 rpm**. The paper prints −5 (it is −5 **per cent** of synchronous speed). (B) is also not right, because 955 rpm is neither the rotor speed (950) nor a
+      relative speed.
+
+      **Answer: (A).**
+  - n: 41
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: sg2-convolution
+    status: UNVERIFIED
+    stem: |
+      The response $h(t)$ of a linear time invariant system to an impulse $\delta(t)$, under initially relaxed condition is $h(t) = e^{-t} + e^{-2t}$. The response of this system for a unit step input $u(t)$ is
+    options:
+      - {label: A, md: '$u(t) + e^{-t} + e^{-2t}$'}
+      - {label: B, md: '$\left(e^{-t} + e^{-2t}\right)u(t)$'}
+      - {label: C, md: '$\left(1.5 - e^{-t} - 0.5e^{-2t}\right)u(t)$', correct: true}
+      - {label: D, md: '$e^{-t}\delta(t) + e^{-2t}u(t)$'}
+    solution: |
+      **Idea used:** a step is the integral of an impulse. So the step response is the integral of the impulse response from 0 to $t$.
+
+      1. $\displaystyle\int_0^te^{-\tau}d\tau = 1 - e^{-t}$.
+      2. $\displaystyle\int_0^te^{-2\tau}d\tau = \dfrac{1}{2}\left(1 - e^{-2t}\right)$.
+      3. Add: $1.5 - e^{-t} - 0.5e^{-2t}$ for $t > 0$.
+
+      **Quick check:** at $t = 0$: $1.5 - 1 - 0.5 = 0$, as it must be for a relaxed system without an impulse in the output. (A) gives 3 and (B) gives 2 at $t = 0$, so they are wrong.
+
+      **Answer: (C).**
+  - n: 42
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: em8-regulation
+    status: UNVERIFIED
+    stem: |
+      The direct axis and quadrature axis reactances of a salient pole alternator are 1.2 p.u and 1.0 p.u respectively. The armature resistance is negligible. If this alternator is delivering rated kVA at upf and at rated voltage then its power angle is
+    options:
+      - {label: A, md: '30°'}
+      - {label: B, md: '45°', correct: true}
+      - {label: C, md: '60°'}
+      - {label: D, md: '90°'}
+    solution: |
+      **Idea used:** for a salient pole machine the power angle comes from $X_q$ only: $\tan\delta = \dfrac{I_aX_q\cos\phi}{V + I_aX_q\sin\phi}$ (lagging current, no resistance).
+
+      1. Rated kVA at rated voltage: $V = 1$ pu and $I_a = 1$ pu.
+      2. Unity power factor: $\cos\phi = 1$, $\sin\phi = 0$.
+      3. $\tan\delta = \dfrac{1 \times 1.0 \times 1}{1 + 0} = 1$.
+      4. $\delta = 45^\circ$.
+
+      **Remember:** the phasor $V + jI_aX_q$ gives the direction of $E$. $X_d$ is needed only for the *size* of $E$. The value 1.2 is there to mislead.
+
+      **Answer: (B) 45°.**
+  - n: 44
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps9-ybus
+    status: UNVERIFIED
+    stem: |
+      A three-bus network is shown in the figure below indicating the p.u. impedances of each element.
+
+      ![Bus 1 with j0.1 to ground, j0.2 between buses 1 and 2, −j0.08 between buses 2 and 3, and j0.1 from bus 3 to ground](fig:q-gate2011-q44)
+
+      The Bus admittance matrix, Y-bus, of the network is
+    options:
+      - {label: A, md: '$j\begin{bmatrix} 0.3 & -0.2 & 0 \\ -0.2 & 0.12 & 0.08 \\ 0 & 0.08 & 0.02 \end{bmatrix}$'}
+      - {label: B, md: '$j\begin{bmatrix} -15 & 5 & 0 \\ 5 & 7.5 & -12.5 \\ 0 & -12.5 & 2.5 \end{bmatrix}$', correct: true}
+      - {label: C, md: '$j\begin{bmatrix} 0.1 & 0.2 & 0 \\ 0.2 & 0.12 & -0.08 \\ 0 & -0.08 & 0.10 \end{bmatrix}$'}
+      - {label: D, md: '$j\begin{bmatrix} -10 & 5 & 0 \\ 5 & 7.5 & 12.5 \\ 0 & 12.5 & -10 \end{bmatrix}$'}
+    solution: |
+      **Idea used:** turn every impedance into an admittance first. Diagonal term = sum of all admittances at the bus. Off-diagonal term = **minus** the admittance between the two buses.
+
+      1. $\dfrac{1}{j0.1} = -j10$, $\;\dfrac{1}{j0.2} = -j5$, $\;\dfrac{1}{-j0.08} = +j12.5$.
+      2. $Y_{11} = -j10 - j5 = -j15$.
+      3. $Y_{22} = -j5 + j12.5 = j7.5$.
+      4. $Y_{33} = j12.5 - j10 = j2.5$.
+      5. $Y_{12} = -(-j5) = j5$, $\;Y_{23} = -(j12.5) = -j12.5$, $\;Y_{13} = 0$.
+
+      This is matrix (B).
+
+      **Fast way:** (A) and (C) simply hold impedances (0.1, 0.2 ...), so they are out. $Y_{11}$ must be $-15$ (two elements at bus 1), which leaves (B).
+
+      **Answer: (B).**
+  - n: 45
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ct2-second-order
+    status: UNVERIFIED
+    stem: |
+      A two-loop position control system is shown below.
+
+      ![R(s) into a summer, then a second summer, then the motor 1/(s(s + 1)) giving Y(s). The tacho-generator ks feeds Y back to the second summer (−), and Y is fed back directly to the first summer (−)](fig:q-gate2011-q45)
+
+      The gain $k$ of the Tacho-generator influences mainly the
+    options:
+      - {label: A, md: 'peak overshoot', correct: true}
+      - {label: B, md: 'natural frequency of oscillation'}
+      - {label: C, md: 'phase shift of the closed loop transfer function at very low frequencies ($\omega \to 0$)'}
+      - {label: D, md: 'phase shift of the closed loop transfer function at very high frequencies ($\omega \to \infty$)'}
+    solution: |
+      **Idea used:** find the closed loop transfer function and see where $k$ appears.
+
+      1. Inner loop: $\dfrac{\frac{1}{s(s + 1)}}{1 + \frac{ks}{s(s + 1)}} = \dfrac{1}{s(s + 1 + k)}$.
+      2. Outer loop (unity feedback): $\dfrac{Y}{R} = \dfrac{1}{s^2 + (1 + k)s + 1}$.
+      3. Compare with $s^2 + 2\zeta\omega_ns + \omega_n^2$: $\omega_n = 1$, it does **not** depend on $k$.
+      4. $2\zeta\omega_n = 1 + k$, so $\zeta = \dfrac{1 + k}{2}$. Only the damping depends on $k$.
+      5. Damping decides the peak overshoot.
+
+      At very low frequency the phase is 0° and at very high frequency −180°, whatever $k$ is. So (C) and (D) are out.
+
+      **Remember:** tacho (rate) feedback adds damping.
+
+      **Answer: (A) peak overshoot.**
+  - n: 46
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad3-counters
+    status: UNVERIFIED
+    stem: |
+      A two-bit counter circuit is shown below.
+
+      ![JK flip-flop A with J fed from Q-bar of B and K fed from Q of B. Its output QA drives the T input of flip-flop B. Both are clocked by the same CLK (falling edge)](fig:q-gate2011-q46)
+
+      If the state $Q_AQ_B$ of the counter at the clock time $t_n$ is "10" then the state $Q_AQ_B$ of the counter at $t_n + 3$ (after three clock cycles) will be
+    options:
+      - {label: A, md: '00'}
+      - {label: B, md: '01'}
+      - {label: C, md: '10', correct: true}
+      - {label: D, md: '11'}
+    solution: |
+      **Idea used:** both flip-flops change at the same clock edge, using the values **before** the edge. Write the input rules, then step three times.
+
+      Rules: $J = \bar Q_B$, $K = Q_B$, so after the clock $Q_A$ becomes $\bar Q_B$. Flip-flop B has $T = Q_A$, so $Q_B$ toggles when $Q_A = 1$.
+
+      | Clock | $Q_A$ before | $Q_B$ before | New $Q_A = \bar Q_B$ | New $Q_B$ |
+      |---|---|---|---|---|
+      | 1 | 1 | 0 | 1 | 1 (toggles) |
+      | 2 | 1 | 1 | 0 | 0 (toggles) |
+      | 3 | 0 | 0 | 1 | 0 (holds) |
+
+      After three clocks the state is 10 again. The counter counts 10 → 11 → 00 → 10: a mod-3 counter.
+
+      **Answer: (C) 10.**
+  - n: 47
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ad5-diode-circuits
+    status: UNVERIFIED
+    stem: |
+      A clipper circuit is shown below.
+
+      ![Source Vi, 1 kΩ in series. Across the output: a 10 V Zener with its cathode at the top, and a diode D pointing down in series with a 5 V battery (+ at the top)](fig:q-gate2011-q47)
+
+      Assuming forward voltage drops of the diodes to be 0.7 V, the input-output transfer characteristics of the circuit is
+
+      ![Four Vo against Vi graphs. A: 0 for negative input, slope 1 up to 4.3 V, then flat at 4.3 V. B: flat at 4.3 V, slope 1 from 4.3 to 10 V, then flat at 10 V. C: flat at −0.7 V, slope 1 from −0.7 to 5.7 V, then flat at 5.7 V. D: flat at −5.7 V, slope 1 from −5.7 to 10 V, then flat at 10 V](fig:q-gate2011-q47-2)
+    options:
+      - {label: A, md: 'Characteristic (A)'}
+      - {label: B, md: 'Characteristic (B)'}
+      - {label: C, md: 'Characteristic (C)', correct: true}
+      - {label: D, md: 'Characteristic (D)'}
+    solution: |
+      **Idea used:** find the output level at which each branch starts to conduct. Between these levels nothing conducts, there is no drop in the 1 kΩ, and $V_o = V_i$.
+
+      1. **Positive side, diode D:** it conducts when the output reaches $5 + 0.7 = 5.7$ V. It then holds the output at 5.7 V.
+      2. **Positive side, Zener:** it would break down at 10 V, but the output never gets there because D has already clamped it at 5.7 V.
+      3. **Negative side, Zener:** its cathode is at the top, so for a negative output it is forward biased and conducts at $-0.7$ V. The output is held at −0.7 V.
+      4. So: flat at −0.7 V, slope 1 from −0.7 to 5.7 V, flat at 5.7 V.
+
+      This is characteristic (C).
+
+      **Answer: (C).**
+  - n: 50
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec6-power
+    status: UNVERIFIED
+    stem: |
+      **Common Data for Questions 50 and 51:** An RLC circuit with relevant data is given below.
+
+      ![Source VS = 1∠0 V feeding two parallel branches: R in series with L carrying IRL, and C carrying IC. The total current is IS](fig:q-gate2011-q50)
+
+      $V_S = 1\angle 0$ V, $\quad I_S = \sqrt2\angle\pi/4$ A, $\quad I_{RL} = \sqrt2\angle{-\pi/4}$ A
+
+      The power dissipated in the resistor R is
+    options:
+      - {label: A, md: '0.5 W'}
+      - {label: B, md: '1 W', correct: true}
+      - {label: C, md: '$\sqrt2$ W'}
+      - {label: D, md: '2 W'}
+    solution: |
+      **Idea used:** L and C use no average power, so the resistor power is the power of the R-L branch: $P = VI\cos\phi$. (The phasors are rms values.)
+
+      1. $V = 1$ V and $I_{RL} = \sqrt2$ A.
+      2. The angle between them is $45^\circ$: $\cos 45^\circ = \dfrac{1}{\sqrt2}$.
+      3. $P = 1 \times \sqrt2 \times \dfrac{1}{\sqrt2} = 1$ W.
+
+      **Check with the source current:** $1 \times \sqrt2 \times \cos 45^\circ = 1$ W. The same, because the capacitor takes no power.
+
+      **Answer: (B) 1 W.**
+  - n: 51
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ec6-phasors
+    status: UNVERIFIED
+    stem: |
+      **Common Data for Questions 50 and 51:** An RLC circuit with relevant data is given below.
+
+      ![Source VS = 1∠0 V feeding two parallel branches: R in series with L carrying IRL, and C carrying IC. The total current is IS](fig:q-gate2011-q51-s)
+
+      $V_S = 1\angle 0$ V, $\quad I_S = \sqrt2\angle\pi/4$ A, $\quad I_{RL} = \sqrt2\angle{-\pi/4}$ A
+
+      The current $I_C$ in the figure above is
+    options:
+      - {label: A, md: '$-j2$ A'}
+      - {label: B, md: '$-j\dfrac{1}{\sqrt2}$ A'}
+      - {label: C, md: '$+j\dfrac{1}{\sqrt2}$ A'}
+      - {label: D, md: '$+j2$ A', correct: true}
+    solution: |
+      **Idea used:** Kirchhoff's current law with phasors: $I_C = I_S - I_{RL}$.
+
+      1. $I_S = \sqrt2\angle 45^\circ = 1 + j1$.
+      2. $I_{RL} = \sqrt2\angle{-45^\circ} = 1 - j1$.
+      3. $I_C = (1 + j1) - (1 - j1) = j2$ A.
+
+      **Quick check:** the current of a capacitor must lead its voltage by 90°. The voltage is at 0°, so $I_C$ must be $+j$. This removes (A) and (B) at once.
+
+      **Answer: (D) $+j2$ A.**
+  - n: 52
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps8-per-unit
+    status: UNVERIFIED
+    stem: |
+      **Statement for Linked Answer Questions 52 and 53:** Two generator units G1 and G2 are connected by 15 kV line with a bus at the mid-point as shown below.
+
+      ![G1 at bus 1, a 10 km line L1 to bus 3, a 10 km line L2 to bus 2 with G2. All at 15 kV](fig:q-gate2011-q52)
+
+      G1 = 250 MVA, 15 kV, positive sequence reactance X = 25% on its own base
+
+      G2 = 100 MVA, 15 kV, positive sequence reactance X = 10% on its own base
+
+      $L_1$ and $L_2$ = 10 km, positive sequence reactance X = 0.225 Ω/km
+
+      For the above system, the positive sequence diagram has G1, $L_1$, $L_2$ and G2 in series. Their p.u. reactances on the 100 MVA common base are (G1; $L_1$; $L_2$; G2)
+    options:
+      - {label: A, md: 'j0.10; j1.0; j1.0; j0.10', correct: true}
+      - {label: B, md: 'j0.25; j1.0; j1.0; j0.10'}
+      - {label: C, md: 'j0.10; j2.25; j2.25; j0.10'}
+      - {label: D, md: 'j0.25; j2.25; j2.25; j0.10'}
+    solution: |
+      **Idea used:** new pu = old pu × (new MVA / old MVA). For a line, pu = ohms ÷ base ohms.
+
+      1. G1: $0.25 \times \dfrac{100}{250} = 0.10$.
+      2. G2: already on 100 MVA: $0.10$.
+      3. Base impedance: $\dfrac{15^2}{100} = 2.25$ Ω.
+      4. Each line: $0.225 \times 10 = 2.25$ Ω, which is $\dfrac{2.25}{2.25} = 1.0$ pu.
+
+      **Trap:** (C) and (D) write the ohms of the line (2.25) as if they were per unit.
+
+      (In the paper the four options are drawn as diagrams. Here their values are listed.)
+
+      **Answer: (A).**
+  - n: 53
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: ps13-fault-mva
+    status: UNVERIFIED
+    stem: |
+      **Statement for Linked Answer Questions 52 and 53:** Two generator units G1 and G2 are connected by 15 kV line with a bus at the mid-point as shown below.
+
+      ![G1 at bus 1, a 10 km line L1 to bus 3, a 10 km line L2 to bus 2 with G2. All at 15 kV](fig:q-gate2011-q53-s)
+
+      G1 = 250 MVA, 15 kV, positive sequence reactance X = 25% on its own base
+
+      G2 = 100 MVA, 15 kV, positive sequence reactance X = 10% on its own base
+
+      $L_1$ and $L_2$ = 10 km, positive sequence reactance X = 0.225 Ω/km
+
+      In the above system, the three-phase fault MVA at the bus 3 is
+    options:
+      - {label: A, md: '82.55 MVA'}
+      - {label: B, md: '85.11 MVA'}
+      - {label: C, md: '170.91 MVA'}
+      - {label: D, md: '181.82 MVA', correct: true}
+    solution: |
+      **Idea used:** fault MVA $= \dfrac{\text{base MVA}}{X_{th}\ \text{(pu)}}$, where $X_{th}$ is the reactance seen from the faulted bus.
+
+      1. On a 100 MVA base: G1 $= 0.25 \times \dfrac{100}{250} = 0.1$, G2 $= 0.1$, each line $= \dfrac{2.25}{15^2/100} = 1.0$.
+      2. From bus 3 to the left: $0.1 + 1.0 = 1.1$. To the right: also 1.1.
+      3. The two sides are in parallel: $X_{th} = \dfrac{1.1}{2} = 0.55$ pu.
+      4. Fault MVA: $\dfrac{100}{0.55} = 181.82$ MVA.
+
+      **Without a calculator:** each side alone gives $100/1.1 \approx 91$ MVA, two sides give about 182 MVA.
+
+      **Answer: (D) 181.82 MVA.**
+  - n: 56
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    status: UNVERIFIED
+    stem: |
+      Choose the most appropriate word from the options given below to complete the following sentence:
+
+      **Under ethical guidelines recently adopted by the Indian Medical Association, human genes are to be manipulated only to correct diseases for which ________ treatments are unsatisfactory.**
+    options:
+      - {label: A, md: 'similar'}
+      - {label: B, md: 'most'}
+      - {label: C, md: 'uncommon'}
+      - {label: D, md: 'available', correct: true}
+    solution: |
+      **Idea used:** the sentence sets a rule: change human genes **only** when nothing we already have works well.
+
+      1. "Treatments we already have" = **available** treatments. The rule makes sense: if available treatments are good enough, do not touch the genes.
+      2. *Similar* to what? Nothing was compared. *Most* leaves a doubt (some treatments would then be satisfactory, so gene work would not be needed). *Uncommon* treatments being bad is no reason.
+
+      **Answer: (D) available.**
+  - n: 57
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-words
+    status: UNVERIFIED
+    stem: |
+      The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original pair:
+
+      **Gladiator : Arena**
+    options:
+      - {label: A, md: 'dancer : stage', correct: true}
+      - {label: B, md: 'commuter : train'}
+      - {label: C, md: 'teacher : classroom'}
+      - {label: D, md: 'lawyer : courtroom'}
+    solution: |
+      **Idea used:** make a sentence: "A gladiator **performs for an audience** in an arena."
+
+      1. A dancer performs for an audience on a stage. This matches best.
+      2. A teacher works in a classroom and a lawyer in a courtroom, but they do not perform to entertain spectators.
+      3. A commuter only travels in a train.
+
+      **Exam tip:** when more than one pair fits "works in", make your sentence more exact until only one pair is left.
+
+      **Answer: (A) dancer : stage.**
+  - n: 58
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    status: UNVERIFIED
+    stem: |
+      There are two candidates P and Q in an election. During the campaign, 40% of the voters promised to vote for P, and rest for Q. However, on the day of election 15% of the voters went back on their promise to vote for P and instead voted for Q. 25%
+      of the voters went back on their promise to vote for Q and instead voted for P. Suppose, P lost by 2 votes, then what was the total number of voters?
+    options:
+      - {label: A, md: '100', correct: true}
+      - {label: B, md: '110'}
+      - {label: C, md: '90'}
+      - {label: D, md: '95'}
+    solution: |
+      **Idea used:** take 100 voters and count. The 15% is of those who promised P, and the 25% is of those who promised Q.
+
+      1. Promised P: 40. Promised Q: 60.
+      2. Leave P: 15% of 40 $= 6$. Leave Q: 25% of 60 $= 15$.
+      3. P gets $40 - 6 + 15 = 49$. Q gets $60 - 15 + 6 = 51$.
+      4. P loses by $51 - 49 = 2$ votes for every 100 voters.
+      5. The real difference is 2 votes, so there were 100 voters.
+
+      **Answer: (A) 100.**
+  - n: 59
+    marks: 1
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-words
+    status: UNVERIFIED
+    stem: |
+      Choose the most appropriate word from the options given below to complete the following sentence:
+
+      **It was her view that the country's problems had been ________ by foreign technocrats, so that to invite them to come back would be counter-productive.**
+    options:
+      - {label: A, md: 'identified'}
+      - {label: B, md: 'ascertained'}
+      - {label: C, md: 'exacerbated', correct: true}
+      - {label: D, md: 'analysed'}
+    solution: |
+      **Idea used:** inviting them again would be **counter-productive** (it would do harm). So the technocrats must have made things worse.
+
+      1. **Exacerbated** means "made worse". It fits.
+      2. *Identified*, *ascertained* (found out for certain) and *analysed* are all helpful actions. They give no reason to keep them away.
+
+      **Answer: (C) exacerbated.**
+  - n: 60
+    marks: 1
+    type: MCQ
+    difficulty: 1
+    topic: gs-en-words
+    status: UNVERIFIED
+    stem: |
+      Choose the word from the options given below that is most nearly opposite in meaning to the given word:
+
+      **Frequency**
+    options:
+      - {label: A, md: 'periodicity'}
+      - {label: B, md: 'rarity', correct: true}
+      - {label: C, md: 'gradualness'}
+      - {label: D, md: 'persistency'}
+    solution: |
+      **Idea used:** frequency means how **often** something happens. The opposite idea is happening seldom.
+
+      1. **Rarity** = the state of being rare, happening seldom. This is the opposite.
+      2. *Periodicity* (repeating at fixed times) and *persistency* (going on and on) are closer to frequency itself. *Gradualness* is about slowness.
+
+      **Answer: (B) rarity.**
+  - n: 61
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-re-series
+    status: UNVERIFIED
+    stem: |
+      The sum of $n$ terms of the series $4 + 44 + 444 + \dots$ is
+    options:
+      - {label: A, md: '$\dfrac{4}{81}\left[10^{n+1} - 9n - 1\right]$'}
+      - {label: B, md: '$\dfrac{4}{81}\left[10^{n-1} - 9n - 1\right]$'}
+      - {label: C, md: '$\dfrac{4}{81}\left[10^{n+1} - 9n - 10\right]$', correct: true}
+      - {label: D, md: '$\dfrac{4}{81}\left[10^n - 9n - 10\right]$'}
+    solution: |
+      **Idea used:** with a formula in $n$, put $n = 1$. The sum of one term must be 4, so the bracket must be 81.
+
+      1. (A): $100 - 9 - 1 = 90$. No.
+      2. (B): $1 - 9 - 1 = -9$. No.
+      3. (C): $100 - 9 - 10 = 81$. Yes.
+      4. (D): $10 - 9 - 10 = -9$. No.
+
+      Check with $n = 2$: $\dfrac{4}{81}(1000 - 18 - 10) = \dfrac{4 \times 972}{81} = 4 \times 12 = 48 = 4 + 44$. Correct.
+
+      **How it is derived:** $4 + 44 + \dots = \dfrac{4}{9}(9 + 99 + \dots) = \dfrac{4}{9}\left[(10 - 1) + (100 - 1) + \dots\right] = \dfrac{4}{9}\left[\dfrac{10(10^n - 1)}{9} - n\right]$, which is (C).
+
+      **Answer: (C).**
+  - n: 62
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-en-reading
+    status: UNVERIFIED
+    stem: |
+      **The horse has played a little known but very important role in the field of medicine. Horses were injected with toxins of diseases until their blood built up immunities. Then a serum was made from their blood. Serums to fight with diphtheria and
+      tetanus were developed this way.**
+
+      It can be inferred from the passage, that horses were
+    options:
+      - {label: A, md: 'given immunity to diseases'}
+      - {label: B, md: 'generally quite immune to diseases', correct: true}
+      - {label: C, md: 'given medicines to fight toxins'}
+      - {label: D, md: 'given diphtheria and tetanus serums'}
+    solution: |
+      **Idea used:** separate what was **given** to the horses from what their bodies **did** themselves.
+
+      1. The horses were given *toxins*, not medicines and not serums. The serums were made **from** their blood. So (C) and (D) are out.
+      2. (A) says that immunity was *given* to them. The passage says their own blood **built up** the immunity after the toxins.
+      3. (B) follows from this: horses could take repeated injections of disease toxins and stay alive to give the serum. So they are generally able to resist these diseases.
+
+      **Be careful:** (A) and (B) are close, and we have no official key for this paper. (B) is the answer usually published for this question.
+
+      **Answer: (B).**
+  - n: 63
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-basics
+    status: UNVERIFIED
+    stem: |
+      The fuel consumed by a motorcycle during a journey while traveling at various speeds is indicated in the graph below.
+
+      ![Fuel consumption in km per litre against speed in km per hour. Points: 30 at 10 km/h, 60 at 15 km/h, 90 at 45 km/h, 75 at 75 km/h, joined by straight lines](fig:q-gate2011-q63)
+
+      The distances covered during four laps of the journey are listed in the table below
+
+      | Lap | Distance (kilometres) | Average speed (kilometres per hour) |
+      |---|---|---|
+      | P | 15 | 15 |
+      | Q | 75 | 45 |
+      | R | 40 | 75 |
+      | S | 10 | 10 |
+
+      From the given data, we can conclude that the fuel consumed per kilometre was least during the lap
+    options:
+      - {label: A, md: 'P'}
+      - {label: B, md: 'Q', correct: true}
+      - {label: C, md: 'R'}
+      - {label: D, md: 'S'}
+    solution: |
+      **Idea used:** the graph gives kilometres **per litre**. Fuel per kilometre is the inverse. So the least fuel per kilometre is where the graph is **highest**.
+
+      1. Lap P, 15 km/h: 60 km per litre.
+      2. Lap Q, 45 km/h: 90 km per litre.
+      3. Lap R, 75 km/h: 75 km per litre.
+      4. Lap S, 10 km/h: 30 km per litre.
+
+      The highest is lap Q.
+
+      **Trap:** the distances do not matter, because the question asks for fuel **per kilometre**, not the total fuel.
+
+      **Answer: (B) Q.**
+  - n: 64
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    status: UNVERIFIED
+    stem: |
+      Three friends, R, S and T shared toffee from a bowl. R took 1/3rd of the toffees, but returned four to the bowl. S took 1/4th of what was left but returned three toffees to the bowl. T took half of the remainder but returned two back into the bowl. If the
+      bowl had 17 toffees left, how many toffees were originally there in the bowl?
+    options:
+      - {label: A, md: '38'}
+      - {label: B, md: '31'}
+      - {label: C, md: '48', correct: true}
+      - {label: D, md: '41'}
+    solution: |
+      **Idea used:** work backwards from 17, undoing each step.
+
+      1. Before T returned 2: $17 - 2 = 15$. That was the half left by T, so T found $15 \times 2 = 30$.
+      2. Before S returned 3: $30 - 3 = 27$. That was three quarters, so S found $27 \times \dfrac{4}{3} = 36$.
+      3. Before R returned 4: $36 - 4 = 32$. That was two thirds, so the start was $32 \times \dfrac{3}{2} = 48$.
+
+      **Fast way:** the first number must divide by 3. Only 48 does.
+
+      **Answer: (C) 48.**
+  - n: 65
+    marks: 2
+    type: MCQ
+    difficulty: 2
+    topic: gs-apt-numbers
+    status: UNVERIFIED
+    stem: |
+      Given that $f(y) = |y|/y$, and $q$ is any non-zero real number, the value of $|f(q) - f(-q)|$ is
+    options:
+      - {label: A, md: '0'}
+      - {label: B, md: '−1'}
+      - {label: C, md: '1'}
+      - {label: D, md: '2', correct: true}
+    solution: |
+      **Idea used:** $|y|/y$ is just the sign of $y$: $+1$ for a positive number, $-1$ for a negative one.
+
+      1. $q$ and $-q$ have opposite signs, so one of $f(q)$, $f(-q)$ is $+1$ and the other is $-1$.
+      2. Their difference is $+2$ or $-2$.
+      3. The absolute value is 2.
+
+      **Test:** $q = 5$: $f(5) = 1$, $f(-5) = 5/(-5) = -1$, and $|1 - (-1)| = 2$.
+
+      **Answer: (D) 2.**

@@ -575,4 +575,4 @@
     3. Bus 3: $5 + 4 - 8 = +1$: line 2-3 gives 0.5, so another **0.5 must be a shunt capacitor at bus 3** (rules out B).
     4. Only (D) fits.
 
-    **GATE answer:** the statements that can NOT be true are A, B and C.
+    **GATE answer:** the official key marks A and C as the statements that can NOT be true. By step 3, B cannot be true either when the charging of line 2-3 is split equally between its two ends (the usual π model). (D) fits in every case.

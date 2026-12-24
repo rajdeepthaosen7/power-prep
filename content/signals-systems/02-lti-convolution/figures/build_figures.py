@@ -715,7 +715,7 @@ def f_H_mag_phase():
     o.append(yt(X, Y, -90, "−90°"))
     o.append(T(X(2.4), Y(-30), "lag grows towards 90°", RED, 12, "start"))
     o.append(T(270, 345, "H(jω) = 1/(1 + jω): at ω = 1 the gain is 0.707 and the phase is −45°", CC, 12))
-    write("ss2-H-mag-phase", svg(540, 358, "\n".join(o)))
+    write("ss2-h-mag-phase", svg(540, 358, "\n".join(o)))
 
 
 def f_sine_in_out():
@@ -763,7 +763,7 @@ FIGS_NEW = {"ss2-impulse-response": f_impulse_response, "ss2-dt-superpose": f_dt
             "ss2-moving-window": f_moving_window, "ss2-flip-slide-dt": f_flip_slide_dt,
             "ss2-cascade-parallel": f_cascade_parallel, "ss2-causal-h": f_causal_h, "ss2-worst-input": f_worst_input,
             "ss2-abs-area": f_abs_area, "ss2-dt-poles": f_dt_poles, "ss2-eigen-shape": f_eigen_shape,
-            "ss2-phasor-rotate": f_phasor_rotate, "ss2-H-mag-phase": f_H_mag_phase, "ss2-sine-in-out": f_sine_in_out,
+            "ss2-phasor-rotate": f_phasor_rotate, "ss2-h-mag-phase": f_H_mag_phase, "ss2-sine-in-out": f_sine_in_out,
             "ss2-filter-sum": f_filter_sum}
 
 

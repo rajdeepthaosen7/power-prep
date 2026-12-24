@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="462" viewBox="-63.0 -234.4 419.8 224.1" font-family="sans-serif">
+<polyline points="0.0,-18.4 0.0,-211.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="0.0,-211.6 -3.1,-204.2 3.1,-204.2" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="-23.0,-82.8 276.0,-82.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="276.0,-82.8 268.6,-85.9 268.6,-79.7" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+<text x="276.0" y="-62.2" font-size="13" text-anchor="middle" fill="currentColor">ω (rad/s), log scale</text>
+<text x="-36.8" y="-214.9" font-size="13" text-anchor="middle" fill="currentColor"></text>
+<text x="-36.8" y="-197.9" font-size="13" text-anchor="middle" fill="currentColor">G(jω)</text>
+<text x="-36.8" y="-180.9" font-size="13" text-anchor="middle" fill="currentColor">dB</text>
+<polyline points="46.0,-202.4 73.6,-124.2 193.2,-41.4 266.8,-41.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="0.0,-124.2 230.0,-124.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="73.6,-124.2 73.6,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="0.0,-41.4 193.2,-41.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="-16.1" y="-119.7" font-size="13" text-anchor="middle" fill="currentColor">20</text>
+<text x="-11.5" y="-66.8" font-size="13" text-anchor="middle" fill="currentColor">0</text>
+<text x="-18.4" y="-36.9" font-size="13" text-anchor="middle" fill="currentColor">−20</text>
+<text x="73.6" y="-64.5" font-size="13" text-anchor="middle" fill="currentColor">0.1</text>
+<text x="73.6" y="-170.3" font-size="13" text-anchor="start" fill="currentColor">−40 dB/decade</text>
+<text x="138.0" y="-103.6" font-size="13" text-anchor="start" fill="currentColor">−20 dB/decade</text>
+<text x="234.6" y="-20.8" font-size="13" text-anchor="middle" fill="currentColor">0 dB/decade</text>
+</svg>
