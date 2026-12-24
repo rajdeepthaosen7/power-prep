@@ -612,4 +612,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-24-pe-ch7-full', 1, 'chapter', 'Ch 7. Electric drives', 'Power Electronics', '/study/power-electronics/c/drives'),
   ('2026-12-24-pe-ch7-full', 2, 'pr', 'Content PR #125', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/125'),
   ('2026-12-24-pe-ch7-vf', 1, 'lesson', 'Induction and synchronous motor drives', 'Power Electronics', '/study/power-electronics/c/drives?topic=pe7-ac-drives'),
+  ('2026-12-24-pe-ch7-vf', 2, 'pr', 'Content PR #128', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/128'),
   ('2026-12-24-uto-2025-questions', 1, 'page', 'Question bank', '', '/bank');
