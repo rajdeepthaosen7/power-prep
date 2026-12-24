@@ -2408,7 +2408,7 @@ $4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2013', '16')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2013', '16'), ('AEPHE-2024', '43')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -2426,8 +2426,9 @@ $4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
 **Answer: (C).** *(Our solution; GATE 2013 key not in the dump.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '16', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '43', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16', '43');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'an AND gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'an OR gate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -4232,6 +4233,116 @@ Two of the above relations are as per De Morgan''s law. They are
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-number-systems';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-26';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '26')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'In 2''s complement representation, the number 11100101 represents the decimal number', 'In 2''s complement representation, the number 11100101 represents the decimal number
+', '**Idea:** the leading 1 means negative. To find its size, take the 2''s complement (invert and add 1).
+
+**Steps:** invert 11100101 → 00011010; add 1 → 00011011 = 27. So the number is **−27 (D)**.
+
+**Check:** $-128 + 64 + 32 + 4 + 1 = -27$. ✓
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-26', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In 2''s complement representation, the number 11100101 represents the decimal number'), stem_md = 'In 2''s complement representation, the number 11100101 represents the decimal number
+', solution_md = '**Idea:** the leading 1 means negative. To find its size, take the 2''s complement (invert and add 1).
+
+**Steps:** invert 11100101 → 00011010; add 1 → 00011011 = 27. So the number is **−27 (D)**.
+
+**Check:** $-128 + 64 + 32 + 4 + 1 = -27$. ✓
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('26');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '+31', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−31', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '+27', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−27', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-number-systems');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-boolean-algebra';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-27';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '27')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'For the minterm designation $Y = \sum m(1, 3, 5, 7)$, the complete expression is', 'For the minterm designation $Y = \sum m(1, 3, 5, 7)$, the complete expression is
+', '**Idea:** write each minterm number in binary as $ABC$; a 0 means the variable is barred.
+
+**Steps:** 1 = 001 → $\bar A\bar BC$; 3 = 011 → $\bar ABC$; 5 = 101 → $A\bar BC$; 7 = 111 → $ABC$. Together: **(B)**.
+
+**Also remember:** all four have $C = 1$, so the whole thing simplifies to $Y = C$.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-27', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the minterm designation $Y = \sum m(1, 3, 5, 7)$, the complete expression is'), stem_md = 'For the minterm designation $Y = \sum m(1, 3, 5, 7)$, the complete expression is
+', solution_md = '**Idea:** write each minterm number in binary as $ABC$; a 0 means the variable is barred.
+
+**Steps:** 1 = 001 → $\bar A\bar BC$; 3 = 011 → $\bar ABC$; 5 = 101 → $A\bar BC$; 7 = 111 → $ABC$. Together: **(B)**.
+
+**Also remember:** all four have $C = 1$, so the whole thing simplifies to $Y = C$.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('27');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$Y = \bar A\bar BC + \bar ABC$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$Y = \bar A\bar BC + \bar ABC + A\bar BC + ABC$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$Y = \bar A\bar B\bar C + \bar A\bar BC + \bar ABC + A\bar BC$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$Y = \bar A\bar B\bar C + ABC + \bar A\bar BC + A\bar BC$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-boolean-algebra');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-boolean-algebra';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-28';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '28')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'De Morgan''s second theorem is', 'De Morgan''s second theorem is
+', '**Idea:** De Morgan''s two theorems: first, $\overline{A + B} = \bar A\bar B$ (NOR = bubbled AND); second, $\overline{AB} = \bar A + \bar B$ (NAND = bubbled OR) **(D)**.
+
+**Note:** books number them this way (first for a sum, second for a product); (C) is the first theorem.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-28', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'De Morgan''s second theorem is'), stem_md = 'De Morgan''s second theorem is
+', solution_md = '**Idea:** De Morgan''s two theorems: first, $\overline{A + B} = \bar A\bar B$ (NOR = bubbled AND); second, $\overline{AB} = \bar A + \bar B$ (NAND = bubbled OR) **(D)**.
+
+**Note:** books number them this way (first for a sum, second for a product); (C) is the first theorem.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('28');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$A\cdot\bar A = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\bar{\bar A} = A$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\overline{A + B} = \bar A\cdot\bar B$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\overline{AB} = \bar A + \bar B$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-boolean-algebra');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-number-systems';
   SELECT id INTO qid FROM question WHERE content_key = 'ad1-p-001';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -5986,7 +6097,7 @@ The logic function realized by the above logic circuit is
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q21')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2014', 'S1-Q21'), ('AEPHE-2024', '44')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -6017,7 +6128,8 @@ The logic function realized by the above logic circuit is
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q21');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '44', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('S1-Q21', '44');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '25', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -6824,6 +6936,74 @@ The magnitude of current in the 6 kΩ resistor is equal to
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'decreases', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'remains the same', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'cannot be predicted', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad5-diode-circuits';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-53';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '53')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A clamping circuit', 'A clamping circuit
+', '**Idea:** a clamper (diode + capacitor) shifts the whole waveform up or down without changing its shape: it adds a DC level. A positive clamper shifts it up, a negative clamper shifts it down, so either side **(A)**.
+
+**Trap:** (C) describes only the positive clamper.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-53', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A clamping circuit'), stem_md = 'A clamping circuit
+', solution_md = '**Idea:** a clamper (diode + capacitor) shifts the whole waveform up or down without changing its shape: it adds a DC level. A positive clamper shifts it up, a negative clamper shifts it down, so either side **(A)**.
+
+**Trap:** (C) describes only the positive clamper.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'adds a DC component to an AC signal either side', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'adds an AC component to a DC signal either side', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'adds a DC component to an AC signal in positive direction', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad5-diode-circuits';
+  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-54';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '54')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of the following devices can be considered as a clipping circuit?', 'Which of the following devices can be considered as a clipping circuit?
+', '**Idea:** a clipper cuts off the part of a waveform beyond a level. A half-wave rectifier passes one half-cycle and removes the other: it clips at zero **(B)**.
+
+**Trap:** a full-wave circuit flips the negative half rather than removing it, and a smoothing capacitor turns the output into near-DC.
+', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-54', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following devices can be considered as a clipping circuit?'), stem_md = 'Which of the following devices can be considered as a clipping circuit?
+', solution_md = '**Idea:** a clipper cuts off the part of a waveform beyond a level. A half-wave rectifier passes one half-cycle and removes the other: it clips at zero **(B)**.
+
+**Trap:** a full-wave circuit flips the negative half rather than removing it, and a smoothing capacitor turns the output into near-DC.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('54');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Full-wave converter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Half-wave rectifier', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Bridge rectifier with a smoothing capacitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Common-base configuration of a BJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');

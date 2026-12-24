@@ -56,3 +56,29 @@
     correct: true
   solution: |
     **Idea:** voltage regulation $= \dfrac{V_{R,nl} - V_{R,fl}}{V_{R,fl}} \times 100$: it measures how much the receiving-end voltage changes from no load to full load **(D)**.
+
+- key: aephe-2024-100
+  topic: ps6-sil-ferranti
+  sources:
+  - code: AEPHE-2024
+    q: '100'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The receiving-end voltage for a long transmission line under no-load condition is
+  options:
+  - label: A
+    md: less than the sending-end voltage
+  - label: B
+    md: more than the sending-end voltage
+    correct: true
+  - label: C
+    md: equal to the sending-end voltage
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** at no load the line's charging current flows through its series inductance and makes a voltage **rise** along the line. This is the Ferranti effect: the receiving end is above the sending end **(B)**.

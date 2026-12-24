@@ -236,3 +236,88 @@
     **Idea:** a differential relay compares the current going into a zone with the current coming out. For a busbar, the sum of all feeder currents must be zero unless there is a fault on the bus itself. That works for feeders and large busbars **(D)** (and for generators and transformers).
 
     **Trap:** a distance relay protects lines; it cannot see a fault confined to a busbar zone.
+
+- key: aephe-2024-79
+  topic: ps15-basics
+  sources:
+  - code: AEPHE-2024
+    q: '79'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the fault current is 2000 A, the relay setting is 50% and CT ratio is $\dfrac{400}{5}$, then the plug setting multiplier will be
+  options:
+  - label: A
+    md: '25'
+  - label: B
+    md: '15'
+  - label: C
+    md: '50'
+  - label: D
+    md: '10'
+    correct: true
+  solution: |
+    **Idea:** PSM $= \dfrac{\text{secondary fault current}}{\text{relay current setting}}$.
+
+    **Steps:**
+    1. Secondary fault current $= 2000 \times \dfrac{5}{400} = 25$ A.
+    2. Relay setting $= 50\%$ of 5 A $= 2.5$ A.
+    3. PSM $= 25/2.5 = 10$ **(D)**.
+
+    **Trap:** 25 (A) forgets the 50% setting.
+- key: aephe-2024-85
+  topic: ps15-equipment
+  sources:
+  - code: AEPHE-2024
+    q: '85'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    To avoid maloperation of differential protection of transformers connected in Δ-Y mode, the CT must be connected in
+  options:
+  - label: A
+    md: Y-Δ mode
+    correct: true
+  - label: B
+    md: Y-Y mode
+  - label: C
+    md: Δ-Y mode
+  - label: D
+    md: Δ-Δ mode
+  solution: |
+    **Idea:** a Δ-Y transformer shifts the phase by 30°. The CTs are connected the other way round to undo it: star on the delta side and delta on the star side, i.e. Y-Δ **(A)**.
+
+    **Also remember:** the delta-connected CTs on the star side also keep zero-sequence currents (external earth faults) out of the relay.
+- key: aephe-2024-98
+  topic: ps15-equipment
+  sources:
+  - code: AEPHE-2024
+    q: '98'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A large size synchronous generator is protected against overloads by
+  options:
+  - label: A
+    md: over-current relay
+  - label: B
+    md: mho relay
+  - label: C
+    md: temperature-sensitive relay
+    correct: true
+  - label: D
+    md: Buchholz relay
+  solution: |
+    **Idea:** an overload does no harm at once; the danger is the stator winding overheating. Large generators have temperature detectors (RTDs) in the stator slots that work a temperature-sensitive relay **(C)**. Over-current relays are kept for faults, so they do not trip on short, harmless overloads.

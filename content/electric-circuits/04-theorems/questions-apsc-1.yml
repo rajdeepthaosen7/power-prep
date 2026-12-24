@@ -87,3 +87,65 @@
     md: None of the above
   solution: |
     **Idea:** $P_L = \dfrac{V^2 R_L}{(R_s + R_L)^2}$ is largest when $R_L = R_s$ **(C)**. The efficiency is then only 50%.
+
+- key: aephe-2024-2
+  topic: ec4-thevenin-norton
+  sources:
+  - code: AEPHE-2024
+    q: '2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The Thevenin voltage and resistance of the given circuit seen from terminals $a$ and $b$ are
+
+    ![A 2 V cell (positive at the top) feeds the top wire through 2 ohm. From the top wire to the bottom wire: a 1 A current source pointing up, and a 2 ohm resistor. Terminals a (top) and b (bottom) on the right.](fig:q-aephe2024-2)
+  options:
+  - label: A
+    md: 2 V and 1 Ω
+    correct: true
+  - label: B
+    md: 4 V and 1 Ω
+  - label: C
+    md: $\dfrac12$ V and 1 Ω
+  - label: D
+    md: 1 V and 2 Ω
+  solution: |
+    **Idea:** $V_{th}$ is the open-circuit voltage at a-b; $R_{th}$ is the resistance seen with the voltage source shorted and the current source opened.
+
+    **Steps:**
+    1. Call the top wire $V$ (bottom = 0). KCL at the top: $\dfrac{2 - V}{2} + 1 = \dfrac{V}{2}$, so $2 - V + 2 = V$ and $V = 2$ V.
+    2. Short the 2 V cell, open the 1 A source: the two 2 Ω resistors are in parallel, $R_{th} = 1$ Ω.
+    3. **(A) 2 V and 1 Ω.**
+
+    **Trap:** forgetting the current source gives $V = 1$ V (the plain divider), which is option (D)'s voltage.
+- key: aephe-2024-6
+  topic: ec4-thevenin-norton
+  sources:
+  - code: AEPHE-2024
+    q: '6'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A resistance of 5 Ω is connected in a branch of a network. The current in this branch is 2 A. If this 5 Ω resistor is replaced by a 10 Ω resistor, the current in the branch
+  options:
+  - label: A
+    md: may be more or less than 2 A
+  - label: B
+    md: will be more than 2 A
+  - label: C
+    md: will be less than 2 A
+    correct: true
+  - label: D
+    md: will be 2 A
+  solution: |
+    **Idea:** the rest of the network looks like a Thevenin source $V_{th}$ behind $R_{th}$. The branch current is $I = \dfrac{V_{th}}{R_{th} + R}$.
+
+    **Steps:** raising $R$ from 5 Ω to 10 Ω makes the denominator bigger, so the current falls below 2 A **(C)**. (It does not halve unless $R_{th} = 0$.)

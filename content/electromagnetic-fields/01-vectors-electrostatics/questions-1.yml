@@ -140,7 +140,7 @@
 
 - key: gate-2005-5
   topic: ef1-del-operator
-  sources: [{code: GATE-2005, q: "5", marks: 1}]
+  sources: [{code: GATE-2005, q: "5", marks: 1}, {code: AEPHE-2024, q: "19", marks: 1, primary: false}]
   type: MCQ
   nature: THEORY
   difficulty: 1

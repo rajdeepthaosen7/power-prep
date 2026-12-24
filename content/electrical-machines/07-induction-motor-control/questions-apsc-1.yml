@@ -28,3 +28,31 @@
     **Idea:** a cage rotor has no terminals, so rotor-side methods are out. Changing the stator poles changes the synchronous speed $N_s = 120f/P$ **(A)**. (Changing supply frequency or voltage also works.)
 
     **Trap:** rheostatic (rotor resistance) control and cascade control both need slip rings, so they suit wound-rotor motors only.
+
+- key: aephe-2024-68
+  topic: em7-starting
+  sources:
+  - code: AEPHE-2024
+    q: '68'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A large capacity 3-phase induction motor is started using a star-delta starter instead of DOL starter. The current
+  options:
+  - label: A
+    md: is increased three times
+  - label: B
+    md: remains constant
+  - label: C
+    md: is reduced to one-third of its value
+    correct: true
+  - label: D
+    md: is reduced to half of its value
+  solution: |
+    **Idea:** in star each winding gets $V/\sqrt3$, so the winding current drops by $\sqrt3$. The line current in star equals that winding current, while in delta the line current is $\sqrt3$ times the winding current.
+
+    **Steps:** overall the line current falls by $\sqrt3 \times \sqrt3 = 3$: one-third of the DOL value **(C)**. The starting torque also falls to one-third.

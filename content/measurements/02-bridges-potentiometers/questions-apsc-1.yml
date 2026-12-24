@@ -187,3 +187,31 @@
     **Idea:** a potentiometer balances the unknown emf against a known drop along a calibrated wire (set first against a standard cell). At its heart it **compares** two voltages **(A)**; currents and resistances are measured only by turning them into voltages first.
 
     **Note:** (D) is what it is used for, but the "basically" in the question points to how it works: comparison.
+
+- key: aephe-2024-q31
+  topic: me2-ac-bridges
+  sources:
+  - code: AEPHE-2024
+    q: '31'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The bridge method commonly used for finding mutual inductance is
+  options:
+  - label: A
+    md: Heaviside-Campbell bridge
+    correct: true
+  - label: B
+    md: Schering bridge
+  - label: C
+    md: De Sauty bridge
+  - label: D
+    md: Wien bridge
+  solution: |
+    **Idea:** the Heaviside (Campbell) bridge balances a mutual inductance against self-inductances and resistances **(A)**.
+
+    **Also remember:** Schering and De Sauty measure capacitance; Wien measures frequency (or capacitance).

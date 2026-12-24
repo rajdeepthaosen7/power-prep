@@ -541,7 +541,7 @@
 
 - key: aephe-2024-31
   topic: pe1-scr
-  sources: [{code: AEPHE-2024, q: "31", marks: 1, primary: true}]
+  sources: [{code: AEPHE-2024, q: "32", marks: 1, primary: true}]
   type: MCQ
   nature: THEORY
   difficulty: 1

@@ -93,3 +93,37 @@
     2. Two numbers with sum 4.5 and product 4.5: $1.5$ and $3$ **(D)**.
 
     **Quick check:** every option adds to 4.5, so test the product: only $1.5 \times 3 = 4.5$.
+
+- key: aephe-2024-3
+  topic: ec2-series-parallel
+  sources:
+  - code: AEPHE-2024
+    q: '3'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    In the given circuit, the value of $V$ is
+
+    ![V (positive at the top) drives 2 A through 5 ohm and then 2 ohm down to the bottom wire. From the bottom end of the 2 ohm, a 12 ohm runs up to the top of a 4 ohm, whose lower end is on the bottom wire.](fig:q-aephe2024-3)
+  options:
+  - label: A
+    md: 10 V
+  - label: B
+    md: 0 V
+  - label: C
+    md: 14 V
+    correct: true
+  - label: D
+    md: 12 V
+  solution: |
+    **Idea:** look where each resistor's two ends go before adding anything up.
+
+    **Steps:**
+    1. The 12 Ω starts on the bottom wire, and the 4 Ω ends on the bottom wire. They form a loop of their own with no source in it, so no current flows in them.
+    2. The 2 A flows through 5 Ω and 2 Ω only: $V = 2 \times (5 + 2) = 14$ V **(C)**.
+
+    **Trap:** putting 12 Ω and 4 Ω in parallel with the 2 Ω gives $2 \times 6.2 = 12.4$ V, which is not an option and is the hint that they are shorted out.

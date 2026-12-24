@@ -1,0 +1,28 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: aephe-2024-92
+  topic: ps13-zbus
+  sources:
+  - code: AEPHE-2024
+    q: '92'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Normally $Z_{bus}$ matrix of a power system is a
+  options:
+  - label: A
+    md: null matrix
+  - label: B
+    md: sparse matrix
+  - label: C
+    md: full matrix
+    correct: true
+  - label: D
+    md: unity matrix
+  solution: |
+    **Idea:** $Y_{bus}$ is sparse (a bus connects to only a few others), but its inverse $Z_{bus}$ is full: a current injected at any bus changes the voltage at every bus **(C)**.

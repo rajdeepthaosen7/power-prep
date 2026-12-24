@@ -192,6 +192,7 @@ questions:
       **Answer: (C) W1 = 0 W and W2 = 1000 W.**
   - n: "1.15"
     marks: 1
+    also: [{code: AEPHE-2024, q: "78", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ps5-inductance

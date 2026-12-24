@@ -29,3 +29,90 @@
     **Trap:** (B) swaps the two buses; the element to ground is at bus 1, so bus 1 gets the bigger diagonal. (C) and (D) have the signs the wrong way round: diagonal terms are positive, off-diagonal terms negative.
 
     **Also remember:** if the 0.2 values are reactances (j0.2), every entry simply carries $-j$: $Y_{11} = -j10$, $Y_{12} = +j5$. The paper drops the $j$.
+
+- key: aephe-2024-88
+  topic: ps9-nr
+  sources:
+  - code: AEPHE-2024
+    q: '88'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For load flow solutions, the quantities specified at load bus are
+  options:
+  - label: A
+    md: $P$ and $|V|$
+  - label: B
+    md: $P$ and $Q$
+    correct: true
+  - label: C
+    md: $P$ and $\delta$
+  - label: D
+    md: $Q$ and $|V|$
+  solution: |
+    **Idea:** at a load (PQ) bus we know what the load takes, $P$ and $Q$; $|V|$ and $\delta$ are found by the load flow **(B)**.
+
+    **Also remember:** generator (PV) bus: $P$ and $|V|$; slack bus: $|V|$ and $\delta$.
+- key: aephe-2024-89
+  topic: ps9-nr
+  sources:
+  - code: AEPHE-2024
+    q: '89'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In Gauss-Seidel method of power flow problem, the number of iterations may be reduced if the correction in voltage at each bus is multiplied by
+  options:
+  - label: A
+    md: Gauss constant
+  - label: B
+    md: acceleration constant
+    correct: true
+  - label: C
+    md: blocking factor
+  - label: D
+    md: deceleration constant
+  solution: |
+    **Idea:** Gauss-Seidel creeps towards the answer. Multiplying each voltage correction by an acceleration factor $\alpha$ (about 1.6) takes bigger steps, so fewer iterations are needed **(B)**: $V^{new} = V^{old} + \alpha(V^{calc} - V^{old})$.
+- key: aephe-2024-90
+  topic: ps9-ybus
+  sources:
+  - code: AEPHE-2024
+    q: '90'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    For a Y-bus matrix of a 4-bus system given in per unit, the buses having shunt elements are
+
+    $$Y_{bus} = j\begin{bmatrix} -5 & 2 & 2.5 & 0 \\ 2 & -10 & 2.5 & 4 \\ 2.5 & 2.5 & -9 & 4 \\ 0 & 4 & 4 & -8 \end{bmatrix}$$
+  options:
+  - label: A
+    md: 3 and 4
+  - label: B
+    md: 2 and 3
+  - label: C
+    md: 1 and 2
+    correct: true
+  - label: D
+    md: 1, 2 and 4
+  solution: |
+    **Idea:** $Y_{ii}$ = (shunt admittance at bus $i$) + (all line admittances from bus $i$), and each line term appears again, with a minus sign, in the off-diagonals. So a row sums to zero unless the bus has a shunt element; the row sum **is** that shunt admittance.
+
+    **Steps (row sums, times $j$):**
+    - Row 1: $-5 + 2 + 2.5 + 0 = -0.5$: shunt.
+    - Row 2: $2 - 10 + 2.5 + 4 = -1.5$: shunt.
+    - Row 3: $2.5 + 2.5 - 9 + 4 = 0$. Row 4: $0 + 4 + 4 - 8 = 0$.
+
+    Buses 1 and 2 **(C)**.
