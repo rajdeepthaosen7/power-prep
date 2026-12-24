@@ -1,0 +1,25 @@
+# Power Electronics Chapter 6 PYQs, part 4: static VAR compensators.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+
+- key: apdcl-2023-26
+  topic: pe6-svc
+  sources: [{code: APDCL-2023, q: "26", marks: 1.5, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
+  options:
+    - {label: A, md: "thyristor-controlled reactor (TCR) and a fixed capacitor"}
+    - {label: B, md: "TCR and a capacitor bank"}
+    - {label: C, md: "TCR bank and a thyristor-switched capacitor (TSC) bank"}
+    - {label: D, md: "TCR banks and TSC banks", correct: true}
+  solution: |
+    **Idea used:** see *Static VAR compensators: TCR, TSC and STATCOM → Putting them together: FC-TCR and TSC-TCR*, Worked example 8, which is this question.
+
+    1. A TCR absorbs VARs and is smoothly controlled; a TSC adds capacitive VARs in steps, fast and with no switching transient.
+    2. With **banks** of both, the TSCs give coarse capacitive steps and the TCRs trim smoothly and give the inductive range, with low losses at light output.
+    3. A TCR with a fixed capacitor (option A) works, but wastes reactor current cancelling the capacitor at low output.
+
+    **Answer: (D) TCR banks and TSC banks.** *(APDCL 2023 key.)*

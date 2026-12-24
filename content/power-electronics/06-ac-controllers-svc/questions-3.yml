@@ -1,0 +1,74 @@
+# Power Electronics Chapter 6 PYQs, part 3: cycloconverters.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+# Also on this topic, kept in content/gate-papers: GATE 1994 Q4.18 (the name of the direct frequency changer).
+
+- key: aephe-2024-45
+  topic: pe6-cycloconverter
+  sources: [{code: AEPHE-2024, q: "45", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called
+  options:
+    - {label: A, md: "regulator"}
+    - {label: B, md: "converter"}
+    - {label: C, md: "bidirectional converter"}
+    - {label: D, md: "cycloconverter", correct: true}
+  solution: |
+    **Idea used:** see *Cycloconverters → What a cycloconverter does*, Worked example 1, which is this question.
+
+    1. "Directly" means ac in, ac out, with no dc link in between.
+    2. The converter that changes the frequency in one stage is the cycloconverter. A regulator (ac voltage controller) keeps the frequency.
+
+    **Asked before:** GATE EE 1994 Q4.18, as a fill-in-the-blank.
+
+    **Answer: (D) cycloconverter.** *(Our solution.)*
+
+- key: eiped-2024-71
+  topic: pe6-cycloconverter
+  sources: [{code: EIPED-2024, q: "71", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A four-quadrant chopper cannot be operated as
+  options:
+    - {label: A, md: "one-quadrant chopper"}
+    - {label: B, md: "cycloconverter", correct: true}
+    - {label: C, md: "inverter"}
+    - {label: D, md: "bidirectional rectifier"}
+  solution: |
+    **Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 6, which is this question.
+
+    1. A four-quadrant chopper is an H-bridge fed from dc. Using one switch and one diode it is a one-quadrant chopper; switching its diagonal pairs it is a full-bridge inverter; with an ac source on its ac side it passes power both ways between ac and dc.
+    2. A cycloconverter needs an **ac input** and gives ac at a new frequency with no dc link. A dc-fed chopper cannot be one.
+
+    **Answer: (B) cycloconverter.** *(Our solution.)*
+
+- key: eiped-2024-72
+  topic: pe6-cycloconverter
+  sources: [{code: EIPED-2024, q: "72", marks: 1, primary: true}]
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    For low-speed, high-power reversible drives, the most suitable are
+  options:
+    - {label: A, md: "voltage source inverter-fed AC drives"}
+    - {label: B, md: "current source inverter-fed AC drives"}
+    - {label: C, md: "dual converter-fed DC drives"}
+    - {label: D, md: "cycloconverter-fed AC drives", correct: true}
+  solution: |
+    **Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 5, which is this question.
+
+    1. Low speed needs a low output frequency: the natural range of a cycloconverter.
+    2. High power: its thyristors are turned off by the supply, so large, cheap thyristors can be used, and there is no dc link to build.
+    3. Reversible: its positive and negative groups carry current and power in both directions.
+
+    **Trap:** a dual converter-fed dc drive is reversible too, but a dc motor of many megawatts is limited by its commutator.
+
+    **Answer: (D).** *(Our solution.)*

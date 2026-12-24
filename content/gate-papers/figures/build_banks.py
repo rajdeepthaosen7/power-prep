@@ -2489,6 +2489,192 @@ def pe5_ups():
 
 
 
+# ---------------------------------------------------------------- Power Electronics Chapter 6: ac voltage controllers, cycloconverters, SVC
+PE6 = "power-electronics/06-ac-controllers-svc"
+
+
+def _c6_pair(x1, x2, y, names=("T_1", "T_2"), gap=18, lab=True):
+    """Two thyristors in anti-parallel on a horizontal wire from x1 to x2: the upper one conducts to the right (T1),
+    the lower one to the left (T2). Returns svg strings."""
+    m1, m2 = x1 + 22, x2 - 22
+    g = [ln(x1, y, m1, y), ln(m2, y, x2, y), ln(m1, y - gap, m1, y + gap), ln(m2, y - gap, m2, y + gap), dot(m1, y), dot(m2, y),
+         scr(m1, y - gap, m2, y - gap, size=11, gate_side=-1), scr(m2, y + gap, m1, y + gap, size=11, gate_side=-1)]
+    if lab and names:
+        c = (x1 + x2) / 2
+        g += [_lab(c, y - gap - 22, names[0], size=12, italic=True), _lab(c, y + gap + 24, names[1], size=12, italic=True)]
+    return g
+
+
+def _c6_vpair(x, y1, y2, names=None, gap=16):
+    """Two thyristors in anti-parallel on a vertical wire from y1 (top) to y2: the left one conducts down, the right one up."""
+    m1, m2 = y1 + 18, y2 - 18
+    g = [ln(x, y1, x, m1), ln(x, m2, x, y2), ln(x - gap, m1, x + gap, m1), ln(x - gap, m2, x + gap, m2), dot(x, m1), dot(x, m2),
+         scr(x - gap, m1, x - gap, m2, size=10, gate_side=1), scr(x + gap, m2, x + gap, m1, size=10, gate_side=1)]
+    if names:
+        g += [_lab(x - gap - 14, (m1 + m2) / 2, names[0], size=12, anchor="end", italic=True),
+              _lab(x + gap + 14, (m1 + m2) / 2, names[1], size=12, anchor="start", italic=True)]
+    return g
+
+
+def _c6_triac(x1, x2, y, name="TRIAC"):
+    """A TRIAC on a horizontal wire from x1 to x2: two opposite triangles between two bars, gate lead below."""
+    c = (x1 + x2) / 2
+    a, b = c - 11, c + 11
+    g = [ln(x1, y, a, y), ln(b, y, x2, y), ln(a, y - 18, a, y + 18), ln(b, y - 18, b, y + 18),
+         poly([(a, y - 16), (b, y - 8), (a, y)], close=True, w=1.5), poly([(b, y), (a, y + 8), (b, y + 16)], close=True, w=1.5),
+         ln(b, y + 16, b + 12, y + 30), _lab(b + 14, y + 34, "G", size=11, anchor="start")]
+    if name:
+        g.append(_lab(c, y - 30, name, size=12))
+    return g
+
+
+def _c6_vo(x, y1, y2, s="v_o", left=True):
+    """Output voltage arrow (double headed) beside a load, with its name."""
+    return [arrowto(x, (y1 + y2) / 2 + 4, x, y1, size=6), _lab(x - 8 if left else x + 8, (y1 + y2) / 2 + 14, s, size=12,
+                                                                   anchor="end" if left else "start", italic=True),
+            _lab(x, y1 - 8, "+", size=12), _lab(x, y2 + 10, "−", size=12)]
+
+
+@fig("q-gate2008-17", PE6)
+def g2008_17():
+    """GATE 2008 Q17: vs, anti-parallel thyristors in the top wire, load 50 ohm in series with j50 ohm, vo across the load."""
+    t, b, xs, xl = 50, 210, 60, 330
+    g = [vsrc(xs, 130), ln(xs, t, xs, 116), ln(xs, 144, xs, b), _lab(xs - 20, 130, "v_s", italic=True, anchor="end"),
+         _lab(xs - 6, 106, "+", size=11, anchor="end"), _lab(xs - 6, 158, "−", size=11, anchor="end")]
+    g += _c6_pair(xs, xl, t, names=None)
+    g += [ln(xl, t, xl, 80), zig(xl, 80, xl, 122), coil(xl, 132, 180, turns=4, side=1), ln(xl, 122, xl, 132), ln(xl, 180, xl, b),
+          ln(xs, b, xl, b), _lab(xl + 22, 101, "50 Ω", size=12, anchor="start"), _lab(xl + 22, 156, "j50 Ω", size=12, anchor="start")]
+    g += [arrowto(290, 190, 290, 72, size=6), _lab(282, 132, "v_o", size=12, italic=True, anchor="end")]
+    save("q-gate2008-17", svg(420, 230, *g))
+
+
+@fig("q-gate2020-12", PE6)
+def g2020_12():
+    """GATE 2020 Q12: 200 V 50 Hz source (+ at top), T1/T2 anti-parallel in the top wire, load 10 at -60 degrees ohm."""
+    t, b, xs, xl = 60, 220, 90, 380
+    g = [vsrc(xs, 140), ln(xs, t, xs, 126), ln(xs, 154, xs, b), _lab(xs - 20, 132, "200 V", size=12, anchor="end"),
+         _lab(xs - 20, 150, "50 Hz", size=12, anchor="end"), _lab(xs + 10, 116, "+", size=11, anchor="start"), _lab(xs + 10, 166, "−", size=11, anchor="start")]
+    g += _c6_pair(170, 290, t, names=("T_1", "T_2"))
+    g += [ln(xs, t, 170, t), ln(290, t, xl, t), ln(xl, t, xl, 115), '<rect x="%d" y="115" width="14" height="50" fill="currentColor"/>' % (xl - 7),
+          ln(xl, 165, xl, b), ln(xs, b, xl, b), _lab(xl + 16, 140, "10∠−60° Ω", size=12, anchor="start")]
+    save("q-gate2020-12", svg(500, 240, *g))
+
+
+@fig("q-gate2004-86", "gate-papers")
+def g2004_86():
+    """GATE 2004 Q86: source 230 root2 sin wt, a triac fired at alpha = pi/4 in each half cycle, load R = 10 ohm."""
+    t, b, xs, xl = 50, 200, 80, 330
+    g = [vsrc(xs, 125), ln(xs, t, xs, 111), ln(xs, 139, xs, b), _lab(xs - 20, 125, "230√2 sin ωt", size=12, anchor="end")]
+    g += [ln(xs, t, 160, t)] + _c6_triac(160, 230, t, name="α = π/4") + [ln(230, t, xl, t)]
+    g += [ln(xl, t, xl, 95), zig(xl, 95, xl, 155), ln(xl, 155, xl, b), ln(xs, b, xl, b), _lab(xl + 16, 125, "R = 10 Ω", size=12, anchor="start")]
+    save("q-gate2004-86", svg(500, 220, '<g transform="translate(60,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe6-ckt", PE6)
+def pe6_ckt():
+    """Lesson figure: (a) supply, anti-parallel T1 / T2, load; (b) the same with one TRIAC."""
+    def panel(ox, triac):
+        t, b, xs, xl = 50, 210, ox + 40, ox + 280
+        g = [vsrc(xs, 130), ln(xs, t, xs, 116), ln(xs, 144, xs, b), _lab(xs - 18, 130, "v_s", italic=True, anchor="end")]
+        if triac:
+            g += [ln(xs, t, xs + 75, t)] + _c6_triac(xs + 75, xs + 145, t, name="TRIAC") + [ln(xs + 145, t, xl, t)]
+        else:
+            g += [ln(xs, t, xs + 60, t)] + _c6_pair(xs + 60, xs + 160, t) + [ln(xs + 160, t, xl, t)]
+        g += [ln(xl, t, xl, 105), box(xl, 130, 26, 50), ln(xl, 155, xl, b), ln(xs, b, xl, b), _lab(xl + 18, 130, "load", size=12, anchor="start"),
+              arrowto(xl - 40, 112, xl - 40, 150, size=6) if False else "", arrowto(xl - 70, t, xl - 40, t, size=7), _lab(xl - 55, t + 14, "i_o", size=12, italic=True),
+              arrowto(xl - 34, 165, xl - 34, 95, size=6), _lab(xl - 40, 140, "v_o", size=12, italic=True, anchor="end")]
+        return [x for x in g if x]
+    g = panel(0, False) + panel(360, True)
+    g += [_lab(170, 245, "(a) two SCRs in anti-parallel: T_1 for +, T_2 for −", size=12), _lab(530, 245, "(b) one TRIAC does both", size=12)]
+    save("pe6-ckt", svg(720, 260, '<g transform="translate(20,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe6-3ph", PE6)
+def pe6_3ph():
+    """Lesson figure: three-phase, three-wire ac voltage controller: an anti-parallel pair in each line, star load, no neutral."""
+    ys = (50, 130, 210)
+    g = []
+    for y, ph, (n1, n2) in zip(ys, "abc", (("T_1", "T_4"), ("T_3", "T_6"), ("T_5", "T_2"))):
+        g += [odot(40, y), _lab(30, y, ph, size=13, italic=True, anchor="end"), ln(43, y, 120, y)]
+        g += _c6_pair(120, 230, y, names=None)
+        g += [_lab(163, y - 28, n1, size=11, italic=True, anchor="end"), _lab(192, y + 32, n2, size=11, italic=True, anchor="start"), ln(230, y, 300, y)]
+    # star load: three resistors from each line to a star point at (420, 130)
+    sx, sy = 430, 130
+    g += [zig(300, 50, sx, sy - 6, n=5), zig(300, 130, sx - 8, sy, n=5), zig(300, 210, sx, sy + 6, n=5), dot(sx, sy),
+          _lab(sx + 10, sy, "n (not connected)", size=12, anchor="start"), _lab(360, 40, "R", size=12, italic=True), _lab(360, 120, "R", size=12, italic=True),
+          _lab(360, 225, "R", size=12, italic=True)]
+    g += [_lab(250, 262, "current goes out in one line and back in another: two thyristors conduct together", size=12)]
+    save("pe6-3ph", svg(620, 280, '<g transform="translate(30,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe6-cyclo-ckt", PE6)
+def pe6_cyclo_ckt():
+    """Lesson figure: single-phase midpoint cycloconverter: centre-tapped secondary; P group T1, T2 towards the load,
+    N group T3, T4 away from it; the load between the thyristor node X and the centre tap O."""
+    g = [vsrc(40, 140), ln(40, 60, 40, 126), ln(40, 154, 40, 220), ln(40, 60, 90, 60), ln(40, 220, 90, 220),
+         coil(100, 60, 220, turns=6, side=1), ln(90, 60, 100, 60), ln(90, 220, 100, 220),
+         ln(122, 50, 122, 230, w=1.2), ln(127, 50, 127, 230, w=1.2),
+         coil(150, 60, 220, turns=6, side=-1), _lab(20, 140, "v_s", italic=True, anchor="end"), _lab(70, 40, "50 Hz", size=12)]
+    A, B, O = (150, 60), (150, 220), (150, 140)
+    g += [ln(150, 60, 220, 60), ln(150, 220, 220, 220), ln(150, 140, 200, 140), dot(150, 140), _lab(162, 152, "O", size=12, anchor="start")]
+    # P group (to the right, conducting towards node X at x = 420) and N group (conducting away)
+    X = 420
+    g += [ln(220, 30, 220, 90), ln(220, 190, 220, 250), dot(220, 60), dot(220, 220),
+          scr(220, 30, 330, 30, size=11, gate_side=-1), scr(330, 90, 220, 90, size=11, gate_side=1),
+          scr(220, 190, 330, 190, size=11, gate_side=-1), scr(330, 250, 220, 250, size=11, gate_side=1),
+          ln(330, 30, X, 30), ln(330, 190, 360, 190), ln(360, 190, 360, 30), ln(330, 90, 380, 90), ln(330, 250, 380, 250), ln(380, 250, 380, 90),
+          dot(360, 30), dot(380, 90), ln(380, 90, X, 90), ln(X, 30, X, 90), dot(X, 60), ln(X, 30, X, 90),
+          _lab(236, 16, "T_1 (P)", size=12, italic=True, anchor="start"), _lab(275, 112, "T_3 (N)", size=12, italic=True),
+          _lab(236, 176, "T_2 (P)", size=12, italic=True, anchor="start"), _lab(275, 272, "T_4 (N)", size=12, italic=True)]
+    g += [ln(X, 60, 470, 60), ln(470, 60, 470, 115), box(470, 140, 26, 50), ln(470, 165, 470, 300), ln(470, 300, 200, 300), ln(200, 300, 200, 140),
+          _lab(490, 140, "load", size=12, anchor="start"), _lab(X + 8, 48, "X", size=12, anchor="start")]
+    g += [_lab(300, 325, "P group (T_1, T_2) pushes current into the load: + output; N group (T_3, T_4) pulls it back: − output", size=12)]
+    save("pe6-cyclo-ckt", svg(620, 340, '<g transform="translate(30,0)">' + "\n".join(g) + "</g>"))
+
+
+def _c6_branch(x, top, bot, kind):
+    """One SVC branch from the bus (top) to the return (bot): 'tcr' = thyristor pair + reactor; 'tsc' = pair + small
+    reactor + capacitor; 'fc' = a capacitor."""
+    g = []
+    if kind == "fc":
+        g += [ln(x, top, x, 120), cap_v(x, 120, 140), ln(x, 140, x, bot)]
+    elif kind == "tcr":
+        g += _c6_vpair(x, top, top + 80) + [coil(x, top + 90, top + 150, turns=4, side=1), ln(x, top + 80, x, top + 90), ln(x, top + 150, x, bot)]
+    else:
+        g += _c6_vpair(x, top, top + 80) + [coil(x, top + 85, top + 115, turns=2, side=1), ln(x, top + 80, x, top + 85),
+                                         ln(x, top + 115, x, top + 130), cap_v(x, top + 130, top + 146), ln(x, top + 146, x, bot)]
+    return g
+
+
+@fig("pe6-tsc", PE6)
+def pe6_tsc():
+    """Lesson figure: one TSC branch (thyristor pair, small series reactor, capacitor) across the bus."""
+    top, bot = 40, 230
+    g = [ln(40, top, 300, top), ln(40, bot, 300, bot), _lab(30, top, "bus", size=12, anchor="end"), _lab(30, bot, "return", size=12, anchor="end"), dot(170, top), dot(170, bot)]
+    g += _c6_branch(170, top, bot, "tsc")
+    g += [_lab(206, 80, "thyristor pair", size=12, anchor="start"), _lab(196, 140, "small reactor", size=12, anchor="start"), _lab(196, 178, "C", size=12, anchor="start", italic=True)]
+    g += [_lab(170, 258, "on only at a voltage peak when v_bus = v_C; off at a current zero", size=12)]
+    save("pe6-tsc", svg(420, 270, '<g transform="translate(50,0)">' + "\n".join(g) + "</g>"))
+
+
+@fig("pe6-svc-types", PE6)
+def pe6_svc_types():
+    """Lesson figure: (a) FC-TCR; (b) TSC-TCR (two TSC branches and one TCR)."""
+    top, bot = 40, 230
+    g = [ln(20, top, 260, top), ln(20, bot, 260, bot)]
+    g += _c6_branch(80, top, bot, "fc") + _c6_branch(190, top, bot, "tcr") + [dot(80, top), dot(80, bot), dot(190, top), dot(190, bot)]
+    g += [_lab(100, 130, "C", size=12, italic=True, anchor="start"), _lab(212, 195, "L", size=12, italic=True, anchor="start"),
+          _lab(140, 260, "(a) FC-TCR: fixed C, TCR", size=12)]
+    ox = 330
+    g += [ln(ox, top, ox + 360, top), ln(ox, bot, ox + 360, bot)]
+    for x in (ox + 60, ox + 170):
+        g += _c6_branch(x, top, bot, "tsc") + [dot(x, top), dot(x, bot)]
+    g += _c6_branch(ox + 290, top, bot, "tcr") + [dot(ox + 290, top), dot(ox + 290, bot)]
+    g += [_lab(ox + 115, 205, "TSC", size=12), _lab(ox + 225, 205, "TSC", size=12), _lab(ox + 330, 205, "TCR", size=12),
+          _lab(ox + 180, 260, "(b) TSC-TCR: switched C steps, one TCR trims", size=12)]
+    save("pe6-svc-types", svg(720, 275, *g))
+
+
 if __name__ == "__main__":
     keys = sys.argv[1:] or list(FIGS)
     for k in keys:

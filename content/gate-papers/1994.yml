@@ -558,7 +558,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: pe6-ac-controllers
+    topic: pe6-cycloconverter
     status: REVIEWED
     stem: |
       Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called
@@ -569,7 +569,7 @@ questions:
       - {label: C, md: 'cycloconverters', correct: true}
       - {label: D, md: 'ac voltage controllers'}
     solution: |
-      **Idea used:** "direct" means ac to ac with no dc link in between.
+      **Idea used:** see *Cycloconverters → What a cycloconverter does*, Worked example 1, which is this question: "direct" means ac to ac with no dc link in between.
 
       1. Frequency change in one stage: **cycloconverter**. (An ac voltage controller changes only the voltage.)
 
