@@ -98,9 +98,13 @@ chapters:
   - slug: drives
     dir: 07-drives
     topics:
-      - {slug: pe7-dynamics, name: "Drive dynamics and quadrants", note: 01-drive-dynamics.md}
-      - {slug: pe7-dc-drives, name: "Braking and converter-fed drives", note: 02-dc-ac-drives.md}
+      - {slug: pe7-dynamics, name: "Drive basics: torque balance, load torques and quadrants", note: 01-drive-dynamics.md}
+      - {slug: pe7-stability, name: "Steady-state stability of a motor and its load", note: 02-stability.md}
+      - {slug: pe7-dc-drives, name: "Converter-fed dc drives and braking", note: 03-dc-drives.md}
+      - {slug: pe7-chopper-drives, name: "Chopper-fed dc drives", note: 04-chopper-drives.md}
+      - {slug: pe7-ac-drives, name: "Induction and synchronous motor drives", note: 05-ac-drives.md}
     name: Electric drives
     sort: 7
-    description: Motor-load dynamics and stability, converter-fed dc drives, induction motor drives.
-    legacy_topics: [drives-motor-load-dynamics-132, drives-converter-fed-dc-motor-135]
+    description: Parts of a drive; the torque balance, inertia, acceleration time and energy; load torque types and the four quadrants; steady-state stability of motor-load pairs; single-phase and three-phase converter-fed dc drives, supply power factor, regenerative braking and the dual converter; chopper-fed motoring and regenerative braking; stator voltage control, V/f drives, rotor resistance and slip power recovery (static Kramer and Scherbius), and synchronous motor drives.
+    # these earlier topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [drives-motor-load-dynamics-132, drives-converter-fed-dc-motor-135]
