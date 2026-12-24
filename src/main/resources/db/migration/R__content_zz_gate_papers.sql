@@ -2665,15 +2665,15 @@ conditions. (The paper gave no options; these four are ours.)
       JOIN question x ON x.id = qs.question_id
       WHERE (s.code, qs.q_no) IN (('GATE-1994', '4.18')) AND x.content_key IS NULL ORDER BY qs.question_id LIMIT 1;
   END IF;
-  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe6-ac-controllers' ORDER BY t.id LIMIT 1;
-  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.18: unknown topic pe6-ac-controllers'; END IF;
+  SELECT t.id, t.subject_id INTO tid, subj FROM topic t WHERE t.slug = 'pe6-cycloconverter' ORDER BY t.id LIMIT 1;
+  IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.18: unknown topic pe6-cycloconverter'; END IF;
   IF qid IS NULL THEN
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate1994-q4.18: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called (the paper gave no options; these four are...', 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called
 ______ (the paper gave no options; these four are ours)
-', '**Idea used:** "direct" means ac to ac with no dc link in between.
+', '**Idea used:** see *Cycloconverters → What a cycloconverter does*, Worked example 1, which is this question: "direct" means ac to ac with no dc link in between.
 
 1. Frequency change in one stage: **cycloconverter**. (An ac voltage controller changes only the voltage.)
 
@@ -2682,7 +2682,7 @@ ______ (the paper gave no options; these four are ours)
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called (the paper gave no options; these four are...'), stem_md = 'Thyristor circuits that directly convert polyphase ac voltages from one frequency to another frequency are called
 ______ (the paper gave no options; these four are ours)
-', solution_md = '**Idea used:** "direct" means ac to ac with no dc link in between.
+', solution_md = '**Idea used:** see *Cycloconverters → What a cycloconverter does*, Worked example 1, which is this question: "direct" means ac to ac with no dc link in between.
 
 1. Frequency change in one stage: **cycloconverter**. (An ac voltage controller changes only the voltage.)
 
@@ -5132,7 +5132,7 @@ the same supply voltage, if the motor is changed to star-connection, the startin
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Triac can be used only in', 'The Triac can be used only in
-', '**Idea used:** a triac conducts in both directions and turns off only when its current falls to zero (natural commutation by the ac supply).
+', '**Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 2, which is this question: a triac conducts in both directions and turns off only when its current falls to zero (natural commutation by the ac supply).
 
 1. So it suits only ac-to-ac circuits (ac voltage controllers, cycloconverters).
 2. Inverters and choppers work from dc and need forced turn-off; a rectifier needs one-way conduction.
@@ -5141,7 +5141,7 @@ the same supply voltage, if the motor is changed to star-connection, the startin
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Triac can be used only in'), stem_md = 'The Triac can be used only in
-', solution_md = '**Idea used:** a triac conducts in both directions and turns off only when its current falls to zero (natural commutation by the ac supply).
+', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 2, which is this question: a triac conducts in both directions and turns off only when its current falls to zero (natural commutation by the ac supply).
 
 1. So it suits only ac-to-ac circuits (ac voltage controllers, cycloconverters).
 2. Inverters and choppers work from dc and need forced turn-off; a rectifier needs one-way conduction.
@@ -19212,9 +19212,10 @@ currents themselves are $180° - 4.6° = 175.4°$ apart (option D), which some b
     IF tid IS NULL THEN RAISE EXCEPTION 'paper question gate2004-q86: no skeleton row, give a topic'; END IF;
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'A triac controls the ac power to a resistive load $R = 10$ Ω from a supply $230\sqrt2\sin\omega t$, with firing angle $\alpha = \pi/4$ in each half cycle....', 'A triac controls the ac power to a resistive load $R = 10$ Ω from a supply $230\sqrt2\sin\omega t$, with firing angle
-$\alpha = \pi/4$ in each half cycle. The peak power dissipation in the load is
-', '**Idea used:** for $\alpha < 90°$ the triac is already on when the supply reaches its peak at $\omega t = 90°$.
+    VALUES (subj, tid, 'The triac circuit shown in figure controls the ac output power to the resistive load. The peak power dissipation in the load is', 'The triac circuit shown in figure controls the ac output power to the resistive load. The peak power dissipation in the load is
+
+![An ac source 230 root 2 sin omega t feeds a resistive load R = 10 ohm through a triac fired at alpha = pi/4 in each half cycle.](fig:q-gate2004-86)
+', '**Idea used:** see *Single-phase ac voltage controllers: phase control → Power, power factor and the ratings of each thyristor*, Worked example 5, which is this question: for $\alpha < 90°$ the triac is already on when the supply reaches its peak at $\omega t = 90°$.
 
 1. Peak voltage across the load $= 230\sqrt2 = 325.3$ V.
 2. Peak power $= V_m^2/R = (230\sqrt2)^2/10 = 105800/10 = $ **10580 W**.
@@ -19224,9 +19225,10 @@ $\alpha = \pi/4$ in each half cycle. The peak power dissipation in the load is
 **Answer: (D) 10580 W.**
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q86', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A triac controls the ac power to a resistive load $R = 10$ Ω from a supply $230\sqrt2\sin\omega t$, with firing angle $\alpha = \pi/4$ in each half cycle....'), stem_md = 'A triac controls the ac power to a resistive load $R = 10$ Ω from a supply $230\sqrt2\sin\omega t$, with firing angle
-$\alpha = \pi/4$ in each half cycle. The peak power dissipation in the load is
-', solution_md = '**Idea used:** for $\alpha < 90°$ the triac is already on when the supply reaches its peak at $\omega t = 90°$.
+    UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The triac circuit shown in figure controls the ac output power to the resistive load. The peak power dissipation in the load is'), stem_md = 'The triac circuit shown in figure controls the ac output power to the resistive load. The peak power dissipation in the load is
+
+![An ac source 230 root 2 sin omega t feeds a resistive load R = 10 ohm through a triac fired at alpha = pi/4 in each half cycle.](fig:q-gate2004-86)
+', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → Power, power factor and the ratings of each thyristor*, Worked example 5, which is this question: for $\alpha < 90°$ the triac is already on when the supply reaches its peak at $\omega t = 90°$.
 
 1. Peak voltage across the load $= 230\sqrt2 = 325.3$ V.
 2. Peak power $= V_m^2/R = (230\sqrt2)^2/10 = 105800/10 = $ **10580 W**.
@@ -19243,6 +19245,29 @@ $\alpha = \pi/4$ in each half cycle. The peak power dissipation in the load is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '7935 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10580 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2004-86', '<svg xmlns="http://www.w3.org/2000/svg" width="500" viewBox="0 0 500 220">
+<g transform="translate(60,0)"><circle cx="80" cy="125" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 72.3 125 q 3.9200000000000004 -7.700000000000001 7.700000000000001 0 t 7.700000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="80.0" y1="50.0" x2="80.0" y2="111.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="139.0" x2="80.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="60.0" y="125.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">230√2 sin ωt</text>
+<line x1="80.0" y1="50.0" x2="160.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="50.0" x2="184.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="206.0" y1="50.0" x2="230.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="184.0" y1="32.0" x2="184.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="206.0" y1="32.0" x2="206.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
+<polygon points="184.0,34.0 206.0,42.0 184.0,50.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="206.0,50.0 184.0,58.0 206.0,66.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="206.0" y1="66.0" x2="218.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="220.0" y="84.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">G</text>
+<text x="195.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">α = π/4</text>
+<line x1="230.0" y1="50.0" x2="330.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="50.0" x2="330.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="330.0,95.0 330.0,110.0 325.0,112.5 335.0,117.5 325.0,122.5 335.0,127.5 325.0,132.5 335.0,137.5 330.0,140.0 330.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="330.0" y1="155.0" x2="330.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="80.0" y1="200.0" x2="330.0" y2="200.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="346.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R = 10 Ω</text></g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2004-q87';
   IF qid IS NULL THEN

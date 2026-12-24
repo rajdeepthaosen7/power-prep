@@ -85,12 +85,15 @@ chapters:
   - slug: ac-controllers-svc
     dir: 06-ac-controllers-svc
     topics:
-      - {slug: pe6-ac-controllers, name: "AC voltage controllers", note: 01-ac-voltage-controllers.md}
-      - {slug: pe6-svc, name: "Static VAR compensators", note: 02-static-var-compensator.md}
+      - {slug: pe6-ac-controllers, name: "Single-phase ac voltage controllers: phase control", note: 01-ac-voltage-controllers.md}
+      - {slug: pe6-integral-cycle, name: "Integral cycle control and three-phase ac controllers", note: 02-integral-cycle-three-phase.md}
+      - {slug: pe6-cycloconverter, name: "Cycloconverters", note: 03-cycloconverters.md}
+      - {slug: pe6-svc, name: "Static VAR compensators: TCR, TSC and STATCOM", note: 04-static-var-compensator.md}
     name: AC voltage controllers and static VAR compensation
     sort: 6
-    description: Single-phase and three-phase ac voltage controllers, integral cycle control, TCR and TSC.
-    legacy_topics: [ac-voltage-controllers-202, static-var-compensation-tcr-tsc-22]
+    description: Anti-parallel thyristors and the TRIAC; phase control with R and R-L loads (why control is lost below the load angle), rms output and power factor; integral cycle (on-off) control; three-phase ac controllers and soft starters; cycloconverters; the thyristor-controlled reactor, thyristor-switched capacitor, SVC and STATCOM.
+    # these earlier topics are fully replaced by the topics above; their questions are re-tagged by the content files
+    retire_legacy_topics: [ac-voltage-controllers-202, static-var-compensation-tcr-tsc-22]
 
   - slug: drives
     dir: 07-drives
