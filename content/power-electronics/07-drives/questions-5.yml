@@ -1,0 +1,166 @@
+# Power Electronics Chapter 7 PYQs, part 5: V/f (variable voltage, variable frequency) induction motor drives.
+# Exam questions keep their original wording. "status": OFFICIAL_KEY | UNVERIFIED (solved by us).
+# Slip power, rotor resistance and other speed-control questions asked from the machine side stay in
+# Electrical Machines, Chapter 7 (Speed control).
+
+- key: gate-2007-42
+  topic: pe7-ac-drives
+  sources: [{code: GATE-2007, q: "42", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    A voltage source inverter is used to control the speed of a three-phase, 50 Hz, squirrel cage induction motor. Its slip for rated torque is 4%. The flux is maintained at rated value. If the stator resistance and rotational losses are neglected, then the frequency of the impressed voltage to obtain twice the rated torque at starting should be
+  options:
+    - {label: A, md: "10 Hz"}
+    - {label: B, md: "5 Hz"}
+    - {label: C, md: "4 Hz", correct: true}
+    - {label: D, md: "2 Hz"}
+  solution: |
+    **Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 5, which is this question. At constant flux the torque depends only on the slip frequency $f_r = sf$, and near normal running it is proportional to it.
+
+    1. Slip frequency at rated torque: $f_r = 0.04 \times 50 = 2$ Hz.
+    2. Twice the rated torque needs twice the slip frequency: $f_r = 4$ Hz.
+    3. At starting the rotor is still ($s = 1$), so the slip frequency is the supply frequency: $f = 4$ Hz.
+
+    **Trap:** 2 Hz gives only the rated torque at starting.
+
+    **Answer: (C) 4 Hz.** *(Our solution.)*
+
+- key: gate-2008-60
+  topic: pe7-ac-drives
+  sources: [{code: GATE-2008, q: "60", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 400 V, 50 Hz, 4 pole, 1400 rpm, star connected squirrel cage induction motor has the following parameters referred to the stator:
+
+    $R_r' = 1.0\ \Omega$, $X_s = X_r' = 1.5\ \Omega$
+
+    Neglect stator resistance and core and rotational losses of the motor. The motor is controlled from a 3-phase voltage source inverter with constant V/f control. The stator line-to-line voltage (rms) and frequency to obtain the maximum torque at starting will be:
+  options:
+    - {label: A, md: "20.6 V, 2.7 Hz"}
+    - {label: B, md: "133.3 V, 16.7 Hz", correct: true}
+    - {label: C, md: "266.6 V, 33.3 Hz"}
+    - {label: D, md: "323.3 V, 40.3 Hz"}
+  solution: |
+    **Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 7, which is this question. With stator resistance neglected, the peak torque comes at $s_m = R_r'/X$, where $X$ is the total leakage reactance at the running frequency; for the peak at standstill, $X = R_r'$.
+
+    1. Total reactance at 50 Hz: $X_s + X_r' = 3\ \Omega$. At frequency $f$ it is $3k$ with $k = f/50$.
+    2. Peak at standstill ($s_m = 1$): $3k = 1$, so $k = 1/3$.
+    3. $f = 50/3 = 16.7$ Hz and, with constant V/f, $V = 400/3 = 133.3$ V (line).
+
+    **Trap:** the 1400 rpm is not needed. Using only one reactance ($1.5k = 1$) gives 266.6 V, 33.3 Hz.
+
+    **Answer: (B) 133.3 V, 16.7 Hz.** *(Our solution.)*
+
+- key: gate-2012-46
+  topic: pe7-ac-drives
+  sources: [{code: GATE-2012, q: "46", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The locked rotor current in a 3-phase, star connected 15 kW, 4-pole, 230 V, 50 Hz induction motor at rated conditions is 50 A. Neglecting losses and magnetizing current, the approximate locked rotor line current drawn when the motor is connected to a 236 V, 57 Hz supply is
+  options:
+    - {label: A, md: "58.5 A"}
+    - {label: B, md: "45.0 A", correct: true}
+    - {label: C, md: "42.7 A"}
+    - {label: D, md: "55.6 A"}
+  solution: |
+    **Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 3, which is this question. With no losses there is no resistance, so the locked-rotor impedance is only the leakage reactance, which grows with frequency: $I \propto V/f$.
+
+    1. $I = 50 \times \dfrac{236}{230} \times \dfrac{50}{57}$.
+    2. $I = 50 \times 1.026 \times 0.877 = 45.0$ A.
+
+    **Trap:** scaling by the voltage alone gives 51.3 A (not an option); forgetting that the reactance rises with frequency is the usual slip.
+
+    **Note:** the official GATE 2012 key (booklet A) gives **marks to all** for this question (it gives no reason). Taken as printed (losses neglected), the answer is 45.0 A.
+
+    **Answer: (B) 45.0 A.** *(Our solution; official key: marks to all.)*
+
+- key: gate-2019-47
+  topic: pe7-ac-drives
+  sources: [{code: GATE-2019, q: "47", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A delta-connected, 3.7 kW, 400 V(line), three-phase, 4-pole, 50-Hz squirrel-cage induction motor has the following equivalent circuit parameters per phase referred to the stator: $R_1 = 5.39\ \Omega$, $R_2 = 5.72\ \Omega$, $X_1 = X_2 = 8.22\ \Omega$. Neglect shunt branch in the equivalent circuit. The starting line current in amperes (round off to two decimal places) when it is connected to a 100 V (line), 10 Hz, three-phase AC source is ______ .
+  nat: {min: 14.80, max: 15.10}
+  options:
+    - {label: A, md: "4.98"}
+    - {label: B, md: "8.63"}
+    - {label: C, md: "8.73"}
+    - {label: D, md: "14.95", correct: true}
+  solution: |
+    **Idea used:** see *Induction and synchronous motor drives → Starting current at a new voltage and frequency*, Worked example 4, which is this question. At standstill the motor is a series impedance; the reactances scale with frequency, the resistances do not.
+
+    1. Delta connection: phase voltage = line voltage = 100 V.
+    2. Reactance at 10 Hz: $(8.22 + 8.22) \times 10/50 = 3.288\ \Omega$. Resistance: $5.39 + 5.72 = 11.11\ \Omega$.
+    3. $Z = \sqrt{11.11^2 + 3.288^2} = 11.586\ \Omega$, so $I_{ph} = 100/11.586 = 8.631$ A.
+    4. Line current $= \sqrt3 \times 8.631 = 14.95$ A.
+
+    **Trap:** the 50 Hz reactance gives 8.73 A; stopping at the phase current gives 8.63 A; taking it as star connected gives 4.98 A.
+
+    **Answer: 14.95** (accept about 14.8 to 15.1). *(Our solution.)*
+
+- key: gate-2023-48
+  topic: pe7-ac-drives
+  sources: [{code: GATE-2023, q: "48", marks: 2, primary: true}]
+  type: NAT
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A three phase 415 V, 50 Hz, 6-pole, 960 RPM, 4 HP squirrel cage induction motor drives a constant torque load at rated speed operating from rated supply and delivering rated output. If the supply voltage and frequency are reduced by 20%, the resultant speed of the motor in RPM (neglecting the stator leakage impedance and rotational losses) is __________ (Round off to the nearest integer).
+  nat: {min: 760, max: 760}
+  options:
+    - {label: A, md: "720"}
+    - {label: B, md: "760", correct: true}
+    - {label: C, md: "768"}
+    - {label: D, md: "800"}
+  solution: |
+    **Idea used:** see *Induction and synchronous motor drives → Torque depends only on the slip frequency*, Worked example 6, which is this question. V and f both fall by 20 %, so V/f and (with no stator impedance) the flux stay the same; the same torque then needs the same slip speed in rpm.
+
+    1. At 50 Hz: $N_s = 1000$ rpm, slip speed $= 1000 - 960 = 40$ rpm.
+    2. At 40 Hz: $N_s = 120 \times 40/6 = 800$ rpm.
+    3. Constant torque: $N = 800 - 40 = 760$ rpm.
+
+    **Trap:** keeping the slip at 4 % gives 768 rpm.
+
+    **Answer: 760.** *(Our solution.)*
+
+- key: gate-2025-45
+  topic: pe7-ac-drives
+  sources: [{code: GATE-2025, q: "45", marks: 2, primary: true}]
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A 3-phase, 400 V, 4 pole, 50 Hz star connected induction motor has the following parameters referred to the stator:
+
+    $R_r' = 1\ \Omega$, $X_s = X_r' = 2\ \Omega$
+
+    Stator resistance, magnetizing reactance and core loss of the motor are neglected. The motor is run with constant V/f control from a drive. For maximum starting torque, the voltage and frequency output, respectively, from the drive, is closest to,
+  options:
+    - {label: A, md: "400 V and 50 Hz"}
+    - {label: B, md: "200 V and 25 Hz"}
+    - {label: C, md: "100 V and 12.5 Hz", correct: true}
+    - {label: D, md: "300 V and 37.5 Hz"}
+  solution: |
+    **Idea used:** see *Induction and synchronous motor drives → Maximum torque at starting*, Worked example 8, which is this question. For the torque peak at standstill the total leakage reactance at the running frequency must equal $R_r'$.
+
+    1. Total reactance at 50 Hz: $2 + 2 = 4\ \Omega$; at frequency $f$ it is $4k$, $k = f/50$.
+    2. $4k = 1$, so $k = 0.25$.
+    3. $f = 12.5$ Hz and $V = 0.25 \times 400 = 100$ V.
+
+    **Trap:** 200 V and 25 Hz counts only one of the two reactances.
+
+    **Answer: (C) 100 V and 12.5 Hz.** *(Our solution.)*

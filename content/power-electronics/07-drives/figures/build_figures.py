@@ -368,9 +368,66 @@ def pe7_stator_v():
     write("pe7-stator-v", svg(580, 320, "\n".join(o)))
 
 
+def pe7_slip_freq():
+    """Torque against slip frequency at constant air-gap flux: one curve for every supply frequency (peak at f_r = 20 Hz)."""
+    fp = 20.0
+
+    def t(fr):
+        u = fr / fp
+        return 2 * u / (1 + u * u)
+    pts = [(x, t(x)) for x in rng(0.0, 45.0, 300)]
+    line_pts = [(x, 2 * x / fp) for x in rng(0.0, 11.0, 20)]
+    g, X, Y = cplot([(pts, BLUE, False), (line_pts, RED, True)], xmax=46, ymin=0, ymax=1.2, w=620, h=290, ox=10, oy=10,
+                    xlabel="slip frequency (Hz)", ylabel="torque", label_origin=True, left=40,
+                    xticks=[(2, "2"), (4, "4"), (10, "10"), (20, "20"), (30, "30"), (40, "40")])
+    o = [g]
+    for fr, lab, dx, dy in ((2.0, "rated torque (f_r = 2 Hz)", 30, 12), (4.0, "twice rated (f_r = 4 Hz)", 16, 8)):
+        o.append(line(X(fr), Y(0), X(fr), Y(t(fr)), DASH))
+        o.append(circle(X(fr), Y(t(fr)), 3.5, f'fill="{GREEN}" stroke="{GREEN}"'))
+        o.append(ctext(X(fr) + dx, Y(t(fr)) + dy, lab, GREEN, 12, anchor="start", italic=False))
+    o.append(ctext(X(21), Y(1.1), "peak: rotor reactance at f_r equals R_2", BLUE, 12, anchor="start", italic=False))
+    o.append(ctext(X(25), Y(0.62), "the same curve at 50 Hz, 25 Hz or 5 Hz,", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(X(25), Y(0.54), "as long as the flux is held constant", "currentColor", 12, anchor="start", italic=False))
+    o.append(ctext(X(10), Y(0.40), "dashed: the straight line at small f_r", RED, 12, anchor="start", italic=False))
+    write("pe7-slip-freq", svg(680, 310, "\n".join(o)))
+
+
+def pe7_vf_start():
+    """Constant V/f, stator resistance neglected: R2' = 1, X = Xs + Xr' = 3 ohm at 50 Hz (GATE 2008 Q60 numbers)."""
+    r2, x50, ns50 = 1.0, 3.0, 1500.0
+    def curve(f):
+        k = f / 50.0
+        ns = ns50 * k
+        x = x50 * k
+        out = []
+        for n in rng(0.0, ns, 300):
+            s = (ns - n) / ns
+            if s <= 1e-9:
+                out.append((n, 0.0))
+                continue
+            rs = r2 / s
+            v = k            # V in per unit of rated
+            ws = k           # field speed in per unit
+            out.append((n, v * v / ws * rs / (rs * rs + x * x)))
+        return out
+    tmax = 1.0 / (2 * x50)
+    ser = []
+    for f, col in ((50.0, BLUE), (33.3, PURPLE), (16.67, GREEN)):
+        ser.append(([(a, b / tmax) for a, b in curve(f)], col, False))
+    g, X, Y = cplot(ser, xmax=1600, ymin=0, ymax=1.2, w=620, h=300, ox=10, oy=34, xlabel="speed (rpm)", ylabel="torque", label_origin=True,
+                    left=40, xticks=[(500, "500"), (1000, "1000"), (1500, "1500")])
+    o = [g, line(X(0), Y(1.0), X(1500), Y(1.0), DASH),
+         ctext(X(1080), Y(1.08), "50 Hz", BLUE, 12, italic=False), ctext(X(560), Y(1.08), "33.3 Hz", PURPLE, 12, italic=False),
+         ctext(X(10), Y(1.15), "16.7 Hz: peak at N = 0", GREEN, 12, anchor="start", italic=False),
+         ctext(330, 14, "same peak torque at every frequency; each peak sits 500 rpm below its own synchronous speed", "currentColor",
+               12, italic=False)]
+    write("pe7-vf-start", svg(660, 345, "\n".join(o)))
+
+
 FIGS = {"pe7-quad": pe7, "pe7-loads": pe7_loads, "pe7-stable": pe7_stable, "pe7-four-cases": pe7_four_cases,
         "pe7-im-stable": pe7_im_stable, "pe7-base-speed": pe7_base_speed, "pe7-ts-lines": pe7_ts_lines, "pe7-1ph-wave": pe7_1ph_wave,
-        "pe7-chop-wave": pe7_chop_wave, "pe7-chop-dcm": pe7_chop_dcm, "pe7-vf-curves": pe7_vf_curves, "pe7-stator-v": pe7_stator_v}
+        "pe7-chop-wave": pe7_chop_wave, "pe7-chop-dcm": pe7_chop_dcm, "pe7-vf-curves": pe7_vf_curves, "pe7-stator-v": pe7_stator_v,
+        "pe7-slip-freq": pe7_slip_freq, "pe7-vf-start": pe7_vf_start}
 
 
 if __name__ == "__main__":

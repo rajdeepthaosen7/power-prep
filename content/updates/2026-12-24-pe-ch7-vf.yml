@@ -1,0 +1,7 @@
+title: "V/f induction motor drives: 6 GATE questions added to Power Electronics Chapter 7"
+lines:
+  - The induction motor drives lesson now teaches the V/f drive as a circuit, step by step - why reactances grow with frequency and resistances do not, why torque depends only on the slip frequency, and how to start a motor with its maximum torque - with 3 new pictures.
+  - Six GATE V/f questions (2007, 2008, 2012, 2019, 2023, 2025) are written in, each one a worked example in the lesson.
+links:
+  - lesson: power-electronics/drives/pe7-ac-drives
+prs: []
