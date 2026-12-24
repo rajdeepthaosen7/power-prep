@@ -399,3 +399,58 @@
     **Idea:** an MCB is made for final circuits up to about 100 A; an MCCB is its bigger cousin, rated up to about 2500 A with adjustable trips; an RCCB trips on earth leakage and does not protect against overcurrent at all.
 
     **Steps:** the MCCB has the highest current capacity **(B)**.
+
+- key: forest-2025-60
+  topic: ps16-types
+  sources:
+  - code: FOREST-2025
+    q: '60'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    SF$_6$ gas has excellent heat transfer properties because of its
+  options:
+  - label: A
+    md: higher molecular weight
+  - label: B
+    md: low gaseous viscosity
+  - label: C
+    md: high dielectric strength
+  - label: D
+    md: A combination of (A) and (B)
+    correct: true
+  solution: |
+    **Idea:** heat is carried away by gas that moves easily (low viscosity) and carries much heat per unit volume (heavy molecules).
+
+    **Steps:** both together give SF$_6$ its good heat transfer **(D)**. High dielectric strength is why it insulates well, not why it cools well.
+- key: forest-2025-62
+  topic: ps16-ratings
+  sources:
+  - code: FOREST-2025
+    q: '62'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A 3-phase, 33 kV oil circuit breaker is rated 1200 A, 2000 MVA, 3 s. The symmetrical breaking current is
+  options:
+  - label: A
+    md: 120 A
+  - label: B
+    md: 3.6 kA
+  - label: C
+    md: 35 kA
+    correct: true
+  - label: D
+    md: 104.8 kA
+  solution: |
+    **Idea:** breaking capacity $= \sqrt3 \times V \times I_{break}$.
+
+    **Steps:** $I = \dfrac{2000 \times 10^6}{\sqrt3 \times 33 \times 10^3} = 35$ kA **(C)**.

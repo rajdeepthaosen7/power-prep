@@ -59,3 +59,119 @@
     **Steps:** $V_{rms} = \sqrt{\dfrac{2^2 \times T/2}{T}} = \sqrt2$ V **(A)**.
 
     **Trap:** 1 V (B) is the average value.
+
+- key: forest-2025-8
+  topic: sg1-average-rms
+  sources:
+  - code: FOREST-2025
+    q: '8'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is
+
+    *(Figure in words: a sawtooth current that rises in a straight line from 0 to 9 A over 3 s, drops at once to 0, and repeats at 3, 6, 9 and 12 s.)*
+  options:
+  - label: A
+    md: 7.29 W
+  - label: B
+    md: 52.4 W
+  - label: C
+    md: 135 W
+  - label: D
+    md: 270 W
+    correct: true
+  solution: |
+    **Idea:** power in a resistor is $I_{rms}^2R$. A sawtooth (ramp) of peak $I_m$ has $I_{rms} = \dfrac{I_m}{\sqrt3}$.
+
+    **Steps:** $I_{rms}^2 = \dfrac{81}{3} = 27$, so $P = 27 \times 10 = 270$ W **(D)**.
+- key: forest-2025-76
+  topic: sg1-system-properties
+  sources:
+  - code: FOREST-2025
+    q: '76'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    The continuous time system described by $y(t) = x(t^2)$ is
+  options:
+  - label: A
+    md: causal, linear and time-varying
+  - label: B
+    md: causal, non-linear and time-varying
+  - label: C
+    md: non-causal, non-linear and time-varying
+  - label: D
+    md: non-causal, linear and time-varying
+    correct: true
+  solution: |
+    **Idea:** test each property directly.
+
+    **Steps:**
+    1. Causal? $y(2) = x(4)$ needs a future input: non-causal.
+    2. Linear? $x \to ax_1 + bx_2$ gives $ay_1 + by_2$: linear.
+    3. Time-invariant? Delaying the input gives $x(t^2 - t_0)$, but delaying the output gives $x((t - t_0)^2)$: time-varying.
+
+    So **(D)**.
+- key: forest-2025-77
+  topic: sg1-energy-power
+  sources:
+  - code: FOREST-2025
+    q: '77'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The signal $x(t) = A\cos(\omega t + \phi)$ is
+  options:
+  - label: A
+    md: energy signal
+  - label: B
+    md: power signal
+    correct: true
+  - label: C
+    md: energy and power signal
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** a periodic signal lasting for all time has infinite energy but finite average power.
+
+    **Steps:** average power $= A^2/2$, finite: a power signal **(B)**.
+- key: forest-2025-79
+  topic: sg1-system-properties
+  sources:
+  - code: FOREST-2025
+    q: '79'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    $y(n) = x(n + 2)$ is for
+  options:
+  - label: A
+    md: a linear system
+  - label: B
+    md: a dynamic system
+  - label: C
+    md: both linear and dynamic system
+    correct: true
+  - label: D
+    md: a non-linear system
+  solution: |
+    **Idea:** a system is dynamic (has memory) if the output depends on inputs at any other time than the present.
+
+    **Steps:** $x(n + 2)$ is a pure shift of the input, so it is linear; it uses a future input, so it is dynamic (and non-causal). Both: **(C)**.

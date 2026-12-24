@@ -549,3 +549,114 @@
     **Idea:** a battery charger needs a nearly constant voltage. A shunt generator gives that, and if the battery voltage rises above the generator's, the current reverses without reversing the shunt field.
 
     **Steps:** a shunt generator **(B)**. A series generator's field would reverse with the current, and its voltage changes greatly with load.
+
+- key: forest-2025-29
+  topic: em2-motor-types
+  sources:
+  - code: FOREST-2025
+    q: '29'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Which DC motor is generally preferred for cranes and hoists?
+  options:
+  - label: A
+    md: Series motor
+    correct: true
+  - label: B
+    md: Shunt motor
+  - label: C
+    md: Cumulative compound motor
+  - label: D
+    md: Differential compound motor
+  solution: |
+    **Idea:** a crane must start with the full load on the hook. A series motor's torque goes as $I_a^2$ (flux rises with current), so it gives a very high starting torque, and it slows down naturally under heavy load.
+
+    **Steps:** series motor **(A)**. It is safe here because the load never falls off completely.
+- key: forest-2025-35
+  topic: em2-generators
+  sources:
+  - code: FOREST-2025
+    q: '35'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    A DC shunt generator when driven without connecting the field winding shows an open-circuit terminal voltage of 12 V. When field winding is connected and excited, the terminal voltage drops to zero because
+  options:
+  - label: A
+    md: the field resistance is higher than the critical resistance
+  - label: B
+    md: there is no residual magnetism in the field circuit
+  - label: C
+    md: there is a fault in the armature circuit
+  - label: D
+    md: the field winding has got wrongly connected
+    correct: true
+  solution: |
+    **Idea:** the 12 V shows that residual magnetism is present. When the field is connected, its current must add to the residual flux for the voltage to build up.
+
+    **Steps:** if the voltage falls to zero instead, the field current is wiping out the residual flux: the field winding is connected the wrong way round **(D)**. A high field resistance (A) would leave the voltage near 12 V, not zero.
+- key: forest-2025-39
+  topic: em2-windings-emf
+  sources:
+  - code: FOREST-2025
+    q: '39'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: UNVERIFIED
+  stem: |
+    An 8-pole DC generator has a simplex wave-wound armature containing 32 coils of 6 turns each. Its flux per pole is 0.06 Wb. The machine is running at 250 RPM. The induced armature voltage is
+  options:
+  - label: A
+    md: 96 V
+  - label: B
+    md: 192 V
+  - label: C
+    md: 384 V
+    correct: true
+  - label: D
+    md: 768 V
+  solution: |
+    **Idea:** $E = \dfrac{P\phi ZN}{60A}$, with $A = 2$ for a simplex wave winding.
+
+    **Steps:**
+    1. $Z = 32 \times 6 \times 2 = 384$ conductors.
+    2. $E = \dfrac{8 \times 0.06 \times 384 \times 250}{60 \times 2} = 384$ V **(C)**.
+- key: forest-2025-41
+  topic: em2-starting-control-braking
+  sources:
+  - code: FOREST-2025
+    q: '41'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The starter is used in DC motor to
+  options:
+  - label: A
+    md: limit the starting voltage
+  - label: B
+    md: increase the field resistance
+  - label: C
+    md: reduce the armature resistance
+  - label: D
+    md: limit the starting current
+    correct: true
+  solution: |
+    **Idea:** at standstill there is no back emf, so the armature current would be $V/R_a$, many times rated.
+
+    **Steps:** the starter puts resistance in the armature circuit and cuts it out as the motor speeds up, limiting the starting current **(D)**.

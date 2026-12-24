@@ -27,3 +27,63 @@
     3. Low frequencies pass and high ones are cut: a **low-pass filter (A)**, with corner $f_c = \dfrac{1}{2\pi R_2C}$.
 
     **Trap:** a capacitor in the **input** path (in series with $R_1$) would make it high-pass. Look at where the capacitor sits.
+
+- key: forest-2025-87
+  topic: ad7-circuits
+  sources:
+  - code: FOREST-2025
+    q: '87'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the feedback network is purely resistive, then negative feedback is introduced as feedback voltage $V_f$ and output voltage $V_o$ are in phase, and such amplifier is called
+  options:
+  - label: A
+    md: summing amplifier
+  - label: B
+    md: inverting amplifier
+  - label: C
+    md: non-inverting amplifier
+    correct: true
+  - label: D
+    md: integrator amplifier
+  solution: |
+    **Idea:** in a non-inverting amplifier the output is in phase with the input, and a resistive divider feeds back a part of $V_o$, in phase with it, to the inverting input.
+
+    **Steps:** that is the non-inverting amplifier **(C)**.
+- key: forest-2025-91
+  topic: ad7-circuits
+  sources:
+  - code: FOREST-2025
+    q: '91'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is
+
+    *(Figure in words: a 2 mA current source (arrow up, from ground) feeds the inverting input through 1 kΩ; the non-inverting input is grounded. The output goes through 1 kΩ (carrying $I$ away from the op-amp) to node X; 2 kΩ goes from X to ground, and a 1 kΩ feedback resistor goes from X back to the inverting input.)*
+  options:
+  - label: A
+    md: −4 mA
+  - label: B
+    md: −2 mA
+  - label: C
+    md: −3 mA
+    correct: true
+  - label: D
+    md: −1 mA
+  solution: |
+    **Idea:** the inverting input is a virtual ground and draws no current, so all of the 2 mA goes on through the feedback resistor to node X.
+
+    **Steps:**
+    1. $V_X = 0 - 2\ \text{mA} \times 1\ \text{k}\Omega = -2$ V.
+    2. Current down the 2 kΩ: $-2/2 = -1$ mA.
+    3. KCL at X: $I + 2 = -1$, so $I = -3$ mA **(C)**.

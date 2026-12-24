@@ -381,9 +381,6 @@
   - code: JMAEGCL-2023
     q: '31'
     marks: 1
-  - code: FOREST-2025
-    q: '41'
-    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -678,9 +675,6 @@
     q: '74'
     marks: 1.5
     primary: true
-  - code: FOREST-2025
-    q: '29'
-    marks: 1
   - code: JMAEGCL-2023
     q: '33'
     marks: 1

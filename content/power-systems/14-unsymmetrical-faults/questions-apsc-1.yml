@@ -153,3 +153,31 @@
     correct: true
   solution: |
     **Idea:** for shock calculations (earthing, step and touch potential) the body is taken as about 1000 Ω hand to feet **(D)**. Dry skin gives much more; that figure is the safe, low value used in design.
+
+- key: forest-2025-59
+  topic: ps14-faults
+  sources:
+  - code: FOREST-2025
+    q: '59'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The sequence components of fault currents are $I_{positive} = j1.5$ p.u., $I_{negative} = -j0.5$ p.u., $I_{zero} = -j1.0$ p.u. The type of fault in the system is
+  options:
+  - label: A
+    md: $L$-$G$
+  - label: B
+    md: $L$-$L$-$G$
+    correct: true
+  - label: C
+    md: $L$-$L$
+  - label: D
+    md: $L$-$L$-$L$-$G$
+  solution: |
+    **Idea:** each fault type leaves a fingerprint: LG has $I_1 = I_2 = I_0$; LL has $I_1 = -I_2$, $I_0 = 0$; LLG has $I_1 + I_2 + I_0 = 0$ (the faulted-phase current $I_a$ is zero).
+
+    **Steps:** $j1.5 - j0.5 - j1.0 = 0$ and $I_0 \ne 0$, so it is an LLG fault **(B)**.

@@ -326,3 +326,31 @@
     **Steps:** the power pulses at $2\omega$, that is $2 \times 50 = 100$ Hz **(C)**.
 
     **Trap:** (A) is the frequency of the average power, which is constant.
+
+- key: forest-2025-5
+  topic: ec6-phasors
+  sources:
+  - code: FOREST-2025
+    q: '5'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    In a pure inductive circuit, if the supply frequency is reduced to half, the current will be
+  options:
+  - label: A
+    md: four times higher
+  - label: B
+    md: doubled
+    correct: true
+  - label: C
+    md: reduced by half
+  - label: D
+    md: reduced to one-fourth
+  solution: |
+    **Idea:** $I = \dfrac{V}{X_L} = \dfrac{V}{2\pi fL}$.
+
+    **Steps:** halving $f$ halves $X_L$, so the current doubles **(B)**.

@@ -89,3 +89,31 @@
     **Idea:** in a solid cable, heating and cooling open small voids in the paper insulation. The voids ionise at high stress and slowly destroy the insulation.
 
     **Steps:** oil or gas under pressure fills or squeezes out the voids **(A)**.
+
+- key: forest-2025-54
+  topic: ps3-insulation-resistance
+  sources:
+  - code: FOREST-2025
+    q: '54'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of
+  options:
+  - label: A
+    md: 40 MΩ
+  - label: B
+    md: 2.5 MΩ
+    correct: true
+  - label: C
+    md: 2 MΩ
+  - label: D
+    md: 5.5 MΩ
+  solution: |
+    **Idea:** leakage current flows radially through the insulation along the whole length, so longer cable means more parallel paths: $R_{ins} \propto \dfrac{1}{l}$.
+
+    **Steps:** $10 \times \dfrac{2}{8} = 2.5$ MΩ **(B)**.

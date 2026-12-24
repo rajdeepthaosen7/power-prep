@@ -136,13 +136,10 @@
 - key: forest-2025-73
   topic: ad4-converters
   sources:
-  - code: FOREST-2025
-    q: '73'
-    marks: 1
-    primary: true
   - code: GATE-1994
     q: '1.16'
     marks: 1
+    primary: true
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

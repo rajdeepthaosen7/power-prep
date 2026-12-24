@@ -400,3 +400,58 @@
     **Idea:** zone 1 must not overreach into the next line because of errors in CTs, VTs and line data, so it is set short of 100%. Zones 2 and 3 back up the next lines with time delays.
 
     **Steps:** zone 1 about 80% of the first line; zone 2 the whole first line plus about 50% of the second; zone 3 also reaches about 20% into the third line **(B)**.
+
+- key: forest-2025-56
+  topic: ps15-basics
+  sources:
+  - code: FOREST-2025
+    q: '56'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Differential relays are used to protect the equipment against
+  options:
+  - label: A
+    md: internal faults
+    correct: true
+  - label: B
+    md: reverse current
+  - label: C
+    md: overvoltage
+  - label: D
+    md: overcurrent
+  solution: |
+    **Idea:** a differential relay compares the currents entering and leaving the protected equipment. They are equal for load and through-faults.
+
+    **Steps:** a difference appears only for a fault inside the zone, so it protects against internal faults **(A)**.
+- key: forest-2025-58
+  topic: ps15-equipment
+  sources:
+  - code: FOREST-2025
+    q: '58'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A negative sequence relay is commonly used to protect
+  options:
+  - label: A
+    md: an alternator
+    correct: true
+  - label: B
+    md: a transformer
+  - label: C
+    md: a transmission line
+  - label: D
+    md: a bus bar
+  solution: |
+    **Idea:** unbalanced load makes negative-sequence current, whose field turns backwards at twice synchronous speed relative to the rotor and induces double-frequency currents in it.
+
+    **Steps:** these overheat the alternator's rotor, so a negative-sequence relay protects an alternator **(A)**.

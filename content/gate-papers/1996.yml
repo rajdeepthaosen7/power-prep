@@ -257,6 +257,7 @@ questions:
       **Answer: (D).**
   - n: "1.18"
     marks: 1
+    also: [{code: FOREST-2025, q: "42", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: em9-power-angle
@@ -317,6 +318,7 @@ questions:
       **Answer: (C).**
   - n: "1.22"
     marks: 1
+    also: [{code: FOREST-2025, q: "38", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: em6-equivalent-torque

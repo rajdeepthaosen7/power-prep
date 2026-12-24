@@ -261,6 +261,10 @@ def main(subject):
                 f"((SELECT id FROM source WHERE code = {q(s['code'])}), {q(str(s['q']))}, qid, {q(s.get('marks'))}, {q(bool(primary))}, {q(s.get('url'))}) "
                 f"ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, "
                 f"is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;")
+        # a practice question has no exam source: drop any paper link it kept from when it was filed as a PYQ
+        # (uto-2025-73 moved to a practice file on 24 Dec 2026 and still showed as UTO 2025 Q73)
+        if it["_origin"] == "PRACTICE":
+            blk.append("  DELETE FROM question_source WHERE question_id = qid;")
         # placeholder numbers ("~slug", used before a paper was in the dump) are dropped once the item gives the real number
         kept = ", ".join(q(str(s["q"])) for s in it["sources"]) or "NULL"
         blk.append(f"  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ({kept});")

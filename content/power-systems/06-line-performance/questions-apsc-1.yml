@@ -140,3 +140,31 @@
     **Idea:** $P_{max} = \dfrac{V_SV_R}{X}$ and the surge impedance loading $= \dfrac{V^2}{Z_c}$.
 
     **Steps:** both grow as $V^2$ **(A)**. Doubling the voltage gives four times the capacity.
+
+- key: forest-2025-47
+  topic: ps6-medium-line
+  sources:
+  - code: FOREST-2025
+    q: '47'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The ABCD constants of a 3-phase transmission line are $A = D = 0.8\angle 1°$, $B = 170\angle 85°\ \Omega$, $C = 0.002\angle 90°$ ℧. The sending-end voltage is 400 kV. The receiving-end voltage under no-load condition is
+  options:
+  - label: A
+    md: 400 kV
+  - label: B
+    md: 500 kV
+    correct: true
+  - label: C
+    md: 320 kV
+  - label: D
+    md: 417 kV
+  solution: |
+    **Idea:** $V_S = AV_R + BI_R$. At no load $I_R = 0$, so $V_R = V_S/|A|$.
+
+    **Steps:** $V_R = 400/0.8 = 500$ kV **(B)**. The rise is the Ferranti effect.

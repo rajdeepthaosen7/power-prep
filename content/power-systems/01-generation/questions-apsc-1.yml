@@ -557,3 +557,34 @@
     **Idea:** photo (light) + voltaic (voltage): light falling on a p-n junction produces a voltage.
 
     **Steps:** sunlight into electricity **(B)**. Heat into electricity is the thermoelectric (Seebeck) effect.
+
+- key: forest-2025-51
+  topic: ps1-load-curves-factors
+  sources:
+  - code: FOREST-2025
+    q: '51'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A generating station has a maximum demand of 30 MW, a load factor of 60% and a plant capacity factor of 50%. The reserve capacity of the plant is
+  options:
+  - label: A
+    md: 5 MW
+  - label: B
+    md: 6 MW
+    correct: true
+  - label: C
+    md: 4 MW
+  - label: D
+    md: 10 MW
+  solution: |
+    **Idea:** average load $=$ load factor $\times$ maximum demand $=$ capacity factor $\times$ plant capacity.
+
+    **Steps:**
+    1. Average load $= 0.6 \times 30 = 18$ MW.
+    2. Plant capacity $= 18/0.5 = 36$ MW.
+    3. Reserve $= 36 - 30 = 6$ MW **(B)**.

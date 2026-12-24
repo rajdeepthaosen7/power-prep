@@ -82,3 +82,31 @@
     **Trap:** (B) is wrong because the stator does not rotate; measured against the stator, the angle would grow without limit. (A) is the power factor angle.
 
     **Note:** GATE 2013 Q20 asked the same thing with other options.
+
+- key: forest-2025-53
+  topic: ps12-equal-area
+  sources:
+  - code: FOREST-2025
+    q: '53'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The equal area criterion of stability is applicable to
+  options:
+  - label: A
+    md: two-machine system and infinite bus bar
+  - label: B
+    md: one-machine system and infinite bus bar
+    correct: true
+  - label: C
+    md: multi-machine system only
+  - label: D
+    md: None of the above
+  solution: |
+    **Idea:** the equal area criterion works on one power-angle curve, which needs one machine swinging against a fixed reference.
+
+    **Steps:** one machine connected to an infinite bus **(B)** (two machines can be reduced to an equivalent one, but the criterion is stated for one machine and an infinite bus).

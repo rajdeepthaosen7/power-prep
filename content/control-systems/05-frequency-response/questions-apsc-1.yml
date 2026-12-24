@@ -25,3 +25,31 @@
     3. Both positive means stable **(C)**. Both negative means unstable; zero means on the edge (oscillating).
 
     **Trap:** (D), a positive gain margin with a negative phase margin, is a contradiction for normal systems; one margin negative already means unstable.
+
+- key: forest-2025-70
+  topic: ct5-margins
+  sources:
+  - code: FOREST-2025
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    If the gain of the open-loop system is doubled, the gain margin
+  options:
+  - label: A
+    md: gets one-fourth
+  - label: B
+    md: gets halved
+    correct: true
+  - label: C
+    md: gets doubled
+  - label: D
+    md: is not affected
+  solution: |
+    **Idea:** gain margin $= \dfrac{1}{|G(j\omega_{pc})|}$. Doubling $K$ doubles $|G|$ at every frequency but does not move the phase crossover.
+
+    **Steps:** so the gain margin is halved **(B)** (it drops by 6 dB).

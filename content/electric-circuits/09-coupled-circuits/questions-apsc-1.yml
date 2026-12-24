@@ -58,3 +58,31 @@
     **Idea:** $k = \dfrac{M}{\sqrt{L_1L_2}}$.
 
     **Steps:** $k = \dfrac{0.15}{\sqrt{9 \times 4}} = \dfrac{0.15}{6} = 0.025$ **(D)**.
+
+- key: forest-2025-9
+  topic: ec9-mutual
+  sources:
+  - code: FOREST-2025
+    q: '9'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Two coupled coils with $L_1 = L_2 = 0.6$ H have coupling coefficient of $K = 0.8$. The turn ratio $N_1/N_2$ is
+  options:
+  - label: A
+    md: '4'
+  - label: B
+    md: '2'
+  - label: C
+    md: '1'
+    correct: true
+  - label: D
+    md: '0.5'
+  solution: |
+    **Idea:** on the same magnetic path, $L \propto N^2$, so $\dfrac{N_1}{N_2} = \sqrt{\dfrac{L_1}{L_2}}$. The coupling coefficient does not enter.
+
+    **Steps:** $\sqrt{0.6/0.6} = 1$ **(C)**.

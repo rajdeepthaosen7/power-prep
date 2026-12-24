@@ -87,3 +87,58 @@
     **Steps:** $\dfrac{10}{s + 5} = \dfrac{2}{1 + 0.2s}$. So $T = 0.2$ s **(A)** (and the DC gain is 2).
 
     **Trap:** the pole is at $s = -5$; the time constant is $1/5$, not 5.
+
+- key: forest-2025-66
+  topic: ct2-second-order
+  sources:
+  - code: FOREST-2025
+    q: '66'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    A second-order control system is defined by the following differential equation: $4\dfrac{d^2c(t)}{dt^2} + 8\dfrac{dc(t)}{dt} + 16c(t) = 16u(t)$. The damping ratio and natural frequency of this system are respectively
+  options:
+  - label: A
+    md: 0.25 and 2 rad/s
+  - label: B
+    md: 0.50 and 2 rad/s
+    correct: true
+  - label: C
+    md: 0.25 and 4 rad/s
+  - label: D
+    md: 0.50 and 4 rad/s
+  solution: |
+    **Idea:** divide by 4 to get the standard form $s^2 + 2\zeta\omega_ns + \omega_n^2$.
+
+    **Steps:** $s^2 + 2s + 4$: $\omega_n = 2$ rad/s, $2\zeta \times 2 = 2$, so $\zeta = 0.5$ **(B)**.
+- key: forest-2025-68
+  topic: ct2-second-order
+  sources:
+  - code: FOREST-2025
+    q: '68'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    The open-loop transfer function of a unity feedback system is given by $\dfrac{K}{s(s + 1)}$. If the value of gain $K$ is such that the system is critically damped, the closed-loop poles of the system will lie at
+  options:
+  - label: A
+    md: −0.5 and −0.5
+    correct: true
+  - label: B
+    md: $\pm j0.5$
+  - label: C
+    md: 0 and −1
+  - label: D
+    md: $0.5 \pm j0.5$
+  solution: |
+    **Idea:** the closed-loop equation is $s^2 + s + K = 0$. Critical damping means a repeated real root.
+
+    **Steps:** discriminant $1 - 4K = 0$ gives $K = 0.25$, and the roots are $s = -0.5, -0.5$ **(A)**.

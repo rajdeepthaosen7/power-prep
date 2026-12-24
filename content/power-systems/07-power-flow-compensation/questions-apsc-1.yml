@@ -28,3 +28,33 @@
     **Idea:** the largest power a line can deliver is $P_{max} = \dfrac{V_sV_r}{Z} - \dfrac{V_r^2R}{Z^2}$. For a given $X$ and fixed voltages, finding the $R$ that makes it largest gives $Z = 2R$.
 
     **Steps:** $Z^2 = R^2 + X^2 = 4R^2$, so $X = \sqrt3R$ **(C)**.
+
+- key: forest-2025-50
+  topic: ps7-power-flow
+  sources:
+  - code: FOREST-2025
+    q: '50'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: UNVERIFIED
+  stem: |
+    The power transferred is maximum when
+  options:
+  - label: A
+    md: $X = R$
+  - label: B
+    md: $X = \sqrt R$
+  - label: C
+    md: $X = \sqrt3R$
+    correct: true
+  - label: D
+    md: $X = 2R$
+  solution: |
+    **Idea:** with equal end voltages $V$, the most power a line of impedance $Z = R + jX$ can deliver is $P_{max} = \dfrac{V^2}{Z} - \dfrac{V^2R}{Z^2}$.
+
+    **Steps:**
+    1. For a fixed $R$, set $\dfrac{dP_{max}}{dZ} = -\dfrac{1}{Z^2} + \dfrac{2R}{Z^3} = 0$, so $Z = 2R$.
+    2. Then $X = \sqrt{Z^2 - R^2} = \sqrt3R$ **(C)**.

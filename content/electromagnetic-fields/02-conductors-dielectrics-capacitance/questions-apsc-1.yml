@@ -172,3 +172,33 @@
     2. The oppositely charged plates attract each other, so they squeeze the dielectric between them: statement 3 is also true.
 
     All three **(A)**.
+
+- key: forest-2025-2
+  topic: ef2-capacitance
+  sources:
+  - code: FOREST-2025
+    q: '2'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: UNVERIFIED
+  stem: |
+    Determine the capacitance of a parallel-plate capacitor composed of thin foil sheets, 20 cm$^2$ for plates separated through a glass dielectric 0.4 cm thick with relative permittivity 6.
+  options:
+  - label: A
+    md: $20.200 \times 10^{-12}$ F
+  - label: B
+    md: $26.562 \times 10^{-12}$ F
+    correct: true
+  - label: C
+    md: $36.562 \times 10^{-12}$ F
+  - label: D
+    md: $46.562 \times 10^{-12}$ F
+  solution: |
+    **Idea:** $C = \dfrac{\varepsilon_0\varepsilon_rA}{d}$, with everything in SI units.
+
+    **Steps:**
+    1. $A = 20\ \text{cm}^2 = 20 \times 10^{-4}$ m²; $d = 0.4 \times 10^{-2}$ m.
+    2. $C = \dfrac{8.854 \times 10^{-12} \times 6 \times 20 \times 10^{-4}}{0.4 \times 10^{-2}} = 8.854 \times 10^{-12} \times 3 = 26.562 \times 10^{-12}$ F **(B)**.
