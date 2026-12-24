@@ -1,0 +1,13 @@
+title: "New design: a clearer Today, a Practise page and an exam-like test screen"
+lines:
+  - Today now starts with one main task, then your wrong answers and one GS set. The site has a new lavender look, larger text and bigger buttons, and a bar at the bottom on phones.
+  - The new Practise page has quick sets to start from, and full mocks for Paper I and Paper II are at the top of Mocks. A running test shows only the question, the time and the question grid; the calculator is there only in GATE style.
+  - Results show your wrong answers first, with the solutions one tap away. The full mock now starts timed, and the "Time left" text in tests without a timer is fixed.
+links:
+  - page: /today
+    label: Today
+  - page: /practise
+    label: Practise
+  - page: /tests
+    label: Mocks
+web_prs: [58]
