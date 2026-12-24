@@ -30,3 +30,31 @@
     **Steps:** for equal coils the formula simplifies to $\dfrac{(L - M)(L + M)}{2(L - M)} = \dfrac{L + M}{2} = \dfrac{1 + 1}{2} = 1$ H **(C)**.
 
     **Why:** two identical, perfectly coupled coils side by side act like one coil with twice the wire area: same turns, same flux, same inductance.
+
+- key: uto-2025-16
+  topic: ec9-mutual
+  sources:
+  - code: UTO-2025
+    q: '16'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Two coils have self-inductances of 9 H and 4 H, and a mutual inductance of 0.15 H. The coefficient of coupling between the coils is
+  options:
+  - label: A
+    md: '0.9'
+  - label: B
+    md: '1.0'
+  - label: C
+    md: '0.04'
+  - label: D
+    md: '0.025'
+    correct: true
+  solution: |
+    **Idea:** $k = \dfrac{M}{\sqrt{L_1L_2}}$.
+
+    **Steps:** $k = \dfrac{0.15}{\sqrt{9 \times 4}} = \dfrac{0.15}{6} = 0.025$ **(D)**.

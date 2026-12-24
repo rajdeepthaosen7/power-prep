@@ -232,3 +232,58 @@
     md: None of the above
   solution: |
     **Idea:** the motor starts as an induction motor on its damper winding. Meanwhile the field winding is short-circuited (through a resistor): left open, the rotating field would induce a dangerous voltage in its many turns **(A)**. DC is applied only near synchronous speed.
+
+- key: uto-2025-75
+  topic: em9-v-curves
+  sources:
+  - code: UTO-2025
+    q: '75'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    If a synchronous motor is under-excited, the power factor will be
+  options:
+  - label: A
+    md: lagging
+    correct: true
+  - label: B
+    md: leading
+  - label: C
+    md: unity
+  - label: D
+    md: more than unity
+  solution: |
+    **Idea:** an under-excited synchronous motor does not have enough field to make its own flux, so it draws the shortfall as lagging reactive current from the supply.
+
+    **Steps:** under-excited gives a lagging power factor **(A)**; over-excited gives leading.
+- key: uto-2025-78
+  topic: em9-power-angle
+  sources:
+  - code: UTO-2025
+    q: '78'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Synchronous motors are used in situations where
+  options:
+  - label: A
+    md: the load is constant
+  - label: B
+    md: the load is required to be driven at very high speed
+  - label: C
+    md: the load is to be driven at constant speed
+    correct: true
+  - label: D
+    md: the starting torque requirement of the load is very high
+  solution: |
+    **Idea:** a synchronous motor runs only at $N_s = 120f/P$, whatever the load (up to its pull-out torque).
+
+    **Steps:** so it is chosen where the speed must stay exactly constant **(C)**. It has no starting torque of its own, so (D) is wrong.

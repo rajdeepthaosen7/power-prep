@@ -203,3 +203,126 @@
     **Steps:** $I_1 = \sqrt{4^2 + 3^2} = 5$ A **(D)**.
 
     **Trap:** $4 + 3 = 7$ A (A) adds them as if they were in phase.
+
+- key: uto-2025-10
+  topic: ec6-phasors
+  sources:
+  - code: UTO-2025
+    q: '10'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    In a particular circuit, the voltage across an element is given by $V = V_1 + V_2 + V_3$, where $V_1 = (4 - j3)$ V, $V_2 = 2\sqrt2\angle 45°$ V and $V_3 = 5e^{j90°}$ V. The voltage in rectangular form is equal to
+  options:
+  - label: A
+    md: $(11 - j)$ V
+  - label: B
+    md: $(5 + j3)$ V
+  - label: C
+    md: $(6 + j4)$ V
+    correct: true
+  - label: D
+    md: $(6 - j6)$ V
+  solution: |
+    **Idea:** add phasors in rectangular form.
+
+    **Steps:**
+    1. $V_2 = 2\sqrt2(\cos45° + j\sin45°) = 2 + j2$.
+    2. $V_3 = 5\angle 90° = j5$.
+    3. $V = (4 - j3) + (2 + j2) + j5 = 6 + j4$ V **(C)**.
+- key: uto-2025-11
+  topic: ec6-phasors
+  sources:
+  - code: UTO-2025
+    q: '11'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    What is the instantaneous voltage across a 1 $\mu$F capacitor if the current through it is $i(t) = 20\sin(2 \times 10^6 t + 30°)$ A?
+  options:
+  - label: A
+    md: $10\sin(2 \times 10^6 t + 30°)$ V
+  - label: B
+    md: $20\sin(2 \times 10^6 t - 60°)$ V
+  - label: C
+    md: $20\sin(2 \times 10^6 t + 30°)$ V
+  - label: D
+    md: $10\sin(2 \times 10^6 t - 60°)$ V
+    correct: true
+  solution: |
+    **Idea:** $X_C = \dfrac{1}{\omega C}$ and the capacitor voltage lags its current by 90°.
+
+    **Steps:**
+    1. $X_C = \dfrac{1}{2 \times 10^6 \times 10^{-6}} = 0.5\ \Omega$.
+    2. Peak voltage $= 20 \times 0.5 = 10$ V; phase $30° - 90° = -60°$.
+    3. $v(t) = 10\sin(2 \times 10^6 t - 60°)$ V **(D)**.
+- key: uto-2025-12
+  topic: ec6-phasors
+  sources:
+  - code: UTO-2025
+    q: '12'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is
+
+    *(Figure in words: four branches meet at one node. A current of $(3 + j4)$ A leaves the node along one branch, $(2 + j5)$ A enters along another, 2 A enters along a third, and $i(t)$ A leaves along the fourth. The currents are phasors in rms.)*
+  options:
+  - label: A
+    md: $14.14\cos(50\pi t - 45°)$ A
+  - label: B
+    md: $-11.14\cos(100\pi t + 52.15°)$ A
+  - label: C
+    md: $1.414\cos(100\pi t + 45°)$ A
+    correct: true
+  - label: D
+    md: $1.414\cos(100\pi t - 45°)$ A
+  solution: |
+    **Idea:** KCL holds for phasors: the sum of the currents entering equals the sum leaving.
+
+    **Steps:**
+    1. $(2 + j5) + 2 = (3 + j4) + I$, so $I = 1 + j1 = \sqrt2\angle 45°$ A.
+    2. $\omega = 2\pi \times 50 = 100\pi$ rad/s, so $i(t) = 1.414\cos(100\pi t + 45°)$ A **(C)** (written with the phasor magnitude as the amplitude, as the options do).
+
+    **Trap:** (A) uses $50\pi$ instead of $2\pi f = 100\pi$.
+- key: uto-2025-42
+  topic: ec6-power
+  sources:
+  - code: UTO-2025
+    q: '42'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A water boiler at home is switched on to the AC mains supplying power at 230 V and 50 Hz. The frequency of the instantaneous power consumed by the boiler is
+  options:
+  - label: A
+    md: 0 Hz
+  - label: B
+    md: 50 Hz
+  - label: C
+    md: 100 Hz
+    correct: true
+  - label: D
+    md: 200 Hz
+  solution: |
+    **Idea:** for a resistive load, $p(t) = v\,i = V_mI_m\sin^2\omega t = \dfrac{V_mI_m}{2}(1 - \cos2\omega t)$.
+
+    **Steps:** the power pulses at $2\omega$, that is $2 \times 50 = 100$ Hz **(C)**.
+
+    **Trap:** (A) is the frequency of the average power, which is constant.

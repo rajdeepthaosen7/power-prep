@@ -175,3 +175,87 @@
     **Idea:** at no load there is (almost) no load current, so copper loss is nearly zero; the core loss stays because the core is still magnetised at full voltage.
 
     **Steps:** total ≈ 600 W **(D)**.
+
+- key: uto-2025-24
+  topic: em3-efficiency
+  sources:
+  - code: UTO-2025
+    q: '24'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A 500 kVA, 3-phase transformer has iron losses of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
+  options:
+  - label: A
+    md: 50%
+  - label: B
+    md: 70.7%
+    correct: true
+  - label: C
+    md: 87.5%
+  - label: D
+    md: 141.4%
+  solution: |
+    **Idea:** efficiency is maximum when copper loss equals iron loss. Copper loss varies as the square of the load fraction $x$.
+
+    **Steps:** $x^2 \times 600 = 300$, so $x = \sqrt{0.5} = 0.707$, that is 70.7% load **(B)**.
+- key: uto-2025-60
+  topic: em3-tests
+  sources:
+  - code: UTO-2025
+    q: '60'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The power loss in the open- and short-circuit test of the transformer gives approximately
+  options:
+  - label: A
+    md: core losses and copper losses respectively
+    correct: true
+  - label: B
+    md: copper losses and core losses respectively
+  - label: C
+    md: eddy current losses and hysteresis losses respectively
+  - label: D
+    md: hysteresis losses and eddy current losses respectively
+  solution: |
+    **Idea:** the OC test runs at rated voltage with a tiny current; the SC test runs at rated current with a tiny voltage.
+
+    **Steps:** OC test: full flux, negligible current, so the wattmeter reads core loss. SC test: full current, very low flux, so it reads copper loss **(A)**.
+- key: uto-2025-70
+  topic: em3-efficiency
+  sources:
+  - code: UTO-2025
+    q: '70'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The all-day efficiency of a transformer is the ratio of
+  options:
+  - label: A
+    md: kWh output and kWh input per day
+  - label: B
+    md: kWh output and kWh input in a day
+    correct: true
+  - label: C
+    md: output power and input power
+  - label: D
+    md: input power and output power
+  solution: |
+    **Idea:** a distribution transformer's load changes through the day, so its efficiency is judged on energy, not power.
+
+    **Steps:** all-day efficiency $= \dfrac{\text{kWh output in 24 h}}{\text{kWh input in 24 h}}$ **(B)** (the key's choice of wording).
+
+    **Trap:** (C) is the ordinary (power) efficiency.

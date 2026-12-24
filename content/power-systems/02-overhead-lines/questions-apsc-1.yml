@@ -200,3 +200,31 @@
     **Idea:** Peek's formula: corona loss $\propto (f + 25)$, other things equal.
 
     **Steps:** $1 \times \dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = 0.667$ kW/phase/km **(C)**.
+
+- key: uto-2025-69
+  topic: ps2-corona
+  sources:
+  - code: UTO-2025
+    q: '69'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    Disruptive critical voltage will
+  options:
+  - label: A
+    md: increase if the moisture content in the air increases
+  - label: B
+    md: increase if the moisture content in the air decreases
+  - label: C
+    md: decrease if the moisture content in the air increases
+    correct: true
+  - label: D
+    md: decrease if the moisture content in the air decreases
+  solution: |
+    **Idea:** moist air breaks down more easily than dry air, so corona starts at a lower voltage.
+
+    **Steps:** more moisture lowers the disruptive critical voltage **(C)**. That is why corona loss is much higher in rain and fog.

@@ -23163,6 +23163,48 @@ Each straight piece goes from −6 to +6: $\dfrac{36 - 36 + 36}{3} = 12$; RMS $=
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-system-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-eigen';
+  SELECT id INTO qid FROM question WHERE content_key = 'uto-2025-19';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('UTO-2025', '19')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'A system has a transfer function $H(s) = \dfrac{1}{s + 2}$. What will be the steady-state response for the input $v(t) = \sin 2t$?', 'A system has a transfer function $H(s) = \dfrac{1}{s + 2}$. What will be the steady-state response for the input $v(t) = \sin 2t$?
+', '**Idea:** a sinusoid of frequency $\omega$ comes out of a stable LTI system scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+
+**Steps:**
+1. $H(j2) = \dfrac{1}{2 + j2}$: $|H| = \dfrac{1}{2\sqrt2}$, $\angle H = -\tan^{-1}1 = -45°$.
+2. Output $= \dfrac{1}{2\sqrt2}\sin(2t - 45°)$ **(D)**.
+
+**Trap:** a pole gives a phase lag, so (A) and (C) with $+45°$ are wrong.
+', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-19', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system has a transfer function $H(s) = \dfrac{1}{s + 2}$. What will be the steady-state response for the input $v(t) = \sin 2t$?'), stem_md = 'A system has a transfer function $H(s) = \dfrac{1}{s + 2}$. What will be the steady-state response for the input $v(t) = \sin 2t$?
+', solution_md = '**Idea:** a sinusoid of frequency $\omega$ comes out of a stable LTI system scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+
+**Steps:**
+1. $H(j2) = \dfrac{1}{2 + j2}$: $|H| = \dfrac{1}{2\sqrt2}$, $\angle H = -\tan^{-1}1 = -45°$.
+2. Output $= \dfrac{1}{2\sqrt2}\sin(2t - 45°)$ **(D)**.
+
+**Trap:** a pole gives a phase lag, so (A) and (C) with $+45°$ are wrong.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('19');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$\dfrac{1}{\sqrt2}\sin(2t + 45°)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sqrt2\sin(2t - 45°)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{2\sqrt2}\sin(2t + 45°)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{2\sqrt2}\sin(2t - 45°)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg2-eigen');
+  SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'sg2-convolution';
   SELECT id INTO qid FROM question WHERE content_key = 'gate-2013-6';
   IF qid IS NULL THEN
@@ -25750,8 +25792,8 @@ Assuming zero initial conditions, the response $y(t)$ of the above system for th
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('18');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '−3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$-\dfrac{2}{3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−13', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;

@@ -163,6 +163,7 @@ questions:
       **Answer: (B) Brushless dc motor.**
   - n: 8
     marks: 1
+    also: [{code: UTO-2025, q: "29", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: em6-single-phase
@@ -884,6 +885,7 @@ questions:
       **Answer: (B) 1.018.**
   - n: 60
     marks: 2
+    also: [{code: UTO-2025, q: "28", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ps1-hydro-plants

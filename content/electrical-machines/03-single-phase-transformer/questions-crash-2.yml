@@ -51,9 +51,9 @@
   - label: B
     md: be in phase with the core flux
   - label: C
-    md: lead the core flux by 90°
+    md: be out of phase with the core flux
   - label: D
-    md: be in anti-phase with the core flux
+    md: be independent of the core flux
   solution: |
     **Idea:** $e = -N\dfrac{d\phi}{dt}$. With $\phi = \phi_m\sin\omega t$, $e = -N\omega\phi_m\cos\omega t = N\omega\phi_m\sin(\omega t - 90^\circ)$.
 

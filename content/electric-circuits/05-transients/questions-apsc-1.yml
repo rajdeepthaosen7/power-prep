@@ -64,3 +64,36 @@
     **Steps:** the 100 V divides between the two 10 Ω resistors; the capacitor sits across the second one: $V_C = 100 \times \dfrac{10}{10 + 10} = 50$ V **(B)**.
 
     **Trap:** (A) forgets the parallel 10 Ω; (D) is the voltage at $t = 0^+$.
+
+- key: uto-2025-95
+  topic: ec5-first-order
+  sources:
+  - code: UTO-2025
+    q: '95'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    In a series $R$-$L$ circuit, $R = 2\ \Omega$, $L = 10$ H. A DC voltage of magnitude 100 V is applied across the circuit. The value of current after 5 seconds of switching on is
+  options:
+  - label: A
+    md: 30.45 A
+  - label: B
+    md: 31.482 A
+    correct: true
+  - label: C
+    md: 25.25 A
+  - label: D
+    md: 41.482 A
+  solution: |
+    **Idea:** $i(t) = \dfrac{V}{R}\left(1 - e^{-t/\tau}\right)$ with $\tau = \dfrac{L}{R}$.
+
+    **Steps:**
+    1. $\tau = 10/2 = 5$ s and the final current is $100/2 = 50$ A.
+    2. At $t = 5$ s (one time constant): $i = 50(1 - e^{-1}) = 50 \times 0.632 = 31.6$ A.
+    3. The nearest option is 31.482 A **(B)**.
+
+    **Official key:** the provisional key gives (A) 30.45 A. One time constant always gives 63.2% of the final value, 31.6 A, so we keep (B), the closest option.

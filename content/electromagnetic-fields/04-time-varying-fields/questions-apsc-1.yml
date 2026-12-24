@@ -28,3 +28,31 @@
     **Idea:** (A) is Gauss's law. (B) and (C) are Faraday's law in its form for static fields, $\nabla\times\vec E = -\partial\vec B/\partial t = 0$, written once in point form and once in integral form. For electrostatics all three are Maxwell's equations **(D)**.
 
     **Note:** for time-varying fields, (B) and (C) become $\nabla\times\vec E = -\partial\vec B/\partial t$.
+
+- key: uto-2025-85
+  topic: ef4-waves
+  sources:
+  - code: UTO-2025
+    q: '85'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: OFFICIAL_KEY
+  stem: |
+    When electromagnetic waves are reflected at an angle from a wall, their wavelength along the wall is
+  options:
+  - label: A
+    md: greater than the actual direction of propagation
+    correct: true
+  - label: B
+    md: the same as in free space
+  - label: C
+    md: the same as the wavelength perpendicular to the wall
+  - label: D
+    md: shortened because of Doppler effect
+  solution: |
+    **Idea:** a wave travelling at angle $\theta$ to the wall repeats along the wall every $\dfrac{\lambda}{\cos\theta}$, which is longer than $\lambda$ (the same reason a waveguide's guide wavelength is longer than the free-space wavelength).
+
+    **Steps:** so the wavelength measured along the wall is greater than the wavelength in the actual direction of travel **(A)**.

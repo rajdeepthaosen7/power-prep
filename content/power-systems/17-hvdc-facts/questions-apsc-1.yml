@@ -26,3 +26,31 @@
     correct: true
   solution: |
     **Idea:** in HVDC only the **transmission** link is DC. Power is generated as AC, turned into DC by a rectifier at the sending end, sent over the line, and turned back to AC by an inverter, so it is distributed as AC **(D)**.
+
+- key: uto-2025-38
+  topic: ps17-hvdc
+  sources:
+  - code: UTO-2025
+    q: '38'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    High-voltage DC transmission is mainly used for
+  options:
+  - label: A
+    md: bulk power transmission over long distance
+    correct: true
+  - label: B
+    md: interconnecting two systems with same nominal frequency
+  - label: C
+    md: eliminating reactive power requirement in the operation
+  - label: D
+    md: minimizing harmonics at the converter stations
+  solution: |
+    **Idea:** an HVDC line costs less per km than an AC line (two conductors, no reactive power, no stability limit), but its converter stations are costly.
+
+    **Steps:** beyond the break-even distance, HVDC wins for bulk power over long distances **(A)**. Converters actually need reactive power and make harmonics, so (C) and (D) are wrong.

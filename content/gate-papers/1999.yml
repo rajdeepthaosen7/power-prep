@@ -508,6 +508,7 @@ questions:
       **Answer: (A).**
   - n: "2.16"
     marks: 2
+    also: [{code: UTO-2025, q: "22", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: em2-motor

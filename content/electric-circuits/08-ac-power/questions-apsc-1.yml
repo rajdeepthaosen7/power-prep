@@ -89,3 +89,60 @@
     **Idea:** $P = \dfrac{V_mI_m}{2}\cos\phi$, with $\phi$ the angle between $v$ and $i$.
 
     **Steps:** $\phi = 60°$; $P = \dfrac{10 \times 10}{2} \times 0.5 = 25$ W **(C)**.
+
+- key: uto-2025-13
+  topic: ec8-power
+  sources:
+  - code: UTO-2025
+    q: '13'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The voltage and current in a circuit element are given as $v(t) = 120\cos(100t + 30°)$ V and $i(t) = 10\cos(100t + 15°)$ A. The average power absorbed by the element is
+  options:
+  - label: A
+    md: 600 W
+  - label: B
+    md: 579.55 W
+    correct: true
+  - label: C
+    md: 519.61 W
+  - label: D
+    md: 424.26 W
+  solution: |
+    **Idea:** $P = \dfrac{V_mI_m}{2}\cos(\theta_v - \theta_i)$.
+
+    **Steps:** $P = \dfrac{120 \times 10}{2}\cos(30° - 15°) = 600 \times 0.9659 = 579.55$ W **(B)**.
+
+    **Trap:** (A) forgets the phase angle.
+- key: uto-2025-14
+  topic: ec8-power
+  sources:
+  - code: UTO-2025
+    q: '14'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A load takes 80 kW power at a power factor of 0.8 lagging. The values of apparent power and reactive power are
+  options:
+  - label: A
+    md: 64 kVA, 48 kVAR
+  - label: B
+    md: 100 kVA, 48 kVAR
+  - label: C
+    md: 100 kVA, 60 kVAR
+    correct: true
+  - label: D
+    md: 64 kVA, 60 kVAR
+  solution: |
+    **Idea:** $S = \dfrac{P}{\cos\phi}$ and $Q = S\sin\phi$.
+
+    **Steps:** $S = \dfrac{80}{0.8} = 100$ kVA; $\sin\phi = 0.6$, so $Q = 60$ kVAR **(C)**.

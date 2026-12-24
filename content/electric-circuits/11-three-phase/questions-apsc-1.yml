@@ -116,3 +116,62 @@
     **Idea:** in delta each resistor gets the line voltage, $\sqrt3$ times its star voltage, so each takes 3 times the power.
 
     **Steps:** $4 \times 3 = 12$ kW **(D)**.
+
+- key: uto-2025-15
+  topic: ec11-balanced
+  sources:
+  - code: UTO-2025
+    q: '15'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A 3-phase star-connected balanced circuit with load impedance $Z = (12 + j5)\ \Omega$ is connected to a line voltage of 400 V. The magnitudes of phase current and line current respectively are
+  options:
+  - label: A
+    md: 17.76 A, 30.76 A
+  - label: B
+    md: 10.25 A, 10.25 A
+  - label: C
+    md: 10.25 A, 17.76 A
+  - label: D
+    md: 17.76 A, 17.76 A
+    correct: true
+  solution: |
+    **Idea:** in star, $V_{ph} = V_L/\sqrt3$ and $I_L = I_{ph}$.
+
+    **Steps:**
+    1. $|Z| = \sqrt{12^2 + 5^2} = 13\ \Omega$; $V_{ph} = 400/\sqrt3 = 230.9$ V.
+    2. $I_{ph} = 230.9/13 = 17.76$ A $= I_L$ **(D)**.
+
+    **Trap:** (A) multiplies by $\sqrt3$, which is the delta rule.
+- key: uto-2025-57
+  topic: ec11-balanced
+  sources:
+  - code: UTO-2025
+    q: '57'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    The total active power $P$ measured in a 3-phase $\Delta$-connected load is given by
+  options:
+  - label: A
+    md: $P = \sqrt3 VI\cos\phi$
+    correct: true
+  - label: B
+    md: $P = 3VI\cos\phi$
+  - label: C
+    md: $P = VI\cos\phi$
+  - label: D
+    md: $P = \sqrt3 VI\sin\phi$
+  solution: |
+    **Idea:** with line values $V$ and $I$, $P = 3V_{ph}I_{ph}\cos\phi$ becomes $\sqrt3 V_LI_L\cos\phi$ for both star and delta.
+
+    **Steps:** $P = \sqrt3 VI\cos\phi$ **(A)**. (D) is the reactive power.

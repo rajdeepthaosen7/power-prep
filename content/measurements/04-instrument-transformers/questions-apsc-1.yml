@@ -1,0 +1,30 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: uto-2025-64
+  topic: me4-ct
+  sources:
+  - code: UTO-2025
+    q: '64'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    When current is flowing through the primary of a current transformer, what will happen if the secondary is open circuited?
+  options:
+  - label: A
+    md: High current in the secondary circuit
+  - label: B
+    md: Very high voltage is induced in the secondary
+    correct: true
+  - label: C
+    md: There will be a very weak flux density in the core
+  - label: D
+    md: The transformer will burn immediately
+  solution: |
+    **Idea:** the CT primary current is fixed by the line. Normally the secondary's ampere-turns cancel almost all of it. With the secondary open, nothing cancels it and the whole primary mmf magnetises the core.
+
+    **Steps:** the flux rises to saturation and a very high voltage is induced in the many-turn secondary **(B)**, dangerous to people and the insulation. So a CT secondary is always shorted before the meter is removed.

@@ -1,0 +1,34 @@
+# APSC papers: questions of this chapter that no GATE question here already holds.
+# status: OFFICIAL_KEY = agrees with the official key printed with the paper; REVIEWED = we differ from the official
+# key (the solution says why); UNVERIFIED = solved by us, no official key in hand.
+- key: uto-2025-19
+  topic: sg2-eigen
+  sources:
+  - code: UTO-2025
+    q: '19'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A system has a transfer function $H(s) = \dfrac{1}{s + 2}$. What will be the steady-state response for the input $v(t) = \sin 2t$?
+  options:
+  - label: A
+    md: $\dfrac{1}{\sqrt2}\sin(2t + 45°)$
+  - label: B
+    md: $\sqrt2\sin(2t - 45°)$
+  - label: C
+    md: $\dfrac{1}{2\sqrt2}\sin(2t + 45°)$
+  - label: D
+    md: $\dfrac{1}{2\sqrt2}\sin(2t - 45°)$
+    correct: true
+  solution: |
+    **Idea:** a sinusoid of frequency $\omega$ comes out of a stable LTI system scaled by $|H(j\omega)|$ and shifted by $\angle H(j\omega)$.
+
+    **Steps:**
+    1. $H(j2) = \dfrac{1}{2 + j2}$: $|H| = \dfrac{1}{2\sqrt2}$, $\angle H = -\tan^{-1}1 = -45°$.
+    2. Output $= \dfrac{1}{2\sqrt2}\sin(2t - 45°)$ **(D)**.
+
+    **Trap:** a pole gives a phase lag, so (A) and (C) with $+45°$ are wrong.

@@ -148,3 +148,31 @@
     md: neither a torque nor a force
   solution: |
     **Idea:** the needle is a dipole. In a uniform field its N pole is pulled one way and its S pole equally the other way: the forces cancel (no net force) but they form a couple that turns it into line with the field **(C)**.
+
+- key: uto-2025-20
+  topic: ef3-biot-savart
+  sources:
+  - code: UTO-2025
+    q: '20'
+    marks: 1
+    primary: true
+  type: MCQ
+  nature: NUMERICAL
+  difficulty: 1
+  status: OFFICIAL_KEY
+  stem: |
+    A long straight wire along the $z$-axis carries a current of $I = 10$ A in the $+a_z$ direction. The magnetic field density, 5 cm from the wire, will be
+  options:
+  - label: A
+    md: $4 \times 10^{-5}$ Wb/m$^2$
+    correct: true
+  - label: B
+    md: $2 \times 10^{-5}$ Wb/m$^2$
+  - label: C
+    md: $(100/\pi) \times 10^{-5}$ Wb/m$^2$
+  - label: D
+    md: $8 \times 10^{-5}$ Wb/m$^2$
+  solution: |
+    **Idea:** for a long straight wire, $B = \dfrac{\mu_0I}{2\pi r}$.
+
+    **Steps:** $B = \dfrac{4\pi \times 10^{-7} \times 10}{2\pi \times 0.05} = 4 \times 10^{-5}$ Wb/m² **(A)**.

@@ -295,22 +295,3 @@
     **Trap:** halving for "half-wave" (16.3): the peak current is set by the peak voltage.
 
     **Answer: 32.5.** *(Our solution.)*
-
-- key: uto-2025-73
-  topic: pe2-single-phase
-  sources: [{code: UTO-2025, q: "73"}]
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Arc-back is a phenomenon that occurs in
-  options:
-    - {label: A, md: "cells"}
-    - {label: B, md: "oil transformers"}
-    - {label: C, md: "mercury arc rectifiers", correct: true}
-    - {label: D, md: "oil cylinders"}
-  solution: |
-    **Idea used:** see *Single-phase diode rectifiers → Mercury arc rectifiers and arc-back*. Arc-back is the fault in which the arc of a mercury arc rectifier conducts in the reverse direction, from the cathode to an anode.
-
-    **Answer: (C).** *(Our solution.)*

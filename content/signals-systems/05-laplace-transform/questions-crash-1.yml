@@ -462,9 +462,9 @@
     md: '1'
     correct: true
   - label: B
-    md: −3
+    md: $-\dfrac{2}{3}$
   - label: C
-    md: −1
+    md: −13
   - label: D
     md: '0'
   solution: |

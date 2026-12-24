@@ -486,9 +486,6 @@
     q: '75'
     marks: 1.5
     primary: true
-  - code: UTO-2025
-    q: '61'
-    marks: 1
   type: MCQ
   nature: THEORY
   difficulty: 1
@@ -898,7 +895,7 @@
   - label: C
     md: avoid interference of armature flux with main flux
   - label: D
-    md: increase the speed of the machine
+    md: reduce the demagnetizing effect of armature reaction
   solution: |
     **Idea:** Interpoles sit between main poles and carry armature current.
 
