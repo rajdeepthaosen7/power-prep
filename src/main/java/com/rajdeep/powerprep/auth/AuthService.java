@@ -30,11 +30,17 @@ public class AuthService {
             throw new UnauthorizedException("Google sign-in could not be verified");
         }
         AppUser u = users.upsertSignedIn(who, isAdminEmail(who.email()));
-        return new Login(tokens.issue(u), UserView.of(u));
+        return new Login(tokens.issue(u), UserView.of(u, isAdminEmail(u.email())));
     }
 
     public UserView me(long userId) {
-        return users.findById(userId).map(UserView::of).orElseThrow(() -> new UnauthorizedException("sign in first"));
+        return users.findById(userId).map(u -> UserView.of(u, isAdminEmail(u.email())))
+            .orElseThrow(() -> new UnauthorizedException("sign in first"));
+    }
+
+    /** The owner's account (ADMIN_EMAIL). Another user made an admin is not the owner. */
+    public boolean isOwner(long userId) {
+        return users.findById(userId).map(u -> isAdminEmail(u.email())).orElse(false);
     }
 
     private boolean isAdminEmail(String email) {
