@@ -195,7 +195,7 @@
 
     ![Diode model, clipper circuit and four output waveforms](fig:q-gate2008-08)
 
-    (In words: forward biased, the diode is a 0.7 V cell in series with $R_f$; reverse biased, it is an open switch. In the
+    (In words: forward biased, the diode is a 0.7 V cell in series with $R_d$; reverse biased, it is an open switch. In the
     clipper, a source $10\sin\omega t$ feeds, through a series 10 kΩ, an output across a 10 kΩ load. A diode in series with a
     5 V cell is also connected across the output.)
 
@@ -238,8 +238,8 @@
 
     ![Circuit](fig:q-gate2010-22)
 
-    (In words: a node X is fed from a 10 V source through a diode pointing into X, and from a 15 V source through a diode
-    pointing towards X in series with 10 kΩ. From X two 10 kΩ resistors in series go to ground; $V_o$ is their middle point.)
+    (In words: a node X is fed from a 10 V source through a diode pointing into X, and from a 15 V cell through a diode
+    pointing towards X in series with 10 kΩ. As printed, the 15 V cell has its long plate, the +, at the bottom. From X two 10 kΩ resistors in series go to ground; $V_o$ is their middle point.)
   options:
   - label: A
     md: 4 V
@@ -251,13 +251,14 @@
   - label: D
     md: 12.12 V
   solution: |
-    **Idea:** Assume one diode is off, solve, then check the assumption.
+    **Idea:** the long plate of a cell is its +. A diode conducts only when its anode is pulled above its cathode, so first see which cell can push current through its diode.
 
     **Steps:**
-    1. Assume the 10 V diode is off. The 15 V source drives 10 kΩ + 20 kΩ: $I = \dfrac{15}{30\text{ k}} = 0.5$ mA.
-    2. Node X: $V_X = 0.5\text{ mA} \times 20\text{ k} = 10$ V.
-    3. Check the 10 V diode: anode 10 V, cathode 10 V → zero voltage across it, so it does not conduct (assumption holds).
-    4. $V_o = V_X/2 = $ **5 V**.
+    1. The 10 V cell has its + at the top. It pushes current through the left diode into X, so this diode conducts and $V_X = 10$ V.
+    2. The 15 V cell is printed with its + at the bottom, on the ground wire. Its top is at $-15$ V, so the right diode has $-15$ V on its anode side and is off. No current comes from that side.
+    3. $V_o$ is the middle of two equal resistors from X to ground: $V_o = V_X/2 = $ **5 V**.
+
+    **If the 15 V cell were turned round:** it would push $\dfrac{15}{10 + 20} = 0.5$ mA through 10 kΩ + 20 kΩ, which again gives $V_X = 0.5 \times 20 = 10$ V. The answer stays 5 V.
 
     **Trap:** Letting the 15 V source drive X straight to 15 V and halving it to 7.5 V; the 10 kΩ series resistor drops 5 V.
 
