@@ -1,0 +1,8 @@
+title: "Mock report: every mock and every result on one page"
+lines:
+  - A plain page that lists every mock on the portal, every try with its score, and your weak subjects, chapters and topics. It is written for Claude to read, so it can answer your questions about mocks quickly.
+  - Tries that were opened and left nearly blank are marked, and do not count in averages. You see only your own results.
+links:
+  - page: /mock-report
+    label: Mock report
+web_prs: [61]

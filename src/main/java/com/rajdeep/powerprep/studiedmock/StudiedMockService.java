@@ -59,6 +59,9 @@ public class StudiedMockService {
         return Collections.unmodifiableMap(m);
     }
 
+    /** Questions in the APGCL-pattern full mock. */
+    public static final int APGCL_QUESTIONS = APGCL_2023.values().stream().mapToInt(Integer::intValue).sum();
+
     /** A wrong-answers sprint asks at most this many (the whole retest list when it is smaller). */
     static final int SPRINT_MAX = 150;
 

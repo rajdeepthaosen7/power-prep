@@ -1,0 +1,25 @@
+package com.rajdeep.powerprep.mockreport;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.List;
+
+interface MockReportRepository {
+    /** Every published test for everyone, and the user's own ones. */
+    List<TestRow> tests(long userId);
+
+    /** The user's tries, oldest first. */
+    List<TryRow> tries(long userId);
+
+    /** The questions of each try, counted by topic. */
+    List<TopicRow> topics(long userId);
+
+    record TestRow(int id, Integer num, String code, String title, String kind, String variant, Integer durationMin, boolean own,
+                   String subject, Integer chapterNo, String chapter, int questions) {}
+
+    record TryRow(long id, int testId, String status, Instant startedAt, Instant submittedAt, BigDecimal score, BigDecimal maxScore,
+                  Integer nCorrect, Integer nWrong, Integer nBlank, Long timeMs, String mode, String style, int answersSaved) {}
+
+    /** {@code subject} is the part (English, GK, ...) for Paper II. */
+    record TopicRow(long tryId, String subject, String chapter, String topic, int total, int correct, int wrong, int guessed) {}
+}
