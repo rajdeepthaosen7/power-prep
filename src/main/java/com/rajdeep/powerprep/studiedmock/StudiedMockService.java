@@ -1,6 +1,7 @@
 package com.rajdeep.powerprep.studiedmock;
 
 import com.rajdeep.powerprep.common.error.BadRequestException;
+import com.rajdeep.powerprep.common.error.NotFoundException;
 import com.rajdeep.powerprep.mocktest.MockTestService;
 import com.rajdeep.powerprep.mocktest.StartedTest;
 import com.rajdeep.powerprep.mocktest.TestMode;
@@ -27,8 +28,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class StudiedMockService {
     private static final int TITLE_CHAPTERS = 4;
-    /** The two sections of a full mock, each with its own score. */
-    static final String PAPER_ONE = "Paper I", GENERAL_STUDIES = "General Studies";
+    /** The electrical section of the few mocks that also had General Studies questions (made on 25 December 2026 only). */
+    static final String PAPER_ONE = "Paper I";
 
     private final StudiedMockRepository repo;
     private final MockTestService tests;
@@ -38,8 +39,8 @@ public class StudiedMockService {
         this.tests = tests;
     }
 
-    /** Questions of a full and of a half APGCL-pattern mock, General Studies included (a mock may have a few fewer). */
-    public static final int APGCL_QUESTIONS = 120, APGCL_HALF_QUESTIONS = 60;
+    /** Questions of a full and of a half APGCL-pattern mock, Paper I or Paper II (a mock may have a few fewer). */
+    public static final int APGCL_QUESTIONS = 100, APGCL_HALF_QUESTIONS = 50;
 
     /** A wrong-answers sprint asks at most this many (the whole retest list when it is smaller). */
     static final int SPRINT_MAX = 150;
@@ -65,30 +66,58 @@ public class StudiedMockService {
 
     /**
      * APGCL-pattern mock (owner, 21 and 25 Dec 2026): about 100 likely past questions in the subject, source and level mix
-     * of APGCL 2023 ({@link ApgclMockPicker}), then 20 General Studies ones as a section of their own ({@link GsMix}).
-     * {@code half}: the weeknight one, about 50 and 10.
+     * of APGCL 2023 ({@link ApgclMockPicker}). Electrical only: General Studies is a mock of its own ({@link #startGsMock}).
+     * {@code half}: about 50.
      */
     @Transactional
     public StartedTest startApgclMock(long userId, boolean half, String mode, String style) {
         SecureRandom random = new SecureRandom();
         List<Integer> picked = ApgclMockPicker.pick(repo.apgclCandidates(userId), half, random);
         if (picked.isEmpty()) throw new BadRequestException("No past questions are written yet.");
-        List<Integer> gs = GsMix.pick(repo.gsCandidates(userId), half, random);
-        String title = "APGCL-pattern " + (half ? "half" : "full") + " mock (" + picked.size() + " Q"
-            + (gs.isEmpty() ? "" : " + " + gs.size() + " GS") + ")";
+        String title = "APGCL-pattern " + (half ? "half" : "full") + " mock (" + picked.size() + " Q)";
         String description = "Set as an APSC examiner would: short four-option past questions on topics the APSC electrical papers "
             + "have asked, with the subjects, sources (43% GATE 1992-2006, 33% newer GATE, 24% past APSC papers) and level of "
-            + "APGCL 2023. Untried questions first. It is a judgement from past papers, not a promise. The General Studies questions "
-            + "at the end have their own score: emotional intelligence, easy reasoning, English and GK. The real paper gives "
+            + "APGCL 2023. Untried questions first. It is a judgement from past papers, not a promise. The real paper gives "
             + "1.5 marks a question and cuts a quarter for a wrong one.";
-        return startOwn(userId, half ? "apgcl-half" : "apgcl",
-            List.of(new Section(PAPER_ONE, picked), new Section(GENERAL_STUDIES, gs)), title, description, mode, style);
+        return startOwn(userId, half ? "apgcl-half" : "apgcl", List.of(new Section(null, picked)), title, description, mode, style);
+    }
+
+    /** Paper II mock in the shape of APGCL 2023 (owner, 25 Dec 2026: a General Studies mock at 9 PM): {@link GsMix}. */
+    @Transactional
+    public StartedTest startGsMock(long userId, boolean half, String mode, String style) {
+        List<Section> sections = GsMix.pick(repo.gsCandidates(userId), half, new SecureRandom());
+        if (sections.isEmpty()) throw new BadRequestException("No General Studies questions are written yet.");
+        int n = sections.stream().mapToInt(s -> s.questionIds().size()).sum();
+        String title = "Paper II (GS) APGCL-pattern " + (half ? "half" : "full") + " mock (" + n + " Q)";
+        String description = "The four parts of APGCL 2023 Paper II in equal shares: English, aptitude and reasoning, emotional "
+            + "intelligence, GK. Past APSC questions and ours on the topics APSC asked, untried ones first, none of them hard. The past "
+            + "emotional intelligence questions come back on purpose, to learn them by heart.";
+        return startOwn(userId, half ? "gs-half" : "gs", sections, title, description, mode, style);
+    }
+
+    /**
+     * The mistakes of one submitted test again (owner, 25 Dec 2026: "then also solve the mistakes I have done"): what was
+     * wrong or left blank, in the test's order. One set per attempt, so pressing it again carries on or repeats the same set.
+     */
+    @Transactional
+    public StartedTest startMistakes(long userId, long attemptId, String mode, String style) {
+        String of = repo.submittedTitle(userId, attemptId);
+        if (of == null) throw new NotFoundException("no finished test with this number");
+        List<Integer> ids = repo.mistakesOf(userId, attemptId);
+        if (ids.isEmpty()) throw new BadRequestException("Nothing was wrong or left blank in this test.");
+        String code = JdbcStudiedMockRepository.CODE_PREFIX + userId + ":fix:" + attemptId;
+        return startCoded(userId, code, List.of(new Section(null, ids)), "Mistakes again (" + ids.size() + " Q): " + of,
+            "What you got wrong or left blank in that test.", mode, style);
     }
 
     private StartedTest startOwn(long userId, String kind, List<Section> sections, String title, String description,
                                  String mode, String style) {
         List<Integer> all = sections.stream().flatMap(s -> s.questionIds().stream()).toList();
         String code = JdbcStudiedMockRepository.CODE_PREFIX + userId + ":" + kind + ":" + hash(all);
+        return startCoded(userId, code, sections, title, description, mode, style);
+    }
+
+    private StartedTest startCoded(long userId, String code, List<Section> sections, String title, String description, String mode, String style) {
         Integer existing = repo.testIdByCode(code);
         int testId = existing != null ? existing : repo.createTest(code, title, description, userId, sections);
         return tests.start(userId, testId, TestMode.parseOrTest(mode), TestStyle.parseOrApsc(style));

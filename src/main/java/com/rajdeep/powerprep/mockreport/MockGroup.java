@@ -3,16 +3,19 @@ package com.rajdeep.powerprep.mockreport;
 /** The kinds of mock on the portal, told apart by test kind and code. {@code fullLength}: counts as a full mock. */
 public enum MockGroup {
     FULL_PAPER_1("Paper I full mock (Electrical)", true,
-        "Made new on every press: 100 electrical questions, then 20 General Studies ones, 144 minutes. The electrical part is set as an APSC examiner would: only short past questions on topics the APSC papers have asked, in the subject, source and level mix of APGCL 2023, untried ones first. Scores here are out of all 120; the result page also gives the electrical part alone. Tries of 100 questions were made before the change of 25 December 2026 and have no General Studies. It is one mock you can take again and again, so a plain count of ready tests misses it."),
+        "Made new on every press: 100 electrical questions, 120 minutes. It is set as an APSC examiner would: only short past questions on topics the APSC papers have asked, in the subject, source and level mix of APGCL 2023, untried ones first. A try of 120 questions was made on 25 December 2026 and also has 20 General Studies ones in its score; the result page gives its electrical part alone. It is one mock you can take again and again, so a plain count of ready tests misses it."),
     HALF_PAPER_1("Paper I half mock (Electrical)", false,
-        "The same mock at half size, for weeknights: 50 electrical and 10 General Studies questions, 72 minutes, new on every press. Not counted as a full mock."),
-    FULL_PAPER_2("Paper II full mocks (GS and English)", true, "Ready-made, one for each exam: 100 questions, 2 hours."),
+        "The same mock at half size, for office days: 50 electrical questions, 60 minutes, new on every press. Not counted as a full mock."),
+    FULL_PAPER_2("Paper II full mocks (GS and English)", true,
+        "100 questions, 2 hours. Three are ready-made, one for each exam (the APDCL one is 75 English and 25 GK, unlike APGCL). One more is made new on every press in the shape of APGCL 2023, 25 questions from each of its four parts."),
+    HALF_PAPER_2("Paper II half mock (GS and English)", false,
+        "Made new on every press, for 9 PM on office days: 50 questions, 60 minutes, the four parts of the APGCL paper in equal shares. The past emotional intelligence questions come back on purpose. Not counted as a full mock."),
     PAPER_2_PAST("Paper II past papers, 2023", false, "Real APSC papers. A paper with fewer than 100 questions here is incomplete. Not counted as full mocks."),
     ROUND("Mixed electrical rounds", false, "Short sets of all the electrical subjects mixed (the crash course and revision rounds). Not full length."),
     PAPER_2_TOPIC("Paper II single-topic sets", false, "One part of Paper II at a time. Not full length."),
     CHAPTER("Chapter mocks", false, "One chapter at a time: past questions, fresh questions, or both mixed."),
     OWN_SET("Sets made on press", false,
-        "Made by the user: mocks from studied chapters, wrong-answers sprints and past-question sets or papers. Listed only once started.");
+        "Made by the user: mocks from studied chapters, wrong-answers sprints, the mistakes of one mock again (title \"Mistakes again\", so a high score there is normal) and past-question sets or papers. Listed only once started.");
 
     private final String label;
     private final boolean fullLength;
@@ -30,7 +33,13 @@ public enum MockGroup {
 
     /** {@code kind} and {@code code} of a row of the test table; {@code own}: the test belongs to one user. */
     static MockGroup of(String kind, String code, boolean own) {
-        if (own) return code.matches("own:\\d+:apgcl:.*") ? FULL_PAPER_1 : code.matches("own:\\d+:apgcl-half:.*") ? HALF_PAPER_1 : OWN_SET;
+        if (own) return switch (code.split(":", 4).length < 4 ? "" : code.split(":", 4)[2]) {
+            case "apgcl" -> FULL_PAPER_1;
+            case "apgcl-half" -> HALF_PAPER_1;
+            case "gs" -> FULL_PAPER_2;
+            case "gs-half" -> HALF_PAPER_2;
+            default -> OWN_SET;
+        };
         return switch (kind) {
             case "CHAPTER", "TOPIC" -> CHAPTER;
             case "PYQ_PAPER" -> PAPER_2_PAST;

@@ -44,18 +44,32 @@ class MockReportServiceTest {
         assertEquals(MockGroup.PAPER_2_PAST, MockGroup.of("PYQ_PAPER", "gs-paper-apgcl-2023", false));
         assertEquals(MockGroup.CHAPTER, MockGroup.of("CHAPTER", "ec-ch1-mock-pyq", false));
         assertEquals(MockGroup.HALF_PAPER_1, MockGroup.of("PYQ_SET", "own:1:apgcl-half:aa", true));
+        assertEquals(MockGroup.FULL_PAPER_2, MockGroup.of("PYQ_SET", "own:1:gs:aa", true));
+        assertEquals(MockGroup.HALF_PAPER_2, MockGroup.of("PYQ_SET", "own:1:gs-half:aa", true));
+        assertEquals(MockGroup.OWN_SET, MockGroup.of("PYQ_SET", "own:1:fix:12", true));
     }
 
     @Test
-    void paperOneMockIsCountedBeforeItIsEverMade() {
+    void mocksMadeOnPressAreCountedBeforeTheyAreEverMade() {
         MockReport r = MockReportService.build(NOW, List.of(test(1, "gs-model-apgcl", "MOCK", false, 100)), List.of(), List.of());
-        assertEquals(2, r.totals().fullMocks());
+        assertEquals(3, r.totals().fullMocks());
         assertEquals(0, r.totals().fullMocksFinished());
         assertEquals(1, r.totals().readyMade());
         assertNull(r.mocks().get(0).testId());
-        assertEquals(120, r.mocks().get(0).questions());
-        assertEquals(144, r.mocks().get(0).minutes());
-        assertEquals(MockGroup.HALF_PAPER_1, r.mocks().stream().filter(m -> m.questions() == 60).findFirst().orElseThrow().group());
+        assertEquals(100, r.mocks().get(0).questions());
+        assertEquals(120, r.mocks().get(0).minutes());
+        assertEquals(List.of(MockGroup.HALF_PAPER_1, MockGroup.HALF_PAPER_2),
+            r.mocks().stream().filter(m -> m.questions() == 50).map(MockReport.Mock::group).toList());
+    }
+
+    @Test
+    void readyMadeAndMadePaperTwoMocksKeepTheirOwnTries() {
+        List<TestRow> tests = List.of(test(1, "gs-model-apgcl", "MOCK", false, 100), test(2, "own:1:gs:aa", "PYQ_SET", true, 100));
+        MockReport r = MockReportService.build(NOW, tests,
+            List.of(submitted(1, 1, 60, 20, 20, "55", "100", "TEST"), submitted(2, 2, 70, 20, 10, "65", "100", "TEST")), List.of());
+        List<MockReport.Mock> gs = r.mocks().stream().filter(m -> m.group() == MockGroup.FULL_PAPER_2).toList();
+        assertEquals(List.of(List.of(2L), List.of(1L)), gs.stream().map(MockReport.Mock::tryIds).toList());
+        assertEquals(2, r.groups().get(MockGroup.FULL_PAPER_2.ordinal()).finished());
     }
 
     @Test

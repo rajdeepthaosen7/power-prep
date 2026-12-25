@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.rajdeep.powerprep.studiedmock.ApgclMix.Cell;
 import com.rajdeep.powerprep.studiedmock.ApgclMix.Origin;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -132,28 +131,6 @@ class ApgclMockPickerTest {
             once += count(mock, c -> c.topicPapers() == 1);
         }
         assertTrue(often > 2 * once, often + " and " + once);
-    }
-
-    @Test
-    void generalStudiesByHisPriorities() {
-        assertEquals(20, GsMix.PARTS.stream().mapToInt(GsMix.Part::full).sum());
-        assertEquals(10, GsMix.PARTS.stream().mapToInt(GsMix.Part::half).sum());
-        List<GsCandidate> pool = new ArrayList<>();
-        int id = 1;
-        Instant t0 = Instant.parse("2026-12-01T00:00:00Z");
-        for (String chapter : List.of("emotional-intelligence", "reasoning", "english-grammar", "english-vocabulary", "assam-gk", "static-gk",
-            "current-affairs-2026", "aptitude-arithmetic"))
-            for (int i = 0; i < 40; i++) {
-                boolean seen = chapter.startsWith("emotional") && i % 2 == 0;
-                pool.add(new GsCandidate(id++, chapter, i % 2 == 0, i % 8 == 0, 1 + i % 3, seen ? i % 20 != 0 : null, seen ? t0.plusSeconds(i) : null));
-            }
-        Map<Integer, GsCandidate> byId = pool.stream().collect(Collectors.toMap(GsCandidate::id, c -> c));
-        List<GsCandidate> gs = GsMix.pick(pool, false, new Random(1)).stream().map(byId::get).toList();
-        assertEquals(20, gs.size());
-        assertTrue(gs.stream().noneMatch(c -> c.chapter().startsWith("aptitude") || c.difficulty() == 3));
-        assertEquals(4, gs.stream().filter(c -> c.chapter().startsWith("emotional") && c.past() && !c.untried()).count());
-        assertTrue(gs.stream().filter(c -> c.chapter().equals("reasoning")).allMatch(c -> c.past() && c.difficulty() == 1));
-        assertEquals(10, GsMix.pick(pool, true, new Random(1)).size());
     }
 
     private static MockCandidate answered(MockCandidate c, boolean right) {

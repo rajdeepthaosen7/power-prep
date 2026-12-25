@@ -22,7 +22,13 @@ interface StudiedMockRepository {
     /** Every Paper I past question the APGCL-pattern mock may ask (GATE and state papers, no MSQ), with the user's latest answer. */
     List<MockCandidate> apgclCandidates(long userId);
 
-    /** Every General Studies question the full mock may add (past ones and ours), with the user's latest answer. */
+    /** The questions of a submitted test answered wrong or left blank, in its order (none when it is not the user's, or not submitted). */
+    List<Integer> mistakesOf(long userId, long attemptId);
+
+    /** The title of the user's submitted test; null when there is none with this id. */
+    String submittedTitle(long userId, long attemptId);
+
+    /** Every General Studies question a Paper II mock may ask (past ones and ours), with the user's latest answer. */
     List<GsCandidate> gsCandidates(long userId);
 
     List<StudiedMockSummary.OldGate> oldGate(long userId);
