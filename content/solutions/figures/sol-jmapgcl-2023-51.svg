@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="42.0" cy="95.0" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="59.0" cy="124.4" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="76.0" cy="153.9" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="59.0" cy="65.6" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="76.0" cy="95.0" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="93.0" cy="124.4" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="110.0" cy="153.9" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="76.0" cy="36.1" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="93.0" cy="65.6" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="110.0" cy="95.0" r="16.4" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.35"/>
+<circle cx="127.0" cy="124.4" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="144.0" cy="153.9" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="110.0" cy="36.1" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="127.0" cy="65.6" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="144.0" cy="95.0" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="161.0" cy="124.4" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="144.0" cy="36.1" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="161.0" cy="65.6" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="178.0" cy="95.0" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="235.0" y="50.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">centre: 1</text>
+<text x="235.0" y="78.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">second layer: 6</text>
+<text x="235.0" y="106.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">third layer: 12</text>
+<text x="235.0" y="138.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">1 + 6 + 12 = 19</text>
+</svg>

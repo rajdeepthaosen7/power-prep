@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<circle cx="115.0" cy="100.0" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="153.0" cy="100.0" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="77.0" cy="100.0" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="134.0" cy="132.9" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="96.0" cy="132.9" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="134.0" cy="67.1" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="96.0" cy="67.1" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<line x1="153.0" y1="100.0" x2="77.0" y2="100.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="153.0" y1="100.0" x2="96.0" y2="67.1" stroke="#2f6bff" stroke-width="3"/>
+<line x1="153.0" y1="100.0" x2="134.0" y2="132.9" stroke="#1f9d55" stroke-width="3"/>
+<circle cx="153.0" cy="100.0" r="5" fill="currentColor"/>
+<text x="205.0" y="45.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">from one outer strand:</text>
+<text x="205.0" y="72.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">neighbour: 2r</text>
+<text x="205.0" y="97.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">next but one: 2√3 r</text>
+<text x="205.0" y="122.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">opposite: 4r</text>
+<text x="205.0" y="147.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">itself: 0.7788 r</text>
+<text x="220.0" y="190.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">the average of all 49 distances: 2.177 r</text>
+</svg>

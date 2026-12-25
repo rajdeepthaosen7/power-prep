@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<line x1="20.0" y1="75.0" x2="75.0" y2="75.0" stroke="currentColor" stroke-width="5"/>
+<line x1="365.0" y1="75.0" x2="420.0" y2="75.0" stroke="currentColor" stroke-width="5"/>
+<rect x="75.0" y="40.0" width="35.0" height="70.0" rx="4" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.5"/>
+<rect x="330.0" y="40.0" width="35.0" height="70.0" rx="4" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.5"/>
+<rect x="110.0" y="45.0" width="220.0" height="60.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.18"/>
+<circle cx="120.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="127.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="127.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="120.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="134.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="141.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="141.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="134.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="148.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="155.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="155.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="148.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="162.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="169.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="169.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="162.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="176.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="183.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="183.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="176.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="190.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="197.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="197.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="190.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="204.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="211.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="211.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="204.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="218.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="225.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="225.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="218.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="232.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="239.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="239.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="232.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="246.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="253.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="253.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="246.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="260.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="267.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="267.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="260.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="274.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="281.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="281.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="274.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="288.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="295.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="295.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="288.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="302.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="309.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="309.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="302.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="316.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="323.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="323.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="316.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<polyline points="110.0,75.0 165.0,75.0 172.0,71.0 179.0,79.0 186.0,75.0 255.0,75.0 262.0,71.0 269.0,79.0 276.0,75.0 330.0,75.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<text x="92.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">metal cap</text>
+<text x="348.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">metal cap</text>
+<text x="220.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">ceramic body</text>
+<text x="150.0" y="132.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">silver element</text>
+<text x="290.0" y="132.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">quartz sand</text>
+<text x="220.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the sand melts to glass and kills the arc</text>
+</svg>

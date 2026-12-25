@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<line x1="55.0" y1="145.0" x2="385.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="387.0,145.0 381.0,142.0 381.0,148.0" fill="currentColor"/>
+<line x1="55.0" y1="145.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage</text>
+<polyline points="55.0,145.0 56.0,73.8 56.6,69.6 60.6,66.6 64.6,65.0 68.5,63.8 72.5,62.9 76.5,62.2 80.5,61.6 84.5,61.1 88.4,60.7 92.4,60.3 96.4,59.9 100.4,59.6 104.4,59.3 108.3,59.0 112.3,58.7 116.3,58.5 120.3,58.2 124.3,58.0 128.2,57.8 132.2,57.6 136.2,57.4 140.2,57.3 144.2,57.1 148.1,56.9 152.1,56.8 156.1,56.6 160.1,56.5 164.1,56.3 168.0,56.2 172.0,56.1 176.0,56.0 180.0,55.8 184.0,55.7 187.9,55.6 191.9,55.5 195.9,55.4 199.9,55.3 203.9,55.2 207.8,55.1 211.8,55.0 215.8,54.9 219.8,54.8 223.8,54.7 227.7,54.6 231.7,54.6 235.7,54.5 239.7,54.4 243.7,54.3 247.6,54.2 251.6,54.2 255.6,54.1 259.6,54.0 263.6,53.9 267.5,53.9 271.5,53.8 275.5,53.7 279.5,53.7 283.5,53.6 287.4,53.5 291.4,53.5 295.4,53.4 299.4,53.4 303.4,53.3 307.3,53.2 311.3,53.2 315.3,53.1 319.3,53.1 323.3,53.0 327.2,52.9 331.2,52.9 335.2,52.8 339.2,52.8 343.2,52.7 347.1,52.7 351.1,52.6 355.1,52.6 359.1,52.5 363.1,52.5 367.0,52.4 371.0,52.4 375.0,52.3" fill="none" stroke="#8e4ec6" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="55.0,145.0 195.8,32.5" fill="none" stroke="#8a8f98" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="202.2" y="32.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">ordinary resistor</text>
+<text x="272.6" y="74.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">zinc oxide</text>
+<text x="231.0" y="103.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thousands of amperes,</text>
+<text x="231.0" y="120.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">but hardly more volts</text>
+<text x="381.0" y="133.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current</text>
+<text x="49.0" y="75.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">normal</text>
+<text x="215.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">normal voltage: almost no current flows</text>
+</svg>
