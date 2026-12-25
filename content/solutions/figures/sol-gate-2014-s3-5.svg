@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="60.0" y1="81.5" x2="364.0" y2="81.5" stroke="currentColor" stroke-width="1.6"/><polygon points="372.0,81.5 364.0,85.1 364.0,77.9" fill="currentColor"/>
+<line x1="210.0" y1="148.0" x2="210.0" y2="22.0" stroke="currentColor" stroke-width="1.6"/><polygon points="210.0,14.0 213.6,22.0 206.4,22.0" fill="currentColor"/>
+<polygon points="210.0,81.5 210.0,51.8 303.8,51.8 303.8,81.5" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.25"/>
+<polygon points="210.0,81.5 210.0,111.2 116.2,111.2 116.2,81.5" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.25"/>
+<polyline points="116.2,81.5 116.2,111.2 210.0,111.2 210.0,51.8 303.8,51.8 303.8,81.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="256.9" y="39.8" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">+½</text>
+<text x="163.1" y="125.2" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−½</text>
+<text x="303.8" y="96.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T/2</text>
+<text x="116.2" y="68.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−T/2</text>
+<text x="374.0" y="81.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="215.0" y="177.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mirror it and it turns over: odd, so only sines</text>
+</svg>

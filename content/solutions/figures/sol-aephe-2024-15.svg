@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<circle cx="105.0" cy="75.0" r="8" fill="#e5484d"/>
+<line x1="119.0" y1="75.0" x2="149.0" y2="75.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="157.0,75.0 149.0,78.6 149.0,71.4" fill="#e5484d"/>
+<line x1="114.9" y1="65.1" x2="136.1" y2="43.9" stroke="#e5484d" stroke-width="2.4"/><polygon points="141.8,38.2 138.7,46.4 133.6,41.3" fill="#e5484d"/>
+<line x1="105.0" y1="61.0" x2="105.0" y2="31.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="105.0,23.0 108.6,31.0 101.4,31.0" fill="#e5484d"/>
+<line x1="95.1" y1="65.1" x2="73.9" y2="43.9" stroke="#e5484d" stroke-width="2.4"/><polygon points="68.2,38.2 76.4,41.3 71.3,46.4" fill="#e5484d"/>
+<line x1="91.0" y1="75.0" x2="61.0" y2="75.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="53.0,75.0 61.0,71.4 61.0,78.6" fill="#e5484d"/>
+<line x1="95.1" y1="84.9" x2="73.9" y2="106.1" stroke="#e5484d" stroke-width="2.4"/><polygon points="68.2,111.8 71.3,103.6 76.4,108.7" fill="#e5484d"/>
+<line x1="105.0" y1="89.0" x2="105.0" y2="119.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="105.0,127.0 101.4,119.0 108.6,119.0" fill="#e5484d"/>
+<line x1="114.9" y1="84.9" x2="136.1" y2="106.1" stroke="#e5484d" stroke-width="2.4"/><polygon points="141.8,111.8 133.6,108.7 138.7,103.6" fill="#e5484d"/>
+<text x="105.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">divergence: out of a point</text>
+<text x="105.0" y="168.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">div D = charge</text>
+<polyline points="351.3,65.4 349.7,61.9 347.7,58.5 345.1,55.5 342.2,52.9 339.0,50.8 335.5,49.0 331.8,47.8 327.9,47.2 324.0,47.0 320.1,47.4 316.3,48.4 312.7,49.8 309.3,51.8 306.3,54.2 303.6,57.0 301.3,60.2 299.4,63.6 298.1,67.3 297.3,71.1 297.0,75.0 297.3,78.9 298.1,82.7 299.4,86.4 301.3,89.8 303.6,93.0 306.3,95.8 309.3,98.2 312.7,100.2 316.3,101.6 320.1,102.6 324.0,103.0 327.9,102.8 331.8,102.2 335.5,101.0 339.0,99.2 342.2,97.1 345.1,94.5 347.7,91.5 349.7,88.1 351.3,84.6" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="372.0,57.9 369.1,51.5 365.5,45.6 361.0,40.3 355.8,35.6 350.0,31.7 343.7,28.6 337.1,26.5 330.2,25.3 323.3,25.0 316.3,25.8 309.5,27.4 303.1,30.1 297.0,33.5 291.5,37.8 286.7,42.9 282.6,48.5 279.3,54.7 276.9,61.2 275.5,68.0 275.0,75.0 275.5,82.0 276.9,88.8 279.3,95.3 282.6,101.5 286.7,107.1 291.5,112.2 297.0,116.5 303.1,119.9 309.5,122.6 316.3,124.2 323.3,125.0 330.2,124.7 337.1,123.5 343.7,121.4 350.0,118.3 355.8,114.4 361.0,109.7 365.5,104.4 369.1,98.5 372.0,92.1" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="350.6" y1="86.4" x2="351.0" y2="84.7" stroke="#2f6bff" stroke-width="2.4"/><polygon points="353.0,76.0 354.9,85.7 347.0,83.8" fill="#2f6bff"/>
+<line x1="370.7" y1="95.3" x2="372.0" y2="90.6" stroke="#2f6bff" stroke-width="2.4"/><polygon points="374.5,82.0 375.9,91.7 368.1,89.5" fill="#2f6bff"/>
+<circle cx="325.0" cy="75.0" r="4" fill="currentColor"/>
+<text x="325.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">curl: round a point</text>
+<text x="325.0" y="168.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curl E = 0 if nothing changes</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="30.0" cy="50.0" r="4" fill="currentColor"/>
+<line x1="30.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="80.0,50.0 85.8,56.0 91.7,44.0 97.5,56.0 103.3,44.0 109.2,56.0 115.0,44.0 120.8,56.0 126.7,44.0 132.5,56.0 138.3,44.0 144.2,56.0 150.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="115.0" y="28.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">10 Ω</text>
+<line x1="150.0" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="205.0" cy="50.0" r="4" fill="currentColor"/>
+<polyline points="205.0,65.0 211.0,70.0 199.0,75.0 211.0,80.0 199.0,85.0 211.0,90.0 199.0,95.0 211.0,100.0 199.0,105.0 211.0,110.0 199.0,115.0 211.0,120.0 205.0,125.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="205.0" y1="50.0" x2="205.0" y2="65.0" stroke="currentColor" stroke-width="2"/>
+<line x1="205.0" y1="125.0" x2="205.0" y2="145.0" stroke="currentColor" stroke-width="2"/>
+<text x="222.0" y="88.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">50 Ω</text>
+<text x="222.0" y="106.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">50 V</text>
+<polyline points="260.0,50.0 265.8,56.0 271.7,44.0 277.5,56.0 283.3,44.0 289.2,56.0 295.0,44.0 300.8,56.0 306.7,44.0 312.5,56.0 318.3,44.0 324.2,56.0 330.0,50.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="295.0" y="28.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">5 Ω</text>
+<text x="295.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">no current</text>
+<line x1="330.0" y1="50.0" x2="380.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="385.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<line x1="30.0" y1="145.0" x2="380.0" y2="145.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="30.0" cy="145.0" r="4" fill="currentColor"/>
+<circle cx="385.0" cy="145.0" r="4.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<line x1="38.0" y1="50.0" x2="59.0" y2="50.0" stroke="#1f9d55" stroke-width="2.8"/><polygon points="68.0,50.0 59.0,54.0 59.0,46.0" fill="#1f9d55"/>
+<text x="50.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1 A</text>
+<text x="30.0" y="98.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">60 V</text>
+<text x="395.0" y="98.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">50 V</text>
+<text x="395.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">open</text>
+<text x="210.0" y="176.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">input sees 60 Ω, output shows 50 V for 1 A</text>
+</svg>

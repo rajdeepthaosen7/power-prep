@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<line x1="20.0" y1="50.0" x2="420.0" y2="50.0" stroke="currentColor" stroke-width="5"/>
+<line x1="40.0" y1="32.0" x2="91.0" y2="32.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="100.0,32.0 91.0,36.0 91.0,27.9" fill="#e5484d"/>
+<text x="118.0" y="32.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">50 A</text>
+<circle cx="230.0" cy="50.0" r="24.0" stroke="#2f6bff" stroke-width="7" fill="none"/>
+<text x="230.0" y="12.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">CT 100 : 5</text>
+<line x1="218.0" y1="72.0" x2="218.0" y2="118.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="242.0" y1="72.0" x2="242.0" y2="98.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="242.0" y1="98.0" x2="300.0" y2="98.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="218.0" y1="118.0" x2="300.0" y2="118.0" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="318.0" cy="108.0" r="20.0" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="318.0" y="108.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A</text>
+<text x="348.0" y="108.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2.5 A</text>
+<text x="220.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">line = 20 × meter</text>
+</svg>

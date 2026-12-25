@@ -7378,15 +7378,73 @@ The logic function realized by the above logic circuit is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A flip-flop has two outputs which are', 'A flip-flop has two outputs which are
-', '**Idea:** a flip-flop has outputs $Q$ and $\bar Q$, which are always the complement of each other in normal use **(C)**.
+', '**Answer: (C) always complementary.**
 
-**Also remember:** the forbidden input of an SR latch ($S = R = 1$ with NOR gates) makes both outputs 0, which is why that input is not allowed.
+### The idea
+A normal gate forgets at once. Take the input away, and the output changes. But a computer must **remember**. The smallest memory is one bit: 0 or 1. The circuit that keeps it is the **flip-flop**.
+
+How can gates remember? Take two gates and let **each one hold the other**. The output of the first goes to the input of the second, and back.
+
+![Two gates holding each other](fig:sol-jmaegcl-2023-82)
+
+Say the upper output is 1. It forces the lower one to 0. The lower 0 keeps the upper one at 1. So the state holds itself. It is just like a see-saw: if one side is up, the other is **down**. It can rest in only two positions.
+
+The two outputs are called $Q$ and $\bar Q$ ("Q bar").
+
+```formula
+$Q = 1$ → $\bar Q = 0$ (the flip-flop stores 1, "set")
+
+$Q = 0$ → $\bar Q = 1$ (it stores 0, "reset")
+```
+
+One is always the opposite of the other: **complementary**. Option **(C)**.
+
+### Why two outputs?
+The opposite value is needed very often in the next gates, and here it comes free. No extra inverter is needed.
+
+### Why not the others
+- **(A) always 0** and **(B) always 1:** then it could store nothing.
+
+**The one exception:** in a simple SR latch of NOR gates, if you put $S = R = 1$, both outputs become 0. This input is **forbidden**, just because it breaks the rule. The JK flip-flop was invented to remove this problem.
+
+```remember
+Flip-flop = see-saw: $Q$ and $\bar Q$ are always **opposite**. One flip-flop stores **one bit**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-82', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A flip-flop has two outputs which are'), stem_md = 'A flip-flop has two outputs which are
-', solution_md = '**Idea:** a flip-flop has outputs $Q$ and $\bar Q$, which are always the complement of each other in normal use **(C)**.
+', solution_md = '**Answer: (C) always complementary.**
 
-**Also remember:** the forbidden input of an SR latch ($S = R = 1$ with NOR gates) makes both outputs 0, which is why that input is not allowed.
+### The idea
+A normal gate forgets at once. Take the input away, and the output changes. But a computer must **remember**. The smallest memory is one bit: 0 or 1. The circuit that keeps it is the **flip-flop**.
+
+How can gates remember? Take two gates and let **each one hold the other**. The output of the first goes to the input of the second, and back.
+
+![Two gates holding each other](fig:sol-jmaegcl-2023-82)
+
+Say the upper output is 1. It forces the lower one to 0. The lower 0 keeps the upper one at 1. So the state holds itself. It is just like a see-saw: if one side is up, the other is **down**. It can rest in only two positions.
+
+The two outputs are called $Q$ and $\bar Q$ ("Q bar").
+
+```formula
+$Q = 1$ → $\bar Q = 0$ (the flip-flop stores 1, "set")
+
+$Q = 0$ → $\bar Q = 1$ (it stores 0, "reset")
+```
+
+One is always the opposite of the other: **complementary**. Option **(C)**.
+
+### Why two outputs?
+The opposite value is needed very often in the next gates, and here it comes free. No extra inverter is needed.
+
+### Why not the others
+- **(A) always 0** and **(B) always 1:** then it could store nothing.
+
+**The one exception:** in a simple SR latch of NOR gates, if you put $S = R = 1$, both outputs become 0. This input is **forbidden**, just because it breaks the rule. The JK flip-flop was invented to remove this problem.
+
+```remember
+Flip-flop = see-saw: $Q$ and $\bar Q$ are always **opposite**. One flip-flop stores **one bit**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '82', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7397,6 +7455,33 @@ The logic function realized by the above logic circuit is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'always complementary', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-82', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<rect x="150.0" y="23.0" width="65.0" height="44.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="182.0" y="45.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">NOR</text>
+<circle cx="221.0" cy="45.0" r="5.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<rect x="150.0" y="103.0" width="65.0" height="44.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="182.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">NOR</text>
+<circle cx="221.0" cy="125.0" r="5.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<line x1="226.0" y1="45.0" x2="330.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="226.0" y1="125.0" x2="330.0" y2="125.0" stroke="currentColor" stroke-width="2"/>
+<line x1="270.0" y1="45.0" x2="270.0" y2="70.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="270.0" y1="70.0" x2="125.0" y2="100.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="125.0" y1="100.0" x2="125.0" y2="114.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="125.0" y1="114.0" x2="150.0" y2="114.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="270.0" y1="125.0" x2="270.0" y2="100.0" stroke="#1f9d55" stroke-width="2"/>
+<line x1="270.0" y1="100.0" x2="125.0" y2="70.0" stroke="#1f9d55" stroke-width="2"/>
+<line x1="125.0" y1="70.0" x2="125.0" y2="56.0" stroke="#1f9d55" stroke-width="2"/>
+<line x1="125.0" y1="56.0" x2="150.0" y2="56.0" stroke="#1f9d55" stroke-width="2"/>
+<line x1="80.0" y1="34.0" x2="150.0" y2="34.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="136.0" x2="150.0" y2="136.0" stroke="currentColor" stroke-width="2"/>
+<text x="66.0" y="34.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R</text>
+<text x="66.0" y="136.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">S</text>
+<text x="342.0" y="45.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Q = 1</text>
+<text x="342.0" y="126.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Q = 0</text>
+<line x1="343.0" y1="114.0" x2="354.0" y2="114.0" stroke="#1f9d55" stroke-width="2"/>
+<text x="220.0" y="173.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each gate holds the other: one up, one down</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-flip-flops');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7454,23 +7539,83 @@ The logic function realized by the above logic circuit is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A D flip-flop has its D input driven by an XOR gate whose inputs are an external input X and the flip-flop output Q. The circuit works as a', 'A D flip-flop has its D input driven by an XOR gate whose inputs are an external input X and the flip-flop output Q. The circuit works as a
-', '**Idea:** $Q^+ = D = X \oplus Q$.
+', '**Answer: (C) T flip-flop.**
 
-**Steps:** X = 0 → $Q^+ = Q$ (hold); X = 1 → $Q^+ = \bar Q$ (toggle): a **T flip-flop**.
+### The idea
+A **D flip-flop** is the simplest memory: at each clock pulse it copies its input $D$ to the output $Q$. "D" stands for data (or delay).
 
-**Trap:** A JK needs two inputs.
+Now $D$ is not a free input. It comes from an **XOR** gate with $X$ and the flip-flop''s own output $Q$. So the next value depends on the present one.
 
-**Also remember:** JK with J = K = T is also a T flip-flop.
+An **XOR** gate is a "controlled inverter":
+- $X = 0$: it lets $Q$ pass as it is.
+- $X = 1$: it turns $Q$ over.
+
+![The XOR decides: keep or turn over](fig:sol-gate-2005-26)
+
+### This question, step by step
+```formula
+$$Q_{next} = D = X \oplus Q$$
+```
+
+| X | Q now | Q next | What it does |
+|---|---|---|---|
+| 0 | 0 | 0 | keeps |
+| 0 | 1 | 1 | keeps |
+| 1 | 0 | 1 | turns over |
+| 1 | 1 | 0 | turns over |
+
+With $X = 0$ it **holds**, with $X = 1$ it **toggles** at each clock pulse. A flip-flop that does this is called a **T flip-flop** (T = toggle), and $X$ is its T input. Option **(C)**.
+
+### Why not the others
+- **(A) JK:** it can hold, set, reset and toggle. For that it needs **two** inputs. Here is only one, $X$.
+- **(B) RS:** also needs two inputs, and it cannot toggle.
+- **(D) ring counter:** needs several flip-flops in a ring.
+
+**Use:** keep $X = 1$. Then $Q$ changes at each clock pulse, so its frequency is **half** the clock. Several of them in a row make a binary counter.
+
+```remember
+D + XOR = **T**. The other way: $T = D \oplus Q$. And JK with both inputs joined is also a T.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A D flip-flop has its D input driven by an XOR gate whose inputs are an external input X and the flip-flop output Q. The circuit works as a'), stem_md = 'A D flip-flop has its D input driven by an XOR gate whose inputs are an external input X and the flip-flop output Q. The circuit works as a
-', solution_md = '**Idea:** $Q^+ = D = X \oplus Q$.
+', solution_md = '**Answer: (C) T flip-flop.**
 
-**Steps:** X = 0 → $Q^+ = Q$ (hold); X = 1 → $Q^+ = \bar Q$ (toggle): a **T flip-flop**.
+### The idea
+A **D flip-flop** is the simplest memory: at each clock pulse it copies its input $D$ to the output $Q$. "D" stands for data (or delay).
 
-**Trap:** A JK needs two inputs.
+Now $D$ is not a free input. It comes from an **XOR** gate with $X$ and the flip-flop''s own output $Q$. So the next value depends on the present one.
 
-**Also remember:** JK with J = K = T is also a T flip-flop.
+An **XOR** gate is a "controlled inverter":
+- $X = 0$: it lets $Q$ pass as it is.
+- $X = 1$: it turns $Q$ over.
+
+![The XOR decides: keep or turn over](fig:sol-gate-2005-26)
+
+### This question, step by step
+```formula
+$$Q_{next} = D = X \oplus Q$$
+```
+
+| X | Q now | Q next | What it does |
+|---|---|---|---|
+| 0 | 0 | 0 | keeps |
+| 0 | 1 | 1 | keeps |
+| 1 | 0 | 1 | turns over |
+| 1 | 1 | 0 | turns over |
+
+With $X = 0$ it **holds**, with $X = 1$ it **toggles** at each clock pulse. A flip-flop that does this is called a **T flip-flop** (T = toggle), and $X$ is its T input. Option **(C)**.
+
+### Why not the others
+- **(A) JK:** it can hold, set, reset and toggle. For that it needs **two** inputs. Here is only one, $X$.
+- **(B) RS:** also needs two inputs, and it cannot toggle.
+- **(D) ring counter:** needs several flip-flops in a ring.
+
+**Use:** keep $X = 1$. Then $Q$ changes at each clock pulse, so its frequency is **half** the clock. Several of them in a row make a binary counter.
+
+```remember
+D + XOR = **T**. The other way: $T = D \oplus Q$. And JK with both inputs joined is also a T.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7481,6 +7626,25 @@ The logic function realized by the above logic circuit is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'T flip-flop', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Ring counter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2005-26', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<rect x="120.0" y="40.0" width="70.0" height="55.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.2"/>
+<text x="155.0" y="67.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">XOR</text>
+<rect x="260.0" y="35.0" width="85.0" height="75.0" rx="4" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="272.0" y="67.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">D</text>
+<text x="332.0" y="67.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Q</text>
+<polyline points="260.0,90.0 270.0,96.0 260.0,102.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="235.0" y1="96.0" x2="260.0" y2="96.0" stroke="currentColor" stroke-width="2"/>
+<text x="228.0" y="96.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">clock</text>
+<line x1="190.0" y1="67.0" x2="260.0" y2="67.0" stroke="currentColor" stroke-width="2"/>
+<line x1="50.0" y1="55.0" x2="120.0" y2="55.0" stroke="currentColor" stroke-width="2"/>
+<text x="38.0" y="55.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">X</text>
+<line x1="345.0" y1="67.0" x2="415.0" y2="67.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="380.0" cy="67.0" r="4" fill="currentColor"/>
+<polyline points="380.0,67.0 380.0,15.0 90.0,15.0 90.0,82.0 120.0,82.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="220.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0: Q passes as it is, so Q stays</text>
+<text x="220.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">X = 1: Q is turned over at every clock pulse</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-flip-flops');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7580,27 +7744,83 @@ The logic function realized by the above logic circuit is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A cascade of three identical modulo-5 counters has an overall modulus of', 'A cascade of three identical modulo-5 counters has an overall modulus of
-', '**Idea:** Cascaded counters **multiply** their moduli.
+', '**Answer: (C) 125.**
 
-**Steps:** $5\times5\times5 = $ **125**.
+### The idea
+A **modulo-5 counter** counts 0, 1, 2, 3, 4 and then starts again at 0. It has 5 states. After every 5 input pulses it gives **one** output pulse to the next counter.
 
-**Trap:** Adding gives 15.
+You know this from the kilometre counter in a car. The right wheel turns through 10 digits. Only when it has gone round once does the next wheel move by one. With three wheels of 10 digits you can count $10 \times 10 \times 10 = 1000$ numbers, not 30.
 
-**Also remember:** the last stage''s output frequency is $f_{clk}/125$.
+![Each stage passes on every fifth pulse](fig:sol-gate-2014-s1-21)
 
-**Asked before (APSC):** AE PHE 2024 Q44 (same question)
+```formula
+Counters in cascade: the moduli **multiply**
+
+$$M = M_1 \times M_2 \times M_3$$
+```
+
+### This question, step by step
+1. First counter: one output for every 5 pulses.
+2. Second: one output for every 5 of those: $5 \times 5 = 25$ pulses.
+3. Third: one output for every $25 \times 5 = 125$ pulses.
+
+Overall modulus: **125**. Option **(C)**.
+
+This also means: the output frequency is $\dfrac{1}{125}$ of the clock. With a clock of 1 MHz it is 8 kHz.
+
+### Why not the others
+- 15 (not an option) would be adding, $5 + 5 + 5$. This is the usual slip.
+- **(B) 25** is only two stages.
+- **(A) 5** is one stage.
+- **(D) 625** is four stages, $5^4$.
+
+**How many flip-flops?** A modulo-5 counter needs 3 flip-flops, because $2^2 = 4$ is too few and $2^3 = 8$ is enough. Three counters: 9 flip-flops.
+
+```remember
+In cascade: **multiply**. Like the wheels of a kilometre counter.
+```
+
+**Asked before (APSC):** AEPHE 2024 Q44, the same question from GATE 2014.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cascade of three identical modulo-5 counters has an overall modulus of'), stem_md = 'A cascade of three identical modulo-5 counters has an overall modulus of
-', solution_md = '**Idea:** Cascaded counters **multiply** their moduli.
+', solution_md = '**Answer: (C) 125.**
 
-**Steps:** $5\times5\times5 = $ **125**.
+### The idea
+A **modulo-5 counter** counts 0, 1, 2, 3, 4 and then starts again at 0. It has 5 states. After every 5 input pulses it gives **one** output pulse to the next counter.
 
-**Trap:** Adding gives 15.
+You know this from the kilometre counter in a car. The right wheel turns through 10 digits. Only when it has gone round once does the next wheel move by one. With three wheels of 10 digits you can count $10 \times 10 \times 10 = 1000$ numbers, not 30.
 
-**Also remember:** the last stage''s output frequency is $f_{clk}/125$.
+![Each stage passes on every fifth pulse](fig:sol-gate-2014-s1-21)
 
-**Asked before (APSC):** AE PHE 2024 Q44 (same question)
+```formula
+Counters in cascade: the moduli **multiply**
+
+$$M = M_1 \times M_2 \times M_3$$
+```
+
+### This question, step by step
+1. First counter: one output for every 5 pulses.
+2. Second: one output for every 5 of those: $5 \times 5 = 25$ pulses.
+3. Third: one output for every $25 \times 5 = 125$ pulses.
+
+Overall modulus: **125**. Option **(C)**.
+
+This also means: the output frequency is $\dfrac{1}{125}$ of the clock. With a clock of 1 MHz it is 8 kHz.
+
+### Why not the others
+- 15 (not an option) would be adding, $5 + 5 + 5$. This is the usual slip.
+- **(B) 25** is only two stages.
+- **(A) 5** is one stage.
+- **(D) 625** is four stages, $5^4$.
+
+**How many flip-flops?** A modulo-5 counter needs 3 flip-flops, because $2^2 = 4$ is too few and $2^3 = 8$ is enough. Three counters: 9 flip-flops.
+
+```remember
+In cascade: **multiply**. Like the wheels of a kilometre counter.
+```
+
+**Asked before (APSC):** AEPHE 2024 Q44, the same question from GATE 2014.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7612,6 +7832,28 @@ The logic function realized by the above logic circuit is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '125', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '625', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s1-21', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 145">
+<rect x="50.0" y="35.0" width="85.0" height="44.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="92.5" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">counter</text>
+<text x="92.5" y="67.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">÷ 5</text>
+<rect x="185.0" y="35.0" width="85.0" height="44.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="227.5" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">counter</text>
+<text x="227.5" y="67.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">÷ 5</text>
+<line x1="138.0" y1="57.0" x2="174.0" y2="57.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="182.0,57.0 174.0,60.6 174.0,53.4" fill="#8a8f98"/>
+<rect x="320.0" y="35.0" width="85.0" height="44.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="362.5" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">counter</text>
+<text x="362.5" y="67.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">÷ 5</text>
+<line x1="273.0" y1="57.0" x2="309.0" y2="57.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="317.0,57.0 309.0,60.6 309.0,53.4" fill="#8a8f98"/>
+<line x1="8.0" y1="57.0" x2="38.0" y2="57.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="46.0,57.0 38.0,60.6 38.0,53.4" fill="#8a8f98"/>
+<text x="24.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">125</text>
+<text x="160.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">25</text>
+<text x="295.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">5</text>
+<line x1="408.0" y1="57.0" x2="426.0" y2="57.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="434.0,57.0 426.0,60.6 426.0,53.4" fill="#8a8f98"/>
+<text x="424.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<text x="220.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">pulses that pass at each place</text>
+<text x="220.0" y="125.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">5 × 5 × 5 = 125</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-counters');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';

@@ -7717,15 +7717,75 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Identify the Maxwell''s equation from the following.', 'Identify the Maxwell''s equation from the following.
-', '**Idea:** (A) is Gauss''s law. (B) and (C) are Faraday''s law in its form for static fields, $\nabla\times\vec E = -\partial\vec B/\partial t = 0$, written once in point form and once in integral form. For electrostatics all three are Maxwell''s equations **(D)**.
+', '**Answer: (D) all of the above.**
 
-**Note:** for time-varying fields, (B) and (C) become $\nabla\times\vec E = -\partial\vec B/\partial t$.
+### The idea
+In the 1860s **Maxwell** collected all that was known about electricity and magnetism into a few equations. Each one says a simple thing:
+
+1. **Gauss:** charge is the source of the electric field. $\nabla\cdot\vec D = \rho_v$.
+2. **No magnetic charge:** magnetic lines never begin or end. $\nabla\cdot\vec B = 0$.
+3. **Faraday:** a changing magnetic field makes an electric field that goes round in circles. $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$.
+4. **Ampère with Maxwell''s addition:** current and changing electric field make a magnetic field. $\nabla\times\vec H = \vec J + \dfrac{\partial\vec D}{\partial t}$.
+
+Two signs to read: $\nabla\cdot$ (**divergence**) asks "does something flow **out** of this point?" $\nabla\times$ (**curl**) asks "does something go **round** this point?"
+
+![Divergence: out of a point. Curl: round a point](fig:sol-aephe-2024-15)
+
+### This question: test each option
+- **(A)** $\nabla\cdot\vec D = \rho_v$ ✓ Gauss''s law.
+- **(B)** $\nabla\times\vec E = 0$: this is Faraday''s law when **nothing changes** with time, $\dfrac{\partial\vec B}{\partial t} = 0$ ✓ It is Maxwell''s equation for static fields.
+- **(C)** $\displaystyle\oint\vec E\cdot d\vec l = 0$: the same as (B), written for a whole closed path. If you carry a charge round and come back, the work is zero ✓
+
+All three are Maxwell''s equations of the static field. Option **(D)**.
+
+```formula
+Static fields: $\quad \nabla\times\vec E = 0 \ \Leftrightarrow\ \displaystyle\oint\vec E\cdot d\vec l = 0$
+
+(point form ⇔ integral form, by Stokes'' theorem)
+```
+
+### Why not the others
+One is tempted to take only **(A)**, because (B) and (C) are not true for time-varying fields. But the question does not say "time-varying". When (B) and (C) say the same thing, both must be right or both wrong. So only (D) can fit.
+
+```remember
+Static: curl of $E$ is **0**. Changing: curl of $E$ is $-\dfrac{\partial B}{\partial t}$. See if the question says "time-varying".
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Identify the Maxwell''s equation from the following.'), stem_md = 'Identify the Maxwell''s equation from the following.
-', solution_md = '**Idea:** (A) is Gauss''s law. (B) and (C) are Faraday''s law in its form for static fields, $\nabla\times\vec E = -\partial\vec B/\partial t = 0$, written once in point form and once in integral form. For electrostatics all three are Maxwell''s equations **(D)**.
+', solution_md = '**Answer: (D) all of the above.**
 
-**Note:** for time-varying fields, (B) and (C) become $\nabla\times\vec E = -\partial\vec B/\partial t$.
+### The idea
+In the 1860s **Maxwell** collected all that was known about electricity and magnetism into a few equations. Each one says a simple thing:
+
+1. **Gauss:** charge is the source of the electric field. $\nabla\cdot\vec D = \rho_v$.
+2. **No magnetic charge:** magnetic lines never begin or end. $\nabla\cdot\vec B = 0$.
+3. **Faraday:** a changing magnetic field makes an electric field that goes round in circles. $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$.
+4. **Ampère with Maxwell''s addition:** current and changing electric field make a magnetic field. $\nabla\times\vec H = \vec J + \dfrac{\partial\vec D}{\partial t}$.
+
+Two signs to read: $\nabla\cdot$ (**divergence**) asks "does something flow **out** of this point?" $\nabla\times$ (**curl**) asks "does something go **round** this point?"
+
+![Divergence: out of a point. Curl: round a point](fig:sol-aephe-2024-15)
+
+### This question: test each option
+- **(A)** $\nabla\cdot\vec D = \rho_v$ ✓ Gauss''s law.
+- **(B)** $\nabla\times\vec E = 0$: this is Faraday''s law when **nothing changes** with time, $\dfrac{\partial\vec B}{\partial t} = 0$ ✓ It is Maxwell''s equation for static fields.
+- **(C)** $\displaystyle\oint\vec E\cdot d\vec l = 0$: the same as (B), written for a whole closed path. If you carry a charge round and come back, the work is zero ✓
+
+All three are Maxwell''s equations of the static field. Option **(D)**.
+
+```formula
+Static fields: $\quad \nabla\times\vec E = 0 \ \Leftrightarrow\ \displaystyle\oint\vec E\cdot d\vec l = 0$
+
+(point form ⇔ integral form, by Stokes'' theorem)
+```
+
+### Why not the others
+One is tempted to take only **(A)**, because (B) and (C) are not true for time-varying fields. But the question does not say "time-varying". When (B) and (C) say the same thing, both must be right or both wrong. So only (D) can fit.
+
+```remember
+Static: curl of $E$ is **0**. Changing: curl of $E$ is $-\dfrac{\partial B}{\partial t}$. See if the question says "time-varying".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7736,6 +7796,27 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\oint\vec E\cdot d\vec l = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-15', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<circle cx="105.0" cy="75.0" r="8" fill="#e5484d"/>
+<line x1="119.0" y1="75.0" x2="149.0" y2="75.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="157.0,75.0 149.0,78.6 149.0,71.4" fill="#e5484d"/>
+<line x1="114.9" y1="65.1" x2="136.1" y2="43.9" stroke="#e5484d" stroke-width="2.4"/><polygon points="141.8,38.2 138.7,46.4 133.6,41.3" fill="#e5484d"/>
+<line x1="105.0" y1="61.0" x2="105.0" y2="31.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="105.0,23.0 108.6,31.0 101.4,31.0" fill="#e5484d"/>
+<line x1="95.1" y1="65.1" x2="73.9" y2="43.9" stroke="#e5484d" stroke-width="2.4"/><polygon points="68.2,38.2 76.4,41.3 71.3,46.4" fill="#e5484d"/>
+<line x1="91.0" y1="75.0" x2="61.0" y2="75.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="53.0,75.0 61.0,71.4 61.0,78.6" fill="#e5484d"/>
+<line x1="95.1" y1="84.9" x2="73.9" y2="106.1" stroke="#e5484d" stroke-width="2.4"/><polygon points="68.2,111.8 71.3,103.6 76.4,108.7" fill="#e5484d"/>
+<line x1="105.0" y1="89.0" x2="105.0" y2="119.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="105.0,127.0 101.4,119.0 108.6,119.0" fill="#e5484d"/>
+<line x1="114.9" y1="84.9" x2="136.1" y2="106.1" stroke="#e5484d" stroke-width="2.4"/><polygon points="141.8,111.8 133.6,108.7 138.7,103.6" fill="#e5484d"/>
+<text x="105.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">divergence: out of a point</text>
+<text x="105.0" y="168.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">div D = charge</text>
+<polyline points="351.3,65.4 349.7,61.9 347.7,58.5 345.1,55.5 342.2,52.9 339.0,50.8 335.5,49.0 331.8,47.8 327.9,47.2 324.0,47.0 320.1,47.4 316.3,48.4 312.7,49.8 309.3,51.8 306.3,54.2 303.6,57.0 301.3,60.2 299.4,63.6 298.1,67.3 297.3,71.1 297.0,75.0 297.3,78.9 298.1,82.7 299.4,86.4 301.3,89.8 303.6,93.0 306.3,95.8 309.3,98.2 312.7,100.2 316.3,101.6 320.1,102.6 324.0,103.0 327.9,102.8 331.8,102.2 335.5,101.0 339.0,99.2 342.2,97.1 345.1,94.5 347.7,91.5 349.7,88.1 351.3,84.6" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="372.0,57.9 369.1,51.5 365.5,45.6 361.0,40.3 355.8,35.6 350.0,31.7 343.7,28.6 337.1,26.5 330.2,25.3 323.3,25.0 316.3,25.8 309.5,27.4 303.1,30.1 297.0,33.5 291.5,37.8 286.7,42.9 282.6,48.5 279.3,54.7 276.9,61.2 275.5,68.0 275.0,75.0 275.5,82.0 276.9,88.8 279.3,95.3 282.6,101.5 286.7,107.1 291.5,112.2 297.0,116.5 303.1,119.9 309.5,122.6 316.3,124.2 323.3,125.0 330.2,124.7 337.1,123.5 343.7,121.4 350.0,118.3 355.8,114.4 361.0,109.7 365.5,104.4 369.1,98.5 372.0,92.1" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="350.6" y1="86.4" x2="351.0" y2="84.7" stroke="#2f6bff" stroke-width="2.4"/><polygon points="353.0,76.0 354.9,85.7 347.0,83.8" fill="#2f6bff"/>
+<line x1="370.7" y1="95.3" x2="372.0" y2="90.6" stroke="#2f6bff" stroke-width="2.4"/><polygon points="374.5,82.0 375.9,91.7 368.1,89.5" fill="#2f6bff"/>
+<circle cx="325.0" cy="75.0" r="4" fill="currentColor"/>
+<text x="325.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">curl: round a point</text>
+<text x="325.0" y="168.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curl E = 0 if nothing changes</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef4-maxwell');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -7785,27 +7866,81 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following expressions is not Maxwell''s equation for time-varying fields?', 'Which of the following expressions is not Maxwell''s equation for time-varying fields?
-', '**Idea:** Faraday''s law is about the **curl** of E.
+', '**Answer: (C)** $\nabla\cdot\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$.
 
-**Steps:** The correct form is $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$; a **divergence** of E equal to $-\partial\mathbf B/\partial t$ is not a Maxwell equation (and mixes a scalar with a vector). **(C)**.
+### The idea
+Faraday found: a **changing magnetic field** makes an electric field. What does this electric field look like? It has no beginning and no end. It goes **round and round** the changing magnetic field. That is why a current can flow round in the ring of a transformer winding.
 
-**Trap:** (D) is the integral form of $\nabla\cdot\mathbf B = 0$, which is valid.
+"Going round" is written with the **curl**, $\nabla\times$. "Coming out of a point" is written with the **divergence**, $\nabla\cdot$. Option (C) has the dot in place of the cross. That is the whole mistake.
 
-**Also remember:** the four: $\nabla\cdot\mathbf D = \rho_v$, $\nabla\cdot\mathbf B = 0$, $\nabla\times\mathbf E = -\dot{\mathbf B}$, $\nabla\times\mathbf H = \mathbf J + \dot{\mathbf D}$.
+![The electric field goes round the changing B](fig:sol-apdcl-2023-50)
 
-**Asked before (APSC):** AE PHE 2024 Q15 (identify Maxwell''s equation: $\nabla\cdot\mathbf D = \rho_v$)
+```formula
+The four equations (time-varying):
+
+$\nabla\cdot\mathbf D = \rho_v$
+
+$\nabla\cdot\mathbf B = 0$
+
+$\nabla\times\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$
+
+$\nabla\times\mathbf H = \mathbf J + \dfrac{\partial\mathbf D}{\partial t}$
+```
+
+### A check without memory
+Look at both sides of (C).
+- Left: a **divergence** is a plain number (scalar). It has no direction.
+- Right: $\dfrac{\partial\mathbf B}{\partial t}$ is a **vector**. It has a direction.
+
+A number can never equal an arrow. So (C) is wrong, even if you have forgotten all of Maxwell. This check is worth a mark in many papers.
+
+### Why not the others
+- **(A)** Ampère''s law with Maxwell''s displacement current ✓ (curl, and vectors on both sides).
+- **(B)** Gauss''s law ✓ (divergence, and numbers on both sides).
+- **(D)** $\displaystyle\oint\mathbf B\cdot d\mathbf S = 0$ ✓ This is $\nabla\cdot\mathbf B = 0$ for a whole closed surface: as many magnetic lines go in as come out. It looks unusual, so it is the trap.
+
+```remember
+Dot = number. Cross = arrow. $\mathbf D$ and $\mathbf B$ have the **dot**, $\mathbf E$ and $\mathbf H$ have the **cross**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following expressions is not Maxwell''s equation for time-varying fields?'), stem_md = 'Which of the following expressions is not Maxwell''s equation for time-varying fields?
-', solution_md = '**Idea:** Faraday''s law is about the **curl** of E.
+', solution_md = '**Answer: (C)** $\nabla\cdot\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$.
 
-**Steps:** The correct form is $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$; a **divergence** of E equal to $-\partial\mathbf B/\partial t$ is not a Maxwell equation (and mixes a scalar with a vector). **(C)**.
+### The idea
+Faraday found: a **changing magnetic field** makes an electric field. What does this electric field look like? It has no beginning and no end. It goes **round and round** the changing magnetic field. That is why a current can flow round in the ring of a transformer winding.
 
-**Trap:** (D) is the integral form of $\nabla\cdot\mathbf B = 0$, which is valid.
+"Going round" is written with the **curl**, $\nabla\times$. "Coming out of a point" is written with the **divergence**, $\nabla\cdot$. Option (C) has the dot in place of the cross. That is the whole mistake.
 
-**Also remember:** the four: $\nabla\cdot\mathbf D = \rho_v$, $\nabla\cdot\mathbf B = 0$, $\nabla\times\mathbf E = -\dot{\mathbf B}$, $\nabla\times\mathbf H = \mathbf J + \dot{\mathbf D}$.
+![The electric field goes round the changing B](fig:sol-apdcl-2023-50)
 
-**Asked before (APSC):** AE PHE 2024 Q15 (identify Maxwell''s equation: $\nabla\cdot\mathbf D = \rho_v$)
+```formula
+The four equations (time-varying):
+
+$\nabla\cdot\mathbf D = \rho_v$
+
+$\nabla\cdot\mathbf B = 0$
+
+$\nabla\times\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$
+
+$\nabla\times\mathbf H = \mathbf J + \dfrac{\partial\mathbf D}{\partial t}$
+```
+
+### A check without memory
+Look at both sides of (C).
+- Left: a **divergence** is a plain number (scalar). It has no direction.
+- Right: $\dfrac{\partial\mathbf B}{\partial t}$ is a **vector**. It has a direction.
+
+A number can never equal an arrow. So (C) is wrong, even if you have forgotten all of Maxwell. This check is worth a mark in many papers.
+
+### Why not the others
+- **(A)** Ampère''s law with Maxwell''s displacement current ✓ (curl, and vectors on both sides).
+- **(B)** Gauss''s law ✓ (divergence, and numbers on both sides).
+- **(D)** $\displaystyle\oint\mathbf B\cdot d\mathbf S = 0$ ✓ This is $\nabla\cdot\mathbf B = 0$ for a whole closed surface: as many magnetic lines go in as come out. It looks unusual, so it is the trap.
+
+```remember
+Dot = number. Cross = arrow. $\mathbf D$ and $\mathbf B$ have the **dot**, $\mathbf E$ and $\mathbf H$ have the **cross**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '50', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7816,6 +7951,23 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\nabla\cdot\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\oint\mathbf B\cdot d\mathbf S = 0$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-50', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<circle cx="130.0" cy="75.0" r="24.0" stroke="#e5484d" stroke-width="2" fill="#e5484d" fill-opacity="0.2"/>
+<circle cx="122.0" cy="67.0" r="3" fill="#e5484d"/>
+<circle cx="138.0" cy="67.0" r="3" fill="#e5484d"/>
+<circle cx="122.0" cy="83.0" r="3" fill="#e5484d"/>
+<circle cx="138.0" cy="83.0" r="3" fill="#e5484d"/>
+<polyline points="168.6,64.6 166.8,59.2 164.1,54.1 160.8,49.4 156.8,45.3 152.2,41.7 147.2,38.9 141.9,36.8 136.3,35.5 130.5,35.0 124.8,35.3 119.1,36.5 113.7,38.5 108.7,41.2 104.0,44.6 99.9,48.6 96.5,53.2 93.7,58.3 91.6,63.6 90.4,69.3 90.0,75.0 90.4,80.7 91.6,86.4 93.7,91.7 96.5,96.8 99.9,101.4 104.0,105.4 108.7,108.8 113.7,111.5 119.1,113.5 124.8,114.7 130.5,115.0 136.3,114.5 141.9,113.2 147.2,111.1 152.2,108.3 156.8,104.7 160.8,100.6 164.1,95.9 166.8,90.8 168.6,85.4" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="186.0,60.0 183.3,52.1 179.5,44.7 174.6,37.9 168.8,31.9 162.2,26.8 155.0,22.7 147.2,19.6 139.1,17.7 130.8,17.0 122.4,17.5 114.3,19.2 106.4,22.0 99.1,25.9 92.3,30.9 86.4,36.8 81.4,43.4 77.3,50.7 74.4,58.5 72.6,66.7 72.0,75.0 72.6,83.3 74.4,91.5 77.3,99.3 81.4,106.6 86.4,113.2 92.3,119.1 99.1,124.1 106.4,128.0 114.3,130.8 122.4,132.5 130.8,133.0 139.1,132.3 147.2,130.4 155.0,127.3 162.2,123.2 168.8,118.1 174.6,112.1 179.5,105.3 183.3,97.9 186.0,90.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="167.8" y1="88.0" x2="167.8" y2="88.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="169.8,79.2 171.8,88.8 163.9,87.1" fill="#2f6bff"/>
+<line x1="184.8" y1="93.9" x2="185.7" y2="89.8" stroke="#2f6bff" stroke-width="2.4"/><polygon points="187.7,81.1 189.7,90.7 181.8,89.0" fill="#2f6bff"/>
+<text x="130.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B changes, E goes round it</text>
+<text x="245.0" y="40.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">curl E = −∂B/∂t</text>
+<text x="245.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">arrow = arrow, possible</text>
+<text x="245.0" y="100.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">div E = −∂B/∂t</text>
+<text x="245.0" y="122.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">number = arrow, impossible</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef4-maxwell');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -7831,23 +7983,85 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?', 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?
-', '**Idea:** $\nabla\times\mathbf H = \mathbf J$ implies $\nabla\cdot\mathbf J = 0$, which contradicts the continuity equation $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$ when charge changes.
+', '**Answer: (A) Ampere''s circuital law.**
 
-**Steps:** Maxwell added the **displacement current** $\partial\mathbf D/\partial t$ to **Ampère''s circuital law**.
+### The idea
+Ampère''s law said: a current makes a magnetic field round it.
 
-**Trap:** Faraday''s law was already complete.
+$$\oint\vec H\cdot d\vec l = I$$
 
-**Also remember:** displacement current lets current "flow" through a capacitor''s gap.
+It worked well for steady currents. But Maxwell found a hole in it. Think of a **capacitor** that is being charged.
+
+![The current stops at the plate, so what goes on in the gap?](fig:sol-apdcl-2023-51)
+
+In the wire a current flows. In the gap between the plates **no charge** moves. So does the magnetic field stop there? If you look at the wire, Ampère''s law gives a field. If you look at the gap, it gives zero. One law with two answers: that cannot be.
+
+### The same in mathematics
+1. Ampère: $\nabla\times\vec H = \vec J$.
+2. The divergence of a curl is always zero. So $\nabla\cdot\vec J = 0$: charge can never collect anywhere.
+3. But the **continuity equation** (charge is never lost) says $\nabla\cdot\vec J = -\dfrac{\partial\rho}{\partial t}$. On the plates charge **does** collect.
+4. The two disagree as soon as something changes with time.
+
+### Maxwell''s correction
+In the gap there is something that changes: the **electric field**. It grows while the plates are charged. Maxwell said: a changing electric field makes a magnetic field too, just like a current. He called it the **displacement current**:
+
+```formula
+$$\nabla\times\vec H = \vec J + \frac{\partial\vec D}{\partial t}$$
+In the gap $\dfrac{\partial D}{\partial t}$ takes over exactly where the current stops.
+```
+
+So the law that was corrected is **Ampère''s circuital law**. Option **(A)**.
+
+This small term had a great result: a changing $E$ makes $H$, a changing $H$ makes $E$, and so on. That is an **electromagnetic wave**: light, radio, mobile phones.
+
+### Why not the others
+- **(C) Faraday''s law** already had its time term, $-\dfrac{\partial B}{\partial t}$. This is the trap, because it is also about "time-varying".
+- **(B) Gauss''s law** is right for all fields.
+
+```remember
+Capacitor gap → Ampère fails → Maxwell adds the **displacement current**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?'), stem_md = 'Which law was given by Maxwell for the correction of the inconsistency of continuity equation for the time-varying field?
-', solution_md = '**Idea:** $\nabla\times\mathbf H = \mathbf J$ implies $\nabla\cdot\mathbf J = 0$, which contradicts the continuity equation $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$ when charge changes.
+', solution_md = '**Answer: (A) Ampere''s circuital law.**
 
-**Steps:** Maxwell added the **displacement current** $\partial\mathbf D/\partial t$ to **Ampère''s circuital law**.
+### The idea
+Ampère''s law said: a current makes a magnetic field round it.
 
-**Trap:** Faraday''s law was already complete.
+$$\oint\vec H\cdot d\vec l = I$$
 
-**Also remember:** displacement current lets current "flow" through a capacitor''s gap.
+It worked well for steady currents. But Maxwell found a hole in it. Think of a **capacitor** that is being charged.
+
+![The current stops at the plate, so what goes on in the gap?](fig:sol-apdcl-2023-51)
+
+In the wire a current flows. In the gap between the plates **no charge** moves. So does the magnetic field stop there? If you look at the wire, Ampère''s law gives a field. If you look at the gap, it gives zero. One law with two answers: that cannot be.
+
+### The same in mathematics
+1. Ampère: $\nabla\times\vec H = \vec J$.
+2. The divergence of a curl is always zero. So $\nabla\cdot\vec J = 0$: charge can never collect anywhere.
+3. But the **continuity equation** (charge is never lost) says $\nabla\cdot\vec J = -\dfrac{\partial\rho}{\partial t}$. On the plates charge **does** collect.
+4. The two disagree as soon as something changes with time.
+
+### Maxwell''s correction
+In the gap there is something that changes: the **electric field**. It grows while the plates are charged. Maxwell said: a changing electric field makes a magnetic field too, just like a current. He called it the **displacement current**:
+
+```formula
+$$\nabla\times\vec H = \vec J + \frac{\partial\vec D}{\partial t}$$
+In the gap $\dfrac{\partial D}{\partial t}$ takes over exactly where the current stops.
+```
+
+So the law that was corrected is **Ampère''s circuital law**. Option **(A)**.
+
+This small term had a great result: a changing $E$ makes $H$, a changing $H$ makes $E$, and so on. That is an **electromagnetic wave**: light, radio, mobile phones.
+
+### Why not the others
+- **(C) Faraday''s law** already had its time term, $-\dfrac{\partial B}{\partial t}$. This is the trap, because it is also about "time-varying".
+- **(B) Gauss''s law** is right for all fields.
+
+```remember
+Capacitor gap → Ampère fails → Maxwell adds the **displacement current**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '51', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7858,6 +8072,23 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Faraday''s law', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-51', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<line x1="20.0" y1="80.0" x2="170.0" y2="80.0" stroke="currentColor" stroke-width="3"/>
+<line x1="170.0" y1="35.0" x2="170.0" y2="125.0" stroke="currentColor" stroke-width="5"/>
+<line x1="270.0" y1="35.0" x2="270.0" y2="125.0" stroke="currentColor" stroke-width="5"/>
+<line x1="270.0" y1="80.0" x2="420.0" y2="80.0" stroke="currentColor" stroke-width="3"/>
+<line x1="45.0" y1="80.0" x2="86.0" y2="80.0" stroke="#e5484d" stroke-width="3"/><polygon points="95.0,80.0 86.0,84.0 86.0,76.0" fill="#e5484d"/>
+<text x="80.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current J</text>
+<line x1="330.0" y1="80.0" x2="376.0" y2="80.0" stroke="#e5484d" stroke-width="3"/><polygon points="385.0,80.0 376.0,84.0 376.0,76.0" fill="#e5484d"/>
+<text x="360.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current J</text>
+<line x1="178.0" y1="50.0" x2="252.0" y2="50.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="260.0,50.0 252.0,53.6 252.0,46.4" fill="#2f6bff"/>
+<line x1="178.0" y1="80.0" x2="252.0" y2="80.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="260.0,80.0 252.0,83.6 252.0,76.4" fill="#2f6bff"/>
+<line x1="178.0" y1="110.0" x2="252.0" y2="110.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="260.0,110.0 252.0,113.6 252.0,106.4" fill="#2f6bff"/>
+<text x="220.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">E grows: ∂D/∂t</text>
+<text x="220.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no charge crosses the gap</text>
+<text x="220.0" y="170.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">the growing field carries on for the current</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef4-maxwell');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
