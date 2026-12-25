@@ -709,6 +709,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-25-full-solutions-power-systems-revision', 1, 'page', 'Week plan', '', '/plan'),
   ('2026-12-25-full-solutions-power-systems-revision', 2, 'pr', 'Content PR #147', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/147'),
   ('2026-12-25-full-solutions-quick-ones', 1, 'page', 'Week plan', '', '/plan'),
+  ('2026-12-25-full-solutions-quick-ones', 2, 'pr', 'Content PR #148', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/148'),
   ('2026-12-25-full-solutions-saturday-revision', 1, 'page', 'Week plan', '', '/plan'),
   ('2026-12-25-full-solutions-saturday-revision', 2, 'pr', 'Content PR #143', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/143'),
   ('2026-12-25-full-solutions-sunday-revision', 1, 'page', 'Week plan', '', '/plan'),
