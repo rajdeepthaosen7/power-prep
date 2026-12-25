@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<rect x="10" y="30" width="130" height="85" rx="2" fill="#2f6bff" fill-opacity="0.14" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="75.0" y="62.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">control</text>
+<text x="75.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">5 V, chips</text>
+<polyline points="145.0,72.0 152.0,72.0 152.0,52.0 166.0,52.0 166.0,72.0 173.0,72.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="190.0,52.0 193.5,54.7 196.3,62.0 198.0,72.0 198.3,82.0 197.5,89.3 196.0,92.0 194.5,89.3 193.7,82.0 194.0,72.0 195.7,62.0 198.5,54.7 202.0,52.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="208.0" y1="40.0" x2="208.0" y2="105.0" stroke="#8a8f98" stroke-width="2"/>
+<line x1="214.0" y1="40.0" x2="214.0" y2="105.0" stroke="#8a8f98" stroke-width="2"/>
+<polyline points="224.0,52.0 227.5,54.7 230.3,62.0 232.0,72.0 232.3,82.0 231.5,89.3 230.0,92.0 228.5,89.3 227.7,82.0 228.0,72.0 229.7,62.0 232.5,54.7 236.0,52.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="243.0,72.0 250.0,72.0 250.0,52.0 264.0,52.0 264.0,72.0 271.0,72.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="280" y="30" width="130" height="85" rx="2" fill="#d9822b" fill-opacity="0.14" stroke="#d9822b" stroke-width="1.8"/>
+<text x="345.0" y="62.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">thyristor</text>
+<text x="345.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">400 V or more</text>
+<text x="210.0" y="132.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no wire across, only the field</text>
+</svg>

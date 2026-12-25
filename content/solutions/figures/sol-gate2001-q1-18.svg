@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<text x="95.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">with the capacitor</text>
+<polyline points="80.0,25.0 80.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="80.0" cy="50.0" r="4" fill="currentColor"/>
+<polyline points="80.0,50.0 80.0,58.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="80.0,58.0 86.0,62.2 74.0,66.3 86.0,70.5 74.0,74.7 86.0,78.8 74.0,83.0 86.0,87.2 74.0,91.3 86.0,95.5 74.0,99.7 86.0,103.8 80.0,108.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="80.0,108.0 80.0,122.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="80.0" y1="122.0" x2="80.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="70.0" y1="128.0" x2="90.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="74.0" y1="132.0" x2="86.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/><line x1="78.0" y1="136.0" x2="82.0" y2="136.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="64.0" y="82.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">RE</text>
+<polyline points="80.0,50.0 135.0,50.0 135.0,78.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="123.0" y1="78.0" x2="147.0" y2="78.0" stroke="#2f6bff" stroke-width="2"/><line x1="123.0" y1="88.0" x2="147.0" y2="88.0" stroke="#2f6bff" stroke-width="2"/>
+<polyline points="135.0,88.0 135.0,116.0 80.0,116.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="86.0" y1="40.0" x2="121.0" y2="40.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="130.0,40.0 121.0,44.0 121.0,36.0" fill="#1f9d55"/>
+<line x1="150.0" y1="58.0" x2="150.0" y2="95.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="150.0,104.0 145.9,95.0 154.1,95.0" fill="#1f9d55"/>
+<text x="95.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">signal goes round RE: big gain</text>
+<text x="305.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">without</text>
+<polyline points="290.0,25.0 290.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="290.0" cy="50.0" r="4" fill="currentColor"/>
+<polyline points="290.0,50.0 290.0,58.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="290.0,58.0 296.0,62.2 284.0,66.3 296.0,70.5 284.0,74.7 296.0,78.8 284.0,83.0 296.0,87.2 284.0,91.3 296.0,95.5 284.0,99.7 296.0,103.8 290.0,108.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="290.0,108.0 290.0,122.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="290.0" y1="122.0" x2="290.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="280.0" y1="128.0" x2="300.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="284.0" y1="132.0" x2="296.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/><line x1="288.0" y1="136.0" x2="292.0" y2="136.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="274.0" y="82.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">RE</text>
+<line x1="306.0" y1="56.0" x2="306.0" y2="103.0" stroke="#e5484d" stroke-width="3"/><polygon points="306.0,112.0 301.9,103.0 310.1,103.0" fill="#e5484d"/>
+<text x="305.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">signal through RE: small gain</text>
+</svg>
