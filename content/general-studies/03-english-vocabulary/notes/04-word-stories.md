@@ -1,6 +1,6 @@
 ## Read this like a story, not like a list
 
-There is nothing to learn by heart on this page. It is one story in eight short scenes, about one flood season at a small power station. The hard words sit inside the scenes. Read a scene, **guess each bold word from what is happening**, and only then read the part below it, which shows the picture hidden inside the word.
+There is nothing to learn by heart on this page. It is one story in nine short scenes, about one flood season at a small power station. The hard words sit inside the scenes. Read a scene, **guess each bold word from what is happening**, and only then read the part below it, which shows the picture hidden inside the word.
 
 One scene takes about three minutes. If a word does not stick today, leave it. You will meet it again in a later scene and in the practice set.
 
@@ -180,6 +180,36 @@ Alleviate, mitigate and abate all make trouble **smaller**. Augment makes a thin
 - **Epitaph** = *epi* (over) + *taphos* (tomb): the words **over a tomb**.
 
 *(Obsolete, credulous and epitaph are from the older accounts officer paper.)*
+
+## Scene 9: The thank-you evening
+
+> The season is over. The colony holds a small evening for the people who worked through the flood. A **danseuse** from the town dances on a stage of old cable drums, and even the river seems to stop and look.
+>
+> Then a contractor takes the microphone. For ten minutes he speaks of honesty and service, with folded hands. Everyone in the hall knows that he sent half the cement and the full bill. "How **sanctimonious**," says Bhaskar-da, very softly.
+>
+> Over tea the engineers and the villagers **exchange views** on the next flood: what the station can do, and what the village can do. Mridul writes it all down. This time every line is his own.
+
+**What is inside the words, and how to spell them**
+
+A spelling question looks like memory, but most long words are **built from blocks**. Find the blocks, and the letters fall into place.
+
+- **Danseuse** = *dans* + *euse*: a **woman dancer**. It is a French word. *Danser* is to dance, a man who dances is a *danseur*, a woman a *danseuse*. You have met the same ending in *masseuse*, a woman who gives massage. So: **s** as in the French *danser*, not **c**; then the block **-euse**. *The danseuse bowed to the crowd.* (Spelling, AEGCL 2023)
+- **Sanctimonious** = *sanctimony* + *ous*. *Sanctimony* once meant real holiness; today it means a **show** of holiness. The word belongs to one small family, and all of them are built in the same way:
+
+| Take | Turn *y* into *i*, add *ous* | Meaning |
+|---|---|---|
+| ceremony | ceremon**ious** | full of ceremony |
+| harmony | harmon**ious** | in harmony |
+| acrimony (bitterness) | acrimon**ious** | bitter, full of anger |
+| sanctimony | sanctimon**ious** | showing off how holy one is |
+
+So you need not remember the ending. If you can write *harmonious*, you can write *sanctimonious*: *sanc-ti-mo-ni-ous*. *He gives sanctimonious speeches on honesty and takes money under the table.* Near: hypocritical. (Spelling, AEGCL 2023)
+
+- **Exchange views**: to tell each other what you think. *Opinions* and *ideas* are not wrong in meaning, but some words are old friends and always walk together. In news reports ministers **exchange views on** a matter. You also **exchange greetings** when you meet. But if two people **exchange words**, it often means that they quarrelled. (APDCL 2023)
+
+```remember
+For a spelling, do not look at all four options at once; they will confuse you. Cover them, **build the word from its blocks**, write it once, and then find your own spelling among the options.
+```
 
 ## Now meet them again
 
