@@ -698,7 +698,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-25-electrical-and-gs-mocks-apart', 2, 'pr', 'Site PR #69', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/69'),
   ('2026-12-25-electrical-revision-sets', 1, 'page', 'Week plan', '', '/plan'),
   ('2026-12-25-electrical-revision-sets', 2, 'page', 'Mocks', '', '/tests'),
-  ('2026-12-25-electrical-revision-sets', 3, 'pr', 'Content PR #143', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/143'),
+  ('2026-12-25-electrical-revision-sets', 3, 'pr', 'Content PR #144', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/144'),
   ('2026-12-25-electrical-revision-sets', 4, 'pr', 'Site PR #73', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/73'),
   ('2026-12-25-full-solutions', 1, 'page', 'Mocks', '', '/tests'),
   ('2026-12-25-full-solutions', 2, 'pr', 'Content PR #142', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/142'),
