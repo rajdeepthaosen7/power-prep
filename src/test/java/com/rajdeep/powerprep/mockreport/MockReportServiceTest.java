@@ -97,6 +97,7 @@ class MockReportServiceTest {
         assertEquals(1, r.totals().realTries());
         assertTrue(r.mocks().stream().anyMatch(m -> Integer.valueOf(1).equals(m.testId()) && m.finished()));
         assertFalse(r.tries().get(1).timed());
+        assertEquals(List.of("Ch"), r.tries().get(1).chapters().stream().map(MockReport.Area::chapter).toList());
         a = r.subjects().get(0);
         assertEquals(9, a.answered());
         assertEquals(3, a.wrong());

@@ -85,7 +85,8 @@ public class MockReportService {
             r.submittedAt(), taken, allowed, questions, answered, submitted ? right : null, submitted ? wrong : null,
             submitted ? blank : null, r.score(), r.maxScore(), pct(r.score(), r.maxScore()),
             submitted ? pct(right, right + wrong) : null,
-            areas(topics, Map.of(r.id(), kind), x -> new AreaKey(x.subject(), null, null)));
+            areas(topics, Map.of(r.id(), kind), x -> new AreaKey(x.subject(), null, null)),
+            areas(topics, Map.of(r.id(), kind), x -> new AreaKey(x.subject(), x.chapter(), null)));
     }
 
     /** The ready-made mocks in site order, with each kind of mock made on press as one entry; then the user's own sets. */
