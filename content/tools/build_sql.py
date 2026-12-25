@@ -317,6 +317,16 @@ def main(subject):
         blk.append(f"END {TAG};")
         out.append("\n".join(blk))
 
+    # ---- old current affairs (news: {year, over} on a past question; see CLAUDE.md, "Old current affairs") ----
+    news = {it["key"]: it["news"] for it in questions if it.get("news")}
+    if news:
+        out.append("\n-- old current affairs")
+        for k, n in news.items():
+            assert set(n) == {"year", "over"} and isinstance(n["over"], bool) and 2000 <= n["year"] <= 2100, f"news of {k} needs year and over"
+        rows = ", ".join(f"({q(k)}, {n['year']}, {q(n['over'])})" for k, n in news.items())
+        out.append(f"UPDATE question SET news_year = NULL, news_over = FALSE WHERE subject_id = {S} AND news_year IS NOT NULL;")
+        out.append(f"UPDATE question x SET news_year = v.y, news_over = v.o FROM (VALUES {rows}) AS v(k, y, o) WHERE x.content_key = v.k;")
+
     # ---- mock tests (content/<subject>/<chapter>/mocks.yml) ----
     out.append("\n-- mock tests")
     by_key = {it["key"]: it for it in questions}

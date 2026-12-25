@@ -196,6 +196,7 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  news: {year: 2023, over: true}
   stem: |
     Who is the director of the movie 'Anunaad — The Resonance', awarded the best film on social issues at the 69th National Film Awards (for 2021)?
   options:

@@ -29,6 +29,12 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   least a day old; the half one 40, 5 and 5 (owner, 25 Dec 2026). New ones fill in when there are too few (`ApgclMockPicker`).
   Our own questions are for practice sets, and the page marks them as ours. Current affairs is practice only. The chapter mocks
   below (Fresh, Mixed) and the older `gs-model-*` papers stay as practice.
+- **Old current affairs** (owner, 26 Dec 2026: "is this not an old current affairs? is it relevant? if not please mind it with a tag"):
+  a past question about the news of one year gets `news: {year: 2023, over: true}` in its question file (year of the event, checked
+  at a source). `over: true` = only news of that year (a rescue operation, one year's award): tagged, and left out of the mocks made on
+  press. `over: false` = the fact lasts (a "first in India", a scheme still running, a language's status): tagged, and may still come.
+  No mark for what is still in the news now, or for plain science and history. Real papers and practice sets keep every question.
+  The tag shows in Study, prepare mode, the retest list, the bank and after a mock, never during one.
 - **Three mocks per chapter**: PYQ only, fresh only (our questions), mixed (about half each). Defined in `<chapter>/mocks.yml`.
 - **Question count follows coverage**, never a fixed number: every concept of the chapter at least once.
 - Our questions live in `<chapter>/practice-*.yml` (no sources, origin PRACTICE). They are shown only inside tests, never in Study or PYQ.
