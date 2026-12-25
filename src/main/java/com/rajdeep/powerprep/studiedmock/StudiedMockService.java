@@ -38,6 +38,9 @@ public class StudiedMockService {
         this.tests = tests;
     }
 
+    /** Questions of a full and of a half APGCL-pattern mock, General Studies included (a mock may have a few fewer). */
+    public static final int APGCL_QUESTIONS = 120, APGCL_HALF_QUESTIONS = 60;
+
     /** A wrong-answers sprint asks at most this many (the whole retest list when it is smaller). */
     static final int SPRINT_MAX = 150;
 
