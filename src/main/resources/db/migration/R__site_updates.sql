@@ -397,7 +397,7 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-25-week-plan-moves-by-itself', 3, 'The convolution question (AEGCL 2023 Q7) shows its symbols again, and the sawtooth current question (Forest Ranger 2025 Q8) has its picture. The op-amp circuit of GATE 2022 (Q16) is drawn again in full. The answers stay the same.'),
   ('2026-12-26-word-stories', 1, 'Two new reading lessons in English vocabulary. The words APSC has asked come in one story about a flood season at a power station, with the picture inside each word, so there is no list to learn by heart.'),
   ('2026-12-26-word-stories', 2, 'A short method for a word you have never seen, because APSC words hardly ever repeat.'),
-  ('2026-12-26-word-stories', 3, 'Two practice sets of our own (40 on words, 30 on sayings) then use them in new sentences. They are practice only, not in the mocks.');
+  ('2026-12-26-word-stories', 3, 'Two practice sets of our own (44 on words, 30 on sayings) then use them in new sentences. They are practice only, not in the mocks.');
 INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-12-8085-and-revision-round', 1, 'chapter', 'Ch 1. The 8085 microprocessor', '8085 Microprocessor', '/study/8085-microprocessor/c/the-8085'),
   ('2026-12-12-8085-and-revision-round', 2, 'page', 'Crash course, Revision round', '', '/crash'),
@@ -762,4 +762,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-25-week-plan-moves-by-itself', 6, 'pr', 'Site PR #70', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/70'),
   ('2026-12-26-word-stories', 1, 'lesson', 'New lesson: the hard words as one story', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-word-stories'),
   ('2026-12-26-word-stories', 2, 'lesson', 'New lesson: sayings at the tea stall', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-saying-stories'),
-  ('2026-12-26-word-stories', 3, 'pr', 'Content PR #149', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/149');
+  ('2026-12-26-word-stories', 3, 'pr', 'Content PR #149', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/149'),
+  ('2026-12-26-word-stories', 4, 'pr', 'Content PR #151', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/151');

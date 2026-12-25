@@ -3598,7 +3598,7 @@ Use this page for quick revision before a test. Every line was explained in the 
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-word-stories'), 1, 'Start here: the hard words, told as one story', '## Read this like a story, not like a list
 
-There is nothing to learn by heart on this page. It is one story in eight short scenes, about one flood season at a small power station. The hard words sit inside the scenes. Read a scene, **guess each bold word from what is happening**, and only then read the part below it, which shows the picture hidden inside the word.
+There is nothing to learn by heart on this page. It is one story in nine short scenes, about one flood season at a small power station. The hard words sit inside the scenes. Read a scene, **guess each bold word from what is happening**, and only then read the part below it, which shows the picture hidden inside the word.
 
 One scene takes about three minutes. If a word does not stick today, leave it. You will meet it again in a later scene and in the practice set.
 
@@ -3778,6 +3778,36 @@ Alleviate, mitigate and abate all make trouble **smaller**. Augment makes a thin
 - **Epitaph** = *epi* (over) + *taphos* (tomb): the words **over a tomb**.
 
 *(Obsolete, credulous and epitaph are from the older accounts officer paper.)*
+
+## Scene 9: The thank-you evening
+
+> The season is over. The colony holds a small evening for the people who worked through the flood. A **danseuse** from the town dances on a stage of old cable drums, and even the river seems to stop and look.
+>
+> Then a contractor takes the microphone. For ten minutes he speaks of honesty and service, with folded hands. Everyone in the hall knows that he sent half the cement and the full bill. "How **sanctimonious**," says Bhaskar-da, very softly.
+>
+> Over tea the engineers and the villagers **exchange views** on the next flood: what the station can do, and what the village can do. Mridul writes it all down. This time every line is his own.
+
+**What is inside the words, and how to spell them**
+
+A spelling question looks like memory, but most long words are **built from blocks**. Find the blocks, and the letters fall into place.
+
+- **Danseuse** = *dans* + *euse*: a **woman dancer**. It is a French word. *Danser* is to dance, a man who dances is a *danseur*, a woman a *danseuse*. You have met the same ending in *masseuse*, a woman who gives massage. So: **s** as in the French *danser*, not **c**; then the block **-euse**. *The danseuse bowed to the crowd.* (Spelling, AEGCL 2023)
+- **Sanctimonious** = *sanctimony* + *ous*. *Sanctimony* once meant real holiness; today it means a **show** of holiness. The word belongs to one small family, and all of them are built in the same way:
+
+| Take | Turn *y* into *i*, add *ous* | Meaning |
+|---|---|---|
+| ceremony | ceremon**ious** | full of ceremony |
+| harmony | harmon**ious** | in harmony |
+| acrimony (bitterness) | acrimon**ious** | bitter, full of anger |
+| sanctimony | sanctimon**ious** | showing off how holy one is |
+
+So you need not remember the ending. If you can write *harmonious*, you can write *sanctimonious*: *sanc-ti-mo-ni-ous*. *He gives sanctimonious speeches on honesty and takes money under the table.* Near: hypocritical. (Spelling, AEGCL 2023)
+
+- **Exchange views**: to tell each other what you think. *Opinions* and *ideas* are not wrong in meaning, but some words are old friends and always walk together. In news reports ministers **exchange views on** a matter. You also **exchange greetings** when you meet. But if two people **exchange words**, it often means that they quarrelled. (APDCL 2023)
+
+```remember
+For a spelling, do not look at all four options at once; they will confuse you. Cover them, **build the word from its blocks**, write it once, and then find your own spelling among the options.
+```
 
 ## Now meet them again
 
@@ -31004,6 +31034,158 @@ You lent him money again? Have you **lost your marbles**?
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-en-saying-stories');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-en-word-stories';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsv-p-123';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which spelling is correct? The meeting between the two unions was bitter and .', 'Which spelling is correct?
+
+The meeting between the two unions was bitter and ____.
+', '**The picture:** *acrimony* (bitterness) + *ous*: the *y* turns into *i*, as in *harmony, harmonious*.
+
+**The other options:** *acrimonous* has lost the *i*, *acrimoneous* has *e* in its place, *acriminious* has lost the *o* of *acrimony*. *Sanctimonious*, which APSC asked, is built in the same way.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-123', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which spelling is correct? The meeting between the two unions was bitter and .'), stem_md = 'Which spelling is correct?
+
+The meeting between the two unions was bitter and ____.
+', solution_md = '**The picture:** *acrimony* (bitterness) + *ous*: the *y* turns into *i*, as in *harmony, harmonious*.
+
+**The other options:** *acrimonous* has lost the *i*, *acrimoneous* has *e* in its place, *acriminious* has lost the *o* of *acrimony*. *Sanctimonious*, which APSC asked, is built in the same way.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-123', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'acrimoneous', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'acrimonous', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'acrimonious', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'acriminious', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-en-word-stories');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-en-word-stories';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsv-p-124';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which spelling is correct? The young had trained in Paris since she was six.', 'Which spelling is correct?
+
+The young ____ had trained in Paris since she was six.
+', '**The picture:** *dans* (French *danser*, to dance) + *euse* (a woman who does it, as in *masseuse*).
+
+**The other options:** *danceuse* mixes the English *dance* with the French ending. The other two break the block *-euse*.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-124', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which spelling is correct? The young had trained in Paris since she was six.'), stem_md = 'Which spelling is correct?
+
+The young ____ had trained in Paris since she was six.
+', solution_md = '**The picture:** *dans* (French *danser*, to dance) + *euse* (a woman who does it, as in *masseuse*).
+
+**The other options:** *danceuse* mixes the English *dance* with the French ending. The other two break the block *-euse*.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-124', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'danceuse', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'danseuse', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'dansuse', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'danseuze', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-en-word-stories');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-en-word-stories';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsv-p-125';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: We were tired of his sanctimonious talk; he himself never paid his taxes.', 'Choose the word nearest in meaning to the word in bold:
+
+We were tired of his **sanctimonious** talk; he himself never paid his taxes.
+', '**The picture:** A show of holiness, not the real thing.
+
+**The other options:** *Holy* is the trap: *sanct* does mean holy, but this word is used when the holiness is only for show. *Boring* may be true of the talk, but the second half of the sentence points to a man who does not do what he says.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-125', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: We were tired of his sanctimonious talk; he himself never paid his taxes.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
+
+We were tired of his **sanctimonious** talk; he himself never paid his taxes.
+', solution_md = '**The picture:** A show of holiness, not the real thing.
+
+**The other options:** *Holy* is the trap: *sanct* does mean holy, but this word is used when the holiness is only for show. *Boring* may be true of the talk, but the second half of the sentence points to a man who does not do what he says.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-125', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Holy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Musical', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Boring', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Hypocritical', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-en-word-stories');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-en-word-stories';
+  SELECT id INTO qid FROM question WHERE content_key = 'gsv-p-126';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Fill in the blank with the best word: The two chief engineers met in Guwahati and exchanged on sharing power during the floods.', 'Fill in the blank with the best word:
+
+The two chief engineers met in Guwahati and exchanged ____ on sharing power during the floods.
+', '**The picture:** Some words walk together: people *exchange views on* a matter.
+
+**The other options:** If they *exchanged words*, it would often mean a quarrel. *Exchanged looks* means they only looked at each other. The small word *on* also points to *views*.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-126', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank with the best word: The two chief engineers met in Guwahati and exchanged on sharing power during the floods.'), stem_md = 'Fill in the blank with the best word:
+
+The two chief engineers met in Guwahati and exchanged ____ on sharing power during the floods.
+', solution_md = '**The picture:** Some words walk together: people *exchange views on* a matter.
+
+**The other options:** If they *exchanged words*, it would often mean a quarrel. *Exchanged looks* means they only looked at each other. The small word *on* also points to *views*.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-126', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'words', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'looks', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'views', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'voices', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-en-word-stories');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-apt-basics';
   SELECT id INTO qid FROM question WHERE content_key = 'eiped-2024-27';
@@ -69812,12 +69994,12 @@ INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELEC
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-vocabulary-mock-fresh', 'English vocabulary: practice set', 'CHAPTER', 26, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-vocabulary'), 'FRESH', 'Our 52 questions: every concept of the chapter at least once, each with a short explanation.', 7) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsv-p-046'), (2, 'gsv-p-004'), (3, 'gsv-p-041'), (4, 'gsv-p-045'), (5, 'gsv-p-016'), (6, 'gsv-p-003'), (7, 'gsv-p-027'), (8, 'gsv-p-042'), (9, 'gsv-p-024'), (10, 'gsv-p-052'), (11, 'gsv-p-050'), (12, 'gsv-p-007'), (13, 'gsv-p-032'), (14, 'gsv-p-012'), (15, 'gsv-p-034'), (16, 'gsv-p-040'), (17, 'gsv-p-028'), (18, 'gsv-p-048'), (19, 'gsv-p-049'), (20, 'gsv-p-008'), (21, 'gsv-p-013'), (22, 'gsv-p-026'), (23, 'gsv-p-044'), (24, 'gsv-p-037'), (25, 'gsv-p-051'), (26, 'gsv-p-006'), (27, 'gsv-p-018'), (28, 'gsv-p-038'), (29, 'gsv-p-043'), (30, 'gsv-p-047'), (31, 'gsv-p-017'), (32, 'gsv-p-014'), (33, 'gsv-p-005'), (34, 'gsv-p-009'), (35, 'gsv-p-020'), (36, 'gsv-p-015'), (37, 'gsv-p-023'), (38, 'gsv-p-019'), (39, 'gsv-p-021'), (40, 'gsv-p-001'), (41, 'gsv-p-039'), (42, 'gsv-p-029'), (43, 'gsv-p-010'), (44, 'gsv-p-011'), (45, 'gsv-p-002'), (46, 'gsv-p-031'), (47, 'gsv-p-025'), (48, 'gsv-p-035'), (49, 'gsv-p-036'), (50, 'gsv-p-022'), (51, 'gsv-p-030'), (52, 'gsv-p-033')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-vocabulary-mock-stories', 'Word stories: meet them again', 'CHAPTER', 20, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-vocabulary'), 'FRESH', 'Our 40 practice questions, not past papers: the words of the story lesson in new sentences, each with the picture inside it.', 8) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-vocabulary-mock-stories', 'Word stories: meet them again', 'CHAPTER', 22, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-vocabulary'), 'FRESH', 'Our 44 practice questions, not past papers: the words of the story lesson in new sentences, each with the picture inside it.', 8) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-stories');
-INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-stories'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsv-p-058'), (2, 'gsv-p-088'), (3, 'gsv-p-065'), (4, 'gsv-p-072'), (5, 'gsv-p-068'), (6, 'gsv-p-063'), (7, 'gsv-p-083'), (8, 'gsv-p-074'), (9, 'gsv-p-061'), (10, 'gsv-p-064'), (11, 'gsv-p-092'), (12, 'gsv-p-053'), (13, 'gsv-p-081'), (14, 'gsv-p-067'), (15, 'gsv-p-091'), (16, 'gsv-p-071'), (17, 'gsv-p-075'), (18, 'gsv-p-084'), (19, 'gsv-p-080'), (20, 'gsv-p-077'), (21, 'gsv-p-070'), (22, 'gsv-p-085'), (23, 'gsv-p-060'), (24, 'gsv-p-079'), (25, 'gsv-p-090'), (26, 'gsv-p-066'), (27, 'gsv-p-055'), (28, 'gsv-p-054'), (29, 'gsv-p-086'), (30, 'gsv-p-069'), (31, 'gsv-p-082'), (32, 'gsv-p-089'), (33, 'gsv-p-076'), (34, 'gsv-p-059'), (35, 'gsv-p-087'), (36, 'gsv-p-057'), (37, 'gsv-p-056'), (38, 'gsv-p-078'), (39, 'gsv-p-062'), (40, 'gsv-p-073')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-stories'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsv-p-074'), (2, 'gsv-p-084'), (3, 'gsv-p-067'), (4, 'gsv-p-068'), (5, 'gsv-p-063'), (6, 'gsv-p-125'), (7, 'gsv-p-064'), (8, 'gsv-p-069'), (9, 'gsv-p-077'), (10, 'gsv-p-124'), (11, 'gsv-p-090'), (12, 'gsv-p-092'), (13, 'gsv-p-079'), (14, 'gsv-p-061'), (15, 'gsv-p-053'), (16, 'gsv-p-126'), (17, 'gsv-p-072'), (18, 'gsv-p-065'), (19, 'gsv-p-089'), (20, 'gsv-p-075'), (21, 'gsv-p-080'), (22, 'gsv-p-088'), (23, 'gsv-p-071'), (24, 'gsv-p-054'), (25, 'gsv-p-082'), (26, 'gsv-p-070'), (27, 'gsv-p-081'), (28, 'gsv-p-060'), (29, 'gsv-p-091'), (30, 'gsv-p-083'), (31, 'gsv-p-086'), (32, 'gsv-p-058'), (33, 'gsv-p-055'), (34, 'gsv-p-066'), (35, 'gsv-p-085'), (36, 'gsv-p-123'), (37, 'gsv-p-076'), (38, 'gsv-p-059'), (39, 'gsv-p-087'), (40, 'gsv-p-057'), (41, 'gsv-p-056'), (42, 'gsv-p-078'), (43, 'gsv-p-062'), (44, 'gsv-p-073')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-english-vocabulary-mock-sayings', 'Tea-stall sayings: meet them again', 'CHAPTER', 15, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'english-vocabulary'), 'FRESH', 'Our 30 practice questions, not past papers: the sayings of the tea-stall lesson in new situations, each with the picture inside it.', 9) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-sayings');
-INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-sayings'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsv-p-115'), (2, 'gsv-p-112'), (3, 'gsv-p-093'), (4, 'gsv-p-097'), (5, 'gsv-p-105'), (6, 'gsv-p-109'), (7, 'gsv-p-116'), (8, 'gsv-p-106'), (9, 'gsv-p-102'), (10, 'gsv-p-107'), (11, 'gsv-p-121'), (12, 'gsv-p-108'), (13, 'gsv-p-101'), (14, 'gsv-p-103'), (15, 'gsv-p-100'), (16, 'gsv-p-120'), (17, 'gsv-p-094'), (18, 'gsv-p-095'), (19, 'gsv-p-122'), (20, 'gsv-p-118'), (21, 'gsv-p-104'), (22, 'gsv-p-099'), (23, 'gsv-p-113'), (24, 'gsv-p-117'), (25, 'gsv-p-111'), (26, 'gsv-p-096'), (27, 'gsv-p-098'), (28, 'gsv-p-114'), (29, 'gsv-p-119'), (30, 'gsv-p-110')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-english-vocabulary-mock-sayings'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsv-p-102'), (2, 'gsv-p-093'), (3, 'gsv-p-101'), (4, 'gsv-p-114'), (5, 'gsv-p-119'), (6, 'gsv-p-113'), (7, 'gsv-p-122'), (8, 'gsv-p-100'), (9, 'gsv-p-117'), (10, 'gsv-p-116'), (11, 'gsv-p-105'), (12, 'gsv-p-118'), (13, 'gsv-p-121'), (14, 'gsv-p-097'), (15, 'gsv-p-098'), (16, 'gsv-p-109'), (17, 'gsv-p-107'), (18, 'gsv-p-103'), (19, 'gsv-p-106'), (20, 'gsv-p-120'), (21, 'gsv-p-108'), (22, 'gsv-p-099'), (23, 'gsv-p-112'), (24, 'gsv-p-094'), (25, 'gsv-p-111'), (26, 'gsv-p-095'), (27, 'gsv-p-115'), (28, 'gsv-p-110'), (29, 'gsv-p-096'), (30, 'gsv-p-104')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-aptitude-arithmetic-mock-pyq', 'Numerical aptitude: APSC questions', 'CHAPTER', 20, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'aptitude-arithmetic'), 'PYQ', 'All 11 APSC 2023 GS questions of this chapter in the portal, asked the APSC way.', 10) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-aptitude-arithmetic-mock-pyq');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-aptitude-arithmetic-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'aegcl-gs-2023-1'), (2, 'aegcl-gs-2023-2'), (3, 'aegcl-gs-2023-3'), (4, 'aegcl-gs-2023-4'), (5, 'aegcl-gs-2023-5'), (6, 'apgcl-gs-2023-26'), (7, 'apgcl-gs-2023-27'), (8, 'apgcl-gs-2023-28'), (9, 'apgcl-gs-2023-29'), (10, 'apgcl-gs-2023-30'), (11, 'apgcl-gs-2023-46')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
