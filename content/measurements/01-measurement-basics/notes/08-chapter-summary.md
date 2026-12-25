@@ -26,14 +26,16 @@
 - A voltmeter reading less than the voltage before it was connected: **loading effect**.
 - Gross (human), systematic (instrumental, environmental, observational), random errors. Parallax: mirror scale.
 - PMMC = **d'Arsonval** movement; dc only; uniform scale; eddy-current damping; most sensitive; reads zero on pure ac.
-- Spiral springs: give controlling torque **and** lead current to the moving coil. Snapped PMMC spring: reading **zero**.
+- Spiral springs: give controlling torque **and** lead current to the moving coil. Snapped PMMC spring: reading **zero**; weak spring still connected: pointer goes to **full scale**.
 - Swamping resistance: **manganin**, in series with the copper coil, for **temperature** compensation.
 - MI: ac and dc; reads rms; air damping; deflection ∝ $I^2$ (same direction for either polarity); non-uniform scale; **radial vane repulsion** type: most sensitive and most linear MI type.
-- MI hysteresis: reads **higher** for descending values.
+- MI hysteresis: reads **higher** for descending values. MI current doubled: force **four** times.
+- MI frequency limit: about 125 Hz uncompensated (books); **5 kHz** in the APSC UTO 2025 key.
 - Dynamometer: ac and dc with the **same** calibration (transfer instrument); air (pneumatic) damping; deflection ∝ $I^2$ (not inversely).
 - **Thermocouple** instrument: true rms; very small currents at **high frequency**; true-rms voltmeters use a thermocouple.
 - Electrostatic: voltage only, high voltage, no current on dc.
-- Induction: ac only. Integrating instrument: energy meter.
+- Induction: ac only. Integrating instrument: energy (watt-hour) meter.
+- Pointer: **aluminium** (light, non-magnetic). Torque/weight ratio: **sensitivity**. Null type: more accurate than deflection type. Multimeter: V, I and R.
 - Meter for **only dc**: permanent magnet (PMMC) type. **Linear scale**: PMMC.
 - To increase a voltmeter's range: **high resistance in series**. Ammeter's range: **low resistance in parallel**.
 ```

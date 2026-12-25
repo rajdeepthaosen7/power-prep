@@ -1,6 +1,14 @@
+No reading is perfect, so a good engineer asks two questions about every number: **how wrong can it be**, and **what happens to that error when I use the number in a formula**? This lesson answers them in that order.
+
 ## Types of error
 
-Every reading has some error. Errors are of three kinds.
+Suppose five friends measure the length of a table.
+
+- One writes 152 cm as 125 cm. That is a plain mistake: a **gross error**. Care, and a second person reading, removes it.
+- The tape was stretched, so all five get a length that is a little short, every time, in the same direction. That is a **systematic error**. More readings do not help, because every reading is wrong the same way. You must find the cause and correct for it.
+- After all that, the five answers still differ by a millimetre up or down, for no reason anyone can find. That is a **random error**. Now more readings do help: the ups and downs cancel when you take the average.
+
+The box sorts the systematic ones by where they come from.
 
 ```definition
 - **Gross errors**: human mistakes. Reading the wrong scale, writing 31.5 as 35.1, wrong connection. Cure: care, and taking each reading more than once.
@@ -12,6 +20,8 @@ Every reading has some error. Errors are of three kinds.
 ```
 
 ## Guaranteed accuracy and limiting error
+
+When you buy a meter, the maker makes you a promise about the worst it can do. That promise has a trap in it, and the exam loves the trap.
 
 Makers of analog meters state the accuracy as a **percentage of full-scale reading** (FSR). A 0–150 V meter "accurate to ±1 % of full scale" can be wrong by up to $1\% \times 150 = 1.5$ V **anywhere on its scale**. This fixed number of volts is the **limiting error** (guarantee error).
 
@@ -54,7 +64,13 @@ That is ±20 % of the 30 V reading: a big range on a small reading, as the watch
 
 ## How errors combine (limiting errors)
 
-When a result is worked out from several measured quantities, their errors add up. "Limiting" means we assume the worst case: all errors push the same way.
+You rarely want just one reading. You measure $V$ and $I$ and then work out $P = VI$. How wrong can $P$ be?
+
+Try it with easy numbers. Say $V = 100$ V but it could be 1 % high (101), and $I = 10$ A but it could be 2 % high (10.2). The true power is 1000 W. The worst result is $101 \times 10.2 = 1030.2$ W, which is 3 % high. And $1 \% + 2 \% = 3 \%$. For a product, the **percentages add**.
+
+What about a division, such as $R = V/I$? The worst case is $V$ high and $I$ **low** at the same time: $101/9.8 = 10.306$ in place of 10, again about 3 %. So they add here too. We cannot hope that errors cancel, because we do not know their directions. "Limiting" means exactly this: assume the worst.
+
+For a sum it is the **units** that add: a 100 ± 2 Ω resistor in series with a 50 ± 1 Ω resistor can be off by up to 3 Ω.
 
 ```formula
 - **Sum or difference** $y = x_1 \pm x_2$: add the errors **in units**: $\delta y = \delta x_1 + \delta x_2$.
@@ -77,7 +93,7 @@ Dividing by $V$ and $I$ does not cancel their errors; in the worst case they add
 
 ### Resistors in parallel: a special case
 
-For $R = \dfrac{R_1R_2}{R_1 + R_2}$, $R_1$ appears on top and bottom, so the simple "add percentages" rule overstates the error. The true worst case is found by putting the extreme values:
+For $R = \dfrac{R_1R_2}{R_1 + R_2}$, $R_1$ appears on top and bottom, so adding percentages would count the same error twice. The true worst case is found by putting the extreme values:
 
 - smallest $R$ comes from both resistors at their smallest values;
 - largest $R$ comes from both at their largest values.
@@ -104,9 +120,17 @@ $4.5/90 \times 100 = 5\%$
 Both are 5 %, so the result is 5 %: the rule in the box.
 ```
 
+### Which meter gives the smaller error?
+
+A question that looks hard and is not: "Measure 1 A. Which meter should you choose?" Turn each meter's promise into **amperes** and compare. A 20 A meter at ±0.1 % of full scale can be wrong by 0.02 A. A 1 A meter at ±1 % can be wrong by only 0.01 A. The "worse" 1 % meter wins, because its full scale is just above the current you want.
+
+For a digital meter the promise has two parts, such as "0.2 % of reading + 10 counts". A **count** is one step of the last digit. Change the counts to volts, add both parts, then take the percentage of the reading.
+
 ## Statistics of random errors
 
-When many readings $x_1, x_2, \dots, x_n$ are taken:
+Random errors go up and down by chance, so we treat them the way we treat marks in a class: an average, and a number for how spread out they are.
+
+Two steps need a reason. We **square** the deviations because the plain ones add up to zero (the pluses cancel the minuses). We divide by $n - 1$ and not $n$ for a few readings because the average was worked out from the same readings, so it sits a little too close to them; the smaller divisor makes up for that.
 
 ```formula
 - **Arithmetic mean** $\bar x = \dfrac{x_1 + x_2 + \dots + x_n}{n}$: the best estimate of the true value.

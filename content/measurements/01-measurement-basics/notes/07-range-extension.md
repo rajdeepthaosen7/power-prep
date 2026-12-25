@@ -1,12 +1,19 @@
+The best PMMC movement is a sensitive little thing. One milliampere swings it to full scale. So how does the same movement read 100 A in a workshop, or 500 V on a panel? We never let the full current or the full voltage touch it. We give it a small, exactly known **share**, and print the big number on the scale.
+
 ## The basic meter
 
-A PMMC movement gives **full-scale deflection** (FSD) for a small current $I_m$ (say 1 mA) and has a coil resistance $R_m$ (say 100 Ω). At full scale the voltage across it is only $I_mR_m = 1\ \text{mA} \times 100\ \Omega = 0.1$ V. To measure bigger currents we add a **shunt**; to measure voltages we add a **multiplier**.
+A movement is described by two numbers: the current for **full-scale deflection** $I_m$ (say 1 mA) and the coil's resistance $R_m$ (say 100 Ω). At full scale the voltage across it is $1\ \text{mA} \times 100\ \Omega = 0.1$ V. So by itself it is a 1 mA ammeter, or a 0.1 V voltmeter. Not very useful, until we add one resistor.
+
+- Too much **current**? Give the extra current a side road, **in parallel**. The road must be easy, so its resistance is **low**. This is the **shunt**.
+- Too much **voltage**? Make something else drop the extra volts, **in series**. Its resistance is **high**. This is the **multiplier**.
 
 ## Ammeter: the shunt
 
 ![Ammeter with a shunt: the line current I divides into the meter current Im (through Rm) and the shunt current Ish (through Rsh)](fig:me1-shunt)
 
-The **shunt** is a **low resistance in parallel** with the meter. Most of the current goes through the shunt; only $I_m$ goes through the meter.
+Think of a river in flood and a narrow canal beside it. Most of the water takes the river, and a fixed small part takes the canal, where we measure it. Here the river is the shunt and the canal is the meter.
+
+You need only one idea to get every formula: the two are in **parallel**, so they have the **same voltage**.
 
 ```formula
 Meter and shunt are in parallel, so they have the same voltage:
@@ -62,7 +69,7 @@ $7.5 + 15 = 22.5$ A
 
 ### Shunt for ac (moving-iron ammeters)
 
-A moving-iron coil has inductance as well as resistance. For the current to divide in the **same ratio at every frequency**, the shunt must have the **same time constant** as the meter: $\dfrac{L_{sh}}{R_{sh}} = \dfrac{L_m}{R_m}$.
+A moving-iron coil has inductance as well as resistance. If the shunt were a plain resistor, the coil's reactance would grow with frequency, the coil would take a smaller share, and the meter would read low. For the current to divide in the **same ratio at every frequency**, the shunt must have the **same time constant** as the meter: $\dfrac{L_{sh}}{R_{sh}} = \dfrac{L_m}{R_m}$.
 
 ```example Worked example 4: shunt coil for a moving-iron ammeter
 A 0–1 A MI ammeter has 50 mΩ and 0.1 mH. A shunt coil extends it to 0–10 A at all frequencies. Find the shunt's time constant and resistance.
@@ -76,6 +83,8 @@ $R_{sh} = 50/(10 - 1) = 50/9 \approx 5.55$ mΩ
 ```
 
 ## Voltmeter: the multiplier
+
+A PMMC of 0.1 V cannot be put across 100 V. So we let a big resistor in series take the other 99.9 V. The current is the same in both, and the needle still needs exactly $I_m$ for full scale.
 
 ![Voltmeter: a high series resistance (multiplier) in series with the meter](fig:me1-multiplier)
 
@@ -98,6 +107,8 @@ $10\,000 - 10 = 9990\ \Omega$
 ```
 
 ## Sensitivity of a voltmeter: ohms per volt
+
+A 100 µA movement needs 10 kΩ in total for a 1 V range, 100 kΩ for 10 V and 1 MΩ for 100 V. Do you see the pattern? It is always **10 kΩ for each volt** of the range. This number belongs to the movement, not to the range, so makers print it on the dial. More ohms per volt means less current taken, so the meter disturbs the circuit less.
 
 ```formula
 - **Sensitivity** $S = \dfrac{1}{I_m}$ ohms per volt (Ω/V). A 100 μA movement: $S = 1/(100 \times 10^{-6}) = 10\,000$ Ω/V $= 10$ kΩ/V, **on every range**.
@@ -139,7 +150,7 @@ $V_2$ is just at full scale. The largest safe total is when the higher-resistanc
 
 ## Loading effect of a voltmeter
 
-A voltmeter across a high-resistance part of a circuit takes current and lowers the voltage there. The rule: the voltmeter's resistance must be **much larger** than the resistance it is connected across (as seen from its terminals).
+Lesson 1 told the story of the thermometer that cools the tea. Here are the numbers. A voltmeter across a high-resistance part of a circuit takes current and lowers the voltage there. The rule: the voltmeter's resistance must be **much larger** than the resistance it is connected across (as seen from its terminals).
 
 ```example Worked example 8: voltmeter loading
 Two 100 kΩ resistors are in series across 100 V. A 10 kΩ/V voltmeter on its 50 V range is connected across one of them. What does it read?

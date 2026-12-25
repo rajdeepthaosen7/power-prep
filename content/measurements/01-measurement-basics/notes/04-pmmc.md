@@ -1,26 +1,44 @@
+Around 1820 Oersted saw a compass needle move when a current flowed near it. People soon made meters that way: a fixed coil and a small moving magnet. They worked, but the moving magnet was weak, and the earth's field or a passing iron trolley could move it too.
+
+Then someone turned the idea around. Let the magnet be **fixed**, so it can be big and strong, and let the light **coil** move. That is the permanent magnet moving coil meter, or **PMMC**. It is also called the **d'Arsonval movement**, after the scientist who made it popular. It is still the most accurate and most sensitive pointer meter we have.
+
 ## The permanent magnet moving coil (PMMC) instrument
 
-The PMMC meter is also called the **d'Arsonval movement**. It is the most accurate and most sensitive pointer meter, and it is used for **dc only**.
+![How a PMMC meter is built](fig:me1-pmmc-build)
 
-```definition
-**Construction:**
-- A strong **permanent magnet** with soft-iron pole pieces, and a fixed soft-iron cylinder (core) between them. The air gap is shaped so the field is **radial** and **uniform**: the coil sides always cut the field at right angles.
-- A light rectangular **coil** of fine copper wire wound on an **aluminium former**, free to turn in the gap, carrying the pointer.
-- Two **spiral springs** (control) which also lead the current in and out.
-- **Damping**: eddy currents in the aluminium former (eddy-current damping).
-```
+Read the first picture from the outside in. Every part is there for a reason.
+
+1. **Permanent magnet, N and S.** It gives a strong field all the time, so a tiny current is enough to push the coil. A strong field also makes stray fields from outside unimportant.
+2. **Soft-iron pole pieces with hollow faces, and a round soft-iron core.** They leave a thin, even gap. Flux enters and leaves iron nearly at right angles, so in this gap it runs straight across, like the spokes of a wheel. We call it a **radial field**. Wherever the coil turns, its sides always cut the field squarely.
+3. **The coil.** Many turns of fine copper wire on a light frame. It turns around the core, with its two sides in the gap.
+4. **The aluminium frame (former).** It holds the wire, and it is also a brake, as we will see.
+5. **Two spiral springs.** They push back, and they carry the current in and out (second picture).
+6. **The pointer.** Light aluminium.
 
 ## Deflecting torque
 
-Each coil side of length $l$ (metres) carries current $I$ (amperes) across a flux density $B$ (tesla, Wb/m²). The force on one turn's side is $F = BIl$ newtons. With $N$ turns the force on each side is $NBIl$. The two sides are a distance $d$ apart (the coil's width, also called depth), so the couple is force × arm:
+Send a current $I$ through the coil. In the picture it comes out of the page on the left side and goes into the page on the right side.
+
+A wire of length $l$ (metres) carrying $I$ (amperes) across a field $B$ (tesla) feels a force $F = BIl$. The field is the same on both sides, but the currents are opposite, so the left side is pushed **up** and the right side is pushed **down**. The coil turns.
+
+Now add it up, one step at a time:
+
+- One wire: force $BIl$.
+- $N$ turns, so $N$ wires on each side: force $NBIl$ on each side.
+- The two sides are a distance $d$ apart (the width of the coil), so the turning effect is force × distance: $NBIl \times d$.
+- $l \times d$ is just the area $A$ of the coil.
+
+So $T_d = NBIA$. The spring pushes back with $T_c = k\theta$. The pointer stops where they are equal.
 
 ```formula
-$$T_d = NBIl\,d = NBIA$$
-where $A = l \times d$ is the coil area (m²). With spring control $T_c = k\theta$, at rest $T_d = T_c$:
-$$\theta = \frac{NBA}{k}I = (\text{constant})\times I$$
-- Deflection is **proportional to current**: the scale is **uniform** (linear).
-- $T_d \propto I$ (not $I^2$): reverse the current and the pointer tries to move backwards. So on ac (50 Hz) the torque reverses 100 times a second and the pointer reads the **average**, which for pure ac is **zero**.
+$$T_d = NBIA \qquad (A = l \times d \text{ in m}^2)$$
+$$k\theta = NBIA \ \Rightarrow\ \theta = \frac{NBA}{k}\,I$$
 ```
+
+Look at what this small formula says.
+
+- $N$, $B$, $A$ and $k$ are all fixed, so $\theta \propto I$. Double the current, double the angle. The scale has **equal divisions**: it is **uniform** (linear). This is thanks to the radial field; without it $B$ would change with angle.
+- $I$ appears to the first power. Reverse the current and the torque **reverses**: the pointer tries to go below zero.
 
 ```example Worked example 1: torque on the coil
 A moving coil of a meter has 100 turns, length 10 mm and depth 20 mm. It is in a uniform radial flux density of 200 mT and carries 50 mA. Find the torque.
@@ -39,13 +57,21 @@ $2 \times 10^{-4} = 200 \times 10^{-6}$
 :::answer $\ans{T_d = 200\ \mu\text{N m}}$
 ```
 
+### Where the damping comes from
+
+When the coil turns, its aluminium frame moves in the strong field, so eddy currents flow round the frame and oppose the motion. The brake is free: no extra part is needed. This is **eddy-current damping**.
+
 ## What a PMMC meter reads
 
-Because $\theta \propto I$ and the pointer cannot follow fast changes, a PMMC meter shows the **average (dc) value** of whatever flows through it:
+Now feed it 50 Hz ac. The current reverses 100 times a second, so the push reverses 100 times a second. The coil is far too heavy to follow. It is like someone pushing and pulling a parked truck very quickly: the truck stays where it is. The pointer settles at the **average** push.
+
+For a pure sine the + half and the − half are equal, so the average is **zero**, and the pointer rests at zero even though a dangerous voltage may be there. That is why a PMMC is for **dc only**.
+
+If the current is dc plus ac, the ac part averages out and the meter shows only the dc part. A current $3 + 4\sqrt2\sin314t$ A reads 3 A.
 
 ```formula
-- PMMC reading $= \dfrac{1}{T}\displaystyle\int_0^T v\,dt$ = average = the **area under one period divided by the period**.
-- Any sine term averages to zero over its period.
+- PMMC reading = **average** value $= \dfrac{\text{area under one period}}{\text{period}}$.
+- Every sine or cosine term gives zero. Pure ac: reads **0**.
 ```
 
 ```example Worked example 2: PMMC on an odd waveform
@@ -67,32 +93,46 @@ $80/20 = 4$ V
 
 ## Advantages and disadvantages
 
+You can now explain every line of this table yourself. Try it with the third column covered.
+
 ```remember
-| Advantages | Disadvantages |
-|---|---|
-| Uniform scale | **dc only** (reads zero on pure ac) |
-| Very sensitive, very low power consumption | Costlier than moving iron |
-| High torque-to-weight ratio, high accuracy | Ageing of the magnet and springs |
-| Efficient eddy-current damping | Friction and temperature errors |
-| Little effect of stray fields (own strong field) | |
-| Range easily extended with shunts and multipliers | |
+| PMMC | Fact | Why |
+|---|---|---|
+| Good | uniform scale | radial field: $\theta \propto I$ |
+| Good | most sensitive, takes very little power | strong magnet, so a tiny current is enough |
+| Good | accurate, high torque-to-weight ratio | strong field, light coil |
+| Good | stray fields matter little | its own field is much stronger |
+| Good | good damping | eddy currents in the aluminium former |
+| Bad | **dc only** | torque reverses with the current |
+| Bad | costly; magnet and springs age | fine parts, strong magnet |
 ```
 
 ## Swamping resistance: temperature compensation
 
-Copper's resistance rises with temperature (about 0.4 % per °C), so a meter's coil current for a given voltage would fall when it gets hot. A **swamping resistance** of **manganin** (an alloy whose resistance hardly changes with temperature) is put **in series** with the copper coil. It is several times larger than the coil, so the total resistance changes very little: this **minimises the effect of temperature variation**. The same is done in a moving-coil ammeter: the manganin swamp resistance is put in series with the milliammeter coil before the shunt (the shunt is also manganin).
+There is one weakness left. The coil is copper, and copper's resistance rises by about 0.4 % for every °C. Use a PMMC as a voltmeter on a hot day and its resistance is higher, so less current flows, and it reads low.
+
+We cannot stop copper from doing this. But we can **drown** the change. Put a much larger resistance of **manganin** in series with the coil. Manganin is an alloy whose resistance hardly changes with temperature. Suppose the coil is 10 Ω and we add 90 Ω of manganin. A 20 °C rise adds 8 % to the coil: 0.8 Ω. Out of 100 Ω that is only 0.8 %. The change is swamped, and that gives the resistor its name: **swamping resistance**.
+
+```remember
+**Swamping resistance**: **manganin**, in **series** with the copper coil. Its job is to reduce the effect of **temperature** change (not stray fields, not hysteresis).
+```
 
 ## Rectifier-type meters (PMMC on ac)
 
-To measure ac with the sensitive PMMC meter, a **rectifier** is put before it. The meter then reads the **average of the rectified wave**, but the scale is marked in **rms of a sine wave**.
+Engineers did not want to give up this sensitive meter just because the supply is ac. So they asked: the trouble is that the negative half cancels the positive half; what if we **turn the negative half over**? Four diodes in a bridge do exactly that. Now every hump pushes the same way.
+
+![What a PMMC feels before and after a rectifier](fig:me1-rectifier)
+
+But a new problem appears. The meter still feels the **average**, $0.637V_m$. We want the **rms**, $0.707V_m$. For a sine wave the second is always 1.11 times the first, so the maker simply prints numbers 1.11 times bigger on the scale. This ratio, rms ÷ average, is the **form factor**.
+
+The trick has a price. It is right **only for a sine wave**. A square wave has form factor 1, so the meter shows 1.11 times too much, 11 % high.
 
 ```formula
-For a sine wave of peak $V_m$:
-- rms $= V_m/\sqrt2 = 0.707V_m$; average of a **full-wave** rectified sine $= 2V_m/\pi = 0.637V_m$.
-- **Form factor** $= \dfrac{\text{rms}}{\text{average}} = \dfrac{0.707}{0.637} = 1.11$. **Peak (crest) factor** $= \dfrac{\text{peak}}{\text{rms}} = \sqrt2 = 1.414$. Form factor × peak factor $= \dfrac{\text{peak}}{\text{average}}$.
-- Full-wave rectifier meter: dc current through the meter $= \dfrac{0.9\,V_{rms}}{R}$ (since $0.637/0.707 = 0.9$).
-- Half-wave rectifier meter: average over the whole period is half: $\dfrac{0.45\,V_{rms}}{R}$.
-- The scale reads $1.11 \times$ (average of the full-wave rectified wave). **Correct only for sine waves**; for other shapes there is a **form-factor error**.
+Sine wave of peak $V_m$:
+- rms $= 0.707V_m$; average of the full-wave rectified wave $= 2V_m/\pi = 0.637V_m$.
+- **Form factor** = rms ÷ average: sine **1.11**, square 1, triangle $2/\sqrt3 = 1.155$. **Peak factor** = peak ÷ rms: sine 1.414.
+- DC the meter sees: **full wave** $0.9V_{rms}$; **half wave** $0.45V_{rms}$ ($= V_m/\pi$).
+- Scale reading $= 1.11 \times$ (average of the rectified wave): right only for a **sine**.
 ```
 
 ```example Worked example 3: half-wave rectifier voltmeter
@@ -123,9 +163,9 @@ Form factor of a triangle $= (V_m/\sqrt3)/(V_m/2) = 2/\sqrt3 = 1.155$, a bit mor
 
 ## How the exam asks it
 
-- PMMC: $T_d = NBIA$, $\theta \propto I$, uniform scale, dc only, reads average.
-- Eddy-current damping; springs carry current; manganin swamping resistor for temperature.
-- Pure ac on PMMC: zero. Rectifier meter: reads $1.11 \times$ average; full wave $0.9V_{rms}$, half wave $0.45V_{rms}$.
-- Form factor 1.11 (sine), $2/\sqrt3$ (triangle), 1 (square).
+- PMMC: $T_d = NBIA$, $\theta \propto I$, **uniform (linear) scale**, dc only, reads the average. Name: d'Arsonval movement.
+- Pure ac on a PMMC: zero. A moving-iron meter beside it still shows the rms.
+- Swamping resistor: manganin, series, for temperature.
+- Rectifier meter: full wave $0.9V_{rms}$, half wave $0.45V_{rms}$; form factor 1.11.
 
 **Typical GATE-style question:** A PMMC ammeter is connected in a circuit carrying a pure 50 Hz sinusoidal current of 5 A rms. It reads (A) 5 A (B) 4.5 A (C) 0 A (D) 7.07 A. Answer: (C), because a PMMC reads the average, which is zero for pure ac.
