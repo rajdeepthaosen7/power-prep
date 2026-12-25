@@ -6560,35 +6560,77 @@ $\theta = 1.2$ rad
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A moving iron ammeter produces a full-scale torque of 240 μNm with a deflection of 120° at a current of 10 A. The rate of change of self inductance...', 'A moving iron ammeter produces a full-scale torque of 240 μNm with a deflection of 120° at a current of 10 A. The rate of change of self inductance (μH/radian) of the instrument at full scale is
-', '**Idea used:** $T_d = \tfrac12I^2\,dL/d\theta$ (see *Moving-iron instruments → Deflecting torque*, Worked example 1, which is this question).
+', '**Answer: (B) 4.8 μH/radian.**
 
-```example Working
-:::given $\given{T = 240}$ μN m, $\given{I = 10}$ A
-:::find $dL/d\theta$
-:::step Rearrange.
-$dL/d\theta = 2T/I^2$
-:::step Numbers.
-$2 \times 240/100 = 4.8$ μH/rad
-:::answer $\ans{4.8\ \mu\text{H/rad}}$
+### The idea
+In a **moving-iron** meter, current flows in a fixed coil and pulls a small piece of iron. As the iron moves in, the inductance $L$ of the coil becomes larger, because iron helps the flux. The pull is stronger where a small turn changes $L$ by a lot.
+
+![The two kinds of moving-iron meter](fig:sol-gate-2004-81)
+
+### Where the formula comes from
+1. The energy stored in a coil is $\frac12LI^2$.
+2. Let the iron turn by a small angle $d\theta$ while the current stays the same. $L$ grows by $dL$, so the stored energy grows by $\frac12I^2\,dL$.
+3. The supply gives $I^2\,dL$ in this move. Half goes into storage. The other half does the mechanical work, torque × angle.
+4. So $T\,d\theta = \frac12I^2\,dL$.
+
+```formula
+$$T = \frac12\,I^2\,\frac{dL}{d\theta}$$
+$T$ in N m, $\theta$ in radians.
 ```
 
-**Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
+### This question, step by step
+1. Turn the formula round: $\dfrac{dL}{d\theta} = \dfrac{2T}{I^2}$.
+2. $2T = 2 \times 240 = 480$ μN m.
+3. $I^2 = 10^2 = 100$.
+4. $\dfrac{480}{100} = 4.8$ μH/radian. Option **(B)**.
+
+The micro goes straight through: μN m ÷ A² = μH. No conversion is needed.
+
+### Why not the others
+- The **120°** is extra information. The question asks for the rate **at** full scale, so the angle does not enter. (A) 2.0 comes from $240 \div 120$, using the angle by mistake.
+- **(D) 114.6** is $240 \div 2.09$ (120° in radians). The same mistake in radians.
+- **(C) 12.0** has no sense in it. Forgetting the ½ would give 2.4, which is not in the list.
+
+```remember
+Moving iron: torque $\propto I^2$, so it works on ac and dc, and its scale is crowded at the low end. $dL/d\theta = 2T/I^2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving iron ammeter produces a full-scale torque of 240 μNm with a deflection of 120° at a current of 10 A. The rate of change of self inductance...'), stem_md = 'A moving iron ammeter produces a full-scale torque of 240 μNm with a deflection of 120° at a current of 10 A. The rate of change of self inductance (μH/radian) of the instrument at full scale is
-', solution_md = '**Idea used:** $T_d = \tfrac12I^2\,dL/d\theta$ (see *Moving-iron instruments → Deflecting torque*, Worked example 1, which is this question).
+', solution_md = '**Answer: (B) 4.8 μH/radian.**
 
-```example Working
-:::given $\given{T = 240}$ μN m, $\given{I = 10}$ A
-:::find $dL/d\theta$
-:::step Rearrange.
-$dL/d\theta = 2T/I^2$
-:::step Numbers.
-$2 \times 240/100 = 4.8$ μH/rad
-:::answer $\ans{4.8\ \mu\text{H/rad}}$
+### The idea
+In a **moving-iron** meter, current flows in a fixed coil and pulls a small piece of iron. As the iron moves in, the inductance $L$ of the coil becomes larger, because iron helps the flux. The pull is stronger where a small turn changes $L$ by a lot.
+
+![The two kinds of moving-iron meter](fig:sol-gate-2004-81)
+
+### Where the formula comes from
+1. The energy stored in a coil is $\frac12LI^2$.
+2. Let the iron turn by a small angle $d\theta$ while the current stays the same. $L$ grows by $dL$, so the stored energy grows by $\frac12I^2\,dL$.
+3. The supply gives $I^2\,dL$ in this move. Half goes into storage. The other half does the mechanical work, torque × angle.
+4. So $T\,d\theta = \frac12I^2\,dL$.
+
+```formula
+$$T = \frac12\,I^2\,\frac{dL}{d\theta}$$
+$T$ in N m, $\theta$ in radians.
 ```
 
-**Answer: (B).** *(Our solution; GATE 2004 key not in the dump.)*
+### This question, step by step
+1. Turn the formula round: $\dfrac{dL}{d\theta} = \dfrac{2T}{I^2}$.
+2. $2T = 2 \times 240 = 480$ μN m.
+3. $I^2 = 10^2 = 100$.
+4. $\dfrac{480}{100} = 4.8$ μH/radian. Option **(B)**.
+
+The micro goes straight through: μN m ÷ A² = μH. No conversion is needed.
+
+### Why not the others
+- The **120°** is extra information. The question asks for the rate **at** full scale, so the angle does not enter. (A) 2.0 comes from $240 \div 120$, using the angle by mistake.
+- **(D) 114.6** is $240 \div 2.09$ (120° in radians). The same mistake in radians.
+- **(C) 12.0** has no sense in it. Forgetting the ½ would give 2.4, which is not in the list.
+
+```remember
+Moving iron: torque $\propto I^2$, so it works on ac and dc, and its scale is crowded at the low end. $dL/d\theta = 2T/I^2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '81', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6599,6 +6641,52 @@ $2 \times 240/100 = 4.8$ μH/rad
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '12.0 μH/radian', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '114.6 μH/radian', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2004-81', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 590">
+<text x="220.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1. Attraction type: the coil pulls the iron in</text>
+<circle cx="68.0" cy="100.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><circle cx="148.0" cy="100.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="68.0" cy="114.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><circle cx="148.0" cy="114.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="68.0" cy="128.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><circle cx="148.0" cy="128.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="68.0" cy="142.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><circle cx="148.0" cy="142.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="68.0" cy="156.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><circle cx="148.0" cy="156.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="68.0" cy="170.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><circle cx="148.0" cy="170.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="68.0" cy="184.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><circle cx="148.0" cy="184.0" r="5.5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<text x="108.0" y="212.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">fixed coil (cut open)</text>
+<line x1="82.0" y1="118.0" x2="134.0" y2="118.0" stroke="#8e4ec6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="82.0" y1="134.0" x2="134.0" y2="134.0" stroke="#8e4ec6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="82.0" y1="150.0" x2="134.0" y2="150.0" stroke="#8e4ec6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="82.0" y1="166.0" x2="134.0" y2="166.0" stroke="#8e4ec6" stroke-width="1.1" stroke-dasharray="4 3"/>
+<path d="M 216 110 C 162 116 104 134 110 156 C 140 180 192 176 228 164 Z" stroke="currentColor" stroke-width="1.4" fill="#8a8f98" fill-opacity="0.55"/>
+<text x="178.0" y="136.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">soft iron</text>
+<polyline points="225.0,150.0 225.1,149.5 225.1,149.0 225.0,148.5 224.8,147.9 224.6,147.4 224.2,147.0 223.8,146.5 223.2,146.2 222.6,145.9 222.0,145.8 221.3,145.7 220.6,145.7 219.9,145.9 219.2,146.2 218.6,146.6 218.0,147.1 217.4,147.7 217.0,148.4 216.7,149.2 216.5,150.0 216.4,150.9 216.5,151.8 216.8,152.7 217.1,153.5 217.7,154.3 218.3,155.1 219.1,155.7 220.0,156.2 221.0,156.5 222.0,156.8 223.1,156.8 224.2,156.7 225.2,156.3 226.3,155.9 227.2,155.2 228.1,154.4 228.8,153.5 229.4,152.4 229.8,151.2 230.0,150.0 230.0,148.7 229.8,147.5 229.5,146.2 228.9,145.0 228.1,143.9 227.1,142.9 226.0,142.1 224.8,141.4 223.4,141.0 222.0,140.8 220.5,140.7 219.1,141.0 217.6,141.4 216.3,142.1 215.0,143.0 213.9,144.1 213.0,145.4 212.3,146.8 211.8,148.4 211.5,150.0 211.5,151.7 211.8,153.3 212.3,154.9 213.1,156.5 214.1,157.9 215.4,159.1 216.8,160.1 218.4,160.9 220.2,161.5 222.0,161.8 223.9,161.7 225.7,161.4 227.5,160.8 229.2,159.9 230.8,158.8 232.1,157.3 233.2,155.7 234.1,153.9 234.7,152.0 235.0,150.0 235.0,147.9 234.6,145.9 233.9,143.9 232.9,142.1 231.6,140.4 230.1,138.9 228.3,137.6 226.3,136.7 224.2,136.0 222.0,135.8 219.8,135.8 217.5,136.2 215.4,137.0 213.3,138.1 211.5,139.5 209.9,141.2" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="222.0" cy="150.0" r="4" fill="currentColor"/>
+<line x1="222.0" y1="150.0" x2="266.6" y2="66.1" stroke="currentColor" stroke-width="2"/><polygon points="271.3,57.3 270.6,68.2 262.6,64.0" fill="currentColor"/>
+<polyline points="171.3,54.6 174.7,52.9 178.1,51.3 181.5,49.9 185.1,48.5 188.6,47.3 192.2,46.2 195.9,45.2 199.5,44.4 203.2,43.6 207.0,43.1 210.7,42.6 214.5,42.3 218.2,42.1 222.0,42.0 225.8,42.1 229.5,42.3 233.3,42.6 237.0,43.1 240.8,43.6 244.5,44.4 248.1,45.2 251.8,46.2 255.4,47.3 258.9,48.5 262.5,49.9 265.9,51.3 269.3,52.9 272.7,54.6 276.0,56.5 279.2,58.4 282.4,60.5 285.5,62.6 288.5,64.9 291.4,67.3 294.3,69.7 297.0,72.3 299.7,75.0 302.3,77.7 304.7,80.6 307.1,83.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><line x1="171.3" y1="54.6" x2="167.5" y2="47.6" stroke="currentColor" stroke-width="1.4"/><line x1="207.0" y1="43.1" x2="205.9" y2="35.1" stroke="currentColor" stroke-width="1.4"/><line x1="244.5" y1="44.4" x2="246.1" y2="36.5" stroke="currentColor" stroke-width="1.4"/><line x1="279.2" y1="58.4" x2="283.5" y2="51.6" stroke="currentColor" stroke-width="1.4"/><line x1="307.1" y1="83.5" x2="313.4" y2="78.6" stroke="currentColor" stroke-width="1.4"/>
+
+<text x="246.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">pivot and spring</text>
+<rect x="320.0" y="116.0" width="100.0" height="34.0" rx="3" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="222.0" y1="150.0" x2="368.0" y2="133.0" stroke="currentColor" stroke-width="1.4"/><rect x="362.0" y="119.0" width="8.0" height="28.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<text x="370.0" y="102.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">vane in an air box</text>
+<text x="220.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">More current, stronger pull, deeper iron, bigger angle.</text>
+<text x="220.0" y="270.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2. Repulsion type: two irons push apart</text>
+<circle cx="150.0" cy="430.0" r="92.0" stroke="#d9822b" stroke-width="1.4" fill="#d9822b" fill-opacity="0.22"/><circle cx="150.0" cy="430.0" r="72.0" stroke="#d9822b" stroke-width="1.4" fill="none"/>
+<circle cx="150" cy="430" r="71" fill="currentColor" fill-opacity="0.03"/>
+<text x="150.0" y="538.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">coil, seen end-on</text>
+<line x1="91.1" y1="396.0" x2="134.4" y2="421.0" stroke="#8a8f98" stroke-width="8"/>
+<line x1="150.0" y1="430.0" x2="167.6" y2="368.5" stroke="#2f6bff" stroke-width="7"/>
+<line x1="167.6" y1="368.5" x2="184.2" y2="310.8" stroke="currentColor" stroke-width="2"/><polygon points="186.9,301.2 188.5,312.0 179.9,309.6" fill="currentColor"/>
+<polyline points="154.0,430.0 154.1,429.4 154.0,428.7 153.9,428.0 153.6,427.4 153.3,426.7 152.8,426.2 152.2,425.7 151.5,425.2 150.8,424.9 150.0,424.8 149.2,424.7 148.3,424.8 147.4,425.0 146.6,425.3 145.8,425.8 145.1,426.5 144.5,427.2 144.1,428.1 143.7,429.0 143.5,430.0 143.5,431.0 143.6,432.1 143.9,433.1 144.3,434.1 145.0,435.0 145.7,435.9 146.7,436.6 147.7,437.1 148.8,437.5 150.0,437.8 151.2,437.8 152.5,437.6 153.7,437.2 154.8,436.7 155.9,435.9 156.9,435.0 157.7,433.9 158.3,432.7 158.8,431.4 159.0,430.0 159.0,428.6 158.8,427.1 158.4,425.7 157.7,424.4 156.8,423.2 155.7,422.1 154.5,421.2 153.1,420.5 151.6,420.0 150.0,419.8 148.4,419.8 146.8,420.0 145.2,420.5 143.7,421.3 142.3,422.3 141.1,423.5 140.1,424.9 139.3,426.5 138.8,428.2 138.5,430.0 138.5,431.8 138.8,433.6 139.4,435.4 140.3,437.1 141.4,438.6 142.8,439.9 144.4,441.0 146.1,441.9 148.0,442.5 150.0,442.8 152.0,442.7 154.0,442.4 156.0,441.7 157.8,440.7 159.5,439.5 160.9,437.9 162.1,436.2 163.1,434.2 163.7,432.2 164.0,430.0 164.0,427.8 163.6,425.6 162.8,423.5 161.7,421.5 160.3,419.7 158.7,418.1 156.8,416.7 154.6,415.7 152.4,415.1 150.0,414.8 147.6,414.8 145.2,415.3 142.9,416.1 140.7,417.3 138.8,418.8 137.1,420.6" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/><circle cx="150.0" cy="430.0" r="4" fill="currentColor"/>
+<polyline points="86.2,309.9 90.5,307.7 94.9,305.7 99.4,303.8 103.9,302.0 108.5,300.5 113.2,299.1 117.9,297.8 122.7,296.8 127.4,295.9 132.2,295.2 137.1,294.6 141.9,294.2 146.8,294.0 151.7,294.0 156.5,294.2 161.4,294.5 166.2,295.0 171.0,295.6 175.8,296.5 180.6,297.5 185.3,298.7 190.0,300.0 194.6,301.5 199.2,303.2 203.7,305.0 208.1,307.0 212.5,309.2 216.8,311.5 221.0,314.0 225.1,316.6 229.1,319.3 233.0,322.2 236.8,325.3 240.5,328.5 244.0,331.8 247.5,335.2 250.8,338.7 254.0,342.4 257.1,346.2 260.0,350.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><line x1="86.2" y1="309.9" x2="82.4" y2="302.9" stroke="currentColor" stroke-width="1.4"/><line x1="132.2" y1="295.2" x2="131.2" y2="287.2" stroke="currentColor" stroke-width="1.4"/><line x1="180.6" y1="297.5" x2="182.4" y2="289.7" stroke="currentColor" stroke-width="1.4"/><line x1="225.1" y1="316.6" x2="229.5" y2="309.9" stroke="currentColor" stroke-width="1.4"/><line x1="260.0" y1="350.1" x2="266.5" y2="345.4" stroke="currentColor" stroke-width="1.4"/>
+<line x1="119.2" y1="395.8" x2="137.9" y2="387.5" stroke="#e5484d" stroke-width="2.2"/><polygon points="145.2,384.3 139.3,390.8 136.4,384.2" fill="#e5484d"/>
+
+<text x="262.0" y="388.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">grey: fixed iron</text>
+<text x="262.0" y="410.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue: moving iron, fixed</text>
+<text x="262.0" y="425.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">to the spindle and pointer</text>
+<text x="262.0" y="448.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red: the push between them</text>
+<text x="262.0" y="474.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The same coil magnetises</text>
+<text x="262.0" y="489.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">both irons the same way:</text>
+<text x="262.0" y="504.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">N faces N, S faces S.</text>
+<text x="220.0" y="574.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Reverse the current: both irons reverse and still push apart.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-moving-iron');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -7639,31 +7727,73 @@ $10\,000 - 10 = 9990\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 100 μA ammeter has an internal resistance of 100 Ω. For extending its range to measure 500 μA, the shunt required is of resistance (in Ω)', 'A 100 μA ammeter has an internal resistance of 100 Ω. For extending its range to measure 500 μA, the shunt required is of resistance (in Ω)
-', '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*.
+', '**Answer: (C) 25.0 Ω.**
 
-```example Working
-:::given $\given{R_m = 100\ \Omega}$, $\given{m = 500/100 = 5}$
-:::find shunt
-:::step Formula.
-$100/(5 - 1) = 25\ \Omega$
-:::answer $\ans{25\ \Omega}$
+### The idea
+A moving-coil meter is delicate. This one can take only 100 μA. To measure 500 μA, we give the extra current another road: a small resistance in **parallel**, called a **shunt**. It is like a side channel that carries the extra water around a small wheel.
+
+![The line current divides: the small part goes through the meter, the rest through the shunt](fig:sol-gate-2001-2-17)
+
+### Where the formula comes from
+1. At full scale the meter takes $I_m$. The shunt must take the rest, $I - I_m$.
+2. They are in parallel, so the voltage across both is the same: $I_mR_m = (I - I_m)R_{sh}$.
+3. So $R_{sh} = \dfrac{I_mR_m}{I - I_m}$. Divide top and bottom by $I_m$ and call $m = \dfrac{I}{I_m}$:
+
+```formula
+$$R_{sh} = \frac{R_m}{m - 1}$$
+$m$ = how many times the range is made bigger.
 ```
 
-**Answer: (C).** *(Our solution; GATE 2001 key not in the dump.)*
+### This question, step by step
+1. The meter takes 100 μA. The shunt takes $500 - 100 = 400$ μA.
+2. The shunt carries **4 times** the meter current, so its resistance must be **4 times smaller**.
+3. $R_{sh} = \dfrac{100}{4} = 25$ Ω. Option **(C)**.
+
+**Check:** meter $100\ \mu\text{A} \times 100\ \Omega = 10$ mV. Shunt $400\ \mu\text{A} \times 25\ \Omega = 10$ mV ✓
+
+### Why not the others
+- **(A) 20 Ω** is $100 \div 5$. It uses $m$ in place of $m - 1$, as if the shunt carried all 500 μA. This is the main trap.
+- **(B) 22.22 Ω** is $100 \div 4.5$, a slip in the current.
+- **(D) 50 Ω** would let only 200 μA through, a range of 300 μA.
+
+```remember
+Do it by current ratio: shunt current ÷ meter current = 4, so shunt resistance = meter resistance ÷ 4. A shunt is always smaller than the meter resistance when the range more than doubles.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-2-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 100 μA ammeter has an internal resistance of 100 Ω. For extending its range to measure 500 μA, the shunt required is of resistance (in Ω)'), stem_md = 'A 100 μA ammeter has an internal resistance of 100 Ω. For extending its range to measure 500 μA, the shunt required is of resistance (in Ω)
-', solution_md = '**Idea used:** see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*.
+', solution_md = '**Answer: (C) 25.0 Ω.**
 
-```example Working
-:::given $\given{R_m = 100\ \Omega}$, $\given{m = 500/100 = 5}$
-:::find shunt
-:::step Formula.
-$100/(5 - 1) = 25\ \Omega$
-:::answer $\ans{25\ \Omega}$
+### The idea
+A moving-coil meter is delicate. This one can take only 100 μA. To measure 500 μA, we give the extra current another road: a small resistance in **parallel**, called a **shunt**. It is like a side channel that carries the extra water around a small wheel.
+
+![The line current divides: the small part goes through the meter, the rest through the shunt](fig:sol-gate-2001-2-17)
+
+### Where the formula comes from
+1. At full scale the meter takes $I_m$. The shunt must take the rest, $I - I_m$.
+2. They are in parallel, so the voltage across both is the same: $I_mR_m = (I - I_m)R_{sh}$.
+3. So $R_{sh} = \dfrac{I_mR_m}{I - I_m}$. Divide top and bottom by $I_m$ and call $m = \dfrac{I}{I_m}$:
+
+```formula
+$$R_{sh} = \frac{R_m}{m - 1}$$
+$m$ = how many times the range is made bigger.
 ```
 
-**Answer: (C).** *(Our solution; GATE 2001 key not in the dump.)*
+### This question, step by step
+1. The meter takes 100 μA. The shunt takes $500 - 100 = 400$ μA.
+2. The shunt carries **4 times** the meter current, so its resistance must be **4 times smaller**.
+3. $R_{sh} = \dfrac{100}{4} = 25$ Ω. Option **(C)**.
+
+**Check:** meter $100\ \mu\text{A} \times 100\ \Omega = 10$ mV. Shunt $400\ \mu\text{A} \times 25\ \Omega = 10$ mV ✓
+
+### Why not the others
+- **(A) 20 Ω** is $100 \div 5$. It uses $m$ in place of $m - 1$, as if the shunt carried all 500 μA. This is the main trap.
+- **(B) 22.22 Ω** is $100 \div 4.5$, a slip in the current.
+- **(D) 50 Ω** would let only 200 μA through, a range of 300 μA.
+
+```remember
+Do it by current ratio: shunt current ÷ meter current = 4, so shunt resistance = meter resistance ÷ 4. A shunt is always smaller than the meter resistance when the range more than doubles.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-2-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '2.17', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7674,6 +7804,8 @@ $100/(5 - 1) = 25\ \Omega$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '25.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2001-2-17', '<svg width="218" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-4.6 -75.2 189.20000000000005 150.4"><circle cx="90" cy="-36" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 21.6,-0 L 43.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.199999999999996,-0.0 L 43.2,-18 L 43.2,-36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.199999999999996,-36.0 L 72,-36 L 72,-36 M 108,-36 L 108,-36 L 136.8,-36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 136.79999999999998,-36.0 L 136.8,-18 L 136.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 136.79999999999998,-0.0 L 158.4,-0 L 180,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.199999999999996,-0.0 L 43.2,18 L 43.2,36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.19999999999999,36.0 L 72,36 L 75,27 L 81,45 L 87,27 L 93,45 L 99,27 L 105,45 L 108,36 L 136.8,36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 136.79999999999998,36.0 L 136.8,18 L 136.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="21.599999999999998" y="-16.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="21.599999999999998" dy="13">I</tspan></text><text x="90.0" y="-50.0" dominant-baseline="central" fill="currentColor" font-size="14" font-family="sans" text-anchor="middle"><tspan x="90.0" dy="14">A</tspan></text><text x="90.0" y="-70.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="90.0" dy="13">meter: Rm, Im</tspan></text><text x="158.39999999999998" y="-16.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="158.39999999999998" dy="13">I</tspan></text><text x="90.0" y="44.6" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="90.0" dy="13">shunt: Rsh, Ish</tspan></text><circle cx="43.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="136.8" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -7689,39 +7821,73 @@ $100/(5 - 1) = 25\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A galvanometer with a full-scale current of 10 mA has a resistance of 1000 Ω. The multiplying power (the ratio of measured current to galvanometer current)...', 'A galvanometer with a full-scale current of 10 mA has a resistance of 1000 Ω. The multiplying power (the ratio of measured current to galvanometer current) of a 100 Ω shunt with this galvanometer is
-', '**Idea used:** $m = 1 + R_m/R_{sh}$ (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', '**Answer: (C) 11.**
 
-```example Working
-:::given $\given{R_m = 1000\ \Omega}$, $\given{R_{sh} = 100\ \Omega}$
-:::find $m$
-:::step Ratio.
-$1000/100 = 10$
-:::step Add 1 (the galvanometer''s own current).
-$m = 1 + 10 = 11$
-:::answer $\ans{11}$
+### The idea
+A **shunt** is a small resistance in parallel with a galvanometer. Most of the current goes through the shunt, and a little through the galvanometer. The **multiplying power** $m$ tells how many times the total current is bigger than the galvanometer current. If the needle shows 1, the real current is $m$.
+
+![The line current divides between the galvanometer and the shunt](fig:sol-gate-2004-26)
+
+### Where the formula comes from
+1. Both are in parallel, so they have the same voltage: $I_gR_g = I_{sh}R_{sh}$.
+2. So the shunt current is $I_{sh} = I_g \times \dfrac{R_g}{R_{sh}}$.
+3. The total is $I = I_g + I_{sh}$. Divide by $I_g$:
+
+```formula
+$$m = \frac{I}{I_g} = 1 + \frac{R_g}{R_{sh}}$$
+The "1" is the galvanometer''s own current.
 ```
 
-(D) forgets the current through the galvanometer itself. The 10 mA is not needed.
+### This question, step by step
+1. $\dfrac{R_g}{R_{sh}} = \dfrac{1000}{100} = 10$. For each 1 mA in the galvanometer, 10 mA goes through the shunt.
+2. Total = $1 + 10 = 11$ mA for each 1 mA in the galvanometer.
+3. So $m = 11$. Option **(C)**.
 
-**Answer: (C).** *(Our solution; GATE 2004 key not in the dump.)*
+The 10 mA is not needed. It only tells that the new range is $11 \times 10 = 110$ mA.
+
+### Why not the others
+- **(D) 10** forgets the galvanometer''s own current. The question asks for the **total** current ÷ galvanometer current. This is the trap.
+- **(A) 110** is the new range in mA, not the ratio.
+- **(B) 100** is just the shunt value.
+
+```remember
+Resistance ratio 10 : 1 means current ratio 1 : 10, so the total is 11. Always add the "1".
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A galvanometer with a full-scale current of 10 mA has a resistance of 1000 Ω. The multiplying power (the ratio of measured current to galvanometer current)...'), stem_md = 'A galvanometer with a full-scale current of 10 mA has a resistance of 1000 Ω. The multiplying power (the ratio of measured current to galvanometer current) of a 100 Ω shunt with this galvanometer is
-', solution_md = '**Idea used:** $m = 1 + R_m/R_{sh}$ (see *Shunts, multipliers, ohms per volt and loading → Ammeter: the shunt*).
+', solution_md = '**Answer: (C) 11.**
 
-```example Working
-:::given $\given{R_m = 1000\ \Omega}$, $\given{R_{sh} = 100\ \Omega}$
-:::find $m$
-:::step Ratio.
-$1000/100 = 10$
-:::step Add 1 (the galvanometer''s own current).
-$m = 1 + 10 = 11$
-:::answer $\ans{11}$
+### The idea
+A **shunt** is a small resistance in parallel with a galvanometer. Most of the current goes through the shunt, and a little through the galvanometer. The **multiplying power** $m$ tells how many times the total current is bigger than the galvanometer current. If the needle shows 1, the real current is $m$.
+
+![The line current divides between the galvanometer and the shunt](fig:sol-gate-2004-26)
+
+### Where the formula comes from
+1. Both are in parallel, so they have the same voltage: $I_gR_g = I_{sh}R_{sh}$.
+2. So the shunt current is $I_{sh} = I_g \times \dfrac{R_g}{R_{sh}}$.
+3. The total is $I = I_g + I_{sh}$. Divide by $I_g$:
+
+```formula
+$$m = \frac{I}{I_g} = 1 + \frac{R_g}{R_{sh}}$$
+The "1" is the galvanometer''s own current.
 ```
 
-(D) forgets the current through the galvanometer itself. The 10 mA is not needed.
+### This question, step by step
+1. $\dfrac{R_g}{R_{sh}} = \dfrac{1000}{100} = 10$. For each 1 mA in the galvanometer, 10 mA goes through the shunt.
+2. Total = $1 + 10 = 11$ mA for each 1 mA in the galvanometer.
+3. So $m = 11$. Option **(C)**.
 
-**Answer: (C).** *(Our solution; GATE 2004 key not in the dump.)*
+The 10 mA is not needed. It only tells that the new range is $11 \times 10 = 110$ mA.
+
+### Why not the others
+- **(D) 10** forgets the galvanometer''s own current. The question asks for the **total** current ÷ galvanometer current. This is the trap.
+- **(A) 110** is the new range in mA, not the ratio.
+- **(B) 100** is just the shunt value.
+
+```remember
+Resistance ratio 10 : 1 means current ratio 1 : 10, so the total is 11. Always add the "1".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7732,6 +7898,8 @@ $m = 1 + 10 = 11$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '11', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2004-26', '<svg width="218" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-4.6 -75.2 189.20000000000005 150.4"><circle cx="90" cy="-36" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 21.6,-0 L 43.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.199999999999996,-0.0 L 43.2,-18 L 43.2,-36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.199999999999996,-36.0 L 72,-36 L 72,-36 M 108,-36 L 108,-36 L 136.8,-36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 136.79999999999998,-36.0 L 136.8,-18 L 136.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 136.79999999999998,-0.0 L 158.4,-0 L 180,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.199999999999996,-0.0 L 43.2,18 L 43.2,36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 43.19999999999999,36.0 L 72,36 L 75,27 L 81,45 L 87,27 L 93,45 L 99,27 L 105,45 L 108,36 L 136.8,36" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 136.79999999999998,36.0 L 136.8,18 L 136.8,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="21.599999999999998" y="-16.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="21.599999999999998" dy="13">I</tspan></text><text x="90.0" y="-50.0" dominant-baseline="central" fill="currentColor" font-size="14" font-family="sans" text-anchor="middle"><tspan x="90.0" dy="14">A</tspan></text><text x="90.0" y="-70.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="90.0" dy="13">meter: Rm, Im</tspan></text><text x="158.39999999999998" y="-16.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="158.39999999999998" dy="13">I</tspan></text><text x="90.0" y="44.6" dominant-baseline="hanging" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="90.0" dy="13">shunt: Rsh, Ish</tspan></text><circle cx="43.2" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="136.8" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -14276,23 +14444,83 @@ Two coupled coils, two joined names: mutual inductance → **Heaviside-Campbell*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Inductance is measured by', 'Inductance is measured by
-', '**Idea:** Maxwell''s inductance (or inductance–capacitance) bridge.
+', '**Answer: (B) Maxwell bridge.**
 
-**Steps:** **Maxwell bridge**. Schering → capacitance; Kelvin → low resistance; Wien → frequency.
+### The idea
+A **bridge** finds an unknown part by balance, as a pair of scales finds a weight. Two voltage dividers stand side by side. We turn a known part until the meter between them shows zero. Then the unknown is worked out from the known ones.
 
-**Trap:** Kelvin''s double bridge is for resistance.
+With **ac**, both size and angle must balance. So the known part must have the right "nature" to cancel the angle of the unknown. That is why there are different bridges for different things.
 
-**Also remember:** Maxwell''s L-C bridge suits medium-Q coils (1 < Q < 10).
+![Maxwell''s bridge: a capacitor in the opposite arm balances the coil](fig:sol-gate-2021-12)
+
+### Why Maxwell''s bridge suits a coil
+A coil turns the angle forward (+90° side). To cancel it, Maxwell put a **capacitor** (in parallel with a resistor) in the arm opposite to the coil. A capacitor turns the other way. At balance:
+
+```formula
+$$L_1 = R_2R_3C_4, \qquad R_1 = \frac{R_2R_3}{R_4}$$
+The frequency does not appear, so the supply need not be exact.
+```
+
+A good standard capacitor is small, cheap and exact. A standard coil is none of these. That is the idea behind this bridge.
+
+### Which bridge measures what
+
+| Bridge | Measures |
+|---|---|
+| **Maxwell** | inductance, coils of medium Q (1 to 10) |
+| Hay | inductance, coils of high Q (above 10) |
+| Anderson | inductance over a wide range, very exact |
+| Schering | capacitance and dielectric loss |
+| Wien | frequency (also capacitance) |
+| Kelvin double | very **low resistance** (below 1 Ω) |
+| Wheatstone | medium resistance |
+
+### Why not the others
+**(A)** Schering is for capacitance, **(C)** Kelvin for low resistance, **(D)** Wien for frequency.
+
+```remember
+Maxwell, Hay, Anderson, Owen: coils. Schering: capacitor. Wien: frequency. Kelvin: low resistance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Inductance is measured by'), stem_md = 'Inductance is measured by
-', solution_md = '**Idea:** Maxwell''s inductance (or inductance–capacitance) bridge.
+', solution_md = '**Answer: (B) Maxwell bridge.**
 
-**Steps:** **Maxwell bridge**. Schering → capacitance; Kelvin → low resistance; Wien → frequency.
+### The idea
+A **bridge** finds an unknown part by balance, as a pair of scales finds a weight. Two voltage dividers stand side by side. We turn a known part until the meter between them shows zero. Then the unknown is worked out from the known ones.
 
-**Trap:** Kelvin''s double bridge is for resistance.
+With **ac**, both size and angle must balance. So the known part must have the right "nature" to cancel the angle of the unknown. That is why there are different bridges for different things.
 
-**Also remember:** Maxwell''s L-C bridge suits medium-Q coils (1 < Q < 10).
+![Maxwell''s bridge: a capacitor in the opposite arm balances the coil](fig:sol-gate-2021-12)
+
+### Why Maxwell''s bridge suits a coil
+A coil turns the angle forward (+90° side). To cancel it, Maxwell put a **capacitor** (in parallel with a resistor) in the arm opposite to the coil. A capacitor turns the other way. At balance:
+
+```formula
+$$L_1 = R_2R_3C_4, \qquad R_1 = \frac{R_2R_3}{R_4}$$
+The frequency does not appear, so the supply need not be exact.
+```
+
+A good standard capacitor is small, cheap and exact. A standard coil is none of these. That is the idea behind this bridge.
+
+### Which bridge measures what
+
+| Bridge | Measures |
+|---|---|
+| **Maxwell** | inductance, coils of medium Q (1 to 10) |
+| Hay | inductance, coils of high Q (above 10) |
+| Anderson | inductance over a wide range, very exact |
+| Schering | capacitance and dielectric loss |
+| Wien | frequency (also capacitance) |
+| Kelvin double | very **low resistance** (below 1 Ω) |
+| Wheatstone | medium resistance |
+
+### Why not the others
+**(A)** Schering is for capacitance, **(C)** Kelvin for low resistance, **(D)** Wien for frequency.
+
+```remember
+Maxwell, Hay, Anderson, Owen: coils. Schering: capacitor. Wien: frequency. Kelvin: low resistance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14303,6 +14531,37 @@ Two coupled coils, two joined names: mutual inductance → **Heaviside-Campbell*
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Kelvin bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Wien bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2021-12', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 320">
+<g transform="translate(170.0 81.0) rotate(-45.0)"><line x1="-77.8" y1="0.0" x2="-55.9" y2="0.0" stroke="#d9822b" stroke-width="1.6"/><polyline points="-55.9,0.0 -51.6,5.0 -47.4,-5.0 -43.1,5.0 -38.9,-5.0 -34.6,5.0 -30.4,-5.0 -26.1,5.0 -21.9,0.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><line x1="-21.9" y1="0.0" x2="0.0" y2="0.0" stroke="#d9822b" stroke-width="1.6"/><line x1="0.0" y1="0.0" x2="20.9" y2="0.0" stroke="#d9822b" stroke-width="1.6"/><path d="M 20.9 0.0 a 4.5 4.5 0 0 1 9.0 0 a 4.5 4.5 0 0 1 9.0 0 a 4.5 4.5 0 0 1 9.0 0 a 4.5 4.5 0 0 1 9.0 0 " stroke="#d9822b" stroke-width="1.6" fill="none"/><line x1="56.9" y1="0.0" x2="77.8" y2="0.0" stroke="#d9822b" stroke-width="1.6"/></g>
+<g transform="translate(280.0 81.0) rotate(45.0)"><line x1="-77.8" y1="0.0" x2="-17.0" y2="0.0" stroke="currentColor" stroke-width="1.6"/><polyline points="-17.0,0.0 -12.8,5.0 -8.5,-5.0 -4.2,5.0 0.0,-5.0 4.2,5.0 8.5,-5.0 12.8,5.0 17.0,0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="17.0" y1="0.0" x2="77.8" y2="0.0" stroke="currentColor" stroke-width="1.6"/></g>
+<g transform="translate(170.0 191.0) rotate(45.0)"><line x1="-77.8" y1="0.0" x2="-17.0" y2="0.0" stroke="currentColor" stroke-width="1.6"/><polyline points="-17.0,0.0 -12.8,5.0 -8.5,-5.0 -4.2,5.0 0.0,-5.0 4.2,5.0 8.5,-5.0 12.8,5.0 17.0,0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="17.0" y1="0.0" x2="77.8" y2="0.0" stroke="currentColor" stroke-width="1.6"/></g>
+<g transform="translate(280.0 191.0) rotate(-45.0)"><line x1="-77.8" y1="0.0" x2="-27.0" y2="0.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="27.0" y1="0.0" x2="77.8" y2="0.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="-27.0" y1="-13.0" x2="-27.0" y2="13.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="27.0" y1="-13.0" x2="27.0" y2="13.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="-27.0" y1="-13.0" x2="-17.0" y2="-13.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="-17.0,-13.0 -12.8,-8.0 -8.5,-18.0 -4.2,-8.0 0.0,-18.0 4.2,-8.0 8.5,-18.0 12.8,-8.0 17.0,-13.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="17.0" y1="-13.0" x2="27.0" y2="-13.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="-27.0" y1="13.0" x2="-4.0" y2="13.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="-4.0" y1="3.0" x2="-4.0" y2="23.0" stroke="#2f6bff" stroke-width="2"/><line x1="4.0" y1="3.0" x2="4.0" y2="23.0" stroke="#2f6bff" stroke-width="2"/><line x1="4.0" y1="13.0" x2="27.0" y2="13.0" stroke="#2f6bff" stroke-width="1.6"/></g>
+<line x1="115.0" y1="136.0" x2="207.0" y2="136.0" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="225.0" cy="136.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="225.0" y="136.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<line x1="243.0" y1="136.0" x2="335.0" y2="136.0" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="225.0" cy="26.0" r="3.5" fill="currentColor"/>
+<circle cx="115.0" cy="136.0" r="3.5" fill="currentColor"/>
+<circle cx="225.0" cy="246.0" r="3.5" fill="currentColor"/>
+<circle cx="335.0" cy="136.0" r="3.5" fill="currentColor"/>
+<line x1="225.0" y1="26.0" x2="225.0" y2="10.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="225.0" y1="10.0" x2="34.0" y2="10.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="34.0" y1="10.0" x2="34.0" y2="118.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="34.0" y1="154.0" x2="34.0" y2="262.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="34.0" y1="262.0" x2="225.0" y2="262.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="225.0" y1="262.0" x2="225.0" y2="246.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="34.0" cy="136.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 25.0 136.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="58.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">supply</text>
+<text x="138.0" y="59.0" font-size="12.5" text-anchor="end" dominant-baseline="middle" fill="#d9822b">unknown coil</text>
+<text x="138.0" y="74.0" font-size="12.5" text-anchor="end" dominant-baseline="middle" fill="#d9822b">R1, L1</text>
+<text x="308.0" y="66.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="currentColor">R2</text>
+<text x="138.0" y="208.0" font-size="12.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">R3</text>
+<text x="308.0" y="201.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">R4 beside</text>
+<text x="308.0" y="216.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(parallel) C4</text>
+<text x="210.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The coil''s lag is cancelled by a capacitor in the opposite arm.</text>
+<text x="210.0" y="302.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">L1 = R2 R3 C4,  R1 = R2 R3 / R4</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -14762,23 +15021,79 @@ Potentiometer: emf ∝ balancing length. Compare with the **standard cell** only
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An AC bridge has, in one arm, a variable capacitor $C1$ in parallel with a resistor $R1$; the arms next to it are resistors $R2$ and $R4$; the unknown $Zx$...', 'An AC bridge has, in one arm, a variable capacitor $C_1$ in parallel with a resistor $R_1$; the arms next to it are resistors $R_2$ and $R_4$; the unknown $Z_x$ is in the arm opposite $C_1 \parallel R_1$. The bridge is best suited when $Z_x$ is a
-', '**Idea:** At balance $Z_x = \dfrac{R_2R_4}{Z_1}$ with $Z_1 = R_1 \parallel C_1$: $Z_x = R_2R_4\left(\dfrac{1}{R_1} + j\omega C_1\right)$.
+', '**Answer: (C) low Q inductor.**
 
-**Steps:** $Z_x$ comes out as a resistance in series with $j\omega(R_2R_4C_1)$: an **inductor** with resistance. This is Maxwell''s inductance–capacitance bridge, best for **low-Q** (1–10) coils.
+### The idea
+An ac bridge balances when the products of the **opposite** arms are equal, both in size and in angle. So the arm opposite to the unknown decides what the unknown can be.
 
-**Trap:** For high-Q coils Hay''s bridge (series RC) is used.
+A coil is not pure. It is an inductance $L$ with some resistance $R$ of its wire. Its quality is $Q = \dfrac{\omega L}{R}$. **Low Q** means that the resistance is large compared with the reactance.
 
-**Also remember:** $L_x = R_2R_4C_1$, $R_x = R_2R_4/R_1$.
+![Maxwell''s inductance-capacitance bridge: R and C in parallel stand opposite the coil](fig:sol-gate-2011-22)
+
+*(The picture uses its own names: its $R_4$ beside $C_4$ is our $R_1$ beside $C_1$, and its $R_3$ is our $R_4$.)*
+
+### Where the result comes from
+1. Balance: $Z_x \times Z_1 = R_2R_4$, so $Z_x = \dfrac{R_2R_4}{Z_1}$.
+2. $Z_1$ is $R_1$ in **parallel** with $C_1$. For parallel parts it is easier to add the admittances: $\dfrac{1}{Z_1} = \dfrac{1}{R_1} + j\omega C_1$.
+3. Put it in:
+
+```formula
+$$Z_x = \frac{R_2R_4}{R_1} + j\omega(R_2R_4C_1) = R_x + j\omega L_x$$
+```
+
+4. A resistance plus $j\omega \times$ something: that is a **coil**. $L_x = R_2R_4C_1$ and $R_x = \dfrac{R_2R_4}{R_1}$.
+
+This is **Maxwell''s inductance-capacitance bridge**.
+
+### Why "low Q"?
+$Q = \dfrac{\omega L_x}{R_x} = \omega C_1R_1$. For a coil of high Q (say 100), $R_1$ would have to be very large, often a megohm. Such a variable resistance is costly and not exact. So this bridge is good for Q from 1 to 10. Option **(C)**.
+
+### Why not the others
+- **(A)** Low resistance: Kelvin double bridge.
+- **(B)** High resistance: megger or loss of charge method.
+- **(D)** Lossy capacitor: Schering bridge. A capacitor would give $-j$, but we found $+j$.
+
+```remember
+$R \parallel C$ in the opposite arm: Maxwell, low and medium Q. $R$ and $C$ in **series** in that arm: Hay, high Q.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An AC bridge has, in one arm, a variable capacitor $C1$ in parallel with a resistor $R1$; the arms next to it are resistors $R2$ and $R4$; the unknown $Zx$...'), stem_md = 'An AC bridge has, in one arm, a variable capacitor $C_1$ in parallel with a resistor $R_1$; the arms next to it are resistors $R_2$ and $R_4$; the unknown $Z_x$ is in the arm opposite $C_1 \parallel R_1$. The bridge is best suited when $Z_x$ is a
-', solution_md = '**Idea:** At balance $Z_x = \dfrac{R_2R_4}{Z_1}$ with $Z_1 = R_1 \parallel C_1$: $Z_x = R_2R_4\left(\dfrac{1}{R_1} + j\omega C_1\right)$.
+', solution_md = '**Answer: (C) low Q inductor.**
 
-**Steps:** $Z_x$ comes out as a resistance in series with $j\omega(R_2R_4C_1)$: an **inductor** with resistance. This is Maxwell''s inductance–capacitance bridge, best for **low-Q** (1–10) coils.
+### The idea
+An ac bridge balances when the products of the **opposite** arms are equal, both in size and in angle. So the arm opposite to the unknown decides what the unknown can be.
 
-**Trap:** For high-Q coils Hay''s bridge (series RC) is used.
+A coil is not pure. It is an inductance $L$ with some resistance $R$ of its wire. Its quality is $Q = \dfrac{\omega L}{R}$. **Low Q** means that the resistance is large compared with the reactance.
 
-**Also remember:** $L_x = R_2R_4C_1$, $R_x = R_2R_4/R_1$.
+![Maxwell''s inductance-capacitance bridge: R and C in parallel stand opposite the coil](fig:sol-gate-2011-22)
+
+*(The picture uses its own names: its $R_4$ beside $C_4$ is our $R_1$ beside $C_1$, and its $R_3$ is our $R_4$.)*
+
+### Where the result comes from
+1. Balance: $Z_x \times Z_1 = R_2R_4$, so $Z_x = \dfrac{R_2R_4}{Z_1}$.
+2. $Z_1$ is $R_1$ in **parallel** with $C_1$. For parallel parts it is easier to add the admittances: $\dfrac{1}{Z_1} = \dfrac{1}{R_1} + j\omega C_1$.
+3. Put it in:
+
+```formula
+$$Z_x = \frac{R_2R_4}{R_1} + j\omega(R_2R_4C_1) = R_x + j\omega L_x$$
+```
+
+4. A resistance plus $j\omega \times$ something: that is a **coil**. $L_x = R_2R_4C_1$ and $R_x = \dfrac{R_2R_4}{R_1}$.
+
+This is **Maxwell''s inductance-capacitance bridge**.
+
+### Why "low Q"?
+$Q = \dfrac{\omega L_x}{R_x} = \omega C_1R_1$. For a coil of high Q (say 100), $R_1$ would have to be very large, often a megohm. Such a variable resistance is costly and not exact. So this bridge is good for Q from 1 to 10. Option **(C)**.
+
+### Why not the others
+- **(A)** Low resistance: Kelvin double bridge.
+- **(B)** High resistance: megger or loss of charge method.
+- **(D)** Lossy capacitor: Schering bridge. A capacitor would give $-j$, but we found $+j$.
+
+```remember
+$R \parallel C$ in the opposite arm: Maxwell, low and medium Q. $R$ and $C$ in **series** in that arm: Hay, high Q.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -14789,6 +15104,37 @@ Potentiometer: emf ∝ balancing length. Compare with the **standard cell** only
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'low Q inductor', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'lossy capacitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-22', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 320">
+<g transform="translate(170.0 81.0) rotate(-45.0)"><line x1="-77.8" y1="0.0" x2="-55.9" y2="0.0" stroke="#d9822b" stroke-width="1.6"/><polyline points="-55.9,0.0 -51.6,5.0 -47.4,-5.0 -43.1,5.0 -38.9,-5.0 -34.6,5.0 -30.4,-5.0 -26.1,5.0 -21.9,0.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/><line x1="-21.9" y1="0.0" x2="0.0" y2="0.0" stroke="#d9822b" stroke-width="1.6"/><line x1="0.0" y1="0.0" x2="20.9" y2="0.0" stroke="#d9822b" stroke-width="1.6"/><path d="M 20.9 0.0 a 4.5 4.5 0 0 1 9.0 0 a 4.5 4.5 0 0 1 9.0 0 a 4.5 4.5 0 0 1 9.0 0 a 4.5 4.5 0 0 1 9.0 0 " stroke="#d9822b" stroke-width="1.6" fill="none"/><line x1="56.9" y1="0.0" x2="77.8" y2="0.0" stroke="#d9822b" stroke-width="1.6"/></g>
+<g transform="translate(280.0 81.0) rotate(45.0)"><line x1="-77.8" y1="0.0" x2="-17.0" y2="0.0" stroke="currentColor" stroke-width="1.6"/><polyline points="-17.0,0.0 -12.8,5.0 -8.5,-5.0 -4.2,5.0 0.0,-5.0 4.2,5.0 8.5,-5.0 12.8,5.0 17.0,0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="17.0" y1="0.0" x2="77.8" y2="0.0" stroke="currentColor" stroke-width="1.6"/></g>
+<g transform="translate(170.0 191.0) rotate(45.0)"><line x1="-77.8" y1="0.0" x2="-17.0" y2="0.0" stroke="currentColor" stroke-width="1.6"/><polyline points="-17.0,0.0 -12.8,5.0 -8.5,-5.0 -4.2,5.0 0.0,-5.0 4.2,5.0 8.5,-5.0 12.8,5.0 17.0,0.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="17.0" y1="0.0" x2="77.8" y2="0.0" stroke="currentColor" stroke-width="1.6"/></g>
+<g transform="translate(280.0 191.0) rotate(-45.0)"><line x1="-77.8" y1="0.0" x2="-27.0" y2="0.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="27.0" y1="0.0" x2="77.8" y2="0.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="-27.0" y1="-13.0" x2="-27.0" y2="13.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="27.0" y1="-13.0" x2="27.0" y2="13.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="-27.0" y1="-13.0" x2="-17.0" y2="-13.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="-17.0,-13.0 -12.8,-8.0 -8.5,-18.0 -4.2,-8.0 0.0,-18.0 4.2,-8.0 8.5,-18.0 12.8,-8.0 17.0,-13.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="17.0" y1="-13.0" x2="27.0" y2="-13.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="-27.0" y1="13.0" x2="-4.0" y2="13.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="-4.0" y1="3.0" x2="-4.0" y2="23.0" stroke="#2f6bff" stroke-width="2"/><line x1="4.0" y1="3.0" x2="4.0" y2="23.0" stroke="#2f6bff" stroke-width="2"/><line x1="4.0" y1="13.0" x2="27.0" y2="13.0" stroke="#2f6bff" stroke-width="1.6"/></g>
+<line x1="115.0" y1="136.0" x2="207.0" y2="136.0" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="225.0" cy="136.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="225.0" y="136.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<line x1="243.0" y1="136.0" x2="335.0" y2="136.0" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="225.0" cy="26.0" r="3.5" fill="currentColor"/>
+<circle cx="115.0" cy="136.0" r="3.5" fill="currentColor"/>
+<circle cx="225.0" cy="246.0" r="3.5" fill="currentColor"/>
+<circle cx="335.0" cy="136.0" r="3.5" fill="currentColor"/>
+<line x1="225.0" y1="26.0" x2="225.0" y2="10.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="225.0" y1="10.0" x2="34.0" y2="10.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="34.0" y1="10.0" x2="34.0" y2="118.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="34.0" y1="154.0" x2="34.0" y2="262.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="34.0" y1="262.0" x2="225.0" y2="262.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="225.0" y1="262.0" x2="225.0" y2="246.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="34.0" cy="136.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 25.0 136.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="58.0" y="136.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">supply</text>
+<text x="138.0" y="59.0" font-size="12.5" text-anchor="end" dominant-baseline="middle" fill="#d9822b">unknown coil</text>
+<text x="138.0" y="74.0" font-size="12.5" text-anchor="end" dominant-baseline="middle" fill="#d9822b">R1, L1</text>
+<text x="308.0" y="66.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="currentColor">R2</text>
+<text x="138.0" y="208.0" font-size="12.5" text-anchor="end" dominant-baseline="middle" fill="currentColor">R3</text>
+<text x="308.0" y="201.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">R4 beside</text>
+<text x="308.0" y="216.0" font-size="12.5" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(parallel) C4</text>
+<text x="210.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The coil''s lag is cancelled by a capacitor in the opposite arm.</text>
+<text x="210.0" y="302.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">L1 = R2 R3 C4,  R1 = R2 R3 / R4</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me2-ac-bridges');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -15555,25 +15901,75 @@ Pressure coil: fine wire, many turns, a big resistance in series: **highly resis
     VALUES (subj, tid, 'THEORY', 'A wattmeter is connected as shown in the figure. The wattmeter reads', 'A wattmeter is connected as shown in the figure. The wattmeter reads
 
 ![Wattmeter with loads Z1 and Z2](fig:q-gate2010-08)
-', '**Idea:** A wattmeter reads (pressure-coil voltage) × (current-coil current) × cos(angle between them).
+', '**Answer: (D) power consumed by $Z_2$.**
 
-**Steps:** The current coil carries the series current of $Z_1$ and $Z_2$; the pressure coil is across $Z_2$ only. So it reads the **power in $Z_2$**.
+### The idea
+A wattmeter has two coils, and each asks its own question.
 
-**Trap:** The current coil sees both loads, but the voltage is only that of $Z_2$.
+- The **current coil** is in series: which current goes through me?
+- The **pressure coil** is connected across two points: which voltage is between them?
 
-**Also remember:** always find which voltage the pressure coil sees.
+The meter multiplies the two and takes care of the angle.
+
+![The two coils of a wattmeter in the circuit](fig:sol-gate-2010-8)
+
+```formula
+$$W = V_\text{pc} \times I_\text{cc} \times \cos(\text{angle between them})$$
+pc = pressure coil, cc = current coil.
+```
+
+So the rule is simple. The meter reads the power of the thing that has **this** voltage **and** **this** current.
+
+### This question, step by step
+1. The two loads $Z_1$ and $Z_2$ are in series with the current coil. So the current coil has the current of both. This does not tell them apart.
+2. The pressure coil is joined across $Z_2$ only. So the voltage is that of $Z_2$.
+3. $W$ = (voltage of $Z_2$) × (current of $Z_2$) × cos(its angle) = **power in $Z_2$**. Option **(D)**.
+
+### Why not the others
+- **(B) total power** would need the pressure coil across **both** loads together. This is the main trap: the current coil sees both, so people think the meter does too.
+- **(C) power of $Z_1$** would need the pressure coil across $Z_1$.
+- **(A) zero always** would need the voltage and the current to be 90° apart, or one of the coils to get nothing.
+
+```remember
+In a wattmeter picture, find the two ends of the **pressure coil** first. Whatever lies between them and carries the current-coil current is what is measured.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A wattmeter is connected as shown in the figure. The wattmeter reads'), stem_md = 'A wattmeter is connected as shown in the figure. The wattmeter reads
 
 ![Wattmeter with loads Z1 and Z2](fig:q-gate2010-08)
-', solution_md = '**Idea:** A wattmeter reads (pressure-coil voltage) × (current-coil current) × cos(angle between them).
+', solution_md = '**Answer: (D) power consumed by $Z_2$.**
 
-**Steps:** The current coil carries the series current of $Z_1$ and $Z_2$; the pressure coil is across $Z_2$ only. So it reads the **power in $Z_2$**.
+### The idea
+A wattmeter has two coils, and each asks its own question.
 
-**Trap:** The current coil sees both loads, but the voltage is only that of $Z_2$.
+- The **current coil** is in series: which current goes through me?
+- The **pressure coil** is connected across two points: which voltage is between them?
 
-**Also remember:** always find which voltage the pressure coil sees.
+The meter multiplies the two and takes care of the angle.
+
+![The two coils of a wattmeter in the circuit](fig:sol-gate-2010-8)
+
+```formula
+$$W = V_\text{pc} \times I_\text{cc} \times \cos(\text{angle between them})$$
+pc = pressure coil, cc = current coil.
+```
+
+So the rule is simple. The meter reads the power of the thing that has **this** voltage **and** **this** current.
+
+### This question, step by step
+1. The two loads $Z_1$ and $Z_2$ are in series with the current coil. So the current coil has the current of both. This does not tell them apart.
+2. The pressure coil is joined across $Z_2$ only. So the voltage is that of $Z_2$.
+3. $W$ = (voltage of $Z_2$) × (current of $Z_2$) × cos(its angle) = **power in $Z_2$**. Option **(D)**.
+
+### Why not the others
+- **(B) total power** would need the pressure coil across **both** loads together. This is the main trap: the current coil sees both, so people think the meter does too.
+- **(C) power of $Z_1$** would need the pressure coil across $Z_1$.
+- **(A) zero always** would need the voltage and the current to be 90° apart, or one of the coils to get nothing.
+
+```remember
+In a wattmeter picture, find the two ends of the **pressure coil** first. Whatever lies between them and carries the current-coil current is what is measured.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15585,6 +15981,23 @@ Pressure coil: fine wire, many turns, a big resistance in series: **highly resis
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'power consumed by $Z_2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2010-08', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 664 353" width="664" height="353" class="scan"><image width="664" height="353" href="data:image/png;base64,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" xlink:href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2010-8', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 250">
+<line x1="30.0" y1="60.0" x2="90.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 90.0 60.0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="190.0" y1="60.0" x2="340.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<line x1="340.0" y1="60.0" x2="340.0" y2="90.0" stroke="currentColor" stroke-width="2"/><rect x="306.0" y="90.0" width="68.0" height="60.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="340.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="340.0" y1="150.0" x2="340.0" y2="190.0" stroke="currentColor" stroke-width="2"/><line x1="340.0" y1="190.0" x2="30.0" y2="190.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="236.0" cy="60.0" r="3.5" fill="currentColor"/><circle cx="236.0" cy="190.0" r="3.5" fill="currentColor"/><line x1="236.0" y1="60.0" x2="236.0" y2="72.0" stroke="#2f6bff" stroke-width="1.6"/><path d="M 236.0 72.0 a 6.7 6.7 0 0 1 0 13.3 a 6.7 6.7 0 0 1 0 13.3 a 6.7 6.7 0 0 1 0 13.3 " stroke="#2f6bff" stroke-width="1.6" fill="none"/><polyline points="236.0,116.0 242.0,120.7 230.0,125.3 242.0,130.0 230.0,134.7 242.0,139.3 230.0,144.0 242.0,148.7 230.0,153.3 242.0,158.0 230.0,162.7 242.0,167.3 236.0,172.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="236.0" y1="112.0" x2="236.0" y2="116.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="236.0" y1="172.0" x2="236.0" y2="190.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="140.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current coil (CC)</text>
+<text x="140.0" y="34.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fixed, thick wire, in series</text>
+<text x="224.0" y="92.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">pressure coil (PC)</text>
+<text x="224.0" y="108.0" font-size="11.5" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">moving, fine wire</text>
+<text x="224.0" y="144.0" font-size="11.5" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">big series resistor</text>
+<text x="24.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">supply</text>
+<text x="210.0" y="222.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The CC feels the load current i, the PC feels the load voltage v.</text>
+<text x="210.0" y="240.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Torque ∝ v × i: the pointer shows the average power.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -15604,13 +16017,38 @@ Pressure coil: fine wire, many turns, a big resistance in series: **highly resis
 (i) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the current coil.
 
 (ii) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the voltage coil circuit.
-', '**Idea:** When the pressure coil is connected on the load side, the current coil also carries the pressure-coil current, so the meter reads extra power.
+', '**Answer: (B) (i) is false but (ii) is true.**
 
-**Steps:** The compensating coil carries that same pressure-coil current in the opposite sense and cancels it. It corrects the **voltage-coil circuit** effect: (ii) true, (i) false.
+### The idea
+A wattmeter has a **current coil** in series and a **voltage coil** (pressure coil) across the load. In the connection for large currents the voltage coil sits on the load side. Then the current coil carries the load current **plus** the small current $I_p$ of the voltage coil. So the meter also reads the power wasted in the voltage coil, $\dfrac{V^2}{R_p}$.
 
-**Trap:** The current-coil loss is not compensated this way.
+At good power factor this extra is tiny. But at **low power factor** the real power itself is small, so the extra becomes a big error. A cure is needed.
 
-**Also remember:** LPF wattmeters also have a low-resistance pressure circuit and a capacitor to cancel coil inductance.
+![The two connections and the extra loss each one reads](fig:sol-gate-2011-10)
+
+### The cure: a compensating coil
+Wind a second coil on top of the current coil, with the same number of turns. Send the voltage coil''s own current $I_p$ through it, in the **opposite** direction.
+
+1. The current coil makes flux from $I + I_p$.
+2. The compensating coil makes flux from $-I_p$.
+3. Together: $I + I_p - I_p = I$. Only the load current is left.
+
+```formula
+$$\text{Error removed} = \frac{V^2}{R_p} \quad\text{(the loss in the voltage coil circuit)}$$
+```
+
+### This question, step by step
+1. The compensating coil removes the effect of the **voltage coil circuit**. So (ii) is **true**.
+2. It does nothing about the current coil''s own impedance. So (i) is **false**.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** has them mixed up. It is tempting, because the compensating coil is wound **on** the current coil. Remember what current flows **in** it: that of the voltage coil.
+- **(C)** and **(D)** fall with the same argument.
+
+```remember
+Low power factor wattmeter has three changes: a compensating coil (for the voltage-coil loss), a capacitor across part of the series resistance (for its inductance), and a weak spring (for the small torque).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements: (i) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the current coil....'), stem_md = 'Consider the following statements:
@@ -15618,13 +16056,38 @@ Pressure coil: fine wire, many turns, a big resistance in series: **highly resis
 (i) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the current coil.
 
 (ii) The compensating coil of a low power factor wattmeter compensates the effect of the impedance of the voltage coil circuit.
-', solution_md = '**Idea:** When the pressure coil is connected on the load side, the current coil also carries the pressure-coil current, so the meter reads extra power.
+', solution_md = '**Answer: (B) (i) is false but (ii) is true.**
 
-**Steps:** The compensating coil carries that same pressure-coil current in the opposite sense and cancels it. It corrects the **voltage-coil circuit** effect: (ii) true, (i) false.
+### The idea
+A wattmeter has a **current coil** in series and a **voltage coil** (pressure coil) across the load. In the connection for large currents the voltage coil sits on the load side. Then the current coil carries the load current **plus** the small current $I_p$ of the voltage coil. So the meter also reads the power wasted in the voltage coil, $\dfrac{V^2}{R_p}$.
 
-**Trap:** The current-coil loss is not compensated this way.
+At good power factor this extra is tiny. But at **low power factor** the real power itself is small, so the extra becomes a big error. A cure is needed.
 
-**Also remember:** LPF wattmeters also have a low-resistance pressure circuit and a capacitor to cancel coil inductance.
+![The two connections and the extra loss each one reads](fig:sol-gate-2011-10)
+
+### The cure: a compensating coil
+Wind a second coil on top of the current coil, with the same number of turns. Send the voltage coil''s own current $I_p$ through it, in the **opposite** direction.
+
+1. The current coil makes flux from $I + I_p$.
+2. The compensating coil makes flux from $-I_p$.
+3. Together: $I + I_p - I_p = I$. Only the load current is left.
+
+```formula
+$$\text{Error removed} = \frac{V^2}{R_p} \quad\text{(the loss in the voltage coil circuit)}$$
+```
+
+### This question, step by step
+1. The compensating coil removes the effect of the **voltage coil circuit**. So (ii) is **true**.
+2. It does nothing about the current coil''s own impedance. So (i) is **false**.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** has them mixed up. It is tempting, because the compensating coil is wound **on** the current coil. Remember what current flows **in** it: that of the voltage coil.
+- **(C)** and **(D)** fall with the same argument.
+
+```remember
+Low power factor wattmeter has three changes: a compensating coil (for the voltage-coil loss), a capacitor across part of the series resistance (for its inductance), and a weak spring (for the small torque).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15635,6 +16098,25 @@ Pressure coil: fine wire, many turns, a big resistance in series: **highly resis
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both (i) and (ii) are true', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both (i) and (ii) are false', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-10', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 400">
+<text x="210.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1. PC on the supply side</text>
+<line x1="30.0" y1="52.0" x2="130.0" y2="52.0" stroke="currentColor" stroke-width="2"/><path d="M 130.0 52.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="210.0" y1="52.0" x2="350.0" y2="52.0" stroke="currentColor" stroke-width="2"/>
+<line x1="350.0" y1="52.0" x2="350.0" y2="72.0" stroke="currentColor" stroke-width="2"/><rect x="320.0" y="72.0" width="60.0" height="46.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="350.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="350.0" y1="118.0" x2="350.0" y2="140.0" stroke="currentColor" stroke-width="2"/><line x1="350.0" y1="140.0" x2="30.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="90.0" cy="52.0" r="3.5" fill="currentColor"/><circle cx="90.0" cy="140.0" r="3.5" fill="currentColor"/><line x1="90.0" y1="52.0" x2="90.0" y2="68.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="90.0,68.0 96.0,72.7 84.0,77.3 96.0,82.0 84.0,86.7 96.0,91.3 84.0,96.0 96.0,100.7 84.0,105.3 96.0,110.0 84.0,114.7 96.0,119.3 90.0,124.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="90.0" y1="124.0" x2="90.0" y2="140.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="170.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">CC</text><text x="104.0" y="96.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">PC</text>
+<text x="210.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">PC voltage = load + the small drop in the CC.</text>
+<text x="210.0" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Extra reading: the CC''s own loss I²R.</text>
+<text x="210.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2. PC on the load side</text>
+<line x1="30.0" y1="248.0" x2="130.0" y2="248.0" stroke="currentColor" stroke-width="2"/><path d="M 130.0 248.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="210.0" y1="248.0" x2="350.0" y2="248.0" stroke="currentColor" stroke-width="2"/>
+<line x1="350.0" y1="248.0" x2="350.0" y2="268.0" stroke="currentColor" stroke-width="2"/><rect x="320.0" y="268.0" width="60.0" height="46.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="350.0" y="291.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="350.0" y1="314.0" x2="350.0" y2="336.0" stroke="currentColor" stroke-width="2"/><line x1="350.0" y1="336.0" x2="30.0" y2="336.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="256.0" cy="248.0" r="3.5" fill="currentColor"/><circle cx="256.0" cy="336.0" r="3.5" fill="currentColor"/><line x1="256.0" y1="248.0" x2="256.0" y2="264.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="256.0,264.0 262.0,268.7 250.0,273.3 262.0,278.0 250.0,282.7 262.0,287.3 250.0,292.0 262.0,296.7 250.0,301.3 262.0,306.0 250.0,310.7 262.0,315.3 256.0,320.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="256.0" y1="320.0" x2="256.0" y2="336.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="170.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">CC</text><text x="270.0" y="292.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">PC</text>
+<text x="210.0" y="358.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CC current = load + the small PC current.</text>
+<text x="210.0" y="373.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Extra reading: the PC''s own loss V²/R.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -16274,23 +16756,67 @@ Four landmarks: equal readings → pf 1. **Ratio 2 to 1 → pf 0.866.** One zero
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If an energy meter disc makes 10 revolutions in 100 seconds when a load of 450 W is connected to it, the meter constant (in rev/kWh) is', 'If an energy meter disc makes 10 revolutions in 100 seconds when a load of 450 W is connected to it, the meter constant (in rev/kWh) is
-', '**Idea:** Meter constant = revolutions per kWh.
+', '**Answer: (D) 800 rev/kWh.**
 
-**Steps:** Energy $= 0.45\times100/3600 = 0.0125$ kWh. $10/0.0125 = $ **800 rev/kWh**.
+### The idea
+The energy meter in your house has an aluminium disc. It turns faster when you use more power. So the **speed** of the disc shows the power, and the **number of turns** shows the energy used. The **meter constant** says how many turns make 1 unit (1 kWh).
 
-**Trap:** Forgetting to change seconds to hours.
+![Parts of the induction energy meter: the disc turns between the magnets](fig:sol-gate-2001-1-16)
 
-**Also remember:** revs $= K\times P(\text{kW})\times t(\text{h})$.
+```formula
+$$K = \frac{\text{revolutions}}{\text{energy in kWh}}, \qquad \text{energy (kWh)} = \text{kW} \times \text{hours}$$
+```
+
+### This question, step by step
+1. Power in kW: $450\ \text{W} = 0.45$ kW.
+2. Time in hours: $100\ \text{s} = \dfrac{100}{3600} = \dfrac{1}{36}$ h.
+3. Energy: $0.45 \times \dfrac{1}{36} = \dfrac{0.45}{36} = 0.0125$ kWh.
+4. $K = \dfrac{10}{0.0125} = 800$ rev/kWh. Option **(D)**.
+
+**A second way, without decimals:** 10 turns in 100 s means 360 turns in one hour (3600 s). In that hour the load uses 0.45 kWh. So $K = \dfrac{360}{0.45} = 800$ ✓
+
+### Why not the others
+- **(A) 1000** would need 360 turns for 0.36 kWh, so a load of 360 W.
+- **(B) 500** would need a load of 720 W.
+- **(C) 1600** is double. It would need a load of 225 W.
+
+The usual mistake is to keep the time in seconds or the power in watts. Then the answer is not near any option, which is a warning in itself.
+
+```remember
+Change to **one hour** first: turns per hour ÷ kW = meter constant. Here 360 ÷ 0.45 = 800.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If an energy meter disc makes 10 revolutions in 100 seconds when a load of 450 W is connected to it, the meter constant (in rev/kWh) is'), stem_md = 'If an energy meter disc makes 10 revolutions in 100 seconds when a load of 450 W is connected to it, the meter constant (in rev/kWh) is
-', solution_md = '**Idea:** Meter constant = revolutions per kWh.
+', solution_md = '**Answer: (D) 800 rev/kWh.**
 
-**Steps:** Energy $= 0.45\times100/3600 = 0.0125$ kWh. $10/0.0125 = $ **800 rev/kWh**.
+### The idea
+The energy meter in your house has an aluminium disc. It turns faster when you use more power. So the **speed** of the disc shows the power, and the **number of turns** shows the energy used. The **meter constant** says how many turns make 1 unit (1 kWh).
 
-**Trap:** Forgetting to change seconds to hours.
+![Parts of the induction energy meter: the disc turns between the magnets](fig:sol-gate-2001-1-16)
 
-**Also remember:** revs $= K\times P(\text{kW})\times t(\text{h})$.
+```formula
+$$K = \frac{\text{revolutions}}{\text{energy in kWh}}, \qquad \text{energy (kWh)} = \text{kW} \times \text{hours}$$
+```
+
+### This question, step by step
+1. Power in kW: $450\ \text{W} = 0.45$ kW.
+2. Time in hours: $100\ \text{s} = \dfrac{100}{3600} = \dfrac{1}{36}$ h.
+3. Energy: $0.45 \times \dfrac{1}{36} = \dfrac{0.45}{36} = 0.0125$ kWh.
+4. $K = \dfrac{10}{0.0125} = 800$ rev/kWh. Option **(D)**.
+
+**A second way, without decimals:** 10 turns in 100 s means 360 turns in one hour (3600 s). In that hour the load uses 0.45 kWh. So $K = \dfrac{360}{0.45} = 800$ ✓
+
+### Why not the others
+- **(A) 1000** would need 360 turns for 0.36 kWh, so a load of 360 W.
+- **(B) 500** would need a load of 720 W.
+- **(C) 1600** is double. It would need a load of 225 W.
+
+The usual mistake is to keep the time in seconds or the power in watts. Then the answer is not near any option, which is a warning in itself.
+
+```remember
+Change to **one hour** first: turns per hour ÷ kW = meter constant. Here 360 ÷ 0.45 = 800.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16301,6 +16827,44 @@ Four landmarks: equal readings → pf 1. **Ratio 2 to 1 → pf 0.866.** One zero
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1600', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '800', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2001-1-16', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 420">
+<text x="220.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Induction energy meter, seen from the front</text>
+<polygon points="84.6,40.0 199.4,40.0 199.4,150.0 179.7,150.0 179.7,66.0 151.8,66.0 151.8,178.0 132.2,178.0 132.2,66.0 104.3,66.0 104.3,150.0 84.6,150.0" stroke="currentColor" stroke-width="1.4" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="127.2" y1="82.0" x2="156.8" y2="86.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="95.0" x2="156.8" y2="99.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="108.0" x2="156.8" y2="112.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="121.0" x2="156.8" y2="125.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="134.0" x2="156.8" y2="138.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="147.0" x2="156.8" y2="151.0" stroke="#2f6bff" stroke-width="3"/>
+<rect x="125.6" y="160.0" width="32.8" height="10.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><line x1="158.4" y1="165.0" x2="226.0" y2="148.0" stroke="#d9822b" stroke-width="1.2"/>
+<text x="230.0" y="134.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">copper shading band:</text>
+<text x="230.0" y="149.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">sets the 90° lag</text>
+<text x="222.0" y="56.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">shunt magnet: many fine</text>
+<text x="222.0" y="71.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">turns across the supply</text>
+<text x="222.0" y="86.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(flux ∝ V, 90° behind V)</text>
+<rect x="66" y="190" width="332" height="7" fill="#8a8f98" stroke="currentColor" stroke-width="1"/>
+<text x="20.0" y="176.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">aluminium</text><text x="20.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">disc</text>
+<polygon points="101.0,210.0 122.3,210.0 122.3,272.0 161.7,272.0 161.7,210.0 183.0,210.0 183.0,298.0 101.0,298.0" stroke="currentColor" stroke-width="1.4" fill="#e5484d" fill-opacity="0.25"/>
+<line x1="99.4" y1="230.0" x2="124.0" y2="234.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="99.4" y1="242.0" x2="124.0" y2="246.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="99.4" y1="254.0" x2="124.0" y2="258.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="230.0" x2="184.6" y2="234.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="242.0" x2="184.6" y2="246.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="254.0" x2="184.6" y2="258.0" stroke="#e5484d" stroke-width="5"/>
+<text x="40.0" y="322.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">series magnet: few thick turns</text>
+<text x="40.0" y="337.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">in the load line (flux ∝ I)</text>
+<polygon points="336.0,184.0 336.0,172.0 420.0,172.0 420.0,216.0 336.0,216.0 336.0,204.0 406.0,204.0 406.0,184.0" stroke="currentColor" stroke-width="1.4" fill="#8e4ec6" fill-opacity="0.35"/>
+<text x="378.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">brake magnet</text>
+<text x="378.0" y="249.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">(permanent)</text>
+<line x1="232.0" y1="197.0" x2="232.0" y2="268.0" stroke="currentColor" stroke-width="3"/><rect x="196.0" y="268.0" width="72.0" height="32.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="232.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">register</text>
+<text x="232.0" y="291.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(kWh)</text>
+<text x="242.0" y="234.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">spindle</text>
+<text x="220.0" y="368.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The two fluxes drag the disc round: push ∝ power.</text>
+<text x="220.0" y="386.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The brake magnet holds it back: drag ∝ speed.</text>
+<text x="220.0" y="404.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">So speed ∝ power, and turns counted ∝ energy.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -16452,23 +17016,69 @@ Count the **wires** and subtract 1. Three wires: 2 wattmeters. Four wires: 3 wat
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A wattmeter measures the power taken by a 200 V, 20 A, unity power factor load. Its current coil (0.02 Ω) carries the load current, and its voltage coil...', 'A wattmeter measures the power taken by a 200 V, 20 A, unity power factor load. Its current coil (0.02 Ω) carries the load current, and its voltage coil (1000 Ω) is connected across the supply, i.e. on the supply side of the current coil. The measured power compared to the load power will be
-', '**Idea:** With the voltage coil on the supply side, the meter also reads the loss in its own current coil.
+', '**Answer: (C) 0.2 % more.**
 
-**Steps:** Extra $= I^2R_c = 20^2\times0.02 = 8$ W. Load $= 4000$ W. Error $= 8/4000 = $ **0.2 % more**.
+### The idea
+A wattmeter has two coils. The **current coil** is in series and feels the load current. The **voltage coil** (pressure coil) is across the supply and feels the voltage. Both coils waste a little power. The meter also counts the waste of **one** of them, and which one depends on where the voltage coil is connected.
 
-**Trap:** Counting the voltage-coil loss (40 W, 1 %) applies to the other connection.
+![The two connections and the extra loss each one reads](fig:sol-gate-2004-25)
 
-**Also remember:** voltage coil on supply side suits high-impedance (low current) loads.
+- Voltage coil on the **supply** side: it sees the load voltage **plus** the small drop in the current coil. So the meter also reads the loss in the **current coil**, $I^2R_c$.
+- Voltage coil on the **load** side: the current coil carries the load current **plus** the voltage coil''s small current. So the meter also reads the loss in the **voltage coil**, $V^2/R_p$.
+
+In both cases the reading is **more** than the load power, never less.
+
+```formula
+$$\%\text{ error} = \frac{\text{extra loss that is read}}{\text{load power}} \times 100$$
+```
+
+### This question, step by step
+1. Load power: $200 \times 20 \times 1 = 4000$ W.
+2. The voltage coil is on the supply side, so the extra is the current coil loss: $20^2 \times 0.02 = 400 \times 0.02 = 8$ W.
+3. Error: $\dfrac{8}{4000} = \dfrac{2}{1000} = 0.2\%$, and it is **more**. Option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** say "less". The meter always adds a loss, so both go out at once.
+- **(D) 0.4 %** is double. It needs a coil of 0.04 Ω.
+
+**The other connection** would give $\dfrac{200^2}{1000} = 40$ W, an error of 1%. 8 W is less than 40 W, so the supply side is the better choice here.
+
+```remember
+Supply side: reads $I^2R_c$ too, good for small current. Load side: reads $V^2/R_p$ too, good for large current. The reading is always a little high.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A wattmeter measures the power taken by a 200 V, 20 A, unity power factor load. Its current coil (0.02 Ω) carries the load current, and its voltage coil...'), stem_md = 'A wattmeter measures the power taken by a 200 V, 20 A, unity power factor load. Its current coil (0.02 Ω) carries the load current, and its voltage coil (1000 Ω) is connected across the supply, i.e. on the supply side of the current coil. The measured power compared to the load power will be
-', solution_md = '**Idea:** With the voltage coil on the supply side, the meter also reads the loss in its own current coil.
+', solution_md = '**Answer: (C) 0.2 % more.**
 
-**Steps:** Extra $= I^2R_c = 20^2\times0.02 = 8$ W. Load $= 4000$ W. Error $= 8/4000 = $ **0.2 % more**.
+### The idea
+A wattmeter has two coils. The **current coil** is in series and feels the load current. The **voltage coil** (pressure coil) is across the supply and feels the voltage. Both coils waste a little power. The meter also counts the waste of **one** of them, and which one depends on where the voltage coil is connected.
 
-**Trap:** Counting the voltage-coil loss (40 W, 1 %) applies to the other connection.
+![The two connections and the extra loss each one reads](fig:sol-gate-2004-25)
 
-**Also remember:** voltage coil on supply side suits high-impedance (low current) loads.
+- Voltage coil on the **supply** side: it sees the load voltage **plus** the small drop in the current coil. So the meter also reads the loss in the **current coil**, $I^2R_c$.
+- Voltage coil on the **load** side: the current coil carries the load current **plus** the voltage coil''s small current. So the meter also reads the loss in the **voltage coil**, $V^2/R_p$.
+
+In both cases the reading is **more** than the load power, never less.
+
+```formula
+$$\%\text{ error} = \frac{\text{extra loss that is read}}{\text{load power}} \times 100$$
+```
+
+### This question, step by step
+1. Load power: $200 \times 20 \times 1 = 4000$ W.
+2. The voltage coil is on the supply side, so the extra is the current coil loss: $20^2 \times 0.02 = 400 \times 0.02 = 8$ W.
+3. Error: $\dfrac{8}{4000} = \dfrac{2}{1000} = 0.2\%$, and it is **more**. Option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** say "less". The meter always adds a loss, so both go out at once.
+- **(D) 0.4 %** is double. It needs a coil of 0.04 Ω.
+
+**The other connection** would give $\dfrac{200^2}{1000} = 40$ W, an error of 1%. 8 W is less than 40 W, so the supply side is the better choice here.
+
+```remember
+Supply side: reads $I^2R_c$ too, good for small current. Load side: reads $V^2/R_p$ too, good for large current. The reading is always a little high.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16479,6 +17089,25 @@ Count the **wires** and subtract 1. Three wires: 2 wattmeters. Four wires: 3 wat
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.2 % more', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.4 % more', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2004-25', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 400">
+<text x="210.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1. PC on the supply side</text>
+<line x1="30.0" y1="52.0" x2="130.0" y2="52.0" stroke="currentColor" stroke-width="2"/><path d="M 130.0 52.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="210.0" y1="52.0" x2="350.0" y2="52.0" stroke="currentColor" stroke-width="2"/>
+<line x1="350.0" y1="52.0" x2="350.0" y2="72.0" stroke="currentColor" stroke-width="2"/><rect x="320.0" y="72.0" width="60.0" height="46.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="350.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="350.0" y1="118.0" x2="350.0" y2="140.0" stroke="currentColor" stroke-width="2"/><line x1="350.0" y1="140.0" x2="30.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="90.0" cy="52.0" r="3.5" fill="currentColor"/><circle cx="90.0" cy="140.0" r="3.5" fill="currentColor"/><line x1="90.0" y1="52.0" x2="90.0" y2="68.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="90.0,68.0 96.0,72.7 84.0,77.3 96.0,82.0 84.0,86.7 96.0,91.3 84.0,96.0 96.0,100.7 84.0,105.3 96.0,110.0 84.0,114.7 96.0,119.3 90.0,124.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="90.0" y1="124.0" x2="90.0" y2="140.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="170.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">CC</text><text x="104.0" y="96.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">PC</text>
+<text x="210.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">PC voltage = load + the small drop in the CC.</text>
+<text x="210.0" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Extra reading: the CC''s own loss I²R.</text>
+<text x="210.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2. PC on the load side</text>
+<line x1="30.0" y1="248.0" x2="130.0" y2="248.0" stroke="currentColor" stroke-width="2"/><path d="M 130.0 248.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="210.0" y1="248.0" x2="350.0" y2="248.0" stroke="currentColor" stroke-width="2"/>
+<line x1="350.0" y1="248.0" x2="350.0" y2="268.0" stroke="currentColor" stroke-width="2"/><rect x="320.0" y="268.0" width="60.0" height="46.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="350.0" y="291.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="350.0" y1="314.0" x2="350.0" y2="336.0" stroke="currentColor" stroke-width="2"/><line x1="350.0" y1="336.0" x2="30.0" y2="336.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="256.0" cy="248.0" r="3.5" fill="currentColor"/><circle cx="256.0" cy="336.0" r="3.5" fill="currentColor"/><line x1="256.0" y1="248.0" x2="256.0" y2="264.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="256.0,264.0 262.0,268.7 250.0,273.3 262.0,278.0 250.0,282.7 262.0,287.3 250.0,292.0 262.0,296.7 250.0,301.3 262.0,306.0 250.0,310.7 262.0,315.3 256.0,320.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="256.0" y1="320.0" x2="256.0" y2="336.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="170.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">CC</text><text x="270.0" y="292.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">PC</text>
+<text x="210.0" y="358.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CC current = load + the small PC current.</text>
+<text x="210.0" y="373.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Extra reading: the PC''s own loss V²/R.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-wattmeter-errors');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -16779,23 +17408,89 @@ Creeping = disc turns with **no load current**. Cause: too much friction compens
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the...', 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the three-phase load is
-', '**Idea:** Total power $= W_1 + W_2$.
+', '**Answer: (A) zero.**
 
-**Steps:** $500 - 500 = 0$, so the load takes no real power: pf **zero**.
+### The idea
+Two wattmeters measure the power of a 3-phase load. Each one sees a **line** voltage, which stands 30° away from the phase voltage. So for a load angle $\phi$ one meter sees $30° - \phi$ and the other $30° + \phi$.
 
-**Trap:** A negative reading is real; do not drop the sign.
+![W1 and W2 against the load angle: at 90° they are equal and opposite](fig:sol-jephe-2025-35)
 
-**Also remember:** pf 0 means $\phi = 90^\circ$, purely reactive load.
+When $\phi$ grows, the second meter reads less and less, becomes zero at 60° and then goes negative. At $\phi = 90°$ the two are exactly equal and opposite.
+
+```formula
+$$P = W_1 + W_2, \qquad \tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
+```
+
+### This question, step by step
+1. Total power: $500 + (-500) = 0$ W.
+2. The load takes **no real power** at all, but current flows. So power factor = $\dfrac{\text{real power}}{\text{apparent power}} = 0$. Option **(A)**.
+
+**With the formula:** $\tan\phi = \sqrt3 \times \dfrac{1000}{0} = \infty$, so $\phi = 90°$ and $\cos 90° = 0$ ✓
+
+**What load is this?** A pure coil or a pure capacitor in each phase. It borrows energy and gives it back in every cycle.
+
+### Why not the others
+- **(D) unity:** both meters read the **same**, with the same sign: 500 and 500. If you drop the minus sign, you land here. This is the trap.
+- **(C) 0.5:** one meter reads **zero**.
+- **(B) 0.9:** both positive and not equal.
+
+### All the cases
+| Readings | pf |
+|---|---|
+| equal | 1 |
+| one double the other | 0.866 |
+| one zero | 0.5 |
+| one negative | below 0.5 |
+| equal and opposite | 0 |
+
+```remember
+Add the readings **with their signs**. Equal and opposite means no real power: pf = 0.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q35.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the...'), stem_md = 'In a three-phase balanced power measurement using the two-wattmeter method, one wattmeter reads 500 W and the other reads −500 W. The power factor of the three-phase load is
-', solution_md = '**Idea:** Total power $= W_1 + W_2$.
+', solution_md = '**Answer: (A) zero.**
 
-**Steps:** $500 - 500 = 0$, so the load takes no real power: pf **zero**.
+### The idea
+Two wattmeters measure the power of a 3-phase load. Each one sees a **line** voltage, which stands 30° away from the phase voltage. So for a load angle $\phi$ one meter sees $30° - \phi$ and the other $30° + \phi$.
 
-**Trap:** A negative reading is real; do not drop the sign.
+![W1 and W2 against the load angle: at 90° they are equal and opposite](fig:sol-jephe-2025-35)
 
-**Also remember:** pf 0 means $\phi = 90^\circ$, purely reactive load.
+When $\phi$ grows, the second meter reads less and less, becomes zero at 60° and then goes negative. At $\phi = 90°$ the two are exactly equal and opposite.
+
+```formula
+$$P = W_1 + W_2, \qquad \tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
+```
+
+### This question, step by step
+1. Total power: $500 + (-500) = 0$ W.
+2. The load takes **no real power** at all, but current flows. So power factor = $\dfrac{\text{real power}}{\text{apparent power}} = 0$. Option **(A)**.
+
+**With the formula:** $\tan\phi = \sqrt3 \times \dfrac{1000}{0} = \infty$, so $\phi = 90°$ and $\cos 90° = 0$ ✓
+
+**What load is this?** A pure coil or a pure capacitor in each phase. It borrows energy and gives it back in every cycle.
+
+### Why not the others
+- **(D) unity:** both meters read the **same**, with the same sign: 500 and 500. If you drop the minus sign, you land here. This is the trap.
+- **(C) 0.5:** one meter reads **zero**.
+- **(B) 0.9:** both positive and not equal.
+
+### All the cases
+| Readings | pf |
+|---|---|
+| equal | 1 |
+| one double the other | 0.866 |
+| one zero | 0.5 |
+| one negative | below 0.5 |
+| equal and opposite | 0 |
+
+```remember
+Add the readings **with their signs**. Equal and opposite means no real power: pf = 0.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q35.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16806,6 +17501,48 @@ Creeping = disc turns with **no load current**. Cause: too much friction compens
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5 lagging', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-35', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 330">
+<text x="536.0" y="189.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">φ</text>
+<line x1="60.0" y1="203.7" x2="530.0" y2="203.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="532.0,203.7 526.0,200.7 526.0,206.7" fill="currentColor"/>
+<line x1="60.0" y1="260.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="66.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">reading as a multiple of VL IL</text>
+<rect x="366.7" y="30.0" width="153.3" height="230.0" rx="0" stroke="#e5484d" stroke-width="0" fill="#e5484d" fill-opacity="0.07"/>
+<polyline points="60.0,122.4 63.8,121.8 67.7,121.2 71.5,120.6 75.3,120.0 79.2,119.5 83.0,118.9 86.8,118.4 90.7,117.9 94.5,117.4 98.3,116.9 102.2,116.5 106.0,116.0 109.8,115.6 113.7,115.2 117.5,114.8 121.3,114.4 125.2,114.0 129.0,113.7 132.8,113.3 136.7,113.0 140.5,112.7 144.3,112.4 148.2,112.1 152.0,111.8 155.8,111.6 159.7,111.4 163.5,111.2 167.3,111.0 171.2,110.8 175.0,110.6 178.8,110.4 182.7,110.3 186.5,110.2 190.3,110.1 194.2,110.0 198.0,109.9 201.8,109.9 205.7,109.8 209.5,109.8 213.3,109.8 217.2,109.8 221.0,109.8 224.8,109.9 228.7,109.9 232.5,110.0 236.3,110.1 240.2,110.2 244.0,110.3 247.8,110.4 251.7,110.6 255.5,110.8 259.3,111.0 263.2,111.2 267.0,111.4 270.8,111.6 274.7,111.8 278.5,112.1 282.3,112.4 286.2,112.7 290.0,113.0 293.8,113.3 297.7,113.7 301.5,114.0 305.3,114.4 309.2,114.8 313.0,115.2 316.8,115.6 320.7,116.0 324.5,116.5 328.3,116.9 332.2,117.4 336.0,117.9 339.8,118.4 343.7,118.9 347.5,119.5 351.3,120.0 355.2,120.6 359.0,121.2 362.8,121.8 366.7,122.4 370.5,123.0 374.3,123.6 378.2,124.3 382.0,124.9 385.8,125.6 389.7,126.3 393.5,127.0 397.3,127.7 401.2,128.5 405.0,129.2 408.8,129.9 412.7,130.7 416.5,131.5 420.3,132.3 424.2,133.1 428.0,133.9 431.8,134.7 435.7,135.6 439.5,136.4 443.3,137.3 447.2,138.2 451.0,139.1 454.8,139.9 458.7,140.9 462.5,141.8 466.3,142.7 470.2,143.6 474.0,144.6 477.8,145.6 481.7,146.5 485.5,147.5 489.3,148.5 493.2,149.5 497.0,150.5 500.8,151.5 504.7,152.5 508.5,153.6 512.3,154.6 516.2,155.7 520.0,156.7" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="60.0,122.4 63.8,123.0 67.7,123.6 71.5,124.3 75.3,124.9 79.2,125.6 83.0,126.3 86.8,127.0 90.7,127.7 94.5,128.5 98.3,129.2 102.2,129.9 106.0,130.7 109.8,131.5 113.7,132.3 117.5,133.1 121.3,133.9 125.2,134.7 129.0,135.6 132.8,136.4 136.7,137.3 140.5,138.2 144.3,139.1 148.2,139.9 152.0,140.9 155.8,141.8 159.7,142.7 163.5,143.6 167.3,144.6 171.2,145.6 175.0,146.5 178.8,147.5 182.7,148.5 186.5,149.5 190.3,150.5 194.2,151.5 198.0,152.5 201.8,153.6 205.7,154.6 209.5,155.7 213.3,156.7 217.2,157.8 221.0,158.9 224.8,160.0 228.7,161.1 232.5,162.2 236.3,163.3 240.2,164.4 244.0,165.5 247.8,166.6 251.7,167.7 255.5,168.9 259.3,170.0 263.2,171.2 267.0,172.3 270.8,173.5 274.7,174.7 278.5,175.8 282.3,177.0 286.2,178.2 290.0,179.4 293.8,180.6 297.7,181.8 301.5,183.0 305.3,184.2 309.2,185.4 313.0,186.6 316.8,187.8 320.7,189.0 324.5,190.2 328.3,191.4 332.2,192.6 336.0,193.9 339.8,195.1 343.7,196.3 347.5,197.5 351.3,198.8 355.2,200.0 359.0,201.2 362.8,202.4 366.7,203.7 370.5,204.9 374.3,206.1 378.2,207.4 382.0,208.6 385.8,209.8 389.7,211.0 393.5,212.3 397.3,213.5 401.2,214.7 405.0,215.9 408.8,217.1 412.7,218.4 416.5,219.6 420.3,220.8 424.2,222.0 428.0,223.2 431.8,224.4 435.7,225.6 439.5,226.8 443.3,228.0 447.2,229.2 451.0,230.3 454.8,231.5 458.7,232.7 462.5,233.8 466.3,235.0 470.2,236.2 474.0,237.3 477.8,238.5 481.7,239.6 485.5,240.7 489.3,241.9 493.2,243.0 497.0,244.1 500.8,245.2 504.7,246.3 508.5,247.4 512.3,248.5 516.2,249.5 520.0,250.6" fill="none" stroke="#0f9d9a" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="60.0,41.1 63.8,41.1 67.7,41.1 71.5,41.2 75.3,41.3 79.2,41.4 83.0,41.6 86.8,41.8 90.7,42.0 94.5,42.2 98.3,42.5 102.2,42.8 106.0,43.1 109.8,43.4 113.7,43.8 117.5,44.2 121.3,44.6 125.2,45.1 129.0,45.6 132.8,46.1 136.7,46.6 140.5,47.2 144.3,47.8 148.2,48.4 152.0,49.0 155.8,49.7 159.7,50.4 163.5,51.1 167.3,51.9 171.2,52.6 175.0,53.5 178.8,54.3 182.7,55.1 186.5,56.0 190.3,56.9 194.2,57.8 198.0,58.8 201.8,59.8 205.7,60.8 209.5,61.8 213.3,62.9 217.2,63.9 221.0,65.0 224.8,66.2 228.7,67.3 232.5,68.5 236.3,69.7 240.2,70.9 244.0,72.1 247.8,73.4 251.7,74.7 255.5,76.0 259.3,77.3 263.2,78.7 267.0,80.0 270.8,81.4 274.7,82.8 278.5,84.3 282.3,85.7 286.2,87.2 290.0,88.7 293.8,90.2 297.7,91.7 301.5,93.3 305.3,94.9 309.2,96.5 313.0,98.1 316.8,99.7 320.7,101.3 324.5,103.0 328.3,104.7 332.2,106.4 336.0,108.1 339.8,109.8 343.7,111.6 347.5,113.3 351.3,115.1 355.2,116.9 359.0,118.7 362.8,120.5 366.7,122.4 370.5,124.2 374.3,126.1 378.2,128.0 382.0,129.9 385.8,131.8 389.7,133.7 393.5,135.6 397.3,137.5 401.2,139.5 405.0,141.4 408.8,143.4 412.7,145.4 416.5,147.4 420.3,149.4 424.2,151.4 428.0,153.4 431.8,155.5 435.7,157.5 439.5,159.5 443.3,161.6 447.2,163.6 451.0,165.7 454.8,167.8 458.7,169.9 462.5,172.0 466.3,174.0 470.2,176.1 474.0,178.2 477.8,180.3 481.7,182.4 485.5,184.6 489.3,186.7 493.2,188.8 497.0,190.9 500.8,193.0 504.7,195.2 508.5,197.3 512.3,199.4 516.2,201.5 520.0,203.7" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="75.3" y="76.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">W<tspan font-size="9" dy="4">1</tspan><tspan dy="-4"> + W</tspan><tspan font-size="9" dy="4">2</tspan><tspan dy="-4"> = √3 cos φ</tspan></text>
+<text x="438.2" y="116.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">W<tspan font-size="9" dy="4">1</tspan></text>
+<text x="244.0" y="180.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">W<tspan font-size="9" dy="4">2</tspan></text>
+<line x1="60.0" y1="200.7" x2="60.0" y2="206.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="60.0" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0°</text>
+<text x="60.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pf 1</text>
+<line x1="213.3" y1="200.7" x2="213.3" y2="206.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="213.3" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30°</text>
+<text x="213.3" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pf 0.866</text>
+<line x1="366.7" y1="200.7" x2="366.7" y2="206.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="366.7" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60°</text>
+<text x="366.7" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pf 0.5</text>
+<line x1="520.0" y1="200.7" x2="520.0" y2="206.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="520.0" y="274.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<text x="520.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pf 0</text>
+<line x1="57.0" y1="156.7" x2="63.0" y2="156.7" stroke="currentColor" stroke-width="1.6"/>
+<text x="54.0" y="156.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.5</text>
+<line x1="57.0" y1="109.8" x2="63.0" y2="109.8" stroke="currentColor" stroke-width="1.6"/>
+<text x="54.0" y="109.8" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="57.0" y1="62.9" x2="63.0" y2="62.9" stroke="currentColor" stroke-width="1.6"/>
+<text x="54.0" y="62.9" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1.5</text>
+<text x="54.0" y="250.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−0.5</text>
+<line x1="213.3" y1="109.8" x2="213.3" y2="156.7" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="213.3" cy="109.8" r="4" fill="#1f9d55"/><circle cx="213.3" cy="156.7" r="4" fill="#0f9d9a"/>
+<text x="219.3" y="136.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 : 1</text>
+<circle cx="366.7" cy="203.7" r="5" fill="#e5484d"/>
+<text x="372.7" y="189.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">W2 = 0</text>
+<text x="443.3" y="53.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">W2 negative</text>
+<text x="443.3" y="69.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">(pf below 0.5)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -16941,23 +17678,75 @@ Equal and same sign → **1**. 2 : 1 → 0.866. One zero → 0.5. Equal and oppo
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is', 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is
-', '**Idea:** $P = \dfrac{\text{revs}}{K\cdot t}$.
+', '**Answer: (C) 200 W.**
 
-**Steps:** Energy $= 5/1200$ kWh in $75/3600$ h: $P = \dfrac{5\times3600}{1200\times75} = 0.2$ kW $=$ **200 W**.
+### The idea
+The disc in an energy meter turns once for each small packet of energy. The **meter constant** says how many turns make one unit (1 kWh). So:
 
-**Trap:** Forgetting seconds-to-hours.
+- counting turns gives the **energy**,
+- counting turns **per hour** gives the **power**.
 
-**Also remember:** same formula as the meter-constant question, solved the other way.
+This is a handy trick at home too. Watch the disc for a minute and you know how much power the house is using.
+
+![Parts of the induction energy meter](fig:sol-forest-2025-23)
+
+```formula
+$$P\,(\text{kW}) = \frac{\text{turns per hour}}{\text{turns per kWh}}$$
+```
+
+### This question, step by step
+1. 5 turns in 75 s. How many in one hour (3600 s)?
+2. $\dfrac{3600}{75} = 48$ such periods in an hour.
+3. Turns per hour: $5 \times 48 = 240$.
+4. $P = \dfrac{240}{1200} = 0.2$ kW = **200 W**. Option **(C)**.
+
+**Check the other way:** 200 W for 75 s is $0.2 \times \dfrac{75}{3600} = 0.00417$ kWh. Times 1200 = 5 turns ✓
+
+### Why not the others
+- **(A) 1000 W** would need $1200$ turns per hour, or 25 turns in 75 s.
+- **(B) 500 W** would need 12.5 turns, and **(D) 100 W** only 2.5 turns in 75 s.
+
+```remember
+Turn everything into "per hour" first. Seconds in an hour: 3600. Then divide by the meter constant to get kW.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q23.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is'), stem_md = 'An energy meter having a meter constant of 1200 rev per kWh is found to make 5 revolutions in 75 s. The load power is
-', solution_md = '**Idea:** $P = \dfrac{\text{revs}}{K\cdot t}$.
+', solution_md = '**Answer: (C) 200 W.**
 
-**Steps:** Energy $= 5/1200$ kWh in $75/3600$ h: $P = \dfrac{5\times3600}{1200\times75} = 0.2$ kW $=$ **200 W**.
+### The idea
+The disc in an energy meter turns once for each small packet of energy. The **meter constant** says how many turns make one unit (1 kWh). So:
 
-**Trap:** Forgetting seconds-to-hours.
+- counting turns gives the **energy**,
+- counting turns **per hour** gives the **power**.
 
-**Also remember:** same formula as the meter-constant question, solved the other way.
+This is a handy trick at home too. Watch the disc for a minute and you know how much power the house is using.
+
+![Parts of the induction energy meter](fig:sol-forest-2025-23)
+
+```formula
+$$P\,(\text{kW}) = \frac{\text{turns per hour}}{\text{turns per kWh}}$$
+```
+
+### This question, step by step
+1. 5 turns in 75 s. How many in one hour (3600 s)?
+2. $\dfrac{3600}{75} = 48$ such periods in an hour.
+3. Turns per hour: $5 \times 48 = 240$.
+4. $P = \dfrac{240}{1200} = 0.2$ kW = **200 W**. Option **(C)**.
+
+**Check the other way:** 200 W for 75 s is $0.2 \times \dfrac{75}{3600} = 0.00417$ kWh. Times 1200 = 5 turns ✓
+
+### Why not the others
+- **(A) 1000 W** would need $1200$ turns per hour, or 25 turns in 75 s.
+- **(B) 500 W** would need 12.5 turns, and **(D) 100 W** only 2.5 turns in 75 s.
+
+```remember
+Turn everything into "per hour" first. Seconds in an hour: 3600. Then divide by the meter constant to get kW.
+```
+
+**Asked before (APSC):** Forest Ranger 2025 Q23.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16968,6 +17757,44 @@ Equal and same sign → **1**. 2 : 1 → 0.866. One zero → 0.5. Equal and oppo
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '200 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-23', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 420">
+<text x="220.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Induction energy meter, seen from the front</text>
+<polygon points="84.6,40.0 199.4,40.0 199.4,150.0 179.7,150.0 179.7,66.0 151.8,66.0 151.8,178.0 132.2,178.0 132.2,66.0 104.3,66.0 104.3,150.0 84.6,150.0" stroke="currentColor" stroke-width="1.4" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="127.2" y1="82.0" x2="156.8" y2="86.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="95.0" x2="156.8" y2="99.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="108.0" x2="156.8" y2="112.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="121.0" x2="156.8" y2="125.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="134.0" x2="156.8" y2="138.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="147.0" x2="156.8" y2="151.0" stroke="#2f6bff" stroke-width="3"/>
+<rect x="125.6" y="160.0" width="32.8" height="10.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><line x1="158.4" y1="165.0" x2="226.0" y2="148.0" stroke="#d9822b" stroke-width="1.2"/>
+<text x="230.0" y="134.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">copper shading band:</text>
+<text x="230.0" y="149.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">sets the 90° lag</text>
+<text x="222.0" y="56.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">shunt magnet: many fine</text>
+<text x="222.0" y="71.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">turns across the supply</text>
+<text x="222.0" y="86.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(flux ∝ V, 90° behind V)</text>
+<rect x="66" y="190" width="332" height="7" fill="#8a8f98" stroke="currentColor" stroke-width="1"/>
+<text x="20.0" y="176.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">aluminium</text><text x="20.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">disc</text>
+<polygon points="101.0,210.0 122.3,210.0 122.3,272.0 161.7,272.0 161.7,210.0 183.0,210.0 183.0,298.0 101.0,298.0" stroke="currentColor" stroke-width="1.4" fill="#e5484d" fill-opacity="0.25"/>
+<line x1="99.4" y1="230.0" x2="124.0" y2="234.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="99.4" y1="242.0" x2="124.0" y2="246.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="99.4" y1="254.0" x2="124.0" y2="258.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="230.0" x2="184.6" y2="234.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="242.0" x2="184.6" y2="246.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="254.0" x2="184.6" y2="258.0" stroke="#e5484d" stroke-width="5"/>
+<text x="40.0" y="322.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">series magnet: few thick turns</text>
+<text x="40.0" y="337.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">in the load line (flux ∝ I)</text>
+<polygon points="336.0,184.0 336.0,172.0 420.0,172.0 420.0,216.0 336.0,216.0 336.0,204.0 406.0,204.0 406.0,184.0" stroke="currentColor" stroke-width="1.4" fill="#8e4ec6" fill-opacity="0.35"/>
+<text x="378.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">brake magnet</text>
+<text x="378.0" y="249.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">(permanent)</text>
+<line x1="232.0" y1="197.0" x2="232.0" y2="268.0" stroke="currentColor" stroke-width="3"/><rect x="196.0" y="268.0" width="72.0" height="32.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="232.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">register</text>
+<text x="232.0" y="291.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(kWh)</text>
+<text x="242.0" y="234.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">spindle</text>
+<text x="220.0" y="368.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The two fluxes drag the disc round: push ∝ power.</text>
+<text x="220.0" y="386.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The brake magnet holds it back: drag ∝ speed.</text>
+<text x="220.0" y="404.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">So speed ∝ power, and turns counted ∝ energy.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-energy-meter');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';

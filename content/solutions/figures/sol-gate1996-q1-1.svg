@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<line x1="20.0" y1="60.0" x2="69.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="78.0,60.0 69.0,64.0 69.0,56.0" fill="currentColor"/>
+<text x="40.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<circle cx="90.0" cy="60.0" r="10.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="74.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="100.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="100.0" y1="60.0" x2="151.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="160.0,60.0 151.0,64.0 151.0,56.0" fill="currentColor"/>
+<rect x="160.0" y="38.0" width="80.0" height="44.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="200.0" y="60.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G(s)</text>
+<line x1="240.0" y1="60.0" x2="371.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="380.0,60.0 371.0,64.0 371.0,56.0" fill="currentColor"/>
+<text x="395.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<polyline points="310.0,60.0 310.0,115.0 90.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="90.0" y1="115.0" x2="90.0" y2="80.0" stroke="currentColor" stroke-width="2.0"/><polygon points="90.0,71.0 94.0,80.0 86.0,80.0" fill="currentColor"/>
+<text x="200.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">measured from R to C we get T, the closed loop</text>
+</svg>

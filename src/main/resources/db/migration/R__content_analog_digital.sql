@@ -3149,19 +3149,71 @@ $\text{OUT} = \bar x\bar y\bar z\,(x\bar y + \bar yz) = 0$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Boolean expression $AB + A\bar C + BC$ simplifies to', 'The Boolean expression $AB + A\bar C + BC$ simplifies to
-', '**Idea used:** consensus theorem (see *Boolean algebra → Laws of Boolean algebra*, Worked example 1, which is this expression).
+', '**Answer: (A) $BC + A\bar C$.**
 
-$AB$ is the consensus of $A\bar C$ and $BC$, so it is redundant.
+### The idea
+A logic expression is a list of cases in which the lamp is on. Here the lamp is on when "A and B", or "A and not C", or "B and C". If one of the cases is already covered by the others, we can drop it. Fewer terms mean fewer gates.
 
-**Answer: (A).** *(Our solution; GATE 2017 key not in the dump.)*
+Look at the term $AB$. Either C is 1 or C is 0; there is no third way.
+- If $C = 1$: $B = 1$ and $C = 1$, so the term $BC$ is already on.
+- If $C = 0$: $A = 1$ and $\bar C = 1$, so the term $A\bar C$ is already on.
+
+So whenever $AB$ is 1, another term is 1 too. $AB$ adds nothing.
+
+```formula
+$$XC + Y\bar C + XY = XC + Y\bar C$$
+**Consensus theorem:** the term made of the two partners ($XY$) can be dropped.
+```
+
+### This question, step by step (by algebra)
+1. Multiply $AB$ by $(C + \bar C)$, which is 1: $AB = ABC + AB\bar C$.
+2. The expression becomes $ABC + AB\bar C + A\bar C + BC$.
+3. $ABC + BC = BC(A + 1) = BC$.
+4. $AB\bar C + A\bar C = A\bar C(B + 1) = A\bar C$.
+5. Result: $BC + A\bar C$. Option **(A)**.
+
+### Why not the others (test with one case)
+- **(C) $AB + A\bar C$:** take $A = 0, B = 1, C = 1$. The original gives 1 (from $BC$). (C) gives 0. Wrong.
+- **(D) $AB + BC$:** take $A = 1, B = 0, C = 0$. The original gives 1 (from $A\bar C$). (D) gives 0. Wrong.
+- **(B)** contains $B$ alone. Take $A = 0, B = 1, C = 0$: the original gives 0, (B) gives 1. Wrong.
+
+```remember
+Find the letter that appears both plain and with a bar (here $C$). Its two partners form the extra term ($A$ and $B$ → $AB$). Drop it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017_1-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Boolean expression $AB + A\bar C + BC$ simplifies to'), stem_md = 'The Boolean expression $AB + A\bar C + BC$ simplifies to
-', solution_md = '**Idea used:** consensus theorem (see *Boolean algebra → Laws of Boolean algebra*, Worked example 1, which is this expression).
+', solution_md = '**Answer: (A) $BC + A\bar C$.**
 
-$AB$ is the consensus of $A\bar C$ and $BC$, so it is redundant.
+### The idea
+A logic expression is a list of cases in which the lamp is on. Here the lamp is on when "A and B", or "A and not C", or "B and C". If one of the cases is already covered by the others, we can drop it. Fewer terms mean fewer gates.
 
-**Answer: (A).** *(Our solution; GATE 2017 key not in the dump.)*
+Look at the term $AB$. Either C is 1 or C is 0; there is no third way.
+- If $C = 1$: $B = 1$ and $C = 1$, so the term $BC$ is already on.
+- If $C = 0$: $A = 1$ and $\bar C = 1$, so the term $A\bar C$ is already on.
+
+So whenever $AB$ is 1, another term is 1 too. $AB$ adds nothing.
+
+```formula
+$$XC + Y\bar C + XY = XC + Y\bar C$$
+**Consensus theorem:** the term made of the two partners ($XY$) can be dropped.
+```
+
+### This question, step by step (by algebra)
+1. Multiply $AB$ by $(C + \bar C)$, which is 1: $AB = ABC + AB\bar C$.
+2. The expression becomes $ABC + AB\bar C + A\bar C + BC$.
+3. $ABC + BC = BC(A + 1) = BC$.
+4. $AB\bar C + A\bar C = A\bar C(B + 1) = A\bar C$.
+5. Result: $BC + A\bar C$. Option **(A)**.
+
+### Why not the others (test with one case)
+- **(C) $AB + A\bar C$:** take $A = 0, B = 1, C = 1$. The original gives 1 (from $BC$). (C) gives 0. Wrong.
+- **(D) $AB + BC$:** take $A = 1, B = 0, C = 0$. The original gives 1 (from $A\bar C$). (D) gives 0. Wrong.
+- **(B)** contains $B$ alone. Take $A = 0, B = 1, C = 0$: the original gives 0, (B) gives 1. Wrong.
+
+```remember
+Find the letter that appears both plain and with a bar (here $C$). Its two partners form the extra term ($A$ and $B$ → $AB$). Drop it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12383,25 +12435,69 @@ Integrator + steady DC input = ramp = **saturation**. That is why practical inte
     VALUES (subj, tid, 'THEORY', 'Assuming ideal op-amps, the circuit represents a', 'Assuming ideal op-amps, the circuit represents a
 
 ![Circuit](fig:q-gate2025-17)
-', '**Idea:** The second op-amp is a voltage follower of $V_{out}$, and its output goes to the − input of the first op-amp.
+', '**Answer: (D) buffer.**
 
-**Steps:** First op-amp: $v_+ = V_{in}$ and $v_- = V_{out}$ (through the follower). Virtual short: $V_{out} = V_{in}$: a **buffer**.
+### The idea
+Do not look at the number of op-amps. Follow the signal with two rules. For an ideal op-amp with negative feedback:
 
-**Trap:** Two op-amps do not make it a difference amplifier.
+```formula
+Rule 1: no current enters the inputs.
+Rule 2: the output moves until both inputs are at the same voltage, $V_+ = V_-$ (virtual short).
+```
 
-**Also remember:** a buffer has gain 1, very high input and very low output impedance.
+The simplest circuit is the **voltage follower**: the output is joined straight to the − input. By rule 2, output = input. It gives the same voltage but with a strong output. That is a **buffer**. It stands between a weak source and a heavy load, like a helper who repeats a soft voice loudly, word for word.
+
+### This question, step by step
+1. **Second op-amp:** its output goes straight to its own − input, so it is a follower. Its input is $V_{out}$. So its output is also $V_{out}$.
+2. That output goes to the − input of the **first** op-amp. So $V_- = V_{out}$.
+3. The + input of the first op-amp is $V_{in}$. So $V_+ = V_{in}$.
+4. Rule 2 for the first op-amp: $V_+ = V_-$, so $V_{out} = V_{in}$.
+5. Gain 1, no change of sign: a **buffer**. Option **(D)**.
+
+So the whole circuit is a follower whose feedback wire has a second follower in it. That changes nothing in the result.
+
+### Why not the others
+- **(A) Summing amplifier** needs two or more inputs meeting at one node through resistors.
+- **(B) Difference amplifier** needs two inputs and a set of resistors. Two op-amps in the picture do not make it one. This is the trap.
+- **(C) Logarithmic amplifier** needs a diode or a transistor in the feedback path.
+
+```remember
+Output wired straight back to the − input = follower = buffer: gain 1, very high input resistance, very low output resistance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assuming ideal op-amps, the circuit represents a'), stem_md = 'Assuming ideal op-amps, the circuit represents a
 
 ![Circuit](fig:q-gate2025-17)
-', solution_md = '**Idea:** The second op-amp is a voltage follower of $V_{out}$, and its output goes to the − input of the first op-amp.
+', solution_md = '**Answer: (D) buffer.**
 
-**Steps:** First op-amp: $v_+ = V_{in}$ and $v_- = V_{out}$ (through the follower). Virtual short: $V_{out} = V_{in}$: a **buffer**.
+### The idea
+Do not look at the number of op-amps. Follow the signal with two rules. For an ideal op-amp with negative feedback:
 
-**Trap:** Two op-amps do not make it a difference amplifier.
+```formula
+Rule 1: no current enters the inputs.
+Rule 2: the output moves until both inputs are at the same voltage, $V_+ = V_-$ (virtual short).
+```
 
-**Also remember:** a buffer has gain 1, very high input and very low output impedance.
+The simplest circuit is the **voltage follower**: the output is joined straight to the − input. By rule 2, output = input. It gives the same voltage but with a strong output. That is a **buffer**. It stands between a weak source and a heavy load, like a helper who repeats a soft voice loudly, word for word.
+
+### This question, step by step
+1. **Second op-amp:** its output goes straight to its own − input, so it is a follower. Its input is $V_{out}$. So its output is also $V_{out}$.
+2. That output goes to the − input of the **first** op-amp. So $V_- = V_{out}$.
+3. The + input of the first op-amp is $V_{in}$. So $V_+ = V_{in}$.
+4. Rule 2 for the first op-amp: $V_+ = V_-$, so $V_{out} = V_{in}$.
+5. Gain 1, no change of sign: a **buffer**. Option **(D)**.
+
+So the whole circuit is a follower whose feedback wire has a second follower in it. That changes nothing in the result.
+
+### Why not the others
+- **(A) Summing amplifier** needs two or more inputs meeting at one node through resistors.
+- **(B) Difference amplifier** needs two inputs and a set of resistors. Two op-amps in the picture do not make it one. This is the trap.
+- **(C) Logarithmic amplifier** needs a diode or a transistor in the feedback path.
+
+```remember
+Output wired straight back to the − input = follower = buffer: gain 1, very high input resistance, very low output resistance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12598,27 +12694,81 @@ Active filter = op-amp + R + C, **no L**. Two bonuses: it can give gain, and its
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An operational amplifier possesses', 'An operational amplifier possesses
-', '**Idea:** An op-amp should draw no input current and drive any load.
+', '**Answer: (B) very large input resistance and very small output resistance.**
 
-**Steps:** **Very large input resistance, very small output resistance**.
+### The idea
+An **operational amplifier** (op-amp) takes a tiny voltage difference at its two inputs and gives a very large copy of it at the output. A good amplifier must do two more things well.
 
-**Trap:** None.
+1. **At the input: do not disturb.** Think of a doctor''s thermometer. It should not cool the patient while measuring. In the same way the op-amp should take almost no current from the source it measures. So its **input resistance is very large**.
+2. **At the output: be strong.** Think of a water tank with a very wide pipe. However many taps you open, the pressure does not fall. The op-amp should hold its output voltage for any load. So its **output resistance is very small**.
 
-**Also remember:** ideal op-amp: infinite gain, infinite bandwidth, infinite CMRR, zero offset.
+![Inside view of an op-amp: a very large resistance between the inputs, a source, and a very small resistance at the output](fig:sol-aegcl-2023-62)
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q88: an op-amp has very high gain, high input and low output impedance (all of the above).
+### Why, with numbers
+A source has its own resistance $R_s$. It makes a voltage divider with the input resistance $R_i$, and the output resistance $R_o$ makes another one with the load $R_L$:
+
+```formula
+$$V_\text{in} = V_s\,\frac{R_i}{R_s + R_i}, \qquad V_\text{load} = V_o\,\frac{R_L}{R_o + R_L}$$
+To lose nothing: $R_i$ very large, $R_o$ very small.
+```
+
+With $R_s = 1$ kΩ and $R_i = 2$ MΩ, we lose only 0.05%. With $R_i = 1$ kΩ we would lose half.
+
+| | Ideal op-amp | Real one (741) |
+|---|---|---|
+| Input resistance | infinite | 2 MΩ |
+| Output resistance | 0 | 75 Ω |
+| Gain | infinite | 200000 |
+
+### Why not the others
+- **(A)** a large output resistance: the output voltage would sink as soon as a load is joined.
+- **(C)** a small input resistance: it would pull down the source.
+- **(D)** is the exact opposite. That is a **current** amplifier: low input, high output resistance.
+
+```remember
+Voltage amplifier: high in, low out. Ideal op-amp: infinite gain, bandwidth, CMRR and input resistance; zero output resistance and offset.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q62. Junior Manager AEGCL 2023 Q88 asks the same fact with "all of the above".
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An operational amplifier possesses'), stem_md = 'An operational amplifier possesses
-', solution_md = '**Idea:** An op-amp should draw no input current and drive any load.
+', solution_md = '**Answer: (B) very large input resistance and very small output resistance.**
 
-**Steps:** **Very large input resistance, very small output resistance**.
+### The idea
+An **operational amplifier** (op-amp) takes a tiny voltage difference at its two inputs and gives a very large copy of it at the output. A good amplifier must do two more things well.
 
-**Trap:** None.
+1. **At the input: do not disturb.** Think of a doctor''s thermometer. It should not cool the patient while measuring. In the same way the op-amp should take almost no current from the source it measures. So its **input resistance is very large**.
+2. **At the output: be strong.** Think of a water tank with a very wide pipe. However many taps you open, the pressure does not fall. The op-amp should hold its output voltage for any load. So its **output resistance is very small**.
 
-**Also remember:** ideal op-amp: infinite gain, infinite bandwidth, infinite CMRR, zero offset.
+![Inside view of an op-amp: a very large resistance between the inputs, a source, and a very small resistance at the output](fig:sol-aegcl-2023-62)
 
-**Asked before (APSC):** APSC JM (AEGCL) 2023 Q88: an op-amp has very high gain, high input and low output impedance (all of the above).
+### Why, with numbers
+A source has its own resistance $R_s$. It makes a voltage divider with the input resistance $R_i$, and the output resistance $R_o$ makes another one with the load $R_L$:
+
+```formula
+$$V_\text{in} = V_s\,\frac{R_i}{R_s + R_i}, \qquad V_\text{load} = V_o\,\frac{R_L}{R_o + R_L}$$
+To lose nothing: $R_i$ very large, $R_o$ very small.
+```
+
+With $R_s = 1$ kΩ and $R_i = 2$ MΩ, we lose only 0.05%. With $R_i = 1$ kΩ we would lose half.
+
+| | Ideal op-amp | Real one (741) |
+|---|---|---|
+| Input resistance | infinite | 2 MΩ |
+| Output resistance | 0 | 75 Ω |
+| Gain | infinite | 200000 |
+
+### Why not the others
+- **(A)** a large output resistance: the output voltage would sink as soon as a load is joined.
+- **(C)** a small input resistance: it would pull down the source.
+- **(D)** is the exact opposite. That is a **current** amplifier: low input, high output resistance.
+
+```remember
+Voltage amplifier: high in, low out. Ideal op-amp: infinite gain, bandwidth, CMRR and input resistance; zero output resistance and offset.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q62. Junior Manager AEGCL 2023 Q88 asks the same fact with "all of the above".
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '62', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12630,6 +12780,27 @@ Active filter = op-amp + R + C, **no L**. Two bonuses: it can give gain, and its
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'very small input and output resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'very small input resistance and very large output resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-62', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 205">
+<polyline points="110.0,20.0 110.0,180.0 330.0,100.0 110.0,20.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="40.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+ in</text>
+<text x="40.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">− in</text>
+<polyline points="62.0,55.0 150.0,55.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="62.0,145.0 150.0,145.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="150.0,55.0 156.0,62.5 144.0,70.0 156.0,77.5 144.0,85.0 156.0,92.5 144.0,100.0 156.0,107.5 144.0,115.0 156.0,122.5 144.0,130.0 156.0,137.5 150.0,145.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="162.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">R_i: MΩ</text>
+<circle cx="245.0" cy="122.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="245.0" y="114.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">+</text>
+<text x="245.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−</text>
+<line x1="245.0" y1="139.0" x2="245.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="245.0" y="162.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">source</text>
+<polyline points="245.0,105.0 245.0,85.0 262.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="262.0,85.0 266.2,91.0 270.3,79.0 274.5,91.0 278.7,79.0 282.8,91.0 287.0,79.0 291.2,91.0 295.3,79.0 299.5,91.0 303.7,79.0 307.8,91.0 312.0,85.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="312.0,85.0 390.0,85.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="287.0" y="58.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">R_o: few Ω</text>
+<text x="400.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">out</text>
+<text x="200.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">takes almost nothing in, holds its voltage out</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';

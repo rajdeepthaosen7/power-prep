@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 150">
+<line x1="20.0" y1="60.0" x2="59.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="68.0,60.0 59.0,64.0 59.0,56.0" fill="currentColor"/>
+<text x="36.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<circle cx="80.0" cy="60.0" r="10.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="64.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="92.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="90.0" y1="60.0" x2="131.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="140.0,60.0 131.0,64.0 131.0,56.0" fill="currentColor"/>
+<rect x="140.0" y="39.0" width="80.0" height="42.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="180.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/(s + 1)</text>
+<line x1="220.0" y1="60.0" x2="256.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="265.0,60.0 256.0,64.0 256.0,56.0" fill="currentColor"/>
+<rect x="265.0" y="39.0" width="70.0" height="42.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="300.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/s²</text>
+<line x1="335.0" y1="60.0" x2="431.0" y2="60.0" stroke="currentColor" stroke-width="2.0"/><polygon points="440.0,60.0 431.0,64.0 431.0,56.0" fill="currentColor"/>
+<text x="450.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Y</text>
+<polyline points="400.0,60.0 400.0,115.0 275.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="195.0" y="94.0" width="80.0" height="42.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="235.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20/(s + 20)</text>
+<polyline points="195.0,115.0 80.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="80.0" y1="115.0" x2="80.0" y2="80.0" stroke="currentColor" stroke-width="2.0"/><polygon points="80.0,71.0 84.0,80.0 76.0,80.0" fill="currentColor"/>
+<text x="180.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">pole 1</text>
+<text x="300.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">poles 2 and 3</text>
+<text x="330.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">pole 4</text>
+</svg>

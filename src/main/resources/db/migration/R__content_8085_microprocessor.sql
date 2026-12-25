@@ -909,23 +909,67 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the HLT instruction of a 8085 microprocessor is executed,', 'If the HLT instruction of a 8085 microprocessor is executed,
-', '**Idea:** HLT stops the processor where it is and floats (tri-states) the address and data buses.
+', '**Answer: (B) The microprocessor enters a Halt state and the buses are tri-stated.**
 
-**Steps:** The 8085 leaves the halt state only on a reset or a valid interrupt. It does not go back to a monitor program and does not reload anything; it is not "disconnected till Reset", because an interrupt also brings it out. So **(B)**.
+### The idea
+A program needs an end. If the processor simply went on, it would read whatever lies next in memory and take it as instructions. So the last instruction is **HLT**: stop here.
 
-**Trap:** (A) forgets that an interrupt can end the halt. (D) quotes 0024H, which is the TRAP vector, not something HLT uses.
+**Tri-stated** means "let go". A wire can be driven to 0, driven to 1, or **not driven at all**, as if the processor were unplugged from it. That third state is called high impedance.
 
-**Also remember:** during HLT a HOLD request is still served (HLDA is given).
+![Block diagram of the 8085: the address and data buffers drive the buses](fig:sol-gate-1992-1-11)
+
+### What happens, step by step
+1. The 8085 reads HLT and stops asking for new instructions.
+2. It floats the address bus, the data bus and the control lines. Other devices could use them.
+3. The registers and the flags keep their values. Nothing is lost.
+4. The clock goes on, and the processor waits.
+
+How does it wake up? There are two ways: a **RESET**, or an **interrupt** that is allowed.
+
+```formula
+HLT = stop + buses floating + registers kept. Wakes on RESET or on an interrupt.
+```
+
+### Why not the others
+- **(A)** is the trap. It sounds almost the same, but it says that **only** a Reset can end it. An interrupt can also end it. In fact many programs use HLT on purpose to wait for an interrupt.
+- **(C)** A monitor is a separate small program on a training kit. The processor knows nothing about it. RST or a jump would go there, not HLT.
+- **(D)** 0024H is the address where the **TRAP** interrupt goes. HLT does not jump anywhere.
+
+```remember
+HLT: 1 byte, code 76H. Waits with floating buses until RESET or an interrupt. TRAP → 0024H, RST 5.5 → 002CH, RST 6.5 → 0034H, RST 7.5 → 003CH.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1992-1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the HLT instruction of a 8085 microprocessor is executed,'), stem_md = 'If the HLT instruction of a 8085 microprocessor is executed,
-', solution_md = '**Idea:** HLT stops the processor where it is and floats (tri-states) the address and data buses.
+', solution_md = '**Answer: (B) The microprocessor enters a Halt state and the buses are tri-stated.**
 
-**Steps:** The 8085 leaves the halt state only on a reset or a valid interrupt. It does not go back to a monitor program and does not reload anything; it is not "disconnected till Reset", because an interrupt also brings it out. So **(B)**.
+### The idea
+A program needs an end. If the processor simply went on, it would read whatever lies next in memory and take it as instructions. So the last instruction is **HLT**: stop here.
 
-**Trap:** (A) forgets that an interrupt can end the halt. (D) quotes 0024H, which is the TRAP vector, not something HLT uses.
+**Tri-stated** means "let go". A wire can be driven to 0, driven to 1, or **not driven at all**, as if the processor were unplugged from it. That third state is called high impedance.
 
-**Also remember:** during HLT a HOLD request is still served (HLDA is given).
+![Block diagram of the 8085: the address and data buffers drive the buses](fig:sol-gate-1992-1-11)
+
+### What happens, step by step
+1. The 8085 reads HLT and stops asking for new instructions.
+2. It floats the address bus, the data bus and the control lines. Other devices could use them.
+3. The registers and the flags keep their values. Nothing is lost.
+4. The clock goes on, and the processor waits.
+
+How does it wake up? There are two ways: a **RESET**, or an **interrupt** that is allowed.
+
+```formula
+HLT = stop + buses floating + registers kept. Wakes on RESET or on an interrupt.
+```
+
+### Why not the others
+- **(A)** is the trap. It sounds almost the same, but it says that **only** a Reset can end it. An interrupt can also end it. In fact many programs use HLT on purpose to wait for an interrupt.
+- **(C)** A monitor is a separate small program on a training kit. The processor knows nothing about it. RST or a jump would go there, not HLT.
+- **(D)** 0024H is the address where the **TRAP** interrupt goes. HLT does not jump anywhere.
+
+```remember
+HLT: 1 byte, code 76H. Waits with floating buses until RESET or an interrupt. TRAP → 0024H, RST 5.5 → 002CH, RST 6.5 → 0034H, RST 7.5 → 003CH.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1992-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -936,6 +980,74 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the microprocessor halts execution of the program and returns to monitor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the microprocessor reloads the program from the locations 0024 and 0025 H', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1992-1-11', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 350">
+<rect x="20" y="40" width="640" height="16" rx="3" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<text x="340.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">8-bit internal data bus</text>
+<rect x="30" y="80" width="90" height="34" rx="3" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="75.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Accumulator A</text>
+<rect x="130" y="80" width="70" height="34" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="165.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Temp reg</text>
+<rect x="30" y="130" width="90" height="34" rx="3" stroke="#d9822b" fill="none" stroke-width="1.6"/>
+<text x="75.0" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Flags</text>
+<path d="M 130 130 L 200 130 L 185 175 L 145 175 Z" stroke="#1f9d55" fill="none" stroke-width="1.6"/>
+<text x="165.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">ALU</text>
+<line x1="75.0" y1="56.0" x2="75.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="165.0" y1="56.0" x2="165.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="165.0" y1="175.0" x2="165.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<polyline points="165.0,190.0 215.0,190.0 215.0,56.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="230" y="80" width="100" height="30" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="280.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Instruction reg</text>
+<rect x="230" y="125" width="100" height="40" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="280.0" y="139.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Instruction</text>
+<text x="280.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">decoder</text>
+<line x1="280.0" y1="56.0" x2="280.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="280.0" y1="110.0" x2="280.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="360" y="70" width="180" height="175" rx="3" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<text x="450.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Register array</text>
+<rect x="375" y="95" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="410.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<rect x="455" y="95" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<rect x="375" y="123" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="410.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<rect x="455" y="123" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E</text>
+<rect x="375" y="151" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="410.0" y="163.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H</text>
+<rect x="455" y="151" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="163.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L</text>
+<rect x="370" y="180" width="160" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="450.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Stack pointer SP (16 bit)</text>
+<rect x="370" y="210" width="160" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="450.0" y="222.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Program counter PC (16 bit)</text>
+<line x1="450.0" y1="56.0" x2="450.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="560" y="75" width="100" height="40" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="610.0" y="89.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Interrupt</text>
+<text x="610.0" y="103.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">control</text>
+<rect x="560" y="125" width="100" height="40" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="610.0" y="139.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Serial I/O</text>
+<text x="610.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">control</text>
+<line x1="610.0" y1="56.0" x2="610.0" y2="75.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="20" y="210" width="320" height="40" rx="3" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<text x="180.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Timing and control unit</text>
+<text x="180.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CLK, ALE, RD, WR, IO/M, S0, S1, READY, HOLD</text>
+<line x1="280.0" y1="165.0" x2="280.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="360" y="260" width="85" height="34" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="402.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Address buffer</text>
+<rect x="455" y="260" width="85" height="34" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="497.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Addr/data buffer</text>
+<line x1="450.0" y1="245.0" x2="402.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="450.0" y1="245.0" x2="497.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="402.0" y1="294.0" x2="402.0" y2="318.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="402.0,324.0 398.5,317.0 405.5,317.0" fill="currentColor"/>
+<text x="402.0" y="338.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A15–A8</text>
+<line x1="497.0" y1="294.0" x2="497.0" y2="318.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="497.0,324.0 493.5,317.0 500.5,317.0" fill="currentColor"/>
+<polygon points="497.0,294.0 493.5,301.0 500.5,301.0" fill="currentColor"/>
+<text x="497.0" y="338.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AD7–AD0</text>
+<text x="180.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">40-pin chip, +5 V supply, 8-bit data, 16-bit address</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-architecture');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -951,23 +1063,63 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a microprocessor, the address of the next instruction to be executed, is stored in', 'In a microprocessor, the address of the next instruction to be executed, is stored in
-', '**Idea:** the program counter (PC) always points to the next instruction.
+', '**Answer: (C) Program counter.**
 
-**Steps:** After each byte is fetched, PC goes up by 1 by itself, so it holds the address of what comes next: **(C)**.
+### The idea
+A program is a list of instructions kept in memory, one after another, each at its own address. The processor must always know **where to read next**. Think of a bookmark in a book: you read a line, the bookmark moves to the next line.
 
-**Trap:** the stack pointer holds the top of the stack, not the next instruction.
+That bookmark is the **program counter** (PC).
 
-**Also remember:** PC and SP are the two 16-bit registers that the programmer cannot split into bytes.
+![Block diagram of the 8085 with its registers](fig:sol-gate-1997-1-12)
+
+### How it works, step by step
+1. The PC puts its address on the address bus.
+2. The memory sends back the byte that lies there.
+3. The PC goes up by 1, by itself. It now points to the next byte.
+4. For a jump or a call, the new address is loaded into the PC. So the program continues from another place.
+
+```formula
+PC = address of the **next** instruction (16 bits in the 8085, so it can reach $2^{16} = 65536$ places).
+```
+
+### Why not the others
+- **(A) Stack pointer (SP)** is also a bookmark, but for another pile. The **stack** is a place in memory where the processor keeps things for later, for example the return address of a subroutine. SP holds the address of the **top of the stack**. This is the main trap, because both are 16-bit address registers.
+- **(B) Address latch** only holds the low 8 address bits for a moment. In the 8085 the same pins carry the low address first and the data later, so the address must be caught in a latch.
+- **(D) General purpose registers** (B, C, D, E, H, L) hold the data that we work on. The pair HL often holds the address of **data**, not of an instruction.
+
+```remember
+PC: next instruction. SP: top of the stack. HL: address of data. After RESET the PC becomes 0000H, so the 8085 starts from there.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a microprocessor, the address of the next instruction to be executed, is stored in'), stem_md = 'In a microprocessor, the address of the next instruction to be executed, is stored in
-', solution_md = '**Idea:** the program counter (PC) always points to the next instruction.
+', solution_md = '**Answer: (C) Program counter.**
 
-**Steps:** After each byte is fetched, PC goes up by 1 by itself, so it holds the address of what comes next: **(C)**.
+### The idea
+A program is a list of instructions kept in memory, one after another, each at its own address. The processor must always know **where to read next**. Think of a bookmark in a book: you read a line, the bookmark moves to the next line.
 
-**Trap:** the stack pointer holds the top of the stack, not the next instruction.
+That bookmark is the **program counter** (PC).
 
-**Also remember:** PC and SP are the two 16-bit registers that the programmer cannot split into bytes.
+![Block diagram of the 8085 with its registers](fig:sol-gate-1997-1-12)
+
+### How it works, step by step
+1. The PC puts its address on the address bus.
+2. The memory sends back the byte that lies there.
+3. The PC goes up by 1, by itself. It now points to the next byte.
+4. For a jump or a call, the new address is loaded into the PC. So the program continues from another place.
+
+```formula
+PC = address of the **next** instruction (16 bits in the 8085, so it can reach $2^{16} = 65536$ places).
+```
+
+### Why not the others
+- **(A) Stack pointer (SP)** is also a bookmark, but for another pile. The **stack** is a place in memory where the processor keeps things for later, for example the return address of a subroutine. SP holds the address of the **top of the stack**. This is the main trap, because both are 16-bit address registers.
+- **(B) Address latch** only holds the low 8 address bits for a moment. In the 8085 the same pins carry the low address first and the data later, so the address must be caught in a latch.
+- **(D) General purpose registers** (B, C, D, E, H, L) hold the data that we work on. The pair HL often holds the address of **data**, not of an instruction.
+
+```remember
+PC: next instruction. SP: top of the stack. HL: address of data. After RESET the PC becomes 0000H, so the 8085 starts from there.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -978,6 +1130,74 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'program counter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'general purpose register', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1997-1-12', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 350">
+<rect x="20" y="40" width="640" height="16" rx="3" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<text x="340.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">8-bit internal data bus</text>
+<rect x="30" y="80" width="90" height="34" rx="3" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="75.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Accumulator A</text>
+<rect x="130" y="80" width="70" height="34" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="165.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Temp reg</text>
+<rect x="30" y="130" width="90" height="34" rx="3" stroke="#d9822b" fill="none" stroke-width="1.6"/>
+<text x="75.0" y="147.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Flags</text>
+<path d="M 130 130 L 200 130 L 185 175 L 145 175 Z" stroke="#1f9d55" fill="none" stroke-width="1.6"/>
+<text x="165.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">ALU</text>
+<line x1="75.0" y1="56.0" x2="75.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="165.0" y1="56.0" x2="165.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="165.0" y1="175.0" x2="165.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<polyline points="165.0,190.0 215.0,190.0 215.0,56.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="230" y="80" width="100" height="30" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="280.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Instruction reg</text>
+<rect x="230" y="125" width="100" height="40" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="280.0" y="139.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Instruction</text>
+<text x="280.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">decoder</text>
+<line x1="280.0" y1="56.0" x2="280.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="280.0" y1="110.0" x2="280.0" y2="125.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="360" y="70" width="180" height="175" rx="3" stroke="#2f6bff" fill="none" stroke-width="1.6"/>
+<text x="450.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Register array</text>
+<rect x="375" y="95" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="410.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<rect x="455" y="95" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">C</text>
+<rect x="375" y="123" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="410.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D</text>
+<rect x="455" y="123" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E</text>
+<rect x="375" y="151" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="410.0" y="163.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H</text>
+<rect x="455" y="151" width="70" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="490.0" y="163.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">L</text>
+<rect x="370" y="180" width="160" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="450.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Stack pointer SP (16 bit)</text>
+<rect x="370" y="210" width="160" height="24" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="450.0" y="222.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Program counter PC (16 bit)</text>
+<line x1="450.0" y1="56.0" x2="450.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="560" y="75" width="100" height="40" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="610.0" y="89.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Interrupt</text>
+<text x="610.0" y="103.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">control</text>
+<rect x="560" y="125" width="100" height="40" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="610.0" y="139.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Serial I/O</text>
+<text x="610.0" y="153.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">control</text>
+<line x1="610.0" y1="56.0" x2="610.0" y2="75.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="20" y="210" width="320" height="40" rx="3" stroke="#e5484d" fill="none" stroke-width="1.6"/>
+<text x="180.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Timing and control unit</text>
+<text x="180.0" y="239.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CLK, ALE, RD, WR, IO/M, S0, S1, READY, HOLD</text>
+<line x1="280.0" y1="165.0" x2="280.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<rect x="360" y="260" width="85" height="34" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="402.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Address buffer</text>
+<rect x="455" y="260" width="85" height="34" rx="3" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="497.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Addr/data buffer</text>
+<line x1="450.0" y1="245.0" x2="402.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="450.0" y1="245.0" x2="497.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.1"/>
+<line x1="402.0" y1="294.0" x2="402.0" y2="318.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="402.0,324.0 398.5,317.0 405.5,317.0" fill="currentColor"/>
+<text x="402.0" y="338.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A15–A8</text>
+<line x1="497.0" y1="294.0" x2="497.0" y2="318.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polygon points="497.0,324.0 493.5,317.0 500.5,317.0" fill="currentColor"/>
+<polygon points="497.0,294.0 493.5,301.0 500.5,301.0" fill="currentColor"/>
+<text x="497.0" y="338.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AD7–AD0</text>
+<text x="180.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">40-pin chip, +5 V supply, 8-bit data, 16-bit address</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-architecture');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';

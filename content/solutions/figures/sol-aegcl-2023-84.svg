@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" viewBox="0 0 780 285">
+<text x="390.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">How much flux is shared decides k</text>
+<ellipse cx="40" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="192" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="54" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="206" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="68" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="220" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="82" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="234" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="61" cy="84" rx="46" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="61" cy="136" rx="46" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="61" cy="70" rx="46" ry="40" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="61" cy="150" rx="46" ry="40" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<text x="125.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">far apart: no flux shared</text>
+<text x="125.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">k ≈ 0, M ≈ 0</text>
+<ellipse cx="300" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="372" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="314" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="386" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="328" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="400" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="342" cy="110" rx="5" ry="18" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="414" cy="110" rx="5" ry="18" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="321" cy="84" rx="40" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="357" cy="70" rx="88" ry="40" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<ellipse cx="321" cy="136" rx="40" ry="26" stroke="#8a8f98" stroke-width="1.4" fill="none" stroke-dasharray="3 3"/>
+<ellipse cx="357" cy="150" rx="88" ry="40" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="360.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">side by side: part shared</text>
+<text x="360.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="700">0 &lt; k &lt; 1</text>
+<rect x="540.0" y="60.0" width="200.0" height="100.0" rx="0" stroke="#8a8f98" stroke-width="8" fill="none"/>
+<ellipse cx="543" cy="80" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="80" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="543" cy="94" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="94" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="543" cy="108" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="108" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<ellipse cx="543" cy="122" rx="18" ry="5" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<ellipse cx="737" cy="122" rx="18" ry="5" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<rect x="556" y="76" width="168" height="68" stroke="#1f9d55" stroke-width="1.4" fill="none" stroke-dasharray="5 4"/>
+<text x="640.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">iron core</text>
+<text x="640.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one iron core: almost all shared</text>
+<text x="640.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">k close to 1</text>
+<text x="390.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">green dashed = flux that links both coils;  grey dotted = leakage (links one coil only)</text>
+</svg>

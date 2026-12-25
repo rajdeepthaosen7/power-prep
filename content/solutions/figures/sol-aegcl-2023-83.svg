@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 205">
+<line x1="45.0" y1="150.0" x2="365.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="367.0,150.0 361.0,147.0 361.0,153.0" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="365.0" y="180.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t (ms)</text>
+<polyline points="45.0,150.0 303.3,45.8" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,92.7 303.3,92.7" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="45.0,150.0 303.3,64.6" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="305.9" y="45.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">i: up to 10 A</text>
+<text x="305.9" y="92.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">v = 15 V</text>
+<text x="305.9" y="66.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">p: up to 150 W</text>
+<line x1="174.2" y1="147.0" x2="174.2" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="174.2" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="303.3" y1="147.0" x2="303.3" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="303.3" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+</svg>

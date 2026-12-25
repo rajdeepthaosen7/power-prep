@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<rect x="12.0" y="10.0" width="160.0" height="44.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="92.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">institutions and people</text>
+<rect x="12.0" y="65.0" width="160.0" height="44.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="92.0" y="87.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">research</text>
+<rect x="12.0" y="120.0" width="160.0" height="44.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="92.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">innovation, start-ups</text>
+<line x1="172.0" y1="32.0" x2="253.8" y2="70.2" stroke="#2f6bff" stroke-width="2.4"/><polygon points="262.0,74.0 252.1,73.9 255.6,66.5" fill="#2f6bff"/>
+<line x1="172.0" y1="87.0" x2="253.0" y2="87.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="262.0,87.0 253.0,91.0 253.0,83.0" fill="#1f9d55"/>
+<line x1="172.0" y1="142.0" x2="253.8" y2="103.8" stroke="#d9822b" stroke-width="2.4"/><polygon points="262.0,100.0 255.6,107.5 252.1,100.1" fill="#d9822b"/>
+<rect x="266.0" y="58.0" width="140.0" height="58.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="336.0" y="78.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Vigyan Dhara</text>
+<text x="336.0" y="96.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2024</text>
+</svg>
