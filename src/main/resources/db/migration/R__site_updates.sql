@@ -762,4 +762,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-25-week-plan-moves-by-itself', 6, 'pr', 'Site PR #70', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/70'),
   ('2026-12-26-word-stories', 1, 'lesson', 'New lesson: the hard words as one story', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-word-stories'),
   ('2026-12-26-word-stories', 2, 'lesson', 'New lesson: sayings at the tea stall', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-saying-stories'),
-  ('2026-12-26-word-stories', 3, 'pr', 'Content PR #149', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/149');
+  ('2026-12-26-word-stories', 3, 'pr', 'Content PR #149', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/149'),
+  ('2026-12-26-word-stories', 4, 'pr', 'Content PR #151', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/151');
