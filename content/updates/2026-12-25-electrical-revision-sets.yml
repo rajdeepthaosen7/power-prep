@@ -5,6 +5,7 @@ lines:
   - Two past questions are corrected. AE PHE 2024 Q39 now has the answer 4 rad/s, and an option of Electrical Inspector 2024 Q63 no longer carries the misprint of the paper.
   - The week plan has a folded table of RMS and average values, with a link to its lesson.
   - 20 pictures of GATE questions that were cut off at an edge are drawn again from the printed papers. In GATE 2010 Q22 the solution now follows the cells as printed; its answer stays 5 V.
+  - On the week plan, a weak GS topic no longer pushes your planned topic to a later day.
 links:
   - page: /plan
     label: Week plan
