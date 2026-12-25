@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 125">
+<rect x="23.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="44.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<text x="44.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−128</text>
+<rect x="73.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="94.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="94.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">64</text>
+<rect x="123.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="144.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="144.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">32</text>
+<rect x="173.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="194.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<text x="194.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">16</text>
+<rect x="223.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="244.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<text x="244.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">8</text>
+<rect x="273.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="294.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="294.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">4</text>
+<rect x="323.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="344.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<text x="344.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">2</text>
+<rect x="373.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="394.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="394.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="220.0" y="105.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−128 + 64 + 32 + 4 + 1 = −27</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 215">
+<line x1="45.0" y1="87.5" x2="385.0" y2="87.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="387.0,87.5 381.0,84.5 381.0,90.5" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polyline points="45.0,42.5 127.5,42.5 160.5,87.5 183.6,87.5" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="84.6" y="30.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current</text>
+<polyline points="160.5,87.5 160.5,137.5 309.0,87.5 355.2,70.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="276.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">voltage across</text>
+<text x="276.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">the SCR</text>
+<text x="249.6" y="132.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">reverse bias</text>
+<line x1="160.5" y1="87.5" x2="160.5" y2="200.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="243.0" y1="87.5" x2="243.0" y2="178.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="309.0" y1="87.5" x2="309.0" y2="200.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="193.5" y1="168.0" x2="168.5" y2="168.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="161.5,168.0 168.5,164.8 168.5,171.2" fill="#d9822b"/>
+<line x1="193.5" y1="168.0" x2="235.0" y2="168.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="242.0,168.0 235.0,171.2 235.0,164.8" fill="#d9822b"/>
+<text x="152.5" y="168.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">device needs</text>
+<line x1="210.0" y1="190.0" x2="168.5" y2="190.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="161.5,190.0 168.5,186.8 168.5,193.2" fill="#1f9d55"/>
+<line x1="210.0" y1="190.0" x2="301.0" y2="190.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="308.0,190.0 301.0,193.2 301.0,186.8" fill="#1f9d55"/>
+<text x="152.5" y="190.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">circuit gives</text>
+<text x="381.0" y="75.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
+</svg>

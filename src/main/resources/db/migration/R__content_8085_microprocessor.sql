@@ -1355,13 +1355,50 @@ XRA A
 MVI B, F0H
 SUB B
 ```
-', '**Idea:** XRA A clears A; SUB works in 8 bits with a borrow.
+', '**Answer: (D) 10H.**
 
-**Steps:** A = 00H, B = F0H. 00H − F0H = 100H − F0H = **10H** (with CY = 1 for the borrow). **(D)**
+### The idea
+Let us be the processor and do one line at a time.
 
-**Trap:** (B) 0FH is the 1''s complement of F0H; the 2''s complement is 10H.
+**Line 1: XRA A.** XOR the accumulator with itself. XOR gives 1 only when two bits are **different**. A number and itself never differ, so every bit becomes 0. This is the usual short way to clear A.
 
-**Also remember:** check by adding back: F0H + 10H = 100H, i.e. 00H with a carry.
+$$A = 00H$$
+
+**Line 2: MVI B, F0H.** Move the number F0H into B.
+
+$$B = F0H$$
+
+**Line 3: SUB B.** $A \leftarrow A - B$.
+
+$$A = 00H - F0H$$
+
+Zero minus a big number: what now?
+
+### Subtraction with 8 bits
+The accumulator is like the kilometre counter of an old car with only two hex digits. After FF comes 00 again. If you go back from 00, you get FF, FE, FD...
+
+So 00H can also be read as 100H, with the leading 1 out of sight (it is borrowed):
+
+![Borrow one, and 100H − F0H = 10H](fig:sol-gate-2009-25)
+
+$$100H - F0H = 10H$$
+
+(In decimal: $256 - 240 = 16$, and 16 is 10H ✓)
+
+The borrow is noted in the carry flag: CY = 1. The accumulator holds **10H**. Option **(D)**.
+
+**The processor''s own way:** it adds the 2''s complement of B. $F0H = 1111\ 0000$. Turn over: $0000\ 1111$. Add 1: $0001\ 0000 = 10H$ ✓
+
+### Why not the others
+- **(B) 0FH** is only the turned-over number (1''s complement). The "add 1" was forgotten. This is the trap.
+- **(C) F0H** would be the result of $00H + F0H$.
+- **(A) 01H** is a slip of the digit place.
+
+**Check by adding back:** $10H + F0H = 100H$, and two digits show 00H ✓
+
+```remember
+XRA A clears A. 8-bit subtraction: if it does not go, add **100H** first and set CY = 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In an 8085 microprocessor, the contents of the Accumulator, after the following instructions are executed will become XRA A MVI B, F0H SUB B'), stem_md = 'In an 8085 microprocessor, the contents of the Accumulator, after the following instructions are executed will become
@@ -1371,13 +1408,50 @@ XRA A
 MVI B, F0H
 SUB B
 ```
-', solution_md = '**Idea:** XRA A clears A; SUB works in 8 bits with a borrow.
+', solution_md = '**Answer: (D) 10H.**
 
-**Steps:** A = 00H, B = F0H. 00H − F0H = 100H − F0H = **10H** (with CY = 1 for the borrow). **(D)**
+### The idea
+Let us be the processor and do one line at a time.
 
-**Trap:** (B) 0FH is the 1''s complement of F0H; the 2''s complement is 10H.
+**Line 1: XRA A.** XOR the accumulator with itself. XOR gives 1 only when two bits are **different**. A number and itself never differ, so every bit becomes 0. This is the usual short way to clear A.
 
-**Also remember:** check by adding back: F0H + 10H = 100H, i.e. 00H with a carry.
+$$A = 00H$$
+
+**Line 2: MVI B, F0H.** Move the number F0H into B.
+
+$$B = F0H$$
+
+**Line 3: SUB B.** $A \leftarrow A - B$.
+
+$$A = 00H - F0H$$
+
+Zero minus a big number: what now?
+
+### Subtraction with 8 bits
+The accumulator is like the kilometre counter of an old car with only two hex digits. After FF comes 00 again. If you go back from 00, you get FF, FE, FD...
+
+So 00H can also be read as 100H, with the leading 1 out of sight (it is borrowed):
+
+![Borrow one, and 100H − F0H = 10H](fig:sol-gate-2009-25)
+
+$$100H - F0H = 10H$$
+
+(In decimal: $256 - 240 = 16$, and 16 is 10H ✓)
+
+The borrow is noted in the carry flag: CY = 1. The accumulator holds **10H**. Option **(D)**.
+
+**The processor''s own way:** it adds the 2''s complement of B. $F0H = 1111\ 0000$. Turn over: $0000\ 1111$. Add 1: $0001\ 0000 = 10H$ ✓
+
+### Why not the others
+- **(B) 0FH** is only the turned-over number (1''s complement). The "add 1" was forgotten. This is the trap.
+- **(C) F0H** would be the result of $00H + F0H$.
+- **(A) 01H** is a slip of the digit place.
+
+**Check by adding back:** $10H + F0H = 100H$, and two digits show 00H ✓
+
+```remember
+XRA A clears A. 8-bit subtraction: if it does not go, add **100H** first and set CY = 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '25', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -1388,6 +1462,22 @@ SUB B
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'F0H', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10H', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2009-25', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<text x="120.0" y="40.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<text x="150.0" y="40.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="180.0" y="40.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="85.0" y="76.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="150.0" y="76.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">F</text>
+<text x="180.0" y="76.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<line x1="75.0" y1="96.0" x2="200.0" y2="96.0" stroke="currentColor" stroke-width="2"/>
+<text x="150.0" y="120.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1</text>
+<text x="180.0" y="120.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0</text>
+<text x="225.0" y="40.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">borrowed: CY = 1</text>
+<text x="225.0" y="76.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">256 − 240 = 16</text>
+<text x="225.0" y="120.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A = 10H</text>
+<text x="220.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">there is always a 1 waiting in front</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-instructions');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -1403,23 +1493,79 @@ SUB B
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In 8085A microprocessor, the operation performed by the instruction LHLD 2100H is', 'In 8085A microprocessor, the operation performed by the instruction LHLD 2100H is
-', '**Idea:** LHLD loads HL from memory, low byte first.
+', '**Answer: (C) (H) ← M(2101H), (L) ← M(2100H).**
 
-**Steps:** L gets the byte at the given address (2100H) and H the byte at the next address (2101H): **(C)**.
+### The idea
+8085 instructions have short names, and each letter means something. Read the name slowly:
 
-**Trap:** (A) is what LXI H, 2100H would do (load the number itself, not memory).
+**L H L D** = **L**oad **H** and **L** **D**irect.
 
-**Also remember:** SHLD is the reverse store: (addr) ← L, (addr + 1) ← H.
+- *Load H and L*: fill the register pair HL. That is 16 bits, two bytes.
+- *Direct*: the address is written directly in the instruction. So go to that address in memory and fetch from there.
+
+One memory place holds only **one** byte, but HL needs two. So the processor reads two neighbours: 2100H and 2101H.
+
+Which byte goes to which register? Intel follows one rule everywhere:
+
+```formula
+**Low byte at the low address, high byte at the high address.**
+```
+
+![The low address feeds L, the next one feeds H](fig:sol-gate-2014-s3-q23)
+
+### This question, step by step
+1. The address 2100H feeds **L** (the low register).
+2. The next address, 2101H, feeds **H** (the high register).
+3. $(L) \leftarrow M(2100H)$ and $(H) \leftarrow M(2101H)$. Option **(C)**.
+
+Example: if 2100H holds 34H and 2101H holds 12H, then HL becomes 1234H.
+
+### Why not the others
+- **(A) H ← 21H, L ← 00H** loads the **number** 2100H itself. That is another instruction, **LXI H, 2100H** (I = immediate). This is the main trap.
+- **(B)** has the two bytes exchanged.
+- **(D)** is (A) with the bytes exchanged.
+
+```remember
+**LXI**: load the number. **LHLD**: load **from memory** at that address. **SHLD**: store HL into memory. L always goes with the lower address.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s3-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 8085A microprocessor, the operation performed by the instruction LHLD 2100H is'), stem_md = 'In 8085A microprocessor, the operation performed by the instruction LHLD 2100H is
-', solution_md = '**Idea:** LHLD loads HL from memory, low byte first.
+', solution_md = '**Answer: (C) (H) ← M(2101H), (L) ← M(2100H).**
 
-**Steps:** L gets the byte at the given address (2100H) and H the byte at the next address (2101H): **(C)**.
+### The idea
+8085 instructions have short names, and each letter means something. Read the name slowly:
 
-**Trap:** (A) is what LXI H, 2100H would do (load the number itself, not memory).
+**L H L D** = **L**oad **H** and **L** **D**irect.
 
-**Also remember:** SHLD is the reverse store: (addr) ← L, (addr + 1) ← H.
+- *Load H and L*: fill the register pair HL. That is 16 bits, two bytes.
+- *Direct*: the address is written directly in the instruction. So go to that address in memory and fetch from there.
+
+One memory place holds only **one** byte, but HL needs two. So the processor reads two neighbours: 2100H and 2101H.
+
+Which byte goes to which register? Intel follows one rule everywhere:
+
+```formula
+**Low byte at the low address, high byte at the high address.**
+```
+
+![The low address feeds L, the next one feeds H](fig:sol-gate-2014-s3-q23)
+
+### This question, step by step
+1. The address 2100H feeds **L** (the low register).
+2. The next address, 2101H, feeds **H** (the high register).
+3. $(L) \leftarrow M(2100H)$ and $(H) \leftarrow M(2101H)$. Option **(C)**.
+
+Example: if 2100H holds 34H and 2101H holds 12H, then HL becomes 1234H.
+
+### Why not the others
+- **(A) H ← 21H, L ← 00H** loads the **number** 2100H itself. That is another instruction, **LXI H, 2100H** (I = immediate). This is the main trap.
+- **(B)** has the two bytes exchanged.
+- **(D)** is (A) with the bytes exchanged.
+
+```remember
+**LXI**: load the number. **LHLD**: load **from memory** at that address. **SHLD**: store HL into memory. L always goes with the lower address.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -1430,6 +1576,27 @@ SUB B
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(H) \leftarrow M(2101H),\ (L) \leftarrow M(2100H)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(H) \leftarrow 00H,\ (L) \leftarrow 21H$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s3-q23', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<text x="100.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">memory</text>
+<text x="80.0" y="50.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2100H</text>
+<rect x="90.0" y="34.0" width="70.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="125.0" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">34H</text>
+<text x="80.0" y="84.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2101H</text>
+<rect x="90.0" y="68.0" width="70.0" height="32.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<text x="125.0" y="85.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">12H</text>
+<text x="337.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">register pair HL</text>
+<rect x="265.0" y="50.0" width="70.0" height="32.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<text x="300.0" y="67.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">12H</text>
+<rect x="337.0" y="50.0" width="70.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="372.0" y="67.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">34H</text>
+<text x="300.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">H (high)</text>
+<text x="372.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">L (low)</text>
+<line x1="166.0" y1="86.0" x2="251.1" y2="71.5" stroke="#d9822b" stroke-width="2.2"/><polygon points="260.0,70.0 251.8,75.5 250.4,67.5" fill="#d9822b"/>
+<polyline points="166.0,50.0 240.0,50.0 240.0,34.0 320.0,34.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="320.0" y1="34.0" x2="332.6" y2="42.8" stroke="#2f6bff" stroke-width="2.2"/><polygon points="340.0,48.0 330.3,46.2 334.9,39.5" fill="#2f6bff"/>
+<text x="220.0" y="145.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">low address to low register: HL = 1234H</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-instructions');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2637,11 +2804,101 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The maximum number of input or output devices that can be connected to 8085 microprocessor is', 'The maximum number of input or output devices that can be connected to 8085 microprocessor is
-', '**Idea:** IN and OUT use an 8-bit port address, so there are $2^8 = 256$ input ports and 256 output ports **(D)** (with I/O-mapped I/O).
+', '**Answer: (D) 256.**
+
+### The idea
+Every keyboard, display or sensor joined to a processor needs its own **number**, so that the processor can call exactly that one. This number is called the **port address**.
+
+How many devices are possible depends on how many different numbers can be written:
+
+```formula
+$n$ address bits → $2^n$ different numbers
+```
+
+### Where the 256 comes from
+The 8085 has two special instructions for devices:
+
+- **IN** port: bring a byte from the device into the accumulator.
+- **OUT** port: send the accumulator to the device.
+
+Each is 2 bytes long. The first byte says "IN" or "OUT". The second byte is the port address. **One byte = 8 bits**, so:
+
+$$2^8 = 256 \text{ numbers: 00H to FFH}$$
+
+Option **(D)**.
+
+![One byte for the port number](fig:sol-jephe-2025-96)
+
+So up to 256 input devices **and** 256 output devices are possible, because IN and OUT are told apart by a separate signal.
+
+### There is a second way
+One can also give a device an ordinary **memory** address. Then instructions like LDA and STA talk to it.
+
+| | I/O mapped | Memory mapped |
+|---|---|---|
+| Address | 8 bits | 16 bits |
+| Devices | 256 + 256 | up to 65 536 |
+| Instructions | IN, OUT | all memory instructions |
+
+In memory mapping, the devices eat up memory space. The question means the ordinary way with IN and OUT.
+
+### Why not the others
+- **(A) 8** is the number of data **lines** (bits), not of devices. The trap.
+- **(B) 16** is the number of address lines.
+- **(C) 40** is the number of pins on the chip.
+
+```remember
+8085: 8 data lines, 16 address lines, 40 pins, **256** ports, 64 KB memory.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The maximum number of input or output devices that can be connected to 8085 microprocessor is'), stem_md = 'The maximum number of input or output devices that can be connected to 8085 microprocessor is
-', solution_md = '**Idea:** IN and OUT use an 8-bit port address, so there are $2^8 = 256$ input ports and 256 output ports **(D)** (with I/O-mapped I/O).
+', solution_md = '**Answer: (D) 256.**
+
+### The idea
+Every keyboard, display or sensor joined to a processor needs its own **number**, so that the processor can call exactly that one. This number is called the **port address**.
+
+How many devices are possible depends on how many different numbers can be written:
+
+```formula
+$n$ address bits → $2^n$ different numbers
+```
+
+### Where the 256 comes from
+The 8085 has two special instructions for devices:
+
+- **IN** port: bring a byte from the device into the accumulator.
+- **OUT** port: send the accumulator to the device.
+
+Each is 2 bytes long. The first byte says "IN" or "OUT". The second byte is the port address. **One byte = 8 bits**, so:
+
+$$2^8 = 256 \text{ numbers: 00H to FFH}$$
+
+Option **(D)**.
+
+![One byte for the port number](fig:sol-jephe-2025-96)
+
+So up to 256 input devices **and** 256 output devices are possible, because IN and OUT are told apart by a separate signal.
+
+### There is a second way
+One can also give a device an ordinary **memory** address. Then instructions like LDA and STA talk to it.
+
+| | I/O mapped | Memory mapped |
+|---|---|---|
+| Address | 8 bits | 16 bits |
+| Devices | 256 + 256 | up to 65 536 |
+| Instructions | IN, OUT | all memory instructions |
+
+In memory mapping, the devices eat up memory space. The question means the ordinary way with IN and OUT.
+
+### Why not the others
+- **(A) 8** is the number of data **lines** (bits), not of devices. The trap.
+- **(B) 16** is the number of address lines.
+- **(C) 40** is the number of pins on the chip.
+
+```remember
+8085: 8 data lines, 16 address lines, 40 pins, **256** ports, 64 KB memory.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2652,6 +2909,31 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '40', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '256', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-96', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 150">
+<text x="125.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">byte 1</text>
+<text x="315.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">byte 2</text>
+<rect x="45.0" y="32.0" width="160.0" height="36.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<text x="125.0" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">IN or OUT</text>
+<rect x="215.0" y="32.0" width="25.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="227.5" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">x</text>
+<rect x="240.0" y="32.0" width="25.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="252.5" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">x</text>
+<rect x="265.0" y="32.0" width="25.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="277.5" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">x</text>
+<rect x="290.0" y="32.0" width="25.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="302.5" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">x</text>
+<rect x="315.0" y="32.0" width="25.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="327.5" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">x</text>
+<rect x="340.0" y="32.0" width="25.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="352.5" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">x</text>
+<rect x="365.0" y="32.0" width="25.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="377.5" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">x</text>
+<rect x="390.0" y="32.0" width="25.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="402.5" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">x</text>
+<text x="315.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">8 bits for the port number</text>
+<text x="220.0" y="125.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">00H to FFH = 2⁸ = 256 different devices</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-architecture');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2731,11 +3013,73 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The register which holds the information about the nature of results of arithmetic or logic operations is called as', 'The register which holds the information about the nature of results of arithmetic or logic operations is called as
-', '**Idea:** in the 8085 the flag register (S, Z, AC, P, CY) records whether the result was negative, zero, had a carry and so on **(C)**. The accumulator holds the result itself.
+', '**Answer: (C) flag register.**
+
+### The idea
+After a sum, the **accumulator** holds the result. But a program often does not want the result itself. It wants to know something **about** it: is it zero? Is it negative? Was there a carry?
+
+So the processor keeps a small set of lamps beside the accumulator. After each arithmetic or logic operation some lamps go on or off. Each lamp is one bit, a **flag**. Together they form the **flag register**.
+
+![The five flags of the 8085](fig:sol-jephe-2025-99)
+
+| Flag | It is 1 when |
+|---|---|
+| **S** sign | the first bit of the result is 1 (negative) |
+| **Z** zero | the result is zero |
+| **AC** half carry | there was a carry from bit 3 to bit 4 |
+| **P** parity | the number of 1s is even |
+| **CY** carry | there was a carry out of bit 7, or a borrow |
+
+### What are they good for?
+**Decisions.** "JZ 2050H" means: jump to 2050H if the Z flag is 1. Without flags a program could not choose. It would do the same thing every time.
+
+### This question
+"Information about the **nature** of results" is exactly this. In the 8085 its name is the **flag register**. Option **(C)**.
+
+### Why not the others
+- **(A) accumulator** holds the result itself, not its nature. The trap.
+- **(B) condition code register** and **(D) process status register:** other makers use such names for the same thing (for example Motorola). For the 8085 the proper name is flag register.
+
+(In the 8085 the accumulator and the flags together are called the **program status word**, PSW. PUSH PSW saves both.)
+
+```remember
+Accumulator: **what** is the result. Flags: **what kind** of result. Five flags: S, Z, AC, P, CY.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The register which holds the information about the nature of results of arithmetic or logic operations is called as'), stem_md = 'The register which holds the information about the nature of results of arithmetic or logic operations is called as
-', solution_md = '**Idea:** in the 8085 the flag register (S, Z, AC, P, CY) records whether the result was negative, zero, had a carry and so on **(C)**. The accumulator holds the result itself.
+', solution_md = '**Answer: (C) flag register.**
+
+### The idea
+After a sum, the **accumulator** holds the result. But a program often does not want the result itself. It wants to know something **about** it: is it zero? Is it negative? Was there a carry?
+
+So the processor keeps a small set of lamps beside the accumulator. After each arithmetic or logic operation some lamps go on or off. Each lamp is one bit, a **flag**. Together they form the **flag register**.
+
+![The five flags of the 8085](fig:sol-jephe-2025-99)
+
+| Flag | It is 1 when |
+|---|---|
+| **S** sign | the first bit of the result is 1 (negative) |
+| **Z** zero | the result is zero |
+| **AC** half carry | there was a carry from bit 3 to bit 4 |
+| **P** parity | the number of 1s is even |
+| **CY** carry | there was a carry out of bit 7, or a borrow |
+
+### What are they good for?
+**Decisions.** "JZ 2050H" means: jump to 2050H if the Z flag is 1. Without flags a program could not choose. It would do the same thing every time.
+
+### This question
+"Information about the **nature** of results" is exactly this. In the 8085 its name is the **flag register**. Option **(C)**.
+
+### Why not the others
+- **(A) accumulator** holds the result itself, not its nature. The trap.
+- **(B) condition code register** and **(D) process status register:** other makers use such names for the same thing (for example Motorola). For the 8085 the proper name is flag register.
+
+(In the 8085 the accumulator and the flags together are called the **program status word**, PSW. PUSH PSW saves both.)
+
+```remember
+Accumulator: **what** is the result. Flags: **what kind** of result. Five flags: S, Z, AC, P, CY.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2746,6 +3090,39 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'flag register', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'process status register', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-99', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 130">
+<rect x="22.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="46.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S</text>
+<text x="46.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">7</text>
+<text x="46.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sign</text>
+<rect x="72.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="96.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Z</text>
+<text x="96.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">6</text>
+<text x="96.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zero</text>
+<rect x="122.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="146.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold"></text>
+<text x="146.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">5</text>
+<rect x="172.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="196.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">AC</text>
+<text x="196.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">4</text>
+<text x="196.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">half carry</text>
+<rect x="222.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="246.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold"></text>
+<text x="246.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">3</text>
+<rect x="272.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="296.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">P</text>
+<text x="296.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">2</text>
+<text x="296.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">parity</text>
+<rect x="322.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="346.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold"></text>
+<text x="346.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<rect x="372.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="396.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">CY</text>
+<text x="396.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<text x="396.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">carry</text>
+<text x="220.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">three places are not used</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-instructions');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2791,15 +3168,69 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a microprocessor, the address of the next instruction to be executed is stored in', 'In a microprocessor, the address of the next instruction to be executed is stored in
-', '**Idea:** the program counter always holds the address of the next byte to be fetched.
+', '**Answer: (C) program counter.**
 
-**Steps:** program counter **(C)**. The stack pointer holds the top-of-stack address.
+### The idea
+A program is a list of instructions lying in memory, one after another. Each place in memory has a number, its **address**. The processor takes one instruction, does it, then takes the next.
+
+But how does it know where it is in the list? When you read a book, you keep a finger on the line. The processor also keeps a finger on the list. This finger is a register called the **program counter** (PC). It holds the **address of the next byte to be fetched**.
+
+![The program counter points to the next instruction](fig:sol-forest-2025-94)
+
+### How it works
+1. The processor sends the number in the PC to the memory.
+2. The memory gives back the byte stored there.
+3. The PC goes up by 1 **at once**, before the instruction is carried out. So during the work it already points to the next one.
+
+A **jump** is nothing but writing a new address into the PC. After a **reset** the PC of the 8085 becomes 0000H, so the program starts there.
+
+```formula
+8085: the PC has **16 bits**, so it can point to $2^{16} = 65\,536$ places (64 KB).
+```
+
+### Why not the others
+- **(A) stack pointer:** also a 16-bit register that holds an address, so it is the trap. But it points to the **top of the stack**, the place where data was last put away.
+- **(B) address latch:** it only holds the low address byte for a moment, while the shared lines $AD_0$ to $AD_7$ carry data.
+- **(D) general-purpose register** (B, C, D, E, H, L): holds data for the programmer.
+
+(Do not mix it with the **instruction register** either. That one holds the instruction itself, the one being done now.)
+
+```remember
+**PC**: where is the next instruction? **SP**: where is the top of the stack? **IR**: which instruction now?
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a microprocessor, the address of the next instruction to be executed is stored in'), stem_md = 'In a microprocessor, the address of the next instruction to be executed is stored in
-', solution_md = '**Idea:** the program counter always holds the address of the next byte to be fetched.
+', solution_md = '**Answer: (C) program counter.**
 
-**Steps:** program counter **(C)**. The stack pointer holds the top-of-stack address.
+### The idea
+A program is a list of instructions lying in memory, one after another. Each place in memory has a number, its **address**. The processor takes one instruction, does it, then takes the next.
+
+But how does it know where it is in the list? When you read a book, you keep a finger on the line. The processor also keeps a finger on the list. This finger is a register called the **program counter** (PC). It holds the **address of the next byte to be fetched**.
+
+![The program counter points to the next instruction](fig:sol-forest-2025-94)
+
+### How it works
+1. The processor sends the number in the PC to the memory.
+2. The memory gives back the byte stored there.
+3. The PC goes up by 1 **at once**, before the instruction is carried out. So during the work it already points to the next one.
+
+A **jump** is nothing but writing a new address into the PC. After a **reset** the PC of the 8085 becomes 0000H, so the program starts there.
+
+```formula
+8085: the PC has **16 bits**, so it can point to $2^{16} = 65\,536$ places (64 KB).
+```
+
+### Why not the others
+- **(A) stack pointer:** also a 16-bit register that holds an address, so it is the trap. But it points to the **top of the stack**, the place where data was last put away.
+- **(B) address latch:** it only holds the low address byte for a moment, while the shared lines $AD_0$ to $AD_7$ carry data.
+- **(D) general-purpose register** (B, C, D, E, H, L): holds data for the programmer.
+
+(Do not mix it with the **instruction register** either. That one holds the instruction itself, the one being done now.)
+
+```remember
+**PC**: where is the next instruction? **SP**: where is the top of the stack? **IR**: which instruction now?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '94', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2810,6 +3241,29 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'program counter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'general-purpose register', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-94', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<text x="300.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">memory</text>
+<text x="240.0" y="41.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2000H</text>
+<rect x="250.0" y="26.0" width="100.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="300.0" y="42.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">MVI A</text>
+<text x="240.0" y="73.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2001H</text>
+<rect x="250.0" y="58.0" width="100.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="300.0" y="74.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">05H</text>
+<text x="240.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2002H</text>
+<rect x="250.0" y="90.0" width="100.0" height="30.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="300.0" y="106.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">ADD B</text>
+<text x="240.0" y="137.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2003H</text>
+<rect x="250.0" y="122.0" width="100.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="300.0" y="138.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">HLT</text>
+<text x="85.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">program counter</text>
+<rect x="40.0" y="82.0" width="90.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="85.0" y="99.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2002H</text>
+<line x1="134.0" y1="101.0" x2="175.0" y2="104.3" stroke="#2f6bff" stroke-width="2.4"/><polygon points="184.0,105.0 174.7,108.3 175.4,100.2" fill="#2f6bff"/>
+<text x="362.0" y="73.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">done</text>
+<text x="362.0" y="105.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">next</text>
+<text x="220.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">it moves on by 1 after every byte</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-architecture');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2825,15 +3279,79 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The instruction that exchanges stack-top with HL pair is', 'The instruction that exchanges stack-top with HL pair is
-', '**Idea:** XTHL swaps L with the byte at (SP) and H with the byte at (SP + 1).
+', '**Answer: (C) XTHL.**
 
-**Steps:** XTHL **(C)**. SPHL copies HL into SP; PCHL copies HL into PC; PUSH H only stores HL.
+### The idea
+The **stack** is a pile of plates in memory. You put a plate on the top, and you take from the top. The **stack pointer** (SP) holds the address of the top.
+
+The question wants an **exchange**: what is on the top of the pile goes into HL, and what was in HL goes on the top. The pile does not grow or shrink.
+
+Read the letters of the option:
+
+**X T H L** = e**X**change **T**op of stack with **HL**.
+
+![Two bytes change places](fig:sol-forest-2025-95)
+
+HL has two bytes, so two bytes are exchanged:
+
+```formula
+$L \leftrightarrow M(SP)$
+
+$H \leftrightarrow M(SP + 1)$
+
+SP itself does not change.
+```
+
+Again low byte with low address. Option **(C)**.
+
+### Why not the others
+- **(A) PUSH H:** a **copy** of HL is put on the top. HL keeps its value, and SP goes down by 2. Nothing comes back.
+- **(B) SPHL:** copies HL into the **stack pointer**. It moves the pile to another place.
+- **(D) PCHL:** copies HL into the **program counter**. So the program jumps to the address in HL.
+
+There is one more relative: **XCHG** exchanges HL with **DE**.
+
+```remember
+Read the letters: **XT**HL exchange top. **SP**HL into SP. **PC**HL into PC. **XCH**G: DE with HL.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The instruction that exchanges stack-top with HL pair is'), stem_md = 'The instruction that exchanges stack-top with HL pair is
-', solution_md = '**Idea:** XTHL swaps L with the byte at (SP) and H with the byte at (SP + 1).
+', solution_md = '**Answer: (C) XTHL.**
 
-**Steps:** XTHL **(C)**. SPHL copies HL into SP; PCHL copies HL into PC; PUSH H only stores HL.
+### The idea
+The **stack** is a pile of plates in memory. You put a plate on the top, and you take from the top. The **stack pointer** (SP) holds the address of the top.
+
+The question wants an **exchange**: what is on the top of the pile goes into HL, and what was in HL goes on the top. The pile does not grow or shrink.
+
+Read the letters of the option:
+
+**X T H L** = e**X**change **T**op of stack with **HL**.
+
+![Two bytes change places](fig:sol-forest-2025-95)
+
+HL has two bytes, so two bytes are exchanged:
+
+```formula
+$L \leftrightarrow M(SP)$
+
+$H \leftrightarrow M(SP + 1)$
+
+SP itself does not change.
+```
+
+Again low byte with low address. Option **(C)**.
+
+### Why not the others
+- **(A) PUSH H:** a **copy** of HL is put on the top. HL keeps its value, and SP goes down by 2. Nothing comes back.
+- **(B) SPHL:** copies HL into the **stack pointer**. It moves the pile to another place.
+- **(D) PCHL:** copies HL into the **program counter**. So the program jumps to the address in HL.
+
+There is one more relative: **XCHG** exchanges HL with **DE**.
+
+```remember
+Read the letters: **XT**HL exchange top. **SP**HL into SP. **PC**HL into PC. **XCH**G: DE with HL.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2844,6 +3362,26 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'XTHL', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'PCHL', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-95', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<text x="95.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">register pair HL</text>
+<rect x="60.0" y="34.0" width="70.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="95.0" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">L</text>
+<rect x="60.0" y="80.0" width="70.0" height="32.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<text x="95.0" y="97.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">H</text>
+<text x="320.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stack in memory</text>
+<rect x="280.0" y="34.0" width="80.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="320.0" y="51.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">top</text>
+<rect x="280.0" y="80.0" width="80.0" height="32.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<text x="320.0" y="97.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">next</text>
+<text x="370.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">SP</text>
+<text x="370.0" y="96.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">SP + 1</text>
+<line x1="205.0" y1="50.0" x2="145.0" y2="50.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="136.0,50.0 145.0,46.0 145.0,54.0" fill="#2f6bff"/>
+<line x1="205.0" y1="50.0" x2="265.0" y2="50.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="274.0,50.0 265.0,54.0 265.0,46.0" fill="#2f6bff"/>
+<line x1="205.0" y1="96.0" x2="145.0" y2="96.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="136.0,96.0 145.0,92.0 145.0,100.0" fill="#d9822b"/>
+<line x1="205.0" y1="96.0" x2="265.0" y2="96.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="274.0,96.0 265.0,100.0 265.0,92.0" fill="#d9822b"/>
+<text x="220.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both sides change places, SP stays where it is</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-instructions');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2859,15 +3397,81 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In 8085 microprocessor, if the clock frequency is 5 MHz, the time required to execute an instruction of 18 T-state in µs is', 'In 8085 microprocessor, if the clock frequency is 5 MHz, the time required to execute an instruction of 18 T-state in µs is
-', '**Idea:** one T-state is one clock period.
+', '**Answer: (B) 3.6 µs.**
 
-**Steps:** $T = 1/5\ \text{MHz} = 0.2\ \mu$s, so $18 \times 0.2 = 3.6\ \mu$s **(B)**.
+### The idea
+A processor works to a beat, like a marching band. The **clock** gives the beat. One beat is one clock period, and the 8085 people call it a **T-state**.
+
+Every instruction needs a fixed number of beats. A simple one like MOV B, C needs 4. A CALL needs 18: it must fetch three bytes, and store the return address in memory.
+
+So the time is just counting:
+
+```formula
+$$\text{time} = \text{number of T-states} \times \frac{1}{f}$$
+```
+
+### This question, step by step
+1. Clock: 5 MHz = 5 million beats per second.
+2. One beat: $\dfrac{1}{5\text{ MHz}} = 0.2$ µs.
+3. 18 beats: $18 \times 0.2 = 3.6$ µs. Option **(B)**.
+
+![18 beats of 0.2 µs](fig:sol-forest-2025-96)
+
+**Easy units:** $\dfrac{1}{\text{MHz}}$ is µs. So simply $\dfrac{18}{5} = 3.6$ µs.
+
+### A trap to know
+The question says "**clock** frequency". The 8085 divides the **crystal** frequency by 2 inside. So if a question says "crystal of 6 MHz", the clock is 3 MHz. Here 5 MHz is already the clock, so nothing is divided.
+
+### Why not the others
+With a 5 MHz clock:
+- **(A) 2.6 µs** would be 13 T-states.
+- **(C) 4.6 µs** would be 23 T-states.
+- **(D) 6.6 µs** would be 33 T-states.
+
+They are only numbers that look alike. (Halving the 5 MHz by mistake would give 7.2 µs.)
+
+```remember
+T-states ÷ MHz = µs. **Crystal** ÷ 2 = clock.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-96', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In 8085 microprocessor, if the clock frequency is 5 MHz, the time required to execute an instruction of 18 T-state in µs is'), stem_md = 'In 8085 microprocessor, if the clock frequency is 5 MHz, the time required to execute an instruction of 18 T-state in µs is
-', solution_md = '**Idea:** one T-state is one clock period.
+', solution_md = '**Answer: (B) 3.6 µs.**
 
-**Steps:** $T = 1/5\ \text{MHz} = 0.2\ \mu$s, so $18 \times 0.2 = 3.6\ \mu$s **(B)**.
+### The idea
+A processor works to a beat, like a marching band. The **clock** gives the beat. One beat is one clock period, and the 8085 people call it a **T-state**.
+
+Every instruction needs a fixed number of beats. A simple one like MOV B, C needs 4. A CALL needs 18: it must fetch three bytes, and store the return address in memory.
+
+So the time is just counting:
+
+```formula
+$$\text{time} = \text{number of T-states} \times \frac{1}{f}$$
+```
+
+### This question, step by step
+1. Clock: 5 MHz = 5 million beats per second.
+2. One beat: $\dfrac{1}{5\text{ MHz}} = 0.2$ µs.
+3. 18 beats: $18 \times 0.2 = 3.6$ µs. Option **(B)**.
+
+![18 beats of 0.2 µs](fig:sol-forest-2025-96)
+
+**Easy units:** $\dfrac{1}{\text{MHz}}$ is µs. So simply $\dfrac{18}{5} = 3.6$ µs.
+
+### A trap to know
+The question says "**clock** frequency". The 8085 divides the **crystal** frequency by 2 inside. So if a question says "crystal of 6 MHz", the clock is 3 MHz. Here 5 MHz is already the clock, so nothing is divided.
+
+### Why not the others
+With a 5 MHz clock:
+- **(A) 2.6 µs** would be 13 T-states.
+- **(C) 4.6 µs** would be 23 T-states.
+- **(D) 6.6 µs** would be 33 T-states.
+
+They are only numbers that look alike. (Halving the 5 MHz by mistake would give 7.2 µs.)
+
+```remember
+T-states ÷ MHz = µs. **Crystal** ÷ 2 = clock.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-96', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '96', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2878,6 +3482,15 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-96', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 140">
+<polyline points="40.0,70.0 40.0,45.0 50.0,45.0 50.0,70.0 60.0,70.0 60.0,45.0 70.0,45.0 70.0,70.0 80.0,70.0 80.0,45.0 90.0,45.0 90.0,70.0 100.0,70.0 100.0,45.0 110.0,45.0 110.0,70.0 120.0,70.0 120.0,45.0 130.0,45.0 130.0,70.0 140.0,70.0 140.0,45.0 150.0,45.0 150.0,70.0 160.0,70.0 160.0,45.0 170.0,45.0 170.0,70.0 180.0,70.0 180.0,45.0 190.0,45.0 190.0,70.0 200.0,70.0 200.0,45.0 210.0,45.0 210.0,70.0 220.0,70.0 220.0,45.0 230.0,45.0 230.0,70.0 240.0,70.0 240.0,45.0 250.0,45.0 250.0,70.0 260.0,70.0 260.0,45.0 270.0,45.0 270.0,70.0 280.0,70.0 280.0,45.0 290.0,45.0 290.0,70.0 300.0,70.0 300.0,45.0 310.0,45.0 310.0,70.0 320.0,70.0 320.0,45.0 330.0,45.0 330.0,70.0 340.0,70.0 340.0,45.0 350.0,45.0 350.0,70.0 360.0,70.0 360.0,45.0 370.0,45.0 370.0,70.0 380.0,70.0 380.0,45.0 390.0,45.0 390.0,70.0 400.0,70.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="40.0" y="38.0" width="20.0" height="39.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<text x="40.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">one T-state = 0.2 µs</text>
+<line x1="220.0" y1="92.0" x2="48.0" y2="92.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="41.0,92.0 48.0,88.8 48.0,95.2" fill="#8a8f98"/>
+<line x1="220.0" y1="92.0" x2="393.0" y2="92.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="400.0,92.0 393.0,95.2 393.0,88.8" fill="#8a8f98"/>
+<text x="220.0" y="115.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">18 T-states = 18 × 0.2 = 3.6 µs</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-architecture');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2893,19 +3506,83 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The contents of the accumulator and register C are 2EH and 6CH respectively. The instruction ADD C is used. The values of AC and P flags are', 'The contents of the accumulator and register C are 2EH and 6CH respectively. The instruction ADD C is used. The values of AC and P flags are
-', '**Idea:** AC is the carry out of bit 3 (the low nibbles); P is 1 when the result has an even number of 1s.
+', '**Answer: (A) 1 and 1.**
 
-**Steps:**
-1. Low nibbles: $E + C = 14 + 12 = 26 > 15$, so AC $= 1$.
-2. $2E + 6C = 9A\text{H} = 1001\ 1010$: four 1s, even, so P $= 1$ **(A)**.
+### The idea
+**ADD C** means: add register C to the accumulator, and leave the result in the accumulator. While adding, the processor also sets its flags, small one-bit notes about the result.
+
+The question asks for two of them:
+
+```formula
+**AC** (auxiliary carry) = 1 if there is a carry from bit 3 into bit 4, that is out of the **right** hex digit.
+
+**P** (parity) = 1 if the result has an **even** number of 1s.
+```
+
+### This question, step by step
+Add the two hex digits separately, from the right.
+
+![The carry passes from the right digit to the left digit](fig:sol-forest-2025-97)
+
+1. Right digits: $E + C = 14 + 12 = 26$.
+2. One hex digit can hold at most 15. $26 = 16 + 10$. So write **A** (10) and carry 1. There was a carry out of the right digit: **AC = 1**.
+3. Left digits: $2 + 6 + 1 = 9$. No carry out, so CY = 0.
+4. Result: 9AH $= 1001\ 1010$.
+5. Count the 1s: $1 + 1$ in the 9, $1 + 1$ in the A. Four, an even number: **P = 1**.
+
+AC = 1 and P = 1. Option **(A)**.
+
+The other flags: S = 1 (first bit is 1), Z = 0, CY = 0.
+
+### Why not the others
+- **(B) P = 0:** one thinks that 1 stands for **odd**. In the 8085 it is the other way: P = 1 for **even**. This is the trap.
+- **(C), (D) AC = 0:** one mixes it with the full carry CY, which is 0 here. AC looks only at the lower half.
+
+**What is AC good for?** Only for decimal (BCD) work. The instruction DAA uses it to repair a sum of decimal digits.
+
+```remember
+AC: carry between the two hex digits. CY: carry out of the whole byte. P = 1 for **even**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The contents of the accumulator and register C are 2EH and 6CH respectively. The instruction ADD C is used. The values of AC and P flags are'), stem_md = 'The contents of the accumulator and register C are 2EH and 6CH respectively. The instruction ADD C is used. The values of AC and P flags are
-', solution_md = '**Idea:** AC is the carry out of bit 3 (the low nibbles); P is 1 when the result has an even number of 1s.
+', solution_md = '**Answer: (A) 1 and 1.**
 
-**Steps:**
-1. Low nibbles: $E + C = 14 + 12 = 26 > 15$, so AC $= 1$.
-2. $2E + 6C = 9A\text{H} = 1001\ 1010$: four 1s, even, so P $= 1$ **(A)**.
+### The idea
+**ADD C** means: add register C to the accumulator, and leave the result in the accumulator. While adding, the processor also sets its flags, small one-bit notes about the result.
+
+The question asks for two of them:
+
+```formula
+**AC** (auxiliary carry) = 1 if there is a carry from bit 3 into bit 4, that is out of the **right** hex digit.
+
+**P** (parity) = 1 if the result has an **even** number of 1s.
+```
+
+### This question, step by step
+Add the two hex digits separately, from the right.
+
+![The carry passes from the right digit to the left digit](fig:sol-forest-2025-97)
+
+1. Right digits: $E + C = 14 + 12 = 26$.
+2. One hex digit can hold at most 15. $26 = 16 + 10$. So write **A** (10) and carry 1. There was a carry out of the right digit: **AC = 1**.
+3. Left digits: $2 + 6 + 1 = 9$. No carry out, so CY = 0.
+4. Result: 9AH $= 1001\ 1010$.
+5. Count the 1s: $1 + 1$ in the 9, $1 + 1$ in the A. Four, an even number: **P = 1**.
+
+AC = 1 and P = 1. Option **(A)**.
+
+The other flags: S = 1 (first bit is 1), Z = 0, CY = 0.
+
+### Why not the others
+- **(B) P = 0:** one thinks that 1 stands for **odd**. In the 8085 it is the other way: P = 1 for **even**. This is the trap.
+- **(C), (D) AC = 0:** one mixes it with the full carry CY, which is 0 here. AC looks only at the lower half.
+
+**What is AC good for?** Only for decimal (BCD) work. The instruction DAA uses it to repair a sum of decimal digits.
+
+```remember
+AC: carry between the two hex digits. CY: carry out of the whole byte. P = 1 for **even**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2916,6 +3593,24 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0 and 1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0 and 0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-97', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<text x="90.0" y="45.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<text x="90.0" y="80.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">6</text>
+<text x="90.0" y="125.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">9</text>
+<text x="140.0" y="45.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">E</text>
+<text x="140.0" y="80.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<text x="140.0" y="125.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A</text>
+<text x="55.0" y="80.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="45.0" y1="100.0" x2="165.0" y2="100.0" stroke="currentColor" stroke-width="2"/>
+<text x="90.0" y="18.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<line x1="133.0" y1="26.0" x2="110.7" y2="20.2" stroke="#e5484d" stroke-width="2"/><polygon points="102.0,18.0 111.7,16.3 109.7,24.2" fill="#e5484d"/>
+<text x="185.0" y="25.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">AC = 1</text>
+<text x="185.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">14 + 12 = 26 = 16 + 10</text>
+<text x="185.0" y="82.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">write A, carry 1</text>
+<text x="185.0" y="125.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">9A = 1001 1010</text>
+<text x="220.0" y="168.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">four 1s, an even number, so P = 1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-instructions');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2965,15 +3660,91 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is not a vectored interrupt?', 'Which one of the following is **not** a vectored interrupt?
-', '**Idea:** a vectored interrupt jumps to a fixed address by itself. INTR does not: the device must put an instruction (such as RST n) on the data bus.
+', '**Answer: (B) INTR.**
 
-**Steps:** INTR **(B)**. TRAP, RST 7.5 and the RST 3 instruction all go to fixed addresses.
+### The idea
+An **interrupt** is a bell. The processor is busy with its program. A device rings. The processor marks its place, serves the device, and comes back.
+
+But where is the service program? The processor must know an **address** to go to. There are two ways:
+
+- **Vectored:** the address is fixed in the chip. When this bell rings, the processor knows at once where to go. Like a fire bell: everybody knows the way.
+- **Non-vectored:** the bell only says "somebody is here". The processor must **ask** the device what to do. Like the door bell: you must go and ask who it is.
+
+![Four bells know the address, one must ask](fig:sol-forest-2025-99)
+
+### The addresses
+| Interrupt | Address |
+|---|---|
+| TRAP | 0024H |
+| RST 5.5 | 002CH |
+| RST 6.5 | 0034H |
+| RST 7.5 | 003CH |
+| **INTR** | none, the device must send it |
+
+```formula
+RST $n$ goes to the address $8 \times n$ (then change it to hex).
+
+RST 7.5: $\quad 8 \times 7.5 = 60 = 3CH$
+```
+
+When INTR rings, the processor answers with the signal $\overline{INTA}$. Then the device puts an instruction on the data lines, usually an RST $n$. Only now does the processor know the way.
+
+### This question
+- TRAP, RST 7.5: fixed addresses in the chip.
+- RST 3: a software interrupt (an instruction). It always goes to $8 \times 3 = 24 = 18H$: also fixed.
+- **INTR** has no address of its own. It is the one that is **not** vectored. Option **(B)**.
+
+### Why not the others
+- **(A) TRAP** is special in another way: it cannot be switched off (**non-maskable**), and it has the highest priority. "Non-maskable" and "non-vectored" sound alike. This is the trap.
+- **(D) RST 3** is software, but it is vectored.
+
+```remember
+**INTR**: not vectored, lowest priority. **TRAP**: not maskable, highest priority. Order: TRAP, 7.5, 6.5, 5.5, INTR.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is not a vectored interrupt?'), stem_md = 'Which one of the following is **not** a vectored interrupt?
-', solution_md = '**Idea:** a vectored interrupt jumps to a fixed address by itself. INTR does not: the device must put an instruction (such as RST n) on the data bus.
+', solution_md = '**Answer: (B) INTR.**
 
-**Steps:** INTR **(B)**. TRAP, RST 7.5 and the RST 3 instruction all go to fixed addresses.
+### The idea
+An **interrupt** is a bell. The processor is busy with its program. A device rings. The processor marks its place, serves the device, and comes back.
+
+But where is the service program? The processor must know an **address** to go to. There are two ways:
+
+- **Vectored:** the address is fixed in the chip. When this bell rings, the processor knows at once where to go. Like a fire bell: everybody knows the way.
+- **Non-vectored:** the bell only says "somebody is here". The processor must **ask** the device what to do. Like the door bell: you must go and ask who it is.
+
+![Four bells know the address, one must ask](fig:sol-forest-2025-99)
+
+### The addresses
+| Interrupt | Address |
+|---|---|
+| TRAP | 0024H |
+| RST 5.5 | 002CH |
+| RST 6.5 | 0034H |
+| RST 7.5 | 003CH |
+| **INTR** | none, the device must send it |
+
+```formula
+RST $n$ goes to the address $8 \times n$ (then change it to hex).
+
+RST 7.5: $\quad 8 \times 7.5 = 60 = 3CH$
+```
+
+When INTR rings, the processor answers with the signal $\overline{INTA}$. Then the device puts an instruction on the data lines, usually an RST $n$. Only now does the processor know the way.
+
+### This question
+- TRAP, RST 7.5: fixed addresses in the chip.
+- RST 3: a software interrupt (an instruction). It always goes to $8 \times 3 = 24 = 18H$: also fixed.
+- **INTR** has no address of its own. It is the one that is **not** vectored. Option **(B)**.
+
+### Why not the others
+- **(A) TRAP** is special in another way: it cannot be switched off (**non-maskable**), and it has the highest priority. "Non-maskable" and "non-vectored" sound alike. This is the trap.
+- **(D) RST 3** is software, but it is vectored.
+
+```remember
+**INTR**: not vectored, lowest priority. **TRAP**: not maskable, highest priority. Order: TRAP, 7.5, 6.5, 5.5, INTR.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2984,6 +3755,38 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'RST 7.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'RST 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-99', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<rect x="40.0" y="15.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">TRAP</text>
+<line x1="136.0" y1="29.0" x2="201.0" y2="29.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,29.0 201.0,33.0 201.0,24.9" fill="#1f9d55"/>
+<rect x="216.0" y="15.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0024H</text>
+<rect x="40.0" y="49.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="64.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 7.5</text>
+<line x1="136.0" y1="63.0" x2="201.0" y2="63.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,63.0 201.0,67.0 201.0,59.0" fill="#1f9d55"/>
+<rect x="216.0" y="49.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="64.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">003CH</text>
+<rect x="40.0" y="83.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 6.5</text>
+<line x1="136.0" y1="97.0" x2="201.0" y2="97.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,97.0 201.0,101.0 201.0,93.0" fill="#1f9d55"/>
+<rect x="216.0" y="83.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0034H</text>
+<rect x="40.0" y="117.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 5.5</text>
+<line x1="136.0" y1="131.0" x2="201.0" y2="131.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,131.0 201.0,135.1 201.0,127.0" fill="#1f9d55"/>
+<rect x="216.0" y="117.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">002CH</text>
+<rect x="40.0" y="151.0" width="90.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="85.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">INTR</text>
+<line x1="136.0" y1="165.0" x2="201.0" y2="165.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="210.0,165.0 201.0,169.1 201.0,160.9" fill="#e5484d"/>
+<rect x="216.0" y="151.0" width="90.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="261.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">?</text>
+<text x="318.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">the way is fixed</text>
+<text x="318.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">must ask</text>
+<text x="318.0" y="174.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the device</text>
+<text x="170.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">highest priority on top, lowest at the bottom</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-interfacing');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';

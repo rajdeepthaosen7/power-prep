@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 130">
+<rect x="22.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="46.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S</text>
+<text x="46.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">7</text>
+<text x="46.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sign</text>
+<rect x="72.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="96.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Z</text>
+<text x="96.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">6</text>
+<text x="96.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zero</text>
+<rect x="122.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="146.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold"></text>
+<text x="146.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">5</text>
+<rect x="172.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="196.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">AC</text>
+<text x="196.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">4</text>
+<text x="196.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">half carry</text>
+<rect x="222.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="246.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold"></text>
+<text x="246.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">3</text>
+<rect x="272.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="296.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">P</text>
+<text x="296.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">2</text>
+<text x="296.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">parity</text>
+<rect x="322.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="346.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold"></text>
+<text x="346.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<rect x="372.0" y="40.0" width="48.0" height="38.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="396.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">CY</text>
+<text x="396.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<text x="396.0" y="93.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">carry</text>
+<text x="220.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">three places are not used</text>
+</svg>

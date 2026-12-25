@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 250">
+<text x="83.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">AB</text>
+<text x="187.0" y="19.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">CD</text>
+<text x="118.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">00</text>
+<text x="164.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">01</text>
+<text x="210.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">11</text>
+<text x="256.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">10</text>
+<text x="85.0" y="73.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">00</text>
+<polyline points="95.0,55.0 141.0,55.0 141.0,91.0 95.0,91.0 95.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="118.0" y="73.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="141.0,55.0 187.0,55.0 187.0,91.0 141.0,91.0 141.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="164.0" y="73.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="187.0,55.0 233.0,55.0 233.0,91.0 187.0,91.0 187.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="73.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="233.0,55.0 279.0,55.0 279.0,91.0 233.0,91.0 233.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="256.0" y="73.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<text x="85.0" y="109.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">01</text>
+<polyline points="95.0,91.0 141.0,91.0 141.0,127.0 95.0,127.0 95.0,91.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="118.0" y="109.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="141.0,91.0 187.0,91.0 187.0,127.0 141.0,127.0 141.0,91.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="164.0" y="109.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="187.0,91.0 233.0,91.0 233.0,127.0 187.0,127.0 187.0,91.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="109.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="233.0,91.0 279.0,91.0 279.0,127.0 233.0,127.0 233.0,91.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="256.0" y="109.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<text x="85.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">11</text>
+<polyline points="95.0,127.0 141.0,127.0 141.0,163.0 95.0,163.0 95.0,127.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="118.0" y="145.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="141.0,127.0 187.0,127.0 187.0,163.0 141.0,163.0 141.0,127.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="164.0" y="145.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="187.0,127.0 233.0,127.0 233.0,163.0 187.0,163.0 187.0,127.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="145.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="233.0,127.0 279.0,127.0 279.0,163.0 233.0,163.0 233.0,127.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="256.0" y="145.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<text x="85.0" y="181.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">10</text>
+<polyline points="95.0,163.0 141.0,163.0 141.0,199.0 95.0,199.0 95.0,163.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="118.0" y="181.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="141.0,163.0 187.0,163.0 187.0,199.0 141.0,199.0 141.0,163.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="164.0" y="181.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="187.0,163.0 233.0,163.0 233.0,199.0 187.0,199.0 187.0,163.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="181.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="233.0,163.0 279.0,163.0 279.0,199.0 233.0,199.0 233.0,163.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="256.0" y="181.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<rect x="145.0" y="59.0" width="84.0" height="64.0" rx="10" stroke="#2f6bff" stroke-width="2.6" fill="none"/>
+<path d="M150 50 V84 Q150 88 154 88 H174 Q178 88 178 84 V50" fill="none" stroke="#d9822b" stroke-width="2.6"/>
+<path d="M150 204 V170 Q150 166 154 166 H174 Q178 166 178 170 V204" fill="none" stroke="#d9822b" stroke-width="2.6"/>
+<text x="300.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue group of 4:</text>
+<text x="300.0" y="107.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">A = 0, D = 1</text>
+<text x="300.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">orange group of 2:</text>
+<text x="300.0" y="167.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B = 0, C = 0, D = 1</text>
+<text x="220.0" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">top and bottom rows are neighbours</text>
+</svg>
