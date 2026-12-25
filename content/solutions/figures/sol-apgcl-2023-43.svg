@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="50.0" y1="155.0" x2="380.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.0,155.0 376.0,152.0 376.0,158.0" fill="currentColor"/>
+<line x1="50.0" y1="155.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">₹ per MWh</text>
+<polyline points="50.0,118.9 370.0,61.1" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="50.0,133.3 330.0,32.2" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="50.0" y1="75.6" x2="370.0" y2="75.6" stroke="#1f9d55" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="44.0" y="75.6" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">32</text>
+<circle cx="210.0" cy="75.6" r="5" fill="#e5484d"/>
+<line x1="210.0" y1="75.6" x2="210.0" y2="155.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="210.0" y1="152.0" x2="210.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="210.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">80</text>
+<circle cx="290.0" cy="75.6" r="5" fill="#2f6bff"/>
+<line x1="290.0" y1="75.6" x2="290.0" y2="155.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="290.0" y1="152.0" x2="290.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="290.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">120</text>
+<text x="250.0" y="46.7" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">unit 2</text>
+<text x="330.0" y="94.2" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">unit 1</text>
+<text x="44.0" y="118.9" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">20</text>
+<text x="44.0" y="135.1" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">16</text>
+<text x="210.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">80 + 120 = 200 MW, both at the same price</text>
+</svg>

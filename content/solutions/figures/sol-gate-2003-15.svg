@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="30.0" y1="65.0" x2="390.0" y2="65.0" stroke="currentColor" stroke-width="2.4"/>
+<circle cx="30.0" cy="65.0" r="6" fill="#e5484d"/>
+<text x="30.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fault</text>
+<text x="30.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">begins</text>
+<circle cx="135.0" cy="65.0" r="6" fill="#2f6bff"/>
+<text x="135.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">trip coil</text>
+<text x="135.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gets current</text>
+<circle cx="260.0" cy="65.0" r="6" fill="#2f6bff"/>
+<text x="260.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">contacts</text>
+<text x="260.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">part</text>
+<circle cx="390.0" cy="65.0" r="6" fill="#2f6bff"/>
+<text x="390.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">arc</text>
+<text x="390.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is out</text>
+<text x="82.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">relay</text>
+<text x="197.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">opening</text>
+<text x="325.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">arcing</text>
+<line x1="262.0" y1="112.0" x2="144.0" y2="112.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="136.0,112.0 144.0,108.4 144.0,115.6" fill="#1f9d55"/>
+<line x1="262.0" y1="112.0" x2="381.0" y2="112.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="389.0,112.0 381.0,115.6 381.0,108.4" fill="#1f9d55"/>
+<text x="262.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">interrupting time of the breaker</text>
+<line x1="210.0" y1="155.0" x2="39.0" y2="155.0" stroke="#e5484d" stroke-width="2"/><polygon points="31.0,155.0 39.0,151.4 39.0,158.6" fill="#e5484d"/>
+<line x1="210.0" y1="155.0" x2="381.0" y2="155.0" stroke="#e5484d" stroke-width="2"/><polygon points="389.0,155.0 381.0,158.6 381.0,151.4" fill="#e5484d"/>
+<text x="210.0" y="173.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fault clearing time</text>
+</svg>

@@ -20374,15 +20374,81 @@ $\ln\dfrac{d}{r} = 1 \Rightarrow \dfrac{d}{r} = e$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is correct about ACSR conductors?', 'Which of the following is correct about ACSR conductors?
-', '**Idea:** ACSR = Aluminium Conductor, Steel Reinforced. A core of steel strands gives the strength; layers of aluminium strands around it carry the current **(B)**.
+', '**Answer: (B) outer conductors are made up of aluminium.**
 
-**Also remember:** current crowds to the outside anyway (skin effect), so the good conductor is placed outside.
+### The idea
+What do we want from the wire of an overhead line?
+
+1. It must **conduct** well.
+2. It must be **light**, so that the towers can be far apart.
+3. It must be **strong**, because it hangs with a great pull.
+
+Copper is good but heavy and costly. **Aluminium** is light and cheap and conducts well (61% of copper). **But** it is weak. A long span would tear.
+
+**The new idea:** use two metals, each for what it can do best. A **steel** rope in the middle carries the weight. **Aluminium** strands around it carry the current. This is **ACSR**: **A**luminium **C**onductor, **S**teel **R**einforced.
+
+![Steel inside, aluminium outside](fig:sol-jmapgcl-2023-31)
+
+### Why is the aluminium outside and not inside?
+Because of the **skin effect**. Alternating current likes to flow near the surface of a conductor. So the good conductor is placed where the current wants to go. The steel in the middle would carry little current anyway, so its bad conductivity does no harm.
+
+```formula
+Steel core → **strength**
+
+Aluminium outside → **current**
+```
+
+So the outer strands are aluminium. Option **(B)**.
+
+### Why not the others
+- **(C) inner conductors are aluminium:** exactly the wrong way round. This is the trap.
+- **(A) all aluminium:** that is another conductor, called **AAC** (all aluminium conductor). It is used in towns, where the spans are short.
+- **(D) no aluminium:** then the A in the name would make no sense.
+
+**A bonus:** for the same resistance an aluminium wire is thicker than a copper one. A thicker wire has a weaker field at its surface, so there is less **corona**.
+
+```remember
+ACSR 30/7 = 30 **a**luminium strands outside, 7 **s**teel strands inside. Aluminium is always named first.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-31', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is correct about ACSR conductors?'), stem_md = 'Which of the following is correct about ACSR conductors?
-', solution_md = '**Idea:** ACSR = Aluminium Conductor, Steel Reinforced. A core of steel strands gives the strength; layers of aluminium strands around it carry the current **(B)**.
+', solution_md = '**Answer: (B) outer conductors are made up of aluminium.**
 
-**Also remember:** current crowds to the outside anyway (skin effect), so the good conductor is placed outside.
+### The idea
+What do we want from the wire of an overhead line?
+
+1. It must **conduct** well.
+2. It must be **light**, so that the towers can be far apart.
+3. It must be **strong**, because it hangs with a great pull.
+
+Copper is good but heavy and costly. **Aluminium** is light and cheap and conducts well (61% of copper). **But** it is weak. A long span would tear.
+
+**The new idea:** use two metals, each for what it can do best. A **steel** rope in the middle carries the weight. **Aluminium** strands around it carry the current. This is **ACSR**: **A**luminium **C**onductor, **S**teel **R**einforced.
+
+![Steel inside, aluminium outside](fig:sol-jmapgcl-2023-31)
+
+### Why is the aluminium outside and not inside?
+Because of the **skin effect**. Alternating current likes to flow near the surface of a conductor. So the good conductor is placed where the current wants to go. The steel in the middle would carry little current anyway, so its bad conductivity does no harm.
+
+```formula
+Steel core → **strength**
+
+Aluminium outside → **current**
+```
+
+So the outer strands are aluminium. Option **(B)**.
+
+### Why not the others
+- **(C) inner conductors are aluminium:** exactly the wrong way round. This is the trap.
+- **(A) all aluminium:** that is another conductor, called **AAC** (all aluminium conductor). It is used in towns, where the spans are short.
+- **(D) no aluminium:** then the A in the name would make no sense.
+
+**A bonus:** for the same resistance an aluminium wire is thicker than a copper one. A thicker wire has a weaker field at its surface, so there is less **corona**.
+
+```remember
+ACSR 30/7 = 30 **a**luminium strands outside, 7 **s**teel strands inside. Aluminium is always named first.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-31', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '31', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20393,6 +20459,32 @@ $\ln\dfrac{d}{r} = 1 \Rightarrow \dfrac{d}{r} = e$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Inner conductors are made up of aluminium', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'No conductors are made up of aluminium', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-31', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<circle cx="46.1" cy="92.0" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="62.1" cy="119.7" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="78.0" cy="147.4" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="62.1" cy="64.3" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="78.0" cy="92.0" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="94.0" cy="119.7" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="110.0" cy="147.4" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="78.0" cy="36.6" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="94.0" cy="64.3" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="110.0" cy="92.0" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="126.0" cy="119.7" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="142.0" cy="147.4" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="110.0" cy="36.6" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="126.0" cy="64.3" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="142.0" cy="92.0" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="157.9" cy="119.7" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="142.0" cy="36.6" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="157.9" cy="64.3" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="173.9" cy="92.0" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<text x="230.0" y="50.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">steel inside</text>
+<text x="230.0" y="69.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">strength</text>
+<text x="230.0" y="108.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">aluminium outside</text>
+<text x="230.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">carries the current</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-conductors-supports');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -20408,19 +20500,77 @@ $\ln\dfrac{d}{r} = 1 \Rightarrow \dfrac{d}{r} = e$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For a three-layer stranded wire, the number of strands in first, second and third layer respectively are', 'For a three-layer stranded wire, the number of strands in first, second and third layer respectively are
-', '**Idea:** strands of equal size pack round a centre strand 6 at a time, and each new layer has 6 more strands than the one below.
+', '**Answer: (B) 1, 6, 12.**
 
-**Steps:** centre 1, then 6, then 12 **(B)** (19 strands in all; the next layer would add 18).
+### The idea
+A thick solid wire is stiff and breaks when it is bent again and again. A bundle of thin wires bends easily. So big conductors are **stranded**: many round wires twisted around each other.
 
-**Also remember:** total strands $= 3n^2 - 3n + 1$ for $n$ layers including the centre: $n = 3$ gives 19.
+Try it with coins of the same size. Put one on the table. How many can you place around it so that all touch? Exactly **six**. Try the next ring: **twelve**. Then **eighteen**.
+
+![One, then six, then twelve](fig:sol-jmapgcl-2023-51)
+
+### Why six more each time?
+Round things of equal size pack as a **hexagon**, like a honeycomb. A hexagon has 6 sides. Each new layer makes every side longer by one strand. 6 sides, so 6 more strands.
+
+```formula
+Layers: $\quad 1,\ 6,\ 12,\ 18,\ 24 \dots$
+
+All strands with $n$ layers (centre counted as 1): $\quad N = 3n^2 - 3n + 1$
+
+Outer diameter: $\quad D = (2n - 1)\,d$
+```
+
+### This question
+Three layers: 1, 6, 12. Option **(B)**.
+
+Check with the formula: $n = 3$: $3 \times 9 - 9 + 1 = 19 = 1 + 6 + 12$ ✓. The whole conductor is $5d$ thick, where $d$ is the thickness of one strand.
+
+### Why not the others
+All of them start with 1 and then double, so they look alike:
+- **(A) 4, 8:** four coins around one leave gaps.
+- **(C) 5, 10:** still a gap.
+- **(D) 7, 14:** the seventh finds no place.
+
+```remember
+Honeycomb: **+6** each layer. Totals: 7, **19**, 37, 61.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For a three-layer stranded wire, the number of strands in first, second and third layer respectively are'), stem_md = 'For a three-layer stranded wire, the number of strands in first, second and third layer respectively are
-', solution_md = '**Idea:** strands of equal size pack round a centre strand 6 at a time, and each new layer has 6 more strands than the one below.
+', solution_md = '**Answer: (B) 1, 6, 12.**
 
-**Steps:** centre 1, then 6, then 12 **(B)** (19 strands in all; the next layer would add 18).
+### The idea
+A thick solid wire is stiff and breaks when it is bent again and again. A bundle of thin wires bends easily. So big conductors are **stranded**: many round wires twisted around each other.
 
-**Also remember:** total strands $= 3n^2 - 3n + 1$ for $n$ layers including the centre: $n = 3$ gives 19.
+Try it with coins of the same size. Put one on the table. How many can you place around it so that all touch? Exactly **six**. Try the next ring: **twelve**. Then **eighteen**.
+
+![One, then six, then twelve](fig:sol-jmapgcl-2023-51)
+
+### Why six more each time?
+Round things of equal size pack as a **hexagon**, like a honeycomb. A hexagon has 6 sides. Each new layer makes every side longer by one strand. 6 sides, so 6 more strands.
+
+```formula
+Layers: $\quad 1,\ 6,\ 12,\ 18,\ 24 \dots$
+
+All strands with $n$ layers (centre counted as 1): $\quad N = 3n^2 - 3n + 1$
+
+Outer diameter: $\quad D = (2n - 1)\,d$
+```
+
+### This question
+Three layers: 1, 6, 12. Option **(B)**.
+
+Check with the formula: $n = 3$: $3 \times 9 - 9 + 1 = 19 = 1 + 6 + 12$ ✓. The whole conductor is $5d$ thick, where $d$ is the thickness of one strand.
+
+### Why not the others
+All of them start with 1 and then double, so they look alike:
+- **(A) 4, 8:** four coins around one leave gaps.
+- **(C) 5, 10:** still a gap.
+- **(D) 7, 14:** the seventh finds no place.
+
+```remember
+Honeycomb: **+6** each layer. Totals: 7, **19**, 37, 61.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20431,6 +20581,32 @@ $\ln\dfrac{d}{r} = 1 \Rightarrow \dfrac{d}{r} = e$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1, 5, 10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1, 7, 14', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-51', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="42.0" cy="95.0" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="59.0" cy="124.4" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="76.0" cy="153.9" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="59.0" cy="65.6" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="76.0" cy="95.0" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="93.0" cy="124.4" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="110.0" cy="153.9" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="76.0" cy="36.1" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="93.0" cy="65.6" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="110.0" cy="95.0" r="16.4" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.35"/>
+<circle cx="127.0" cy="124.4" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="144.0" cy="153.9" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="110.0" cy="36.1" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="127.0" cy="65.6" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="144.0" cy="95.0" r="16.4" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.35"/>
+<circle cx="161.0" cy="124.4" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="144.0" cy="36.1" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="161.0" cy="65.6" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<circle cx="178.0" cy="95.0" r="16.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="235.0" y="50.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">centre: 1</text>
+<text x="235.0" y="78.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">second layer: 6</text>
+<text x="235.0" y="106.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">third layer: 12</text>
+<text x="235.0" y="138.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">1 + 6 + 12 = 19</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-conductors-supports');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -20632,14 +20808,43 @@ Corona depends on the voltage and the radius, not on the load current. Two ways 
 1. Bundle conductors reduce the corona loss.
 2. Bundle conductors increase the inductance and reduce the capacitance.
 3. Corona loss causes radio interference in adjoining telephone lines.
-', '**Idea:** check each statement.
-1. True: a bundle acts like a fat conductor, so the surface field and corona fall.
-2. False: the bigger equivalent radius (GMR) **lowers** inductance and **raises** capacitance; that is why bundles raise the power a line can carry.
-3. True: corona makes high-frequency noise that disturbs radio and nearby telephone lines.
+', '**Answer: (D) 1 and 3 only.**
 
-So 1 and 3 only **(D)**.
+### The idea
+At very high voltage the air around a wire glows, hisses and loses energy. This is **corona**. It starts where the electric field at the wire''s surface is too strong for the air (about 30 kV/cm). The field is strongest around a **thin** wire, because the lines of force crowd together there.
 
-**Official key:** the provisional key gives (B), which needs statement 2 to be true; it is the opposite of what bundling does. We keep (D).
+So we want thick wires. But a very thick wire is heavy, stiff and wastes metal. **The new idea:** take two, three or four ordinary wires, hold them some 40 cm apart, and let them work as one phase. From outside they look to the field like **one fat conductor**. This is a **bundle**.
+
+![Bundling makes the phase look like one fat conductor](fig:sol-jephe-2025-40)
+
+```formula
+Fatter conductor (bigger GMR):
+
+$L \propto \ln\dfrac{D}{GMR}$ → **down**
+
+$C \propto \dfrac{1}{\ln(D/GMR)}$ → **up**
+
+surface field → down → less corona
+```
+
+### Test the three statements
+1. **"Bundle conductors reduce the corona loss."** True ✓ The field at the surface is weaker.
+2. **"They increase the inductance and reduce the capacitance."** False ✗ It is exactly the opposite: $L$ goes down and $C$ goes up.
+3. **"Corona loss causes radio interference in nearby telephone lines."** True ✓ The small discharges are short pulses with very high frequencies, and radio and telephone lines pick them up.
+
+So 1 and 3. Option **(D)**.
+
+### Why not the others
+**(B) and (C)** contain statement 2, which is false. **(A)** forgets statement 3.
+
+The provisional key gives (B), which would need statement 2 to be true. That goes against the formula, so we keep **(D)**. Know both.
+
+### Why we like the smaller L
+A line can carry about $\dfrac{V^2}{X}$. Less $L$ means less $X$, so **more power** can be sent over the same line.
+
+```remember
+Bundle = fat conductor: $L$ ↓, $C$ ↑, corona ↓, power ↑, surge impedance ↓.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'jephe-2025-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is/are correct? 1. Bundle conductors reduce the corona loss. 2. Bundle conductors increase the inductance and reduce the capacitance....'), stem_md = 'Which of the following is/are correct?
@@ -20647,14 +20852,43 @@ So 1 and 3 only **(D)**.
 1. Bundle conductors reduce the corona loss.
 2. Bundle conductors increase the inductance and reduce the capacitance.
 3. Corona loss causes radio interference in adjoining telephone lines.
-', solution_md = '**Idea:** check each statement.
-1. True: a bundle acts like a fat conductor, so the surface field and corona fall.
-2. False: the bigger equivalent radius (GMR) **lowers** inductance and **raises** capacitance; that is why bundles raise the power a line can carry.
-3. True: corona makes high-frequency noise that disturbs radio and nearby telephone lines.
+', solution_md = '**Answer: (D) 1 and 3 only.**
 
-So 1 and 3 only **(D)**.
+### The idea
+At very high voltage the air around a wire glows, hisses and loses energy. This is **corona**. It starts where the electric field at the wire''s surface is too strong for the air (about 30 kV/cm). The field is strongest around a **thin** wire, because the lines of force crowd together there.
 
-**Official key:** the provisional key gives (B), which needs statement 2 to be true; it is the opposite of what bundling does. We keep (D).
+So we want thick wires. But a very thick wire is heavy, stiff and wastes metal. **The new idea:** take two, three or four ordinary wires, hold them some 40 cm apart, and let them work as one phase. From outside they look to the field like **one fat conductor**. This is a **bundle**.
+
+![Bundling makes the phase look like one fat conductor](fig:sol-jephe-2025-40)
+
+```formula
+Fatter conductor (bigger GMR):
+
+$L \propto \ln\dfrac{D}{GMR}$ → **down**
+
+$C \propto \dfrac{1}{\ln(D/GMR)}$ → **up**
+
+surface field → down → less corona
+```
+
+### Test the three statements
+1. **"Bundle conductors reduce the corona loss."** True ✓ The field at the surface is weaker.
+2. **"They increase the inductance and reduce the capacitance."** False ✗ It is exactly the opposite: $L$ goes down and $C$ goes up.
+3. **"Corona loss causes radio interference in nearby telephone lines."** True ✓ The small discharges are short pulses with very high frequencies, and radio and telephone lines pick them up.
+
+So 1 and 3. Option **(D)**.
+
+### Why not the others
+**(B) and (C)** contain statement 2, which is false. **(A)** forgets statement 3.
+
+The provisional key gives (B), which would need statement 2 to be true. That goes against the formula, so we keep **(D)**. Know both.
+
+### Why we like the smaller L
+A line can carry about $\dfrac{V^2}{X}$. Less $L$ means less $X$, so **more power** can be sent over the same line.
+
+```remember
+Bundle = fat conductor: $L$ ↓, $C$ ↑, corona ↓, power ↑, surge impedance ↓.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'jephe-2025-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20665,6 +20899,24 @@ So 1 and 3 only **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 and 3 only', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-40', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<circle cx="60.0" cy="60.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="60.0" cy="60.0" r="20.0" stroke="#e5484d" stroke-width="1.4" fill="none"/>
+<circle cx="166.0" cy="36.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="166.0" cy="84.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="214.0" cy="36.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="214.0" cy="84.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<line x1="265.0" y1="60.0" x2="296.0" y2="60.0" stroke="#8a8f98" stroke-width="2.4"/><polygon points="305.0,60.0 296.0,64.0 296.0,56.0" fill="#8a8f98"/>
+<circle cx="365.0" cy="60.0" r="40.0" stroke="#1f9d55" stroke-width="2.4" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="60.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one wire</text>
+<text x="60.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">strong field</text>
+<text x="190.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">four wires</text>
+<text x="190.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">of the same phase</text>
+<text x="365.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">acts like one</text>
+<text x="365.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">fat wire</text>
+<text x="220.0" y="158.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">L down, C up, corona down</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-corona');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -20714,15 +20966,75 @@ So 1 and 3 only **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Disruptive critical voltage will', 'Disruptive critical voltage will
-', '**Idea:** moist air breaks down more easily than dry air, so corona starts at a lower voltage.
+', '**Answer: (C) decrease if the moisture content in the air increases.**
 
-**Steps:** more moisture lowers the disruptive critical voltage **(C)**. That is why corona loss is much higher in rain and fog.
+### The idea
+Air is a good insulator, but only up to a limit. If the electric field is too strong, the few free electrons in the air are pulled so fast that they knock new electrons out of the molecules. An avalanche begins, and the air conducts. Around a line wire this is **corona**.
+
+The line voltage at which it just begins is the **disruptive critical voltage** $V_d$. A **high** $V_d$ is good: the line can run without corona.
+
+### What does moisture do?
+Tiny drops of water settle on the wire. Each drop is a small **bump** with a sharp tip. At a tip the electric field is much stronger than on a smooth surface. So the air at the drop breaks down earlier, at a **lower** line voltage.
+
+![A drop makes a sharp point, and the field crowds there](fig:sol-uto-2025-69)
+
+More moisture → corona starts earlier → $V_d$ **falls**. Option **(C)**.
+
+You can even hear it: under a high-voltage line it is quiet on a dry day, but it crackles in rain and fog.
+
+```formula
+$$V_d = m_0\,g_0\,\delta\,r\ln\frac dr$$
+$m_0$: surface (rough or dirty → smaller)
+
+$\delta$: air density (hot or high place → smaller)
+
+In foul weather take about **80%** of $V_d$.
+```
+
+### Why not the others
+- **(A) increases with more moisture:** the wrong direction.
+- **(D) decreases with less moisture:** dry air is better, so $V_d$ goes **up**. Also the wrong direction.
+- **(B) increases if the moisture decreases:** as physics this is the same statement read backwards, and it is not false! But the question looks for the effect of moisture coming in, and the official key is **(C)**. If you meet such a pair, choose the sentence that names the harm directly.
+
+```remember
+Rain, fog, dirt, rough wire, thin air on a mountain: all **lower** $V_d$. Thicker wire and wider spacing raise it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Disruptive critical voltage will'), stem_md = 'Disruptive critical voltage will
-', solution_md = '**Idea:** moist air breaks down more easily than dry air, so corona starts at a lower voltage.
+', solution_md = '**Answer: (C) decrease if the moisture content in the air increases.**
 
-**Steps:** more moisture lowers the disruptive critical voltage **(C)**. That is why corona loss is much higher in rain and fog.
+### The idea
+Air is a good insulator, but only up to a limit. If the electric field is too strong, the few free electrons in the air are pulled so fast that they knock new electrons out of the molecules. An avalanche begins, and the air conducts. Around a line wire this is **corona**.
+
+The line voltage at which it just begins is the **disruptive critical voltage** $V_d$. A **high** $V_d$ is good: the line can run without corona.
+
+### What does moisture do?
+Tiny drops of water settle on the wire. Each drop is a small **bump** with a sharp tip. At a tip the electric field is much stronger than on a smooth surface. So the air at the drop breaks down earlier, at a **lower** line voltage.
+
+![A drop makes a sharp point, and the field crowds there](fig:sol-uto-2025-69)
+
+More moisture → corona starts earlier → $V_d$ **falls**. Option **(C)**.
+
+You can even hear it: under a high-voltage line it is quiet on a dry day, but it crackles in rain and fog.
+
+```formula
+$$V_d = m_0\,g_0\,\delta\,r\ln\frac dr$$
+$m_0$: surface (rough or dirty → smaller)
+
+$\delta$: air density (hot or high place → smaller)
+
+In foul weather take about **80%** of $V_d$.
+```
+
+### Why not the others
+- **(A) increases with more moisture:** the wrong direction.
+- **(D) decreases with less moisture:** dry air is better, so $V_d$ goes **up**. Also the wrong direction.
+- **(B) increases if the moisture decreases:** as physics this is the same statement read backwards, and it is not false! But the question looks for the effect of moisture coming in, and the official key is **(C)**. If you meet such a pair, choose the sentence that names the harm directly.
+
+```remember
+Rain, fog, dirt, rough wire, thin air on a mountain: all **lower** $V_d$. Thicker wire and wider spacing raise it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '69', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20733,6 +21045,33 @@ So 1 and 3 only **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'decrease if the moisture content in the air increases', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'decrease if the moisture content in the air decreases', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-69', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<circle cx="110.0" cy="80.0" r="34.0" stroke="#d9822b" stroke-width="2.4" fill="#d9822b" fill-opacity="0.25"/>
+<line x1="144.0" y1="80.0" x2="162.0" y2="80.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="168.0,80.0 162.0,82.7 162.0,77.3" fill="#8a8f98"/>
+<line x1="134.0" y1="56.0" x2="146.8" y2="43.2" stroke="#8a8f98" stroke-width="1.6"/><polygon points="151.0,39.0 148.7,45.1 144.9,41.3" fill="#8a8f98"/>
+<line x1="110.0" y1="46.0" x2="110.0" y2="28.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="110.0,22.0 112.7,28.0 107.3,28.0" fill="#8a8f98"/>
+<line x1="86.0" y1="56.0" x2="73.2" y2="43.2" stroke="#8a8f98" stroke-width="1.6"/><polygon points="69.0,39.0 75.1,41.3 71.3,45.1" fill="#8a8f98"/>
+<line x1="76.0" y1="80.0" x2="58.0" y2="80.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="52.0,80.0 58.0,77.3 58.0,82.7" fill="#8a8f98"/>
+<line x1="86.0" y1="104.0" x2="73.2" y2="116.8" stroke="#8a8f98" stroke-width="1.6"/><polygon points="69.0,121.0 71.3,114.9 75.1,118.7" fill="#8a8f98"/>
+<line x1="110.0" y1="114.0" x2="110.0" y2="132.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="110.0,138.0 107.3,132.0 112.7,132.0" fill="#8a8f98"/>
+<line x1="134.0" y1="104.0" x2="146.8" y2="116.8" stroke="#8a8f98" stroke-width="1.6"/><polygon points="151.0,121.0 144.9,118.7 148.7,114.9" fill="#8a8f98"/>
+<circle cx="320.0" cy="80.0" r="34.0" stroke="#d9822b" stroke-width="2.4" fill="#d9822b" fill-opacity="0.25"/>
+<line x1="354.0" y1="80.0" x2="372.0" y2="80.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="378.0,80.0 372.0,82.7 372.0,77.3" fill="#8a8f98"/>
+<line x1="344.0" y1="56.0" x2="356.8" y2="43.2" stroke="#8a8f98" stroke-width="1.6"/><polygon points="361.0,39.0 358.7,45.1 354.9,41.3" fill="#8a8f98"/>
+<line x1="320.0" y1="46.0" x2="320.0" y2="28.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="320.0,22.0 322.7,28.0 317.3,28.0" fill="#8a8f98"/>
+<line x1="296.0" y1="56.0" x2="283.2" y2="43.2" stroke="#8a8f98" stroke-width="1.6"/><polygon points="279.0,39.0 285.1,41.3 281.3,45.1" fill="#8a8f98"/>
+<line x1="286.0" y1="80.0" x2="268.0" y2="80.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="262.0,80.0 268.0,77.3 268.0,82.7" fill="#8a8f98"/>
+<line x1="296.0" y1="104.0" x2="283.2" y2="116.8" stroke="#8a8f98" stroke-width="1.6"/><polygon points="279.0,121.0 281.3,114.9 285.1,118.7" fill="#8a8f98"/>
+<line x1="344.0" y1="104.0" x2="356.8" y2="116.8" stroke="#8a8f98" stroke-width="1.6"/><polygon points="361.0,121.0 354.9,118.7 358.7,114.9" fill="#8a8f98"/>
+<path d="M311 112 Q313 126 320 134 Q327 126 329 112 Z" fill="#2f6bff" fill-opacity="0.5" stroke="#2f6bff" stroke-width="1.8"/>
+<line x1="316.5" y1="134.1" x2="309.5" y2="146.2" stroke="#e5484d" stroke-width="2.2"/><polygon points="306.5,151.4 307.2,144.8 311.8,147.5" fill="#e5484d"/>
+<line x1="320.0" y1="135.0" x2="320.0" y2="149.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="320.0,155.0 317.3,149.0 322.7,149.0" fill="#e5484d"/>
+<line x1="323.5" y1="134.1" x2="330.5" y2="146.2" stroke="#e5484d" stroke-width="2.2"/><polygon points="333.5,151.4 328.2,147.5 332.8,144.8" fill="#e5484d"/>
+<text x="350.0" y="138.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">strong field</text>
+<text x="110.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dry: even field</text>
+<text x="320.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">wet: a drop makes a point</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-corona');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -20786,15 +21125,85 @@ So 1 and 3 only **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the span length is doubled with no change in other factors, the sag of the line will become', 'If the span length is doubled with no change in other factors, the sag of the line will become
-', '**Idea:** sag $S = \dfrac{wl^2}{8T}$.
+', '**Answer: (C) 4 times.**
 
-**Steps:** sag goes as $l^2$, so doubling the span gives 4 times the sag **(C)**.
+### The idea
+Hang a rope between two poles. It never hangs straight. It sinks in the middle. This depth is the **sag**. If the poles stand twice as far apart, does it sink twice as much?
+
+More than that, because **two** things grow:
+1. The rope is twice as long, so its **weight** is doubled.
+2. This weight hangs farther away from the poles, so its **lever arm** is doubled too.
+
+$2 \times 2 = 4$.
+
+![Twice the span, four times the sag](fig:sol-forest-2025-55)
+
+### Where the formula comes from
+Look at half of the span. It is held at the lowest point by the horizontal pull $T$. Take moments about the support:
+
+1. The pull $T$ acts with the arm $S$ (the sag): $T \times S$.
+2. The weight of half the span is $w\dfrac l2$. It acts in the middle of this half, with the arm $\dfrac l4$.
+3. Balance: $T \times S = w\dfrac l2 \times \dfrac l4$.
+
+```formula
+$$S = \frac{wl^2}{8T}$$
+$w$ = weight per metre, $l$ = span, $T$ = tension
+```
+
+### This question
+$w$ and $T$ stay the same. $S \propto l^2$. Span × 2 → sag × $2^2 = 4$. Option **(C)**.
+
+### Why not the others
+- **(B) 2 times:** only one of the two effects was counted. This is the trap.
+- **(D) 8 times** would be $l^3$.
+- **(A) 0.5 times:** a longer span cannot sink less.
+
+**In practice** one cannot simply make the span longer: the wire would come too near to the ground, or the towers must be higher. Pulling harder makes the sag smaller, but the wire may break in winter, when it shrinks.
+
+```remember
+Sag: span **squared**, weight straight, tension **below**. Span ×2 → sag ×4. Tension ×2 → sag ÷2.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the span length is doubled with no change in other factors, the sag of the line will become'), stem_md = 'If the span length is doubled with no change in other factors, the sag of the line will become
-', solution_md = '**Idea:** sag $S = \dfrac{wl^2}{8T}$.
+', solution_md = '**Answer: (C) 4 times.**
 
-**Steps:** sag goes as $l^2$, so doubling the span gives 4 times the sag **(C)**.
+### The idea
+Hang a rope between two poles. It never hangs straight. It sinks in the middle. This depth is the **sag**. If the poles stand twice as far apart, does it sink twice as much?
+
+More than that, because **two** things grow:
+1. The rope is twice as long, so its **weight** is doubled.
+2. This weight hangs farther away from the poles, so its **lever arm** is doubled too.
+
+$2 \times 2 = 4$.
+
+![Twice the span, four times the sag](fig:sol-forest-2025-55)
+
+### Where the formula comes from
+Look at half of the span. It is held at the lowest point by the horizontal pull $T$. Take moments about the support:
+
+1. The pull $T$ acts with the arm $S$ (the sag): $T \times S$.
+2. The weight of half the span is $w\dfrac l2$. It acts in the middle of this half, with the arm $\dfrac l4$.
+3. Balance: $T \times S = w\dfrac l2 \times \dfrac l4$.
+
+```formula
+$$S = \frac{wl^2}{8T}$$
+$w$ = weight per metre, $l$ = span, $T$ = tension
+```
+
+### This question
+$w$ and $T$ stay the same. $S \propto l^2$. Span × 2 → sag × $2^2 = 4$. Option **(C)**.
+
+### Why not the others
+- **(B) 2 times:** only one of the two effects was counted. This is the trap.
+- **(D) 8 times** would be $l^3$.
+- **(A) 0.5 times:** a longer span cannot sink less.
+
+**In practice** one cannot simply make the span longer: the wire would come too near to the ground, or the towers must be higher. Pulling harder makes the sag smaller, but the wire may break in winter, when it shrinks.
+
+```remember
+Sag: span **squared**, weight straight, tension **below**. Span ×2 → sag ×4. Tension ×2 → sag ÷2.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '55', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20805,6 +21214,23 @@ So 1 and 3 only **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 times', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '8 times', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-55', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<line x1="25.0" y1="25.0" x2="25.0" y2="150.0" stroke="currentColor" stroke-width="3"/>
+<line x1="135.0" y1="25.0" x2="135.0" y2="150.0" stroke="currentColor" stroke-width="3"/>
+<line x1="185.0" y1="25.0" x2="185.0" y2="150.0" stroke="currentColor" stroke-width="3"/>
+<line x1="405.0" y1="25.0" x2="405.0" y2="150.0" stroke="currentColor" stroke-width="3"/>
+<polyline points="25.0,30.0 27.8,32.1 30.5,34.2 33.2,36.1 36.0,37.9 38.8,39.6 41.5,41.2 44.2,42.7 47.0,44.1 49.8,45.3 52.5,46.5 55.2,47.5 58.0,48.5 60.8,49.3 63.5,50.0 66.2,50.6 69.0,51.1 71.8,51.5 74.5,51.8 77.2,51.9 80.0,52.0 82.8,51.9 85.5,51.8 88.2,51.5 91.0,51.1 93.8,50.6 96.5,50.0 99.2,49.3 102.0,48.5 104.8,47.5 107.5,46.5 110.2,45.3 113.0,44.1 115.8,42.7 118.5,41.2 121.2,39.6 124.0,37.9 126.8,36.1 129.5,34.2 132.2,32.1 135.0,30.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="185.0,30.0 190.5,38.6 196.0,46.7 201.5,54.4 207.0,61.7 212.5,68.5 218.0,74.9 223.5,80.8 229.0,86.3 234.5,91.4 240.0,96.0 245.5,100.2 251.0,103.9 256.5,107.2 262.0,110.1 267.5,112.5 273.0,114.5 278.5,116.0 284.0,117.1 289.5,117.8 295.0,118.0 300.5,117.8 306.0,117.1 311.5,116.0 317.0,114.5 322.5,112.5 328.0,110.1 333.5,107.2 339.0,103.9 344.5,100.2 350.0,96.0 355.5,91.4 361.0,86.3 366.5,80.8 372.0,74.9 377.5,68.5 383.0,61.7 388.5,54.4 394.0,46.7 399.5,38.6 405.0,30.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="25.0" y1="30.0" x2="135.0" y2="30.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="185.0" y1="30.0" x2="405.0" y2="30.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="80.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">sag 1</text>
+<line x1="295.0" y1="60.0" x2="295.0" y2="39.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="295.0,32.0 298.1,39.0 291.9,39.0" fill="#e5484d"/>
+<line x1="295.0" y1="60.0" x2="295.0" y2="110.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="295.0,117.0 291.9,110.0 298.1,110.0" fill="#e5484d"/>
+<text x="303.0" y="75.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">sag 4</text>
+<text x="80.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">span 1</text>
+<text x="295.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">span 2</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-sag');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -20820,15 +21246,73 @@ So 1 and 3 only **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'To test the insulator against HV surges caused by lightning, the test normally adopted is', 'To test the insulator against HV surges caused by lightning, the test normally adopted is
-', '**Idea:** lightning surges are very fast, short pulses, not 50 Hz voltages.
+', '**Answer: (B) impulse flash-over test.**
 
-**Steps:** an impulse generator gives a standard lightning-shaped pulse (1.2/50 µs), so the impulse flash-over test is used **(B)**.
+### The idea
+A test should copy the danger. To see if a helmet is safe, you do not press it slowly. You drop it.
+
+What is lightning like for an insulator? It is **not** a 50 Hz wave. It is a single, very short blow: the voltage rises to millions of volts in about **1 microsecond** and is gone in some tens of microseconds. One half cycle of 50 Hz lasts 10 000 µs. That is a different world.
+
+So the test for lightning uses the same kind of blow. An **impulse generator** (Marx generator) charges many capacitors side by side, and then throws them all in series onto the insulator.
+
+![The standard lightning wave](fig:sol-eiped-2024-62)
+
+```formula
+Standard impulse: **1.2 / 50 µs**
+
+1.2 µs to reach the peak, 50 µs to fall to half
+```
+
+**Flash-over** means that the arc jumps through the air around the insulator. In the test one finds the voltage at which this happens. So: **impulse flash-over test**, option **(B)**.
+
+### What are the other tests for?
+They are not wrong tests. They copy **other** dangers:
+- **(A) 50 Hz dry test:** normal supply, dry weather.
+- **(D) 50 Hz wet test:** normal supply, in the **rain**. Water lets the arc run along the surface, so this voltage is lower than the dry one.
+- **(C)** is the general name for both.
+
+All three use 50 Hz, and lightning is not 50 Hz. The word "**surge**" in the question is the key.
+
+**Impulse ratio** = impulse flash-over voltage ÷ 50 Hz flash-over voltage. It is more than 1 (about 1.4), because an arc needs some time to form, and a short blow gives it little time.
+
+```remember
+Lightning → **impulse** 1.2/50 µs. Rain → 50 Hz **wet**. Dry → 50 Hz dry.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To test the insulator against HV surges caused by lightning, the test normally adopted is'), stem_md = 'To test the insulator against HV surges caused by lightning, the test normally adopted is
-', solution_md = '**Idea:** lightning surges are very fast, short pulses, not 50 Hz voltages.
+', solution_md = '**Answer: (B) impulse flash-over test.**
 
-**Steps:** an impulse generator gives a standard lightning-shaped pulse (1.2/50 µs), so the impulse flash-over test is used **(B)**.
+### The idea
+A test should copy the danger. To see if a helmet is safe, you do not press it slowly. You drop it.
+
+What is lightning like for an insulator? It is **not** a 50 Hz wave. It is a single, very short blow: the voltage rises to millions of volts in about **1 microsecond** and is gone in some tens of microseconds. One half cycle of 50 Hz lasts 10 000 µs. That is a different world.
+
+So the test for lightning uses the same kind of blow. An **impulse generator** (Marx generator) charges many capacitors side by side, and then throws them all in series onto the insulator.
+
+![The standard lightning wave](fig:sol-eiped-2024-62)
+
+```formula
+Standard impulse: **1.2 / 50 µs**
+
+1.2 µs to reach the peak, 50 µs to fall to half
+```
+
+**Flash-over** means that the arc jumps through the air around the insulator. In the test one finds the voltage at which this happens. So: **impulse flash-over test**, option **(B)**.
+
+### What are the other tests for?
+They are not wrong tests. They copy **other** dangers:
+- **(A) 50 Hz dry test:** normal supply, dry weather.
+- **(D) 50 Hz wet test:** normal supply, in the **rain**. Water lets the arc run along the surface, so this voltage is lower than the dry one.
+- **(C)** is the general name for both.
+
+All three use 50 Hz, and lightning is not 50 Hz. The word "**surge**" in the question is the key.
+
+**Impulse ratio** = impulse flash-over voltage ÷ 50 Hz flash-over voltage. It is more than 1 (about 1.4), because an arc needs some time to form, and a short blow gives it little time.
+
+```remember
+Lightning → **impulse** 1.2/50 µs. Rain → 50 Hz **wet**. Dry → 50 Hz dry.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20839,6 +21323,23 @@ So 1 and 3 only **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50 c/s flash-over test', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50 c/s wet flash-over test', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-62', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<line x1="50.0" y1="145.0" x2="390.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,145.0 386.0,142.0 386.0,148.0" fill="currentColor"/>
+<line x1="50.0" y1="145.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage</text>
+<polyline points="50.0,145.0 50.2,132.5 50.4,121.5 50.6,111.7 50.8,103.1 51.0,95.6 51.2,88.9 51.4,82.9 51.6,77.7 51.9,73.1 52.1,69.1 52.3,65.5 52.5,62.3 52.7,59.6 52.9,57.1 53.1,55.0 53.3,53.1 53.5,51.4 53.7,49.9 53.9,48.7 54.1,47.5 54.3,46.5 54.5,45.7 54.7,44.9 55.0,44.3 55.2,43.7 55.4,43.2 55.6,42.8 55.8,42.4 56.0,42.1 56.2,41.8 56.4,41.6 56.6,41.4 56.8,41.2 57.0,41.1 57.2,41.0 57.4,40.9 57.6,40.8 57.8,40.8 58.0,40.7 58.2,40.7 58.5,40.7 58.7,40.7 58.9,40.7 59.1,40.7 59.3,40.7 59.5,40.7 59.7,40.8 59.9,40.8 60.1,40.9 60.3,40.9 60.5,41.0 60.7,41.0 60.9,41.1 61.1,41.1 61.3,41.2 61.5,41.3 61.8,41.3 62.0,41.4 62.2,41.4 62.4,41.5 62.6,41.6 62.8,41.7 63.0,41.7 63.2,41.8 63.4,41.9 63.6,41.9 63.8,42.0 64.0,42.1 64.2,42.2 64.4,42.2 64.6,42.3 64.8,42.4 65.1,42.4 65.3,42.5 65.5,42.6 65.7,42.7 65.9,42.7 66.1,42.8 66.3,42.9 66.5,43.0 70.4,44.4 74.3,45.8 78.3,47.1 82.2,48.5 86.1,49.8 90.0,51.1 93.9,52.4 97.8,53.7 101.8,55.0 105.7,56.2 109.6,57.5 113.5,58.7 117.4,59.9 121.4,61.0 125.3,62.2 129.2,63.3 133.1,64.5 137.0,65.6 141.0,66.7 144.9,67.8 148.8,68.8 152.7,69.9 156.6,70.9 160.6,72.0 164.5,73.0 168.4,74.0 172.3,74.9 176.2,75.9 180.1,76.9 184.1,77.8 188.0,78.7 191.9,79.7 195.8,80.6 199.7,81.5 203.7,82.3 207.6,83.2 211.5,84.1 215.4,84.9 219.3,85.7 223.2,86.5 227.2,87.4 231.1,88.2 235.0,88.9 238.9,89.7 242.8,90.5 246.8,91.2 250.7,92.0 254.6,92.7 258.5,93.4 262.4,94.1 266.4,94.9 270.3,95.5 274.2,96.2 278.1,96.9 282.0,97.6 286.0,98.2 289.9,98.9 293.8,99.5 297.7,100.1 301.6,100.8 305.5,101.4 309.5,102.0 313.4,102.6 317.3,103.2 321.2,103.7 325.1,104.3 329.1,104.9 333.0,105.4 336.9,106.0 340.8,106.5 344.7,107.0 348.7,107.6 352.6,108.1 356.5,108.6 360.4,109.1 364.3,109.6 368.2,110.1 372.2,110.6 376.1,111.0 380.0,111.5" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="50.0" y1="92.8" x2="256.2" y2="92.8" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="256.2" y1="92.8" x2="256.2" y2="145.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 3"/>
+<line x1="256.2" y1="142.0" x2="256.2" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="256.2" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 µs</text>
+<text x="44.0" y="40.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">100%</text>
+<text x="44.0" y="92.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">50%</text>
+<text x="74.8" y="38.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">peak after only 1.2 µs</text>
+<text x="272.8" y="80.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">half after 50 µs</text>
+<text x="210.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one short blow, not a 50 Hz wave</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps2-insulators');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -23404,19 +23905,73 @@ $\dfrac{100}{12} \times \dfrac{10}{20} = 8.33 \times 0.5 = 4.17 \approx 4.2$ V.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In order to eliminate sheath losses in underground cables, a successful method is', 'In order to eliminate sheath losses in underground cables, a successful method is
-', '**Idea used:** cross-bonding makes each sheath path pass alongside all three phases, so the induced voltages cancel; transposition makes them equal so that they really cancel (see *Cable losses and current rating → Sheath losses and cross-bonding*).
+', '**Answer: (A) to transpose the cable along with cross-bonding.**
 
-Transposition alone does not stop circulating current if the sheaths are bonded at both ends; cross-bonding alone leaves an unbalance if the cables are not transposed.
+### The idea
+A high-voltage cable has a metal **sheath** around its insulation. For large powers one uses three single cables, one for each phase.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+The core current makes a changing magnetic field, and this field cuts the sheath. So a voltage is induced in the sheath, just as in a transformer. If the sheaths are joined at **both** ends, a current runs round through them. It brings nothing but heat. These are the **sheath losses**. They can be as large as the copper losses, and they force us to load the cable less.
+
+**First try:** earth the sheath at one end only. No loop, no current. But on a long cable the voltage at the free end becomes dangerous.
+
+**Better: cross-bonding.** Cut the sheaths into three equal parts and join them crosswise.
+
+![At each joint the sheaths are swapped](fig:sol-apdcl-2023-77)
+
+Follow one sheath path. In the first part it lies around phase A, in the second around B, in the third around C. The three induced voltages are 120° apart:
+
+```formula
+$$E_A + E_B + E_C = 0$$
+Nothing is left to drive a current.
+```
+
+### Why transpose as well?
+The sum is zero only if the three voltages are **equally large**. But three cables lying side by side are not equal: the middle one has two neighbours, the outer ones only one. So their induced voltages differ a little. If the cables **change places** at each joint (transposition), each one lies once in each position, and the three become equal. Now the sum is really zero.
+
+So both together: option **(A)**.
+
+### Why not the others
+- **(B) transpose only:** the voltages become equal, but in each sheath they still add up, and the current flows.
+- **(C) cross-bonding only:** it takes away most of the loss, but a small rest stays. This is the trap, because it is **nearly** right.
+
+```remember
+**Cross-bond** → the voltages cancel. **Transpose** → they are equal, so they cancel **fully**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In order to eliminate sheath losses in underground cables, a successful method is'), stem_md = 'In order to eliminate sheath losses in underground cables, a successful method is
-', solution_md = '**Idea used:** cross-bonding makes each sheath path pass alongside all three phases, so the induced voltages cancel; transposition makes them equal so that they really cancel (see *Cable losses and current rating → Sheath losses and cross-bonding*).
+', solution_md = '**Answer: (A) to transpose the cable along with cross-bonding.**
 
-Transposition alone does not stop circulating current if the sheaths are bonded at both ends; cross-bonding alone leaves an unbalance if the cables are not transposed.
+### The idea
+A high-voltage cable has a metal **sheath** around its insulation. For large powers one uses three single cables, one for each phase.
 
-**Answer: (A).** *(Our solution; APSC key not yet in the dump.)*
+The core current makes a changing magnetic field, and this field cuts the sheath. So a voltage is induced in the sheath, just as in a transformer. If the sheaths are joined at **both** ends, a current runs round through them. It brings nothing but heat. These are the **sheath losses**. They can be as large as the copper losses, and they force us to load the cable less.
+
+**First try:** earth the sheath at one end only. No loop, no current. But on a long cable the voltage at the free end becomes dangerous.
+
+**Better: cross-bonding.** Cut the sheaths into three equal parts and join them crosswise.
+
+![At each joint the sheaths are swapped](fig:sol-apdcl-2023-77)
+
+Follow one sheath path. In the first part it lies around phase A, in the second around B, in the third around C. The three induced voltages are 120° apart:
+
+```formula
+$$E_A + E_B + E_C = 0$$
+Nothing is left to drive a current.
+```
+
+### Why transpose as well?
+The sum is zero only if the three voltages are **equally large**. But three cables lying side by side are not equal: the middle one has two neighbours, the outer ones only one. So their induced voltages differ a little. If the cables **change places** at each joint (transposition), each one lies once in each position, and the three become equal. Now the sum is really zero.
+
+So both together: option **(A)**.
+
+### Why not the others
+- **(B) transpose only:** the voltages become equal, but in each sheath they still add up, and the current flows.
+- **(C) cross-bonding only:** it takes away most of the loss, but a small rest stays. This is the trap, because it is **nearly** right.
+
+```remember
+**Cross-bond** → the voltages cancel. **Transpose** → they are equal, so they cancel **fully**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '77', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23427,6 +23982,37 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'cross-bonding of the cables is enough', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-77', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 240">
+<line x1="30.0" y1="50.0" x2="390.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<text x="14.0" y="54.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<line x1="30.0" y1="100.0" x2="390.0" y2="100.0" stroke="currentColor" stroke-width="3"/>
+<text x="14.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<line x1="30.0" y1="150.0" x2="390.0" y2="150.0" stroke="currentColor" stroke-width="3"/>
+<text x="14.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<line x1="38.0" y1="40.0" x2="142.0" y2="40.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="38.0" y1="90.0" x2="142.0" y2="90.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="38.0" y1="140.0" x2="142.0" y2="140.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="158.0" y1="40.0" x2="262.0" y2="40.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="158.0" y1="90.0" x2="262.0" y2="90.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="158.0" y1="140.0" x2="262.0" y2="140.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="278.0" y1="40.0" x2="382.0" y2="40.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="278.0" y1="90.0" x2="382.0" y2="90.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="278.0" y1="140.0" x2="382.0" y2="140.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 3"/>
+<line x1="142.0" y1="40.0" x2="158.0" y2="90.0" stroke="#e5484d" stroke-width="1.4"/>
+<line x1="142.0" y1="90.0" x2="158.0" y2="140.0" stroke="#e5484d" stroke-width="1.4"/>
+<line x1="142.0" y1="140.0" x2="158.0" y2="40.0" stroke="#e5484d" stroke-width="1.4"/>
+<text x="150.0" y="175.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">joint: sheaths</text>
+<text x="150.0" y="188.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">swapped round</text>
+<line x1="262.0" y1="40.0" x2="278.0" y2="90.0" stroke="#e5484d" stroke-width="1.4"/>
+<line x1="262.0" y1="90.0" x2="278.0" y2="140.0" stroke="#e5484d" stroke-width="1.4"/>
+<line x1="262.0" y1="140.0" x2="278.0" y2="40.0" stroke="#e5484d" stroke-width="1.4"/>
+<text x="270.0" y="175.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">joint: sheaths</text>
+<text x="270.0" y="188.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">swapped round</text>
+<text x="210.0" y="18.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">sheaths (dashed) of three single-core cables</text>
+<text x="210.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each sheath path meets the voltage of A, B and C in turn:</text>
+<text x="210.0" y="225.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the three induced voltages add up to about zero</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-losses-rating');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -23442,27 +24028,83 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0.4 cm. If the specific resistance of insulation is $5\times10^{12}$ Ω-m,...', 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0.4 cm. If the specific resistance of insulation is $5\times10^{12}$ Ω-m, then the insulation resistance of 2 km cable will be (take $\log_e 1.8 = 0.588$)
-', '**Idea:** $R = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$, where $r$ is the conductor radius and $R$ the outer radius of the insulation.
+', '**Answer: (A) 234 MΩ.**
 
-**Steps:**
-1. $r = 0.5$ cm, $R = 0.5 + 0.4 = 0.9$ cm, $R/r = 1.8$.
-2. $R_{ins} = \dfrac{5\times10^{12}}{2\pi \times 2000} \times 0.588 = \dfrac{2.94\times10^{12}}{12\,566} = 2.34\times10^8$ Ω = **234 MΩ (A)**.
+### The idea
+In a cable the current should run along the core. A tiny part leaks **outwards** through the insulation to the sheath. The resistance on this way is the **insulation resistance**.
 
-**Trap:** using the diameter (1 cm) for $r$ gives $R/r = 1.4$, which is why the paper hands you $\ln1.8$.
+The usual formula $R = \dfrac{\rho l}{a}$ cannot be used at once, because the area is not constant. Near the core the current passes through a small circle, farther out through a bigger one.
 
-**Also remember:** insulation resistance falls as the cable gets longer (more paths in parallel).
+### Where the formula comes from
+Cut the insulation into thin tubes, like the rings of an onion.
+
+![Thin rings, one around the other](fig:sol-jmaegcl-2023-79)
+
+1. One ring at the radius $x$ has the thickness $dx$ (this is the **length** of the way) and the area $2\pi x\,l$.
+2. Its resistance: $dR = \dfrac{\rho\,dx}{2\pi x\,l}$.
+3. All rings are in series. Add them from the core radius $r$ to the outer radius $R$: $\displaystyle\int_r^R\frac{dx}{x} = \ln\frac Rr$.
+
+```formula
+$$R_{ins} = \frac{\rho}{2\pi l}\ln\frac Rr$$
+The cable length $l$ stands **below**: longer cable, less resistance.
+```
+
+### This question, step by step
+1. Conductor **diameter** 1 cm → radius $r = 0.5$ cm.
+2. Outer radius $R = 0.5 + 0.4 = 0.9$ cm.
+3. $\dfrac Rr = \dfrac{0.9}{0.5} = 1.8$, and $\ln1.8 = 0.588$ is given ✓. (This hint shows that you are on the right way.)
+4. $l = 2$ km $= 2000$ m.
+5. $\dfrac{\rho}{2\pi l} = \dfrac{5 \times 10^{12}}{6.283 \times 2000} = \dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^8$.
+6. $R_{ins} = 3.98 \times 10^8 \times 0.588 = 2.34 \times 10^8$ Ω $= 234$ MΩ. Option **(A)**.
+
+### Why not the others
+- **(C) 468 MΩ** is the value for 1 km.
+- **(B) 117 MΩ** is the value for 4 km. Someone took the length twice, or the 2 in $2\pi$ twice.
+- **(D) 250 MΩ** is only a near number.
+
+```remember
+Diameter → **radius** first. Then add the thickness **once**. If the paper gives a logarithm, your ratio must fit it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'jmaegcl-2023-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0.4 cm. If the specific resistance of insulation is $5\times10^{12}$ Ω-m,...'), stem_md = 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0.4 cm. If the specific resistance of insulation is $5\times10^{12}$ Ω-m, then the insulation resistance of 2 km cable will be (take $\log_e 1.8 = 0.588$)
-', solution_md = '**Idea:** $R = \dfrac{\rho}{2\pi l}\ln\dfrac{R}{r}$, where $r$ is the conductor radius and $R$ the outer radius of the insulation.
+', solution_md = '**Answer: (A) 234 MΩ.**
 
-**Steps:**
-1. $r = 0.5$ cm, $R = 0.5 + 0.4 = 0.9$ cm, $R/r = 1.8$.
-2. $R_{ins} = \dfrac{5\times10^{12}}{2\pi \times 2000} \times 0.588 = \dfrac{2.94\times10^{12}}{12\,566} = 2.34\times10^8$ Ω = **234 MΩ (A)**.
+### The idea
+In a cable the current should run along the core. A tiny part leaks **outwards** through the insulation to the sheath. The resistance on this way is the **insulation resistance**.
 
-**Trap:** using the diameter (1 cm) for $r$ gives $R/r = 1.4$, which is why the paper hands you $\ln1.8$.
+The usual formula $R = \dfrac{\rho l}{a}$ cannot be used at once, because the area is not constant. Near the core the current passes through a small circle, farther out through a bigger one.
 
-**Also remember:** insulation resistance falls as the cable gets longer (more paths in parallel).
+### Where the formula comes from
+Cut the insulation into thin tubes, like the rings of an onion.
+
+![Thin rings, one around the other](fig:sol-jmaegcl-2023-79)
+
+1. One ring at the radius $x$ has the thickness $dx$ (this is the **length** of the way) and the area $2\pi x\,l$.
+2. Its resistance: $dR = \dfrac{\rho\,dx}{2\pi x\,l}$.
+3. All rings are in series. Add them from the core radius $r$ to the outer radius $R$: $\displaystyle\int_r^R\frac{dx}{x} = \ln\frac Rr$.
+
+```formula
+$$R_{ins} = \frac{\rho}{2\pi l}\ln\frac Rr$$
+The cable length $l$ stands **below**: longer cable, less resistance.
+```
+
+### This question, step by step
+1. Conductor **diameter** 1 cm → radius $r = 0.5$ cm.
+2. Outer radius $R = 0.5 + 0.4 = 0.9$ cm.
+3. $\dfrac Rr = \dfrac{0.9}{0.5} = 1.8$, and $\ln1.8 = 0.588$ is given ✓. (This hint shows that you are on the right way.)
+4. $l = 2$ km $= 2000$ m.
+5. $\dfrac{\rho}{2\pi l} = \dfrac{5 \times 10^{12}}{6.283 \times 2000} = \dfrac{5 \times 10^{12}}{12\,566} = 3.98 \times 10^8$.
+6. $R_{ins} = 3.98 \times 10^8 \times 0.588 = 2.34 \times 10^8$ Ω $= 234$ MΩ. Option **(A)**.
+
+### Why not the others
+- **(C) 468 MΩ** is the value for 1 km.
+- **(B) 117 MΩ** is the value for 4 km. Someone took the length twice, or the 2 in $2\pi$ twice.
+- **(D) 250 MΩ** is only a near number.
+
+```remember
+Diameter → **radius** first. Then add the thickness **once**. If the paper gives a logarithm, your ratio must fit it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '79', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23473,6 +24115,32 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '468 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '250 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-79', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 260">
+<circle cx="130.0" cy="130.0" r="100.0" stroke="#8a8f98" stroke-width="3" fill="#8a8f98" fill-opacity="0.25"/>
+<circle cx="130.0" cy="130.0" r="100.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.18"/>
+<circle cx="130.0" cy="130.0" r="64.0" stroke="#0f9d9a" stroke-width="2.2" fill="none"/>
+<circle cx="130.0" cy="130.0" r="72.0" stroke="#0f9d9a" stroke-width="2.2" fill="none"/>
+<circle cx="130.0" cy="130.0" r="34.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.7"/>
+<line x1="167.2" y1="137.5" x2="217.2" y2="147.7" stroke="#e5484d" stroke-width="1.5"/><polygon points="224.1,149.1 216.6,150.8 217.9,144.6" fill="#e5484d"/>
+<line x1="151.0" y1="161.7" x2="179.2" y2="204.2" stroke="#e5484d" stroke-width="1.5"/><polygon points="183.0,210.0 176.5,205.9 181.8,202.4" fill="#e5484d"/>
+<line x1="122.5" y1="167.2" x2="112.3" y2="217.2" stroke="#e5484d" stroke-width="1.5"/><polygon points="110.9,224.1 109.2,216.6 115.4,217.9" fill="#e5484d"/>
+<line x1="98.3" y1="151.0" x2="55.8" y2="179.2" stroke="#e5484d" stroke-width="1.5"/><polygon points="50.0,183.0 54.1,176.5 57.6,181.8" fill="#e5484d"/>
+<line x1="92.8" y1="122.5" x2="42.8" y2="112.3" stroke="#e5484d" stroke-width="1.5"/><polygon points="35.9,110.9 43.4,109.2 42.1,115.4" fill="#e5484d"/>
+<line x1="109.0" y1="98.3" x2="80.8" y2="55.8" stroke="#e5484d" stroke-width="1.5"/><polygon points="77.0,50.0 83.5,54.1 78.2,57.6" fill="#e5484d"/>
+<line x1="137.5" y1="92.8" x2="147.7" y2="42.8" stroke="#e5484d" stroke-width="1.5"/><polygon points="149.1,35.9 150.8,43.4 144.6,42.1" fill="#e5484d"/>
+<line x1="161.7" y1="109.0" x2="204.2" y2="80.8" stroke="#e5484d" stroke-width="1.5"/><polygon points="210.0,77.0 205.9,83.5 202.4,78.2" fill="#e5484d"/>
+<text x="130.0" y="134.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">core</text>
+<text x="250.0" y="40.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">sheath (earthed) at R</text>
+<text x="250.0" y="55.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">core radius r</text>
+<text x="250.0" y="92.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">thin ring at radius x,</text>
+<text x="250.0" y="107.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">thickness dx</text>
+<text x="250.0" y="140.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">path length dx</text>
+<text x="250.0" y="155.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">path area 2πx·l</text>
+<text x="250.0" y="182.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">dR = ρ dx / (2πx l)</text>
+<text x="250.0" y="214.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">leakage goes outwards</text>
+<text x="250.0" y="229.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">in every direction</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -23488,15 +24156,81 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Paper as an insulation material has the main drawback that it', 'Paper as an insulation material has the main drawback that it
-', '**Idea:** paper is cheap and has good dielectric strength, but it soaks up moisture, and wet paper loses its insulating power.
+', '**Answer: (A) is hygroscopic.**
 
-**Steps:** hygroscopic **(A)**. That is why paper insulation is impregnated with oil and covered with a lead sheath in cables.
+### The idea
+"Hygroscopic" is a big word for a simple thing: it **drinks water from the air**. Salt in the rainy season does it, and biscuits left outside, and paper.
+
+For an insulator this is a disaster. Pure dry paper is an excellent insulator. But water with a little salt in it conducts. Wet paper leaks current, gets warm, and at last breaks down.
+
+### Why is paper used at all?
+Because otherwise it is very good:
+- It is cheap.
+- Its dielectric strength is high: about 30 kV/mm when soaked in oil.
+- Its insulation resistance is high.
+- Its capacitance is low.
+
+It has only this one weakness. So engineers did not throw it away. They protected it:
+
+![The layers of a cable. Each one has a duty](fig:sol-uto-2025-33)
+
+1. The paper is dried and **soaked in oil** (impregnated). The oil fills the pores, and no water can enter.
+2. A **lead or aluminium sheath** without any joint is pressed around it. It keeps the moisture out.
+3. The cut ends are sealed at once, even in a store.
+
+So the metal sheath of a cable is there **because** of the paper''s thirst.
+
+### This question
+The main drawback is that it is **hygroscopic**. Option **(A)**.
+
+### Why not the others
+All three say the opposite of the truth:
+- **(B) poor dielectric strength:** it is high.
+- **(C) low insulation resistivity:** it is high, as long as the paper is dry.
+- **(D) high capacitance:** it is low.
+
+```remember
+Paper: good at everything, but **thirsty**. So: oil inside, metal sheath outside. PVC and XLPE do not drink water, so they need no lead sheath.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Paper as an insulation material has the main drawback that it'), stem_md = 'Paper as an insulation material has the main drawback that it
-', solution_md = '**Idea:** paper is cheap and has good dielectric strength, but it soaks up moisture, and wet paper loses its insulating power.
+', solution_md = '**Answer: (A) is hygroscopic.**
 
-**Steps:** hygroscopic **(A)**. That is why paper insulation is impregnated with oil and covered with a lead sheath in cables.
+### The idea
+"Hygroscopic" is a big word for a simple thing: it **drinks water from the air**. Salt in the rainy season does it, and biscuits left outside, and paper.
+
+For an insulator this is a disaster. Pure dry paper is an excellent insulator. But water with a little salt in it conducts. Wet paper leaks current, gets warm, and at last breaks down.
+
+### Why is paper used at all?
+Because otherwise it is very good:
+- It is cheap.
+- Its dielectric strength is high: about 30 kV/mm when soaked in oil.
+- Its insulation resistance is high.
+- Its capacitance is low.
+
+It has only this one weakness. So engineers did not throw it away. They protected it:
+
+![The layers of a cable. Each one has a duty](fig:sol-uto-2025-33)
+
+1. The paper is dried and **soaked in oil** (impregnated). The oil fills the pores, and no water can enter.
+2. A **lead or aluminium sheath** without any joint is pressed around it. It keeps the moisture out.
+3. The cut ends are sealed at once, even in a store.
+
+So the metal sheath of a cable is there **because** of the paper''s thirst.
+
+### This question
+The main drawback is that it is **hygroscopic**. Option **(A)**.
+
+### Why not the others
+All three say the opposite of the truth:
+- **(B) poor dielectric strength:** it is high.
+- **(C) low insulation resistivity:** it is high, as long as the paper is dry.
+- **(D) high capacitance:** it is low.
+
+```remember
+Paper: good at everything, but **thirsty**. So: oil inside, metal sheath outside. PVC and XLPE do not drink water, so they need no lead sheath.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23507,6 +24241,24 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'has low insulation resistivity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'has high capacitance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-33', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="95.0" cy="92.0" r="78.0" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.22"/>
+<circle cx="95.0" cy="92.0" r="66.0" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.22"/>
+<circle cx="95.0" cy="92.0" r="54.0" stroke="#e5484d" stroke-width="2" fill="#e5484d" fill-opacity="0.22"/>
+<circle cx="95.0" cy="92.0" r="43.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="95.0" cy="92.0" r="18.0" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.22"/>
+<line x1="129.1" y1="28.0" x2="198.0" y2="22.0" stroke="#8a8f98" stroke-width="1.4"/>
+<text x="204.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">outer cover</text>
+<line x1="147.1" y1="59.5" x2="198.0" y2="57.0" stroke="#1f9d55" stroke-width="1.4"/>
+<text x="204.0" y="57.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">steel wires: strength</text>
+<line x1="145.2" y1="92.0" x2="198.0" y2="92.0" stroke="#e5484d" stroke-width="1.4"/>
+<text x="204.0" y="92.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">metal sheath: keeps water out</text>
+<line x1="128.9" y1="113.2" x2="198.0" y2="127.0" stroke="#d9822b" stroke-width="1.4"/>
+<text x="204.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">paper soaked in oil</text>
+<line x1="105.8" y1="104.8" x2="198.0" y2="162.0" stroke="currentColor" stroke-width="1.4"/>
+<text x="204.0" y="162.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">copper core</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -23522,15 +24274,69 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because', 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because
-', '**Idea:** in a solid cable, heating and cooling open small voids in the paper insulation. The voids ionise at high stress and slowly destroy the insulation.
+', '**Answer: (A) the pressure of oil or gas will avoid the formation of voids.**
 
-**Steps:** oil or gas under pressure fills or squeezes out the voids **(A)**.
+### The idea
+A cable gets warm with load during the day and cools at night. Copper, paper, oil and lead all grow by different amounts. When the cable cools, the soft lead sheath does not shrink back fully. So small empty bubbles remain in the insulation. They are called **voids**.
+
+A tiny bubble looks harmless. Why is it the killer of high-voltage cables?
+
+![A void in the paper carries a much stronger field](fig:sol-uto-2025-77)
+
+1. The field in a material is $E = \dfrac D\varepsilon$. The flux density $D$ is the same in the paper and in the bubble.
+2. Paper has $\varepsilon_r = 3.5$, the gas in the bubble has 1. So the field in the bubble is **3.5 times stronger**.
+3. And the gas is much **weaker** than paper. So the weakest place gets the strongest field.
+4. The gas breaks down again and again, 100 times a second: small sparks, **ionization**. They eat the paper slowly, until one day the cable breaks down.
+
+```formula
+$$E_{void} = \varepsilon_r \times E_{paper}$$
+```
+
+**The way out:** do not let the voids form. Fill the cable with **thin oil under pressure**. When the cable cools, the oil is pushed into every gap at once. Or press it with **gas**: the pressure closes the voids, and gas under pressure is also hard to ionize.
+
+So the purpose is to **avoid voids**. Option **(A)**.
+
+### Why not the others
+- **(C) enable the cable to withstand high voltage:** true, but it is only the **result**. The question asks for the **reason**. This is the trap.
+- **(D) oil and gas work as insulator:** the paper is the main insulator.
+- **(B) strength of the cable:** strength comes from the armour. The pressure even loads the sheath.
+
+```remember
+Solid cables up to 66 kV. Above that voids kill: **oil-filled** or **gas-pressure** cables.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because'), stem_md = 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because
-', solution_md = '**Idea:** in a solid cable, heating and cooling open small voids in the paper insulation. The voids ionise at high stress and slowly destroy the insulation.
+', solution_md = '**Answer: (A) the pressure of oil or gas will avoid the formation of voids.**
 
-**Steps:** oil or gas under pressure fills or squeezes out the voids **(A)**.
+### The idea
+A cable gets warm with load during the day and cools at night. Copper, paper, oil and lead all grow by different amounts. When the cable cools, the soft lead sheath does not shrink back fully. So small empty bubbles remain in the insulation. They are called **voids**.
+
+A tiny bubble looks harmless. Why is it the killer of high-voltage cables?
+
+![A void in the paper carries a much stronger field](fig:sol-uto-2025-77)
+
+1. The field in a material is $E = \dfrac D\varepsilon$. The flux density $D$ is the same in the paper and in the bubble.
+2. Paper has $\varepsilon_r = 3.5$, the gas in the bubble has 1. So the field in the bubble is **3.5 times stronger**.
+3. And the gas is much **weaker** than paper. So the weakest place gets the strongest field.
+4. The gas breaks down again and again, 100 times a second: small sparks, **ionization**. They eat the paper slowly, until one day the cable breaks down.
+
+```formula
+$$E_{void} = \varepsilon_r \times E_{paper}$$
+```
+
+**The way out:** do not let the voids form. Fill the cable with **thin oil under pressure**. When the cable cools, the oil is pushed into every gap at once. Or press it with **gas**: the pressure closes the voids, and gas under pressure is also hard to ionize.
+
+So the purpose is to **avoid voids**. Option **(A)**.
+
+### Why not the others
+- **(C) enable the cable to withstand high voltage:** true, but it is only the **result**. The question asks for the **reason**. This is the trap.
+- **(D) oil and gas work as insulator:** the paper is the main insulator.
+- **(B) strength of the cable:** strength comes from the armour. The pressure even loads the sheath.
+
+```remember
+Solid cables up to 66 kV. Above that voids kill: **oil-filled** or **gas-pressure** cables.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '77', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23541,6 +24347,25 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the pressure will enable the cable to withstand high voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the gas and oil at high pressure work as an insulator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-77', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<rect x="30.0" y="15.0" width="260.0" height="12.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<polygon points="30.0,27.0 290.0,27.0 290.0,125.0 30.0,125.0" stroke="none" stroke-width="0" fill="#d9822b" fill-opacity="0.2"/>
+<rect x="30.0" y="125.0" width="260.0" height="12.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<line x1="60.0" y1="32.0" x2="60.0" y2="113.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="60.0,120.0 56.9,113.0 63.1,113.0" fill="#8a8f98"/>
+<line x1="100.0" y1="32.0" x2="100.0" y2="113.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="100.0,120.0 96.8,113.0 103.2,113.0" fill="#8a8f98"/>
+<line x1="225.0" y1="32.0" x2="225.0" y2="113.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="225.0,120.0 221.8,113.0 228.2,113.0" fill="#8a8f98"/>
+<line x1="265.0" y1="32.0" x2="265.0" y2="113.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="265.0,120.0 261.9,113.0 268.1,113.0" fill="#8a8f98"/>
+<ellipse cx="162" cy="76" rx="36" ry="17" fill="#2f6bff" fill-opacity="0.15" stroke="#2f6bff" stroke-width="2"/>
+<line x1="147.0" y1="61.0" x2="147.0" y2="84.0" stroke="#e5484d" stroke-width="3"/><polygon points="147.0,92.0 143.4,84.0 150.6,84.0" fill="#e5484d"/>
+<line x1="162.0" y1="61.0" x2="162.0" y2="84.0" stroke="#e5484d" stroke-width="3"/><polygon points="162.0,92.0 158.4,84.0 165.6,84.0" fill="#e5484d"/>
+<line x1="177.0" y1="61.0" x2="177.0" y2="84.0" stroke="#e5484d" stroke-width="3"/><polygon points="177.0,92.0 173.4,84.0 180.6,84.0" fill="#e5484d"/>
+<text x="305.0" y="21.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">core</text>
+<text x="305.0" y="60.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">paper: field E</text>
+<text x="305.0" y="82.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">void: 3.5 E</text>
+<text x="305.0" y="131.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">sheath</text>
+<text x="220.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the weakest place gets the strongest field</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-construction');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -23556,15 +24381,75 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of', 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of
-', '**Idea:** leakage current flows radially through the insulation along the whole length, so longer cable means more parallel paths: $R_{ins} \propto \dfrac{1}{l}$.
+', '**Answer: (B) 2.5 MΩ.**
 
-**Steps:** $10 \times \dfrac{2}{8} = 2.5$ MΩ **(B)**.
+### The idea
+A cable has two quite different resistances. Look at **which way** the current goes.
+
+- **Conductor resistance:** the current goes **along** the core. A longer cable is a longer road. $R$ goes **up** with the length.
+- **Insulation resistance:** the leakage current goes from the core **outwards**, through the insulation, to the sheath. A longer cable is not a longer road for it. The road is always just the thickness of the insulation. A longer cable offers **more roads side by side**.
+
+It is like a leaking hose. A longer hose has more holes, so more water is lost.
+
+![Along the core: in series. Through the insulation: in parallel](fig:sol-forest-2025-54)
+
+```formula
+$$R_{ins} \propto \frac{1}{\text{length}}$$
+
+$$R_{ins} \times \text{length} = \text{constant}$$
+```
+
+### This question, step by step
+1. 2 m: 10 MΩ. The product: $10 \times 2 = 20$ MΩ·m.
+2. 8 m: $R = \dfrac{20}{8} = 2.5$ MΩ. Option **(B)**.
+
+Or: 8 m are four pieces of 2 m, each 10 MΩ, all in parallel: $\dfrac{10}{4} = 2.5$ MΩ ✓
+
+### Why not the others
+- **(A) 40 MΩ** is $10 \times 4$. The insulation was treated like the copper core. This is the trap, and almost every such question has it.
+- **(C) 2 MΩ** and **(D) 5.5 MΩ** come from no rule.
+
+A longer cable is always a **worse** insulator. So any answer above 10 is out at once.
+
+```remember
+Insulation resistance: length ×4 → resistance **÷4**. Only the copper adds up.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of'), stem_md = 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of
-', solution_md = '**Idea:** leakage current flows radially through the insulation along the whole length, so longer cable means more parallel paths: $R_{ins} \propto \dfrac{1}{l}$.
+', solution_md = '**Answer: (B) 2.5 MΩ.**
 
-**Steps:** $10 \times \dfrac{2}{8} = 2.5$ MΩ **(B)**.
+### The idea
+A cable has two quite different resistances. Look at **which way** the current goes.
+
+- **Conductor resistance:** the current goes **along** the core. A longer cable is a longer road. $R$ goes **up** with the length.
+- **Insulation resistance:** the leakage current goes from the core **outwards**, through the insulation, to the sheath. A longer cable is not a longer road for it. The road is always just the thickness of the insulation. A longer cable offers **more roads side by side**.
+
+It is like a leaking hose. A longer hose has more holes, so more water is lost.
+
+![Along the core: in series. Through the insulation: in parallel](fig:sol-forest-2025-54)
+
+```formula
+$$R_{ins} \propto \frac{1}{\text{length}}$$
+
+$$R_{ins} \times \text{length} = \text{constant}$$
+```
+
+### This question, step by step
+1. 2 m: 10 MΩ. The product: $10 \times 2 = 20$ MΩ·m.
+2. 8 m: $R = \dfrac{20}{8} = 2.5$ MΩ. Option **(B)**.
+
+Or: 8 m are four pieces of 2 m, each 10 MΩ, all in parallel: $\dfrac{10}{4} = 2.5$ MΩ ✓
+
+### Why not the others
+- **(A) 40 MΩ** is $10 \times 4$. The insulation was treated like the copper core. This is the trap, and almost every such question has it.
+- **(C) 2 MΩ** and **(D) 5.5 MΩ** come from no rule.
+
+A longer cable is always a **worse** insulator. So any answer above 10 is out at once.
+
+```remember
+Insulation resistance: length ×4 → resistance **÷4**. Only the copper adds up.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23575,6 +24460,30 @@ Transposition alone does not stop circulating current if the sheaths are bonded 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5.5 MΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-54', '<svg xmlns="http://www.w3.org/2000/svg" width="350" viewBox="0 0 350 200">
+<line x1="20.0" y1="50.0" x2="60.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="60.0,50.0 65.8,56.0 71.7,44.0 77.5,56.0 83.3,44.0 89.2,56.0 95.0,44.0 100.8,56.0 106.7,44.0 112.5,56.0 118.3,44.0 124.2,56.0 130.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="130.0" y1="50.0" x2="210.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="210.0,50.0 215.8,56.0 221.7,44.0 227.5,56.0 233.3,44.0 239.2,56.0 245.0,44.0 250.8,56.0 256.7,44.0 262.5,56.0 268.3,44.0 274.2,56.0 280.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="280.0" y1="50.0" x2="330.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="95.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Rc1</text>
+<text x="245.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Rc2</text>
+<circle cx="150.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="50.0" x2="150.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="150.0,75.0 156.0,79.2 144.0,83.3 156.0,87.5 144.0,91.7 156.0,95.8 144.0,100.0 156.0,104.2 144.0,108.3 156.0,112.5 144.0,116.7 156.0,120.8 150.0,125.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="125.0" x2="150.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="162.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Ri1</text>
+<circle cx="300.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="50.0" x2="300.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="300.0,75.0 306.0,79.2 294.0,83.3 306.0,87.5 294.0,91.7 306.0,95.8 294.0,100.0 306.0,104.2 294.0,108.3 306.0,112.5 294.0,116.7 306.0,120.8 300.0,125.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="300.0" y1="125.0" x2="300.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="312.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Ri2</text>
+<line x1="20.0" y1="150.0" x2="330.0" y2="150.0" stroke="#8a8f98" stroke-width="3"/>
+<text x="175.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sheath (earth)</text>
+<text x="175.0" y="14.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">current goes along the core: resistances add</text>
+<text x="175.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">leakage goes down through each cable side by side: parallel</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps3-insulation-resistance');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -25608,19 +26517,85 @@ that should be opened is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The charging reactance of 100 km length of line is 2000 ohm. What is the charging reactance for 200 km of the line?', 'The charging reactance of 100 km length of line is 2000 ohm. What is the charging reactance for 200 km of the line?
-', '**Idea:** line capacitance grows with length (the capacitances are in parallel along the line), and capacitive reactance is $1/\omega C$, so it **falls** as the line gets longer.
+', '**Answer: (C) 1000 ohm.**
 
-**Steps:** doubling the length doubles $C$ and halves the reactance: $2000/2 = 1000$ Ω **(C)**.
+### The idea
+A line and the earth below it form a long **capacitor**: two conductors with air between them. Even when no load is connected, some current flows through this capacitor. It is the **charging current**. The reactance that limits it is the **charging reactance** $X_c = \dfrac{1}{\omega C}$.
 
-**Trap:** series reactance ($\omega L$) doubles with length; the **charging** (shunt) reactance halves.
+Now make the line twice as long. What happens?
+
+Think of water pipes with small leaks. A longer pipe has **more leaks**. More leaks mean that water gets out **more easily**.
+
+![Two pieces side by side: two roads to earth](fig:sol-jmapgcl-2023-70)
+
+The second 100 km is another capacitor between the same line and the same earth. So the two are in **parallel**.
+
+```formula
+$C$ goes **up** with the length
+
+$X_c = \dfrac{1}{\omega C}$ goes **down** with the length
+
+$X_L = \omega L$ goes up with the length (in series)
+```
+
+### This question, step by step
+1. 100 km: 2000 Ω.
+2. 200 km: twice the capacitance.
+3. $X_c = \dfrac{2000}{2} = 1000$ Ω. Option **(C)**.
+
+So (charging reactance) × (length) stays constant: $2000 \times 100 = 1000 \times 200$ ✓
+
+### Why not the others
+- 4000 Ω would be right for the **series** reactance, which adds up along the line. It is not an option here, but it is the usual wrong thought.
+- **(B) 3000** and **(D) 1500** are half-way guesses.
+- **(A) 2000** says that the length does not matter.
+
+**Why it matters:** a long line draws a large charging current. With light load this current raises the voltage at the far end. This is the **Ferranti effect**.
+
+```remember
+Series things **add** with length (R, $X_L$). Shunt reactance is **divided** by the length ($X_c$).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The charging reactance of 100 km length of line is 2000 ohm. What is the charging reactance for 200 km of the line?'), stem_md = 'The charging reactance of 100 km length of line is 2000 ohm. What is the charging reactance for 200 km of the line?
-', solution_md = '**Idea:** line capacitance grows with length (the capacitances are in parallel along the line), and capacitive reactance is $1/\omega C$, so it **falls** as the line gets longer.
+', solution_md = '**Answer: (C) 1000 ohm.**
 
-**Steps:** doubling the length doubles $C$ and halves the reactance: $2000/2 = 1000$ Ω **(C)**.
+### The idea
+A line and the earth below it form a long **capacitor**: two conductors with air between them. Even when no load is connected, some current flows through this capacitor. It is the **charging current**. The reactance that limits it is the **charging reactance** $X_c = \dfrac{1}{\omega C}$.
 
-**Trap:** series reactance ($\omega L$) doubles with length; the **charging** (shunt) reactance halves.
+Now make the line twice as long. What happens?
+
+Think of water pipes with small leaks. A longer pipe has **more leaks**. More leaks mean that water gets out **more easily**.
+
+![Two pieces side by side: two roads to earth](fig:sol-jmapgcl-2023-70)
+
+The second 100 km is another capacitor between the same line and the same earth. So the two are in **parallel**.
+
+```formula
+$C$ goes **up** with the length
+
+$X_c = \dfrac{1}{\omega C}$ goes **down** with the length
+
+$X_L = \omega L$ goes up with the length (in series)
+```
+
+### This question, step by step
+1. 100 km: 2000 Ω.
+2. 200 km: twice the capacitance.
+3. $X_c = \dfrac{2000}{2} = 1000$ Ω. Option **(C)**.
+
+So (charging reactance) × (length) stays constant: $2000 \times 100 = 1000 \times 200$ ✓
+
+### Why not the others
+- 4000 Ω would be right for the **series** reactance, which adds up along the line. It is not an option here, but it is the usual wrong thought.
+- **(B) 3000** and **(D) 1500** are half-way guesses.
+- **(A) 2000** says that the length does not matter.
+
+**Why it matters:** a long line draws a large charging current. With light load this current raises the voltage at the far end. This is the **Ferranti effect**.
+
+```remember
+Series things **add** with length (R, $X_L$). Shunt reactance is **divided** by the length ($X_c$).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '70', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25631,6 +26606,25 @@ that should be opened is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1000 ohm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1500 ohm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-70', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="40.0" y1="40.0" x2="400.0" y2="40.0" stroke="currentColor" stroke-width="3"/>
+<line x1="120.0" y1="40.0" x2="120.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="106.0" y1="80.0" x2="134.0" y2="80.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="106.0" y1="88.0" x2="134.0" y2="88.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="120.0" y1="88.0" x2="120.0" y2="122.0" stroke="currentColor" stroke-width="2"/>
+<line x1="120.0" y1="122.0" x2="120.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="110.0" y1="128.0" x2="130.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="114.0" y1="132.0" x2="126.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/><line x1="118.0" y1="136.0" x2="122.0" y2="136.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="144.0" y="85.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2000 Ω</text>
+<text x="120.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 km</text>
+<line x1="290.0" y1="40.0" x2="290.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="276.0" y1="80.0" x2="304.0" y2="80.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="276.0" y1="88.0" x2="304.0" y2="88.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="290.0" y1="88.0" x2="290.0" y2="122.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="122.0" x2="290.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="280.0" y1="128.0" x2="300.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="284.0" y1="132.0" x2="296.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/><line x1="288.0" y1="136.0" x2="292.0" y2="136.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="314.0" y="85.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2000 Ω</text>
+<text x="290.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 km</text>
+<text x="220.0" y="172.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2000 Ω and 2000 Ω in parallel = 1000 Ω</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps5-gmd');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -25646,15 +26640,95 @@ that should be opened is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A conductor is composed of seven identical copper strands, each having a radius $r$. The self-GMD of the conductor will be', 'A conductor is composed of seven identical copper strands, each having a radius $r$. The self-GMD of the conductor will be
-', '**Idea:** self-GMD (GMR) is the 49th root of the product of all the distances between strands, using $r'' = 0.7788r$ for a strand with itself.
+', '**Answer: (C) $2.177r$.**
 
-**Steps:** for one centre strand with six around it, this works out to $2.177r$ **(C)**, the standard result.
+### The idea
+A conductor of seven strands is one strand in the middle with six around it. For the inductance we want to replace it by a single tube of the right radius. This radius is the **self-GMD** (or GMR). It is the **geometric mean of all distances** between the strands.
+
+"Geometric mean" of $n$ numbers: multiply them all and take the $n$th root.
+
+![Distances inside a seven-strand conductor](fig:sol-forest-2025-52)
+
+### Collect the distances
+Each strand has 7 distances: to itself and to the six others. For **one outer strand**:
+
+| To | Distance |
+|---|---|
+| itself | $r'' = 0.7788r$ |
+| centre and 2 neighbours | $2r$ (three times) |
+| 2 strands farther | $2\sqrt3\,r$ (twice) |
+| opposite strand | $4r$ |
+
+Product: $0.7788 \times 2^3 \times (2\sqrt3)^2 \times 4 = 299$ (times $r^7$).
+
+For the **centre strand**: itself $0.7788r$, and six times $2r$. Product: $0.7788 \times 2^6 = 49.8$ (times $r^7$).
+
+### Put together
+Six outer strands and one centre strand, $7 \times 7 = 49$ distances:
+
+```formula
+$$D_s = \sqrt[49]{299^6 \times 49.8}\;r = 2.177\,r$$
+```
+
+Option **(C)**.
+
+### How to choose without this work
+The outer radius of the whole conductor is $3r$ (centre strand $r$ + outer strand $2r$). For a solid wire the self-GMD is 0.7788 × radius. So here it must be a **little less than $3r$**, about $0.75 \times 3r = 2.2r$.
+
+### Why not the others
+- **(D) $3.177r$** is bigger than the conductor itself ($3r$). Impossible.
+- **(B) $2r$** is only the distance of neighbours.
+- **(A) $r$** is the radius of one strand.
+
+```remember
+Seven strands: $D_s = 2.177r$, outer radius $3r$. Ratio 0.726, near the 0.7788 of a solid wire.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A conductor is composed of seven identical copper strands, each having a radius $r$. The self-GMD of the conductor will be'), stem_md = 'A conductor is composed of seven identical copper strands, each having a radius $r$. The self-GMD of the conductor will be
-', solution_md = '**Idea:** self-GMD (GMR) is the 49th root of the product of all the distances between strands, using $r'' = 0.7788r$ for a strand with itself.
+', solution_md = '**Answer: (C) $2.177r$.**
 
-**Steps:** for one centre strand with six around it, this works out to $2.177r$ **(C)**, the standard result.
+### The idea
+A conductor of seven strands is one strand in the middle with six around it. For the inductance we want to replace it by a single tube of the right radius. This radius is the **self-GMD** (or GMR). It is the **geometric mean of all distances** between the strands.
+
+"Geometric mean" of $n$ numbers: multiply them all and take the $n$th root.
+
+![Distances inside a seven-strand conductor](fig:sol-forest-2025-52)
+
+### Collect the distances
+Each strand has 7 distances: to itself and to the six others. For **one outer strand**:
+
+| To | Distance |
+|---|---|
+| itself | $r'' = 0.7788r$ |
+| centre and 2 neighbours | $2r$ (three times) |
+| 2 strands farther | $2\sqrt3\,r$ (twice) |
+| opposite strand | $4r$ |
+
+Product: $0.7788 \times 2^3 \times (2\sqrt3)^2 \times 4 = 299$ (times $r^7$).
+
+For the **centre strand**: itself $0.7788r$, and six times $2r$. Product: $0.7788 \times 2^6 = 49.8$ (times $r^7$).
+
+### Put together
+Six outer strands and one centre strand, $7 \times 7 = 49$ distances:
+
+```formula
+$$D_s = \sqrt[49]{299^6 \times 49.8}\;r = 2.177\,r$$
+```
+
+Option **(C)**.
+
+### How to choose without this work
+The outer radius of the whole conductor is $3r$ (centre strand $r$ + outer strand $2r$). For a solid wire the self-GMD is 0.7788 × radius. So here it must be a **little less than $3r$**, about $0.75 \times 3r = 2.2r$.
+
+### Why not the others
+- **(D) $3.177r$** is bigger than the conductor itself ($3r$). Impossible.
+- **(B) $2r$** is only the distance of neighbours.
+- **(A) $r$** is the radius of one strand.
+
+```remember
+Seven strands: $D_s = 2.177r$, outer radius $3r$. Ratio 0.726, near the 0.7788 of a solid wire.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '52', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25665,6 +26739,26 @@ that should be opened is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2.177r$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$3.177r$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-52', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<circle cx="115.0" cy="100.0" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="153.0" cy="100.0" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="77.0" cy="100.0" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="134.0" cy="132.9" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="96.0" cy="132.9" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="134.0" cy="67.1" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<circle cx="96.0" cy="67.1" r="19.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.22"/>
+<line x1="153.0" y1="100.0" x2="77.0" y2="100.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="153.0" y1="100.0" x2="96.0" y2="67.1" stroke="#2f6bff" stroke-width="3"/>
+<line x1="153.0" y1="100.0" x2="134.0" y2="132.9" stroke="#1f9d55" stroke-width="3"/>
+<circle cx="153.0" cy="100.0" r="5" fill="currentColor"/>
+<text x="205.0" y="45.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">from one outer strand:</text>
+<text x="205.0" y="72.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">neighbour: 2r</text>
+<text x="205.0" y="97.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">next but one: 2√3 r</text>
+<text x="205.0" y="122.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">opposite: 4r</text>
+<text x="205.0" y="147.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">itself: 0.7788 r</text>
+<text x="220.0" y="190.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">the average of all 49 distances: 2.177 r</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps5-gmd');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -25680,27 +26774,81 @@ that should be opened is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The conductors of a 10 km long, single-phase, two-wire line are separated by a distance of 1.5 m. The diameter of each conductor is 1 cm. If the conductors...', 'The conductors of a 10 km long, single-phase, two-wire line are separated by a distance of 1.5 m. The diameter of each conductor is 1 cm. If the conductors are of copper, the inductance of the circuit is
-', '**Idea:** Loop inductance of a two-wire line: $L = 4\times10^{-7}\ln\dfrac{D}{r''}$ H/m, with $r'' = 0.7788r$.
+', '**Answer: (C) 23.8 mH.**
 
-**Steps:** $r = 0.5$ cm → $r'' = 0.389$ cm. $\ln(150/0.389) = \ln385.6 = 5.955$. $L = 4\times10^{-7}\times5.955\times10^4 = $ **23.8 mH**.
+### The idea
+A single-phase line has two wires: the current goes out in one and comes back in the other. The two together form one long loop. The question asks for the inductance **of the circuit**, so for the whole loop.
 
-**Trap:** Using the plain radius $r$ instead of $r''$; one conductor alone gives only half (11.9 mH).
+Each wire gives $2 \times 10^{-7}\ln\dfrac{D}{r''}$ henry per metre. The two are in series, so they add:
 
-**Also remember:** per conductor $L = 2\times10^{-7}\ln(D/r'')$ H/m.
+```formula
+$$L_{loop} = 4 \times 10^{-7}\ln\frac{D}{r''} \text{ H/m}$$
 
-**Official key:** APSC''s provisional key gives (D) 12.4 mH. That is close to one conductor''s share (11.9 mH), not the whole loop. The question asks for the inductance of the circuit (both wires), so we keep (C). This is GATE 2001 Q2.14, word for word, and there too 23.8 mH is the answer that fits the options.
+$$r'' = 0.7788\,r$$
+```
+
+**What is $r''$?** There is also some flux **inside** the copper. In place of a second term one takes a slightly smaller radius, 0.7788 times the real one. This makes up exactly for the inside flux.
+
+![A loop of two wires, 10 km long](fig:sol-apgcl-2023-98)
+
+### This question, step by step
+1. Diameter 1 cm, so the **radius** is $r = 0.5$ cm.
+2. $r'' = 0.7788 \times 0.5 = 0.389$ cm.
+3. $D = 1.5$ m $= 150$ cm. (Use the same unit for both.)
+4. $\dfrac{D}{r''} = \dfrac{150}{0.389} = 385$.
+5. $\ln385 = 5.95$. (Help: $\ln400 = \ln4 + 2\ln10 = 1.39 + 4.61 = 6.0$.)
+6. Per metre: $4 \times 10^{-7} \times 5.95 = 23.8 \times 10^{-7}$ H.
+7. For 10 km $= 10^4$ m: $23.8 \times 10^{-3}$ H $= 23.8$ mH. Option **(C)**.
+
+### Why not the others
+- **(D) 12.4 mH** is about the value for **one** wire (11.9 mH). APSC''s provisional key gives (D). But "the inductance of the circuit" is the whole loop, and the same question in GATE 2001 fits 23.8 mH. So we keep (C). Know both in the exam.
+- **(B) 45.3** and **(A) 50 mH** are about twice too large. A factor 2 was taken twice.
+- 22.8 mH would come from using $r$ in place of $r''$.
+
+```remember
+One wire: $2 \times 10^{-7}$. Loop of two wires: $4 \times 10^{-7}$. Diameter → radius → × 0.7788.
+```
+
+**Asked before (APSC):** APGCL 2023 Q98, from GATE 2001.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apgcl-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The conductors of a 10 km long, single-phase, two-wire line are separated by a distance of 1.5 m. The diameter of each conductor is 1 cm. If the conductors...'), stem_md = 'The conductors of a 10 km long, single-phase, two-wire line are separated by a distance of 1.5 m. The diameter of each conductor is 1 cm. If the conductors are of copper, the inductance of the circuit is
-', solution_md = '**Idea:** Loop inductance of a two-wire line: $L = 4\times10^{-7}\ln\dfrac{D}{r''}$ H/m, with $r'' = 0.7788r$.
+', solution_md = '**Answer: (C) 23.8 mH.**
 
-**Steps:** $r = 0.5$ cm → $r'' = 0.389$ cm. $\ln(150/0.389) = \ln385.6 = 5.955$. $L = 4\times10^{-7}\times5.955\times10^4 = $ **23.8 mH**.
+### The idea
+A single-phase line has two wires: the current goes out in one and comes back in the other. The two together form one long loop. The question asks for the inductance **of the circuit**, so for the whole loop.
 
-**Trap:** Using the plain radius $r$ instead of $r''$; one conductor alone gives only half (11.9 mH).
+Each wire gives $2 \times 10^{-7}\ln\dfrac{D}{r''}$ henry per metre. The two are in series, so they add:
 
-**Also remember:** per conductor $L = 2\times10^{-7}\ln(D/r'')$ H/m.
+```formula
+$$L_{loop} = 4 \times 10^{-7}\ln\frac{D}{r''} \text{ H/m}$$
 
-**Official key:** APSC''s provisional key gives (D) 12.4 mH. That is close to one conductor''s share (11.9 mH), not the whole loop. The question asks for the inductance of the circuit (both wires), so we keep (C). This is GATE 2001 Q2.14, word for word, and there too 23.8 mH is the answer that fits the options.
+$$r'' = 0.7788\,r$$
+```
+
+**What is $r''$?** There is also some flux **inside** the copper. In place of a second term one takes a slightly smaller radius, 0.7788 times the real one. This makes up exactly for the inside flux.
+
+![A loop of two wires, 10 km long](fig:sol-apgcl-2023-98)
+
+### This question, step by step
+1. Diameter 1 cm, so the **radius** is $r = 0.5$ cm.
+2. $r'' = 0.7788 \times 0.5 = 0.389$ cm.
+3. $D = 1.5$ m $= 150$ cm. (Use the same unit for both.)
+4. $\dfrac{D}{r''} = \dfrac{150}{0.389} = 385$.
+5. $\ln385 = 5.95$. (Help: $\ln400 = \ln4 + 2\ln10 = 1.39 + 4.61 = 6.0$.)
+6. Per metre: $4 \times 10^{-7} \times 5.95 = 23.8 \times 10^{-7}$ H.
+7. For 10 km $= 10^4$ m: $23.8 \times 10^{-3}$ H $= 23.8$ mH. Option **(C)**.
+
+### Why not the others
+- **(D) 12.4 mH** is about the value for **one** wire (11.9 mH). APSC''s provisional key gives (D). But "the inductance of the circuit" is the whole loop, and the same question in GATE 2001 fits 23.8 mH. So we keep (C). Know both in the exam.
+- **(B) 45.3** and **(A) 50 mH** are about twice too large. A factor 2 was taken twice.
+- 22.8 mH would come from using $r$ in place of $r''$.
+
+```remember
+One wire: $2 \times 10^{-7}$. Loop of two wires: $4 \times 10^{-7}$. Diameter → radius → × 0.7788.
+```
+
+**Asked before (APSC):** APGCL 2023 Q98, from GATE 2001.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apgcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '98', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25712,6 +26860,22 @@ that should be opened is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '23.8 mH', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12.4 mH', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-98', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 152">
+<line x1="40.0" y1="45.0" x2="360.0" y2="45.0" stroke="#d9822b" stroke-width="5"/>
+<line x1="40.0" y1="105.0" x2="360.0" y2="105.0" stroke="#d9822b" stroke-width="5"/>
+<line x1="40.0" y1="45.0" x2="40.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<line x1="360.0" y1="45.0" x2="360.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<line x1="150.0" y1="30.0" x2="201.0" y2="30.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="210.0,30.0 201.0,34.0 201.0,25.9" fill="#2f6bff"/>
+<line x1="210.0" y1="122.0" x2="159.0" y2="122.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="150.0,122.0 159.0,118.0 159.0,126.0" fill="#2f6bff"/>
+<text x="180.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">goes out: 11.9 mH</text>
+<text x="180.0" y="139.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">comes back: 11.9 mH</text>
+<line x1="255.0" y1="75.0" x2="255.0" y2="57.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="255.0,50.0 258.1,57.0 251.8,57.0" fill="#8a8f98"/>
+<line x1="255.0" y1="75.0" x2="255.0" y2="93.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="255.0,100.0 251.8,93.0 258.1,93.0" fill="#8a8f98"/>
+<text x="264.0" y="75.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.5 m</text>
+<text x="372.0" y="75.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 km</text>
+<text x="120.0" y="75.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">loop: 23.8 mH</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps5-inductance');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -25877,23 +27041,81 @@ Self distance $= 0.7788r$, touching strands $= 2r$, then the geometric mean. For
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The term ''self-GMD'' is used to calculate', 'The term ''self-GMD'' is used to calculate
-', '**Idea:** Self-GMD (GMR) includes the **internal flux** linkage of the conductor ($r'' = 0.7788r$).
+', '**Answer: (B) inductance.**
 
-**Steps:** Internal flux matters only for **inductance**. For capacitance the electric field is outside the conductor, so the actual radius $r$ is used.
+### The idea
+For one round wire the inductance formula has the radius in it. But real conductors are made of many strands, or of two or four wires side by side (a bundle). What is the "radius" of such a thing?
 
-**Trap:** Mutual GMD is used for both.
+Engineers use an **average distance**. Take the distances from every strand to every other strand, and also to itself, and take their geometric mean. This number is the **self-GMD** (self geometric mean distance), also called **GMR**. The bundle then behaves like one hollow tube of this radius.
 
-**Also remember:** bundled conductors reduce inductance and raise capacitance.
+```formula
+$$L = 2 \times 10^{-7}\ln\frac{D_m}{D_s}$$
+$D_m$ = mutual GMD (distance **between** phases)
+
+$D_s$ = **self-GMD** (average "radius" of one conductor)
+```
+
+### Why not for capacitance?
+The distance of a strand "to itself" is the key point. In the inductance it is $r'' = 0.7788r$. The factor 0.7788 is there because there is magnetic flux **inside** the copper.
+
+Capacitance is about **charge**. Charge sits only on the **surface** of a conductor. Inside there is no electric field at all. So there is nothing inside to correct, and the **real** radius $r$ is used.
+
+![Magnetic flux is inside too, the electric field is not](fig:sol-aephe-2024-97)
+
+| | Between phases | Of the conductor |
+|---|---|---|
+| Inductance | mutual GMD | self-GMD, with $r''$ |
+| Capacitance | mutual GMD | with the real $r$ |
+
+So self-GMD belongs to the **inductance**. Option **(B)**.
+
+### Why not the others
+- **(C) both** would be right for the **mutual** GMD. This is the trap: read "self" carefully.
+- **(A) capacitance** uses the real radius.
+- **(D) resistance** depends on the area and the length, not on distances.
+
+```remember
+**Self**-GMD: inductance only. **Mutual** GMD: both. Reason: magnetic flux goes inside the copper, the electric field does not.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-97', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The term ''self-GMD'' is used to calculate'), stem_md = 'The term ''self-GMD'' is used to calculate
-', solution_md = '**Idea:** Self-GMD (GMR) includes the **internal flux** linkage of the conductor ($r'' = 0.7788r$).
+', solution_md = '**Answer: (B) inductance.**
 
-**Steps:** Internal flux matters only for **inductance**. For capacitance the electric field is outside the conductor, so the actual radius $r$ is used.
+### The idea
+For one round wire the inductance formula has the radius in it. But real conductors are made of many strands, or of two or four wires side by side (a bundle). What is the "radius" of such a thing?
 
-**Trap:** Mutual GMD is used for both.
+Engineers use an **average distance**. Take the distances from every strand to every other strand, and also to itself, and take their geometric mean. This number is the **self-GMD** (self geometric mean distance), also called **GMR**. The bundle then behaves like one hollow tube of this radius.
 
-**Also remember:** bundled conductors reduce inductance and raise capacitance.
+```formula
+$$L = 2 \times 10^{-7}\ln\frac{D_m}{D_s}$$
+$D_m$ = mutual GMD (distance **between** phases)
+
+$D_s$ = **self-GMD** (average "radius" of one conductor)
+```
+
+### Why not for capacitance?
+The distance of a strand "to itself" is the key point. In the inductance it is $r'' = 0.7788r$. The factor 0.7788 is there because there is magnetic flux **inside** the copper.
+
+Capacitance is about **charge**. Charge sits only on the **surface** of a conductor. Inside there is no electric field at all. So there is nothing inside to correct, and the **real** radius $r$ is used.
+
+![Magnetic flux is inside too, the electric field is not](fig:sol-aephe-2024-97)
+
+| | Between phases | Of the conductor |
+|---|---|---|
+| Inductance | mutual GMD | self-GMD, with $r''$ |
+| Capacitance | mutual GMD | with the real $r$ |
+
+So self-GMD belongs to the **inductance**. Option **(B)**.
+
+### Why not the others
+- **(C) both** would be right for the **mutual** GMD. This is the trap: read "self" carefully.
+- **(A) capacitance** uses the real radius.
+- **(D) resistance** depends on the area and the length, not on distances.
+
+```remember
+**Self**-GMD: inductance only. **Mutual** GMD: both. Reason: magnetic flux goes inside the copper, the electric field does not.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-97', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '97', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25904,6 +27126,35 @@ Self distance $= 0.7788r$, touching strands $= 2r$, then the geometric mean. For
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both capacitance and inductance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-97', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="115.0" cy="80.0" r="42.0" stroke="#d9822b" stroke-width="2.4" fill="#d9822b" fill-opacity="0.2"/>
+<circle cx="325.0" cy="80.0" r="42.0" stroke="#d9822b" stroke-width="2.4" fill="#d9822b" fill-opacity="0.2"/>
+<circle cx="115.0" cy="80.0" r="14.0" stroke="#2f6bff" stroke-width="1.8" fill="none"/>
+<circle cx="115.0" cy="80.0" r="27.0" stroke="#2f6bff" stroke-width="1.8" fill="none"/>
+<circle cx="115.0" cy="80.0" r="58.0" stroke="#2f6bff" stroke-width="1.8" fill="none"/>
+<line x1="367.0" y1="80.0" x2="384.0" y2="80.0" stroke="#e5484d" stroke-width="2"/><polygon points="391.0,80.0 384.0,83.2 384.0,76.8" fill="#e5484d"/>
+<line x1="354.7" y1="50.3" x2="366.7" y2="38.3" stroke="#e5484d" stroke-width="2"/><polygon points="371.7,33.3 368.9,40.5 364.5,36.1" fill="#e5484d"/>
+<line x1="325.0" y1="38.0" x2="325.0" y2="21.0" stroke="#e5484d" stroke-width="2"/><polygon points="325.0,14.0 328.1,21.0 321.9,21.0" fill="#e5484d"/>
+<line x1="295.3" y1="50.3" x2="283.3" y2="38.3" stroke="#e5484d" stroke-width="2"/><polygon points="278.3,33.3 285.5,36.1 281.1,40.5" fill="#e5484d"/>
+<line x1="283.0" y1="80.0" x2="266.0" y2="80.0" stroke="#e5484d" stroke-width="2"/><polygon points="259.0,80.0 266.0,76.8 266.0,83.1" fill="#e5484d"/>
+<line x1="295.3" y1="109.7" x2="283.3" y2="121.7" stroke="#e5484d" stroke-width="2"/><polygon points="278.3,126.7 281.1,119.5 285.5,123.9" fill="#e5484d"/>
+<line x1="325.0" y1="122.0" x2="325.0" y2="139.0" stroke="#e5484d" stroke-width="2"/><polygon points="325.0,146.0 321.9,139.0 328.1,139.0" fill="#e5484d"/>
+<line x1="354.7" y1="109.7" x2="366.7" y2="121.7" stroke="#e5484d" stroke-width="2"/><polygon points="371.7,126.7 364.5,123.9 368.9,119.5" fill="#e5484d"/>
+<text x="356.5" y="67.3" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="338.3" y="48.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="312.3" y="48.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="293.7" y="66.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="293.5" y="92.7" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="311.7" y="111.3" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="337.7" y="111.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="356.3" y="93.3" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="325.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">empty</text>
+<text x="115.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">magnetic flux: inside too</text>
+<text x="325.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">charge: on the surface only</text>
+<text x="115.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">use 0.7788 r</text>
+<text x="325.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">use the real r</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps5-gmd');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -25919,23 +27170,73 @@ Self distance $= 0.7788r$, touching strands $= 2r$, then the geometric mean. For
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The inductance of a power transmission line increases with', 'The inductance of a power transmission line increases with
-', '**Idea:** $L \propto \ln\dfrac{D}{r''}$ (per unit length) × length.
+', '**Answer: (C) increase in spacing between the conductors.**
 
-**Steps:** Larger spacing $D$ → larger $L$ **(C)**. Larger diameter → smaller $L$; shorter line → smaller $L$; current does not change $L$.
+### The idea
+A current makes a magnetic field around its wire. **Inductance** tells how much magnetic flux is caught by the circuit for each ampere.
 
-**Trap:** Capacitance behaves the opposite way: it falls with spacing.
+A line has two wires, one going and one coming back. Between them there is a gap. The flux in this gap belongs to the circuit. So the wider the gap, the more flux is caught, and the larger the inductance.
 
-**Also remember:** $L\times C = \mu\varepsilon = 1/v^2$ for a lossless line.
+Think of the two wires as the two sides of a fishing net. Hold them wider apart, and you catch more fish.
+
+![The gap between the wires catches the flux](fig:sol-uto-2025-30)
+
+```formula
+$$L = 2 \times 10^{-7}\ln\frac{D}{r''} \text{ H/m} \quad (r'' = 0.7788\,r)$$
+for one conductor. $D$ is the spacing, $r$ the radius.
+```
+
+Why a logarithm? The field gets weaker as $\dfrac1x$ away from the wire. Adding up $\dfrac1x$ from the wire to the distance $D$ gives $\ln$.
+
+### This question: test each option with the formula
+- **(C) larger spacing:** $D$ up → $\ln\dfrac{D}{r''}$ up → $L$ **up** ✓
+- **(B) larger diameter:** $r''$ up → $\dfrac{D}{r''}$ down → $L$ **down** ✗
+- **(A) shorter line:** the formula is per metre. Fewer metres, less $L$ ✗
+- **(D) more current:** there is no current in the formula. Double the current gives double the flux, but $L$ is flux **per ampere**. It stays the same ✗
+
+### Its twin, the capacitance
+$C = \dfrac{2\pi\varepsilon_0}{\ln(D/r)}$. Here the logarithm is **below**. So everything is the other way round: wider spacing makes $C$ smaller.
+
+```remember
+Wider spacing: $L$ up, $C$ down. Thicker wire (or bundle): $L$ down, $C$ up. Current: no effect.
+```
+
+**Asked before:** GATE EE 1992, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The inductance of a power transmission line increases with'), stem_md = 'The inductance of a power transmission line increases with
-', solution_md = '**Idea:** $L \propto \ln\dfrac{D}{r''}$ (per unit length) × length.
+', solution_md = '**Answer: (C) increase in spacing between the conductors.**
 
-**Steps:** Larger spacing $D$ → larger $L$ **(C)**. Larger diameter → smaller $L$; shorter line → smaller $L$; current does not change $L$.
+### The idea
+A current makes a magnetic field around its wire. **Inductance** tells how much magnetic flux is caught by the circuit for each ampere.
 
-**Trap:** Capacitance behaves the opposite way: it falls with spacing.
+A line has two wires, one going and one coming back. Between them there is a gap. The flux in this gap belongs to the circuit. So the wider the gap, the more flux is caught, and the larger the inductance.
 
-**Also remember:** $L\times C = \mu\varepsilon = 1/v^2$ for a lossless line.
+Think of the two wires as the two sides of a fishing net. Hold them wider apart, and you catch more fish.
+
+![The gap between the wires catches the flux](fig:sol-uto-2025-30)
+
+```formula
+$$L = 2 \times 10^{-7}\ln\frac{D}{r''} \text{ H/m} \quad (r'' = 0.7788\,r)$$
+for one conductor. $D$ is the spacing, $r$ the radius.
+```
+
+Why a logarithm? The field gets weaker as $\dfrac1x$ away from the wire. Adding up $\dfrac1x$ from the wire to the distance $D$ gives $\ln$.
+
+### This question: test each option with the formula
+- **(C) larger spacing:** $D$ up → $\ln\dfrac{D}{r''}$ up → $L$ **up** ✓
+- **(B) larger diameter:** $r''$ up → $\dfrac{D}{r''}$ down → $L$ **down** ✗
+- **(A) shorter line:** the formula is per metre. Fewer metres, less $L$ ✗
+- **(D) more current:** there is no current in the formula. Double the current gives double the flux, but $L$ is flux **per ampere**. It stays the same ✗
+
+### Its twin, the capacitance
+$C = \dfrac{2\pi\varepsilon_0}{\ln(D/r)}$. Here the logarithm is **below**. So everything is the other way round: wider spacing makes $C$ smaller.
+
+```remember
+Wider spacing: $L$ up, $C$ down. Thicker wire (or bundle): $L$ down, $C$ up. Current: no effect.
+```
+
+**Asked before:** GATE EE 1992, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25947,6 +27248,27 @@ Self distance $= 0.7788r$, touching strands $= 2r$, then the geometric mean. For
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'increase in spacing between the conductors', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increase in load current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-30', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 145">
+<circle cx="40.0" cy="45.0" r="9.0" stroke="currentColor" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="135.0" cy="45.0" r="9.0" stroke="currentColor" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<line x1="59.0" y1="69.0" x2="59.0" y2="28.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="59.0,21.0 62.1,28.0 55.9,28.0" fill="#2f6bff"/>
+<line x1="78.0" y1="69.0" x2="78.0" y2="28.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="78.0,21.0 81.2,28.0 74.8,28.0" fill="#2f6bff"/>
+<line x1="97.0" y1="69.0" x2="97.0" y2="28.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="97.0,21.0 100.2,28.0 93.8,28.0" fill="#2f6bff"/>
+<line x1="116.0" y1="69.0" x2="116.0" y2="28.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="116.0,21.0 119.2,28.0 112.8,28.0" fill="#2f6bff"/>
+<text x="87.5" y="89.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">close: little flux</text>
+<circle cx="225.0" cy="45.0" r="9.0" stroke="currentColor" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="405.0" cy="45.0" r="9.0" stroke="currentColor" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<line x1="247.5" y1="69.0" x2="247.5" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="247.5,21.0 250.7,28.0 244.3,28.0" fill="#e5484d"/>
+<line x1="270.0" y1="69.0" x2="270.0" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="270.0,21.0 273.1,28.0 266.9,28.0" fill="#e5484d"/>
+<line x1="292.5" y1="69.0" x2="292.5" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="292.5,21.0 295.6,28.0 289.4,28.0" fill="#e5484d"/>
+<line x1="315.0" y1="69.0" x2="315.0" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="315.0,21.0 318.1,28.0 311.9,28.0" fill="#e5484d"/>
+<line x1="337.5" y1="69.0" x2="337.5" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="337.5,21.0 340.6,28.0 334.4,28.0" fill="#e5484d"/>
+<line x1="360.0" y1="69.0" x2="360.0" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="360.0,21.0 363.1,28.0 356.9,28.0" fill="#e5484d"/>
+<line x1="382.5" y1="69.0" x2="382.5" y2="28.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="382.5,21.0 385.6,28.0 379.4,28.0" fill="#e5484d"/>
+<text x="315.0" y="89.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">wide apart: more flux</text>
+<text x="220.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the two wires are the edges of a net for flux</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps5-inductance');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29067,17 +30389,51 @@ Considering that there is no shunt inductor connected to any of the buses, which
 $$\frac{dF_1}{dP_1} = 20 + 0.1P_1, \qquad \frac{dF_2}{dP_2} = 16 + 0.2P_2$$
 
 For economic operation, the generations $P_1$ and $P_2$ should be
-', '**Idea:** for least cost (losses neglected), both units run at the **same incremental cost** λ, and together they meet the load.
+', '**Answer: (D) $P_1 = 120$ MW, $P_2 = 80$ MW.**
 
-**Steps:**
-1. $P_2 = 200 - P_1$.
-2. $20 + 0.1P_1 = 16 + 0.2(200 - P_1) = 56 - 0.2P_1$.
-3. $0.3P_1 = 36$, so $P_1 = 120$ MW and $P_2 = 80$ MW **(D)**.
-4. Check: λ = 20 + 12 = 32 and 16 + 16 = 32. Same, so it is right.
+### The idea
+Two generators share a load. Each has an **incremental cost**: the price of its next megawatt. It rises with the output.
 
-**Trap:** (B) is the same pair swapped. The unit with the flatter curve (0.1 against 0.2) takes the larger share, so $P_1$ must be the bigger one.
+If the next MW is cheaper in unit 1 than in unit 2, move one MW from 2 to 1 and save money. Go on until both prices are **equal**. Then nothing more can be saved.
 
-**Also remember:** this is GATE EE 2021 Q10 with new numbers (40 + 0.2P₁, 32 + 0.4P₂, 260 MW there).
+```formula
+$$\frac{dF_1}{dP_1} = \frac{dF_2}{dP_2} = \lambda$$
+and $\quad P_1 + P_2 = \text{load}$
+```
+
+Two equations, two unknowns.
+
+### This question, step by step
+1. Equal incremental costs: $20 + 0.1P_1 = 16 + 0.2P_2$.
+2. Load: $P_2 = 200 - P_1$.
+3. Put it in: $20 + 0.1P_1 = 16 + 0.2(200 - P_1) = 56 - 0.2P_1$.
+4. $0.3P_1 = 36$, so $P_1 = 120$ MW.
+5. $P_2 = 200 - 120 = 80$ MW. Option **(D)**.
+
+**Check:** $20 + 0.1 \times 120 = 32$ and $16 + 0.2 \times 80 = 32$ ✓. The next MW costs ₹ 32 in both.
+
+![Both units run at the same height of 32](fig:sol-apgcl-2023-43)
+
+### The quick way
+Do not solve. **Test the options.** Put each pair in and see if the two costs are equal:
+
+| Option | Unit 1 | Unit 2 |
+|---|---|---|
+| (A) 100, 100 | 30 | 36 |
+| (B) 80, 120 | 28 | 40 |
+| (C) 200, 0 | 40 | 16 |
+| **(D) 120, 80** | **32** | **32** |
+
+### Why not the others
+- **(B)** is the right pair, exchanged. This is the trap. The unit whose cost rises **slowly** (0.1) must take the **larger** share.
+- **(A)** shares equally, which ignores the cost.
+- **(C)** looks tempting, because unit 1 rises slowly. But its last MW then costs 40, while unit 2 would give one for 16.
+
+```remember
+Equal incremental cost, then add up to the load. In the exam: test the options.
+```
+
+**Asked before:** GATE EE 2021 has the same question with other numbers.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The incremental cost characteristics of two generators delivering 200 MW are as follows: $$\frac{dF1}{dP1} = 20 + 0.1P1, \qquad \frac{dF2}{dP2} = 16 +...'), stem_md = 'The incremental cost characteristics of two generators delivering 200 MW are as follows:
@@ -29085,17 +30441,51 @@ For economic operation, the generations $P_1$ and $P_2$ should be
 $$\frac{dF_1}{dP_1} = 20 + 0.1P_1, \qquad \frac{dF_2}{dP_2} = 16 + 0.2P_2$$
 
 For economic operation, the generations $P_1$ and $P_2$ should be
-', solution_md = '**Idea:** for least cost (losses neglected), both units run at the **same incremental cost** λ, and together they meet the load.
+', solution_md = '**Answer: (D) $P_1 = 120$ MW, $P_2 = 80$ MW.**
 
-**Steps:**
-1. $P_2 = 200 - P_1$.
-2. $20 + 0.1P_1 = 16 + 0.2(200 - P_1) = 56 - 0.2P_1$.
-3. $0.3P_1 = 36$, so $P_1 = 120$ MW and $P_2 = 80$ MW **(D)**.
-4. Check: λ = 20 + 12 = 32 and 16 + 16 = 32. Same, so it is right.
+### The idea
+Two generators share a load. Each has an **incremental cost**: the price of its next megawatt. It rises with the output.
 
-**Trap:** (B) is the same pair swapped. The unit with the flatter curve (0.1 against 0.2) takes the larger share, so $P_1$ must be the bigger one.
+If the next MW is cheaper in unit 1 than in unit 2, move one MW from 2 to 1 and save money. Go on until both prices are **equal**. Then nothing more can be saved.
 
-**Also remember:** this is GATE EE 2021 Q10 with new numbers (40 + 0.2P₁, 32 + 0.4P₂, 260 MW there).
+```formula
+$$\frac{dF_1}{dP_1} = \frac{dF_2}{dP_2} = \lambda$$
+and $\quad P_1 + P_2 = \text{load}$
+```
+
+Two equations, two unknowns.
+
+### This question, step by step
+1. Equal incremental costs: $20 + 0.1P_1 = 16 + 0.2P_2$.
+2. Load: $P_2 = 200 - P_1$.
+3. Put it in: $20 + 0.1P_1 = 16 + 0.2(200 - P_1) = 56 - 0.2P_1$.
+4. $0.3P_1 = 36$, so $P_1 = 120$ MW.
+5. $P_2 = 200 - 120 = 80$ MW. Option **(D)**.
+
+**Check:** $20 + 0.1 \times 120 = 32$ and $16 + 0.2 \times 80 = 32$ ✓. The next MW costs ₹ 32 in both.
+
+![Both units run at the same height of 32](fig:sol-apgcl-2023-43)
+
+### The quick way
+Do not solve. **Test the options.** Put each pair in and see if the two costs are equal:
+
+| Option | Unit 1 | Unit 2 |
+|---|---|---|
+| (A) 100, 100 | 30 | 36 |
+| (B) 80, 120 | 28 | 40 |
+| (C) 200, 0 | 40 | 16 |
+| **(D) 120, 80** | **32** | **32** |
+
+### Why not the others
+- **(B)** is the right pair, exchanged. This is the trap. The unit whose cost rises **slowly** (0.1) must take the **larger** share.
+- **(A)** shares equally, which ignores the cost.
+- **(C)** looks tempting, because unit 1 rises slowly. But its last MW then costs 40, while unit 2 would give one for 16.
+
+```remember
+Equal incremental cost, then add up to the load. In the exam: test the options.
+```
+
+**Asked before:** GATE EE 2021 has the same question with other numbers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '43', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29106,6 +30496,29 @@ For economic operation, the generations $P_1$ and $P_2$ should be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$P_1 = 200$ MW, $P_2 = 0$ MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$P_1 = 120$ MW, $P_2 = 80$ MW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-43', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="50.0" y1="155.0" x2="380.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.0,155.0 376.0,152.0 376.0,158.0" fill="currentColor"/>
+<line x1="50.0" y1="155.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">₹ per MWh</text>
+<polyline points="50.0,118.9 370.0,61.1" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="50.0,133.3 330.0,32.2" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="50.0" y1="75.6" x2="370.0" y2="75.6" stroke="#1f9d55" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="44.0" y="75.6" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">32</text>
+<circle cx="210.0" cy="75.6" r="5" fill="#e5484d"/>
+<line x1="210.0" y1="75.6" x2="210.0" y2="155.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="210.0" y1="152.0" x2="210.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="210.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">80</text>
+<circle cx="290.0" cy="75.6" r="5" fill="#2f6bff"/>
+<line x1="290.0" y1="75.6" x2="290.0" y2="155.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="290.0" y1="152.0" x2="290.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="290.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">120</text>
+<text x="250.0" y="46.7" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">unit 2</text>
+<text x="330.0" y="94.2" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">unit 1</text>
+<text x="44.0" y="118.9" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">20</text>
+<text x="44.0" y="135.1" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">16</text>
+<text x="210.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">80 + 120 = 200 MW, both at the same price</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29121,11 +30534,83 @@ For economic operation, the generations $P_1$ and $P_2$ should be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a two-plant system, the load is connected to plant 2. Then', 'In a two-plant system, the load is connected to plant 2. Then
-', '**Idea:** $P_L = B_{11}P_1^2 + 2B_{12}P_1P_2 + B_{22}P_2^2$. Plant 2''s power is used right at its own bus, so it causes no line loss: every term with $P_2$ must vanish, $B_{12} = B_{22} = 0$. Plant 1''s power travels down the line to the load, so $B_{11} \ne 0$ **(B)**.
+', '**Answer: (B) $B_{11}$ is non-zero, but $B_{12}$ and $B_{22}$ are zero.**
+
+### The idea
+The power lost in the lines of a two-plant system is written as
+
+```formula
+$$P_L = B_{11}P_1^2 + 2B_{12}P_1P_2 + B_{22}P_2^2$$
+The $B$''s are the **loss coefficients**. Each one says how much loss a plant (or a pair) causes.
+```
+
+Do not try to remember which one is zero. Look at the picture and ask: **who uses the line?**
+
+![Only plant 1 uses the line](fig:sol-aephe-2024-91)
+
+### This question, step by step
+The load stands right beside plant 2.
+
+1. Plant 2 gives its power to the load on the spot. Its power never travels. However much $P_2$ gives, it causes **no loss**.
+2. Plant 1 is far away. Its power must travel along the line. The loss is $I_1^2R$, and $I_1$ goes with $P_1$. So the loss is $B_{11}P_1^2$, **not zero**.
+3. So the whole loss depends only on $P_1$: $P_L = B_{11}P_1^2$.
+4. Every term that contains $P_2$ must be zero: $B_{12} = 0$ and $B_{22} = 0$. Option **(B)**.
+
+### What it means for sharing the load
+The next MW from plant 1 costs its fuel **and** some extra loss. So plant 1 gets a **penalty factor** bigger than 1:
+
+$$L_1 = \frac{1}{1 - \dfrac{\partial P_L}{\partial P_1}} = \frac{1}{1 - 2B_{11}P_1}$$
+
+For plant 2 the penalty factor is 1, because it causes no loss.
+
+### Why not the others
+- **(A) all zero** would mean a line without loss.
+- **(C)** keeps $B_{12}$. It would be non-zero only if both plants used a common piece of line.
+- **(D)** gives plant 2 a loss, though its power does not travel.
+
+```remember
+The plant **at the load** causes no loss: all its $B$''s are zero, and its penalty factor is 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a two-plant system, the load is connected to plant 2. Then'), stem_md = 'In a two-plant system, the load is connected to plant 2. Then
-', solution_md = '**Idea:** $P_L = B_{11}P_1^2 + 2B_{12}P_1P_2 + B_{22}P_2^2$. Plant 2''s power is used right at its own bus, so it causes no line loss: every term with $P_2$ must vanish, $B_{12} = B_{22} = 0$. Plant 1''s power travels down the line to the load, so $B_{11} \ne 0$ **(B)**.
+', solution_md = '**Answer: (B) $B_{11}$ is non-zero, but $B_{12}$ and $B_{22}$ are zero.**
+
+### The idea
+The power lost in the lines of a two-plant system is written as
+
+```formula
+$$P_L = B_{11}P_1^2 + 2B_{12}P_1P_2 + B_{22}P_2^2$$
+The $B$''s are the **loss coefficients**. Each one says how much loss a plant (or a pair) causes.
+```
+
+Do not try to remember which one is zero. Look at the picture and ask: **who uses the line?**
+
+![Only plant 1 uses the line](fig:sol-aephe-2024-91)
+
+### This question, step by step
+The load stands right beside plant 2.
+
+1. Plant 2 gives its power to the load on the spot. Its power never travels. However much $P_2$ gives, it causes **no loss**.
+2. Plant 1 is far away. Its power must travel along the line. The loss is $I_1^2R$, and $I_1$ goes with $P_1$. So the loss is $B_{11}P_1^2$, **not zero**.
+3. So the whole loss depends only on $P_1$: $P_L = B_{11}P_1^2$.
+4. Every term that contains $P_2$ must be zero: $B_{12} = 0$ and $B_{22} = 0$. Option **(B)**.
+
+### What it means for sharing the load
+The next MW from plant 1 costs its fuel **and** some extra loss. So plant 1 gets a **penalty factor** bigger than 1:
+
+$$L_1 = \frac{1}{1 - \dfrac{\partial P_L}{\partial P_1}} = \frac{1}{1 - 2B_{11}P_1}$$
+
+For plant 2 the penalty factor is 1, because it causes no loss.
+
+### Why not the others
+- **(A) all zero** would mean a line without loss.
+- **(C)** keeps $B_{12}$. It would be non-zero only if both plants used a common piece of line.
+- **(D)** gives plant 2 a loss, though its power does not travel.
+
+```remember
+The plant **at the load** causes no loss: all its $B$''s are zero, and its penalty factor is 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '91', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29136,6 +30621,27 @@ For economic operation, the generations $P_1$ and $P_2$ should be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'loss coefficients $B_{11}$ and $B_{12}$ are non-zero but $B_{22}$ is zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'loss coefficients $B_{11}$ and $B_{22}$ are non-zero but $B_{12}$ is zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-91', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<circle cx="55.0" cy="65.0" r="24.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="55.0" y="65.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<line x1="79.0" y1="65.0" x2="115.0" y2="65.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="115.0,65.0 123.3,71.0 131.7,59.0 140.0,71.0 148.3,59.0 156.7,71.0 165.0,59.0 173.3,71.0 181.7,59.0 190.0,71.0 198.3,59.0 206.7,71.0 215.0,65.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="215.0" y1="65.0" x2="290.0" y2="65.0" stroke="currentColor" stroke-width="2"/>
+<line x1="230.0" y1="65.0" x2="263.0" y2="65.0" stroke="#2f6bff" stroke-width="2.8"/><polygon points="272.0,65.0 263.0,69.0 263.0,61.0" fill="#2f6bff"/>
+<line x1="290.0" y1="30.0" x2="290.0" y2="105.0" stroke="currentColor" stroke-width="5"/>
+<circle cx="335.0" cy="40.0" r="24.0" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="335.0" y="40.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2</text>
+<line x1="290.0" y1="40.0" x2="311.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="92.0" x2="341.0" y2="92.0" stroke="currentColor" stroke-width="2.4"/><polygon points="350.0,92.0 341.0,96.0 341.0,88.0" fill="currentColor"/>
+<text x="358.0" y="92.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">load</text>
+<text x="165.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">the line: loss here</text>
+<text x="165.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">only P₁ passes</text>
+<text x="55.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">plant 1</text>
+<text x="366.0" y="34.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">plant 2,</text>
+<text x="366.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">at the load</text>
+<text x="220.0" y="145.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">loss = B₁₁P₁², nothing with P₂</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29151,19 +30657,81 @@ For economic operation, the generations $P_1$ and $P_2$ should be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The powers generated by two plants are $P1 = 50$ MW and $P2 = 40$ MW. If the loss coefficients are $B{11} = 0.001$, $B{22} = 0.0025$, $B{12} = -0.0005$,...', 'The powers generated by two plants are $P_1 = 50$ MW and $P_2 = 40$ MW. If the loss coefficients are $B_{11} = 0.001$, $B_{22} = 0.0025$, $B_{12} = -0.0005$, then the power loss will be
-', '**Idea:** $P_L = B_{11}P_1^2 + 2B_{12}P_1P_2 + B_{22}P_2^2$ (in MW, with B in MW$^{-1}$).
+', '**Answer: (B) 4.5 MW.**
 
-**Steps:** $0.001 \times 2500 + 2(-0.0005)(50)(40) + 0.0025 \times 1600 = 2.5 - 2 + 4 = 4.5$ MW **(B)**.
+### The idea
+When power travels, the wires get warm: $I^2R$ is lost. The current goes with the power, so the loss goes with the **square** of the power.
 
-**Trap:** using $B_{12}$ once instead of twice gives 5.5 MW (A).
+With two power stations it is more interesting. Their currents may share some lines. If you double both powers, the loss becomes four times. So the loss must be made of squares and products of $P_1$ and $P_2$:
+
+```formula
+$$P_L = B_{11}P_1^2 + 2B_{12}P_1P_2 + B_{22}P_2^2$$
+$B_{11}$, $B_{12}$, $B_{22}$ are the **loss coefficients** (unit: 1/MW).
+```
+
+It has the same shape as $(x + y)^2 = x^2 + 2xy + y^2$. And that is where the **2** comes from: $P_1P_2$ and $P_2P_1$ both appear.
+
+- $B_{11}P_1^2$: loss made by station 1 alone.
+- $B_{22}P_2^2$: loss made by station 2 alone.
+- $2B_{12}P_1P_2$: the effect on the **shared** lines. It is **negative** if the two currents flow against each other there and partly cancel.
+
+### This question, step by step
+1. $B_{11}P_1^2 = 0.001 \times 50^2 = 0.001 \times 2500 = 2.5$ MW.
+2. $B_{22}P_2^2 = 0.0025 \times 40^2 = 0.0025 \times 1600 = 4.0$ MW.
+3. $2B_{12}P_1P_2 = 2 \times (-0.0005) \times 50 \times 40 = -2.0$ MW.
+4. $P_L = 2.5 + 4.0 - 2.0 = 4.5$ MW. Option **(B)**.
+
+![Three parts of the loss](fig:sol-aephe-2024-94)
+
+### Why not the others
+- **(A) 5.5 MW:** the factor 2 was forgotten: $2.5 + 4 - 1$. This is the main trap.
+- **(D) 8.5 MW:** the minus sign was lost: $2.5 + 4 + 2$.
+- **(C) 6.5 MW:** the middle term was left out: $2.5 + 4$.
+
+Each wrong option is one careless slip. So write the three terms one below the other.
+
+```remember
+Think of $(x + y)^2$: the middle term has a **2**. Watch the sign of $B_{12}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The powers generated by two plants are $P1 = 50$ MW and $P2 = 40$ MW. If the loss coefficients are $B{11} = 0.001$, $B{22} = 0.0025$, $B{12} = -0.0005$,...'), stem_md = 'The powers generated by two plants are $P_1 = 50$ MW and $P_2 = 40$ MW. If the loss coefficients are $B_{11} = 0.001$, $B_{22} = 0.0025$, $B_{12} = -0.0005$, then the power loss will be
-', solution_md = '**Idea:** $P_L = B_{11}P_1^2 + 2B_{12}P_1P_2 + B_{22}P_2^2$ (in MW, with B in MW$^{-1}$).
+', solution_md = '**Answer: (B) 4.5 MW.**
 
-**Steps:** $0.001 \times 2500 + 2(-0.0005)(50)(40) + 0.0025 \times 1600 = 2.5 - 2 + 4 = 4.5$ MW **(B)**.
+### The idea
+When power travels, the wires get warm: $I^2R$ is lost. The current goes with the power, so the loss goes with the **square** of the power.
 
-**Trap:** using $B_{12}$ once instead of twice gives 5.5 MW (A).
+With two power stations it is more interesting. Their currents may share some lines. If you double both powers, the loss becomes four times. So the loss must be made of squares and products of $P_1$ and $P_2$:
+
+```formula
+$$P_L = B_{11}P_1^2 + 2B_{12}P_1P_2 + B_{22}P_2^2$$
+$B_{11}$, $B_{12}$, $B_{22}$ are the **loss coefficients** (unit: 1/MW).
+```
+
+It has the same shape as $(x + y)^2 = x^2 + 2xy + y^2$. And that is where the **2** comes from: $P_1P_2$ and $P_2P_1$ both appear.
+
+- $B_{11}P_1^2$: loss made by station 1 alone.
+- $B_{22}P_2^2$: loss made by station 2 alone.
+- $2B_{12}P_1P_2$: the effect on the **shared** lines. It is **negative** if the two currents flow against each other there and partly cancel.
+
+### This question, step by step
+1. $B_{11}P_1^2 = 0.001 \times 50^2 = 0.001 \times 2500 = 2.5$ MW.
+2. $B_{22}P_2^2 = 0.0025 \times 40^2 = 0.0025 \times 1600 = 4.0$ MW.
+3. $2B_{12}P_1P_2 = 2 \times (-0.0005) \times 50 \times 40 = -2.0$ MW.
+4. $P_L = 2.5 + 4.0 - 2.0 = 4.5$ MW. Option **(B)**.
+
+![Three parts of the loss](fig:sol-aephe-2024-94)
+
+### Why not the others
+- **(A) 5.5 MW:** the factor 2 was forgotten: $2.5 + 4 - 1$. This is the main trap.
+- **(D) 8.5 MW:** the minus sign was lost: $2.5 + 4 + 2$.
+- **(C) 6.5 MW:** the middle term was left out: $2.5 + 4$.
+
+Each wrong option is one careless slip. So write the three terms one below the other.
+
+```remember
+Think of $(x + y)^2$: the middle term has a **2**. Watch the sign of $B_{12}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '94', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29174,6 +30742,20 @@ For economic operation, the generations $P_1$ and $P_2$ should be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6.5 MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '8.5 MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-94', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<rect x="150.0" y="12.0" width="110.0" height="26.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="142.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">plant 1 alone</text>
+<text x="268.0" y="25.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">+2.5 MW</text>
+<rect x="150.0" y="47.0" width="176.0" height="26.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="142.0" y="60.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">plant 2 alone</text>
+<text x="334.0" y="60.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">+4.0 MW</text>
+<rect x="150.0" y="82.0" width="88.0" height="26.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="142.0" y="95.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">shared line</text>
+<text x="246.0" y="95.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−2.0 MW</text>
+<line x1="60.0" y1="116.0" x2="400.0" y2="116.0" stroke="currentColor" stroke-width="1.4"/>
+<text x="220.0" y="140.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">loss = 2.5 + 4.0 − 2.0 = 4.5 MW</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29189,15 +30771,75 @@ For economic operation, the generations $P_1$ and $P_2$ should be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Economic operation of power system is carried out on the basis of', 'Economic operation of power system is carried out on the basis of
-', '**Idea:** if one unit''s extra MW costs less than another''s, move load to it. The total cost is least when every unit''s incremental cost $dC/dP$ is the same **(A)** (losses neglected).
+', '**Answer: (A) equal incremental fuel cost.**
 
-**Trap:** the equal area criterion (B) is for transient stability.
+### The idea
+Suppose two shops sell rice. You must buy 10 kg in all. In both shops the price of each **further** kilo rises, the more you buy. How do you spend the least?
+
+Do not ask "which shop is cheaper on average?" Ask: "Where is the **next** kilo cheaper?" Buy it there. Go on like this. You stop moving when the next kilo costs the **same** in both shops.
+
+Power stations are the same. The cost of the next megawatt is called the **incremental cost**:
+
+$$\lambda = \frac{dF}{dP}$$
+
+$F$ is the fuel cost per hour, $P$ the output.
+
+![Move load from the dear unit to the cheap one until both are equal](fig:sol-aephe-2024-95)
+
+### Why it must be equal
+Say unit 1 has an incremental cost of ₹ 30 and unit 2 of ₹ 20. Take 1 MW away from unit 1 (you save 30) and give it to unit 2 (you pay 20). The load is the same, and you gain ₹ 10 every hour. As long as the two are different, such a gain is possible. When they are **equal**, no change can help. That is the least cost.
+
+```formula
+$$\frac{dF_1}{dP_1} = \frac{dF_2}{dP_2} = \lambda$$
+(losses in the lines neglected)
+```
+
+Option **(A)**.
+
+### Why not the others
+- **(C) equal fuel cost:** the total bill of each unit need not be equal. A big unit has a big bill. This is the trap: "incremental" is the word that matters.
+- **(D) equal power:** that treats a good unit and a bad unit alike.
+- **(B) equal area criterion** belongs to another chapter: **stability** of a generator after a fault. It sounds alike.
+
+```remember
+Least total cost ↔ equal **incremental** cost, the cost of the **next** MW.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Economic operation of power system is carried out on the basis of'), stem_md = 'Economic operation of power system is carried out on the basis of
-', solution_md = '**Idea:** if one unit''s extra MW costs less than another''s, move load to it. The total cost is least when every unit''s incremental cost $dC/dP$ is the same **(A)** (losses neglected).
+', solution_md = '**Answer: (A) equal incremental fuel cost.**
 
-**Trap:** the equal area criterion (B) is for transient stability.
+### The idea
+Suppose two shops sell rice. You must buy 10 kg in all. In both shops the price of each **further** kilo rises, the more you buy. How do you spend the least?
+
+Do not ask "which shop is cheaper on average?" Ask: "Where is the **next** kilo cheaper?" Buy it there. Go on like this. You stop moving when the next kilo costs the **same** in both shops.
+
+Power stations are the same. The cost of the next megawatt is called the **incremental cost**:
+
+$$\lambda = \frac{dF}{dP}$$
+
+$F$ is the fuel cost per hour, $P$ the output.
+
+![Move load from the dear unit to the cheap one until both are equal](fig:sol-aephe-2024-95)
+
+### Why it must be equal
+Say unit 1 has an incremental cost of ₹ 30 and unit 2 of ₹ 20. Take 1 MW away from unit 1 (you save 30) and give it to unit 2 (you pay 20). The load is the same, and you gain ₹ 10 every hour. As long as the two are different, such a gain is possible. When they are **equal**, no change can help. That is the least cost.
+
+```formula
+$$\frac{dF_1}{dP_1} = \frac{dF_2}{dP_2} = \lambda$$
+(losses in the lines neglected)
+```
+
+Option **(A)**.
+
+### Why not the others
+- **(C) equal fuel cost:** the total bill of each unit need not be equal. A big unit has a big bill. This is the trap: "incremental" is the word that matters.
+- **(D) equal power:** that treats a good unit and a bad unit alike.
+- **(B) equal area criterion** belongs to another chapter: **stability** of a generator after a fault. It sounds alike.
+
+```remember
+Least total cost ↔ equal **incremental** cost, the cost of the **next** MW.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29208,6 +30850,27 @@ For economic operation, the generations $P_1$ and $P_2$ should be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'equal fuel cost', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'all units sharing equal power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-95', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<rect x="45.0" y="55.0" width="55.0" height="90.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="72.5" y="43.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">₹ 30</text>
+<text x="72.5" y="159.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit 1</text>
+<rect x="120.0" y="85.0" width="55.0" height="60.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="147.5" y="73.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">₹ 20</text>
+<text x="147.5" y="159.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit 2</text>
+<text x="110.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">price of the next MW</text>
+<line x1="195.0" y1="100.0" x2="236.0" y2="100.0" stroke="#8a8f98" stroke-width="2.6"/><polygon points="245.0,100.0 236.0,104.0 236.0,96.0" fill="#8a8f98"/>
+<text x="220.0" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">move 1 MW</text>
+<text x="220.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">again, again</text>
+<rect x="270.0" y="70.0" width="55.0" height="75.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="297.5" y="58.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">₹ 25</text>
+<text x="297.5" y="159.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit 1</text>
+<rect x="345.0" y="70.0" width="55.0" height="75.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="372.5" y="58.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">₹ 25</text>
+<text x="372.5" y="159.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit 2</text>
+<text x="335.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">equal: nothing more to save</text>
+<text x="220.0" y="188.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">stop when both prices are the same</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29223,15 +30886,87 @@ For economic operation, the generations $P_1$ and $P_2$ should be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The cost function of a 50 MW generator is given by ($Pi$ is the generator loading) $F(Pi) = 225 + 53Pi + 0.02Pi^2$. When 100% loading is applied, the...', 'The cost function of a 50 MW generator is given by ($P_i$ is the generator loading) $F(P_i) = 225 + 53P_i + 0.02P_i^2$. When 100% loading is applied, the incremental fuel cost will be
-', '**Idea:** incremental cost $= \dfrac{dF}{dP} = 53 + 0.04P_i$, in rupees per MWh.
+', '**Answer: (A) ₹ 55/MWh.**
 
-**Steps:** at full load $P_i = 50$ MW: $53 + 2 = 55$ ₹/MWh **(A)**.
+### The idea
+The **cost function** $F(P)$ tells how much money the fuel costs in one hour if the generator gives $P$ megawatts. It has three parts:
+
+$$F = 225 + 53P + 0.02P^2$$
+
+- **225:** paid even when no power is given. It keeps the boiler warm.
+- **$53P$:** each MW costs about ₹ 53.
+- **$0.02P^2$:** the machine becomes less efficient when it is pushed. So each further MW costs a little more.
+
+The **incremental fuel cost** is the price of the **next** megawatt. That is the slope of the curve:
+
+```formula
+$$\text{IC} = \frac{dF}{dP}$$
+For $F = a + bP + cP^2$: $\quad \text{IC} = b + 2cP$
+```
+
+![The incremental cost is the slope of the cost curve](fig:sol-forest-2025-61)
+
+### This question, step by step
+1. Differentiate: the 225 disappears, $53P$ gives 53, $0.02P^2$ gives $0.04P$.
+2. IC $= 53 + 0.04P$.
+3. 100% loading of a 50 MW machine: $P = 50$ MW.
+4. IC $= 53 + 0.04 \times 50 = 53 + 2 = 55$.
+
+### The unit
+$F$ is in ₹ per **hour**. $P$ is in **MW**. So $\dfrac{dF}{dP}$ is in (₹ per hour) per MW, that is **₹ per MWh**. In words: "rupees for one megawatt-hour of energy".
+
+So **₹ 55/MWh**, option **(A)**.
+
+### Why not the others
+- **(B) ₹ 55/MW:** right number, wrong unit. This is the trap of this question. Energy is sold in MWh, not in MW.
+- **(C), (D) 33** is a wrong number.
+- 54 would come from forgetting the 2 in $2cP$.
+
+```remember
+IC $= b + 2cP$, always in ₹/**MWh**. The constant $a$ never matters.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The cost function of a 50 MW generator is given by ($Pi$ is the generator loading) $F(Pi) = 225 + 53Pi + 0.02Pi^2$. When 100% loading is applied, the...'), stem_md = 'The cost function of a 50 MW generator is given by ($P_i$ is the generator loading) $F(P_i) = 225 + 53P_i + 0.02P_i^2$. When 100% loading is applied, the incremental fuel cost will be
-', solution_md = '**Idea:** incremental cost $= \dfrac{dF}{dP} = 53 + 0.04P_i$, in rupees per MWh.
+', solution_md = '**Answer: (A) ₹ 55/MWh.**
 
-**Steps:** at full load $P_i = 50$ MW: $53 + 2 = 55$ ₹/MWh **(A)**.
+### The idea
+The **cost function** $F(P)$ tells how much money the fuel costs in one hour if the generator gives $P$ megawatts. It has three parts:
+
+$$F = 225 + 53P + 0.02P^2$$
+
+- **225:** paid even when no power is given. It keeps the boiler warm.
+- **$53P$:** each MW costs about ₹ 53.
+- **$0.02P^2$:** the machine becomes less efficient when it is pushed. So each further MW costs a little more.
+
+The **incremental fuel cost** is the price of the **next** megawatt. That is the slope of the curve:
+
+```formula
+$$\text{IC} = \frac{dF}{dP}$$
+For $F = a + bP + cP^2$: $\quad \text{IC} = b + 2cP$
+```
+
+![The incremental cost is the slope of the cost curve](fig:sol-forest-2025-61)
+
+### This question, step by step
+1. Differentiate: the 225 disappears, $53P$ gives 53, $0.02P^2$ gives $0.04P$.
+2. IC $= 53 + 0.04P$.
+3. 100% loading of a 50 MW machine: $P = 50$ MW.
+4. IC $= 53 + 0.04 \times 50 = 53 + 2 = 55$.
+
+### The unit
+$F$ is in ₹ per **hour**. $P$ is in **MW**. So $\dfrac{dF}{dP}$ is in (₹ per hour) per MW, that is **₹ per MWh**. In words: "rupees for one megawatt-hour of energy".
+
+So **₹ 55/MWh**, option **(A)**.
+
+### Why not the others
+- **(B) ₹ 55/MW:** right number, wrong unit. This is the trap of this question. Energy is sold in MWh, not in MW.
+- **(C), (D) 33** is a wrong number.
+- 54 would come from forgetting the 2 in $2cP$.
+
+```remember
+IC $= b + 2cP$, always in ₹/**MWh**. The constant $a$ never matters.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29242,6 +30977,22 @@ For economic operation, the generations $P_1$ and $P_2$ should be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '₹33/MWh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '₹33/MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-61', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<line x1="50.0" y1="145.0" x2="360.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,145.0 356.0,142.0 356.0,148.0" fill="currentColor"/>
+<line x1="50.0" y1="145.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">cost per hour</text>
+<polyline points="50.0,132.5 52.5,132.2 55.0,131.8 57.5,131.5 60.0,131.2 62.5,130.8 65.0,130.5 67.5,130.1 70.0,129.7 72.5,129.3 75.0,129.0 77.5,128.6 80.0,128.2 82.5,127.7 85.0,127.3 87.5,126.9 90.0,126.5 92.5,126.0 95.0,125.6 97.5,125.1 100.0,124.7 102.5,124.2 105.0,123.7 107.5,123.2 110.0,122.7 112.5,122.2 115.0,121.7 117.5,121.2 120.0,120.6 122.5,120.1 125.0,119.6 127.5,119.0 130.0,118.5 132.5,117.9 135.0,117.3 137.5,116.7 140.0,116.1 142.5,115.5 145.0,114.9 147.5,114.3 150.0,113.7 152.5,113.1 155.0,112.4 157.5,111.8 160.0,111.1 162.5,110.5 165.0,109.8 167.5,109.1 170.0,108.4 172.5,107.7 175.0,107.0 177.5,106.3 180.0,105.6 182.5,104.9 185.0,104.2 187.5,103.4 190.0,102.7 192.5,101.9 195.0,101.2 197.5,100.4 200.0,99.6 202.5,98.8 205.0,98.0 207.5,97.2 210.0,96.4 212.5,95.6 215.0,94.8 217.5,93.9 220.0,93.1 222.5,92.2 225.0,91.4 227.5,90.5 230.0,89.7 232.5,88.8 235.0,87.9 237.5,87.0 240.0,86.1 242.5,85.2 245.0,84.3 247.5,83.3 250.0,82.4 252.5,81.4 255.0,80.5 257.5,79.5 260.0,78.6 262.5,77.6 265.0,76.6 267.5,75.6 270.0,74.6 272.5,73.6 275.0,72.6 277.5,71.6 280.0,70.6 282.5,69.5 285.0,68.5 287.5,67.4 290.0,66.4 292.5,65.3 295.0,64.2 297.5,63.1 300.0,62.0 302.5,60.9 305.0,59.8 307.5,58.7 310.0,57.6 312.5,56.5 315.0,55.3 317.5,54.2 320.0,53.0 322.5,51.9 325.0,50.7 327.5,49.5 330.0,48.3 332.5,47.1 335.0,45.9 337.5,44.7 340.0,43.5 342.5,42.3 345.0,41.1 347.5,39.8 350.0,38.6" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="190.0" y1="110.3" x2="350.0" y2="40.1" stroke="#e5484d" stroke-width="2.2"/>
+<circle cx="300.0" cy="62.0" r="5" fill="#e5484d"/>
+<line x1="300.0" y1="145.0" x2="300.0" y2="62.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="285.0" y="48.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">slope = 55</text>
+<line x1="300.0" y1="142.0" x2="300.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="300.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50 MW</text>
+<text x="58.0" y="107.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">225 at no load</text>
+<text x="200.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">slope = price of the next megawatt</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps10-eld');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -31590,29 +33341,79 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which is the main relay for protecting up to 90% of the transmission line length in the forward direction?', 'Which is the main relay for protecting up to 90% of the transmission line length in the forward direction?
-', '**Idea:** the first zone of a distance relay is set to cover 80 to 90% of the line, and the relay must trip only for faults in front of it (forward direction).
+', '**Answer: (B) Mho relay.**
 
-**Steps:**
-1. A distance relay measures $Z = V/I$ and trips when the fault is closer than its setting. Zone 1 reaches 80 to 90% of the line with no time delay.
-2. A plain impedance relay has a circle centred on the origin, so it also trips for faults behind it. It needs a separate directional unit.
-3. A mho relay''s circle passes through the origin, so it is **directional by itself**. That makes it the main relay for this job **(B)**.
+### The idea
+A long line needs a relay that can tell **how far away** the fault is. How can it know? It measures voltage and current at its own end and divides them:
 
-**Trap:** (D) is also a distance relay, but it is not directional on its own. (A) is used on short radial lines, and (C) carrier protection covers 100% of the line, not 90%.
+$$Z = \frac VI$$
 
-**Also remember:** mho = long lines (and it is least affected by power swings); reactance relay = short lines (arc resistance does not upset it); impedance relay = medium lines.
+A line has a fixed impedance per kilometre. So a small $Z$ means that the fault is near, a large $Z$ means that it is far. This is a **distance relay**. It trips if the measured $Z$ is smaller than its setting.
+
+**First design, the impedance relay:** trip if $Z$ is less than a set value. On the R-X plane this is a circle around the origin. **Its weakness:** the circle covers all sides. So it also trips for a fault **behind** the relay, on another line. It needs a second relay that tells the direction.
+
+**Better design, the mho relay:** shift the circle so that it **passes through the origin**. Now it covers only the forward side. One relay does both jobs, distance and direction.
+
+![The mho circle passes through the origin and covers only the forward side](fig:sol-aegcl-2023-37)
+
+### Why 80 to 90%, not 100%?
+The relay and its CTs have small errors. If it were set to 100%, it could trip for a fault just beyond the end, in the next line. So the instant zone stops at 80 to 90%:
+
+| Zone | Covers | Time |
+|---|---|---|
+| 1 | 80 to 90% of the line | at once |
+| 2 | about 120% | about 0.3 s |
+| 3 | beyond the next line | about 1 s |
+
+### This question
+"Up to 90% of the line" says: a distance relay, zone 1. "In the forward direction" says: directional by itself. Both together: **mho relay**, option **(B)**.
+
+### Why not the others
+- **(D) impedance relay:** a distance relay too, but it has no direction. This is the trap.
+- **(A) directional over-current relay** knows the direction, but not the distance. Its reach changes with the size of the source.
+- **(C) carrier current protection** compares both ends and covers **100%** of the line.
+
+```remember
+Long lines: **mho**. Medium: impedance. Short lines and earth faults: reactance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is the main relay for protecting up to 90% of the transmission line length in the forward direction?'), stem_md = 'Which is the main relay for protecting up to 90% of the transmission line length in the forward direction?
-', solution_md = '**Idea:** the first zone of a distance relay is set to cover 80 to 90% of the line, and the relay must trip only for faults in front of it (forward direction).
+', solution_md = '**Answer: (B) Mho relay.**
 
-**Steps:**
-1. A distance relay measures $Z = V/I$ and trips when the fault is closer than its setting. Zone 1 reaches 80 to 90% of the line with no time delay.
-2. A plain impedance relay has a circle centred on the origin, so it also trips for faults behind it. It needs a separate directional unit.
-3. A mho relay''s circle passes through the origin, so it is **directional by itself**. That makes it the main relay for this job **(B)**.
+### The idea
+A long line needs a relay that can tell **how far away** the fault is. How can it know? It measures voltage and current at its own end and divides them:
 
-**Trap:** (D) is also a distance relay, but it is not directional on its own. (A) is used on short radial lines, and (C) carrier protection covers 100% of the line, not 90%.
+$$Z = \frac VI$$
 
-**Also remember:** mho = long lines (and it is least affected by power swings); reactance relay = short lines (arc resistance does not upset it); impedance relay = medium lines.
+A line has a fixed impedance per kilometre. So a small $Z$ means that the fault is near, a large $Z$ means that it is far. This is a **distance relay**. It trips if the measured $Z$ is smaller than its setting.
+
+**First design, the impedance relay:** trip if $Z$ is less than a set value. On the R-X plane this is a circle around the origin. **Its weakness:** the circle covers all sides. So it also trips for a fault **behind** the relay, on another line. It needs a second relay that tells the direction.
+
+**Better design, the mho relay:** shift the circle so that it **passes through the origin**. Now it covers only the forward side. One relay does both jobs, distance and direction.
+
+![The mho circle passes through the origin and covers only the forward side](fig:sol-aegcl-2023-37)
+
+### Why 80 to 90%, not 100%?
+The relay and its CTs have small errors. If it were set to 100%, it could trip for a fault just beyond the end, in the next line. So the instant zone stops at 80 to 90%:
+
+| Zone | Covers | Time |
+|---|---|---|
+| 1 | 80 to 90% of the line | at once |
+| 2 | about 120% | about 0.3 s |
+| 3 | beyond the next line | about 1 s |
+
+### This question
+"Up to 90% of the line" says: a distance relay, zone 1. "In the forward direction" says: directional by itself. Both together: **mho relay**, option **(B)**.
+
+### Why not the others
+- **(D) impedance relay:** a distance relay too, but it has no direction. This is the trap.
+- **(A) directional over-current relay** knows the direction, but not the distance. Its reach changes with the size of the source.
+- **(C) carrier current protection** compares both ends and covers **100%** of the line.
+
+```remember
+Long lines: **mho**. Medium: impedance. Short lines and earth faults: reactance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '37', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31623,6 +33424,23 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Carrier current protective relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Impedance relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-37', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 215">
+<line x1="30.0" y1="170.0" x2="217.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><polygon points="225.0,170.0 217.0,173.6 217.0,166.4" fill="currentColor"/>
+<line x1="90.0" y1="195.0" x2="90.0" y2="16.0" stroke="currentColor" stroke-width="1.6"/><polygon points="90.0,8.0 93.6,16.0 86.4,16.0" fill="currentColor"/>
+<text x="232.0" y="170.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="76.0" y="14.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<circle cx="109.8" cy="96.6" r="76.0" stroke="#2f6bff" stroke-width="2.4" fill="#2f6bff" fill-opacity="0.08"/>
+<circle cx="104.3" cy="116.9" r="55.0" stroke="#d9822b" stroke-width="2.4" fill="#d9822b" fill-opacity="0.08"/>
+<circle cx="99.6" cy="134.3" r="37.0" stroke="#e5484d" stroke-width="2.4" fill="#e5484d" fill-opacity="0.08"/>
+<line x1="90.0" y1="170.0" x2="113.0" y2="84.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="90.0" cy="170.0" r="5" fill="currentColor"/>
+<text x="240.0" y="45.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">zone 3: back-up, slow</text>
+<text x="240.0" y="75.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">zone 2: 120%, delayed</text>
+<text x="240.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">zone 1: 80 to 90%, at once</text>
+<text x="240.0" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">black: the line itself</text>
+<text x="220.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">all circles start at the relay and look forward only</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-distance');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -31638,25 +33456,79 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Protection scheme used for loss of excitation of a very large generation unit feeding power into a grid employs', 'Protection scheme used for loss of excitation of a very large generation unit feeding power into a grid employs
-', '**Idea:** when a big generator loses its field, it keeps running as an induction generator and draws large reactive power from the grid. The impedance seen at its terminals moves into the fourth quadrant (negative reactance) of the R–X diagram.
+', '**Answer: (B) offset mho relay.**
 
-**Steps:**
-1. An **offset mho** relay is a circle placed below the origin on the −X axis. It catches exactly that moving impedance **(B)**.
-2. A percentage differential relay (D) is for internal winding faults, not for a lost field.
-3. Voltage and frequency (A, C) change too slowly and too little to be a reliable sign.
+### The idea
+A generator needs a **field current** in its rotor. It makes the magnet. What happens if the field circuit breaks by accident?
 
-**Also remember:** this is the same idea as GATE EE 2022 Q13: loss of field is detected with an offset mho relay.
+One would think the machine just stops giving power. But the turbine still pushes it. The machine runs a little faster than the grid and becomes an **induction generator**. An induction machine must borrow its magnetism from outside. So it still sends real power out, but it **takes a large reactive power from the grid**. The rotor gets hot, and the grid voltage falls. A big unit must be taken off in a few seconds.
+
+### How can a relay notice it?
+Measure $Z = \dfrac VI$ at the terminals.
+
+- **Normal:** the machine gives out $P$ and $Q$. The point lies in the first quadrant ($R$ and $X$ positive), far from the origin.
+- **Field lost:** it gives $P$ but **takes** $Q$. So $X$ becomes **negative**. The point wanders down, below the R axis, and stops at a value near the machine''s own reactance.
+
+![The impedance slides down into the circle](fig:sol-apdcl-2023-78)
+
+So put a trap just there: a circle in the lower half of the plane, that begins a little **below** the origin. A mho circle normally passes through the origin. This one is shifted down, **offset**. That is the **offset mho relay**. Option **(B)**.
+
+```formula
+Offset (top of the circle): $\quad \dfrac{X_d''}{2}$
+
+Diameter: $\quad X_d$
+```
+
+**Why the small gap at the top?** During a power swing, or a fault near the terminals, the point may pass close to the origin. The gap keeps the relay quiet then.
+
+### Why not the others
+- **(D) percentage differential relay:** it is for faults **inside** the windings. With a lost field, what goes in still comes out.
+- **(A) undervoltage relay:** the voltage falls, but it falls for many reasons. It is used at most as an addition.
+- **(C) underfrequency relay:** the grid is large, so its frequency hardly changes when one machine is ill.
+
+```remember
+Lost field → takes $Q$ → $X$ negative → **offset mho** circle below the origin.
+```
+
+**Asked before:** GATE EE 2022 asks the same idea.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Protection scheme used for loss of excitation of a very large generation unit feeding power into a grid employs'), stem_md = 'Protection scheme used for loss of excitation of a very large generation unit feeding power into a grid employs
-', solution_md = '**Idea:** when a big generator loses its field, it keeps running as an induction generator and draws large reactive power from the grid. The impedance seen at its terminals moves into the fourth quadrant (negative reactance) of the R–X diagram.
+', solution_md = '**Answer: (B) offset mho relay.**
 
-**Steps:**
-1. An **offset mho** relay is a circle placed below the origin on the −X axis. It catches exactly that moving impedance **(B)**.
-2. A percentage differential relay (D) is for internal winding faults, not for a lost field.
-3. Voltage and frequency (A, C) change too slowly and too little to be a reliable sign.
+### The idea
+A generator needs a **field current** in its rotor. It makes the magnet. What happens if the field circuit breaks by accident?
 
-**Also remember:** this is the same idea as GATE EE 2022 Q13: loss of field is detected with an offset mho relay.
+One would think the machine just stops giving power. But the turbine still pushes it. The machine runs a little faster than the grid and becomes an **induction generator**. An induction machine must borrow its magnetism from outside. So it still sends real power out, but it **takes a large reactive power from the grid**. The rotor gets hot, and the grid voltage falls. A big unit must be taken off in a few seconds.
+
+### How can a relay notice it?
+Measure $Z = \dfrac VI$ at the terminals.
+
+- **Normal:** the machine gives out $P$ and $Q$. The point lies in the first quadrant ($R$ and $X$ positive), far from the origin.
+- **Field lost:** it gives $P$ but **takes** $Q$. So $X$ becomes **negative**. The point wanders down, below the R axis, and stops at a value near the machine''s own reactance.
+
+![The impedance slides down into the circle](fig:sol-apdcl-2023-78)
+
+So put a trap just there: a circle in the lower half of the plane, that begins a little **below** the origin. A mho circle normally passes through the origin. This one is shifted down, **offset**. That is the **offset mho relay**. Option **(B)**.
+
+```formula
+Offset (top of the circle): $\quad \dfrac{X_d''}{2}$
+
+Diameter: $\quad X_d$
+```
+
+**Why the small gap at the top?** During a power swing, or a fault near the terminals, the point may pass close to the origin. The gap keeps the relay quiet then.
+
+### Why not the others
+- **(D) percentage differential relay:** it is for faults **inside** the windings. With a lost field, what goes in still comes out.
+- **(A) undervoltage relay:** the voltage falls, but it falls for many reasons. It is used at most as an addition.
+- **(C) underfrequency relay:** the grid is large, so its frequency hardly changes when one machine is ill.
+
+```remember
+Lost field → takes $Q$ → $X$ negative → **offset mho** circle below the origin.
+```
+
+**Asked before:** GATE EE 2022 asks the same idea.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31667,6 +33539,22 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'underfrequency relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'percentage differential relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-78', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 350">
+<line x1="60.0" y1="110.0" x2="511.0" y2="110.0" stroke="currentColor" stroke-width="1.4"/><polygon points="520.0,110.0 511.0,114.0 511.0,106.0" fill="currentColor"/>
+<line x1="280.0" y1="330.0" x2="280.0" y2="39.0" stroke="currentColor" stroke-width="1.4"/><polygon points="280.0,30.0 284.1,39.0 275.9,39.0" fill="currentColor"/>
+<text x="526.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="272.0" y="34.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<circle cx="280.0" cy="225.0" r="90.0" stroke="#e5484d" stroke-width="2.2" fill="#e5484d" fill-opacity="0.18"/>
+<text x="376.0" y="305.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">offset mho relay</text>
+<text x="288.0" y="131.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">offset X′d/2</text>
+<circle cx="440.0" cy="62.0" r="6" fill="#1f9d55"/>
+<text x="448.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">normal load</text>
+<path d="M440,62 C 470,150 380,230 310,245.0" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<line x1="326.0" y1="239.0" x2="318.4" y2="241.8" stroke="#d9822b" stroke-width="2.4"/><polygon points="310.0,245.0 317.0,238.0 319.8,245.6" fill="#d9822b"/>
+<text x="430.0" y="200.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">field lost:</text>
+<text x="430.0" y="216.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">Z slides into -X</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -31712,15 +33600,75 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A 3-phase power transformer is provided with star-delta connections. In order to protect against fault, the connections for current transformer should be', 'A 3-phase power transformer is provided with star-delta connections. In order to protect against fault, the connections for current transformer should be
-', '**Idea:** in differential protection the CT secondaries on the two sides must give currents in phase. A star-delta transformer shifts the phase by 30°, so the CTs are connected the **opposite** way: delta on the star side, star on the delta side **(B)**.
+', '**Answer: (B) delta-star.**
 
-**Also remember:** the delta-connected CTs on the star side also keep zero-sequence currents (external earth faults) out of the relay.
+### The idea
+A differential relay compares the current going into a transformer with the current coming out. In a healthy transformer the difference in the relay must be **zero**. For a star-delta transformer there are two problems:
+
+1. The two currents have different **sizes**. This is easy: choose CTs with different ratios.
+2. The two currents have different **phase**. A star-delta transformer turns the line currents by **30°**. Two equal currents with 30° between them still have a difference of about 52%. The relay would trip on normal load.
+
+![30 degrees of shift leave a difference, so the CTs must take it away](fig:sol-jmapgcl-2023-52)
+
+**The trick:** let the CTs make the same 30° shift, but on the **other** side. A group of three CTs can also be joined in star or in delta. So:
+
+```formula
+Transformer winding in **star** → its CTs in **delta**
+
+Transformer winding in **delta** → its CTs in **star**
+```
+
+Then both sides have been turned once by 30°, and the currents in the relay are in phase again.
+
+### This question
+Power transformer: star-delta. Take the opposite for the CTs: **delta-star**. Option **(B)**.
+
+### A second gain
+Suppose an earth fault happens **outside**, on the star side. Zero-sequence current flows in the star winding''s lines, but on the delta side it cannot appear in the lines. The relay would see a false difference. CTs in **delta** on the star side let the zero-sequence current circulate among themselves, so it never reaches the relay ✓
+
+### Why not the others
+- **(D) star-delta** copies the transformer''s own connection. This is the trap. With CTs in star on the star side, the zero-sequence current of an outside earth fault reaches the relay, and it trips wrongly.
+- **(A) star-star** and **(C) delta-delta** make the same shift on both sides, so the 30° stays.
+
+```remember
+CTs are connected **opposite** to the transformer: Y-Δ needs Δ-Y.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase power transformer is provided with star-delta connections. In order to protect against fault, the connections for current transformer should be'), stem_md = 'A 3-phase power transformer is provided with star-delta connections. In order to protect against fault, the connections for current transformer should be
-', solution_md = '**Idea:** in differential protection the CT secondaries on the two sides must give currents in phase. A star-delta transformer shifts the phase by 30°, so the CTs are connected the **opposite** way: delta on the star side, star on the delta side **(B)**.
+', solution_md = '**Answer: (B) delta-star.**
 
-**Also remember:** the delta-connected CTs on the star side also keep zero-sequence currents (external earth faults) out of the relay.
+### The idea
+A differential relay compares the current going into a transformer with the current coming out. In a healthy transformer the difference in the relay must be **zero**. For a star-delta transformer there are two problems:
+
+1. The two currents have different **sizes**. This is easy: choose CTs with different ratios.
+2. The two currents have different **phase**. A star-delta transformer turns the line currents by **30°**. Two equal currents with 30° between them still have a difference of about 52%. The relay would trip on normal load.
+
+![30 degrees of shift leave a difference, so the CTs must take it away](fig:sol-jmapgcl-2023-52)
+
+**The trick:** let the CTs make the same 30° shift, but on the **other** side. A group of three CTs can also be joined in star or in delta. So:
+
+```formula
+Transformer winding in **star** → its CTs in **delta**
+
+Transformer winding in **delta** → its CTs in **star**
+```
+
+Then both sides have been turned once by 30°, and the currents in the relay are in phase again.
+
+### This question
+Power transformer: star-delta. Take the opposite for the CTs: **delta-star**. Option **(B)**.
+
+### A second gain
+Suppose an earth fault happens **outside**, on the star side. Zero-sequence current flows in the star winding''s lines, but on the delta side it cannot appear in the lines. The relay would see a false difference. CTs in **delta** on the star side let the zero-sequence current circulate among themselves, so it never reaches the relay ✓
+
+### Why not the others
+- **(D) star-delta** copies the transformer''s own connection. This is the trap. With CTs in star on the star side, the zero-sequence current of an outside earth fault reaches the relay, and it trips wrongly.
+- **(A) star-star** and **(C) delta-delta** make the same shift on both sides, so the 30° stays.
+
+```remember
+CTs are connected **opposite** to the transformer: Y-Δ needs Δ-Y.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '52', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31731,6 +33679,30 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'delta-delta', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'star-delta', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-52', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<line x1="95.0" y1="135.0" x2="95.0" y2="44.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="95.0,35.0 99.0,44.0 91.0,44.0" fill="#2f6bff"/>
+<line x1="95.0" y1="135.0" x2="140.5" y2="56.2" stroke="#1f9d55" stroke-width="2.6"/><polygon points="145.0,48.4 144.0,58.2 137.0,54.2" fill="#1f9d55"/>
+<line x1="95.0" y1="35.0" x2="136.3" y2="46.1" stroke="#e5484d" stroke-width="2.2"/><polygon points="145.0,48.4 135.3,50.0 137.4,42.2" fill="#e5484d"/>
+<text x="87.0" y="60.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">star side</text>
+<text x="139.0" y="88.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">delta side</text>
+<text x="152.0" y="30.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">difference 52%</text>
+<text x="108.0" y="73.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30°</text>
+<rect x="265.0" y="75.0" width="70.0" height="34.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="300.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">star</text>
+<line x1="339.0" y1="92.0" x2="354.0" y2="92.0" stroke="#8a8f98" stroke-width="2"/><polygon points="361.0,92.0 354.0,95.2 354.0,88.8" fill="#8a8f98"/>
+<rect x="365.0" y="75.0" width="70.0" height="34.0" rx="5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.2"/>
+<text x="400.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">delta</text>
+<rect x="265.0" y="118.0" width="70.0" height="34.0" rx="5" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="300.0" y="135.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">delta</text>
+<line x1="339.0" y1="135.0" x2="354.0" y2="135.0" stroke="#8a8f98" stroke-width="2"/><polygon points="361.0,135.0 354.0,138.2 354.0,131.8" fill="#8a8f98"/>
+<rect x="365.0" y="118.0" width="70.0" height="34.0" rx="5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.2"/>
+<text x="400.0" y="135.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">star</text>
+<text x="300.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">winding</text>
+<text x="400.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">its CTs</text>
+<text x="350.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">always the opposite</text>
+<text x="95.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same size, 30° apart</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -31840,15 +33812,75 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which relay is used for feeder protection?', 'Which relay is used for feeder protection?
-', '**Idea:** the translay relay is a differential (balanced-voltage) scheme made for feeders: the relays at both ends compare the currents over pilot wires **(B)**.
+', '**Answer: (B) Translay relay.**
 
-**Trap:** Buchholz protects oil-filled transformers; thermal relays protect motors against overload.
+### The idea
+A **feeder** is a line or cable that carries power from one station to the next. The best protection compares the current at both ends: what goes in must come out. If not, the fault is on the feeder.
+
+For a transformer this is easy, because both ends are a few metres apart. For a feeder the ends are **kilometres** apart. How can one relay see both?
+
+**The answer, translay:** put a relay at **each** end and join them with two thin **pilot wires**. Each relay turns its current into a small voltage. The two voltages are set **against** each other.
+
+![Two relays, one pair of pilot wires](fig:sol-jmaegcl-2023-69)
+
+- **Healthy feeder:** same current at both ends → equal voltages, opposite → **no** current in the pilot wires → no trip.
+- **Fault on the feeder:** the currents differ → the voltages do not cancel → a current flows in the pilot wires → **both** relays trip.
+
+This is a differential relay with balanced **voltages**. The name comes from "trans(former) + (re)lay", because the relay''s magnet also works as a small transformer.
+
+```formula
+Translay = differential protection for **feeders**, over pilot wires.
+```
+
+Option **(B)**.
+
+### Why not the others
+Match each relay with its machine:
+- **(D) Buchholz relay:** oil-filled **transformers**. It hears gas bubbles.
+- **(C) Thermal relay:** **motors**, against overload. A bimetal strip bends with heat.
+- **(A) Under-voltage relay:** mostly motors, so that they do not restart by themselves when the supply returns.
+
+A motor or transformer relay cannot protect a feeder. And under-voltage appears everywhere at once, so it cannot tell **which** feeder is ill.
+
+```remember
+Feeder: **translay**, distance (mho), directional over-current. Transformer: **Buchholz**, differential. Motor: **thermal**. Generator: differential, negative sequence, loss of field.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which relay is used for feeder protection?'), stem_md = 'Which relay is used for feeder protection?
-', solution_md = '**Idea:** the translay relay is a differential (balanced-voltage) scheme made for feeders: the relays at both ends compare the currents over pilot wires **(B)**.
+', solution_md = '**Answer: (B) Translay relay.**
 
-**Trap:** Buchholz protects oil-filled transformers; thermal relays protect motors against overload.
+### The idea
+A **feeder** is a line or cable that carries power from one station to the next. The best protection compares the current at both ends: what goes in must come out. If not, the fault is on the feeder.
+
+For a transformer this is easy, because both ends are a few metres apart. For a feeder the ends are **kilometres** apart. How can one relay see both?
+
+**The answer, translay:** put a relay at **each** end and join them with two thin **pilot wires**. Each relay turns its current into a small voltage. The two voltages are set **against** each other.
+
+![Two relays, one pair of pilot wires](fig:sol-jmaegcl-2023-69)
+
+- **Healthy feeder:** same current at both ends → equal voltages, opposite → **no** current in the pilot wires → no trip.
+- **Fault on the feeder:** the currents differ → the voltages do not cancel → a current flows in the pilot wires → **both** relays trip.
+
+This is a differential relay with balanced **voltages**. The name comes from "trans(former) + (re)lay", because the relay''s magnet also works as a small transformer.
+
+```formula
+Translay = differential protection for **feeders**, over pilot wires.
+```
+
+Option **(B)**.
+
+### Why not the others
+Match each relay with its machine:
+- **(D) Buchholz relay:** oil-filled **transformers**. It hears gas bubbles.
+- **(C) Thermal relay:** **motors**, against overload. A bimetal strip bends with heat.
+- **(A) Under-voltage relay:** mostly motors, so that they do not restart by themselves when the supply returns.
+
+A motor or transformer relay cannot protect a feeder. And under-voltage appears everywhere at once, so it cannot tell **which** feeder is ill.
+
+```remember
+Feeder: **translay**, distance (mho), directional over-current. Transformer: **Buchholz**, differential. Motor: **thermal**. Generator: differential, negative sequence, loss of field.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '69', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31859,6 +33891,26 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Thermal relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Buchholz relay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-69', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="20.0" y1="40.0" x2="420.0" y2="40.0" stroke="currentColor" stroke-width="3"/>
+<text x="220.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feeder, many kilometres</text>
+<circle cx="75.0" cy="40.0" r="11.0" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<text x="75.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">CT</text>
+<line x1="75.0" y1="51.0" x2="75.0" y2="82.0" stroke="#d9822b" stroke-width="2"/>
+<rect x="33.0" y="82.0" width="84.0" height="36.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="75.0" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">relay</text>
+<circle cx="365.0" cy="40.0" r="11.0" stroke="#d9822b" stroke-width="2.4" fill="none"/>
+<text x="365.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">CT</text>
+<line x1="365.0" y1="51.0" x2="365.0" y2="82.0" stroke="#d9822b" stroke-width="2"/>
+<rect x="323.0" y="82.0" width="84.0" height="36.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="365.0" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">relay</text>
+<line x1="117.0" y1="92.0" x2="323.0" y2="92.0" stroke="#1f9d55" stroke-width="2"/>
+<line x1="117.0" y1="108.0" x2="323.0" y2="108.0" stroke="#1f9d55" stroke-width="2"/>
+<text x="220.0" y="76.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">two pilot wires</text>
+<text x="220.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">healthy: the two voltages cancel, no pilot current</text>
+<text x="220.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">fault inside: a current flows, both relays trip</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -31908,25 +33960,75 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the fault current is 2000 A, the relay setting is 50% and CT ratio is $\dfrac{400}{5}$, then the plug setting multiplier will be', 'If the fault current is 2000 A, the relay setting is 50% and CT ratio is $\dfrac{400}{5}$, then the plug setting multiplier will be
-', '**Idea:** PSM $= \dfrac{\text{secondary fault current}}{\text{relay current setting}}$.
+', '**Answer: (D) 10.**
 
-**Steps:**
-1. Secondary fault current $= 2000 \times \dfrac{5}{400} = 25$ A.
-2. Relay setting $= 50\%$ of 5 A $= 2.5$ A.
-3. PSM $= 25/2.5 = 10$ **(D)**.
+### The idea
+A relay is a watchman on a line. It does not touch the big line current. A **current transformer** (CT) makes a small copy for it. The relay looks at this copy and asks: "Is it more than my setting?"
 
-**Trap:** 25 (A) forgets the 50% setting.
+- The **setting** (plug setting) is the current at which the relay just begins to act. It is given in per cent of the CT''s secondary rating, 5 A here.
+- The **plug setting multiplier** (PSM) says **how many times** the fault current is above this setting. PSM = 1: the relay is just at the edge. PSM = 10: a big fault, act fast.
+
+```formula
+$$\text{PSM} = \frac{\text{current in the relay}}{\text{setting current}}$$
+Both must be on the **same side** of the CT.
+```
+
+![From the line to the relay](fig:sol-aephe-2024-79)
+
+### This question, step by step
+1. CT 400/5: every 400 A in the line gives 5 A in the relay. So 80 A give 1 A.
+2. Fault current in the relay: $\dfrac{2000}{80} = 25$ A.
+3. Setting: 50% of 5 A $= 2.5$ A.
+4. PSM $= \dfrac{25}{2.5} = 10$. Option **(D)**.
+
+**The same on the line side:** the setting is 50% of 400 A $= 200$ A. $\dfrac{2000}{200} = 10$ ✓. This way is quicker, because the CT ratio is not needed at all.
+
+### Why not the others
+- **(A) 25** is the relay current itself. The division by the setting was forgotten. This is the trap.
+- **(C) 50** is only the per cent setting.
+- **(B) 15** comes from no correct path.
+
+If 100% setting had been used, the PSM would be 5.
+
+```remember
+PSM = fault current ÷ (setting % × CT **primary**). Here $2000 \div 200$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the fault current is 2000 A, the relay setting is 50% and CT ratio is $\dfrac{400}{5}$, then the plug setting multiplier will be'), stem_md = 'If the fault current is 2000 A, the relay setting is 50% and CT ratio is $\dfrac{400}{5}$, then the plug setting multiplier will be
-', solution_md = '**Idea:** PSM $= \dfrac{\text{secondary fault current}}{\text{relay current setting}}$.
+', solution_md = '**Answer: (D) 10.**
 
-**Steps:**
-1. Secondary fault current $= 2000 \times \dfrac{5}{400} = 25$ A.
-2. Relay setting $= 50\%$ of 5 A $= 2.5$ A.
-3. PSM $= 25/2.5 = 10$ **(D)**.
+### The idea
+A relay is a watchman on a line. It does not touch the big line current. A **current transformer** (CT) makes a small copy for it. The relay looks at this copy and asks: "Is it more than my setting?"
 
-**Trap:** 25 (A) forgets the 50% setting.
+- The **setting** (plug setting) is the current at which the relay just begins to act. It is given in per cent of the CT''s secondary rating, 5 A here.
+- The **plug setting multiplier** (PSM) says **how many times** the fault current is above this setting. PSM = 1: the relay is just at the edge. PSM = 10: a big fault, act fast.
+
+```formula
+$$\text{PSM} = \frac{\text{current in the relay}}{\text{setting current}}$$
+Both must be on the **same side** of the CT.
+```
+
+![From the line to the relay](fig:sol-aephe-2024-79)
+
+### This question, step by step
+1. CT 400/5: every 400 A in the line gives 5 A in the relay. So 80 A give 1 A.
+2. Fault current in the relay: $\dfrac{2000}{80} = 25$ A.
+3. Setting: 50% of 5 A $= 2.5$ A.
+4. PSM $= \dfrac{25}{2.5} = 10$. Option **(D)**.
+
+**The same on the line side:** the setting is 50% of 400 A $= 200$ A. $\dfrac{2000}{200} = 10$ ✓. This way is quicker, because the CT ratio is not needed at all.
+
+### Why not the others
+- **(A) 25** is the relay current itself. The division by the setting was forgotten. This is the trap.
+- **(C) 50** is only the per cent setting.
+- **(B) 15** comes from no correct path.
+
+If 100% setting had been used, the PSM would be 5.
+
+```remember
+PSM = fault current ÷ (setting % × CT **primary**). Here $2000 \div 200$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '79', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31937,6 +34039,24 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-79', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 150">
+<rect x="15.0" y="25.0" width="95.0" height="44.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.2"/>
+<text x="62.5" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fault in line</text>
+<text x="62.5" y="57.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2000 A</text>
+<rect x="150.0" y="25.0" width="90.0" height="44.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="195.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">CT 400/5</text>
+<text x="195.0" y="57.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">÷ 80</text>
+<line x1="113.0" y1="47.0" x2="139.0" y2="47.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="147.0,47.0 139.0,50.6 139.0,43.4" fill="#8a8f98"/>
+<rect x="280.0" y="25.0" width="145.0" height="44.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="352.5" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">current in the relay</text>
+<text x="352.5" y="57.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">25 A</text>
+<line x1="243.0" y1="47.0" x2="269.0" y2="47.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="277.0,47.0 269.0,50.6 269.0,43.4" fill="#8a8f98"/>
+<text x="352.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">setting 50% of 5 A = 2.5 A</text>
+<text x="150.0" y="100.0" font-size="16" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">PSM =</text>
+<text x="160.0" y="100.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">25 ÷ 2.5 = 10</text>
+<text x="220.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ten times above the setting: a big fault</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -32016,11 +34136,65 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Buchholz relay in oil-immersed transformer provides protection against', 'Buchholz relay in oil-immersed transformer provides protection against
-', '**Idea:** the Buchholz relay sits in the pipe to the conservator and collects gas. Slow faults (core heating, insulation breaking down) make gas that trips the alarm float; a falling oil level does the same; a heavy fault sends an oil surge that trips the second float. All three **(D)**.
+', '**Answer: (D) all of the above.**
+
+### The idea
+Large transformers stand in a tank full of **oil**. The oil cools and insulates. And it does a third thing: it tells about illness. When something inside becomes too hot, the oil near it breaks up into **gas bubbles**, just as water does before it boils. The bubbles rise.
+
+An engineer named **Buchholz** had a simple thought in 1921: put a small box in the pipe between the tank and the conservator (the small oil drum on top). Every bubble must pass through it. So catch the gas there, and you hear of the fault long before it becomes dangerous.
+
+![The Buchholz relay sits in the pipe to the conservator](fig:sol-jephe-2025-79)
+
+### Two floats, two answers
+- **Upper float, alarm.** A **slow** fault makes little gas. It collects at the top of the box, the oil level in the box sinks, the float goes down and a bell rings.
+- **Lower flap, trip.** A **heavy** fault makes a lot of gas at once. A wave of oil rushes through the pipe, pushes the flap, and the transformer is switched off.
+
+### This question: take the options one by one
+1. **Insulation failure of windings:** small arcs between turns make gas → alarm, later trip ✓
+2. **Core heating:** the hot spot breaks up the oil → gas → alarm ✓
+3. **Fall of oil level** (a leak): the box empties, the floats sink → alarm ✓
+
+All three. Option **(D)**.
+
+### What it cannot do
+- It works only for faults **below the oil level**, inside the tank. A fault on the outside of the bushings is not seen.
+- It is slow for very heavy faults (about 0.1 s). So large transformers have a **differential relay** as well.
+- It is used only for oil transformers **with a conservator**, usually above 500 kVA.
+
+```remember
+Buchholz: gas → **alarm**. Oil rush → **trip**. It is the only relay that hears of a fault when it is still small.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-79', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Buchholz relay in oil-immersed transformer provides protection against'), stem_md = 'Buchholz relay in oil-immersed transformer provides protection against
-', solution_md = '**Idea:** the Buchholz relay sits in the pipe to the conservator and collects gas. Slow faults (core heating, insulation breaking down) make gas that trips the alarm float; a falling oil level does the same; a heavy fault sends an oil surge that trips the second float. All three **(D)**.
+', solution_md = '**Answer: (D) all of the above.**
+
+### The idea
+Large transformers stand in a tank full of **oil**. The oil cools and insulates. And it does a third thing: it tells about illness. When something inside becomes too hot, the oil near it breaks up into **gas bubbles**, just as water does before it boils. The bubbles rise.
+
+An engineer named **Buchholz** had a simple thought in 1921: put a small box in the pipe between the tank and the conservator (the small oil drum on top). Every bubble must pass through it. So catch the gas there, and you hear of the fault long before it becomes dangerous.
+
+![The Buchholz relay sits in the pipe to the conservator](fig:sol-jephe-2025-79)
+
+### Two floats, two answers
+- **Upper float, alarm.** A **slow** fault makes little gas. It collects at the top of the box, the oil level in the box sinks, the float goes down and a bell rings.
+- **Lower flap, trip.** A **heavy** fault makes a lot of gas at once. A wave of oil rushes through the pipe, pushes the flap, and the transformer is switched off.
+
+### This question: take the options one by one
+1. **Insulation failure of windings:** small arcs between turns make gas → alarm, later trip ✓
+2. **Core heating:** the hot spot breaks up the oil → gas → alarm ✓
+3. **Fall of oil level** (a leak): the box empties, the floats sink → alarm ✓
+
+All three. Option **(D)**.
+
+### What it cannot do
+- It works only for faults **below the oil level**, inside the tank. A fault on the outside of the bushings is not seen.
+- It is slow for very heavy faults (about 0.1 s). So large transformers have a **differential relay** as well.
+- It is used only for oil transformers **with a conservator**, usually above 500 kVA.
+
+```remember
+Buchholz: gas → **alarm**. Oil rush → **trip**. It is the only relay that hears of a fault when it is still small.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-79', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '79', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32031,6 +34205,31 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'fall of oil level', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-79', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 220">
+<rect x="15.0" y="80.0" width="125.0" height="105.0" rx="0" stroke="currentColor" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.12"/>
+<text x="77.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tank with oil</text>
+<text x="77.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and windings</text>
+<line x1="140.0" y1="100.0" x2="185.0" y2="88.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="140.0" y1="116.0" x2="185.0" y2="104.0" stroke="currentColor" stroke-width="2.4"/>
+<rect x="185.0" y="55.0" width="70.0" height="70.0" rx="4" stroke="#d9822b" stroke-width="2.4" fill="#d9822b" fill-opacity="0.12"/>
+<text x="220.0" y="40.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Buchholz relay</text>
+<circle cx="208.0" cy="75.0" r="8.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.5"/>
+<line x1="216.0" y1="75.0" x2="240.0" y2="75.0" stroke="#e5484d" stroke-width="2"/>
+<rect x="226.0" y="95.0" width="8.0" height="27.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.5"/>
+<line x1="255.0" y1="84.0" x2="305.0" y2="70.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="255.0" y1="100.0" x2="305.0" y2="86.0" stroke="currentColor" stroke-width="2.4"/>
+<rect x="305.0" y="40.0" width="120.0" height="55.0" rx="20" stroke="currentColor" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.12"/>
+<text x="365.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">conservator</text>
+<circle cx="90.0" cy="128.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="105.0" cy="116.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="122.0" cy="106.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="160.0" cy="101.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="178.0" cy="96.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="262.0" y="142.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">gas rises: ALARM</text>
+<text x="262.0" y="164.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">oil rushes: TRIP</text>
+<text x="220.0" y="208.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gas or oil must pass through the relay on its way up</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -32179,15 +34378,73 @@ Read the options in the order: zone 1 reach in the first line, zone 2 reach in t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Differential relays are used to protect the equipment against', 'Differential relays are used to protect the equipment against
-', '**Idea:** a differential relay compares the currents entering and leaving the protected equipment. They are equal for load and through-faults.
+', '**Answer: (A) internal faults.**
 
-**Steps:** a difference appears only for a fault inside the zone, so it protects against internal faults **(A)**.
+### The idea
+Think of a room with one door in and one door out. Count the people at both doors. If 10 go in and 10 come out, all is well. If 10 go in and only 7 come out, three are still inside. Something happened **in the room**.
+
+A **differential relay** does the same with current. It has one current transformer (CT) on each side of the protected machine. By Kirchhoff''s law, what goes in must come out, unless there is a leak inside.
+
+![The relay sees the difference of the two currents](fig:sol-forest-2025-56)
+
+```formula
+$$I_{relay} = I_1 - I_2$$
+0 → healthy. Not 0 → fault **inside**.
+```
+
+### Look at three cases
+1. **Normal load:** $I_1 = I_2$. The relay sees nothing.
+2. **Fault outside** the machine: a very large current, but it goes in **and** comes out. $I_1 = I_2$ again. The relay stays quiet, and that is right, because another relay must act.
+3. **Fault inside:** current goes in from one side (or from both), but does not come out on the other. The difference is large. The relay trips **at once**.
+
+So it protects against **internal faults**. Option **(A)**.
+
+### Why is this so good?
+It does not need to wait for other relays, because it knows for sure that the fault is in its own zone. So it is both **fast** and **selective**. It is used for generators, large transformers, motors and bus bars.
+
+### Why not the others
+- **(D) overcurrent:** the size of the current does not matter to it. A huge current that passes straight through gives a difference of zero. This is the trap.
+- **(B) reverse current:** if the power flows backwards, both currents turn round, and the difference is still zero.
+- **(C) overvoltage:** it measures no voltage at all.
+
+```remember
+Differential = **in minus out**. It sees only what is lost inside, between its two CTs.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Differential relays are used to protect the equipment against'), stem_md = 'Differential relays are used to protect the equipment against
-', solution_md = '**Idea:** a differential relay compares the currents entering and leaving the protected equipment. They are equal for load and through-faults.
+', solution_md = '**Answer: (A) internal faults.**
 
-**Steps:** a difference appears only for a fault inside the zone, so it protects against internal faults **(A)**.
+### The idea
+Think of a room with one door in and one door out. Count the people at both doors. If 10 go in and 10 come out, all is well. If 10 go in and only 7 come out, three are still inside. Something happened **in the room**.
+
+A **differential relay** does the same with current. It has one current transformer (CT) on each side of the protected machine. By Kirchhoff''s law, what goes in must come out, unless there is a leak inside.
+
+![The relay sees the difference of the two currents](fig:sol-forest-2025-56)
+
+```formula
+$$I_{relay} = I_1 - I_2$$
+0 → healthy. Not 0 → fault **inside**.
+```
+
+### Look at three cases
+1. **Normal load:** $I_1 = I_2$. The relay sees nothing.
+2. **Fault outside** the machine: a very large current, but it goes in **and** comes out. $I_1 = I_2$ again. The relay stays quiet, and that is right, because another relay must act.
+3. **Fault inside:** current goes in from one side (or from both), but does not come out on the other. The difference is large. The relay trips **at once**.
+
+So it protects against **internal faults**. Option **(A)**.
+
+### Why is this so good?
+It does not need to wait for other relays, because it knows for sure that the fault is in its own zone. So it is both **fast** and **selective**. It is used for generators, large transformers, motors and bus bars.
+
+### Why not the others
+- **(D) overcurrent:** the size of the current does not matter to it. A huge current that passes straight through gives a difference of zero. This is the trap.
+- **(B) reverse current:** if the power flows backwards, both currents turn round, and the difference is still zero.
+- **(C) overvoltage:** it measures no voltage at all.
+
+```remember
+Differential = **in minus out**. It sees only what is lost inside, between its two CTs.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '56', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32198,6 +34455,29 @@ Read the options in the order: zone 1 reach in the first line, zone 2 reach in t
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'overvoltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'overcurrent', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-56', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="15.0" y1="50.0" x2="160.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<line x1="280.0" y1="50.0" x2="425.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<rect x="160.0" y="28.0" width="120.0" height="44.0" rx="5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<text x="220.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">machine</text>
+<circle cx="110.0" cy="50.0" r="11.0" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<text x="110.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">CT</text>
+<line x1="110.0" y1="61.0" x2="110.0" y2="115.0" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="330.0" cy="50.0" r="11.0" stroke="#2f6bff" stroke-width="2.4" fill="none"/>
+<text x="330.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">CT</text>
+<line x1="330.0" y1="61.0" x2="330.0" y2="115.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="110.0" y1="115.0" x2="195.0" y2="115.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="245.0" y1="115.0" x2="330.0" y2="115.0" stroke="#2f6bff" stroke-width="2"/>
+<rect x="195.0" y="98.0" width="50.0" height="34.0" rx="4" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.2"/>
+<text x="220.0" y="115.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">relay</text>
+<line x1="35.0" y1="38.0" x2="71.0" y2="38.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="80.0,38.0 71.0,42.0 71.0,34.0" fill="#1f9d55"/>
+<text x="57.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">I₁ in</text>
+<line x1="360.0" y1="38.0" x2="396.0" y2="38.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="405.0,38.0 396.0,42.0 396.0,34.0" fill="#1f9d55"/>
+<text x="383.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">I₂ out</text>
+<text x="220.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">outside fault: in = out, relay sleeps</text>
+<text x="220.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">inside fault: some is missing, relay trips</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -32247,23 +34527,61 @@ Read the options in the order: zone 1 reach in the first line, zone 2 reach in t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two protective zones in the electrical transmission system are decided by', 'Two protective zones in the electrical transmission system are decided by
-', '**Idea:** A relay "sees" the current measured by its current transformers; the zone it protects lies between its CTs.
+', '**Answer: (B) location of CT.**
 
-**Steps:** Zone boundaries are set by the **CT locations**. Neighbouring zones are made to **overlap** around circuit breakers so no part is left unprotected.
+### The idea
+A power system is divided into areas, like the police stations of a town. Each area has its own relays and breakers and is called a **protective zone**: generator zone, transformer zone, bus zone, line zone. If a fault happens in one zone, only that zone is switched off.
 
-**Trap:** PTs give voltage only; they do not mark zone boundaries.
+Where does one zone end and the next begin? Think of how a relay sees. It has no eyes on the line. It knows only what its **current transformers** (CTs) tell it. For example, in differential protection the current going in is compared with the current going out. The fault is "inside" if it lies **between the two CTs**.
 
-**Also remember:** a fault in the overlap trips breakers of both zones.
+So the border of a zone is exactly the place where its CTs stand. Option **(B)**.
+
+![Zones overlap at every breaker](fig:sol-apgcl-2023-49)
+
+### Why do the zones overlap?
+If two zones only touched, a fault exactly at the border could be missed by both. So the CTs are placed so that the zones **overlap** a little around each circuit breaker. A fault in the overlap trips both zones. That is a small price for leaving no blind spot.
+
+```formula
+Zone of protection = everything **between its CTs**.
+```
+
+### Why not the others
+- **(A) location of PT:** a potential transformer gives the voltage. The voltage is nearly the same along the bus, so it says nothing about where the current goes. It is needed for distance and directional relays, but it does not mark the border.
+- **(C) relay''s size** has nothing to do with it.
+- **(D) sensitivity** tells how **small** a fault the relay can feel, not where the zone ends.
+
+```remember
+Border of a zone = **CT**. Zones overlap around the **breaker**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two protective zones in the electrical transmission system are decided by'), stem_md = 'Two protective zones in the electrical transmission system are decided by
-', solution_md = '**Idea:** A relay "sees" the current measured by its current transformers; the zone it protects lies between its CTs.
+', solution_md = '**Answer: (B) location of CT.**
 
-**Steps:** Zone boundaries are set by the **CT locations**. Neighbouring zones are made to **overlap** around circuit breakers so no part is left unprotected.
+### The idea
+A power system is divided into areas, like the police stations of a town. Each area has its own relays and breakers and is called a **protective zone**: generator zone, transformer zone, bus zone, line zone. If a fault happens in one zone, only that zone is switched off.
 
-**Trap:** PTs give voltage only; they do not mark zone boundaries.
+Where does one zone end and the next begin? Think of how a relay sees. It has no eyes on the line. It knows only what its **current transformers** (CTs) tell it. For example, in differential protection the current going in is compared with the current going out. The fault is "inside" if it lies **between the two CTs**.
 
-**Also remember:** a fault in the overlap trips breakers of both zones.
+So the border of a zone is exactly the place where its CTs stand. Option **(B)**.
+
+![Zones overlap at every breaker](fig:sol-apgcl-2023-49)
+
+### Why do the zones overlap?
+If two zones only touched, a fault exactly at the border could be missed by both. So the CTs are placed so that the zones **overlap** a little around each circuit breaker. A fault in the overlap trips both zones. That is a small price for leaving no blind spot.
+
+```formula
+Zone of protection = everything **between its CTs**.
+```
+
+### Why not the others
+- **(A) location of PT:** a potential transformer gives the voltage. The voltage is nearly the same along the bus, so it says nothing about where the current goes. It is needed for distance and directional relays, but it does not mark the border.
+- **(C) relay''s size** has nothing to do with it.
+- **(D) sensitivity** tells how **small** a fault the relay can feel, not where the zone ends.
+
+```remember
+Border of a zone = **CT**. Zones overlap around the **breaker**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '49', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32274,6 +34592,27 @@ Read the options in the order: zone 1 reach in the first line, zone 2 reach in t
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'relay''s size', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'relay''s sensitivity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-49', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<line x1="60.0" y1="65.0" x2="420.0" y2="65.0" stroke="currentColor" stroke-width="2.6"/>
+<circle cx="40.0" cy="65.0" r="20.0" stroke="currentColor" stroke-width="2.2" fill="none"/>
+<text x="40.0" y="65.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">G</text>
+<circle cx="172.0" cy="65.0" r="13.0" stroke="currentColor" stroke-width="2.2" fill="none"/>
+<circle cx="190.0" cy="65.0" r="13.0" stroke="currentColor" stroke-width="2.2" fill="none"/>
+<line x1="300.0" y1="35.0" x2="300.0" y2="95.0" stroke="currentColor" stroke-width="5"/>
+<rect x="101.0" y="56.0" width="18.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<rect x="236.0" y="56.0" width="18.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<rect x="346.0" y="56.0" width="18.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.6"/>
+<rect x="8.0" y="18.0" width="122.0" height="94.0" rx="10" stroke="#e5484d" stroke-width="2.2" fill="none" stroke-dasharray="7 5"/>
+<rect x="90.0" y="10.0" width="175.0" height="110.0" rx="10" stroke="#2f6bff" stroke-width="2.2" fill="none" stroke-dasharray="7 5"/>
+<rect x="225.0" y="18.0" width="150.0" height="94.0" rx="10" stroke="#1f9d55" stroke-width="2.2" fill="none" stroke-dasharray="7 5"/>
+<rect x="335.0" y="10.0" width="100.0" height="110.0" rx="10" stroke="#8e4ec6" stroke-width="2.2" fill="none" stroke-dasharray="7 5"/>
+<text x="60.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">generator</text>
+<text x="180.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">transformer</text>
+<text x="298.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">bus</text>
+<text x="400.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">line</text>
+<text x="220.0" y="156.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">zones overlap at every breaker (grey squares)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -32331,23 +34670,73 @@ Read the options in the order: zone 1 reach in the first line, zone 2 reach in t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an inverse definite minimum time (IDMT), electromagnetic type over-current relay the minimum time feature is achieved because of', 'In an inverse definite minimum time (IDMT), electromagnetic type over-current relay the minimum time feature is achieved because of
-', '**Idea:** At high currents the relay core **saturates**, so the torque stops rising.
+', '**Answer: (A) saturation of the magnetic circuit.**
 
-**Steps:** Torque stops rising → speed of the disc stops rising → operating time levels off at a **definite minimum**. **Saturation.**
+### The idea
+An over-current relay should act **faster** when the fault is **bigger**. A small overload can wait, a heavy short circuit cannot. So the time goes down as the current goes up. This is called **inverse** time.
 
-**Trap:** No separate time-delay element is used.
+But if the time went down to nearly zero for very big faults, all relays along the line would trip together, and a whole area would go dark in place of one small part. So we want a **smallest time** below which the relay never goes. That is the "definite minimum" in the name **IDMT**: **I**nverse **D**efinite **M**inimum **T**ime.
 
-**Also remember:** IDMT: inverse at low multiples of plug setting, definite at high ones.
+![The time falls, then becomes flat](fig:sol-gate-2000-1-14)
+
+### How the relay does it by itself
+The relay is a small disc that turns, like in the old energy meter. The current makes a magnetic flux in an iron core, and the flux drives the disc. When the disc has turned through its angle, the contact closes.
+
+1. **Small currents:** more current, more flux, more torque, the disc turns faster. The time falls.
+2. **Large currents:** the iron core is **saturated**. It cannot carry more flux. So more current brings no more torque. The disc has reached its top speed, and the time stays the same.
+
+So the flat part of the curve comes free, from the **saturation** of the iron. Option **(A)**.
+
+```formula
+Standard IDMT relay:
+
+$$t = \frac{0.14}{\text{PSM}^{0.02} - 1} \times \text{TMS}$$
+PSM = 10, TMS = 1 gives about **3 s**.
+```
+
+### Why not the others
+- **(C) time delay element:** it sounds right because we speak of time. But there is no extra delay device in the relay. This is the trap.
+- **(D) electromagnetic damping:** the braking magnet holds the disc speed proportional to the torque. It slows the disc at **all** currents. It does not make a minimum.
+- **(B) mechanical design** is too general to mean anything.
+
+```remember
+IDMT: **inverse** at first, **flat** later. The flat part is iron **saturation**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an inverse definite minimum time (IDMT), electromagnetic type over-current relay the minimum time feature is achieved because of'), stem_md = 'In an inverse definite minimum time (IDMT), electromagnetic type over-current relay the minimum time feature is achieved because of
-', solution_md = '**Idea:** At high currents the relay core **saturates**, so the torque stops rising.
+', solution_md = '**Answer: (A) saturation of the magnetic circuit.**
 
-**Steps:** Torque stops rising → speed of the disc stops rising → operating time levels off at a **definite minimum**. **Saturation.**
+### The idea
+An over-current relay should act **faster** when the fault is **bigger**. A small overload can wait, a heavy short circuit cannot. So the time goes down as the current goes up. This is called **inverse** time.
 
-**Trap:** No separate time-delay element is used.
+But if the time went down to nearly zero for very big faults, all relays along the line would trip together, and a whole area would go dark in place of one small part. So we want a **smallest time** below which the relay never goes. That is the "definite minimum" in the name **IDMT**: **I**nverse **D**efinite **M**inimum **T**ime.
 
-**Also remember:** IDMT: inverse at low multiples of plug setting, definite at high ones.
+![The time falls, then becomes flat](fig:sol-gate-2000-1-14)
+
+### How the relay does it by itself
+The relay is a small disc that turns, like in the old energy meter. The current makes a magnetic flux in an iron core, and the flux drives the disc. When the disc has turned through its angle, the contact closes.
+
+1. **Small currents:** more current, more flux, more torque, the disc turns faster. The time falls.
+2. **Large currents:** the iron core is **saturated**. It cannot carry more flux. So more current brings no more torque. The disc has reached its top speed, and the time stays the same.
+
+So the flat part of the curve comes free, from the **saturation** of the iron. Option **(A)**.
+
+```formula
+Standard IDMT relay:
+
+$$t = \frac{0.14}{\text{PSM}^{0.02} - 1} \times \text{TMS}$$
+PSM = 10, TMS = 1 gives about **3 s**.
+```
+
+### Why not the others
+- **(C) time delay element:** it sounds right because we speak of time. But there is no extra delay device in the relay. This is the trap.
+- **(D) electromagnetic damping:** the braking magnet holds the disc speed proportional to the torque. It slows the disc at **all** currents. It does not make a minimum.
+- **(B) mechanical design** is too general to mean anything.
+
+```remember
+IDMT: **inverse** at first, **flat** later. The flat part is iron **saturation**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32358,6 +34747,26 @@ Read the options in the order: zone 1 reach in the first line, zone 2 reach in t
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'appropriate time delay element', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'electromagnetic damping', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2000-1-14', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="50.0" y1="145.0" x2="390.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,145.0 386.0,142.0 386.0,148.0" fill="currentColor"/>
+<line x1="50.0" y1="145.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">time (s)</text>
+<polyline points="64.6,30.9 66.7,41.8 68.8,50.3 70.9,57.1 73.0,62.7 75.1,67.4 77.2,71.4 79.3,74.9 81.4,77.9 83.5,80.6 85.6,82.9 87.7,85.1 89.8,87.0 91.9,88.7 94.0,90.3 96.1,91.7 98.2,93.0 100.3,94.2 102.4,95.4 104.5,96.4 106.6,97.4 108.7,98.3 110.8,99.2 113.0,100.0 115.1,100.7 117.2,101.5 119.3,102.1 121.4,102.8 123.5,103.4 125.6,104.0 127.7,104.5 129.8,105.0 131.9,105.5 134.0,106.0 136.1,106.5 138.2,106.9 140.3,107.3 142.4,107.7 144.5,108.1 146.6,108.5 148.7,108.8 150.8,109.2 152.9,109.5 155.0,109.8 157.1,110.2 159.2,110.5 161.3,110.7 163.4,111.0 165.5,111.3 167.6,111.6 169.7,111.8 171.8,112.1 173.9,112.3 176.0,112.5 178.1,112.8 180.2,113.0 182.3,113.2 184.4,113.4 186.5,113.6 188.7,113.8 190.8,114.0 192.9,114.2 195.0,114.4 197.1,114.6 199.2,114.7 201.3,114.9 203.4,115.1 205.5,115.2 207.6,115.4 209.7,115.5 211.8,115.7 213.9,115.8 216.0,116.0 218.1,116.1 220.2,116.3 222.3,116.4 224.4,116.5 226.5,116.7 228.6,116.8 230.7,116.9 232.8,117.1 234.9,117.2 237.0,117.3 239.1,117.4 241.2,117.5 243.3,117.6 245.4,117.8 247.5,117.9 249.6,118.0 251.7,118.1 253.8,118.2 255.9,118.3 258.0,118.4 260.1,118.5 262.2,118.6 264.3,118.7 266.5,118.8 268.6,118.9 270.7,119.0 272.8,119.0 274.9,119.1 277.0,119.2 279.1,119.3 281.2,119.4 283.3,119.5 285.4,119.6 287.5,119.6 289.6,119.7 291.7,119.8 293.8,119.9 295.9,119.9 298.0,120.0 300.1,120.1 302.2,120.2 304.3,120.2 306.4,120.3 308.5,120.4 310.6,120.4 312.7,120.5 314.8,120.6 316.9,120.7 319.0,120.7 321.1,120.8 323.2,120.8 325.3,120.9 327.4,121.0 329.5,121.0 331.6,121.1 333.7,121.2 335.8,121.2 337.9,121.3 340.0,121.3 342.2,121.4 344.3,121.4 346.4,121.5 348.5,121.6 350.6,121.6 352.7,121.7 354.8,121.7 356.9,121.8 359.0,121.8 361.1,121.9 363.2,121.9 365.3,122.0 367.4,122.0 369.5,122.1 371.6,122.1 373.7,122.2 375.8,122.2 377.9,122.3 380.0,122.3" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<line x1="206.3" y1="145.0" x2="206.3" y2="115.3" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="105.6" y="63.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">inverse: more current, faster</text>
+<text x="215.0" y="99.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">nearly flat: iron saturated</text>
+<line x1="50.0" y1="142.0" x2="50.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="50.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="119.5" y1="142.0" x2="119.5" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="119.5" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="206.3" y1="142.0" x2="206.3" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="206.3" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<line x1="293.2" y1="142.0" x2="293.2" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="293.2" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15</text>
+<line x1="380.0" y1="142.0" x2="380.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="380.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text>
+<text x="42.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="50.0" y1="115.3" x2="206.3" y2="115.3" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="220.0" y="192.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current, as a multiple of the setting (PSM)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -32419,23 +34828,79 @@ Read the options in the order: zone 1 reach in the first line, zone 2 reach in t
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Reactance relay is normally preferred for protection against', 'Reactance relay is normally preferred for protection against
-', '**Idea:** Earth faults often have a high **arc / tower-footing resistance**.
+', '**Answer: (A) earth faults.**
 
-**Steps:** A reactance relay measures only X, so extra fault resistance does not upset its reach: best for **earth faults** (and short lines).
+### The idea
+A distance relay finds the distance to a fault by measuring the impedance $Z = R + jX$ between itself and the fault. The line''s own $R$ and $X$ grow with distance.
 
-**Trap:** Mho relays are preferred for phase faults on long lines.
+But a fault is rarely a clean touch. The current jumps through an **arc**, and in an earth fault it also flows through the tower''s foot and the **soil**. All this is extra **resistance**, sometimes many ohms. It is pure $R$. It has no $X$.
 
-**Also remember:** fault resistance shrinks an impedance relay''s apparent reach.
+So the relay sees $Z = R_{line} + R_{fault} + jX_{line}$. The impedance looks bigger, and the relay thinks "the fault is farther than it is". It may not trip. This is called **under-reach**.
+
+**The way out:** do not look at $R$ at all. Measure only $X$. The extra resistance then cannot cheat the relay. This is the **reactance relay**.
+
+![The arc resistance moves the point to the right. The reactance line does not care](fig:sol-gate-1997-1-22)
+
+In the picture, the arc moves the fault point $F$ to the right, to $F''$. It leaves the mho circle, but it is still **below the horizontal line** of the reactance relay.
+
+```formula
+Reactance relay trips if $\quad X < X_{set}$
+
+Its line on the R-X plane is **horizontal**: $R$ plays no part.
+```
+
+### This question
+Which faults have a large extra resistance? **Earth faults**, because of the soil and the tower footing. So the reactance relay is chosen for them. Option **(A)**.
+
+It is also used on **short lines**, because there the line''s impedance is small and the arc resistance is large beside it.
+
+### Why not the others
+- **(B) phase faults:** wire to wire. The arc is short and its resistance is small. Mho or impedance relays do well. This is the trap for those who remember only "arc".
+- **(C) open-circuit faults:** no large current flows, so there is no small impedance to measure.
+
+**Its weakness:** the horizontal line has no left or right border, so the relay has no sense of direction and would even trip on normal load. It is always used together with a mho unit.
+
+```remember
+Fault resistance cheats $Z$, not $X$. **Reactance relay: earth faults and short lines.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Reactance relay is normally preferred for protection against'), stem_md = 'Reactance relay is normally preferred for protection against
-', solution_md = '**Idea:** Earth faults often have a high **arc / tower-footing resistance**.
+', solution_md = '**Answer: (A) earth faults.**
 
-**Steps:** A reactance relay measures only X, so extra fault resistance does not upset its reach: best for **earth faults** (and short lines).
+### The idea
+A distance relay finds the distance to a fault by measuring the impedance $Z = R + jX$ between itself and the fault. The line''s own $R$ and $X$ grow with distance.
 
-**Trap:** Mho relays are preferred for phase faults on long lines.
+But a fault is rarely a clean touch. The current jumps through an **arc**, and in an earth fault it also flows through the tower''s foot and the **soil**. All this is extra **resistance**, sometimes many ohms. It is pure $R$. It has no $X$.
 
-**Also remember:** fault resistance shrinks an impedance relay''s apparent reach.
+So the relay sees $Z = R_{line} + R_{fault} + jX_{line}$. The impedance looks bigger, and the relay thinks "the fault is farther than it is". It may not trip. This is called **under-reach**.
+
+**The way out:** do not look at $R$ at all. Measure only $X$. The extra resistance then cannot cheat the relay. This is the **reactance relay**.
+
+![The arc resistance moves the point to the right. The reactance line does not care](fig:sol-gate-1997-1-22)
+
+In the picture, the arc moves the fault point $F$ to the right, to $F''$. It leaves the mho circle, but it is still **below the horizontal line** of the reactance relay.
+
+```formula
+Reactance relay trips if $\quad X < X_{set}$
+
+Its line on the R-X plane is **horizontal**: $R$ plays no part.
+```
+
+### This question
+Which faults have a large extra resistance? **Earth faults**, because of the soil and the tower footing. So the reactance relay is chosen for them. Option **(A)**.
+
+It is also used on **short lines**, because there the line''s impedance is small and the arc resistance is large beside it.
+
+### Why not the others
+- **(B) phase faults:** wire to wire. The arc is short and its resistance is small. Mho or impedance relays do well. This is the trap for those who remember only "arc".
+- **(C) open-circuit faults:** no large current flows, so there is no small impedance to measure.
+
+**Its weakness:** the horizontal line has no left or right border, so the relay has no sense of direction and would even trip on normal load. It is always used together with a mho unit.
+
+```remember
+Fault resistance cheats $Z$, not $X$. **Reactance relay: earth faults and short lines.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32446,6 +34911,26 @@ Read the options in the order: zone 1 reach in the first line, zone 2 reach in t
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'open-circuit faults', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'none of these', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1997-1-22', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 235">
+<line x1="40.0" y1="170.0" x2="397.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><polygon points="405.0,170.0 397.0,173.6 397.0,166.4" fill="currentColor"/>
+<line x1="98.0" y1="185.0" x2="98.0" y2="20.0" stroke="currentColor" stroke-width="1.6"/><polygon points="98.0,12.0 101.6,20.0 94.4,20.0" fill="currentColor"/>
+<text x="412.0" y="170.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="84.0" y="16.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<circle cx="120.0" cy="100.0" r="72.0" stroke="#e5484d" stroke-width="2.4" fill="none"/>
+<line x1="98.0" y1="170.0" x2="137.0" y2="30.0" stroke="currentColor" stroke-width="2.6"/>
+<line x1="50.0" y1="36.0" x2="390.0" y2="36.0" stroke="#2f6bff" stroke-width="2.4" stroke-dasharray="8 5"/>
+<text x="300.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">reactance relay''s limit</text>
+<circle cx="118.0" cy="98.0" r="6" fill="currentColor"/>
+<text x="104.0" y="94.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">F</text>
+<line x1="125.0" y1="98.0" x2="231.0" y2="98.0" stroke="#d9822b" stroke-width="2.8"/><polygon points="240.0,98.0 231.0,102.0 231.0,94.0" fill="#d9822b"/>
+<circle cx="245.0" cy="98.0" r="6" fill="#d9822b"/>
+<text x="258.0" y="90.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">F′, what the</text>
+<text x="258.0" y="108.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">relay sees</text>
+<text x="222.0" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">arc R</text>
+<text x="200.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">mho circle</text>
+<text x="220.0" y="215.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">F′ is outside the circle, but still below the blue line</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-distance');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -32625,23 +35110,93 @@ Negative sequence: backward field, double-frequency rotor currents, **rotor heat
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the...', 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the operation of the relay is
-', '**Idea:** For an LL fault, $|I_2| = \dfrac{I_f}{\sqrt3}$.
+', '**Answer: (C) 1.732 A.**
 
-**Steps:** Primary negative-sequence current to operate: $0.2\times5 = 1$ A. $I_f = \sqrt3\times1 = $ **1.732 A**.
+### The idea
+In a healthy three-phase system the three currents are equal and follow each other in the order R, Y, B. When a fault makes them unequal, one can break them up into three neat sets (**Fortescue**, 1918):
 
-**Trap:** 1 A is only the sequence current.
+- **positive sequence:** equal, order R, Y, B. The healthy part.
+- **negative sequence:** equal, order R, B, Y. It appears only when the currents are **unbalanced**.
+- **zero sequence:** all three in step. It needs a path to earth.
 
-**Also remember:** LL fault: $I_1 = -I_2 = I_f/\sqrt3$, $I_0 = 0$.
+A **negative sequence relay** listens only to the second set. So it hears a line-to-line fault but not a balanced load.
+
+### How much negative sequence is in a line-to-line fault?
+The fault joins phases Y and B. Current $I_f$ goes out in Y and comes back in B, and R has none:
+
+$$I_R = 0,\quad I_Y = I_f,\quad I_B = -I_f$$
+
+The rule for the negative sequence is $I_2 = \dfrac13(I_R + a^2I_Y + aI_B)$, where $a$ turns by 120°.
+
+1. $I_2 = \dfrac13(a^2 - a)I_f$.
+2. $a^2 - a$ is the line between two points of a circle that are 120° apart. Its length is $\sqrt3$.
+
+```formula
+Line-to-line fault: $\quad |I_2| = \dfrac{I_f}{\sqrt3}$
+```
+
+![The current in two lines gives a negative sequence current of 1/√3](fig:sol-apgcl-2023-45)
+
+### This question, step by step
+1. The relay needs 0.2 A.
+2. CT ratio 5:1, so on the line side it needs $I_2 = 0.2 \times 5 = 1$ A.
+3. $I_f = \sqrt3 \times I_2 = 1.732$ A. Option **(C)**.
+
+### Why not the others
+- **(A) 1 A** is the negative sequence current, not the fault current. The last step was forgotten. This is the trap.
+- **(B) $\dfrac{1}{\sqrt3}$ A:** divided by $\sqrt3$ in place of multiplied. The fault current must be **bigger** than its sequence part.
+- **(D) 0.2 A** is the relay''s own current.
+
+```remember
+LL fault: $I_f = \sqrt3\,I_2$, and $I_0 = 0$. LG fault: $I_f = 3I_0$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q45, the same question from GATE 2000.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the...'), stem_md = 'The plug setting of a negative sequence relay is 0.2 A. The current transformer ratio is 5:1. The minimum value of line-to-line fault current for the operation of the relay is
-', solution_md = '**Idea:** For an LL fault, $|I_2| = \dfrac{I_f}{\sqrt3}$.
+', solution_md = '**Answer: (C) 1.732 A.**
 
-**Steps:** Primary negative-sequence current to operate: $0.2\times5 = 1$ A. $I_f = \sqrt3\times1 = $ **1.732 A**.
+### The idea
+In a healthy three-phase system the three currents are equal and follow each other in the order R, Y, B. When a fault makes them unequal, one can break them up into three neat sets (**Fortescue**, 1918):
 
-**Trap:** 1 A is only the sequence current.
+- **positive sequence:** equal, order R, Y, B. The healthy part.
+- **negative sequence:** equal, order R, B, Y. It appears only when the currents are **unbalanced**.
+- **zero sequence:** all three in step. It needs a path to earth.
 
-**Also remember:** LL fault: $I_1 = -I_2 = I_f/\sqrt3$, $I_0 = 0$.
+A **negative sequence relay** listens only to the second set. So it hears a line-to-line fault but not a balanced load.
+
+### How much negative sequence is in a line-to-line fault?
+The fault joins phases Y and B. Current $I_f$ goes out in Y and comes back in B, and R has none:
+
+$$I_R = 0,\quad I_Y = I_f,\quad I_B = -I_f$$
+
+The rule for the negative sequence is $I_2 = \dfrac13(I_R + a^2I_Y + aI_B)$, where $a$ turns by 120°.
+
+1. $I_2 = \dfrac13(a^2 - a)I_f$.
+2. $a^2 - a$ is the line between two points of a circle that are 120° apart. Its length is $\sqrt3$.
+
+```formula
+Line-to-line fault: $\quad |I_2| = \dfrac{I_f}{\sqrt3}$
+```
+
+![The current in two lines gives a negative sequence current of 1/√3](fig:sol-apgcl-2023-45)
+
+### This question, step by step
+1. The relay needs 0.2 A.
+2. CT ratio 5:1, so on the line side it needs $I_2 = 0.2 \times 5 = 1$ A.
+3. $I_f = \sqrt3 \times I_2 = 1.732$ A. Option **(C)**.
+
+### Why not the others
+- **(A) 1 A** is the negative sequence current, not the fault current. The last step was forgotten. This is the trap.
+- **(B) $\dfrac{1}{\sqrt3}$ A:** divided by $\sqrt3$ in place of multiplied. The fault current must be **bigger** than its sequence part.
+- **(D) 0.2 A** is the relay''s own current.
+
+```remember
+LL fault: $I_f = \sqrt3\,I_2$, and $I_0 = 0$. LG fault: $I_f = 3I_0$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q45, the same question from GATE 2000.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '45', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32653,6 +35208,31 @@ Negative sequence: backward field, double-frequency rotor currents, **rotor heat
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.732 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.2 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-45', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="40.0" y1="40.0" x2="210.0" y2="40.0" stroke="#8a8f98" stroke-width="2.4"/>
+<text x="28.0" y="40.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">R</text>
+<line x1="40.0" y1="85.0" x2="210.0" y2="85.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="28.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Y</text>
+<line x1="40.0" y1="130.0" x2="210.0" y2="130.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="28.0" y="130.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">B</text>
+<line x1="70.0" y1="85.0" x2="101.0" y2="85.0" stroke="#e5484d" stroke-width="3"/><polygon points="110.0,85.0 101.0,89.0 101.0,81.0" fill="#e5484d"/>
+<line x1="110.0" y1="130.0" x2="79.0" y2="130.0" stroke="#e5484d" stroke-width="3"/><polygon points="70.0,130.0 79.0,126.0 79.0,134.1" fill="#e5484d"/>
+<text x="90.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fault current</text>
+<text x="90.0" y="113.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">comes back</text>
+<polyline points="210.0,85.0 200.0,100.0 216.0,112.0 206.0,130.0" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="210.0" y1="85.0" x2="210.0" y2="85.0" stroke="#e5484d" stroke-width="2"/>
+<text x="180.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">fault</text>
+<text x="120.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">no current</text>
+<line x1="330.0" y1="95.0" x2="303.5" y2="140.9" stroke="#2f6bff" stroke-width="2.4"/><polygon points="299.0,148.7 300.0,138.9 307.0,142.9" fill="#2f6bff"/>
+<line x1="330.0" y1="95.0" x2="303.5" y2="49.1" stroke="#2f6bff" stroke-width="2.4"/><polygon points="299.0,41.3 307.0,47.1 300.0,51.1" fill="#2f6bff"/>
+<line x1="299.0" y1="148.7" x2="299.0" y2="41.3" stroke="#e5484d" stroke-width="3"/>
+<text x="291.0" y="95.0" font-size="16" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">√3</text>
+<text x="326.0" y="53.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="326.0" y="139.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="338.0" y="95.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">120° apart</text>
+<text x="220.0" y="185.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">I₂ = 1 A means a fault current of √3 = 1.732 A</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps15-equipment');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33040,19 +35620,65 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?', 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?
-', '**Idea:** only the breaker can break current, the isolator must open with no current, and the line is earthed last, once it is dead and isolated.
+', '**Answer: (A) open circuit breaker → open isolator → close earthing switch.**
 
-**Steps:** breaker opens the current → isolator gives a visible break → earthing switch closes to drain any charge **(A)**.
+### The idea
+A line has to be repaired. Before a worker may touch it, three things must be done. Each device can do only one of them, so the order comes by itself. Do not learn it. Think it.
 
-**Trap:** (D) earths the line while it is still connected through the closed isolator to the live bus side.
+1. **Stop the current.** Only the **circuit breaker** can do this, because it has a chamber that kills the arc. So it is first.
+2. **Make a gap that can be seen.** The breaker''s contacts are hidden, and it might be closed again by mistake. The **isolator** makes an open gap in the air. It has no arc chamber, so it may open only when no current flows, after step 1.
+3. **Make the line dead for sure.** Even a line that is cut off may hold charge, like a capacitor, and a parallel live line can induce a voltage in it. The **earthing switch** joins it to the ground, and any charge drains away. This may be done only when the line is cut off, after step 2.
+
+![The three steps in a line bay](fig:sol-jmapgcl-2023-32)
+
+```formula
+Taking out: **breaker → isolator → earth**
+
+Putting back: earth off → isolator → breaker (exactly the reverse)
+```
+
+### Why not the others
+Imagine what happens:
+- **(B) isolator first:** the isolator opens the full load current. A big arc stands in the open air. This is the most dangerous mistake in a substation.
+- **(D) earth before the isolator:** the line is earthed while it is separated from the live bus only by the breaker. If the breaker is closed by mistake, the bus is shorted to earth. This is the trap, because the breaker comes first and looks right.
+- **(C)** says "open the earthing switch". It is already open in normal work, and it ends with the breaker last.
+
+In real substations an **interlock** makes the wrong order impossible.
+
+```remember
+Stop it, cut it, earth it: **CB, I, E**. The breaker always handles the current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?'), stem_md = 'Which of the following sequences is correct for operation of circuit breaker, isolator and earthing switch while opening a circuit?
-', solution_md = '**Idea:** only the breaker can break current, the isolator must open with no current, and the line is earthed last, once it is dead and isolated.
+', solution_md = '**Answer: (A) open circuit breaker → open isolator → close earthing switch.**
 
-**Steps:** breaker opens the current → isolator gives a visible break → earthing switch closes to drain any charge **(A)**.
+### The idea
+A line has to be repaired. Before a worker may touch it, three things must be done. Each device can do only one of them, so the order comes by itself. Do not learn it. Think it.
 
-**Trap:** (D) earths the line while it is still connected through the closed isolator to the live bus side.
+1. **Stop the current.** Only the **circuit breaker** can do this, because it has a chamber that kills the arc. So it is first.
+2. **Make a gap that can be seen.** The breaker''s contacts are hidden, and it might be closed again by mistake. The **isolator** makes an open gap in the air. It has no arc chamber, so it may open only when no current flows, after step 1.
+3. **Make the line dead for sure.** Even a line that is cut off may hold charge, like a capacitor, and a parallel live line can induce a voltage in it. The **earthing switch** joins it to the ground, and any charge drains away. This may be done only when the line is cut off, after step 2.
+
+![The three steps in a line bay](fig:sol-jmapgcl-2023-32)
+
+```formula
+Taking out: **breaker → isolator → earth**
+
+Putting back: earth off → isolator → breaker (exactly the reverse)
+```
+
+### Why not the others
+Imagine what happens:
+- **(B) isolator first:** the isolator opens the full load current. A big arc stands in the open air. This is the most dangerous mistake in a substation.
+- **(D) earth before the isolator:** the line is earthed while it is separated from the live bus only by the breaker. If the breaker is closed by mistake, the bus is shorted to earth. This is the trap, because the breaker comes first and looks right.
+- **(C)** says "open the earthing switch". It is already open in normal work, and it ends with the breaker last.
+
+In real substations an **interlock** makes the wrong order impossible.
+
+```remember
+Stop it, cut it, earth it: **CB, I, E**. The breaker always handles the current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '32', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33063,6 +35689,36 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Open earthing switch → Open isolator → Open circuit breaker', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Open circuit breaker → Close earthing switch → Open isolator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-32', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<line x1="25.0" y1="15.0" x2="25.0" y2="100.0" stroke="currentColor" stroke-width="5"/>
+<text x="12.0" y="113.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">live bus</text>
+<line x1="25.0" y1="55.0" x2="85.0" y2="55.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="85.0" cy="55.0" r="4" fill="currentColor"/>
+<line x1="85.0" y1="55.0" x2="122.0" y2="30.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="130.0" cy="55.0" r="4" fill="currentColor"/>
+<line x1="130.0" y1="55.0" x2="180.0" y2="55.0" stroke="currentColor" stroke-width="3"/>
+<rect x="180.0" y="35.0" width="70.0" height="40.0" rx="5" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.2"/>
+<text x="215.0" y="55.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">breaker</text>
+<line x1="250.0" y1="55.0" x2="415.0" y2="55.0" stroke="currentColor" stroke-width="3"/>
+<text x="415.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line</text>
+<line x1="350.0" y1="55.0" x2="350.0" y2="75.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="350.0" cy="75.0" r="4" fill="currentColor"/>
+<line x1="350.0" y1="75.0" x2="372.0" y2="100.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="350.0" cy="112.0" r="4" fill="currentColor"/>
+<line x1="350.0" y1="112.0" x2="350.0" y2="120.0" stroke="currentColor" stroke-width="3"/>
+<line x1="350.0" y1="120.0" x2="350.0" y2="126.0" stroke="currentColor" stroke-width="1.6"/><line x1="340.0" y1="126.0" x2="360.0" y2="126.0" stroke="currentColor" stroke-width="1.6"/><line x1="344.0" y1="130.0" x2="356.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/><line x1="348.0" y1="134.0" x2="352.0" y2="134.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="108.0" y="82.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">isolator</text>
+<text x="382.0" y="100.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">earth</text>
+<circle cx="215.0" cy="17.0" r="12.0" stroke="#e5484d" stroke-width="2" fill="#e5484d" fill-opacity="0.2"/>
+<text x="215.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<circle cx="108.0" cy="14.0" r="12.0" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="108.0" y="15.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2</text>
+<circle cx="400.0" cy="78.0" r="12.0" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="400.0" y="79.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">3</text>
+<text x="200.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 stops the current, 2 makes a gap you can see,</text>
+<text x="200.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3 drains the charge</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33108,15 +35764,79 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The resistance of an electric arc can be increased by', 'The resistance of an electric arc can be increased by
-', '**Idea:** an arc''s resistance rises when it is longer, thinner and cooler, with fewer ions. Splitting the arc into many short arcs (arc splitters) lengthens its total path and cools it, so its resistance rises **(C)**.
+', '**Answer: (C) splitting the arc.**
 
-**Trap:** (A), (B) and (D) all make the arc conduct **better**.
+### The idea
+When a breaker opens, the current goes on through an **arc**, a bridge of hot, glowing gas. The gas conducts because the heat has torn its atoms into **ions** and electrons.
+
+How can we stop the current? One way is to make this bridge a bad conductor, so that its **resistance** rises until the current cannot live any longer.
+
+An arc is a conductor like a wire, so think of the wire formula:
+
+```formula
+$$R = \frac{\rho l}{a}$$
+**long** → more $R$; **thin** → more $R$
+
+**cold**, few ions → larger $\rho$ → more $R$
+```
+
+### This question: test each option
+- **(A) more ionized particles:** more carriers of current → $R$ **falls** ✗
+- **(B) shorter arc:** $l$ smaller → $R$ **falls** ✗
+- **(D) larger cross-section:** $a$ larger → $R$ **falls** ✗
+- **(C) splitting the arc** ✓ The arc is driven into a stack of metal plates (an arc chute). It breaks into many short arcs. Its whole path becomes longer, the plates **cool** it, and at each plate some extra voltage is lost. $R$ **rises**.
+
+![An arc chute cuts the arc into pieces and cools it](fig:sol-jmapgcl-2023-54)
+
+Notice: three options make the arc **better**, and only one makes it worse. Such "odd one out" questions can be solved from the formula alone.
+
+### The two ways to kill an arc
+1. **High resistance method:** lengthen, cool, split. Used in low-voltage AC and in **DC** breakers.
+2. **Current zero method:** the AC current is zero 100 times a second. At that moment quickly blow the ions away, so that it cannot strike again. Used in all high-voltage AC breakers.
+
+DC has no current zero. That is why breaking DC is harder.
+
+```remember
+To kill an arc make it **long, thin, cold and split**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The resistance of an electric arc can be increased by'), stem_md = 'The resistance of an electric arc can be increased by
-', solution_md = '**Idea:** an arc''s resistance rises when it is longer, thinner and cooler, with fewer ions. Splitting the arc into many short arcs (arc splitters) lengthens its total path and cools it, so its resistance rises **(C)**.
+', solution_md = '**Answer: (C) splitting the arc.**
 
-**Trap:** (A), (B) and (D) all make the arc conduct **better**.
+### The idea
+When a breaker opens, the current goes on through an **arc**, a bridge of hot, glowing gas. The gas conducts because the heat has torn its atoms into **ions** and electrons.
+
+How can we stop the current? One way is to make this bridge a bad conductor, so that its **resistance** rises until the current cannot live any longer.
+
+An arc is a conductor like a wire, so think of the wire formula:
+
+```formula
+$$R = \frac{\rho l}{a}$$
+**long** → more $R$; **thin** → more $R$
+
+**cold**, few ions → larger $\rho$ → more $R$
+```
+
+### This question: test each option
+- **(A) more ionized particles:** more carriers of current → $R$ **falls** ✗
+- **(B) shorter arc:** $l$ smaller → $R$ **falls** ✗
+- **(D) larger cross-section:** $a$ larger → $R$ **falls** ✗
+- **(C) splitting the arc** ✓ The arc is driven into a stack of metal plates (an arc chute). It breaks into many short arcs. Its whole path becomes longer, the plates **cool** it, and at each plate some extra voltage is lost. $R$ **rises**.
+
+![An arc chute cuts the arc into pieces and cools it](fig:sol-jmapgcl-2023-54)
+
+Notice: three options make the arc **better**, and only one makes it worse. Such "odd one out" questions can be solved from the formula alone.
+
+### The two ways to kill an arc
+1. **High resistance method:** lengthen, cool, split. Used in low-voltage AC and in **DC** breakers.
+2. **Current zero method:** the AC current is zero 100 times a second. At that moment quickly blow the ions away, so that it cannot strike again. Used in all high-voltage AC breakers.
+
+DC has no current zero. That is why breaking DC is harder.
+
+```remember
+To kill an arc make it **long, thin, cold and split**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33127,6 +35847,34 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'splitting the arc', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increasing the arc cross-section', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-54', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<rect x="25.0" y="60.0" width="40.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.4"/>
+<rect x="145.0" y="60.0" width="40.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.4"/>
+<polyline points="65.0,69.0 80.0,62.0 95.0,74.0 112.0,62.0 128.0,74.0 145.0,69.0" fill="none" stroke="#e5484d" stroke-width="4" stroke-linejoin="round"/>
+<text x="105.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">one hot arc</text>
+<line x1="200.0" y1="69.0" x2="226.0" y2="69.0" stroke="#8a8f98" stroke-width="2.4"/><polygon points="235.0,69.0 226.0,73.0 226.0,65.0" fill="#8a8f98"/>
+<rect x="250.0" y="100.0" width="30.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.4"/>
+<rect x="395.0" y="100.0" width="30.0" height="18.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.4"/>
+<line x1="290.0" y1="25.0" x2="290.0" y2="85.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="306.0" y1="25.0" x2="306.0" y2="85.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="322.0" y1="25.0" x2="322.0" y2="85.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="338.0" y1="25.0" x2="338.0" y2="85.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="354.0" y1="25.0" x2="354.0" y2="85.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="370.0" y1="25.0" x2="370.0" y2="85.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="386.0" y1="25.0" x2="386.0" y2="85.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="293.0" y1="45.0" x2="303.0" y2="49.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="309.0" y1="49.0" x2="319.0" y2="45.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="325.0" y1="45.0" x2="335.0" y2="49.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="341.0" y1="49.0" x2="351.0" y2="45.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="357.0" y1="45.0" x2="367.0" y2="49.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="373.0" y1="49.0" x2="383.0" y2="45.0" stroke="#e5484d" stroke-width="3"/>
+<polyline points="280.0,105.0 284.0,75.0 287.0,47.0" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="389.0,47.0 392.0,75.0 395.0,105.0" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<text x="338.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">metal plates</text>
+<text x="338.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">many short, cool arcs</text>
+<text x="220.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">longer, colder and split: more resistance</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-arc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33142,15 +35890,79 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which protective device will not operate due to overcurrent?', 'Which protective device will **not** operate due to overcurrent?
-', '**Idea:** an ELCB (earth leakage circuit breaker) watches only the **leakage** current to earth, the difference between the current going out and the current coming back. A large overload with no leakage does not trip it **(D)**.
+', '**Answer: (D) ELCB.**
 
-**Why not the others:** fuse, MCB and MCCB all act on overcurrent.
+### The idea
+Most protective devices ask: "Is the current **too large**?" One of them asks a different question: "Is some current **missing**?"
+
+Why is that needed? Suppose a person touches a live wire. Perhaps 50 mA flows through the body to earth. That can kill. But for a 16 A fuse or MCB it is nothing. They sleep on.
+
+So a device was made that does not look at the size of the current at all. It compares the current that **goes out** in the live wire with the current that **comes back** in the neutral. If they differ, something has leaked to earth, perhaps through a person. This is the **ELCB**, **e**arth **l**eakage **c**ircuit **b**reaker (today mostly the RCCB).
+
+![Out and back pass through one ring](fig:sol-jmapgcl-2023-65)
+
+### How it works
+Both wires go through the same iron ring.
+- Healthy: 10 A out, 10 A back. Their magnetic effects cancel. No flux, no trip.
+- Leak: 10 A out, 9.97 A back. A difference of 30 mA is left. It makes flux, and the switch opens in about 30 ms.
+
+```formula
+$$\text{ELCB sees } I_{live} - I_{neutral}$$
+```
+
+### This question
+Now let a heavy **overcurrent** flow: 100 A out, 100 A back. The difference is still **zero**. The ELCB does **not** operate. Option **(D)**.
+
+### Why not the others
+- **(A) fuse:** melts by $I^2R$.
+- **(B) MCB:** bimetal for overload, coil for short circuit.
+- **(C) MCCB** (moulded case circuit breaker): the bigger brother of the MCB, for hundreds of amperes. The same idea.
+
+All three act on overcurrent.
+
+That is why a good house has **both**: an MCB for the wires, an ELCB for the people. (An RCBO has both in one box.)
+
+```remember
+Fuse, MCB, MCCB: protect the **wire** (too much). ELCB, RCCB: protect the **person** (some missing).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which protective device will not operate due to overcurrent?'), stem_md = 'Which protective device will **not** operate due to overcurrent?
-', solution_md = '**Idea:** an ELCB (earth leakage circuit breaker) watches only the **leakage** current to earth, the difference between the current going out and the current coming back. A large overload with no leakage does not trip it **(D)**.
+', solution_md = '**Answer: (D) ELCB.**
 
-**Why not the others:** fuse, MCB and MCCB all act on overcurrent.
+### The idea
+Most protective devices ask: "Is the current **too large**?" One of them asks a different question: "Is some current **missing**?"
+
+Why is that needed? Suppose a person touches a live wire. Perhaps 50 mA flows through the body to earth. That can kill. But for a 16 A fuse or MCB it is nothing. They sleep on.
+
+So a device was made that does not look at the size of the current at all. It compares the current that **goes out** in the live wire with the current that **comes back** in the neutral. If they differ, something has leaked to earth, perhaps through a person. This is the **ELCB**, **e**arth **l**eakage **c**ircuit **b**reaker (today mostly the RCCB).
+
+![Out and back pass through one ring](fig:sol-jmapgcl-2023-65)
+
+### How it works
+Both wires go through the same iron ring.
+- Healthy: 10 A out, 10 A back. Their magnetic effects cancel. No flux, no trip.
+- Leak: 10 A out, 9.97 A back. A difference of 30 mA is left. It makes flux, and the switch opens in about 30 ms.
+
+```formula
+$$\text{ELCB sees } I_{live} - I_{neutral}$$
+```
+
+### This question
+Now let a heavy **overcurrent** flow: 100 A out, 100 A back. The difference is still **zero**. The ELCB does **not** operate. Option **(D)**.
+
+### Why not the others
+- **(A) fuse:** melts by $I^2R$.
+- **(B) MCB:** bimetal for overload, coil for short circuit.
+- **(C) MCCB** (moulded case circuit breaker): the bigger brother of the MCB, for hundreds of amperes. The same idea.
+
+All three act on overcurrent.
+
+That is why a good house has **both**: an MCB for the wires, an ELCB for the people. (An RCBO has both in one box.)
+
+```remember
+Fuse, MCB, MCCB: protect the **wire** (too much). ELCB, RCCB: protect the **person** (some missing).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33161,6 +35973,23 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'MCCB', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ELCB', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-65', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<circle cx="150.0" cy="75.0" r="48.0" stroke="#2f6bff" stroke-width="10" fill="none"/>
+<line x1="30.0" y1="62.0" x2="330.0" y2="62.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="30.0" y1="88.0" x2="330.0" y2="88.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="62.0" x2="71.0" y2="62.0" stroke="#e5484d" stroke-width="3"/><polygon points="80.0,62.0 71.0,66.0 71.0,58.0" fill="#e5484d"/>
+<line x1="300.0" y1="88.0" x2="271.0" y2="88.0" stroke="currentColor" stroke-width="3"/><polygon points="262.0,88.0 271.0,84.0 271.0,92.0" fill="currentColor"/>
+<rect x="330.0" y="50.0" width="70.0" height="50.0" rx="5" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.2"/>
+<text x="365.0" y="75.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">load</text>
+<text x="60.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">10 A out</text>
+<text x="250.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">9.97 A back</text>
+<text x="150.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">iron ring</text>
+<line x1="285.0" y1="62.0" x2="285.0" y2="39.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="285.0,30.0 289.1,39.0 280.9,39.0" fill="#d9822b"/>
+<text x="293.0" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">30 mA to earth</text>
+<text x="220.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">it trips on the difference, not on the size</text>
+<text x="220.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 A out and 100 A back: difference 0, no trip</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33176,11 +36005,63 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An HRC fuse is', 'An HRC fuse is
-', '**Idea:** an HRC (high rupturing capacity) cartridge fuse is a ceramic body with metal end caps; inside, silver fuse elements are packed in quartz sand that quenches the arc **(C)**.
+', '**Answer: (C) a ceramic body having metal end caps.**
+
+### The idea
+The old fuse is a bare wire between two screws. When it melts, the metal turns to vapour, and an **arc** burns in the air. For a small current the arc dies. For a heavy short circuit it does not. It can throw out flames and hot metal.
+
+**Its limitation:** it can safely break only small fault currents.
+
+**The new idea:** lock the arc up and choke it. This is the **HRC fuse**. HRC = **H**igh **R**upturing **C**apacity. "Rupturing" means breaking. So: a fuse that can safely break a very large current.
+
+![Inside an HRC fuse](fig:sol-jmaegcl-2023-q65)
+
+### How it is built, and why
+1. **Ceramic body:** strong and heat-proof. It holds the pressure and does not burn.
+2. **Metal end caps:** they close the tube and carry the current in and out.
+3. **Silver element** inside: silver conducts well, so a thin strip is enough. Little metal means little vapour to feed the arc.
+4. **Quartz sand** all around: when the silver melts, its vapour goes between the grains. The sand takes the heat, melts and becomes a kind of **glass**. Glass insulates. The arc is dead, often **before** the fault current has reached its first peak.
+
+What you see from outside is a ceramic body with metal end caps. Option **(C)**.
+
+### Why not the others
+- **(D) ceramic tube with a carbon rod:** the ceramic sounds right, but carbon is a resistor material. It does not melt. This is the trap.
+- **(A) platinum wire:** too costly, and a bare wire is not an HRC fuse.
+- **(B) a heavy piece of copper:** it would not melt at all.
+
+```remember
+HRC: **ceramic + metal caps + silver + quartz sand**. The sand turns to glass and kills the arc.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An HRC fuse is'), stem_md = 'An HRC fuse is
-', solution_md = '**Idea:** an HRC (high rupturing capacity) cartridge fuse is a ceramic body with metal end caps; inside, silver fuse elements are packed in quartz sand that quenches the arc **(C)**.
+', solution_md = '**Answer: (C) a ceramic body having metal end caps.**
+
+### The idea
+The old fuse is a bare wire between two screws. When it melts, the metal turns to vapour, and an **arc** burns in the air. For a small current the arc dies. For a heavy short circuit it does not. It can throw out flames and hot metal.
+
+**Its limitation:** it can safely break only small fault currents.
+
+**The new idea:** lock the arc up and choke it. This is the **HRC fuse**. HRC = **H**igh **R**upturing **C**apacity. "Rupturing" means breaking. So: a fuse that can safely break a very large current.
+
+![Inside an HRC fuse](fig:sol-jmaegcl-2023-q65)
+
+### How it is built, and why
+1. **Ceramic body:** strong and heat-proof. It holds the pressure and does not burn.
+2. **Metal end caps:** they close the tube and carry the current in and out.
+3. **Silver element** inside: silver conducts well, so a thin strip is enough. Little metal means little vapour to feed the arc.
+4. **Quartz sand** all around: when the silver melts, its vapour goes between the grains. The sand takes the heat, melts and becomes a kind of **glass**. Glass insulates. The arc is dead, often **before** the fault current has reached its first peak.
+
+What you see from outside is a ceramic body with metal end caps. Option **(C)**.
+
+### Why not the others
+- **(D) ceramic tube with a carbon rod:** the ceramic sounds right, but carbon is a resistor material. It does not melt. This is the trap.
+- **(A) platinum wire:** too costly, and a bare wire is not an HRC fuse.
+- **(B) a heavy piece of copper:** it would not melt at all.
+
+```remember
+HRC: **ceramic + metal caps + silver + quartz sand**. The sand turns to glass and kills the arc.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33191,6 +36072,81 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a ceramic body having metal end caps', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a ceramic tube having carbon rod inside it', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-q65', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<line x1="20.0" y1="75.0" x2="75.0" y2="75.0" stroke="currentColor" stroke-width="5"/>
+<line x1="365.0" y1="75.0" x2="420.0" y2="75.0" stroke="currentColor" stroke-width="5"/>
+<rect x="75.0" y="40.0" width="35.0" height="70.0" rx="4" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.5"/>
+<rect x="330.0" y="40.0" width="35.0" height="70.0" rx="4" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.5"/>
+<rect x="110.0" y="45.0" width="220.0" height="60.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.18"/>
+<circle cx="120.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="127.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="127.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="120.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="134.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="141.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="141.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="134.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="148.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="155.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="155.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="148.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="162.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="169.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="169.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="162.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="176.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="183.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="183.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="176.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="190.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="197.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="197.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="190.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="204.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="211.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="211.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="204.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="218.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="225.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="225.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="218.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="232.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="239.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="239.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="232.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="246.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="253.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="253.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="246.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="260.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="267.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="267.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="260.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="274.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="281.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="281.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="274.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="288.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="295.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="295.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="288.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="302.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="309.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="309.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="302.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<circle cx="316.0" cy="55.0" r="1.8" fill="#d9822b"/>
+<circle cx="323.0" cy="65.0" r="1.8" fill="#d9822b"/>
+<circle cx="323.0" cy="85.0" r="1.8" fill="#d9822b"/>
+<circle cx="316.0" cy="95.0" r="1.8" fill="#d9822b"/>
+<polyline points="110.0,75.0 165.0,75.0 172.0,71.0 179.0,79.0 186.0,75.0 255.0,75.0 262.0,71.0 269.0,79.0 276.0,75.0 330.0,75.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<text x="92.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">metal cap</text>
+<text x="348.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">metal cap</text>
+<text x="220.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">ceramic body</text>
+<text x="150.0" y="132.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">silver element</text>
+<text x="290.0" y="132.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">quartz sand</text>
+<text x="220.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the sand melts to glass and kills the arc</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33236,15 +36192,71 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A fuse wire is a wire of', 'A fuse wire is a wire of
-', '**Idea:** the fuse must heat up quickly ($I^2R$) and melt at a modest temperature when the current is too large: high resistance and low melting point **(A)**.
+', '**Answer: (A) high resistance and low melting point.**
 
-**Note:** in practice its total resistance stays small so it wastes little power; "high resistance" here means high resistivity compared with copper.
+### The idea
+A **fuse** is the weakest link of a chain, made weak on purpose. A short thin wire is placed in the circuit. If the current becomes too large, this wire melts first, and the circuit opens. A cheap wire dies, and the costly motor lives.
+
+So what do we want from this wire?
+
+1. It must get **hot quickly** when the current is too big. Heat made in a wire is $I^2R$. For the same current, more $R$ gives more heat. So: **high resistance**.
+2. It must **melt early**, before the other wires are harmed. So: **low melting point**.
+
+Together: option **(A)**.
+
+![Same current everywhere, but the fuse gets hottest](fig:sol-jephe-2025-74)
+
+```formula
+$$\text{heat per second} = I^2R$$
+In a series circuit $I$ is the same everywhere. The part with the largest $R$ gets hottest.
+```
+
+### Is a high resistance not a waste?
+Good question. The fuse carries the normal current all day. So its **total** resistance is kept small, by making it very short. "High resistance" means: high **compared with the same length of the circuit wire**, because the fuse wire is thinner and its material conducts less well.
+
+The usual material is an alloy of **tin and lead** (63% tin, 37% lead). It melts at about 183 °C, while copper melts at 1083 °C.
+
+### Why not the others
+- **(B), (D) high melting point:** the house wiring would burn before the fuse melts. Such a wire (tungsten, nichrome) is for lamps and heaters.
+- **(C) low resistance:** it would stay cool even in a fault.
+
+```remember
+Fuse: **heats fast** (high $R$) and **melts early** (low melting point). Heater wire: high $R$ but **high** melting point.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A fuse wire is a wire of'), stem_md = 'A fuse wire is a wire of
-', solution_md = '**Idea:** the fuse must heat up quickly ($I^2R$) and melt at a modest temperature when the current is too large: high resistance and low melting point **(A)**.
+', solution_md = '**Answer: (A) high resistance and low melting point.**
 
-**Note:** in practice its total resistance stays small so it wastes little power; "high resistance" here means high resistivity compared with copper.
+### The idea
+A **fuse** is the weakest link of a chain, made weak on purpose. A short thin wire is placed in the circuit. If the current becomes too large, this wire melts first, and the circuit opens. A cheap wire dies, and the costly motor lives.
+
+So what do we want from this wire?
+
+1. It must get **hot quickly** when the current is too big. Heat made in a wire is $I^2R$. For the same current, more $R$ gives more heat. So: **high resistance**.
+2. It must **melt early**, before the other wires are harmed. So: **low melting point**.
+
+Together: option **(A)**.
+
+![Same current everywhere, but the fuse gets hottest](fig:sol-jephe-2025-74)
+
+```formula
+$$\text{heat per second} = I^2R$$
+In a series circuit $I$ is the same everywhere. The part with the largest $R$ gets hottest.
+```
+
+### Is a high resistance not a waste?
+Good question. The fuse carries the normal current all day. So its **total** resistance is kept small, by making it very short. "High resistance" means: high **compared with the same length of the circuit wire**, because the fuse wire is thinner and its material conducts less well.
+
+The usual material is an alloy of **tin and lead** (63% tin, 37% lead). It melts at about 183 °C, while copper melts at 1083 °C.
+
+### Why not the others
+- **(B), (D) high melting point:** the house wiring would burn before the fuse melts. Such a wire (tungsten, nichrome) is for lamps and heaters.
+- **(C) low resistance:** it would stay cool even in a fault.
+
+```remember
+Fuse: **heats fast** (high $R$) and **melts early** (low melting point). Heater wire: high $R$ but **high** melting point.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '74', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33255,6 +36267,27 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'low resistance and low melting point', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'low resistance and high melting point', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-74', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<circle cx="50.0" cy="85.0" r="22.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="50.0" y="85.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">~</text>
+<line x1="50.0" y1="63.0" x2="50.0" y2="35.0" stroke="currentColor" stroke-width="4"/>
+<line x1="50.0" y1="35.0" x2="150.0" y2="35.0" stroke="currentColor" stroke-width="4"/>
+<line x1="150.0" y1="35.0" x2="235.0" y2="35.0" stroke="#e5484d" stroke-width="1.8"/>
+<circle cx="150.0" cy="35.0" r="5" fill="currentColor"/>
+<circle cx="235.0" cy="35.0" r="5" fill="currentColor"/>
+<line x1="235.0" y1="35.0" x2="370.0" y2="35.0" stroke="currentColor" stroke-width="4"/>
+<line x1="370.0" y1="35.0" x2="370.0" y2="65.0" stroke="currentColor" stroke-width="4"/>
+<rect x="340.0" y="65.0" width="60.0" height="40.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="370.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">motor</text>
+<line x1="370.0" y1="105.0" x2="370.0" y2="135.0" stroke="currentColor" stroke-width="4"/>
+<line x1="370.0" y1="135.0" x2="50.0" y2="135.0" stroke="currentColor" stroke-width="4"/>
+<line x1="50.0" y1="135.0" x2="50.0" y2="107.0" stroke="currentColor" stroke-width="4"/>
+<text x="192.0" y="17.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">fuse: thin, more R</text>
+<text x="192.0" y="57.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">heat = I²R, melts first</text>
+<text x="200.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the same current flows everywhere</text>
+<text x="200.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thick copper stays cool</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33270,11 +36303,71 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An isolator is designed to open a circuit under', 'An isolator is designed to open a circuit under
-', '**Idea:** an isolator has no arc-quenching means, so it is opened only when no current flows (after the breaker has opened): no-load **(C)**. It provides a visible break for safe maintenance.
+', '**Answer: (C) no-load condition.**
+
+### The idea
+When you open a switch while current flows, the current does not want to stop. It jumps through the air as an **arc**, thousands of degrees hot. A high-voltage arc can stretch over metres, melt the switch and kill the person beside it.
+
+So in a substation the work is divided between two devices:
+
+- The **circuit breaker** is the strong one. It has a chamber with oil, SF₆ gas or vacuum that kills the arc. It can break load current and even fault current. But its contacts are hidden inside. You cannot **see** whether they are open.
+- The **isolator** is a simple knife switch in open air. It has **nothing to kill an arc**. But you can see the gap with your own eyes. That is its job: to tell the worker "this line is really cut off".
+
+![One can break current, the other can be seen](fig:sol-jephe-2025-78)
+
+So the isolator may be moved only when **no current** flows, that is after the breaker has opened. **No-load condition**, option **(C)**.
+
+```formula
+Opening: breaker first, then isolator.
+
+Closing: isolator first, then breaker.
+
+The breaker always takes the current.
+```
+
+### Why not the others
+- **(D) full load** and **(A) half load:** any load current makes an arc.
+- **(B) normal condition:** this is the trap. "Normal" sounds safe, but in the normal condition the full load current is flowing!
+
+There is a device in between, the **load break switch**. It can break load current, but not fault current.
+
+```remember
+Isolator: **off-load** device, visible gap. Load break switch: load current. Circuit breaker: fault current too.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-78', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An isolator is designed to open a circuit under'), stem_md = 'An isolator is designed to open a circuit under
-', solution_md = '**Idea:** an isolator has no arc-quenching means, so it is opened only when no current flows (after the breaker has opened): no-load **(C)**. It provides a visible break for safe maintenance.
+', solution_md = '**Answer: (C) no-load condition.**
+
+### The idea
+When you open a switch while current flows, the current does not want to stop. It jumps through the air as an **arc**, thousands of degrees hot. A high-voltage arc can stretch over metres, melt the switch and kill the person beside it.
+
+So in a substation the work is divided between two devices:
+
+- The **circuit breaker** is the strong one. It has a chamber with oil, SF₆ gas or vacuum that kills the arc. It can break load current and even fault current. But its contacts are hidden inside. You cannot **see** whether they are open.
+- The **isolator** is a simple knife switch in open air. It has **nothing to kill an arc**. But you can see the gap with your own eyes. That is its job: to tell the worker "this line is really cut off".
+
+![One can break current, the other can be seen](fig:sol-jephe-2025-78)
+
+So the isolator may be moved only when **no current** flows, that is after the breaker has opened. **No-load condition**, option **(C)**.
+
+```formula
+Opening: breaker first, then isolator.
+
+Closing: isolator first, then breaker.
+
+The breaker always takes the current.
+```
+
+### Why not the others
+- **(D) full load** and **(A) half load:** any load current makes an arc.
+- **(B) normal condition:** this is the trap. "Normal" sounds safe, but in the normal condition the full load current is flowing!
+
+There is a device in between, the **load break switch**. It can break load current, but not fault current.
+
+```remember
+Isolator: **off-load** device, visible gap. Load break switch: load current. Circuit breaker: fault current too.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-78', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '78', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33285,6 +36378,23 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'no-load condition', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'full load condition', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-78', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<line x1="20.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<rect x="80.0" y="25.0" width="90.0" height="50.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="125.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">breaker</text>
+<line x1="170.0" y1="50.0" x2="270.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="270.0" cy="50.0" r="5" fill="currentColor"/>
+<line x1="270.0" y1="50.0" x2="322.0" y2="18.0" stroke="currentColor" stroke-width="3.4"/>
+<circle cx="340.0" cy="50.0" r="5" fill="currentColor"/>
+<line x1="340.0" y1="50.0" x2="420.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<text x="305.0" y="74.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">isolator</text>
+<text x="125.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">kills the arc</text>
+<text x="125.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">gap is hidden</text>
+<text x="305.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">cannot kill an arc</text>
+<text x="305.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">gap can be seen</text>
+<text x="220.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the breaker opens first, the isolator without current</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33364,15 +36474,79 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'MCB is a device that provides definite protection to the wiring installation against', 'MCB is a device that provides definite protection to the wiring installation against
-', '**Idea:** a miniature circuit breaker has a thermal (bimetal) trip for sustained overloads and a magnetic trip for short circuits.
+', '**Answer: (A) overcurrent and short circuit.**
 
-**Steps:** overcurrent and short circuit **(A)**.
+### The idea
+A fuse does its job once and is dead. Someone must find a new wire, often in the dark, and often puts in one that is too thick. So a better device came: a switch that opens **by itself** when the current is too large, and can be closed again by hand. This is the **MCB**, the **m**iniature **c**ircuit **b**reaker.
+
+Two different things can go wrong with the current:
+
+- **Overload:** too many machines on one line. The current is perhaps 1.5 times too large. The wires get warm slowly. There is time, some minutes.
+- **Short circuit:** live touches neutral. The current is 10 or 50 times too large. There is no time.
+
+One trick cannot do both well. So an MCB has **two** hearts:
+
+![Two tripping parts in one small box](fig:sol-uto-2025-47)
+
+1. **Thermal part (for overload):** a strip of two metals joined together (bimetal). When it gets warm, one metal grows more than the other, so the strip **bends** and pushes the latch. More current, faster bending.
+2. **Magnetic part (for short circuit):** a coil. A very large current makes a strong magnet that pulls the latch **at once**, in about 10 ms.
+
+```formula
+Bimetal strip → overload, slow
+
+Coil → short circuit, instant
+```
+
+So it protects against **overcurrent and short circuit**. Option **(A)**.
+
+### Why not the others
+- **(B) overvoltage and open circuit:** the MCB feels only current. With an open circuit no current flows at all, so there is nothing to protect against.
+- **(D) low voltage:** needs an under-voltage relay.
+- **(C) theft:** no switch can do that.
+
+One thing it does **not** protect well: a person touching a live wire. That current is far too small for an MCB. For this one uses an ELCB or RCCB.
+
+```remember
+MCB = bimetal (**slow**, overload) + coil (**fast**, short circuit).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'MCB is a device that provides definite protection to the wiring installation against'), stem_md = 'MCB is a device that provides definite protection to the wiring installation against
-', solution_md = '**Idea:** a miniature circuit breaker has a thermal (bimetal) trip for sustained overloads and a magnetic trip for short circuits.
+', solution_md = '**Answer: (A) overcurrent and short circuit.**
 
-**Steps:** overcurrent and short circuit **(A)**.
+### The idea
+A fuse does its job once and is dead. Someone must find a new wire, often in the dark, and often puts in one that is too thick. So a better device came: a switch that opens **by itself** when the current is too large, and can be closed again by hand. This is the **MCB**, the **m**iniature **c**ircuit **b**reaker.
+
+Two different things can go wrong with the current:
+
+- **Overload:** too many machines on one line. The current is perhaps 1.5 times too large. The wires get warm slowly. There is time, some minutes.
+- **Short circuit:** live touches neutral. The current is 10 or 50 times too large. There is no time.
+
+One trick cannot do both well. So an MCB has **two** hearts:
+
+![Two tripping parts in one small box](fig:sol-uto-2025-47)
+
+1. **Thermal part (for overload):** a strip of two metals joined together (bimetal). When it gets warm, one metal grows more than the other, so the strip **bends** and pushes the latch. More current, faster bending.
+2. **Magnetic part (for short circuit):** a coil. A very large current makes a strong magnet that pulls the latch **at once**, in about 10 ms.
+
+```formula
+Bimetal strip → overload, slow
+
+Coil → short circuit, instant
+```
+
+So it protects against **overcurrent and short circuit**. Option **(A)**.
+
+### Why not the others
+- **(B) overvoltage and open circuit:** the MCB feels only current. With an open circuit no current flows at all, so there is nothing to protect against.
+- **(D) low voltage:** needs an under-voltage relay.
+- **(C) theft:** no switch can do that.
+
+One thing it does **not** protect well: a person touching a live wire. That current is far too small for an MCB. For this one uses an ELCB or RCCB.
+
+```remember
+MCB = bimetal (**slow**, overload) + coil (**fast**, short circuit).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '47', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33383,6 +36557,26 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'theft', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'low voltage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-47', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<rect x="20.0" y="15.0" width="190.0" height="105.0" rx="8" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.08"/>
+<rect x="230.0" y="15.0" width="190.0" height="105.0" rx="8" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="115.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">overload</text>
+<text x="325.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">short circuit</text>
+<line x1="60.0" y1="95.0" x2="60.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="90.0" x2="160.0" y2="90.0" stroke="#8a8f98" stroke-width="5"/>
+<polyline points="60.0,84.0 110.0,80.0 160.0,62.0" fill="none" stroke="#d9822b" stroke-width="5" stroke-linejoin="round"/>
+<text x="105.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">strip bends</text>
+<path d="M 270.0 75.0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="250.0" y1="75.0" x2="270.0" y2="75.0" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="350.0" y1="75.0" x2="372.0" y2="75.0" stroke="#2f6bff" stroke-width="2.4"/>
+<rect x="285.0" y="82.0" width="50.0" height="10.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.5"/>
+<line x1="345.0" y1="87.0" x2="376.0" y2="87.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="385.0,87.0 376.0,91.0 376.0,83.0" fill="#2f6bff"/>
+<text x="325.0" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">coil pulls</text>
+<text x="115.0" y="138.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">slow: minutes</text>
+<text x="325.0" y="138.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">at once: 10 ms</text>
+<text x="220.0" y="163.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both push the same latch</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33466,15 +36660,71 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'SF$6$ gas has excellent heat transfer properties because of its', 'SF$_6$ gas has excellent heat transfer properties because of its
-', '**Idea:** heat is carried away by gas that moves easily (low viscosity) and carries much heat per unit volume (heavy molecules).
+', '**Answer: (D) a combination of (A) and (B).**
 
-**Steps:** both together give SF$_6$ its good heat transfer **(D)**. High dielectric strength is why it insulates well, not why it cools well.
+### The idea
+**SF₆** (sulphur hexafluoride) is a gas used in high-voltage breakers. It has two different talents. The question asks for only one of them, so keep them apart:
+
+1. It **insulates** well: about 2.5 times better than air.
+2. It **cools** well: it carries the heat of the arc away. This is the question.
+
+### What makes a gas a good cooler?
+Think of carrying water out of a boat with buckets. Two things help: a **big bucket**, and **quick hands**.
+
+![A big bucket and quick hands](fig:sol-forest-2025-60)
+
+- **Big bucket = heavy molecules.** SF₆ has a molecular weight of 146. Air has 29. So SF₆ is **five times** as dense. Each litre that passes carries more heat.
+- **Quick hands = low viscosity.** Viscosity is the stickiness of a fluid: honey is high, water is low. A gas with low viscosity flows easily into every corner and takes the heat away quickly.
+
+```formula
+heat carried away ∝ (mass of gas that passes) × (heat each kg can hold)
+```
+
+A heavy gas that was sticky would stand still. A thin gas that was light would carry little. SF₆ is heavy **and** flows well. **Both** together. Option **(D)**.
+
+### Why not the others
+- **(C) high dielectric strength:** true for SF₆, but this is its **other** talent, insulating. It has nothing to do with heat. This is the trap.
+- **(A)** alone and **(B)** alone are each only half.
+
+**A third talent, for the arc:** SF₆ is **electronegative**. Its molecules catch free electrons and become heavy, slow ions. So the gas stops conducting very soon after current zero.
+
+```remember
+SF₆: **heavy + flows easily** → cools. **Catches electrons** → insulates and kills arcs. Colourless, odourless, not poisonous, does not burn, but a strong greenhouse gas.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'SF$6$ gas has excellent heat transfer properties because of its'), stem_md = 'SF$_6$ gas has excellent heat transfer properties because of its
-', solution_md = '**Idea:** heat is carried away by gas that moves easily (low viscosity) and carries much heat per unit volume (heavy molecules).
+', solution_md = '**Answer: (D) a combination of (A) and (B).**
 
-**Steps:** both together give SF$_6$ its good heat transfer **(D)**. High dielectric strength is why it insulates well, not why it cools well.
+### The idea
+**SF₆** (sulphur hexafluoride) is a gas used in high-voltage breakers. It has two different talents. The question asks for only one of them, so keep them apart:
+
+1. It **insulates** well: about 2.5 times better than air.
+2. It **cools** well: it carries the heat of the arc away. This is the question.
+
+### What makes a gas a good cooler?
+Think of carrying water out of a boat with buckets. Two things help: a **big bucket**, and **quick hands**.
+
+![A big bucket and quick hands](fig:sol-forest-2025-60)
+
+- **Big bucket = heavy molecules.** SF₆ has a molecular weight of 146. Air has 29. So SF₆ is **five times** as dense. Each litre that passes carries more heat.
+- **Quick hands = low viscosity.** Viscosity is the stickiness of a fluid: honey is high, water is low. A gas with low viscosity flows easily into every corner and takes the heat away quickly.
+
+```formula
+heat carried away ∝ (mass of gas that passes) × (heat each kg can hold)
+```
+
+A heavy gas that was sticky would stand still. A thin gas that was light would carry little. SF₆ is heavy **and** flows well. **Both** together. Option **(D)**.
+
+### Why not the others
+- **(C) high dielectric strength:** true for SF₆, but this is its **other** talent, insulating. It has nothing to do with heat. This is the trap.
+- **(A)** alone and **(B)** alone are each only half.
+
+**A third talent, for the arc:** SF₆ is **electronegative**. Its molecules catch free electrons and become heavy, slow ions. So the gas stops conducting very soon after current zero.
+
+```remember
+SF₆: **heavy + flows easily** → cools. **Catches electrons** → insulates and kills arcs. Colourless, odourless, not poisonous, does not burn, but a strong greenhouse gas.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '60', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33485,6 +36735,22 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'high dielectric strength', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'A combination of (A) and (B)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-60', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<text x="75.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">air</text>
+<polyline points="59.0,40.0 67.0,62.0 83.0,62.0 91.0,40.0 59.0,40.0" fill="none" stroke="#8a8f98" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="60.0,46.0 67.0,62.0 83.0,62.0 90.0,46.0" stroke="none" stroke-width="0" fill="#8a8f98" fill-opacity="0.35"/>
+<text x="75.0" y="78.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">weight 29</text>
+<text x="210.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">SF₆</text>
+<polyline points="170.0,40.0 178.0,102.0 242.0,102.0 250.0,40.0 170.0,40.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="171.0,46.0 178.0,102.0 242.0,102.0 249.0,46.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="210.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">weight 146</text>
+<line x1="290.0" y1="60.0" x2="401.0" y2="60.0" stroke="#1f9d55" stroke-width="3"/><polygon points="410.0,60.0 401.0,64.0 401.0,56.0" fill="#1f9d55"/>
+<line x1="290.0" y1="80.0" x2="401.0" y2="80.0" stroke="#1f9d55" stroke-width="3"/><polygon points="410.0,80.0 401.0,84.0 401.0,76.0" fill="#1f9d55"/>
+<text x="350.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">flows easily</text>
+<text x="350.0" y="102.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">low viscosity</text>
+<text x="220.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">big bucket and quick hands: much heat goes away</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33534,15 +36800,77 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A lightning arrester connected between the line and earth in a power system', 'A lightning arrester connected between the line and earth in a power system
-', '**Idea:** an arrester stays an open circuit at normal voltage and conducts the surge to earth when the voltage rises too high.
+', '**Answer: (A) protects the terminal equipment against travelling surges.**
 
-**Steps:** it protects the equipment at the line terminals (transformers, switchgear) from travelling surges **(A)**. Direct strokes on the line are handled by the earth (shield) wire.
+### The idea
+Lightning strikes a line somewhere. A very high voltage, a **surge**, runs along the wire in both directions, almost with the speed of light. At the end of the line stands a transformer that costs crores. If the surge enters it, the insulation breaks.
+
+So put a **door-keeper** just before the transformer, between the line and the earth. It must do two opposite things:
+
+- At normal voltage: be closed. No current to earth.
+- At very high voltage: open at once and let the surge go to earth. Then close again.
+
+This is the **lightning arrester** (surge arrester).
+
+![The voltage across the arrester stays nearly the same, however large the current](fig:sol-eiped-2024-85)
+
+### How can one thing do both?
+It is made of discs of **zinc oxide**. This is a very strange resistor. At normal voltage its resistance is huge. When the voltage rises only a little above that, the resistance collapses, and thousands of amperes flow. So the voltage cannot rise much further. An ordinary resistor (the dashed line) cannot do this.
+
+```formula
+$$i = k\,v^{n}, \qquad n \text{ about 30 to 50}$$
+(an ordinary resistor has $n = 1$)
+```
+
+It stands as **near** as possible to the transformer, because the voltage can rise again along the wire between them.
+
+So it protects the **terminal equipment** against **travelling surges**. Option **(A)**.
+
+### Why not the others
+- **(B) protects the line against direct strokes:** that is the work of the **earth wire** (ground wire) stretched above the line. This is the main trap. The arrester waits at the end of the line.
+- **(D) reflects the wave:** it does not send the wave back. It takes it to earth.
+- **(C) suppresses oscillations:** that is for a damping resistor or a surge absorber.
+
+```remember
+**Earth wire**: direct stroke, along the line. **Arrester**: travelling surge, at the equipment.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-85', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A lightning arrester connected between the line and earth in a power system'), stem_md = 'A lightning arrester connected between the line and earth in a power system
-', solution_md = '**Idea:** an arrester stays an open circuit at normal voltage and conducts the surge to earth when the voltage rises too high.
+', solution_md = '**Answer: (A) protects the terminal equipment against travelling surges.**
 
-**Steps:** it protects the equipment at the line terminals (transformers, switchgear) from travelling surges **(A)**. Direct strokes on the line are handled by the earth (shield) wire.
+### The idea
+Lightning strikes a line somewhere. A very high voltage, a **surge**, runs along the wire in both directions, almost with the speed of light. At the end of the line stands a transformer that costs crores. If the surge enters it, the insulation breaks.
+
+So put a **door-keeper** just before the transformer, between the line and the earth. It must do two opposite things:
+
+- At normal voltage: be closed. No current to earth.
+- At very high voltage: open at once and let the surge go to earth. Then close again.
+
+This is the **lightning arrester** (surge arrester).
+
+![The voltage across the arrester stays nearly the same, however large the current](fig:sol-eiped-2024-85)
+
+### How can one thing do both?
+It is made of discs of **zinc oxide**. This is a very strange resistor. At normal voltage its resistance is huge. When the voltage rises only a little above that, the resistance collapses, and thousands of amperes flow. So the voltage cannot rise much further. An ordinary resistor (the dashed line) cannot do this.
+
+```formula
+$$i = k\,v^{n}, \qquad n \text{ about 30 to 50}$$
+(an ordinary resistor has $n = 1$)
+```
+
+It stands as **near** as possible to the transformer, because the voltage can rise again along the wire between them.
+
+So it protects the **terminal equipment** against **travelling surges**. Option **(A)**.
+
+### Why not the others
+- **(B) protects the line against direct strokes:** that is the work of the **earth wire** (ground wire) stretched above the line. This is the main trap. The arrester waits at the end of the line.
+- **(D) reflects the wave:** it does not send the wave back. It takes it to earth.
+- **(C) suppresses oscillations:** that is for a damping resistor or a surge absorber.
+
+```remember
+**Earth wire**: direct stroke, along the line. **Arrester**: travelling surge, at the equipment.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '85', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33553,6 +36881,23 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'supresses high frequency oscillation in the line', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reflects back the travelling wave approaching it', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-85', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<line x1="55.0" y1="145.0" x2="385.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="387.0,145.0 381.0,142.0 381.0,148.0" fill="currentColor"/>
+<line x1="55.0" y1="145.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage</text>
+<polyline points="55.0,145.0 56.0,73.8 56.6,69.6 60.6,66.6 64.6,65.0 68.5,63.8 72.5,62.9 76.5,62.2 80.5,61.6 84.5,61.1 88.4,60.7 92.4,60.3 96.4,59.9 100.4,59.6 104.4,59.3 108.3,59.0 112.3,58.7 116.3,58.5 120.3,58.2 124.3,58.0 128.2,57.8 132.2,57.6 136.2,57.4 140.2,57.3 144.2,57.1 148.1,56.9 152.1,56.8 156.1,56.6 160.1,56.5 164.1,56.3 168.0,56.2 172.0,56.1 176.0,56.0 180.0,55.8 184.0,55.7 187.9,55.6 191.9,55.5 195.9,55.4 199.9,55.3 203.9,55.2 207.8,55.1 211.8,55.0 215.8,54.9 219.8,54.8 223.8,54.7 227.7,54.6 231.7,54.6 235.7,54.5 239.7,54.4 243.7,54.3 247.6,54.2 251.6,54.2 255.6,54.1 259.6,54.0 263.6,53.9 267.5,53.9 271.5,53.8 275.5,53.7 279.5,53.7 283.5,53.6 287.4,53.5 291.4,53.5 295.4,53.4 299.4,53.4 303.4,53.3 307.3,53.2 311.3,53.2 315.3,53.1 319.3,53.1 323.3,53.0 327.2,52.9 331.2,52.9 335.2,52.8 339.2,52.8 343.2,52.7 347.1,52.7 351.1,52.6 355.1,52.6 359.1,52.5 363.1,52.5 367.0,52.4 371.0,52.4 375.0,52.3" fill="none" stroke="#8e4ec6" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="55.0,145.0 195.8,32.5" fill="none" stroke="#8a8f98" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="202.2" y="32.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">ordinary resistor</text>
+<text x="272.6" y="74.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">zinc oxide</text>
+<text x="231.0" y="103.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thousands of amperes,</text>
+<text x="231.0" y="120.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">but hardly more volts</text>
+<text x="381.0" y="133.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current</text>
+<text x="49.0" y="75.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">normal</text>
+<text x="215.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">normal voltage: almost no current flows</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33834,23 +37179,79 @@ MVA $= \sqrt3 \times$ kV $\times$ kA. Breaking current is r.m.s., making current
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The interrupting time of a circuit breaker is the period between the instant of', 'The interrupting time of a circuit breaker is the period between the instant of
-', '**Idea:** Interrupting time = opening time + arcing time.
+', '**Answer: (B) from energizing of the trip circuit to the arc extinction.**
 
-**Steps:** From **trip-coil energized** to **arc extinguished**. **(B)**.
+### The idea
+A fault does not end in one moment. There is a chain of small steps, and each one takes some milliseconds. Let us walk along the chain:
 
-**Trap:** (D) is only the opening time.
+![The time line of a fault](fig:sol-gate-2003-15)
 
-**Also remember:** modern EHV breakers interrupt in 2–3 cycles.
+1. **Fault begins.**
+2. The **relay** notices it and decides. This takes the **relay time**. At the end it closes the trip circuit.
+3. The **trip coil is energized.** It pulls the latch, the spring is set free, and the contacts begin to move. Until they part: the **opening time**.
+4. The **contacts part**, but an **arc** still burns between them, and the current still flows.
+5. At a current zero the **arc goes out.** From step 4 to here: the **arcing time**.
+
+Now the names:
+
+```formula
+Interrupting time = opening time + arcing time
+
+= from **trip coil energized** to **arc out**
+
+Fault clearing time = relay time + interrupting time
+```
+
+The word "interrupting time **of a circuit breaker**" tells you: only the breaker''s own work counts. The breaker begins its work when its trip coil gets current. It has finished when the current is really gone, that is when the arc is out. Option **(B)**.
+
+### Why not the others
+- **(A) from the start of the short circuit to arc extinction:** that is the whole **fault clearing time**. It includes the relay. This is the main trap.
+- **(D) from the trip circuit to the parting of the contacts:** only the **opening time**. The arc still burns.
+- **(C)** relay time + opening time. It has no name of its own.
+
+A modern breaker needs 2 to 3 cycles, about 40 to 60 ms.
+
+```remember
+Breaker''s clock: starts at the **trip coil**, stops at **arc out**. The relay has its own clock.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The interrupting time of a circuit breaker is the period between the instant of'), stem_md = 'The interrupting time of a circuit breaker is the period between the instant of
-', solution_md = '**Idea:** Interrupting time = opening time + arcing time.
+', solution_md = '**Answer: (B) from energizing of the trip circuit to the arc extinction.**
 
-**Steps:** From **trip-coil energized** to **arc extinguished**. **(B)**.
+### The idea
+A fault does not end in one moment. There is a chain of small steps, and each one takes some milliseconds. Let us walk along the chain:
 
-**Trap:** (D) is only the opening time.
+![The time line of a fault](fig:sol-gate-2003-15)
 
-**Also remember:** modern EHV breakers interrupt in 2–3 cycles.
+1. **Fault begins.**
+2. The **relay** notices it and decides. This takes the **relay time**. At the end it closes the trip circuit.
+3. The **trip coil is energized.** It pulls the latch, the spring is set free, and the contacts begin to move. Until they part: the **opening time**.
+4. The **contacts part**, but an **arc** still burns between them, and the current still flows.
+5. At a current zero the **arc goes out.** From step 4 to here: the **arcing time**.
+
+Now the names:
+
+```formula
+Interrupting time = opening time + arcing time
+
+= from **trip coil energized** to **arc out**
+
+Fault clearing time = relay time + interrupting time
+```
+
+The word "interrupting time **of a circuit breaker**" tells you: only the breaker''s own work counts. The breaker begins its work when its trip coil gets current. It has finished when the current is really gone, that is when the arc is out. Option **(B)**.
+
+### Why not the others
+- **(A) from the start of the short circuit to arc extinction:** that is the whole **fault clearing time**. It includes the relay. This is the main trap.
+- **(D) from the trip circuit to the parting of the contacts:** only the **opening time**. The arc still burns.
+- **(C)** relay time + opening time. It has no name of its own.
+
+A modern breaker needs 2 to 3 cycles, about 40 to 60 ms.
+
+```remember
+Breaker''s clock: starts at the **trip coil**, stops at **arc out**. The relay has its own clock.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33861,6 +37262,31 @@ MVA $= \sqrt3 \times$ kV $\times$ kA. Breaking current is r.m.s., making current
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'initiation of short circuit and the parting of primary arc contacts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'energizing of the trip circuit and the parting of primary arc contacts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2003-15', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="30.0" y1="65.0" x2="390.0" y2="65.0" stroke="currentColor" stroke-width="2.4"/>
+<circle cx="30.0" cy="65.0" r="6" fill="#e5484d"/>
+<text x="30.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fault</text>
+<text x="30.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">begins</text>
+<circle cx="135.0" cy="65.0" r="6" fill="#2f6bff"/>
+<text x="135.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">trip coil</text>
+<text x="135.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gets current</text>
+<circle cx="260.0" cy="65.0" r="6" fill="#2f6bff"/>
+<text x="260.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">contacts</text>
+<text x="260.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">part</text>
+<circle cx="390.0" cy="65.0" r="6" fill="#2f6bff"/>
+<text x="390.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">arc</text>
+<text x="390.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">is out</text>
+<text x="82.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">relay</text>
+<text x="197.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">opening</text>
+<text x="325.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">arcing</text>
+<line x1="262.0" y1="112.0" x2="144.0" y2="112.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="136.0,112.0 144.0,108.4 144.0,115.6" fill="#1f9d55"/>
+<line x1="262.0" y1="112.0" x2="381.0" y2="112.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="389.0,112.0 381.0,115.6 381.0,108.4" fill="#1f9d55"/>
+<text x="262.0" y="130.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">interrupting time of the breaker</text>
+<line x1="210.0" y1="155.0" x2="39.0" y2="155.0" stroke="#e5484d" stroke-width="2"/><polygon points="31.0,155.0 39.0,151.4 39.0,158.6" fill="#e5484d"/>
+<line x1="210.0" y1="155.0" x2="381.0" y2="155.0" stroke="#e5484d" stroke-width="2"/><polygon points="389.0,155.0 381.0,158.6 381.0,151.4" fill="#e5484d"/>
+<text x="210.0" y="173.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fault clearing time</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-arc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -33876,23 +37302,75 @@ MVA $= \sqrt3 \times$ kV $\times$ kA. Breaking current is r.m.s., making current
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The following circuit breaker is best suited for capacitor bank switching:', 'The following circuit breaker is best suited for capacitor bank switching:
-', '**Idea:** Breaking capacitive current risks **restrikes** (high recovery voltage across the contacts).
+', '**Answer: (A) vacuum.**
 
-**Steps:** A **vacuum** breaker recovers dielectric strength extremely fast, so it does not restrike: best for capacitor banks (medium voltage).
+### The idea
+A **capacitor bank** is used to improve the power factor. It is switched on and off often, sometimes several times a day. Switching a capacitor off sounds easy, because the current is small. But it has a hidden danger.
 
-**Trap:** Vacuum breakers can cause current chopping with inductive loads, but capacitive switching is their strength.
+Follow the voltage:
 
-**Also remember:** air-blast breakers suit EHV and frequent operation.
+1. In a capacitor the current is 90° ahead of the voltage. So when the current is **zero** and the arc goes out, the voltage is at its **peak**, $V_m$.
+2. The capacitor is now cut off. It **keeps** the voltage $+V_m$, like a charged battery.
+3. Half a cycle later the supply is at $-V_m$.
+4. Between the open contacts there is now $V_m - (-V_m) = 2V_m$.
+
+![The capacitor stays at the peak while the supply swings down](fig:sol-gate-2006-14)
+
+If the gap is not yet strong enough, the arc strikes again. This is a **restrike**. The voltage then jumps to three times the normal peak, next time to five times. The capacitor may explode.
+
+```formula
+Voltage across the gap after half a cycle: $\quad 2V_m$
+```
+
+So we need a breaker whose gap becomes strong **very fast**.
+
+### Why vacuum?
+In a vacuum there is almost no gas, so there is nothing to be ionized. The arc lives only on metal vapour from the contacts. After current zero this vapour settles on the walls in a few **microseconds**, and the gap is strong again. No restrike. It also stands tens of thousands of operations without repair, and capacitor banks are switched often. Option **(A)**.
+
+### Why not the others
+- **(C) SF₆:** also good, and used at higher voltages. But of the four, vacuum recovers fastest. This is the nearest wrong option.
+- **(B) air blast:** air recovers slowly.
+- **(D) oil:** oil gets dirty with carbon at each operation, so frequent switching is bad for it, and restrikes are common.
+
+```remember
+Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current → fear of **chopping** → vacuum needs a surge absorber.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2006-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The following circuit breaker is best suited for capacitor bank switching:'), stem_md = 'The following circuit breaker is best suited for capacitor bank switching:
-', solution_md = '**Idea:** Breaking capacitive current risks **restrikes** (high recovery voltage across the contacts).
+', solution_md = '**Answer: (A) vacuum.**
 
-**Steps:** A **vacuum** breaker recovers dielectric strength extremely fast, so it does not restrike: best for capacitor banks (medium voltage).
+### The idea
+A **capacitor bank** is used to improve the power factor. It is switched on and off often, sometimes several times a day. Switching a capacitor off sounds easy, because the current is small. But it has a hidden danger.
 
-**Trap:** Vacuum breakers can cause current chopping with inductive loads, but capacitive switching is their strength.
+Follow the voltage:
 
-**Also remember:** air-blast breakers suit EHV and frequent operation.
+1. In a capacitor the current is 90° ahead of the voltage. So when the current is **zero** and the arc goes out, the voltage is at its **peak**, $V_m$.
+2. The capacitor is now cut off. It **keeps** the voltage $+V_m$, like a charged battery.
+3. Half a cycle later the supply is at $-V_m$.
+4. Between the open contacts there is now $V_m - (-V_m) = 2V_m$.
+
+![The capacitor stays at the peak while the supply swings down](fig:sol-gate-2006-14)
+
+If the gap is not yet strong enough, the arc strikes again. This is a **restrike**. The voltage then jumps to three times the normal peak, next time to five times. The capacitor may explode.
+
+```formula
+Voltage across the gap after half a cycle: $\quad 2V_m$
+```
+
+So we need a breaker whose gap becomes strong **very fast**.
+
+### Why vacuum?
+In a vacuum there is almost no gas, so there is nothing to be ionized. The arc lives only on metal vapour from the contacts. After current zero this vapour settles on the walls in a few **microseconds**, and the gap is strong again. No restrike. It also stands tens of thousands of operations without repair, and capacitor banks are switched often. Option **(A)**.
+
+### Why not the others
+- **(C) SF₆:** also good, and used at higher voltages. But of the four, vacuum recovers fastest. This is the nearest wrong option.
+- **(B) air blast:** air recovers slowly.
+- **(D) oil:** oil gets dirty with carbon at each operation, so frequent switching is bad for it, and restrikes are common.
+
+```remember
+Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current → fear of **chopping** → vacuum needs a surge absorber.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2006-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33903,6 +37381,22 @@ MVA $= \sqrt3 \times$ kV $\times$ kA. Breaking current is r.m.s., making current
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'SF$_6$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'oil', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2006-14', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<line x1="45.0" y1="86.3" x2="385.0" y2="86.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="387.0,86.3 381.0,83.3 381.0,89.3" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polyline points="45.0,86.3 47.8,83.1 50.5,80.0 53.2,76.9 56.0,73.9 58.8,70.8 61.5,67.9 64.2,65.0 67.0,62.2 69.8,59.5 72.5,56.9 75.2,54.3 78.0,52.0 80.8,49.7 83.5,47.6 86.2,45.6 89.0,43.8 91.8,42.2 94.5,40.7 97.2,39.4 100.0,38.2 102.8,37.3 105.5,36.5 108.2,35.9 111.0,35.5 113.8,35.3 116.5,35.3 119.3,35.5 122.0,35.9 124.8,36.5 127.5,37.2 130.2,38.2 133.0,39.3 135.8,40.6 138.5,42.1 141.2,43.7 144.0,45.5 146.8,47.5 149.5,49.6 152.2,51.8 155.0,54.2 157.8,56.7 160.5,59.3 163.2,62.0 166.0,64.8 168.8,67.7 171.5,70.6 174.2,73.7 177.0,76.7 179.8,79.8 182.5,82.9 185.2,86.1 188.0,89.2 190.8,92.3 193.5,95.4 196.2,98.5 199.0,101.5 201.8,104.5 204.5,107.4 207.2,110.2 210.0,112.9 212.8,115.5 215.5,118.0 218.2,120.4 221.0,122.7 223.8,124.8 226.5,126.8 229.2,128.6 232.0,130.3 234.8,131.8 237.5,133.1 240.2,134.3 243.0,135.2 245.7,136.0 248.5,136.6 251.2,137.0 254.0,137.2 256.8,137.2 259.5,137.1 262.2,136.7 265.0,136.1 267.8,135.4 270.5,134.5 273.2,133.3 276.0,132.1 278.8,130.6 281.5,129.0 284.2,127.2 287.0,125.2 289.8,123.1 292.5,120.9 295.2,118.5 298.0,116.0 300.8,113.4 303.5,110.7 306.2,107.9 309.0,105.0 311.7,102.1 314.5,99.1 317.2,96.0 320.0,92.9 322.8,89.8 325.5,86.7 328.2,83.5 331.0,80.4 333.8,77.3 336.5,74.2 339.2,71.2 342.0,68.3 344.8,65.4 347.5,62.5 350.2,59.8 353.0,57.2 355.8,54.7 358.5,52.3 361.2,50.0 364.0,47.9 366.8,45.9 369.5,44.0 372.2,42.4 375.0,40.9" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="115.2,35.3 375.0,35.3" fill="none" stroke="#1f9d55" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="115.2" cy="35.3" r="5" fill="currentColor"/>
+<line x1="255.6" y1="86.3" x2="255.6" y2="46.3" stroke="#e5484d" stroke-width="2.6"/><polygon points="255.6,37.3 259.7,46.3 251.6,46.3" fill="#e5484d"/>
+<line x1="255.6" y1="86.3" x2="255.6" y2="126.3" stroke="#e5484d" stroke-width="2.6"/><polygon points="255.6,135.3 251.6,126.3 259.7,126.3" fill="#e5484d"/>
+<text x="264.6" y="63.3" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2Vm</text>
+<text x="255.6" y="22.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">capacitor keeps +Vm</text>
+<text x="150.3" y="124.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">supply</text>
+<text x="200.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">half a cycle after opening, the gap must hold 2Vm</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps16-types');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';

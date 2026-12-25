@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<rect x="20.0" y="15.0" width="190.0" height="105.0" rx="8" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.08"/>
+<rect x="230.0" y="15.0" width="190.0" height="105.0" rx="8" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.08"/>
+<text x="115.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">overload</text>
+<text x="325.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">short circuit</text>
+<line x1="60.0" y1="95.0" x2="60.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="90.0" x2="160.0" y2="90.0" stroke="#8a8f98" stroke-width="5"/>
+<polyline points="60.0,84.0 110.0,80.0 160.0,62.0" fill="none" stroke="#d9822b" stroke-width="5" stroke-linejoin="round"/>
+<text x="105.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">strip bends</text>
+<path d="M 270.0 75.0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="250.0" y1="75.0" x2="270.0" y2="75.0" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="350.0" y1="75.0" x2="372.0" y2="75.0" stroke="#2f6bff" stroke-width="2.4"/>
+<rect x="285.0" y="82.0" width="50.0" height="10.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.5"/>
+<line x1="345.0" y1="87.0" x2="376.0" y2="87.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="385.0,87.0 376.0,91.0 376.0,83.0" fill="#2f6bff"/>
+<text x="325.0" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">coil pulls</text>
+<text x="115.0" y="138.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">slow: minutes</text>
+<text x="325.0" y="138.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">at once: 10 ms</text>
+<text x="220.0" y="163.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">both push the same latch</text>
+</svg>

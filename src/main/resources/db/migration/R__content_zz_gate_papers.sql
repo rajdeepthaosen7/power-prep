@@ -5940,23 +5940,95 @@ form of this question.
     VALUES (subj, tid, 'If the inductance and capacitance of a power system network up to a circuit breaker location are 1 H and 0.01 μF respectively, the value of the shunt...', 'If the inductance and capacitance of a power system network up to a circuit breaker location are 1 H and 0.01 μF
 respectively, the value of the shunt resistor (in Ω) across the circuit breaker, required for critical damping of
 the re-striking voltage is ______
-', '**Idea used:** critical damping with a parallel resistor: $R = \dfrac12\sqrt{\dfrac LC}$.
+', '**Answer: (B) 5000 Ω.**
 
-1. $\sqrt{\dfrac{1}{0.01\times10^{-6}}} = \sqrt{10^8} = 10^4$ Ω.
-2. $R = 5000$ Ω.
+### The idea
+When a breaker opens, the network''s inductance $L$ and capacitance $C$ begin to swing, like a pendulum that is let go. The voltage across the contacts swings up to twice the normal value. This is the **restriking voltage**. It can start the arc again.
 
-**Answer: 5000 Ω.**
+A pendulum can be calmed with a brake. Here the brake is a **resistor across the contacts**. It takes energy out of the swing.
+
+- Weak brake: it still swings, but smaller.
+- **Critical** damping: just strong enough, so that it does not swing at all.
+
+![With the right resistor the voltage rises without a swing](fig:sol-gate1995-q2-14)
+
+### Where the formula comes from
+The resistor is **parallel** to $C$, and both are fed through $L$. The characteristic equation is
+
+$$s^2 + \frac{1}{RC}s + \frac{1}{LC} = 0$$
+
+There is no swing if the roots are real: $\left(\dfrac{1}{RC}\right)^2 \ge \dfrac{4}{LC}$. At the edge:
+
+$$\frac{1}{RC} = \frac{2}{\sqrt{LC}} \quad\Rightarrow\quad R = \frac12\sqrt{\frac LC}$$
+
+```formula
+$$R_{critical} = \frac12\sqrt{\frac LC}$$
+(resistor **across** the breaker)
+```
+
+### This question, step by step
+1. $L = 1$ H, $C = 0.01\ \mu\text{F} = 10^{-8}$ F.
+2. $\dfrac LC = 10^8$.
+3. $\sqrt{10^8} = 10^4 = 10\,000$ Ω.
+4. Half: $R = 5000$ Ω. Option **(B)**.
+
+### Why not the others
+- **(A) 10 000** forgets the $\dfrac12$. This is the trap.
+- **(C) 2500** takes the half twice.
+- 20 000 (not an option) would be the **series** formula, $R = 2\sqrt{\dfrac LC}$.
+
+**How to keep them apart:** a parallel resistor brakes **more** when it is **smaller**, so critical is the small value, $\dfrac12$. A series resistor brakes more when it is larger, so critical is the large value, 2.
+
+```remember
+**Parallel: ½** √(L/C). **Series: 2** √(L/C). A smaller R across the breaker also stops the swing.
+```
 ', 'READY', 'NAT', 5000, 5000, 1, 'REVIEWED', 'gate1995-q2.14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the inductance and capacitance of a power system network up to a circuit breaker location are 1 H and 0.01 μF respectively, the value of the shunt...'), stem_md = 'If the inductance and capacitance of a power system network up to a circuit breaker location are 1 H and 0.01 μF
 respectively, the value of the shunt resistor (in Ω) across the circuit breaker, required for critical damping of
 the re-striking voltage is ______
-', solution_md = '**Idea used:** critical damping with a parallel resistor: $R = \dfrac12\sqrt{\dfrac LC}$.
+', solution_md = '**Answer: (B) 5000 Ω.**
 
-1. $\sqrt{\dfrac{1}{0.01\times10^{-6}}} = \sqrt{10^8} = 10^4$ Ω.
-2. $R = 5000$ Ω.
+### The idea
+When a breaker opens, the network''s inductance $L$ and capacitance $C$ begin to swing, like a pendulum that is let go. The voltage across the contacts swings up to twice the normal value. This is the **restriking voltage**. It can start the arc again.
 
-**Answer: 5000 Ω.**
+A pendulum can be calmed with a brake. Here the brake is a **resistor across the contacts**. It takes energy out of the swing.
+
+- Weak brake: it still swings, but smaller.
+- **Critical** damping: just strong enough, so that it does not swing at all.
+
+![With the right resistor the voltage rises without a swing](fig:sol-gate1995-q2-14)
+
+### Where the formula comes from
+The resistor is **parallel** to $C$, and both are fed through $L$. The characteristic equation is
+
+$$s^2 + \frac{1}{RC}s + \frac{1}{LC} = 0$$
+
+There is no swing if the roots are real: $\left(\dfrac{1}{RC}\right)^2 \ge \dfrac{4}{LC}$. At the edge:
+
+$$\frac{1}{RC} = \frac{2}{\sqrt{LC}} \quad\Rightarrow\quad R = \frac12\sqrt{\frac LC}$$
+
+```formula
+$$R_{critical} = \frac12\sqrt{\frac LC}$$
+(resistor **across** the breaker)
+```
+
+### This question, step by step
+1. $L = 1$ H, $C = 0.01\ \mu\text{F} = 10^{-8}$ F.
+2. $\dfrac LC = 10^8$.
+3. $\sqrt{10^8} = 10^4 = 10\,000$ Ω.
+4. Half: $R = 5000$ Ω. Option **(B)**.
+
+### Why not the others
+- **(A) 10 000** forgets the $\dfrac12$. This is the trap.
+- **(C) 2500** takes the half twice.
+- 20 000 (not an option) would be the **series** formula, $R = 2\sqrt{\dfrac LC}$.
+
+**How to keep them apart:** a parallel resistor brakes **more** when it is **smaller**, so critical is the small value, $\dfrac12$. A series resistor brakes more when it is larger, so critical is the large value, 2.
+
+```remember
+**Parallel: ½** √(L/C). **Series: 2** √(L/C). A smaller R across the breaker also stops the swing.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 5000, nat_max = 5000, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q2.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '2.14', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -5966,6 +6038,21 @@ the re-striking voltage is ______
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2500', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1995-q2-14', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="50.0" y1="145.0" x2="390.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,145.0 386.0,142.0 386.0,148.0" fill="currentColor"/>
+<line x1="50.0" y1="145.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage across the contacts</text>
+<polyline points="50.0,145.0 51.6,144.9 53.3,144.6 55.0,144.0 56.6,143.2 58.2,142.3 59.9,141.1 61.5,139.7 63.2,138.1 64.8,136.3 66.5,134.3 68.2,132.2 69.8,129.9 71.5,127.4 73.1,124.8 74.8,122.0 76.4,119.1 78.1,116.1 79.7,113.0 81.3,109.7 83.0,106.4 84.7,103.1 86.3,99.6 87.9,96.2 89.6,92.7 91.2,89.2 92.9,85.7 94.6,82.2 96.2,78.7 97.9,75.3 99.5,71.9 101.2,68.6 102.8,65.4 104.5,62.3 106.1,59.3 107.8,56.4 109.4,53.6 111.1,51.0 112.7,48.5 114.4,46.2 116.0,44.0 117.6,42.1 119.3,40.3 121.0,38.7 122.6,37.3 124.2,36.1 125.9,35.1 127.6,34.4 129.2,33.8 130.8,33.5 132.5,33.4 134.2,33.5 135.8,33.8 137.4,34.4 139.1,35.1 140.8,36.1 142.4,37.3 144.1,38.7 145.7,40.3 147.3,42.1 149.0,44.0 150.6,46.2 152.3,48.5 153.9,51.0 155.6,53.6 157.2,56.4 158.9,59.3 160.6,62.3 162.2,65.4 163.9,68.6 165.5,71.9 167.2,75.3 168.8,78.7 170.4,82.2 172.1,85.7 173.8,89.2 175.4,92.7 177.1,96.2 178.7,99.6 180.3,103.1 182.0,106.4 183.6,109.7 185.3,113.0 187.0,116.1 188.6,119.1 190.2,122.0 191.9,124.8 193.5,127.4 195.2,129.9 196.8,132.2 198.5,134.3 200.1,136.3 201.8,138.1 203.4,139.7 205.1,141.1 206.8,142.3 208.4,143.2 210.0,144.0 211.7,144.6 213.4,144.9 215.0,145.0 216.7,144.9 218.3,144.6 220.0,144.0 221.6,143.2 223.2,142.3 224.9,141.1 226.6,139.7 228.2,138.1 229.8,136.3 231.5,134.3 233.2,132.2 234.8,129.9 236.4,127.4 238.1,124.8 239.8,122.0 241.4,119.1 243.0,116.1 244.7,113.0 246.3,109.7 248.0,106.4 249.7,103.1 251.3,99.6 252.9,96.2 254.6,92.7 256.2,89.2 257.9,85.7 259.6,82.2 261.2,78.7 262.9,75.3 264.5,71.9 266.1,68.6 267.8,65.4 269.5,62.3 271.1,59.3 272.8,56.4 274.4,53.6 276.1,51.0 277.7,48.5 279.4,46.2 281.0,44.0 282.6,42.1 284.3,40.3 286.0,38.7 287.6,37.3 289.2,36.1 290.9,35.1 292.6,34.4 294.2,33.8 295.9,33.5 297.5,33.4 299.1,33.5 300.8,33.8 302.5,34.4 304.1,35.1 305.8,36.1 307.4,37.3 309.0,38.7 310.7,40.3 312.4,42.1 314.0,44.0 315.6,46.2 317.3,48.5 318.9,51.0 320.6,53.6 322.2,56.4 323.9,59.3 325.6,62.3 327.2,65.4 328.8,68.6 330.5,71.9 332.1,75.3 333.8,78.7 335.4,82.2 337.1,85.7 338.7,89.2 340.4,92.7 342.1,96.2 343.7,99.6 345.4,103.1 347.0,106.4 348.7,109.7 350.3,113.0 351.9,116.1 353.6,119.1 355.2,122.0 356.9,124.8 358.6,127.4 360.2,129.9 361.9,132.2 363.5,134.3 365.1,136.3 366.8,138.1 368.4,139.7 370.1,141.1 371.8,142.3 373.4,143.2 375.1,144.0 376.7,144.6 378.4,144.9 380.0,145.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="50.0,145.0 52.2,144.8 54.4,144.3 56.6,143.5 58.8,142.5 61.0,141.3 63.2,139.9 65.4,138.4 67.6,136.9 69.8,135.2 72.0,133.6 74.2,131.9 76.4,130.1 78.6,128.4 80.8,126.7 83.0,125.0 85.2,123.4 87.4,121.8 89.6,120.2 91.8,118.6 94.0,117.1 96.2,115.7 98.4,114.3 100.6,113.0 102.8,111.7 105.0,110.5 107.2,109.3 109.4,108.1 111.6,107.1 113.8,106.0 116.0,105.1 118.2,104.1 120.4,103.3 122.6,102.4 124.8,101.6 127.0,100.9 129.2,100.2 131.4,99.5 133.6,98.9 135.8,98.3 138.0,97.7 140.2,97.2 142.4,96.7 144.6,96.2 146.8,95.7 149.0,95.3 151.2,94.9 153.4,94.6 155.6,94.2 157.8,93.9 160.0,93.6 162.2,93.3 164.4,93.0 166.6,92.8 168.8,92.5 171.0,92.3 173.2,92.1 175.4,91.9 177.6,91.7 179.8,91.6 182.0,91.4 184.2,91.2 186.4,91.1 188.6,91.0 190.8,90.9 193.0,90.7 195.2,90.6 197.4,90.5 199.6,90.4 201.8,90.4 204.0,90.3 206.2,90.2 208.4,90.1 210.6,90.1 212.8,90.0 215.0,89.9 217.2,89.9 219.4,89.8 221.6,89.8 223.8,89.8 226.0,89.7 228.2,89.7 230.4,89.6 232.6,89.6 234.8,89.6 237.0,89.6 239.2,89.5 241.4,89.5 243.6,89.5 245.8,89.5 248.0,89.4 250.2,89.4 252.4,89.4 254.6,89.4 256.8,89.4 259.0,89.4 261.2,89.3 263.4,89.3 265.6,89.3 267.8,89.3 270.0,89.3 272.2,89.3 274.4,89.3 276.6,89.3 278.8,89.3 281.0,89.3 283.2,89.3 285.4,89.3 287.6,89.3 289.8,89.2 292.0,89.2 294.2,89.2 296.4,89.2 298.6,89.2 300.8,89.2 303.0,89.2 305.2,89.2 307.4,89.2 309.6,89.2 311.8,89.2 314.0,89.2 316.2,89.2 318.4,89.2 320.6,89.2 322.8,89.2 325.0,89.2 327.2,89.2 329.4,89.2 331.6,89.2 333.8,89.2 336.0,89.2 338.2,89.2 340.4,89.2 342.6,89.2 344.8,89.2 347.0,89.2 349.2,89.2 351.4,89.2 353.6,89.2 355.8,89.2 358.0,89.2 360.2,89.2 362.4,89.2 364.6,89.2 366.8,89.2 369.0,89.2 371.2,89.2 373.4,89.2 375.6,89.2 377.8,89.2 380.0,89.2" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linejoin="round"/>
+<line x1="50.0" y1="89.2" x2="380.0" y2="89.2" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="4 4"/>
+<text x="210.9" y="50.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">no resistor:</text>
+<text x="210.9" y="64.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">swings</text>
+<text x="384.0" y="89.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">5000 Ω</text>
+<text x="210.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the right resistor just stops the swing</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1995-q2.15';
   IF qid IS NULL THEN
@@ -7757,19 +7844,67 @@ reference bus in the first run is taken as the specified P and Q in the latter r
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Resistance switching is normally employed in', 'Resistance switching is normally employed in
-', '**Idea used:** a resistor across the contacts damps the restriking voltage and limits overvoltage from current chopping.
+', '**Answer: (D) air blast circuit breakers.**
 
-1. Air blast breakers interrupt very fast and are prone to current chopping and high RRRV, so they are normally fitted with resistance switching.
+### The idea
+A breaker should let the current end at its natural zero. But some breakers are **too strong**. When they open a small current, they blow the arc out **before** the zero. The current is cut off suddenly. This is **current chopping**.
 
-**Answer: (D).**
+Why is this bad? The current was flowing in the inductance of a transformer. Its energy $\dfrac12Li^2$ cannot vanish. It rushes into the small stray capacitance and becomes $\dfrac12Cv^2$. The capacitance is tiny, so the voltage jumps up very high:
+
+$$\frac12Li^2 = \frac12Cv^2 \quad\Rightarrow\quad v = i\sqrt{\frac LC}$$
+
+![The current is cut early, and the voltage jumps](fig:sol-gate1996-q1-35)
+
+**The way out:** put a **resistor** across the contacts during the opening. The energy flows into it and becomes heat. The voltage rises less and more slowly. This is **resistance switching**.
+
+### Which breaker needs it?
+In an **air blast** breaker, compressed air is blown at the arc with full force, **no matter how small** the current is. So small currents are chopped badly. And air as a gas recovers slowly, so a steep voltage is dangerous for it. So air blast breakers normally have resistance switching. Option **(D)**.
+
+### Why not the others
+- **(B), (C) oil breakers:** here the arc itself makes the gas that kills it. Small current, small arc, little gas. So the force fits itself to the current, and there is little chopping. Also, the oil gas leaves a small conductivity after the arc, which damps the voltage by itself.
+- **(A) all breakers:** it would be wasted money where it is not needed.
+
+```formula
+Force from **outside** (air blast) → chops small currents
+
+Force from the **arc itself** (oil) → does not
+```
+
+```remember
+Air blast ↔ current chopping ↔ **resistance switching**. (Vacuum breakers also chop, and there one uses surge absorbers.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Resistance switching is normally employed in'), stem_md = 'Resistance switching is normally employed in
-', solution_md = '**Idea used:** a resistor across the contacts damps the restriking voltage and limits overvoltage from current chopping.
+', solution_md = '**Answer: (D) air blast circuit breakers.**
 
-1. Air blast breakers interrupt very fast and are prone to current chopping and high RRRV, so they are normally fitted with resistance switching.
+### The idea
+A breaker should let the current end at its natural zero. But some breakers are **too strong**. When they open a small current, they blow the arc out **before** the zero. The current is cut off suddenly. This is **current chopping**.
 
-**Answer: (D).**
+Why is this bad? The current was flowing in the inductance of a transformer. Its energy $\dfrac12Li^2$ cannot vanish. It rushes into the small stray capacitance and becomes $\dfrac12Cv^2$. The capacitance is tiny, so the voltage jumps up very high:
+
+$$\frac12Li^2 = \frac12Cv^2 \quad\Rightarrow\quad v = i\sqrt{\frac LC}$$
+
+![The current is cut early, and the voltage jumps](fig:sol-gate1996-q1-35)
+
+**The way out:** put a **resistor** across the contacts during the opening. The energy flows into it and becomes heat. The voltage rises less and more slowly. This is **resistance switching**.
+
+### Which breaker needs it?
+In an **air blast** breaker, compressed air is blown at the arc with full force, **no matter how small** the current is. So small currents are chopped badly. And air as a gas recovers slowly, so a steep voltage is dangerous for it. So air blast breakers normally have resistance switching. Option **(D)**.
+
+### Why not the others
+- **(B), (C) oil breakers:** here the arc itself makes the gas that kills it. Small current, small arc, little gas. So the force fits itself to the current, and there is little chopping. Also, the oil gas leaves a small conductivity after the arc, which damps the voltage by itself.
+- **(A) all breakers:** it would be wasted money where it is not needed.
+
+```formula
+Force from **outside** (air blast) → chops small currents
+
+Force from the **arc itself** (oil) → does not
+```
+
+```remember
+Air blast ↔ current chopping ↔ **resistance switching**. (Vacuum breakers also chop, and there one uses surge absorbers.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.35', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7779,6 +7914,19 @@ reference bus in the first run is taken as the specified P and Q in the latter r
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'minimum oil breakers', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'air blast circuit breakers', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1996-q1-35', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<line x1="45.0" y1="100.3" x2="385.0" y2="100.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="387.0,100.3 381.0,97.3 381.0,103.3" fill="currentColor"/>
+<line x1="45.0" y1="155.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polyline points="45.0,100.3 46.0,99.6 47.0,98.9 48.0,98.3 49.0,97.6 50.0,96.9 50.9,96.2 51.9,95.6 52.9,94.9 53.9,94.2 54.9,93.6 55.9,92.9 56.9,92.3 57.9,91.6 58.9,91.0 59.9,90.3 60.8,89.7 61.8,89.1 62.8,88.4 63.8,87.8 64.8,87.2 65.8,86.6 66.8,86.0 67.8,85.4 68.8,84.8 69.8,84.2 70.7,83.6 71.7,83.0 72.7,82.4 73.7,81.9 74.7,81.3 75.7,80.8 76.7,80.3 77.7,79.7 78.7,79.2 79.7,78.7 80.6,78.2 81.6,77.7 82.6,77.2 83.6,76.7 84.6,76.3 85.6,75.8 86.6,75.4 87.6,74.9 88.6,74.5 89.6,74.1 90.5,73.7 91.5,73.3 92.5,72.9 93.5,72.6 94.5,72.2 95.5,71.9 96.5,71.5 97.5,71.2 98.5,70.9 99.4,70.6 100.4,70.3 101.4,70.1 102.4,69.8 103.4,69.6 104.4,69.3 105.4,69.1 106.4,68.9 107.4,68.7 108.4,68.5 109.4,68.4 110.3,68.2 111.3,68.1 112.3,67.9 113.3,67.8 114.3,67.7 115.3,67.7 116.3,67.6 117.3,67.5 118.3,67.5 119.2,67.5 120.2,67.4 121.2,67.4 122.2,67.4 123.2,67.5 124.2,67.5 125.2,67.6 126.2,67.6 127.2,67.7 128.2,67.8 129.2,67.9 130.1,68.0 131.1,68.2 132.1,68.3 133.1,68.5 134.1,68.7 135.1,68.8 136.1,69.0 137.1,69.3 138.1,69.5 139.1,69.7 140.0,70.0 141.0,70.2 142.0,70.5 143.0,70.8 144.0,71.1 145.0,71.4 146.0,71.8 147.0,72.1 148.0,72.4 148.9,72.8 149.9,73.2 150.9,73.6 151.9,74.0 152.9,74.4 153.9,74.8 154.9,75.2 155.9,75.7 156.9,76.1 157.9,76.6 158.9,77.1 159.8,77.5 160.8,78.0 161.8,78.5 162.8,79.0 163.8,79.5 163.8,100.3" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="163.8,79.5 165.4,80.4 167.1,81.3 168.8,82.3 170.4,83.2 172.1,84.2 173.7,85.2 175.3,86.2 177.0,87.2 178.6,88.2 180.3,89.3 181.9,90.3 183.6,91.4 185.2,92.5 186.9,93.6 188.5,94.7 190.2,95.8 191.8,96.9 193.5,98.0 195.1,99.1 196.8,100.3" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<polyline points="163.8,100.3 164.9,88.9 165.9,78.2 167.0,68.5 168.0,59.9 169.1,52.7 170.1,47.0 171.2,42.8 172.2,40.3 173.3,39.4 174.4,40.1 175.4,42.2 176.5,45.8 177.5,50.6 178.6,56.5 179.6,63.3 180.7,70.8 181.8,78.7 182.8,86.9 183.9,95.1 184.9,103.2 186.0,110.8 187.0,117.9 188.1,124.3 189.1,129.9 190.2,134.4 191.3,138.0 192.3,140.4 193.4,141.8 194.4,142.0 195.5,141.1 196.5,139.3 197.6,136.5 198.6,132.9 199.7,128.6 200.8,123.8 201.8,118.5 202.9,113.0 203.9,107.4 205.0,101.8 206.0,96.3 207.1,91.2 208.2,86.5 209.2,82.3 210.3,78.7 211.3,75.9 212.4,73.7 213.4,72.3 214.5,71.7 215.5,71.8 216.6,72.6 217.7,74.1 218.7,76.2 219.8,78.9 220.8,82.0 221.9,85.4 222.9,89.1 224.0,92.9 225.0,96.8 226.1,100.6 227.2,104.3 228.2,107.7 229.3,110.8 230.3,113.5 231.4,115.8 232.4,117.6 233.5,118.9 234.6,119.7 235.6,119.9 236.7,119.7 237.7,118.9 238.8,117.7 239.8,116.1 240.9,114.2 241.9,112.0 243.0,109.5 244.1,107.0 245.1,104.3 246.2,101.7 247.2,99.1 248.3,96.6 249.3,94.4 250.4,92.3 251.4,90.6 252.5,89.1 253.6,88.0 254.6,87.3 255.7,86.9 256.7,86.8 257.8,87.1 258.8,87.8 259.9,88.7 261.0,89.9 262.0,91.3 263.1,92.8 264.1,94.5 265.2,96.3 266.2,98.2 267.3,100.0 268.3,101.7 269.4,103.4 270.5,104.9 271.5,106.2 272.6,107.3 273.6,108.2 274.7,108.9 275.7,109.3 276.8,109.5 277.8,109.4 278.9,109.2 280.0,108.6 281.0,107.9 282.1,107.1 283.1,106.1 284.2,105.0 285.2,103.8 286.3,102.5 287.4,101.3 288.4,100.0 289.5,98.9 290.5,97.8 291.6,96.8 292.6,95.9 293.7,95.2 294.7,94.6 295.8,94.2 296.9,94.0 297.9,93.9 299.0,94.0 300.0,94.3 301.1,94.7 302.1,95.2 303.2,95.8 304.2,96.6 305.3,97.4 306.4,98.2 307.4,99.0 308.5,99.9 309.5,100.7 310.6,101.5 311.6,102.2 312.7,102.9 313.8,103.5 314.8,103.9 315.9,104.3 316.9,104.5 318.0,104.6 319.0,104.6 320.1,104.5 321.1,104.3 322.2,104.0 323.3,103.6 324.3,103.1 325.4,102.6 326.4,102.1 327.5,101.5 328.5,100.9 329.6,100.3 330.6,99.8 331.7,99.2 332.8,98.7 333.8,98.3 334.9,98.0 335.9,97.7 337.0,97.5 338.0,97.3 339.1,97.3 340.2,97.3 341.2,97.4 342.3,97.6 343.3,97.8 344.4,98.1 345.4,98.4 346.5,98.8 347.5,99.2 348.6,99.6 349.7,100.0 350.7,100.4 351.8,100.8 352.8,101.1 353.9,101.4 354.9,101.7 356.0,101.9 357.0,102.1 358.1,102.2 359.2,102.3 360.2,102.3 361.3,102.3 362.3,102.2 363.4,102.1 364.4,101.9 365.5,101.7 366.6,101.4 367.6,101.2 368.7,100.9 369.7,100.6 370.8,100.4 371.8,100.1 372.9,99.8 373.9,99.6 375.0,99.4" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="50.0" y="49.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">current, cut early</text>
+<text x="196.8" y="36.4" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">voltage jumps to i√(L/C)</text>
+<text x="205.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a resistor across the contacts calms this voltage</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1996-q1.37';
   IF qid IS NULL THEN
@@ -16143,21 +16291,71 @@ the instantaneous three-phase power is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In the protection of transformers, harmonic restraint is used to guard against', 'In the protection of transformers, harmonic restraint is used to guard against
-', '**Idea used:** inrush current flows in one winding only, so a differential relay sees it as a fault.
+', '**Answer: (A) magnetizing inrush current.**
 
-1. Inrush current is rich in the **2nd harmonic** (fault current is not).
-2. The relay uses the 2nd harmonic to hold itself back (restraint), so it does not trip on inrush.
+### The idea
+A transformer is protected by a **differential relay**. It compares the current going in with the current coming out, and trips if they differ.
 
-**Answer: (A) magnetizing inrush current.**
+But there is a moment when they differ with **no fault at all**: when an unloaded transformer is switched on.
+
+**Why?** The flux in the core cannot jump. If the switch closes at a bad moment (voltage zero), the flux must swing up to almost **twice** its normal peak. The iron is not made for this and saturates. A saturated core needs a huge magnetizing current, up to 8 or 10 times the rated current. It dies away in a second or so. This is the **inrush current**.
+
+It flows only in the primary, because the secondary is open. So the relay sees: much goes in, nothing comes out. To the relay it looks exactly like an internal fault.
+
+![Inrush current: tall peaks on one side only](fig:sol-gate2001-q1-12)
+
+### How to tell them apart
+Look at the **shape**. A fault current is nearly a clean 50 Hz sine. The inrush current is a row of peaks on one side only. By Fourier such a wave contains a lot of **second harmonic** (100 Hz), often more than 20% of the fundamental.
+
+```formula
+2nd harmonic **high** → inrush → hold the relay back (restrain)
+
+2nd harmonic low → real fault → trip
+```
+
+This is **harmonic restraint**. Option **(A)**.
+
+### Why not the others
+- **(B) unbalanced operation:** the current is unequal in the phases, but it still goes in and comes out. The difference stays zero.
+- **(C) lightning** and **(D) switching over-voltages** are voltage problems. Surge arresters look after them.
+
+```remember
+Inrush → **2nd** harmonic. Over-excitation (too much voltage) → **5th** harmonic.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q1.12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the protection of transformers, harmonic restraint is used to guard against'), stem_md = 'In the protection of transformers, harmonic restraint is used to guard against
-', solution_md = '**Idea used:** inrush current flows in one winding only, so a differential relay sees it as a fault.
+', solution_md = '**Answer: (A) magnetizing inrush current.**
 
-1. Inrush current is rich in the **2nd harmonic** (fault current is not).
-2. The relay uses the 2nd harmonic to hold itself back (restraint), so it does not trip on inrush.
+### The idea
+A transformer is protected by a **differential relay**. It compares the current going in with the current coming out, and trips if they differ.
 
-**Answer: (A) magnetizing inrush current.**
+But there is a moment when they differ with **no fault at all**: when an unloaded transformer is switched on.
+
+**Why?** The flux in the core cannot jump. If the switch closes at a bad moment (voltage zero), the flux must swing up to almost **twice** its normal peak. The iron is not made for this and saturates. A saturated core needs a huge magnetizing current, up to 8 or 10 times the rated current. It dies away in a second or so. This is the **inrush current**.
+
+It flows only in the primary, because the secondary is open. So the relay sees: much goes in, nothing comes out. To the relay it looks exactly like an internal fault.
+
+![Inrush current: tall peaks on one side only](fig:sol-gate2001-q1-12)
+
+### How to tell them apart
+Look at the **shape**. A fault current is nearly a clean 50 Hz sine. The inrush current is a row of peaks on one side only. By Fourier such a wave contains a lot of **second harmonic** (100 Hz), often more than 20% of the fundamental.
+
+```formula
+2nd harmonic **high** → inrush → hold the relay back (restrain)
+
+2nd harmonic low → real fault → trip
+```
+
+This is **harmonic restraint**. Option **(A)**.
+
+### Why not the others
+- **(B) unbalanced operation:** the current is unequal in the phases, but it still goes in and comes out. The difference stays zero.
+- **(C) lightning** and **(D) switching over-voltages** are voltage problems. Surge arresters look after them.
+
+```remember
+Inrush → **2nd** harmonic. Over-excitation (too much voltage) → **5th** harmonic.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q1.12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.12', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -16167,6 +16365,19 @@ the instantaneous three-phase power is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'lightning', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'switching over-voltages', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2001-q1-12', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 290">
+<line x1="70.0" y1="200.0" x2="641.0" y2="200.0" stroke="currentColor" stroke-width="1.4"/><polygon points="650.0,200.0 641.0,204.1 641.0,195.9" fill="currentColor"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="39.0" stroke="currentColor" stroke-width="1.4"/><polygon points="70.0,30.0 74.0,39.0 66.0,39.0" fill="currentColor"/>
+<text x="654.0" y="204.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="62.0" y="28.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">i</text>
+<polyline points="70.0,200.0 70.9,199.2 71.9,198.5 72.8,197.8 73.7,197.0 74.7,196.3 75.6,195.6 76.5,194.9 77.5,194.2 78.4,193.6 79.3,192.9 80.3,192.4 81.2,191.8 82.1,191.3 83.1,190.8 84.0,190.3 84.9,189.9 85.9,189.5 86.8,189.1 87.7,188.8 88.7,188.6 89.6,188.4 90.5,188.2 91.5,188.1 92.4,188.0 93.3,188.0 94.3,188.0 95.2,188.1 96.1,188.2 97.1,188.4 98.0,188.6 98.9,188.8 99.9,189.1 100.8,189.5 101.7,189.9 102.7,190.3 103.6,190.8 104.5,191.3 105.5,191.8 106.4,192.4 107.3,192.9 108.3,193.6 109.2,194.2 110.1,194.9 111.1,195.6 112.0,196.3 112.9,197.0 113.9,197.8 114.8,198.5 115.7,199.2 116.7,200.0 117.6,200.8 118.5,201.5 119.5,202.2 120.4,203.0 121.3,203.7 122.3,204.4 123.2,205.1 124.1,205.8 125.1,206.4 126.0,207.1 126.9,207.6 127.9,208.2 128.8,208.7 129.7,209.2 130.7,209.7 131.6,210.1 132.5,210.5 133.5,210.9 134.4,211.2 135.3,211.4 136.3,211.6 137.2,211.8 138.1,211.9 139.1,212.0 140.0,212.0 140.9,212.0 141.9,211.9 142.8,211.8 143.7,211.6 144.7,211.4 145.6,211.2 146.5,210.9 147.5,210.5 148.4,210.1 149.3,209.7 150.3,209.2 151.2,208.7 152.1,208.2 153.1,207.6 154.0,207.1 154.9,206.4 155.9,205.8 156.8,205.1 157.7,204.4 158.7,203.7 159.6,203.0 160.5,202.2 161.5,201.5 162.4,200.8 163.3,200.0 164.3,199.2 165.2,198.5 166.1,197.8 167.1,197.0 168.0,196.3 168.9,195.6 169.9,194.9 170.8,194.2 171.7,193.6 172.7,192.9 173.6,192.4 174.5,191.8 175.5,191.3 176.4,190.8 177.3,190.3 178.3,189.9 179.2,189.5 180.1,189.1 181.1,188.8 182.0,188.6 182.9,188.4 183.9,188.2 184.8,188.1 185.7,188.0 186.7,188.0 187.6,188.0 188.5,188.1 189.5,188.2 190.4,188.4 191.3,188.6 192.3,188.8 193.2,189.1 194.1,189.5 195.1,189.9 196.0,190.3 196.9,190.8 197.9,191.3 198.8,191.8 199.7,192.4 200.7,192.9 201.6,193.6 202.5,194.2 203.5,194.9 204.4,195.6 205.3,196.3 206.3,197.0 207.2,197.8 208.1,198.5 209.1,199.2 210.0,200.0 210.9,200.8 211.9,201.5 212.8,202.2 213.7,203.0 214.7,203.7 215.6,204.4 216.5,205.1 217.5,205.8 218.4,206.4 219.3,207.1 220.3,207.6 221.2,208.2 222.1,208.7 223.1,209.2 224.0,209.7 224.9,210.1 225.9,210.5 226.8,210.9 227.7,211.2 228.7,211.4 229.6,211.6 230.5,211.8 231.5,211.9 232.4,212.0 233.3,212.0 234.3,212.0 235.2,211.9 236.1,211.8 237.1,211.6 238.0,211.4 238.9,211.2 239.9,210.9 240.8,210.5 241.7,210.1 242.7,209.7 243.6,209.2 244.5,208.7 245.5,208.2 246.4,207.6 247.3,207.1 248.3,206.4 249.2,205.8 250.1,205.1 251.1,204.4 252.0,203.7 252.9,203.0 253.9,202.2 254.8,201.5 255.7,200.8 256.7,200.0 257.6,199.2 258.5,198.5 259.5,197.8 260.4,197.0 261.3,196.3 262.3,195.6 263.2,194.9 264.1,194.2 265.1,193.6 266.0,192.9 266.9,192.4 267.9,191.8 268.8,191.3 269.7,190.8 270.7,190.3 271.6,189.9 272.5,189.5 273.5,189.1 274.4,188.8 275.3,188.6 276.3,188.4 277.2,188.2 278.1,188.1 279.1,188.0 280.0,188.0 280.9,188.0 281.9,188.1 282.8,188.2 283.7,188.4 284.7,188.6 285.6,188.8 286.5,189.1 287.5,189.5 288.4,189.9 289.3,190.3 290.3,190.8 291.2,191.3 292.1,191.8 293.1,192.4 294.0,192.9 294.9,193.6 295.9,194.2 296.8,194.9 297.7,195.6 298.7,196.3 299.6,197.0 300.5,197.8 301.5,198.5 302.4,199.2 303.3,200.0 304.3,200.8 305.2,201.5 306.1,202.2 307.1,203.0 308.0,203.7 308.9,204.4 309.9,205.1 310.8,205.8 311.7,206.4 312.7,207.1 313.6,207.6 314.5,208.2 315.5,208.7 316.4,209.2 317.3,209.7 318.3,210.1 319.2,210.5 320.1,210.9 321.1,211.2 322.0,211.4 322.9,211.6 323.9,211.8 324.8,211.9 325.7,212.0 326.7,212.0 327.6,212.0 328.5,211.9 329.5,211.8 330.4,211.6 331.3,211.4 332.3,211.2 333.2,210.9 334.1,210.5 335.1,210.1 336.0,209.7 336.9,209.2 337.9,208.7 338.8,208.2 339.7,207.6 340.7,207.1 341.6,206.4 342.5,205.8 343.5,205.1 344.4,204.4 345.3,203.7 346.3,203.0 347.2,202.2 348.1,201.5 349.1,200.8 350.0,200.0 350.9,199.2 351.9,198.5 352.8,197.8 353.7,197.0 354.7,196.3 355.6,195.6 356.5,194.9 357.5,194.2 358.4,193.6 359.3,192.9 360.3,192.4 361.2,191.8 362.1,191.3 363.1,190.8 364.0,190.3 364.9,189.9 365.9,189.5 366.8,189.1 367.7,188.8 368.7,188.6 369.6,188.4 370.5,188.2 371.5,188.1 372.4,188.0 373.3,188.0 374.3,188.0 375.2,188.1 376.1,188.2 377.1,188.4 378.0,188.6 378.9,188.8 379.9,189.1 380.8,189.5 381.7,189.9 382.7,190.3 383.6,190.8 384.5,191.3 385.5,191.8 386.4,192.4 387.3,192.9 388.3,193.6 389.2,194.2 390.1,194.9 391.1,195.6 392.0,196.3 392.9,197.0 393.9,197.8 394.8,198.5 395.7,199.2 396.7,200.0 397.6,200.8 398.5,201.5 399.5,202.2 400.4,203.0 401.3,203.7 402.3,204.4 403.2,205.1 404.1,205.8 405.1,206.4 406.0,207.1 406.9,207.6 407.9,208.2 408.8,208.7 409.7,209.2 410.7,209.7 411.6,210.1 412.5,210.5 413.5,210.9 414.4,211.2 415.3,211.4 416.3,211.6 417.2,211.8 418.1,211.9 419.1,212.0 420.0,212.0 420.9,212.0 421.9,211.9 422.8,211.8 423.7,211.6 424.7,211.4 425.6,211.2 426.5,210.9 427.5,210.5 428.4,210.1 429.3,209.7 430.3,209.2 431.2,208.7 432.1,208.2 433.1,207.6 434.0,207.1 434.9,206.4 435.9,205.8 436.8,205.1 437.7,204.4 438.7,203.7 439.6,203.0 440.5,202.2 441.5,201.5 442.4,200.8 443.3,200.0 444.3,199.2 445.2,198.5 446.1,197.8 447.1,197.0 448.0,196.3 448.9,195.6 449.9,194.9 450.8,194.2 451.7,193.6 452.7,192.9 453.6,192.4 454.5,191.8 455.5,191.3 456.4,190.8 457.3,190.3 458.3,189.9 459.2,189.5 460.1,189.1 461.1,188.8 462.0,188.6 462.9,188.4 463.9,188.2 464.8,188.1 465.7,188.0 466.7,188.0 467.6,188.0 468.5,188.1 469.5,188.2 470.4,188.4 471.3,188.6 472.3,188.8 473.2,189.1 474.1,189.5 475.1,189.9 476.0,190.3 476.9,190.8 477.9,191.3 478.8,191.8 479.7,192.4 480.7,192.9 481.6,193.6 482.5,194.2 483.5,194.9 484.4,195.6 485.3,196.3 486.3,197.0 487.2,197.8 488.1,198.5 489.1,199.2 490.0,200.0 490.9,200.8 491.9,201.5 492.8,202.2 493.7,203.0 494.7,203.7 495.6,204.4 496.5,205.1 497.5,205.8 498.4,206.4 499.3,207.1 500.3,207.6 501.2,208.2 502.1,208.7 503.1,209.2 504.0,209.7 504.9,210.1 505.9,210.5 506.8,210.9 507.7,211.2 508.7,211.4 509.6,211.6 510.5,211.8 511.5,211.9 512.4,212.0 513.3,212.0 514.3,212.0 515.2,211.9 516.1,211.8 517.1,211.6 518.0,211.4 518.9,211.2 519.9,210.9 520.8,210.5 521.7,210.1 522.7,209.7 523.6,209.2 524.5,208.7 525.5,208.2 526.4,207.6 527.3,207.1 528.3,206.4 529.2,205.8 530.1,205.1 531.1,204.4 532.0,203.7 532.9,203.0 533.9,202.2 534.8,201.5 535.7,200.8 536.7,200.0 537.6,199.2 538.5,198.5 539.5,197.8 540.4,197.0 541.3,196.3 542.3,195.6 543.2,194.9 544.1,194.2 545.1,193.6 546.0,192.9 546.9,192.4 547.9,191.8 548.8,191.3 549.7,190.8 550.7,190.3 551.6,189.9 552.5,189.5 553.5,189.1 554.4,188.8 555.3,188.6 556.3,188.4 557.2,188.2 558.1,188.1 559.1,188.0 560.0,188.0 560.9,188.0 561.9,188.1 562.8,188.2 563.7,188.4 564.7,188.6 565.6,188.8 566.5,189.1 567.5,189.5 568.4,189.9 569.3,190.3 570.3,190.8 571.2,191.3 572.1,191.8 573.1,192.4 574.0,192.9 574.9,193.6 575.9,194.2 576.8,194.9 577.7,195.6 578.7,196.3 579.6,197.0 580.5,197.8 581.5,198.5 582.4,199.2 583.3,200.0 584.3,200.8 585.2,201.5 586.1,202.2 587.1,203.0 588.0,203.7 588.9,204.4 589.9,205.1 590.8,205.8 591.7,206.4 592.7,207.1 593.6,207.6 594.5,208.2 595.5,208.7 596.4,209.2 597.3,209.7 598.3,210.1 599.2,210.5 600.1,210.9 601.1,211.2 602.0,211.4 602.9,211.6 603.9,211.8 604.8,211.9 605.7,212.0 606.7,212.0 607.6,212.0 608.5,211.9 609.5,211.8 610.4,211.6 611.3,211.4 612.3,211.2 613.2,210.9 614.1,210.5 615.1,210.1 616.0,209.7 616.9,209.2 617.9,208.7 618.8,208.2 619.7,207.6 620.7,207.1 621.6,206.4 622.5,205.8 623.5,205.1 624.4,204.4 625.3,203.7 626.3,203.0 627.2,202.2 628.1,201.5 629.1,200.8 630.0,200.0" fill="none" stroke="#2f6bff" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="70.0,200.0 70.9,200.0 71.9,200.0 72.8,200.0 73.7,200.0 74.7,200.0 75.6,199.5 76.5,194.9 77.5,187.7 78.4,178.6 79.3,168.3 80.3,157.2 81.2,145.4 82.1,133.5 83.1,121.5 84.0,109.8 84.9,98.6 85.9,88.0 86.8,78.3 87.7,69.5 88.7,61.9 89.6,55.6 90.5,50.6 91.5,47.1 92.4,45.0 93.3,44.4 94.3,45.3 95.2,47.7 96.1,51.6 97.1,56.9 98.0,63.5 98.9,71.3 99.9,80.1 100.8,90.0 101.7,100.6 102.7,111.8 103.6,123.4 104.5,135.2 105.5,147.0 106.4,158.5 107.3,169.4 108.3,179.4 109.2,188.1 110.1,195.1 111.1,199.5 112.0,200.0 112.9,200.0 113.9,200.0 114.8,200.0 115.7,200.0 116.7,200.0 117.6,200.0 118.5,200.0 119.5,200.0 120.4,200.0 121.3,200.0 122.3,200.0 123.2,200.0 124.1,200.0 125.1,200.0 126.0,200.0 126.9,200.0 127.9,200.0 128.8,200.0 129.7,200.0 130.7,200.0 131.6,200.0 132.5,200.0 133.5,200.0 134.4,200.0 135.3,200.0 136.3,200.0 137.2,200.0 138.1,200.0 139.1,200.0 140.0,200.0 140.9,200.0 141.9,200.0 142.8,200.0 143.7,200.0 144.7,200.0 145.6,200.0 146.5,200.0 147.5,200.0 148.4,200.0 149.3,200.0 150.3,200.0 151.2,200.0 152.1,200.0 153.1,200.0 154.0,200.0 154.9,200.0 155.9,200.0 156.8,200.0 157.7,200.0 158.7,200.0 159.6,200.0 160.5,200.0 161.5,200.0 162.4,200.0 163.3,200.0 164.3,200.0 165.2,200.0 166.1,200.0 167.1,200.0 168.0,200.0 168.9,199.5 169.9,195.4 170.8,189.0 171.7,180.9 172.7,171.7 173.6,161.7 174.5,151.2 175.5,140.5 176.4,129.8 177.3,119.3 178.3,109.2 179.2,99.8 180.1,91.1 181.1,83.3 182.0,76.5 182.9,70.8 183.9,66.3 184.8,63.1 185.7,61.3 186.7,60.7 187.6,61.6 188.5,63.7 189.5,67.2 190.4,71.9 191.3,77.8 192.3,84.8 193.2,92.7 194.1,101.5 195.1,111.0 196.0,121.1 196.9,131.5 197.9,142.0 198.8,152.6 199.7,162.8 200.7,172.6 201.6,181.6 202.5,189.4 203.5,195.6 204.4,199.6 205.3,200.0 206.3,200.0 207.2,200.0 208.1,200.0 209.1,200.0 210.0,200.0 210.9,200.0 211.9,200.0 212.8,200.0 213.7,200.0 214.7,200.0 215.6,200.0 216.5,200.0 217.5,200.0 218.4,200.0 219.3,200.0 220.3,200.0 221.2,200.0 222.1,200.0 223.1,200.0 224.0,200.0 224.9,200.0 225.9,200.0 226.8,200.0 227.7,200.0 228.7,200.0 229.6,200.0 230.5,200.0 231.5,200.0 232.4,200.0 233.3,200.0 234.3,200.0 235.2,200.0 236.1,200.0 237.1,200.0 238.0,200.0 238.9,200.0 239.9,200.0 240.8,200.0 241.7,200.0 242.7,200.0 243.6,200.0 244.5,200.0 245.5,200.0 246.4,200.0 247.3,200.0 248.3,200.0 249.2,200.0 250.1,200.0 251.1,200.0 252.0,200.0 252.9,200.0 253.9,200.0 254.8,200.0 255.7,200.0 256.7,200.0 257.6,200.0 258.5,200.0 259.5,200.0 260.4,200.0 261.3,200.0 262.3,199.6 263.2,195.9 264.1,190.1 265.1,182.9 266.0,174.6 266.9,165.7 267.9,156.3 268.8,146.7 269.7,137.2 270.7,127.8 271.6,118.8 272.5,110.3 273.5,102.5 274.4,95.5 275.3,89.4 276.3,84.4 277.2,80.4 278.1,77.5 279.1,75.9 280.0,75.4 280.9,76.1 281.9,78.1 282.8,81.2 283.7,85.4 284.7,90.7 285.6,96.9 286.5,104.0 287.5,111.9 288.4,120.4 289.3,129.4 290.3,138.7 291.2,148.1 292.1,157.6 293.1,166.8 294.0,175.5 294.9,183.5 295.9,190.5 296.8,196.1 297.7,199.6 298.7,200.0 299.6,200.0 300.5,200.0 301.5,200.0 302.4,200.0 303.3,200.0 304.3,200.0 305.2,200.0 306.1,200.0 307.1,200.0 308.0,200.0 308.9,200.0 309.9,200.0 310.8,200.0 311.7,200.0 312.7,200.0 313.6,200.0 314.5,200.0 315.5,200.0 316.4,200.0 317.3,200.0 318.3,200.0 319.2,200.0 320.1,200.0 321.1,200.0 322.0,200.0 322.9,200.0 323.9,200.0 324.8,200.0 325.7,200.0 326.7,200.0 327.6,200.0 328.5,200.0 329.5,200.0 330.4,200.0 331.3,200.0 332.3,200.0 333.2,200.0 334.1,200.0 335.1,200.0 336.0,200.0 336.9,200.0 337.9,200.0 338.8,200.0 339.7,200.0 340.7,200.0 341.6,200.0 342.5,200.0 343.5,200.0 344.4,200.0 345.3,200.0 346.3,200.0 347.2,200.0 348.1,200.0 349.1,200.0 350.0,200.0 350.9,200.0 351.9,200.0 352.8,200.0 353.7,200.0 354.7,200.0 355.6,199.6 356.5,196.3 357.5,191.2 358.4,184.7 359.3,177.3 360.3,169.3 361.2,160.9 362.1,152.3 363.1,143.8 364.0,135.4 364.9,127.3 365.9,119.7 366.8,112.8 367.7,106.5 368.7,101.1 369.6,96.5 370.5,93.0 371.5,90.4 372.4,88.9 373.3,88.5 374.3,89.2 375.2,90.9 376.1,93.7 377.1,97.4 378.0,102.2 378.9,107.8 379.9,114.1 380.8,121.2 381.7,128.8 382.7,136.8 383.6,145.1 384.5,153.6 385.5,162.0 386.4,170.2 387.3,178.1 388.3,185.2 389.2,191.5 390.1,196.5 391.1,199.6 392.0,200.0 392.9,200.0 393.9,200.0 394.8,200.0 395.7,200.0 396.7,200.0 397.6,200.0 398.5,200.0 399.5,200.0 400.4,200.0 401.3,200.0 402.3,200.0 403.2,200.0 404.1,200.0 405.1,200.0 406.0,200.0 406.9,200.0 407.9,200.0 408.8,200.0 409.7,200.0 410.7,200.0 411.6,200.0 412.5,200.0 413.5,200.0 414.4,200.0 415.3,200.0 416.3,200.0 417.2,200.0 418.1,200.0 419.1,200.0 420.0,200.0 420.9,200.0 421.9,200.0 422.8,200.0 423.7,200.0 424.7,200.0 425.6,200.0 426.5,200.0 427.5,200.0 428.4,200.0 429.3,200.0 430.3,200.0 431.2,200.0 432.1,200.0 433.1,200.0 434.0,200.0 434.9,200.0 435.9,200.0 436.8,200.0 437.7,200.0 438.7,200.0 439.6,200.0 440.5,200.0 441.5,200.0 442.4,200.0 443.3,200.0 444.3,200.0 445.2,200.0 446.1,200.0 447.1,200.0 448.0,200.0 448.9,199.7 449.9,196.7 450.8,192.1 451.7,186.3 452.7,179.7 453.6,172.5 454.5,165.0 455.5,157.3 456.4,149.7 457.3,142.2 458.3,135.0 459.2,128.2 460.1,121.9 461.1,116.3 462.0,111.5 462.9,107.4 463.9,104.2 464.8,101.9 465.7,100.6 466.7,100.2 467.6,100.8 468.5,102.4 469.5,104.9 470.4,108.2 471.3,112.5 472.3,117.5 473.2,123.1 474.1,129.5 475.1,136.3 476.0,143.4 476.9,150.9 477.9,158.5 478.8,166.0 479.7,173.4 480.7,180.4 481.6,186.8 482.5,192.4 483.5,196.9 484.4,199.7 485.3,200.0 486.3,200.0 487.2,200.0 488.1,200.0 489.1,200.0 490.0,200.0 490.9,200.0 491.9,200.0 492.8,200.0 493.7,200.0 494.7,200.0 495.6,200.0 496.5,200.0 497.5,200.0 498.4,200.0 499.3,200.0 500.3,200.0 501.2,200.0 502.1,200.0 503.1,200.0 504.0,200.0 504.9,200.0 505.9,200.0 506.8,200.0 507.7,200.0 508.7,200.0 509.6,200.0 510.5,200.0 511.5,200.0 512.4,200.0 513.3,200.0 514.3,200.0 515.2,200.0 516.1,200.0 517.1,200.0 518.0,200.0 518.9,200.0 519.9,200.0 520.8,200.0 521.7,200.0 522.7,200.0 523.6,200.0 524.5,200.0 525.5,200.0 526.4,200.0 527.3,200.0 528.3,200.0 529.2,200.0 530.1,200.0 531.1,200.0 532.0,200.0 532.9,200.0 533.9,200.0 534.8,200.0 535.7,200.0 536.7,200.0 537.6,200.0 538.5,200.0 539.5,200.0 540.4,200.0 541.3,200.0 542.3,199.7 543.2,197.1 544.1,192.9 545.1,187.7 546.0,181.8 546.9,175.4 547.9,168.7 548.8,161.8 549.7,155.0 550.7,148.3 551.6,141.8 552.5,135.7 553.5,130.2 554.4,125.1 555.3,120.8 556.3,117.2 557.2,114.3 558.1,112.2 559.1,111.0 560.0,110.7 560.9,111.2 561.9,112.6 562.8,114.9 563.7,117.9 564.7,121.7 565.6,126.1 566.5,131.2 567.5,136.9 568.4,143.0 569.3,149.4 570.3,156.1 571.2,162.8 572.1,169.6 573.1,176.2 574.0,182.4 574.9,188.2 575.9,193.2 576.8,197.2 577.7,199.7 578.7,200.0 579.6,200.0 580.5,200.0 581.5,200.0 582.4,200.0 583.3,200.0 584.3,200.0 585.2,200.0 586.1,200.0 587.1,200.0 588.0,200.0 588.9,200.0 589.9,200.0 590.8,200.0 591.7,200.0 592.7,200.0 593.6,200.0 594.5,200.0 595.5,200.0 596.4,200.0 597.3,200.0 598.3,200.0 599.2,200.0 600.1,200.0 601.1,200.0 602.0,200.0 602.9,200.0 603.9,200.0 604.8,200.0 605.7,200.0 606.7,200.0 607.6,200.0 608.5,200.0 609.5,200.0 610.4,200.0 611.3,200.0 612.3,200.0 613.2,200.0 614.1,200.0 615.1,200.0 616.0,200.0 616.9,200.0 617.9,200.0 618.8,200.0 619.7,200.0 620.7,200.0 621.6,200.0 622.5,200.0 623.5,200.0 624.4,200.0 625.3,200.0 626.3,200.0 627.2,200.0 628.1,200.0 629.1,200.0 630.0,200.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160.0" y="44.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">inrush at switch-on</text>
+<text x="400.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">normal magnetising current (tiny)</text>
+<text x="350.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one-sided peaks, many times full-load current, flowing in the primary only:</text>
+<text x="350.0" y="279.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">looks like an internal fault, but it is rich in 2nd harmonic</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2001-q1.14';
   IF qid IS NULL THEN
@@ -17877,24 +18088,82 @@ phase sequence is RYB, the wattmeters would read.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider a long, two-wire line composed of solid round conductors. The radius of both conductors is 0.25 cm and the distance between their centres is 1 m....', 'Consider a long, two-wire line composed of solid round conductors. The radius of both conductors is 0.25 cm and the
 distance between their centres is 1 m. If this distance is doubled, then the inductance per unit length
-', '**Idea used:** $L = 4\times10^{-7}\ln\dfrac{D}{r''}$ H/m for the loop: it grows only with the **log** of the spacing.
+', '**Answer: (C) increases but does not double.**
 
-1. $r'' = 0.7788 \times 0.25 = 0.195$ cm, so $D/r'' = 100/0.195 = 513$, $\ln 513 = 6.24$.
-2. Doubling D adds $\ln2 = 0.69$: $\ln1027 = 6.93$, about 11% more.
-3. So L **increases, but does not double**.
+### The idea
+The inductance of a line comes from the magnetic flux between its wires. If the gap becomes twice as wide, there is more room for flux. But is there twice as much flux?
 
-**Answer: (C).**
+No. The field is strong near the wire and becomes weaker with distance, as $\dfrac1x$. The new part of the gap is **far** from the wire, so only a little flux is there. So the inductance grows, but slowly. The mathematics of "grows slowly" is the **logarithm**.
+
+```formula
+Two-wire line (both wires together):
+
+$$L = 4 \times 10^{-7}\ln\frac{D}{r''} \text{ H/m},$$
+
+$$r'' = 0.7788\,r$$
+```
+
+### This question, step by step
+1. $r = 0.25$ cm, so $r'' = 0.195$ cm.
+2. At first $D = 100$ cm: $\dfrac{D}{r''} = 513$, and $\ln513 = 6.24$.
+3. After doubling, $\ln(2 \times 513) = \ln2 + \ln513 = 0.69 + 6.24 = 6.93$.
+4. Ratio: $\dfrac{6.93}{6.24} = 1.11$.
+
+The spacing grew by 100%, the inductance only by **11%**. Option **(C)**.
+
+![Twice the distance, only 11% more inductance](fig:sol-gate2002-q1-15)
+
+**You need no numbers at all.** Doubling $D$ always **adds** $\ln2$ and never multiplies. $L$ would double only if $\ln\dfrac{D}{r''}$ were equal to $\ln2$, that is if the wires nearly touched.
+
+### Why not the others
+- **(A) doubles:** this would be right for $L \propto D$. The logarithm was forgotten. This is the trap.
+- **(B) halves, (D) decreases:** that is the direction of the **capacitance**, where the logarithm stands below.
+
+```remember
+$\ln(2x) = \ln x + 0.69$. In line formulas, doubling a distance changes $L$ and $C$ by only about 10%.
+```
+
+**Asked before (APSC):** AEPHE 2024 Q78, the same question from GATE 2002.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q1.15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a long, two-wire line composed of solid round conductors. The radius of both conductors is 0.25 cm and the distance between their centres is 1 m....'), stem_md = 'Consider a long, two-wire line composed of solid round conductors. The radius of both conductors is 0.25 cm and the
 distance between their centres is 1 m. If this distance is doubled, then the inductance per unit length
-', solution_md = '**Idea used:** $L = 4\times10^{-7}\ln\dfrac{D}{r''}$ H/m for the loop: it grows only with the **log** of the spacing.
+', solution_md = '**Answer: (C) increases but does not double.**
 
-1. $r'' = 0.7788 \times 0.25 = 0.195$ cm, so $D/r'' = 100/0.195 = 513$, $\ln 513 = 6.24$.
-2. Doubling D adds $\ln2 = 0.69$: $\ln1027 = 6.93$, about 11% more.
-3. So L **increases, but does not double**.
+### The idea
+The inductance of a line comes from the magnetic flux between its wires. If the gap becomes twice as wide, there is more room for flux. But is there twice as much flux?
 
-**Answer: (C).**
+No. The field is strong near the wire and becomes weaker with distance, as $\dfrac1x$. The new part of the gap is **far** from the wire, so only a little flux is there. So the inductance grows, but slowly. The mathematics of "grows slowly" is the **logarithm**.
+
+```formula
+Two-wire line (both wires together):
+
+$$L = 4 \times 10^{-7}\ln\frac{D}{r''} \text{ H/m},$$
+
+$$r'' = 0.7788\,r$$
+```
+
+### This question, step by step
+1. $r = 0.25$ cm, so $r'' = 0.195$ cm.
+2. At first $D = 100$ cm: $\dfrac{D}{r''} = 513$, and $\ln513 = 6.24$.
+3. After doubling, $\ln(2 \times 513) = \ln2 + \ln513 = 0.69 + 6.24 = 6.93$.
+4. Ratio: $\dfrac{6.93}{6.24} = 1.11$.
+
+The spacing grew by 100%, the inductance only by **11%**. Option **(C)**.
+
+![Twice the distance, only 11% more inductance](fig:sol-gate2002-q1-15)
+
+**You need no numbers at all.** Doubling $D$ always **adds** $\ln2$ and never multiplies. $L$ would double only if $\ln\dfrac{D}{r''}$ were equal to $\ln2$, that is if the wires nearly touched.
+
+### Why not the others
+- **(A) doubles:** this would be right for $L \propto D$. The logarithm was forgotten. This is the trap.
+- **(B) halves, (D) decreases:** that is the direction of the **capacitance**, where the logarithm stands below.
+
+```remember
+$\ln(2x) = \ln x + 0.69$. In line formulas, doubling a distance changes $L$ and $C$ by only about 10%.
+```
+
+**Asked before (APSC):** AEPHE 2024 Q78, the same question from GATE 2002.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q1.15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.15', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -17905,6 +18174,26 @@ distance between their centres is 1 m. If this distance is doubled, then the ind
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'increases but does not double', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'decreases but does not halve', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2002-q1-15', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<line x1="50.0" y1="145.0" x2="380.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.0,145.0 376.0,142.0 376.0,148.0" fill="currentColor"/>
+<line x1="50.0" y1="145.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">L</text>
+<polyline points="51.3,120.5 52.9,108.7 54.5,102.2 56.1,97.6 57.7,94.2 59.3,91.3 60.9,89.0 62.5,86.9 64.1,85.1 65.7,83.5 67.3,82.1 68.9,80.7 70.5,79.5 72.0,78.4 73.6,77.3 75.2,76.4 76.8,75.5 78.4,74.6 80.0,73.8 81.6,73.0 83.2,72.3 84.8,71.6 86.4,70.9 88.0,70.2 89.6,69.6 91.2,69.0 92.8,68.5 94.4,67.9 95.9,67.4 97.5,66.9 99.1,66.4 100.7,65.9 102.3,65.4 103.9,65.0 105.5,64.5 107.1,64.1 108.7,63.7 110.3,63.3 111.9,62.9 113.5,62.5 115.1,62.2 116.7,61.8 118.3,61.4 119.8,61.1 121.4,60.8 123.0,60.4 124.6,60.1 126.2,59.8 127.8,59.5 129.4,59.2 131.0,58.9 132.6,58.6 134.2,58.3 135.8,58.0 137.4,57.7 139.0,57.5 140.6,57.2 142.2,56.9 143.7,56.7 145.3,56.4 146.9,56.2 148.5,55.9 150.1,55.7 151.7,55.5 153.3,55.2 154.9,55.0 156.5,54.8 158.1,54.5 159.7,54.3 161.3,54.1 162.9,53.9 164.5,53.7 166.1,53.5 167.6,53.3 169.2,53.1 170.8,52.9 172.4,52.7 174.0,52.5 175.6,52.3 177.2,52.1 178.8,51.9 180.4,51.7 182.0,51.6 183.6,51.4 185.2,51.2 186.8,51.0 188.4,50.8 190.0,50.7 191.5,50.5 193.1,50.3 194.7,50.2 196.3,50.0 197.9,49.8 199.5,49.7 201.1,49.5 202.7,49.4 204.3,49.2 205.9,49.1 207.5,48.9 209.1,48.8 210.7,48.6 212.3,48.5 213.9,48.3 215.4,48.2 217.0,48.0 218.6,47.9 220.2,47.7 221.8,47.6 223.4,47.5 225.0,47.3 226.6,47.2 228.2,47.0 229.8,46.9 231.4,46.8 233.0,46.7 234.6,46.5 236.2,46.4 237.8,46.3 239.3,46.1 240.9,46.0 242.5,45.9 244.1,45.8 245.7,45.6 247.3,45.5 248.9,45.4 250.5,45.3 252.1,45.2 253.7,45.0 255.3,44.9 256.9,44.8 258.5,44.7 260.1,44.6 261.7,44.5 263.2,44.4 264.8,44.2 266.4,44.1 268.0,44.0 269.6,43.9 271.2,43.8 272.8,43.7 274.4,43.6 276.0,43.5 277.6,43.4 279.2,43.3 280.8,43.2 282.4,43.1 284.0,43.0 285.6,42.9 287.1,42.8 288.7,42.7 290.3,42.6 291.9,42.5 293.5,42.4 295.1,42.3 296.7,42.2 298.3,42.1 299.9,42.0 301.5,41.9 303.1,41.8 304.7,41.7 306.3,41.6 307.9,41.5 309.5,41.4 311.0,41.3 312.6,41.2 314.2,41.1 315.8,41.1 317.4,41.0 319.0,40.9 320.6,40.8 322.2,40.7 323.8,40.6 325.4,40.5 327.0,40.4 328.6,40.3 330.2,40.3 331.8,40.2 333.4,40.1 334.9,40.0 336.5,39.9 338.1,39.8 339.7,39.8 341.3,39.7 342.9,39.6 344.5,39.5 346.1,39.4 347.7,39.4 349.3,39.3 350.9,39.2 352.5,39.1 354.1,39.0 355.7,39.0 357.3,38.9 358.8,38.8 360.4,38.7 362.0,38.6 363.6,38.6 365.2,38.5 366.8,38.4 368.4,38.3 370.0,38.3" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="50.0,145.0 216.7,28.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="183.3" y1="145.0" x2="183.3" y2="51.4" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<circle cx="183.3" cy="51.4" r="5" fill="#e5484d"/>
+<line x1="183.3" y1="142.0" x2="183.3" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="183.3" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 m</text>
+<text x="191.3" y="69.4" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">6.24</text>
+<line x1="316.7" y1="145.0" x2="316.7" y2="41.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<circle cx="316.7" cy="41.0" r="5" fill="#e5484d"/>
+<line x1="316.7" y1="142.0" x2="316.7" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="316.7" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 m</text>
+<text x="316.7" y="27.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">6.93</text>
+<text x="199.3" y="26.5" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">if L followed D</text>
+<text x="210.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">spacing between the wires: + 100% gives L + 11%</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2002-q1.16';
   IF qid IS NULL THEN
@@ -29357,23 +29646,83 @@ admittance matrix $Y_{BUS}$ of the network is
     VALUES (subj, tid, 'A load centre is equidistant from two thermal generating stations G1 and G2 (losses neglected). The fuel cost characteristics are $F1 = a + bP1 + cP1^2$...', 'A load centre is equidistant from two thermal generating stations G1 and G2 (losses neglected). The fuel cost
 characteristics are $F_1 = a + bP_1 + cP_1^2$ Rs/hour and $F_2 = a + bP_2 + 2cP_2^2$ Rs/hour, where $P_1$ and $P_2$ are
 the generations in MW. For the most economic generation to meet 300 MW of load, $P_1$ and $P_2$ respectively are
-', '**Idea used:** equal incremental cost: $dF_1/dP_1 = dF_2/dP_2$.
+', '**Answer: (C) 200, 100.**
 
-1. $b + 2cP_1 = b + 4cP_2$, so $P_1 = 2P_2$.
-2. $P_1 + P_2 = 300$, so $3P_2 = 300$: $P_2 = 100$, $P_1 = 200$ MW.
+### The idea
+Two generators feed one load at equal distance, so the line losses do not favour either of them. Only the fuel cost decides.
 
-**Answer: (C) 200, 100.**
+The cheapest sharing is reached when the **next megawatt** costs the same in both machines. The price of the next megawatt is the slope of the cost curve, the **incremental cost** $\dfrac{dF}{dP}$.
+
+```formula
+For $F = a + bP + cP^2$: $\quad \dfrac{dF}{dP} = b + 2cP$
+
+Least cost: $\quad \dfrac{dF_1}{dP_1} = \dfrac{dF_2}{dP_2}$
+```
+
+### This question, step by step
+1. $\dfrac{dF_1}{dP_1} = b + 2cP_1$.
+2. In $F_2$ the last term is $2cP_2^2$. So $\dfrac{dF_2}{dP_2} = b + 4cP_2$.
+3. Make them equal: $b + 2cP_1 = b + 4cP_2$.
+4. $b$ goes away, $2c$ goes away: $P_1 = 2P_2$.
+5. Load: $P_1 + P_2 = 300$, so $3P_2 = 300$.
+6. $P_2 = 100$ MW, $P_1 = 200$ MW. Option **(C)**.
+
+No value of $a$, $b$ or $c$ was needed.
+
+![Unit 2 gets dear twice as fast, so it takes half as much](fig:sol-gate2005-q61)
+
+### See it without equations
+Both units start at the same price $b$. The price of unit 2 rises **twice as fast**. To reach the same price, unit 2 may go only **half as far**. So the load is shared 2 : 1.
+
+### Why not the others
+- **(B) 100, 200** is the same ratio the wrong way round. The dearer unit would do more work. This is the trap.
+- **(A) 150, 150** is equal sharing, right only for two equal machines.
+- **(D) 175, 125** does not make the slopes equal: $350c$ against $500c$.
+
+```remember
+Same $b$: the loads are shared in the **inverse** ratio of the $P^2$ coefficients. $c : 2c$ → $2 : 1$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A load centre is equidistant from two thermal generating stations G1 and G2 (losses neglected). The fuel cost characteristics are $F1 = a + bP1 + cP1^2$...'), stem_md = 'A load centre is equidistant from two thermal generating stations G1 and G2 (losses neglected). The fuel cost
 characteristics are $F_1 = a + bP_1 + cP_1^2$ Rs/hour and $F_2 = a + bP_2 + 2cP_2^2$ Rs/hour, where $P_1$ and $P_2$ are
 the generations in MW. For the most economic generation to meet 300 MW of load, $P_1$ and $P_2$ respectively are
-', solution_md = '**Idea used:** equal incremental cost: $dF_1/dP_1 = dF_2/dP_2$.
+', solution_md = '**Answer: (C) 200, 100.**
 
-1. $b + 2cP_1 = b + 4cP_2$, so $P_1 = 2P_2$.
-2. $P_1 + P_2 = 300$, so $3P_2 = 300$: $P_2 = 100$, $P_1 = 200$ MW.
+### The idea
+Two generators feed one load at equal distance, so the line losses do not favour either of them. Only the fuel cost decides.
 
-**Answer: (C) 200, 100.**
+The cheapest sharing is reached when the **next megawatt** costs the same in both machines. The price of the next megawatt is the slope of the cost curve, the **incremental cost** $\dfrac{dF}{dP}$.
+
+```formula
+For $F = a + bP + cP^2$: $\quad \dfrac{dF}{dP} = b + 2cP$
+
+Least cost: $\quad \dfrac{dF_1}{dP_1} = \dfrac{dF_2}{dP_2}$
+```
+
+### This question, step by step
+1. $\dfrac{dF_1}{dP_1} = b + 2cP_1$.
+2. In $F_2$ the last term is $2cP_2^2$. So $\dfrac{dF_2}{dP_2} = b + 4cP_2$.
+3. Make them equal: $b + 2cP_1 = b + 4cP_2$.
+4. $b$ goes away, $2c$ goes away: $P_1 = 2P_2$.
+5. Load: $P_1 + P_2 = 300$, so $3P_2 = 300$.
+6. $P_2 = 100$ MW, $P_1 = 200$ MW. Option **(C)**.
+
+No value of $a$, $b$ or $c$ was needed.
+
+![Unit 2 gets dear twice as fast, so it takes half as much](fig:sol-gate2005-q61)
+
+### See it without equations
+Both units start at the same price $b$. The price of unit 2 rises **twice as fast**. To reach the same price, unit 2 may go only **half as far**. So the load is shared 2 : 1.
+
+### Why not the others
+- **(B) 100, 200** is the same ratio the wrong way round. The dearer unit would do more work. This is the trap.
+- **(A) 150, 150** is equal sharing, right only for two equal machines.
+- **(D) 175, 125** does not make the slopes equal: $350c$ against $500c$.
+
+```remember
+Same $b$: the loads are shared in the **inverse** ratio of the $P^2$ coefficients. $c : 2c$ → $2 : 1$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -29383,6 +29732,27 @@ the generations in MW. For the most economic generation to meet 300 MW of load, 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '200, 100', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '175, 125', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2005-q61', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<line x1="50.0" y1="150.0" x2="380.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.0,150.0 376.0,147.0 376.0,153.0" fill="currentColor"/>
+<line x1="50.0" y1="150.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">price of next MW</text>
+<polyline points="50.0,129.2 370.0,41.7" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="50.0,129.2 239.3,25.6" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="50.0" y1="56.2" x2="370.0" y2="56.2" stroke="#1f9d55" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="183.3" cy="56.2" r="5" fill="#e5484d"/>
+<line x1="183.3" y1="56.2" x2="183.3" y2="150.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="183.3" y1="147.0" x2="183.3" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="183.3" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100</text>
+<circle cx="316.7" cy="56.2" r="5" fill="#2f6bff"/>
+<line x1="316.7" y1="56.2" x2="316.7" y2="150.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="316.7" y1="147.0" x2="316.7" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="316.7" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">200</text>
+<text x="244.7" y="28.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">unit 2: twice as steep</text>
+<text x="263.3" y="87.5" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">unit 1</text>
+<text x="44.0" y="129.2" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor">b</text>
+<text x="210.0" y="190.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same start, same height: 200 and 100 MW</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2005-q62';
   IF qid IS NULL THEN

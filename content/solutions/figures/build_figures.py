@@ -927,3 +927,153 @@ for i, (n_, a__, c) in enumerate((("TRAP", "0024H", GREEN), ("RST 7.5", "003CH",
     yy = 15 + 34 * i
     parts += [cell(40, yy, 90, n_, c, 0.25, 28), vec(136, yy + 14, 210, yy + 14, c, 2.2), cell(216, yy, 90, a__, c, 0.15, 28)]
 fig("forest-2025-99", 440, 205, parts, T(318, 80, "the way is fixed", GREEN, 13, "start"), T(318, 158, "must ask", RED, 13, "start"), T(318, 174, "the device", RED, 13, "start"), T(170, 195, "highest priority on top, lowest at the bottom", CC, 13))
+
+
+# ---------------- power systems ----------------
+def chain(y, items, h=44):
+    """Boxes joined by arrows: items = [(x, w, line1, line2, colour)]."""
+    p = []
+    for k, (x_, w_, a_, b_, c) in enumerate(items):
+        p += [rbox(x_, y, x_ + w_, y + h, c, c, 0.2, 6), T(x_ + w_ / 2, y + (h / 2 if not b_ else h / 2 - 9), a_, c, 13), T(x_ + w_ / 2, y + h / 2 + 10, b_, c, 14, w="bold") if b_ else ""]
+        if k:
+            px, pw = items[k - 1][:2]
+            p.append(vec(px + pw + 3, y + h / 2, x_ - 3, y + h / 2, GRAY, 2.2, head=8))
+    return p
+
+
+fig("aephe-2024-79", 440, 150, chain(25, [(15, 95, "fault in line", "2000 A", RED), (150, 90, "CT 400/5", "÷ 80", GRAY), (280, 145, "current in the relay", "25 A", BLUE)]), T(352, 100, "setting 50% of 5 A = 2.5 A", GREEN, 13), T(150, 100, "PSM =", CC, 16, "end", "bold"), T(160, 100, "25 ÷ 2.5 = 10", ORANGE, 16, "start", "bold"), T(220, 135, "ten times above the setting: a big fault", CC, 13))
+
+X, Y, ax = axes(50, 25, 330, 120, 1, 20, 0, 12, "", "time (s)")
+idmt = lambda m: 0.14 / (m ** 0.02 - 1)
+fig("gate-2000-1-14", 440, 205, ax, poly(curve(idmt, 1.84, 20, X, Y, 150), BLUE, 3), cline(X(10), Y(0), X(10), Y(idmt(10)), GRAY, 1.1, "3 3"), T(X(4.2), Y(8.2), "inverse: more current, faster", BLUE, 13, "start"), T(X(10.5), Y(4.6), "nearly flat: iron saturated", ORANGE, 13, "start", "bold"),
+    [tick(X(k), Y(0), str(k)) for k in (1, 5, 10, 15, 20)], T(X(1) - 8, Y(3), "3", CC, 13, "end"), cline(X(1), Y(2.97), X(10), Y(2.97), GRAY, 1.1, "3 3"), T(220, 192, "current, as a multiple of the setting (PSM)", CC, 13))
+
+cx, cy = 95, 135
+a1, a2 = pol(cx, cy, 100, 90), pol(cx, cy, 100, 60)
+fig("jmapgcl-2023-52", 440, 185, vec(cx, cy, *a1, BLUE, 2.6), vec(cx, cy, *a2, GREEN, 2.6), vec(*a1, *a2, RED, 2.2), T(a1[0] - 8, a1[1] + 25, "star side", BLUE, 13, "end"), T(a2[0] - 6, a2[1] + 40, "delta side", GREEN, 13, "start"), T(152, 30, "difference 52%", RED, 13, "start", "bold"), T(cx + 13, cy - 62, "30°", CC, 13),
+    [[rbox(265, y_, 335, y_ + 34, c, c, 0.2, 5), T(300, y_ + 17, s1, c, 14, w="bold"), vec(339, y_ + 17, 361, y_ + 17, GRAY, 2, head=7), rbox(365, y_, 435, y_ + 34, c2, c2, 0.2, 5), T(400, y_ + 17, s2, c2, 14, w="bold")] for y_, s1, s2, c, c2 in ((75, "star", "delta", BLUE, ORANGE), (118, "delta", "star", GREEN, ORANGE))], T(300, 62, "winding", CC, 13), T(400, 62, "its CTs", CC, 13), T(350, 172, "always the opposite", ORANGE, 13, w="bold"), T(95, 165, "same size, 30° apart", CC, 13))
+
+cx, cy, R_ = 330, 95, 62
+pa, pb = pol(cx, cy, R_, 240), pol(cx, cy, R_, 120)
+fig("apgcl-2023-45", 440, 205, [[cline(40, yy, 210, yy, c, 2.4), T(28, yy, lab, c, 15, w="bold")] for yy, lab, c in ((40, "R", GRAY), (85, "Y", RED), (130, "B", RED))], vec(70, 85, 110, 85, RED, 3), vec(110, 130, 70, 130, RED, 3), T(90, 68, "fault current", RED, 13), T(90, 113, "comes back", RED, 13), poly([(210, 85), (200, 100), (216, 112), (206, 130)], ORANGE, 2.6), cline(210, 85, 210, 85, RED, 2), T(180, 108, "fault", ORANGE, 13), T(120, 24, "no current", GRAY, 13),
+    vec(cx, cy, *pa, BLUE, 2.4), vec(cx, cy, *pb, BLUE, 2.4), cline(*pa, *pb, RED, 3), T(pa[0] - 8, cy, "√3", RED, 16, "end", "bold"), T(cx - 4, cy - 42, "1", BLUE, 15, w="bold"), T(cx - 4, cy + 44, "1", BLUE, 15, w="bold"), T(cx + 8, cy, "120° apart", CC, 13, "start"), T(220, 185, "I₂ = 1 A means a fault current of √3 = 1.732 A", CC, 14, w="bold"))
+
+fig("jmaegcl-2023-69", 440, 190, cline(20, 40, 420, 40, CC, 3), T(220, 22, "feeder, many kilometres", CC, 13), [[circle(x_, 40, 11, ORANGE, None, 0, 2.4), T(x_, 20, "CT", ORANGE, 13, w="bold"), cline(x_, 51, x_, 82, ORANGE, 2), rbox(x_ - 42, 82, x_ + 42, 118, BLUE, BLUE, 0.2, 5), T(x_, 100, "relay", BLUE, 14, w="bold")] for x_ in (75, 365)], cline(117, 92, 323, 92, GREEN, 2), cline(117, 108, 323, 108, GREEN, 2), T(220, 76, "two pilot wires", GREEN, 13, w="bold"),
+    T(220, 145, "healthy: the two voltages cancel, no pilot current", CC, 13), T(220, 168, "fault inside: a current flows, both relays trip", RED, 13, w="bold"))
+
+
+def bar(x_, base, h_, w_, c, top="", bot=""):
+    return [rbox(x_, base - h_, x_ + w_, base, c, c, 0.3), T(x_ + w_ / 2, base - h_ - 12, top, c, 14, w="bold"), T(x_ + w_ / 2, base + 14, bot, CC, 13)]
+
+
+fig("aephe-2024-95", 440, 200, bar(45, 145, 90, 55, RED, "₹ 30", "unit 1"), bar(120, 145, 60, 55, BLUE, "₹ 20", "unit 2"), T(110, 20, "price of the next MW", CC, 13), vec(195, 100, 245, 100, GRAY, 2.6), T(220, 82, "move 1 MW", GREEN, 13), T(220, 118, "again, again", GREEN, 13), bar(270, 145, 75, 55, GREEN, "₹ 25", "unit 1"), bar(345, 145, 75, 55, GREEN, "₹ 25", "unit 2"), T(335, 20, "equal: nothing more to save", CC, 13), T(220, 188, "stop when both prices are the same", CC, 14, w="bold"))
+
+X, Y, ax = axes(50, 25, 300, 120, 0, 60, 0, 1.15, "", "cost per hour")
+f_ = lambda p: 0.12 + 0.006 * p + 0.00015 * p * p
+s50 = 0.006 + 0.015
+fig("forest-2025-61", 440, 200, ax, poly(curve(f_, 0, 60, X, Y), BLUE, 2.8), cline(X(28), Y(f_(50) - 22 * s50), X(60), Y(f_(50) + 10 * s50), RED, 2.2), dot(X(50), Y(f_(50)), 5, RED), cline(X(50), Y(0), X(50), Y(f_(50)), GRAY, 1.1, "3 3"), T(X(47), Y(f_(50)) - 14, "slope = 55", RED, 15, "end", "bold"), tick(X(50), Y(0), "50 MW"), T(X(0) + 8, Y(0.36), "225 at no load", GRAY, 13, "start"), T(200, 190, "slope = price of the next megawatt", CC, 13))
+
+X, Y, ax = axes(50, 25, 320, 130, 0, 160, 10, 46, "", "₹ per MWh")
+fig("apgcl-2023-43", 440, 205, ax, poly([(X(0), Y(20)), (X(160), Y(36))], BLUE, 2.8), poly([(X(0), Y(16)), (X(140), Y(44))], RED, 2.8), cline(X(0), Y(32), X(160), Y(32), GREEN, 2, "6 4"), T(X(0) - 6, Y(32), "32", GREEN, 14, "end", "bold"), [[dot(X(p), Y(32), 5, c), cline(X(p), Y(32), X(p), Y(10), GRAY, 1.1, "3 3"), tick(X(p), Y(10), lab)] for p, c, lab in ((80, RED, "80"), (120, BLUE, "120"))], T(X(100), Y(40), "unit 2", RED, 14, "end", "bold"), T(X(140), Y(28.5) + 6, "unit 1", BLUE, 14, w="bold"), T(X(0) - 6, Y(20), "20", BLUE, 13, "end"), T(X(0) - 6, Y(15.5), "16", RED, 13, "end"), T(210, 195, "80 + 120 = 200 MW, both at the same price", CC, 13))
+
+X, Y, ax = axes(50, 25, 320, 125, 0, 240, 0, 1.2, "", "price of next MW")
+fig("gate2005-q61", 440, 200, ax, poly([(X(0), Y(0.2)), (X(240), Y(1.04))], BLUE, 2.8), poly([(X(0), Y(0.2)), (X(142), Y(1.194))], RED, 2.8), cline(X(0), Y(0.9), X(240), Y(0.9), GREEN, 2, "6 4"), [[dot(X(p), Y(0.9), 5, c), cline(X(p), Y(0.9), X(p), Y(0), GRAY, 1.1, "3 3"), tick(X(p), Y(0), lab)] for p, c, lab in ((100, RED, "100"), (200, BLUE, "200"))], T(X(146), Y(1.17), "unit 2: twice as steep", RED, 13, "start"), T(X(160), Y(0.6), "unit 1", BLUE, 14, "start", "bold"), T(X(0) - 6, Y(0.2), "b", CC, 14, "end"), T(210, 190, "same start, same height: 200 and 100 MW", CC, 13))
+
+fig("aephe-2024-94", 440, 165, [[rbox(150, y_ - 13, 150 + v_ * 44, y_ + 13, c, c, 0.3), T(142, y_, lab, c, 13, "end"), T(158 + v_ * 44, y_, vv, c, 14, "start", "bold")] for y_, v_, lab, vv, c in ((25, 2.5, "plant 1 alone", "+2.5 MW", BLUE), (60, 4, "plant 2 alone", "+4.0 MW", BLUE), (95, 2, "shared line", "−2.0 MW", RED))], cline(60, 116, 400, 116, CC, 1.4), T(220, 140, "loss = 2.5 + 4.0 − 2.0 = 4.5 MW", CC, 16, w="bold"))
+
+fig("aephe-2024-91", 440, 165, circle(55, 65, 24, BLUE, BLUE, 0.15, 2.2), T(55, 65, "1", BLUE, 17, w="bold"), cline(79, 65, 115, 65, CC, 2), resistor_h(115, 215, 65, RED), cline(215, 65, 290, 65, CC, 2), vec(230, 65, 272, 65, BLUE, 2.8), cline(290, 30, 290, 105, CC, 5), circle(335, 40, 24, GREEN, GREEN, 0.15, 2.2), T(335, 40, "2", GREEN, 17, w="bold"), cline(290, 40, 311, 40, CC, 2), vec(290, 92, 350, 92, CC, 2.4), T(358, 92, "load", CC, 14, "start", "bold"),
+    T(165, 38, "the line: loss here", RED, 13, w="bold"), T(165, 95, "only P₁ passes", BLUE, 13), T(55, 105, "plant 1", BLUE, 13), T(366, 34, "plant 2,", GREEN, 13, "start"), T(366, 50, "at the load", GREEN, 13, "start"), T(220, 145, "loss = B₁₁P₁², nothing with P₂", CC, 15, w="bold"))
+
+
+def wires(x_, y_, gap, n_, lab, c):
+    return [circle(x_, y_, 9, CC, ORANGE, 0.5, 2), circle(x_ + gap, y_, 9, CC, ORANGE, 0.5, 2), [vec(x_ + gap * (k + 1) / (n_ + 1), y_ + 24, x_ + gap * (k + 1) / (n_ + 1), y_ - 24, c, 2.2, head=7) for k in range(n_)], T(x_ + gap / 2, y_ + 44, lab, c, 13, w="bold")]
+
+
+fig("uto-2025-30", 440, 145, wires(40, 45, 95, 4, "close: little flux", BLUE), wires(225, 45, 180, 7, "wide apart: more flux", RED), T(220, 128, "the two wires are the edges of a net for flux", CC, 13))
+
+X, Y, ax = axes(50, 25, 320, 120, 0, 2.4, 0, 8, "", "L")
+fg = lambda d_: 6.24 + math.log(max(d_, 1e-3))
+fig("gate2002-q1-15", 440, 200, ax, poly(curve(fg, 0.01, 2.4, X, Y, 200), BLUE, 2.8), poly([(X(0), Y(0)), (X(1.25), Y(7.8))], GRAY, 1.6, "5 4"), [[cline(X(d_), Y(0), X(d_), Y(fg(d_)), GRAY, 1.1, "3 3"), dot(X(d_), Y(fg(d_)), 5, RED), tick(X(d_), Y(0), f"{d_} m"), T(X(d_) + (8 if d_ == 1 else 0), Y(fg(d_)) + (18 if d_ == 1 else -14), v_, RED, 14, "start" if d_ == 1 else "middle", "bold")] for d_, v_ in ((1, "6.24"), (2, "6.93"))], T(X(1.12), Y(7.9), "if L followed D", GRAY, 13, "end"), T(210, 190, "spacing between the wires: + 100% gives L + 11%", CC, 13))
+
+fig("apgcl-2023-98", 440, 152, cline(40, 45, 360, 45, ORANGE, 5), cline(40, 105, 360, 105, ORANGE, 5), cline(40, 45, 40, 105, CC, 2), cline(360, 45, 360, 105, CC, 2), vec(150, 30, 210, 30, BLUE, 2.4), vec(210, 122, 150, 122, BLUE, 2.4), T(180, 14, "goes out: 11.9 mH", BLUE, 13), T(180, 139, "comes back: 11.9 mH", BLUE, 13), vec(255, 75, 255, 50, GRAY, 1.6, head=7), vec(255, 75, 255, 100, GRAY, 1.6, head=7), T(264, 75, "1.5 m", CC, 13, "start"), T(372, 75, "10 km", CC, 13, "start"), T(120, 75, "loop: 23.8 mH", GREEN, 15, w="bold"))
+
+fig("aephe-2024-97", 440, 190, [[circle(x_, 80, 42, ORANGE, ORANGE, 0.2, 2.4)] for x_ in (115, 325)], [circle(115, 80, r_, BLUE, None, 0, 1.8) for r_ in (14, 27, 58)], [vec(*pol(325, 80, 42, a_), *pol(325, 80, 66, a_), RED, 2, head=7) for a_ in range(0, 360, 45)], [T(*pol(325, 80, 34, a_ + 22), "+", RED, 14, w="bold") for a_ in range(0, 360, 45)], T(325, 80, "empty", GRAY, 13), T(115, 160, "magnetic flux: inside too", BLUE, 13, w="bold"), T(325, 160, "charge: on the surface only", RED, 13, w="bold"), T(115, 178, "use 0.7788 r", BLUE, 13), T(325, 178, "use the real r", RED, 13))
+
+fig("jmapgcl-2023-70", 440, 190, cline(40, 40, 400, 40, CC, 3), [[cline(x_, 40, x_, 80, CC, 2), cline(x_ - 14, 80, x_ + 14, 80, BLUE, 3), cline(x_ - 14, 88, x_ + 14, 88, BLUE, 3), cline(x_, 88, x_, 122, CC, 2), ground(x_, 122), T(x_ + 24, 85, "2000 Ω", BLUE, 14, "start", "bold"), T(x_, 22, "100 km", CC, 13)] for x_ in (120, 290)], T(220, 172, "2000 Ω and 2000 Ω in parallel = 1000 Ω", CC, 15, w="bold"))
+
+fig("jephe-2025-74", 440, 165, circle(50, 85, 22, CC, None, 0, 2), T(50, 85, "~", CC, 22), cline(50, 63, 50, 35, CC, 4), cline(50, 35, 150, 35, CC, 4), cline(150, 35, 235, 35, RED, 1.8), dot(150, 35, 5), dot(235, 35, 5), cline(235, 35, 370, 35, CC, 4), cline(370, 35, 370, 65, CC, 4), rbox(340, 65, 400, 105, BLUE, BLUE, 0.2, 5), T(370, 85, "motor", BLUE, 13), cline(370, 105, 370, 135, CC, 4), cline(370, 135, 50, 135, CC, 4), cline(50, 135, 50, 107, CC, 4),
+    T(192, 17, "fuse: thin, more R", RED, 13, w="bold"), T(192, 57, "heat = I²R, melts first", RED, 13), T(200, 88, "the same current flows everywhere", CC, 13), T(200, 158, "thick copper stays cool", CC, 13))
+
+fig("jmaegcl-2023-q65", 440, 165, cline(20, 75, 75, 75, CC, 5), cline(365, 75, 420, 75, CC, 5), rbox(75, 40, 110, 110, GRAY, GRAY, 0.5, 4), rbox(330, 40, 365, 110, GRAY, GRAY, 0.5, 4), rbox(110, 45, 330, 105, ORANGE, ORANGE, 0.18, 0), [dot(120 + 14 * i + (7 if j % 2 else 0), 55 + 10 * j, 1.8, ORANGE) for i in range(15) for j in (0, 1, 3, 4)], poly([(110, 75), (165, 75), (172, 71), (179, 79), (186, 75), (255, 75), (262, 71), (269, 79), (276, 75), (330, 75)], BLUE, 3), T(92, 25, "metal cap", GRAY, 13, w="bold"), T(348, 25, "metal cap", GRAY, 13, w="bold"), T(220, 25, "ceramic body", ORANGE, 13, w="bold"), T(150, 132, "silver element", BLUE, 13, w="bold"), T(290, 132, "quartz sand", ORANGE, 13, w="bold"), T(220, 155, "the sand melts to glass and kills the arc", CC, 13))
+
+fig("uto-2025-47", 440, 175, rbox(20, 15, 210, 120, ORANGE, ORANGE, 0.08, 8), rbox(230, 15, 420, 120, BLUE, BLUE, 0.08, 8), T(115, 32, "overload", ORANGE, 14, w="bold"), T(325, 32, "short circuit", BLUE, 14, w="bold"), cline(60, 95, 60, 105, CC, 2), cline(60, 90, 160, 90, GRAY, 5), poly([(60, 84), (110, 80), (160, 62)], ORANGE, 5), T(105, 58, "strip bends", ORANGE, 13), coil_h(270, 350, 75, 5, BLUE), cline(250, 75, 270, 75, BLUE, 2.4), cline(350, 75, 372, 75, BLUE, 2.4), rbox(285, 82, 335, 92, GRAY, GRAY, 0.5), vec(345, 87, 385, 87, BLUE, 2.4), T(325, 52, "coil pulls", BLUE, 13), T(115, 138, "slow: minutes", ORANGE, 14, w="bold"), T(325, 138, "at once: 10 ms", BLUE, 14, w="bold"), T(220, 163, "both push the same latch", CC, 13))
+
+fig("jmapgcl-2023-65", 440, 185, circle(150, 75, 48, BLUE, None, 0, 10), cline(30, 62, 330, 62, RED, 3), cline(30, 88, 330, 88, CC, 3), vec(40, 62, 80, 62, RED, 3), vec(300, 88, 262, 88, CC, 3), rbox(330, 50, 400, 100, GRAY, GRAY, 0.2, 5), T(365, 75, "load", CC, 14, w="bold"), T(60, 44, "10 A out", RED, 13, w="bold"), T(250, 106, "9.97 A back", CC, 13, w="bold"), T(150, 12, "iron ring", BLUE, 13, w="bold"), vec(285, 62, 285, 30, ORANGE, 2.2), T(293, 32, "30 mA to earth", ORANGE, 13, "start"), T(220, 150, "it trips on the difference, not on the size", CC, 14, w="bold"), T(220, 172, "100 A out and 100 A back: difference 0, no trip", CC, 13))
+
+fig("jephe-2025-78", 440, 170, cline(20, 50, 80, 50, CC, 3), rbox(80, 25, 170, 75, BLUE, BLUE, 0.2, 5), T(125, 50, "breaker", BLUE, 14, w="bold"), cline(170, 50, 270, 50, CC, 3), dot(270, 50, 5), cline(270, 50, 322, 18, CC, 3.4), dot(340, 50, 5), cline(340, 50, 420, 50, CC, 3), T(305, 74, "isolator", ORANGE, 14, w="bold"), T(125, 98, "kills the arc", GREEN, 13), T(125, 116, "gap is hidden", RED, 13), T(305, 98, "cannot kill an arc", RED, 13), T(305, 116, "gap can be seen", GREEN, 13), T(220, 150, "so the breaker opens first, the isolator without current", CC, 13))
+
+tl = ((30, "fault", "begins"), (135, "trip coil", "gets current"), (260, "contacts", "part"), (390, "arc", "is out"))
+fig("gate-2003-15", 440, 190, cline(30, 65, 390, 65, CC, 2.4), [[dot(x_, 65, 6, RED if k in (0,) else BLUE), T(x_, 28, a_, CC, 13), T(x_, 44, b_, CC, 13)] for k, (x_, a_, b_) in enumerate(tl)], T(82, 84, "relay", GRAY, 13), T(197, 84, "opening", BLUE, 13), T(325, 84, "arcing", ORANGE, 13),
+    vec(262, 112, 136, 112, GREEN, 2.4, head=8), vec(262, 112, 389, 112, GREEN, 2.4, head=8), T(262, 130, "interrupting time of the breaker", GREEN, 14, w="bold"), vec(210, 155, 31, 155, RED, 2, head=8), vec(210, 155, 389, 155, RED, 2, head=8), T(210, 173, "fault clearing time", RED, 13))
+
+fig("jmapgcl-2023-54", 440, 175, rbox(25, 60, 65, 78, CC, GRAY, 0.4), rbox(145, 60, 185, 78, CC, GRAY, 0.4), poly([(65, 69), (80, 62), (95, 74), (112, 62), (128, 74), (145, 69)], RED, 4), T(105, 100, "one hot arc", RED, 13, w="bold"), vec(200, 69, 235, 69, GRAY, 2.4), rbox(250, 100, 280, 118, CC, GRAY, 0.4), rbox(395, 100, 425, 118, CC, GRAY, 0.4), [cline(290 + 16 * k, 25, 290 + 16 * k, 85, BLUE, 3) for k in range(7)], [cline(293 + 16 * k, 45 + 4 * (k % 2), 303 + 16 * k, 45 + 4 * ((k + 1) % 2), RED, 3) for k in range(6)], poly([(280, 105), (284, 75), (287, 47)], RED, 3), poly([(389, 47), (392, 75), (395, 105)], RED, 3), T(338, 12, "metal plates", BLUE, 13, w="bold"), T(338, 140, "many short, cool arcs", GREEN, 13, w="bold"), T(220, 165, "longer, colder and split: more resistance", CC, 13))
+
+X, Y, ax = axes(50, 25, 330, 120, 0, 4 * pi, 0, 2.15, "", "voltage across the contacts")
+fig("gate1995-q2-14", 440, 190, ax, poly(curve(lambda t: 1 - math.cos(t), 0, 4 * pi, X, Y, 200), RED, 2.2), poly(curve(lambda t: 1 - (1 + t) * math.exp(-t), 0, 4 * pi, X, Y, 150), GREEN, 3), cline(X(0), Y(1), X(4 * pi), Y(1), GRAY, 1.1, "4 4"), T(X(1.95 * pi), Y(1.7), "no resistor:", RED, 13), T(X(1.95 * pi), Y(1.45), "swings", RED, 13), T(X(4 * pi) + 4, Y(1), "5000 Ω", GREEN, 13, "start", "bold"), T(210, 178, "the right resistor just stops the swing", CC, 13))
+
+fig("forest-2025-60", 440, 170, [[T(x_, 18, t1, c, 14, w="bold"), poly([(x_ - w_, 40), (x_ - w_ + 8, 40 + h_), (x_ + w_ - 8, 40 + h_), (x_ + w_, 40), (x_ - w_, 40)], c, 2.4), hatch([(x_ - w_ + 1, 46), (x_ - w_ + 8, 40 + h_), (x_ + w_ - 8, 40 + h_), (x_ + w_ - 1, 46)], c, 0.35), T(x_, 40 + h_ + 16, t2, CC, 13)] for x_, w_, h_, t1, t2, c in ((75, 16, 22, "air", "weight 29", GRAY), (210, 40, 62, "SF₆", "weight 146", BLUE))], vec(290, 60, 410, 60, GREEN, 3), vec(290, 80, 410, 80, GREEN, 3), T(350, 38, "flows easily", GREEN, 14, w="bold"), T(350, 102, "low viscosity", CC, 13), T(220, 155, "big bucket and quick hands: much heat goes away", CC, 13))
+
+ring = lambda n, r_, a0=0: [pol(110, 95, r_, a0 + 360 * k / n) for k in range(n)]
+hexl = []
+for q_ in range(-2, 3):
+    for r__ in range(-2, 3):
+        if abs(q_ + r__) <= 2:
+            hexl.append((max(abs(q_), abs(r__), abs(q_ + r__)), 110 + 34 * (q_ + r__ / 2), 95 + 34 * r__ * math.sqrt(3) / 2))
+fig("jmapgcl-2023-51", 440, 190, [circle(x_, y_, 16.4, c, c, 0.35, 2) for l_, x_, y_ in hexl for c in ((ORANGE, GREEN, BLUE)[l_],)], T(235, 50, "centre: 1", ORANGE, 15, "start", "bold"), T(235, 78, "second layer: 6", GREEN, 15, "start", "bold"), T(235, 106, "third layer: 12", BLUE, 15, "start", "bold"), T(235, 138, "1 + 6 + 12 = 19", CC, 15, "start", "bold"))
+
+par = lambda x0, x1, y0, sag: [(x0 + (x1 - x0) * k / 40, y0 + 4 * sag * (k / 40) * (1 - k / 40)) for k in range(41)]
+fig("forest-2025-55", 440, 175, [cline(x_, 25, x_, 150, CC, 3) for x_ in (25, 135, 185, 405)], poly(par(25, 135, 30, 22), BLUE, 2.8), poly(par(185, 405, 30, 88), RED, 2.8), cline(25, 30, 135, 30, GRAY, 1.1, "4 3"), cline(185, 30, 405, 30, GRAY, 1.1, "4 3"), T(80, 70, "sag 1", BLUE, 14, w="bold"), vec(295, 60, 295, 32, RED, 1.8, head=7), vec(295, 60, 295, 117, RED, 1.8, head=7), T(303, 75, "sag 4", RED, 14, "start", "bold"), T(80, 166, "span 1", CC, 13), T(295, 166, "span 2", CC, 13))
+
+X, Y, ax = axes(50, 25, 330, 120, 0, 80, 0, 1.15, "", "voltage")
+imp = lambda t: 1.037 * (math.exp(-t / 68.2) - math.exp(-t / 0.405))
+fig("eiped-2024-62", 440, 200, ax, poly([(X(0.05 * k), Y(max(0, imp(0.05 * k)))) for k in range(0, 80)] + curve(imp, 4, 80, X, Y, 80), RED, 2.8), cline(X(0), Y(0.5), X(50), Y(0.5), GRAY, 1.1, "4 3"), cline(X(50), Y(0.5), X(50), Y(0), GRAY, 1.1, "4 3"), tick(X(50), Y(0), "50 µs"), T(X(0) - 6, Y(1), "100%", CC, 12, "end"), T(X(0) - 6, Y(0.5), "50%", CC, 12, "end"), T(X(6), Y(1.02), "peak after only 1.2 µs", RED, 13, "start", "bold"), T(X(54), Y(0.62), "half after 50 µs", CC, 13), T(210, 188, "one short blow, not a 50 Hz wave", CC, 13))
+
+fig("uto-2025-69", 440, 180, [[circle(x_, 80, 34, ORANGE, ORANGE, 0.25, 2.4), [vec(*pol(x_, 80, 34, a_), *pol(x_, 80, 58, a_), GRAY, 1.6, head=6) for a_ in rng]] for x_, rng in ((110, range(0, 360, 45)), (320, (0, 45, 90, 135, 180, 225, 315)))], f'<path d="M311 112 Q313 126 320 134 Q327 126 329 112 Z" fill="{BLUE}" fill-opacity="0.5" stroke="{BLUE}" stroke-width="1.8"/>', [vec(*pol(320, 128, 7, a_), *pol(320, 128, 27, a_), RED, 2.2, head=6) for a_ in (240, 270, 300)], T(350, 138, "strong field", RED, 13, "start", "bold"), T(110, 168, "dry: even field", CC, 13), T(320, 170, "wet: a drop makes a point", BLUE, 13))
+
+# compact versions of lesson figures, with text that stays readable on a phone
+fig("jmapgcl-2023-32", 440, 195, cline(25, 15, 25, 100, CC, 5), T(12, 113, "live bus", CC, 13, "start"), cline(25, 55, 85, 55, CC, 3), dot(85, 55, 4), cline(85, 55, 122, 30, CC, 3), dot(130, 55, 4), cline(130, 55, 180, 55, CC, 3), rbox(180, 35, 250, 75, RED, RED, 0.2, 5), T(215, 55, "breaker", RED, 14, w="bold"), cline(250, 55, 415, 55, CC, 3), T(415, 38, "line", CC, 13), cline(350, 55, 350, 75, CC, 3), dot(350, 75, 4), cline(350, 75, 372, 100, CC, 3), dot(350, 112, 4), cline(350, 112, 350, 120, CC, 3), ground(350, 120),
+    T(108, 82, "isolator", BLUE, 14, w="bold"), T(382, 100, "earth", GREEN, 14, "start", "bold"), [[circle(x_, y_, 12, c, c, 0.2, 2), T(x_, y_ + 1, n_, c, 14, w="bold")] for x_, y_, n_, c in ((215, 17, "1", RED), (108, 14, "2", BLUE), (400, 78, "3", GREEN))], T(200, 160, "1 stops the current, 2 makes a gap you can see,", CC, 13), T(200, 178, "3 drains the charge", CC, 13))
+
+fig("apgcl-2023-49", 440, 165, cline(60, 65, 420, 65, CC, 2.6), circle(40, 65, 20, CC, None, 0, 2.2), T(40, 65, "G", CC, 15, w="bold"), circle(172, 65, 13, CC, None, 0, 2.2), circle(190, 65, 13, CC, None, 0, 2.2), cline(300, 35, 300, 95, CC, 5), [rbox(x_ - 9, 56, x_ + 9, 74, CC, GRAY, 0.6) for x_ in (110, 245, 355)],
+    [rbox(a_, y_, b_, 130 - y_, c, None, 0, 10, "7 5", 2.2) for a_, b_, y_, c in ((8, 130, 18, RED), (90, 265, 10, BLUE), (225, 375, 18, GREEN), (335, 435, 10, PURPLE))], [T(x_, 135, s_1, c, 13, w="bold") for x_, s_1, c in ((60, "generator", RED), (180, "transformer", BLUE), (298, "bus", GREEN), (400, "line", PURPLE))], T(220, 156, "zones overlap at every breaker (grey squares)", CC, 13))
+
+fig("forest-2025-52", 440, 205, [circle(115 + 38 * a_, 100 + 38 * b_, 19, ORANGE, ORANGE, 0.22, 2) for a_, b_ in ((0, 0), (2 * .5, 0), (-1, 0), (.5, math.sqrt(3) / 2), (-.5, math.sqrt(3) / 2), (.5, -math.sqrt(3) / 2), (-.5, -math.sqrt(3) / 2))], cline(153, 100, 77, 100, RED, 3), cline(153, 100, 115 - 19, 100 - 38 * math.sqrt(3) / 2, BLUE, 3), cline(153, 100, 115 + 19, 100 + 38 * math.sqrt(3) / 2, GREEN, 3), dot(153, 100, 5),
+    T(205, 45, "from one outer strand:", CC, 13, "start"), T(205, 72, "neighbour: 2r", GREEN, 14, "start", "bold"), T(205, 97, "next but one: 2√3 r", BLUE, 14, "start", "bold"), T(205, 122, "opposite: 4r", RED, 14, "start", "bold"), T(205, 147, "itself: 0.7788 r", ORANGE, 14, "start", "bold"), T(220, 190, "the average of all 49 distances: 2.177 r", CC, 14, w="bold"))
+
+cx, cy, R_ = 120, 100, 72
+fig("gate-1997-1-22", 440, 235, vec(40, 170, 405, 170, CC, 1.6, head=8), vec(98, 185, 98, 12, CC, 1.6, head=8), T(412, 170, "R", CC, 15, "start", i=True), T(84, 16, "X", CC, 15, i=True), circle(cx, cy, R_, RED, None, 0, 2.4), cline(98, 170, 137, 30, CC, 2.6), cline(50, 36, 390, 36, BLUE, 2.4, "8 5"), T(300, 20, "reactance relay's limit", BLUE, 14, w="bold"), dot(118, 98, 6), T(104, 94, "F", CC, 15, w="bold"), vec(125, 98, 240, 98, ORANGE, 2.8), dot(245, 98, 6, ORANGE), T(258, 90, "F′, what the", ORANGE, 14, "start", "bold"), T(258, 108, "relay sees", ORANGE, 14, "start", "bold"), T(222, 82, "arc R", ORANGE, 13), T(200, 150, "mho circle", RED, 14, "start", "bold"), T(220, 215, "F′ is outside the circle, but still below the blue line", CC, 13))
+
+fig("jephe-2025-40", 440, 165, [circle(60, 60, 9, ORANGE, ORANGE, 0.5, 2)], circle(60, 60, 20, RED, None, 0, 1.4, ), [circle(190 + a_, 60 + b_, 9, ORANGE, ORANGE, 0.5, 2) for a_ in (-24, 24) for b_ in (-24, 24)], vec(265, 60, 305, 60, GRAY, 2.4), circle(365, 60, 40, GREEN, GREEN, 0.15, 2.4), T(60, 118, "one wire", CC, 13), T(60, 136, "strong field", RED, 13, w="bold"), T(190, 118, "four wires", CC, 13), T(190, 136, "of the same phase", CC, 13), T(365, 118, "acts like one", CC, 13), T(365, 136, "fat wire", GREEN, 13, w="bold"), T(220, 158, "L down, C up, corona down", CC, 14, w="bold"))
+
+fig("uto-2025-77", 440, 185, rbox(30, 15, 290, 27, CC, GRAY, 0.6), hatch([(30, 27), (290, 27), (290, 125), (30, 125)], ORANGE, 0.2), rbox(30, 125, 290, 137, CC, GRAY, 0.6), [vec(x_, 32, x_, 120, GRAY, 1.6, head=7) for x_ in (60, 100, 225, 265)], f'<ellipse cx="162" cy="76" rx="36" ry="17" fill="{BLUE}" fill-opacity="0.15" stroke="{BLUE}" stroke-width="2"/>', [vec(x_, 61, x_, 92, RED, 3, head=8) for x_ in (147, 162, 177)], T(305, 21, "core", CC, 13, "start"), T(305, 60, "paper: field E", GRAY, 14, "start", "bold"), T(305, 82, "void: 3.5 E", RED, 14, "start", "bold"), T(305, 131, "sheath", CC, 13, "start"), T(220, 168, "the weakest place gets the strongest field", CC, 13))
+
+fig("jephe-2025-79", 440, 220, rbox(15, 80, 140, 185, CC, BLUE, 0.12, 0, None, 2.2), T(77, 150, "tank with oil", CC, 13), T(77, 168, "and windings", CC, 13), cline(140, 100, 185, 88, CC, 2.4), cline(140, 116, 185, 104, CC, 2.4), rbox(185, 55, 255, 125, ORANGE, ORANGE, 0.12, 4, None, 2.4), T(220, 40, "Buchholz relay", ORANGE, 14, w="bold"), circle(208, 75, 8, RED, RED, 0.5), cline(216, 75, 240, 75, RED, 2), rbox(226, 95, 234, 122, BLUE, BLUE, 0.5), cline(255, 84, 305, 70, CC, 2.4), cline(255, 100, 305, 86, CC, 2.4), rbox(305, 40, 425, 95, CC, BLUE, 0.12, 20, None, 2.2), T(365, 68, "conservator", CC, 13), [circle(x_, y_, 3, RED, None, 0, 1.6) for x_, y_ in ((90, 128), (105, 116), (122, 106), (160, 101), (178, 96))], T(262, 142, "gas rises: ALARM", RED, 14, "start", "bold"), T(262, 164, "oil rushes: TRIP", BLUE, 14, "start", "bold"), T(220, 208, "gas or oil must pass through the relay on its way up", CC, 13))
+
+X, Y, ax = axes(55, 25, 320, 120, 0, 10, 0, 1.6, "", "voltage")
+fig("eiped-2024-85", 440, 200, ax, poly([(X(0), Y(0)), (X(0.03), Y(0.95))] + curve(lambda i_: 1.12 + 0.05 * math.log(i_ + 0.05), 0.05, 10, X, Y, 80), PURPLE, 3), poly([(X(0), Y(0)), (X(4.4), Y(1.5))], GRAY, 1.8, "5 4"), T(X(4.6), Y(1.5), "ordinary resistor", GRAY, 13, "start"), T(X(6.8), Y(1.02) + 6, "zinc oxide", PURPLE, 14, w="bold"), T(X(5.5), Y(0.55), "thousands of amperes,", CC, 13), T(X(5.5), Y(0.33), "but hardly more volts", CC, 13), T(X(10) + 6, Y(0) - 12, "current", CC, 13), T(X(0) - 6, Y(0.93), "normal", CC, 12, "end"), T(215, 185, "normal voltage: almost no current flows", CC, 13))
+
+X, Y, ax = axes(45, 20, 330, 130, 0, 2.35 * pi, -1.25, 1.3, "", "")
+fig("gate-2006-14", 440, 195, ax, poly(curve(s_, 0, 2.35 * pi, X, Y), BLUE, 2.6), poly([(X(pi / 2), Y(1)), (X(2.35 * pi), Y(1))], GREEN, 2.8), dot(X(pi / 2), Y(1), 5), vec(X(1.5 * pi), Y(0), X(1.5 * pi), Y(1) + 2, RED, 2.6), vec(X(1.5 * pi), Y(0), X(1.5 * pi), Y(-1) - 2, RED, 2.6), T(X(1.5 * pi) + 9, Y(0.45), "2Vm", RED, 16, "start", "bold"), T(X(1.5 * pi), Y(1) - 13, "capacitor keeps +Vm", GREEN, 13, w="bold"), T(X(0.75 * pi), Y(-0.75), "supply", BLUE, 13, w="bold"), T(200, 184, "half a cycle after opening, the gap must hold 2Vm", CC, 13))
+
+X, Y, ax = axes(45, 20, 330, 135, 0, 10, -1.5, 2.2, "", "")
+osc = lambda t: 2.0 * math.exp(-0.6 * (t - 3.6)) * math.sin(5 * (t - 3.6))
+fig("gate1996-q1-35", 440, 200, ax, poly(curve(lambda t: 0.9 * math.sin(t * pi / 4.6), 0, 3.6, X, Y) + [(X(3.6), Y(0))], BLUE, 2.8), poly(curve(lambda t: 0.9 * math.sin(t * pi / 4.6), 3.6, 4.6, X, Y, 20), BLUE, 1.6, "4 4"), poly(curve(osc, 3.6, 10, X, Y, 200), RED, 2.4), T(X(0.15), Y(1.4), "current, cut early", BLUE, 13, "start", "bold"), T(X(4.6), Y(1.75), "voltage jumps to i√(L/C)", RED, 14, "start", "bold"), T(205, 188, "a resistor across the contacts calms this voltage", CC, 13))
+
+fig("forest-2025-56", 440, 190, cline(15, 50, 160, 50, CC, 3), cline(280, 50, 425, 50, CC, 3), rbox(160, 28, 280, 72, ORANGE, ORANGE, 0.25, 5), T(220, 50, "machine", CC, 14, w="bold"), [[circle(x_, 50, 11, BLUE, None, 0, 2.4), T(x_, 24, "CT", BLUE, 13, w="bold"), cline(x_, 61, x_, 115, BLUE, 2)] for x_ in (110, 330)], cline(110, 115, 195, 115, BLUE, 2), cline(245, 115, 330, 115, BLUE, 2), rbox(195, 98, 245, 132, RED, RED, 0.2, 4), T(220, 115, "relay", RED, 14, w="bold"), vec(35, 38, 80, 38, GREEN, 2.6), T(57, 20, "I₁ in", GREEN, 14, w="bold"), vec(360, 38, 405, 38, GREEN, 2.6), T(383, 20, "I₂ out", GREEN, 14, w="bold"), T(220, 158, "outside fault: in = out, relay sleeps", GREEN, 13), T(220, 178, "inside fault: some is missing, relay trips", RED, 13, w="bold"))
+
+ly = ((78, GRAY, "outer cover"), (66, GREEN, "steel wires: strength"), (54, RED, "metal sheath: keeps water out"), (43, ORANGE, "paper soaked in oil"), (18, CC, "copper core"))
+fig("uto-2025-33", 440, 190, [circle(95, 92, r_, c, c, 0.22, 2) for r_, c, _ in ly], [[cline(95 + r_ * math.cos(math.radians(a_)) * 0.93, 92 - r_ * math.sin(math.radians(a_)) * 0.93, 198, y_, c, 1.4), T(204, y_, s_1, c, 13, "start", "bold")] for (r_, c, s_1), y_, a_ in zip(ly, (22, 57, 92, 127, 162), (62, 32, 0, -32, -50))])
+
+fig("jmapgcl-2023-31", 440, 185, [circle(x_, y_, 15.4, c, c, 0.4, 2) for l_, x_, y_ in [(a_, 110 + (b_ - 110) * 0.94, 92 + (c_ - 95) * 0.94) for a_, b_, c_ in hexl] for c in ((GRAY, GRAY, BLUE)[l_],)], T(230, 50, "steel inside", GRAY, 15, "start", "bold"), T(230, 69, "strength", CC, 13, "start"), T(230, 108, "aluminium outside", BLUE, 15, "start", "bold"), T(230, 127, "carries the current", CC, 13, "start"))
+
+fig("aegcl-2023-37", 440, 215, vec(30, 170, 225, 170, CC, 1.6, head=8), vec(90, 195, 90, 8, CC, 1.6, head=8), T(232, 170, "R", CC, 15, "start", i=True), T(76, 14, "X", CC, 15, i=True), [circle(90 + 0.26 * r_, 170 - 0.966 * r_, r_, c, c, 0.08, 2.4) for r_, c in ((76, BLUE), (55, ORANGE), (37, RED))], cline(90, 170, 113, 84, CC, 3), dot(90, 170, 5), T(240, 45, "zone 3: back-up, slow", BLUE, 14, "start", "bold"), T(240, 75, "zone 2: 120%, delayed", ORANGE, 14, "start", "bold"), T(240, 105, "zone 1: 80 to 90%, at once", RED, 13, "start", "bold"), T(240, 135, "black: the line itself", CC, 13, "start"), T(220, 206, "all circles start at the relay and look forward only", CC, 13))

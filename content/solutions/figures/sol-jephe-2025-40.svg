@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<circle cx="60.0" cy="60.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="60.0" cy="60.0" r="20.0" stroke="#e5484d" stroke-width="1.4" fill="none"/>
+<circle cx="166.0" cy="36.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="166.0" cy="84.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="214.0" cy="36.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<circle cx="214.0" cy="84.0" r="9.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.5"/>
+<line x1="265.0" y1="60.0" x2="296.0" y2="60.0" stroke="#8a8f98" stroke-width="2.4"/><polygon points="305.0,60.0 296.0,64.0 296.0,56.0" fill="#8a8f98"/>
+<circle cx="365.0" cy="60.0" r="40.0" stroke="#1f9d55" stroke-width="2.4" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="60.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one wire</text>
+<text x="60.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">strong field</text>
+<text x="190.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">four wires</text>
+<text x="190.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">of the same phase</text>
+<text x="365.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">acts like one</text>
+<text x="365.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">fat wire</text>
+<text x="220.0" y="158.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">L down, C up, corona down</text>
+</svg>

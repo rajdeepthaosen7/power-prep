@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<line x1="95.0" y1="135.0" x2="95.0" y2="44.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="95.0,35.0 99.0,44.0 91.0,44.0" fill="#2f6bff"/>
+<line x1="95.0" y1="135.0" x2="140.5" y2="56.2" stroke="#1f9d55" stroke-width="2.6"/><polygon points="145.0,48.4 144.0,58.2 137.0,54.2" fill="#1f9d55"/>
+<line x1="95.0" y1="35.0" x2="136.3" y2="46.1" stroke="#e5484d" stroke-width="2.2"/><polygon points="145.0,48.4 135.3,50.0 137.4,42.2" fill="#e5484d"/>
+<text x="87.0" y="60.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">star side</text>
+<text x="139.0" y="88.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">delta side</text>
+<text x="152.0" y="30.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">difference 52%</text>
+<text x="108.0" y="73.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30°</text>
+<rect x="265.0" y="75.0" width="70.0" height="34.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="300.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">star</text>
+<line x1="339.0" y1="92.0" x2="354.0" y2="92.0" stroke="#8a8f98" stroke-width="2"/><polygon points="361.0,92.0 354.0,95.2 354.0,88.8" fill="#8a8f98"/>
+<rect x="365.0" y="75.0" width="70.0" height="34.0" rx="5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.2"/>
+<text x="400.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">delta</text>
+<rect x="265.0" y="118.0" width="70.0" height="34.0" rx="5" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="300.0" y="135.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">delta</text>
+<line x1="339.0" y1="135.0" x2="354.0" y2="135.0" stroke="#8a8f98" stroke-width="2"/><polygon points="361.0,135.0 354.0,138.2 354.0,131.8" fill="#8a8f98"/>
+<rect x="365.0" y="118.0" width="70.0" height="34.0" rx="5" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.2"/>
+<text x="400.0" y="135.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">star</text>
+<text x="300.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">winding</text>
+<text x="400.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">its CTs</text>
+<text x="350.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">always the opposite</text>
+<text x="95.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same size, 30° apart</text>
+</svg>

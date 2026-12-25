@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 152">
+<line x1="40.0" y1="45.0" x2="360.0" y2="45.0" stroke="#d9822b" stroke-width="5"/>
+<line x1="40.0" y1="105.0" x2="360.0" y2="105.0" stroke="#d9822b" stroke-width="5"/>
+<line x1="40.0" y1="45.0" x2="40.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<line x1="360.0" y1="45.0" x2="360.0" y2="105.0" stroke="currentColor" stroke-width="2"/>
+<line x1="150.0" y1="30.0" x2="201.0" y2="30.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="210.0,30.0 201.0,34.0 201.0,25.9" fill="#2f6bff"/>
+<line x1="210.0" y1="122.0" x2="159.0" y2="122.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="150.0,122.0 159.0,118.0 159.0,126.0" fill="#2f6bff"/>
+<text x="180.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">goes out: 11.9 mH</text>
+<text x="180.0" y="139.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">comes back: 11.9 mH</text>
+<line x1="255.0" y1="75.0" x2="255.0" y2="57.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="255.0,50.0 258.1,57.0 251.8,57.0" fill="#8a8f98"/>
+<line x1="255.0" y1="75.0" x2="255.0" y2="93.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="255.0,100.0 251.8,93.0 258.1,93.0" fill="#8a8f98"/>
+<text x="264.0" y="75.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">1.5 m</text>
+<text x="372.0" y="75.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 km</text>
+<text x="120.0" y="75.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">loop: 23.8 mH</text>
+</svg>
