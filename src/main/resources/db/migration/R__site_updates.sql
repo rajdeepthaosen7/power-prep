@@ -750,4 +750,5 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-25-week-plan-moves-by-itself', 6, 'pr', 'Site PR #70', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/70'),
   ('2026-12-26-old-current-affairs', 1, 'chapter', 'Ch 7. General knowledge', 'Paper II: General Studies', '/study/general-studies/c/static-gk'),
   ('2026-12-26-old-current-affairs', 2, 'chapter', 'Ch 6. Assam GK', 'Paper II: General Studies', '/study/general-studies/c/assam-gk'),
-  ('2026-12-26-old-current-affairs', 3, 'pr', 'Site PR #78', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/78');
+  ('2026-12-26-old-current-affairs', 3, 'pr', 'Content PR #150', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/150'),
+  ('2026-12-26-old-current-affairs', 4, 'pr', 'Site PR #78', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/78');
