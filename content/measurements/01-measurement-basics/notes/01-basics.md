@@ -1,26 +1,45 @@
+Step on a bathroom scale five times. It shows 72.4, 72.4, 72.5, 72.4, 72.4 kg. It looks like a very good scale. Then a doctor's scale says 70.0 kg. So your scale is steady, but it is steadily **wrong**.
+
+That one morning holds most of this lesson. How close is a reading to the truth? How well does it repeat? What is the smallest change it can show? Does the act of measuring disturb the thing we measure? Engineers have a word for each, and the exam asks for those words.
+
 ## What "measurement" means
 
-To **measure** a quantity is to compare it with a standard of the same kind and say how many times the standard it is. When a voltmeter shows 230 V, it is saying "this voltage is 230 times the volt". The thing we measure (the voltage, the current, the resistance) is called the **measurand**.
+To **measure** a quantity is to compare it with a standard of the same kind and say how many times the standard it is. A voltmeter that shows 230 V says "this voltage is 230 times the volt". The thing we measure is called the **measurand**.
 
-Every measurement has three parts: the **quantity** being measured, the **instrument** that measures it, and the **person or system** that reads the instrument. Each part can add an error. This chapter is about the words used to describe how good a measurement is, the errors, and the common **indicating instruments** (the pointer meters) used for current and voltage.
+There are two ways to compare, and an old shop shows both.
+
+- **Deflection method:** hang the potatoes on a spring balance and read the pointer. It is quick, but the answer is only as good as the spring and the markings on the scale. Almost every pointer meter works this way.
+- **Null method:** put the potatoes on a two-pan balance and add standard weights until the beam is level. The beam only has to show "equal", so its own markings do not matter. The answer depends only on the weights, which can be made very exact. It is slower but **more accurate**. Bridges and potentiometers (chapter 2) work this way.
 
 ## Static characteristics: the words you must know
 
-These describe how an instrument behaves when the input is steady (not changing with time).
+These words describe an instrument when the input is steady. Go back to the bathroom scale and meet them one by one.
+
+![Accuracy and precision are two different things](fig:me1-target)
+
+**How close to the truth?** That is **accuracy**. Your scale is about 2.4 kg off, so it is not accurate.
+
+**How close to each other?** That is **precision**, also called reproducibility. Your scale repeats within 0.1 kg, so it is precise. The left target shows exactly this case: a tight group in the wrong place. The cure is **calibration**: compare the instrument with a better one and correct it. That moves the whole group to the centre, so it improves **accuracy**. It cannot make a scattered group tight, so it does not improve precision.
+
+**How wrong, in units?** The **error** is reading minus true value: $72.4 - 70.0 = +2.4$ kg. The **correction** is what you must add to the reading to get the truth: $-2.4$ kg. It is the error with its sign changed.
+
+**What is the smallest change it can show?** That is the **resolution**. If the scale shows 72.4 and then 72.5 but nothing between, its resolution is 0.1 kg.
+
+**What is the smallest thing it notices from zero?** Put a coin on an empty scale and it still says 0.0. Keep adding coins until it first moves. That smallest input from zero is the **threshold**.
+
+**Is there a range where it does nothing?** A stiff old scale may not move until you have added 1 kg, because of friction or loose parts. The largest range of input with no response is the **dead zone**.
+
+**How much does it move for a small input?** A needle that swings 5 mm per milliampere is more **sensitive** than one that swings 1 mm. Sensitivity is output change divided by input change. Turn it upside down (mA per mm) and it is called the **deflection factor**.
+
+Three more words describe bad habits. If the scale reads differently on the way up and on the way down for the same weight, it has **hysteresis**. If the reading creeps slowly though nothing changes (heat, ageing), it has **drift**. If equal steps of input do not give equal steps of output, it lacks **linearity**.
 
 ```definition
-- **True value**: the exact value of the quantity. We never know it perfectly; in practice it is the value given by a much better (standard) instrument.
-- **Accuracy**: how close the reading is to the **true value**. A meter that reads 99 V for a true 100 V is accurate to 1 %.
-- **Precision**: how close repeated readings are to **each other** (reproducibility). A meter that reads 95.1, 95.0, 95.1 V every time for a true 100 V is **precise but not accurate**.
-- **Error**: reading minus true value. **Static error** $= A_m - A_t$ (measured minus true).
-- **Correction**: true minus reading $= A_t - A_m$ (the opposite sign of error); you **add** it to the reading.
-- **Resolution** (discrimination): the **smallest change** of input that the instrument can show. On a scale it is the value of the smallest division you can read.
-- **Threshold**: the smallest input, starting **from zero**, that gives a detectable output.
-- **Dead zone** (dead band): the largest range of input for which there is **no** response (often due to friction or backlash).
-- **Sensitivity**: output change per unit input change, $\dfrac{\Delta\,\text{output}}{\Delta\,\text{input}}$, for example mm of pointer movement per mA. Its reciprocal is called the **deflection factor** (inverse sensitivity).
-- **Linearity**: how closely the output follows a straight line against the input.
-- **Hysteresis**: the reading is different when the input is going up from when it is coming down (same input).
-- **Drift**: slow change of the reading with time when the input is constant (due to temperature, ageing).
+- **Accuracy**: closeness to the **true value**. **Precision** (reproducibility): closeness of repeated readings to **each other**.
+- **Error** $= A_m - A_t$ (measured minus true). **Correction** $= A_t - A_m$; **add** it to the reading.
+- **Resolution**: smallest **change** that can be shown. **Threshold**: smallest input **from zero** that is noticed. **Dead zone**: largest range of input with **no** response.
+- **Sensitivity** = output change ÷ input change. **Deflection factor** = 1 ÷ sensitivity.
+- Good to have: accuracy, sensitivity, reproducibility, linearity. Not wanted: hysteresis, drift, dead zone.
+- **Calibration** improves accuracy, not precision. A **null** instrument is more accurate than a deflection instrument.
 ```
 
 ```example Worked example 1: accuracy versus precision
@@ -53,29 +72,41 @@ Sense check: the gauge can show 10.0, 10.1, 10.2 ... but not 10.05.
 
 ## Standards of measurement
 
-A **standard** is a physical copy of a unit used to calibrate other instruments. They form a chain, from the most exact to the everyday:
+You trust the doctor's scale because someone checked it with better weights. Those weights were checked with still better ones, and so on up to the unit itself. Each link in that chain is a **standard**.
+
+Why so many links? Every time a standard is used it wears a little. So the best one is used the least, and copies do the daily work.
 
 ```remember
 | Standard | Kept where | Used for |
 |---|---|---|
-| **International** | International Bureau of Weights and Measures (BIPM), Paris | defining the units; not for calibration work |
+| **International** | International Bureau of Weights and Measures (BIPM), near Paris | defining the units; not for daily calibration |
 | **Primary** | national laboratories (in India the NPL, New Delhi) | checking secondary standards |
-| **Secondary** | industry and calibration labs | checking working standards |
-| **Working** | the ordinary laboratory and the shop floor | **checking and calibrating laboratory instruments** day to day |
+| **Secondary** | industry and calibration laboratories | checking working standards |
+| **Working** | the ordinary laboratory | **checking and calibrating laboratory instruments** day to day |
 ```
 
 ## Loading effect
 
-When you connect a meter, it draws some power from the circuit and so **changes** the very quantity it is measuring. A voltmeter in parallel takes a small current; this lowers the voltage it is connected across, so it shows **less** than the voltage that existed before it was connected. This is the **loading effect**. A voltmeter must have a **very high** resistance and an ammeter a **very low** resistance to keep loading small. We will put numbers on this in the topic on shunts and multipliers.
+Dip a cold, fat thermometer into a small cup of tea. The tea warms the thermometer, and in doing so the tea cools. You read the temperature of tea that has a thermometer in it, not the tea you wanted.
+
+A meter does the same to a circuit. A voltmeter across two points takes a small current. That current causes an extra drop in the circuit, so the voltage there **falls**, and the meter honestly shows the lower value. A reading lower than the voltage that was there before the meter was connected is the **loading effect**.
+
+So a good meter should be hard to notice. A voltmeter needs a **very high** resistance (it takes almost no current). An ammeter, which sits in series, needs a **very low** resistance (it drops almost no voltage). We put numbers on this in the lesson on shunts and multipliers.
+
+## Parts and family names you will be asked
+
+Two small facts, with their reasons.
+
+- The **pointer** is made of **aluminium**. It must be light, so the coil can move it easily, and non-magnetic, so the meter's own field does not pull it. Copper and silver are heavy; steel is magnetic.
+- A **multimeter** is one sensitive meter with switches that add shunts, multipliers and a small battery, so the same pointer reads current, voltage and resistance.
 
 ## How the exam asks it
 
-- Accuracy = closeness to the true value; precision = closeness of repeated readings to each other.
-- Calibration improves accuracy, not precision.
-- Error $= A_m - A_t$; correction $= A_t - A_m$.
-- Resolution: smallest change shown; threshold: smallest input from zero; dead zone: range with no response.
-- Sensitivity = output/input; deflection factor = 1/sensitivity.
-- Working standards calibrate lab instruments; primary standards are in national labs.
-- Loading: a meter disturbs the circuit; a voltmeter reads low.
+- Accuracy: near the truth. Precision: near each other. Calibration helps only accuracy.
+- Error $= A_m - A_t$; correction has the opposite sign.
+- Resolution (smallest change), threshold (smallest input from zero), dead zone (no response).
+- Working standards calibrate laboratory instruments; primary standards sit in national laboratories.
+- A meter that reads less than the earlier voltage: loading effect.
+- Null type: more accurate than deflection type. Pointer: aluminium. All three of V, I and R: multimeter.
 
 **Typical GATE-style question:** A voltmeter of 1000 Ω/V on its 10 V range reads the voltage across a 10 kΩ resistor in a circuit with 10 kΩ Thevenin resistance. The reading will be (A) correct (B) lower than true, because of loading (C) higher than true (D) zero. Answer: (B)

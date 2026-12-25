@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 225">
+<circle cx="130.0" cy="112.0" r="84.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.35"/>
+<circle cx="130" cy="112" r="66" fill="var(--surface, #fff)" stroke="currentColor" stroke-width="1.4"/>
+<text x="223.0" y="112.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="210.5" y="65.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="176.5" y="31.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="130.0" y="19.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="83.5" y="31.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="49.5" y="65.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="37.0" y="112.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="49.5" y="158.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="83.5" y="192.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="130.0" y="205.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="176.5" y="192.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="210.5" y="158.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="130.0" cy="112.0" r="40.0" stroke="#2f6bff" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<text x="130.0" y="112.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">E = 0</text>
+<text x="245.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">all charge on the</text>
+<text x="245.0" y="79.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">outer surface</text>
+<text x="245.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">dashed ball: no charge</text>
+<text x="245.0" y="129.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">inside it, so no field</text>
+<text x="245.0" y="162.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">outside: E = Q/(4πε₀r²)</text>
+</svg>

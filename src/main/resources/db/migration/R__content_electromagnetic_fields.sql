@@ -2198,43 +2198,99 @@ The constants $a$ and $b$ do not matter for divergence (they would matter for cu
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The direction of vector $\vec A$ is radially outward from the origin, with $|\vec A| = kr^n$ where $r^2 = x^2 + y^2 + z^2$ and $k$ is a constant. The value...', 'The direction of vector $\vec A$ is radially outward from the origin, with $|\vec A| = kr^n$ where $r^2 = x^2 + y^2 + z^2$ and $k$ is a constant. The value of $n$ for which $\nabla \cdot \vec A = 0$ is
-', '**Idea used:** divergence of a purely radial field in spherical coordinates (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', '**Answer: (A) $n = -2$.**
 
-```example Working
-:::given $\given{A_r = kr^n}$
-:::find $n$ for $\nabla \cdot \vec A = 0$
-:::step Radial divergence.
-$\nabla \cdot \vec A = \dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2 \cdot kr^n\right) = k(n + 2)r^{n - 1}$
-:::step Zero for all $r$.
-$n + 2 = 0$
-:::answer $\ans{n = -2}$
+### The idea
+**Divergence** measures whether a field has a **source** at a point. Think of water flowing. If more water leaves a small box than enters it, there must be a tap inside the box. The divergence there is positive. If the same amount leaves as enters, the divergence is **zero**: the water only passes through.
+
+Our field points straight outwards from the origin, and its strength is $kr^n$. It is like light spreading from a lamp. We ask: how must the strength fall with distance, so that nothing is added or lost on the way?
+
+### Think with a sphere
+1. Draw a sphere of radius $r$ round the origin. Its area is $4\pi r^2$.
+2. The total flow through it is strength × area:
+
+$$\text{flow} = kr^n \times 4\pi r^2 = 4\pi k\,r^{n+2}$$
+
+3. If nothing is added on the way, the flow through a bigger sphere must be the **same** as through a smaller one. So it must not depend on $r$.
+4. $r^{n+2}$ does not depend on $r$ only when $n + 2 = 0$.
+5. So $n = -2$. Option **(A)**.
+
+![The area of the sphere grows as r squared. For the flow to stay the same, the field must fall as 1 over r squared.](fig:sol-gate-2012-38)
+
+### The same with the formula
+For a field that has only a radial part $A_r$:
+
+```formula
+$$\nabla\cdot\vec A = \frac{1}{r^2}\frac{d}{dr}\left(r^2A_r\right)$$
 ```
 
-This is the $1/r^2$ field of a point charge: no divergence away from the origin.
+(The $r^2$ inside is the growing area of the sphere. Now you know where it comes from.)
 
-**Note:** the official GATE 2012 key (booklet A) gave **marks to all** for this question, probably because at the origin itself the divergence of $\vec a_r/r^2$ is not zero. The answer above, $n = -2$, is the one the question intended.
+1. $r^2A_r = r^2 \times kr^n = kr^{n+2}$.
+2. Its derivative: $k(n+2)r^{n+1}$.
+3. Divide by $r^2$: $\nabla\cdot\vec A = k(n+2)r^{n-1}$.
+4. This is zero for every $r$ when $n + 2 = 0$, so $n = -2$ ✓
 
-**Answer: (A).** *(Our solution; official key: marks to all.)*
+### You have met this field before
+$\dfrac{1}{r^2}$ is Coulomb''s law. The field of a point charge is $\dfrac{Q}{4\pi\epsilon r^2}$. In the empty space round the charge there is no other charge, so by Gauss''s law $\nabla\cdot\vec E = 0$. That is why the law must be "inverse square".
+
+### Why not the others
+- **(D) $n = 0$:** a field of constant strength. The area grows but the strength does not fall, so more flows out than in. $\nabla\cdot\vec A = \dfrac{2k}{r}$, not zero. This is the usual wrong guess ("constant, so the derivative is zero").
+- **(C) $n = 1$:** gives $3k$. **(B) $n = 2$:** gives $4kr$.
+
+```remember
+In a sphere, area $\propto r^2$, so a source-free field $\propto 1/r^2$. For a long wire (cylinder), area $\propto r$, so the field $\propto 1/r$.
+```
+
+(The official GATE 2012 key gave marks to everybody here, most likely because the divergence is not zero **at** the origin itself, where the source sits. The answer meant by the question is $-2$.)
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The direction of vector $\vec A$ is radially outward from the origin, with $|\vec A| = kr^n$ where $r^2 = x^2 + y^2 + z^2$ and $k$ is a constant. The value...'), stem_md = 'The direction of vector $\vec A$ is radially outward from the origin, with $|\vec A| = kr^n$ where $r^2 = x^2 + y^2 + z^2$ and $k$ is a constant. The value of $n$ for which $\nabla \cdot \vec A = 0$ is
-', solution_md = '**Idea used:** divergence of a purely radial field in spherical coordinates (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', solution_md = '**Answer: (A) $n = -2$.**
 
-```example Working
-:::given $\given{A_r = kr^n}$
-:::find $n$ for $\nabla \cdot \vec A = 0$
-:::step Radial divergence.
-$\nabla \cdot \vec A = \dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2 \cdot kr^n\right) = k(n + 2)r^{n - 1}$
-:::step Zero for all $r$.
-$n + 2 = 0$
-:::answer $\ans{n = -2}$
+### The idea
+**Divergence** measures whether a field has a **source** at a point. Think of water flowing. If more water leaves a small box than enters it, there must be a tap inside the box. The divergence there is positive. If the same amount leaves as enters, the divergence is **zero**: the water only passes through.
+
+Our field points straight outwards from the origin, and its strength is $kr^n$. It is like light spreading from a lamp. We ask: how must the strength fall with distance, so that nothing is added or lost on the way?
+
+### Think with a sphere
+1. Draw a sphere of radius $r$ round the origin. Its area is $4\pi r^2$.
+2. The total flow through it is strength × area:
+
+$$\text{flow} = kr^n \times 4\pi r^2 = 4\pi k\,r^{n+2}$$
+
+3. If nothing is added on the way, the flow through a bigger sphere must be the **same** as through a smaller one. So it must not depend on $r$.
+4. $r^{n+2}$ does not depend on $r$ only when $n + 2 = 0$.
+5. So $n = -2$. Option **(A)**.
+
+![The area of the sphere grows as r squared. For the flow to stay the same, the field must fall as 1 over r squared.](fig:sol-gate-2012-38)
+
+### The same with the formula
+For a field that has only a radial part $A_r$:
+
+```formula
+$$\nabla\cdot\vec A = \frac{1}{r^2}\frac{d}{dr}\left(r^2A_r\right)$$
 ```
 
-This is the $1/r^2$ field of a point charge: no divergence away from the origin.
+(The $r^2$ inside is the growing area of the sphere. Now you know where it comes from.)
 
-**Note:** the official GATE 2012 key (booklet A) gave **marks to all** for this question, probably because at the origin itself the divergence of $\vec a_r/r^2$ is not zero. The answer above, $n = -2$, is the one the question intended.
+1. $r^2A_r = r^2 \times kr^n = kr^{n+2}$.
+2. Its derivative: $k(n+2)r^{n+1}$.
+3. Divide by $r^2$: $\nabla\cdot\vec A = k(n+2)r^{n-1}$.
+4. This is zero for every $r$ when $n + 2 = 0$, so $n = -2$ ✓
 
-**Answer: (A).** *(Our solution; official key: marks to all.)*
+### You have met this field before
+$\dfrac{1}{r^2}$ is Coulomb''s law. The field of a point charge is $\dfrac{Q}{4\pi\epsilon r^2}$. In the empty space round the charge there is no other charge, so by Gauss''s law $\nabla\cdot\vec E = 0$. That is why the law must be "inverse square".
+
+### Why not the others
+- **(D) $n = 0$:** a field of constant strength. The area grows but the strength does not fall, so more flows out than in. $\nabla\cdot\vec A = \dfrac{2k}{r}$, not zero. This is the usual wrong guess ("constant, so the derivative is zero").
+- **(C) $n = 1$:** gives $3k$. **(B) $n = 2$:** gives $4kr$.
+
+```remember
+In a sphere, area $\propto r^2$, so a source-free field $\propto 1/r^2$. For a long wire (cylinder), area $\propto r$, so the field $\propto 1/r$.
+```
+
+(The official GATE 2012 key gave marks to everybody here, most likely because the divergence is not zero **at** the origin itself, where the source sits. The answer meant by the question is $-2$.)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '38', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2245,6 +2301,25 @@ This is the $1/r^2$ field of a point charge: no divergence away from the origin.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-38', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 230">
+<line x1="82.4" y1="121.6" x2="227.2" y2="198.6" stroke="#8a8f98" stroke-width="1.3"/><polygon points="233.3,201.9 225.7,201.3 228.6,195.8" fill="#8a8f98"/>
+<line x1="83.6" y1="118.4" x2="242.7" y2="158.1" stroke="#8a8f98" stroke-width="1.3"/><polygon points="249.5,159.8 242.0,161.1 243.5,155.0" fill="#8a8f98"/>
+<line x1="84.0" y1="115.0" x2="248.0" y2="115.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="255.0,115.0 248.0,118.2 248.0,111.8" fill="#8a8f98"/>
+<line x1="83.6" y1="111.6" x2="242.7" y2="71.9" stroke="#8a8f98" stroke-width="1.3"/><polygon points="249.5,70.2 243.5,75.0 242.0,68.9" fill="#8a8f98"/>
+<line x1="82.4" y1="108.4" x2="227.2" y2="31.4" stroke="#8a8f98" stroke-width="1.3"/><polygon points="233.3,28.1 228.6,34.2 225.7,28.7" fill="#8a8f98"/>
+<circle cx="70.0" cy="115.0" r="6" fill="#e5484d"/>
+<text x="70.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">source</text>
+<polyline points="140.6,152.6 141.5,150.8 142.4,149.1 143.2,147.3 144.0,145.5 144.7,143.7 145.4,141.8 146.0,140.0 146.6,138.1 147.1,136.2 147.6,134.4 148.1,132.5 148.5,130.5 148.8,128.6 149.1,126.7 149.4,124.7 149.6,122.8 149.8,120.9 149.9,118.9 150.0,117.0 150.0,115.0 150.0,113.0 149.9,111.1 149.8,109.1 149.6,107.2 149.4,105.3 149.1,103.3 148.8,101.4 148.5,99.5 148.1,97.5 147.6,95.6 147.1,93.8 146.6,91.9 146.0,90.0 145.4,88.2 144.7,86.3 144.0,84.5 143.2,82.7 142.4,80.9 141.5,79.2 140.6,77.4" fill="none" stroke="#2f6bff" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="211.3,190.1 213.1,186.6 214.8,183.1 216.4,179.6 217.9,176.0 219.4,172.3 220.7,168.7 222.0,165.0 223.2,161.2 224.3,157.5 225.2,153.7 226.1,149.9 227.0,146.1 227.7,142.2 228.3,138.4 228.8,134.5 229.2,130.6 229.6,126.7 229.8,122.8 230.0,118.9 230.0,115.0 230.0,111.1 229.8,107.2 229.6,103.3 229.2,99.4 228.8,95.5 228.3,91.6 227.7,87.8 227.0,83.9 226.1,80.1 225.2,76.3 224.3,72.5 223.2,68.8 222.0,65.0 220.7,61.3 219.4,57.7 217.9,54.0 216.4,50.4 214.8,46.9 213.1,43.4 211.3,39.9" fill="none" stroke="#1f9d55" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="150.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">at r</text>
+<text x="186.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">at 2r</text>
+<text x="275.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">at 2r: area × 4</text>
+<text x="275.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">so strength ÷ 4</text>
+<text x="275.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">flow = strength × area</text>
+<text x="275.0" y="148.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">stays the same</text>
+<text x="215.0" y="220.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">area grows as r², so the field must fall as 1/r²</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-del-operator');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -2749,21 +2824,89 @@ $0.716 + 0.444\alpha = 0$
     VALUES (subj, tid, 'THEORY', 'A uniform ring charge of radius $R$ carries a total charge $Q$. Which one of the following options correctly quantifies the magnitude of the force on a...', 'A uniform ring charge of radius $R$ carries a total charge $Q$. Which one of the following options correctly quantifies the magnitude of the force on a point charge of strength $q$ kept at the center of the ring?
 
 ($\epsilon$ is the permittivity of the medium)
-', '**Idea used:** at the centre of a uniform ring, each bit of charge has an equal bit exactly opposite; their pulls cancel (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', '**Answer: (C) 0.**
 
-So $\vec E = 0$ at the centre and the force on $q$ is zero. (B) is the size of the force from **one side alone** if all of $Q$ sat at one point.
+### The idea
+A force has a size **and a direction**. When many forces act on one point, we must add them as arrows, not as plain numbers. Equal arrows in opposite directions cancel.
 
-**Answer: (C).** *(Our solution; GATE 2026 key not in the dump.)*
+Coulomb''s law gives the force between two small charges at a distance $R$:
+
+```formula
+$$F = \frac{1}{4\pi\epsilon}\,\frac{Q_1Q_2}{R^2}$$
+```
+
+The ring is not one point. Think of it as many tiny charges sitting round a circle. Each one pushes the charge $q$ at the centre.
+
+### This question, step by step
+1. Take a tiny piece $dQ$ of the ring on the right side. It pushes $q$ to the left with the force $dF = \dfrac{q\,dQ}{4\pi\epsilon R^2}$.
+2. The ring is **uniform**. So exactly opposite, on the left side, there is an equal piece $dQ$ at the same distance $R$. It pushes $q$ to the right with the same force.
+3. The two forces are equal and opposite. Their sum is zero.
+4. Every piece of the ring has such a partner. So all the forces cancel in pairs.
+5. Total force $= 0$. Option **(C)**.
+
+![Every bit of charge on the ring has an equal bit exactly opposite, so the pushes cancel](fig:sol-gate-2026-15)
+
+It is like people standing in a circle, each pulling a rope tied to the same post in the middle with the same strength. The post does not move.
+
+### Check with the general formula
+On the axis of the ring, at a distance $z$ from the centre, the field is
+
+$$E = \frac{Qz}{4\pi\epsilon\,(z^2 + R^2)^{3/2}}$$
+
+At the centre $z = 0$, so $E = 0$ and $F = qE = 0$ ✓
+
+### Why not the others
+- **(B) $\dfrac{Qq}{4\pi\epsilon R^2}$** would be the force if all the charge $Q$ sat at **one** point of the ring. It adds the sizes and forgets the directions. This is the main trap.
+- **(A) $\dfrac{Qq}{4\pi\epsilon R}$** has $R$, not $R^2$. It is the **potential energy** of $q$ at the centre. Potential has no direction, so it adds up and does **not** cancel.
+- **(D)** brings in the charge per metre, $\dfrac{Q}{2\pi R}$. Its unit is not even newton.
+
+```remember
+At the centre of a uniform ring: field and force zero (they are arrows), but potential $\dfrac{Q}{4\pi\epsilon R}$ (a plain number). The same is true for a full shell.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A uniform ring charge of radius $R$ carries a total charge $Q$. Which one of the following options correctly quantifies the magnitude of the force on a...'), stem_md = 'A uniform ring charge of radius $R$ carries a total charge $Q$. Which one of the following options correctly quantifies the magnitude of the force on a point charge of strength $q$ kept at the center of the ring?
 
 ($\epsilon$ is the permittivity of the medium)
-', solution_md = '**Idea used:** at the centre of a uniform ring, each bit of charge has an equal bit exactly opposite; their pulls cancel (see *Coulomb''s law and electric field → Fields of standard charge shapes*).
+', solution_md = '**Answer: (C) 0.**
 
-So $\vec E = 0$ at the centre and the force on $q$ is zero. (B) is the size of the force from **one side alone** if all of $Q$ sat at one point.
+### The idea
+A force has a size **and a direction**. When many forces act on one point, we must add them as arrows, not as plain numbers. Equal arrows in opposite directions cancel.
 
-**Answer: (C).** *(Our solution; GATE 2026 key not in the dump.)*
+Coulomb''s law gives the force between two small charges at a distance $R$:
+
+```formula
+$$F = \frac{1}{4\pi\epsilon}\,\frac{Q_1Q_2}{R^2}$$
+```
+
+The ring is not one point. Think of it as many tiny charges sitting round a circle. Each one pushes the charge $q$ at the centre.
+
+### This question, step by step
+1. Take a tiny piece $dQ$ of the ring on the right side. It pushes $q$ to the left with the force $dF = \dfrac{q\,dQ}{4\pi\epsilon R^2}$.
+2. The ring is **uniform**. So exactly opposite, on the left side, there is an equal piece $dQ$ at the same distance $R$. It pushes $q$ to the right with the same force.
+3. The two forces are equal and opposite. Their sum is zero.
+4. Every piece of the ring has such a partner. So all the forces cancel in pairs.
+5. Total force $= 0$. Option **(C)**.
+
+![Every bit of charge on the ring has an equal bit exactly opposite, so the pushes cancel](fig:sol-gate-2026-15)
+
+It is like people standing in a circle, each pulling a rope tied to the same post in the middle with the same strength. The post does not move.
+
+### Check with the general formula
+On the axis of the ring, at a distance $z$ from the centre, the field is
+
+$$E = \frac{Qz}{4\pi\epsilon\,(z^2 + R^2)^{3/2}}$$
+
+At the centre $z = 0$, so $E = 0$ and $F = qE = 0$ ✓
+
+### Why not the others
+- **(B) $\dfrac{Qq}{4\pi\epsilon R^2}$** would be the force if all the charge $Q$ sat at **one** point of the ring. It adds the sizes and forgets the directions. This is the main trap.
+- **(A) $\dfrac{Qq}{4\pi\epsilon R}$** has $R$, not $R^2$. It is the **potential energy** of $q$ at the centre. Potential has no direction, so it adds up and does **not** cancel.
+- **(D)** brings in the charge per metre, $\dfrac{Q}{2\pi R}$. Its unit is not even newton.
+
+```remember
+At the centre of a uniform ring: field and force zero (they are arrows), but potential $\dfrac{Q}{4\pi\epsilon R}$ (a plain number). The same is true for a full shell.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2774,6 +2917,36 @@ So $\vec E = 0$ at the centre and the force on $q$ is zero. (B) is the size of t
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{q}{4\pi\epsilon R^2} \times \dfrac{Q}{2\pi R}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2026-15', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 225">
+<circle cx="130.0" cy="112.0" r="78.0" stroke="#2f6bff" stroke-width="3" fill="none"/>
+<text x="205.3" y="91.8" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="185.2" y="56.8" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="150.2" y="36.7" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="109.8" y="36.7" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="74.8" y="56.8" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="54.7" y="91.8" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="54.7" y="132.2" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="74.8" y="167.2" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="109.8" y="187.3" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="150.2" y="187.3" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="185.2" y="167.2" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="205.3" y="132.2" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="208.0" cy="112.0" r="6" fill="#e5484d"/>
+<circle cx="52.0" cy="112.0" r="6" fill="#e5484d"/>
+<circle cx="169.0" cy="44.5" r="6" fill="#1f9d55"/>
+<circle cx="91.0" cy="179.5" r="6" fill="#1f9d55"/>
+<circle cx="130.0" cy="112.0" r="6" fill="currentColor"/>
+<text x="140.0" y="128.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic" font-weight="bold">q</text>
+<line x1="121.0" y1="112.0" x2="91.0" y2="112.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="82.0,112.0 91.0,108.0 91.0,116.0" fill="#e5484d"/>
+<line x1="139.0" y1="112.0" x2="169.0" y2="112.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="178.0,112.0 169.0,116.1 169.0,108.0" fill="#e5484d"/>
+<line x1="125.5" y1="119.8" x2="110.5" y2="145.8" stroke="#1f9d55" stroke-width="2.4"/><polygon points="106.0,153.6 107.0,143.7 114.0,147.8" fill="#1f9d55"/>
+<line x1="134.5" y1="104.2" x2="149.5" y2="78.2" stroke="#1f9d55" stroke-width="2.4"/><polygon points="154.0,70.4 153.0,80.3 146.0,76.2" fill="#1f9d55"/>
+<text x="240.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the red pair pushes q</text>
+<text x="240.0" y="97.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">left and right equally</text>
+<text x="240.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">so does the green pair</text>
+<text x="240.0" y="158.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">total force = 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-coulomb-field');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -3538,19 +3711,73 @@ The electrons repel one another and move as far apart as they can: to the outer 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Inside a hollow conducting sphere', 'Inside a hollow conducting sphere
-', '**Idea used:** see *Electric flux and Gauss''s law → Conductors in electrostatics*.
+', '**Answer: (A) the electric field is zero.**
 
-Whatever charge is given to the sphere stays on its surface, and the field inside stays zero.
+### The idea
+In a **conductor** the electrons are free to move. If there is an electric field inside the metal, it pushes the electrons, and they move. They stop only when there is **no** field left to push them. This takes an unbelievably short time. So once everything is at rest:
 
-**Answer: (A).** *(Our solution; GATE 1996 key not in the dump.)*
+- the field inside the metal is **zero**,
+- any extra charge sits on the **outer surface**, because equal charges push each other as far apart as they can.
+
+But this question is about the **hollow** space inside. There is no metal there. Why is the field zero there too?
+
+### Use Gauss''s law
+```formula
+$$\oint \vec E\cdot d\vec A = \frac{Q_{inside}}{\epsilon_0}$$
+The total field coming out of a closed surface depends only on the charge **inside** that surface.
+```
+
+1. Draw an imaginary ball inside the hollow space, with the same centre and any radius $r$ smaller than the sphere.
+2. How much charge is inside this ball? None. All the charge is on the outer surface of the metal.
+3. So the total field through the ball is 0.
+4. By symmetry the field, if there were any, would be the same at every point of the ball. A sum of equal things is zero only if each is zero.
+5. So $E = 0$ everywhere inside. Option **(A)**.
+
+![All the charge sits on the outer surface. Inside, the field is zero everywhere.](fig:sol-gate-1996-1-10)
+
+### Why not the others
+- **(C) changes with the charge given:** more charge makes the field **outside** stronger. Inside it stays zero, because the new charge also goes to the outer surface.
+- **(D) changes with the distance:** also true only **outside**, where $E = \dfrac{Q}{4\pi\epsilon_0r^2}$.
+- **(B) a non-zero constant:** the **potential** inside is constant and not zero, $V = \dfrac{Q}{4\pi\epsilon_0R}$. The field is the slope of the potential, and a constant has no slope. This mix-up of field and potential is the trap.
+
+```remember
+Inside a hollow conductor: field zero, potential constant. This is **electrostatic shielding** (Faraday cage). A car protects you from lightning in this way. (If a charge is placed **inside** the hollow space, there is a field in it. The question has no such charge.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1996-1-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Inside a hollow conducting sphere'), stem_md = 'Inside a hollow conducting sphere
-', solution_md = '**Idea used:** see *Electric flux and Gauss''s law → Conductors in electrostatics*.
+', solution_md = '**Answer: (A) the electric field is zero.**
 
-Whatever charge is given to the sphere stays on its surface, and the field inside stays zero.
+### The idea
+In a **conductor** the electrons are free to move. If there is an electric field inside the metal, it pushes the electrons, and they move. They stop only when there is **no** field left to push them. This takes an unbelievably short time. So once everything is at rest:
 
-**Answer: (A).** *(Our solution; GATE 1996 key not in the dump.)*
+- the field inside the metal is **zero**,
+- any extra charge sits on the **outer surface**, because equal charges push each other as far apart as they can.
+
+But this question is about the **hollow** space inside. There is no metal there. Why is the field zero there too?
+
+### Use Gauss''s law
+```formula
+$$\oint \vec E\cdot d\vec A = \frac{Q_{inside}}{\epsilon_0}$$
+The total field coming out of a closed surface depends only on the charge **inside** that surface.
+```
+
+1. Draw an imaginary ball inside the hollow space, with the same centre and any radius $r$ smaller than the sphere.
+2. How much charge is inside this ball? None. All the charge is on the outer surface of the metal.
+3. So the total field through the ball is 0.
+4. By symmetry the field, if there were any, would be the same at every point of the ball. A sum of equal things is zero only if each is zero.
+5. So $E = 0$ everywhere inside. Option **(A)**.
+
+![All the charge sits on the outer surface. Inside, the field is zero everywhere.](fig:sol-gate-1996-1-10)
+
+### Why not the others
+- **(C) changes with the charge given:** more charge makes the field **outside** stronger. Inside it stays zero, because the new charge also goes to the outer surface.
+- **(D) changes with the distance:** also true only **outside**, where $E = \dfrac{Q}{4\pi\epsilon_0r^2}$.
+- **(B) a non-zero constant:** the **potential** inside is constant and not zero, $V = \dfrac{Q}{4\pi\epsilon_0R}$. The field is the slope of the potential, and a constant has no slope. This mix-up of field and potential is the trap.
+
+```remember
+Inside a hollow conductor: field zero, potential constant. This is **electrostatic shielding** (Faraday cage). A car protects you from lightning in this way. (If a charge is placed **inside** the hollow space, there is a field in it. The question has no such charge.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1996-1-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3561,6 +3788,30 @@ Whatever charge is given to the sphere stays on its surface, and the field insid
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'electric field changes with the magnitude of the charge given to the conductor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'electric field changes with distance from the centre of the sphere', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1996-1-10', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 225">
+<circle cx="130.0" cy="112.0" r="84.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.35"/>
+<circle cx="130" cy="112" r="66" fill="var(--surface, #fff)" stroke="currentColor" stroke-width="1.4"/>
+<text x="223.0" y="112.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="210.5" y="65.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="176.5" y="31.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="130.0" y="19.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="83.5" y="31.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="49.5" y="65.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="37.0" y="112.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="49.5" y="158.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="83.5" y="192.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="130.0" y="205.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="176.5" y="192.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="210.5" y="158.5" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="130.0" cy="112.0" r="40.0" stroke="#2f6bff" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<text x="130.0" y="112.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">E = 0</text>
+<text x="245.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">all charge on the</text>
+<text x="245.0" y="79.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">outer surface</text>
+<text x="245.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">dashed ball: no charge</text>
+<text x="245.0" y="129.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">inside it, so no field</text>
+<text x="245.0" y="162.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">outside: E = Q/(4πε₀r²)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-gauss');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -3777,23 +4028,85 @@ Check the units: E is in V/m, so it must be V divided by a length.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a uniform electric field, field lines and equipotentials', 'In a uniform electric field, field lines and equipotentials
-', '**Idea used:** $\vec E = -\nabla V$, and a gradient is perpendicular to the surfaces of constant $V$ (see *Electric potential → Equipotential surfaces*).
+', '**Answer: (D) they are orthogonal** (they cross at 90°).
 
-This is true in every field, uniform or not.
+### The idea
+Think of a hill and its map.
+- **Contour lines** on the map join points of the same height. If you walk along one, you go neither up nor down.
+- A ball let go on the hill rolls straight **down**, along the steepest way. That way always crosses the contour lines at a right angle.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q18, the same question.
+In electricity:
+- **Equipotentials** join points of the same voltage. They are the contour lines.
+- **Field lines** show which way a positive charge is pushed. They are the paths of the ball, from high voltage to low voltage.
 
-**Answer: (D).** *(Our solution; GATE 1997 key not in the dump.)*
+So field lines cross equipotentials at 90°.
+
+### The proof
+1. Move a charge $q$ a small distance $dl$ **along** an equipotential.
+2. The voltage does not change, so the work done is zero: $W = q\,\Delta V = 0$.
+3. The work can also be written with the field: $W = qE\,dl\cos\theta$, where $\theta$ is the angle between the field and the direction of the movement.
+4. So $qE\,dl\cos\theta = 0$. But $q$, $E$ and $dl$ are not zero. So $\cos\theta = 0$.
+5. $\theta = 90°$. Option **(D)**.
+
+```formula
+$$\vec E = -\nabla V$$
+The field points in the direction in which the voltage falls **fastest**. The fastest fall is always at right angles to the lines of equal voltage.
+```
+
+![In a uniform field the field lines are straight and parallel, and the equipotentials cross them at right angles](fig:sol-gate-1997-1-13)
+
+In a **uniform** field (for example between two parallel plates) the picture is very simple: the field lines are straight and parallel, the equipotentials are flat sheets, and they cut each other like the lines of graph paper.
+
+### Why not the others
+- **(A) parallel:** then moving along an equipotential would mean moving along the field, and the voltage would change. That contradicts the word "equipotential". (The field lines are parallel to *each other* in a uniform field, and so are the equipotentials. That is where this trap comes from.)
+- **(B) 45°** and **(C) 30°:** any angle other than 90° would leave a part of the field along the equipotential, and that part would do work.
+
+```remember
+Always 90°, in **every** electrostatic field, uniform or not. The surface of a conductor is an equipotential, so field lines always leave it at a right angle.
+```
+
+**Asked before (APSC):** Assistant Engineer (PHE) 2024 Q18, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a uniform electric field, field lines and equipotentials'), stem_md = 'In a uniform electric field, field lines and equipotentials
-', solution_md = '**Idea used:** $\vec E = -\nabla V$, and a gradient is perpendicular to the surfaces of constant $V$ (see *Electric potential → Equipotential surfaces*).
+', solution_md = '**Answer: (D) they are orthogonal** (they cross at 90°).
 
-This is true in every field, uniform or not.
+### The idea
+Think of a hill and its map.
+- **Contour lines** on the map join points of the same height. If you walk along one, you go neither up nor down.
+- A ball let go on the hill rolls straight **down**, along the steepest way. That way always crosses the contour lines at a right angle.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q18, the same question.
+In electricity:
+- **Equipotentials** join points of the same voltage. They are the contour lines.
+- **Field lines** show which way a positive charge is pushed. They are the paths of the ball, from high voltage to low voltage.
 
-**Answer: (D).** *(Our solution; GATE 1997 key not in the dump.)*
+So field lines cross equipotentials at 90°.
+
+### The proof
+1. Move a charge $q$ a small distance $dl$ **along** an equipotential.
+2. The voltage does not change, so the work done is zero: $W = q\,\Delta V = 0$.
+3. The work can also be written with the field: $W = qE\,dl\cos\theta$, where $\theta$ is the angle between the field and the direction of the movement.
+4. So $qE\,dl\cos\theta = 0$. But $q$, $E$ and $dl$ are not zero. So $\cos\theta = 0$.
+5. $\theta = 90°$. Option **(D)**.
+
+```formula
+$$\vec E = -\nabla V$$
+The field points in the direction in which the voltage falls **fastest**. The fastest fall is always at right angles to the lines of equal voltage.
+```
+
+![In a uniform field the field lines are straight and parallel, and the equipotentials cross them at right angles](fig:sol-gate-1997-1-13)
+
+In a **uniform** field (for example between two parallel plates) the picture is very simple: the field lines are straight and parallel, the equipotentials are flat sheets, and they cut each other like the lines of graph paper.
+
+### Why not the others
+- **(A) parallel:** then moving along an equipotential would mean moving along the field, and the voltage would change. That contradicts the word "equipotential". (The field lines are parallel to *each other* in a uniform field, and so are the equipotentials. That is where this trap comes from.)
+- **(B) 45°** and **(C) 30°:** any angle other than 90° would leave a part of the field along the equipotential, and that part would do work.
+
+```remember
+Always 90°, in **every** electrostatic field, uniform or not. The surface of a conductor is an equipotential, so field lines always leave it at a right angle.
+```
+
+**Asked before (APSC):** Assistant Engineer (PHE) 2024 Q18, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.13', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3805,6 +4118,29 @@ This is true in every field, uniform or not.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'intersect at 30°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'are orthogonal', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1997-1-13', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 205">
+<rect x="40.0" y="25.0" width="12.0" height="130.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.5"/>
+<rect x="368.0" y="25.0" width="12.0" height="130.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.5"/>
+<text x="46.0" y="13.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="374.0" y="13.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<line x1="54.0" y1="40.0" x2="357.0" y2="40.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="366.0,40.0 357.0,44.0 357.0,36.0" fill="#e5484d"/>
+<line x1="54.0" y1="65.0" x2="357.0" y2="65.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="366.0,65.0 357.0,69.0 357.0,61.0" fill="#e5484d"/>
+<line x1="54.0" y1="90.0" x2="357.0" y2="90.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="366.0,90.0 357.0,94.0 357.0,86.0" fill="#e5484d"/>
+<line x1="54.0" y1="115.0" x2="357.0" y2="115.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="366.0,115.0 357.0,119.0 357.0,111.0" fill="#e5484d"/>
+<line x1="54.0" y1="140.0" x2="357.0" y2="140.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="366.0,140.0 357.0,144.1 357.0,135.9" fill="#e5484d"/>
+<line x1="110.0" y1="25.0" x2="110.0" y2="155.0" stroke="#2f6bff" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="176.0" y1="25.0" x2="176.0" y2="155.0" stroke="#2f6bff" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="242.0" y1="25.0" x2="242.0" y2="155.0" stroke="#2f6bff" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="308.0" y1="25.0" x2="308.0" y2="155.0" stroke="#2f6bff" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="110.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">80 V</text>
+<text x="176.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">60 V</text>
+<text x="242.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">40 V</text>
+<text x="308.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">20 V</text>
+<polyline points="176.0,100.0 186.0,100.0 186.0,90.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="130.0" y="193.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">red: field lines</text>
+<text x="300.0" y="193.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">blue: equipotentials</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-potential');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';

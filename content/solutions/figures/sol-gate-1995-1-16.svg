@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" viewBox="0 0 350 200">
+<line x1="20.0" y1="50.0" x2="60.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="60.0,50.0 65.8,56.0 71.7,44.0 77.5,56.0 83.3,44.0 89.2,56.0 95.0,44.0 100.8,56.0 106.7,44.0 112.5,56.0 118.3,44.0 124.2,56.0 130.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="130.0" y1="50.0" x2="210.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="210.0,50.0 215.8,56.0 221.7,44.0 227.5,56.0 233.3,44.0 239.2,56.0 245.0,44.0 250.8,56.0 256.7,44.0 262.5,56.0 268.3,44.0 274.2,56.0 280.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="280.0" y1="50.0" x2="330.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="95.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Rc1</text>
+<text x="245.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Rc2</text>
+<circle cx="150.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="150.0" y1="50.0" x2="150.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="150.0,75.0 156.0,79.2 144.0,83.3 156.0,87.5 144.0,91.7 156.0,95.8 144.0,100.0 156.0,104.2 144.0,108.3 156.0,112.5 144.0,116.7 156.0,120.8 150.0,125.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="125.0" x2="150.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="162.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Ri1</text>
+<circle cx="300.0" cy="50.0" r="3" fill="currentColor"/>
+<line x1="300.0" y1="50.0" x2="300.0" y2="75.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="300.0,75.0 306.0,79.2 294.0,83.3 306.0,87.5 294.0,91.7 306.0,95.8 294.0,100.0 306.0,104.2 294.0,108.3 306.0,112.5 294.0,116.7 306.0,120.8 300.0,125.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="300.0" y1="125.0" x2="300.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="312.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Ri2</text>
+<line x1="20.0" y1="150.0" x2="330.0" y2="150.0" stroke="#8a8f98" stroke-width="3"/>
+<text x="175.0" y="170.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sheath (earth)</text>
+<text x="175.0" y="14.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">current goes along the core: resistances add</text>
+<text x="175.0" y="190.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">leakage goes down through each cable side by side: parallel</text>
+</svg>

@@ -152,7 +152,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                   SELECT DISTINCT ON (a.question_id) a.question_id, a.is_correct FROM attempt a
                   WHERE a.user_id = :uid ORDER BY a.question_id, a.attempted_at DESC, a.id DESC),
                 opts AS (SELECT question_id, count(*) AS n FROM question_option GROUP BY question_id),
-                figs AS (SELECT DISTINCT question_id FROM figure WHERE question_id IS NOT NULL)
+                figs AS (SELECT DISTINCT question_id FROM figure WHERE question_id IS NOT NULL AND storage_key NOT LIKE 'sol-%')
                 SELECT p.id, sb.slug AS subject, p.topic_id, src.gate_year, src.apgcl2023, src.other_apsc,
                        coalesce(ta.papers, 0) AS topic_papers, coalesce(ta.apgcl, 0) AS topic_apgcl, coalesce(ta.most, 0) AS topic_most,
                        coalesce(p.difficulty, 2)::int AS difficulty, length(p.stem_md) AS stem_length,

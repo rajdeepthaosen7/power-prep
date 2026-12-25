@@ -38,6 +38,25 @@ def figure_keys(md):
     return re.findall(r"\(fig:([a-z0-9-]+)\)", md or "")
 
 
+SOLUTIONS = os.path.join(ROOT, "content", "solutions")
+
+
+def solution_of(key, short):
+    """The full solution content/solutions/<key>.md when it is written, else the short one of the question file."""
+    f = os.path.join(SOLUTIONS, key + ".md")
+    if not os.path.exists(f):
+        return short.strip() + "\n"
+    md = open(f, encoding="utf-8").read().strip() + "\n"
+    assert "$" + "{" not in md, "Flyway placeholder in " + f
+    return md
+
+
+def figure_svg(fk, figures_dir):
+    """A figure of a question; those of the full solutions (sol-...) lie beside them, in content/solutions/figures."""
+    d = os.path.join(SOLUTIONS, "figures") if fk.startswith("sol-") else figures_dir
+    return open(os.path.join(d, fk + ".svg"), encoding="utf-8").read()
+
+
 def summary_of(stem):
     s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", stem)
     s = re.sub(r"[*_`#>]", "", s)
@@ -231,7 +250,7 @@ def main(subject):
             assert typ == "MSQ", "mcq_options are only for MSQ questions: " + key
             assert len(mcq_opts) == 4 and sum(bool(o.get("correct")) for o in mcq_opts) == 1, "MSQ mcq_options need 4 with one correct: " + key
             assert [o["label"] for o in mcq_opts] == ["A", "B", "C", "D"], "MSQ mcq_options are labelled A-D: " + key
-        stem, sol = it["stem"].strip() + "\n", it["solution"].strip() + "\n"
+        stem, sol = it["stem"].strip() + "\n", solution_of(key, it["solution"])
         # the one-line summary keeps its stored text; a `summary` written on the question replaces it
         summary = q(it["summary"]) if it.get("summary") else f"COALESCE(NULLIF(summary, ''), {q(summary_of(stem))})"
         pairs = ", ".join(f"({q(s['code'])}, {q(str(s['q']))})" for s in it["sources"]) or "(NULL, NULL)"
@@ -286,7 +305,7 @@ def main(subject):
                 if fk not in fkeys:
                     fkeys.append(fk)
         for n, fk in enumerate(fkeys, 1):
-            svg = open(os.path.join(it["_dir"], "figures", fk + ".svg"), encoding="utf-8").read()
+            svg = figure_svg(fk, os.path.join(it["_dir"], "figures"))
             blk.append(f"  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, {q(fk)}, {q(svg)}, {n}) "
                        f"ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, "
                        f"svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;")

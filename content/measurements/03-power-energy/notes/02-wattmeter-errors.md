@@ -1,19 +1,24 @@
+The wattmeter of the last lesson was perfect. A real one takes a little power for its own coils, and its pressure coil is not a pure resistance. Both faults are small. But at low power factor the thing we want to measure is small too, and then a small fault is a big error. This lesson takes the faults one at a time, with the cure for each.
+
 ## Two ways to connect a wattmeter
 
-The current coil must be in series with the load and the pressure coil across it. But the PC can be joined on either side of the CC, and each way adds the power loss of one coil to the reading.
+The CC goes in series and the PC goes across. But across what? The PC can be joined **before** the CC or **after** it, and each choice makes the meter count one of its own coils.
 
-```formula
-| Connection | The meter also reads | Use when |
-|---|---|---|
-| PC on the **supply side** of the CC (PC across CC + load) | the loss in the **current coil**, $I^2R_{CC}$ | load current is **small** (high-impedance load) |
-| PC on the **load side** of the CC (PC across load only) | the loss in the **pressure coil**, $V^2/R_{PC}$ | load current is **large** (low-impedance load) |
-```
+![The two connections and the extra loss each one reads](fig:me3-pc-sides)
 
-Why: in the supply-side connection, the PC voltage includes the small drop across the CC, so the meter reads load power + CC loss. In the load-side connection, the CC current includes the PC current, so the meter reads load power + PC loss. Choose the connection whose extra loss is smaller.
+**PC on the supply side.** The PC sees the load voltage **plus** the small drop in the CC. So the meter reads load power plus the loss in the **current coil**, $I^2R_{CC}$.
+
+**PC on the load side.** The PC sees the exact load voltage. But now the CC carries the load current **plus** the small PC current. So the meter reads load power plus the loss in the **pressure coil**, $V^2/R_{PC}$.
+
+Which is better? The one with the smaller extra loss. If the load takes a **small current** (high impedance), $I^2R_{CC}$ is tiny, so use the supply side. If the load takes a **large current** (low impedance), $I^2R_{CC}$ is big, so use the load side.
 
 ```remember
-- High load impedance (small current) → $I^2R_{CC}$ is tiny → PC on the **supply side**.
-- Low load impedance (large current) → $V^2/R_{PC}$ is smaller → PC on the **load side**.
+| PC connected | Also reads | Use for |
+|---|---|---|
+| on the **supply side** of the CC | CC loss $I^2R_{CC}$ | small current, **high** load impedance |
+| on the **load side** of the CC | PC loss $V^2/R_{PC}$ | large current, **low** load impedance |
+
+Either way the meter reads a little **high**.
 ```
 
 ```example Size of the connection error
@@ -33,29 +38,30 @@ The meter reads **0.2 % more**. (Load side would add $200^2/1000 = 40$ W, i.e. 1
 
 ### Compensated wattmeter
 
-To remove the PC-current error of the load-side connection, a **compensating coil** is wound together with the current coil, carrying the **pressure-coil current** in the **opposite** direction. Its field cancels the field of the PC current that flows through the CC, so the meter reads the load power alone.
+The load-side error comes from one thing: the PC current passing through the CC. So wind a second, thin coil right on top of the current coil, and send the **PC current** through it in the **opposite** direction. The extra field and its copy cancel, and the meter reads the load alone. This is the **compensating coil**.
 
 ```remember
-The compensating coil of a (low power factor) wattmeter compensates the effect of the **pressure-coil current**, not the impedance of the current coil.
+The compensating coil cancels the effect of the **pressure-coil current** (the voltage coil circuit). It does not compensate the current coil's impedance.
 ```
 
 ## The pressure-coil inductance error
 
-The PC circuit has resistance $R_p$ and a small inductance $L_p$, so its current lags the voltage by a small angle
+The PC still has a small inductance, so its current lags the voltage by a small angle $\beta$. See what that does.
 
-$$\beta = \tan^{-1}\frac{\omega L_p}{R_p}$$
+![The pressure-coil current lags V, so its angle to I is smaller than φ](fig:me3-pc-phasor)
 
-The meter then reads $VI\cos(\phi - \beta)\cos\beta$ instead of $VI\cos\phi$ (lagging load).
+The meter multiplies with the PC's current, not with $V$ itself. For a **lagging** load, the load current is behind $V$ by $\phi$. The PC current is also a little behind $V$, so the angle between the two is only $\phi - \beta$. A smaller angle has a bigger cosine, so the meter reads **high**. For a leading load it reads low.
+
+How big is the error? Compare $\cos(\phi - \beta)$ with $\cos\phi$:
+$$\cos(\phi - \beta) = \cos\phi\cos\beta + \sin\phi\sin\beta$$
+Divide by $\cos\phi$, and use $\cos\beta \approx 1$ for a small angle. What is left over is $\tan\phi\tan\beta$.
 
 ```formula
-$$\text{Error fraction} \approx \tan\phi\,\tan\beta$$
+$$\beta = \tan^{-1}\frac{\omega L_p}{R_p}, \qquad \text{error (as a fraction of the true power)} \approx \tan\phi\,\tan\beta$$
+- Lagging load: reads **high**. Leading load: reads **low**.
 ```
 
-```remember
-- $\tan\phi$ is small at unity pf but **very large at low pf** ($\phi$ near 90°). So the error is serious at **low power factor**.
-- The cause: the voltage across and current through the **pressure coil are not in phase**.
-- Cure: a small **capacitor across part of the series resistance** makes the PC circuit purely resistive.
-```
+At unity pf, $\tan\phi = 0$ and there is no error. At pf 0.1, $\tan\phi$ is about 10, and the same small $\beta$ hurts ten times more than at pf 0.707. So the error is **higher at low power factor**.
 
 ```example Why low pf is bad
 :::given
@@ -70,12 +76,21 @@ $10\times0.0087 = 0.087$
 No error at unity pf, but **8.7 %** at pf 0.1.
 ```
 
+**Cure:** a small capacitor across part of the series resistance. Its lead cancels the coil's lag, and the PC circuit behaves like a pure resistance.
+
+```remember
+The error at low pf comes because the voltage across and the current through the **pressure coil are not in phase**. Higher at **lower** pf. Cure: capacitor across part of the series resistor.
+```
+
 ## Low power factor (LPF) wattmeter
 
-In no-load tests of transformers and motors, the power factor is very low (0.1–0.3). An ordinary wattmeter would deflect only a little (current and voltage at rated value but power small) and with large errors. An **LPF wattmeter** is made for this:
-- the PC has **low resistance**, so it takes more current and gives full-scale deflection at low pf;
-- it is **compensated** for PC current and for PC inductance;
-- it is marked with a **rated pf** (e.g. 0.2): full scale = $V\times I\times\text{rated pf}$.
+Test a transformer on no load. It takes full voltage and some current, but the pf is about 0.1 to 0.2, so the power is tiny. An ordinary wattmeter has two troubles here: the pointer hardly moves, and the pf error is at its worst. So a special meter is made:
+
+- its PC has **lower resistance**, so it carries more current and gives more push for the same power;
+- it has the **compensating coil** and the **capacitor** described above;
+- it has weaker springs, and its scale is marked for a low rated pf, such as 0.2.
+
+One division of the scale is then worth less than on an ordinary wattmeter:
 
 ```formula
 $$\text{Multiplying factor} = \frac{V_{range}\times I_{range}\times\text{rated pf}}{\text{full-scale divisions}}$$
@@ -96,37 +111,28 @@ $300/150 = 2$
 
 ## Calibration and phantom loading
 
-A wattmeter is calibrated against a **DC potentiometer** (very accurate). Feeding a real load at rated current and voltage would waste a lot of power. **Phantom (fictitious) loading** avoids this:
-- the **current coil** is fed from a separate **low-voltage, high-current** source;
-- the **pressure coil** is fed from a separate **normal-voltage, low-current** source.
+To check a 250 V, 100 A wattmeter you need 250 V on one coil and 100 A in the other. With a real load that is 25 kW, wasted as heat for an hour. But look at the meter again: its two coils are separate. Nobody says they must be fed from the **same** source.
 
-The meter "sees" rated $V$ and rated $I$, but the total power drawn from the sources is small (only the coil losses).
+So feed the current coil from a **low-voltage** supply that can push 100 A through its tiny resistance, and feed the pressure coil from a normal 250 V supply that gives only milliamperes. The meter "feels" 25 kW, but the two sources together give only a few watts. The load is a ghost, so this is called **phantom loading** (or fictitious loading). The exact values are measured with a dc **potentiometer** (chapter 2).
 
 ```remember
-Phantom loading is used because **the power consumed during calibration is very small**.
+Phantom loading: CC and PC fed from **separate** sources. Used because **very little power is consumed** during calibration.
 ```
 
 ## Accuracy
 
+Read the maker's promise carefully, because two different promises look alike.
+
 ```remember
-- "±1 % of **true value**" → the band scales with the reading. True 1250 W → ±12.5 W → **1237.5 W to 1262.5 W**.
-- "±1 % of **full scale**" → a fixed number of watts at every reading, so the **percentage** error grows at low readings. Always use a meter near full scale.
+- "±1 % of **true value**": the band moves with the reading. True 1250 W: ±12.5 W, so **1237.5 W to 1262.5 W**.
+- "±1 % of **full scale**": the same watts at every reading, so the percentage error grows at low readings.
 ```
 
 ## How the exam asks it
 
-```remember
-- PC on supply side → reads + CC loss; for small current (high-Z load).
-- PC on load side → reads + PC loss; for large current (low-Z load).
-- Compensating coil cancels the PC-current error.
-- PC inductance error ≈ $\tan\phi\tan\beta$: large at low pf.
-- LPF wattmeter: low-R PC, compensated; MF $= VI\cdot pf_{rated}/\text{divisions}$.
-- Phantom loading: separate sources for CC and PC; very little power used.
-```
-
-```watchout
-- High load impedance → supply side (not load side).
-- "% of true value" vs "% of full scale" give different bands.
-```
+- PC on the supply side: high load impedance; adds $I^2R_{CC}$.
+- PC on the load side: low load impedance; adds $V^2/R_{PC}$.
+- PC inductance: error $\approx \tan\phi\tan\beta$, larger at low pf, reads high on lagging loads.
+- Compensating coil: for the pressure-coil current. Phantom loading: to save power.
 
 **Typical GATE-style question:** In a wattmeter, the error caused by pressure-coil inductance makes it read (A) low on lagging pf loads (B) high on lagging pf loads (C) correctly at all pf (D) zero at unity pf. Answer: (B)

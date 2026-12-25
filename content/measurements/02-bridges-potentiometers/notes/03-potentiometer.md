@@ -1,24 +1,29 @@
+Put a voltmeter across an old torch cell. It may show 1.3 V though the cell's true emf is 1.5 V. The voltmeter is not lying. To move its needle it took a current from the cell, and that current lost some volts inside the cell's own resistance. To see the true emf you must take **no current at all**. But how can a meter read anything without current? Use the bridge idea again: do not read, **balance**.
+
 ## The DC potentiometer
 
-A **potentiometer** measures an unknown emf by **balancing** it against a known voltage drop along a uniform resistance wire (the slide wire). It is a **null** instrument.
+Imagine two tanks of water joined by a pipe. If the levels are equal, no water flows in the pipe. So you can find the unknown level by raising a **known** level until the flow stops. A potentiometer does this with voltage.
 
-How it works:
-1. A steady **working battery** drives a constant current through the slide wire, so the drop per unit length is uniform (volts per mm).
-2. The unknown emf is connected, through a galvanometer, between one end of the wire and a sliding contact.
-3. The slider is moved until the galvanometer reads **zero**. At that point the unknown emf equals the drop across the length of wire up to the slider.
+![The dc potentiometer](fig:me2-pot)
+
+1. A **working battery** sends a steady current through a uniform wire. The voltage falls evenly along the wire, so many millivolts for each millimetre. The wire is now a "ruler" marked in volts.
+2. The unknown emf is joined to one end of the wire and, through a galvanometer, to a **slider**.
+3. Move the slider. If the wire's voltage at that point is lower than the emf, current flows one way; if higher, the other way. At one point G reads **zero**.
+4. There, the drop over the length $l$ equals the unknown emf exactly.
+
+At that moment no current leaves the unknown cell. So nothing is lost inside it, and we find its true **emf**. The potentiometer behaves like a voltmeter of **infinite resistance**.
 
 ```remember
-At balance **no current** is drawn from the unknown source, so its internal resistance causes no error: the potentiometer measures the true **emf**, not a terminal voltage. That is its great advantage over a voltmeter.
+- A potentiometer is a **null** instrument. Basically it **compares two voltages**.
+- At balance it takes **no current** from the source, so it measures the true **emf**.
 ```
-
-![The potentiometer: the unknown emf is balanced against the drop along a uniform wire](fig:me2-pot)
 
 ## Standardization
 
-Before use, the drop per unit length is set accurately using a **standard cell** (Weston cadmium cell, 1.0186 V) of known emf:
+The ruler must first be given its marks. For that we use a **standard cell**, whose emf is known exactly (the Weston cadmium cell, 1.0186 V). Balance the standard cell first and note its length $l_1$. Then balance the unknown and note $l_2$. The volts per millimetre are the same both times:
 
 ```formula
-$$\frac{E_1}{E_2} = \frac{l_1}{l_2} \qquad\text{(emf ∝ balancing length)}$$
+$$\frac{E_1}{E_2} = \frac{l_1}{l_2}$$
 ```
 
 ```example Test cell emf
@@ -34,45 +39,49 @@ $1.337$ V
 About 1.34 V. (The slide-wire length and 2 V range do not enter.)
 ```
 
+The working battery slowly runs down, so the check with the standard cell is repeated from time to time.
+
 ## Sources of error and their cures
 
+When the balance is perfect, even a few microvolts matter. And there is a hidden source of microvolts. Wherever two different metals touch, for example at the copper leads and the slider, a small voltage appears if one joint is warmer. This is a **stray thermal emf**.
+
+How do you remove something you cannot see? Reverse **both** the supply and the unknown, and balance again. The two wanted voltages have changed sign, but the thermal emf depends only on temperature, so it has **not** changed sign. In one reading it added and in the other it subtracted. Take the **average** and it is gone.
+
 ```remember
-- **Stray thermal emfs** (thermocouple effects where different metals meet): take a second reading with the polarities of the supply and the unknown **reversed**, and average. Thermal emfs do not reverse, so they cancel.
-- **Drift of the working current**: re-standardize often against the standard cell.
-- Non-uniform slide wire: calibrate.
+Take a second reading with the **polarities reversed** and average: this removes **stray thermal emfs**. (Not ripple, not stray magnetic fields.)
 ```
 
 ## Uses of the DC potentiometer
 
+Once you can measure a voltage very exactly, you can measure almost everything else.
+
+- **A voltmeter** is calibrated by comparing it directly. High voltages are first cut down in a known ratio by a **volt-ratio box**.
+- **A current** is passed through a standard resistance, and the drop is measured.
+- **A resistance** is found with great precision: put it in series with a standard resistance, so that both carry the **same** current, and compare the two drops. Then $R = S \times V_R/V_S$. No current goes into the potentiometer leads, so lead resistance does no harm, even for very low resistances.
+- **A wattmeter** is calibrated with it, using phantom loading (chapter 3).
+
 ```remember
-- Measuring emf precisely; calibrating voltmeters (with a volt-ratio box for high voltages).
-- Calibrating ammeters (measure the drop across a standard resistance).
-- **Precision measurement of resistance**: compare the drops across the unknown and a standard resistance carrying the same current.
-- Calibrating wattmeters (Power and energy, topic 2).
+**Precision** measurement of resistance: the **potentiometer method**.
 ```
 
 ## AC potentiometers
 
-```formula
-| Type | Reads |
-|---|---|
-| **Polar** (Drysdale) | magnitude and phase angle of the unknown voltage |
-| **Coordinate** (Gall) | in-phase and quadrature components |
+On ac, two voltages can be equal in size and still not cancel, if they are out of step. So an ac potentiometer must balance **size and phase**, just like an ac bridge. There are two ways to describe an arrow on paper, and there are two instruments.
+
+```remember
+| Type | Gives | Like |
+|---|---|---|
+| **Polar** (Drysdale) | magnitude and angle | length and direction; uses a phase shifter |
+| **Coordinate** (Gall) | in-phase and quadrature parts | $x$ and $y$; uses two slide wires |
 ```
 
-They must be standardized with a **transfer instrument** (an electrodynamometer or thermal instrument, which reads the same on AC and DC), because there is no AC standard cell.
+And there is one more difficulty: there is no standard cell for ac. So the working current is set on dc with a standard cell, read on a **dynamometer** ammeter, and then the same reading is set on ac. A dynamometer reads the same on both, so it is the **transfer instrument** (chapter 1, lesson 6).
 
 ## How the exam asks it
 
-```remember
-- Potentiometer = null method; draws no current from the unknown at balance → measures true emf.
-- $E_1/E_2 = l_1/l_2$; standardize with a standard cell.
-- Reverse and average → cancels thermal emfs.
-- Precision resistance measurement → potentiometer method.
-```
-
-```watchout
-- Megger, ammeter and voltmeter are deflection instruments; potentiometers and bridges are null methods.
-```
+- Potentiometer: null type; compares two voltages; takes no current at balance.
+- $E_1/E_2 = l_1/l_2$. The wire's total length and the 2 V range do not matter.
+- Reverse and average: thermal emfs. Precision resistance: potentiometer method.
+- **Not** a null method: the megger. Null methods: dc and ac potentiometers, Kelvin and Wheatstone bridges.
 
 **Typical GATE-style question:** A dc potentiometer is preferred for measuring emf because at balance (A) it draws maximum current (B) it draws no current from the source being measured (C) its wire has no resistance (D) it needs no standard cell. Answer: (B)

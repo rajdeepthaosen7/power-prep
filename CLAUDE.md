@@ -137,6 +137,9 @@ included (lessons `gs-*`; numbered `GA1`-`GA10` where the paper numbers them apa
   `\find{}` orange, `\fx{}` purple, `\ans{}` green. Colours keep these meanings everywhere; labels carry the meaning too.
 - Never use a symbol before defining it (name, meaning in plain words, unit, one small number example). Owner, 26 Nov 2026:
   "you use J but never mention J as current density".
+- **Full solutions** (owner, 25 Dec 2026: "thorough solution of each question ... explain the concept on the analysis itself, not short
+  but thorough"): `content/solutions/<key>.md` replaces the short `solution` of a question. Shape, pictures (`sol-` prefix) and build:
+  `content/solutions/README.md`. Mock questions, above all the wrong ones, get one after each mock.
 - Goal: the reader can solve every probable question from the source pools: GATE EE 1-mark (+ easy 2-mark), GATE EC (Signals/Digital/Analog), ESE EE prelims, J.B. Gupta-type objective banks, and APSC 2023 PYQs.
 - Answers: mark each as verified (official key) or unverified (solved by us) until confirmed.
 - Textbook/bank questions are rewritten with new values (public portal). Exam PYQs keep original wording.

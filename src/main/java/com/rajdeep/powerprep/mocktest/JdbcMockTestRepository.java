@@ -156,12 +156,12 @@ class JdbcMockTestRepository implements MockTestRepository {
     }
 
     @Override
-    public Map<String, String> figuresOf(int testId) {
+    public Map<String, String> figuresOf(int testId, boolean withSolutions) {
         Map<String, String> out = new LinkedHashMap<>();
         jdbc.sql("""
                 SELECT f.storage_key, f.svg FROM figure f JOIN test_question tq ON tq.question_id = f.question_id
-                WHERE tq.test_id = :id AND f.svg IS NOT NULL""")
-            .param("id", testId).query(rs -> { out.put(rs.getString(1), rs.getString(2)); });
+                WHERE tq.test_id = :id AND f.svg IS NOT NULL AND (:solutions OR f.storage_key NOT LIKE 'sol-%')""")
+            .param("id", testId).param("solutions", withSolutions).query(rs -> { out.put(rs.getString(1), rs.getString(2)); });
         return out;
     }
 

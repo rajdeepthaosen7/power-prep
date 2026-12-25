@@ -1,24 +1,27 @@
-A 132 kV line carrying 800 A would melt any ordinary meter and kill anyone reading it. So we put a small transformer around the line that hands the meter a safe copy of the current: 800 A in the line becomes 5 A in the meter circuit, in the same shape and phase. Read the meter, multiply by the ratio, and you know the line current. That little transformer is the current transformer, and its one golden rule (never open its secondary) comes up again and again in exams.
+A 132 kV line carries 800 A. Put an ordinary ammeter in it and two things go wrong: the meter would have to be as thick as the line, and anyone who touched it would die. In chapter 1 we used a shunt for large currents. But a shunt is joined **to** the line, so it is at 132 kV as well. We need something that copies the current without touching the line. A transformer does exactly that: its two windings are joined only by flux.
 
 ## Why instrument transformers?
 
-Ordinary meters and relays cannot be connected directly to a 132 kV line carrying 1000 A. **Instrument transformers** scale the current and voltage down to standard, safe values and **isolate** the meters from the high voltage.
+An **instrument transformer** hands the meter a small, safe copy, in the same shape and step, and keeps the high voltage on its own side. Two kinds are needed, one for each thing we measure.
 
 ```definition
-- **Current transformer (CT):** steps a large current down to **5 A or 1 A**. Primary in **series** with the line.
-- **Potential (voltage) transformer (PT/VT):** steps a high voltage down to **110 V** (line). Primary in **parallel** (across the line).
+- **Current transformer (CT):** brings a large current down to **5 A or 1 A**. Its primary is in **series** with the line.
+- **Potential (voltage) transformer (PT or VT):** brings a high voltage down to **110 V**. Its primary is **across** the line.
 ```
 
-Advantages: one standard meter range serves all systems; meters and operators are isolated from HV; meters can be placed far away (low-current leads).
+There is a bonus. Every meter and relay can now be made for the same 5 A and 110 V, whatever the line is, and can sit in a control room far away. (A CT, like every transformer, does not pass dc.)
 
 ## Construction and working of a CT
 
-The primary has very few turns (often a single bar or the line conductor itself passing through a ring core — a **bar-type** CT). The secondary has many turns and feeds a low-impedance **burden** (ammeter coils, relay coils, wattmeter current coils).
+![A bar-type current transformer](fig:me4-ct)
+
+The primary needs very few turns. Often it is just **one**: the line itself passes through a ring core. This is the **bar type**. The secondary has many turns, and it feeds a very small impedance, such as an ammeter. Whatever is connected to the secondary is called the **burden**.
+
+In a transformer the ampere-turns of the two windings (almost) balance:
 
 ```formula
-Ideal relation: $$N_1I_1 = N_2I_2 \ \Rightarrow\ \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
-**Nominal ratio** $K_n = \dfrac{\text{rated } I_1}{\text{rated } I_2}$ (e.g. 100/5 = 20).
-Line current = meter reading × $K_n$.
+$$N_1I_1 = N_2I_2 \ \Rightarrow\ \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+**Nominal ratio** $K_n = \dfrac{\text{rated } I_1}{\text{rated } I_2}$ (100/5 = 20). Line current = reading × $K_n$.
 ```
 
 ```example Reading a CT-connected ammeter
@@ -34,32 +37,38 @@ $50$ A
 **50 A.**
 ```
 
-![A bar-primary CT: the line is the single primary turn; the secondary feeds the ammeter](fig:me4-ct)
-
 ## A CT is different from a power transformer
 
+Who decides the primary current? In a power transformer it is the **load on the secondary**: switch on more lamps and the primary takes more. In a CT it is the **line**. The factory at the end of the line takes 800 A, and those 800 A pass through the CT whether its secondary likes it or not. The little ammeter cannot change what a whole factory draws.
+
+So the primary ampere-turns are **fixed from outside**. The secondary sends back almost the same ampere-turns in the opposite direction, and only a very small difference is left to magnetise the core. The flux stays small.
+
 ```remember
-- In a power transformer, the **secondary load** decides the primary current.
-- In a CT, the **primary current is fixed by the line load**, whatever is connected to the secondary. So the primary mmf is (almost) not affected by the secondary terminal conditions.
-- The secondary mmf normally **opposes and cancels** almost all of the primary mmf, so the core flux is small.
+- The primary current of a CT is set by the **line (load) current**, not by the burden. Its primary mmf is **least affected by the secondary** of all transformers.
+- Normally the secondary mmf cancels almost all of the primary mmf, so the core flux is small. The secondary works almost **short-circuited**.
 ```
 
 ## Never open the secondary of a CT
 
+Now remove the ammeter without thinking. The secondary is open, so its current is zero, and it cancels nothing. But the line still forces its full ampere-turns through the core.
+
+![What is left to magnetise the core](fig:me4-ct-open)
+
+In a power transformer the primary current would simply drop. Here it cannot. **All** of the primary ampere-turns now magnetise the core. The flux shoots up until the iron **saturates**, and the many secondary turns turn this fast-changing flux into **thousands of volts** at the open ends.
+
 ```watchout
-If the secondary is opened while primary current flows, there is no secondary mmf to cancel the primary mmf. The whole primary ampere-turns now magnetise the core:
-- the flux rises enormously and the core **saturates** → large core loss and overheating;
-- a **dangerously high voltage** is induced in the many-turn secondary → shock hazard and insulation failure;
-- the core may be left with residual magnetism, spoiling its accuracy.
-So the secondary must always be **short-circuited** (shorting link) before removing a meter.
+CT secondary open while the line carries current:
+- a **very high voltage** appears at the secondary: danger to life and insulation;
+- the core saturates and overheats, and it may stay magnetised, which spoils its accuracy.
+
+So **short-circuit** the secondary with its shorting link **before** you remove a meter.
 ```
 
 ## Burden
 
-```definition
-**Burden:** the load on the secondary, given in **VA** at rated secondary current (or as an impedance in ohms).
-$$\text{VA} = I_2^2Z_{burden}$$
-```
+A CT is a small thing and can feed only a small load. The limit is written as volt-amperes at rated secondary current.
+
+$$\text{VA} = I_2^2\,Z_{\text{burden}}$$
 
 ```example CT output during a fault
 :::given
@@ -76,28 +85,49 @@ $100$ VA
 
 ## Errors of a CT
 
-Part of the primary mmf is used to magnetise the core and supply core loss (the exciting current $I_0$). So the actual ratio differs from the turns ratio, and $I_2$ is not exactly 180° from $I_1$.
+The core needs a little for itself. Before any current is copied, some of the primary ampere-turns are spent on magnetising the core and feeding its losses. So the secondary gets a little **less** than its share, and because the magnetising part is out of step, the copy is also turned by a small **angle**.
+
+![Where the two errors come from](fig:me4-ct-error)
+
+That is all the "theory of CT errors": one right-angled triangle.
+
+- The secondary is too **small**: this is the **ratio error**. It spoils an ammeter reading.
+- The secondary is **turned**: this is the **phase angle error**. An ammeter does not notice it, but a **wattmeter** does, because it depends on the angle.
 
 ```formula
-- **Ratio error** $= \dfrac{K_n - R}{R}\times100\%$, where $R$ = actual ratio $I_1/I_2$.
-- **Phase angle error** $\theta$: angle between the primary current and the **reversed** secondary current.
-Approximately (with $\delta$ = secondary power-factor angle, $\alpha$ = angle of $I_0$ components):
-$$R \approx n + \frac{I_e\sin(\delta + \alpha)}{I_2}, \qquad \theta \approx \frac{180}{\pi}\cdot\frac{I_e\cos(\delta + \alpha)}{nI_2}$$
+- **Ratio error** $= \dfrac{K_n - R}{R}\times100\%$, with $R$ = actual ratio $I_1/I_2$.
+- **Phase angle error** $\theta$: angle between $I_1$ and the reversed $I_2$. Resistive burden: $\tan\theta = \dfrac{\text{magnetising AT}}{\text{secondary AT}}$.
 ```
+
+```example Both errors from one triangle
+A 500/5 A bar-primary CT feeds 5 A into a purely resistive burden. The core needs 250 ampere-turns to magnetise it. Find the ratio error.
+:::given $\given{K_n = 100}$, so 100 secondary turns; $\given{5}$ A; magnetising $\given{250}$ AT
+:::find ratio error
+:::step Secondary ampere-turns.
+$100 \times 5 = 500$
+:::step Primary ampere-turns: the two are at right angles.
+$\sqrt{500^2 + 250^2} = \sqrt{312\,500} \approx 559$
+:::step The primary has one turn, so the line current is 559 A. Actual ratio.
+$R = 559/5 = 111.8$
+:::step Ratio error.
+$(100 - 111.8)/111.8 = -0.1056$
+:::answer $\ans{-10.56\%}$
+A real CT has a far better core. The big number is only to make the triangle easy to see. The phase error here is $\tan^{-1}(250/500) = 26.6°$.
+```
+
+**How to make the errors small?** Look at the triangle and shrink its short side. Use a core of high permeability and low loss. Keep the burden small, because then less voltage, and so less flux, is needed. There is also a sly trick called **turns compensation**: wind **one or two turns less** on the secondary. The secondary current rises a little and makes up for what the core took. If a 200-turn CT has a ratio error of −0.5 %, removing one turn (which is 0.5 %) brings it to 0. The phase error does not change.
 
 ```remember
-To reduce CT errors: high-permeability, low-loss core (to cut exciting current), small burden, short leads, and slight **turns compensation** (one or two turns fewer on the secondary).
+CT errors come from the **exciting current** of the core. Smaller with a good core, low burden and **turns compensation** (one or two secondary turns fewer; corrects the ratio, not the angle).
 ```
 
-Measuring CTs must be accurate at normal currents; **protection CTs** must not saturate at many times rated current (they have a high accuracy-limit factor).
+A **measuring** CT must be exact at normal current. A **protection** CT must not saturate even at 10 or 20 times the rated current, or the relay would never see the fault.
 
 ## How the exam asks it
 
-```remember
-- CT: primary in **series**, secondary rated **5 A or 1 A**, works nearly **short-circuited**.
-- **Never open** a CT secondary on load: core saturates, very high voltage appears.
-- Line current = reading × nominal ratio; ratio error and phase angle error come from the exciting current.
-- Errors go down with a low burden and a good core; **turns compensation** removes a turn or two from the secondary.
-```
+- 100 : 5 CT, ammeter 2.5 A: line current $= 2.5 \times 100/5 = 50$ A.
+- Open secondary: very high voltage, saturated core.
+- Primary current fixed by the line. Primary in series, rated secondary 5 A or 1 A.
+- VA $= I_2^2Z$, with the fault current if asked.
 
 **Typical GATE-style question:** The secondary of a current transformer is open-circuited while primary current flows. The result is (A) zero secondary voltage (B) very high voltage across the secondary and core saturation (C) no effect (D) the primary current falls to zero. Answer: (B)

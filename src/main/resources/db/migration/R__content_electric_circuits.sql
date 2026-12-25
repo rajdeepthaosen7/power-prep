@@ -34849,27 +34849,83 @@ The Thevenin''s equivalent voltage source and resistance across terminals A and 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Thevenin''s equivalent of a circuit operating at $\omega = 5$ rad/s has $V{oc} = 3.71\angle-15.9^\circ$ V and $Z0 = 2.38 - j0.667\ \Omega$. At this...', 'The Thevenin''s equivalent of a circuit operating at $\omega = 5$ rad/s has $V_{oc} = 3.71\angle-15.9^\circ$ V and $Z_0 = 2.38 - j0.667\ \Omega$. At this frequency, the minimal realization of the Thevenin''s impedance will have a
-', '**Idea:** At one frequency, $R - jX$ needs just a resistor and a capacitor in series.
+', '**Answer: (B) a resistor and a capacitor.**
 
-**Steps:** $2.38\ \Omega$ + capacitor with $1/(5C) = 0.667$: **R and C**.
+### The idea
+Thevenin''s theorem says that any linear circuit, however big, can be replaced at its two terminals by one voltage source $V_{oc}$ and one impedance $Z_0$ in series.
 
-**Trap:** "Minimal" rules out extra elements.
+The question asks: if someone gives you the number $Z_0 = 2.38 - j0.667\ \Omega$, what is the **least number of parts** you need to build it? ("Minimal realization" means exactly this: build it with the fewest parts.)
 
-**Also remember:** a positive imaginary part would need an inductor.
+An impedance is written as
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q4, the same question.
+$$Z = R + jX$$
+
+- The **real part** $R$ is resistance. Only a **resistor** can give it, because only a resistor uses up power.
+- The **imaginary part** $X$ is reactance. Its sign tells which part it is.
+
+### Why a minus sign means a capacitor
+- Inductor: $v = L\,\dfrac{di}{dt}$. For a sine wave, taking the rate of change multiplies by $j\omega$. So $Z_L = +j\omega L$: always **plus**.
+- Capacitor: $i = C\,\dfrac{dv}{dt}$, so $I = j\omega C\,V$. Then $Z_C = \dfrac{V}{I} = \dfrac{1}{j\omega C}$. Since $\dfrac1j = -j$, this is $-\dfrac{j}{\omega C}$: always **minus**.
+
+![Above the axis is inductive, below the axis is capacitive. This impedance lies below the axis.](fig:sol-gate-2008-2)
+
+### This question, step by step
+1. Real part $= 2.38$. It is not zero, so one **resistor** of 2.38 Ω is needed.
+2. Imaginary part $= -0.667$. It is negative, so one **capacitor** is needed.
+3. Its value comes from $\dfrac{1}{\omega C} = 0.667$ with $\omega = 5$.
+4. $C = \dfrac{1}{5 \times 0.667} = \dfrac{1}{3.33} = 0.3$ F.
+5. Two parts are enough: **R and C**.
+
+### Why not the others
+- **(A) R, L and C:** this could also give the same number at this frequency, but it uses one part too many. "Minimal" rules it out.
+- **(C) R and L:** this always gives a plus sign.
+- **(D) L and C:** there would be no real part at all.
+
+```remember
+$+j$ is an inductor, $-j$ is a capacitor, the real part is a resistor. The voltage $3.71\angle-15.9°$ was not needed.
+```
+
+**Asked before (APSC):** Assistant Engineer (PHE) 2024 Q4, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Thevenin''s equivalent of a circuit operating at $\omega = 5$ rad/s has $V{oc} = 3.71\angle-15.9^\circ$ V and $Z0 = 2.38 - j0.667\ \Omega$. At this...'), stem_md = 'The Thevenin''s equivalent of a circuit operating at $\omega = 5$ rad/s has $V_{oc} = 3.71\angle-15.9^\circ$ V and $Z_0 = 2.38 - j0.667\ \Omega$. At this frequency, the minimal realization of the Thevenin''s impedance will have a
-', solution_md = '**Idea:** At one frequency, $R - jX$ needs just a resistor and a capacitor in series.
+', solution_md = '**Answer: (B) a resistor and a capacitor.**
 
-**Steps:** $2.38\ \Omega$ + capacitor with $1/(5C) = 0.667$: **R and C**.
+### The idea
+Thevenin''s theorem says that any linear circuit, however big, can be replaced at its two terminals by one voltage source $V_{oc}$ and one impedance $Z_0$ in series.
 
-**Trap:** "Minimal" rules out extra elements.
+The question asks: if someone gives you the number $Z_0 = 2.38 - j0.667\ \Omega$, what is the **least number of parts** you need to build it? ("Minimal realization" means exactly this: build it with the fewest parts.)
 
-**Also remember:** a positive imaginary part would need an inductor.
+An impedance is written as
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q4, the same question.
+$$Z = R + jX$$
+
+- The **real part** $R$ is resistance. Only a **resistor** can give it, because only a resistor uses up power.
+- The **imaginary part** $X$ is reactance. Its sign tells which part it is.
+
+### Why a minus sign means a capacitor
+- Inductor: $v = L\,\dfrac{di}{dt}$. For a sine wave, taking the rate of change multiplies by $j\omega$. So $Z_L = +j\omega L$: always **plus**.
+- Capacitor: $i = C\,\dfrac{dv}{dt}$, so $I = j\omega C\,V$. Then $Z_C = \dfrac{V}{I} = \dfrac{1}{j\omega C}$. Since $\dfrac1j = -j$, this is $-\dfrac{j}{\omega C}$: always **minus**.
+
+![Above the axis is inductive, below the axis is capacitive. This impedance lies below the axis.](fig:sol-gate-2008-2)
+
+### This question, step by step
+1. Real part $= 2.38$. It is not zero, so one **resistor** of 2.38 Ω is needed.
+2. Imaginary part $= -0.667$. It is negative, so one **capacitor** is needed.
+3. Its value comes from $\dfrac{1}{\omega C} = 0.667$ with $\omega = 5$.
+4. $C = \dfrac{1}{5 \times 0.667} = \dfrac{1}{3.33} = 0.3$ F.
+5. Two parts are enough: **R and C**.
+
+### Why not the others
+- **(A) R, L and C:** this could also give the same number at this frequency, but it uses one part too many. "Minimal" rules it out.
+- **(C) R and L:** this always gives a plus sign.
+- **(D) L and C:** there would be no real part at all.
+
+```remember
+$+j$ is an inductor, $-j$ is a capacitor, the real part is a resistor. The voltage $3.71\angle-15.9°$ was not needed.
+```
+
+**Asked before (APSC):** Assistant Engineer (PHE) 2024 Q4, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34881,6 +34937,20 @@ The Thevenin''s equivalent voltage source and resistance across terminals A and 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'resistor and an inductor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'capacitor and an inductor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2008-2', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 210">
+<line x1="50.0" y1="105.0" x2="353.0" y2="105.0" stroke="currentColor" stroke-width="1.4"/><polygon points="360.0,105.0 353.0,108.2 353.0,101.8" fill="currentColor"/>
+<text x="365.0" y="105.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<line x1="70.0" y1="200.0" x2="70.0" y2="22.0" stroke="currentColor" stroke-width="1.4"/><polygon points="70.0,15.0 73.2,22.0 66.8,22.0" fill="currentColor"/>
+<text x="80.0" y="19.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jX</text>
+<text x="180.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">above: inductive (+j)</text>
+<text x="155.0" y="187.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a">below: capacitive (−j)</text>
+<line x1="70.0" y1="105.0" x2="261.3" y2="158.6" stroke="#2f6bff" stroke-width="2.6"/><polygon points="270.0,161.0 260.2,162.5 262.4,154.7" fill="#2f6bff"/>
+<line x1="270.0" y1="105.0" x2="270.0" y2="161.0" stroke="#0f9d9a" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="278.0" y="133.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a">0.667</text>
+<text x="180.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2.38</text>
+<text x="278.0" y="171.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Z = 2.38 − j0.667</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-thevenin-norton');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -35178,23 +35248,83 @@ Answer: **140 V, 0 Ω (B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A sinusoidal source of voltage $V$ and frequency $f$ is connected to a series circuit of variable resistance $R$ and a fixed reactance $X$. The locus of the...', 'A sinusoidal source of voltage $V$ and frequency $f$ is connected to a series circuit of variable resistance $R$ and a fixed reactance $X$. The locus of the tip of the current phasor $I$, as $R$ is varied from 0 to ∞, is
-', '**Idea:** $I = V/(R + jX)$; as $R$ varies, the tip of $I$ moves on a circle through the origin.
+', '**Answer: (A) a semicircle with a diameter of $V/X$.**
 
-**Steps:** At $R = 0$: $|I| = V/X$ (90° lag); at $R = \infty$: $I = 0$. Only $R \ge 0$ is used, so a **semicircle of diameter $V/X$**.
+### The idea
+A series circuit has a fixed reactance $X$ and a resistance $R$ that we can change. The same voltage $V$ is always applied. We draw the current as an arrow (a phasor) from the origin. As $R$ changes, the arrow changes both its length and its angle. The path drawn by its **tip** is called the **locus**.
 
-**Trap:** Thinking the locus is a straight line.
+Look at the two ends first:
+- **$R = 0$:** only $X$ is left. The current is the largest, $V/X$, and it lags the voltage by 90°.
+- **$R = \infty$:** the circuit is as good as open. The current is zero, so the tip is at the origin.
 
-**Also remember:** this circle diagram is the basis of induction-motor circle diagrams.
+So the tip starts at distance $V/X$ on the 90° line and ends at the origin. We only need to know the shape of the path in between.
+
+![The tip of the current arrow moves on a semicircle as R grows from 0 to infinity](fig:sol-gate-1998-1-1)
+
+### Why the path is a circle
+Let $\phi$ be the angle by which the current lags the voltage. $\lvert Z\rvert$ is the size of the impedance, $\sqrt{R^2 + X^2}$. In the impedance triangle, $X$ is the side opposite to $\phi$:
+
+$$\sin\phi = \frac{X}{\lvert Z\rvert} \quad\Rightarrow\quad \lvert Z\rvert = \frac{X}{\sin\phi}$$
+
+Put this into $I = V/\lvert Z\rvert$:
+
+```formula
+$$I = \frac{V}{X}\,\sin\phi$$
+```
+
+Now remember one fact from school geometry: the angle in a semicircle is a right angle. So if a circle has diameter $D$ and passes through the origin, a chord from the origin has length $D\sin\phi$. Our current has exactly this form, with $D = V/X$. So the tip must lie on a circle of diameter $V/X$.
+
+### Full circle or half circle?
+$R$ cannot be negative. So $\phi$ goes only from 90° (at $R = 0$) to 0° (at $R = \infty$). That covers only **half** of the circle: a **semicircle**.
+
+### Why not the others
+- **(B) straight line:** the *impedance* $R + jX$ moves on a straight line when $R$ changes. But the current is $V$ divided by it, and "one over a straight line" becomes a circle.
+- **(C) ellipse:** nothing here stretches one direction more than the other.
+- **(D) radius $R/X$:** $R$ is changing, so it cannot fix the size of the path. Also $R/X$ has no unit, while the radius must be in amperes.
+
+```remember
+Fixed $X$, changing $R$: the tip of $I$ moves on a semicircle of diameter $V/X$. The induction motor circle diagram is the same idea, because the rotor resistance $R_2/s$ changes with load while the leakage reactance stays fixed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1998-1-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A sinusoidal source of voltage $V$ and frequency $f$ is connected to a series circuit of variable resistance $R$ and a fixed reactance $X$. The locus of the...'), stem_md = 'A sinusoidal source of voltage $V$ and frequency $f$ is connected to a series circuit of variable resistance $R$ and a fixed reactance $X$. The locus of the tip of the current phasor $I$, as $R$ is varied from 0 to ∞, is
-', solution_md = '**Idea:** $I = V/(R + jX)$; as $R$ varies, the tip of $I$ moves on a circle through the origin.
+', solution_md = '**Answer: (A) a semicircle with a diameter of $V/X$.**
 
-**Steps:** At $R = 0$: $|I| = V/X$ (90° lag); at $R = \infty$: $I = 0$. Only $R \ge 0$ is used, so a **semicircle of diameter $V/X$**.
+### The idea
+A series circuit has a fixed reactance $X$ and a resistance $R$ that we can change. The same voltage $V$ is always applied. We draw the current as an arrow (a phasor) from the origin. As $R$ changes, the arrow changes both its length and its angle. The path drawn by its **tip** is called the **locus**.
 
-**Trap:** Thinking the locus is a straight line.
+Look at the two ends first:
+- **$R = 0$:** only $X$ is left. The current is the largest, $V/X$, and it lags the voltage by 90°.
+- **$R = \infty$:** the circuit is as good as open. The current is zero, so the tip is at the origin.
 
-**Also remember:** this circle diagram is the basis of induction-motor circle diagrams.
+So the tip starts at distance $V/X$ on the 90° line and ends at the origin. We only need to know the shape of the path in between.
+
+![The tip of the current arrow moves on a semicircle as R grows from 0 to infinity](fig:sol-gate-1998-1-1)
+
+### Why the path is a circle
+Let $\phi$ be the angle by which the current lags the voltage. $\lvert Z\rvert$ is the size of the impedance, $\sqrt{R^2 + X^2}$. In the impedance triangle, $X$ is the side opposite to $\phi$:
+
+$$\sin\phi = \frac{X}{\lvert Z\rvert} \quad\Rightarrow\quad \lvert Z\rvert = \frac{X}{\sin\phi}$$
+
+Put this into $I = V/\lvert Z\rvert$:
+
+```formula
+$$I = \frac{V}{X}\,\sin\phi$$
+```
+
+Now remember one fact from school geometry: the angle in a semicircle is a right angle. So if a circle has diameter $D$ and passes through the origin, a chord from the origin has length $D\sin\phi$. Our current has exactly this form, with $D = V/X$. So the tip must lie on a circle of diameter $V/X$.
+
+### Full circle or half circle?
+$R$ cannot be negative. So $\phi$ goes only from 90° (at $R = 0$) to 0° (at $R = \infty$). That covers only **half** of the circle: a **semicircle**.
+
+### Why not the others
+- **(B) straight line:** the *impedance* $R + jX$ moves on a straight line when $R$ changes. But the current is $V$ divided by it, and "one over a straight line" becomes a circle.
+- **(C) ellipse:** nothing here stretches one direction more than the other.
+- **(D) radius $R/X$:** $R$ is changing, so it cannot fix the size of the path. Also $R/X$ has no unit, while the radius must be in amperes.
+
+```remember
+Fixed $X$, changing $R$: the tip of $I$ moves on a semicircle of diameter $V/X$. The induction motor circle diagram is the same idea, because the rotor resistance $R_2/s$ changes with load while the leakage reactance stays fixed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35205,6 +35335,23 @@ Answer: **140 V, 0 Ω (B)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'an ellipse with $V/R$ as major axis', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a circle of radius $R/X$ and origin at $(0, V/2)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1998-1-1', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 285">
+<line x1="133.0" y1="60.0" x2="353.5" y2="60.0" stroke="currentColor" stroke-width="1.6"/><polygon points="362.5,60.0 353.5,64.0 353.5,56.0" fill="currentColor"/>
+<text x="365.9" y="49.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V (reference)</text>
+<polyline points="150.0,230.0 154.4,229.9 158.9,229.5 163.3,229.0 167.7,228.1 172.0,227.1 176.3,225.8 180.5,224.4 184.6,222.7 188.6,220.7 192.5,218.6 196.3,216.3 200.0,213.8 203.5,211.1 206.9,208.2 210.1,205.1 213.2,201.9 216.1,198.5 218.8,195.0 221.3,191.3 223.6,187.5 225.7,183.6 227.7,179.6 229.4,175.5 230.8,171.3 232.1,167.0 233.1,162.7 234.0,158.3 234.5,153.9 234.9,149.4 235.0,145.0 234.9,140.6 234.5,136.1 234.0,131.7 233.1,127.3 232.1,123.0 230.8,118.7 229.4,114.5 227.7,110.4 225.7,106.4 223.6,102.5 221.3,98.7 218.8,95.0 216.1,91.5 213.2,88.1 210.1,84.9 206.9,81.8 203.5,78.9 200.0,76.2 196.3,73.7 192.5,71.4 188.6,69.3 184.6,67.3 180.5,65.6 176.3,64.2 172.0,62.9 167.7,61.9 163.3,61.0 158.9,60.5 154.4,60.1 150.0,60.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="150.0" y1="60.0" x2="150.0" y2="230.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="143.2" y="145.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">diameter V / X</text>
+<line x1="150.0" y1="60.0" x2="150.0" y2="221.0" stroke="#d9822b" stroke-width="2.2"/><polygon points="150.0,230.0 145.9,221.0 154.1,221.0" fill="#d9822b"/>
+<text x="158.0" y="234.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">R = 0: I = V / X, 90° lag</text>
+<line x1="150.0" y1="60.0" x2="228.6" y2="138.6" stroke="#1f9d55" stroke-width="2.2"/><polygon points="235.0,145.0 225.8,141.5 231.5,135.8" fill="#1f9d55"/>
+<text x="243.0" y="149.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">R = X: 45° lag, most power</text>
+<line x1="150.0" y1="60.0" x2="192.5" y2="74.2" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="201.0,77.0 191.2,78.0 193.7,70.3" fill="#8e4ec6"/>
+<text x="209.0" y="81.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">R = 3X</text>
+<circle cx="150.0" cy="60.0" r="4" fill="currentColor"/>
+<text x="160.2" y="46.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">R = ∞: I = 0</text>
+<text x="300.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">tip of I as R goes from 0 to ∞: a semicircle</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-max-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -36029,23 +36176,99 @@ In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A series RL circuit is excited at $t = 0$ by closing a switch onto a DC voltage $V$. Assuming zero initial conditions, the value of $\dfrac{d^2i}{dt^2}$ at...', 'A series RL circuit is excited at $t = 0$ by closing a switch onto a DC voltage $V$. Assuming zero initial conditions, the value of $\dfrac{d^2i}{dt^2}$ at $t = 0^+$ is
-', '**Idea:** $i = \dfrac VR(1 - e^{-Rt/L})$; differentiate twice.
+', '**Answer: (D) $-RV/L^2$.**
 
-**Steps:** $\dfrac{di}{dt} = \dfrac VLe^{-Rt/L}$; $\dfrac{d^2i}{dt^2} = -\dfrac{RV}{L^2}e^{-Rt/L}$; at $0^+$: **$-RV/L^2$**.
+### The idea
+An inductor does not let its current jump. When the switch closes, the current starts from zero and climbs. As it climbs, the resistor takes more and more of the voltage, so less is left for the inductor, and the climb becomes slower and slower.
 
-**Trap:** $V/L$ is the **first** derivative.
+- $\dfrac{di}{dt}$ is **how fast** the current climbs (the slope of the curve).
+- $\dfrac{d^2i}{dt^2}$ is **how fast that slope changes**. The slope keeps falling, so this must be **negative**.
 
-**Also remember:** without solving: $L\,di/dt + Ri = V$ → differentiate: $L\,i'''' = -R\,i''$.
+![The current climbs fast at first and then flattens. Its slope starts at V/L and keeps falling.](fig:sol-gate-2015-s2-28)
+
+### Method 1: straight from the circuit law
+No need to solve anything. Kirchhoff''s voltage law says the source voltage is shared by $R$ and $L$ at every moment:
+
+$$Ri + L\frac{di}{dt} = V$$
+
+1. At $t = 0^+$ the current is still zero, so $Ri = 0$. All of $V$ is across the inductor:
+
+$$\frac{di}{dt} = \frac VL$$
+
+2. Now take the rate of change of the whole equation. $V$ is a fixed DC voltage, so its rate of change is 0:
+
+$$R\frac{di}{dt} + L\frac{d^2i}{dt^2} = 0$$
+
+3. Move the first term over and divide by $L$:
+
+$$\frac{d^2i}{dt^2} = -\frac RL \times \frac{di}{dt}$$
+
+4. Put in $\dfrac{di}{dt} = \dfrac VL$:
+
+$$\frac{d^2i}{dt^2} = -\frac RL \times \frac VL = -\frac{RV}{L^2}$$
+
+### Method 2: from the known solution (as a check)
+$i = \dfrac VR\left(1 - e^{-Rt/L}\right)$.
+- First derivative: $\dfrac VL e^{-Rt/L}$.
+- Second derivative: $-\dfrac{RV}{L^2}e^{-Rt/L}$.
+- At $t = 0$ the exponential is 1, so we get $-\dfrac{RV}{L^2}$. The same.
+
+### Why not the others
+- **(A) $V/L$** is the *first* derivative at $t = 0^+$.
+- **(B) $-V/R$:** $V/R$ is the final current, in amperes. The answer must be in A/s².
+- **(C) 0** is true only for the *current* itself at $t = 0^+$.
+
+```remember
+For values just after switching, do not solve the whole circuit. Write KVL, put in $i(0^+) = 0$, then differentiate the KVL equation once more.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s2-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A series RL circuit is excited at $t = 0$ by closing a switch onto a DC voltage $V$. Assuming zero initial conditions, the value of $\dfrac{d^2i}{dt^2}$ at...'), stem_md = 'A series RL circuit is excited at $t = 0$ by closing a switch onto a DC voltage $V$. Assuming zero initial conditions, the value of $\dfrac{d^2i}{dt^2}$ at $t = 0^+$ is
-', solution_md = '**Idea:** $i = \dfrac VR(1 - e^{-Rt/L})$; differentiate twice.
+', solution_md = '**Answer: (D) $-RV/L^2$.**
 
-**Steps:** $\dfrac{di}{dt} = \dfrac VLe^{-Rt/L}$; $\dfrac{d^2i}{dt^2} = -\dfrac{RV}{L^2}e^{-Rt/L}$; at $0^+$: **$-RV/L^2$**.
+### The idea
+An inductor does not let its current jump. When the switch closes, the current starts from zero and climbs. As it climbs, the resistor takes more and more of the voltage, so less is left for the inductor, and the climb becomes slower and slower.
 
-**Trap:** $V/L$ is the **first** derivative.
+- $\dfrac{di}{dt}$ is **how fast** the current climbs (the slope of the curve).
+- $\dfrac{d^2i}{dt^2}$ is **how fast that slope changes**. The slope keeps falling, so this must be **negative**.
 
-**Also remember:** without solving: $L\,di/dt + Ri = V$ → differentiate: $L\,i'''' = -R\,i''$.
+![The current climbs fast at first and then flattens. Its slope starts at V/L and keeps falling.](fig:sol-gate-2015-s2-28)
+
+### Method 1: straight from the circuit law
+No need to solve anything. Kirchhoff''s voltage law says the source voltage is shared by $R$ and $L$ at every moment:
+
+$$Ri + L\frac{di}{dt} = V$$
+
+1. At $t = 0^+$ the current is still zero, so $Ri = 0$. All of $V$ is across the inductor:
+
+$$\frac{di}{dt} = \frac VL$$
+
+2. Now take the rate of change of the whole equation. $V$ is a fixed DC voltage, so its rate of change is 0:
+
+$$R\frac{di}{dt} + L\frac{d^2i}{dt^2} = 0$$
+
+3. Move the first term over and divide by $L$:
+
+$$\frac{d^2i}{dt^2} = -\frac RL \times \frac{di}{dt}$$
+
+4. Put in $\dfrac{di}{dt} = \dfrac VL$:
+
+$$\frac{d^2i}{dt^2} = -\frac RL \times \frac VL = -\frac{RV}{L^2}$$
+
+### Method 2: from the known solution (as a check)
+$i = \dfrac VR\left(1 - e^{-Rt/L}\right)$.
+- First derivative: $\dfrac VL e^{-Rt/L}$.
+- Second derivative: $-\dfrac{RV}{L^2}e^{-Rt/L}$.
+- At $t = 0$ the exponential is 1, so we get $-\dfrac{RV}{L^2}$. The same.
+
+### Why not the others
+- **(A) $V/L$** is the *first* derivative at $t = 0^+$.
+- **(B) $-V/R$:** $V/R$ is the final current, in amperes. The answer must be in A/s².
+- **(C) 0** is true only for the *current* itself at $t = 0^+$.
+
+```remember
+For values just after switching, do not solve the whole circuit. Write KVL, put in $i(0^+) = 0$, then differentiate the KVL equation once more.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s2-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36056,6 +36279,25 @@ In words: a 100 Ω resistor is connected between node 1 and node 2. A 1 kΩ and 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{-RV}{L^2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2015-s2-28', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 225">
+<line x1="60.0" y1="160.0" x2="370.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="372.0,160.0 366.0,157.0 366.0,163.0" fill="currentColor"/>
+<line x1="60.0" y1="160.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="370.0" y="190.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="66.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i</text>
+<line x1="60.0" y1="47.0" x2="360.0" y2="47.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="54.0" y="47.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">V/R</text>
+<polyline points="60.0,160.0 62.5,155.4 65.0,151.0 67.5,146.7 70.0,142.6 72.5,138.7 75.0,135.0 77.5,131.4 80.0,128.0 82.5,124.7 85.0,121.5 87.5,118.4 90.0,115.5 92.5,112.7 95.0,110.0 97.5,107.5 100.0,105.0 102.5,102.6 105.0,100.4 107.5,98.2 110.0,96.1 112.5,94.1 115.0,92.2 117.5,90.3 120.0,88.5 122.5,86.8 125.0,85.2 127.5,83.7 130.0,82.2 132.5,80.7 135.0,79.3 137.5,78.0 140.0,76.8 142.5,75.5 145.0,74.4 147.5,73.3 150.0,72.2 152.5,71.2 155.0,70.2 157.5,69.2 160.0,68.3 162.5,67.4 165.0,66.6 167.5,65.8 170.0,65.0 172.5,64.3 175.0,63.6 177.5,62.9 180.0,62.3 182.5,61.6 185.0,61.0 187.5,60.5 190.0,59.9 192.5,59.4 195.0,58.9 197.5,58.4 200.0,57.9 202.5,57.5 205.0,57.0 207.5,56.6 210.0,56.2 212.5,55.9 215.0,55.5 217.5,55.1 220.0,54.8 222.5,54.5 225.0,54.2 227.5,53.9 230.0,53.6 232.5,53.3 235.0,53.1 237.5,52.8 240.0,52.6 242.5,52.4 245.0,52.1 247.5,51.9 250.0,51.7 252.5,51.5 255.0,51.3 257.5,51.2 260.0,51.0 262.5,50.8 265.0,50.7 267.5,50.5 270.0,50.4 272.5,50.2 275.0,50.1 277.5,50.0 280.0,49.8 282.5,49.7 285.0,49.6 287.5,49.5 290.0,49.4 292.5,49.3 295.0,49.2 297.5,49.1 300.0,49.0 302.5,48.9 305.0,48.9 307.5,48.8 310.0,48.7 312.5,48.6 315.0,48.6 317.5,48.5 320.0,48.4 322.5,48.4 325.0,48.3 327.5,48.3 330.0,48.2 332.5,48.2 335.0,48.1 337.5,48.1 340.0,48.0 342.5,48.0 345.0,47.9 347.5,47.9 350.0,47.9 352.5,47.8 355.0,47.8 357.5,47.8 360.0,47.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="60.0" y1="160.0" x2="126.0" y2="35.7" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="127.2" y="33.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">slope V/L at the start</text>
+<line x1="144.0" y1="71.4" x2="222.0" y2="51.5" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="162.0" y="89.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">smaller slope</text>
+<line x1="276.0" y1="48.7" x2="348.0" y2="48.7" stroke="#8e4ec6" stroke-width="2.6"/>
+<text x="282.0" y="67.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">almost flat</text>
+<text x="210.0" y="213.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the slope keeps falling, so d²i/dt² is negative</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -36608,19 +36850,87 @@ For time $t < 0$, the circuit is at steady state with the switch K in closed con
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A water boiler at home is switched on to the AC mains supplying power at 230 V and 50 Hz. The frequency of the instantaneous power consumed by the boiler is', 'A water boiler at home is switched on to the AC mains supplying power at 230 V and 50 Hz. The frequency of the instantaneous power consumed by the boiler is
-', '**Idea:** for a resistive load, $p(t) = v\,i = V_mI_m\sin^2\omega t = \dfrac{V_mI_m}{2}(1 - \cos2\omega t)$.
+', '**Answer: (C) 100 Hz.** Power pulses twice in every cycle of the supply.
 
-**Steps:** the power pulses at $2\omega$, that is $2 \times 50 = 100$ Hz **(C)**.
+### The idea
+A boiler (heater) is a plain resistance $R$. When a current $i$ flows through it, it gives heat at the rate
 
-**Trap:** (A) is the frequency of the average power, which is constant.
+$$p = i^2R$$
+
+Here $p$ is the **instantaneous power**: the power at one single moment, in watts.
+
+Now follow one full cycle of a 50 Hz current. It goes up to its positive peak, back to zero, down to its negative peak, and back to zero. A heater does not care which way the current flows. It gets hot when the current goes right, and it gets just as hot when the current goes left, because $i^2$ is positive both times. So in **one** cycle of current there are **two** humps of power.
+
+![The blue current goes through one cycle while the orange power goes through two. The power never goes below zero.](fig:sol-uto-2025-42)
+
+### Where the formula comes from
+Let $v = V_m\sin\omega t$ and $i = I_m\sin\omega t$. In a resistor they are in step. $V_m$ and $I_m$ are the peak values and $\omega = 2\pi f$, where $f$ is the supply frequency.
+
+1. Multiply them: $p = v \times i = V_mI_m\sin^2\omega t$.
+2. Use the identity $\sin^2\theta = \dfrac{1 - \cos2\theta}{2}$.
+
+```formula
+$$p = \frac{V_mI_m}{2}\,(1 - \cos 2\omega t)$$
+The first part is constant (the average power). The second part swings at $2\omega$, which is **twice** the supply frequency.
+```
+
+### This question, step by step
+1. Supply frequency $f = 50$ Hz.
+2. Power frequency $= 2f = 2 \times 50$.
+3. $= 100$ Hz, option **(C)**.
+
+The 230 V is not needed. It only decides how big the power is, not how often it pulses.
+
+### Why not the others
+- **(A) 0 Hz:** this fits the *average* power, which is a steady number. The question says *instantaneous* power.
+- **(B) 50 Hz:** this is the frequency of the voltage and the current, not of their product.
+- **(D) 200 Hz:** this would need doubling twice.
+
+```remember
+Two humps of power in each cycle: power frequency $= 2 \times$ supply frequency. This is true for every single-phase AC load, not only a heater. It is also why a transformer hums at 100 Hz on a 50 Hz supply.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A water boiler at home is switched on to the AC mains supplying power at 230 V and 50 Hz. The frequency of the instantaneous power consumed by the boiler is'), stem_md = 'A water boiler at home is switched on to the AC mains supplying power at 230 V and 50 Hz. The frequency of the instantaneous power consumed by the boiler is
-', solution_md = '**Idea:** for a resistive load, $p(t) = v\,i = V_mI_m\sin^2\omega t = \dfrac{V_mI_m}{2}(1 - \cos2\omega t)$.
+', solution_md = '**Answer: (C) 100 Hz.** Power pulses twice in every cycle of the supply.
 
-**Steps:** the power pulses at $2\omega$, that is $2 \times 50 = 100$ Hz **(C)**.
+### The idea
+A boiler (heater) is a plain resistance $R$. When a current $i$ flows through it, it gives heat at the rate
 
-**Trap:** (A) is the frequency of the average power, which is constant.
+$$p = i^2R$$
+
+Here $p$ is the **instantaneous power**: the power at one single moment, in watts.
+
+Now follow one full cycle of a 50 Hz current. It goes up to its positive peak, back to zero, down to its negative peak, and back to zero. A heater does not care which way the current flows. It gets hot when the current goes right, and it gets just as hot when the current goes left, because $i^2$ is positive both times. So in **one** cycle of current there are **two** humps of power.
+
+![The blue current goes through one cycle while the orange power goes through two. The power never goes below zero.](fig:sol-uto-2025-42)
+
+### Where the formula comes from
+Let $v = V_m\sin\omega t$ and $i = I_m\sin\omega t$. In a resistor they are in step. $V_m$ and $I_m$ are the peak values and $\omega = 2\pi f$, where $f$ is the supply frequency.
+
+1. Multiply them: $p = v \times i = V_mI_m\sin^2\omega t$.
+2. Use the identity $\sin^2\theta = \dfrac{1 - \cos2\theta}{2}$.
+
+```formula
+$$p = \frac{V_mI_m}{2}\,(1 - \cos 2\omega t)$$
+The first part is constant (the average power). The second part swings at $2\omega$, which is **twice** the supply frequency.
+```
+
+### This question, step by step
+1. Supply frequency $f = 50$ Hz.
+2. Power frequency $= 2f = 2 \times 50$.
+3. $= 100$ Hz, option **(C)**.
+
+The 230 V is not needed. It only decides how big the power is, not how often it pulses.
+
+### Why not the others
+- **(A) 0 Hz:** this fits the *average* power, which is a steady number. The question says *instantaneous* power.
+- **(B) 50 Hz:** this is the frequency of the voltage and the current, not of their product.
+- **(D) 200 Hz:** this would need doubling twice.
+
+```remember
+Two humps of power in each cycle: power frequency $= 2 \times$ supply frequency. This is true for every single-phase AC load, not only a heater. It is also why a transformer hums at 100 Hz on a 50 Hz supply.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36631,6 +36941,23 @@ For time $t < 0$, the circuit is at steady state with the switch K in closed con
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-42', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 240">
+<line x1="60.0" y1="115.0" x2="590.0" y2="115.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="592.0,115.0 586.0,112.0 586.0,118.0" fill="currentColor"/>
+<line x1="60.0" y1="200.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="590.0" y="145.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">ωt</text>
+<polyline points="60.0,115.0 64.3,111.2 68.7,107.5 73.0,103.9 77.3,100.4 81.7,97.0 86.0,93.9 90.3,90.9 94.7,88.3 99.0,85.9 103.3,83.9 107.7,82.1 112.0,80.8 116.3,79.8 120.7,79.2 125.0,79.0 129.3,79.2 133.7,79.8 138.0,80.8 142.3,82.1 146.7,83.9 151.0,85.9 155.3,88.3 159.7,90.9 164.0,93.9 168.3,97.0 172.7,100.4 177.0,103.9 181.3,107.5 185.7,111.2 190.0,115.0 194.3,118.8 198.7,122.5 203.0,126.1 207.3,129.6 211.7,133.0 216.0,136.1 220.3,139.1 224.7,141.7 229.0,144.1 233.3,146.1 237.7,147.9 242.0,149.2 246.3,150.2 250.7,150.8 255.0,151.0 259.3,150.8 263.7,150.2 268.0,149.2 272.3,147.9 276.7,146.1 281.0,144.1 285.3,141.7 289.7,139.1 294.0,136.1 298.3,133.0 302.7,129.6 307.0,126.1 311.3,122.5 315.7,118.8 320.0,115.0 324.3,111.2 328.7,107.5 333.0,103.9 337.3,100.4 341.7,97.0 346.0,93.9 350.3,90.9 354.7,88.3 359.0,85.9 363.3,83.9 367.7,82.1 372.0,80.8 376.3,79.8 380.7,79.2 385.0,79.0 389.3,79.2 393.7,79.8 398.0,80.8 402.3,82.1 406.7,83.9 411.0,85.9 415.3,88.3 419.7,90.9 424.0,93.9 428.3,97.0 432.7,100.4 437.0,103.9 441.3,107.5 445.7,111.2 450.0,115.0 454.3,118.8 458.7,122.5 463.0,126.1 467.3,129.6 471.7,133.0 476.0,136.1 480.3,139.1 484.7,141.7 489.0,144.1 493.3,146.1 497.7,147.9 502.0,149.2 506.3,150.2 510.7,150.8 515.0,151.0 519.3,150.8 523.7,150.2 528.0,149.2 532.3,147.9 536.7,146.1 541.0,144.1 545.3,141.7 549.7,139.1 554.0,136.1 558.3,133.0 562.7,129.6 567.0,126.1 571.3,122.5 575.7,118.8 580.0,115.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="60.0,115.0 60.0,115.0 64.3,114.3 68.7,112.2 73.0,108.8 77.3,104.2 81.7,98.7 86.0,92.4 90.3,85.7 94.7,78.9 99.0,72.2 103.3,66.0 107.7,60.4 112.0,55.9 116.3,52.4 120.7,50.3 125.0,49.6 129.3,50.3 133.7,52.4 138.0,55.9 142.3,60.4 146.7,66.0 151.0,72.2 155.3,78.9 159.7,85.7 164.0,92.4 168.3,98.7 172.7,104.2 177.0,108.8 181.3,112.2 185.7,114.3 190.0,115.0 194.3,114.3 198.7,112.2 203.0,108.8 207.3,104.2 211.7,98.7 216.0,92.4 220.3,85.7 224.7,78.9 229.0,72.2 233.3,66.0 237.7,60.4 242.0,55.9 246.3,52.4 250.7,50.3 255.0,49.6 259.3,50.3 263.7,52.4 268.0,55.9 272.3,60.4 276.7,66.0 281.0,72.2 285.3,78.9 289.7,85.7 294.0,92.4 298.3,98.7 302.7,104.2 307.0,108.8 311.3,112.2 315.7,114.3 320.0,115.0 324.3,114.3 328.7,112.2 333.0,108.8 337.3,104.2 341.7,98.7 346.0,92.4 350.3,85.7 354.7,78.9 359.0,72.2 363.3,66.0 367.7,60.4 372.0,55.9 376.3,52.4 380.7,50.3 385.0,49.6 389.3,50.3 393.7,52.4 398.0,55.9 402.3,60.4 406.7,66.0 411.0,72.2 415.3,78.9 419.7,85.7 424.0,92.4 428.3,98.7 432.7,104.2 437.0,108.8 441.3,112.2 445.7,114.3 450.0,115.0 454.3,114.3 458.7,112.2 463.0,108.8 467.3,104.2 471.7,98.7 476.0,92.4 480.3,85.7 484.7,78.9 489.0,72.2 493.3,66.0 497.7,60.4 502.0,55.9 506.3,52.4 510.7,50.3 515.0,49.6 519.3,50.3 523.7,52.4 528.0,55.9 532.3,60.4 536.7,66.0 541.0,72.2 545.3,78.9 549.7,85.7 554.0,92.4 558.3,98.7 562.7,104.2 567.0,108.8 571.3,112.2 575.7,114.3 580.0,115.0 580.0,115.0" stroke="#d9822b" stroke-width="0" fill="#d9822b" fill-opacity="0.15"/>
+<polyline points="60.0,115.0 64.3,114.3 68.7,112.2 73.0,108.8 77.3,104.2 81.7,98.7 86.0,92.4 90.3,85.7 94.7,78.9 99.0,72.2 103.3,66.0 107.7,60.4 112.0,55.9 116.3,52.4 120.7,50.3 125.0,49.6 129.3,50.3 133.7,52.4 138.0,55.9 142.3,60.4 146.7,66.0 151.0,72.2 155.3,78.9 159.7,85.7 164.0,92.4 168.3,98.7 172.7,104.2 177.0,108.8 181.3,112.2 185.7,114.3 190.0,115.0 194.3,114.3 198.7,112.2 203.0,108.8 207.3,104.2 211.7,98.7 216.0,92.4 220.3,85.7 224.7,78.9 229.0,72.2 233.3,66.0 237.7,60.4 242.0,55.9 246.3,52.4 250.7,50.3 255.0,49.6 259.3,50.3 263.7,52.4 268.0,55.9 272.3,60.4 276.7,66.0 281.0,72.2 285.3,78.9 289.7,85.7 294.0,92.4 298.3,98.7 302.7,104.2 307.0,108.8 311.3,112.2 315.7,114.3 320.0,115.0 324.3,114.3 328.7,112.2 333.0,108.8 337.3,104.2 341.7,98.7 346.0,92.4 350.3,85.7 354.7,78.9 359.0,72.2 363.3,66.0 367.7,60.4 372.0,55.9 376.3,52.4 380.7,50.3 385.0,49.6 389.3,50.3 393.7,52.4 398.0,55.9 402.3,60.4 406.7,66.0 411.0,72.2 415.3,78.9 419.7,85.7 424.0,92.4 428.3,98.7 432.7,104.2 437.0,108.8 441.3,112.2 445.7,114.3 450.0,115.0 454.3,114.3 458.7,112.2 463.0,108.8 467.3,104.2 471.7,98.7 476.0,92.4 480.3,85.7 484.7,78.9 489.0,72.2 493.3,66.0 497.7,60.4 502.0,55.9 506.3,52.4 510.7,50.3 515.0,49.6 519.3,50.3 523.7,52.4 528.0,55.9 532.3,60.4 536.7,66.0 541.0,72.2 545.3,78.9 549.7,85.7 554.0,92.4 558.3,98.7 562.7,104.2 567.0,108.8 571.3,112.2 575.7,114.3 580.0,115.0" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="82.3" x2="580.0" y2="82.3" stroke="#8e4ec6" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="588.0" y="49.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">R·Im²</text>
+<text x="588.0" y="82.3" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">average ½R·Im²</text>
+<text x="125.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">i = Im sin ωt</text>
+<text x="287.6" y="39.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">p = R·Im² sin² ωt</text>
+<text x="330.0" y="228.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p never goes below zero and pulses at TWICE the frequency of i</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -36680,23 +37007,81 @@ For time $t < 0$, the circuit is at steady state with the switch K in closed con
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The voltage applied to a circuit is $100\sqrt2\cos(100\pi t)$ volts and the circuit draws a current of $10\sqrt2\sin(100\pi t + \pi/4)$ amperes. Taking the...', 'The voltage applied to a circuit is $100\sqrt2\cos(100\pi t)$ volts and the circuit draws a current of $10\sqrt2\sin(100\pi t + \pi/4)$ amperes. Taking the voltage as the reference phasor, the phasor representation of the current in amperes is
-', '**Idea:** Write both as cosines; phasors use **rms** values.
+', '**Answer: (B) $10\angle-\pi/4$ A.**
 
-**Steps:** $\sin(\theta + \pi/4) = \cos(\theta + \pi/4 - \pi/2) = \cos(\theta - \pi/4)$. RMS $= 10$. **$10\angle-\pi/4$** A.
+### The idea
+A sine wave keeps changing, so it is hard to calculate with. A **phasor** is a short way to write it. It keeps only two things:
+- the **size** of the wave (the r.m.s. value, unless the question says peak),
+- its **angle** compared with a reference wave.
 
-**Trap:** Forgetting the −90° between sine and cosine gives $+\pi/4$.
+We drop the frequency, because every wave in the circuit has the same one.
 
-**Also remember:** current lags voltage by 45° → R–L load.
+Two things must be right before we write the phasor: the size must be r.m.s., and both waves must be the **same function** (both cosine here, because the reference voltage is a cosine).
+
+### Why sine and cosine differ by 90°
+Think of $\cos\theta$. It is at its peak at $\theta = 0$. The sine is zero at $\theta = 0$ and reaches its peak only at $90°$. So the sine reaches its peak 90° **later**. It lags the cosine by 90°:
+
+```formula
+$$\sin\theta = \cos(\theta - 90°)$$
+```
+
+### This question, step by step
+1. Voltage: $100\sqrt2\cos(100\pi t)$. The r.m.s. value is $100\sqrt2 \div \sqrt2 = 100$ V. It is the reference, so its phasor is $100\angle0°$.
+2. Current: $10\sqrt2\sin(100\pi t + 45°)$. The r.m.s. value is $10\sqrt2 \div \sqrt2 = 10$ A.
+3. Change the sine to a cosine: $\sin(100\pi t + 45°) = \cos(100\pi t + 45° - 90°)$.
+4. $45° - 90° = -45°$.
+5. So the current phasor is $10\angle-45° = 10\angle-\pi/4$ A. Option **(B)**.
+
+![The current arrow is 45 degrees behind the voltage arrow](fig:sol-gate-2011-15)
+
+**What it means:** the current lags the voltage by 45°. So the load is a resistor with an inductor, and $R = X_L$.
+
+### Why not the others
+- **(A) and (D)** use $10\sqrt2$, which is the peak value.
+- **(C) $+\pi/4$** forgets that the current was written as a sine. This is the main trap.
+
+```remember
+Peak $\div \sqrt2$ gives the size. Sine to cosine: subtract 90° from the angle.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The voltage applied to a circuit is $100\sqrt2\cos(100\pi t)$ volts and the circuit draws a current of $10\sqrt2\sin(100\pi t + \pi/4)$ amperes. Taking the...'), stem_md = 'The voltage applied to a circuit is $100\sqrt2\cos(100\pi t)$ volts and the circuit draws a current of $10\sqrt2\sin(100\pi t + \pi/4)$ amperes. Taking the voltage as the reference phasor, the phasor representation of the current in amperes is
-', solution_md = '**Idea:** Write both as cosines; phasors use **rms** values.
+', solution_md = '**Answer: (B) $10\angle-\pi/4$ A.**
 
-**Steps:** $\sin(\theta + \pi/4) = \cos(\theta + \pi/4 - \pi/2) = \cos(\theta - \pi/4)$. RMS $= 10$. **$10\angle-\pi/4$** A.
+### The idea
+A sine wave keeps changing, so it is hard to calculate with. A **phasor** is a short way to write it. It keeps only two things:
+- the **size** of the wave (the r.m.s. value, unless the question says peak),
+- its **angle** compared with a reference wave.
 
-**Trap:** Forgetting the −90° between sine and cosine gives $+\pi/4$.
+We drop the frequency, because every wave in the circuit has the same one.
 
-**Also remember:** current lags voltage by 45° → R–L load.
+Two things must be right before we write the phasor: the size must be r.m.s., and both waves must be the **same function** (both cosine here, because the reference voltage is a cosine).
+
+### Why sine and cosine differ by 90°
+Think of $\cos\theta$. It is at its peak at $\theta = 0$. The sine is zero at $\theta = 0$ and reaches its peak only at $90°$. So the sine reaches its peak 90° **later**. It lags the cosine by 90°:
+
+```formula
+$$\sin\theta = \cos(\theta - 90°)$$
+```
+
+### This question, step by step
+1. Voltage: $100\sqrt2\cos(100\pi t)$. The r.m.s. value is $100\sqrt2 \div \sqrt2 = 100$ V. It is the reference, so its phasor is $100\angle0°$.
+2. Current: $10\sqrt2\sin(100\pi t + 45°)$. The r.m.s. value is $10\sqrt2 \div \sqrt2 = 10$ A.
+3. Change the sine to a cosine: $\sin(100\pi t + 45°) = \cos(100\pi t + 45° - 90°)$.
+4. $45° - 90° = -45°$.
+5. So the current phasor is $10\angle-45° = 10\angle-\pi/4$ A. Option **(B)**.
+
+![The current arrow is 45 degrees behind the voltage arrow](fig:sol-gate-2011-15)
+
+**What it means:** the current lags the voltage by 45°. So the load is a resistor with an inductor, and $R = X_L$.
+
+### Why not the others
+- **(A) and (D)** use $10\sqrt2$, which is the peak value.
+- **(C) $+\pi/4$** forgets that the current was written as a sine. This is the main trap.
+
+```remember
+Peak $\div \sqrt2$ gives the size. Sine to cosine: subtract 90° from the angle.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36707,6 +37092,16 @@ For time $t < 0$, the circuit is at steady state with the switch K in closed con
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$10\angle+\pi/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$10\sqrt2\angle+\pi/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-15', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 195">
+<line x1="60.0" y1="45.0" x2="281.0" y2="45.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="290.0,45.0 281.0,49.0 281.0,41.0" fill="#2f6bff"/>
+<text x="298.0" y="45.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V = 100 at 0°</text>
+<line x1="60.0" y1="45.0" x2="159.7" y2="144.7" stroke="#e5484d" stroke-width="2.6"/><polygon points="166.1,151.1 156.8,147.6 162.6,141.8" fill="#e5484d"/>
+<text x="174.1" y="155.1" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I = 10 at −45°</text>
+<polyline points="101.0,86.0 101.8,85.2 102.6,84.4 103.4,83.5 104.1,82.7 104.8,81.8 105.5,80.9 106.2,80.0 106.9,79.1 107.6,78.2 108.2,77.2 108.8,76.3 109.5,75.3 110.0,74.3 110.6,73.3 111.2,72.3 111.7,71.3 112.2,70.3 112.7,69.3 113.1,68.2 113.6,67.2 114.0,66.1 114.4,65.1 114.8,64.0 115.2,62.9 115.5,61.8 115.8,60.7 116.1,59.6 116.4,58.5 116.7,57.4 116.9,56.3 117.1,55.2 117.3,54.1 117.5,52.9 117.6,51.8 117.7,50.7 117.8,49.6 117.9,48.4 118.0,47.3 118.0,46.1 118.0,45.0" fill="none" stroke="#8e4ec6" stroke-width="2" stroke-linejoin="round"/>
+<text x="136.0" y="75.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">45° lag</text>
+<text x="200.0" y="182.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the current is behind the voltage: R and L</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -37680,21 +38075,85 @@ As the frequency of current $i$ is increased, the impedance ($Z$) of the network
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The voltage across and the current through a load are expressed as follows: $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V, $i(t) = 8\cos\left(377t +...', 'The voltage across and the current through a load are expressed as follows: $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V, $i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A. The average power in watts (round off to one decimal place) consumed by the load is
-', '**Idea:** write both in the same form (cosine, positive amplitude), then $P = \dfrac{V_mI_m}{2}\cos(\theta_v - \theta_i)$.
+', '**Answer: (A).** The power is 588.9 W, which lies between 585.0 and 590.0.
 
-**Steps:**
-1. $-170\sin(377t - 30°) = 170\sin(377t + 150°) = 170\cos(377t + 60°)$.
-2. $\theta_v - \theta_i = 60° - 30° = 30°$.
-3. $P = \dfrac{170 \times 8}{2}\cos30° = 680 \times 0.866 = 588.9$ W **(A)**.
+### The idea
+For AC, power is not just $V \times I$. Only the part of the current that is in step with the voltage does real work. So we need the **angle between** voltage and current:
+
+```formula
+$$P = \frac{V_mI_m}{2}\cos(\theta_v - \theta_i)$$
+$V_m$, $I_m$ are the peak values. $\theta_v$, $\theta_i$ are the phase angles of voltage and current.
+```
+
+**Where does the 2 come from?** The r.m.s. value of a sine is peak $\div \sqrt2$. So $V_{rms}I_{rms} = \dfrac{V_m}{\sqrt2} \times \dfrac{I_m}{\sqrt2} = \dfrac{V_mI_m}{2}$.
+
+**The catch:** you may compare two angles only when both waves are written in the **same form**: both cosine (or both sine), and both with a **positive** peak. Here the voltage has a minus sign and a sine, and the current is a cosine. So we must rewrite the voltage first.
+
+### Two rules for rewriting
+- **Remove a minus sign:** turning a wave upside down is the same as shifting it by 180°. So $-\sin\theta = \sin(\theta + 180°)$.
+- **Change sine to cosine:** a sine is a cosine that comes 90° later. So $\sin\theta = \cos(\theta - 90°)$.
+
+### This question, step by step
+1. $\pi/6 = 30°$. The voltage is $v = -170\sin(377t - 30°)$.
+2. Remove the minus sign: $v = 170\sin(377t - 30° + 180°) = 170\sin(377t + 150°)$.
+3. Change to cosine: $v = 170\cos(377t + 150° - 90°) = 170\cos(377t + 60°)$.
+4. So $\theta_v = 60°$. The current $i = 8\cos(377t + 30°)$ gives $\theta_i = 30°$.
+5. Angle between them: $60° - 30° = 30°$.
+6. $\dfrac{V_mI_m}{2} = \dfrac{170 \times 8}{2} = \dfrac{1360}{2} = 680$.
+7. $P = 680 \times \cos30° = 680 \times 0.866$.
+8. $680 \times 0.866 = 588.9$ W. This is in range **(A)**.
+
+![Voltage at 60 degrees and current at 30 degrees: the gap between them is 30 degrees](fig:sol-forest-2025-13)
+
+### Why not the others
+- If you forget the factor 2 you get 1178 W, which is in no range.
+- 680 W (the start of range C) comes when you forget $\cos30°$.
+- If you leave the minus sign out, the angle comes out wrong and the power comes out negative ($\cos150°$). A negative answer is a warning that a sign was missed.
+
+```remember
+Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m\cos(\text{difference})$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The voltage across and the current through a load are expressed as follows: $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V, $i(t) = 8\cos\left(377t +...'), stem_md = 'The voltage across and the current through a load are expressed as follows: $v(t) = -170\sin\left(377t - \dfrac{\pi}{6}\right)$ V, $i(t) = 8\cos\left(377t + \dfrac{\pi}{6}\right)$ A. The average power in watts (round off to one decimal place) consumed by the load is
-', solution_md = '**Idea:** write both in the same form (cosine, positive amplitude), then $P = \dfrac{V_mI_m}{2}\cos(\theta_v - \theta_i)$.
+', solution_md = '**Answer: (A).** The power is 588.9 W, which lies between 585.0 and 590.0.
 
-**Steps:**
-1. $-170\sin(377t - 30°) = 170\sin(377t + 150°) = 170\cos(377t + 60°)$.
-2. $\theta_v - \theta_i = 60° - 30° = 30°$.
-3. $P = \dfrac{170 \times 8}{2}\cos30° = 680 \times 0.866 = 588.9$ W **(A)**.
+### The idea
+For AC, power is not just $V \times I$. Only the part of the current that is in step with the voltage does real work. So we need the **angle between** voltage and current:
+
+```formula
+$$P = \frac{V_mI_m}{2}\cos(\theta_v - \theta_i)$$
+$V_m$, $I_m$ are the peak values. $\theta_v$, $\theta_i$ are the phase angles of voltage and current.
+```
+
+**Where does the 2 come from?** The r.m.s. value of a sine is peak $\div \sqrt2$. So $V_{rms}I_{rms} = \dfrac{V_m}{\sqrt2} \times \dfrac{I_m}{\sqrt2} = \dfrac{V_mI_m}{2}$.
+
+**The catch:** you may compare two angles only when both waves are written in the **same form**: both cosine (or both sine), and both with a **positive** peak. Here the voltage has a minus sign and a sine, and the current is a cosine. So we must rewrite the voltage first.
+
+### Two rules for rewriting
+- **Remove a minus sign:** turning a wave upside down is the same as shifting it by 180°. So $-\sin\theta = \sin(\theta + 180°)$.
+- **Change sine to cosine:** a sine is a cosine that comes 90° later. So $\sin\theta = \cos(\theta - 90°)$.
+
+### This question, step by step
+1. $\pi/6 = 30°$. The voltage is $v = -170\sin(377t - 30°)$.
+2. Remove the minus sign: $v = 170\sin(377t - 30° + 180°) = 170\sin(377t + 150°)$.
+3. Change to cosine: $v = 170\cos(377t + 150° - 90°) = 170\cos(377t + 60°)$.
+4. So $\theta_v = 60°$. The current $i = 8\cos(377t + 30°)$ gives $\theta_i = 30°$.
+5. Angle between them: $60° - 30° = 30°$.
+6. $\dfrac{V_mI_m}{2} = \dfrac{170 \times 8}{2} = \dfrac{1360}{2} = 680$.
+7. $P = 680 \times \cos30° = 680 \times 0.866$.
+8. $680 \times 0.866 = 588.9$ W. This is in range **(A)**.
+
+![Voltage at 60 degrees and current at 30 degrees: the gap between them is 30 degrees](fig:sol-forest-2025-13)
+
+### Why not the others
+- If you forget the factor 2 you get 1178 W, which is in no range.
+- 680 W (the start of range C) comes when you forget $\cos30°$.
+- If you leave the minus sign out, the angle comes out wrong and the power comes out negative ($\cos150°$). A negative answer is a warning that a sign was missed.
+
+```remember
+Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m\cos(\text{difference})$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37705,6 +38164,18 @@ As the frequency of current $i$ is increased, the impedance ($Z$) of the network
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '625.0 to 685.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '850.1 to 862.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-13', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<line x1="70.0" y1="165.0" x2="340.0" y2="165.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="345.0" y="181.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0° (cosine reference)</text>
+<line x1="90.0" y1="165.0" x2="160.5" y2="42.9" stroke="#2f6bff" stroke-width="2.6"/><polygon points="165.0,35.1 164.0,44.9 157.0,40.9" fill="#2f6bff"/>
+<text x="173.0" y="29.1" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V at 60°</text>
+<line x1="90.0" y1="165.0" x2="212.1" y2="94.5" stroke="#e5484d" stroke-width="2.6"/><polygon points="219.9,90.0 214.1,98.0 210.1,91.0" fill="#e5484d"/>
+<text x="227.9" y="88.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I at 30°</text>
+<polyline points="143.7,134.0 143.3,133.3 142.9,132.6 142.4,131.9 142.0,131.2 141.6,130.6 141.1,129.9 140.6,129.2 140.2,128.6 139.7,127.9 139.2,127.3 138.7,126.6 138.2,126.0 137.7,125.4 137.1,124.7 136.6,124.1 136.1,123.5 135.5,122.9 135.0,122.3 134.4,121.7 133.8,121.2 133.3,120.6 132.7,120.0 132.1,119.5 131.5,118.9 130.9,118.4 130.3,117.9 129.6,117.3 129.0,116.8 128.4,116.3 127.7,115.8 127.1,115.3 126.4,114.8 125.8,114.4 125.1,113.9 124.4,113.4 123.8,113.0 123.1,112.6 122.4,112.1 121.7,111.7 121.0,111.3" fill="none" stroke="#8e4ec6" stroke-width="2" stroke-linejoin="round"/>
+<text x="152.2" y="102.8" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">30°</text>
+<text x="200.0" y="203.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only the gap of 30° matters for the power</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec8-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';

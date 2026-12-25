@@ -1,40 +1,34 @@
+The names in this lesson look like a list to be learnt by heart: Maxwell, Hay, Anderson, Schering, Wien. They are not. They are one bridge, the Wheatstone bridge, changed a little each time because the last version could not do some job. Follow the jobs in order and the names will stay with you.
+
 ## The general AC bridge
 
-The Wheatstone idea works with AC too: four impedances $Z_1$–$Z_4$, an AC source, and an AC detector (headphones, vibration galvanometer, electronic null detector). At balance:
+Someone wants to measure a coil's inductance. A dc bridge sees only its resistance, because steady current makes no voltage in an inductance. So feed the bridge with **ac**, replace the galvanometer by an ac detector (headphones, a vibration galvanometer or an electronic one), and let the arms be impedances.
+
+The balance rule is the same: opposite arms multiply to the same value. But an impedance has a **size and an angle**, so two things must match at once.
 
 ```formula
 $$Z_1Z_4 = Z_2Z_3 \quad\Rightarrow\quad |Z_1||Z_4| = |Z_2||Z_3| \ \text{ and } \ \theta_1 + \theta_4 = \theta_2 + \theta_3$$
 ```
 
-Because both the **magnitude** and the **angle** must balance, an AC bridge needs **two** adjustments. Equating real parts and imaginary parts gives two equations: one gives the unknown L or C, the other its resistance (loss).
+This has a practical meaning. Two conditions need **two adjustments**, turned one after the other until the sound in the headphones disappears. If they disturb each other, you go round and round. A good ac bridge has two adjustments that are **independent**, and a balance that does not depend on **frequency**.
 
-```remember
-- The two balance conditions are best made **independent** of each other (adjusting one does not upset the other) and **independent of frequency** (then the source frequency does not matter).
-- Opposite arms should contain opposite kinds of reactance, or adjacent arms the same kind, so that the angles can balance.
-```
-
-## Which bridge measures what
-
-```formula
-| Bridge | Measures | Notes |
-|---|---|---|
-| **Maxwell's inductance** (L compared with standard L) | inductance | |
-| **Maxwell's inductance–capacitance** | inductance (medium Q, 1–10) | uses a standard capacitor; balance independent of frequency |
-| **Hay's** | inductance of **high-Q** coils (Q > 10) | R in series with C; balance depends slightly on frequency |
-| **Anderson's** | inductance (precise), wide range of Q | modified Maxwell |
-| **Owen's** | inductance (incremental inductance of iron-cored coils) | |
-| **Heaviside–Campbell** (Campbell's) | **mutual inductance** | |
-| **De Sauty's** | capacitance (lossless capacitors only) | simple, no loss balance |
-| **Schering** | **capacitance and its loss angle (tan δ)**; testing insulators, cables, bushings at high voltage | |
-| **Wien's** | **frequency** (also capacitance) | balance depends on frequency; also used in oscillators and harmonic distortion analysers |
-```
+The angle rule also tells you which bridges are possible. Say arms 2 and 3 are plain resistors, with angle zero. Then $\theta_1 + \theta_4 = 0$. If arm 1 is a coil (angle positive), arm 4 must be a **capacitor** (angle negative). That one line is the whole idea of Maxwell's bridge.
 
 ## Maxwell's inductance–capacitance bridge
 
-Unknown coil ($L_1$, $R_1$) in arm 1; arm 2: $R_2$; arm 3: $R_3$; arm 4: $R_4$ in **parallel** with $C_4$.
+**The job:** measure the inductance of an ordinary coil. **The first try** compared it with a standard inductor. But a standard inductor is big, costly, and picks up stray fields. A standard **capacitor** is small, cheap and nearly perfect. So Maxwell let a capacitor balance the coil.
+
+![Maxwell's bridge](fig:me2-maxwell)
+
+The unknown coil ($R_1$, $L_1$) faces the arm where $R_4$ and $C_4$ are in **parallel**. Let us get the formula instead of learning it. For a parallel arm it is easier to use $1/Z_4 = 1/R_4 + j\omega C_4$. Balance gives $Z_1 = Z_2Z_3 \times \dfrac{1}{Z_4}$:
+
+$$R_1 + j\omega L_1 = R_2R_3\left(\frac{1}{R_4} + j\omega C_4\right)$$
+
+Match the plain parts, then match the $j$ parts. In the second, $\omega$ cancels on both sides.
 
 ```formula
-$$L_1 = R_2R_3C_4, \qquad R_1 = \frac{R_2R_3}{R_4}, \qquad Q = \omega C_4R_4$$
+$$R_1 = \frac{R_2R_3}{R_4}, \qquad L_1 = R_2R_3C_4, \qquad Q = \frac{\omega L_1}{R_1} = \omega C_4R_4$$
+The balance does **not** depend on frequency.
 ```
 
 ```example Maxwell bridge
@@ -50,35 +44,111 @@ $500\ \Omega$
 $L_1 = 0.25$ H, $R_1 = 500\ \Omega$.
 ```
 
-## Schering bridge and tan δ
+## Hay's bridge: for high-Q coils
 
-A real capacitor has a small loss, shown as a resistance. The angle by which its current falls short of leading by 90° is the **loss angle** δ; **dissipation factor** $D = \tan\delta$. Good insulation has very small tan δ (0.001–0.01). The Schering bridge measures both C and tan δ, which is why it is used to **test capacitors and high-voltage insulation**.
+**Where Maxwell fails.** The quality factor $Q = \omega L/R$ tells how nearly pure a coil is. Look at $Q = \omega C_4R_4$. For a very good coil, $Q = 100$, the resistor $R_4$ must be huge, often more than a megohm. Such a variable resistor is costly and inaccurate. So Maxwell's bridge is good only for low and medium $Q$, about 1 to 10.
+
+**Hay's change** is tiny: put $R_4$ in **series** with $C_4$ instead of parallel.
+
+![Hay's bridge](fig:me2-hay)
+
+Now the coil is nearly pure, so its opposite arm must be nearly a pure capacitor. In a series arm that means a **small** $R_4$. Here $Q = \dfrac{1}{\omega C_4R_4}$: high $Q$, small resistor, easy to make.
 
 ```formula
-$$C_1 = C_2\frac{R_4}{R_3}, \qquad \tan\delta = \omega C_4R_4$$
+Hay: $Q = \dfrac{1}{\omega C_4R_4}$, and for $Q > 10$: $L_1 \approx R_2R_3C_4$. (Exact: divide by $1 + 1/Q^2$, so the balance depends a little on frequency.)
+```
+
+A coil with a high $Q$ is also a coil with a large **time constant** $L/R$. The exam uses both names.
+
+**Anderson's bridge** is a Maxwell bridge with one more resistor. It needs only a **fixed** capacitor, and it gives a precise result over a wide range of $Q$, low values too. **Owen's bridge** is used for the incremental inductance of iron-cored coils. For **mutual inductance** between two coils, the bridge is **Heaviside–Campbell**.
+
+## Schering bridge and tan δ
+
+**The next job:** capacitors. If a capacitor is perfect, a very simple bridge of two resistors and a standard capacitor is enough: **De Sauty's bridge**. But real insulation is not perfect, and De Sauty's has no knob to balance the loss.
+
+And the loss is exactly what a power engineer wants to know. Think of a transformer bushing or a cable. When its insulation is dry and healthy, it is almost a pure capacitor. When it gets damp or old, it starts to leak and heat up.
+
+![Loss angle of a real capacitor](fig:me2-loss)
+
+The current of a perfect capacitor leads the voltage by exactly 90°. In real insulation it leads by a little less. The missing angle is the **loss angle** $\delta$, and $\tan\delta$ is called the **dissipation factor**. Healthy insulation has $\tan\delta$ of about 0.001 to 0.01. A rising $\tan\delta$ warns you before the insulation fails.
+
+The **Schering bridge** measures both, the capacitance and the loss.
+
+![Schering bridge](fig:me2-schering)
+
+The two capacitors have a very high impedance, so almost all the high voltage falls across the two **top** arms. The operator adjusts $C_4$ and $R_3$ at the bottom, near earth voltage, in safety. That is why it can test insulation at many kilovolts.
+
+```formula
+$$C_1 = C_2\,\frac{R_4}{R_3}, \qquad \tan\delta = \omega C_4R_4$$
+```
+
+```example Schering bridge readings
+At balance $C_2 = 100$ µF, $R_3 = 100$ Ω, $R_4 = 300$ Ω, $C_4 = 0.5$ µF and $f = 50$ Hz. Find $C_1$ and $\delta$.
+:::given $\given{C_2 = 100}$ µF, $\given{R_3 = 100}$ Ω, $\given{R_4 = 300}$ Ω, $\given{C_4 = 0.5}$ µF, $\given{50}$ Hz
+:::find $C_1$ and the loss angle
+:::step Capacitance.
+$C_1 = 100 \times 300/100 = 300$ µF
+:::step $\omega$ at 50 Hz.
+$2\pi \times 50 \approx 314$
+:::step $\tan\delta = \omega C_4R_4$.
+$314 \times 0.5\times10^{-6} \times 300 = 0.0471$
+:::step For a small angle, radians to degrees: multiply by 57.3.
+$0.0471 \times 57.3 \approx 2.7°$
+:::answer $\ans{300\ \mu\text{F},\ 2.7°}$
 ```
 
 ## Wien's bridge
 
-Arm 1: $R_1$ in series with $C_1$; arm 2: $R_2$ in parallel with $C_2$; arms 3, 4 resistors. Balance gives
+**The last job:** so far a good bridge was one that did not care about frequency. Wien built one that cares **very much**, and used it to **measure** frequency.
+
+![Wien's bridge](fig:me2-wien)
+
+One arm has $R_1$ and $C_1$ in series, the next has $R_2$ and $C_2$ in parallel. The series pair makes the current lead, and so does the parallel pair, but by amounts that change with frequency in opposite ways. At only **one** frequency are the two in step, and only there can the bridge balance.
 
 ```formula
 $$\omega = \frac{1}{\sqrt{R_1R_2C_1C_2}}, \qquad\text{equal parts: } f = \frac{1}{2\pi RC}$$
 ```
 
-So it **measures frequency**; with a known frequency it can find a capacitance.
+Turn the knobs until it balances and read the frequency. If the frequency is already known, the same bridge gives a **capacitance**. Because it picks out one frequency, it is also used inside audio **oscillators** and harmonic distortion analysers.
 
-## How the exam asks it
+## Which bridge measures what
+
+Now the list, with its reasons.
 
 ```remember
-- AC balance: $Z_1Z_4 = Z_2Z_3$ — magnitudes and angles.
-- L: Maxwell (medium Q), Hay (high Q), Anderson. M: Heaviside–Campbell.
-- C: De Sauty (lossless), **Schering** (C + tan δ, insulation testing). Frequency: **Wien**.
+| Bridge | Measures | The one idea |
+|---|---|---|
+| **Maxwell** | inductance, **low and medium Q** | $R_4 \parallel C_4$ faces the coil |
+| **Hay** | inductance, **high Q** (large time constant) | $R_4$ in series with $C_4$ |
+| **Anderson** | inductance, precise, wide range | Maxwell with a fixed capacitor |
+| **Owen** | incremental inductance | |
+| **Heaviside–Campbell** (Campbell) | **mutual** inductance | |
+| **De Sauty** | capacitance, perfect capacitor only | no loss knob |
+| **Schering** | **capacitance and tan δ**; tests capacitors, cables, bushings | high voltage on the top arms |
+| **Wien** | **frequency** (also capacitance) | balances at one frequency |
 ```
 
 ```watchout
-- Wien's bridge → frequency, not inductance.
-- Hay's bridge → high-Q coils; Maxwell's → medium-Q.
+- The arm beside a resistor tells you the use. $C \parallel R$ in one arm, resistors in the two arms next to it: the opposite arm is a **low-Q inductor** (GATE 2011).
+- "Self-inductance having resistance" balances against another coil with resistance placed next to it (APDCL 2023): like faces like across the ratio arms.
+- Wien: frequency, never inductance. Kelvin: resistance, never inductance.
 ```
+
+## The Q-meter
+
+A radio engineer wants the $Q$ of a coil in one step, without balancing. The **Q-meter** puts the coil in series with a variable capacitor and a small ac voltage $E$, and tunes it to **series resonance**. At resonance the capacitor's voltage is $Q$ times the applied voltage. So a voltmeter across the capacitor can be marked directly in $Q$.
+
+If an unknown capacitor is added in parallel, you must turn the variable one **down** by the same amount to get resonance back. From 300 pF to 200 pF means the unknown is 100 pF.
+
+```remember
+**Q-meter**: works on **series resonance**; $V_C = QE$. Unknown parallel capacitor $= C_{before} - C_{after}$.
+```
+
+## How the exam asks it
+
+- Balance needs size and angle: $Z_1Z_4 = Z_2Z_3$.
+- Frequency: Wien. Capacitor testing, tan δ: Schering. Mutual inductance: Heaviside–Campbell.
+- Medium Q: Maxwell. High Q: Hay.
+- Maxwell: $L_1 = R_2R_3C_4$, $R_1 = R_2R_3/R_4$.
 
 **Typical GATE-style question:** The Schering bridge is used to measure (A) inductance and Q (B) capacitance and dielectric loss (tan δ) (C) frequency (D) mutual inductance. Answer: (B)

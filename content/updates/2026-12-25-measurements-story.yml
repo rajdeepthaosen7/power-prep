@@ -1,0 +1,15 @@
+title: Measurements rewritten as a story, with 39 new pictures
+lines:
+  - All six chapters now start from a problem, show how each instrument is built, and explain why it works. The exam facts come after the reasons.
+  - New lessons on the power factor meter and the three-voltmeter method, a megger section, and a one-page summary at the end of every chapter for revision.
+  - The digital meter resolution rule is now one clear rule, and the points APSC asked but the lessons missed are in.
+links:
+  - lesson: measurements/measurement-basics/me1-pmmc
+    label: "Start here: the PMMC meter"
+  - chapter: measurements/measurement-basics
+  - chapter: measurements/power-energy
+  - chapter: measurements/bridges-potentiometers
+  - chapter: measurements/instrument-transformers
+  - chapter: measurements/cro-digital
+  - chapter: measurements/transducers
+prs: [139]

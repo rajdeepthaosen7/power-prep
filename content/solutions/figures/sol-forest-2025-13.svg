@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<line x1="70.0" y1="165.0" x2="340.0" y2="165.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="345.0" y="181.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0° (cosine reference)</text>
+<line x1="90.0" y1="165.0" x2="160.5" y2="42.9" stroke="#2f6bff" stroke-width="2.6"/><polygon points="165.0,35.1 164.0,44.9 157.0,40.9" fill="#2f6bff"/>
+<text x="173.0" y="29.1" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V at 60°</text>
+<line x1="90.0" y1="165.0" x2="212.1" y2="94.5" stroke="#e5484d" stroke-width="2.6"/><polygon points="219.9,90.0 214.1,98.0 210.1,91.0" fill="#e5484d"/>
+<text x="227.9" y="88.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">I at 30°</text>
+<polyline points="143.7,134.0 143.3,133.3 142.9,132.6 142.4,131.9 142.0,131.2 141.6,130.6 141.1,129.9 140.6,129.2 140.2,128.6 139.7,127.9 139.2,127.3 138.7,126.6 138.2,126.0 137.7,125.4 137.1,124.7 136.6,124.1 136.1,123.5 135.5,122.9 135.0,122.3 134.4,121.7 133.8,121.2 133.3,120.6 132.7,120.0 132.1,119.5 131.5,118.9 130.9,118.4 130.3,117.9 129.6,117.3 129.0,116.8 128.4,116.3 127.7,115.8 127.1,115.3 126.4,114.8 125.8,114.4 125.1,113.9 124.4,113.4 123.8,113.0 123.1,112.6 122.4,112.1 121.7,111.7 121.0,111.3" fill="none" stroke="#8e4ec6" stroke-width="2" stroke-linejoin="round"/>
+<text x="152.2" y="102.8" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">30°</text>
+<text x="200.0" y="203.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only the gap of 30° matters for the power</text>
+</svg>
