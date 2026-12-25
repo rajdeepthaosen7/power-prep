@@ -58,7 +58,7 @@ def temp():
     o.append(note(386, Y(0) + 14, "temperature", 12, "end"))
     o.append(poly(curve(lambda t: 0.95 * math.exp(-0.62 * t) + 0.02, 0, 9.6, X, Y), BLUE, 2.6) + note(X(1.1), Y(0.95), "thermistor: R falls fast", 12, "start", BLUE) + note(X(1.1), Y(0.95) + 14, "(very sensitive, curved)", 11, "start", BLUE))
     o.append(cline(X(0), Y(0.3), X(9.6), Y(0.62), GREEN, 2.6) + note(X(9.6), Y(0.62) - 26, "platinum RTD: R rises", 12, "end", GREEN) + note(X(9.6), Y(0.62) - 12, "(almost straight)", 11, "end", GREEN))
-    o.append(poly(curve(lambda t: 0.028 * t + 0.0012 * t * t, 0, 9.6, X, Y), RED, 2.6) + note(X(9.6), Y(0.47), "thermocouple:", 12, "end", RED) + note(X(9.6), Y(0.47) + 14, "small volts, its own", 11, "end", RED))
+    o.append(poly(curve(lambda t: 0.028 * t + 0.0012 * t * t, 0, 9.6, X, Y), RED, 2.6) + note(X(9.6), 186, "thermocouple:", 12, "end", RED) + note(X(9.6), 198, "small volts, its own", 11, "end", RED))
     o.append(note(210, 256, "RTD and thermistor change resistance and need a supply (passive).", 12))
     o.append(note(210, 275, "The thermocouple gives a voltage by itself (active).", 12, weight="bold"))
     write("me6-temp", svg(W, H, *o))
