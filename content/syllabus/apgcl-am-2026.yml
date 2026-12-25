@@ -428,6 +428,10 @@ sections:
   items:
   - text: Bridges and potentiometers
     topics:
+    - me2-dc-bridges
+    - me2-ac-bridges
+    - me2-potentiometer
+    - me2-chapter-summary
     - ac-bridge-balance-condition-5
     - ac-bridges-which-bridge-measures-what-4
     - dc-bridges-wheatstone-sensitivity-272
