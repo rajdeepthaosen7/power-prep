@@ -112,3 +112,5 @@ to do things in the wrong order
 **Typical APSC question:** *To nail your colours to the mast* means (A) to refuse to admit defeat (B) to announce a policy formally (C) to make a weak statement (D) to weaken one's position. Answer: (A). The flag cannot come down.
 
 **Probable question:** *At sixes and sevens* means (A) in good health (B) in confusion (C) at the right time (D) in equal parts. Answer: (B).
+
+Later, take the practice set **Tea-stall sayings: meet them again**. It puts every saying of this page into a new situation.

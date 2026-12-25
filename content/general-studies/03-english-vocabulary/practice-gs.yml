@@ -2255,3 +2255,433 @@
     **The picture:** The fish slips off the hook and swims away.
 
     **The other options:** *Caught him* is the opposite: that is being *on* the hook.
+- key: gsv-p-105
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    He loves music, but his father put him in charge of the accounts. He is ____ there.
+  options:
+  - label: A
+    md: the tip of the iceberg
+  - label: B
+    md: a square peg in a round hole
+    correct: true
+  - label: C
+    md: a bolt from the blue
+  - label: D
+    md: the rank and file
+  solution: |
+    **The picture:** Nothing is wrong with the peg; it is only in the wrong hole.
+
+    **The other options:** *tip of the iceberg* = small visible part, *bolt from the blue* = sudden shock, *rank and file* = ordinary members.
+- key: gsv-p-106
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    Ask her any train time and she tells you without looking. She has the timetable ____.
+  options:
+  - label: A
+    md: at her fingertips
+    correct: true
+  - label: B
+    md: at sixes and sevens
+  - label: C
+    md: off the hook
+  - label: D
+    md: for good
+  solution: |
+    **The picture:** So near that she only has to touch it.
+
+    **The other options:** *at sixes and sevens* would mean the timetable is in confusion.
+- key: gsv-p-107
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    He came to praise the team, but he only **blew his own trumpet**.
+  options:
+  - label: A
+    md: Played music
+  - label: B
+    md: Shouted at them
+  - label: C
+    md: Praised himself
+    correct: true
+  - label: D
+    md: Left early
+  solution: |
+    **The picture:** A king has men to blow trumpets for him; this man blows his own.
+
+    **The other options:** *Played music* is literal.
+- key: gsv-p-108
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    The shy scientist did all the work, but she never liked to be ____.
+  options:
+  - label: A
+    md: round the clock
+  - label: B
+    md: in the limelight
+    correct: true
+  - label: C
+    md: in a round hole
+  - label: D
+    md: out of the bag
+  solution: |
+    **The picture:** The glowing lime threw its light on the main actor: public attention.
+
+    **The other options:** *Shy* in the sentence points to what she avoids: being looked at by everybody.
+- key: gsv-p-109
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The new engineer **calls a spade a spade**.
+  options:
+  - label: A
+    md: He knows his tools
+  - label: B
+    md: He digs well
+  - label: C
+    md: He repeats himself
+  - label: D
+    md: He speaks frankly
+    correct: true
+  solution: |
+    **The picture:** No sweet name for a plain thing.
+
+    **The other options:** *Knows his tools* and *digs well* are literal.
+- key: gsv-p-110
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    He had pushed his partner out of the firm. At the farewell he wiped his eyes. Everyone knew these were ____.
+  options:
+  - label: A
+    md: crocodile tears
+    correct: true
+  - label: B
+    md: bad blood
+  - label: C
+    md: his own trumpet
+  - label: D
+    md: silver linings
+  solution: |
+    **The picture:** The crocodile weeps while it eats you: false tears.
+
+    **The other options:** *bad blood* is ill feeling between two sides; it does not run from the eyes.
+- key: gsv-p-111
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    If she takes the transfer, she leaves her sick mother. If she refuses, she loses the job. She is ____.
+  options:
+  - label: A
+    md: on the tip of the iceberg
+  - label: B
+    md: in the limelight
+  - label: C
+    md: between the devil and the deep sea
+    correct: true
+  - label: D
+    md: as fit as a fiddle
+  solution: |
+    **The picture:** Left, the devil; right, the water: both ways are bad.
+
+    **The other options:** Do not mix it with *Hobson's choice*. There, only **one** thing is on offer; here there are two, both bad.
+- key: gsv-p-112
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    His letter says he is happy in the hostel, but his mother **read between the lines**.
+  options:
+  - label: A
+    md: Read it slowly
+  - label: B
+    md: Found the hidden meaning
+    correct: true
+  - label: C
+    md: Found the spelling mistakes
+  - label: D
+    md: Read only half of it
+  solution: |
+    **The picture:** The black lines say one thing; the white space says the rest.
+
+    **The other options:** *Slowly* and *half of it* are about the act of reading, not the meaning found.
+- key: gsv-p-113
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom: To wear one's heart on one's sleeve
+  options:
+  - label: A
+    md: To dress well
+  - label: B
+    md: To be brave
+  - label: C
+    md: To be hurt by someone
+  - label: D
+    md: To show one's feelings openly
+    correct: true
+  solution: |
+    **The picture:** The heart is outside the shirt, where all can see it.
+
+    **The other options:** *To be hurt by someone's words* is close to *to take to heart*: there the words go **in**; here the feeling comes **out**.
+- key: gsv-p-114
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    Tighten that loose terminal today, or next month you will replace the whole panel. ____.
+  options:
+  - label: A
+    md: Every cloud has a silver lining
+  - label: B
+    md: The cat is out of the bag
+  - label: C
+    md: A stitch in time saves nine
+    correct: true
+  - label: D
+    md: It costs an arm and a leg
+  solution: |
+    **The picture:** One small stitch now, or nine when the tear has grown.
+
+    **The other options:** The panel may indeed cost *an arm and a leg*, but the advice in the sentence is to **repair early**.
+- key: gsv-p-115
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The hospital bill **cost us an arm and a leg**.
+  options:
+  - label: A
+    md: Was very expensive
+    correct: true
+  - label: B
+    md: Was for an operation on the arm
+  - label: C
+    md: Was paid in two parts
+  - label: D
+    md: Was wrong
+  solution: |
+    **The picture:** The price is part of your body.
+
+    **The other options:** The hospital in the sentence is there to pull you to the literal meaning.
+- key: gsv-p-116
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    He missed the bus, and so he met the friend who later gave him a job. ____.
+  options:
+  - label: A
+    md: A stitch in time saves nine
+  - label: B
+    md: Every cloud has a silver lining
+    correct: true
+  - label: C
+    md: He lost his marbles
+  - label: D
+    md: He called a spade a spade
+  solution: |
+    **The picture:** The edge of the dark cloud shines: some good hides in the trouble.
+
+    **The other options:** Nothing was repaired early here, so it is not the *stitch in time*.
+- key: gsv-p-117
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    She cycles to the office: she saves the bus fare and gets her exercise. She ____.
+  options:
+  - label: A
+    md: burns her fingers
+  - label: B
+    md: turns over a new leaf
+  - label: C
+    md: reads between the lines
+  - label: D
+    md: kills two birds with one stone
+    correct: true
+  solution: |
+    **The picture:** One effort, two results.
+
+    **The other options:** Count the results in the sentence: fare saved, exercise done.
+- key: gsv-p-118
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The three fake bills are only **the tip of the iceberg**.
+  options:
+  - label: A
+    md: The coldest part
+  - label: B
+    md: The best proof
+  - label: C
+    md: A small visible part of a big problem
+    correct: true
+  - label: D
+    md: The last of many
+  solution: |
+    **The picture:** The small top is above the water; the great mass is below it.
+
+    **The other options:** *Only* in the sentence tells you that much more is hidden.
+- key: gsv-p-119
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    We had planned a surprise party, but the little brother told her everything. ____.
+  options:
+  - label: A
+    md: The cat is out of the bag
+    correct: true
+  - label: B
+    md: It was a bolt from the blue
+  - label: C
+    md: We killed two birds with one stone
+  - label: D
+    md: He nailed his colours to the mast
+  solution: |
+    **The picture:** Once the cat jumps out, you cannot hide it again.
+
+    **The other options:** A *bolt from the blue* is a shock to the person; here the point is that the **secret** is known.
+- key: gsv-p-120
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    After the storm the linemen worked **round the clock**.
+  options:
+  - label: A
+    md: Slowly
+  - label: B
+    md: Day and night
+    correct: true
+  - label: C
+    md: In a circle
+  - label: D
+    md: Only in office hours
+  solution: |
+    **The picture:** The hand goes all the way round and does not stop.
+
+    **The other options:** *In a circle* is literal. *Only in office hours* is the opposite.
+- key: gsv-p-121
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    My grandfather is eighty, but he walks five kilometres every morning. He is ____.
+  options:
+  - label: A
+    md: at sixes and sevens
+  - label: B
+    md: a square peg in a round hole
+  - label: C
+    md: off the hook
+  - label: D
+    md: as fit as a fiddle
+    correct: true
+  solution: |
+    **The picture:** In very good health.
+
+    **The other options:** *off the hook* = free from trouble or blame; no blame is spoken of here.
+- key: gsv-p-122
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    You lent him money again? Have you **lost your marbles**?
+  options:
+  - label: A
+    md: Lost a game
+  - label: B
+    md: Lost your purse
+  - label: C
+    md: Gone mad
+    correct: true
+  - label: D
+    md: Become poor
+  solution: |
+    **The picture:** Not the glass ones: the sense in your head.
+
+    **The other options:** *Lost a game* is literal. The money in the sentence pulls you to *purse* and *poor*.
