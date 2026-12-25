@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 
@@ -39,8 +40,8 @@ final class GsMix {
     private GsMix() {}
 
     /** The four sections. A chapter that runs out gives its places to the other one of its part; after that they stay empty. */
-    static List<Section> pick(List<GsCandidate> all, boolean half, Random random) {
-        List<GsCandidate> pool = all.stream().filter(c -> c.difficulty() < HARD).toList();
+    static List<Section> pick(List<GsCandidate> all, SameQuestions same, boolean half, Random random) {
+        List<GsCandidate> pool = onePerQuestion(all.stream().filter(c -> c.difficulty() < HARD).toList(), same);
         Map<Integer, Double> draw = drawKeys(pool, random);
         Comparator<GsCandidate> order = Comparator.<GsCandidate>comparingInt(GsMix::rank)
             .thenComparing(GsCandidate::lastAt, Comparator.nullsFirst(Comparator.naturalOrder())).thenComparing(c -> draw.get(c.id()));
@@ -50,9 +51,9 @@ final class GsMix {
         for (Part part : PARTS) {
             int n = half ? part.half() : part.full();
             places.merge(part.section(), n, Integer::sum);
-            take(pool, List.of(part.chapter()), n, order, sections.computeIfAbsent(part.section(), k -> new ArrayList<>()), taken);
+            take(pool, same, List.of(part.chapter()), n, order, sections.computeIfAbsent(part.section(), k -> new ArrayList<>()), taken);
         }
-        sections.forEach((name, ids) -> take(pool, PARTS.stream().filter(p -> p.section().equals(name)).map(Part::chapter).toList(),
+        sections.forEach((name, ids) -> take(pool, same, PARTS.stream().filter(p -> p.section().equals(name)).map(Part::chapter).toList(),
             places.get(name) - ids.size(), order, ids, taken));
         List<Section> out = new ArrayList<>();
         sections.forEach((name, ids) -> {
@@ -65,9 +66,32 @@ final class GsMix {
     /** How many questions a mock of this size has when no place stays empty. */
     static int size(boolean half) { return PARTS.stream().mapToInt(p -> half ? p.half() : p.full()).sum(); }
 
-    private static void take(List<GsCandidate> pool, List<String> chapters, int n, Comparator<GsCandidate> order, List<Integer> into, Set<Integer> taken) {
-        pool.stream().filter(c -> chapters.contains(c.chapter()) && !taken.contains(c.id())).sorted(order).limit(n)
-            .forEach(c -> { into.add(c.id()); taken.add(c.id()); });
+    private static void take(List<GsCandidate> pool, SameQuestions same, List<String> chapters, int n, Comparator<GsCandidate> order,
+                             List<Integer> into, Set<Integer> taken) {
+        int left = n;
+        for (GsCandidate c : pool.stream().filter(x -> chapters.contains(x.chapter())).sorted(order).toList()) {
+            if (left <= 0) return;
+            if (taken.contains(c.id()) || taken.stream().anyMatch(id -> same.alike(id, c.id()))) continue;
+            into.add(c.id());
+            taken.add(c.id());
+            left--;
+        }
+    }
+
+    /** One candidate for each question that has copies: the APSC one, with the latest answer to any of them. */
+    private static List<GsCandidate> onePerQuestion(List<GsCandidate> pool, SameQuestions same) {
+        Map<Integer, GsCandidate> byId = new HashMap<>();
+        pool.forEach(c -> byId.put(c.id(), c));
+        List<GsCandidate> out = new ArrayList<>();
+        for (GsCandidate c : pool) {
+            List<GsCandidate> copies = same.copiesOf(c.id()).stream().map(byId::get).filter(Objects::nonNull).toList();
+            if (copies.size() < 2) { out.add(c); continue; }
+            if (copies.get(0) != c) continue;
+            SameQuestions.Text last = same.latest(c.id());
+            out.add(new GsCandidate(c.id(), c.topicId(), c.chapter(), c.apsc(), copies.stream().anyMatch(GsCandidate::kept), c.topicAsked(),
+                c.difficulty(), last == null ? null : last.lastCorrect(), last == null ? null : last.lastAt()));
+        }
+        return out;
     }
 
     /**

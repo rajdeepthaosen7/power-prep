@@ -24,7 +24,7 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
 - **A mock holds past questions only (owner, 25 Dec 2026: "APSC dont ask new question, so generated question are okay for
   understand concepts but for mock and marks perspective, I think only PYQs must be there").** This is for every exam mock: Paper I
   and Paper II, full and half, made on press (package `studiedmock`), and everything on the week plan. When past questions run
-  short they come back on other days (new and wrong ones first, never twice in one mock); never fill with ours, use fewer and say so.
+  short they come back on other days (new and wrong ones first, never twice in one mock, also not as a copy under another number: `SameQuestions`); never fill with ours, use fewer and say so.
   Our own questions are for practice sets, and the page marks them as ours. Current affairs is practice only. The chapter mocks
   below (Fresh, Mixed) and the older `gs-model-*` papers stay as practice.
 - **Three mocks per chapter**: PYQ only, fresh only (our questions), mixed (about half each). Defined in `<chapter>/mocks.yml`.

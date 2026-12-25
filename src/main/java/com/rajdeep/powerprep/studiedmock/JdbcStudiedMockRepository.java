@@ -199,6 +199,26 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
     }
 
     @Override
+    public List<SameQuestions.Text> texts(long userId, Collection<Integer> questionIds) {
+        if (questionIds.isEmpty()) return List.of();
+        return jdbc.sql("""
+                WITH pool AS (
+                  SELECT q.id, q.stem_md, q.nat_min FROM question q WHERE q.id = ANY(:ids)),
+                opts AS (
+                  SELECT o.question_id, string_agg(o.body_md, E'\n') AS options, string_agg(o.body_md, E'\n') FILTER (WHERE o.is_correct) AS answers
+                  FROM question_option o JOIN pool p ON p.id = o.question_id GROUP BY o.question_id),
+                last AS (
+                  SELECT DISTINCT ON (a.question_id) a.question_id, a.is_correct, a.attempted_at FROM attempt a JOIN pool p ON p.id = a.question_id
+                  WHERE a.user_id = :uid ORDER BY a.question_id, a.attempted_at DESC, a.id DESC)
+                SELECT p.id, EXISTS (SELECT 1 FROM question_source qs JOIN source s ON s.id = qs.source_id
+                                     WHERE qs.question_id = p.id AND qs.q_no NOT LIKE '~%' AND s.kind = 'STATE') AS apsc,
+                       p.stem_md AS stem, o.options, coalesce(o.answers, p.nat_min::text) AS answers,
+                       l.is_correct AS last_correct, l.attempted_at AS last_at
+                FROM pool p LEFT JOIN opts o ON o.question_id = p.id LEFT JOIN last l ON l.question_id = p.id""")
+            .param("uid", userId).param("ids", questionIds.toArray(Integer[]::new)).query(Rows.of(SameQuestions.Text.class)).list();
+    }
+
+    @Override
     public List<StudiedMockSummary.OldGate> oldGate(long userId) {
         return jdbc.sql("""
                 WITH old AS (

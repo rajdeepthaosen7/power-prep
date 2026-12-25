@@ -31,6 +31,9 @@ interface StudiedMockRepository {
     /** Every past General Studies question a Paper II mock may ask, with the user's latest answer. */
     List<GsCandidate> gsCandidates(long userId);
 
+    /** The words, options and right answers of these questions, to find the same question under another number. */
+    List<SameQuestions.Text> texts(long userId, Collection<Integer> questionIds);
+
     List<StudiedMockSummary.OldGate> oldGate(long userId);
 
     /** The chapters' names, in the order given. */

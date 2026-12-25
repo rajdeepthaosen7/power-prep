@@ -72,7 +72,8 @@ public class StudiedMockService {
     @Transactional
     public StartedTest startApgclMock(long userId, boolean half, String mode, String style) {
         SecureRandom random = new SecureRandom();
-        List<Integer> picked = ApgclMockPicker.pick(repo.apgclCandidates(userId), half, random);
+        List<MockCandidate> pool = repo.apgclCandidates(userId);
+        List<Integer> picked = ApgclMockPicker.pick(pool, new SameQuestions(repo.texts(userId, pool.stream().map(MockCandidate::id).toList())), half, random);
         if (picked.isEmpty()) throw new BadRequestException("No past questions are written yet.");
         String title = "APGCL-pattern " + (half ? "half" : "full") + " mock (" + picked.size() + " Q)";
         String description = "Set as an APSC examiner would: short four-option past questions on topics the APSC electrical papers "
@@ -85,7 +86,8 @@ public class StudiedMockService {
     /** Paper II mock in the shape of APGCL 2023 (owner, 25 Dec 2026: a General Studies mock at 9 PM): {@link GsMix}. */
     @Transactional
     public StartedTest startGsMock(long userId, boolean half, String mode, String style) {
-        List<Section> sections = GsMix.pick(repo.gsCandidates(userId), half, new SecureRandom());
+        List<GsCandidate> pool = repo.gsCandidates(userId);
+        List<Section> sections = GsMix.pick(pool, new SameQuestions(repo.texts(userId, pool.stream().map(GsCandidate::id).toList())), half, new SecureRandom());
         if (sections.isEmpty()) throw new BadRequestException("No past General Studies questions are written yet.");
         int n = sections.stream().mapToInt(s -> s.questionIds().size()).sum();
         String title = "Paper II (GS) APGCL-pattern " + (half ? "half" : "full") + " mock (" + n + " Q)";
