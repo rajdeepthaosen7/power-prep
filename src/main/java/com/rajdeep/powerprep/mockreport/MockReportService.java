@@ -4,14 +4,22 @@ import static com.rajdeep.powerprep.common.concurrent.ParallelReads.await;
 import static com.rajdeep.powerprep.common.concurrent.ParallelReads.start;
 
 import com.rajdeep.powerprep.mockreport.MockReport.Area;
+import com.rajdeep.powerprep.mockreport.MockReport.Comment;
 import com.rajdeep.powerprep.mockreport.MockReport.Group;
 import com.rajdeep.powerprep.mockreport.MockReport.Mock;
 import com.rajdeep.powerprep.mockreport.MockReport.Totals;
 import com.rajdeep.powerprep.mockreport.MockReport.Try;
+import com.rajdeep.powerprep.mockreport.MockReportRepository.CommentRow;
 import com.rajdeep.powerprep.mockreport.MockReportRepository.TestRow;
 import com.rajdeep.powerprep.mockreport.MockReportRepository.TopicRow;
 import com.rajdeep.powerprep.mockreport.MockReportRepository.TryRow;
+import com.rajdeep.powerprep.mocktest.AskedQuestion;
 import com.rajdeep.powerprep.mocktest.TestMode;
+import com.rajdeep.powerprep.mocktest.TestStyle;
+import com.rajdeep.powerprep.question.OptionRow;
+import com.rajdeep.powerprep.question.OptionView;
+import com.rajdeep.powerprep.question.QuestionBank;
+import com.rajdeep.powerprep.question.grading.AnswerType;
 import com.rajdeep.powerprep.studiedmock.StudiedMockService;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -35,10 +43,12 @@ public class MockReportService {
     private static final BigDecimal MIN_PER_QUESTION = new BigDecimal("1.2");
 
     private final MockReportRepository repo;
+    private final QuestionBank bank;
     private final Clock clock;
 
-    public MockReportService(MockReportRepository repo, Clock clock) {
+    public MockReportService(MockReportRepository repo, QuestionBank bank, Clock clock) {
         this.repo = repo;
+        this.bank = bank;
         this.clock = clock;
     }
 
@@ -46,7 +56,26 @@ public class MockReportService {
         var tests = start(() -> repo.tests(userId));
         var tries = start(() -> repo.tries(userId));
         var topics = start(() -> repo.topics(userId));
-        return build(clock.instant(), await(tests), await(tries), await(topics));
+        var comments = start(() -> repo.comments(userId));
+        return build(clock.instant(), await(tests), await(tries), await(topics)).withComments(comments(await(comments)));
+    }
+
+    /** Each comment with its question as it was asked in that try (APSC style can turn a number or MSQ into one choice). */
+    private List<Comment> comments(List<CommentRow> rows) {
+        List<Integer> ids = rows.stream().map(CommentRow::questionId).distinct().toList();
+        Map<Integer, List<OptionRow>> options = bank.options(ids), mcqOptions = bank.mcqOptions(ids);
+        return rows.stream().map(r -> comment(r, options.get(r.questionId()), mcqOptions.get(r.questionId()))).toList();
+    }
+
+    static Comment comment(CommentRow r, List<OptionRow> options, List<OptionRow> mcqOptions) {
+        AskedQuestion q = AskedQuestion.of(TestStyle.parseOrApsc(r.style()), r.questionId(), AnswerType.valueOf(r.answerType()),
+            options, mcqOptions, r.natMin(), r.natMax());
+        boolean typed = q.askedAs() == AnswerType.NAT;
+        return new Comment(r.tryId(), r.questionNo(), r.num(), r.subject(), r.chapter(), r.topic(), r.comment(), r.stemMd(),
+            q.options().stream().map(OptionView::of).toList(),
+            r.chosen() == null || r.chosen().isBlank() ? List.of() : List.of(r.chosen().split(",")),
+            q.key().correctLabels().stream().sorted().toList(), r.natValue(), typed ? r.natMin() : null, typed ? r.natMax() : null,
+            r.correct(), r.selfMark());
     }
 
     static MockReport build(Instant now, List<TestRow> tests, List<TryRow> tryRows, List<TopicRow> topicRows) {
@@ -62,7 +91,7 @@ public class MockReportService {
         return new MockReport(now, totals(tests, groups, tries), groups, mocks, tries,
             areas(counted, kinds, r -> new AreaKey(r.subject(), null, null)),
             areas(counted, kinds, r -> new AreaKey(r.subject(), r.chapter(), null)),
-            areas(counted, kinds, r -> new AreaKey(r.subject(), r.chapter(), r.topic())));
+            areas(counted, kinds, r -> new AreaKey(r.subject(), r.chapter(), r.topic())), List.of());
     }
 
     // ------------------------------------------------------------------ helpers

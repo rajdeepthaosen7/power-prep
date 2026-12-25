@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.rajdeep.powerprep.mockreport.MockReportRepository.TestRow;
 import com.rajdeep.powerprep.mockreport.MockReportRepository.TopicRow;
 import com.rajdeep.powerprep.mockreport.MockReportRepository.TryRow;
+import com.rajdeep.powerprep.question.OptionRow;
+import com.rajdeep.powerprep.question.OptionView;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -117,5 +119,26 @@ class MockReportServiceTest {
         assertEquals(2, r.totals().runningTries());
         assertEquals(1, r.groups().get(MockGroup.ROUND.ordinal()).tried());
         assertEquals(0, r.groups().get(MockGroup.ROUND.ordinal()).finished());
+    }
+
+    @Test
+    void aCommentComesWithTheQuestionAsItWasAsked() {
+        // an MSQ asked the APSC way is one choice between combinations, so those are its options and its right answer
+        var row = new MockReportRepository.CommentRow(17, "APSC", 5, 12, 482, "Signals", "Fourier", "Convolution", "A and D are out",
+            "stem", "MSQ", null, null, null, null, null, null);
+        var statements = List.of(new OptionRow(5, "A", "one", true), new OptionRow(5, "B", "two", true));
+        var combinations = List.of(new OptionRow(5, "A", "1 only", false), new OptionRow(5, "B", "1 and 2", true));
+        MockReport.Comment c = MockReportService.comment(row, statements, combinations);
+        assertEquals(List.of("1 only", "1 and 2"), c.options().stream().map(OptionView::bodyMd).toList());
+        assertEquals(List.of("B"), c.right());
+        assertEquals(List.of(), c.chosen());   // left blank: the comment is there all the same
+        assertNull(c.correct());
+
+        var gate = new MockReportRepository.CommentRow(18, "GATE", 6, 1, 483, "Signals", null, null, "x", "stem", "NAT",
+            new BigDecimal("1.4"), new BigDecimal("1.6"), null, new BigDecimal("2"), false, "GUESSED");
+        MockReport.Comment n = MockReportService.comment(gate, List.of(), null);
+        assertEquals(new BigDecimal("1.4"), n.natMin());
+        assertEquals(new BigDecimal("2"), n.natValue());
+        assertTrue(n.options().isEmpty());
     }
 }
