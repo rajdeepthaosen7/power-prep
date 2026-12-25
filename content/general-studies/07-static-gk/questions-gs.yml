@@ -38,6 +38,7 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  news: {year: 2021, over: false}
   stem: |
     Which is the first city in India to have 100 percent drink-from-tap water supply?
   options:
@@ -88,6 +89,7 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  news: {year: 2023, over: true}
   stem: |
     Name the rescue operation launched by the Indian Government to evacuate its stranded citizens from conflict-ridden Sudan.
   options:
@@ -269,6 +271,7 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  news: {year: 2023, over: true}
   stem: |
     On 18th July, 2023, Prime Minister Narendra Modi inaugurated the new terminal of the Veer Savarkar International Airport. Where is it located?
   options:
@@ -348,6 +351,7 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  news: {year: 2023, over: true}
   stem: |
     Which of the following movies was India's official entry to the Academy Awards, 2023?
   options:
@@ -423,6 +427,7 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  news: {year: 2023, over: true}
   stem: |
     Lithium reserves were newly discovered in which of the following places in India? (i) Reasi, Jammu and Kashmir (ii) Chatrapur, Odisha (iii) Domiasiat, Meghalaya (iv) Degana, Rajasthan
   options:
@@ -452,6 +457,7 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  news: {year: 2023, over: true}
   stem: |
     Which of the following statements about ISRO is false? (i) S. Somanath was the Chairman of ISRO (2023). (ii) Chandrayaan-3 was planned for launch between 12 and 19 July 2023. (iii) The launch took place from Sriharikota. (iv) Chandrayaan-3 is a joint collaboration between ISRO and Roscosmos.
   options:
@@ -871,6 +877,7 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  news: {year: 2023, over: true}
   stem: |
     On the World Bee Day, the Union Minister of Agriculture and Farmers Welfare launched a new product of WAMUL at the College of Agriculture in Waraseoni, Balaghat district of Madhya Pradesh. What new product was launched?
   options:
@@ -1090,6 +1097,7 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  news: {year: 2023, over: false}
   stem: |
     Identify the correct statement:
   options:

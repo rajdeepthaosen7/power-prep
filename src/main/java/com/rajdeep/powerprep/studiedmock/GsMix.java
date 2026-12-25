@@ -19,8 +19,8 @@ import java.util.Set;
  *
  * <p>Past questions only (owner, 25 Dec 2026: "APSC dont ask new question ... for mock and marks perspective, I think only
  * PYQs must be there"). There are fewer past ones than the week needs, so they come back over the days, never twice in one
- * mock. Nothing hard is asked, because no question of the 2023 papers was. Current affairs has no past question that is still
- * true, so it stays out and is practised on its own.
+ * mock. Nothing hard is asked, because no question of the 2023 papers was. Old current affairs that were only news of their
+ * year stay out ({@code question.news_over}); those whose fact lasts may come. This year's are practised on their own.
  */
 final class GsMix {
     /** {@code full} / {@code half}: questions of a chapter in a full and in a half mock. */

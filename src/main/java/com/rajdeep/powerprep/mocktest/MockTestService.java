@@ -109,7 +109,7 @@ public class MockTestService {
             AskedQuestion a = asked.get(q.id());
             return new StartedTest.Question(q.id(), q.position(), q.stemMd(), a.options().stream().map(OptionView::of).toList(),
                 a.askedAs().name(), q.marks(), q.section(),
-                sources.getOrDefault(q.id(), List.of()).stream().map(SourceView::paperOnly).toList());
+                sources.getOrDefault(q.id(), List.of()).stream().map(s -> s.paperOnly(mode == TestMode.PREPARE)).toList());
         }).toList();
         List<PreparedAnswer> answered = mode == TestMode.PREPARE ? preparedAnswers(attemptId, asked) : List.of();
         return new StartedTest(attemptId, attempt.startedAt().toString(), clock.instant().toString(), test, mode.name(),

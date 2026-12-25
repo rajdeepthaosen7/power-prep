@@ -41,7 +41,7 @@ class JdbcBankRepository implements BankRepository {
                               ELSE 'Listed with its topic; the question is not written yet.' END) AS reason,
                      coalesce(src.exams, '{}') AS exams, coalesce(src.codes, '{}') AS codes,
                      coalesce(src.years, '{}') AS years, coalesce(src.marks, '{}') AS marks,
-                     coalesce(src.first_year, 9999) AS first_year
+                     coalesce(src.first_year, 9999) AS first_year, q.news_year::int AS news_year
               FROM question q JOIN subject sub ON sub.id = q.subject_id
               LEFT JOIN topic t ON t.id = q.topic_id LEFT JOIN chapter c ON c.id = t.chapter_id
               LEFT JOIN src ON src.question_id = q.id LEFT JOIN gap_of go ON go.question_id = q.id
@@ -50,7 +50,7 @@ class JdbcBankRepository implements BankRepository {
               UNION ALL
               SELECT NULL, NULL, 'MISSING', 'PYQ', NULL, NULL, 9999, NULL, NULL, NULL, NULL, NULL, NULL, FALSE,
                      '', '', s.code, s.exam, s.year, g.q_no, g.marks, g.why, g.reason,
-                     ARRAY[s.exam], ARRAY[s.code], ARRAY[s.year], ARRAY[g.marks], s.year
+                     ARRAY[s.exam], ARRAY[s.code], ARRAY[s.year], ARRAY[g.marks], s.year, NULL
               FROM bank_gap g JOIN source s ON s.id = g.source_id
               WHERE NOT EXISTS (SELECT 1 FROM question_source qs WHERE qs.source_id = g.source_id AND qs.q_no = g.q_no))
             """;
@@ -69,7 +69,7 @@ class JdbcBankRepository implements BankRepository {
         return jdbc.sql(ROWS + """
                 SELECT b.id, b.num, b.status, b.origin, b.subject_slug, b.subject_name, b.chapter_slug, b.chapter_name,
                        b.topic_slug, b.topic_name, b.answer_type, b.difficulty, b.has_figure, b.summary,
-                       b.gap_source, b.gap_exam, b.gap_year, b.gap_q_no, b.gap_marks, b.why, b.reason,
+                       b.gap_source, b.gap_exam, b.gap_year, b.gap_q_no, b.gap_marks, b.why, b.reason, b.news_year,
                        count(*) OVER () AS total
                 FROM bank b
                 WHERE (CAST(:subject AS text) IS NULL OR b.subject_slug = :subject)

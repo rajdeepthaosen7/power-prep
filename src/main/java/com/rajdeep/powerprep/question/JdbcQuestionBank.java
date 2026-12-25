@@ -22,8 +22,8 @@ class JdbcQuestionBank implements QuestionBank {
 
     private record KeyRow(String answerType, BigDecimal natMin, BigDecimal natMax) {}
     private record SourceRow(int questionId, String code, String kind, String exam, Integer year, String setLabel,
-                             String qNo, BigDecimal marks, boolean primary, String url) {
-        SourceView view() { return new SourceView(code, kind, exam, year, setLabel, qNo, marks, primary, url); }
+                             String qNo, BigDecimal marks, boolean primary, String url, Integer newsYear, boolean newsOver) {
+        SourceView view() { return new SourceView(code, kind, exam, year, setLabel, qNo, marks, primary, url, NewsView.orNull(newsYear, newsOver)); }
     }
 
     @Override
@@ -85,8 +85,8 @@ class JdbcQuestionBank implements QuestionBank {
         if (ids.isEmpty()) return Map.of();
         return jdbc.sql("""
                 SELECT qs.question_id, s.code, s.kind, s.exam, s.year, s.set_label, qs.q_no,
-                       qs.marks, qs.is_primary AS "primary", qs.source_url AS url
-                FROM question_source qs JOIN source s ON s.id = qs.source_id
+                       qs.marks, qs.is_primary AS "primary", qs.source_url AS url, q.news_year, q.news_over
+                FROM question_source qs JOIN source s ON s.id = qs.source_id JOIN question q ON q.id = qs.question_id
                 WHERE qs.question_id IN (:ids) ORDER BY qs.is_primary DESC, s.year, s.code""")
             .param("ids", ids).query(Rows.of(SourceRow.class)).list().stream()
             .collect(Collectors.groupingBy(SourceRow::questionId, LinkedHashMap::new,

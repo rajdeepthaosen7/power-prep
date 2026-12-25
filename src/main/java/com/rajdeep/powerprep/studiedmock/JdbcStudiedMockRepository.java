@@ -13,7 +13,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
 
     /**
      * A question a mock may ask: written, in a chapter, and either a past question of GATE or a state exam
-     * (ESE-only and bank-only ones left out, as on the Office tab) or one of our own mock questions.
+     * (ESE-only and bank-only ones left out, as on the Office tab, and old current affairs that are over) or one of our own mock questions.
      */
     private static final String POOL = """
             WITH src AS (
@@ -27,7 +27,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                      EXISTS (SELECT 1 FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid
                              AND a.self_mark IN ('GUESSED', 'DONT_KNOW')) AS unsure
               FROM question q JOIN topic t ON t.id = q.topic_id LEFT JOIN src ON src.question_id = q.id
-              WHERE q.status = 'READY' AND q.stem_md IS NOT NULL AND t.chapter_id IS NOT NULL
+              WHERE q.status = 'READY' AND q.stem_md IS NOT NULL AND t.chapter_id IS NOT NULL AND NOT q.news_over
                 AND ((q.origin = 'PYQ' AND coalesce(src.exam, FALSE)) OR q.origin = 'PRACTICE'))
             """;
 
@@ -173,7 +173,8 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
 
     /**
      * Past questions only: every one of an APSC paper, and the GATE ones that look like it (a topic APGCL or AEGCL asked in
-     * 2023, four options, short). The past papers' own current affairs are out of date, so they stay out.
+     * 2023, four options, short). Old current affairs that were only news of their year (news_over) stay out; the ones whose fact
+     * lasts stay in.
      */
     @Override
     public List<GsCandidate> gsCandidates(long userId) {
@@ -200,7 +201,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                 LEFT JOIN last l ON l.question_id = q.id LEFT JOIN asked ask ON ask.topic_id = q.topic_id
                 LEFT JOIN opts o ON o.question_id = q.id
                 WHERE sb.slug = 'general-studies' AND q.status = 'READY' AND q.stem_md IS NOT NULL AND q.answer_type = 'MCQ'
-                  AND q.origin = 'PYQ' AND c.slug <> 'current-affairs-2026' AND t.slug NOT LIKE 'gs-as-ca-%'
+                  AND q.origin = 'PYQ' AND NOT q.news_over
                   AND (src.apsc OR (ask.n > 0 AND o.n = 4 AND length(q.stem_md) <= :longest))""")
             .param("uid", userId).param("longest", MockCandidate.LONGEST_STEM).query(Rows.of(GsCandidate.class)).list();
     }

@@ -2685,3 +2685,99 @@
     **The picture:** Not the glass ones: the sense in your head.
 
     **The other options:** *Lost a game* is literal. The money in the sentence pulls you to *purse* and *poor*.
+- key: gsv-p-123
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which spelling is correct?
+
+    The meeting between the two unions was bitter and ____.
+  options:
+  - label: A
+    md: acrimoneous
+  - label: B
+    md: acrimonous
+  - label: C
+    md: acrimonious
+    correct: true
+  - label: D
+    md: acriminious
+  solution: |
+    **The picture:** *acrimony* (bitterness) + *ous*: the *y* turns into *i*, as in *harmony, harmonious*.
+
+    **The other options:** *acrimonous* has lost the *i*, *acrimoneous* has *e* in its place, *acriminious* has lost the *o* of *acrimony*. *Sanctimonious*, which APSC asked, is built in the same way.
+- key: gsv-p-124
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which spelling is correct?
+
+    The young ____ had trained in Paris since she was six.
+  options:
+  - label: A
+    md: danceuse
+  - label: B
+    md: danseuse
+    correct: true
+  - label: C
+    md: dansuse
+  - label: D
+    md: danseuze
+  solution: |
+    **The picture:** *dans* (French *danser*, to dance) + *euse* (a woman who does it, as in *masseuse*).
+
+    **The other options:** *danceuse* mixes the English *dance* with the French ending. The other two break the block *-euse*.
+- key: gsv-p-125
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    We were tired of his **sanctimonious** talk; he himself never paid his taxes.
+  options:
+  - label: A
+    md: Holy
+  - label: B
+    md: Musical
+  - label: C
+    md: Boring
+  - label: D
+    md: Hypocritical
+    correct: true
+  solution: |
+    **The picture:** A show of holiness, not the real thing.
+
+    **The other options:** *Holy* is the trap: *sanct* does mean holy, but this word is used when the holiness is only for show. *Boring* may be true of the talk, but the second half of the sentence points to a man who does not do what he says.
+- key: gsv-p-126
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank with the best word:
+
+    The two chief engineers met in Guwahati and exchanged ____ on sharing power during the floods.
+  options:
+  - label: A
+    md: words
+  - label: B
+    md: looks
+  - label: C
+    md: views
+    correct: true
+  - label: D
+    md: voices
+  solution: |
+    **The picture:** Some words walk together: people *exchange views on* a matter.
+
+    **The other options:** If they *exchanged words*, it would often mean a quarrel. *Exchanged looks* means they only looked at each other. The small word *on* also points to *views*.
