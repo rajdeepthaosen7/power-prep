@@ -33,10 +33,10 @@ final class ApgclMockPicker {
     private ApgclMockPicker() {}
 
     /** The question ids, subjects in the order of the paper; inside a subject the sources are shuffled. {@code half}: about 50. */
-    static List<Integer> pick(List<MockCandidate> all, boolean half, Random random) {
-        List<MockCandidate> pool = all.stream().filter(MockCandidate::likely).toList();
+    static List<Integer> pick(List<MockCandidate> all, SameQuestions same, boolean half, Random random) {
+        List<MockCandidate> pool = MockCandidate.onePerQuestion(all.stream().filter(MockCandidate::likely).toList(), same);
         Map<Integer, Double> draw = drawKeys(pool, random);
-        Picked picked = new Picked(half ? 2 : 1);
+        Picked picked = new Picked(half ? 2 : 1, same);
         List<ApgclMix.Cell> cells = new ArrayList<>(half ? ApgclMix.half(random.nextBoolean()) : ApgclMix.CELLS);
         Collections.shuffle(cells, random);   // so the limits do not always bite in the same subjects
         Map<String, Integer> missing = new LinkedHashMap<>();
@@ -117,15 +117,16 @@ final class ApgclMockPicker {
         final Set<Integer> ids = new HashSet<>();
         final Map<Integer, Integer> perTopic = new HashMap<>();
         final int part;
+        final SameQuestions same;
         int fromApgcl2023, withFigure;
 
         /** {@code part}: 1 for a full mock, 2 for a half one (half the limits, rounded up). */
-        Picked(int part) { this.part = part; }
+        Picked(int part, SameQuestions same) { this.part = part; this.same = same; }
 
         private int limit(int full) { return (full + part - 1) / part; }
 
         boolean add(MockCandidate c) {
-            if (ids.contains(c.id())) return false;
+            if (ids.contains(c.id()) || ids.stream().anyMatch(id -> same.alike(id, c.id()))) return false;
             if (c.apgcl2023() && fromApgcl2023 >= limit(MAX_FROM_APGCL_2023)) return false;
             if (c.figure() && withFigure >= limit(MAX_WITH_FIGURE)) return false;
             // no more from one topic than an APSC paper has ever asked

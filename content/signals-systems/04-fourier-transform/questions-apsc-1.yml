@@ -8,8 +8,9 @@
   nature: THEORY
   difficulty: 1
   status: OFFICIAL_KEY
+  summary: 'If $X(\omega)$ and $Y(\omega)$ are the Fourier transforms of $x(t)$ and $y(t)$, then the Fourier transform of the convolution $x(t) * y(t)$ is'
   stem: |
-    If the notation $ is used to denote the convolution, (\omega)$ and (\omega)$ are the Fourier transforms of (t)$ and (t)$, respectively, then the Fourier transform of (t) * y(t)$ is
+    If the notation $*$ is used to denote the convolution, $X(\omega)$ and $Y(\omega)$ are the Fourier transforms of $x(t)$ and $y(t)$, respectively, then the Fourier transform of $x(t) * y(t)$ is
   options:
   - {label: A, md: '$X(\omega)\,Y(\omega)$', correct: true}
   - {label: B, md: '$X(\omega) * Y(\omega)$'}

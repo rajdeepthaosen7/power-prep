@@ -20759,9 +20759,9 @@ Average of "DC + sine" = the DC part alone. A PMMC meter would read this 5 A. A 
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is (Figure in words: a sawtooth current...', 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is
+    VALUES (subj, tid, 'NUMERICAL', 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is', 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is
 
-*(Figure in words: a sawtooth current that rises in a straight line from 0 to 9 A over 3 s, drops at once to 0, and repeats at 3, 6, 9 and 12 s.)*
+![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-forest2025-8)
 ', '**Answer: (D) 270 W.**
 
 ### The idea
@@ -20803,9 +20803,9 @@ R.m.s. values: square wave = peak, sine = peak$/\sqrt2$, triangle or sawtooth = 
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-8', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is (Figure in words: a sawtooth current...'), stem_md = 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is', stem_md = 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is
 
-*(Figure in words: a sawtooth current that rises in a straight line from 0 to 9 A over 3 s, drops at once to 0, and repeats at 3, 6, 9 and 12 s.)*
+![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-forest2025-8)
 ', solution_md = '**Answer: (D) 270 W.**
 
 ### The idea
@@ -20855,6 +20855,28 @@ R.m.s. values: square wave = peak, sine = peak$/\sqrt2$, triangle or sawtooth = 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '135 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '270 W', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-forest2025-8', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 165">
+<line x1="40.0" y1="119.8" x2="330.5" y2="119.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="332.5,119.8 326.5,116.8 326.5,122.8" fill="currentColor"/>
+<line x1="40.0" y1="133.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
+<text x="338.5" y="119.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t (s)</text>
+<text x="46.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i (A)</text>
+<text x="33.0" y="130.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="103.8" y1="116.8" x2="103.8" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="103.8" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="167.6" y1="116.8" x2="167.6" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="167.6" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="231.4" y1="116.8" x2="231.4" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="231.4" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">9</text>
+<line x1="295.2" y1="116.8" x2="295.2" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="295.2" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
+<line x1="37.0" y1="36.5" x2="43.0" y2="36.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="36.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">9</text>
+<line x1="40.0" y1="36.5" x2="295.2" y2="36.5" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="40.0,119.8 103.8,36.5 103.8,119.8 167.6,36.5 167.6,119.8 231.4,36.5 231.4,119.8 295.2,36.5 295.2,119.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-8', '<svg xmlns="http://www.w3.org/2000/svg" width="790" viewBox="0 0 790 215">
 <line x1="50.0" y1="100.0" x2="360.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="362.0,100.0 356.0,97.0 356.0,103.0" fill="currentColor"/>
@@ -20889,7 +20911,7 @@ R.m.s. values: square wave = peak, sine = peak$/\sqrt2$, triangle or sawtooth = 
 <text x="200.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">average A/2, RMS A/√3</text>
 <text x="590.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">average 0, RMS still A/√3 (every piece is a straight ramp)</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -21111,17 +21133,17 @@ Dies out: energy signal. Repeats for ever: power signal. Grows for ever: neither
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is (Figure in words: a...', 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is
+    VALUES (subj, tid, 'NUMERICAL', 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is', 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is
 
-*(Figure in words: a sawtooth current that rises in a straight line from 0 to 9 A in 3 s, falls at once to 0, and repeats.)*
+![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-eiped2024-35)
 ', '**Idea:** $P = I_{rms}^2R$, and a sawtooth of peak $I_m$ has $I_{rms} = I_m/\sqrt3$.
 
 **Steps:** $I_{rms}^2 = 81/3 = 27$; $P = 27 \times 10 = 270$ W **(A)**.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-35', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is (Figure in words: a...'), stem_md = 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is', stem_md = 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is
 
-*(Figure in words: a sawtooth current that rises in a straight line from 0 to 9 A in 3 s, falls at once to 0, and repeats.)*
+![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-eiped2024-35)
 ', solution_md = '**Idea:** $P = I_{rms}^2R$, and a sawtooth of peak $I_m$ has $I_{rms} = I_m/\sqrt3$.
 
 **Steps:** $I_{rms}^2 = 81/3 = 27$; $P = 27 \times 10 = 270$ W **(A)**.
@@ -21135,6 +21157,28 @@ Dies out: energy signal. Repeats for ever: power signal. Grows for ever: neither
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '52 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-eiped2024-35', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 165">
+<line x1="40.0" y1="119.8" x2="330.5" y2="119.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="332.5,119.8 326.5,116.8 326.5,122.8" fill="currentColor"/>
+<line x1="40.0" y1="133.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
+<text x="338.5" y="119.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t (s)</text>
+<text x="46.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i (A)</text>
+<text x="33.0" y="130.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="103.8" y1="116.8" x2="103.8" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="103.8" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="167.6" y1="116.8" x2="167.6" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="167.6" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="231.4" y1="116.8" x2="231.4" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="231.4" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">9</text>
+<line x1="295.2" y1="116.8" x2="295.2" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="295.2" y="132.8" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
+<line x1="37.0" y1="36.5" x2="43.0" y2="36.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="34.0" y="36.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">9</text>
+<line x1="40.0" y1="36.5" x2="295.2" y2="36.5" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="40.0,119.8 103.8,36.5 103.8,119.8 167.6,36.5 167.6,119.8 231.4,36.5 231.4,119.8 295.2,36.5 295.2,119.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-average-rms');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -25364,7 +25408,7 @@ certainly wrong. In the exam, mark the key''s answer (A); for learning, remember
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'If the notation $ is used to denote the convolution, (\omega)$ and (\omega)$ are the Fourier transforms of (t)$ and (t)$, respectively, then the Fourier...', 'If the notation $ is used to denote the convolution, (\omega)$ and (\omega)$ are the Fourier transforms of (t)$ and (t)$, respectively, then the Fourier transform of (t) * y(t)$ is
+    VALUES (subj, tid, 'THEORY', 'If $X(\omega)$ and $Y(\omega)$ are the Fourier transforms of $x(t)$ and $y(t)$, then the Fourier transform of the convolution $x(t) * y(t)$ is', 'If the notation $*$ is used to denote the convolution, $X(\omega)$ and $Y(\omega)$ are the Fourier transforms of $x(t)$ and $y(t)$, respectively, then the Fourier transform of $x(t) * y(t)$ is
 ', '**Answer: (A) $X(\omega)\,Y(\omega)$.**
 
 ### The idea
@@ -25407,7 +25451,7 @@ Star on one side, dot on the other. The $\frac{1}{2\pi}$ comes only when you **m
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-7', 'PYQ') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the notation $ is used to denote the convolution, (\omega)$ and (\omega)$ are the Fourier transforms of (t)$ and (t)$, respectively, then the Fourier...'), stem_md = 'If the notation $ is used to denote the convolution, (\omega)$ and (\omega)$ are the Fourier transforms of (t)$ and (t)$, respectively, then the Fourier transform of (t) * y(t)$ is
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = 'If $X(\omega)$ and $Y(\omega)$ are the Fourier transforms of $x(t)$ and $y(t)$, then the Fourier transform of the convolution $x(t) * y(t)$ is', stem_md = 'If the notation $*$ is used to denote the convolution, $X(\omega)$ and $Y(\omega)$ are the Fourier transforms of $x(t)$ and $y(t)$, respectively, then the Fourier transform of $x(t) * y(t)$ is
 ', solution_md = '**Answer: (A) $X(\omega)\,Y(\omega)$.**
 
 ### The idea

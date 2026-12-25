@@ -9,52 +9,52 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 
 /**
  * Sets one Paper II mock (General Studies) in the shape of APGCL 2023: 25 questions each of English, aptitude with
- * reasoning, emotional intelligence and GK, and about half of that in the half mock. Since 25 Dec 2026 it is a mock of its
- * own, taken at 9 PM (owner: "we can decouple ... the electrical part and GS"), and no longer the end of a Paper I mock.
- * Inside a part the owner's priorities hold: the past emotional intelligence questions come back until they are known by
- * heart; reasoning is easy; numerical aptitude is only what the paper asks (6 of 100 in APGCL 2023). Nothing hard is asked,
- * because no question of the 2023 papers was. Topics APSC asked in APGCL and AEGCL 2023 come first, by how often.
+ * reasoning, emotional intelligence and GK, and about half of that in the half mock.
+ *
+ * <p>Past questions only (owner, 25 Dec 2026: "APSC dont ask new question ... for mock and marks perspective, I think only
+ * PYQs must be there"). There are fewer past ones than the week needs, so they come back over the days, never twice in one
+ * mock. Nothing hard is asked, because no question of the 2023 papers was. Current affairs has no past question that is still
+ * true, so it stays out and is practised on its own.
  */
 final class GsMix {
-    /** Which questions of a chapter: PAST_AGAIN = past ones he has seen, to learn them by heart; PAST; OURS = our own; NEWS = current affairs of 2026. */
-    enum Take { PAST_AGAIN, PAST, OURS, NEWS }
-
-    /** {@code full} / {@code half}: questions in a full and in a half mock. */
-    record Part(String section, String chapter, Take take, int full, int half) {}
+    /** {@code full} / {@code half}: questions of a chapter in a full and in a half mock. */
+    record Part(String section, String chapter, int full, int half) {}
 
     static final String ENGLISH = "English", APTITUDE = "Aptitude and reasoning", EI = "Emotional intelligence", GK = "GK";
 
     /** In the order of the APGCL paper; the section names are those of the fixed Paper II mocks. */
     static final List<Part> PARTS = List.of(
-        new Part(ENGLISH, "english-grammar", Take.PAST, 10, 5), new Part(ENGLISH, "english-grammar", Take.OURS, 6, 3),
-        new Part(ENGLISH, "english-vocabulary", Take.PAST, 6, 3), new Part(ENGLISH, "english-vocabulary", Take.OURS, 3, 2),
-        new Part(APTITUDE, "reasoning", Take.PAST, 10, 5), new Part(APTITUDE, "reasoning", Take.OURS, 9, 4),
-        new Part(APTITUDE, "aptitude-arithmetic", Take.PAST, 3, 2), new Part(APTITUDE, "aptitude-arithmetic", Take.OURS, 3, 1),
-        new Part(EI, "emotional-intelligence", Take.PAST_AGAIN, 14, 7), new Part(EI, "emotional-intelligence", Take.OURS, 11, 6),
-        new Part(GK, "static-gk", Take.PAST, 6, 3), new Part(GK, "static-gk", Take.OURS, 6, 3),
-        new Part(GK, "assam-gk", Take.PAST, 3, 2), new Part(GK, "assam-gk", Take.OURS, 3, 1), new Part(GK, "assam-gk", Take.NEWS, 2, 1),
-        new Part(GK, "current-affairs-2026", Take.NEWS, 5, 2));   // the past papers' current affairs are out of date
+        new Part(ENGLISH, "english-grammar", 16, 8), new Part(ENGLISH, "english-vocabulary", 9, 5),
+        new Part(APTITUDE, "reasoning", 19, 9), new Part(APTITUDE, "aptitude-arithmetic", 6, 3),   // numerical ones: 6 of 100 in APGCL 2023
+        new Part(EI, "emotional-intelligence", 25, 13),
+        new Part(GK, "static-gk", 18, 9), new Part(GK, "assam-gk", 7, 3));
 
     private static final int HARD = 3;
 
     private GsMix() {}
 
-    /** The four sections; a place with no fitting question left stays empty. */
-    static List<Section> pick(List<GsCandidate> pool, boolean half, Random random) {
+    /** The four sections. A chapter that runs out gives its places to the other one of its part; after that they stay empty. */
+    static List<Section> pick(List<GsCandidate> all, SameQuestions same, boolean half, Random random) {
+        List<GsCandidate> pool = onePerQuestion(all.stream().filter(c -> c.difficulty() < HARD).toList(), same);
         Map<Integer, Double> draw = drawKeys(pool, random);
+        Comparator<GsCandidate> order = Comparator.<GsCandidate>comparingInt(GsMix::rank)
+            .thenComparing(GsCandidate::lastAt, Comparator.nullsFirst(Comparator.naturalOrder())).thenComparing(c -> draw.get(c.id()));
         Map<String, List<Integer>> sections = new LinkedHashMap<>();
+        Map<String, Integer> places = new HashMap<>();
         Set<Integer> taken = new HashSet<>();
         for (Part part : PARTS) {
-            List<Integer> ids = sections.computeIfAbsent(part.section(), k -> new ArrayList<>());
-            pool.stream().filter(c -> c.chapter().equals(part.chapter()) && fits(c, part.take()) && !taken.contains(c.id()))
-                .sorted(order(part.take()).thenComparing(c -> draw.get(c.id()))).limit(half ? part.half() : part.full())
-                .forEach(c -> { ids.add(c.id()); taken.add(c.id()); });
+            int n = half ? part.half() : part.full();
+            places.merge(part.section(), n, Integer::sum);
+            take(pool, same, List.of(part.chapter()), n, order, sections.computeIfAbsent(part.section(), k -> new ArrayList<>()), taken);
         }
+        sections.forEach((name, ids) -> take(pool, same, PARTS.stream().filter(p -> p.section().equals(name)).map(Part::chapter).toList(),
+            places.get(name) - ids.size(), order, ids, taken));
         List<Section> out = new ArrayList<>();
         sections.forEach((name, ids) -> {
             Collections.shuffle(ids, random);
@@ -63,40 +63,57 @@ final class GsMix {
         return out;
     }
 
-    private static boolean fits(GsCandidate c, Take take) {
-        if (c.difficulty() >= HARD) return false;
-        return switch (take) {
-            case PAST_AGAIN, PAST -> c.past() && !c.news();
-            case OURS -> !c.past() && !c.news();
-            case NEWS -> !c.past() && c.news();
-        };
+    /** How many questions a mock of this size has when no place stays empty. */
+    static int size(boolean half) { return PARTS.stream().mapToInt(p -> half ? p.half() : p.full()).sum(); }
+
+    private static void take(List<GsCandidate> pool, SameQuestions same, List<String> chapters, int n, Comparator<GsCandidate> order,
+                             List<Integer> into, Set<Integer> taken) {
+        int left = n;
+        for (GsCandidate c : pool.stream().filter(x -> chapters.contains(x.chapter())).sorted(order).toList()) {
+            if (left <= 0) return;
+            if (taken.contains(c.id()) || taken.stream().anyMatch(id -> same.alike(id, c.id()))) continue;
+            into.add(c.id());
+            taken.add(c.id());
+            left--;
+        }
+    }
+
+    /** One candidate for each question that has copies: the APSC one, with the latest answer to any of them. */
+    private static List<GsCandidate> onePerQuestion(List<GsCandidate> pool, SameQuestions same) {
+        Map<Integer, GsCandidate> byId = new HashMap<>();
+        pool.forEach(c -> byId.put(c.id(), c));
+        List<GsCandidate> out = new ArrayList<>();
+        for (GsCandidate c : pool) {
+            List<GsCandidate> copies = same.copiesOf(c.id()).stream().map(byId::get).filter(Objects::nonNull).toList();
+            if (copies.size() < 2) { out.add(c); continue; }
+            if (copies.get(0) != c) continue;
+            SameQuestions.Text last = same.latest(c.id());
+            out.add(new GsCandidate(c.id(), c.topicId(), c.chapter(), c.apsc(), copies.stream().anyMatch(GsCandidate::kept), c.topicAsked(),
+                c.difficulty(), last == null ? null : last.lastCorrect(), last == null ? null : last.lastAt()));
+        }
+        return out;
     }
 
     /**
-     * PAST_AGAIN: never tried, then wrong last time, then the ones answered longest ago, so they all come round.
-     * The rest: untried on a topic APSC asked, then wrong last time, then the untried ones kept for a fixed mock, then the
-     * other untried ones, then the oldest answers.
+     * Lower = asked sooner: an untried APSC question on a topic of the 2023 papers, one answered wrong last time, an untried
+     * GATE one, an untried APSC one on another topic, then the ones answered right, the oldest answer first. An untried
+     * question of the real APGCL 2023 paper comes last of all, so that paper stays new until it is sat.
      */
-    private static Comparator<GsCandidate> order(Take take) {
-        Comparator<GsCandidate> rank = Comparator.comparingInt(c -> rank(c, take));
-        return rank.thenComparing(GsCandidate::lastAt, Comparator.nullsFirst(Comparator.naturalOrder()));
-    }
-
-    private static int rank(GsCandidate c, Take take) {
-        if (take == Take.PAST_AGAIN) return c.untried() ? 0 : c.wrongLastTime() ? 1 : 2;
+    private static int rank(GsCandidate c) {
         if (c.wrongLastTime()) return 1;
         if (!c.untried()) return 4;
-        if (c.topicAsked() == 0 && take != Take.NEWS) return 3;
-        return c.inGsMock() ? 2 : 0;
+        if (c.kept()) return 5;
+        if (!c.apsc()) return 2;
+        return c.topicAsked() > 0 ? 0 : 3;
     }
 
     /** Weighted random order, as in {@link ApgclMockPicker}: a topic counts by how often APSC asked it, shared by its questions. */
     private static Map<Integer, Double> drawKeys(List<GsCandidate> pool, Random random) {
         Map<String, Integer> size = new HashMap<>();
-        pool.forEach(c -> size.merge(c.topicId() + "/" + c.past(), 1, Integer::sum));
+        pool.forEach(c -> size.merge(c.topicId() + "/" + c.apsc(), 1, Integer::sum));
         Map<Integer, Double> keys = new HashMap<>();
         for (GsCandidate c : pool) {
-            double weight = (double) Math.max(1, c.topicAsked()) / size.get(c.topicId() + "/" + c.past());
+            double weight = (double) Math.max(1, c.topicAsked()) / size.get(c.topicId() + "/" + c.apsc());
             keys.put(c.id(), -Math.log(1.0 - random.nextDouble()) / weight);
         }
         return keys;

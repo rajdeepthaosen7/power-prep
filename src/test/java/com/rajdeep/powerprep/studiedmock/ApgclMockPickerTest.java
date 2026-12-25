@@ -41,7 +41,7 @@ class ApgclMockPickerTest {
 
     private static List<MockCandidate> pick(List<MockCandidate> pool, boolean half, long seed) {
         Map<Integer, MockCandidate> byId = pool.stream().collect(Collectors.toMap(MockCandidate::id, c -> c));
-        List<Integer> ids = ApgclMockPicker.pick(pool, half, new Random(seed));
+        List<Integer> ids = ApgclMockPicker.pick(pool, SameQuestions.NONE, half, new Random(seed));
         assertEquals(ids.size(), new HashSet<>(ids).size(), "no question twice");
         return ids.stream().map(byId::get).toList();
     }

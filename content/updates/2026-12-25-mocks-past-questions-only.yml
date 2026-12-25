@@ -1,0 +1,12 @@
+title: Mocks now hold past questions only
+lines:
+  - The Paper II (GS) mocks no longer use our own questions. All 100 are past ones, 25 in each of the four parts.
+  - There are few past GS questions, so some come back on other days, but the same question no longer comes twice in one mock.
+  - Our own questions stay for practice, and the week plan marks those sets. Current affairs is practice only.
+links:
+  - page: /plan
+    label: Week plan
+  - page: /tests
+    label: Mocks
+prs: [140]
+web_prs: [70]

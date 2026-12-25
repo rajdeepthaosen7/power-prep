@@ -71,10 +71,11 @@
   nature: NUMERICAL
   difficulty: 1
   status: UNVERIFIED
+  summary: 'The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is'
   stem: |
     The current waveform in the pure resistor of 10 Ω is shown in the figure below. The power dissipated in the resistor is
 
-    *(Figure in words: a sawtooth current that rises in a straight line from 0 to 9 A over 3 s, drops at once to 0, and repeats at 3, 6, 9 and 12 s.)*
+    ![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-forest2025-8)
   options:
   - label: A
     md: 7.29 W
@@ -187,10 +188,11 @@
   nature: NUMERICAL
   difficulty: 1
   status: UNVERIFIED
+  summary: 'The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is'
   stem: |
     The current waveform, as shown in Fig. 3, is applied in a pure resistor 10 Ω (ten ohms). The power dissipated in the resistor is
 
-    *(Figure in words: a sawtooth current that rises in a straight line from 0 to 9 A in 3 s, falls at once to 0, and repeats.)*
+    ![Sawtooth current: 0 to 9 A in 3 s, then back to 0, repeating](fig:q-eiped2024-35)
   options:
   - label: A
     md: 270 W
