@@ -20283,23 +20283,91 @@ The time constant of the system is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the system $\dfrac{2}{s+1}$, the approximate time taken for a step response to reach 98 % of its final value is', 'For the system $\dfrac{2}{s+1}$, the approximate time taken for a step response to reach 98 % of its final value is
-', '**Idea:** First-order step response: $1 - e^{-t/\tau}$; 98 % needs $t \approx 4\tau$.
+', '**Answer: (C) 4 s.**
 
-**Steps:** $\tau = 1$ s, so **4 s**. The gain 2 changes the final value, not the time.
+### The idea
+$\dfrac{2}{s+1}$ is a **first-order system**: it has one pole. When a step is applied, the output rises quickly at first and then more and more slowly, like hot tea cooling towards room temperature. In theory it never fully reaches the final value. So we ask "when does it reach 98%?"
 
-**Trap:** Picking 2 s because of the gain.
+The speed is set by one number, the **time constant** $\tau$.
 
-**Also remember:** 63 % at $\tau$, 95 % at $3\tau$, 98 % at $4\tau$; rise time (10-90 %) $= 2.2\tau$.
+### Where the formula comes from
+Write the system in the standard form $\dfrac{K}{1 + s\tau}$. The step response is
+
+```formula
+$$c(t) = K\left(1 - e^{-t/\tau}\right)$$
+$K$ is the final value, $\tau$ is the time constant.
+```
+
+What is missing at time $t$ is the fraction $e^{-t/\tau}$. In each $\tau$ the missing part shrinks to 0.37 of itself:
+
+| Time | Missing | Reached |
+|---|---|---|
+| $1\tau$ | 0.368 | 63% |
+| $2\tau$ | 0.135 | 86% |
+| $3\tau$ | 0.050 | 95% |
+| $4\tau$ | 0.018 | **98%** |
+| $5\tau$ | 0.007 | 99% |
+
+![First-order step response: 63 percent at one time constant, 98 percent at four](fig:sol-gate-2010-11)
+
+### This question, step by step
+1. $\dfrac{2}{s+1}$ is already in the standard form $\dfrac{K}{1 + s\tau}$: $K = 2$ and $\tau = 1$ s.
+2. 98% reached means 2% missing: $e^{-t} = 0.02$.
+3. $t = \ln 50 = 3.9 \approx 4$ s. Option **(C)**.
+
+So $t = 4\tau = 4 \times 1 = 4$ s.
+
+### Why not the others
+- **(B) 2 s** and **(D) 8 s** come from letting the 2 on top change the time ($4 \div 2$ or $4 \times 2$). The 2 is only the **final height**. A taller curve of the same shape reaches 98% of its own height at the same moment.
+- **(A) 1 s** is one time constant, when it has reached only 63%.
+
+```remember
+63, 86, 95, 98, 99 percent at 1, 2, 3, 4, 5 time constants. Settling time: $4\tau$ for 2%, $3\tau$ for 5%. Watch out: for $\dfrac{2}{s+4}$ the time constant would be $\dfrac14$, not 4.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the system $\dfrac{2}{s+1}$, the approximate time taken for a step response to reach 98 % of its final value is'), stem_md = 'For the system $\dfrac{2}{s+1}$, the approximate time taken for a step response to reach 98 % of its final value is
-', solution_md = '**Idea:** First-order step response: $1 - e^{-t/\tau}$; 98 % needs $t \approx 4\tau$.
+', solution_md = '**Answer: (C) 4 s.**
 
-**Steps:** $\tau = 1$ s, so **4 s**. The gain 2 changes the final value, not the time.
+### The idea
+$\dfrac{2}{s+1}$ is a **first-order system**: it has one pole. When a step is applied, the output rises quickly at first and then more and more slowly, like hot tea cooling towards room temperature. In theory it never fully reaches the final value. So we ask "when does it reach 98%?"
 
-**Trap:** Picking 2 s because of the gain.
+The speed is set by one number, the **time constant** $\tau$.
 
-**Also remember:** 63 % at $\tau$, 95 % at $3\tau$, 98 % at $4\tau$; rise time (10-90 %) $= 2.2\tau$.
+### Where the formula comes from
+Write the system in the standard form $\dfrac{K}{1 + s\tau}$. The step response is
+
+```formula
+$$c(t) = K\left(1 - e^{-t/\tau}\right)$$
+$K$ is the final value, $\tau$ is the time constant.
+```
+
+What is missing at time $t$ is the fraction $e^{-t/\tau}$. In each $\tau$ the missing part shrinks to 0.37 of itself:
+
+| Time | Missing | Reached |
+|---|---|---|
+| $1\tau$ | 0.368 | 63% |
+| $2\tau$ | 0.135 | 86% |
+| $3\tau$ | 0.050 | 95% |
+| $4\tau$ | 0.018 | **98%** |
+| $5\tau$ | 0.007 | 99% |
+
+![First-order step response: 63 percent at one time constant, 98 percent at four](fig:sol-gate-2010-11)
+
+### This question, step by step
+1. $\dfrac{2}{s+1}$ is already in the standard form $\dfrac{K}{1 + s\tau}$: $K = 2$ and $\tau = 1$ s.
+2. 98% reached means 2% missing: $e^{-t} = 0.02$.
+3. $t = \ln 50 = 3.9 \approx 4$ s. Option **(C)**.
+
+So $t = 4\tau = 4 \times 1 = 4$ s.
+
+### Why not the others
+- **(B) 2 s** and **(D) 8 s** come from letting the 2 on top change the time ($4 \div 2$ or $4 \times 2$). The 2 is only the **final height**. A taller curve of the same shape reaches 98% of its own height at the same moment.
+- **(A) 1 s** is one time constant, when it has reached only 63%.
+
+```remember
+63, 86, 95, 98, 99 percent at 1, 2, 3, 4, 5 time constants. Settling time: $4\tau$ for 2%, $3\tau$ for 5%. Watch out: for $\dfrac{2}{s+4}$ the time constant would be $\dfrac14$, not 4.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20310,6 +20378,36 @@ The time constant of the system is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '8 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2010-11', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 290">
+<line x1="55.0" y1="254.0" x2="600.5" y2="254.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.5,254.0 596.5,251.0 596.5,257.0" fill="currentColor"/>
+<line x1="55.0" y1="258.0" x2="55.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,6.0 52.0,12.0 58.0,12.0" fill="currentColor"/>
+<text x="608.5" y="254.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="61.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">c(t)</text>
+<text x="48.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="159.2" y1="251.0" x2="159.2" y2="257.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="159.2" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">τ</text>
+<line x1="263.4" y1="251.0" x2="263.4" y2="257.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="263.4" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2τ</text>
+<line x1="367.6" y1="251.0" x2="367.6" y2="257.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="367.6" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3τ</text>
+<line x1="471.9" y1="251.0" x2="471.9" y2="257.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="471.9" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4τ</text>
+<line x1="52.0" y1="124.3" x2="58.0" y2="124.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="124.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.632</text>
+<line x1="52.0" y1="48.8" x2="58.0" y2="48.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="48.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="159.2" y1="254.0" x2="159.2" y2="124.3" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<line x1="55.0" y1="124.3" x2="159.2" y2="124.3" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<line x1="471.9" y1="254.0" x2="471.9" y2="52.9" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="55.0,254.0 60.2,244.0 65.4,234.5 70.6,225.4 75.8,216.8 81.1,208.6 86.3,200.8 91.5,193.4 96.7,186.3 101.9,179.6 107.1,173.3 112.3,167.2 117.5,161.4 122.7,155.9 128.0,150.7 133.2,145.7 138.4,141.0 143.6,136.5 148.8,132.2 154.0,128.1 159.2,124.3 164.4,120.6 169.6,117.1 174.8,113.8 180.1,110.6 185.3,107.6 190.5,104.7 195.7,102.0 200.9,99.4 206.1,96.9 211.3,94.6 216.5,92.3 221.7,90.2 227.0,88.2 232.2,86.3 237.4,84.4 242.6,82.7 247.8,81.1 253.0,79.5 258.2,78.0 263.4,76.6 268.6,75.2 273.9,73.9 279.1,72.7 284.3,71.5 289.5,70.4 294.7,69.4 299.9,68.4 305.1,67.4 310.3,66.5 315.5,65.6 320.8,64.8 326.0,64.0 331.2,63.3 336.4,62.6 341.6,61.9 346.8,61.3 352.0,60.7 357.2,60.1 362.4,59.5 367.6,59.0 372.9,58.5 378.1,58.0 383.3,57.6 388.5,57.1 393.7,56.7 398.9,56.4 404.1,56.0 409.3,55.6 414.5,55.3 419.8,55.0 425.0,54.7 430.2,54.4 435.4,54.1 440.6,53.9 445.8,53.6 451.0,53.4 456.2,53.1 461.4,52.9 466.7,52.7 471.9,52.5 477.1,52.4 482.3,52.2 487.5,52.0 492.7,51.9 497.9,51.7 503.1,51.6 508.3,51.4 513.5,51.3 518.8,51.2 524.0,51.1 529.2,51.0 534.4,50.8 539.6,50.7 544.8,50.6 550.0,50.6 555.2,50.5 560.4,50.4 565.7,50.3 570.9,50.2 576.1,50.2" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,254.0 60.2,243.7 65.4,233.5 70.6,223.2 75.8,213.0 81.1,202.7 86.3,192.4 91.5,182.2 96.7,171.9 101.9,161.7 107.1,151.4 112.3,141.1 117.5,130.9 122.7,120.6 128.0,110.3 133.2,100.1 138.4,89.8 143.6,79.6 148.8,69.3 154.0,59.0 159.2,48.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="174.8" y="151.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">at t = τ the output reaches 63.2 %</text>
+<text x="86.3" y="32.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">initial slope 1/τ: would finish at τ</text>
+<text x="477.1" y="79.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">settled (2 %) at 4τ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21218,23 +21316,93 @@ I: Overdamped; II: Critically damped; III: Underdamped
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is', 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is
-', '**Idea:** $s(s + 2)(s + 4) + K = s^3 + 6s^2 + 8s + K$.
+', '**Answer: (C) 48.**
 
-**Steps:** Marginal when $6\times8 = K$: **$K = 48$**; then $\omega = \sqrt8$ rad/s.
+### The idea
+Think of an amplifier with a microphone and a speaker. At low volume all is fine. Turn up the gain and at some point it begins to howl. A control loop is the same: raise $K$ too far and the output starts to swing by itself. The value of $K$ where this just begins is the **marginal** gain. At that value a pair of closed-loop poles sits exactly **on** the imaginary axis.
 
-**Trap:** 8 is just the coefficient of $s$.
+### How to find it
+1. The closed-loop poles are the roots of $1 + GH = 0$.
+2. Use the Routh array. It becomes marginal when a whole **row becomes zero**.
 
-**Also remember:** gain margin at $K$ = 48/K.
+For a cubic there is a ready short rule. Take $s^3 + as^2 + bs + c = 0$. The row $s^1$ of the Routh array is $\dfrac{ab - c}{a}$. So:
+
+```formula
+$$ab > c: \text{stable}$$
+
+$$ab = c: \text{just unstable}$$
+
+$$ab < c: \text{unstable}$$
+"Inner product against outer product": $a \times b$ against $1 \times c$.
+```
+
+### This question, step by step
+1. $1 + \dfrac{K}{s(s+2)(s+4)} = 0$ gives $s(s+2)(s+4) + K = 0$.
+2. $(s+2)(s+4) = s^2 + 6s + 8$.
+3. Multiply by $s$: $s^3 + 6s^2 + 8s + K = 0$.
+4. So $a = 6$, $b = 8$, $c = K$.
+5. Just unstable: $6 \times 8 = K$, so $K = 48$. Option **(C)**.
+
+![As K rises to 48 the two branches reach the imaginary axis at plus and minus j2.83](fig:sol-apgcl-2023-53)
+
+**At what frequency does it swing?** From the row $s^2$: $6s^2 + 48 = 0$, so $s^2 = -8$ and $\omega = \sqrt8 = 2.83$ rad/s.
+
+**Check:** put $s^2 = -8$ in the equation: $s(-8) + 6(-8) + 8s + 48 = -8s - 48 + 8s + 48 = 0$ ✓
+
+### Why not the others
+- **(A) 6** and **(B) 8** are single coefficients. Neither alone is the limit.
+- **(D) 96** is twice 48, already unstable.
+
+```remember
+Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \times (2 + 4) = 8 \times 6 = 48$. For $\dfrac{K}{s(s+1)(s+2)}$ it gives $2 \times 3 = 6$.
+```
+
+**Asked before:** GATE EE 2003 Q75 and Electrical Inspector 2024 Q55.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is'), stem_md = 'The loop gain of a closed-loop system is $GH = \dfrac{K}{s(s + 2)(s + 4)}$. The value of $K$ for which the system just becomes unstable is
-', solution_md = '**Idea:** $s(s + 2)(s + 4) + K = s^3 + 6s^2 + 8s + K$.
+', solution_md = '**Answer: (C) 48.**
 
-**Steps:** Marginal when $6\times8 = K$: **$K = 48$**; then $\omega = \sqrt8$ rad/s.
+### The idea
+Think of an amplifier with a microphone and a speaker. At low volume all is fine. Turn up the gain and at some point it begins to howl. A control loop is the same: raise $K$ too far and the output starts to swing by itself. The value of $K$ where this just begins is the **marginal** gain. At that value a pair of closed-loop poles sits exactly **on** the imaginary axis.
 
-**Trap:** 8 is just the coefficient of $s$.
+### How to find it
+1. The closed-loop poles are the roots of $1 + GH = 0$.
+2. Use the Routh array. It becomes marginal when a whole **row becomes zero**.
 
-**Also remember:** gain margin at $K$ = 48/K.
+For a cubic there is a ready short rule. Take $s^3 + as^2 + bs + c = 0$. The row $s^1$ of the Routh array is $\dfrac{ab - c}{a}$. So:
+
+```formula
+$$ab > c: \text{stable}$$
+
+$$ab = c: \text{just unstable}$$
+
+$$ab < c: \text{unstable}$$
+"Inner product against outer product": $a \times b$ against $1 \times c$.
+```
+
+### This question, step by step
+1. $1 + \dfrac{K}{s(s+2)(s+4)} = 0$ gives $s(s+2)(s+4) + K = 0$.
+2. $(s+2)(s+4) = s^2 + 6s + 8$.
+3. Multiply by $s$: $s^3 + 6s^2 + 8s + K = 0$.
+4. So $a = 6$, $b = 8$, $c = K$.
+5. Just unstable: $6 \times 8 = K$, so $K = 48$. Option **(C)**.
+
+![As K rises to 48 the two branches reach the imaginary axis at plus and minus j2.83](fig:sol-apgcl-2023-53)
+
+**At what frequency does it swing?** From the row $s^2$: $6s^2 + 48 = 0$, so $s^2 = -8$ and $\omega = \sqrt8 = 2.83$ rad/s.
+
+**Check:** put $s^2 = -8$ in the equation: $s(-8) + 6(-8) + 8s + 48 = -8s - 48 + 8s + 48 = 0$ ✓
+
+### Why not the others
+- **(A) 6** and **(B) 8** are single coefficients. Neither alone is the limit.
+- **(D) 96** is twice 48, already unstable.
+
+```remember
+Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \times (2 + 4) = 8 \times 6 = 48$. For $\dfrac{K}{s(s+1)(s+2)}$ it gives $2 \times 3 = 6$.
+```
+
+**Asked before:** GATE EE 2003 Q75 and Electrical Inspector 2024 Q55.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '53', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21247,6 +21415,31 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '48', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '96', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-53', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 245">
+<line x1="35.0" y1="125.0" x2="370.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><polygon points="377.0,125.0 370.0,128.2 370.0,121.8" fill="currentColor"/>
+<line x1="288.3" y1="225.0" x2="288.3" y2="22.0" stroke="currentColor" stroke-width="1.2"/><polygon points="288.3,15.0 291.4,22.0 285.1,22.0" fill="currentColor"/>
+<text x="381.0" y="125.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="296.3" y="17.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<polyline points="35.0,125.0 134.8,125.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="211.5,125.0 288.3,125.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="255.8,125.0 258.0,109.1 259.9,103.0 261.7,98.4 263.3,94.7 264.8,91.6 266.2,88.8 267.5,86.3 268.8,84.0 270.0,81.9 271.1,80.0 272.2,78.2 273.3,76.4 274.3,74.8 275.3,73.3 276.2,71.8 277.1,70.4 278.0,69.1 278.8,67.8 279.7,66.6 280.5,65.4 281.3,64.2 282.0,63.1 282.8,62.0 283.5,60.9 284.3,59.9 285.0,58.9 285.6,57.9 286.3,57.0 287.0,56.1 287.6,55.2" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="255.8,125.0 258.0,140.9 259.9,147.0 261.7,151.6 263.3,155.3 264.8,158.4 266.2,161.2 267.5,163.7 268.8,166.0 270.0,168.1 271.1,170.0 272.2,171.8 273.3,173.6 274.3,175.2 275.3,176.7 276.2,178.2 277.1,179.6 278.0,180.9 278.8,182.2 279.7,183.4 280.5,184.6 281.3,185.8 282.0,186.9 282.8,188.0 283.5,189.1 284.3,190.1 285.0,191.1 285.6,192.1 286.3,193.0 287.0,193.9 287.6,194.8" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="287.6,55.2 288.3,54.3 288.9,53.4 289.5,52.6 290.1,51.7 290.7,50.9 291.3,50.1 291.9,49.3 292.4,48.6 293.0,47.8 293.6,47.1 294.1,46.4 294.6,45.6 295.2,44.9 295.7,44.2 296.2,43.6 296.7,42.9 297.2,42.2 297.7,41.6 298.2,40.9 298.7,40.3 299.1,39.7 299.6,39.1 300.1,38.5 300.5,37.9 301.0,37.3 301.5,36.7 301.9,36.1 302.3,35.5 302.8,35.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="287.6,194.8 288.3,195.7 288.9,196.6 289.5,197.4 290.1,198.3 290.7,199.1 291.3,199.9 291.9,200.7 292.4,201.4 293.0,202.2 293.6,202.9 294.1,203.6 294.6,204.4 295.2,205.1 295.7,205.8 296.2,206.4 296.7,207.1 297.2,207.8 297.7,208.4 298.2,209.1 298.7,209.7 299.1,210.3 299.6,210.9 300.1,211.5 300.5,212.1 301.0,212.7 301.5,213.3 301.9,213.9 302.3,214.5 302.8,215.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="282.3" y1="119.0" x2="294.3" y2="131.0" stroke="currentColor" stroke-width="2.4"/><line x1="282.3" y1="131.0" x2="294.3" y2="119.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="205.5" y1="119.0" x2="217.5" y2="131.0" stroke="currentColor" stroke-width="2.4"/><line x1="205.5" y1="131.0" x2="217.5" y2="119.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="128.8" y1="119.0" x2="140.8" y2="131.0" stroke="currentColor" stroke-width="2.4"/><line x1="128.8" y1="131.0" x2="140.8" y2="119.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="211.5" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="134.8" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−4</text>
+<text x="300.3" y="141.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<circle cx="288.3" cy="54.3" r="5.5" fill="#d9822b"/>
+<circle cx="288.3" cy="195.7" r="5.5" fill="#d9822b"/>
+<text x="276.3" y="54.3" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">K = 48, +j2.83</text>
+<text x="276.3" y="195.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">−j2.83</text>
+<text x="311.3" y="31.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">unstable</text>
+<text x="157.8" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">stable for K below 48</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21972,15 +22165,75 @@ For $K \ge 0$, which of the following real axis points lie on the root locus? (G
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the gain of the open-loop system is doubled, the gain margin', 'If the gain of the open-loop system is doubled, the gain margin
-', '**Idea:** gain margin $= \dfrac{1}{|G(j\omega_{pc})|}$. Doubling $K$ doubles $|G|$ at every frequency but does not move the phase crossover.
+', '**Answer: (B) gets halved.**
 
-**Steps:** so the gain margin is halved **(B)** (it drops by 6 dB).
+### The idea
+**Gain margin (GM)** answers the question: "By how many times can I still increase the gain before the loop becomes unstable?"
+
+Instability begins when the loop signal comes back turned by exactly 180° **and** with size 1. So:
+1. Find the frequency where the phase is $-180°$. It is called the **phase crossover frequency** $\omega_{pc}$.
+2. See how big the loop gain is there. Call it $a = \lvert G(j\omega_{pc})\rvert$.
+3. If $a$ is 0.25, then we may still multiply the gain by 4 before it reaches 1. So the margin is 4.
+
+```formula
+$$GM = \frac{1}{\lvert G(j\omega_{pc})\rvert}$$
+```
+
+### What happens when K is doubled
+- The gain $K$ is a plain number. It makes $\lvert G\rvert$ bigger at every frequency, but it adds **no angle**. So the phase is the same as before, and $\omega_{pc}$ does not move.
+- At the same $\omega_{pc}$, the size becomes $2a$.
+- New margin $= \dfrac{1}{2a} = \dfrac12 \times \dfrac1a$. It is **half** of the old margin. Option **(B)**.
+
+**With numbers:** a system can stand 4 times its present gain. You have already used up a factor of 2. So only a factor of $4 \div 2 = 2$ is left.
+
+![Raising K stretches the plot outwards along the same rays. The crossing of the negative axis moves nearer to minus 1.](fig:sol-forest-2025-70)
+
+In decibels: $20\log_{10}2 = 6$ dB, so the gain margin becomes **6 dB less**. (In dB it is a subtraction, not a halving.)
+
+### Why not the others
+- **(C) doubled:** the wrong direction. More gain brings the system closer to danger.
+- **(A) one-fourth:** would need the gain to be squared or made 4 times.
+- **(D) not affected:** the *phase* curve is not affected, but the margin is.
+
+```remember
+New GM = old GM ÷ the factor by which $K$ was raised. The limit $K_{max}$ is fixed, and $GM = \dfrac{K_{max}}{K}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the gain of the open-loop system is doubled, the gain margin'), stem_md = 'If the gain of the open-loop system is doubled, the gain margin
-', solution_md = '**Idea:** gain margin $= \dfrac{1}{|G(j\omega_{pc})|}$. Doubling $K$ doubles $|G|$ at every frequency but does not move the phase crossover.
+', solution_md = '**Answer: (B) gets halved.**
 
-**Steps:** so the gain margin is halved **(B)** (it drops by 6 dB).
+### The idea
+**Gain margin (GM)** answers the question: "By how many times can I still increase the gain before the loop becomes unstable?"
+
+Instability begins when the loop signal comes back turned by exactly 180° **and** with size 1. So:
+1. Find the frequency where the phase is $-180°$. It is called the **phase crossover frequency** $\omega_{pc}$.
+2. See how big the loop gain is there. Call it $a = \lvert G(j\omega_{pc})\rvert$.
+3. If $a$ is 0.25, then we may still multiply the gain by 4 before it reaches 1. So the margin is 4.
+
+```formula
+$$GM = \frac{1}{\lvert G(j\omega_{pc})\rvert}$$
+```
+
+### What happens when K is doubled
+- The gain $K$ is a plain number. It makes $\lvert G\rvert$ bigger at every frequency, but it adds **no angle**. So the phase is the same as before, and $\omega_{pc}$ does not move.
+- At the same $\omega_{pc}$, the size becomes $2a$.
+- New margin $= \dfrac{1}{2a} = \dfrac12 \times \dfrac1a$. It is **half** of the old margin. Option **(B)**.
+
+**With numbers:** a system can stand 4 times its present gain. You have already used up a factor of 2. So only a factor of $4 \div 2 = 2$ is left.
+
+![Raising K stretches the plot outwards along the same rays. The crossing of the negative axis moves nearer to minus 1.](fig:sol-forest-2025-70)
+
+In decibels: $20\log_{10}2 = 6$ dB, so the gain margin becomes **6 dB less**. (In dB it is a subtraction, not a halving.)
+
+### Why not the others
+- **(C) doubled:** the wrong direction. More gain brings the system closer to danger.
+- **(A) one-fourth:** would need the gain to be squared or made 4 times.
+- **(D) not affected:** the *phase* curve is not affected, but the margin is.
+
+```remember
+New GM = old GM ÷ the factor by which $K$ was raised. The limit $K_{max}$ is fixed, and $GM = \dfrac{K_{max}}{K}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '70', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21991,6 +22244,30 @@ For $K \ge 0$, which of the following real axis points lie on the root locus? (G
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'gets doubled', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'is not affected', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-70', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 350">
+<line x1="238.0" y1="90.0" x2="609.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="611.0,90.0 605.0,87.0 605.0,93.0" fill="currentColor"/>
+<line x1="560.0" y1="300.0" x2="560.0" y2="20.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="560.0,18.0 557.0,24.0 563.0,24.0" fill="currentColor"/>
+<text x="613.0" y="103.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="566.0" y="24.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">Im</text>
+<polyline points="343.2,296.0 344.9,291.1 346.6,286.2 348.3,281.4 350.0,276.7 351.8,272.0 353.6,267.3 355.3,262.8 357.1,258.3 359.0,253.9 360.8,249.5 362.6,245.2 364.5,240.9 366.4,236.7 368.3,232.6 370.2,228.6 372.1,224.6 374.0,220.6 376.0,216.7 377.9,212.9 379.9,209.2 381.8,205.5 383.8,201.9 385.8,198.3 387.8,194.8 389.9,191.4 391.9,188.0 393.9,184.7 395.9,181.4 398.0,178.2 400.0,175.1 402.1,172.0 404.2,169.0 406.2,166.0 408.3,163.1 410.4,160.3 412.4,157.5 414.5,154.8 416.6,152.1 418.7,149.5 420.7,147.0 422.8,144.5 424.9,142.1 426.9,139.7 429.0,137.4 431.1,135.1 433.1,132.9 435.2,130.8 437.2,128.7 439.3,126.6 441.3,124.6 443.3,122.7 445.4,120.8 447.4,119.0 449.4,117.2 451.3,115.5 453.3,113.9 455.3,112.2 457.2,110.7 459.2,109.1 461.1,107.7 463.0,106.3 464.9,104.9 466.8,103.5 468.7,102.3 470.5,101.0 472.4,99.8 474.2,98.7 476.0,97.6 477.8,96.5 479.5,95.5 481.3,94.5 483.0,93.5 484.7,92.6 486.4,91.8 488.0,90.9 489.7,90.1 491.3,89.4 492.9,88.7 494.5,88.0 496.1,87.3 497.6,86.7 499.1,86.1 500.6,85.6 502.1,85.0 503.5,84.5 504.9,84.1 506.3,83.6 507.7,83.2 509.1,82.8 510.4,82.4 511.7,82.1 513.0,81.8 514.2,81.5 515.5,81.2 516.7,81.0 517.9,80.8 519.1,80.6 520.2,80.4 521.3,80.2 522.4,80.1 523.5,79.9 524.6,79.8 525.6,79.7 526.6,79.6 527.6,79.6 528.5,79.5 529.5,79.5 530.4,79.4 531.3,79.4 532.2,79.4 533.0,79.4 533.9,79.4 534.7,79.5 535.5,79.5 536.3,79.5 537.0,79.6 537.7,79.7 538.5,79.7 539.2,79.8 539.8,79.9 540.5,80.0 541.1,80.1 541.8,80.2 542.4,80.3 543.0,80.4 543.5,80.5 544.1,80.6 544.6,80.7 545.2,80.9 545.7,81.0 546.2,81.1 546.7,81.2 547.1,81.4 547.6,81.5 548.0,81.6 548.4,81.8 548.9,81.9 549.3,82.1 549.6,82.2 550.0,82.3 550.4,82.5 550.7,82.6 551.1,82.8 551.4,82.9 551.7,83.1 552.0,83.2 552.3,83.3 552.6,83.5 552.9,83.6 553.2,83.7 553.4,83.9 553.7,84.0 553.9,84.2 554.1,84.3 554.4,84.4 554.6,84.5 554.8,84.7 555.0,84.8 555.2,84.9 555.4,85.0 555.6,85.2 555.7,85.3 555.9,85.4 556.1,85.5 556.2,85.6 556.4,85.7 556.5,85.8 556.7,85.9 556.8,86.1 556.9,86.2 557.0,86.3 557.2,86.4 557.3,86.5 557.4,86.5 557.5,86.6 557.6,86.7 557.7,86.8 557.8,86.9 557.9,87.0 558.0,87.1 558.0,87.2 558.1,87.2 558.2,87.3 558.3,87.4 558.4,87.5 558.4,87.5 558.5,87.6 558.5,87.7 558.6,87.7 558.7,87.8 558.7,87.9 558.8,87.9 558.8,88.0 558.9,88.1 558.9,88.1 559.0,88.2 559.0,88.2 559.1,88.3 559.1,88.3 559.1,88.4 559.2,88.4 559.2,88.5 559.2,88.5 559.3,88.6 559.3,88.6 559.3,88.7 559.4,88.7 559.4,88.7 559.4,88.8 559.4,88.8 559.5,88.8 559.5,88.9 559.5,88.9 559.5,89.0 559.6,89.0 559.6,89.0 559.6,89.0 559.6,89.1 559.6,89.1 559.6,89.1 559.7,89.2 559.7,89.2 559.7,89.2 559.7,89.2 559.7,89.3 559.7,89.3 559.7,89.3 559.8,89.3 559.8,89.4 559.8,89.4 559.8,89.4 559.8,89.4 559.8,89.4 559.8,89.5 559.8,89.5 559.8,89.5 559.8,89.5 559.8,89.5 559.8,89.5 559.9,89.5 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.8 559.9,89.8 559.9,89.8 559.9,89.8 559.9,89.8 559.9,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="490.0" cy="90.0" r="4.5" fill="#1f9d55"/>
+<polyline points="240.1,260.1 244.2,254.0 248.3,247.9 252.4,242.0 256.6,236.2 260.7,230.6 264.9,225.0 269.0,219.6 273.2,214.2 277.3,209.0 281.5,203.9 285.6,199.0 289.8,194.1 293.9,189.4 298.0,184.7 302.2,180.2 306.3,175.8 310.4,171.5 314.5,167.3 318.6,163.3 322.6,159.3 326.7,155.4 330.7,151.7 334.7,148.0 338.7,144.5 342.7,141.1 346.7,137.7 350.6,134.5 354.5,131.3 358.4,128.3 362.2,125.4 366.0,122.5 369.8,119.8 373.6,117.1 377.3,114.5 381.0,112.0 384.7,109.7 388.3,107.3 391.9,105.1 395.5,103.0 399.0,100.9 402.5,99.0 406.0,97.1 409.4,95.3 412.8,93.5 416.1,91.9 419.4,90.3 422.6,88.8 425.8,87.3 429.0,86.0 432.1,84.7 435.2,83.4 438.2,82.2 441.2,81.1 444.1,80.1 447.0,79.1 449.9,78.1 452.7,77.2 455.4,76.4 458.1,75.6 460.8,74.9 463.4,74.2 466.0,73.6 468.5,73.0 471.0,72.5 473.4,72.0 475.8,71.5 478.1,71.1 480.4,70.7 482.6,70.4 484.8,70.1 487.0,69.8 489.1,69.6 491.2,69.4 493.2,69.2 495.1,69.1 497.1,69.0 499.0,68.9 500.8,68.9 502.6,68.8 504.4,68.8 506.1,68.8 507.7,68.9 509.4,68.9 511.0,69.0 512.5,69.1 514.0,69.2 515.5,69.3 516.9,69.4 518.3,69.6 519.7,69.8 521.0,69.9 522.3,70.1 523.5,70.3 524.8,70.5 525.9,70.8 527.1,71.0 528.2,71.2 529.3,71.5 530.3,71.7 531.4,72.0 532.4,72.2 533.3,72.5 534.3,72.8 535.2,73.0 536.0,73.3 536.9,73.6 537.7,73.9 538.5,74.1 539.3,74.4 540.0,74.7 540.8,75.0 541.5,75.3 542.1,75.5 542.8,75.8 543.4,76.1 544.1,76.4 544.6,76.7 545.2,76.9 545.8,77.2 546.3,77.5 546.8,77.8 547.3,78.0 547.8,78.3 548.3,78.6 548.7,78.8 549.2,79.1 549.6,79.3 550.0,79.6 550.4,79.8 550.8,80.1 551.1,80.3 551.5,80.6 551.8,80.8 552.1,81.0 552.4,81.2 552.7,81.5 553.0,81.7 553.3,81.9 553.6,82.1 553.8,82.3 554.1,82.5 554.3,82.7 554.5,82.9 554.8,83.1 555.0,83.3 555.2,83.5 555.4,83.6 555.6,83.8 555.8,84.0 555.9,84.1 556.1,84.3 556.3,84.5 556.4,84.6 556.6,84.8 556.7,84.9 556.8,85.1 557.0,85.2 557.1,85.3 557.2,85.5 557.3,85.6 557.4,85.7 557.6,85.9 557.7,86.0 557.8,86.1 557.9,86.2 557.9,86.3 558.0,86.4 558.1,86.5 558.2,86.7 558.3,86.8 558.3,86.8 558.4,86.9 558.5,87.0 558.5,87.1 558.6,87.2 558.7,87.3 558.7,87.4 558.8,87.5 558.8,87.5 558.9,87.6 558.9,87.7 559.0,87.8 559.0,87.8 559.1,87.9 559.1,88.0 559.1,88.0 559.2,88.1 559.2,88.2 559.3,88.2 559.3,88.3 559.3,88.3 559.3,88.4 559.4,88.4 559.4,88.5 559.4,88.5 559.5,88.6 559.5,88.6 559.5,88.7 559.5,88.7 559.5,88.7 559.6,88.8 559.6,88.8 559.6,88.9 559.6,88.9 559.6,88.9 559.7,89.0 559.7,89.0 559.7,89.0 559.7,89.1 559.7,89.1 559.7,89.1 559.7,89.2 559.7,89.2 559.8,89.2 559.8,89.2 559.8,89.3 559.8,89.3 559.8,89.3 559.8,89.3 559.8,89.4 559.8,89.4 559.8,89.4 559.8,89.4 559.8,89.4 559.9,89.5 559.9,89.5 559.9,89.5 559.9,89.5 559.9,89.5 559.9,89.5 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0" fill="none" stroke="#d9822b" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="420.0" cy="90.0" r="4.5" fill="#d9822b"/>
+<polyline points="243.1,139.6 249.3,135.2 255.6,130.9 261.7,126.7 267.9,122.8 273.9,118.9 279.9,115.2 285.9,111.7 291.7,108.2 297.5,105.0 303.3,101.8 309.0,98.8 314.6,95.9 320.1,93.1 325.6,90.5 331.0,88.0 336.4,85.6 341.6,83.3 346.8,81.1 352.0,79.0 357.0,77.0 362.0,75.2 366.9,73.4 371.7,71.8 376.4,70.2 381.1,68.7 385.7,67.3 390.2,66.0 394.7,64.8 399.0,63.7 403.3,62.7 407.5,61.7 411.6,60.8 415.7,60.0 419.6,59.2 423.5,58.5 427.3,57.9 431.1,57.3 434.7,56.8 438.3,56.4 441.8,56.0 445.3,55.7 448.6,55.4 451.9,55.2 455.1,55.0 458.3,54.9 461.3,54.8 464.3,54.7 467.3,54.7 470.1,54.7 472.9,54.8 475.6,54.9 478.3,55.0 480.8,55.1 483.4,55.3 485.8,55.5 488.2,55.7 490.5,56.0 492.8,56.3 495.0,56.6 497.1,56.9 499.2,57.2 501.3,57.6 503.2,57.9 505.1,58.3 507.0,58.7 508.8,59.1 510.6,59.5 512.3,59.9 513.9,60.4 515.5,60.8 517.1,61.3 518.6,61.7 520.1,62.2 521.5,62.6 522.9,63.1 524.2,63.6 525.5,64.0 526.7,64.5 527.9,65.0 529.1,65.4 530.2,65.9 531.3,66.4 532.4,66.9 533.4,67.3 534.4,67.8 535.4,68.2 536.3,68.7 537.2,69.2 538.1,69.6 538.9,70.1 539.7,70.5 540.5,70.9 541.2,71.4 541.9,71.8 542.6,72.2 543.3,72.6 544.0,73.1 544.6,73.5 545.2,73.9 545.8,74.3 546.3,74.6 546.9,75.0 547.4,75.4 547.9,75.8 548.4,76.1 548.8,76.5 549.3,76.8 549.7,77.2 550.1,77.5 550.5,77.8 550.9,78.2 551.3,78.5 551.6,78.8 552.0,79.1 552.3,79.4 552.6,79.7 552.9,80.0 553.2,80.2 553.5,80.5 553.8,80.8 554.0,81.0 554.3,81.3 554.5,81.5 554.7,81.8 555.0,82.0 555.2,82.2 555.4,82.5 555.6,82.7 555.7,82.9 555.9,83.1 556.1,83.3 556.3,83.5 556.4,83.7 556.6,83.9 556.7,84.1 556.9,84.2 557.0,84.4 557.1,84.6 557.2,84.7 557.4,84.9 557.5,85.1 557.6,85.2 557.7,85.4 557.8,85.5 557.9,85.6 558.0,85.8 558.1,85.9 558.1,86.0 558.2,86.2 558.3,86.3 558.4,86.4 558.4,86.5 558.5,86.6 558.6,86.7 558.6,86.8 558.7,86.9 558.8,87.0 558.8,87.1 558.9,87.2 558.9,87.3 559.0,87.4 559.0,87.5 559.0,87.5 559.1,87.6 559.1,87.7 559.2,87.8 559.2,87.8 559.2,87.9 559.3,88.0 559.3,88.0 559.3,88.1 559.4,88.2 559.4,88.2 559.4,88.3 559.4,88.3 559.5,88.4 559.5,88.4 559.5,88.5 559.5,88.5 559.6,88.6 559.6,88.6 559.6,88.7 559.6,88.7 559.6,88.8 559.6,88.8 559.7,88.8 559.7,88.9 559.7,88.9 559.7,89.0 559.7,89.0 559.7,89.0 559.7,89.1 559.8,89.1 559.8,89.1 559.8,89.1 559.8,89.2 559.8,89.2 559.8,89.2 559.8,89.3 559.8,89.3 559.8,89.3 559.8,89.3 559.8,89.4 559.9,89.4 559.9,89.4 559.9,89.4 559.9,89.4 559.9,89.5 559.9,89.5 559.9,89.5 559.9,89.5 559.9,89.5 559.9,89.5 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.6 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 559.9,89.7 560.0,89.7 560.0,89.7 560.0,89.7 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.8 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,89.9 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0 560.0,90.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="326.7" cy="90.0" r="4.5" fill="#e5484d"/>
+<circle cx="420.0" cy="90.0" r="8.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="420.0" y="72.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−1</text>
+<text x="490.0" y="104.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−0.5</text>
+<text x="326.6" y="76.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−1.67</text>
+<text x="40.0" y="260.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">K = 3: crosses at −0.5, stable</text>
+<text x="40.0" y="275.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">K = 6: passes through −1, marginal</text>
+<text x="40.0" y="290.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">K = 10: crosses at −1.67, unstable</text>
+<text x="40.0" y="330.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Raising K stretches every point outward along its own ray; the angles do not change.</text>
+<text x="40.0" y="30.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">K/(s(s + 1)(s + 2)), ω &gt; 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-margins');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -22049,23 +22326,81 @@ For $K \ge 0$, which of the following real axis points lie on the root locus? (G
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A system with transfer function $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$ is excited by $\sin(\omega t)$. The steady-state output of the...', 'A system with transfer function $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$ is excited by $\sin(\omega t)$. The steady-state output of the system is zero at
-', '**Idea:** Output amplitude $= |G(j\omega)|$.
+', '**Answer: (C) $\omega = 3$ rad/s.**
 
-**Steps:** $s^2 + 9 = 9 - \omega^2$ at $s = j\omega$ → zero at **$\omega = 3$ rad/s**. Zeros on the $j\omega$ axis block that frequency (a notch).
+### The idea
+Send a sine wave into a stable linear system. After the start has settled, a sine of the **same frequency** comes out. Only its size and its angle change:
 
-**Trap:** $s = -2$ is a real zero; it never makes $|G(j\omega)| = 0$.
+```formula
+Input: $\sin\omega t$
 
-**Also remember:** poles on the $j\omega$ axis would make the output unbounded at that frequency.
+Output:
+$$\lvert G(j\omega)\rvert\,\sin(\omega t + \angle G(j\omega))$$
+```
+
+So the output is zero when $\lvert G(j\omega)\rvert = 0$. We put $s = j\omega$ in $G(s)$ and ask when the **top** becomes zero.
+
+### This question, step by step
+$$G(s) = \frac{(s^2 + 9)(s + 2)}{(s+1)(s+3)(s+4)}$$
+
+1. Put $s = j\omega$ in the first factor: $s^2 = (j\omega)^2 = -\omega^2$. So $s^2 + 9 = 9 - \omega^2$.
+2. It is zero when $\omega^2 = 9$, that is $\omega = 3$ rad/s.
+3. The second factor: $j\omega + 2$ has size $\sqrt{\omega^2 + 4}$. This is never zero for any real $\omega$.
+4. So the output is zero only at $\omega = 3$ rad/s. Option **(C)**.
+
+### See it in the s-plane
+The zeros of $s^2 + 9$ are at $s = \pm j3$, exactly **on** the imaginary axis. A sine of frequency $\omega$ is a point $j\omega$ that climbs this axis. When it reaches $j3$ it stands right on the zero. The distance to the zero is 0, so the output is 0. (The picture uses exactly these zeros.)
+
+![Left: as the point climbs to j3 the distance to the zero shrinks to nothing, so the output becomes zero](fig:sol-gate-2012-6)
+
+Such a filter, which kills one frequency, is a **notch filter**. It is used to remove the 50 Hz hum from a signal.
+
+### Why not the others
+- **(B) 2 rad/s:** from the zero at $s = -2$. That zero is on the **real** axis, not on the imaginary axis. A steady sine never stands on it. This is the trap.
+- **(A) 1 and (D) 4:** from the poles at $-1$ and $-4$. Poles never make the output zero.
+
+```remember
+Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ on top blocks $\omega = a$. (The same factor in the *bottom* would make the output grow without limit at that frequency.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A system with transfer function $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$ is excited by $\sin(\omega t)$. The steady-state output of the...'), stem_md = 'A system with transfer function $G(s) = \dfrac{(s^2 + 9)(s + 2)}{(s + 1)(s + 3)(s + 4)}$ is excited by $\sin(\omega t)$. The steady-state output of the system is zero at
-', solution_md = '**Idea:** Output amplitude $= |G(j\omega)|$.
+', solution_md = '**Answer: (C) $\omega = 3$ rad/s.**
 
-**Steps:** $s^2 + 9 = 9 - \omega^2$ at $s = j\omega$ → zero at **$\omega = 3$ rad/s**. Zeros on the $j\omega$ axis block that frequency (a notch).
+### The idea
+Send a sine wave into a stable linear system. After the start has settled, a sine of the **same frequency** comes out. Only its size and its angle change:
 
-**Trap:** $s = -2$ is a real zero; it never makes $|G(j\omega)| = 0$.
+```formula
+Input: $\sin\omega t$
 
-**Also remember:** poles on the $j\omega$ axis would make the output unbounded at that frequency.
+Output:
+$$\lvert G(j\omega)\rvert\,\sin(\omega t + \angle G(j\omega))$$
+```
+
+So the output is zero when $\lvert G(j\omega)\rvert = 0$. We put $s = j\omega$ in $G(s)$ and ask when the **top** becomes zero.
+
+### This question, step by step
+$$G(s) = \frac{(s^2 + 9)(s + 2)}{(s+1)(s+3)(s+4)}$$
+
+1. Put $s = j\omega$ in the first factor: $s^2 = (j\omega)^2 = -\omega^2$. So $s^2 + 9 = 9 - \omega^2$.
+2. It is zero when $\omega^2 = 9$, that is $\omega = 3$ rad/s.
+3. The second factor: $j\omega + 2$ has size $\sqrt{\omega^2 + 4}$. This is never zero for any real $\omega$.
+4. So the output is zero only at $\omega = 3$ rad/s. Option **(C)**.
+
+### See it in the s-plane
+The zeros of $s^2 + 9$ are at $s = \pm j3$, exactly **on** the imaginary axis. A sine of frequency $\omega$ is a point $j\omega$ that climbs this axis. When it reaches $j3$ it stands right on the zero. The distance to the zero is 0, so the output is 0. (The picture uses exactly these zeros.)
+
+![Left: as the point climbs to j3 the distance to the zero shrinks to nothing, so the output becomes zero](fig:sol-gate-2012-6)
+
+Such a filter, which kills one frequency, is a **notch filter**. It is used to remove the 50 Hz hum from a signal.
+
+### Why not the others
+- **(B) 2 rad/s:** from the zero at $s = -2$. That zero is on the **real** axis, not on the imaginary axis. A steady sine never stands on it. This is the trap.
+- **(A) 1 and (D) 4:** from the poles at $-1$ and $-4$. Poles never make the output zero.
+
+```remember
+Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ on top blocks $\omega = a$. (The same factor in the *bottom* would make the output grow without limit at that frequency.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22076,6 +22411,47 @@ For $K \ge 0$, which of the following real axis points lie on the root locus? (G
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\omega = 3$ rad/s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\omega = 4$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-6', '<svg xmlns="http://www.w3.org/2000/svg" width="730" viewBox="0 0 730 425">
+<line x1="53.2" y1="192.0" x2="250.8" y2="192.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="252.8,192.0 246.8,189.0 246.8,195.0" fill="currentColor"/>
+<line x1="190.0" y1="332.6" x2="190.0" y2="43.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="190.0,41.8 187.0,47.8 193.0,47.8" fill="currentColor"/>
+<text x="254.8" y="205.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">σ</text>
+<text x="196.0" y="47.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">jω</text>
+<line x1="190.0" y1="78.0" x2="190.0" y2="96.6" stroke="#1f9d55" stroke-width="1.8"/><polygon points="190.0,104.6 186.4,96.6 193.6,96.6" fill="#1f9d55"/>
+<line x1="190.0" y1="306.0" x2="190.0" y2="112.6" stroke="#1f9d55" stroke-width="1.8"/><polygon points="190.0,104.6 193.6,112.6 186.4,112.6" fill="#1f9d55"/>
+<line x1="114.0" y1="192.0" x2="184.8" y2="110.6" stroke="#e5484d" stroke-width="1.8"/><polygon points="190.0,104.6 187.5,113.0 182.0,108.3" fill="#e5484d"/>
+<circle cx="190.0" cy="78.0" r="6.0" stroke="#1f9d55" stroke-width="2.2" fill="none"/>
+<circle cx="190.0" cy="306.0" r="6.0" stroke="#1f9d55" stroke-width="2.2" fill="none"/>
+<line x1="108.0" y1="186.0" x2="120.0" y2="198.0" stroke="#e5484d" stroke-width="2.2"/><line x1="108.0" y1="198.0" x2="120.0" y2="186.0" stroke="#e5484d" stroke-width="2.2"/>
+<circle cx="190.0" cy="104.6" r="4.5" fill="#2f6bff"/>
+<text x="200.0" y="106.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">s = jω</text>
+<text x="202.0" y="72.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">zero at +j3</text>
+<text x="202.0" y="306.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">zero at −j3</text>
+<text x="114.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">pole</text>
+<text x="190.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(a) a zero on the jω axis: a notch</text>
+<text x="190.0" y="362.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">As jω climbs to j3, the green arrow from +j3</text>
+<text x="190.0" y="377.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shrinks to zero length, so |G(j3)| = 0.</text>
+<line x1="403.2" y1="192.0" x2="600.8" y2="192.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.8,192.0 596.8,189.0 596.8,195.0" fill="currentColor"/>
+<line x1="540.0" y1="332.6" x2="540.0" y2="43.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="540.0,41.8 537.0,47.8 543.0,47.8" fill="currentColor"/>
+<text x="604.8" y="205.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">σ</text>
+<text x="546.0" y="47.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">jω</text>
+<line x1="517.2" y1="78.0" x2="532.8" y2="85.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="540.0,89.4 531.2,89.0 534.5,82.6" fill="#e5484d"/>
+<line x1="511.2" y1="72.0" x2="523.2" y2="84.0" stroke="#e5484d" stroke-width="2.2"/><line x1="511.2" y1="84.0" x2="523.2" y2="72.0" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="517.2" y1="306.0" x2="539.2" y2="97.4" stroke="#e5484d" stroke-width="1.8"/><polygon points="540.0,89.4 542.7,97.7 535.6,97.0" fill="#e5484d"/>
+<line x1="511.2" y1="300.0" x2="523.2" y2="312.0" stroke="#e5484d" stroke-width="2.2"/><line x1="511.2" y1="312.0" x2="523.2" y2="300.0" stroke="#e5484d" stroke-width="2.2"/>
+<circle cx="540.0" cy="89.4" r="4.5" fill="#2f6bff"/>
+<text x="550.0" y="93.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">s = jω</text>
+<text x="507.2" y="74.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">pole −0.6 + j3</text>
+<text x="507.2" y="306.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">pole −0.6 − j3</text>
+<text x="540.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(b) a pole close to the jω axis: a peak</text>
+<text x="540.0" y="362.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">As jω passes near the upper pole, that red arrow</text>
+<text x="540.0" y="377.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">becomes very short. Dividing by it makes |T| peak.</text>
+<text x="365.0" y="408.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">|G(jω)| = K × (lengths of arrows from zeros) ÷ (lengths of arrows from poles)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';

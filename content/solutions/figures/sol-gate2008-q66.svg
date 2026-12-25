@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 245">
+<line x1="60.0" y1="20.0" x2="60.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="60.0" y1="133.0" x2="403.2" y2="133.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="54.0" y="133.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="54.0" y="102.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">20</text>
+<text x="54.0" y="164.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−20</text>
+<text x="66.0" y="16.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dB</text>
+<polyline points="68.8,40.0 156.8,102.0 332.8,164.0 403.2,164.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="156.8" cy="102.0" r="5" fill="#1f9d55"/>
+<circle cx="332.8" cy="164.0" r="5" fill="#1f9d55"/>
+<text x="124.6" y="64.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−40: two poles at the origin</text>
+<text x="166.8" y="94.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">+20: first zero (ω = 0.1)</text>
+<text x="246.0" y="150.1" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">slope −20</text>
+<text x="326.8" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">+20: second zero</text>
+<text x="372.4" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flat</text>
+<text x="376.8" y="123.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω (log)</text>
+</svg>

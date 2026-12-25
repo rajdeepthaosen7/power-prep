@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 185">
+<text x="110.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">clockwise</text>
+<polyline points="129.5,51.1 132.2,52.5 134.9,53.9 137.4,55.6 139.8,57.4 142.1,59.3 144.3,61.4 146.3,63.6 148.2,66.0 150.0,68.4 151.6,71.0 153.0,73.7 154.2,76.4 155.3,79.2 156.2,82.1 157.0,85.0 157.5,88.0 157.8,91.0 158.0,94.0 158.0,97.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="158.0" y1="97.0" x2="158.4" y2="91.0" stroke="#2f6bff" stroke-width="2"/><polygon points="157.7,100.0 154.4,90.7 162.4,91.3" fill="#2f6bff"/>
+<polyline points="138.2,133.8 135.7,135.5 133.1,137.1 130.4,138.4 127.7,139.6 124.8,140.7 121.9,141.5 119.0,142.1 116.0,142.6 113.0,142.9 110.0,143.0 107.0,142.9 104.0,142.6 101.0,142.1 98.1,141.5 95.2,140.7 92.3,139.6 89.6,138.4 86.9,137.1 84.3,135.5" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="84.3" y1="135.5" x2="89.2" y2="138.9" stroke="#2f6bff" stroke-width="2"/><polygon points="81.8,133.8 91.5,135.5 87.0,142.2" fill="#2f6bff"/>
+<polyline points="62.3,100.0 62.0,97.0 62.0,94.0 62.2,91.0 62.5,88.0 63.0,85.0 63.8,82.1 64.7,79.2 65.8,76.4 67.0,73.7 68.4,71.0 70.0,68.4 71.8,66.0 73.7,63.6 75.7,61.4 77.9,59.3 80.2,57.4 82.6,55.6 85.1,53.9 87.8,52.5" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="87.8" y1="52.5" x2="82.4" y2="55.1" stroke="#2f6bff" stroke-width="2"/><polygon points="90.5,51.1 84.1,58.7 80.6,51.4" fill="#2f6bff"/>
+<circle cx="110.0" cy="47.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="110.0" y="47.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<circle cx="151.6" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="151.6" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<circle cx="68.4" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="68.4" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<text x="110.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ABC = BCA = CAB</text>
+<text x="320.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">counterclockwise</text>
+<polyline points="367.7,100.0 368.0,97.0 368.0,94.0 367.8,91.0 367.5,88.0 367.0,85.0 366.2,82.1 365.3,79.2 364.2,76.4 363.0,73.7 361.6,71.0 360.0,68.4 358.2,66.0 356.3,63.6 354.3,61.4 352.1,59.3 349.8,57.4 347.4,55.6 344.9,53.9 342.2,52.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="342.2" y1="52.5" x2="347.6" y2="55.1" stroke="#e5484d" stroke-width="2"/><polygon points="339.5,51.1 349.4,51.4 345.9,58.7" fill="#e5484d"/>
+<polyline points="291.8,133.8 294.3,135.5 296.9,137.1 299.6,138.4 302.3,139.6 305.2,140.7 308.1,141.5 311.0,142.1 314.0,142.6 317.0,142.9 320.0,143.0 323.0,142.9 326.0,142.6 329.0,142.1 331.9,141.5 334.8,140.7 337.7,139.6 340.4,138.4 343.1,137.1 345.7,135.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="345.7" y1="135.5" x2="340.8" y2="138.9" stroke="#e5484d" stroke-width="2"/><polygon points="348.2,133.8 343.0,142.2 338.5,135.5" fill="#e5484d"/>
+<polyline points="300.5,51.1 297.8,52.5 295.1,53.9 292.6,55.6 290.2,57.4 287.9,59.3 285.7,61.4 283.7,63.6 281.8,66.0 280.0,68.4 278.4,71.0 277.0,73.7 275.8,76.4 274.7,79.2 273.8,82.1 273.0,85.0 272.5,88.0 272.2,91.0 272.0,94.0 272.0,97.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="272.0" y1="97.0" x2="271.6" y2="91.0" stroke="#e5484d" stroke-width="2"/><polygon points="272.3,100.0 267.6,91.3 275.6,90.7" fill="#e5484d"/>
+<circle cx="320.0" cy="47.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="320.0" y="47.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<circle cx="361.6" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="361.6" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<circle cx="278.4" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="278.4" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<text x="320.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ACB = CBA = BAC</text>
+</svg>

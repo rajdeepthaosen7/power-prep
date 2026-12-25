@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 220">
+<text x="345.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">The same system, seen two ways</text>
+<text x="60.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">x(t)</text>
+<line x1="85.0" y1="70.0" x2="151.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="160.0,70.0 151.0,74.0 151.0,66.0" fill="currentColor"/>
+<rect x="165.0" y="46.0" width="120.0" height="48.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="225.0" y="70.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h(t)</text>
+<line x1="290.0" y1="70.0" x2="356.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><polygon points="365.0,70.0 356.0,74.0 356.0,66.0" fill="currentColor"/>
+<text x="372.0" y="70.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d">y(t) = x(t) * h(t)</text>
+<text x="560.0" y="60.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">flip, slide, multiply, add:</text>
+<text x="560.0" y="78.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one integral for every t</text>
+<text x="60.0" y="160.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">X(s)</text>
+<line x1="85.0" y1="160.0" x2="151.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><polygon points="160.0,160.0 151.0,164.1 151.0,155.9" fill="currentColor"/>
+<rect x="165.0" y="136.0" width="120.0" height="48.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="225.0" y="160.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H(s)</text>
+<line x1="290.0" y1="160.0" x2="356.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><polygon points="365.0,160.0 356.0,164.1 356.0,155.9" fill="currentColor"/>
+<text x="372.0" y="160.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Y(s) = H(s)·X(s)</text>
+<text x="560.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">one multiplication</text>
+<line x1="225.0" y1="98.0" x2="225.0" y2="125.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="225.0,132.0 221.8,125.0 228.2,125.0" fill="#8a8f98"/>
+<text x="232.0" y="115.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">Laplace</text>
+<text x="345.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Convolution in time becomes plain multiplication in s.</text>
+</svg>

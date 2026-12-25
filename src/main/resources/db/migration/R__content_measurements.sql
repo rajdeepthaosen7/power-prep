@@ -5059,47 +5059,89 @@ The key takes both torques "per degree" with the same spring constant, exactly a
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A current of $\left[2 + \sqrt2\sin(314t + 30°) + 2\sqrt2\cos(952t + 45°)\right]$ is measured with a thermocouple type, 5 A full-scale, class 1 meter. The...', 'A current of $\left[2 + \sqrt2\sin(314t + 30°) + 2\sqrt2\cos(952t + 45°)\right]$ is measured with a thermocouple type, 5 A full-scale, class 1 meter. The meter reading would lie in the range
-', '**Idea used:** a thermocouple meter reads true rms; class 1 means ±1 % of **full scale** (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments* and *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*).
+', '**Answer: (C) 3 A ± 1.7%.**
 
-```example Working
-:::given dc $\given{2}$ A; sine peaks $\given{\sqrt2}$ and $\given{2\sqrt2}$ A; 5 A full scale, class 1
-:::find reading and its % error
-:::step Mean square.
-$2^2 + \dfrac{(\sqrt2)^2}{2} + \dfrac{(2\sqrt2)^2}{2} = 4 + 1 + 4 = 9$
-:::step rms.
-$\sqrt9 = 3$ A
-:::step Error: 1 % of 5 A.
-$0.05$ A
-:::step As % of 3 A.
-$0.05/3 \times 100 \approx 1.7\%$
-:::answer $\ans{3\ \text{A} \pm 1.7\%}$
+### The idea
+There are two separate jobs here: find what the meter shows, and find how much it may be wrong.
+
+**Job 1: what does it show?** In a **thermocouple meter** the current heats a small wire. The hot wire touches a junction of two metals, which gives a small voltage, and that moves the pointer. Heat depends on $i^2$. So the meter shows the **true r.m.s.** value, whatever the shape or the frequency.
+
+**Job 2: how wrong can it be?** "Class 1" means the error can be up to 1% of the **full scale**, not of the reading. This is a fixed number of amperes everywhere on the scale. So for a small reading it is a bigger share.
+
+```formula
+$$I_{rms} = \sqrt{I_{dc}^2 + I_1^2 + I_2^2 + \dots}$$
+
+$$\%\text{ error of reading} = \frac{\text{class} \times \text{full scale}}{\text{reading}}$$
 ```
 
-The copy of the paper in our dump prints the expression with a stray "sin(" before the first sine term; the options fit only the expression as written above.
+### This question, step by step
+The current has a DC part 2 A, a sine of peak $\sqrt2$ A, and a cosine of peak $2\sqrt2$ A. The two waves have **different** frequencies (314 and 952 rad/s).
 
-**Answer: (C).** *(Our solution; GATE 1999 key not in the dump.)*
+**R.m.s. value:**
+1. DC part: 2 A. Its square: 4.
+2. First wave: r.m.s. $= \sqrt2 \div \sqrt2 = 1$ A. Its square: 1.
+3. Second wave: r.m.s. $= 2\sqrt2 \div \sqrt2 = 2$ A. Its square: 4.
+4. Different frequencies, so add the squares: $4 + 1 + 4 = 9$.
+5. $I_{rms} = \sqrt9 = 3$ A.
+
+**Error:**
+
+6. Class 1 of 5 A full scale: $1\%$ of $5 = 0.05$ A.
+7. As a share of the reading: $\dfrac{0.05}{3} \times 100 = 1.67\% \approx 1.7\%$.
+
+So the reading is 3 A ± 1.7%. Option **(C)**.
+
+### Why not the others
+- **(A) 5 A** is the full scale, not the reading.
+- **(B) $2 + 3\sqrt2$** simply adds the DC and the peaks. R.m.s. values of different frequencies are not added directly.
+- **(D) 2 A ± 2.5%** takes only the DC part, as a PMMC meter would ($0.05/2 = 2.5\%$). It is a well-made trap, because the error part is worked out correctly.
+
+```remember
+Thermocouple → true r.m.s. Class → percent of **full scale**. So choose a range where the pointer sits near the top of the scale, where the percentage error is smallest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-1999-2-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A current of $\left[2 + \sqrt2\sin(314t + 30°) + 2\sqrt2\cos(952t + 45°)\right]$ is measured with a thermocouple type, 5 A full-scale, class 1 meter. The...'), stem_md = 'A current of $\left[2 + \sqrt2\sin(314t + 30°) + 2\sqrt2\cos(952t + 45°)\right]$ is measured with a thermocouple type, 5 A full-scale, class 1 meter. The meter reading would lie in the range
-', solution_md = '**Idea used:** a thermocouple meter reads true rms; class 1 means ±1 % of **full scale** (see *Dynamometer, thermocouple and electrostatic instruments → Thermal (thermocouple) instruments* and *Errors, limiting error and combination of errors → Guaranteed accuracy and limiting error*).
+', solution_md = '**Answer: (C) 3 A ± 1.7%.**
 
-```example Working
-:::given dc $\given{2}$ A; sine peaks $\given{\sqrt2}$ and $\given{2\sqrt2}$ A; 5 A full scale, class 1
-:::find reading and its % error
-:::step Mean square.
-$2^2 + \dfrac{(\sqrt2)^2}{2} + \dfrac{(2\sqrt2)^2}{2} = 4 + 1 + 4 = 9$
-:::step rms.
-$\sqrt9 = 3$ A
-:::step Error: 1 % of 5 A.
-$0.05$ A
-:::step As % of 3 A.
-$0.05/3 \times 100 \approx 1.7\%$
-:::answer $\ans{3\ \text{A} \pm 1.7\%}$
+### The idea
+There are two separate jobs here: find what the meter shows, and find how much it may be wrong.
+
+**Job 1: what does it show?** In a **thermocouple meter** the current heats a small wire. The hot wire touches a junction of two metals, which gives a small voltage, and that moves the pointer. Heat depends on $i^2$. So the meter shows the **true r.m.s.** value, whatever the shape or the frequency.
+
+**Job 2: how wrong can it be?** "Class 1" means the error can be up to 1% of the **full scale**, not of the reading. This is a fixed number of amperes everywhere on the scale. So for a small reading it is a bigger share.
+
+```formula
+$$I_{rms} = \sqrt{I_{dc}^2 + I_1^2 + I_2^2 + \dots}$$
+
+$$\%\text{ error of reading} = \frac{\text{class} \times \text{full scale}}{\text{reading}}$$
 ```
 
-The copy of the paper in our dump prints the expression with a stray "sin(" before the first sine term; the options fit only the expression as written above.
+### This question, step by step
+The current has a DC part 2 A, a sine of peak $\sqrt2$ A, and a cosine of peak $2\sqrt2$ A. The two waves have **different** frequencies (314 and 952 rad/s).
 
-**Answer: (C).** *(Our solution; GATE 1999 key not in the dump.)*
+**R.m.s. value:**
+1. DC part: 2 A. Its square: 4.
+2. First wave: r.m.s. $= \sqrt2 \div \sqrt2 = 1$ A. Its square: 1.
+3. Second wave: r.m.s. $= 2\sqrt2 \div \sqrt2 = 2$ A. Its square: 4.
+4. Different frequencies, so add the squares: $4 + 1 + 4 = 9$.
+5. $I_{rms} = \sqrt9 = 3$ A.
+
+**Error:**
+
+6. Class 1 of 5 A full scale: $1\%$ of $5 = 0.05$ A.
+7. As a share of the reading: $\dfrac{0.05}{3} \times 100 = 1.67\% \approx 1.7\%$.
+
+So the reading is 3 A ± 1.7%. Option **(C)**.
+
+### Why not the others
+- **(A) 5 A** is the full scale, not the reading.
+- **(B) $2 + 3\sqrt2$** simply adds the DC and the peaks. R.m.s. values of different frequencies are not added directly.
+- **(D) 2 A ± 2.5%** takes only the DC part, as a PMMC meter would ($0.05/2 = 2.5\%$). It is a well-made trap, because the error part is worked out correctly.
+
+```remember
+Thermocouple → true r.m.s. Class → percent of **full scale**. So choose a range where the pointer sits near the top of the scale, where the percentage error is smallest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-1999-2-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.21', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5670,43 +5712,79 @@ $m = 1 + 10 = 11$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A d.c. voltmeter has a sensitivity of 1000 Ω/volt. When it measures half full scale in 100 V range, the current through the voltmeter is', 'A d.c. voltmeter has a sensitivity of 1000 Ω/volt. When it measures half full scale in 100 V range, the current through the voltmeter is
-', '**Idea used:** $R_V = (\Omega/\text{V}) \times$ range (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*, Worked example 6, which is this question).
+', '**Answer: (C) 0.5 mA.**
 
-```example Working
-:::given $\given{1000}$ Ω/V, range $\given{100}$ V, reading $\given{50}$ V
-:::find current
-:::step Resistance.
-$1000 \times 100 = 100\ \text{k}\Omega$
-:::step Current.
-$50/100\,000 = 0.5$ mA
-:::answer $\ans{0.5\ \text{mA}}$
+### The idea
+A DC voltmeter is really a very sensitive **ammeter** with a big resistance in series. The pointer is moved by current. The scale is marked in volts because $V = I \times R$, and $R$ is fixed.
+
+![A voltmeter is a small meter with a large series resistance](fig:sol-gate-1998-1-18)
+
+**Sensitivity in Ω/V** tells how much resistance is used for each volt of the range. 1000 Ω/V on the 100 V range means the total resistance is $1000 \times 100$ ohms.
+
+Look at the unit upside down: $\dfrac{1}{\Omega/\text{V}} = \dfrac{\text{V}}{\Omega} = \text{A}$. So the sensitivity is just one over the full-scale current:
+
+```formula
+$$\text{Sensitivity} = \frac{1}{I_{fs}}$$
+
+$$R_{total} = \text{sensitivity} \times \text{range}$$
+$I_{fs}$ is the current that takes the pointer to the end of the scale.
 ```
 
-(B) is the full-scale current.
+### This question, step by step
+1. Total resistance on the 100 V range: $1000 \times 100 = 100\,000$ Ω $= 100$ kΩ.
+2. "Half full scale" means that the voltage is $\dfrac{100}{2} = 50$ V.
+3. Current: $\dfrac{50}{100\,000} = 0.0005$ A.
+4. $0.0005$ A $= 0.5$ mA. Option **(C)**.
 
-**Asked before (APSC):** APSC JE (PHE) 2025 Q38, word for word.
+**Faster:** full-scale current $= \dfrac{1}{1000} = 1$ mA. The pointer is at half, so the current is half: $0.5$ mA. The 100 V range is not even needed.
 
-**Answer: (C).** *(Our solution; GATE 1998 key not in the dump.)*
+### Why not the others
+- **(B) 1 mA** is the full-scale current. The word "half" was missed. This is the trap.
+- **(A) 100 mA** and **(D) 50 mA** come from dividing the volts by 1000 Ω only, forgetting to multiply by the range.
+
+```remember
+1000 Ω/V → 1 mA. 20 000 Ω/V → 50 µA. The higher the Ω/V, the less current the meter takes, and the less it disturbs the circuit.
+```
+
+**Asked before (APSC):** Junior Engineer (PHE) 2025 Q38, word for word.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A d.c. voltmeter has a sensitivity of 1000 Ω/volt. When it measures half full scale in 100 V range, the current through the voltmeter is'), stem_md = 'A d.c. voltmeter has a sensitivity of 1000 Ω/volt. When it measures half full scale in 100 V range, the current through the voltmeter is
-', solution_md = '**Idea used:** $R_V = (\Omega/\text{V}) \times$ range (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*, Worked example 6, which is this question).
+', solution_md = '**Answer: (C) 0.5 mA.**
 
-```example Working
-:::given $\given{1000}$ Ω/V, range $\given{100}$ V, reading $\given{50}$ V
-:::find current
-:::step Resistance.
-$1000 \times 100 = 100\ \text{k}\Omega$
-:::step Current.
-$50/100\,000 = 0.5$ mA
-:::answer $\ans{0.5\ \text{mA}}$
+### The idea
+A DC voltmeter is really a very sensitive **ammeter** with a big resistance in series. The pointer is moved by current. The scale is marked in volts because $V = I \times R$, and $R$ is fixed.
+
+![A voltmeter is a small meter with a large series resistance](fig:sol-gate-1998-1-18)
+
+**Sensitivity in Ω/V** tells how much resistance is used for each volt of the range. 1000 Ω/V on the 100 V range means the total resistance is $1000 \times 100$ ohms.
+
+Look at the unit upside down: $\dfrac{1}{\Omega/\text{V}} = \dfrac{\text{V}}{\Omega} = \text{A}$. So the sensitivity is just one over the full-scale current:
+
+```formula
+$$\text{Sensitivity} = \frac{1}{I_{fs}}$$
+
+$$R_{total} = \text{sensitivity} \times \text{range}$$
+$I_{fs}$ is the current that takes the pointer to the end of the scale.
 ```
 
-(B) is the full-scale current.
+### This question, step by step
+1. Total resistance on the 100 V range: $1000 \times 100 = 100\,000$ Ω $= 100$ kΩ.
+2. "Half full scale" means that the voltage is $\dfrac{100}{2} = 50$ V.
+3. Current: $\dfrac{50}{100\,000} = 0.0005$ A.
+4. $0.0005$ A $= 0.5$ mA. Option **(C)**.
 
-**Asked before (APSC):** APSC JE (PHE) 2025 Q38, word for word.
+**Faster:** full-scale current $= \dfrac{1}{1000} = 1$ mA. The pointer is at half, so the current is half: $0.5$ mA. The 100 V range is not even needed.
 
-**Answer: (C).** *(Our solution; GATE 1998 key not in the dump.)*
+### Why not the others
+- **(B) 1 mA** is the full-scale current. The word "half" was missed. This is the trap.
+- **(A) 100 mA** and **(D) 50 mA** come from dividing the volts by 1000 Ω only, forgetting to multiply by the range.
+
+```remember
+1000 Ω/V → 1 mA. 20 000 Ω/V → 50 µA. The higher the Ω/V, the less current the meter takes, and the less it disturbs the circuit.
+```
+
+**Asked before (APSC):** Junior Engineer (PHE) 2025 Q38, word for word.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.18', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5718,6 +5796,8 @@ $50/100\,000 = 0.5$ mA
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5 mA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1998-1-18', '<svg width="256" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-18.310000000000002 -39.199999999999996 222.26000000000002 61.8"><circle cx="140.4" cy="-0" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 28.8,-0 L 31.8,-9 L 37.8,9 L 43.8,-9 L 49.8,9 L 55.8,-9 L 61.8,9 L 64.8,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-0.0 L 122.4,-0 L 122.4,-0 M 158.4,-0 L 158.4,-0 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="46.800000000000004" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.800000000000004" dy="13">multiplier Rse</tspan></text><text x="140.4" y="-14.0" dominant-baseline="central" fill="currentColor" font-size="14" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="14">A</tspan></text><text x="140.4" y="-34.599999999999994" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">meter: Rm, Ifs</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">+</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="193.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="193.5" dy="13">−</tspan></text></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -5767,35 +5847,79 @@ $50/100\,000 = 0.5$ mA
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two 100 μA full-scale PMMC meters are employed to construct a 10 V and a 100 V full scale voltmeter. These meters will have figures of merit (sensitivities) as', 'Two 100 μA full-scale PMMC meters are employed to construct a 10 V and a 100 V full scale voltmeter. These meters will have figures of merit (sensitivities) as
-', '**Idea used:** Ω/V $= 1/I_{fs}$, the same on every range (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*).
+', '**Answer: (A) 10 kΩ/V and 10 kΩ/V.**
 
-```example Working
-:::given $\given{I_{fs} = 100\ \mu\text{A}}$ for both
-:::find Ω/V
-:::step Reciprocal.
-$1/(100 \times 10^{-6}) = 10\,000$ Ω/V
-:::answer $\ans{10\ \text{k}\Omega/\text{V for both}}$
+### The idea
+A voltmeter is a current meter with a series resistance (the **multiplier**). The meter used here goes to full scale with only 100 µA. To make it a 10 V voltmeter, we add enough resistance so that 10 V pushes exactly 100 µA. For 100 V we add more, so that 100 V also pushes exactly 100 µA.
+
+![The meter and its series resistance (multiplier)](fig:sol-gate-1999-2-23)
+
+The **sensitivity** (or figure of merit) tells how many ohms are used for each volt of range:
+
+```formula
+$$\text{Sensitivity} = \frac{R_{total}}{\text{range}} = \frac{1}{I_{fs}}$$
+in ohms per volt (Ω/V).
 ```
 
-The range changes the total resistance (100 kΩ and 1 MΩ), not the Ω/V.
+It depends only on the **full-scale current of the meter**, not on the range. Why? A range 10 times larger needs 10 times more resistance. So ohms per volt stays the same.
 
-**Answer: (A).** *(Our solution; GATE 1999 key not in the dump.)*
+### This question, step by step
+1. $I_{fs} = 100\ \mu\text{A} = 100 \times 10^{-6}$ A $= 10^{-4}$ A, the same in both meters.
+2. Sensitivity $= \dfrac{1}{10^{-4}} = 10\,000$ Ω/V $= 10$ kΩ/V for **both**.
+
+Option **(A)**.
+
+**Check with the resistances:**
+
+| Range | Total resistance | Ohms per volt |
+|---|---|---|
+| 10 V | $10 \div 10^{-4} = 100$ kΩ | $100 \div 10 = 10$ kΩ/V |
+| 100 V | $100 \div 10^{-4} = 1000$ kΩ | $1000 \div 100 = 10$ kΩ/V |
+
+### Why not the others
+- **(B), (C), (D)** all give different values for the two ranges. They mix up the **total resistance** (which does change, 100 kΩ and 1 MΩ) with the **resistance per volt** (which does not). As soon as you know that the same meter gives the same Ω/V, only (A) is left.
+
+```remember
+Same meter movement, same Ω/V, on every range. Sensitivity = 1 ÷ full-scale current.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1999-2-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two 100 μA full-scale PMMC meters are employed to construct a 10 V and a 100 V full scale voltmeter. These meters will have figures of merit (sensitivities) as'), stem_md = 'Two 100 μA full-scale PMMC meters are employed to construct a 10 V and a 100 V full scale voltmeter. These meters will have figures of merit (sensitivities) as
-', solution_md = '**Idea used:** Ω/V $= 1/I_{fs}$, the same on every range (see *Shunts, multipliers, ohms per volt and loading → Sensitivity of a voltmeter: ohms per volt*).
+', solution_md = '**Answer: (A) 10 kΩ/V and 10 kΩ/V.**
 
-```example Working
-:::given $\given{I_{fs} = 100\ \mu\text{A}}$ for both
-:::find Ω/V
-:::step Reciprocal.
-$1/(100 \times 10^{-6}) = 10\,000$ Ω/V
-:::answer $\ans{10\ \text{k}\Omega/\text{V for both}}$
+### The idea
+A voltmeter is a current meter with a series resistance (the **multiplier**). The meter used here goes to full scale with only 100 µA. To make it a 10 V voltmeter, we add enough resistance so that 10 V pushes exactly 100 µA. For 100 V we add more, so that 100 V also pushes exactly 100 µA.
+
+![The meter and its series resistance (multiplier)](fig:sol-gate-1999-2-23)
+
+The **sensitivity** (or figure of merit) tells how many ohms are used for each volt of range:
+
+```formula
+$$\text{Sensitivity} = \frac{R_{total}}{\text{range}} = \frac{1}{I_{fs}}$$
+in ohms per volt (Ω/V).
 ```
 
-The range changes the total resistance (100 kΩ and 1 MΩ), not the Ω/V.
+It depends only on the **full-scale current of the meter**, not on the range. Why? A range 10 times larger needs 10 times more resistance. So ohms per volt stays the same.
 
-**Answer: (A).** *(Our solution; GATE 1999 key not in the dump.)*
+### This question, step by step
+1. $I_{fs} = 100\ \mu\text{A} = 100 \times 10^{-6}$ A $= 10^{-4}$ A, the same in both meters.
+2. Sensitivity $= \dfrac{1}{10^{-4}} = 10\,000$ Ω/V $= 10$ kΩ/V for **both**.
+
+Option **(A)**.
+
+**Check with the resistances:**
+
+| Range | Total resistance | Ohms per volt |
+|---|---|---|
+| 10 V | $10 \div 10^{-4} = 100$ kΩ | $100 \div 10 = 10$ kΩ/V |
+| 100 V | $100 \div 10^{-4} = 1000$ kΩ | $1000 \div 100 = 10$ kΩ/V |
+
+### Why not the others
+- **(B), (C), (D)** all give different values for the two ranges. They mix up the **total resistance** (which does change, 100 kΩ and 1 MΩ) with the **resistance per volt** (which does not). As soon as you know that the same meter gives the same Ω/V, only (A) is left.
+
+```remember
+Same meter movement, same Ω/V, on every range. Sensitivity = 1 ÷ full-scale current.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1999-2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '2.23', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5806,6 +5930,8 @@ The range changes the total resistance (100 kΩ and 1 MΩ), not the Ω/V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10 kΩ/V and 100 kΩ/V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 kΩ/V and 1 kΩ/V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1999-2-23', '<svg width="256" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-18.310000000000002 -39.199999999999996 222.26000000000002 61.8"><circle cx="140.4" cy="-0" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 28.8,-0 L 31.8,-9 L 37.8,9 L 43.8,-9 L 49.8,9 L 55.8,-9 L 61.8,9 L 64.8,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-0.0 L 122.4,-0 L 122.4,-0 M 158.4,-0 L 158.4,-0 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="46.800000000000004" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.800000000000004" dy="13">multiplier Rse</tspan></text><text x="140.4" y="-14.0" dominant-baseline="central" fill="currentColor" font-size="14" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="14">A</tspan></text><text x="140.4" y="-34.599999999999994" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">meter: Rm, Ifs</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">+</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="193.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="193.5" dy="13">−</tspan></text></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -11080,23 +11206,89 @@ $125 - 100 = 25$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The bridge method commonly used for finding mutual inductance is', 'The bridge method commonly used for finding mutual inductance is
-', '**Idea:** Learn the "which bridge measures what" list.
+', '**Answer: (A) Heaviside Campbell bridge.**
 
-**Steps:** Mutual inductance → **Heaviside–Campbell** (also Campbell''s bridge). Schering, De Sauty → capacitance; Wien → frequency.
+### The idea
+A **bridge** finds an unknown part by comparing it with known parts. Four arms are joined in a square, a source is put across one diagonal and a detector across the other. We adjust the known parts until the detector shows **zero**. Then the bridge is balanced, and
 
-**Trap:** Maxwell''s bridge measures self inductance.
+```formula
+$$Z_1Z_4 = Z_2Z_3$$
+The products of the opposite arms are equal.
+```
 
-**Also remember:** Hay''s bridge → high-Q inductors; Anderson → precise inductance.
+Because the detector shows zero, its accuracy does not matter. That is why bridges are so exact.
+
+Different unknowns need different neighbours to balance them. So each kind of quantity got its own bridge, named after the person who made it.
+
+### Why mutual inductance needs a special bridge
+**Mutual inductance** $M$ is not an ordinary two-terminal part. It exists only **between two coils**: a changing current in one coil makes a voltage $M\dfrac{di}{dt}$ in the other. So it cannot be put in one arm like a resistor. The bridge must contain a pair of coupled coils, and the voltage that one coil induces in the other becomes part of the balance.
+
+Heaviside designed such a bridge. Campbell improved it, so that the balance is easier. This **Heaviside-Campbell** bridge (equal ratio) compares the unknown mutual inductance with a known **self** inductance (or the other way round). Option **(A)**.
+
+### The full list, with a way to remember each
+
+| To measure | Bridge | How to remember it |
+|---|---|---|
+| Medium resistance | Wheatstone | the first and simplest, DC |
+| Low resistance | Kelvin double | "double" to cancel the lead resistance |
+| Self inductance, medium Q | Maxwell | balances $L$ against a known $C$ |
+| Self inductance, high Q | Hay | $C$ and $R$ in **series**, good when $Q > 10$ |
+| Self inductance, very exact | Anderson | Maxwell with one more resistor |
+| Capacitance | De Sauty | the simplest, for a perfect capacitor |
+| Capacitance and loss angle | Schering | used for cables and insulation at high voltage |
+| Frequency | Wien | the same RC arms as the Wien oscillator |
+| **Mutual inductance** | **Heaviside, Campbell** | the only ones with coupled coils |
+
+### Why not the others
+- **(B) Schering** and **(C) De Sauty** measure capacitance.
+- **(D) Wien** measures frequency.
+
+```remember
+Two coupled coils, two joined names: mutual inductance → **Heaviside-Campbell**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The bridge method commonly used for finding mutual inductance is'), stem_md = 'The bridge method commonly used for finding mutual inductance is
-', solution_md = '**Idea:** Learn the "which bridge measures what" list.
+', solution_md = '**Answer: (A) Heaviside Campbell bridge.**
 
-**Steps:** Mutual inductance → **Heaviside–Campbell** (also Campbell''s bridge). Schering, De Sauty → capacitance; Wien → frequency.
+### The idea
+A **bridge** finds an unknown part by comparing it with known parts. Four arms are joined in a square, a source is put across one diagonal and a detector across the other. We adjust the known parts until the detector shows **zero**. Then the bridge is balanced, and
 
-**Trap:** Maxwell''s bridge measures self inductance.
+```formula
+$$Z_1Z_4 = Z_2Z_3$$
+The products of the opposite arms are equal.
+```
 
-**Also remember:** Hay''s bridge → high-Q inductors; Anderson → precise inductance.
+Because the detector shows zero, its accuracy does not matter. That is why bridges are so exact.
+
+Different unknowns need different neighbours to balance them. So each kind of quantity got its own bridge, named after the person who made it.
+
+### Why mutual inductance needs a special bridge
+**Mutual inductance** $M$ is not an ordinary two-terminal part. It exists only **between two coils**: a changing current in one coil makes a voltage $M\dfrac{di}{dt}$ in the other. So it cannot be put in one arm like a resistor. The bridge must contain a pair of coupled coils, and the voltage that one coil induces in the other becomes part of the balance.
+
+Heaviside designed such a bridge. Campbell improved it, so that the balance is easier. This **Heaviside-Campbell** bridge (equal ratio) compares the unknown mutual inductance with a known **self** inductance (or the other way round). Option **(A)**.
+
+### The full list, with a way to remember each
+
+| To measure | Bridge | How to remember it |
+|---|---|---|
+| Medium resistance | Wheatstone | the first and simplest, DC |
+| Low resistance | Kelvin double | "double" to cancel the lead resistance |
+| Self inductance, medium Q | Maxwell | balances $L$ against a known $C$ |
+| Self inductance, high Q | Hay | $C$ and $R$ in **series**, good when $Q > 10$ |
+| Self inductance, very exact | Anderson | Maxwell with one more resistor |
+| Capacitance | De Sauty | the simplest, for a perfect capacitor |
+| Capacitance and loss angle | Schering | used for cables and insulation at high voltage |
+| Frequency | Wien | the same RC arms as the Wien oscillator |
+| **Mutual inductance** | **Heaviside, Campbell** | the only ones with coupled coils |
+
+### Why not the others
+- **(B) Schering** and **(C) De Sauty** measure capacitance.
+- **(D) Wien** measures frequency.
+
+```remember
+Two coupled coils, two joined names: mutual inductance → **Heaviside-Campbell**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12166,23 +12358,99 @@ left and right corners.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 3-phase balanced load which has a power factor of 0.707 is connected to a balanced supply. The power consumed by the load is 5 kW. The power is measured...', 'A 3-phase balanced load which has a power factor of 0.707 is connected to a balanced supply. The power consumed by the load is 5 kW. The power is measured by the two-wattmeter method. The readings of the two wattmeters are
-', '**Idea:** $W_1 + W_2 = P$ and $W_1 - W_2 = \dfrac{P\tan\phi}{\sqrt3}$.
+', '**Answer: (A) 3.94 kW and 1.06 kW.**
 
-**Steps:** $\phi = 45^\circ$: $W_1 - W_2 = 5/1.732 = 2.887$. So $W_1 = 3.94$, $W_2 = 1.06$ kW: **option A**.
+### The idea
+A three-phase load with three wires can be measured with only **two** wattmeters. (With $n$ wires you need $n - 1$ meters, because the last wire works as the common return.) Each meter has its current coil in one line, and its voltage coil from that line to the **third** line.
 
-**Trap:** Option C is pf 0.5.
+The two readings are usually not equal, but their **sum is always the total power**.
 
-**Also remember:** $W_1 = VI\cos(30^\circ - \phi)$, $W_2 = VI\cos(30^\circ + \phi)$.
+### Where the formulas come from
+In a balanced system the line voltage and the phase voltage are 30° apart. So a meter that is connected to a *line* voltage does not see the load angle $\phi$. One meter sees $30° - \phi$ and the other sees $30° + \phi$:
+
+```formula
+$$W_1 = V_LI_L\cos(30° - \phi)$$
+
+$$W_2 = V_LI_L\cos(30° + \phi)$$
+```
+
+Add and subtract them:
+- Sum: $W_1 + W_2 = 2V_LI_L\cos30°\cos\phi = \sqrt3\,V_LI_L\cos\phi = P$
+- Difference: $W_1 - W_2 = 2V_LI_L\sin30°\sin\phi = V_LI_L\sin\phi$
+
+Divide the difference by the sum:
+
+$$\frac{W_1 - W_2}{W_1 + W_2} = \frac{\sin\phi}{\sqrt3\cos\phi} = \frac{\tan\phi}{\sqrt3}$$
+
+![How the two readings change with the load angle](fig:sol-gate-2015-s2-16)
+
+### This question, step by step
+1. $\cos\phi = 0.707$, so $\phi = 45°$ and $\tan\phi = 1$.
+2. Sum: $W_1 + W_2 = 5$ kW.
+3. Difference: $W_1 - W_2 = 5 \times \dfrac{1}{\sqrt3} = \dfrac{5}{1.732} = 2.887$ kW.
+4. Add the two: $2W_1 = 7.887$, so $W_1 = 3.94$ kW.
+5. $W_2 = 5 - 3.94 = 1.06$ kW. Option **(A)**.
+
+**Without a calculator:** all options add up to 5, so the sum does not help. The difference must be a bit less than 3. (A): $3.94 - 1.06 = 2.88$ ✓. (D): $2.96 - 2.04 = 0.92$, too small.
+
+### Why not the others
+- **(B) equal readings** happen only at unity power factor ($\phi = 0$).
+- **(C) one meter at zero** happens at power factor 0.5 ($\phi = 60°$, because $\cos(30° + 60°) = 0$).
+- **(D)** belongs to a power factor of about 0.95.
+
+Our 0.707 lies between 1 and 0.5, so the readings must lie between "equal" and "one is zero". Only (A) and (D) do.
+
+```remember
+pf 1: equal. pf 0.866: one is double the other. pf 0.5: one is zero. Below 0.5: one is negative. Sum = $P$, difference = $P\tan\phi/\sqrt3$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2015-s2-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase balanced load which has a power factor of 0.707 is connected to a balanced supply. The power consumed by the load is 5 kW. The power is measured...'), stem_md = 'A 3-phase balanced load which has a power factor of 0.707 is connected to a balanced supply. The power consumed by the load is 5 kW. The power is measured by the two-wattmeter method. The readings of the two wattmeters are
-', solution_md = '**Idea:** $W_1 + W_2 = P$ and $W_1 - W_2 = \dfrac{P\tan\phi}{\sqrt3}$.
+', solution_md = '**Answer: (A) 3.94 kW and 1.06 kW.**
 
-**Steps:** $\phi = 45^\circ$: $W_1 - W_2 = 5/1.732 = 2.887$. So $W_1 = 3.94$, $W_2 = 1.06$ kW: **option A**.
+### The idea
+A three-phase load with three wires can be measured with only **two** wattmeters. (With $n$ wires you need $n - 1$ meters, because the last wire works as the common return.) Each meter has its current coil in one line, and its voltage coil from that line to the **third** line.
 
-**Trap:** Option C is pf 0.5.
+The two readings are usually not equal, but their **sum is always the total power**.
 
-**Also remember:** $W_1 = VI\cos(30^\circ - \phi)$, $W_2 = VI\cos(30^\circ + \phi)$.
+### Where the formulas come from
+In a balanced system the line voltage and the phase voltage are 30° apart. So a meter that is connected to a *line* voltage does not see the load angle $\phi$. One meter sees $30° - \phi$ and the other sees $30° + \phi$:
+
+```formula
+$$W_1 = V_LI_L\cos(30° - \phi)$$
+
+$$W_2 = V_LI_L\cos(30° + \phi)$$
+```
+
+Add and subtract them:
+- Sum: $W_1 + W_2 = 2V_LI_L\cos30°\cos\phi = \sqrt3\,V_LI_L\cos\phi = P$
+- Difference: $W_1 - W_2 = 2V_LI_L\sin30°\sin\phi = V_LI_L\sin\phi$
+
+Divide the difference by the sum:
+
+$$\frac{W_1 - W_2}{W_1 + W_2} = \frac{\sin\phi}{\sqrt3\cos\phi} = \frac{\tan\phi}{\sqrt3}$$
+
+![How the two readings change with the load angle](fig:sol-gate-2015-s2-16)
+
+### This question, step by step
+1. $\cos\phi = 0.707$, so $\phi = 45°$ and $\tan\phi = 1$.
+2. Sum: $W_1 + W_2 = 5$ kW.
+3. Difference: $W_1 - W_2 = 5 \times \dfrac{1}{\sqrt3} = \dfrac{5}{1.732} = 2.887$ kW.
+4. Add the two: $2W_1 = 7.887$, so $W_1 = 3.94$ kW.
+5. $W_2 = 5 - 3.94 = 1.06$ kW. Option **(A)**.
+
+**Without a calculator:** all options add up to 5, so the sum does not help. The difference must be a bit less than 3. (A): $3.94 - 1.06 = 2.88$ ✓. (D): $2.96 - 2.04 = 0.92$, too small.
+
+### Why not the others
+- **(B) equal readings** happen only at unity power factor ($\phi = 0$).
+- **(C) one meter at zero** happens at power factor 0.5 ($\phi = 60°$, because $\cos(30° + 60°) = 0$).
+- **(D)** belongs to a power factor of about 0.95.
+
+Our 0.707 lies between 1 and 0.5, so the readings must lie between "equal" and "one is zero". Only (A) and (D) do.
+
+```remember
+pf 1: equal. pf 0.866: one is double the other. pf 0.5: one is zero. Below 0.5: one is negative. Sum = $P$, difference = $P\tan\phi/\sqrt3$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12193,6 +12461,28 @@ left and right corners.)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5.00 kW and 0.00 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.96 kW and 2.04 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2015-s2-16', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 260">
+<line x1="120.0" y1="160.0" x2="588.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/><polygon points="595.0,160.0 588.0,163.2 588.0,156.8" fill="currentColor"/>
+<line x1="120.0" y1="226.0" x2="120.0" y2="40.5" stroke="currentColor" stroke-width="1.2"/><polygon points="120.0,33.5 123.2,40.5 116.8,40.5" fill="currentColor"/>
+<text x="601.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">φ (deg)</text>
+<text x="128.0" y="33.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">reading / (VL IL)</text>
+<polyline points="120.0,64.7 125.0,63.8 130.0,62.9 135.0,62.0 140.0,61.1 145.0,60.3 150.0,59.5 155.0,58.7 160.0,58.0 165.0,57.3 170.0,56.6 175.0,56.0 180.0,55.4 185.0,54.8 190.0,54.3 195.0,53.7 200.0,53.3 205.0,52.8 210.0,52.4 215.0,52.0 220.0,51.7 225.0,51.4 230.0,51.1 235.0,50.8 240.0,50.6 245.0,50.4 250.0,50.3 255.0,50.2 260.0,50.1 265.0,50.0 270.0,50.0 275.0,50.0 280.0,50.1 285.0,50.2 290.0,50.3 295.0,50.4 300.0,50.6 305.0,50.8 310.0,51.1 315.0,51.4 320.0,51.7 325.0,52.0 330.0,52.4 335.0,52.8 340.0,53.3 345.0,53.7 350.0,54.3 355.0,54.8 360.0,55.4 365.0,56.0 370.0,56.6 375.0,57.3 380.0,58.0 385.0,58.7 390.0,59.5 395.0,60.3 400.0,61.1 405.0,62.0 410.0,62.9 415.0,63.8 420.0,64.7 425.0,65.7 430.0,66.7 435.0,67.7 440.0,68.8 445.0,69.9 450.0,71.0 455.0,72.2 460.0,73.3 465.0,74.5 470.0,75.7 475.0,77.0 480.0,78.3 485.0,79.6 490.0,80.9 495.0,82.2 500.0,83.6 505.0,85.0 510.0,86.4 515.0,87.8 520.0,89.3 525.0,90.8 530.0,92.3 535.0,93.8 540.0,95.3 545.0,96.9 550.0,98.5 555.0,100.1 560.0,101.7 565.0,103.3 570.0,105.0" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
+<polyline points="120.0,64.7 125.0,65.7 130.0,66.7 135.0,67.7 140.0,68.8 145.0,69.9 150.0,71.0 155.0,72.2 160.0,73.3 165.0,74.5 170.0,75.7 175.0,77.0 180.0,78.3 185.0,79.6 190.0,80.9 195.0,82.2 200.0,83.6 205.0,85.0 210.0,86.4 215.0,87.8 220.0,89.3 225.0,90.8 230.0,92.3 235.0,93.8 240.0,95.3 245.0,96.9 250.0,98.5 255.0,100.1 260.0,101.7 265.0,103.3 270.0,105.0 275.0,106.7 280.0,108.4 285.0,110.1 290.0,111.8 295.0,113.5 300.0,115.3 305.0,117.0 310.0,118.8 315.0,120.6 320.0,122.4 325.0,124.2 330.0,126.0 335.0,127.8 340.0,129.7 345.0,131.5 350.0,133.4 355.0,135.3 360.0,137.1 365.0,139.0 370.0,140.9 375.0,142.8 380.0,144.7 385.0,146.6 390.0,148.5 395.0,150.4 400.0,152.3 405.0,154.2 410.0,156.2 415.0,158.1 420.0,160.0 425.0,161.9 430.0,163.8 435.0,165.8 440.0,167.7 445.0,169.6 450.0,171.5 455.0,173.4 460.0,175.3 465.0,177.2 470.0,179.1 475.0,181.0 480.0,182.9 485.0,184.7 490.0,186.6 495.0,188.5 500.0,190.3 505.0,192.2 510.0,194.0 515.0,195.8 520.0,197.6 525.0,199.4 530.0,201.2 535.0,203.0 540.0,204.7 545.0,206.5 550.0,208.2 555.0,209.9 560.0,211.6 565.0,213.3 570.0,215.0" stroke="#e5484d" fill="none" stroke-width="2.4"/>
+<line x1="120.0" y1="157.0" x2="120.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="120.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 (upf)</text>
+<line x1="420.0" y1="157.0" x2="420.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="420.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60 (pf 0.5)</text>
+<line x1="570.0" y1="157.0" x2="570.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="570.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90 (pf 0)</text>
+<circle cx="120.0" cy="64.7" r="4.0" fill="#1f9d55" stroke="none"/>
+<text x="112.0" y="64.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">upf: W1 = W2</text>
+<circle cx="420.0" cy="160.0" r="4.0" fill="#1f9d55" stroke="none"/>
+<text x="428.0" y="146.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">W2 = 0</text>
+<text x="495.0" y="209.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">W2 reads negative</text>
+<text x="350.0" y="47.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">W1 = VL IL cos(30° − φ)</text>
+<text x="140.0" y="143.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">W2 = VL IL cos(30° + φ)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -12208,27 +12498,73 @@ left and right corners.)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters...', 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters reads half of the other (both positive), then the power factor of the load is
-', '**Idea:** Same as "one reads twice the other".
+', '**Answer: (D) 0.866.**
 
-**Steps:** $\tan\phi = \sqrt3\cdot\frac13$, $\phi = 30^\circ$, pf $= $ **0.866**.
+### The idea
+In the two-wattmeter method the two meters do not see the load angle $\phi$ itself. Because a line voltage is 30° away from the phase voltage, one meter sees $30° - \phi$ and the other sees $30° + \phi$. So the more the current lags, the more the two readings move apart. If we know their **ratio**, we can find $\phi$.
 
-**Trap:** None; learn this pair by heart: ratio 2:1 means pf 0.866.
+```formula
+$$\tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
+$W_1$ is the larger reading.
+```
 
-**Also remember:** ratio 1:0 (one zero) means pf 0.5.
+(It comes from $W_1 + W_2 = \sqrt3\,V_LI_L\cos\phi$ and $W_1 - W_2 = V_LI_L\sin\phi$. Divide the second by the first: $\dfrac{W_1 - W_2}{W_1 + W_2} = \dfrac{\tan\phi}{\sqrt3}$. These two come from $W_1 = V_LI_L\cos(30° - \phi)$ and $W_2 = V_LI_L\cos(30° + \phi)$.)
 
-**Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q18, word for word.
+### This question, step by step
+1. One reads half of the other. Take $W_1 = 2$ units and $W_2 = 1$ unit. Only the ratio matters.
+2. Difference $= 2 - 1 = 1$. Sum $= 2 + 1 = 3$.
+3. $\tan\phi = \sqrt3 \times \dfrac13 = \dfrac{1}{\sqrt3}$.
+4. The angle whose tangent is $\dfrac{1}{\sqrt3}$ is $30°$.
+5. Power factor $= \cos30° = 0.866$. Option **(D)**.
+
+**Check with the direct formulas:** at $\phi = 30°$, $W_1 \propto \cos(30° - 30°) = \cos0° = 1$ and $W_2 \propto \cos(30° + 30°) = \cos60° = 0.5$. One is half of the other ✓
+
+![At 30 degrees one reading is exactly double the other](fig:sol-gate-2018-5)
+
+### Why not the others
+- **(C) 0.707** is $\phi = 45°$. The ratio would be about 3.7 to 1.
+- **(A) 0.532** and **(B) 0.632** would need still larger angles. There the smaller meter is close to zero. (It becomes zero at power factor 0.5.)
+
+```remember
+Four landmarks: equal readings → pf 1. **Ratio 2 to 1 → pf 0.866.** One zero → pf 0.5. Equal and opposite → pf 0.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q58 and Forest Ranger 2025 Q18.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters...'), stem_md = 'Two wattmeter method is used for measurement of power in a balanced three-phase load supplied from a balanced three-phase system. If one of the wattmeters reads half of the other (both positive), then the power factor of the load is
-', solution_md = '**Idea:** Same as "one reads twice the other".
+', solution_md = '**Answer: (D) 0.866.**
 
-**Steps:** $\tan\phi = \sqrt3\cdot\frac13$, $\phi = 30^\circ$, pf $= $ **0.866**.
+### The idea
+In the two-wattmeter method the two meters do not see the load angle $\phi$ itself. Because a line voltage is 30° away from the phase voltage, one meter sees $30° - \phi$ and the other sees $30° + \phi$. So the more the current lags, the more the two readings move apart. If we know their **ratio**, we can find $\phi$.
 
-**Trap:** None; learn this pair by heart: ratio 2:1 means pf 0.866.
+```formula
+$$\tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
+$W_1$ is the larger reading.
+```
 
-**Also remember:** ratio 1:0 (one zero) means pf 0.5.
+(It comes from $W_1 + W_2 = \sqrt3\,V_LI_L\cos\phi$ and $W_1 - W_2 = V_LI_L\sin\phi$. Divide the second by the first: $\dfrac{W_1 - W_2}{W_1 + W_2} = \dfrac{\tan\phi}{\sqrt3}$. These two come from $W_1 = V_LI_L\cos(30° - \phi)$ and $W_2 = V_LI_L\cos(30° + \phi)$.)
 
-**Asked before (APSC):** APSC Forest Ranger (Electrical) 2025 Q18, word for word.
+### This question, step by step
+1. One reads half of the other. Take $W_1 = 2$ units and $W_2 = 1$ unit. Only the ratio matters.
+2. Difference $= 2 - 1 = 1$. Sum $= 2 + 1 = 3$.
+3. $\tan\phi = \sqrt3 \times \dfrac13 = \dfrac{1}{\sqrt3}$.
+4. The angle whose tangent is $\dfrac{1}{\sqrt3}$ is $30°$.
+5. Power factor $= \cos30° = 0.866$. Option **(D)**.
+
+**Check with the direct formulas:** at $\phi = 30°$, $W_1 \propto \cos(30° - 30°) = \cos0° = 1$ and $W_2 \propto \cos(30° + 30°) = \cos60° = 0.5$. One is half of the other ✓
+
+![At 30 degrees one reading is exactly double the other](fig:sol-gate-2018-5)
+
+### Why not the others
+- **(C) 0.707** is $\phi = 45°$. The ratio would be about 3.7 to 1.
+- **(A) 0.532** and **(B) 0.632** would need still larger angles. There the smaller meter is close to zero. (It becomes zero at power factor 0.5.)
+
+```remember
+Four landmarks: equal readings → pf 1. **Ratio 2 to 1 → pf 0.866.** One zero → pf 0.5. Equal and opposite → pf 0.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q58 and Forest Ranger 2025 Q18.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12241,6 +12577,28 @@ left and right corners.)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.707', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.866', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2018-5', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 260">
+<line x1="120.0" y1="160.0" x2="588.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/><polygon points="595.0,160.0 588.0,163.2 588.0,156.8" fill="currentColor"/>
+<line x1="120.0" y1="226.0" x2="120.0" y2="40.5" stroke="currentColor" stroke-width="1.2"/><polygon points="120.0,33.5 123.2,40.5 116.8,40.5" fill="currentColor"/>
+<text x="601.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">φ (deg)</text>
+<text x="128.0" y="33.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">reading / (VL IL)</text>
+<polyline points="120.0,64.7 125.0,63.8 130.0,62.9 135.0,62.0 140.0,61.1 145.0,60.3 150.0,59.5 155.0,58.7 160.0,58.0 165.0,57.3 170.0,56.6 175.0,56.0 180.0,55.4 185.0,54.8 190.0,54.3 195.0,53.7 200.0,53.3 205.0,52.8 210.0,52.4 215.0,52.0 220.0,51.7 225.0,51.4 230.0,51.1 235.0,50.8 240.0,50.6 245.0,50.4 250.0,50.3 255.0,50.2 260.0,50.1 265.0,50.0 270.0,50.0 275.0,50.0 280.0,50.1 285.0,50.2 290.0,50.3 295.0,50.4 300.0,50.6 305.0,50.8 310.0,51.1 315.0,51.4 320.0,51.7 325.0,52.0 330.0,52.4 335.0,52.8 340.0,53.3 345.0,53.7 350.0,54.3 355.0,54.8 360.0,55.4 365.0,56.0 370.0,56.6 375.0,57.3 380.0,58.0 385.0,58.7 390.0,59.5 395.0,60.3 400.0,61.1 405.0,62.0 410.0,62.9 415.0,63.8 420.0,64.7 425.0,65.7 430.0,66.7 435.0,67.7 440.0,68.8 445.0,69.9 450.0,71.0 455.0,72.2 460.0,73.3 465.0,74.5 470.0,75.7 475.0,77.0 480.0,78.3 485.0,79.6 490.0,80.9 495.0,82.2 500.0,83.6 505.0,85.0 510.0,86.4 515.0,87.8 520.0,89.3 525.0,90.8 530.0,92.3 535.0,93.8 540.0,95.3 545.0,96.9 550.0,98.5 555.0,100.1 560.0,101.7 565.0,103.3 570.0,105.0" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
+<polyline points="120.0,64.7 125.0,65.7 130.0,66.7 135.0,67.7 140.0,68.8 145.0,69.9 150.0,71.0 155.0,72.2 160.0,73.3 165.0,74.5 170.0,75.7 175.0,77.0 180.0,78.3 185.0,79.6 190.0,80.9 195.0,82.2 200.0,83.6 205.0,85.0 210.0,86.4 215.0,87.8 220.0,89.3 225.0,90.8 230.0,92.3 235.0,93.8 240.0,95.3 245.0,96.9 250.0,98.5 255.0,100.1 260.0,101.7 265.0,103.3 270.0,105.0 275.0,106.7 280.0,108.4 285.0,110.1 290.0,111.8 295.0,113.5 300.0,115.3 305.0,117.0 310.0,118.8 315.0,120.6 320.0,122.4 325.0,124.2 330.0,126.0 335.0,127.8 340.0,129.7 345.0,131.5 350.0,133.4 355.0,135.3 360.0,137.1 365.0,139.0 370.0,140.9 375.0,142.8 380.0,144.7 385.0,146.6 390.0,148.5 395.0,150.4 400.0,152.3 405.0,154.2 410.0,156.2 415.0,158.1 420.0,160.0 425.0,161.9 430.0,163.8 435.0,165.8 440.0,167.7 445.0,169.6 450.0,171.5 455.0,173.4 460.0,175.3 465.0,177.2 470.0,179.1 475.0,181.0 480.0,182.9 485.0,184.7 490.0,186.6 495.0,188.5 500.0,190.3 505.0,192.2 510.0,194.0 515.0,195.8 520.0,197.6 525.0,199.4 530.0,201.2 535.0,203.0 540.0,204.7 545.0,206.5 550.0,208.2 555.0,209.9 560.0,211.6 565.0,213.3 570.0,215.0" stroke="#e5484d" fill="none" stroke-width="2.4"/>
+<line x1="120.0" y1="157.0" x2="120.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="120.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 (upf)</text>
+<line x1="420.0" y1="157.0" x2="420.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="420.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60 (pf 0.5)</text>
+<line x1="570.0" y1="157.0" x2="570.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="570.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90 (pf 0)</text>
+<circle cx="120.0" cy="64.7" r="4.0" fill="#1f9d55" stroke="none"/>
+<text x="112.0" y="64.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">upf: W1 = W2</text>
+<circle cx="420.0" cy="160.0" r="4.0" fill="#1f9d55" stroke="none"/>
+<text x="428.0" y="146.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">W2 = 0</text>
+<text x="495.0" y="209.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">W2 reads negative</text>
+<text x="350.0" y="47.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">W1 = VL IL cos(30° − φ)</text>
+<text x="140.0" y="143.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">W2 = VL IL cos(30° + φ)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';

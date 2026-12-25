@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" viewBox="0 0 730 425">
+<line x1="53.2" y1="192.0" x2="250.8" y2="192.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="252.8,192.0 246.8,189.0 246.8,195.0" fill="currentColor"/>
+<line x1="190.0" y1="332.6" x2="190.0" y2="43.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="190.0,41.8 187.0,47.8 193.0,47.8" fill="currentColor"/>
+<text x="254.8" y="205.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">σ</text>
+<text x="196.0" y="47.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">jω</text>
+<line x1="190.0" y1="78.0" x2="190.0" y2="96.6" stroke="#1f9d55" stroke-width="1.8"/><polygon points="190.0,104.6 186.4,96.6 193.6,96.6" fill="#1f9d55"/>
+<line x1="190.0" y1="306.0" x2="190.0" y2="112.6" stroke="#1f9d55" stroke-width="1.8"/><polygon points="190.0,104.6 193.6,112.6 186.4,112.6" fill="#1f9d55"/>
+<line x1="114.0" y1="192.0" x2="184.8" y2="110.6" stroke="#e5484d" stroke-width="1.8"/><polygon points="190.0,104.6 187.5,113.0 182.0,108.3" fill="#e5484d"/>
+<circle cx="190.0" cy="78.0" r="6.0" stroke="#1f9d55" stroke-width="2.2" fill="none"/>
+<circle cx="190.0" cy="306.0" r="6.0" stroke="#1f9d55" stroke-width="2.2" fill="none"/>
+<line x1="108.0" y1="186.0" x2="120.0" y2="198.0" stroke="#e5484d" stroke-width="2.2"/><line x1="108.0" y1="198.0" x2="120.0" y2="186.0" stroke="#e5484d" stroke-width="2.2"/>
+<circle cx="190.0" cy="104.6" r="4.5" fill="#2f6bff"/>
+<text x="200.0" y="106.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">s = jω</text>
+<text x="202.0" y="72.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">zero at +j3</text>
+<text x="202.0" y="306.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">zero at −j3</text>
+<text x="114.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">pole</text>
+<text x="190.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(a) a zero on the jω axis: a notch</text>
+<text x="190.0" y="362.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">As jω climbs to j3, the green arrow from +j3</text>
+<text x="190.0" y="377.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shrinks to zero length, so |G(j3)| = 0.</text>
+<line x1="403.2" y1="192.0" x2="600.8" y2="192.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.8,192.0 596.8,189.0 596.8,195.0" fill="currentColor"/>
+<line x1="540.0" y1="332.6" x2="540.0" y2="43.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="540.0,41.8 537.0,47.8 543.0,47.8" fill="currentColor"/>
+<text x="604.8" y="205.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">σ</text>
+<text x="546.0" y="47.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">jω</text>
+<line x1="517.2" y1="78.0" x2="532.8" y2="85.8" stroke="#e5484d" stroke-width="1.8"/><polygon points="540.0,89.4 531.2,89.0 534.5,82.6" fill="#e5484d"/>
+<line x1="511.2" y1="72.0" x2="523.2" y2="84.0" stroke="#e5484d" stroke-width="2.2"/><line x1="511.2" y1="84.0" x2="523.2" y2="72.0" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="517.2" y1="306.0" x2="539.2" y2="97.4" stroke="#e5484d" stroke-width="1.8"/><polygon points="540.0,89.4 542.7,97.7 535.6,97.0" fill="#e5484d"/>
+<line x1="511.2" y1="300.0" x2="523.2" y2="312.0" stroke="#e5484d" stroke-width="2.2"/><line x1="511.2" y1="312.0" x2="523.2" y2="300.0" stroke="#e5484d" stroke-width="2.2"/>
+<circle cx="540.0" cy="89.4" r="4.5" fill="#2f6bff"/>
+<text x="550.0" y="93.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">s = jω</text>
+<text x="507.2" y="74.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">pole −0.6 + j3</text>
+<text x="507.2" y="306.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">pole −0.6 − j3</text>
+<text x="540.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(b) a pole close to the jω axis: a peak</text>
+<text x="540.0" y="362.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">As jω passes near the upper pole, that red arrow</text>
+<text x="540.0" y="377.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">becomes very short. Dividing by it makes |T| peak.</text>
+<text x="365.0" y="408.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">|G(jω)| = K × (lengths of arrows from zeros) ÷ (lengths of arrows from poles)</text>
+</svg>

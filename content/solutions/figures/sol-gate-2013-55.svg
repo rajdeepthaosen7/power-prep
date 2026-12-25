@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 265">
+<line x1="60.0" y1="141.0" x2="623.0" y2="141.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="625.0,141.0 619.0,138.0 619.0,144.0" fill="currentColor"/>
+<line x1="60.0" y1="238.0" x2="60.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,36.0 57.0,42.0 63.0,42.0" fill="currentColor"/>
+<text x="631.0" y="141.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="193.9" y1="138.0" x2="193.9" y2="144.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="193.9" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="327.8" y1="138.0" x2="327.8" y2="144.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="327.8" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="461.7" y1="138.0" x2="461.7" y2="144.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="461.7" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
+<line x1="595.6" y1="138.0" x2="595.6" y2="144.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="595.6" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
+<line x1="57.0" y1="69.5" x2="63.0" y2="69.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="69.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<line x1="57.0" y1="212.5" x2="63.0" y2="212.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="54.0" y="212.5" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−Vdc</text>
+<polyline points="60.0,69.5 193.9,69.5 193.9,212.5 327.8,212.5 327.8,69.5 461.7,69.5 461.7,212.5 595.6,212.5" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,196.5 63.3,185.3 66.7,175.3 70.0,166.2 73.4,158.1 76.7,150.7 80.1,144.1 83.4,138.1 86.8,132.8 90.1,127.9 93.5,123.5 96.8,119.6 100.2,116.1 103.5,112.9 106.9,110.0 110.2,107.4 113.6,105.1 116.9,103.0 120.3,101.1 123.6,99.3 127.0,97.8 130.3,96.4 133.6,95.2 137.0,94.0 140.3,93.0 143.7,92.1 147.0,91.3 150.4,90.5 153.7,89.9 157.1,89.3 160.4,88.7 163.8,88.2 167.1,87.8 170.5,87.4 173.8,87.0 177.2,86.7 180.5,86.4 183.9,86.2 187.2,85.9 190.6,85.7 193.9,85.5 193.9,85.5 197.2,96.7 200.6,106.7 203.9,115.8 207.3,123.9 210.6,131.3 214.0,137.9 217.3,143.9 220.7,149.2 224.0,154.1 227.4,158.5 230.7,162.4 234.1,165.9 237.4,169.1 240.8,172.0 244.1,174.6 247.5,176.9 250.8,179.0 254.2,180.9 257.5,182.7 260.9,184.2 264.2,185.6 267.5,186.8 270.9,188.0 274.2,189.0 277.6,189.9 280.9,190.7 284.3,191.5 287.6,192.1 291.0,192.7 294.3,193.3 297.7,193.8 301.0,194.2 304.4,194.6 307.7,195.0 311.1,195.3 314.4,195.6 317.8,195.8 321.1,196.1 324.5,196.3 327.8,196.5 327.8,196.5 331.2,185.3 334.5,175.3 337.8,166.2 341.2,158.1 344.5,150.7 347.9,144.1 351.2,138.1 354.6,132.8 357.9,127.9 361.3,123.5 364.6,119.6 368.0,116.1 371.3,112.9 374.7,110.0 378.0,107.4 381.4,105.1 384.7,103.0 388.1,101.1 391.4,99.3 394.8,97.8 398.1,96.4 401.5,95.2 404.8,94.0 408.1,93.0 411.5,92.1 414.8,91.3 418.2,90.5 421.5,89.9 424.9,89.3 428.2,88.7 431.6,88.2 434.9,87.8 438.3,87.4 441.6,87.0 445.0,86.7 448.3,86.4 451.7,86.2 455.0,85.9 458.4,85.7 461.7,85.5 461.7,85.5 465.1,96.7 468.4,106.7 471.8,115.8 475.1,123.9 478.4,131.3 481.8,137.9 485.1,143.9 488.5,149.2 491.8,154.1 495.2,158.5 498.5,162.4 501.9,165.9 505.2,169.1 508.6,172.0 511.9,174.6 515.3,176.9 518.6,179.0 522.0,180.9 525.3,182.7 528.7,184.2 532.0,185.6 535.4,186.8 538.7,188.0 542.0,189.0 545.4,189.9 548.7,190.7 552.1,191.5 555.4,192.1 558.8,192.7 562.1,193.3 565.5,193.8 568.8,194.2 572.2,194.6 575.5,195.0 578.9,195.3 582.2,195.6 585.6,195.8 588.9,196.1 592.3,196.3 595.6,196.5" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="60.0" y="51.6" width="21.8" height="178.8" fill="#d9822b" opacity="0.13"/>
+<text x="70.9" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">D1 D2</text>
+<text x="137.8" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S1 S2</text>
+<rect x="193.9" y="51.6" width="21.8" height="178.8" fill="#d9822b" opacity="0.13"/>
+<text x="204.8" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">D3 D4</text>
+<text x="271.7" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S3 S4</text>
+<rect x="327.8" y="51.6" width="21.8" height="178.8" fill="#d9822b" opacity="0.13"/>
+<text x="338.7" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">D1 D2</text>
+<text x="405.6" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S1 S2</text>
+<rect x="461.7" y="51.6" width="21.8" height="178.8" fill="#d9822b" opacity="0.13"/>
+<text x="472.6" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">D3 D4</text>
+<text x="539.5" y="56.6" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">S3 S4</text>
+<text x="140.3" y="108.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-style="italic">vo</text>
+<text x="172.5" y="73.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">io</text>
+<text x="330.0" y="252.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">shaded: the voltage has reversed but the current has not yet; it flows back to the supply through the diodes</text>
+</svg>

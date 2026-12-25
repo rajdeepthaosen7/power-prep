@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<text x="85.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">registers</text>
+<text x="305.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">memory</text>
+<rect x="45.0" y="35.0" width="80.0" height="35.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="85.0" y="52.5" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">H</text>
+<rect x="45.0" y="95.0" width="80.0" height="35.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="85.0" y="112.5" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">L</text>
+<rect x="265.0" y="35.0" width="80.0" height="35.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="305.0" y="52.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">L</text>
+<rect x="265.0" y="95.0" width="80.0" height="35.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="305.0" y="112.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">H</text>
+<text x="352.0" y="52.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2050H</text>
+<text x="352.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2051H</text>
+<line x1="128.0" y1="112.0" x2="253.7" y2="59.5" stroke="#2f6bff" stroke-width="2.4"/><polygon points="262.0,56.0 255.3,63.2 252.1,55.7" fill="#2f6bff"/>
+<line x1="128.0" y1="52.0" x2="253.7" y2="104.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="262.0,108.0 252.1,108.3 255.3,100.8" fill="#e5484d"/>
+<text x="210.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">low byte goes to the lower address</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 185">
+<line x1="60.0" y1="48.4" x2="370.0" y2="48.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="372.0,48.4 366.0,45.4 366.0,51.4" fill="currentColor"/>
+<line x1="60.0" y1="150.0" x2="60.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,10.0 57.0,16.0 63.0,16.0" fill="currentColor"/>
+<line x1="60.0" y1="38.7" x2="360.0" y2="38.7" stroke="#2f6bff" stroke-width="2.2"/>
+<text x="252.0" y="26.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">input: steady +0.1 V</text>
+<polyline points="60.0,48.4 240.0,129.7 360.0,129.7" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="162.0" y="82.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">output: straight ramp down</text>
+<line x1="60.0" y1="129.7" x2="240.0" y2="129.7" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="53.0" y="129.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">−VEE</text>
+<text x="53.0" y="48.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="300.0" y="142.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">stuck here: saturated</text>
+<text x="374.0" y="48.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+</svg>

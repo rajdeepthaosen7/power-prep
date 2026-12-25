@@ -29,7 +29,8 @@ public interface MockTestRepository {
     Map<Integer, List<OptionRow>> mcqOptionsOf(int testId);
     /** Answers already saved inside this test attempt (PREPARE mode saves them one by one). */
     List<AnsweredRow> answeredIn(long attemptId);
-    Map<String, String> figuresOf(int testId);
+    /** SVG figures of the test's questions, by key; those of the full solutions (key {@code sol-...}) only when asked for. */
+    Map<String, String> figuresOf(int testId, boolean withSolutions);
 
     record AnsweredRow(int questionId, String chosenLabels, java.math.BigDecimal natValue, boolean correct, String selfMark) {}
 

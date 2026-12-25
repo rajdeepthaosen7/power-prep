@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 225">
+<line x1="60.0" y1="185.0" x2="60.0" y2="19.4" stroke="currentColor" stroke-width="1.2"/>
+<line x1="60.0" y1="185.0" x2="396.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="60.0" y1="59.0" x2="380.0" y2="59.0" stroke="#2f6bff" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="384.0" y="49.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">input 3.5</text>
+<polyline points="60.0,185.0 100.0,185.0 100.0,95.0 180.0,95.0 180.0,50.0 260.0,50.0 260.0,72.5 340.0,72.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="140.0" y="111.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2.5 V</text>
+<text x="220.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">3.75 V</text>
+<text x="300.0" y="88.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">3.125 V</text>
+<text x="140.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">clock 1</text>
+<text x="220.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">clock 2</text>
+<text x="300.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">clock 3</text>
+<text x="140.0" y="168.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">keep: 1</text>
+<text x="220.0" y="168.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">too big: 0</text>
+<text x="300.0" y="168.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">keep: 1</text>
+<text x="210.0" y="217.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bits so far: 1 0 1, the rest still 0</text>
+</svg>

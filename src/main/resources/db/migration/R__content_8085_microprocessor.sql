@@ -1081,23 +1081,73 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The contents of the accumulator in an 8085 microprocessor is altered after the execution of the instruction', 'The contents of the accumulator in an 8085 microprocessor is altered after the execution of the instruction
-', '**Idea:** compare instructions change only the flags; a logic instruction with data writes its result into A.
+', '**Answer: (C) ANI 5C.**
 
-**Steps:** CMP C and CPI 3A only set flags. ORA A gives A OR A = A, so A is unchanged. ANI 5C puts A AND 5CH into A, which in general changes A: **(C)**.
+### The idea
+The **accumulator** (register A) is the main working register of the 8085. Arithmetic and logic operations take one number from A and normally put the result back into A. The **flags** are five small bits that remember something about the last result: was it zero, was there a carry, and so on.
 
-**Trap:** ORA A does change the flags (CY = 0, Z/S/P from A), but not A itself.
+The question asks: which of these four instructions changes the number in A? So for each one we ask two things: *what does it do?* and *where does the result go?*
 
-**Also remember:** ANA/ANI set AC = 1 and clear CY.
+### Go through the options
+**(A) CMP C (compare C with A).** It works out $A - C$ only to set the flags. Then the result is **thrown away**. A stays as it was. (If $A = C$ the zero flag is set. If $A < C$ the carry flag is set.)
+
+**(B) CPI 3A (compare immediate).** The same thing with the number 3AH in place of register C. A stays as it was.
+
+**(D) ORA A (OR A with itself).** Here the result **is** written into A. But look at the result: each bit is ORed with itself. $0 + 0 = 0$ and $1 + 1 = 1$ (in OR logic). So $A \text{ OR } A = A$. The number is the same as before. This instruction is used as a trick to set the flags from A, or to clear the carry, without changing A.
+
+**(C) ANI 5C (AND immediate with 5CH).** The result is written into A, and it is usually a new number. ANDing keeps a bit where the mask has a 1 and clears it where the mask has a 0. Example with $A = \text{FFH}$:
+
+```
+  A    = 1111 1111   (FF)
+  5C   = 0101 1100   (5C)
+  AND  = 0101 1100   (5C)  → now in A
+```
+
+A changed from FF to 5C. So the answer is **(C)**.
+
+(It would stay the same only in special cases, when A already has zeros at all the places where 5C has zeros.)
+
+### Why the others are good traps
+CMP and CPI *look* like arithmetic, so many people think that A gets the difference. The subtracting twins **SUB C** and **SUI 3A** do change A. The word "compare" tells you that only the flags are used.
+
+```remember
+**Compare** (CMP, CPI): flags only. **AND, OR, XOR, ADD, SUB**: result goes into A. Two well-known tricks: ORA A keeps A and clears the carry. XRA A makes A zero.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1994-1-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The contents of the accumulator in an 8085 microprocessor is altered after the execution of the instruction'), stem_md = 'The contents of the accumulator in an 8085 microprocessor is altered after the execution of the instruction
-', solution_md = '**Idea:** compare instructions change only the flags; a logic instruction with data writes its result into A.
+', solution_md = '**Answer: (C) ANI 5C.**
 
-**Steps:** CMP C and CPI 3A only set flags. ORA A gives A OR A = A, so A is unchanged. ANI 5C puts A AND 5CH into A, which in general changes A: **(C)**.
+### The idea
+The **accumulator** (register A) is the main working register of the 8085. Arithmetic and logic operations take one number from A and normally put the result back into A. The **flags** are five small bits that remember something about the last result: was it zero, was there a carry, and so on.
 
-**Trap:** ORA A does change the flags (CY = 0, Z/S/P from A), but not A itself.
+The question asks: which of these four instructions changes the number in A? So for each one we ask two things: *what does it do?* and *where does the result go?*
 
-**Also remember:** ANA/ANI set AC = 1 and clear CY.
+### Go through the options
+**(A) CMP C (compare C with A).** It works out $A - C$ only to set the flags. Then the result is **thrown away**. A stays as it was. (If $A = C$ the zero flag is set. If $A < C$ the carry flag is set.)
+
+**(B) CPI 3A (compare immediate).** The same thing with the number 3AH in place of register C. A stays as it was.
+
+**(D) ORA A (OR A with itself).** Here the result **is** written into A. But look at the result: each bit is ORed with itself. $0 + 0 = 0$ and $1 + 1 = 1$ (in OR logic). So $A \text{ OR } A = A$. The number is the same as before. This instruction is used as a trick to set the flags from A, or to clear the carry, without changing A.
+
+**(C) ANI 5C (AND immediate with 5CH).** The result is written into A, and it is usually a new number. ANDing keeps a bit where the mask has a 1 and clears it where the mask has a 0. Example with $A = \text{FFH}$:
+
+```
+  A    = 1111 1111   (FF)
+  5C   = 0101 1100   (5C)
+  AND  = 0101 1100   (5C)  → now in A
+```
+
+A changed from FF to 5C. So the answer is **(C)**.
+
+(It would stay the same only in special cases, when A already has zeros at all the places where 5C has zeros.)
+
+### Why the others are good traps
+CMP and CPI *look* like arithmetic, so many people think that A gets the difference. The subtracting twins **SUB C** and **SUI 3A** do change A. The word "compare" tells you that only the flags are used.
+
+```remember
+**Compare** (CMP, CPI): flags only. **AND, OR, XOR, ADD, SUB**: result goes into A. Two well-known tricks: ORA A keeps A and clears the carry. XRA A makes A zero.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -1123,23 +1173,91 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The 8085 assembly language instruction that stores the contents of H and L registers into the memory locations 2050H and 2051H, respectively, is', 'The 8085 assembly language instruction that stores the contents of H and L registers into the memory locations 2050H and 2051H, respectively, is
-', '**Idea:** SHLD addr stores the HL pair in two memory locations starting at addr.
+', '**Answer: (C) SHLD 2050H.**
 
-**Steps:** SPHL takes no address (it copies HL into SP) and STAX takes only a register pair (B or D), so (A), (B), (D) are not even valid instructions. **(C) SHLD 2050H**.
+### The idea
+The 8085 has six general registers of 8 bits: B, C, D, E, H, L. They can work in pairs as 16-bit registers: BC, DE and **HL**. The memory stores 8 bits in each place. So to save the pair HL we need **two** places, one after the other.
 
-**Trap:** SHLD actually puts **L** at 2050H and **H** at 2051H. The question''s "respectively" pairs them the other way, but (C) is the only valid instruction, and it is the official answer.
+There is one instruction for this:
 
-**Also remember:** LHLD addr is the reverse: L ← (addr), H ← (addr + 1). This is GATE EE 2005 Q24, word for word.
+```definition
+**SHLD addr** = **S**tore **HL** **D**irect. It copies L into the memory place `addr` and H into the next place, `addr + 1`.
+```
+
+"Direct" means that the 16-bit address is written in the instruction itself.
+
+### Read the four names
+- **SPHL:** copies HL into the **S**tack **P**ointer (SP ← HL). It has nothing to do with memory and takes no address. So "SPHL 2050H" is not a valid instruction. (A) and (B) are out.
+- **STAX:** **ST**ore **A** indirectly, at the address held in a register pair (**X** stands for a pair). It is written STAX B or STAX D. It stores A, not HL, and takes no direct address. (D) is out.
+- **SHLD 2050H:** valid, and it stores HL at 2050H and 2051H. Option **(C)**.
+
+![L goes to the lower address 2050H and H to the next address 2051H](fig:sol-apgcl-2023-83)
+
+```watchout
+The question says that H and L go to 2050H and 2051H "respectively". The real order is the other way: **L → 2050H, H → 2051H**. The 8085 always keeps the **low byte at the lower address**. The question is loosely worded, but (C) is the only valid instruction and it is the official answer. If a question asks for the contents of 2050H after SHLD 2050H, answer **L**.
+```
+
+### A small example
+$H = 12$H, $L = 34$H, so $HL = 1234$H. After SHLD 2050H: place 2050H holds 34H and place 2051H holds 12H.
+
+### Its relatives
+
+| Instruction | What it does |
+|---|---|
+| SHLD addr | HL → memory (two bytes) |
+| LHLD addr | memory → HL (two bytes) |
+| STA addr | A → memory (one byte) |
+| LDA addr | memory → A (one byte) |
+
+```remember
+First letter **S** = store (to memory), **L** = load (from memory). HL in the name = the pair HL. D at the end = direct address. Low byte, low address.
+```
+
+**Asked before:** GATE EE 2005 Q24, word for word.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-83', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The 8085 assembly language instruction that stores the contents of H and L registers into the memory locations 2050H and 2051H, respectively, is'), stem_md = 'The 8085 assembly language instruction that stores the contents of H and L registers into the memory locations 2050H and 2051H, respectively, is
-', solution_md = '**Idea:** SHLD addr stores the HL pair in two memory locations starting at addr.
+', solution_md = '**Answer: (C) SHLD 2050H.**
 
-**Steps:** SPHL takes no address (it copies HL into SP) and STAX takes only a register pair (B or D), so (A), (B), (D) are not even valid instructions. **(C) SHLD 2050H**.
+### The idea
+The 8085 has six general registers of 8 bits: B, C, D, E, H, L. They can work in pairs as 16-bit registers: BC, DE and **HL**. The memory stores 8 bits in each place. So to save the pair HL we need **two** places, one after the other.
 
-**Trap:** SHLD actually puts **L** at 2050H and **H** at 2051H. The question''s "respectively" pairs them the other way, but (C) is the only valid instruction, and it is the official answer.
+There is one instruction for this:
 
-**Also remember:** LHLD addr is the reverse: L ← (addr), H ← (addr + 1). This is GATE EE 2005 Q24, word for word.
+```definition
+**SHLD addr** = **S**tore **HL** **D**irect. It copies L into the memory place `addr` and H into the next place, `addr + 1`.
+```
+
+"Direct" means that the 16-bit address is written in the instruction itself.
+
+### Read the four names
+- **SPHL:** copies HL into the **S**tack **P**ointer (SP ← HL). It has nothing to do with memory and takes no address. So "SPHL 2050H" is not a valid instruction. (A) and (B) are out.
+- **STAX:** **ST**ore **A** indirectly, at the address held in a register pair (**X** stands for a pair). It is written STAX B or STAX D. It stores A, not HL, and takes no direct address. (D) is out.
+- **SHLD 2050H:** valid, and it stores HL at 2050H and 2051H. Option **(C)**.
+
+![L goes to the lower address 2050H and H to the next address 2051H](fig:sol-apgcl-2023-83)
+
+```watchout
+The question says that H and L go to 2050H and 2051H "respectively". The real order is the other way: **L → 2050H, H → 2051H**. The 8085 always keeps the **low byte at the lower address**. The question is loosely worded, but (C) is the only valid instruction and it is the official answer. If a question asks for the contents of 2050H after SHLD 2050H, answer **L**.
+```
+
+### A small example
+$H = 12$H, $L = 34$H, so $HL = 1234$H. After SHLD 2050H: place 2050H holds 34H and place 2051H holds 12H.
+
+### Its relatives
+
+| Instruction | What it does |
+|---|---|
+| SHLD addr | HL → memory (two bytes) |
+| LHLD addr | memory → HL (two bytes) |
+| STA addr | A → memory (one byte) |
+| LDA addr | memory → A (one byte) |
+
+```remember
+First letter **S** = store (to memory), **L** = load (from memory). HL in the name = the pair HL. D at the end = direct address. Low byte, low address.
+```
+
+**Asked before:** GATE EE 2005 Q24, word for word.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-83', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '83', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -1151,6 +1269,24 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'SHLD 2050H', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'STAX 2050H', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-83', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<text x="85.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">registers</text>
+<text x="305.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">memory</text>
+<rect x="45.0" y="35.0" width="80.0" height="35.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="85.0" y="52.5" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">H</text>
+<rect x="45.0" y="95.0" width="80.0" height="35.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="85.0" y="112.5" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">L</text>
+<rect x="265.0" y="35.0" width="80.0" height="35.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="305.0" y="52.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">L</text>
+<rect x="265.0" y="95.0" width="80.0" height="35.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="305.0" y="112.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">H</text>
+<text x="352.0" y="52.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2050H</text>
+<text x="352.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">2051H</text>
+<line x1="128.0" y1="112.0" x2="253.7" y2="59.5" stroke="#2f6bff" stroke-width="2.4"/><polygon points="262.0,56.0 255.3,63.2 252.1,55.7" fill="#2f6bff"/>
+<line x1="128.0" y1="52.0" x2="253.7" y2="104.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="262.0,108.0 252.1,108.3 255.3,100.8" fill="#e5484d"/>
+<text x="210.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">low byte goes to the lower address</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-instructions');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
