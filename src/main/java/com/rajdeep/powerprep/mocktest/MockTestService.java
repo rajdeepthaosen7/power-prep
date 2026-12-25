@@ -106,7 +106,7 @@ public class MockTestService {
         List<StartedTest.Question> questions = rows.stream().map(q -> {
             AskedQuestion a = asked.get(q.id());
             return new StartedTest.Question(q.id(), q.position(), q.stemMd(), a.options().stream().map(OptionView::of).toList(),
-                a.askedAs().name(), q.marks());
+                a.askedAs().name(), q.marks(), q.section());
         }).toList();
         List<PreparedAnswer> answered = mode == TestMode.PREPARE ? preparedAnswers(attemptId, asked) : List.of();
         return new StartedTest(attemptId, attempt.startedAt().toString(), clock.instant().toString(), test, mode.name(),
@@ -199,9 +199,11 @@ public class MockTestService {
                 aq.key().correctLabels().stream().sorted().toList(), sources.getOrDefault(q.id(), List.of()), links.get(q.id()));
         }).toList();
         int nCorrect = a.nCorrect() == null ? 0 : a.nCorrect(), nWrong = a.nWrong() == null ? 0 : a.nWrong();
-        return new TestResult(attemptId, publishedTest(a.testId(), userId), a.testMode().name(), a.testStyle().name(),
+        TestMeta test = publishedTest(a.testId(), userId);
+        return new TestResult(attemptId, test, a.testMode().name(), a.testStyle().name(),
             a.startedAt(), a.submittedAt(), a.timeMs(), a.score(), a.maxScore(), a.nCorrect(), a.nWrong(), a.nUnattempted(),
-            TestScore.accuracyPct(nCorrect, nWrong), topicScores(rows), questions, tests.figuresOf(a.testId()),
+            TestScore.accuracyPct(nCorrect, nWrong), sectionScores(a.testStyle(), test, rows, asked),
+            topicScores(rows), questions, tests.figuresOf(a.testId()),
             tests.history(userId, a.testId()));
     }
 
@@ -280,6 +282,23 @@ public class MockTestService {
         }
         BigDecimal marks = rows.stream().map(r -> r.marks() == null ? BigDecimal.ONE : r.marks()).reduce(BigDecimal.ZERO, BigDecimal::add);
         return Math.max(1, GATE_MIN_PER_MARK.multiply(marks).setScale(0, RoundingMode.CEILING).intValue());
+    }
+
+    /** Each section marked on its own, in the order of the paper; empty when the test has fewer than two sections. */
+    static List<SectionScore> sectionScores(TestStyle style, TestMeta test, List<TestResult.QuestionRow> rows, Map<Integer, AskedQuestion> asked) {
+        Map<String, List<ScoredAnswer>> bySection = new LinkedHashMap<>();
+        for (TestResult.QuestionRow q : rows) {
+            if (q.section() == null) continue;
+            Outcome o = q.correct() == null ? Outcome.SKIPPED : q.correct() ? Outcome.CORRECT : Outcome.WRONG;
+            bySection.computeIfAbsent(q.section(), k -> new ArrayList<>()).add(new ScoredAnswer(asked.get(q.id()).askedAs(), q.marks(), o));
+        }
+        if (bySection.size() < 2) return List.of();
+        List<SectionScore> out = new ArrayList<>();
+        bySection.forEach((name, answers) -> {
+            TestScore s = score(style, test, answers);
+            out.add(new SectionScore(name, answers.size(), s.correct(), s.wrong(), s.skipped(), s.score(), s.maxScore()));
+        });
+        return out;
     }
 
     private static List<TestResult.TopicScore> topicScores(List<TestResult.QuestionRow> rows) {

@@ -56,11 +56,20 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
         return jdbc.sql("""
                 SELECT ta.id AS attempt_id, t.id AS test_id, upper(split_part(t.code, ':', 3)) AS kind, t.title, ta.status, ta.mode, ta.style, ta.started_at, ta.submitted_at,
                        ta.score, ta.max_score, ta.n_correct, ta.n_wrong, ta.n_unattempted AS n_skipped,
-                       (SELECT count(*) FROM test_question tq WHERE tq.test_id = t.id)::int AS questions
+                       (SELECT count(*) FROM test_question tq WHERE tq.test_id = t.id)::int AS questions,
+                       p1.score AS paper1_score, p1.max_score AS paper1_max
                 FROM test_attempt ta JOIN test t ON t.id = ta.test_id
+                LEFT JOIN LATERAL (
+                  SELECT count(*) * t.marks_correct AS max_score,
+                         count(*) FILTER (WHERE a.is_correct) * t.marks_correct
+                           - count(*) FILTER (WHERE a.is_correct = FALSE) * t.marks_wrong AS score
+                  FROM test_question tq LEFT JOIN attempt a ON a.test_attempt_id = ta.id AND a.question_id = tq.question_id
+                  WHERE tq.test_id = t.id AND tq.section = :paperOne HAVING count(*) > 0
+                ) p1 ON ta.status = 'SUBMITTED' AND ta.style = 'APSC'
                 WHERE ta.user_id = :uid AND t.owner_user_id = :uid AND t.code LIKE :prefix
                 ORDER BY ta.started_at DESC LIMIT 60""")
             .param("uid", userId).param("prefix", CODE_PREFIX + userId + ":%")
+            .param("paperOne", StudiedMockService.PAPER_ONE)
             .query(Rows.of(StudiedMockSummary.Mock.class)).list();
     }
 
@@ -77,13 +86,6 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
             .param("uid", userId).param("chapters", chapterIds).param("pyqOnly", pyqOnly).param("length", length)
             .query(Integer.class).list();
     }
-
-    /** Paper I subjects (no maths, no GS) and a written question with a GATE or state-exam source (not ESE-only). */
-    private static final String PAPER_ONE_PYQ = """
-            q.status = 'READY' AND q.stem_md IS NOT NULL AND q.origin = 'PYQ' AND q.topic_id IS NOT NULL
-            AND sb.slug NOT IN ('engineering-maths', 'general-studies')
-            AND EXISTS (SELECT 1 FROM question_source qs JOIN source s ON s.id = qs.source_id
-                        WHERE qs.question_id = q.id AND qs.q_no NOT LIKE '~%' AND s.kind IN ('GATE', 'STATE'))""";
 
     /** The retest list (view retest_state, RetestRule: not yet right and sure on two days) for Paper I. */
     private static final String WRONG = """
@@ -107,16 +109,58 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
     }
 
     @Override
-    public List<Integer> pickSubject(long userId, String subjectSlug, int count, Collection<Integer> exclude) {
+    public List<MockCandidate> apgclCandidates(long userId) {
         return jdbc.sql("""
-                SELECT q.id FROM question q JOIN subject sb ON sb.id = q.subject_id
-                LEFT JOIN LATERAL (SELECT a.is_correct FROM attempt a WHERE a.question_id = q.id AND a.user_id = :uid
-                                   ORDER BY a.attempted_at DESC, a.id DESC LIMIT 1) la ON TRUE
-                WHERE sb.slug = :subject AND NOT (q.id = ANY (CAST(:exclude AS int[]))) AND\s""" + PAPER_ONE_PYQ + """
-                ORDER BY CASE WHEN la.is_correct IS NULL THEN 0 WHEN NOT la.is_correct THEN 1 ELSE 2 END, random()
-                LIMIT :count""")
-            .param("uid", userId).param("subject", subjectSlug).param("count", count)
-            .param("exclude", exclude.toArray(Integer[]::new)).query(Integer.class).list();
+                WITH pool AS (
+                  SELECT q.id, q.topic_id, q.subject_id, q.difficulty, q.answer_type, q.stem_md FROM question q JOIN subject sb ON sb.id = q.subject_id
+                  WHERE q.status = 'READY' AND q.stem_md IS NOT NULL AND q.origin = 'PYQ' AND q.topic_id IS NOT NULL
+                    AND q.answer_type IN ('MCQ', 'NAT') AND sb.slug NOT IN ('engineering-maths', 'general-studies')),
+                asked AS (
+                  SELECT DISTINCT p.id, p.topic_id, s.id AS source_id, s.kind, s.code, s.year
+                  FROM pool p JOIN question_source qs ON qs.question_id = p.id JOIN source s ON s.id = qs.source_id
+                  WHERE qs.q_no NOT LIKE '~%' AND s.kind IN ('GATE', 'STATE')),
+                src AS (
+                  SELECT id, min(year) FILTER (WHERE kind = 'GATE') AS gate_year, bool_or(code = 'APGCL-2023') AS apgcl2023,
+                         count(*) FILTER (WHERE kind = 'STATE' AND code <> 'APGCL-2023')::int AS other_apsc
+                  FROM asked GROUP BY id),
+                topic_paper AS (
+                  SELECT topic_id, code, count(*) AS n FROM asked WHERE kind = 'STATE' GROUP BY topic_id, code),
+                topic_ask AS (
+                  SELECT topic_id, count(*)::int AS papers, max(n)::int AS most,
+                         coalesce(sum(n) FILTER (WHERE code = 'APGCL-2023'), 0)::int AS apgcl
+                  FROM topic_paper GROUP BY topic_id),
+                last AS (
+                  SELECT DISTINCT ON (a.question_id) a.question_id, a.is_correct FROM attempt a
+                  WHERE a.user_id = :uid ORDER BY a.question_id, a.attempted_at DESC, a.id DESC),
+                opts AS (SELECT question_id, count(*) AS n FROM question_option GROUP BY question_id),
+                figs AS (SELECT DISTINCT question_id FROM figure WHERE question_id IS NOT NULL)
+                SELECT p.id, sb.slug AS subject, p.topic_id, src.gate_year, src.apgcl2023, src.other_apsc,
+                       coalesce(ta.papers, 0) AS topic_papers, coalesce(ta.apgcl, 0) AS topic_apgcl, coalesce(ta.most, 0) AS topic_most,
+                       coalesce(p.difficulty, 2)::int AS difficulty, length(p.stem_md) AS stem_length,
+                       (f.question_id IS NOT NULL) AS figure,
+                       (p.answer_type = 'MCQ' AND coalesce(o.n, 0) >= 4) AS four_options, l.is_correct AS last_correct
+                FROM pool p JOIN src ON src.id = p.id JOIN subject sb ON sb.id = p.subject_id
+                LEFT JOIN topic_ask ta ON ta.topic_id = p.topic_id LEFT JOIN last l ON l.question_id = p.id
+                LEFT JOIN opts o ON o.question_id = p.id LEFT JOIN figs f ON f.question_id = p.id""")
+            .param("uid", userId).query(Rows.of(MockCandidate.class)).list();
+    }
+
+    @Override
+    public List<GsCandidate> gsCandidates(long userId) {
+        return jdbc.sql("""
+                WITH last AS (
+                  SELECT DISTINCT ON (a.question_id) a.question_id, a.is_correct, a.attempted_at FROM attempt a
+                  WHERE a.user_id = :uid ORDER BY a.question_id, a.attempted_at DESC, a.id DESC)
+                SELECT q.id, c.slug AS chapter, (q.origin = 'PYQ') AS past, coalesce(q.difficulty, 2)::int AS difficulty,
+                       EXISTS (SELECT 1 FROM test_question tq JOIN test x ON x.id = tq.test_id
+                               WHERE tq.question_id = q.id AND x.code LIKE 'gs-model-%') AS in_gs_mock,
+                       l.is_correct AS last_correct, l.attempted_at AS last_at
+                FROM question q JOIN subject sb ON sb.id = q.subject_id JOIN topic t ON t.id = q.topic_id
+                JOIN chapter c ON c.id = t.chapter_id LEFT JOIN last l ON l.question_id = q.id
+                WHERE sb.slug = 'general-studies' AND q.status = 'READY' AND q.stem_md IS NOT NULL AND q.answer_type = 'MCQ'
+                  AND (q.origin = 'PRACTICE' OR EXISTS (SELECT 1 FROM question_source qs JOIN source s ON s.id = qs.source_id
+                                                        WHERE qs.question_id = q.id AND qs.q_no NOT LIKE '~%' AND s.kind = 'STATE'))""")
+            .param("uid", userId).query(Rows.of(GsCandidate.class)).list();
     }
 
     @Override
@@ -152,16 +196,18 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
     }
 
     @Override
-    public int createTest(String code, String title, String description, long ownerId, List<Integer> questionIds) {
+    public int createTest(String code, String title, String description, long ownerId, List<Section> sections) {
         int id = jdbc.sql("""
                 INSERT INTO test(code, title, kind, status, marks_correct, marks_wrong, description, owner_user_id)
                 VALUES (:code, :title, 'PYQ_SET', 'PUBLISHED', 1, 0.25, :description, :owner) RETURNING id""")
             .param("code", code).param("title", title).param("description", description).param("owner", ownerId)
             .query(Integer.class).single();
         int position = 1;
-        for (int qid : questionIds) {
-            jdbc.sql("INSERT INTO test_question(test_id, position, question_id, marks) VALUES (:tid, :pos, :qid, 1)")
-                .param("tid", id).param("pos", position++).param("qid", qid).update();
+        for (Section section : sections) {
+            for (int qid : section.questionIds()) {
+                jdbc.sql("INSERT INTO test_question(test_id, position, question_id, marks, section) VALUES (:tid, :pos, :qid, 1, :section)")
+                    .param("tid", id).param("pos", position++).param("qid", qid).param("section", section.name()).update();
+            }
         }
         return id;
     }

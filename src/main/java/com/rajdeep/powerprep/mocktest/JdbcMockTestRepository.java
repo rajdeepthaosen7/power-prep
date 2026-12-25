@@ -117,7 +117,7 @@ class JdbcMockTestRepository implements MockTestRepository {
     @Override
     public List<StartedTest.QuestionRow> questionsOf(int testId) {
         return jdbc.sql("""
-                SELECT q.id, tq.position, q.stem_md, q.answer_type, q.nat_min, q.nat_max, tq.marks
+                SELECT q.id, tq.position, q.stem_md, q.answer_type, q.nat_min, q.nat_max, tq.marks, tq.section
                 FROM test_question tq JOIN question q ON q.id = tq.question_id
                 WHERE tq.test_id = :id ORDER BY tq.position""")
             .param("id", testId).query(Rows.of(StartedTest.QuestionRow.class)).list();
@@ -180,7 +180,7 @@ class JdbcMockTestRepository implements MockTestRepository {
                 SELECT q.id, q.num, tq.position, q.stem_md, q.solution_md, q.answer_status, q.origin, q.difficulty,
                        t.name AS topic, t.slug AS topic_slug, t.sort_order AS topic_sort,
                        a.chosen_labels AS chosen, a.is_correct AS correct, a.time_ms,
-                       q.answer_type, q.nat_min, q.nat_max, a.nat_value, a.self_mark, tq.marks
+                       q.answer_type, q.nat_min, q.nat_max, a.nat_value, a.self_mark, tq.marks, tq.section
                 FROM test_question tq JOIN question q ON q.id = tq.question_id JOIN topic t ON t.id = q.topic_id
                 LEFT JOIN attempt a ON a.test_attempt_id = :aid AND a.question_id = q.id
                 WHERE tq.test_id = :tid ORDER BY tq.position""")
