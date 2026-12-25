@@ -1519,3 +1519,31 @@
     - aephe-2024-15
     - apdcl-2023-50
     - apdcl-2023-51
+  # Short Paper II sets for the week plan (owner, 26 Dec 2026: "the arithmetic and number series I left I need to read them", "grammar were
+  # silly mistakes"): in the order of the notes, speed first, then series. The two grammar questions come back once more on Tuesday.
+  - code: crash-week-speed-series
+    title: "Speed sums and number series: past questions"
+    description: Five sums on speed, four series or analogies and one on directions. Read the two short notes first.
+    questions:
+    - aegcl-gs-2023-4
+    - aegcl-gs-2023-5
+    - gate2013-q64
+    - aegcl-gs-2023-3
+    - aegcl-gs-2023-1
+    - aegcl-gs-2023-9
+    - aegcl-gs-2023-10
+    - aegcl-gs-2023-6
+    - aegcl-gs-2023-13
+    - gate2015-s2-q10
+  - code: crash-week-grammar-slips
+    title: "Two grammar questions that are easy to slip on"
+    description: Not and its opposite word, and a verb that needs no preposition.
+    questions:
+    - apdcl-gs-2023-94
+    - apdcl-gs-2023-71
+  - code: crash-week-grammar-slips-again
+    title: "The same two grammar questions once more"
+    description: To see that the slip is gone.
+    questions:
+    - apdcl-gs-2023-94
+    - apdcl-gs-2023-71
