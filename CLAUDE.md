@@ -21,6 +21,12 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   syllabus; (2) GATE 2-mark questions only when they are doable by hand in about 2 minutes (clean numbers, no long
   arithmetic); (3) the one-liners likely to come, taken from APSC PYQs of all exams (AM, normal engineering service, JE, etc.)
   and from web search. A 2-mark GATE question that needs a calculator stays out of the mocks (it may stay in Study, marked so).
+- **A mock holds past questions only (owner, 25 Dec 2026: "APSC dont ask new question, so generated question are okay for
+  understand concepts but for mock and marks perspective, I think only PYQs must be there").** This is for every exam mock: Paper I
+  and Paper II, full and half, made on press (package `studiedmock`), and everything on the week plan. When past questions run
+  short they come back on other days (new and wrong ones first, never twice in one mock); never fill with ours, use fewer and say so.
+  Our own questions are for practice sets, and the page marks them as ours. Current affairs is practice only. The chapter mocks
+  below (Fresh, Mixed) and the older `gs-model-*` papers stay as practice.
 - **Three mocks per chapter**: PYQ only, fresh only (our questions), mixed (about half each). Defined in `<chapter>/mocks.yml`.
 - **Question count follows coverage**, never a fixed number: every concept of the chapter at least once.
 - Our questions live in `<chapter>/practice-*.yml` (no sources, origin PRACTICE). They are shown only inside tests, never in Study or PYQ.

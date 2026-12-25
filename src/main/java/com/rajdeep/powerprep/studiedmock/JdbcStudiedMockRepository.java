@@ -164,28 +164,38 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
             .param("uid", userId).query(Rows.of(MockCandidate.class)).list();
     }
 
+    /**
+     * Past questions only: every one of an APSC paper, and the GATE ones that look like it (a topic APGCL or AEGCL asked in
+     * 2023, four options, short). The past papers' own current affairs are out of date, so they stay out.
+     */
     @Override
     public List<GsCandidate> gsCandidates(long userId) {
         return jdbc.sql("""
                 WITH last AS (
                   SELECT DISTINCT ON (a.question_id) a.question_id, a.is_correct, a.attempted_at FROM attempt a
                   WHERE a.user_id = :uid ORDER BY a.question_id, a.attempted_at DESC, a.id DESC),
+                src AS (
+                  SELECT qs.question_id, bool_or(s.kind = 'STATE') AS apsc, bool_or(s.code = 'APGCLGS-2023') AS apgcl2023
+                  FROM question_source qs JOIN source s ON s.id = qs.source_id
+                  WHERE qs.q_no NOT LIKE '~%' AND s.kind IN ('GATE', 'STATE') GROUP BY qs.question_id),
                 asked AS (
                   SELECT q.topic_id, count(DISTINCT q.id)::int AS n FROM question q JOIN question_source qs ON qs.question_id = q.id
                   JOIN source s ON s.id = qs.source_id
-                  WHERE s.code IN ('APGCLGS-2023', 'AEGCLGS-2023') AND qs.q_no NOT LIKE '~%' GROUP BY q.topic_id)
-                SELECT q.id, q.topic_id, c.slug AS chapter, (q.origin = 'PYQ') AS past, coalesce(q.difficulty, 2)::int AS difficulty,
-                       EXISTS (SELECT 1 FROM test_question tq JOIN test x ON x.id = tq.test_id
-                               WHERE tq.question_id = q.id AND x.code LIKE 'gs-model-%') AS in_gs_mock,
-                       coalesce(ask.n, 0) AS topic_asked, (c.slug = 'current-affairs-2026' OR t.slug LIKE 'gs-as-ca-%') AS news,
+                  WHERE s.code IN ('APGCLGS-2023', 'AEGCLGS-2023') AND qs.q_no NOT LIKE '~%' GROUP BY q.topic_id),
+                opts AS (SELECT question_id, count(*) AS n FROM question_option GROUP BY question_id)
+                SELECT q.id, q.topic_id, c.slug AS chapter, src.apsc,
+                       (src.apgcl2023 AND NOT EXISTS (SELECT 1 FROM test_attempt ta JOIN test x ON x.id = ta.test_id
+                          WHERE ta.user_id = :uid AND ta.status = 'SUBMITTED' AND x.code = 'gs-paper-apgcl-2023')) AS kept,
+                       coalesce(ask.n, 0) AS topic_asked, coalesce(q.difficulty, 2)::int AS difficulty,
                        l.is_correct AS last_correct, l.attempted_at AS last_at
-                FROM question q JOIN subject sb ON sb.id = q.subject_id JOIN topic t ON t.id = q.topic_id
-                JOIN chapter c ON c.id = t.chapter_id LEFT JOIN last l ON l.question_id = q.id
-                LEFT JOIN asked ask ON ask.topic_id = q.topic_id
+                FROM question q JOIN src ON src.question_id = q.id JOIN subject sb ON sb.id = q.subject_id
+                JOIN topic t ON t.id = q.topic_id JOIN chapter c ON c.id = t.chapter_id
+                LEFT JOIN last l ON l.question_id = q.id LEFT JOIN asked ask ON ask.topic_id = q.topic_id
+                LEFT JOIN opts o ON o.question_id = q.id
                 WHERE sb.slug = 'general-studies' AND q.status = 'READY' AND q.stem_md IS NOT NULL AND q.answer_type = 'MCQ'
-                  AND (q.origin = 'PRACTICE' OR EXISTS (SELECT 1 FROM question_source qs JOIN source s ON s.id = qs.source_id
-                                                        WHERE qs.question_id = q.id AND qs.q_no NOT LIKE '~%' AND s.kind = 'STATE'))""")
-            .param("uid", userId).query(Rows.of(GsCandidate.class)).list();
+                  AND q.origin = 'PYQ' AND c.slug <> 'current-affairs-2026' AND t.slug NOT LIKE 'gs-as-ca-%'
+                  AND (src.apsc OR (ask.n > 0 AND o.n = 4 AND length(q.stem_md) <= :longest))""")
+            .param("uid", userId).param("longest", MockCandidate.LONGEST_STEM).query(Rows.of(GsCandidate.class)).list();
     }
 
     @Override

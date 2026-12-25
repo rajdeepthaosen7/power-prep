@@ -9,61 +9,73 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
 class GsMixTest {
     private static final Instant T0 = Instant.parse("2026-12-01T00:00:00Z");
     private static final List<String> CHAPTERS = List.of("emotional-intelligence", "reasoning", "english-grammar", "english-vocabulary",
-        "assam-gk", "static-gk", "current-affairs-2026", "aptitude-arithmetic");
+        "assam-gk", "static-gk", "aptitude-arithmetic");
 
-    /** 60 questions a chapter: half past, three levels, topics asked 0 to 3 times; every past emotional intelligence one seen. */
-    private static List<GsCandidate> pool() {
+    /** {@code perChapter} questions a chapter, three levels, topics asked 0 to 3 times; every emotional intelligence one tried. */
+    private static List<GsCandidate> pool(int perChapter) {
         List<GsCandidate> pool = new ArrayList<>();
         int id = 1;
         for (String chapter : CHAPTERS)
-            for (int i = 0; i < 60; i++) {
-                boolean past = i % 2 == 0, seen = chapter.startsWith("emotional") && past;
-                boolean news = chapter.startsWith("current") || chapter.equals("assam-gk") && i % 5 == 1;
-                pool.add(new GsCandidate(id++, CHAPTERS.indexOf(chapter) * 10 + i % 4, chapter, past && !news, i % 8 == 0, i % 4, news, 1 + i % 3,
-                    seen ? i % 20 != 0 : null, seen ? T0.plusSeconds(i) : null));
+            for (int i = 0; i < perChapter; i++) {
+                boolean seen = chapter.startsWith("emotional");
+                pool.add(new GsCandidate(id++, CHAPTERS.indexOf(chapter) * 10 + i % 4, chapter, i % 3 != 0, false, i % 4, 1 + i % 3,
+                    seen ? i % 5 != 0 : null, seen ? T0.plusSeconds(i) : null));
             }
         return pool;
     }
 
-    private static int size(List<Section> sections, String name) {
-        return sections.stream().filter(s -> s.name().equals(name)).mapToInt(s -> s.questionIds().size()).sum();
+    private static GsCandidate q(int id, boolean apsc, boolean kept, int topicAsked, Boolean correct, int day) {
+        return new GsCandidate(id, topicAsked, "reasoning", apsc, kept, topicAsked, 1, correct, correct == null ? null : T0.plusSeconds(86_400L * day));
+    }
+
+    private static Set<Integer> ids(List<Section> sections) {
+        return sections.stream().flatMap(s -> s.questionIds().stream()).collect(Collectors.toSet());
     }
 
     @Test
     void fourEqualPartsAsInTheApgclPaper() {
-        List<Section> full = GsMix.pick(pool(), false, new Random(1)), half = GsMix.pick(pool(), true, new Random(1));
+        List<Section> full = GsMix.pick(pool(60), false, new Random(1)), half = GsMix.pick(pool(60), true, new Random(1));
         assertEquals(List.of("English", "Aptitude and reasoning", "Emotional intelligence", "GK"), full.stream().map(Section::name).toList());
         full.forEach(s -> assertEquals(25, s.questionIds().size(), s.name()));
         assertEquals(List.of(13, 12, 13, 12), half.stream().map(s -> s.questionIds().size()).toList());
-        assertEquals(100, full.stream().flatMap(s -> s.questionIds().stream()).distinct().count());
+        assertEquals(100, ids(full).size());
+        assertEquals(List.of(100, 50), List.of(GsMix.size(false), GsMix.size(true)));
     }
 
     @Test
-    void nothingHardAndPastEmotionalIntelligenceComesBack() {
-        Map<Integer, GsCandidate> byId = pool().stream().collect(Collectors.toMap(GsCandidate::id, c -> c));
-        List<GsCandidate> gs = GsMix.pick(pool(), true, new Random(3)).stream().flatMap(s -> s.questionIds().stream()).map(byId::get).toList();
+    void nothingHardAndOnlyAFewNumericalOnes() {
+        Map<Integer, GsCandidate> byId = pool(60).stream().collect(Collectors.toMap(GsCandidate::id, c -> c));
+        List<GsCandidate> gs = ids(GsMix.pick(pool(60), true, new Random(3))).stream().map(byId::get).toList();
         assertTrue(gs.stream().noneMatch(c -> c.difficulty() == 3));
-        assertEquals(7, gs.stream().filter(c -> c.chapter().startsWith("emotional") && c.past() && !c.untried()).count());
         assertEquals(3, gs.stream().filter(c -> c.chapter().startsWith("aptitude")).count());
-        assertEquals(3, gs.stream().filter(GsCandidate::news).count());
     }
 
     @Test
-    void topicsApscAskedAndWrongAnswersBeforeTheRest() {
+    void newAndWrongOnesFirstThenTheOldestAnswers() {
         List<GsCandidate> pool = new ArrayList<>();
-        for (int i = 1; i <= 10; i++) pool.add(new GsCandidate(i, 1, "reasoning", false, false, 0, false, 1, null, null));   // topic never asked
-        for (int i = 11; i <= 12; i++) pool.add(new GsCandidate(i, 2, "reasoning", false, false, 5, false, 1, null, null));
-        pool.add(new GsCandidate(13, 2, "reasoning", false, false, 5, false, 1, false, T0));                                 // wrong last time
-        pool.add(new GsCandidate(14, 2, "reasoning", false, false, 5, false, 1, true, T0));                                  // right: comes last
-        List<Section> half = GsMix.pick(pool, true, new Random(2));
-        assertEquals(4, size(half, GsMix.APTITUDE));
-        List<Integer> ids = half.get(0).questionIds();
-        assertTrue(ids.containsAll(List.of(11, 12, 13)) && !ids.contains(14), ids.toString());
+        for (int i = 1; i <= 3; i++) pool.add(q(i, true, false, 5, null, 0));     // new, APSC
+        for (int i = 4; i <= 6; i++) pool.add(q(i, true, false, 5, false, 1));    // wrong last time
+        for (int i = 7; i <= 9; i++) pool.add(q(i, false, false, 5, null, 0));    // new, GATE
+        for (int i = 10; i <= 11; i++) pool.add(q(i, true, false, 0, null, 0));   // new, on a topic APGCL and AEGCL did not ask
+        for (int i = 12; i <= 15; i++) pool.add(q(i, true, false, 5, true, i));   // right: the oldest answer first
+        for (int i = 16; i <= 20; i++) pool.add(q(i, true, true, 5, null, 0));    // of the real paper, not sat yet
+        assertEquals(Set.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12), ids(GsMix.pick(pool, true, new Random(2))));
+        assertEquals(20, ids(GsMix.pick(pool, false, new Random(2))).size());     // the kept ones only when nothing else is left
+    }
+
+    @Test
+    void aShortChapterGivesItsPlacesToTheOtherOneAndTheRestStayEmpty() {
+        List<GsCandidate> pool = pool(60).stream().filter(c -> !c.chapter().equals("assam-gk") && !c.chapter().startsWith("english")).toList();
+        List<Section> full = GsMix.pick(pool, false, new Random(4));
+        assertEquals(List.of("Aptitude and reasoning", "Emotional intelligence", "GK"), full.stream().map(Section::name).toList());
+        assertEquals(List.of(25, 25, 25), full.stream().map(s -> s.questionIds().size()).toList());
+        assertTrue(ids(GsMix.pick(pool(12), false, new Random(4))).size() < 100);
     }
 }
