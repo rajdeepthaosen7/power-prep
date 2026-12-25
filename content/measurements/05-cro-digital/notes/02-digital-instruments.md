@@ -1,49 +1,65 @@
-Digital meters turn a voltage into a number, so there is nothing to misread: no pointer, no parallax. Most exam questions here are really about counting: how many digits a display has, what the smallest step (resolution) is, and how long the converter takes. Get the counting rule right and these are some of the easiest marks in the paper.
+Two people read the same pointer and get 7.4 and 7.5. That small quarrel, plus parallax and friction, is the limit of every pointer meter. So why not let the meter do the reading, and print the number? To do that, a voltage must be turned into a **count**. Every digital meter is a clever way of counting something: clock pulses, comparisons, or cycles.
 
 ## Digital voltmeter (DVM)
 
-A DVM converts the analog voltage into a number with an **analog-to-digital converter (ADC)** and displays it on digits.
+At the front there is an amplifier that takes almost no current. Then an **analog-to-digital converter (ADC)** turns the voltage into a number, and a display shows it.
 
 ```remember
-Advantages over analog meters: no reading (parallax) error, high accuracy, very high input impedance (about 10 MΩ), automatic polarity and ranging, output can go to a computer.
+Compared with a pointer meter: no reading or parallax error, high accuracy, **very high input resistance** (about 10 MΩ, so little loading), automatic range and polarity, and it can feed a computer.
 ```
 
 ## Number of digits and resolution
 
-```definition
-- A **full digit** can show 0 to 9.
-- A **half digit** is a leading digit that can show only **0 or 1**.
-- An **$n\frac12$-digit** display has $n$ full digits plus one half digit. A $3\frac12$-digit meter reads up to **1999**.
-- **Resolution** $= \dfrac{1}{10^n}$ (as a fraction of full-scale), $n$ = number of **full** digits.
+A place that can show 0 to 9 is a **full digit**. Many meters have one more place at the left that can show only **0 or 1** (the 0 is usually left dark). It is called a **half digit**. Why bother with half a digit? Because it doubles the range for very little cost: three digits stop at 999, and three and a half go on to **1999**.
+
+![A 3½-digit display](fig:me5-digits)
+
+Now the one rule for resolution. Think of the display and ask: **what is the smallest step it can make?** It is one count in the last digit.
+
+**Case 1: the range is named by its full digits (1 V, 10 V, 100 V).** On the 1 V range a 3½-digit meter shows 0.000 to 1.999. The last digit is worth 0.001 V. With three full digits, 1 V is cut into $10^3$ steps. So resolution = range ÷ $10^3$. This is the textbook rule, and exam papers use it, also for a range such as 50 V: $50/1000 = 0.05$ V.
+
+**Case 2: the maker names the same range by its top (2 V, 20 V, 200 V).** On the 2 V range the display is the very same 0.000 to 1.999. The last digit is still worth 0.001 V. There are 2000 steps from 0 to 1999, so resolution = $2/2000 = 0.001$ V. It would be wrong to say $2/1000$, because the half digit has already been counted in the "2".
+
+Both cases are the same rule. Only the name of the range is different.
+
+```formula
+**Resolution = one count of the last digit.** $n$ = number of **full** digits.
+- Ranges 1, 10, 100 V (and 50 V in APSC): resolution $= \dfrac{\text{range}}{10^n}$.
+- Ranges 2, 20, 200 V of an $n\frac12$-digit meter: resolution $= \dfrac{\text{range}}{2 \times 10^n}$.
+- $3\frac12$ digits: largest number **1999**; 1 V range → 0.001 V; 2 V range → 0.001 V.
 ```
 
-```example Resolution of a 3½-digit DVM
-:::given
-$3\frac12$-digit DVM on its 1 V range.
-:::find
-Resolution and smallest step it can show.
-:::step Full digits
-$n = 3$
-:::step Resolution $= 1/10^3$
-$0.001$
-:::step On 1 V range: $1\times0.001$
-$0.001$ V = 1 mV
-:::answer
-**Resolution 0.001 (1 mV on the 1 V range).** It can show 0.000 to 1.999 V.
+```example The 3½-digit meter on 1 V and 50 V (JE PHE 2025)
+Find the resolution of a $3\frac12$-digit voltmeter on its 1 V and 50 V ranges.
+:::given $\given{n = 3}$ full digits, ranges $\given{1}$ V and $\given{50}$ V
+:::find resolution on each
+:::step Steps in the range.
+$10^3 = 1000$
+:::step 1 V range.
+$1/1000 = 0.001$ V
+:::step 50 V range.
+$50/1000 = 0.05$ V
+:::answer $\ans{0.001\ \text{V and } 0.05\ \text{V}}$
+The official key gives the same.
 ```
+
+A digital meter's error is often given as "% of reading + counts". On a 4½-digit meter, 200 V range, one count is $200/20\,000 = 0.01$ V, so 10 counts are 0.1 V. (Chapter 1, errors.)
 
 ## Types of DVM (by ADC)
 
-| Type | How it works | Notes |
-|---|---|---|
-| **Ramp** | counts clock pulses while a ramp rises to the input | simple, noise sensitive |
-| **Dual-slope (integrating)** | integrates the input for a fixed time, then de-integrates with a reference; time ∝ average input | **accurate, rejects noise and hum**, slow |
-| **Successive approximation** | binary search with a DAC | fast, medium accuracy |
-| **Flash (parallel)** | $2^n - 1$ comparators at once | **fastest**, expensive |
+The story of the ADC is a race between **speed** and **quietness**.
 
-```remember
-- **Fastest ADC:** flash. **Slowest:** dual-slope / ramp (counting) types.
-- A dual-slope ADC reads the **average** of the input over its integration time. If the integration time is a whole number of mains cycles (20 ms at 50 Hz), 50 Hz noise averages to **zero** (normal-mode rejection).
+**Ramp type.** Start a ramp from zero, start counting clock pulses, and stop when the ramp reaches the input. A higher voltage takes longer, so the count is bigger. It is simple. But a noise spike at the wrong moment stops the count early.
+
+**Dual-slope type.** Do not trust one instant. **Add up** (integrate) the input for a fixed time $T_1$. Then put on a known reference of opposite sign and count the time $T_2$ it takes to come back to zero.
+
+![Dual-slope conversion](fig:me5-dualslope)
+
+The climb depends on the input, the fall depends on the reference, and both use the same resistor, capacitor and clock. So if those parts drift, the error cancels. Better still: the integrator takes the **average** over $T_1$. Mains hum of 50 Hz has an average of zero over a whole number of cycles. So if $T_1$ is 20 ms, 100 ms or 300 ms, the hum **disappears**.
+
+```formula
+$$V_{in} = V_{ref}\,\frac{T_2}{T_1}, \qquad \text{conversion time} = T_1 + T_2$$
+Choose $T_1$ = whole cycles of the mains (multiples of 20 ms): 50 Hz noise averages to zero.
 ```
 
 ```example Dual-slope ADC with ripple
@@ -61,14 +77,39 @@ $1$ V
 **1.000.**
 ```
 
+```example Conversion time
+The first integration lasts 10 periods of 50 Hz. The reference is 2 V. How long is the whole conversion for a 1 V input?
+:::given $T_1 = \given{10}$ periods of $\given{50}$ Hz, $\given{V_{ref} = 2}$ V, $\given{V_{in} = 1}$ V
+:::find $T_1 + T_2$
+:::step Up time.
+$10 \times 20 = 200$ ms
+:::step Down time, $T_2 = T_1V_{in}/V_{ref}$.
+$200 \times 1/2 = 100$ ms
+:::step Add.
+$200 + 100 = 300$ ms
+:::answer $\ans{0.3\ \text{s}}$
+```
+
+A third of a second is fine for a hand meter, but hopeless for a fast signal. So two faster kinds exist.
+
+**Successive approximation.** Play "higher or lower". Is it more than half the range? Yes: more than three quarters? Each question settles one bit, so $n$ bits need only $n$ steps.
+
+**Flash.** Ask **all** the questions at once with $2^n - 1$ comparators. It finishes in one step. It is the fastest, and it becomes very costly, since every extra bit doubles the comparators.
+
+```remember
+| ADC | Speed | Known for |
+|---|---|---|
+| **Flash** | **fastest** | $2^n - 1$ comparators |
+| Successive approximation | fast | $n$ steps for $n$ bits |
+| Ramp (counter) | slow | simple, disturbed by noise |
+| **Dual slope** | slowest | **most accurate, rejects mains hum**; used in DVMs |
+
+An $n$-bit ADC cuts its range into $2^n$ steps: step = range ÷ $2^n$. An 8-bit, 5 V converter has a step of 19.5 mV.
+```
+
 ## Digital storage oscilloscope (DSO)
 
-A DSO samples the signal with an ADC and stores the samples in memory, then displays them. It can freeze single events and show what happened **before** the trigger.
-
-```formula
-$$\text{Samples per cycle} = \frac{\text{sampling rate}}{\text{signal frequency}}$$
-The ADC bit count sets the **vertical resolution** ($2^n$ levels), not the number of samples.
-```
+Take samples of a signal very fast, turn each into a number, and keep them in memory. Now a flash that happened once can be looked at for as long as you like, even the part **before** the trigger. Two numbers describe it, and they do different jobs: **samples per second** decide how finely the wave is cut in time, and **bits** decide how finely it is cut in height.
 
 ```example Samples per cycle
 :::given
@@ -81,17 +122,25 @@ $100$
 **$10^2$ samples per cycle.**
 ```
 
+The 10 bits do not enter: they give the height, not the time.
+
 ## Digital frequency meter
 
-A gate is opened for a known time (e.g. 1 s) and the input pulses are counted: count = frequency. For low frequencies, **period measurement** (counting a fast clock during one input period) is more accurate.
+Open a gate for exactly 1 s and count the cycles that pass. The count **is** the frequency. For a slow signal of, say, 3 Hz, this gives a count of only 3, and one count of error is 33 %. So turn it round: let **one cycle of the signal** hold the gate open, and count a fast clock. This is the **period** mode. It is better at low frequency.
+
+If both modes show the **same number** with a 1 s gate and a 100 MHz clock, then $f = \dfrac{10^8}{f}$, so $f = 10^4$ Hz.
+
+```remember
+- Frequency: **pulse counter**. A single fast event (transient): **digital storage oscilloscope**. Harmonics: **spectrum analyser**.
+- Low frequency: measure the **period**.
+- An electronic rms meter answers slowly because of its **averaging** step.
+```
 
 ## How the exam asks it
 
-```remember
-- A **3½-digit** display counts 0 to 1999; resolution = 1 / 2000 of the range (about 0.05%).
-- Resolution of an n-digit meter = $1/10^n$ of full scale.
-- Dual-slope ADC: slow but very accurate, **rejects mains noise**; successive approximation: fast; flash: fastest.
-- Frequency counter: count pulses in a fixed gate time; for low frequency measure the **period** instead.
-```
+- $3\frac12$ digits: largest number **1999**.
+- Resolution = one count: 1 V range, 0.001 V; 50 V range, 0.05 V; 2 V range, 0.001 V.
+- Dual slope: average over $T_1$; $V_{in} = V_{ref}T_2/T_1$; rejects hum. Flash: fastest.
+- Samples per cycle = sampling rate ÷ signal frequency.
 
-**Typical GATE-style question:** A 3½-digit DVM on its 2 V range has a resolution of (A) 1 mV (B) 0.1 mV (C) 10 mV (D) 0.01 mV. Answer: (A)
+**Typical GATE-style question:** A 3½-digit DVM on its 2 V range (display 0.000 to 1.999 V) has a resolution of (A) 1 mV (B) 0.1 mV (C) 10 mV (D) 0.01 mV. Answer: (A), one count of the last digit.

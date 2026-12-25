@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 270">
+<text x="210.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A strain gauge glued on a beam</text>
+<rect x="90.0" y="40.0" width="240.0" height="50.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/><polyline points="160.0,50.0 260.0,50.0 260.0,55.0 160.0,55.0 160.0,60.0 260.0,60.0 260.0,65.0 160.0,65.0 160.0,70.0 260.0,70.0 260.0,75.0 160.0,75.0 160.0,80.0 260.0,80.0" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="210.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no load: length l, resistance R</text>
+<rect x="70.0" y="134.0" width="280.0" height="46.0" rx="0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/><polyline points="150.0,145.0 270.0,145.0 270.0,149.0 150.0,149.0 150.0,153.0 270.0,153.0 270.0,157.0 150.0,157.0 150.0,161.0 270.0,161.0 270.0,165.0 150.0,165.0 150.0,169.0 270.0,169.0" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="66.0" y1="157.0" x2="35.0" y2="157.0" stroke="#2f6bff" stroke-width="3"/><polygon points="24.0,157.0 35.0,152.1 35.0,161.9" fill="#2f6bff"/><line x1="354.0" y1="157.0" x2="385.0" y2="157.0" stroke="#2f6bff" stroke-width="3"/><polygon points="396.0,157.0 385.0,161.9 385.0,152.1" fill="#2f6bff"/>
+<text x="210.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pulled: the wire is longer and thinner, so R rises</text>
+<text x="210.0" y="226.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">strain ε = Δl / l,   gauge factor G = (ΔR/R) / ε</text>
+<text x="210.0" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Many thin lines in series, so a tiny strain acts on a long wire.</text>
+</svg>

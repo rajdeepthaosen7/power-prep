@@ -1,21 +1,31 @@
+Measuring a resistance sounds easy: send a current, read the voltmeter and the ammeter, divide. But then the answer has the errors of **two meters** in it, and the meters disturb the circuit as well. Suppose you want 0.1 % accuracy and your meters are only 1 % good. What can you do? The trick is one we met in chapter 1: stop **reading** the meter, and use it only to say "equal". That is the bridge.
+
 ## Null methods
 
-A **bridge** compares an unknown with known standards. We adjust the standards until a sensitive detector (galvanometer) reads **zero**: the bridge is **balanced**. This is a **null method**.
+A null method compares the unknown with known standards and adjusts until a detector shows **zero**. The detector must be **sensitive**, but it need not be **accurate**, because nobody reads a value from it. All the accuracy comes from the standard resistors, and those can be made very exact.
 
 ```remember
-Null methods are more accurate than deflection methods because the result depends only on the standards (which can be very accurate), not on the calibration of the detector — it only has to show zero.
+Null methods (bridges, potentiometers) are more accurate than deflection methods, because the result depends on the **standards**, not on the calibration of the detector.
 ```
 
 ## The Wheatstone bridge
 
-Four arms P, Q, R, S in a diamond; a battery across one diagonal, a galvanometer across the other. Arms P, Q meet at one galvanometer terminal; R, S at the other.
+![The Wheatstone bridge](fig:me2-wheatstone)
 
-At balance no current flows in the galvanometer, so the two junctions are at the same potential:
+Forget the diamond shape for a moment. There are just two chains of resistors across one battery. On the left, $P$ and $Q$ in series. On the right, $R$ and $S$ in series. Each chain divides the battery voltage. The galvanometer G joins their middle points.
+
+If both middle points are at the **same voltage**, no current flows through G. That happens when both chains divide in the same way: the share across $P$ equals the share across $R$.
+
+$$\frac{P}{P + Q} = \frac{R}{R + S} \quad\Rightarrow\quad PS = QR$$
+
+So change $S$ until G reads zero, and the unknown is found from three known values. Notice that the battery voltage has dropped out: a weak battery makes no error.
 
 ```formula
-$$\frac PQ = \frac RS \qquad\Rightarrow\qquad R = S\frac PQ \ \ (\text{unknown } R)$$
-P and Q are the **ratio arms**, S the **standard (variable) arm**.
+$$\text{Balance:}\quad \frac PQ = \frac RS, \qquad R = S\,\frac PQ$$
+**Easy to remember for any drawing:** the products of **opposite arms** are equal.
 ```
+
+$P$ and $Q$ are called the **ratio arms**, and $S$ the standard arm. In a question with other letters, first find which arms are opposite. If $R_1, R_2$ are opposite and $R_3, R_4$ are opposite, then $R_1R_2 = R_3R_4$, so $R_1 = R_3R_4/R_2$.
 
 ```example Unknown resistance
 :::given
@@ -30,14 +40,12 @@ $425\ \Omega$
 425 Ω.
 ```
 
-![Wheatstone bridge: at balance no current flows in the galvanometer, so P/Q = R/S](fig:me2-wheatstone)
-
 ## Bridge sensitivity
 
-When the unknown is a little off balance, a small voltage appears across the detector. For an **equal-arm** bridge (all arms $R$, supply $E$) with one arm changed by $\Delta R$:
+How do you know the balance is good? Upset it a little and see how much G complains. Take four equal arms $R$ on a supply $E$. Each middle point is at $E/2$. Now let one arm grow from $R$ to $R + \Delta R$. That middle point moves from $E/2$ by about $\dfrac{E}{4}\cdot\dfrac{\Delta R}{R}$, and the other one does not move. The difference appears across G.
 
 ```formula
-$$\Delta V \approx \frac E4\cdot\frac{\Delta R}{R}, \qquad \text{bridge sensitivity} = \frac{\Delta V}{\Delta R} = \frac{E}{4R}$$
+$$\Delta V \approx \frac E4\cdot\frac{\Delta R}{R}, \qquad \text{sensitivity} = \frac{\Delta V}{\Delta R} = \frac{E}{4R}\ \ (\text{four equal arms})$$
 ```
 
 ```example Sensitivity
@@ -55,38 +63,75 @@ $25$ mV/Ω
 About 0.25 V; sensitivity 25 mV/Ω.
 ```
 
-```remember
-- Sensitivity is highest when all four arms are about equal.
-- Wheatstone bridge suits **medium resistances** (1 Ω to about 100 kΩ).
-```
+The factor $\frac14$ is the best you can get. If the two arms of a chain are very different, the middle point moves less for the same change. So a bridge is most **sensitive when its arms are about equal**. This same circuit, with a strain gauge as one arm, will measure tiny changes in chapter 6.
 
 ## Low and high resistances
 
-```formula
-| Range | Method | Why |
-|---|---|---|
-| Low (below 1 Ω) | **Kelvin double bridge**, potentiometer method, ammeter–voltmeter | lead and contact resistances would swamp the result; the Kelvin bridge's second set of ratio arms cancels them (four-terminal resistors) |
-| Medium (1 Ω – 100 kΩ) | **Wheatstone bridge**, substitution, ohmmeter | |
-| High (above 100 kΩ) | **Megger**, loss-of-charge method, direct deflection, **guard ring** | surface leakage would add a parallel path; a guard wire diverts it |
-```
+The Wheatstone bridge works well from about 1 Ω to 100 kΩ. Below and above that, two different enemies appear, and each one called for a new instrument.
+
+### Too low: the wires are bigger than the thing you measure
+
+Suppose the unknown is the winding of a big motor, 0.005 Ω. The copper leads and the screwed contacts may be 0.005 Ω themselves. The bridge would measure all of it together and be 100 % wrong.
+
+**Lord Kelvin's answer** has two parts.
+
+![Kelvin double bridge](fig:me2-kelvin)
+
+First, give each low resistance **four terminals**: two outer ones bring the heavy current in, and two inner ones only sense the voltage. The drop in the current leads is now outside the measurement.
+
+Second, one bad piece is left: the link $r$ that joins the unknown to the standard. Should we count its drop with $R$ or with $S$? Kelvin added a **second pair of ratio arms** $p$ and $q$ across it. They split the drop across $r$ in the same ratio as $P$ and $Q$, so each side gets its fair part and $r$ disappears from the answer.
 
 ```remember
-- **Kelvin double bridge**: low resistances (cables, ammeter shunts, contacts).
-- **Megger**: insulation resistance, a **deflection** instrument (not a null method), with its own hand- or motor-driven generator.
-- The **potentiometer** method is used for **precision** measurement of resistance (compare voltages across R and a standard in series).
+**Kelvin double bridge**: for **low** resistance (below 1 Ω, even milliohms): windings, cables, ammeter shunts, contacts. The second pair of ratio arms removes the effect of **lead and contact resistance**. Still $R = S\,P/Q$.
+```
+
+### Too high: the current creeps over the surface
+
+Now measure the insulation of a cable, 500 MΩ. At 500 V the current through it is only 1 µA. But the surface of the insulation is a little dirty and damp, and another microampere creeps over the **surface**. In an ordinary ammeter-voltmeter test the meter adds both, so the insulation looks half as good as it is. This is why a high resistance cannot be measured in the simple way: the **leakage current cannot be neglected**.
+
+![The guard ring](fig:me2-guard)
+
+The cure is a **guard ring**: a metal ring round the measuring plate, connected so that the surface current goes home by its own path and never enters the meter.
+
+```remember
+| Resistance | Method | Its enemy |
+|---|---|---|
+| **Low** (below 1 Ω) | **Kelvin double bridge**, potentiometer | leads and contacts |
+| **Medium** (1 Ω to 100 kΩ) | **Wheatstone bridge**; Carey-Foster bridge to compare two **nearly equal** resistances | |
+| **High** (above 100 kΩ) | **Megger**, loss of charge, direct deflection with **guard ring** | surface leakage |
+```
+
+**Loss of charge** is a neat way to measure a very high resistance. Charge a capacitor $C$ to $V$, let it leak through the unknown for a time $t$, and see what voltage $v$ is left: $R = \dfrac{t}{C\ln(V/v)}$.
+
+## The megger
+
+An electrician must check insulation at a pole or in a cellar, with no laboratory and no mains. The **megger** was made for that: a high-voltage source and a megohm meter in one box.
+
+![Inside a megger](fig:me2-megger)
+
+**The source.** Insulation that looks fine at 1.5 V may fail at 500 V, so it must be tested at a high voltage. A small permanent-magnet **generator turned by hand** gives 500 V, 1000 V or more, dc.
+
+**The problem.** Nobody turns a handle at a perfectly steady speed, so the voltage goes up and down. In an ordinary meter the reading would go up and down with it.
+
+**The clever part.** Take away the spring and use **two coils** on one spindle, just like the power factor meter.
+
+- The **control (pressure) coil** is joined straight across the generator. It always pushes the needle towards **∞**.
+- The **deflecting (current) coil** is in series with the insulation. Its current is $V/R$. It pushes the needle towards **0**.
+
+If the voltage rises by 10 %, both pushes rise by 10 %, and the balance point stays where it was. The needle shows the **ratio** of the two currents, which is the resistance. Check the two ends in your head. Terminals open: no current in the deflecting coil, so the needle goes to **∞**. Terminals shorted: a large current, so the needle goes to **0**. Handle not turning: no push at all, so the needle rests **anywhere**.
+
+**The speed.** The handle is turned at about **160 r.p.m.** Inside there is a centrifugal clutch that **slips** above the right speed, so turning faster does not raise the voltage further. Then the reading is steady, which matters because a long cable takes a charging current whenever the voltage changes. APSC asked this speed in JM APGCL 2023, and 160 r.p.m. was one of its options.
+
+```remember
+**Megger**: measures **very high (insulation) resistance**. Hand-driven generator, **about 160 r.p.m.**, slipping clutch. Two crossed coils, **no spring**, reads the ratio $V/I$. It is a **deflection** instrument, **not a null method**. Open: ∞. Shorted: 0.
 ```
 
 ## How the exam asks it
 
-```remember
-- Balance: $P/Q = R/S$.
-- Equal-arm sensitivity $E/4R$ per ohm.
-- Low R → Kelvin double bridge; medium → Wheatstone; high → Megger / loss of charge.
-```
-
-```watchout
-- Megger is not a null method.
-- Kelvin **double** bridge = low resistance; Kelvin is not an inductance bridge.
-```
+- Balance: opposite arms multiply to the same value.
+- Four equal arms: sensitivity $E/4R$. With 100 V and 1 kΩ: 25 mV/Ω.
+- Low: Kelvin double. Medium: Wheatstone. High: megger. Nearly equal: Carey-Foster.
+- High resistance by ammeter and voltmeter: fails because of leakage current.
+- Megger: 160 r.p.m., not a null instrument.
 
 **Typical GATE-style question:** Kelvin's double bridge is used to measure (A) high resistance (B) medium resistance (C) low resistance below 1 Ω (D) inductance. Answer: (C)

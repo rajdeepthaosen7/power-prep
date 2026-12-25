@@ -1,66 +1,90 @@
+A three-phase motor has three lines, so the first idea is three wattmeters. But most motors have only three wires and no neutral. Where would the other end of each pressure coil go? While solving that small problem, engineers found something better: two meters are enough, whatever the load. And the two readings tell you the power factor as a gift.
+
 ## How many wattmeters?
 
-A three-phase load could be measured with three wattmeters, one per phase. But fewer will do.
+Join the free ends of all three pressure coils to **any** common point. The three readings still add up to the total power, whatever that point's voltage is (we prove it below). So choose the point cleverly: put it **on one of the lines**. The wattmeter in that line now has both ends of its PC on the same wire. Its voltage is zero, so it reads zero, and you can put it back in the cupboard.
+
+The same trick saves one meter in any system. That is **Blondel's theorem**.
 
 ```definition
-**Blondel's theorem:** In an $n$-wire system, the total power can be measured with **$n - 1$ wattmeters**. Each current coil is in one line; each pressure coil is connected from that line to a **common** line (the line that has no current coil).
-```
-
-```formula
-| System | Wattmeters needed (balanced or unbalanced) |
-|---|---|
-| 1-phase, 2-wire | 1 |
-| 3-phase, **3-wire** | **2** |
-| 3-phase, 4-wire | 3 |
-```
-
-Only for a **balanced** load can a single wattmeter give the total (reading × 3, with an artificial star point).
-
-Why $n - 1$ works: we can take any point as the common reference for the pressure coils. If we choose one of the lines, the wattmeter on that line would have zero voltage on its PC and read zero, so it can be removed.
-
-## Two-wattmeter method: why the sum is the total power
-
-Let the lines be R, Y, B. $W_1$ has its CC in line R and its PC between R and B; $W_2$ has its CC in Y and its PC between Y and B (B is the common line).
-
-In terms of instantaneous values:
-$$W_1 + W_2 = i_R(v_R - v_B) + i_Y(v_Y - v_B) = i_Rv_R + i_Yv_Y - v_B(i_R + i_Y)$$
-In a 3-wire system $i_R + i_Y + i_B = 0$, so $-(i_R + i_Y) = i_B$:
-$$W_1 + W_2 = v_Ri_R + v_Yi_Y + v_Bi_B = \text{total power}$$
-
-This works for **any** load, balanced or not, star or delta.
-
-## Readings for a balanced load
-
-For a balanced load with line voltage $V_L$, line current $I_L$ and load angle $\phi$ (lagging), work out the angle between each PC voltage and CC current. It comes out as $30^\circ - \phi$ for one meter and $30^\circ + \phi$ for the other:
-
-```formula
-$$W_1 = V_LI_L\cos(30^\circ - \phi), \qquad W_2 = V_LI_L\cos(30^\circ + \phi)$$
-$$W_1 + W_2 = \sqrt3V_LI_L\cos\phi = P \qquad W_1 - W_2 = V_LI_L\sin\phi$$
-$$\tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
-```
-
-(The sum uses $\cos(A - B) + \cos(A + B) = 2\cos A\cos B$ with $A = 30^\circ$: $2\cos30^\circ = \sqrt3$. The difference uses $2\sin A\sin B$ with $2\sin30^\circ = 1$.)
-
-Also, $\sqrt3(W_1 - W_2) = \sqrt3V_LI_L\sin\phi$ = total **reactive** power $Q$.
-
-## How the readings change with power factor
-
-Put values of $\phi$ into the two formulas:
-
-```formula
-| pf | $\phi$ | $W_1$ ∝ cos(30° − φ) | $W_2$ ∝ cos(30° + φ) | So |
-|---|---|---|---|---|
-| 1 | 0° | cos 30° | cos 30° | $W_1 = W_2$ |
-| 0.866 | 30° | cos 0° = 1 | cos 60° = 0.5 | $W_1 = 2W_2$ |
-| 0.5 | 60° | cos(−30°) | cos 90° = 0 | $W_2 = 0$ |
-| below 0.5 | > 60° | positive | **negative** | one reads backwards |
-| 0 | 90° | cos(−60°) = 0.5 | cos 120° = −0.5 | equal and opposite, total 0 |
+**Blondel's theorem:** in a system of $n$ wires, the total power can be measured with **$n - 1$** wattmeters. Each has its CC in one line; all PCs end on the line that has no CC.
 ```
 
 ```remember
-- Equal readings → pf 1. One twice the other → pf 0.866 ($\phi = 30^\circ = \pi/6$). One zero → pf 0.5. Equal and opposite → pf 0.
-- A wattmeter that tries to read **backwards** (down-scale): reverse its **current-coil** connections, read it, and take that reading as **negative** when adding.
+| System | Wattmeters (balanced or not) |
+|---|---|
+| 1-phase, 2-wire | 1 |
+| 3-phase, **3-wire** | **2** |
+| 3-phase, **4-wire** (unbalanced) | **3** |
+
+If the load is known to be **balanced**, one wattmeter on one phase is enough: multiply by 3.
 ```
+
+## Two-wattmeter method: why the sum is the total power
+
+![Two wattmeters on a three-wire load](fig:me3-two-circuit)
+
+Meter 1 has the current $i_R$ and the voltage $v_R - v_B$. Meter 2 has the current $i_Y$ and the voltage $v_Y - v_B$. Add them:
+
+$$W_1 + W_2 = i_R(v_R - v_B) + i_Y(v_Y - v_B) = i_Rv_R + i_Yv_Y - v_B(i_R + i_Y)$$
+
+With only three wires, whatever goes in must come out: $i_R + i_Y + i_B = 0$, so $-(i_R + i_Y) = i_B$. Put that in:
+
+$$W_1 + W_2 = v_Ri_R + v_Yi_Y + v_Bi_B = \text{total power}$$
+
+We never said the load was balanced, or star, or even that the voltages were equal. So the method is right for **any** three-wire load, balanced or unbalanced.
+
+## Readings for a balanced load
+
+Now make the load balanced, and see what each meter shows. Each wattmeter reads (its voltage) × (its current) × cos(angle between them), so we only need two angles. Take the picture slowly.
+
+![Where the 30° comes from](fig:me3-two-phasor)
+
+1. Each line current lags its **own phase voltage** by $\phi$. So $I_R$ is $\phi$ behind $V_R$.
+2. But meter 1's voltage is $V_{RB} = V_R - V_B$, and that is $30°$ behind $V_R$. So the angle between $V_{RB}$ and $I_R$ is $30° - \phi$.
+3. Meter 2's voltage is $V_{YB} = V_Y - V_B$, and that is $30°$ **ahead** of $V_Y$. $I_Y$ is $\phi$ behind $V_Y$. So the angle is $30° + \phi$.
+
+The two 30° angles are just the angles between line and phase voltages. One helps and one hurts, and that is why the two readings differ.
+
+```formula
+$$W_1 = V_LI_L\cos(30^\circ - \phi), \qquad W_2 = V_LI_L\cos(30^\circ + \phi)$$
+$$W_1 + W_2 = \sqrt3V_LI_L\cos\phi = P, \qquad W_1 - W_2 = V_LI_L\sin\phi$$
+$$\tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}, \qquad Q = \sqrt3\,(W_1 - W_2)$$
+```
+
+(Expand the two cosines and add: the $\sin$ parts cancel and $2\cos30° = \sqrt3$ is left. Subtract: the $\cos$ parts cancel and $2\sin30° = 1$ is left.)
+
+```example The two readings from V, I and the angle
+A balanced load takes 20 A at 415 V (line values) with a power factor angle of 30° lagging. What do the two wattmeters read?
+:::given $\given{V_L = 415}$ V, $\given{I_L = 20}$ A, $\given{\phi = 30°}$
+:::find $W_1$ and $W_2$
+:::step Multiply volts and amperes.
+$415 \times 20 = 8300$
+:::step First angle: $30° - 30° = 0°$.
+$W_1 = 8300 \times \cos0° = 8300$ W
+:::step Second angle: $30° + 30° = 60°$.
+$W_2 = 8300 \times \cos60° = 4150$ W
+:::answer $\ans{8300\ \text{W and } 4150\ \text{W}}$
+One is exactly twice the other. Keep this in mind for the next section.
+```
+
+## How the readings change with power factor
+
+Start at pf 1 and slowly make the load more inductive. Watch the two curves.
+
+![The two readings as the angle grows](fig:me3-twowatt)
+
+- **pf 1** ($\phi = 0$): both angles are 30°. **Equal** readings.
+- **pf 0.866** ($\phi = 30°$): angles 0° and 60°. One is **twice** the other.
+- **pf 0.5** ($\phi = 60°$): the second angle is 90°. That meter reads **zero**.
+- **below 0.5**: the second angle passes 90°, its cosine is negative, and the pointer tries to go backwards.
+- **pf 0** ($\phi = 90°$): angles −60° and 120°. **Equal and opposite**, total zero.
+
+```remember
+Equal: pf **1**. Two to one: pf **0.866** ($\phi = 30° = \pi/6$ rad). One zero: pf **0.5**. One negative: pf **below 0.5**. Equal and opposite: pf **0**.
+```
+
+When a meter goes backwards, reverse one of its coils, read it, and count that reading as **negative**. If the meters show 4 kW and 3 kW, and the 3 kW came after reversing, the total is $4 - 3 = 1$ kW.
 
 ```example Readings 100 W and 250 W
 :::given
@@ -96,32 +120,19 @@ $W_2 = 5 - 3.94 = 1.06$ kW
 3.94 kW and 1.06 kW.
 ```
 
-```example One reads half the other
-:::given
-Both positive; one is half the other.
-:::find
-pf.
-:::step Let $W_2 = 1$, $W_1 = 2$: ratio of difference to sum
-$\dfrac{2-1}{2+1} = \dfrac13$
-:::step Times $\sqrt3$
-$\tan\phi = \dfrac{\sqrt3}{3} = \dfrac{1}{\sqrt3}$
-:::answer
-$\phi = 30^\circ$, pf = 0.866.
-```
+## Reactive power with one wattmeter
 
-![Two-wattmeter readings as the power factor angle changes](fig:me3-twowatt)
+One more trick, asked by GATE. In a balanced system put the CC in line R and the PC between the **other two** lines, Y and B. The voltage $V_{YB}$ is at 90° to $V_R$, and it is $\sqrt3$ times as big as a phase voltage. So the angle to $I_R$ is $90° - \phi$, and $\cos(90° - \phi) = \sin\phi$. The wattmeter now shows **reactive** power.
+
+```formula
+CC in R, PC across Y and B: reading $= V_LI_L\sin\phi$. Total reactive power $Q = \sqrt3 \times$ reading.
+```
 
 ## How the exam asks it
 
-```remember
-- Blondel: $n - 1$ wattmeters; 3-phase 3-wire → 2 (balanced or unbalanced).
-- $P = W_1 + W_2$; $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$; $Q = \sqrt3(W_1 - W_2)$.
-- pf 1: equal; 0.866: 2:1; 0.5: one zero; below 0.5: one negative; 0: equal and opposite.
-```
-
-```watchout
-- Don't forget $\sqrt3$ in $\tan\phi$.
-- Keep the minus sign of a reversed reading when adding.
-```
+- $n$ wires: $n - 1$ wattmeters. Three-wire: 2, balanced or unbalanced. Four-wire: 3.
+- $P = W_1 + W_2$; $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$. Do not forget the $\sqrt3$.
+- Equal, 2:1, one zero, equal and opposite: pf 1, 0.866, 0.5, 0.
+- Reversed coil: subtract that reading.
 
 **Typical GATE-style question:** In the two-wattmeter method on a balanced load, one wattmeter reads zero. The power factor is (A) 1 (B) 0.866 (C) 0.5 (D) 0. Answer: (C)

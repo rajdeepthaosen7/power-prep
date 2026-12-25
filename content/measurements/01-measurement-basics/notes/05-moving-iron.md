@@ -1,27 +1,44 @@
+The PMMC is a fine instrument, but it is delicate, costly, and blind to ac. In a power station almost everything is ac, and meters on a panel get shaken and overloaded. The industry wanted something cheap and tough that works on ac. The answer was to throw away both the magnet and the moving coil, and let the current's own field pull on a plain piece of **iron**.
+
 ## The moving-iron (MI) instrument
 
-The moving-iron meter is the cheap, rugged workhorse for **ac** panel meters, and it works on **dc** too.
+There are two ways to make iron move, and both start from one **fixed coil** that carries the current.
 
-```definition
-A fixed **coil** carries the current to be measured and makes a magnetic field. A piece of **soft iron** placed in that field moves. Two kinds:
-- **Attraction type**: a soft-iron disc is pulled into the coil.
-- **Repulsion type**: two iron pieces (vanes) inside the coil are magnetised the same way, so they **repel**; one is fixed, one moves. Repulsion types are **radial vane** or **co-axial (concentric) vane**. The **radial vane** is the most sensitive and has the most linear scale of the moving-iron types.
+![The two kinds of moving-iron meter](fig:me1-mi-build)
 
-Control: springs. Damping: **air friction** (the field is weak, an eddy-current magnet would disturb it).
+**Attraction type.** Bring iron near a coil that carries current and the coil sucks it in. Pivot the iron at one end, fix a pointer to it, and the pointer shows how hard the pull is.
+
+**Repulsion type.** Put two iron pieces inside the coil. The coil magnetises **both the same way**, so their N ends sit side by side and their S ends sit side by side. Like poles repel, so they push apart. One piece is fixed; the other carries the pointer. If the irons are flat strips along the radius, it is the **radial vane** type. If they are curved pieces, one inside the other, it is the **concentric (co-axial) vane** type. The radial vane type is the most **sensitive** of all moving-iron meters and has the most **linear** scale.
+
+Now the important question: **what happens when the current reverses?**
+
+- Attraction: the coil's poles swap, and so do the poles it makes in the soft iron. It still attracts.
+- Repulsion: both irons swap their poles together. They still repel.
+
+The push never changes direction. So the same meter works on **dc and ac**. That was the whole aim. ("Soft" iron is used because it gains and loses its magnetism easily, 100 times a second.)
+
+The coil is fixed, so no current has to pass through the springs. The wire can be thick, and the meter survives rough use. Control is by springs. Damping is by **air friction**, because this field is weak and a damping magnet would upset it.
+
+```remember
+- Moving iron works on **both dc and ac**: reverse the current and the force keeps its direction.
+- Attraction type, repulsion type (radial vane: **most sensitive and most linear**; concentric vane).
+- Fixed coil, spring control, **air-friction** damping. Cheap and rugged.
 ```
 
 ## Deflecting torque
 
-The energy stored in the coil's field is $\frac12LI^2$, where $L$ is the coil's inductance (henry). When the iron moves by a small angle $d\theta$, $L$ changes, and the torque is the rate of change of energy with angle:
+How strong is the push? The pull needs two things: a magnet (the coil) and a magnetised iron. The current makes the coil's field, **and** the same current magnetises the iron. Double the current and both double. Two times two is **four** times the force. So $T_d \propto I^2$.
+
+The exact formula comes from energy. A coil of inductance $L$ stores $\tfrac12LI^2$. When the iron moves further in, $L$ rises, because iron helps the flux. The torque is how fast this stored energy changes with angle:
 
 ```formula
-$$T_d = \frac12 I^2\frac{dL}{d\theta}\qquad(\text{N m, with } \tfrac{dL}{d\theta} \text{ in H/rad})$$
-With spring control $T_c = k\theta$; at rest:
-$$\theta = \frac{1}{2k}I^2\frac{dL}{d\theta}$$
-- $T_d \propto I^2$: the **direction** of deflection does not depend on the direction of current. So it works on **dc and ac**.
-- On ac the pointer follows the average of $i^2$, so the meter reads the **rms** value: $\sqrt{\text{average of } i^2}$.
-- The scale is **non-uniform** (cramped at the start, because of $I^2$); careful shaping of the vanes makes it nearly uniform over most of the range.
+$$T_d = \frac12 I^2\,\frac{dL}{d\theta}\qquad \Big(\text{N m, with } \tfrac{dL}{d\theta}\text{ in H/rad}\Big)$$
+With a spring, $T_c = k\theta$, so at rest:
+$$\theta = \frac{I^2}{2k}\,\frac{dL}{d\theta}$$
+- Current doubled: force **four** times.
 ```
+
+Because $\theta$ goes with $I^2$, the scale is not uniform. Suppose 10 A gives 90°. Then 5 A gives a quarter of that, about 22°, and 2 A gives under 4°. The low readings are **crowded together** at the start. By shaping the iron, so that $dL/d\theta$ gets smaller as $\theta$ grows, makers open up the scale.
 
 ```example Worked example 1: rate of change of inductance
 A moving-iron ammeter produces a full-scale torque of 240 μN m with a deflection of 120° at 10 A. Find $dL/d\theta$ at full scale.
@@ -56,11 +73,16 @@ $\theta = 37.5/31.25 = 1.2$ rad
 
 ## Reading of an MI meter: rms
 
+On ac the push is always one way, but it throbs: strong at each peak and nothing at each zero. The heavy pointer cannot follow, so it settles at the **average of $i^2$**. The scale is marked with the square root of that. And "the square **root** of the **mean** of the **square**" is exactly the **rms** value.
+
+For a current with a dc part and several sine parts, square each part and add. A sine of peak $I_m$ has rms $I_m/\sqrt2$, so it gives $I_m^2/2$.
+
 ```formula
-For $i = I_0 + I_1\sin\omega t + I_2\sin2\omega t + \dots$ (dc + harmonics):
+For $i = I_0 + I_1\sin\omega t + I_2\sin2\omega t + \dots$ (peaks $I_1, I_2$):
 $$I_{rms} = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2} + \dots}$$
-- Each sine term contributes (its peak)²/2, because the rms of $I_m\sin\omega t$ is $I_m/\sqrt2$.
-- A **PMMC** meter on the same current reads only $I_0$ (the average).
+- **MI** reads this rms value; a **PMMC** in the same wire reads only $I_0$.
+- A minus sign or a phase angle in a sine term does not matter: it is squared.
+- Ramp, triangle or saw-tooth of peak $V_m$ (from zero): rms $= V_m/\sqrt3$. Square wave: rms = peak.
 ```
 
 ```example Worked example 3: PMMC and MI in series
@@ -94,15 +116,36 @@ $100/1.732 \approx 57.7$ V
 :::answer $\ans{\approx 57.7\ \text{V}}$
 ```
 
+```watchout
+The **needle's angle** goes with the square, but the **printed numbers** already allow for that. A moving-iron voltmeter that takes 1 mA at 100 V has 100 kΩ. At 0.5 mA the voltage is 50 V, and the meter reads **50 V**, not 25 V. (The needle is at a quarter of its full swing, and the maker has printed 50 there.)
+```
+
 ## Errors of moving-iron meters
 
+Iron brought us ac. Iron also brings most of this meter's faults. Follow each from its cause.
+
+**Hysteresis.** Iron keeps a little of its magnetism. On dc, bring the current **down** from 10 A to 5 A and the iron is still slightly magnetised from before, so the push is a bit stronger than it should be. The meter reads **higher on the way down** than on the way up. Cure: a nickel-iron alloy with a thin hysteresis loop, worked at low flux.
+
+**Stray fields.** The meter's own field is weak, so a cable or magnet nearby can change the reading. Cure: an iron case as a shield.
+
+**Heating.** The coil is copper and it warms up. In a voltmeter its resistance then rises, the current falls and the meter reads **low**. Cure: make most of the resistance manganin (swamping). This meter also uses more power than a PMMC, because it must make its own field. A low-range voltmeter is worst: the ampere-turns needed are the same, but there are few volts to push them.
+
+**Frequency.** The coil has inductance, so its reactance $\omega L$ grows with frequency. In a voltmeter that means less current, so it reads **low** at high frequency. Eddy currents in nearby metal parts make it worse. Cure: a small **capacitor across part of the series resistance**. Its lead cancels the coil's lag.
+
+### Up to what frequency is it safe?
+
+Here two numbers are in use, and you should know both.
+
+- Ordinary books say that an uncompensated moving-iron meter is good only at power frequencies, up to about **125 Hz**.
+- With the capacitor compensation above, the range goes up to a few kHz. APSC asked this in the UTO 2025 paper with the options 1000 Hz, 5 kHz, 1500 Hz and 2000 Hz, and its official key says **5 kHz**.
+
+So if 125 Hz is among the options, the question means the plain meter. If the options are in kilohertz, as in that paper, follow the key: 5 kHz.
+
 ```remember
-- **Hysteresis** in the iron: on dc the reading is **higher for descending** values than for ascending values (the iron keeps some magnetism). Cure: nickel-iron alloy with a narrow hysteresis loop.
-- **Stray magnetic fields** (the instrument's own field is weak): cure with a magnetic shield.
-- **Frequency error**: the coil's reactance rises with frequency, so an MI **voltmeter** reads low at high frequency (cure: a capacitor across part of the series resistance). Eddy currents also cause frequency error.
-- **Temperature**: the coil and spring change; swamping resistance (manganin) helps in voltmeters.
-- **Power consumption** is higher than PMMC; for a low-range **voltmeter** it is high, because a strong field (many ampere-turns) is needed whatever the range.
-- **Self-heating**: the coil heats up, its resistance rises, the current falls and the meter reads low.
+- **Hysteresis** (dc): reads **higher for descending** values. Cure: nickel-iron alloy.
+- **Stray field**: iron shield. **Self-heating**: a voltmeter reads low.
+- **Frequency**: $\omega L$ and eddy currents make a voltmeter read low; cure is a capacitor across part of the series resistance. Limit: about 125 Hz without compensation (books); **5 kHz** in the APSC UTO 2025 key.
+- More power taken than a PMMC, most of all in a **low-range voltmeter**.
 ```
 
 ```example Worked example 5: self-heating error
@@ -122,11 +165,22 @@ $\dfrac{2500}{2549} \approx 1 - 0.0192 = 0.981$
 :::answer $\ans{\text{reads about } 1.9\%\ \text{low}\ (\approx -1.9\%)}$
 ```
 
+## PMMC and moving iron side by side
+
+| | PMMC | Moving iron | Why |
+|---|---|---|---|
+| What makes the field | permanent magnet | the current itself | |
+| Torque | $\propto I$ | $\propto I^2$ | in MI the current does both jobs |
+| Works on | dc only | dc and ac | $I^2$ is never negative |
+| Reads | average | rms | the pointer averages $i$ or $i^2$ |
+| Scale | uniform | crowded at the start | $\theta \propto I$ or $I^2$ |
+| Damping | eddy current | air friction | strong field or weak field |
+
 ## How the exam asks it
 
-- $T_d = \frac12 I^2\,dL/d\theta$; works on ac and dc; reads rms; non-uniform scale.
-- Attraction and repulsion (radial vane: most sensitive, most linear) types; air-friction damping.
-- rms of dc + sines: $\sqrt{I_0^2 + \sum I_m^2/2}$.
-- Errors: hysteresis (higher on the way down), stray fields, frequency, temperature, self-heating.
+- $T_d = \frac12 I^2\,dL/d\theta$. Current doubled, force four times.
+- dc and ac; reads rms; scale crowded at the start; air damping.
+- $18 + 10\sin\omega t + 7\sin2\omega t$: PMMC 18 A, MI about 20 A.
+- Reads higher for descending values. Radial vane repulsion type: most sensitive, most linear.
 
 **Typical GATE-style question:** The scale of a moving-iron meter is (A) uniform (B) cramped at the start (square law) (C) logarithmic (D) cramped at the end. Answer: (B)

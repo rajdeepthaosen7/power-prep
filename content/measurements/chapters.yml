@@ -26,12 +26,13 @@ chapters:
   - slug: bridges-potentiometers
     dir: 02-bridges-potentiometers
     topics:
-      - {slug: me2-dc-bridges, name: "DC bridges: Wheatstone and Kelvin", note: 01-dc-bridges.md}
+      - {slug: me2-dc-bridges, name: "DC bridges and the megger: low, medium and high resistance", note: 01-dc-bridges.md}
       - {slug: me2-ac-bridges, name: "AC bridges: which bridge measures what", note: 02-ac-bridges.md}
       - {slug: me2-potentiometer, name: "Potentiometers", note: 03-potentiometer.md}
+      - {slug: me2-chapter-summary, name: "Chapter 2 at a glance", note: 04-chapter-summary.md}
     name: Bridges and potentiometers
     sort: 2
-    description: Wheatstone bridge and its sensitivity, Kelvin double bridge; ac bridges (Maxwell, Hay, Anderson, Schering, Wien, Owen, Heaviside-Campbell) and their balance; loss angle and tan delta; dc and ac potentiometers.
+    description: Wheatstone bridge and its sensitivity, Kelvin double bridge; guard ring and megger; ac bridges (Maxwell, Hay, Anderson, Schering, Wien, Owen, Heaviside-Campbell) and their balance; loss angle and tan delta; dc and ac potentiometers.
     legacy_topics: [dc-bridges-wheatstone-sensitivity-272, wheatstone-bridge-balance-sensitivity-365, ac-bridge-balance-condition-5,
                     ac-bridges-which-bridge-measures-what-4, capacitor-loss-tan-delta-230, dc-potentiometer-1]
 
@@ -43,9 +44,11 @@ chapters:
       - {slug: me3-wattmeter-errors, name: "Wattmeter connections, errors, LPF wattmeter, calibration", note: 02-wattmeter-errors.md}
       - {slug: me3-three-phase, name: "Three-phase power: Blondel and the two-wattmeter method", note: 03-three-phase.md}
       - {slug: me3-energy-meter, name: "Induction energy meter", note: 04-energy-meter.md}
+      - {slug: me3-pf-meter, name: "Power factor meter, three voltmeters, frequency", note: 05-pf-meter.md}
+      - {slug: me3-chapter-summary, name: "Chapter 3 at a glance", note: 06-chapter-summary.md}
     name: Measurement of power and energy
     sort: 3
-    description: Dynamometer wattmeter, its connections and errors, low power factor wattmeter; one, two and three wattmeter methods; three-voltmeter method; induction energy meter, meter constant, creeping, calibration and phantom loading.
+    description: Dynamometer wattmeter, its connections and errors, low power factor wattmeter; one, two and three wattmeter methods; three-voltmeter method; induction energy meter, meter constant, creeping, calibration and phantom loading; power factor meter and frequency meters.
     legacy_topics: [power-measurement-blondel-two-wattmeter-120, wattmeter-connections-errors-86, wattmeter-calibration-phantom-loading-2,
                     three-voltmeter-method-238, energy-meter-constant-rev-kwh-3]
 
@@ -54,6 +57,7 @@ chapters:
     topics:
       - {slug: me4-ct, name: "Current transformer", note: 01-current-transformer.md}
       - {slug: me4-pt, name: "Potential transformer", note: 02-potential-transformer.md}
+      - {slug: me4-chapter-summary, name: "Chapter 4 at a glance", note: 03-chapter-summary.md}
     name: Instrument transformers
     sort: 4
     description: Current and potential transformers, ratio and phase angle errors, burden, why a CT secondary must never be opened.
@@ -64,6 +68,7 @@ chapters:
     topics:
       - {slug: me5-cro, name: "Cathode ray oscilloscope", note: 01-cro.md}
       - {slug: me5-digital, name: "Digital instruments", note: 02-digital-instruments.md}
+      - {slug: me5-chapter-summary, name: "Chapter 5 at a glance", note: 03-chapter-summary.md}
     name: CRO and digital instruments
     sort: 5
     description: Cathode ray oscilloscope, time base and triggering, Lissajous figures, probes; digital voltmeters, resolution and counts, frequency and period counters.
@@ -73,6 +78,7 @@ chapters:
     dir: 06-transducers
     topics:
       - {slug: me6-transducers, name: "Transducers", note: 01-transducers.md}
+      - {slug: me6-chapter-summary, name: "Chapter 6 at a glance", note: 02-chapter-summary.md}
     name: Transducers
     sort: 6
     description: Strain gauge and gauge factor, LVDT, thermistor, thermocouple and RTD, transducer bridges.
