@@ -2410,19 +2410,99 @@ BCD: 0000 to 1001 valid, 1010 to 1111 invalid (six states). When adding BCD numb
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The binary equivalent of hexadecimal number 4FAD is', 'The binary equivalent of hexadecimal number 4FAD is
-', '**Idea used:** each hex digit is 4 bits (see *Number systems and codes → Conversions*).
+', '**Answer: (C) 0100 1111 1010 1101.**
 
-$4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
+### The idea
+We count in tens because we have ten fingers. A computer has only two "fingers": 0 and 1. So a number in a computer is a long row of 0s and 1s, and that is hard for people to read.
 
-**Answer: (C).** *(Our solution; APSC key not in the dump.)*
+Engineers found a neat way out. Take the bits **four at a time**. Four bits can make $2^4 = 16$ different patterns. So give each pattern one symbol. We have ten digits, 0 to 9, and for the other six we borrow letters:
+
+| Symbol | Value | Bits |
+|---|---|---|
+| A | 10 | 1010 |
+| B | 11 | 1011 |
+| C | 12 | 1100 |
+| D | 13 | 1101 |
+| E | 14 | 1110 |
+| F | 15 | 1111 |
+
+This is the **hexadecimal** system (hexa = 6, deci = 10). So hex is only a **short way of writing binary**. One hex digit is always exactly four bits.
+
+```formula
+Place values of the four bits: **8, 4, 2, 1**
+
+1 hex digit = 4 bits, 1 octal digit = 3 bits
+```
+
+### This question, step by step
+Change each digit alone. Do not go through decimal.
+
+1. **4** $= 4$ → 0100
+2. **F** $= 15 = 8 + 4 + 2 + 1$ → 1111
+3. **A** $= 10 = 8 + 2$ → 1010
+4. **D** $= 13 = 8 + 4 + 1$ → 1101
+
+Write them in the same order: **0100 1111 1010 1101**. Option **(C)**.
+
+![Each hex digit opens into four bits](fig:sol-aegcl-2023-64)
+
+**Fast way in the exam:** look at the **last** digit first. D must be 1101. That removes (A) and (B), which end in 1100. Then the third digit A must be 1010. That removes (D), which has 0010.
+
+### Why not the others
+- **(A), (B)** end in 1100, which is C, not D.
+- **(D)** has 1110 (E) and 0010 (2) in the middle.
+
+```remember
+A = 1010, C = 1100, F = 1111. The others are one step away: B is A + 1, D is C + 1, E is F − 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The binary equivalent of hexadecimal number 4FAD is'), stem_md = 'The binary equivalent of hexadecimal number 4FAD is
-', solution_md = '**Idea used:** each hex digit is 4 bits (see *Number systems and codes → Conversions*).
+', solution_md = '**Answer: (C) 0100 1111 1010 1101.**
 
-$4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
+### The idea
+We count in tens because we have ten fingers. A computer has only two "fingers": 0 and 1. So a number in a computer is a long row of 0s and 1s, and that is hard for people to read.
 
-**Answer: (C).** *(Our solution; APSC key not in the dump.)*
+Engineers found a neat way out. Take the bits **four at a time**. Four bits can make $2^4 = 16$ different patterns. So give each pattern one symbol. We have ten digits, 0 to 9, and for the other six we borrow letters:
+
+| Symbol | Value | Bits |
+|---|---|---|
+| A | 10 | 1010 |
+| B | 11 | 1011 |
+| C | 12 | 1100 |
+| D | 13 | 1101 |
+| E | 14 | 1110 |
+| F | 15 | 1111 |
+
+This is the **hexadecimal** system (hexa = 6, deci = 10). So hex is only a **short way of writing binary**. One hex digit is always exactly four bits.
+
+```formula
+Place values of the four bits: **8, 4, 2, 1**
+
+1 hex digit = 4 bits, 1 octal digit = 3 bits
+```
+
+### This question, step by step
+Change each digit alone. Do not go through decimal.
+
+1. **4** $= 4$ → 0100
+2. **F** $= 15 = 8 + 4 + 2 + 1$ → 1111
+3. **A** $= 10 = 8 + 2$ → 1010
+4. **D** $= 13 = 8 + 4 + 1$ → 1101
+
+Write them in the same order: **0100 1111 1010 1101**. Option **(C)**.
+
+![Each hex digit opens into four bits](fig:sol-aegcl-2023-64)
+
+**Fast way in the exam:** look at the **last** digit first. D must be 1101. That removes (A) and (B), which end in 1100. Then the third digit A must be 1010. That removes (D), which has 0010.
+
+### Why not the others
+- **(A), (B)** end in 1100, which is C, not D.
+- **(D)** has 1110 (E) and 0010 (2) in the middle.
+
+```remember
+A = 1010, C = 1100, F = 1111. The others are one step away: B is A + 1, D is C + 1, E is F − 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '64', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2433,6 +2513,74 @@ $4 = 0100$, $F = 1111$, $A = 1010$, $D = 1101$.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0100 1111 1010 1101', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0100 1110 0010 1101', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-64', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<rect x="46.0" y="15.0" width="44.0" height="40.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="68.0" y="36.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">4</text>
+<text x="98.0" y="26.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor"></text>
+<line x1="68.0" y1="58.0" x2="68.0" y2="77.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="68.0,86.0 64.0,77.0 72.0,77.0" fill="#8a8f98"/>
+<rect x="24.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.05"/>
+<text x="35.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="35.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">8</text>
+<rect x="46.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="57.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="57.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">4</text>
+<rect x="68.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.05"/>
+<text x="79.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="79.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">2</text>
+<rect x="90.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.05"/>
+<text x="101.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="101.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<rect x="147.0" y="15.0" width="44.0" height="40.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="169.0" y="36.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">F</text>
+<text x="199.0" y="26.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">= 15</text>
+<line x1="169.0" y1="58.0" x2="169.0" y2="77.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="169.0,86.0 164.9,77.0 173.1,77.0" fill="#8a8f98"/>
+<rect x="125.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="136.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="136.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">8</text>
+<rect x="147.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="158.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="158.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">4</text>
+<rect x="169.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="180.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="180.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">2</text>
+<rect x="191.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="202.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="202.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<rect x="248.0" y="15.0" width="44.0" height="40.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="270.0" y="36.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">A</text>
+<text x="300.0" y="26.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">= 10</text>
+<line x1="270.0" y1="58.0" x2="270.0" y2="77.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="270.0,86.0 265.9,77.0 274.1,77.0" fill="#8a8f98"/>
+<rect x="226.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="237.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="237.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">8</text>
+<rect x="248.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.05"/>
+<text x="259.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="259.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">4</text>
+<rect x="270.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="281.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="281.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">2</text>
+<rect x="292.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.05"/>
+<text x="303.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="303.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<rect x="349.0" y="15.0" width="44.0" height="40.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="371.0" y="36.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">D</text>
+<text x="401.0" y="26.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">= 13</text>
+<line x1="371.0" y1="58.0" x2="371.0" y2="77.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="371.0,86.0 366.9,77.0 375.1,77.0" fill="#8a8f98"/>
+<rect x="327.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="338.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="338.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">8</text>
+<rect x="349.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="360.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="360.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">4</text>
+<rect x="371.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.05"/>
+<text x="382.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="382.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">2</text>
+<rect x="393.0" y="90.0" width="22.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="404.0" y="104.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="404.0" y="132.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<text x="220.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">place values 8, 4, 2, 1 in every group</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-number-systems');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -3097,39 +3245,97 @@ $\bar 1 = 0$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Boolean expression $Y = (A + B)(A + C)$ is equivalent to', 'The Boolean expression $Y = (A + B)(A + C)$ is equivalent to
-', '**Idea used:** the second distributive law $A + BC = (A + B)(A + C)$ (see *Boolean algebra → Laws of Boolean algebra*).
+', '**Answer: (C) $A + BC$.**
 
-```example Working
-:::given $(A + B)(A + C)$
-:::find simplest form
-:::step Multiply out.
-$AA + AC + AB + BC$
-:::step $AA = A$.
-$A + AC + AB + BC$
-:::step $A + AC + AB = A$ (absorption).
-$A + BC$
-:::answer $\ans{A + BC}$
+### The idea
+In logic every letter is only 0 or 1. The sign "+" means **OR**, and writing letters side by side means **AND**.
+
+Most rules look like ordinary algebra, but a few are new, because a thing said twice is still the same thing:
+
+```formula
+$A\cdot A = A$ (not $A^2$)
+
+$A + A = A$ (not $2A$)
+
+$1 + A = 1$
+
+$A + AB = A$ (**absorption**)
 ```
 
-**Answer: (C).** *(Our solution; APSC key not in the dump.)*
+Why is $A + AB = A$? Take $A$ out: $A(1 + B) = A\cdot1 = A$. In words: "I will come if it is Sunday, or if it is Sunday and sunny." The second part adds nothing.
+
+### This question, step by step
+Multiply the brackets as usual, then clean up.
+
+1. $(A + B)(A + C) = AA + AC + AB + BC$
+2. $AA = A$, so $Y = A + AC + AB + BC$.
+3. $A$ swallows $AC$ and $AB$: $A + AC + AB = A$.
+4. $Y = A + BC$. Option **(C)**.
+
+![A alone is enough. Without A, both B and C are needed](fig:sol-aegcl-2023-65)
+
+**Sense check without algebra:** the expression says "(A or B) and (A or C)". If $A$ is there, both brackets are true. If $A$ is not there, we need $B$ for the first and $C$ for the second. So: "$A$, or both $B$ and $C$".
+
+### Why not the others
+Test with one row of values. Take $A = 1$, $B = C = 0$. Then $Y = 1\cdot1 = 1$.
+- **(B) $AC + B$** gives 0 ✗
+- **(D) $ABC$** gives 0 ✗
+
+Now take $A = 0$, $B = 0$, $C = 1$. Then $Y = 0\cdot1 = 0$.
+- **(A) $AB + C$** gives 1 ✗
+
+Two rows are enough to remove three options. This works for every "is equivalent to" question.
+
+```remember
+$(A + B)(A + C) = A + BC$: the **common** letter stays alone, the other two are multiplied.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Boolean expression $Y = (A + B)(A + C)$ is equivalent to'), stem_md = 'The Boolean expression $Y = (A + B)(A + C)$ is equivalent to
-', solution_md = '**Idea used:** the second distributive law $A + BC = (A + B)(A + C)$ (see *Boolean algebra → Laws of Boolean algebra*).
+', solution_md = '**Answer: (C) $A + BC$.**
 
-```example Working
-:::given $(A + B)(A + C)$
-:::find simplest form
-:::step Multiply out.
-$AA + AC + AB + BC$
-:::step $AA = A$.
-$A + AC + AB + BC$
-:::step $A + AC + AB = A$ (absorption).
-$A + BC$
-:::answer $\ans{A + BC}$
+### The idea
+In logic every letter is only 0 or 1. The sign "+" means **OR**, and writing letters side by side means **AND**.
+
+Most rules look like ordinary algebra, but a few are new, because a thing said twice is still the same thing:
+
+```formula
+$A\cdot A = A$ (not $A^2$)
+
+$A + A = A$ (not $2A$)
+
+$1 + A = 1$
+
+$A + AB = A$ (**absorption**)
 ```
 
-**Answer: (C).** *(Our solution; APSC key not in the dump.)*
+Why is $A + AB = A$? Take $A$ out: $A(1 + B) = A\cdot1 = A$. In words: "I will come if it is Sunday, or if it is Sunday and sunny." The second part adds nothing.
+
+### This question, step by step
+Multiply the brackets as usual, then clean up.
+
+1. $(A + B)(A + C) = AA + AC + AB + BC$
+2. $AA = A$, so $Y = A + AC + AB + BC$.
+3. $A$ swallows $AC$ and $AB$: $A + AC + AB = A$.
+4. $Y = A + BC$. Option **(C)**.
+
+![A alone is enough. Without A, both B and C are needed](fig:sol-aegcl-2023-65)
+
+**Sense check without algebra:** the expression says "(A or B) and (A or C)". If $A$ is there, both brackets are true. If $A$ is not there, we need $B$ for the first and $C$ for the second. So: "$A$, or both $B$ and $C$".
+
+### Why not the others
+Test with one row of values. Take $A = 1$, $B = C = 0$. Then $Y = 1\cdot1 = 1$.
+- **(B) $AC + B$** gives 0 ✗
+- **(D) $ABC$** gives 0 ✗
+
+Now take $A = 0$, $B = 0$, $C = 1$. Then $Y = 0\cdot1 = 0$.
+- **(A) $AB + C$** gives 1 ✗
+
+Two rows are enough to remove three options. This works for every "is equivalent to" question.
+
+```remember
+$(A + B)(A + C) = A + BC$: the **common** letter stays alone, the other two are multiplied.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '65', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3140,6 +3346,27 @@ $A + BC$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$A + BC$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$ABC$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-65', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<circle cx="35.0" cy="80.0" r="4" fill="currentColor"/>
+<circle cx="405.0" cy="80.0" r="4" fill="currentColor"/>
+<line x1="35.0" y1="80.0" x2="90.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="350.0" y1="80.0" x2="405.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="90.0" y1="40.0" x2="90.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<line x1="350.0" y1="40.0" x2="350.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<line x1="90.0" y1="40.0" x2="195.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<line x1="245.0" y1="40.0" x2="350.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<rect x="195.0" y="24.0" width="50.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="220.0" y="40.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">A</text>
+<line x1="90.0" y1="120.0" x2="130.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<rect x="130.0" y="104.0" width="50.0" height="32.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="155.0" y="120.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">B</text>
+<line x1="180.0" y1="120.0" x2="260.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<rect x="260.0" y="104.0" width="50.0" height="32.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="285.0" y="120.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">C</text>
+<line x1="310.0" y1="120.0" x2="350.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="220.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two roads: through A alone, or through both B and C</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-boolean-algebra');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -3155,35 +3382,115 @@ $A + BC$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The simplified form of the Boolean expression $Y = (\bar A\cdot BC + D)(\bar A\cdot D + \bar B\cdot\bar C)$ can be written as', 'The simplified form of the Boolean expression $Y = (\bar A\cdot BC + D)(\bar A\cdot D + \bar B\cdot\bar C)$ can be written as
-', '**Idea used:** multiply out, drop terms with $X\bar X$, then absorb (see *Boolean algebra → Laws of Boolean algebra*, Worked example 2, which is this expression).
+', '**Answer: (A) $\bar A\cdot D + \bar B\cdot\bar C\cdot D$.**
 
-```example Working
-:::given $(\bar ABC + D)(\bar AD + \bar B\bar C)$
-:::find simplest form
-:::step The four products.
-$\bar ABCD + 0 + \bar AD + \bar B\bar CD$
-:::step $\bar ABCD$ is inside $\bar AD$.
-$\bar AD + \bar B\bar CD$
-:::answer $\ans{\bar AD + \bar B\bar CD}$
+### The idea
+"Simplify" means: write the same logic with fewer letters, so that it needs fewer gates. We need three small rules.
+
+```formula
+$X\cdot X = X$
+
+$X\cdot\bar X = 0$ (a thing and its opposite cannot both be true)
+
+$X + XY = X$ (absorption: the longer term adds nothing)
 ```
 
-**Answer: (A).** *(Our solution; GATE 2004 key not in the dump. APGCL 2023 Q77 copied this question with the same options.)*
+### This question, step by step
+$$Y = (\bar ABC + D)(\bar AD + \bar B\bar C)$$
+
+Multiply each term of the first bracket with each term of the second. There are four products.
+
+| Product | Result |
+|---|---|
+| $\bar ABC\cdot\bar AD$ | $\bar ABCD$ |
+| $\bar ABC\cdot\bar B\bar C$ | 0, because $B\cdot\bar B = 0$ |
+| $D\cdot\bar AD$ | $\bar AD$ |
+| $D\cdot\bar B\bar C$ | $\bar B\bar CD$ |
+
+So $Y = \bar ABCD + \bar AD + \bar B\bar CD$.
+
+Now look for a short term hidden inside a longer one. $\bar AD$ is inside $\bar ABCD$, so the long one is swallowed:
+
+$$Y = \bar AD + \bar B\bar CD$$
+
+Option **(A)**.
+
+![The function on a Karnaugh map: every 1 lies where D = 1](fig:sol-gate-2004-66)
+
+The map shows the same thing. One group of four is $\bar AD$, one group of two is $\bar B\bar CD$.
+
+### A trick for the exam
+Put $D = 0$ in the question. First bracket $= \bar ABC$, second $= \bar B\bar C$. Their product is 0. So **$Y$ is always 0 when $D = 0$**. Now check the options with $D = 0$:
+
+- **(C)** $(\bar A + 0)(\bar BC + 1) = \bar A$, not always 0 ✗
+- **(D)** $A + BC$, not 0 ✗
+
+Left are (A) and (B). Put $A = 0$, $B = 0$, $C = 1$, $D = 1$: $Y = (0 + 1)(1 + 0) = 1$. (B) gives $0 + 0 = 0$ ✗. So **(A)**.
+
+### Why not the others
+(B), (C) and (D) all fail with one well-chosen row. You do not need the full truth table.
+
+```remember
+Multiply out → drop $X\bar X$ → swallow the longer terms. Or test the options with $D = 0$ and one more row.
+```
+
+**Asked before (APSC):** APGCL 2023 Q77, the same question from GATE 2004.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2004-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The simplified form of the Boolean expression $Y = (\bar A\cdot BC + D)(\bar A\cdot D + \bar B\cdot\bar C)$ can be written as'), stem_md = 'The simplified form of the Boolean expression $Y = (\bar A\cdot BC + D)(\bar A\cdot D + \bar B\cdot\bar C)$ can be written as
-', solution_md = '**Idea used:** multiply out, drop terms with $X\bar X$, then absorb (see *Boolean algebra → Laws of Boolean algebra*, Worked example 2, which is this expression).
+', solution_md = '**Answer: (A) $\bar A\cdot D + \bar B\cdot\bar C\cdot D$.**
 
-```example Working
-:::given $(\bar ABC + D)(\bar AD + \bar B\bar C)$
-:::find simplest form
-:::step The four products.
-$\bar ABCD + 0 + \bar AD + \bar B\bar CD$
-:::step $\bar ABCD$ is inside $\bar AD$.
-$\bar AD + \bar B\bar CD$
-:::answer $\ans{\bar AD + \bar B\bar CD}$
+### The idea
+"Simplify" means: write the same logic with fewer letters, so that it needs fewer gates. We need three small rules.
+
+```formula
+$X\cdot X = X$
+
+$X\cdot\bar X = 0$ (a thing and its opposite cannot both be true)
+
+$X + XY = X$ (absorption: the longer term adds nothing)
 ```
 
-**Answer: (A).** *(Our solution; GATE 2004 key not in the dump. APGCL 2023 Q77 copied this question with the same options.)*
+### This question, step by step
+$$Y = (\bar ABC + D)(\bar AD + \bar B\bar C)$$
+
+Multiply each term of the first bracket with each term of the second. There are four products.
+
+| Product | Result |
+|---|---|
+| $\bar ABC\cdot\bar AD$ | $\bar ABCD$ |
+| $\bar ABC\cdot\bar B\bar C$ | 0, because $B\cdot\bar B = 0$ |
+| $D\cdot\bar AD$ | $\bar AD$ |
+| $D\cdot\bar B\bar C$ | $\bar B\bar CD$ |
+
+So $Y = \bar ABCD + \bar AD + \bar B\bar CD$.
+
+Now look for a short term hidden inside a longer one. $\bar AD$ is inside $\bar ABCD$, so the long one is swallowed:
+
+$$Y = \bar AD + \bar B\bar CD$$
+
+Option **(A)**.
+
+![The function on a Karnaugh map: every 1 lies where D = 1](fig:sol-gate-2004-66)
+
+The map shows the same thing. One group of four is $\bar AD$, one group of two is $\bar B\bar CD$.
+
+### A trick for the exam
+Put $D = 0$ in the question. First bracket $= \bar ABC$, second $= \bar B\bar C$. Their product is 0. So **$Y$ is always 0 when $D = 0$**. Now check the options with $D = 0$:
+
+- **(C)** $(\bar A + 0)(\bar BC + 1) = \bar A$, not always 0 ✗
+- **(D)** $A + BC$, not 0 ✗
+
+Left are (A) and (B). Put $A = 0$, $B = 0$, $C = 1$, $D = 1$: $Y = (0 + 1)(1 + 0) = 1$. (B) gives $0 + 0 = 0$ ✗. So **(A)**.
+
+### Why not the others
+(B), (C) and (D) all fail with one well-chosen row. You do not need the full truth table.
+
+```remember
+Multiply out → drop $X\bar X$ → swallow the longer terms. Or test the options with $D = 0$ and one more row.
+```
+
+**Asked before (APSC):** APGCL 2023 Q77, the same question from GATE 2004.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2004-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '66', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3195,6 +3502,59 @@ $\bar AD + \bar B\bar CD$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(\bar A + D)(\bar B\cdot C + \bar D)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$A\cdot\bar D + BC\cdot\bar D$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2004-66', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 250">
+<text x="83.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">AB</text>
+<text x="187.0" y="19.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">CD</text>
+<text x="118.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">00</text>
+<text x="164.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">01</text>
+<text x="210.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">11</text>
+<text x="256.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">10</text>
+<text x="85.0" y="73.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">00</text>
+<polyline points="95.0,55.0 141.0,55.0 141.0,91.0 95.0,91.0 95.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="118.0" y="73.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="141.0,55.0 187.0,55.0 187.0,91.0 141.0,91.0 141.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="164.0" y="73.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="187.0,55.0 233.0,55.0 233.0,91.0 187.0,91.0 187.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="73.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="233.0,55.0 279.0,55.0 279.0,91.0 233.0,91.0 233.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="256.0" y="73.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<text x="85.0" y="109.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">01</text>
+<polyline points="95.0,91.0 141.0,91.0 141.0,127.0 95.0,127.0 95.0,91.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="118.0" y="109.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="141.0,91.0 187.0,91.0 187.0,127.0 141.0,127.0 141.0,91.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="164.0" y="109.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="187.0,91.0 233.0,91.0 233.0,127.0 187.0,127.0 187.0,91.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="109.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="233.0,91.0 279.0,91.0 279.0,127.0 233.0,127.0 233.0,91.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="256.0" y="109.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<text x="85.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">11</text>
+<polyline points="95.0,127.0 141.0,127.0 141.0,163.0 95.0,163.0 95.0,127.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="118.0" y="145.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="141.0,127.0 187.0,127.0 187.0,163.0 141.0,163.0 141.0,127.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="164.0" y="145.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="187.0,127.0 233.0,127.0 233.0,163.0 187.0,163.0 187.0,127.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="145.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="233.0,127.0 279.0,127.0 279.0,163.0 233.0,163.0 233.0,127.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="256.0" y="145.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<text x="85.0" y="181.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">10</text>
+<polyline points="95.0,163.0 141.0,163.0 141.0,199.0 95.0,199.0 95.0,163.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="118.0" y="181.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="141.0,163.0 187.0,163.0 187.0,199.0 141.0,199.0 141.0,163.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="164.0" y="181.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="187.0,163.0 233.0,163.0 233.0,199.0 187.0,199.0 187.0,163.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="181.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="233.0,163.0 279.0,163.0 279.0,199.0 233.0,199.0 233.0,163.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="256.0" y="181.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<rect x="145.0" y="59.0" width="84.0" height="64.0" rx="10" stroke="#2f6bff" stroke-width="2.6" fill="none"/>
+<path d="M150 50 V84 Q150 88 154 88 H174 Q178 88 178 84 V50" fill="none" stroke="#d9822b" stroke-width="2.6"/>
+<path d="M150 204 V170 Q150 166 154 166 H174 Q178 166 178 170 V204" fill="none" stroke="#d9822b" stroke-width="2.6"/>
+<text x="300.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue group of 4:</text>
+<text x="300.0" y="107.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">A = 0, D = 1</text>
+<text x="300.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">orange group of 2:</text>
+<text x="300.0" y="167.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">B = 0, C = 0, D = 1</text>
+<text x="220.0" y="235.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">top and bottom rows are neighbours</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-boolean-algebra');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -3518,15 +3878,101 @@ Check $P = 0, Q = 0, S = 0$: original $\bar P\bar Q = 1$; answer $0 + 1 = 1$. �
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are', 'In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are
-', '**Idea used:** see *Karnaugh maps → The Karnaugh map*, Worked example 1, which is this function. Pairs 2, 3 and 4, 5 give $\bar XY$ and $X\bar Y$; the single minterms in (B)–(D) are not prime (they can grow).
+', '**Answer: (A) $\bar XY$, $X\bar Y$.**
 
-**Answer: (A).** *(Official GATE 2012 key. APGCL 2023 Q79 copied this question word for word.)*
+### The idea
+$\sum(2, 3, 4, 5)$ is a short way to say: "the output is 1 for the input numbers 2, 3, 4 and 5, and 0 for the rest". The inputs $X$, $Y$, $Z$ are the three bits of the number.
+
+| Number | X Y Z |
+|---|---|
+| 2 | 0 1 0 |
+| 3 | 0 1 1 |
+| 4 | 1 0 0 |
+| 5 | 1 0 1 |
+
+Look at 2 and 3. They differ only in $Z$. So $Z$ does not matter there: "0 1 anything", that is $\bar XY$. Two terms melt into one with one letter less.
+
+$$\bar XY\bar Z + \bar XYZ = \bar XY(\bar Z + Z) = \bar XY$$
+
+An **implicant** is any such group of 1s. A **prime implicant** is a group that **cannot be made any bigger**.
+
+### Karnaugh map
+A Karnaugh map is the truth table drawn so that neighbours differ in only one bit. So terms that can be joined lie side by side, and the eye finds them.
+
+![The map of the function with its two groups](fig:sol-gate-2012-7)
+
+```formula
+Groups must have 1, 2, 4, 8... cells.
+
+A group of 2 drops one letter, a group of 4 drops two.
+```
+
+### This question, step by step
+1. Mark the 1s: 2, 3, 4, 5.
+2. 2 and 3 are neighbours → $\bar XY$.
+3. 4 and 5 are neighbours → $X\bar Y$.
+4. Can the pairs grow to a group of four? 2 and 3 stand in one row, 4 and 5 in the other row but in the **other** columns. No.
+5. So the prime implicants are $\bar XY$ and $X\bar Y$. Option **(A)**.
+
+(Together: $f = \bar XY + X\bar Y = X \oplus Y$, the XOR of $X$ and $Y$.)
+
+### Why not the others
+All the other options give the right function, but they contain single cells such as $X\bar Y\bar Z$. A single cell that has a neighbour can still grow, so it is **not prime**. This is the trap: the question asks for the prime ones, not for any correct sum.
+
+```remember
+**Prime** = cannot grow. If a listed term can be joined with a neighbour, the option is wrong.
+```
+
+**Asked before (APSC):** APGCL 2023 Q79, word for word from GATE 2012.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are'), stem_md = 'In the sum of products function $f(X, Y, Z) = \sum(2, 3, 4, 5)$, the prime implicants are
-', solution_md = '**Idea used:** see *Karnaugh maps → The Karnaugh map*, Worked example 1, which is this function. Pairs 2, 3 and 4, 5 give $\bar XY$ and $X\bar Y$; the single minterms in (B)–(D) are not prime (they can grow).
+', solution_md = '**Answer: (A) $\bar XY$, $X\bar Y$.**
 
-**Answer: (A).** *(Official GATE 2012 key. APGCL 2023 Q79 copied this question word for word.)*
+### The idea
+$\sum(2, 3, 4, 5)$ is a short way to say: "the output is 1 for the input numbers 2, 3, 4 and 5, and 0 for the rest". The inputs $X$, $Y$, $Z$ are the three bits of the number.
+
+| Number | X Y Z |
+|---|---|
+| 2 | 0 1 0 |
+| 3 | 0 1 1 |
+| 4 | 1 0 0 |
+| 5 | 1 0 1 |
+
+Look at 2 and 3. They differ only in $Z$. So $Z$ does not matter there: "0 1 anything", that is $\bar XY$. Two terms melt into one with one letter less.
+
+$$\bar XY\bar Z + \bar XYZ = \bar XY(\bar Z + Z) = \bar XY$$
+
+An **implicant** is any such group of 1s. A **prime implicant** is a group that **cannot be made any bigger**.
+
+### Karnaugh map
+A Karnaugh map is the truth table drawn so that neighbours differ in only one bit. So terms that can be joined lie side by side, and the eye finds them.
+
+![The map of the function with its two groups](fig:sol-gate-2012-7)
+
+```formula
+Groups must have 1, 2, 4, 8... cells.
+
+A group of 2 drops one letter, a group of 4 drops two.
+```
+
+### This question, step by step
+1. Mark the 1s: 2, 3, 4, 5.
+2. 2 and 3 are neighbours → $\bar XY$.
+3. 4 and 5 are neighbours → $X\bar Y$.
+4. Can the pairs grow to a group of four? 2 and 3 stand in one row, 4 and 5 in the other row but in the **other** columns. No.
+5. So the prime implicants are $\bar XY$ and $X\bar Y$. Option **(A)**.
+
+(Together: $f = \bar XY + X\bar Y = X \oplus Y$, the XOR of $X$ and $Y$.)
+
+### Why not the others
+All the other options give the right function, but they contain single cells such as $X\bar Y\bar Z$. A single cell that has a neighbour can still grow, so it is **not prime**. This is the trap: the question asks for the prime ones, not for any correct sum.
+
+```remember
+**Prime** = cannot grow. If a listed term can be joined with a neighbour, the option is wrong.
+```
+
+**Asked before (APSC):** APGCL 2023 Q79, word for word from GATE 2012.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3538,6 +3984,40 @@ Check $P = 0, Q = 0, S = 0$: original $\bar P\bar Q = 1$; answer $0 + 1 = 1$. �
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\bar XY\bar Z,\ \bar XYZ,\ X\bar Y$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\bar XY\bar Z,\ \bar XYZ,\ X\bar Y\bar Z,\ X\bar YZ$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-7', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<text x="68.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">X</text>
+<text x="184.0" y="19.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">YZ</text>
+<text x="106.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">00</text>
+<text x="158.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">01</text>
+<text x="210.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">11</text>
+<text x="262.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">10</text>
+<text x="70.0" y="75.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0</text>
+<polyline points="80.0,55.0 132.0,55.0 132.0,95.0 80.0,95.0 80.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="106.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="132.0,55.0 184.0,55.0 184.0,95.0 132.0,95.0 132.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="158.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="184.0,55.0 236.0,55.0 236.0,95.0 184.0,95.0 184.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="236.0,55.0 288.0,55.0 288.0,95.0 236.0,95.0 236.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="262.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="70.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">1</text>
+<polyline points="80.0,95.0 132.0,95.0 132.0,135.0 80.0,135.0 80.0,95.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="106.0" y="115.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="132.0,95.0 184.0,95.0 184.0,135.0 132.0,135.0 132.0,95.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="158.0" y="115.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="184.0,95.0 236.0,95.0 236.0,135.0 184.0,135.0 184.0,95.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="115.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="236.0,95.0 288.0,95.0 288.0,135.0 236.0,135.0 236.0,95.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="262.0" y="115.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<rect x="188.0" y="60.0" width="96.0" height="30.0" rx="12" stroke="#2f6bff" stroke-width="2.6" fill="none"/>
+<rect x="84.0" y="100.0" width="96.0" height="30.0" rx="12" stroke="#d9822b" stroke-width="2.6" fill="none"/>
+<text x="302.0" y="68.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">cells 3 and 2:</text>
+<text x="302.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">X = 0, Y = 1</text>
+<text x="302.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">cells 4 and 5:</text>
+<text x="302.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">X = 1, Y = 0</text>
+<text x="210.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">neither pair can grow to a group of four</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-k-maps');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -4312,19 +4792,101 @@ Two of the above relations are as per De Morgan''s law. They are
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In 2''s complement representation, the number 11100101 represents the decimal number', 'In 2''s complement representation, the number 11100101 represents the decimal number
-', '**Idea:** the leading 1 means negative. To find its size, take the 2''s complement (invert and add 1).
+', '**Answer: (D) −27.**
 
-**Steps:** invert 11100101 → 00011010; add 1 → 00011011 = 27. So the number is **−27 (D)**.
+### The idea
+A computer has no minus sign. It has only 0 and 1. So how does it write a negative number?
 
-**Check:** $-128 + 64 + 32 + 4 + 1 = -27$. ✓
+**First try:** use the leftmost bit as the sign, 0 for plus and 1 for minus. It works, but adding becomes messy, and there are two zeros, $+0$ and $-0$.
+
+**Better idea, 2''s complement:** give the leftmost bit a **negative weight**. In 8 bits the weights are
+
+$$-128,\ 64,\ 32,\ 16,\ 8,\ 4,\ 2,\ 1$$
+
+Now an ordinary adder works for plus and minus alike, and there is only one zero.
+
+```formula
+Leftmost bit 0: the number is positive, read it as usual.
+
+Leftmost bit 1: the number is **negative**.
+
+To find its size: turn over every bit, then add 1.
+```
+
+**Why "turn over and add 1"?** A number plus its turned-over copy is always 1111 1111, and that is $-1$. So turned copy $= -1 - x$. Add 1 to it and you get $-x$.
+
+### This question, step by step
+The number is 1110 0101. It begins with 1, so it is negative.
+
+**Way 1: turn over and add 1**
+1. Turn over: 0001 1010.
+2. Add 1: 0001 1011.
+3. Read: $16 + 8 + 2 + 1 = 27$.
+4. So the number is $-27$. Option **(D)**.
+
+**Way 2: use the weights**
+
+![Add the weights where there is a 1](fig:sol-aephe-2024-26)
+
+$-128 + 64 + 32 + 4 + 1 = -27$ ✓
+
+### Why not the others
+- **(A) +31 and (C) +27** are positive. The first bit is 1, so they are out at once.
+- **(B) −31** comes from a slip in the adding.
+- $-26$ (not an option) comes from forgetting to add 1. That is called 1''s complement.
+
+```remember
+Way 2 is the safest: only the **first** weight is negative. In 8 bits the range is $-128$ to $+127$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In 2''s complement representation, the number 11100101 represents the decimal number'), stem_md = 'In 2''s complement representation, the number 11100101 represents the decimal number
-', solution_md = '**Idea:** the leading 1 means negative. To find its size, take the 2''s complement (invert and add 1).
+', solution_md = '**Answer: (D) −27.**
 
-**Steps:** invert 11100101 → 00011010; add 1 → 00011011 = 27. So the number is **−27 (D)**.
+### The idea
+A computer has no minus sign. It has only 0 and 1. So how does it write a negative number?
 
-**Check:** $-128 + 64 + 32 + 4 + 1 = -27$. ✓
+**First try:** use the leftmost bit as the sign, 0 for plus and 1 for minus. It works, but adding becomes messy, and there are two zeros, $+0$ and $-0$.
+
+**Better idea, 2''s complement:** give the leftmost bit a **negative weight**. In 8 bits the weights are
+
+$$-128,\ 64,\ 32,\ 16,\ 8,\ 4,\ 2,\ 1$$
+
+Now an ordinary adder works for plus and minus alike, and there is only one zero.
+
+```formula
+Leftmost bit 0: the number is positive, read it as usual.
+
+Leftmost bit 1: the number is **negative**.
+
+To find its size: turn over every bit, then add 1.
+```
+
+**Why "turn over and add 1"?** A number plus its turned-over copy is always 1111 1111, and that is $-1$. So turned copy $= -1 - x$. Add 1 to it and you get $-x$.
+
+### This question, step by step
+The number is 1110 0101. It begins with 1, so it is negative.
+
+**Way 1: turn over and add 1**
+1. Turn over: 0001 1010.
+2. Add 1: 0001 1011.
+3. Read: $16 + 8 + 2 + 1 = 27$.
+4. So the number is $-27$. Option **(D)**.
+
+**Way 2: use the weights**
+
+![Add the weights where there is a 1](fig:sol-aephe-2024-26)
+
+$-128 + 64 + 32 + 4 + 1 = -27$ ✓
+
+### Why not the others
+- **(A) +31 and (C) +27** are positive. The first bit is 1, so they are out at once.
+- **(B) −31** comes from a slip in the adding.
+- $-26$ (not an option) comes from forgetting to add 1. That is called 1''s complement.
+
+```remember
+Way 2 is the safest: only the **first** weight is negative. In 8 bits the range is $-128$ to $+127$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4335,6 +4897,34 @@ Two of the above relations are as per De Morgan''s law. They are
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '+27', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−27', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-26', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 125">
+<rect x="23.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="44.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<text x="44.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−128</text>
+<rect x="73.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="94.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="94.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">64</text>
+<rect x="123.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="144.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="144.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">32</text>
+<rect x="173.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="194.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<text x="194.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">16</text>
+<rect x="223.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="244.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<text x="244.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">8</text>
+<rect x="273.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="294.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="294.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">4</text>
+<rect x="323.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="344.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">0</text>
+<text x="344.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">2</text>
+<rect x="373.0" y="40.0" width="42.0" height="36.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="394.0" y="58.0" font-size="18" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="394.0" y="24.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<text x="220.0" y="105.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−128 + 64 + 32 + 4 + 1 = −27</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-number-systems');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -4672,23 +5262,83 @@ Two of the above relations are as per De Morgan''s law. They are
     VALUES (subj, tid, 'THEORY', 'The output of logic circuit shown in the figure below represents which gate? (Figure in words: input $A$ goes into a NOR gate with both its inputs tied...', 'The output of logic circuit shown in the figure below represents which gate?
 
 *(Figure in words: input $A$ goes into a NOR gate with both its inputs tied together, and so does input $B$. The two outputs feed a two-input NOR gate, whose output goes into another NOR gate with its inputs tied together, giving $Q$.)*
-', '**Idea:** a NOR gate with its inputs tied is an inverter.
+', '**Answer: (B) NAND.**
 
-**Steps:**
-1. The first two gates give $\bar A$ and $\bar B$.
-2. NOR of them: $\overline{\bar A + \bar B} = AB$.
-3. The last inverter gives $Q = \overline{AB}$, a NAND gate **(B)**.
+### The idea
+A **NOR** gate means "OR, then NOT". Its output is 1 only when **both** inputs are 0.
+
+Now tie its two inputs together, so that both get the same signal $A$. "$A$ or $A$" is just $A$. Then NOT gives $\bar A$. So a NOR gate with tied inputs is a simple **inverter** (NOT gate).
+
+With this one trick you can read the whole circuit.
+
+![Read the circuit from left to right](fig:sol-forest-2025-74)
+
+### This question, step by step
+1. **First two gates** (tied inputs): they give $\bar A$ and $\bar B$.
+2. **Middle gate:** NOR of these two: $\overline{\bar A + \bar B}$. Use **De Morgan''s law**: break the long bar and change the sign, $\overline{\bar A + \bar B} = A\cdot B$. So up to here the circuit is an **AND** gate.
+3. **Last gate** (tied inputs): it inverts. $Q = \overline{A\cdot B}$.
+
+That is a **NAND** gate. Option **(B)**.
+
+```formula
+De Morgan:
+
+$\overline{X + Y} = \bar X\cdot\bar Y$
+
+$\overline{X\cdot Y} = \bar X + \bar Y$
+```
+
+**Check with numbers.** Put $A = B = 1$: first gates 0, 0; middle NOR(0, 0) = 1; last gate 0. Put $A = 0$, $B = 1$: first gates 1, 0; middle 0; last 1. The output is 0 only when both are 1. That is NAND ✓
+
+### Why not the others
+- **(D) AND** is what you get if you stop at the third gate and miss the last inverter. This is the trap.
+- **(A) OR** needs only two NOR gates: one NOR, one inverter.
+- **(C) NOR** needs one gate.
+
+```remember
+From NOR gates: NOT needs 1, OR needs 2, AND needs 3, **NAND needs 4**. NOR alone can make every gate: it is a **universal gate**, and so is NAND.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of logic circuit shown in the figure below represents which gate? (Figure in words: input $A$ goes into a NOR gate with both its inputs tied...'), stem_md = 'The output of logic circuit shown in the figure below represents which gate?
 
 *(Figure in words: input $A$ goes into a NOR gate with both its inputs tied together, and so does input $B$. The two outputs feed a two-input NOR gate, whose output goes into another NOR gate with its inputs tied together, giving $Q$.)*
-', solution_md = '**Idea:** a NOR gate with its inputs tied is an inverter.
+', solution_md = '**Answer: (B) NAND.**
 
-**Steps:**
-1. The first two gates give $\bar A$ and $\bar B$.
-2. NOR of them: $\overline{\bar A + \bar B} = AB$.
-3. The last inverter gives $Q = \overline{AB}$, a NAND gate **(B)**.
+### The idea
+A **NOR** gate means "OR, then NOT". Its output is 1 only when **both** inputs are 0.
+
+Now tie its two inputs together, so that both get the same signal $A$. "$A$ or $A$" is just $A$. Then NOT gives $\bar A$. So a NOR gate with tied inputs is a simple **inverter** (NOT gate).
+
+With this one trick you can read the whole circuit.
+
+![Read the circuit from left to right](fig:sol-forest-2025-74)
+
+### This question, step by step
+1. **First two gates** (tied inputs): they give $\bar A$ and $\bar B$.
+2. **Middle gate:** NOR of these two: $\overline{\bar A + \bar B}$. Use **De Morgan''s law**: break the long bar and change the sign, $\overline{\bar A + \bar B} = A\cdot B$. So up to here the circuit is an **AND** gate.
+3. **Last gate** (tied inputs): it inverts. $Q = \overline{A\cdot B}$.
+
+That is a **NAND** gate. Option **(B)**.
+
+```formula
+De Morgan:
+
+$\overline{X + Y} = \bar X\cdot\bar Y$
+
+$\overline{X\cdot Y} = \bar X + \bar Y$
+```
+
+**Check with numbers.** Put $A = B = 1$: first gates 0, 0; middle NOR(0, 0) = 1; last gate 0. Put $A = 0$, $B = 1$: first gates 1, 0; middle 0; last 1. The output is 0 only when both are 1. That is NAND ✓
+
+### Why not the others
+- **(D) AND** is what you get if you stop at the third gate and miss the last inverter. This is the trap.
+- **(A) OR** needs only two NOR gates: one NOR, one inverter.
+- **(C) NOR** needs one gate.
+
+```remember
+From NOR gates: NOT needs 1, OR needs 2, AND needs 3, **NAND needs 4**. NOR alone can make every gate: it is a **universal gate**, and so is NAND.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '74', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -4699,6 +5349,48 @@ Two of the above relations are as per De Morgan''s law. They are
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'NOR', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'AND', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-74', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<path d="M75 26 Q105 26 123 45 Q105 64 75 64 Q88 45 75 26 Z" fill="#2f6bff" fill-opacity="0.15" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="128.0" cy="45.0" r="5.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<line x1="63.0" y1="36.0" x2="80.0" y2="36.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="54.0" x2="80.0" y2="54.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="36.0" x2="63.0" y2="54.0" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="63.0" cy="45.0" r="3" fill="currentColor"/>
+<line x1="35.0" y1="45.0" x2="63.0" y2="45.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="24.0" y="45.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<path d="M75 116 Q105 116 123 135 Q105 154 75 154 Q88 135 75 116 Z" fill="#2f6bff" fill-opacity="0.15" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="128.0" cy="135.0" r="5.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<line x1="63.0" y1="126.0" x2="80.0" y2="126.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="144.0" x2="80.0" y2="144.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="126.0" x2="63.0" y2="144.0" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="63.0" cy="135.0" r="3" fill="currentColor"/>
+<line x1="35.0" y1="135.0" x2="63.0" y2="135.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="24.0" y="135.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<path d="M205 71 Q235 71 253 90 Q235 109 205 109 Q218 90 205 71 Z" fill="#2f6bff" fill-opacity="0.15" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="258.0" cy="90.0" r="5.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<line x1="133.0" y1="45.0" x2="170.0" y2="45.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="170.0" y1="45.0" x2="170.0" y2="81.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="170.0" y1="81.0" x2="210.0" y2="81.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="133.0" y1="135.0" x2="170.0" y2="135.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="170.0" y1="135.0" x2="170.0" y2="99.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="170.0" y1="99.0" x2="210.0" y2="99.0" stroke="currentColor" stroke-width="1.8"/>
+<path d="M318 71 Q348 71 366 90 Q348 109 318 109 Q331 90 318 71 Z" fill="#d9822b" fill-opacity="0.15" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="371.0" cy="90.0" r="5.0" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<line x1="306.0" y1="81.0" x2="323.0" y2="81.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="99.0" x2="323.0" y2="99.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="81.0" x2="306.0" y2="99.0" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="306.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="263.0" y1="90.0" x2="306.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="376.0" y1="90.0" x2="398.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="412.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Q</text>
+<text x="153.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">not A</text>
+<text x="153.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">not B</text>
+<text x="284.0" y="74.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A·B</text>
+<text x="342.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">inverter</text>
+<text x="230.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">NOR</text>
+<text x="220.0" y="182.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">NOT, NOT, then AND, then NOT = NAND</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -5948,23 +6640,85 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output...', 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output is logic 1, is
-', '**Idea:** Count pairs (A, B) from 0–3 with A > B.
+', '**Answer: (B) 6.**
 
-**Steps:** A=1: B=0 (1); A=2: B=0,1 (2); A=3: B=0,1,2 (3). Total **6**.
+### The idea
+A **comparator** is a circuit that compares two numbers. It has three outputs: $A > B$, $A = B$, $A < B$.
 
-**Trap:** 10 counts $A \ge B$.
+"2-bit input" means that each number has two bits. Two bits can make 00, 01, 10, 11, that is **0, 1, 2 or 3**. So we have two small numbers from 0 to 3, and the question is only: in how many pairs is $A$ bigger?
 
-**Also remember:** of 16 combinations, 4 are equal, 6 are A > B, 6 are A < B.
+![All 16 pairs: 6 above, 4 equal, 6 below](fig:sol-gate-2012-19)
+
+### This question, step by step
+Go through the values of $A$:
+
+1. $A = 0$: nothing is smaller → 0 pairs.
+2. $A = 1$: $B = 0$ → 1 pair.
+3. $A = 2$: $B = 0, 1$ → 2 pairs.
+4. $A = 3$: $B = 0, 1, 2$ → 3 pairs.
+5. Total: $0 + 1 + 2 + 3 = 6$. Option **(B)**.
+
+**Shortcut by fairness:** there are $4 \times 4 = 16$ pairs. In 4 of them the numbers are equal. The other 12 are divided equally between "$A$ bigger" and "$B$ bigger": $\dfrac{12}{2} = 6$.
+
+```formula
+For $n$-bit numbers, with $N = 2^n$ values each:
+
+$$\text{pairs with } A > B = \frac{N(N - 1)}{2}$$
+```
+
+For 3 bits: $\dfrac{8 \times 7}{2} = 28$.
+
+### Why not the others
+- **(D) 10** counts $A \ge B$: the 4 equal pairs are included. This is the trap.
+- **(A) 4** is the number of equal pairs.
+- **(C) 8** is half of 16. It forgets that some pairs are equal.
+
+```remember
+Take away the equal ones, then halve: $\dfrac{16 - 4}{2} = 6$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q80, word for word from GATE 2012.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output...'), stem_md = 'The output Y of a 2-bit comparator is logic 1 whenever the 2-bit input A is greater than the 2-bit input B. The number of combinations for which the output is logic 1, is
-', solution_md = '**Idea:** Count pairs (A, B) from 0–3 with A > B.
+', solution_md = '**Answer: (B) 6.**
 
-**Steps:** A=1: B=0 (1); A=2: B=0,1 (2); A=3: B=0,1,2 (3). Total **6**.
+### The idea
+A **comparator** is a circuit that compares two numbers. It has three outputs: $A > B$, $A = B$, $A < B$.
 
-**Trap:** 10 counts $A \ge B$.
+"2-bit input" means that each number has two bits. Two bits can make 00, 01, 10, 11, that is **0, 1, 2 or 3**. So we have two small numbers from 0 to 3, and the question is only: in how many pairs is $A$ bigger?
 
-**Also remember:** of 16 combinations, 4 are equal, 6 are A > B, 6 are A < B.
+![All 16 pairs: 6 above, 4 equal, 6 below](fig:sol-gate-2012-19)
+
+### This question, step by step
+Go through the values of $A$:
+
+1. $A = 0$: nothing is smaller → 0 pairs.
+2. $A = 1$: $B = 0$ → 1 pair.
+3. $A = 2$: $B = 0, 1$ → 2 pairs.
+4. $A = 3$: $B = 0, 1, 2$ → 3 pairs.
+5. Total: $0 + 1 + 2 + 3 = 6$. Option **(B)**.
+
+**Shortcut by fairness:** there are $4 \times 4 = 16$ pairs. In 4 of them the numbers are equal. The other 12 are divided equally between "$A$ bigger" and "$B$ bigger": $\dfrac{12}{2} = 6$.
+
+```formula
+For $n$-bit numbers, with $N = 2^n$ values each:
+
+$$\text{pairs with } A > B = \frac{N(N - 1)}{2}$$
+```
+
+For 3 bits: $\dfrac{8 \times 7}{2} = 28$.
+
+### Why not the others
+- **(D) 10** counts $A \ge B$: the 4 equal pairs are included. This is the trap.
+- **(A) 4** is the number of equal pairs.
+- **(C) 8** is half of 16. It forgets that some pairs are equal.
+
+```remember
+Take away the equal ones, then halve: $\dfrac{16 - 4}{2} = 6$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q80, word for word from GATE 2012.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -5976,6 +6730,54 @@ bit 1
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-19', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<text x="82.0" y="58.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="112.0" y="28.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<rect x="90.0" y="42.0" width="44.0" height="34.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="112.0" y="59.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">=</text>
+<rect x="134.0" y="42.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="156.0" y="59.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<rect x="178.0" y="42.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="200.0" y="59.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<rect x="222.0" y="42.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="244.0" y="59.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<text x="82.0" y="92.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="156.0" y="28.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<rect x="90.0" y="76.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="112.0" y="93.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="134.0" y="76.0" width="44.0" height="34.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="156.0" y="93.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">=</text>
+<rect x="178.0" y="76.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="200.0" y="93.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<rect x="222.0" y="76.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="244.0" y="93.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<text x="82.0" y="126.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<text x="200.0" y="28.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<rect x="90.0" y="110.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="112.0" y="127.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="134.0" y="110.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="156.0" y="127.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="178.0" y="110.0" width="44.0" height="34.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="200.0" y="127.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">=</text>
+<rect x="222.0" y="110.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="244.0" y="127.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<text x="82.0" y="160.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<text x="244.0" y="28.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<rect x="90.0" y="144.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="112.0" y="161.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="134.0" y="144.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="156.0" y="161.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="178.0" y="144.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="200.0" y="161.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="222.0" y="144.0" width="44.0" height="34.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="244.0" y="161.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">=</text>
+<text x="178.0" y="10.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<text x="52.0" y="110.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<text x="290.0" y="80.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A bigger: 6</text>
+<text x="290.0" y="110.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">equal: 4</text>
+<text x="290.0" y="140.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A smaller: 6</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-comparator');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -5991,23 +6793,83 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is', 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is
-', '**Idea:** A tree of 2:1 MUXes: 8 + 4 + 2 + 1.
+', '**Answer: (C) 15.**
 
-**Steps:** $8 + 4 + 2 + 1 = $ **15** (in general $n - 1$ for $n$:1).
+### The idea
+A **multiplexer** (MUX) is a selector switch. Many inputs come in, only **one** goes out, and the select lines say which. The TV remote is a multiplexer: many channels, one screen.
 
-**Trap:** 8 is only the first level.
+- A 2×1 MUX has 2 inputs, 1 output and 1 select line.
+- A 16×1 MUX has 16 inputs, 1 output and 4 select lines ($2^4 = 16$).
 
-**Also remember:** 4:1 MUXes for 16:1 → 4 + 1 = 5.
+We must build the big one from small ones. Do it like a **knock-out tournament**.
+
+![A knock-out with 16 players](fig:sol-aegcl-2023-66)
+
+### This question, step by step
+1. First round: 16 inputs, two for each small MUX → **8** MUXes, 8 outputs.
+2. Second round: 8 → **4** MUXes.
+3. Third round: 4 → **2** MUXes.
+4. Final: 2 → **1** MUX.
+5. Total: $8 + 4 + 2 + 1 = 15$. Option **(C)**.
+
+**The tournament shortcut:** 16 players, one winner. Every match throws out exactly one player. 15 players must be thrown out, so there are 15 matches.
+
+```formula
+$n\times1$ MUX from $2\times1$ MUXes: $\quad n - 1$
+
+$n\times1$ MUX from $4\times1$ MUXes: $\quad \dfrac{n - 1}{3}$
+```
+
+(A 4×1 MUX throws out 3 inputs at a time. For 16 inputs: $\dfrac{15}{3} = 5$, that is $4 + 1$.)
+
+### Why not the others
+- **(A) 8** is only the first round. The trap.
+- **(B) 4** is only the second round. It is also the number of select lines.
+- **(D) 16** is the number of inputs.
+
+```remember
+Knock-out: number of 2×1 MUXes = inputs **minus 1**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is'), stem_md = 'The number of 2×1 multiplexers required to implement a 16×1 multiplexer is
-', solution_md = '**Idea:** A tree of 2:1 MUXes: 8 + 4 + 2 + 1.
+', solution_md = '**Answer: (C) 15.**
 
-**Steps:** $8 + 4 + 2 + 1 = $ **15** (in general $n - 1$ for $n$:1).
+### The idea
+A **multiplexer** (MUX) is a selector switch. Many inputs come in, only **one** goes out, and the select lines say which. The TV remote is a multiplexer: many channels, one screen.
 
-**Trap:** 8 is only the first level.
+- A 2×1 MUX has 2 inputs, 1 output and 1 select line.
+- A 16×1 MUX has 16 inputs, 1 output and 4 select lines ($2^4 = 16$).
 
-**Also remember:** 4:1 MUXes for 16:1 → 4 + 1 = 5.
+We must build the big one from small ones. Do it like a **knock-out tournament**.
+
+![A knock-out with 16 players](fig:sol-aegcl-2023-66)
+
+### This question, step by step
+1. First round: 16 inputs, two for each small MUX → **8** MUXes, 8 outputs.
+2. Second round: 8 → **4** MUXes.
+3. Third round: 4 → **2** MUXes.
+4. Final: 2 → **1** MUX.
+5. Total: $8 + 4 + 2 + 1 = 15$. Option **(C)**.
+
+**The tournament shortcut:** 16 players, one winner. Every match throws out exactly one player. 15 players must be thrown out, so there are 15 matches.
+
+```formula
+$n\times1$ MUX from $2\times1$ MUXes: $\quad n - 1$
+
+$n\times1$ MUX from $4\times1$ MUXes: $\quad \dfrac{n - 1}{3}$
+```
+
+(A 4×1 MUX throws out 3 inputs at a time. For 16 inputs: $\dfrac{15}{3} = 5$, that is $4 + 1$.)
+
+### Why not the others
+- **(A) 8** is only the first round. The trap.
+- **(B) 4** is only the second round. It is also the number of select lines.
+- **(D) 16** is the number of inputs.
+
+```remember
+Knock-out: number of 2×1 MUXes = inputs **minus 1**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '66', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6018,6 +6880,93 @@ bit 1
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-66', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 235">
+<rect x="39.0" y="32.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="71.0" y1="40.0" x2="100.0" y2="40.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="40.0" x2="100.0" y2="46.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="46.0" x2="129.0" y2="46.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="39.0" y="52.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="71.0" y1="60.0" x2="100.0" y2="60.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="60.0" x2="100.0" y2="54.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="54.0" x2="129.0" y2="54.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="39.0" y="72.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="71.0" y1="80.0" x2="100.0" y2="80.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="80.0" x2="100.0" y2="86.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="86.0" x2="129.0" y2="86.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="39.0" y="92.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="71.0" y1="100.0" x2="100.0" y2="100.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="100.0" x2="100.0" y2="94.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="94.0" x2="129.0" y2="94.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="39.0" y="112.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="71.0" y1="120.0" x2="100.0" y2="120.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="120.0" x2="100.0" y2="126.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="126.0" x2="129.0" y2="126.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="39.0" y="132.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="71.0" y1="140.0" x2="100.0" y2="140.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="140.0" x2="100.0" y2="134.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="134.0" x2="129.0" y2="134.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="39.0" y="152.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="71.0" y1="160.0" x2="100.0" y2="160.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="160.0" x2="100.0" y2="166.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="166.0" x2="129.0" y2="166.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="39.0" y="172.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="71.0" y1="180.0" x2="100.0" y2="180.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="180.0" x2="100.0" y2="174.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="100.0" y1="174.0" x2="129.0" y2="174.0" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="55.0" y="208.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">8</text>
+<line x1="25.0" y1="36.0" x2="39.0" y2="36.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="44.0" x2="39.0" y2="44.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="56.0" x2="39.0" y2="56.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="64.0" x2="39.0" y2="64.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="76.0" x2="39.0" y2="76.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="84.0" x2="39.0" y2="84.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="96.0" x2="39.0" y2="96.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="104.0" x2="39.0" y2="104.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="116.0" x2="39.0" y2="116.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="124.0" x2="39.0" y2="124.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="136.0" x2="39.0" y2="136.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="144.0" x2="39.0" y2="144.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="156.0" x2="39.0" y2="156.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="164.0" x2="39.0" y2="164.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="176.0" x2="39.0" y2="176.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="25.0" y1="184.0" x2="39.0" y2="184.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="129.0" y="42.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="161.0" y1="50.0" x2="190.0" y2="50.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="190.0" y1="50.0" x2="190.0" y2="66.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="190.0" y1="66.0" x2="219.0" y2="66.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="129.0" y="82.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="161.0" y1="90.0" x2="190.0" y2="90.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="190.0" y1="90.0" x2="190.0" y2="74.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="190.0" y1="74.0" x2="219.0" y2="74.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="129.0" y="122.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="161.0" y1="130.0" x2="190.0" y2="130.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="190.0" y1="130.0" x2="190.0" y2="146.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="190.0" y1="146.0" x2="219.0" y2="146.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="129.0" y="162.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="161.0" y1="170.0" x2="190.0" y2="170.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="190.0" y1="170.0" x2="190.0" y2="154.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="190.0" y1="154.0" x2="219.0" y2="154.0" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="145.0" y="208.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">4</text>
+<rect x="219.0" y="62.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="251.0" y1="70.0" x2="280.0" y2="70.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="280.0" y1="70.0" x2="280.0" y2="106.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="280.0" y1="106.0" x2="309.0" y2="106.0" stroke="#8a8f98" stroke-width="1.3"/>
+<rect x="219.0" y="142.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="251.0" y1="150.0" x2="280.0" y2="150.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="280.0" y1="150.0" x2="280.0" y2="114.0" stroke="#8a8f98" stroke-width="1.3"/>
+<line x1="280.0" y1="114.0" x2="309.0" y2="114.0" stroke="#8a8f98" stroke-width="1.3"/>
+<text x="235.0" y="208.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<rect x="309.0" y="102.0" width="32.0" height="16.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="341.0" y1="110.0" x2="376.0" y2="110.0" stroke="currentColor" stroke-width="2"/><polygon points="385.0,110.0 376.0,114.0 376.0,106.0" fill="currentColor"/>
+<text x="325.0" y="208.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="55.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">16 inputs</text>
+<text x="385.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 output</text>
+<text x="100.0" y="208.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="190.0" y="208.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="280.0" y="208.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="355.0" y="208.0" font-size="17" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">= 15</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-mux');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7088,23 +8037,63 @@ The output sequence at Q is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In standard TTL gates, the totem pole output stage is primarily used to', 'In standard TTL gates, the totem pole output stage is primarily used to
-', '**Idea:** A totem pole has an active pull-up and an active pull-down transistor.
+', '**Answer: (A) decrease the output switching delay.**
 
-**Steps:** Low output impedance in **both** states → load capacitance charges and discharges fast → **less switching delay** (and lower power than a resistor pull-up).
+### The idea
+A logic gate sends 1s and 0s down a wire. The wire and the next gates have some **capacitance**: a small bucket that has to be filled for a 1 and emptied for a 0. The speed of the gate depends on how fast it can fill and empty this bucket.
 
-**Trap:** Totem-pole outputs must **not** be wired together; open-collector outputs are used for wired logic.
+**First design:** one transistor pulls the output down to 0, and a **resistor** pulls it up to 1. Emptying is fast, because the transistor is a strong pipe. Filling is slow, because the current must come through the resistor. A smaller resistor would be faster, but it would waste power whenever the output is 0.
 
-**Also remember:** wired open-collector outputs give wired-**AND**.
+**New idea, the totem pole:** replace the resistor by a **second transistor**. Now one transistor pushes up, the other pulls down. Both are strong pipes, so filling and emptying are both fast. The two transistors stand one above the other like the carved faces on a **totem pole**, and that gave the name.
+
+![A resistor fills slowly, a transistor fills fast](fig:sol-apgcl-2023-16)
+
+```formula
+delay ∝ (output resistance) × (load capacitance)
+```
+
+The totem pole has a low output resistance in **both** states, so the delay is small. Option **(A)**.
+
+### Why not the others
+- **(C) wired-OR connection** is the opposite. Two totem-pole outputs must **never** be joined. If one pushes up and the other pulls down, a large current flows straight through both, and they burn. For joined outputs one uses **open-collector** gates.
+- **(D) increase the output impedance:** it makes it **lower**.
+- **(B) noise margin:** this is the gap between the output and input voltage levels. It is not the main purpose of this stage.
+
+```remember
+Totem pole: **fast**, not joinable. Open collector: joinable, slower. Tri-state: fast, and many can share a line if only one is switched on.
+```
+
+**Asked before (APSC):** APGCL 2023 Q16, the same as GATE 1998.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In standard TTL gates, the totem pole output stage is primarily used to'), stem_md = 'In standard TTL gates, the totem pole output stage is primarily used to
-', solution_md = '**Idea:** A totem pole has an active pull-up and an active pull-down transistor.
+', solution_md = '**Answer: (A) decrease the output switching delay.**
 
-**Steps:** Low output impedance in **both** states → load capacitance charges and discharges fast → **less switching delay** (and lower power than a resistor pull-up).
+### The idea
+A logic gate sends 1s and 0s down a wire. The wire and the next gates have some **capacitance**: a small bucket that has to be filled for a 1 and emptied for a 0. The speed of the gate depends on how fast it can fill and empty this bucket.
 
-**Trap:** Totem-pole outputs must **not** be wired together; open-collector outputs are used for wired logic.
+**First design:** one transistor pulls the output down to 0, and a **resistor** pulls it up to 1. Emptying is fast, because the transistor is a strong pipe. Filling is slow, because the current must come through the resistor. A smaller resistor would be faster, but it would waste power whenever the output is 0.
 
-**Also remember:** wired open-collector outputs give wired-**AND**.
+**New idea, the totem pole:** replace the resistor by a **second transistor**. Now one transistor pushes up, the other pulls down. Both are strong pipes, so filling and emptying are both fast. The two transistors stand one above the other like the carved faces on a **totem pole**, and that gave the name.
+
+![A resistor fills slowly, a transistor fills fast](fig:sol-apgcl-2023-16)
+
+```formula
+delay ∝ (output resistance) × (load capacitance)
+```
+
+The totem pole has a low output resistance in **both** states, so the delay is small. Option **(A)**.
+
+### Why not the others
+- **(C) wired-OR connection** is the opposite. Two totem-pole outputs must **never** be joined. If one pushes up and the other pulls down, a large current flows straight through both, and they burn. For joined outputs one uses **open-collector** gates.
+- **(D) increase the output impedance:** it makes it **lower**.
+- **(B) noise margin:** this is the gap between the output and input voltage levels. It is not the main purpose of this stage.
+
+```remember
+Totem pole: **fast**, not joinable. Open collector: joinable, slower. Tri-state: fast, and many can share a line if only one is switched on.
+```
+
+**Asked before (APSC):** APGCL 2023 Q16, the same as GATE 1998.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '16', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7116,6 +8105,47 @@ The output sequence at Q is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'facilitate a wired-OR logic connection', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increase the output impedance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-16', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 228">
+<text x="80.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+5 V</text>
+<line x1="80.0" y1="25.0" x2="80.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="80.0,40.0 86.0,43.3 74.0,46.7 86.0,50.0 74.0,53.3 86.0,56.7 74.0,60.0 86.0,63.3 74.0,66.7 86.0,70.0 74.0,73.3 86.0,76.7 80.0,80.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="80.0" y1="80.0" x2="80.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="80.0" cy="100.0" r="4" fill="currentColor"/>
+<rect x="48.0" y="120.0" width="64.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="80.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">transistor</text>
+<line x1="80.0" y1="152.0" x2="80.0" y2="164.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="164.0" x2="80.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><line x1="70.0" y1="170.0" x2="90.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><line x1="74.0" y1="174.0" x2="86.0" y2="174.0" stroke="currentColor" stroke-width="1.6"/><line x1="78.0" y1="178.0" x2="82.0" y2="178.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="80.0" y1="100.0" x2="150.0" y2="100.0" stroke="currentColor" stroke-width="2"/>
+<line x1="150.0" y1="100.0" x2="150.0" y2="126.0" stroke="currentColor" stroke-width="2"/>
+<line x1="138.0" y1="126.0" x2="162.0" y2="126.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="138.0" y1="132.0" x2="162.0" y2="132.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="150.0" y1="132.0" x2="150.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<line x1="150.0" y1="150.0" x2="150.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="140.0" y1="156.0" x2="160.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="144.0" y1="160.0" x2="156.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><line x1="148.0" y1="164.0" x2="152.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="150.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wire</text>
+<text x="105.0" y="195.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">old: resistor on top</text>
+<text x="105.0" y="213.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fills slowly</text>
+<text x="295.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+5 V</text>
+<line x1="295.0" y1="25.0" x2="295.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<rect x="263.0" y="40.0" width="64.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="295.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">transistor</text>
+<line x1="295.0" y1="74.0" x2="295.0" y2="82.0" stroke="currentColor" stroke-width="2"/>
+<line x1="295.0" y1="80.0" x2="295.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="295.0" cy="100.0" r="4" fill="currentColor"/>
+<rect x="263.0" y="120.0" width="64.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="295.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">transistor</text>
+<line x1="295.0" y1="152.0" x2="295.0" y2="164.0" stroke="currentColor" stroke-width="2"/>
+<line x1="295.0" y1="164.0" x2="295.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><line x1="285.0" y1="170.0" x2="305.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><line x1="289.0" y1="174.0" x2="301.0" y2="174.0" stroke="currentColor" stroke-width="1.6"/><line x1="293.0" y1="178.0" x2="297.0" y2="178.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="295.0" y1="100.0" x2="365.0" y2="100.0" stroke="currentColor" stroke-width="2"/>
+<line x1="365.0" y1="100.0" x2="365.0" y2="126.0" stroke="currentColor" stroke-width="2"/>
+<line x1="353.0" y1="126.0" x2="377.0" y2="126.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="353.0" y1="132.0" x2="377.0" y2="132.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="365.0" y1="132.0" x2="365.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<line x1="365.0" y1="150.0" x2="365.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="355.0" y1="156.0" x2="375.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="359.0" y1="160.0" x2="371.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><line x1="363.0" y1="164.0" x2="367.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="365.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wire</text>
+<text x="320.0" y="195.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">totem pole</text>
+<text x="320.0" y="213.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fills and empties fast</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-logic-families');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7347,23 +8377,81 @@ One clock, one bit, from the largest down: too big → 0, not too big → 1. An 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The number of comparators in a 4-bit flash-type A/D converter is', 'The number of comparators in a 4-bit flash-type A/D converter is
-', '**Idea:** A flash ADC compares the input with every quantisation level at once.
+', '**Answer: (C) 15.**
 
-**Steps:** $2^n - 1 = 2^4 - 1 = $ **15** comparators.
+### The idea
+An **A/D converter** changes a voltage into a binary number. The **flash** type is the fastest, because it does everything in one step.
 
-**Trap:** $2^n = 16$.
+Think of measuring the height of a child with many marks on a wall. You do not move a ruler up and down. You look at all marks at once and see which ones are below the head.
 
-**Also remember:** fastest ADC, but comparators double with every extra bit.
+In a flash converter each mark is a **comparator**. A comparator says 1 if the input voltage is above its own mark, and 0 if below. A row of equal resistors makes the marks.
+
+![n marks divide the wall into n + 1 zones](fig:sol-forest-2025-73)
+
+### Where the formula comes from
+1. A converter with $n$ bits can give $2^n$ different numbers. So the range must be cut into $2^n$ zones.
+2. To cut a stick into 4 pieces, you need 3 cuts. In general the number of cuts is **one less** than the number of pieces.
+
+```formula
+$$\text{comparators} = 2^n - 1$$
+(resistors: $2^n$)
+```
+
+### This question, step by step
+1. $n = 4$, so $2^4 = 16$ zones.
+2. Cuts: $16 - 1 = 15$ comparators. Option **(C)**.
+
+### Why not the others
+- **(D) 16** is the number of zones (and of resistors). This is the trap.
+- **(A) 4** is the number of bits.
+- **(B) 8** is $2^3$.
+
+**The price of speed:** each extra bit doubles the comparators. 8 bits need 255, 10 bits need 1023. So flash converters are fast but costly, and seldom have more than 8 bits.
+
+```remember
+Speed: **flash** > successive approximation > dual slope. Accuracy against noise: dual slope is best, so it is used in digital voltmeters.
+```
+
+**Asked before:** GATE EE 1994, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The number of comparators in a 4-bit flash-type A/D converter is'), stem_md = 'The number of comparators in a 4-bit flash-type A/D converter is
-', solution_md = '**Idea:** A flash ADC compares the input with every quantisation level at once.
+', solution_md = '**Answer: (C) 15.**
 
-**Steps:** $2^n - 1 = 2^4 - 1 = $ **15** comparators.
+### The idea
+An **A/D converter** changes a voltage into a binary number. The **flash** type is the fastest, because it does everything in one step.
 
-**Trap:** $2^n = 16$.
+Think of measuring the height of a child with many marks on a wall. You do not move a ruler up and down. You look at all marks at once and see which ones are below the head.
 
-**Also remember:** fastest ADC, but comparators double with every extra bit.
+In a flash converter each mark is a **comparator**. A comparator says 1 if the input voltage is above its own mark, and 0 if below. A row of equal resistors makes the marks.
+
+![n marks divide the wall into n + 1 zones](fig:sol-forest-2025-73)
+
+### Where the formula comes from
+1. A converter with $n$ bits can give $2^n$ different numbers. So the range must be cut into $2^n$ zones.
+2. To cut a stick into 4 pieces, you need 3 cuts. In general the number of cuts is **one less** than the number of pieces.
+
+```formula
+$$\text{comparators} = 2^n - 1$$
+(resistors: $2^n$)
+```
+
+### This question, step by step
+1. $n = 4$, so $2^4 = 16$ zones.
+2. Cuts: $16 - 1 = 15$ comparators. Option **(C)**.
+
+### Why not the others
+- **(D) 16** is the number of zones (and of resistors). This is the trap.
+- **(A) 4** is the number of bits.
+- **(B) 8** is $2^3$.
+
+**The price of speed:** each extra bit doubles the comparators. 8 bits need 255, 10 bits need 1023. So flash converters are fast but costly, and seldom have more than 8 bits.
+
+```remember
+Speed: **flash** > successive approximation > dual slope. Accuracy against noise: dual slope is best, so it is used in digital voltmeters.
+```
+
+**Asked before:** GATE EE 1994, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7374,6 +8462,37 @@ One clock, one bit, from the largest down: too big → 0, not too big → 1. An 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-73', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="80.0" y1="20.0" x2="80.0" y2="180.0" stroke="currentColor" stroke-width="3"/>
+<line x1="62.0" y1="140.0" x2="150.0" y2="140.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="158.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">mark 1</text>
+<line x1="62.0" y1="100.0" x2="150.0" y2="100.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="158.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">mark 2</text>
+<line x1="62.0" y1="60.0" x2="150.0" y2="60.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="158.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">mark 3</text>
+<text x="105.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 0</text>
+<text x="105.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 1</text>
+<text x="105.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 2</text>
+<text x="105.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 3</text>
+<text x="110.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2 bits: 3 marks, 4 zones</text>
+<text x="275.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">bits</text>
+<text x="337.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">zones</text>
+<text x="399.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">marks</text>
+<text x="275.0" y="66.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">2</text>
+<text x="337.0" y="66.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">4</text>
+<text x="399.0" y="66.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">3</text>
+<text x="275.0" y="92.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">3</text>
+<text x="337.0" y="92.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">8</text>
+<text x="399.0" y="92.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">7</text>
+<text x="275.0" y="118.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">4</text>
+<text x="337.0" y="118.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">16</text>
+<text x="399.0" y="118.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">15</text>
+<text x="275.0" y="144.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">8</text>
+<text x="337.0" y="144.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">256</text>
+<text x="399.0" y="144.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">255</text>
+<text x="335.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one comparator per mark</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-converters');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7668,23 +8787,89 @@ The magnitude of current in the 6 kΩ resistor is equal to
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series...', 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series with a 1 kΩ resistor across a 10 V source (forward biased). The current in the circuit is
-', '**Idea:** The diode = 0.7 V drop + 500 Ω resistance (piecewise-linear model).
+', '**Answer: (D) 6.2 mA.**
 
-**Steps:** $10 = 0.7 + i(1000 + 500)$ → $i = 9.3/1500 = $ **6.2 mA**.
+### The idea
+A diode is a one-way gate for current. How exactly do we treat it in a calculation? There are three models, each a little better than the one before:
 
-**Trap:** Ignoring the 500 Ω (9.3 mA) or the 0.7 V (6.67 mA).
+1. **Ideal:** a closed switch. No voltage is lost.
+2. **Constant drop:** a silicon diode needs about 0.7 V before it opens. It always takes 0.7 V.
+3. **Drop and resistance:** after 0.7 V, the voltage still rises a little with the current. So it is 0.7 V in series with a small resistance.
 
-**Also remember:** ideal model → 0 V drop; constant-drop model → 0.7 V; piecewise-linear → 0.7 V + $r_d$.
+The question gives the diode by a formula. Let us read it:
+
+$$i = \frac{v - 0.7}{500} \quad\Rightarrow\quad v = 0.7 + 500\,i$$
+
+This is model 3. The diode is a **0.7 V battery (against the current) in series with 500 Ω**.
+
+![The diode is replaced by 0.7 V and 500 Ω](fig:sol-gate-2012-18)
+
+```formula
+$$i = \frac{V - 0.7}{R + r_d}$$
+```
+
+### This question, step by step
+1. Go round the loop: $10 = 1000\,i + v$.
+2. Put the diode in: $10 = 1000\,i + 0.7 + 500\,i$.
+3. $1500\,i = 9.3$.
+4. $i = \dfrac{9.3}{1500} = 0.0062$ A $= 6.2$ mA. Option **(D)**.
+
+**Check:** diode voltage $= 0.7 + 500 \times 0.0062 = 3.8$ V. Resistor: $6.2$ V. Sum: 10 V ✓. And 3.8 V is more than 0.7 V, so the diode is really on ✓
+
+### Why not the others
+Each wrong option is one of the simpler models:
+- **(A) 10 mA** $= \dfrac{10}{1000}$: ideal diode.
+- **(B) 9.3 mA** $= \dfrac{9.3}{1000}$: only the 0.7 V drop. This is the common trap, because it is what we do in most problems.
+- **(C) 6.67 mA** $= \dfrac{10}{1500}$: only the 500 Ω.
+
+```remember
+If the question **gives** a diode formula, use it. $v = 0.7 + 500i$ is a battery and a resistor.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q75 and EIPED 2024 Q69, both from GATE 2012.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series...'), stem_md = 'The i-v characteristics of the diode in a circuit are $i = \dfrac{v - 0.7}{500}$ A for $v \ge 0.7$ V and $i = 0$ for $v < 0.7$ V. The diode is in series with a 1 kΩ resistor across a 10 V source (forward biased). The current in the circuit is
-', solution_md = '**Idea:** The diode = 0.7 V drop + 500 Ω resistance (piecewise-linear model).
+', solution_md = '**Answer: (D) 6.2 mA.**
 
-**Steps:** $10 = 0.7 + i(1000 + 500)$ → $i = 9.3/1500 = $ **6.2 mA**.
+### The idea
+A diode is a one-way gate for current. How exactly do we treat it in a calculation? There are three models, each a little better than the one before:
 
-**Trap:** Ignoring the 500 Ω (9.3 mA) or the 0.7 V (6.67 mA).
+1. **Ideal:** a closed switch. No voltage is lost.
+2. **Constant drop:** a silicon diode needs about 0.7 V before it opens. It always takes 0.7 V.
+3. **Drop and resistance:** after 0.7 V, the voltage still rises a little with the current. So it is 0.7 V in series with a small resistance.
 
-**Also remember:** ideal model → 0 V drop; constant-drop model → 0.7 V; piecewise-linear → 0.7 V + $r_d$.
+The question gives the diode by a formula. Let us read it:
+
+$$i = \frac{v - 0.7}{500} \quad\Rightarrow\quad v = 0.7 + 500\,i$$
+
+This is model 3. The diode is a **0.7 V battery (against the current) in series with 500 Ω**.
+
+![The diode is replaced by 0.7 V and 500 Ω](fig:sol-gate-2012-18)
+
+```formula
+$$i = \frac{V - 0.7}{R + r_d}$$
+```
+
+### This question, step by step
+1. Go round the loop: $10 = 1000\,i + v$.
+2. Put the diode in: $10 = 1000\,i + 0.7 + 500\,i$.
+3. $1500\,i = 9.3$.
+4. $i = \dfrac{9.3}{1500} = 0.0062$ A $= 6.2$ mA. Option **(D)**.
+
+**Check:** diode voltage $= 0.7 + 500 \times 0.0062 = 3.8$ V. Resistor: $6.2$ V. Sum: 10 V ✓. And 3.8 V is more than 0.7 V, so the diode is really on ✓
+
+### Why not the others
+Each wrong option is one of the simpler models:
+- **(A) 10 mA** $= \dfrac{10}{1000}$: ideal diode.
+- **(B) 9.3 mA** $= \dfrac{9.3}{1000}$: only the 0.7 V drop. This is the common trap, because it is what we do in most problems.
+- **(C) 6.67 mA** $= \dfrac{10}{1500}$: only the 500 Ω.
+
+```remember
+If the question **gives** a diode formula, use it. $v = 0.7 + 500i$ is a battery and a resistor.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q75 and EIPED 2024 Q69, both from GATE 2012.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7697,6 +8882,32 @@ The magnitude of current in the 6 kΩ resistor is equal to
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6.67 mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6.2 mA', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-18', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="50.0" cy="100.0" r="20.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="50.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">10 V</text>
+<line x1="50.0" y1="80.0" x2="50.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="50.0" y1="45.0" x2="85.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="85.0,45.0 90.8,51.0 96.7,39.0 102.5,51.0 108.3,39.0 114.2,51.0 120.0,39.0 125.8,51.0 131.7,39.0 137.5,51.0 143.3,39.0 149.2,51.0 155.0,45.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="120.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1000 Ω</text>
+<line x1="155.0" y1="45.0" x2="215.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="170.0" y1="45.0" x2="187.0" y2="45.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="196.0,45.0 187.0,49.0 187.0,41.0" fill="#1f9d55"/>
+<text x="184.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">6.2 mA</text>
+<rect x="222.0" y="22.0" width="170.0" height="48.0" rx="4" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<polyline points="232.0,45.0 237.0,51.0 242.0,39.0 247.0,51.0 252.0,39.0 257.0,51.0 262.0,39.0 267.0,51.0 272.0,39.0 277.0,51.0 282.0,39.0 287.0,51.0 292.0,45.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="215.0" y1="45.0" x2="232.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<text x="262.0" y="84.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">500 Ω</text>
+<line x1="292.0" y1="45.0" x2="330.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="32.0" x2="330.0" y2="58.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="337.0" y1="38.0" x2="337.0" y2="52.0" stroke="currentColor" stroke-width="3.4"/>
+<text x="334.0" y="84.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">0.7 V</text>
+<line x1="337.0" y1="45.0" x2="410.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="410.0" y1="45.0" x2="410.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<line x1="410.0" y1="140.0" x2="50.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<line x1="50.0" y1="140.0" x2="50.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="306.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">this is the diode</text>
+<text x="220.0" y="172.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(10 − 0.7) ÷ 1500 = 6.2 mA</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7712,31 +8923,89 @@ The magnitude of current in the 6 kΩ resistor is equal to
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input...', 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input filter will be
-', '**Idea:** The capacitor holds $+V_m$; in the negative half the input goes to $-V_m$.
+', '**Answer: (D) 30 V.** (The exact value is 28.3 V, and 30 V is the nearest option.)
 
-**Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**, nearest option **30 V (D)**.
+### The idea
+A diode that does **not** conduct must hold back a voltage in the wrong direction. The largest such voltage is its **peak inverse voltage** (PIV). If the diode is not made for it, it breaks. So a designer must know it.
 
-**Trap:** Without the capacitor, a half-wave diode''s PIV is only $V_m$ (14.1 V).
+It is like a dam. The gate must stand the full height difference between the water on both sides.
 
-**Also remember:** bridge rectifier diode PIV $= V_m$ even with a capacitor.
+### What happens in this circuit
+A half-wave rectifier with a **capacitor** after the diode:
 
-**Official key:** APSC''s provisional key gives (B) 14 V. That is only $V_m$, the peak of the input; it would be right without the capacitor. With a capacitor input filter the diode must block $2V_m$, so we keep (D). In the exam, know both answers and decide calmly.
+1. In the positive half cycle the diode conducts and fills the capacitor up to the peak, $+V_m$.
+2. Then the input falls, but the capacitor **keeps** its $+V_m$ (nearly).
+3. Half a cycle later the input is at its lowest, $-V_m$.
+4. Now one end of the diode is at $-V_m$ and the other end at $+V_m$.
 
-**Asked before:** MPPKVVCL JE (Electrical) 2018, the same question (some options differ).
+![One side of the diode at +14.1 V, the other at −14.1 V](fig:sol-aegcl-2023-68)
+
+```formula
+Half wave, no capacitor: $\quad \text{PIV} = V_m$
+
+Half wave **with capacitor**: $\quad \text{PIV} = 2V_m$
+
+Bridge: $\quad \text{PIV} = V_m$ (with or without capacitor)
+```
+
+Without the capacitor the output side is at 0 V in the negative half, so the diode sees only $V_m$. The capacitor **doubles** it.
+
+### This question, step by step
+1. $V_m = 10\sqrt2 = 14.1$ V. (10 V is the r.m.s. value.)
+2. PIV $= 2 \times 14.1 = 28.3$ V.
+3. Nearest option: **30 V, (D)**.
+
+### Why not the others
+- **(B) 14 V** is $V_m$, right only **without** the capacitor. This is the trap. The provisional APSC key also says 14 V. But the question clearly names a capacitor input filter, so the physics gives $2V_m$. Know both, and note that we keep (D) here.
+- **(C) 20 V** is $2 \times 10$: the r.m.s. value was doubled in place of the peak.
+- **(A) 10 V** is the r.m.s. value itself.
+
+```remember
+The capacitor holds $+V_m$, the source swings to $-V_m$: the diode sees the **sum**, $2V_m$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'aegcl-2023-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input...'), stem_md = 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input filter will be
-', solution_md = '**Idea:** The capacitor holds $+V_m$; in the negative half the input goes to $-V_m$.
+', solution_md = '**Answer: (D) 30 V.** (The exact value is 28.3 V, and 30 V is the nearest option.)
 
-**Steps:** PIV $= V_m + V_m = 2\times10\sqrt2 = $ **28.3 V**, nearest option **30 V (D)**.
+### The idea
+A diode that does **not** conduct must hold back a voltage in the wrong direction. The largest such voltage is its **peak inverse voltage** (PIV). If the diode is not made for it, it breaks. So a designer must know it.
 
-**Trap:** Without the capacitor, a half-wave diode''s PIV is only $V_m$ (14.1 V).
+It is like a dam. The gate must stand the full height difference between the water on both sides.
 
-**Also remember:** bridge rectifier diode PIV $= V_m$ even with a capacitor.
+### What happens in this circuit
+A half-wave rectifier with a **capacitor** after the diode:
 
-**Official key:** APSC''s provisional key gives (B) 14 V. That is only $V_m$, the peak of the input; it would be right without the capacitor. With a capacitor input filter the diode must block $2V_m$, so we keep (D). In the exam, know both answers and decide calmly.
+1. In the positive half cycle the diode conducts and fills the capacitor up to the peak, $+V_m$.
+2. Then the input falls, but the capacitor **keeps** its $+V_m$ (nearly).
+3. Half a cycle later the input is at its lowest, $-V_m$.
+4. Now one end of the diode is at $-V_m$ and the other end at $+V_m$.
 
-**Asked before:** MPPKVVCL JE (Electrical) 2018, the same question (some options differ).
+![One side of the diode at +14.1 V, the other at −14.1 V](fig:sol-aegcl-2023-68)
+
+```formula
+Half wave, no capacitor: $\quad \text{PIV} = V_m$
+
+Half wave **with capacitor**: $\quad \text{PIV} = 2V_m$
+
+Bridge: $\quad \text{PIV} = V_m$ (with or without capacitor)
+```
+
+Without the capacitor the output side is at 0 V in the negative half, so the diode sees only $V_m$. The capacitor **doubles** it.
+
+### This question, step by step
+1. $V_m = 10\sqrt2 = 14.1$ V. (10 V is the r.m.s. value.)
+2. PIV $= 2 \times 14.1 = 28.3$ V.
+3. Nearest option: **30 V, (D)**.
+
+### Why not the others
+- **(B) 14 V** is $V_m$, right only **without** the capacitor. This is the trap. The provisional APSC key also says 14 V. But the question clearly names a capacitor input filter, so the physics gives $2V_m$. Know both, and note that we keep (D) here.
+- **(C) 20 V** is $2 \times 10$: the r.m.s. value was doubled in place of the peak.
+- **(A) 10 V** is the r.m.s. value itself.
+
+```remember
+The capacitor holds $+V_m$, the source swings to $-V_m$: the diode sees the **sum**, $2V_m$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'aegcl-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '68', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7747,6 +9016,31 @@ The magnitude of current in the 6 kΩ resistor is equal to
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '30 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-68', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="60.0" cy="100.0" r="24.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="60.0" y="100.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 V~</text>
+<line x1="60.0" y1="76.0" x2="60.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="45.0" x2="160.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="160.0,33.0 160.0,57.0 182.0,45.0 160.0,33.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="182.0" y1="32.0" x2="182.0" y2="58.0" stroke="#e5484d" stroke-width="2.6"/>
+<line x1="182.0" y1="45.0" x2="290.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="45.0" x2="290.0" y2="92.0" stroke="currentColor" stroke-width="2"/>
+<line x1="274.0" y1="92.0" x2="306.0" y2="92.0" stroke="currentColor" stroke-width="3"/>
+<line x1="274.0" y1="101.0" x2="306.0" y2="101.0" stroke="currentColor" stroke-width="3"/>
+<line x1="290.0" y1="101.0" x2="290.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="124.0" x2="60.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="150.0" x2="390.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="45.0" x2="390.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="390.0" y1="45.0" x2="390.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="390.0,70.0 396.0,74.6 384.0,79.2 396.0,83.8 384.0,88.3 396.0,92.9 384.0,97.5 396.0,102.1 384.0,106.7 396.0,111.2 384.0,115.8 396.0,120.4 390.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="390.0" y1="125.0" x2="390.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<text x="105.0" y="24.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−14.1 V</text>
+<text x="245.0" y="24.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">+14.1 V</text>
+<text x="171.0" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">blocks 28.3 V</text>
+<text x="262.0" y="97.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">full</text>
+<text x="220.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the moment when the input is at its lowest</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-diode-circuits');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7762,23 +9056,89 @@ The magnitude of current in the 6 kΩ resistor is equal to
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the...', 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the series resistor will be (assume the minimum Zener current is zero)
-', '**Idea:** The worst case is **minimum input** with **maximum load**: the resistor must still pass the whole load current.
+', '**Answer: (A) 1 kΩ.**
 
-**Steps:** $R = \dfrac{20 - 5}{15\text{ mA}} = $ **1 kΩ**.
+### The idea
+A **Zener diode** in reverse holds a fixed voltage across itself, here 5 V, as long as **some** current flows through it. The load is placed across it, so the load always gets 5 V.
 
-**Trap:** Using the maximum input (2 kΩ) would starve the load at low input.
+What is the series resistor for? The input is 20 to 30 V, the output 5 V. The difference must be lost somewhere. It is lost in the resistor. The resistor also feeds **two** guests: the load and the Zener.
 
-**Also remember:** check Zener power at **maximum input, minimum load**.
+![The resistor feeds the load first, the Zener takes the rest](fig:sol-aegcl-2023-70)
+
+```formula
+$$I_R = \frac{V_{in} - V_Z}{R} = I_L + I_Z$$
+```
+
+The Zener is like a kind host. The guest (the load) eats first. The host eats what is left. If nothing is left for the host, the regulation is lost.
+
+### Find the worst case
+When does the Zener get the **least**?
+- The resistor brings the least current when the input is **lowest**: 20 V.
+- The load takes the most when its current is **highest**: 15 mA.
+
+If the circuit survives this moment, it is safe at every other moment.
+
+### This question, step by step
+1. Worst case: $V_{in} = 20$ V, $I_L = 15$ mA, $I_Z = 0$ (given as the minimum).
+2. Resistor current: $I_R = 15 + 0 = 15$ mA.
+3. Resistor voltage: $20 - 5 = 15$ V.
+4. $R = \dfrac{15\text{ V}}{15\text{ mA}} = 1$ kΩ. Option **(A)**.
+
+(V ÷ mA gives kΩ directly.)
+
+**Check the other end:** $V_{in} = 30$ V, $I_L = 10$ mA. $I_R = \dfrac{25}{1} = 25$ mA, so the Zener takes 15 mA. Its power is $5 \times 15 = 75$ mW. This is the moment that decides the Zener''s **power rating**.
+
+### Why not the others
+- **(B) 1.5 kΩ** $= \dfrac{20 - 5}{10}$: the smaller load current was used. At 15 mA the load would starve.
+- **(C) 2 kΩ:** with 20 V input it brings only 7.5 mA.
+- **(D) 500 Ω** works too, but it wastes current and heats the Zener. The question gives "minimum Zener current zero", so it asks for the **limit** value.
+
+```remember
+For $R$: **lowest input, highest load**. For the Zener''s power: **highest input, lowest load**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the...'), stem_md = 'The input voltage of a Zener regulator varies from 20 V to 30 V. The load current varies from 10 mA to 15 mA. If the Zener voltage is 5 V, the value of the series resistor will be (assume the minimum Zener current is zero)
-', solution_md = '**Idea:** The worst case is **minimum input** with **maximum load**: the resistor must still pass the whole load current.
+', solution_md = '**Answer: (A) 1 kΩ.**
 
-**Steps:** $R = \dfrac{20 - 5}{15\text{ mA}} = $ **1 kΩ**.
+### The idea
+A **Zener diode** in reverse holds a fixed voltage across itself, here 5 V, as long as **some** current flows through it. The load is placed across it, so the load always gets 5 V.
 
-**Trap:** Using the maximum input (2 kΩ) would starve the load at low input.
+What is the series resistor for? The input is 20 to 30 V, the output 5 V. The difference must be lost somewhere. It is lost in the resistor. The resistor also feeds **two** guests: the load and the Zener.
 
-**Also remember:** check Zener power at **maximum input, minimum load**.
+![The resistor feeds the load first, the Zener takes the rest](fig:sol-aegcl-2023-70)
+
+```formula
+$$I_R = \frac{V_{in} - V_Z}{R} = I_L + I_Z$$
+```
+
+The Zener is like a kind host. The guest (the load) eats first. The host eats what is left. If nothing is left for the host, the regulation is lost.
+
+### Find the worst case
+When does the Zener get the **least**?
+- The resistor brings the least current when the input is **lowest**: 20 V.
+- The load takes the most when its current is **highest**: 15 mA.
+
+If the circuit survives this moment, it is safe at every other moment.
+
+### This question, step by step
+1. Worst case: $V_{in} = 20$ V, $I_L = 15$ mA, $I_Z = 0$ (given as the minimum).
+2. Resistor current: $I_R = 15 + 0 = 15$ mA.
+3. Resistor voltage: $20 - 5 = 15$ V.
+4. $R = \dfrac{15\text{ V}}{15\text{ mA}} = 1$ kΩ. Option **(A)**.
+
+(V ÷ mA gives kΩ directly.)
+
+**Check the other end:** $V_{in} = 30$ V, $I_L = 10$ mA. $I_R = \dfrac{25}{1} = 25$ mA, so the Zener takes 15 mA. Its power is $5 \times 15 = 75$ mW. This is the moment that decides the Zener''s **power rating**.
+
+### Why not the others
+- **(B) 1.5 kΩ** $= \dfrac{20 - 5}{10}$: the smaller load current was used. At 15 mA the load would starve.
+- **(C) 2 kΩ:** with 20 V input it brings only 7.5 mA.
+- **(D) 500 Ω** works too, but it wastes current and heats the Zener. The question gives "minimum Zener current zero", so it asks for the **limit** value.
+
+```remember
+For $R$: **lowest input, highest load**. For the Zener''s power: **highest input, lowest load**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '70', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7789,6 +9149,30 @@ The magnitude of current in the 6 kΩ resistor is equal to
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2 kΩ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '500 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-70', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<text x="40.0" y="50.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">20 V</text>
+<circle cx="65.0" cy="50.0" r="4" fill="currentColor"/>
+<line x1="65.0" y1="50.0" x2="110.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="110.0,50.0 115.8,56.0 121.7,44.0 127.5,56.0 133.3,44.0 139.2,56.0 145.0,44.0 150.8,56.0 156.7,44.0 162.5,56.0 168.3,44.0 174.2,56.0 180.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="145.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">R: 15 V, 15 mA</text>
+<line x1="180.0" y1="50.0" x2="360.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="250.0" cy="50.0" r="4" fill="currentColor"/>
+<line x1="250.0" y1="50.0" x2="250.0" y2="85.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="236.0,108.0 264.0,108.0 250.0,85.0 236.0,108.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="232.0,90.0 236.0,85.0 264.0,85.0 268.0,80.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="250.0" y1="108.0" x2="250.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<text x="225.0" y="100.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Zener 5 V</text>
+<text x="225.0" y="118.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">0 mA left</text>
+<line x1="360.0" y1="50.0" x2="360.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="360.0,70.0 366.0,74.6 354.0,79.2 366.0,83.8 354.0,88.3 366.0,92.9 354.0,97.5 366.0,102.1 354.0,106.7 366.0,111.2 354.0,115.8 366.0,120.4 360.0,125.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="360.0" y1="125.0" x2="360.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<text x="378.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">load</text>
+<text x="378.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">15 mA</text>
+<line x1="65.0" y1="150.0" x2="360.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="65.0" cy="150.0" r="4" fill="currentColor"/>
+<text x="220.0" y="182.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">worst moment: lowest input, highest load</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad5-zener');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -8573,19 +9957,81 @@ The transistor has $\beta = 150$ and $h_{ie} = 3$ kΩ. Which expression best app
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is', 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
-', '**Idea:** $\beta = \dfrac{\alpha}{1 - \alpha}$.
+', '**Answer: (C) 99.**
 
-**Steps:** $\beta = \dfrac{0.99}{0.01} = 99$ **(C)**.
+### The idea
+A **transistor** has three legs: emitter, base, collector. The emitter sends out electrons. The base is very thin, so almost all of them fly through to the collector. Only a few are lost in the base.
 
-**Trap:** (D) 100 is $\dfrac{1}{1 - \alpha}$, which is $\beta + 1$ (the ratio $I_E/I_B$).
+Say 100 electrons start from the emitter. 99 reach the collector, 1 is lost in the base.
+
+![Out of 100, one goes to the base](fig:sol-jmapgcl-2023-75)
+
+Now we can compare in two ways:
+
+- Collector against **emitter**: $\alpha = \dfrac{99}{100} = 0.99$. This is the current gain in **common base** mode, where the emitter is the input.
+- Collector against **base**: $\beta = \dfrac{99}{1} = 99$. This is the current gain in **common emitter** mode, where the base is the input.
+
+It is the same transistor. Only the way we look at it changes. In common emitter a tiny base current controls a current 99 times larger. That is why this mode is used in most amplifiers.
+
+### Where the formula comes from
+1. Kirchhoff: $I_E = I_C + I_B$.
+2. $I_C = \alpha I_E$, so what is left for the base is $I_B = I_E - \alpha I_E = (1 - \alpha)I_E$.
+3. $\beta = \dfrac{I_C}{I_B} = \dfrac{\alpha I_E}{(1 - \alpha)I_E}$.
+
+```formula
+$$\beta = \frac{\alpha}{1 - \alpha} \qquad \alpha = \frac{\beta}{1 + \beta}$$
+```
+
+### This question
+$\beta = \dfrac{0.99}{1 - 0.99} = \dfrac{0.99}{0.01} = 99$. Option **(C)**.
+
+### Why not the others
+- **(D) 100** is $\dfrac{1}{1 - \alpha}$, the emitter current against the base current. It is the gain of the **common collector** mode, $\beta + 1$. This is the trap.
+- **(A) 0.99** is $\alpha$ itself.
+- **(B) 10.1** has no meaning here.
+
+```remember
+Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98 against 2 → $\beta = 49$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-75', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is'), stem_md = 'A transistor has a current gain of 0.99 in common base mode. Its current gain in common emitter mode is
-', solution_md = '**Idea:** $\beta = \dfrac{\alpha}{1 - \alpha}$.
+', solution_md = '**Answer: (C) 99.**
 
-**Steps:** $\beta = \dfrac{0.99}{0.01} = 99$ **(C)**.
+### The idea
+A **transistor** has three legs: emitter, base, collector. The emitter sends out electrons. The base is very thin, so almost all of them fly through to the collector. Only a few are lost in the base.
 
-**Trap:** (D) 100 is $\dfrac{1}{1 - \alpha}$, which is $\beta + 1$ (the ratio $I_E/I_B$).
+Say 100 electrons start from the emitter. 99 reach the collector, 1 is lost in the base.
+
+![Out of 100, one goes to the base](fig:sol-jmapgcl-2023-75)
+
+Now we can compare in two ways:
+
+- Collector against **emitter**: $\alpha = \dfrac{99}{100} = 0.99$. This is the current gain in **common base** mode, where the emitter is the input.
+- Collector against **base**: $\beta = \dfrac{99}{1} = 99$. This is the current gain in **common emitter** mode, where the base is the input.
+
+It is the same transistor. Only the way we look at it changes. In common emitter a tiny base current controls a current 99 times larger. That is why this mode is used in most amplifiers.
+
+### Where the formula comes from
+1. Kirchhoff: $I_E = I_C + I_B$.
+2. $I_C = \alpha I_E$, so what is left for the base is $I_B = I_E - \alpha I_E = (1 - \alpha)I_E$.
+3. $\beta = \dfrac{I_C}{I_B} = \dfrac{\alpha I_E}{(1 - \alpha)I_E}$.
+
+```formula
+$$\beta = \frac{\alpha}{1 - \alpha} \qquad \alpha = \frac{\beta}{1 + \beta}$$
+```
+
+### This question
+$\beta = \dfrac{0.99}{1 - 0.99} = \dfrac{0.99}{0.01} = 99$. Option **(C)**.
+
+### Why not the others
+- **(D) 100** is $\dfrac{1}{1 - \alpha}$, the emitter current against the base current. It is the gain of the **common collector** mode, $\beta + 1$. This is the trap.
+- **(A) 0.99** is $\alpha$ itself.
+- **(B) 10.1** has no meaning here.
+
+```remember
+Think of 100 electrons: $\alpha = 0.99$ → 99 against 1. $\alpha = 0.98$ → 98 against 2 → $\beta = 49$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '75', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8596,6 +10042,21 @@ The transistor has $\beta = 150$ and $h_{ie} = 3$ kΩ. Which expression best app
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '99', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-75', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<text x="52.0" y="75.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">emitter</text>
+<text x="52.0" y="94.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">100</text>
+<polygon points="95.0,60.0 225.0,60.0 225.0,110.0 95.0,110.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.3"/>
+<rect x="225.0" y="45.0" width="20.0" height="80.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.4"/>
+<polygon points="245.0,60.0 345.0,60.0 345.0,109.0 245.0,109.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.3"/>
+<line x1="110.0" y1="85.0" x2="321.0" y2="85.0" stroke="currentColor" stroke-width="2.4"/><polygon points="330.0,85.0 321.0,89.0 321.0,81.0" fill="currentColor"/>
+<text x="392.0" y="75.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">collector</text>
+<text x="392.0" y="94.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">99</text>
+<line x1="235.0" y1="125.0" x2="235.0" y2="143.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="235.0,152.0 230.9,143.0 239.1,143.0" fill="#e5484d"/>
+<text x="250.0" y="148.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">base: 1</text>
+<text x="150.0" y="158.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">β = 99 ÷ 1 = 99</text>
+<text x="150.0" y="30.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">α = 99 ÷ 100 = 0.99</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -9037,23 +10498,97 @@ Both forward: fully ON. Both reverse: fully OFF. One of each: in between (active
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is', 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is
-', '**Idea:** Voltage gain in dB $= 20\log_{10}(V_o/V_i)$.
+', '**Answer: (A) 4.5 V.**
 
-**Steps:** $V_o/V_i = 10^{15/20} = 5.62$ → $V_o = 0.8\times5.62 = $ **4.5 V**.
+### The idea
+Amplifiers in a chain **multiply** their gains. Engineers wanted to **add** instead, and they wanted small numbers in place of 100 000. Logarithms do both. So they measure gain in **decibels** (dB).
 
-**Trap:** Using $10\log$ (power) gives 25.3.
+The bel was made for **power**:
 
-**Also remember:** 6 dB ≈ ×2 voltage; 20 dB = ×10.
+$$\text{gain in dB} = 10\log\frac{P_o}{P_i}$$
+
+Power goes with the **square** of the voltage, $P = \dfrac{V^2}{R}$. The square comes in front of the logarithm as a 2. So for voltages the 10 becomes 20:
+
+```formula
+$$\text{gain in dB} = 20\log\frac{V_o}{V_i}$$
+(20 for voltage and current, 10 for power)
+```
+
+### Numbers worth knowing
+
+| dB | Voltage ratio |
+|---|---|
+| 6 | 2 |
+| 10 | 3.16 |
+| 20 | 10 |
+| 40 | 100 |
+
+dB values add, ratios multiply.
+
+### This question, step by step
+1. $15 = 20\log\dfrac{V_o}{V_i}$, so $\log\dfrac{V_o}{V_i} = 0.75$.
+2. $\dfrac{V_o}{V_i} = 10^{0.75} = 5.62$.
+3. $V_o = 5.62 \times 0.8 = 4.5$ V. Option **(A)**.
+
+**Without a calculator:** 6 dB is × 2 and 20 dB is × 10. $15 = 20 - 5$. And 5 dB is about × 1.8 (a little less than 2). So the ratio is about $\dfrac{10}{1.8} = 5.6$ ✓
+
+![Decibels add, ratios multiply](fig:sol-aegcl-2023-63)
+
+### Why not the others
+- **(D) 12 V** is $15 \times 0.8$. The 15 dB was taken as "15 times". This is the trap.
+- **(C) 8 V** is a gain of 10, that is 20 dB.
+- **(B) 4 V** is a gain of 5, that is 14 dB. It is close, so the approximate way must be done with care.
+
+```remember
+Voltage: **20 log**. Power: **10 log**. × 2 is 6 dB, × 10 is 20 dB.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is'), stem_md = 'An amplifier has a voltage gain of 15 dB. If the input signal voltage is 0.8 V, the output voltage is
-', solution_md = '**Idea:** Voltage gain in dB $= 20\log_{10}(V_o/V_i)$.
+', solution_md = '**Answer: (A) 4.5 V.**
 
-**Steps:** $V_o/V_i = 10^{15/20} = 5.62$ → $V_o = 0.8\times5.62 = $ **4.5 V**.
+### The idea
+Amplifiers in a chain **multiply** their gains. Engineers wanted to **add** instead, and they wanted small numbers in place of 100 000. Logarithms do both. So they measure gain in **decibels** (dB).
 
-**Trap:** Using $10\log$ (power) gives 25.3.
+The bel was made for **power**:
 
-**Also remember:** 6 dB ≈ ×2 voltage; 20 dB = ×10.
+$$\text{gain in dB} = 10\log\frac{P_o}{P_i}$$
+
+Power goes with the **square** of the voltage, $P = \dfrac{V^2}{R}$. The square comes in front of the logarithm as a 2. So for voltages the 10 becomes 20:
+
+```formula
+$$\text{gain in dB} = 20\log\frac{V_o}{V_i}$$
+(20 for voltage and current, 10 for power)
+```
+
+### Numbers worth knowing
+
+| dB | Voltage ratio |
+|---|---|
+| 6 | 2 |
+| 10 | 3.16 |
+| 20 | 10 |
+| 40 | 100 |
+
+dB values add, ratios multiply.
+
+### This question, step by step
+1. $15 = 20\log\dfrac{V_o}{V_i}$, so $\log\dfrac{V_o}{V_i} = 0.75$.
+2. $\dfrac{V_o}{V_i} = 10^{0.75} = 5.62$.
+3. $V_o = 5.62 \times 0.8 = 4.5$ V. Option **(A)**.
+
+**Without a calculator:** 6 dB is × 2 and 20 dB is × 10. $15 = 20 - 5$. And 5 dB is about × 1.8 (a little less than 2). So the ratio is about $\dfrac{10}{1.8} = 5.6$ ✓
+
+![Decibels add, ratios multiply](fig:sol-aegcl-2023-63)
+
+### Why not the others
+- **(D) 12 V** is $15 \times 0.8$. The 15 dB was taken as "15 times". This is the trap.
+- **(C) 8 V** is a gain of 10, that is 20 dB.
+- **(B) 4 V** is a gain of 5, that is 14 dB. It is close, so the approximate way must be done with care.
+
+```remember
+Voltage: **20 log**. Power: **10 log**. × 2 is 6 dB, × 10 is 20 dB.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '63', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -9064,6 +10599,23 @@ Both forward: fully ON. Both reverse: fully OFF. One of each: in between (active
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8.0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12.0 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-63', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 150">
+<line x1="30.0" y1="75.0" x2="410.0" y2="75.0" stroke="currentColor" stroke-width="2"/>
+<line x1="30.0" y1="72.0" x2="30.0" y2="78.0" stroke="currentColor" stroke-width="1.2"/><text x="30.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="30.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0 dB</text>
+<text x="30.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">× 1</text>
+<line x1="144.0" y1="72.0" x2="144.0" y2="78.0" stroke="currentColor" stroke-width="1.2"/><text x="144.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="144.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">6 dB</text>
+<text x="144.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">× 2</text>
+<line x1="410.0" y1="72.0" x2="410.0" y2="78.0" stroke="currentColor" stroke-width="1.2"/><text x="410.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="410.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">20 dB</text>
+<text x="410.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">× 10</text>
+<circle cx="315.0" cy="75.0" r="6" fill="#e5484d"/>
+<text x="315.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">15 dB</text>
+<text x="315.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">× 5.6</text>
+<text x="220.0" y="132.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0.8 V × 5.6 = 4.5 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -10009,23 +11561,79 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A low-pass filter with a cut-off frequency of 30 Hz is cascaded with a high-pass filter with a cut-off frequency of 20 Hz. The resultant system of filters...', 'A low-pass filter with a cut-off frequency of 30 Hz is cascaded with a high-pass filter with a cut-off frequency of 20 Hz. The resultant system of filters will function as
-', '**Idea:** In cascade, a frequency must pass **both** filters.
+', '**Answer: (D) a band-pass filter.**
 
-**Steps:** HPF passes above 20 Hz, LPF passes below 30 Hz: together 20 to 30 Hz, a **band-pass** filter.
+### The idea
+A **filter** lets some frequencies through and stops the others. It is like a gate at a park with a height rule.
 
-**Trap:** If the HPF cut-off were above the LPF cut-off, nothing would pass (all-stop).
+- **Low-pass, 30 Hz:** only frequencies **below** 30 Hz may go in. ("Only children shorter than 30.")
+- **High-pass, 20 Hz:** only frequencies **above** 20 Hz may go in. ("Only children taller than 20.")
 
-**Also remember:** band-stop is made by **adding** (in parallel) an LPF and HPF.
+**Cascaded** means one after the other. The signal must pass **both** gates. So only those between 20 and 30 get through.
+
+![What passes both gates is the overlap](fig:sol-gate-2011-11)
+
+```formula
+In cascade the gains **multiply**: $\quad H = H_1 \times H_2$
+
+If one of them is 0, the result is 0.
+```
+
+### This question, step by step
+1. Low-pass passes 0 to 30 Hz.
+2. High-pass passes 20 Hz and above.
+3. Both together: 20 Hz to 30 Hz. A **band** passes. Option **(D)**.
+
+Test three frequencies: 10 Hz is stopped by the second filter, 25 Hz passes both, 50 Hz is stopped by the first ✓
+
+### Why not the others
+- **(B) all-stop** would be right if the numbers were exchanged: low-pass at 20 Hz, high-pass at 30 Hz. Then nobody passes both gates. This is the trap: always **check which number is bigger**.
+- **(C) band-stop** needs the filters in **parallel** (outputs added), with low-pass at 20 and high-pass at 30. Then only the part between them is lost.
+- **(A) all-pass** would need the two in parallel with overlapping ranges.
+
+```remember
+One after the other = **both** must pass (overlap). Side by side = **either** may pass (sum).
+```
+
+**Asked before (APSC):** APGCL 2023 Q74, word for word from GATE 2011.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2011-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A low-pass filter with a cut-off frequency of 30 Hz is cascaded with a high-pass filter with a cut-off frequency of 20 Hz. The resultant system of filters...'), stem_md = 'A low-pass filter with a cut-off frequency of 30 Hz is cascaded with a high-pass filter with a cut-off frequency of 20 Hz. The resultant system of filters will function as
-', solution_md = '**Idea:** In cascade, a frequency must pass **both** filters.
+', solution_md = '**Answer: (D) a band-pass filter.**
 
-**Steps:** HPF passes above 20 Hz, LPF passes below 30 Hz: together 20 to 30 Hz, a **band-pass** filter.
+### The idea
+A **filter** lets some frequencies through and stops the others. It is like a gate at a park with a height rule.
 
-**Trap:** If the HPF cut-off were above the LPF cut-off, nothing would pass (all-stop).
+- **Low-pass, 30 Hz:** only frequencies **below** 30 Hz may go in. ("Only children shorter than 30.")
+- **High-pass, 20 Hz:** only frequencies **above** 20 Hz may go in. ("Only children taller than 20.")
 
-**Also remember:** band-stop is made by **adding** (in parallel) an LPF and HPF.
+**Cascaded** means one after the other. The signal must pass **both** gates. So only those between 20 and 30 get through.
+
+![What passes both gates is the overlap](fig:sol-gate-2011-11)
+
+```formula
+In cascade the gains **multiply**: $\quad H = H_1 \times H_2$
+
+If one of them is 0, the result is 0.
+```
+
+### This question, step by step
+1. Low-pass passes 0 to 30 Hz.
+2. High-pass passes 20 Hz and above.
+3. Both together: 20 Hz to 30 Hz. A **band** passes. Option **(D)**.
+
+Test three frequencies: 10 Hz is stopped by the second filter, 25 Hz passes both, 50 Hz is stopped by the first ✓
+
+### Why not the others
+- **(B) all-stop** would be right if the numbers were exchanged: low-pass at 20 Hz, high-pass at 30 Hz. Then nobody passes both gates. This is the trap: always **check which number is bigger**.
+- **(C) band-stop** needs the filters in **parallel** (outputs added), with low-pass at 20 and high-pass at 30. Then only the part between them is lost.
+- **(A) all-pass** would need the two in parallel with overlapping ranges.
+
+```remember
+One after the other = **both** must pass (overlap). Side by side = **either** may pass (sum).
+```
+
+**Asked before (APSC):** APGCL 2023 Q74, word for word from GATE 2011.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2011-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10037,6 +11645,22 @@ a multiple of $Q$ (absolute value in Coulombs, rounded off to the nearest intege
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a band stop (band-reject) filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'a band-pass filter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-11', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<rect x="60.0" y="20.0" width="222.0" height="26.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="126.6" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">low-pass: up to 30</text>
+<rect x="208.0" y="58.0" width="192.0" height="26.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.3"/>
+<text x="311.6" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">high-pass: from 20</text>
+<rect x="208.0" y="100.0" width="74.0" height="26.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.5"/>
+<text x="296.8" y="113.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">passes both</text>
+<line x1="50.0" y1="140.0" x2="406.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><polygon points="415.0,140.0 406.0,144.1 406.0,135.9" fill="currentColor"/>
+<line x1="208.0" y1="20.0" x2="208.0" y2="140.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="208.0" y1="137.0" x2="208.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="208.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text>
+<line x1="282.0" y1="20.0" x2="282.0" y2="140.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="282.0" y1="137.0" x2="282.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="282.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text>
+<text x="60.0" y="157.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="400.0" y="157.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Hz</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-filters-oscillators');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';

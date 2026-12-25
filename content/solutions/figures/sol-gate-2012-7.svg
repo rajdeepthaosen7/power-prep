@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<text x="68.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">X</text>
+<text x="184.0" y="19.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">YZ</text>
+<text x="106.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">00</text>
+<text x="158.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">01</text>
+<text x="210.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">11</text>
+<text x="262.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">10</text>
+<text x="70.0" y="75.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">0</text>
+<polyline points="80.0,55.0 132.0,55.0 132.0,95.0 80.0,95.0 80.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="106.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="132.0,55.0 184.0,55.0 184.0,95.0 132.0,95.0 132.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="158.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="184.0,55.0 236.0,55.0 236.0,95.0 184.0,95.0 184.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="236.0,55.0 288.0,55.0 288.0,95.0 236.0,95.0 236.0,55.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="262.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="70.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">1</text>
+<polyline points="80.0,95.0 132.0,95.0 132.0,135.0 80.0,135.0 80.0,95.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="106.0" y="115.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="132.0,95.0 184.0,95.0 184.0,135.0 132.0,135.0 132.0,95.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="158.0" y="115.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<polyline points="184.0,95.0 236.0,95.0 236.0,135.0 184.0,135.0 184.0,95.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="210.0" y="115.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<polyline points="236.0,95.0 288.0,95.0 288.0,135.0 236.0,135.0 236.0,95.0" fill="none" stroke="#8a8f98" stroke-width="1" stroke-linejoin="round"/>
+<text x="262.0" y="115.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="normal">0</text>
+<rect x="188.0" y="60.0" width="96.0" height="30.0" rx="12" stroke="#2f6bff" stroke-width="2.6" fill="none"/>
+<rect x="84.0" y="100.0" width="96.0" height="30.0" rx="12" stroke="#d9822b" stroke-width="2.6" fill="none"/>
+<text x="302.0" y="68.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">cells 3 and 2:</text>
+<text x="302.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">X = 0, Y = 1</text>
+<text x="302.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">cells 4 and 5:</text>
+<text x="302.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">X = 1, Y = 0</text>
+<text x="210.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">neither pair can grow to a group of four</text>
+</svg>

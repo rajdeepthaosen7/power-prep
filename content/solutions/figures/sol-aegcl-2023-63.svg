@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 150">
+<line x1="30.0" y1="75.0" x2="410.0" y2="75.0" stroke="currentColor" stroke-width="2"/>
+<line x1="30.0" y1="72.0" x2="30.0" y2="78.0" stroke="currentColor" stroke-width="1.2"/><text x="30.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="30.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0 dB</text>
+<text x="30.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">× 1</text>
+<line x1="144.0" y1="72.0" x2="144.0" y2="78.0" stroke="currentColor" stroke-width="1.2"/><text x="144.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="144.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">6 dB</text>
+<text x="144.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">× 2</text>
+<line x1="410.0" y1="72.0" x2="410.0" y2="78.0" stroke="currentColor" stroke-width="1.2"/><text x="410.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="410.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">20 dB</text>
+<text x="410.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">× 10</text>
+<circle cx="315.0" cy="75.0" r="6" fill="#e5484d"/>
+<text x="315.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">15 dB</text>
+<text x="315.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">× 5.6</text>
+<text x="220.0" y="132.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0.8 V × 5.6 = 4.5 V</text>
+</svg>

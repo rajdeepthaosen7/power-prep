@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<rect x="60.0" y="20.0" width="222.0" height="26.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="126.6" y="33.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">low-pass: up to 30</text>
+<rect x="208.0" y="58.0" width="192.0" height="26.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.3"/>
+<text x="311.6" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">high-pass: from 20</text>
+<rect x="208.0" y="100.0" width="74.0" height="26.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.5"/>
+<text x="296.8" y="113.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">passes both</text>
+<line x1="50.0" y1="140.0" x2="406.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/><polygon points="415.0,140.0 406.0,144.1 406.0,135.9" fill="currentColor"/>
+<line x1="208.0" y1="20.0" x2="208.0" y2="140.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="208.0" y1="137.0" x2="208.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="208.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20</text>
+<line x1="282.0" y1="20.0" x2="282.0" y2="140.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="282.0" y1="137.0" x2="282.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="282.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30</text>
+<text x="60.0" y="157.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="400.0" y="157.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Hz</text>
+</svg>

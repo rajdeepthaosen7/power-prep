@@ -16,10 +16,9 @@ write = writer(HERE)
 
 
 def fig(name, w, h, *parts):
-    flat = []
-    for p in parts:
-        flat += p if isinstance(p, list) else [p]
-    write("sol-" + name, svg(w, h, *flat))
+    def flat(p):
+        return [q for x in p for q in flat(x)] if isinstance(p, (list, tuple)) else [p]
+    write("sol-" + name, svg(w, h, *flat(parts)))
 
 
 def T(x, y, s, c=CC, size=13, a="middle", w=None, i=False):
@@ -686,3 +685,245 @@ g_ = lambda t: 1 - math.exp(-1.5 * t) * (math.cos(wd2 * t) + (1.5 - 2) / wd2 * m
 fig("apdcl-2023-94", 440, 205, ax, cline(X(0), Y(1), X(8), Y(1), GRAY, 1.3, "5 4"), T(X(0) - 7, Y(1), "1", CC, 12, "end"), poly(curve(f_, 0, 8, X, Y, 200), RED, 2.6), poly(curve(g_, 0, 8, X, Y, 200), BLUE, 2.8),
     T(X(2.1), Y(1.42), "P only: ζ = 0.25, 44% overshoot", RED, 13, "start", "bold"), T(X(2.1), Y(0.55), "P and D: ζ = 0.75, 8%", BLUE, 13, "start", "bold"),
     [tick(X(k), Y(0), str(k)) for k in (2, 4, 6, 8)], T(X(8) + 14, Y(0), "t (s)", CC, 12, "start"), T(220, 197, "with D action it is quiet much sooner", CC, 13))
+
+
+# ---------------- power electronics ----------------
+def deg(X, Y, marks):
+    """Angle marks under the axis: [(radians, label)]."""
+    return [tick(X(a), Y(0), lab) for a, lab in marks]
+
+
+X, Y, ax = axes(40, 30, 130, 100, 0, 1, 0, 1.15, "", "voltage")
+fig("aegcl-2023-77", 440, 185, ax, poly([(X(0), Y(0)), (X(0.35), Y(0)), (X(0.8), Y(1)), (X(1), Y(1))], BLUE, 2.8), T(X(0.62) + 12, Y(0.42), "200 V/µs", BLUE, 13, "start", "bold"), T(105, 155, "voltage across the SCR", CC, 13),
+    vec(215, 80, 250, 80, GRAY, 2.4), cline(270, 80, 312, 80, CC, 2), rbox(312, 45, 324, 115, BLUE, BLUE, 0.3), rbox(342, 45, 354, 115, BLUE, BLUE, 0.3), cline(354, 80, 400, 80, CC, 2), vec(366, 80, 396, 80, RED, 2.6),
+    T(333, 30, "blocking junction J₂ = a capacitor", CC, 13), T(385, 62, "5 mA", RED, 13, w="bold"), T(333, 136, "C = 25 pF", GREEN, 14, w="bold"), T(333, 155, "this current can fire the SCR", RED, 12))
+
+X, Y, ax = axes(45, 20, 330, 130, 0, 10, -1.25, 1.35, "", "")
+fig("gate-2011-25", 440, 215, ax, poly([(X(0), Y(0.9)), (X(2.5), Y(0.9)), (X(3.5), Y(0)), (X(4.2), Y(0))], RED, 2.6), T(X(1.2), Y(0.9) - 12, "current", RED, 13, w="bold"),
+    poly([(X(3.5), Y(0)), (X(3.5), Y(-1)), (X(8), Y(0)), (X(9.4), Y(0.35))], BLUE, 2.6), T(X(7.0), Y(0.85), "voltage across", BLUE, 13, w="bold"), T(X(7.0), Y(0.85) + 16, "the SCR", BLUE, 13, w="bold"), T(X(6.2), Y(-0.9), "reverse bias", BLUE, 13),
+    cline(X(3.5), Y(0), X(3.5), 200, GRAY, 1, "3 3"), cline(X(6), Y(0), X(6), 178, GRAY, 1, "3 3"), cline(X(8), Y(0), X(8), 200, GRAY, 1, "3 3"),
+    vec(X(4.5), 168, X(3.5) + 1, 168, ORANGE, 1.8, head=7), vec(X(4.5), 168, X(6) - 1, 168, ORANGE, 1.8, head=7), T(X(3.5) - 8, 168, "device needs", ORANGE, 13, "end", "bold"),
+    vec(X(5), 190, X(3.5) + 1, 190, GREEN, 1.8, head=7), vec(X(5), 190, X(8) - 1, 190, GREEN, 1.8, head=7), T(X(3.5) - 8, 190, "circuit gives", GREEN, 13, "end", "bold"), T(X(10) + 6, Y(0) - 12, "t", CC, 13))
+
+X, Y, ax = axes(45, 20, 290, 110, 0, 4 * pi, 0, 1.15, "", "")
+fig("jmaegcl-2023-93", 440, 180, ax, poly(curve(lambda t: abs(math.sin(t)), 0, 4 * pi, X, Y, 200), BLUE, 2.8), cline(X(0), Y(0.637), X(4 * pi), Y(0.637), RED, 2, "6 4"), T(X(4 * pi) + 6, Y(0.637), "205 V", RED, 14, "start", "bold"),
+    T(X(0) - 6, Y(1), "322", CC, 13, "end"), deg(X, Y, [(pi * k, lab) for k, lab in ((1, "π"), (2, "2π"), (3, "3π"), (4, "4π"))]), T(200, 170, "the area above the line fills the holes below it", CC, 13))
+
+
+def pieces(f, a, b, X, Y, c, op=0.2):
+    return hatch([(X(a), Y(0))] + curve(f, a, b, X, Y, 60) + [(X(b), Y(0))], c, op)
+
+
+s_ = math.sin
+X, Y, ax = axes(45, 20, 300, 130, 0, 4 * pi, -1.1, 1.15, "", "")
+parts = [poly(curve(s_, 0, 4 * pi, X, Y, 200), GRAY, 1.4, "5 4")]
+for k in (0, 2 * pi):
+    parts += [pieces(s_, k + pi / 3, k + pi, X, Y, BLUE), poly([(X(k + pi / 3), Y(0))] + curve(s_, k + pi / 3, k + pi, X, Y, 60), BLUE, 2.8)]
+fig("aegcl-2023-73", 440, 195, ax, parts, cline(X(0), Y(0.239), X(4 * pi), Y(0.239), RED, 1.8, "6 4"), T(X(4 * pi) + 6, Y(0.239) - 4, "78 V", RED, 14, "start", "bold"),
+    [T(X(a), Y(0) + 15, lab, CC, 12) for a, lab in ((pi / 3, "60°"), (pi, "180°"), (2 * pi, "360°"))], T(210, 185, "only one piece in every full cycle, from 60° on", CC, 13))
+
+X, Y, ax = axes(45, 20, 300, 130, 0, 2 * pi + pi / 3, -1.1, 1.15, "", "")
+a_ = pi / 3
+fig("gate-2010-25", 440, 195, ax, poly(curve(s_, 0, 2 * pi + a_, X, Y, 200), GRAY, 1.4, "5 4"), poly(curve(lambda t: -s_(t), 0, 2 * pi + a_, X, Y, 200), GRAY, 1.4, "5 4"),
+    [pieces(f_, lo, hi, X, Y, c) for f_, lo, hi, c in ((s_, a_, pi, BLUE), (s_, pi, pi + a_, RED), (lambda t: -s_(t), pi + a_, 2 * pi, BLUE), (lambda t: -s_(t), 2 * pi, 2 * pi + a_, RED), (lambda t: -s_(t), 0, a_, RED))],
+    poly(curve(lambda t: -s_(t), 0, a_, X, Y, 40) + curve(s_, a_, pi + a_, X, Y, 100) + curve(lambda t: -s_(t), pi + a_, 2 * pi + a_, X, Y, 100), BLUE, 2.6), cline(X(0), Y(0.318), X(2 * pi + a_), Y(0.318), GREEN, 2, "6 4"),
+    T(X(2 * pi + a_) + 6, Y(0.318) - 2, "150 V", GREEN, 14, "start", "bold"), T(X(a_) + 2, Y(0) + 15, "60°", CC, 12, "start"), T(X(pi) - 4, Y(0) + 15, "180°", CC, 12, "end"), T(210, 185, "blue area minus red area = half of the full 300 V", CC, 13))
+
+fig("gate-2000-1-17", 440, 190, dot(40, 50, 4), dot(40, 140, 4), cline(40, 50, 85, 50, CC, 2), resistor_h(85, 145, 50, CC), cline(145, 50, 175, 50, CC, 2), coil_h(175, 235, 50, 4, CC), cline(235, 50, 290, 50, CC, 2), cline(290, 50, 290, 70, CC, 2),
+    circle(290, 95, 25, GREEN, GREEN, 0.15, 2.2), T(290, 95, "E", GREEN, 16, w="bold"), T(326, 80, "back emf:", GREEN, 13, "start", "bold"), T(326, 97, "the rotor is", GREEN, 13, "start"), T(326, 114, "still turning", GREEN, 13, "start"), cline(290, 120, 290, 140, CC, 2), cline(290, 140, 40, 140, CC, 2),
+    T(115, 28, "Ra: 0 V", RED, 13), T(205, 28, "La: 0 V", RED, 13), vec(255, 50, 275, 50, GRAY, 2), T(265, 34, "i = 0", RED, 13, w="bold"), T(24, 95, "vₐ", BLUE, 16, w="bold"), T(200, 172, "nothing drops on the way, so vₐ = E", BLUE, 14, w="bold"))
+
+X, Y, ax = axes(45, 20, 300, 130, 0, 2 * pi + pi / 3, -1.4, 1.4, "", "")
+sq = lambda t: 1 if s_(t - pi / 6) >= 0 else -1
+fig("gate2016-s1-q43", 440, 200, ax, poly(curve(lambda t: 0.7 * s_(t), 0, 2 * pi + pi / 3, X, Y, 150), GRAY, 1.8, "5 4"), poly([(X(0), Y(-1)), (X(pi / 6), Y(-1)), (X(pi / 6), Y(1)), (X(7 * pi / 6), Y(1)), (X(7 * pi / 6), Y(-1)), (X(13 * pi / 6), Y(-1)), (X(13 * pi / 6), Y(1)), (X(14 * pi / 6), Y(1))], BLUE, 2.6),
+    poly(curve(lambda t: 1.273 * s_(t - pi / 6), 0, 2 * pi + pi / 3, X, Y, 150), RED, 2.4), T(X(2 * pi + pi / 3) + 5, Y(1), "10 A", BLUE, 13, "start", "bold"), T(X(pi / 6) + 5, Y(0) + 14, "30°", CC, 12, "start"),
+    T(75, 186, "grey: voltage", GRAY, 13), T(200, 186, "blue: mains current", BLUE, 13), T(345, 186, "red: fundamental", RED, 13))
+
+X, Y, ax = axes(45, 25, 320, 110, 0, 75, -1.3, 1.3, "", "")
+fig("gate-2007-13", 440, 195, ax, poly([(X(0), Y(-1)), (X(25), Y(-1)), (X(35), Y(1)), (X(75), Y(1))], BLUE, 2.8), cline(X(25), Y(-1), X(25), Y(1.2), GRAY, 1.1, "3 3"), cline(X(35), Y(1), X(35), Y(-1.2), GRAY, 1.1, "3 3"),
+    dot(X(30), Y(0), 6, RED), T(X(35) + 8, Y(0) + 17, "middle: 30°", RED, 14, "start", "bold"), T(X(25) - 6, Y(0) - 13, "α = 25°", CC, 13, "end"), T(X(35) + 6, Y(1) - 13, "α + μ = 35°", CC, 13, "start"), T(X(58), Y(0.72), "mains current", BLUE, 13),
+    T(210, 185, "the current passes zero 30° after the voltage", CC, 13))
+
+
+def bars(yy, on, off, c, lab, k=1.0, x0=110, ton=None, toff=None):
+    """One switching period drawn as an on part and an off part (µs)."""
+    return [T(x0 - 10, yy, lab, CC, 13, "end"), rbox(x0, yy - 15, x0 + on * k, yy + 15, c, c, 0.35), T(x0 + on * k / 2, yy, ton or f"on {on}", c, 13, w="bold"), rbox(x0 + on * k, yy - 15, x0 + (on + off) * k, yy + 15, GRAY, GRAY, 0.12), T(x0 + (on + off / 2) * k, yy, toff or f"off {off}", GRAY, 13)]
+
+
+fig("aegcl-2023-71", 440, 170, bars(35, 200, 100, BLUE, "before", 0.78), T(354, 35, "gives × 3", BLUE, 13, "start", "bold"), bars(85, 100, 200, ORANGE, "after", 0.78), T(354, 85, "gives × 1.5", ORANGE, 13, "start", "bold"),
+    vec(220, 118, 111, 118, GRAY, 1.6, head=7), vec(220, 118, 343, 118, GRAY, 1.6, head=7), T(227, 133, "period 300 µs, the same", GRAY, 13), T(220, 158, "output: 200 × 3 = 600 V, then 200 × 1.5 = 300 V", CC, 13, w="bold"))
+
+fig("aephe-2024-52", 440, 165, bars(40, 200, 100, BLUE, "", 1.1, 55, "on: 200 µs", "off: 100 µs"), T(165, 75, "inductor +100 V", BLUE, 13), T(330, 75, "inductor −200 V", RED, 13),
+    T(165, 100, "100 × 200 = 20 000", BLUE, 13, w="bold"), T(330, 100, "200 × 100 = 20 000", RED, 13, w="bold"), T(220, 140, "what is stored must be given back: both equal", CC, 13))
+
+X, Y, ax = axes(50, 20, 280, 130, 0, 2.15 * pi, -1.4, 1.4, "", "")
+fig("apdcl-2023-23", 440, 195, ax, poly([(X(0), Y(0)), (X(0), Y(1)), (X(pi), Y(1)), (X(pi), Y(-1)), (X(2 * pi), Y(-1)), (X(2 * pi), Y(0))], BLUE, 2.6), poly(curve(lambda t: 1.273 * s_(t), 0, 2 * pi, X, Y), RED, 2.6),
+    T(X(0) - 6, Y(1) + 3, "230", BLUE, 13, "end"), T(X(pi) + 14, Y(1.05), "red: fundamental", RED, 13, "start", "bold"), T(X(pi) + 14, Y(0.72), "peak 293 V, r.m.s. 207 V", RED, 13, "start"), T(X(pi) + 14, Y(0.3), "blue: output", BLUE, 13, "start"), T(200, 185, "the sine hidden inside the square wave", CC, 13))
+
+fig("apgcl-2023-94", 440, 150, rbox(40, 25, 40 + 15 * 23, 55, BLUE, BLUE, 0.25), T(40 + 7.5 * 23, 40, "motor torque 15 N m", BLUE, 14, w="bold"), rbox(40, 65, 40 + 7 * 23, 95, RED, RED, 0.25), T(40 + 3.5 * 23, 80, "load 7 N m", RED, 14, w="bold"),
+    rbox(40 + 7 * 23, 65, 40 + 15 * 23, 95, GREEN, GREEN, 0.3), T(40 + 11 * 23, 80, "left over 8 N m", GREEN, 14, w="bold"), T(220, 128, "only the green part speeds up the shaft: J = 8 ÷ 2 = 4", CC, 13))
+
+
+# ---------------- analog and digital ----------------
+parts = []
+for k, (h_, v_, b_) in enumerate((("4", "", "0100"), ("F", "15", "1111"), ("A", "10", "1010"), ("D", "13", "1101"))):
+    cx = 68 + 101 * k
+    parts += [rbox(cx - 22, 15, cx + 22, 55, BLUE, BLUE, 0.2), T(cx, 36, h_, BLUE, 22, w="bold"), T(cx + 30, 26, v_ and "= " + v_, CC, 13, "start"), vec(cx, 58, cx, 86, GRAY, 1.8)]
+    parts += [[rbox(cx - 44 + 22 * j, 90, cx - 22 + 22 * j, 118, GREEN, GREEN, 0.3 if c == "1" else 0.05), T(cx - 33 + 22 * j, 104, c, CC, 15, w="bold"), T(cx - 33 + 22 * j, 132, str(8 >> j), GRAY, 12)] for j, c in enumerate(b_)]
+fig("aegcl-2023-64", 440, 165, parts, T(220, 155, "place values 8, 4, 2, 1 in every group", CC, 13))
+
+parts = []
+for k, (w_, b_) in enumerate(zip((-128, 64, 32, 16, 8, 4, 2, 1), "11100101")):
+    cx = 44 + 50 * k
+    c = GRAY if b_ == "0" else (RED if w_ < 0 else BLUE)
+    parts += [rbox(cx - 21, 40, cx + 21, 76, c, c, 0.05 if b_ == "0" else 0.25), T(cx, 58, b_, c, 18, w="bold"), T(cx, 24, str(w_).replace("-", "−"), c, 14, w="bold")]
+fig("aephe-2024-26", 440, 125, parts, T(220, 105, "−128 + 64 + 32 + 4 + 1 = −27", CC, 16, w="bold"))
+
+
+def nor(x, y, c=BLUE):
+    """NOR gate with its output bubble ending at x+58; inputs near x+6 at y±9."""
+    d = f"M{x} {y-19} Q{x+30} {y-19} {x+48} {y} Q{x+30} {y+19} {x} {y+19} Q{x+13} {y} {x} {y-19} Z"
+    return [f'<path d="{d}" fill="{c}" fill-opacity="0.15" stroke="{c}" stroke-width="2.2" stroke-linejoin="round"/>', circle(x + 53, y, 5, c, None, 0, 2.2)]
+
+
+def tied(x, y):
+    return [cline(x - 12, y - 9, x + 5, y - 9, CC, 1.8), cline(x - 12, y + 9, x + 5, y + 9, CC, 1.8), cline(x - 12, y - 9, x - 12, y + 9, CC, 1.8), dot(x - 12, y, 3)]
+
+
+fig("forest-2025-74", 440, 195, nor(75, 45), tied(75, 45), cline(35, 45, 63, 45, CC, 1.8), T(24, 45, "A", CC, 16, w="bold"), nor(75, 135), tied(75, 135), cline(35, 135, 63, 135, CC, 1.8), T(24, 135, "B", CC, 16, w="bold"),
+    nor(205, 90), cline(133, 45, 170, 45, CC, 1.8), cline(170, 45, 170, 81, CC, 1.8), cline(170, 81, 210, 81, CC, 1.8), cline(133, 135, 170, 135, CC, 1.8), cline(170, 135, 170, 99, CC, 1.8), cline(170, 99, 210, 99, CC, 1.8),
+    nor(318, 90, ORANGE), tied(318, 90), cline(263, 90, 306, 90, CC, 1.8), cline(376, 90, 398, 90, CC, 1.8), T(412, 90, "Q", CC, 16, w="bold"),
+    T(153, 30, "not A", GREEN, 13, w="bold"), T(153, 152, "not B", GREEN, 13, w="bold"), T(284, 74, "A·B", GREEN, 14, w="bold"), T(342, 125, "inverter", ORANGE, 13), T(230, 125, "NOR", BLUE, 13), T(220, 182, "NOT, NOT, then AND, then NOT = NAND", CC, 14, w="bold"))
+
+fig("aegcl-2023-65", 440, 175, dot(35, 80, 4), dot(405, 80, 4), cline(35, 80, 90, 80, CC, 2), cline(350, 80, 405, 80, CC, 2), cline(90, 40, 90, 120, CC, 2), cline(350, 40, 350, 120, CC, 2), cline(90, 40, 195, 40, CC, 2), cline(245, 40, 350, 40, CC, 2), rbox(195, 24, 245, 56, BLUE, BLUE, 0.25), T(220, 40, "A", BLUE, 17, w="bold"),
+    cline(90, 120, 130, 120, CC, 2), rbox(130, 104, 180, 136, GREEN, GREEN, 0.25), T(155, 120, "B", GREEN, 17, w="bold"), cline(180, 120, 260, 120, CC, 2), rbox(260, 104, 310, 136, GREEN, GREEN, 0.25), T(285, 120, "C", GREEN, 17, w="bold"), cline(310, 120, 350, 120, CC, 2), T(220, 162, "two roads: through A alone, or through both B and C", CC, 13))
+
+
+def kmap(x, y, w, h, cols, rows, ones, clab, rlab, c=CC):
+    p = [T(x - 12, y - 30, rlab, CC, 13, "end", "bold"), T(x + w * len(cols) / 2, y - 36, clab, CC, 13, w="bold")]
+    for j, cl in enumerate(cols):
+        p.append(T(x + w * (j + 0.5), y - 13, cl, GRAY, 13))
+    for i, rl in enumerate(rows):
+        p.append(T(x - 10, y + h * (i + 0.5), rl, GRAY, 13, "end"))
+        for j in range(len(cols)):
+            on = (i, j) in ones
+            p += [poly([(x + w * j, y + h * i), (x + w * (j + 1), y + h * i), (x + w * (j + 1), y + h * (i + 1)), (x + w * j, y + h * (i + 1)), (x + w * j, y + h * i)], GRAY, 1), T(x + w * (j + 0.5), y + h * (i + 0.5), "1" if on else "0", CC if on else GRAY, 16, w="bold" if on else "normal")]
+    return p
+
+
+# rows AB, columns CD in Gray order: A'D = rows 00,01 with D=1 (cols 01, 11); B'C'D = col 01, rows 00 and 10
+fig("gate-2004-66", 440, 250, kmap(95, 55, 46, 36, ["00", "01", "11", "10"], ["00", "01", "11", "10"], {(0, 1), (0, 2), (1, 1), (1, 2), (3, 1)}, "CD", "AB"),
+    rbox(145, 59, 229, 123, BLUE, None, 0, 10, None, 2.6) , [f'<path d="M150 50 V84 Q150 88 154 88 H174 Q178 88 178 84 V50" fill="none" stroke="{ORANGE}" stroke-width="2.6"/>', f'<path d="M150 204 V170 Q150 166 154 166 H174 Q178 166 178 170 V204" fill="none" stroke="{ORANGE}" stroke-width="2.6"/>'],
+    T(300, 90, "blue group of 4:", BLUE, 13, "start"), T(300, 107, "A = 0, D = 1", BLUE, 13, "start", "bold"), T(300, 150, "orange group of 2:", ORANGE, 13, "start"), T(300, 167, "B = 0, C = 0, D = 1", ORANGE, 13, "start", "bold"), T(220, 235, "top and bottom rows are neighbours", CC, 13))
+
+fig("gate-2012-7", 440, 175, kmap(80, 55, 52, 40, ["00", "01", "11", "10"], ["0", "1"], {(0, 2), (0, 3), (1, 0), (1, 1)}, "YZ", "X"), rbox(188, 60, 284, 90, BLUE, None, 0, 12, None, 2.6), rbox(84, 100, 180, 130, ORANGE, None, 0, 12, None, 2.6),
+    T(302, 68, "cells 3 and 2:", BLUE, 13, "start"), T(302, 85, "X = 0, Y = 1", BLUE, 13, "start", "bold"), T(302, 108, "cells 4 and 5:", ORANGE, 13, "start"), T(302, 125, "X = 1, Y = 0", ORANGE, 13, "start", "bold"), T(210, 160, "neither pair can grow to a group of four", CC, 13))
+
+parts = []
+xs = [55, 145, 235, 325]
+for r_, (n_, x_) in enumerate(zip((8, 4, 2, 1), xs)):
+    hgt = 160 / n_
+    for i in range(n_):
+        cy = 30 + hgt * (i + 0.5)
+        parts.append(rbox(x_ - 16, cy - 8, x_ + 16, cy + 8, BLUE, BLUE, 0.25))
+        if r_ < 3:
+            cy2 = 30 + hgt * 2 * (i // 2 + 0.5) + (-4 if i % 2 == 0 else 4)
+            parts += [cline(x_ + 16, cy, x_ + 45, cy, GRAY, 1.3), cline(x_ + 45, cy, x_ + 45, cy2, GRAY, 1.3), cline(x_ + 45, cy2, x_ + 74, cy2, GRAY, 1.3)]
+        else:
+            parts.append(vec(x_ + 16, cy, x_ + 60, cy, CC, 2))
+    parts.append(T(x_, 208, str(n_), CC, 16, w="bold"))
+    if r_ == 0:
+        parts += [cline(x_ - 30, 30 + hgt * (i + 0.5) + d_, x_ - 16, 30 + hgt * (i + 0.5) + d_, GRAY, 1.3) for i in range(8) for d_ in (-4, 4)]
+fig("aegcl-2023-66", 440, 235, parts, T(55, 14, "16 inputs", CC, 13), T(385, 92, "1 output", CC, 13), [T((xs[i] + xs[i + 1]) / 2, 208, "+", CC, 16) for i in range(3)], T(355, 208, "= 15", GREEN, 17, "start", "bold"))
+
+parts = []
+for i in range(4):
+    parts += [T(82, 58 + 34 * i, f"{i}", CC, 15, "end", "bold"), T(112 + 44 * i, 28, f"{i}", CC, 15, w="bold")]
+    for j in range(4):
+        c, s__ = (GREEN, ">") if i > j else ((GRAY, "=") if i == j else (RED, "<"))
+        parts += [rbox(90 + 44 * j, 42 + 34 * i, 134 + 44 * j, 76 + 34 * i, c, c, 0.25 if i > j else 0.08), T(112 + 44 * j, 59 + 34 * i, s__, c, 17, w="bold")]
+fig("gate-2012-19", 440, 200, parts, T(178, 10, "B", CC, 15, w="bold"), T(52, 110, "A", CC, 15, w="bold"), T(290, 80, "A bigger: 6", GREEN, 15, "start", "bold"), T(290, 110, "equal: 4", GRAY, 15, "start", "bold"), T(290, 140, "A smaller: 6", RED, 15, "start", "bold"))
+
+
+def stage(x0, top, lab, c, note):
+    return [T(x0, 16, "+5 V", CC, 13), cline(x0, 25, x0, 40, CC, 2), top, cline(x0, 80, x0, 120, CC, 2), dot(x0, 100, 4), rbox(x0 - 32, 120, x0 + 32, 152, BLUE, BLUE, 0.2), T(x0, 136, "transistor", BLUE, 12), cline(x0, 152, x0, 164, CC, 2), ground(x0, 164),
+            cline(x0, 100, x0 + 70, 100, CC, 2), cline(x0 + 70, 100, x0 + 70, 126, CC, 2), cline(x0 + 58, 126, x0 + 82, 126, CC, 2.4), cline(x0 + 58, 132, x0 + 82, 132, CC, 2.4), cline(x0 + 70, 132, x0 + 70, 150, CC, 2), ground(x0 + 70, 150), T(x0 + 70, 88, "wire", CC, 12), T(x0 + 25, 195, lab, c, 14, w="bold"), T(x0 + 25, 213, note, c, 13)]
+
+
+fig("apgcl-2023-16", 440, 228, stage(80, resistor_v(80, 40, 80, RED), "old: resistor on top", RED, "fills slowly"), stage(295, [rbox(263, 40, 327, 74, GREEN, GREEN, 0.25), T(295, 57, "transistor", GREEN, 12), cline(295, 74, 295, 82, CC, 2)], "totem pole", GREEN, "fills and empties fast"))
+
+parts = [cline(80, 20, 80, 180, CC, 3)]
+for i in range(1, 4):
+    parts += [cline(62, 180 - 40 * i, 150, 180 - 40 * i, RED, 2.4), T(158, 180 - 40 * i, f"mark {i}", RED, 13, "start")]
+parts += [T(105, 160 - 40 * i, f"zone {i}", BLUE, 13, "start") for i in range(4)]
+fig("forest-2025-73", 440, 205, parts, T(110, 196, "2 bits: 3 marks, 4 zones", CC, 13, w="bold"), [T(275 + 62 * j, 40, h_, GRAY, 13) for j, h_ in enumerate(("bits", "zones", "marks"))], [[T(275 + 62 * j, 66 + 26 * i, t_, CC if i != 2 else GREEN, 15, w="bold" if i == 2 else "normal") for j, t_ in enumerate(r_)] for i, r_ in enumerate((("2", "4", "3"), ("3", "8", "7"), ("4", "16", "15"), ("8", "256", "255")))], T(335, 178, "one comparator per mark", CC, 13))
+
+fig("gate-2012-18", 440, 190, circle(50, 100, 20, CC, None, 0, 2), T(50, 100, "10 V", CC, 13, w="bold"), cline(50, 80, 50, 45, CC, 2), cline(50, 45, 85, 45, CC, 2), resistor_h(85, 155, 45, BLUE), T(120, 22, "1000 Ω", BLUE, 14, w="bold"), cline(155, 45, 215, 45, CC, 2), vec(170, 45, 196, 45, GREEN, 2.6), T(184, 25, "6.2 mA", GREEN, 13, w="bold"),
+    rbox(222, 22, 392, 70, ORANGE, None, 0, 4), resistor_h(232, 292, 45, ORANGE), cline(215, 45, 232, 45, CC, 2), T(262, 84, "500 Ω", ORANGE, 14, w="bold"), cline(292, 45, 330, 45, CC, 2), cline(330, 32, 330, 58, CC, 2.4), cline(337, 38, 337, 52, CC, 3.4), T(334, 84, "0.7 V", ORANGE, 14, w="bold"), cline(337, 45, 410, 45, CC, 2), cline(410, 45, 410, 140, CC, 2), cline(410, 140, 50, 140, CC, 2), cline(50, 140, 50, 120, CC, 2),
+    T(306, 112, "this is the diode", ORANGE, 13), T(220, 172, "(10 − 0.7) ÷ 1500 = 6.2 mA", CC, 15, w="bold"))
+
+fig("aegcl-2023-68", 440, 190, circle(60, 100, 24, CC, None, 0, 2), T(60, 100, "10 V~", CC, 12), cline(60, 76, 60, 45, CC, 2), cline(60, 45, 160, 45, CC, 2), poly([(160, 33), (160, 57), (182, 45), (160, 33)], RED, 2.2), cline(182, 32, 182, 58, RED, 2.6), cline(182, 45, 290, 45, CC, 2), cline(290, 45, 290, 92, CC, 2), cline(274, 92, 306, 92, CC, 3), cline(274, 101, 306, 101, CC, 3), cline(290, 101, 290, 150, CC, 2), cline(60, 124, 60, 150, CC, 2), cline(60, 150, 390, 150, CC, 2), cline(290, 45, 390, 45, CC, 2), cline(390, 45, 390, 70, CC, 2), resistor_v(390, 70, 125, CC), cline(390, 125, 390, 150, CC, 2),
+    T(105, 24, "−14.1 V", BLUE, 15, w="bold"), T(245, 24, "+14.1 V", GREEN, 15, w="bold"), T(171, 78, "blocks 28.3 V", RED, 14, w="bold"), T(262, 97, "full", GREEN, 13, "end"), T(220, 178, "the moment when the input is at its lowest", CC, 13))
+
+fig("aegcl-2023-70", 440, 200, T(40, 50, "20 V", BLUE, 15, w="bold"), dot(65, 50, 4), cline(65, 50, 110, 50, CC, 2), resistor_h(110, 180, 50, BLUE), T(145, 26, "R: 15 V, 15 mA", BLUE, 13, w="bold"), cline(180, 50, 360, 50, CC, 2), dot(250, 50, 4),
+    cline(250, 50, 250, 85, CC, 2), poly([(236, 108), (264, 108), (250, 85), (236, 108)], RED, 2.2), poly([(232, 90), (236, 85), (264, 85), (268, 80)], RED, 2.6), cline(250, 108, 250, 150, CC, 2), T(225, 100, "Zener 5 V", RED, 13, "end", "bold"), T(225, 118, "0 mA left", RED, 13, "end"),
+    cline(360, 50, 360, 70, CC, 2), resistor_v(360, 70, 125, GREEN), cline(360, 125, 360, 150, CC, 2), T(378, 90, "load", GREEN, 13, "start", "bold"), T(378, 108, "15 mA", GREEN, 13, "start"), cline(65, 150, 360, 150, CC, 2), dot(65, 150, 4), T(220, 182, "worst moment: lowest input, highest load", CC, 14, w="bold"))
+
+fig("jmapgcl-2023-75", 440, 175, T(52, 75, "emitter", CC, 14, w="bold"), T(52, 94, "100", BLUE, 17, w="bold"), hatch([(95, 60), (225, 60), (225, 110), (95, 110)], BLUE, 0.3), rbox(225, 45, 245, 125, ORANGE, ORANGE, 0.4), hatch([(245, 60), (345, 60), (345, 109), (245, 109)], GREEN, 0.3), vec(110, 85, 330, 85, CC, 2.4), T(392, 75, "collector", CC, 14, w="bold"), T(392, 94, "99", GREEN, 17, w="bold"), vec(235, 125, 235, 152, RED, 2.6), T(250, 148, "base: 1", RED, 15, "start", "bold"), T(150, 158, "β = 99 ÷ 1 = 99", CC, 15, w="bold"), T(150, 30, "α = 99 ÷ 100 = 0.99", CC, 15, w="bold"))
+
+fig("aegcl-2023-63", 440, 150, cline(30, 75, 410, 75, CC, 2), [[tick(30 + 19 * d_, 75, ""), T(30 + 19 * d_, 50, f"{d_} dB", BLUE, 13, w="bold"), T(30 + 19 * d_, 98, r__, GREEN, 13, w="bold")] for d_, r__ in ((0, "× 1"), (6, "× 2"), (20, "× 10"))], dot(30 + 19 * 15, 75, 6, RED), T(30 + 19 * 15, 50, "15 dB", RED, 14, w="bold"), T(30 + 19 * 15, 98, "× 5.6", RED, 14, w="bold"), T(220, 132, "0.8 V × 5.6 = 4.5 V", CC, 15, w="bold"))
+
+X, Y, ax = axes(60, 30, 310, 130, 0, 6.6, 0, 5.8, "", "gain")
+fig("gate2001-q1-22", 440, 215, ax, poly([(X(0), Y(5)), (X(1), Y(5)), (X(6), Y(0))], BLUE, 2.6), poly([(X(0), Y(2)), (X(4), Y(2)), (X(6), Y(0))], RED, 3), dot(X(1), Y(5), 5, BLUE), dot(X(4), Y(2), 5, RED), T(X(1) + 10, Y(5) - 4, "alone: 10 Hz", BLUE, 13, "start", "bold"), T(X(4) + 14, Y(2) - 24, "with feedback:", RED, 13, "start", "bold"), T(X(4) + 14, Y(2) - 7, "10 kHz", RED, 13, "start", "bold"),
+    T(X(0) - 6, Y(5), "10⁵", CC, 13, "end"), T(X(0) - 6, Y(2), "10²", CC, 13, "end"), [tick(X(k), Y(0), lab) for k, lab in ((1, "10"), (2, "100"), (3, "1 k"), (4, "10 k"), (5, "100 k"), (6, "1 M"))], T(X(3.3), 203, "frequency in Hz, every step is × 10", CC, 13))
+
+k_ = 7.4
+fig("gate-2011-11", 440, 180, rbox(60, 20, 60 + 30 * k_, 46, BLUE, BLUE, 0.3), T(60 + 9 * k_, 33, "low-pass: up to 30", BLUE, 13), rbox(60 + 20 * k_, 58, 400, 84, ORANGE, ORANGE, 0.3), T(60 + 34 * k_, 71, "high-pass: from 20", ORANGE, 13), rbox(60 + 20 * k_, 100, 60 + 30 * k_, 126, GREEN, GREEN, 0.5), T(60 + 32 * k_, 113, "passes both", GREEN, 14, "start", "bold"),
+    vec(50, 140, 415, 140, CC, 1.6), [[cline(60 + v * k_, 20, 60 + v * k_, 140, GRAY, 1, "3 3"), tick(60 + v * k_, 140, str(v))] for v in (20, 30)], T(60, 157, "0", CC, 13), T(400, 157, "Hz", CC, 13))
+
+
+# ---------------- 8085 ----------------
+def cell(x, y, w, s, c=CC, op=0.08, h=30, size=14, wt="bold"):
+    return [rbox(x, y, x + w, y + h, c, c, op), T(x + w / 2, y + h / 2 + 1, s, c, size, w=wt)]
+
+
+rows = (("2000H", "MVI A", GRAY), ("2001H", "05H", GRAY), ("2002H", "ADD B", GREEN), ("2003H", "HLT", GRAY))
+fig("forest-2025-94", 440, 185, T(300, 14, "memory", CC, 13), [[T(240, 41 + 32 * i, a__, CC, 13, "end"), cell(250, 26 + 32 * i, 100, t_, c, 0.3 if c == GREEN else 0.08)] for i, (a__, t_, c) in enumerate(rows)],
+    T(85, 70, "program counter", BLUE, 13), cell(40, 82, 90, "2002H", BLUE, 0.25, 32), vec(134, 101, 184, 105, BLUE, 2.4), T(362, 73, "done", GRAY, 13, "start"), T(362, 105, "next", GREEN, 14, "start", "bold"), T(220, 172, "it moves on by 1 after every byte", CC, 13))
+
+parts = []
+pts = []
+for i in range(18):
+    x0 = 40 + 20 * i
+    pts += [(x0, 70), (x0, 45), (x0 + 10, 45), (x0 + 10, 70)]
+pts.append((400, 70))
+fig("forest-2025-96", 440, 140, poly(pts, BLUE, 2.2), rbox(40, 38, 60, 77, ORANGE, ORANGE, 0.25), T(40, 24, "one T-state = 0.2 µs", ORANGE, 13, "start", "bold"), vec(220, 92, 41, 92, GRAY, 1.6, head=7), vec(220, 92, 400, 92, GRAY, 1.6, head=7), T(220, 115, "18 T-states = 18 × 0.2 = 3.6 µs", CC, 15, w="bold"))
+
+fig("jephe-2025-96", 440, 150, T(125, 20, "byte 1", CC, 13), T(315, 20, "byte 2", CC, 13), cell(45, 32, 160, "IN or OUT", GRAY, 0.12, 36), [[cell(215 + 25 * k, 32, 25, "x", BLUE, 0.25, 36)] for k in range(8)], T(315, 86, "8 bits for the port number", BLUE, 13, w="bold"), T(220, 125, "00H to FFH = 2⁸ = 256 different devices", CC, 15, w="bold"))
+
+parts = []
+for k, (n_, m_) in enumerate((("S", "sign"), ("Z", "zero"), ("", ""), ("AC", "half carry"), ("", ""), ("P", "parity"), ("", ""), ("CY", "carry"))):
+    c = BLUE if n_ else GRAY
+    parts += [cell(22 + 50 * k, 40, 48, n_, c, 0.25 if n_ else 0.05, 38, 16), T(46 + 50 * k, 26, str(7 - k), GRAY, 12)]
+    if m_:
+        parts.append(T(46 + 50 * k, 93, m_, CC, 12))
+fig("jephe-2025-99", 440, 130, parts, T(220, 118, "three places are not used", GRAY, 13))
+
+fig("gate-2014-s3-q23", 440, 165, T(100, 16, "memory", CC, 13), T(80, 50, "2100H", CC, 13, "end"), cell(90, 34, 70, "34H", BLUE, 0.25, 32), T(80, 84, "2101H", CC, 13, "end"), cell(90, 68, 70, "12H", ORANGE, 0.25, 32),
+    T(337, 16, "register pair HL", CC, 13), cell(265, 50, 70, "12H", ORANGE, 0.25, 32), cell(337, 50, 70, "34H", BLUE, 0.25, 32), T(300, 96, "H (high)", ORANGE, 13, w="bold"), T(372, 34, "L (low)", BLUE, 13, w="bold"),
+    vec(166, 86, 260, 70, ORANGE, 2.2), poly([(166, 50), (240, 50), (240, 34), (320, 34)], BLUE, 2.2), vec(320, 34, 340, 48, BLUE, 2.2), T(220, 145, "low address to low register: HL = 1234H", CC, 14, w="bold"))
+
+fig("forest-2025-95", 440, 175, T(95, 18, "register pair HL", CC, 13), cell(60, 34, 70, "L", BLUE, 0.25, 32), cell(60, 80, 70, "H", ORANGE, 0.25, 32), T(320, 18, "stack in memory", CC, 13), cell(280, 34, 80, "top", BLUE, 0.25, 32), cell(280, 80, 80, "next", ORANGE, 0.25, 32), T(370, 50, "SP", BLUE, 13, "start", "bold"), T(370, 96, "SP + 1", ORANGE, 13, "start", "bold"),
+    [[vec(205, yy, 136, yy, c, 2.4), vec(205, yy, 274, yy, c, 2.4)] for yy, c in ((50, BLUE), (96, ORANGE))], T(220, 145, "both sides change places, SP stays where it is", CC, 13))
+
+fig("forest-2025-97", 440, 190, [[T(x__, 45, a__, CC, 20, w="bold"), T(x__, 80, b__, CC, 20, w="bold"), T(x__, 125, r__, c, 22, w="bold")] for x__, a__, b__, r__, c in ((90, "2", "6", "9", BLUE), (140, "E", "C", "A", GREEN))], T(55, 80, "+", CC, 20), cline(45, 100, 165, 100, CC, 2), T(90, 18, "1", RED, 16, w="bold"), vec(133, 26, 102, 18, RED, 2), T(185, 25, "AC = 1", RED, 15, "start", "bold"),
+    T(185, 62, "14 + 12 = 26 = 16 + 10", GREEN, 13, "start"), T(185, 82, "write A, carry 1", GREEN, 13, "start"), T(185, 125, "9A = 1001 1010", CC, 15, "start", "bold"), T(220, 168, "four 1s, an even number, so P = 1", CC, 14, w="bold"))
+
+fig("gate-2009-25", 440, 170, T(120, 40, "1", RED, 22, w="bold"), T(150, 40, "0", CC, 22, w="bold"), T(180, 40, "0", CC, 22, w="bold"), T(85, 76, "−", CC, 22), T(150, 76, "F", CC, 22, w="bold"), T(180, 76, "0", CC, 22, w="bold"), cline(75, 96, 200, 96, CC, 2), T(150, 120, "1", GREEN, 22, w="bold"), T(180, 120, "0", GREEN, 22, w="bold"),
+    T(225, 40, "borrowed: CY = 1", RED, 14, "start", "bold"), T(225, 76, "256 − 240 = 16", CC, 14, "start"), T(225, 120, "A = 10H", GREEN, 15, "start", "bold"), T(220, 155, "there is always a 1 waiting in front", CC, 13))
+
+parts = []
+for i, (n_, a__, c) in enumerate((("TRAP", "0024H", GREEN), ("RST 7.5", "003CH", GREEN), ("RST 6.5", "0034H", GREEN), ("RST 5.5", "002CH", GREEN), ("INTR", "?", RED))):
+    yy = 15 + 34 * i
+    parts += [cell(40, yy, 90, n_, c, 0.25, 28), vec(136, yy + 14, 210, yy + 14, c, 2.2), cell(216, yy, 90, a__, c, 0.15, 28)]
+fig("forest-2025-99", 440, 205, parts, T(318, 80, "the way is fixed", GREEN, 13, "start"), T(318, 158, "must ask", RED, 13, "start"), T(318, 174, "the device", RED, 13, "start"), T(170, 195, "highest priority on top, lowest at the bottom", CC, 13))

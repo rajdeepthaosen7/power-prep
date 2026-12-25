@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<text x="82.0" y="58.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="112.0" y="28.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<rect x="90.0" y="42.0" width="44.0" height="34.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="112.0" y="59.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">=</text>
+<rect x="134.0" y="42.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="156.0" y="59.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<rect x="178.0" y="42.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="200.0" y="59.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<rect x="222.0" y="42.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="244.0" y="59.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<text x="82.0" y="92.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="156.0" y="28.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<rect x="90.0" y="76.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="112.0" y="93.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="134.0" y="76.0" width="44.0" height="34.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="156.0" y="93.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">=</text>
+<rect x="178.0" y="76.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="200.0" y="93.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<rect x="222.0" y="76.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="244.0" y="93.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<text x="82.0" y="126.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<text x="200.0" y="28.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<rect x="90.0" y="110.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="112.0" y="127.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="134.0" y="110.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="156.0" y="127.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="178.0" y="110.0" width="44.0" height="34.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="200.0" y="127.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">=</text>
+<rect x="222.0" y="110.0" width="44.0" height="34.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.08"/>
+<text x="244.0" y="127.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">&lt;</text>
+<text x="82.0" y="160.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<text x="244.0" y="28.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">3</text>
+<rect x="90.0" y="144.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="112.0" y="161.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="134.0" y="144.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="156.0" y="161.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="178.0" y="144.0" width="44.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="200.0" y="161.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">&gt;</text>
+<rect x="222.0" y="144.0" width="44.0" height="34.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08"/>
+<text x="244.0" y="161.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">=</text>
+<text x="178.0" y="10.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<text x="52.0" y="110.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<text x="290.0" y="80.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A bigger: 6</text>
+<text x="290.0" y="110.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">equal: 4</text>
+<text x="290.0" y="140.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A smaller: 6</text>
+</svg>

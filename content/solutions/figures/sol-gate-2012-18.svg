@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="50.0" cy="100.0" r="20.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="50.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">10 V</text>
+<line x1="50.0" y1="80.0" x2="50.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="50.0" y1="45.0" x2="85.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="85.0,45.0 90.8,51.0 96.7,39.0 102.5,51.0 108.3,39.0 114.2,51.0 120.0,39.0 125.8,51.0 131.7,39.0 137.5,51.0 143.3,39.0 149.2,51.0 155.0,45.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="120.0" y="22.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1000 Ω</text>
+<line x1="155.0" y1="45.0" x2="215.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="170.0" y1="45.0" x2="187.0" y2="45.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="196.0,45.0 187.0,49.0 187.0,41.0" fill="#1f9d55"/>
+<text x="184.0" y="25.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">6.2 mA</text>
+<rect x="222.0" y="22.0" width="170.0" height="48.0" rx="4" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<polyline points="232.0,45.0 237.0,51.0 242.0,39.0 247.0,51.0 252.0,39.0 257.0,51.0 262.0,39.0 267.0,51.0 272.0,39.0 277.0,51.0 282.0,39.0 287.0,51.0 292.0,45.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="215.0" y1="45.0" x2="232.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<text x="262.0" y="84.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">500 Ω</text>
+<line x1="292.0" y1="45.0" x2="330.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="32.0" x2="330.0" y2="58.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="337.0" y1="38.0" x2="337.0" y2="52.0" stroke="currentColor" stroke-width="3.4"/>
+<text x="334.0" y="84.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">0.7 V</text>
+<line x1="337.0" y1="45.0" x2="410.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<line x1="410.0" y1="45.0" x2="410.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<line x1="410.0" y1="140.0" x2="50.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<line x1="50.0" y1="140.0" x2="50.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="306.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">this is the diode</text>
+<text x="220.0" y="172.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(10 − 0.7) ÷ 1500 = 6.2 mA</text>
+</svg>

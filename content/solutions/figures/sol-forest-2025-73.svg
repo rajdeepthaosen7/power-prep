@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="80.0" y1="20.0" x2="80.0" y2="180.0" stroke="currentColor" stroke-width="3"/>
+<line x1="62.0" y1="140.0" x2="150.0" y2="140.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="158.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">mark 1</text>
+<line x1="62.0" y1="100.0" x2="150.0" y2="100.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="158.0" y="100.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">mark 2</text>
+<line x1="62.0" y1="60.0" x2="150.0" y2="60.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="158.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">mark 3</text>
+<text x="105.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 0</text>
+<text x="105.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 1</text>
+<text x="105.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 2</text>
+<text x="105.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">zone 3</text>
+<text x="110.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2 bits: 3 marks, 4 zones</text>
+<text x="275.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">bits</text>
+<text x="337.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">zones</text>
+<text x="399.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">marks</text>
+<text x="275.0" y="66.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">2</text>
+<text x="337.0" y="66.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">4</text>
+<text x="399.0" y="66.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">3</text>
+<text x="275.0" y="92.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">3</text>
+<text x="337.0" y="92.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">8</text>
+<text x="399.0" y="92.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">7</text>
+<text x="275.0" y="118.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">4</text>
+<text x="337.0" y="118.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">16</text>
+<text x="399.0" y="118.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">15</text>
+<text x="275.0" y="144.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">8</text>
+<text x="337.0" y="144.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">256</text>
+<text x="399.0" y="144.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="normal">255</text>
+<text x="335.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one comparator per mark</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 150">
+<rect x="40.0" y="25.0" width="345.0" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="212.5" y="40.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">motor torque 15 N m</text>
+<rect x="40.0" y="65.0" width="161.0" height="30.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="120.5" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">load 7 N m</text>
+<rect x="201.0" y="65.0" width="184.0" height="30.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="293.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">left over 8 N m</text>
+<text x="220.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only the green part speeds up the shaft: J = 8 ÷ 2 = 4</text>
+</svg>

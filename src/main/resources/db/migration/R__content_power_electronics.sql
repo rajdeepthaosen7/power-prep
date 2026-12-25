@@ -15805,15 +15805,85 @@ The 20 A rating does not matter. Both currents are only in milliamperes and grow
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which phenomenon is present in thyristor but absent in BJT, MOSFET and IGBT?', 'Which phenomenon is present in thyristor but absent in BJT, MOSFET and IGBT?
-', '**Idea used:** regenerative (two-transistor) action latches a thyristor on (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). Transistors stay on only while the base/gate signal is there.
+', '**Answer: (D) latching.**
 
-**Answer: (D).** *(Our solution; APSC key not in the dump.)*
+### The idea
+A BJT, a MOSFET and an IGBT are like a **spring door**: it stays open only while you hold it. Take away the base current or the gate voltage, and the switch turns off.
+
+A thyristor (SCR) is like a door with a **catch**. Push it once and it stays open by itself. This self-holding is called **latching**.
+
+### Where latching comes from
+An SCR has four layers, P-N-P-N. In your mind cut it into two transistors, one PNP and one NPN. They share the middle layers, so **the collector of each one feeds the base of the other**.
+
+![The SCR''s four layers split into two transistors](fig:sol-aegcl-2023-74)
+
+Follow what a small gate current does:
+
+1. The gate current is the base current of the NPN transistor. The NPN starts to conduct.
+2. Its collector current is the base current of the PNP. The PNP starts to conduct.
+3. The PNP''s collector current goes back into the base of the NPN, on top of the gate current.
+4. Now the NPN conducts more, the PNP conducts more, and so on.
+
+After a few microseconds both are fully on. Each one holds the other on. Now remove the gate current: **nothing changes**. The device has latched.
+
+```formula
+$$I_A = \frac{\alpha_2I_G + I_{CO}}{1 - (\alpha_1 + \alpha_2)}$$
+$\alpha_1$, $\alpha_2$ are the current gains of the two transistors. When $\alpha_1 + \alpha_2$ reaches 1, the current is no longer limited by the device: it is latched.
+```
+
+To turn it off, the anode current must be brought below a small value (the holding current) by the outside circuit.
+
+### Why not the others
+- **(A) forward conduction:** every switch conducts in the forward direction when it is on.
+- **(B) forward blocking:** all four can block a forward voltage when they are off.
+- **(C) reverse breakdown:** any junction breaks down if the reverse voltage is too high. It is not special to the thyristor.
+
+A small note: an IGBT also has four layers inside, and it **can** latch by accident if the current is too large. That is a fault, and makers design it out. In normal working it does not latch.
+
+```remember
+Thyristor: a **pulse** turns it on, and it stays on. Transistors: the drive must **stay**. Latching = two transistors feeding each other.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-74', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which phenomenon is present in thyristor but absent in BJT, MOSFET and IGBT?'), stem_md = 'Which phenomenon is present in thyristor but absent in BJT, MOSFET and IGBT?
-', solution_md = '**Idea used:** regenerative (two-transistor) action latches a thyristor on (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). Transistors stay on only while the base/gate signal is there.
+', solution_md = '**Answer: (D) latching.**
 
-**Answer: (D).** *(Our solution; APSC key not in the dump.)*
+### The idea
+A BJT, a MOSFET and an IGBT are like a **spring door**: it stays open only while you hold it. Take away the base current or the gate voltage, and the switch turns off.
+
+A thyristor (SCR) is like a door with a **catch**. Push it once and it stays open by itself. This self-holding is called **latching**.
+
+### Where latching comes from
+An SCR has four layers, P-N-P-N. In your mind cut it into two transistors, one PNP and one NPN. They share the middle layers, so **the collector of each one feeds the base of the other**.
+
+![The SCR''s four layers split into two transistors](fig:sol-aegcl-2023-74)
+
+Follow what a small gate current does:
+
+1. The gate current is the base current of the NPN transistor. The NPN starts to conduct.
+2. Its collector current is the base current of the PNP. The PNP starts to conduct.
+3. The PNP''s collector current goes back into the base of the NPN, on top of the gate current.
+4. Now the NPN conducts more, the PNP conducts more, and so on.
+
+After a few microseconds both are fully on. Each one holds the other on. Now remove the gate current: **nothing changes**. The device has latched.
+
+```formula
+$$I_A = \frac{\alpha_2I_G + I_{CO}}{1 - (\alpha_1 + \alpha_2)}$$
+$\alpha_1$, $\alpha_2$ are the current gains of the two transistors. When $\alpha_1 + \alpha_2$ reaches 1, the current is no longer limited by the device: it is latched.
+```
+
+To turn it off, the anode current must be brought below a small value (the holding current) by the outside circuit.
+
+### Why not the others
+- **(A) forward conduction:** every switch conducts in the forward direction when it is on.
+- **(B) forward blocking:** all four can block a forward voltage when they are off.
+- **(C) reverse breakdown:** any junction breaks down if the reverse voltage is too high. It is not special to the thyristor.
+
+A small note: an IGBT also has four layers inside, and it **can** latch by accident if the current is too large. That is a fault, and makers design it out. In normal working it does not latch.
+
+```remember
+Thyristor: a **pulse** turns it on, and it stays on. Transistors: the drive must **stay**. Latching = two transistors feeding each other.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '74', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15824,6 +15894,30 @@ The 20 A rating does not matter. Both currents are only in milliamperes and grow
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Reverse breakdown', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Latching', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-74', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 236">
+<rect x="80.0" y="26.0" width="110.0" height="12.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="135.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">A</text>
+<rect x="80.0" y="38.0" width="110.0" height="40.0" fill="#e5484d" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="135.0" y="58.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₁ (emitter)</text>
+<rect x="80.0" y="78.0" width="110.0" height="50.0" fill="#2f6bff" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/><text x="135.0" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₁ (base)</text>
+<rect x="80.0" y="128.0" width="110.0" height="40.0" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/><text x="135.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₂ (collector)</text>
+<rect x="240.0" y="78.0" width="110.0" height="50.0" fill="#2f6bff" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/><text x="295.0" y="103.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₁ (collector)</text>
+<rect x="240.0" y="128.0" width="110.0" height="40.0" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/><text x="295.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₂ (base)</text>
+<rect x="240.0" y="168.0" width="110.0" height="40.0" fill="#2f6bff" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="295.0" y="188.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₂ (emitter)</text>
+<rect x="240.0" y="208.0" width="110.0" height="12.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="295.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">K</text>
+<line x1="190.0" y1="103.0" x2="240.0" y2="103.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="190.0" y1="148.0" x2="240.0" y2="148.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="135.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Q₁: p-n-p</text>
+<text x="295.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Q₂: n-p-n</text>
+<rect x="350.0" y="140.0" width="22.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/>
+<line x1="372.0" y1="147.0" x2="390.0" y2="147.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="396.0" y="147.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">G</text>
+<text x="420.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The collector of Q₁ (layer p₂)</text>
+<text x="420.0" y="87.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">is the base of Q₂.</text>
+<text x="420.0" y="112.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">The collector of Q₂ (layer n₁)</text>
+<text x="420.0" y="129.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">is the base of Q₁.</text>
+<text x="420.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Each one feeds the other:</text>
+<text x="420.0" y="177.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">positive feedback, so it latches</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -15839,35 +15933,81 @@ The 20 A rating does not matter. Both currents are only in milliamperes and grow
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is...', 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is given by
-', '**Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 2, which is this question).
+', '**Answer: (A) 25 pF.**
 
-```example Working
-:::given $\given{dv/dt = 200 \times 10^6}$ V/s, $\given{i = 5 \times 10^{-3}}$ A
-:::find $C$
-:::step Divide.
-$C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
-:::answer $\ans{25\ \text{pF}}$
+### The idea
+An SCR in the off state blocks the voltage at its middle junction $J_2$. A blocking junction is an insulating layer between two conducting layers. And that is exactly what a **capacitor** is.
+
+When the voltage across a capacitor changes, a current flows into it:
+
+```formula
+$$i = C\,\frac{dv}{dt}$$
+$i$ in ampere, $C$ in farad, $\dfrac{dv}{dt}$ in volt per second.
 ```
 
-**Asked before:** UGC NET Electronic Science 2022, the same question.
+The faster the voltage rises, the bigger the current. This charging current flows through the SCR just as a gate current does. If it is big enough, the SCR turns on **without any gate signal**. This is called **$dv/dt$ triggering**, and normally it is an unwanted accident. Engineers prevent it with a **snubber**: a small resistor and capacitor across the SCR, which slow the voltage down.
 
-**Answer: (A).** *(Our solution; APSC key not in the dump.)*
+### This question, step by step
+The device just fires when the charging current is 5 mA and the voltage rises at 200 V per microsecond.
+
+1. $\dfrac{dv}{dt} = 200\ \text{V}/\mu\text{s} = 200 \times 10^6$ V/s.
+2. $i = 5$ mA $= 5 \times 10^{-3}$ A.
+3. $C = \dfrac{i}{dv/dt} = \dfrac{5 \times 10^{-3}}{200 \times 10^6}$.
+4. Numbers: $\dfrac{5}{200} = 0.025$. Powers: $10^{-3} \div 10^6 = 10^{-9}$.
+5. $C = 0.025 \times 10^{-9} = 25 \times 10^{-12}$ F $= 25$ pF. Option **(A)**.
+
+![A fast rising voltage drives a current through the junction](fig:sol-aegcl-2023-77)
+
+**Shortcut with units:** $\dfrac{\text{mA}}{\text{V}/\mu\text{s}} = \text{mA} \times \dfrac{\mu\text{s}}{\text{V}} = 10^{-9}$ F, that is **nF**. So $\dfrac{5}{200} = 0.025$ nF $= 25$ pF.
+
+### Why not the others
+- **(B) 2.5 pF** is a slip of one zero.
+- **(C), (D) microfarads:** a junction is a tiny thing. Its capacitance is always in **picofarads**. A 25 µF capacitor is as big as your thumb. You can throw out both without any calculation.
+
+(The question says "diffusion capacitance". The capacitance of a **blocking** junction is properly called the junction or **depletion** capacitance. The number is the same.)
+
+```remember
+$C = \dfrac{i}{dv/dt}$, and mA ÷ (V/µs) = **nF**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is...'), stem_md = 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is given by
-', solution_md = '**Idea used:** $i = C_j\,dv/dt$ (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*, Worked example 2, which is this question).
+', solution_md = '**Answer: (A) 25 pF.**
 
-```example Working
-:::given $\given{dv/dt = 200 \times 10^6}$ V/s, $\given{i = 5 \times 10^{-3}}$ A
-:::find $C$
-:::step Divide.
-$C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
-:::answer $\ans{25\ \text{pF}}$
+### The idea
+An SCR in the off state blocks the voltage at its middle junction $J_2$. A blocking junction is an insulating layer between two conducting layers. And that is exactly what a **capacitor** is.
+
+When the voltage across a capacitor changes, a current flows into it:
+
+```formula
+$$i = C\,\frac{dv}{dt}$$
+$i$ in ampere, $C$ in farad, $\dfrac{dv}{dt}$ in volt per second.
 ```
 
-**Asked before:** UGC NET Electronic Science 2022, the same question.
+The faster the voltage rises, the bigger the current. This charging current flows through the SCR just as a gate current does. If it is big enough, the SCR turns on **without any gate signal**. This is called **$dv/dt$ triggering**, and normally it is an unwanted accident. Engineers prevent it with a **snubber**: a small resistor and capacitor across the SCR, which slow the voltage down.
 
-**Answer: (A).** *(Our solution; APSC key not in the dump.)*
+### This question, step by step
+The device just fires when the charging current is 5 mA and the voltage rises at 200 V per microsecond.
+
+1. $\dfrac{dv}{dt} = 200\ \text{V}/\mu\text{s} = 200 \times 10^6$ V/s.
+2. $i = 5$ mA $= 5 \times 10^{-3}$ A.
+3. $C = \dfrac{i}{dv/dt} = \dfrac{5 \times 10^{-3}}{200 \times 10^6}$.
+4. Numbers: $\dfrac{5}{200} = 0.025$. Powers: $10^{-3} \div 10^6 = 10^{-9}$.
+5. $C = 0.025 \times 10^{-9} = 25 \times 10^{-12}$ F $= 25$ pF. Option **(A)**.
+
+![A fast rising voltage drives a current through the junction](fig:sol-aegcl-2023-77)
+
+**Shortcut with units:** $\dfrac{\text{mA}}{\text{V}/\mu\text{s}} = \text{mA} \times \dfrac{\mu\text{s}}{\text{V}} = 10^{-9}$ F, that is **nF**. So $\dfrac{5}{200} = 0.025$ nF $= 25$ pF.
+
+### Why not the others
+- **(B) 2.5 pF** is a slip of one zero.
+- **(C), (D) microfarads:** a junction is a tiny thing. Its capacitance is always in **picofarads**. A 25 µF capacitor is as big as your thumb. You can throw out both without any calculation.
+
+(The question says "diffusion capacitance". The capacitance of a **blocking** junction is properly called the junction or **depletion** capacitance. The number is the same.)
+
+```remember
+$C = \dfrac{i}{dv/dt}$, and mA ÷ (V/µs) = **nF**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '77', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -15878,6 +16018,27 @@ $C = \dfrac{5 \times 10^{-3}}{200 \times 10^6} = 25 \times 10^{-12}$ F
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '25 μF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.5 μF', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-77', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<line x1="40.0" y1="130.0" x2="180.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="182.0,130.0 176.0,127.0 176.0,133.0" fill="currentColor"/>
+<line x1="40.0" y1="130.0" x2="40.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,20.0 37.0,26.0 43.0,26.0" fill="currentColor"/>
+<text x="46.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage</text>
+<polyline points="40.0,130.0 85.5,130.0 144.0,43.0 170.0,43.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="132.6" y="93.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">200 V/µs</text>
+<text x="105.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">voltage across the SCR</text>
+<line x1="215.0" y1="80.0" x2="241.0" y2="80.0" stroke="#8a8f98" stroke-width="2.4"/><polygon points="250.0,80.0 241.0,84.0 241.0,76.0" fill="#8a8f98"/>
+<line x1="270.0" y1="80.0" x2="312.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<rect x="312.0" y="45.0" width="12.0" height="70.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<rect x="342.0" y="45.0" width="12.0" height="70.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<line x1="354.0" y1="80.0" x2="400.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="366.0" y1="80.0" x2="387.0" y2="80.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="396.0,80.0 387.0,84.0 387.0,76.0" fill="#e5484d"/>
+<text x="333.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">blocking junction J₂ = a capacitor</text>
+<text x="385.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">5 mA</text>
+<text x="333.0" y="136.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">C = 25 pF</text>
+<text x="333.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">this current can fire the SCR</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -16584,19 +16745,79 @@ $V_g \approx 6.12$ V
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Circuit turn-off time of an SCR is defined as the time', 'Circuit turn-off time of an SCR is defined as the time
-', '**Idea used:** see *Turning a thyristor off: commutation → Why commutation is needed*. (A) describes the **device** turn-off time.
+', '**Answer: (C) the time for which the SCR is reverse biased by the commutation circuit.**
 
-**Answer: (C).** *(Our solution; GATE 2011 key not in the dump. APGCL 2023 Q87 copied this question with options C and D swapped: there the answer is (D).)*
+### The idea
+A thyristor latches on. To turn it off we must do two things:
 
-**APSC key:** APGCL 2023 Q87 printed these options in a different order; APSC''s provisional key (D) is the same answer: reverse biased by the commutation circuit.
+1. Bring its current to zero.
+2. Then **keep it reverse biased for some time**, so that the charge left inside can clear away. If forward voltage comes back too early, it turns on again by itself.
+
+Now there are two different times, and the exam loves to mix them.
+
+- **Device turn-off time** $t_q$: how much time the SCR **needs** to clear its charge and be able to block again. It is a property of the device and is written in its data sheet.
+- **Circuit turn-off time** $t_c$: how much time the circuit **gives**. It is the time for which the commutation circuit keeps a reverse voltage across the SCR.
+
+```formula
+$$t_c > t_q$$
+The circuit must give more time than the device needs.
+```
+
+![The circuit must give more time than the device needs](fig:sol-gate-2011-25)
+
+It is like a patient and a nurse. The patient **needs** ten minutes of rest. The nurse **gives** fifteen. If she gives only five, he falls ill again.
+
+### This question
+"**Circuit** turn-off time" is what the circuit gives: the time of reverse bias provided by the commutation circuit. Option **(C)**.
+
+### Why not the others
+- **(A) time taken by the SCR to turn off** is the **device** turn-off time. This is the trap.
+- **(B) time for the current to become zero** is only the first step. The charge is still inside.
+- **(D)** says that the reverse bias is there to bring the current below the holding current. But by the time the SCR is reverse biased, its current is already zero. The purpose of the reverse bias is to clear the stored **charge**.
+
+```remember
+**Device** time = what it needs. **Circuit** time = what it gets. Safe only if it gets more than it needs.
+```
+
+**Asked before (APSC):** APGCL 2023 Q87, with options (C) and (D) exchanged, so the answer letter there is (D).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2011-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Circuit turn-off time of an SCR is defined as the time'), stem_md = 'Circuit turn-off time of an SCR is defined as the time
-', solution_md = '**Idea used:** see *Turning a thyristor off: commutation → Why commutation is needed*. (A) describes the **device** turn-off time.
+', solution_md = '**Answer: (C) the time for which the SCR is reverse biased by the commutation circuit.**
 
-**Answer: (C).** *(Our solution; GATE 2011 key not in the dump. APGCL 2023 Q87 copied this question with options C and D swapped: there the answer is (D).)*
+### The idea
+A thyristor latches on. To turn it off we must do two things:
 
-**APSC key:** APGCL 2023 Q87 printed these options in a different order; APSC''s provisional key (D) is the same answer: reverse biased by the commutation circuit.
+1. Bring its current to zero.
+2. Then **keep it reverse biased for some time**, so that the charge left inside can clear away. If forward voltage comes back too early, it turns on again by itself.
+
+Now there are two different times, and the exam loves to mix them.
+
+- **Device turn-off time** $t_q$: how much time the SCR **needs** to clear its charge and be able to block again. It is a property of the device and is written in its data sheet.
+- **Circuit turn-off time** $t_c$: how much time the circuit **gives**. It is the time for which the commutation circuit keeps a reverse voltage across the SCR.
+
+```formula
+$$t_c > t_q$$
+The circuit must give more time than the device needs.
+```
+
+![The circuit must give more time than the device needs](fig:sol-gate-2011-25)
+
+It is like a patient and a nurse. The patient **needs** ten minutes of rest. The nurse **gives** fifteen. If she gives only five, he falls ill again.
+
+### This question
+"**Circuit** turn-off time" is what the circuit gives: the time of reverse bias provided by the commutation circuit. Option **(C)**.
+
+### Why not the others
+- **(A) time taken by the SCR to turn off** is the **device** turn-off time. This is the trap.
+- **(B) time for the current to become zero** is only the first step. The charge is still inside.
+- **(D)** says that the reverse bias is there to bring the current below the holding current. But by the time the SCR is reverse biased, its current is already zero. The purpose of the reverse bias is to clear the stored **charge**.
+
+```remember
+**Device** time = what it needs. **Circuit** time = what it gets. Safe only if it gets more than it needs.
+```
+
+**Asked before (APSC):** APGCL 2023 Q87, with options (C) and (D) exchanged, so the answer letter there is (D).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2011-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16608,6 +16829,29 @@ $V_g \approx 6.12$ V
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'for which the SCR is reverse biased by the commutation circuit', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'for which the SCR is reverse biased to reduce its current below the holding current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-25', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 215">
+<line x1="45.0" y1="87.5" x2="385.0" y2="87.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="387.0,87.5 381.0,84.5 381.0,90.5" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polyline points="45.0,42.5 127.5,42.5 160.5,87.5 183.6,87.5" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="84.6" y="30.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current</text>
+<polyline points="160.5,87.5 160.5,137.5 309.0,87.5 355.2,70.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="276.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">voltage across</text>
+<text x="276.0" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">the SCR</text>
+<text x="249.6" y="132.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">reverse bias</text>
+<line x1="160.5" y1="87.5" x2="160.5" y2="200.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="243.0" y1="87.5" x2="243.0" y2="178.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="309.0" y1="87.5" x2="309.0" y2="200.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="193.5" y1="168.0" x2="168.5" y2="168.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="161.5,168.0 168.5,164.8 168.5,171.2" fill="#d9822b"/>
+<line x1="193.5" y1="168.0" x2="235.0" y2="168.0" stroke="#d9822b" stroke-width="1.8"/><polygon points="242.0,168.0 235.0,171.2 235.0,164.8" fill="#d9822b"/>
+<text x="152.5" y="168.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">device needs</text>
+<line x1="210.0" y1="190.0" x2="168.5" y2="190.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="161.5,190.0 168.5,186.8 168.5,193.2" fill="#1f9d55"/>
+<line x1="210.0" y1="190.0" x2="301.0" y2="190.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="308.0,190.0 301.0,193.2 301.0,186.8" fill="#1f9d55"/>
+<text x="152.5" y="190.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">circuit gives</text>
+<text x="381.0" y="75.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-commutation');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -16952,15 +17196,89 @@ The larger resistor takes the smaller current. (C) 144 A comes from multiplying 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called', 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called
-', '**Idea used:** "sustain" (keep going) means holding current; "latching" is the current needed just after turn-on, while the gate pulse is removed (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+', '**Answer: (C) holding current.**
 
-**Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+### The idea
+Once a thyristor (SCR) is on, it keeps itself on. Inside it, two transistors feed each other''s bases. But they can do this only if enough current flows. If the anode current becomes too small, the two transistors get too weak, the chain breaks, and the SCR turns **off**.
+
+The smallest anode current that still **keeps** it on is the **holding current** $I_H$. It is a few milliamperes for a small SCR.
+
+![SCR V-I characteristic](fig:sol-jmaegcl-2023-100)
+
+In the picture, look at the lower end of the "on" line. Below that point the device falls back to the blocking state.
+
+### Holding and latching: do not mix them
+There is a second current with a similar name. Think of lighting a fire.
+
+- To **start** the fire so that it burns without the match, you need a good amount of wood burning. This is the **latching current** $I_L$: the anode current that must be reached **before the gate pulse is removed**, just after turn-on.
+- Once it burns well, a much smaller fire can still keep going. This is the **holding current** $I_H$.
+
+```formula
+$$I_L > I_H$$
+
+$$(I_L \text{ is about 2 to 3 times } I_H)$$
+
+Latching current: belongs to **turning on**.
+
+Holding current: belongs to **staying on** and turning off.
+```
+
+Why is $I_L$ bigger? Just after the gate pulse, only a small area near the gate conducts. It needs more current to hold itself until the whole area is on.
+
+### This question
+"Minimum anode current required to **sustain** conduction with zero gate current." To sustain means to keep going. So it is the **holding current**. Option **(C)**.
+
+### Why not the others
+- **(D) latching current** is the trap. It would be right if the question said "to **turn on** and stay on when the gate signal is removed".
+- **(A) fundamental current** is a word from harmonics: the 50 Hz part of a distorted current.
+- **(B) base current** belongs to a transistor.
+
+```remember
+**L**atching = **l**ighting the fire. **H**olding = **h**olding it alive. $I_L > I_H$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called'), stem_md = 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called
-', solution_md = '**Idea used:** "sustain" (keep going) means holding current; "latching" is the current needed just after turn-on, while the gate pulse is removed (see *The thyristor (SCR): characteristics and triggering → Latching current and holding current*).
+', solution_md = '**Answer: (C) holding current.**
 
-**Answer: (C).** *(Our solution; question number as printed in the scanned paper.)*
+### The idea
+Once a thyristor (SCR) is on, it keeps itself on. Inside it, two transistors feed each other''s bases. But they can do this only if enough current flows. If the anode current becomes too small, the two transistors get too weak, the chain breaks, and the SCR turns **off**.
+
+The smallest anode current that still **keeps** it on is the **holding current** $I_H$. It is a few milliamperes for a small SCR.
+
+![SCR V-I characteristic](fig:sol-jmaegcl-2023-100)
+
+In the picture, look at the lower end of the "on" line. Below that point the device falls back to the blocking state.
+
+### Holding and latching: do not mix them
+There is a second current with a similar name. Think of lighting a fire.
+
+- To **start** the fire so that it burns without the match, you need a good amount of wood burning. This is the **latching current** $I_L$: the anode current that must be reached **before the gate pulse is removed**, just after turn-on.
+- Once it burns well, a much smaller fire can still keep going. This is the **holding current** $I_H$.
+
+```formula
+$$I_L > I_H$$
+
+$$(I_L \text{ is about 2 to 3 times } I_H)$$
+
+Latching current: belongs to **turning on**.
+
+Holding current: belongs to **staying on** and turning off.
+```
+
+Why is $I_L$ bigger? Just after the gate pulse, only a small area near the gate conducts. It needs more current to hold itself until the whole area is on.
+
+### This question
+"Minimum anode current required to **sustain** conduction with zero gate current." To sustain means to keep going. So it is the **holding current**. Option **(C)**.
+
+### Why not the others
+- **(D) latching current** is the trap. It would be right if the question said "to **turn on** and stay on when the gate signal is removed".
+- **(A) fundamental current** is a word from harmonics: the 50 Hz part of a distorted current.
+- **(B) base current** belongs to a transistor.
+
+```remember
+**L**atching = **l**ighting the fire. **H**olding = **h**olding it alive. $I_L > I_H$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16971,6 +17289,27 @@ The larger resistor takes the smaller current. (C) 144 A comes from multiplying 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'holding current', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'latching current', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-100', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 320">
+<line x1="258.2" y1="207.6" x2="470.5" y2="207.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.5,207.6 466.5,204.6 466.5,210.6" fill="currentColor"/>
+<line x1="258.2" y1="288.0" x2="258.2" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="258.2,16.0 255.2,22.0 261.2,22.0" fill="currentColor"/>
+<text x="478.5" y="207.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">anode voltage</text>
+<text x="264.2" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">anode current</text>
+<polyline points="258.2,207.6 406.9,191.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="406.9,191.9 283.0,149.3" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="283.0,149.3 297.9,37.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="258.2,207.6 332.6,197.8" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="332.6,197.8 283.0,149.3" fill="none" stroke="#1f9d55" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="258.2,207.6 109.6,216.6 94.7,275.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="412.9" y="185.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">breakover V<tspan dy="4" font-size="9">BO</tspan><tspan dy="-4"> (gate open)</tspan></text>
+<text x="337.5" y="225.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">with gate current it turns on earlier</text>
+<text x="293.0" y="149.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">holding current I<tspan dy="4" font-size="9">H</tspan></text>
+<text x="308.4" y="59.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">on state (about 1 to 2 V drop)</text>
+<text x="183.9" y="204.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">reverse blocking</text>
+<text x="102.7" y="266.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">reverse breakdown</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -19514,23 +19853,79 @@ Half-wave with a resistor: $pf = 0.707$. Full-wave bridge with a resistor: the c
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An AC voltage wave represented by V=322 sin 314t is rectified to DC voltage by a bridge rectifier. Calculate the average output DC voltage in volts across...', 'An AC voltage wave represented by V=322 sin 314t is rectified to DC voltage by a bridge rectifier. Calculate the average output DC voltage in volts across the load.
-', '**Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 4, which is this question.
+', '**Answer: (C) 205 V.**
 
-$V_{dc} = 2V_m/\pi = 2\times322/\pi = 205$ V.
+### The idea
+A **bridge rectifier** has four diodes. In the positive half cycle two of them carry the current, in the negative half cycle the other two. The load sees the current always in the **same direction**. So the negative humps are turned over.
 
-**Trap:** 230 V is the rms value of the supply; 102 V is the half-wave value.
+The output is not flat like a battery. It goes up and down 100 times a second. The **DC value** is its **average height**.
 
-**Answer: (C) 205.** *(Our solution.)*
+![Every hump is turned up. The dashed line is the average](fig:sol-jmaegcl-2023-93)
+
+### Where the formula comes from
+Average height = area of one hump ÷ its width.
+
+1. One hump of $V_m\sin\theta$ runs from $\theta = 0$ to $\pi$.
+2. Area: $\displaystyle\int_0^\pi V_m\sin\theta\,d\theta = V_m\left[-\cos\theta\right]_0^\pi = V_m(1 + 1) = 2V_m$.
+3. Width: $\pi$.
+
+```formula
+$$V_{dc} = \frac{2V_m}{\pi} = 0.637\,V_m$$
+$V_m$ is the **peak** of the AC wave.
+```
+
+### This question, step by step
+1. $V = 322\sin314t$. The number in front of the sine is the peak: $V_m = 322$ V.
+2. $V_{dc} = \dfrac{2 \times 322}{3.14} = \dfrac{644}{3.14} = 205$ V. Option **(C)**.
+
+314 rad/s only tells the frequency: $\dfrac{314}{2\pi} = 50$ Hz. The average does not depend on it.
+
+### Why not the others
+- **(A) 230** is near the r.m.s. value: $\dfrac{322}{\sqrt2} = 228$ V. It tells about heat, not about the average. The trap.
+- **(D) 102** is $\dfrac{V_m}{\pi}$, the **half-wave** rectifier, where every second hump is missing.
+- **(B) 335** is more than the peak. An average can never be higher than the peak.
+
+```remember
+From the **peak**: full wave $0.637V_m$, half wave $0.318V_m$. From the **r.m.s.**: full wave $0.9V$, half wave $0.45V$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An AC voltage wave represented by V=322 sin 314t is rectified to DC voltage by a bridge rectifier. Calculate the average output DC voltage in volts across...'), stem_md = 'An AC voltage wave represented by V=322 sin 314t is rectified to DC voltage by a bridge rectifier. Calculate the average output DC voltage in volts across the load.
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → Full-wave average and rms output*, Worked example 4, which is this question.
+', solution_md = '**Answer: (C) 205 V.**
 
-$V_{dc} = 2V_m/\pi = 2\times322/\pi = 205$ V.
+### The idea
+A **bridge rectifier** has four diodes. In the positive half cycle two of them carry the current, in the negative half cycle the other two. The load sees the current always in the **same direction**. So the negative humps are turned over.
 
-**Trap:** 230 V is the rms value of the supply; 102 V is the half-wave value.
+The output is not flat like a battery. It goes up and down 100 times a second. The **DC value** is its **average height**.
 
-**Answer: (C) 205.** *(Our solution.)*
+![Every hump is turned up. The dashed line is the average](fig:sol-jmaegcl-2023-93)
+
+### Where the formula comes from
+Average height = area of one hump ÷ its width.
+
+1. One hump of $V_m\sin\theta$ runs from $\theta = 0$ to $\pi$.
+2. Area: $\displaystyle\int_0^\pi V_m\sin\theta\,d\theta = V_m\left[-\cos\theta\right]_0^\pi = V_m(1 + 1) = 2V_m$.
+3. Width: $\pi$.
+
+```formula
+$$V_{dc} = \frac{2V_m}{\pi} = 0.637\,V_m$$
+$V_m$ is the **peak** of the AC wave.
+```
+
+### This question, step by step
+1. $V = 322\sin314t$. The number in front of the sine is the peak: $V_m = 322$ V.
+2. $V_{dc} = \dfrac{2 \times 322}{3.14} = \dfrac{644}{3.14} = 205$ V. Option **(C)**.
+
+314 rad/s only tells the frequency: $\dfrac{314}{2\pi} = 50$ Hz. The average does not depend on it.
+
+### Why not the others
+- **(A) 230** is near the r.m.s. value: $\dfrac{322}{\sqrt2} = 228$ V. It tells about heat, not about the average. The trap.
+- **(D) 102** is $\dfrac{V_m}{\pi}$, the **half-wave** rectifier, where every second hump is missing.
+- **(B) 335** is more than the peak. An average can never be higher than the peak.
+
+```remember
+From the **peak**: full wave $0.637V_m$, half wave $0.318V_m$. From the **r.m.s.**: full wave $0.9V$, half wave $0.45V$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '93', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -19541,6 +19936,22 @@ $V_{dc} = 2V_m/\pi = 2\times322/\pi = 205$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '205', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '102', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-93', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<line x1="45.0" y1="130.0" x2="345.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="347.0,130.0 341.0,127.0 341.0,133.0" fill="currentColor"/>
+<line x1="45.0" y1="130.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polyline points="45.0,130.0 46.5,124.0 47.9,118.0 49.4,112.1 50.8,106.2 52.2,100.4 53.7,94.8 55.1,89.3 56.6,83.9 58.0,78.7 59.5,73.8 61.0,69.0 62.4,64.5 63.9,60.3 65.3,56.3 66.8,52.6 68.2,49.2 69.7,46.2 71.1,43.5 72.5,41.1 74.0,39.0 75.5,37.4 76.9,36.0 78.3,35.1 79.8,34.5 81.2,34.3 82.7,34.5 84.2,35.1 85.6,36.0 87.1,37.4 88.5,39.0 90.0,41.1 91.4,43.5 92.8,46.2 94.3,49.2 95.8,52.6 97.2,56.3 98.7,60.3 100.1,64.5 101.6,69.0 103.0,73.8 104.4,78.7 105.9,83.9 107.3,89.3 108.8,94.8 110.2,100.4 111.7,106.2 113.2,112.1 114.6,118.0 116.0,124.0 117.5,130.0 119.0,124.0 120.4,118.0 121.9,112.1 123.3,106.2 124.8,100.4 126.2,94.8 127.6,89.3 129.1,83.9 130.6,78.7 132.0,73.8 133.4,69.0 134.9,64.5 136.3,60.3 137.8,56.3 139.2,52.6 140.7,49.2 142.2,46.2 143.6,43.5 145.1,41.1 146.5,39.0 148.0,37.4 149.4,36.0 150.8,35.1 152.3,34.5 153.8,34.3 155.2,34.5 156.7,35.1 158.1,36.0 159.6,37.4 161.0,39.0 162.4,41.1 163.9,43.5 165.4,46.2 166.8,49.2 168.2,52.6 169.7,56.3 171.1,60.3 172.6,64.5 174.1,69.0 175.5,73.8 176.9,78.7 178.4,83.9 179.8,89.3 181.3,94.8 182.8,100.4 184.2,106.2 185.7,112.1 187.1,118.0 188.6,124.0 190.0,130.0 191.4,124.0 192.9,118.0 194.3,112.1 195.8,106.2 197.2,100.4 198.7,94.8 200.2,89.3 201.6,83.9 203.0,78.7 204.5,73.8 206.0,69.0 207.4,64.5 208.8,60.3 210.3,56.3 211.8,52.6 213.2,49.2 214.6,46.2 216.1,43.5 217.5,41.1 219.0,39.0 220.5,37.4 221.9,36.0 223.3,35.1 224.8,34.5 226.2,34.3 227.7,34.5 229.2,35.1 230.6,36.0 232.1,37.4 233.5,39.0 235.0,41.1 236.4,43.5 237.9,46.2 239.3,49.2 240.8,52.6 242.2,56.3 243.7,60.3 245.1,64.5 246.6,69.0 248.0,73.8 249.4,78.7 250.9,83.9 252.4,89.3 253.8,94.8 255.2,100.4 256.7,106.2 258.2,112.1 259.6,118.0 261.1,124.0 262.5,130.0 263.9,124.0 265.4,118.0 266.9,112.1 268.3,106.2 269.8,100.4 271.2,94.8 272.6,89.3 274.1,83.9 275.6,78.7 277.0,73.8 278.4,69.0 279.9,64.5 281.4,60.3 282.8,56.3 284.2,52.6 285.7,49.2 287.2,46.2 288.6,43.5 290.0,41.1 291.5,39.0 292.9,37.4 294.4,36.0 295.8,35.1 297.3,34.5 298.8,34.3 300.2,34.5 301.7,35.1 303.1,36.0 304.6,37.4 306.0,39.0 307.4,41.1 308.9,43.5 310.3,46.2 311.8,49.2 313.2,52.6 314.7,56.3 316.2,60.3 317.6,64.5 319.1,69.0 320.5,73.8 321.9,78.7 323.4,83.9 324.8,89.3 326.3,94.8 327.8,100.4 329.2,106.2 330.6,112.1 332.1,118.0 333.6,124.0 335.0,130.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="45.0" y1="69.1" x2="335.0" y2="69.1" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="341.0" y="69.1" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">205 V</text>
+<text x="39.0" y="34.3" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">322</text>
+<line x1="117.5" y1="127.0" x2="117.5" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="117.5" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="190.0" y1="127.0" x2="190.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="190.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="262.5" y1="127.0" x2="262.5" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="262.5" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
+<line x1="335.0" y1="127.0" x2="335.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="335.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
+<text x="200.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the area above the line fills the holes below it</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -20063,15 +20474,52 @@ AC side: odd harmonics (50, 150, 250 ...). DC side: even harmonics (0, 100, 200 
 ![An ac source v_s in series with an ideal diode and a pure inductance L.](fig:q-gate2007-59)
 
 The diode conducts for
-', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 1, which is this question.
+', '**Answer: (D) 360°.**
 
-While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never negative, so the current never has to reverse and the diode never turns off.
+### The idea
+A **diode** lets current flow only one way. It turns off when the current through it tries to become negative. So the question "how long does the diode conduct?" is the same as "when does the current come back to zero?"
 
-**Asked before (APSC):** APGCL AM 2023 Q85 asks the same question: "In the circuit given below, the diode connects the AC source to a pure inductance L: The diode conducts for". Its key gives (D).
+With a **resistor**, current follows voltage. The current becomes zero when the voltage does, after 180°.
 
-**Trap:** 180° is the answer for a resistive load.
+With an **inductor** it is different. An inductor does not care about the voltage itself. The voltage tells only how fast the current **changes**:
 
-**Answer: (D) 360°.** *(APGCL 2023 key.)*
+```formula
+$$v = L\,\frac{di}{dt}$$
+positive voltage: current **rises**
+
+negative voltage: current **falls**
+```
+
+It is like a car: the voltage is the pedal, the current is the speed. When you lift your foot from the accelerator, the car does not stop at once. You must brake as long as you accelerated.
+
+### Follow one cycle
+![The current rises for half a cycle and falls for half a cycle](fig:sol-gate-2007-59)
+
+1. **0 to 180°:** the supply is positive. The current rises all the time. At 180° the voltage is zero, but the current is at its **highest**.
+2. **180° to 360°:** the supply is negative. The current falls. It has to lose exactly what it gained. The negative half is as big as the positive half, so it reaches zero exactly at 360°.
+3. At 360° the next positive half begins, and the current rises again.
+
+So the current touches zero only for an instant, at 0°, 360°, 720°... It is never negative. The diode conducts for the whole **360°**. Option **(D)**.
+
+### The same by formula
+$L\dfrac{di}{dt} = V_m\sin\omega t$, with $i = 0$ at $t = 0$. Integrate:
+
+$$i = \frac{V_m}{\omega L}(1 - \cos\omega t)$$
+
+$\cos\omega t$ is never more than 1, so $1 - \cos\omega t$ is never negative ✓. The peak is $\dfrac{2V_m}{\omega L}$ at 180°.
+
+**A surprise:** the diode is always on, so the inductor sees the full AC voltage. The diode seems to do nothing. But it has given the current a DC part, $\dfrac{V_m}{\omega L}$, so that the current stays positive.
+
+### Why not the others
+- **(B) 180°** is right for a pure **resistor**. This is the trap.
+- **(A) 90°:** the supply voltage reaches its peak there. Nothing happens to the current.
+- **(C) 270°:** for a mixed R-L load the angle lies somewhere between 180° and 360°. For a **pure** L it is the full 360°.
+
+```remember
+Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 360°**.
+```
+
+**Asked before (APSC):** APGCL 2023 Q85, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2007-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the circuit of adjacent figure the diode connects the ac source to a pure inductance L. The diode conducts for'), stem_md = 'In the circuit of adjacent figure the diode connects the ac source to a pure inductance L.
@@ -20079,15 +20527,52 @@ While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never 
 ![An ac source v_s in series with an ideal diode and a pure inductance L.](fig:q-gate2007-59)
 
 The diode conducts for
-', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 1, which is this question.
+', solution_md = '**Answer: (D) 360°.**
 
-While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never negative, so the current never has to reverse and the diode never turns off.
+### The idea
+A **diode** lets current flow only one way. It turns off when the current through it tries to become negative. So the question "how long does the diode conduct?" is the same as "when does the current come back to zero?"
 
-**Asked before (APSC):** APGCL AM 2023 Q85 asks the same question: "In the circuit given below, the diode connects the AC source to a pure inductance L: The diode conducts for". Its key gives (D).
+With a **resistor**, current follows voltage. The current becomes zero when the voltage does, after 180°.
 
-**Trap:** 180° is the answer for a resistive load.
+With an **inductor** it is different. An inductor does not care about the voltage itself. The voltage tells only how fast the current **changes**:
 
-**Answer: (D) 360°.** *(APGCL 2023 key.)*
+```formula
+$$v = L\,\frac{di}{dt}$$
+positive voltage: current **rises**
+
+negative voltage: current **falls**
+```
+
+It is like a car: the voltage is the pedal, the current is the speed. When you lift your foot from the accelerator, the car does not stop at once. You must brake as long as you accelerated.
+
+### Follow one cycle
+![The current rises for half a cycle and falls for half a cycle](fig:sol-gate-2007-59)
+
+1. **0 to 180°:** the supply is positive. The current rises all the time. At 180° the voltage is zero, but the current is at its **highest**.
+2. **180° to 360°:** the supply is negative. The current falls. It has to lose exactly what it gained. The negative half is as big as the positive half, so it reaches zero exactly at 360°.
+3. At 360° the next positive half begins, and the current rises again.
+
+So the current touches zero only for an instant, at 0°, 360°, 720°... It is never negative. The diode conducts for the whole **360°**. Option **(D)**.
+
+### The same by formula
+$L\dfrac{di}{dt} = V_m\sin\omega t$, with $i = 0$ at $t = 0$. Integrate:
+
+$$i = \frac{V_m}{\omega L}(1 - \cos\omega t)$$
+
+$\cos\omega t$ is never more than 1, so $1 - \cos\omega t$ is never negative ✓. The peak is $\dfrac{2V_m}{\omega L}$ at 180°.
+
+**A surprise:** the diode is always on, so the inductor sees the full AC voltage. The diode seems to do nothing. But it has given the current a DC part, $\dfrac{V_m}{\omega L}$, so that the current stays positive.
+
+### Why not the others
+- **(B) 180°** is right for a pure **resistor**. This is the trap.
+- **(A) 90°:** the supply voltage reaches its peak there. Nothing happens to the current.
+- **(C) 270°:** for a mixed R-L load the angle lies somewhere between 180° and 360°. For a **pure** L it is the full 360°.
+
+```remember
+Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 360°**.
+```
+
+**Asked before (APSC):** APGCL 2023 Q85, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2007-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '59', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20118,6 +20603,30 @@ While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never 
 <line x1="60.0" y1="170.0" x2="250.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2007-59', '<svg xmlns="http://www.w3.org/2000/svg" width="570" viewBox="0 0 570 290">
+<line x1="40.0" y1="160.4" x2="533.0" y2="160.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="535.0,160.4 529.0,157.4 529.0,163.4" fill="currentColor"/>
+<line x1="40.0" y1="228.0" x2="40.0" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,36.0 37.0,42.0 43.0,42.0" fill="currentColor"/>
+<text x="541.0" y="160.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="159.8" y1="157.4" x2="159.8" y2="163.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="159.8" y="173.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="279.5" y1="157.4" x2="279.5" y2="163.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="279.5" y="173.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="399.2" y1="157.4" x2="399.2" y2="163.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="399.2" y="173.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
+<line x1="519.0" y1="157.4" x2="519.0" y2="163.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="519.0" y="173.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
+<line x1="40.0" y1="111.6" x2="519.0" y2="111.6" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="40.0,160.4 41.2,158.9 42.4,157.4 43.6,155.8 44.8,154.3 46.0,152.8 47.2,151.3 48.4,149.8 49.6,148.3 50.8,146.8 52.0,145.3 53.2,143.9 54.4,142.4 55.6,141.0 56.8,139.6 58.0,138.2 59.2,136.9 60.4,135.6 61.6,134.2 62.8,133.0 64.0,131.7 65.1,130.5 66.3,129.3 67.5,128.1 68.7,127.0 69.9,125.9 71.1,124.8 72.3,123.8 73.5,122.8 74.7,121.8 75.9,120.9 77.1,120.0 78.3,119.2 79.5,118.4 80.7,117.6 81.9,116.9 83.1,116.2 84.3,115.6 85.5,115.0 86.7,114.4 87.9,113.9 89.1,113.5 90.3,113.1 91.5,112.7 92.7,112.4 93.9,112.2 95.1,111.9 96.3,111.8 97.5,111.7 98.7,111.6 99.9,111.6 101.1,111.6 102.3,111.7 103.5,111.8 104.7,111.9 105.9,112.2 107.1,112.4 108.3,112.7 109.5,113.1 110.7,113.5 111.8,113.9 113.0,114.4 114.2,115.0 115.4,115.6 116.6,116.2 117.8,116.9 119.0,117.6 120.2,118.4 121.4,119.2 122.6,120.0 123.8,120.9 125.0,121.8 126.2,122.8 127.4,123.8 128.6,124.8 129.8,125.9 131.0,127.0 132.2,128.1 133.4,129.3 134.6,130.5 135.8,131.7 137.0,133.0 138.2,134.2 139.4,135.6 140.6,136.9 141.8,138.2 143.0,139.6 144.2,141.0 145.4,142.4 146.6,143.9 147.8,145.3 149.0,146.8 150.2,148.3 151.4,149.8 152.6,151.3 153.8,152.8 155.0,154.3 156.2,155.8 157.4,157.4 158.6,158.9 159.8,160.4 160.9,162.0 162.1,163.5 163.3,165.0 164.5,166.6 165.7,168.1 166.9,169.6 168.1,171.1 169.3,172.6 170.5,174.1 171.7,175.6 172.9,177.0 174.1,178.4 175.3,179.9 176.5,181.3 177.7,182.6 178.9,184.0 180.1,185.3 181.3,186.6 182.5,187.9 183.7,189.2 184.9,190.4 186.1,191.6 187.3,192.8 188.5,193.9 189.7,195.0 190.9,196.1 192.1,197.1 193.3,198.1 194.5,199.1 195.7,200.0 196.9,200.9 198.1,201.7 199.3,202.5 200.5,203.3 201.7,204.0 202.9,204.7 204.1,205.3 205.3,205.9 206.5,206.4 207.6,206.9 208.8,207.4 210.0,207.8 211.2,208.2 212.4,208.5 213.6,208.7 214.8,208.9 216.0,209.1 217.2,209.2 218.4,209.3 219.6,209.3 220.8,209.3 222.0,209.2 223.2,209.1 224.4,208.9 225.6,208.7 226.8,208.5 228.0,208.2 229.2,207.8 230.4,207.4 231.6,206.9 232.8,206.4 234.0,205.9 235.2,205.3 236.4,204.7 237.6,204.0 238.8,203.3 240.0,202.5 241.2,201.7 242.4,200.9 243.6,200.0 244.8,199.1 246.0,198.1 247.2,197.1 248.4,196.1 249.6,195.0 250.8,193.9 252.0,192.8 253.2,191.6 254.4,190.4 255.6,189.2 256.7,187.9 257.9,186.6 259.1,185.3 260.3,184.0 261.5,182.6 262.7,181.3 263.9,179.9 265.1,178.4 266.3,177.0 267.5,175.6 268.7,174.1 269.9,172.6 271.1,171.1 272.3,169.6 273.5,168.1 274.7,166.6 275.9,165.0 277.1,163.5 278.3,162.0 279.5,160.4 280.7,158.9 281.9,157.4 283.1,155.8 284.3,154.3 285.5,152.8 286.7,151.3 287.9,149.8 289.1,148.3 290.3,146.8 291.5,145.3 292.7,143.9 293.9,142.4 295.1,141.0 296.3,139.6 297.5,138.2 298.7,136.9 299.9,135.6 301.1,134.2 302.3,133.0 303.5,131.7 304.6,130.5 305.8,129.3 307.0,128.1 308.2,127.0 309.4,125.9 310.6,124.8 311.8,123.8 313.0,122.8 314.2,121.8 315.4,120.9 316.6,120.0 317.8,119.2 319.0,118.4 320.2,117.6 321.4,116.9 322.6,116.2 323.8,115.6 325.0,115.0 326.2,114.4 327.4,113.9 328.6,113.5 329.8,113.1 331.0,112.7 332.2,112.4 333.4,112.2 334.6,111.9 335.8,111.8 337.0,111.7 338.2,111.6 339.4,111.6 340.6,111.6 341.8,111.7 343.0,111.8 344.2,111.9 345.4,112.2 346.6,112.4 347.8,112.7 349.0,113.1 350.2,113.5 351.4,113.9 352.5,114.4 353.7,115.0 354.9,115.6 356.1,116.2 357.3,116.9 358.5,117.6 359.7,118.4 360.9,119.2 362.1,120.0 363.3,120.9 364.5,121.8 365.7,122.8 366.9,123.8 368.1,124.8 369.3,125.9 370.5,127.0 371.7,128.1 372.9,129.3 374.1,130.5 375.3,131.7 376.5,133.0 377.7,134.2 378.9,135.6 380.1,136.9 381.3,138.2 382.5,139.6 383.7,141.0 384.9,142.4 386.1,143.9 387.3,145.3 388.5,146.8 389.7,148.3 390.9,149.8 392.1,151.3 393.3,152.8 394.5,154.3 395.7,155.8 396.9,157.4 398.1,158.9 399.2,160.4 400.4,162.0 401.6,163.5 402.8,165.0 404.0,166.6 405.2,168.1 406.4,169.6 407.6,171.1 408.8,172.6 410.0,174.1 411.2,175.6 412.4,177.0 413.6,178.4 414.8,179.9 416.0,181.3 417.2,182.6 418.4,184.0 419.6,185.3 420.8,186.6 422.0,187.9 423.2,189.2 424.4,190.4 425.6,191.6 426.8,192.8 428.0,193.9 429.2,195.0 430.4,196.1 431.6,197.1 432.8,198.1 434.0,199.1 435.2,200.0 436.4,200.9 437.6,201.7 438.8,202.5 440.0,203.3 441.2,204.0 442.4,204.7 443.6,205.3 444.8,205.9 446.0,206.4 447.1,206.9 448.3,207.4 449.5,207.8 450.7,208.2 451.9,208.5 453.1,208.7 454.3,208.9 455.5,209.1 456.7,209.2 457.9,209.3 459.1,209.3 460.3,209.3 461.5,209.2 462.7,209.1 463.9,208.9 465.1,208.7 466.3,208.5 467.5,208.2 468.7,207.8 469.9,207.4 471.1,206.9 472.3,206.4 473.5,205.9 474.7,205.3 475.9,204.7 477.1,204.0 478.3,203.3 479.5,202.5 480.7,201.7 481.9,200.9 483.1,200.0 484.3,199.1 485.5,198.1 486.7,197.1 487.9,196.1 489.1,195.0 490.3,193.9 491.5,192.8 492.7,191.6 493.9,190.4 495.0,189.2 496.2,187.9 497.4,186.6 498.6,185.3 499.8,184.0 501.0,182.6 502.2,181.3 503.4,179.9 504.6,178.4 505.8,177.0 507.0,175.6 508.2,174.1 509.4,172.6 510.6,171.1 511.8,169.6 513.0,168.1 514.2,166.6 515.4,165.0 516.6,163.5 517.8,162.0 519.0,160.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="40.0,160.4 41.2,160.4 42.4,160.3 43.6,160.2 44.8,160.1 46.0,159.8 47.2,159.6 48.4,159.3 49.6,158.9 50.8,158.5 52.0,158.1 53.2,157.6 54.4,157.0 55.6,156.4 56.8,155.8 58.0,155.1 59.2,154.4 60.4,153.6 61.6,152.8 62.8,152.0 64.0,151.1 65.1,150.2 66.3,149.2 67.5,148.2 68.7,147.2 69.9,146.1 71.1,145.0 72.3,143.9 73.5,142.7 74.7,141.5 75.9,140.3 77.1,139.0 78.3,137.8 79.5,136.4 80.7,135.1 81.9,133.8 83.1,132.4 84.3,131.0 85.5,129.6 86.7,128.1 87.9,126.7 89.1,125.2 90.3,123.7 91.5,122.2 92.7,120.7 93.9,119.2 95.1,117.7 96.3,116.2 97.5,114.6 98.7,113.1 99.9,111.6 101.1,110.0 102.3,108.5 103.5,107.0 104.7,105.4 105.9,103.9 107.1,102.4 108.3,100.9 109.5,99.4 110.7,97.9 111.8,96.4 113.0,95.0 114.2,93.6 115.4,92.1 116.6,90.7 117.8,89.4 119.0,88.0 120.2,86.7 121.4,85.4 122.6,84.1 123.8,82.8 125.0,81.6 126.2,80.4 127.4,79.2 128.6,78.1 129.8,77.0 131.0,75.9 132.2,74.9 133.4,73.9 134.6,72.9 135.8,72.0 137.0,71.1 138.2,70.3 139.4,69.5 140.6,68.7 141.8,68.0 143.0,67.3 144.2,66.7 145.4,66.1 146.6,65.6 147.8,65.1 149.0,64.6 150.2,64.2 151.4,63.8 152.6,63.5 153.8,63.3 155.0,63.1 156.2,62.9 157.4,62.8 158.6,62.7 159.8,62.7 160.9,62.7 162.1,62.8 163.3,62.9 164.5,63.1 165.7,63.3 166.9,63.5 168.1,63.8 169.3,64.2 170.5,64.6 171.7,65.1 172.9,65.6 174.1,66.1 175.3,66.7 176.5,67.3 177.7,68.0 178.9,68.7 180.1,69.5 181.3,70.3 182.5,71.1 183.7,72.0 184.9,72.9 186.1,73.9 187.3,74.9 188.5,75.9 189.7,77.0 190.9,78.1 192.1,79.2 193.3,80.4 194.5,81.6 195.7,82.8 196.9,84.1 198.1,85.4 199.3,86.7 200.5,88.0 201.7,89.4 202.9,90.7 204.1,92.1 205.3,93.6 206.5,95.0 207.6,96.4 208.8,97.9 210.0,99.4 211.2,100.9 212.4,102.4 213.6,103.9 214.8,105.4 216.0,107.0 217.2,108.5 218.4,110.0 219.6,111.6 220.8,113.1 222.0,114.6 223.2,116.2 224.4,117.7 225.6,119.2 226.8,120.7 228.0,122.2 229.2,123.7 230.4,125.2 231.6,126.7 232.8,128.1 234.0,129.6 235.2,131.0 236.4,132.4 237.6,133.8 238.8,135.1 240.0,136.4 241.2,137.8 242.4,139.0 243.6,140.3 244.8,141.5 246.0,142.7 247.2,143.9 248.4,145.0 249.6,146.1 250.8,147.2 252.0,148.2 253.2,149.2 254.4,150.2 255.6,151.1 256.7,152.0 257.9,152.8 259.1,153.6 260.3,154.4 261.5,155.1 262.7,155.8 263.9,156.4 265.1,157.0 266.3,157.6 267.5,158.1 268.7,158.5 269.9,158.9 271.1,159.3 272.3,159.6 273.5,159.8 274.7,160.1 275.9,160.2 277.1,160.3 278.3,160.4 279.5,160.4 280.7,160.4 281.9,160.3 283.1,160.2 284.3,160.1 285.5,159.8 286.7,159.6 287.9,159.3 289.1,158.9 290.3,158.5 291.5,158.1 292.7,157.6 293.9,157.0 295.1,156.4 296.3,155.8 297.5,155.1 298.7,154.4 299.9,153.6 301.1,152.8 302.3,152.0 303.5,151.1 304.6,150.2 305.8,149.2 307.0,148.2 308.2,147.2 309.4,146.1 310.6,145.0 311.8,143.9 313.0,142.7 314.2,141.5 315.4,140.3 316.6,139.0 317.8,137.8 319.0,136.4 320.2,135.1 321.4,133.8 322.6,132.4 323.8,131.0 325.0,129.6 326.2,128.1 327.4,126.7 328.6,125.2 329.8,123.7 331.0,122.2 332.2,120.7 333.4,119.2 334.6,117.7 335.8,116.2 337.0,114.6 338.2,113.1 339.4,111.6 340.6,110.0 341.8,108.5 343.0,107.0 344.2,105.4 345.4,103.9 346.6,102.4 347.8,100.9 349.0,99.4 350.2,97.9 351.4,96.4 352.5,95.0 353.7,93.6 354.9,92.1 356.1,90.7 357.3,89.4 358.5,88.0 359.7,86.7 360.9,85.4 362.1,84.1 363.3,82.8 364.5,81.6 365.7,80.4 366.9,79.2 368.1,78.1 369.3,77.0 370.5,75.9 371.7,74.9 372.9,73.9 374.1,72.9 375.3,72.0 376.5,71.1 377.7,70.3 378.9,69.5 380.1,68.7 381.3,68.0 382.5,67.3 383.7,66.7 384.9,66.1 386.1,65.6 387.3,65.1 388.5,64.6 389.7,64.2 390.9,63.8 392.1,63.5 393.3,63.3 394.5,63.1 395.7,62.9 396.9,62.8 398.1,62.7 399.2,62.7 400.4,62.7 401.6,62.8 402.8,62.9 404.0,63.1 405.2,63.3 406.4,63.5 407.6,63.8 408.8,64.2 410.0,64.6 411.2,65.1 412.4,65.6 413.6,66.1 414.8,66.7 416.0,67.3 417.2,68.0 418.4,68.7 419.6,69.5 420.8,70.3 422.0,71.1 423.2,72.0 424.4,72.9 425.6,73.9 426.8,74.9 428.0,75.9 429.2,77.0 430.4,78.1 431.6,79.2 432.8,80.4 434.0,81.6 435.2,82.8 436.4,84.1 437.6,85.4 438.8,86.7 440.0,88.0 441.2,89.4 442.4,90.7 443.6,92.1 444.8,93.6 446.0,95.0 447.1,96.4 448.3,97.9 449.5,99.4 450.7,100.9 451.9,102.4 453.1,103.9 454.3,105.4 455.5,107.0 456.7,108.5 457.9,110.0 459.1,111.6 460.3,113.1 461.5,114.6 462.7,116.2 463.9,117.7 465.1,119.2 466.3,120.7 467.5,122.2 468.7,123.7 469.9,125.2 471.1,126.7 472.3,128.1 473.5,129.6 474.7,131.0 475.9,132.4 477.1,133.8 478.3,135.1 479.5,136.4 480.7,137.8 481.9,139.0 483.1,140.3 484.3,141.5 485.5,142.7 486.7,143.9 487.9,145.0 489.1,146.1 490.3,147.2 491.5,148.2 492.7,149.2 493.9,150.2 495.0,151.1 496.2,152.0 497.4,152.8 498.6,153.6 499.8,154.4 501.0,155.1 502.2,155.8 503.4,156.4 504.6,157.0 505.8,157.6 507.0,158.1 508.2,158.5 509.4,158.9 510.6,159.3 511.8,159.6 513.0,159.8 514.2,160.1 515.4,160.2 516.6,160.3 517.8,160.4 519.0,160.4" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="280.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">diode + pure inductor: iL = (Vm/ωL)(1 − cos ωt)</text>
+<text x="159.8" y="50.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">peak 2Vm/ωL at ωt = π</text>
+<text x="279.5" y="99.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">average Vm/ωL</text>
+<text x="280.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dashed: supply voltage. The current touches zero only at 0, 2π, 4π and never goes negative,</text>
+<text x="280.0" y="278.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the diode never gets a chance to turn off: it conducts for the whole 360°.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -20621,25 +21130,87 @@ While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An SCR is used for converting a.c. to d.c. (single-phase half-wave). The anode supply is 230 V, 50 Hz and the firing angle is adjusted to 60°. The d.c....', 'An SCR is used for converting a.c. to d.c. (single-phase half-wave). The anode supply is 230 V, 50 Hz and the firing angle is adjusted to 60°. The d.c. output voltage is
-', '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Average output voltage*, Worked example 1, which is this question.
+', '**Answer: (C) 78 V.**
 
-1. $V_m = \sqrt2\times230 = 325.3$ V.
-2. $V_{dc} = \dfrac{V_m}{2\pi}(1 + \cos60°) = 51.8\times1.5 = 77.7$ V.
+### The idea
+A single SCR in series with a resistive load works like a diode with a **gate keeper**. A diode starts to conduct as soon as the voltage becomes positive. The SCR waits for the gate pulse. The angle by which it waits is the **firing angle** $\alpha$.
 
-**Trap:** the full-wave formula $V_m/\pi$ doubles it.
+So we lose the first part of each positive hump. The later we fire, the smaller the output. That is how one controls the DC voltage.
 
-**Answer: (C) 78 V.** *(AEGCL 2023 key.)*
+![Half-wave converter fired at 60 degrees](fig:sol-aegcl-2023-73)
+
+### Where the formula comes from
+Average = area ÷ width.
+
+1. The load sees $V_m\sin\theta$ only from $\alpha$ to $\pi$.
+2. Area: $\displaystyle\int_\alpha^\pi V_m\sin\theta\,d\theta = V_m\left[-\cos\theta\right]_\alpha^\pi = V_m(1 + \cos\alpha)$.
+3. The pattern repeats once in a **full** cycle: width $2\pi$.
+
+```formula
+$$V_{dc} = \frac{V_m}{2\pi}(1 + \cos\alpha)$$
+```
+
+Check: $\alpha = 0$ gives $\dfrac{V_m}{\pi}$, the simple half-wave rectifier ✓. $\alpha = 180°$ gives 0 ✓
+
+### This question, step by step
+1. 230 V is the r.m.s. value. Peak: $V_m = 230\sqrt2 = 325.3$ V.
+2. $\dfrac{V_m}{2\pi} = \dfrac{325.3}{6.283} = 51.8$ V.
+3. $1 + \cos60° = 1 + 0.5 = 1.5$.
+4. $V_{dc} = 51.8 \times 1.5 = 77.7$ V, about **78 V**. Option **(C)**.
+
+**Shortcut:** half-wave with $\alpha = 0$ gives $0.45 \times 230 = 103.5$ V. The factor $\dfrac{1 + \cos\alpha}{2} = 0.75$. So $103.5 \times 0.75 = 77.6$ V.
+
+### Why not the others
+- **(B) 162.6 V** is $\dfrac{325.3}{2} = V_m\cos60°$. The peak was multiplied by $\cos\alpha$ without any averaging.
+- **(D) 115 V** is $230 \times \cos60°$. The r.m.s. value was used as if it were a DC value.
+- **(A) 230 V** is the supply itself.
+- 155 V, twice our answer, would be a **bridge** with the same firing angle. It is not an option, but it is a common slip.
+
+```remember
+Half wave: $0.45V \times \dfrac{1 + \cos\alpha}{2}$. Bridge with resistive load: twice that.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An SCR is used for converting a.c. to d.c. (single-phase half-wave). The anode supply is 230 V, 50 Hz and the firing angle is adjusted to 60°. The d.c....'), stem_md = 'An SCR is used for converting a.c. to d.c. (single-phase half-wave). The anode supply is 230 V, 50 Hz and the firing angle is adjusted to 60°. The d.c. output voltage is
-', solution_md = '**Idea used:** see *Phase control, half-wave converter, free-wheeling diode → Average output voltage*, Worked example 1, which is this question.
+', solution_md = '**Answer: (C) 78 V.**
 
-1. $V_m = \sqrt2\times230 = 325.3$ V.
-2. $V_{dc} = \dfrac{V_m}{2\pi}(1 + \cos60°) = 51.8\times1.5 = 77.7$ V.
+### The idea
+A single SCR in series with a resistive load works like a diode with a **gate keeper**. A diode starts to conduct as soon as the voltage becomes positive. The SCR waits for the gate pulse. The angle by which it waits is the **firing angle** $\alpha$.
 
-**Trap:** the full-wave formula $V_m/\pi$ doubles it.
+So we lose the first part of each positive hump. The later we fire, the smaller the output. That is how one controls the DC voltage.
 
-**Answer: (C) 78 V.** *(AEGCL 2023 key.)*
+![Half-wave converter fired at 60 degrees](fig:sol-aegcl-2023-73)
+
+### Where the formula comes from
+Average = area ÷ width.
+
+1. The load sees $V_m\sin\theta$ only from $\alpha$ to $\pi$.
+2. Area: $\displaystyle\int_\alpha^\pi V_m\sin\theta\,d\theta = V_m\left[-\cos\theta\right]_\alpha^\pi = V_m(1 + \cos\alpha)$.
+3. The pattern repeats once in a **full** cycle: width $2\pi$.
+
+```formula
+$$V_{dc} = \frac{V_m}{2\pi}(1 + \cos\alpha)$$
+```
+
+Check: $\alpha = 0$ gives $\dfrac{V_m}{\pi}$, the simple half-wave rectifier ✓. $\alpha = 180°$ gives 0 ✓
+
+### This question, step by step
+1. 230 V is the r.m.s. value. Peak: $V_m = 230\sqrt2 = 325.3$ V.
+2. $\dfrac{V_m}{2\pi} = \dfrac{325.3}{6.283} = 51.8$ V.
+3. $1 + \cos60° = 1 + 0.5 = 1.5$.
+4. $V_{dc} = 51.8 \times 1.5 = 77.7$ V, about **78 V**. Option **(C)**.
+
+**Shortcut:** half-wave with $\alpha = 0$ gives $0.45 \times 230 = 103.5$ V. The factor $\dfrac{1 + \cos\alpha}{2} = 0.75$. So $103.5 \times 0.75 = 77.6$ V.
+
+### Why not the others
+- **(B) 162.6 V** is $\dfrac{325.3}{2} = V_m\cos60°$. The peak was multiplied by $\cos\alpha$ without any averaging.
+- **(D) 115 V** is $230 \times \cos60°$. The r.m.s. value was used as if it were a DC value.
+- **(A) 230 V** is the supply itself.
+- 155 V, twice our answer, would be a **bridge** with the same firing angle. It is not an option, but it is a common slip.
+
+```remember
+Half wave: $0.45V \times \dfrac{1 + \cos\alpha}{2}$. Bridge with resistive load: twice that.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '73', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20650,6 +21221,24 @@ While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '78 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '115 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-73', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<line x1="45.0" y1="86.4" x2="355.0" y2="86.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,86.4 351.0,83.4 351.0,89.4" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polyline points="45.0,86.4 46.5,82.8 48.0,79.2 49.5,75.6 51.0,72.1 52.5,68.6 54.0,65.2 55.5,61.8 57.0,58.6 58.5,55.5 60.0,52.5 61.5,49.6 63.0,46.9 64.5,44.3 66.0,41.9 67.5,39.7 69.0,37.7 70.5,35.8 72.0,34.2 73.5,32.7 75.0,31.5 76.5,30.5 78.0,29.7 79.5,29.1 81.0,28.8 82.5,28.7 84.0,28.8 85.5,29.1 87.0,29.7 88.5,30.5 90.0,31.5 91.5,32.7 93.0,34.2 94.5,35.8 96.0,37.7 97.5,39.7 99.0,41.9 100.5,44.3 102.0,46.9 103.5,49.6 105.0,52.5 106.5,55.5 108.0,58.6 109.5,61.8 111.0,65.2 112.5,68.6 114.0,72.1 115.5,75.6 117.0,79.2 118.5,82.8 120.0,86.4 121.5,90.1 123.0,93.7 124.5,97.3 126.0,100.8 127.5,104.3 129.0,107.7 130.5,111.0 132.0,114.3 133.5,117.4 135.0,120.4 136.5,123.3 138.0,126.0 139.5,128.6 141.0,131.0 142.5,133.2 144.0,135.2 145.5,137.1 147.0,138.7 148.5,140.2 150.0,141.4 151.5,142.4 153.0,143.2 154.5,143.8 156.0,144.1 157.5,144.2 159.0,144.1 160.5,143.8 162.0,143.2 163.5,142.4 165.0,141.4 166.5,140.2 168.0,138.7 169.5,137.1 171.0,135.2 172.5,133.2 174.0,131.0 175.5,128.6 177.0,126.0 178.5,123.3 180.0,120.4 181.5,117.4 183.0,114.3 184.5,111.0 186.0,107.7 187.5,104.3 189.0,100.8 190.5,97.3 192.0,93.7 193.5,90.1 195.0,86.4 196.5,82.8 198.0,79.2 199.5,75.6 201.0,72.1 202.5,68.6 204.0,65.2 205.5,61.8 207.0,58.6 208.5,55.5 210.0,52.5 211.5,49.6 213.0,46.9 214.5,44.3 216.0,41.9 217.5,39.7 219.0,37.7 220.5,35.8 222.0,34.2 223.5,32.7 225.0,31.5 226.5,30.5 228.0,29.7 229.5,29.1 231.0,28.8 232.5,28.7 234.0,28.8 235.5,29.1 237.0,29.7 238.5,30.5 240.0,31.5 241.5,32.7 243.0,34.2 244.5,35.8 246.0,37.7 247.5,39.7 249.0,41.9 250.5,44.3 252.0,46.9 253.5,49.6 255.0,52.5 256.5,55.5 258.0,58.6 259.5,61.8 261.0,65.2 262.5,68.6 264.0,72.1 265.5,75.6 267.0,79.2 268.5,82.8 270.0,86.4 271.5,90.1 273.0,93.7 274.5,97.3 276.0,100.8 277.5,104.3 279.0,107.7 280.5,111.0 282.0,114.3 283.5,117.4 285.0,120.4 286.5,123.3 288.0,126.0 289.5,128.6 291.0,131.0 292.5,133.2 294.0,135.2 295.5,137.1 297.0,138.7 298.5,140.2 300.0,141.4 301.5,142.4 303.0,143.2 304.5,143.8 306.0,144.1 307.5,144.2 309.0,144.1 310.5,143.8 312.0,143.2 313.5,142.4 315.0,141.4 316.5,140.2 318.0,138.7 319.5,137.1 321.0,135.2 322.5,133.2 324.0,131.0 325.5,128.6 327.0,126.0 328.5,123.3 330.0,120.4 331.5,117.4 333.0,114.3 334.5,111.0 336.0,107.7 337.5,104.3 339.0,100.8 340.5,97.3 342.0,93.7 343.5,90.1 345.0,86.4" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="70.0,86.4 70.0,36.4 70.8,35.4 71.7,34.5 72.5,33.7 73.3,32.9 74.2,32.2 75.0,31.5 75.8,30.9 76.7,30.4 77.5,29.9 78.3,29.5 79.2,29.2 80.0,29.0 80.8,28.8 81.7,28.7 82.5,28.7 83.3,28.7 84.2,28.8 85.0,29.0 85.8,29.2 86.7,29.5 87.5,29.9 88.3,30.4 89.2,30.9 90.0,31.5 90.8,32.2 91.7,32.9 92.5,33.7 93.3,34.5 94.2,35.4 95.0,36.4 95.8,37.4 96.7,38.5 97.5,39.7 98.3,40.9 99.2,42.2 100.0,43.5 100.8,44.9 101.7,46.3 102.5,47.8 103.3,49.3 104.2,50.9 105.0,52.5 105.8,54.1 106.7,55.8 107.5,57.6 108.3,59.3 109.2,61.1 110.0,62.9 110.8,64.8 111.7,66.7 112.5,68.6 113.3,70.5 114.2,72.5 115.0,74.4 115.8,76.4 116.7,78.4 117.5,80.4 118.3,82.4 119.2,84.4 120.0,86.4 120.0,86.4" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.2"/>
+<polyline points="70.0,86.4 70.0,36.4 70.8,35.4 71.7,34.5 72.5,33.7 73.3,32.9 74.2,32.2 75.0,31.5 75.8,30.9 76.7,30.4 77.5,29.9 78.3,29.5 79.2,29.2 80.0,29.0 80.8,28.8 81.7,28.7 82.5,28.7 83.3,28.7 84.2,28.8 85.0,29.0 85.8,29.2 86.7,29.5 87.5,29.9 88.3,30.4 89.2,30.9 90.0,31.5 90.8,32.2 91.7,32.9 92.5,33.7 93.3,34.5 94.2,35.4 95.0,36.4 95.8,37.4 96.7,38.5 97.5,39.7 98.3,40.9 99.2,42.2 100.0,43.5 100.8,44.9 101.7,46.3 102.5,47.8 103.3,49.3 104.2,50.9 105.0,52.5 105.8,54.1 106.7,55.8 107.5,57.6 108.3,59.3 109.2,61.1 110.0,62.9 110.8,64.8 111.7,66.7 112.5,68.6 113.3,70.5 114.2,72.5 115.0,74.4 115.8,76.4 116.7,78.4 117.5,80.4 118.3,82.4 119.2,84.4 120.0,86.4" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polygon points="220.0,86.4 220.0,36.4 220.8,35.4 221.7,34.5 222.5,33.7 223.3,32.9 224.2,32.2 225.0,31.5 225.8,30.9 226.7,30.4 227.5,29.9 228.3,29.5 229.2,29.2 230.0,29.0 230.8,28.8 231.7,28.7 232.5,28.7 233.3,28.7 234.2,28.8 235.0,29.0 235.8,29.2 236.7,29.5 237.5,29.9 238.3,30.4 239.2,30.9 240.0,31.5 240.8,32.2 241.7,32.9 242.5,33.7 243.3,34.5 244.2,35.4 245.0,36.4 245.8,37.4 246.7,38.5 247.5,39.7 248.3,40.9 249.2,42.2 250.0,43.5 250.8,44.9 251.7,46.3 252.5,47.8 253.3,49.3 254.2,50.9 255.0,52.5 255.8,54.1 256.7,55.8 257.5,57.6 258.3,59.3 259.2,61.1 260.0,62.9 260.8,64.8 261.7,66.7 262.5,68.6 263.3,70.5 264.2,72.5 265.0,74.4 265.8,76.4 266.7,78.4 267.5,80.4 268.3,82.4 269.2,84.4 270.0,86.4 270.0,86.4" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.2"/>
+<polyline points="220.0,86.4 220.0,36.4 220.8,35.4 221.7,34.5 222.5,33.7 223.3,32.9 224.2,32.2 225.0,31.5 225.8,30.9 226.7,30.4 227.5,29.9 228.3,29.5 229.2,29.2 230.0,29.0 230.8,28.8 231.7,28.7 232.5,28.7 233.3,28.7 234.2,28.8 235.0,29.0 235.8,29.2 236.7,29.5 237.5,29.9 238.3,30.4 239.2,30.9 240.0,31.5 240.8,32.2 241.7,32.9 242.5,33.7 243.3,34.5 244.2,35.4 245.0,36.4 245.8,37.4 246.7,38.5 247.5,39.7 248.3,40.9 249.2,42.2 250.0,43.5 250.8,44.9 251.7,46.3 252.5,47.8 253.3,49.3 254.2,50.9 255.0,52.5 255.8,54.1 256.7,55.8 257.5,57.6 258.3,59.3 259.2,61.1 260.0,62.9 260.8,64.8 261.7,66.7 262.5,68.6 263.3,70.5 264.2,72.5 265.0,74.4 265.8,76.4 266.7,78.4 267.5,80.4 268.3,82.4 269.2,84.4 270.0,86.4" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="45.0" y1="72.6" x2="345.0" y2="72.6" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="351.0" y="68.6" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">78 V</text>
+<text x="70.0" y="101.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60°</text>
+<text x="120.0" y="101.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<text x="195.0" y="101.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+<text x="210.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only one piece in every full cycle, from 60° on</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-half-wave');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -21063,29 +21652,79 @@ While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A fully controlled thyristor converter is fed from a single-phase source. When the firing angle is 0°, the dc output voltage of the converter is 300 V. What...', 'A fully controlled thyristor converter is fed from a single-phase source. When the firing angle is 0°, the dc output voltage of the converter is 300 V. What will be the output voltage for a firing angle of 60°, assuming continuous conduction?
-', '**Idea used:** see *Single-phase full and semi converters → Average output voltage*, Worked example 2, which is this question.
+', '**Answer: (A) 150 V.**
 
-1. Full converter, continuous current: $V_{dc} = V_{d0}\cos\alpha$.
-2. $300\cos60° = 150$ V.
+### The idea
+A **fully controlled** converter is a bridge with four thyristors. The firing angle $\alpha$ says how long we wait before each pair is turned on.
 
-**Asked before (APSC):** APGCL Assistant Manager 2023 Q88, the same question.
+"**Continuous conduction**" means that the load has a large inductance, so its current never stops. This has a big effect. When the supply voltage crosses zero, the thyristors that are on do **not** turn off, because the inductor keeps pushing current through them. So the output goes **negative** for a while, until the next pair is fired.
 
-**Trap:** $V_{d0}(1 + \cos\alpha)/2 = 225$ V is the semi-converter.
+![Fired at 60 degrees: the red part is taken away](fig:sol-gate-2010-25)
 
-**Answer: (A) 150 V.** *(Official GATE 2010 key.)*
+### Where the formula comes from
+Each pair conducts for exactly 180°, from $\alpha$ to $\pi + \alpha$.
+
+1. Area: $\displaystyle\int_\alpha^{\pi + \alpha}V_m\sin\theta\,d\theta = V_m\left[-\cos\theta\right]_\alpha^{\pi + \alpha} = 2V_m\cos\alpha$.
+2. Width: $\pi$.
+
+```formula
+$$V_{dc} = \frac{2V_m}{\pi}\cos\alpha = V_{d0}\cos\alpha$$
+$V_{d0}$ is the output at $\alpha = 0$.
+```
+
+### This question, step by step
+1. $V_{d0} = 300$ V is given. So we need neither the supply voltage nor $V_m$.
+2. $\cos60° = 0.5$.
+3. $V_{dc} = 300 \times 0.5 = 150$ V. Option **(A)**.
+
+### Why not the others
+- **225 V** is what you get with $V_{d0}\,\dfrac{1 + \cos\alpha}{2}$. That is for a **semi**converter, or for a full converter with a resistive load, where the output never goes negative. It is not an option, but **(B) 210 V** stands near to tempt you.
+- **(C) 300 V** ignores the firing angle.
+- **(D) $100\pi$ V** $= 314$ V is more than the output at $\alpha = 0$. Delay can only reduce it.
+
+```remember
+Full converter, continuous current: $V_{d0}\cos\alpha$. Semiconverter: $V_{d0}\dfrac{1 + \cos\alpha}{2}$. Beyond 90° the full converter gives a **negative** voltage (inverter working).
+```
+
+**Asked before (APSC):** APGCL 2023 Q88, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2010-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A fully controlled thyristor converter is fed from a single-phase source. When the firing angle is 0°, the dc output voltage of the converter is 300 V. What...'), stem_md = 'A fully controlled thyristor converter is fed from a single-phase source. When the firing angle is 0°, the dc output voltage of the converter is 300 V. What will be the output voltage for a firing angle of 60°, assuming continuous conduction?
-', solution_md = '**Idea used:** see *Single-phase full and semi converters → Average output voltage*, Worked example 2, which is this question.
+', solution_md = '**Answer: (A) 150 V.**
 
-1. Full converter, continuous current: $V_{dc} = V_{d0}\cos\alpha$.
-2. $300\cos60° = 150$ V.
+### The idea
+A **fully controlled** converter is a bridge with four thyristors. The firing angle $\alpha$ says how long we wait before each pair is turned on.
 
-**Asked before (APSC):** APGCL Assistant Manager 2023 Q88, the same question.
+"**Continuous conduction**" means that the load has a large inductance, so its current never stops. This has a big effect. When the supply voltage crosses zero, the thyristors that are on do **not** turn off, because the inductor keeps pushing current through them. So the output goes **negative** for a while, until the next pair is fired.
 
-**Trap:** $V_{d0}(1 + \cos\alpha)/2 = 225$ V is the semi-converter.
+![Fired at 60 degrees: the red part is taken away](fig:sol-gate-2010-25)
 
-**Answer: (A) 150 V.** *(Official GATE 2010 key.)*
+### Where the formula comes from
+Each pair conducts for exactly 180°, from $\alpha$ to $\pi + \alpha$.
+
+1. Area: $\displaystyle\int_\alpha^{\pi + \alpha}V_m\sin\theta\,d\theta = V_m\left[-\cos\theta\right]_\alpha^{\pi + \alpha} = 2V_m\cos\alpha$.
+2. Width: $\pi$.
+
+```formula
+$$V_{dc} = \frac{2V_m}{\pi}\cos\alpha = V_{d0}\cos\alpha$$
+$V_{d0}$ is the output at $\alpha = 0$.
+```
+
+### This question, step by step
+1. $V_{d0} = 300$ V is given. So we need neither the supply voltage nor $V_m$.
+2. $\cos60° = 0.5$.
+3. $V_{dc} = 300 \times 0.5 = 150$ V. Option **(A)**.
+
+### Why not the others
+- **225 V** is what you get with $V_{d0}\,\dfrac{1 + \cos\alpha}{2}$. That is for a **semi**converter, or for a full converter with a resistive load, where the output never goes negative. It is not an option, but **(B) 210 V** stands near to tempt you.
+- **(C) 300 V** ignores the firing angle.
+- **(D) $100\pi$ V** $= 314$ V is more than the output at $\alpha = 0$. Delay can only reduce it.
+
+```remember
+Full converter, continuous current: $V_{d0}\cos\alpha$. Semiconverter: $V_{d0}\dfrac{1 + \cos\alpha}{2}$. Beyond 90° the full converter gives a **negative** voltage (inverter working).
+```
+
+**Asked before (APSC):** APGCL 2023 Q88, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2010-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21097,6 +21736,26 @@ While the diode conducts, $i = (V_m/\omega L)(1 - \cos\omega t)$. This is never 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '300 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100π V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2010-25', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<line x1="45.0" y1="86.4" x2="355.0" y2="86.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,86.4 351.0,83.4 351.0,89.4" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polyline points="45.0,86.4 46.5,84.3 48.0,82.2 49.5,80.1 51.0,78.0 52.5,75.9 54.0,73.8 55.5,71.8 57.0,69.7 58.5,67.7 60.0,65.7 61.5,63.8 63.0,61.8 64.5,59.9 66.0,58.1 67.5,56.3 69.0,54.5 70.5,52.7 72.0,51.0 73.5,49.4 75.0,47.8 76.5,46.2 78.0,44.7 79.5,43.3 81.0,41.9 82.5,40.6 84.0,39.3 85.5,38.2 87.0,37.0 88.5,36.0 90.0,35.0 91.5,34.0 93.0,33.2 94.5,32.4 96.0,31.7 97.5,31.0 99.0,30.5 100.5,30.0 102.0,29.6 103.5,29.2 105.0,29.0 106.5,28.8 108.0,28.7 109.5,28.7 111.0,28.7 112.5,28.8 114.0,29.0 115.5,29.3 117.0,29.7 118.5,30.1 120.0,30.6 121.5,31.2 123.0,31.9 124.5,32.6 126.0,33.4 127.5,34.3 129.0,35.2 130.5,36.3 132.0,37.3 133.5,38.5 135.0,39.7 136.5,41.0 138.0,42.3 139.5,43.7 141.0,45.2 142.5,46.7 144.0,48.2 145.5,49.8 147.0,51.5 148.5,53.2 150.0,55.0 151.5,56.8 153.0,58.6 154.5,60.5 156.0,62.4 157.5,64.3 159.0,66.3 160.5,68.3 162.0,70.3 163.5,72.4 165.0,74.4 166.5,76.5 168.0,78.6 169.5,80.7 171.0,82.8 172.5,84.9 174.0,87.0 175.5,89.2 177.0,91.3 178.5,93.4 180.0,95.5 181.5,97.6 183.0,99.6 184.5,101.7 186.0,103.7 187.5,105.7 189.0,107.7 190.5,109.7 192.0,111.6 193.5,113.5 195.0,115.3 196.5,117.1 198.0,118.9 199.5,120.6 201.0,122.3 202.5,124.0 204.0,125.6 205.5,127.1 207.0,128.6 208.5,130.0 210.0,131.3 211.5,132.6 213.0,133.9 214.5,135.1 216.0,136.2 217.5,137.2 219.0,138.2 220.5,139.1 222.0,139.9 223.5,140.7 225.0,141.4 226.5,142.0 228.0,142.6 229.5,143.0 231.0,143.4 232.5,143.7 234.0,144.0 235.5,144.1 237.0,144.2 238.5,144.2 240.0,144.1 241.5,144.0 243.0,143.8 244.5,143.5 246.0,143.1 247.5,142.6 249.0,142.1 250.5,141.5 252.0,140.8 253.5,140.1 255.0,139.2 256.5,138.3 258.0,137.4 259.5,136.3 261.0,135.2 262.5,134.1 264.0,132.8 265.5,131.5 267.0,130.2 268.5,128.8 270.0,127.3 271.5,125.8 273.0,124.2 274.5,122.6 276.0,120.9 277.5,119.2 279.0,117.4 280.5,115.6 282.0,113.7 283.5,111.9 285.0,109.9 286.5,108.0 288.0,106.0 289.5,104.0 291.0,102.0 292.5,99.9 294.0,97.9 295.5,95.8 297.0,93.7 298.5,91.6 300.0,89.5 301.5,87.4 303.0,85.2 304.5,83.1 306.0,81.0 307.5,78.9 309.0,76.8 310.5,74.7 312.0,72.7 313.5,70.6 315.0,68.6 316.5,66.6 318.0,64.6 319.5,62.7 321.0,60.8 322.5,58.9 324.0,57.0 325.5,55.2 327.0,53.5 328.5,51.8 330.0,50.1 331.5,48.5 333.0,46.9 334.5,45.4 336.0,43.9 337.5,42.5 339.0,41.2 340.5,39.9 342.0,38.7 343.5,37.5 345.0,36.4" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="45.0,86.4 46.5,88.6 48.0,90.7 49.5,92.8 51.0,94.9 52.5,97.0 54.0,99.0 55.5,101.1 57.0,103.1 58.5,105.2 60.0,107.2 61.5,109.1 63.0,111.0 64.5,112.9 66.0,114.8 67.5,116.6 69.0,118.4 70.5,120.2 72.0,121.9 73.5,123.5 75.0,125.1 76.5,126.7 78.0,128.1 79.5,129.6 81.0,131.0 82.5,132.3 84.0,133.5 85.5,134.7 87.0,135.9 88.5,136.9 90.0,137.9 91.5,138.9 93.0,139.7 94.5,140.5 96.0,141.2 97.5,141.8 99.0,142.4 100.5,142.9 102.0,143.3 103.5,143.6 105.0,143.9 106.5,144.1 108.0,144.2 109.5,144.2 111.0,144.2 112.5,144.0 114.0,143.8 115.5,143.6 117.0,143.2 118.5,142.8 120.0,142.3 121.5,141.7 123.0,141.0 124.5,140.3 126.0,139.5 127.5,138.6 129.0,137.6 130.5,136.6 132.0,135.5 133.5,134.4 135.0,133.2 136.5,131.9 138.0,130.6 139.5,129.2 141.0,127.7 142.5,126.2 144.0,124.7 145.5,123.0 147.0,121.4 148.5,119.7 150.0,117.9 151.5,116.1 153.0,114.3 154.5,112.4 156.0,110.5 157.5,108.6 159.0,106.6 160.5,104.6 162.0,102.6 163.5,100.5 165.0,98.5 166.5,96.4 168.0,94.3 169.5,92.2 171.0,90.1 172.5,88.0 174.0,85.8 175.5,83.7 177.0,81.6 178.5,79.5 180.0,77.4 181.5,75.3 183.0,73.3 184.5,71.2 186.0,69.2 187.5,67.2 189.0,65.2 190.5,63.2 192.0,61.3 193.5,59.4 195.0,57.6 196.5,55.7 198.0,54.0 199.5,52.2 201.0,50.6 202.5,48.9 204.0,47.3 205.5,45.8 207.0,44.3 208.5,42.9 210.0,41.5 211.5,40.2 213.0,39.0 214.5,37.8 216.0,36.7 217.5,35.7 219.0,34.7 220.5,33.8 222.0,32.9 223.5,32.2 225.0,31.5 226.5,30.9 228.0,30.3 229.5,29.9 231.0,29.5 232.5,29.2 234.0,28.9 235.5,28.8 237.0,28.7 238.5,28.7 240.0,28.7 241.5,28.9 243.0,29.1 244.5,29.4 246.0,29.8 247.5,30.3 249.0,30.8 250.5,31.4 252.0,32.1 253.5,32.8 255.0,33.7 256.5,34.6 258.0,35.5 259.5,36.6 261.0,37.7 262.5,38.8 264.0,40.1 265.5,41.4 267.0,42.7 268.5,44.1 270.0,45.6 271.5,47.1 273.0,48.7 274.5,50.3 276.0,52.0 277.5,53.7 279.0,55.5 280.5,57.3 282.0,59.1 283.5,61.0 285.0,62.9 286.5,64.9 288.0,66.9 289.5,68.9 291.0,70.9 292.5,73.0 294.0,75.0 295.5,77.1 297.0,79.2 298.5,81.3 300.0,83.4 301.5,85.5 303.0,87.7 304.5,89.8 306.0,91.9 307.5,94.0 309.0,96.1 310.5,98.2 312.0,100.2 313.5,102.3 315.0,104.3 316.5,106.3 318.0,108.3 319.5,110.2 321.0,112.1 322.5,114.0 324.0,115.9 325.5,117.7 327.0,119.4 328.5,121.1 330.0,122.8 331.5,124.4 333.0,126.0 334.5,127.5 336.0,129.0 337.5,130.4 339.0,131.7 340.5,133.0 342.0,134.2 343.5,135.4 345.0,136.5" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polygon points="87.9,86.4 87.9,36.4 89.3,35.4 90.7,34.5 92.1,33.7 93.6,32.9 95.0,32.2 96.4,31.5 97.9,30.9 99.3,30.4 100.7,29.9 102.1,29.5 103.6,29.2 105.0,29.0 106.4,28.8 107.9,28.7 109.3,28.7 110.7,28.7 112.1,28.8 113.6,29.0 115.0,29.2 116.4,29.5 117.9,29.9 119.3,30.4 120.7,30.9 122.1,31.5 123.6,32.2 125.0,32.9 126.4,33.7 127.9,34.5 129.3,35.4 130.7,36.4 132.1,37.4 133.6,38.5 135.0,39.7 136.4,40.9 137.9,42.2 139.3,43.5 140.7,44.9 142.1,46.3 143.6,47.8 145.0,49.3 146.4,50.9 147.9,52.5 149.3,54.1 150.7,55.8 152.1,57.6 153.6,59.3 155.0,61.1 156.4,62.9 157.9,64.8 159.3,66.7 160.7,68.6 162.1,70.5 163.6,72.5 165.0,74.4 166.4,76.4 167.9,78.4 169.3,80.4 170.7,82.4 172.1,84.4 173.6,86.4 173.6,86.4" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.2"/>
+<polygon points="173.6,86.4 173.6,86.4 174.3,87.5 175.0,88.5 175.7,89.5 176.4,90.5 177.1,91.5 177.9,92.5 178.6,93.5 179.3,94.5 180.0,95.5 180.7,96.5 181.4,97.5 182.1,98.5 182.9,99.4 183.6,100.4 184.3,101.4 185.0,102.4 185.7,103.3 186.4,104.3 187.1,105.3 187.9,106.2 188.6,107.2 189.3,108.1 190.0,109.0 190.7,109.9 191.4,110.9 192.1,111.8 192.9,112.7 193.6,113.6 194.3,114.5 195.0,115.3 195.7,116.2 196.4,117.1 197.1,117.9 197.9,118.8 198.6,119.6 199.3,120.4 200.0,121.2 200.7,122.0 201.4,122.8 202.1,123.6 202.9,124.4 203.6,125.1 204.3,125.8 205.0,126.6 205.7,127.3 206.4,128.0 207.1,128.7 207.9,129.4 208.6,130.0 209.3,130.7 210.0,131.3 210.7,132.0 211.4,132.6 212.1,133.2 212.9,133.8 213.6,134.3 214.3,134.9 215.0,135.4 215.7,136.0 216.4,136.5 216.4,86.4" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.2"/>
+<polygon points="216.4,86.4 216.4,36.4 217.9,35.4 219.3,34.5 220.7,33.7 222.1,32.9 223.6,32.2 225.0,31.5 226.4,30.9 227.9,30.4 229.3,29.9 230.7,29.5 232.1,29.2 233.6,29.0 235.0,28.8 236.4,28.7 237.9,28.7 239.3,28.7 240.7,28.8 242.1,29.0 243.6,29.2 245.0,29.5 246.4,29.9 247.9,30.4 249.3,30.9 250.7,31.5 252.1,32.2 253.6,32.9 255.0,33.7 256.4,34.5 257.9,35.4 259.3,36.4 260.7,37.4 262.1,38.5 263.6,39.7 265.0,40.9 266.4,42.2 267.9,43.5 269.3,44.9 270.7,46.3 272.1,47.8 273.6,49.3 275.0,50.9 276.4,52.5 277.9,54.1 279.3,55.8 280.7,57.6 282.1,59.3 283.6,61.1 285.0,62.9 286.4,64.8 287.9,66.7 289.3,68.6 290.7,70.5 292.1,72.5 293.6,74.4 295.0,76.4 296.4,78.4 297.9,80.4 299.3,82.4 300.7,84.4 302.1,86.4 302.1,86.4" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.2"/>
+<polygon points="302.1,86.4 302.1,86.4 302.9,87.5 303.6,88.5 304.3,89.5 305.0,90.5 305.7,91.5 306.4,92.5 307.1,93.5 307.9,94.5 308.6,95.5 309.3,96.5 310.0,97.5 310.7,98.5 311.4,99.4 312.1,100.4 312.9,101.4 313.6,102.4 314.3,103.3 315.0,104.3 315.7,105.3 316.4,106.2 317.1,107.2 317.9,108.1 318.6,109.0 319.3,109.9 320.0,110.9 320.7,111.8 321.4,112.7 322.1,113.6 322.9,114.5 323.6,115.3 324.3,116.2 325.0,117.1 325.7,117.9 326.4,118.8 327.1,119.6 327.9,120.4 328.6,121.2 329.3,122.0 330.0,122.8 330.7,123.6 331.4,124.4 332.1,125.1 332.9,125.8 333.6,126.6 334.3,127.3 335.0,128.0 335.7,128.7 336.4,129.4 337.1,130.0 337.9,130.7 338.6,131.3 339.3,132.0 340.0,132.6 340.7,133.2 341.4,133.8 342.1,134.3 342.9,134.9 343.6,135.4 344.3,136.0 345.0,136.5 345.0,86.4" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.2"/>
+<polygon points="45.0,86.4 45.0,86.4 45.7,87.5 46.4,88.5 47.1,89.5 47.9,90.5 48.6,91.5 49.3,92.5 50.0,93.5 50.7,94.5 51.4,95.5 52.1,96.5 52.9,97.5 53.6,98.5 54.3,99.4 55.0,100.4 55.7,101.4 56.4,102.4 57.1,103.3 57.9,104.3 58.6,105.3 59.3,106.2 60.0,107.2 60.7,108.1 61.4,109.0 62.1,109.9 62.9,110.9 63.6,111.8 64.3,112.7 65.0,113.6 65.7,114.5 66.4,115.3 67.1,116.2 67.9,117.1 68.6,117.9 69.3,118.8 70.0,119.6 70.7,120.4 71.4,121.2 72.1,122.0 72.9,122.8 73.6,123.6 74.3,124.4 75.0,125.1 75.7,125.8 76.4,126.6 77.1,127.3 77.9,128.0 78.6,128.7 79.3,129.4 80.0,130.0 80.7,130.7 81.4,131.3 82.1,132.0 82.9,132.6 83.6,133.2 84.3,133.8 85.0,134.3 85.7,134.9 86.4,135.4 87.1,136.0 87.9,136.5 87.9,86.4" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.2"/>
+<polyline points="45.0,86.4 46.1,88.0 47.1,89.5 48.2,91.0 49.3,92.5 50.4,94.0 51.4,95.5 52.5,97.0 53.6,98.5 54.6,99.9 55.7,101.4 56.8,102.9 57.9,104.3 58.9,105.7 60.0,107.2 61.1,108.6 62.1,109.9 63.2,111.3 64.3,112.7 65.4,114.0 66.4,115.3 67.5,116.6 68.6,117.9 69.6,119.2 70.7,120.4 71.8,121.6 72.9,122.8 73.9,124.0 75.0,125.1 76.1,126.2 77.1,127.3 78.2,128.4 79.3,129.4 80.4,130.4 81.4,131.3 82.5,132.3 83.6,133.2 84.6,134.1 85.7,134.9 86.8,135.7 87.9,136.5 87.9,36.4 89.1,35.5 90.4,34.7 91.7,33.9 93.0,33.2 94.3,32.5 95.6,31.9 96.9,31.3 98.1,30.8 99.4,30.3 100.7,29.9 102.0,29.6 103.3,29.3 104.6,29.0 105.9,28.9 107.1,28.7 108.4,28.7 109.7,28.7 111.0,28.7 112.3,28.8 113.6,29.0 114.9,29.2 116.1,29.5 117.4,29.8 118.7,30.2 120.0,30.6 121.3,31.1 122.6,31.7 123.9,32.3 125.1,32.9 126.4,33.7 127.7,34.4 129.0,35.2 130.3,36.1 131.6,37.0 132.9,38.0 134.1,39.0 135.4,40.1 136.7,41.2 138.0,42.3 139.3,43.5 140.6,44.7 141.9,46.0 143.1,47.3 144.4,48.7 145.7,50.1 147.0,51.5 148.3,53.0 149.6,54.5 150.9,56.0 152.1,57.6 153.4,59.1 154.7,60.8 156.0,62.4 157.3,64.1 158.6,65.7 159.9,67.4 161.1,69.2 162.4,70.9 163.7,72.7 165.0,74.4 166.3,76.2 167.6,78.0 168.9,79.8 170.1,81.6 171.4,83.4 172.7,85.2 174.0,87.0 175.3,88.9 176.6,90.7 177.9,92.5 179.1,94.3 180.4,96.1 181.7,97.9 183.0,99.6 184.3,101.4 185.6,103.1 186.9,104.9 188.1,106.6 189.4,108.3 190.7,109.9 192.0,111.6 193.3,113.2 194.6,114.8 195.9,116.4 197.1,117.9 198.4,119.4 199.7,120.9 201.0,122.3 202.3,123.7 203.6,125.1 204.9,126.4 206.1,127.7 207.4,129.0 208.7,130.2 210.0,131.3 211.3,132.5 212.6,133.5 213.9,134.6 215.1,135.5 216.4,136.5 216.4,36.4 217.7,35.5 219.0,34.7 220.3,33.9 221.6,33.2 222.9,32.5 224.1,31.9 225.4,31.3 226.7,30.8 228.0,30.3 229.3,29.9 230.6,29.6 231.9,29.3 233.1,29.0 234.4,28.9 235.7,28.7 237.0,28.7 238.3,28.7 239.6,28.7 240.9,28.8 242.1,29.0 243.4,29.2 244.7,29.5 246.0,29.8 247.3,30.2 248.6,30.6 249.9,31.1 251.1,31.7 252.4,32.3 253.7,32.9 255.0,33.7 256.3,34.4 257.6,35.2 258.9,36.1 260.1,37.0 261.4,38.0 262.7,39.0 264.0,40.1 265.3,41.2 266.6,42.3 267.9,43.5 269.1,44.7 270.4,46.0 271.7,47.3 273.0,48.7 274.3,50.1 275.6,51.5 276.9,53.0 278.1,54.5 279.4,56.0 280.7,57.6 282.0,59.1 283.3,60.8 284.6,62.4 285.9,64.1 287.1,65.7 288.4,67.4 289.7,69.2 291.0,70.9 292.3,72.7 293.6,74.4 294.9,76.2 296.1,78.0 297.4,79.8 298.7,81.6 300.0,83.4 301.3,85.2 302.6,87.0 303.9,88.9 305.1,90.7 306.4,92.5 307.7,94.3 309.0,96.1 310.3,97.9 311.6,99.6 312.9,101.4 314.1,103.1 315.4,104.9 316.7,106.6 318.0,108.3 319.3,109.9 320.6,111.6 321.9,113.2 323.1,114.8 324.4,116.4 325.7,117.9 327.0,119.4 328.3,120.9 329.6,122.3 330.9,123.7 332.1,125.1 333.4,126.4 334.7,127.7 336.0,129.0 337.3,130.2 338.6,131.3 339.9,132.5 341.1,133.5 342.4,134.6 343.7,135.5 345.0,136.5" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="45.0" y1="68.1" x2="345.0" y2="68.1" stroke="#1f9d55" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="351.0" y="66.1" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">150 V</text>
+<text x="89.9" y="101.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">60°</text>
+<text x="169.6" y="101.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">180°</text>
+<text x="210.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">blue area minus red area = half of the full 300 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -22452,29 +23111,79 @@ The kVA rating of the input transformer is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A three phase semi-converter feeds the armature of a separately excited dc motor, supplying a non-zero torque. For steady state operation, the motor...', 'A three phase semi-converter feeds the armature of a separately excited dc motor, supplying a non-zero torque. For steady state operation, the motor armature current is found to drop to zero at certain instances of time. At such instances, the voltage across the motor armature assumes a value that is
-', '**Idea used:** see *Three-phase converters → Discontinuous current and the back emf*, Worked example 9, which is this question.
+', '**Answer: (B) equal to the instantaneous value of the motor back emf.**
 
-1. With zero current there is no $IR$ drop and no $L\,di/dt$.
-2. The armature terminals show only the induced voltage: the back emf.
+### The idea
+A running DC motor is also a generator. Its armature turns in a magnetic field, so a voltage is induced in it, the **back emf** $E_b$. Whether the converter feeds it or not, as long as it turns, this voltage is there.
 
-**Asked before (APSC):** APGCL Assistant Manager 2023 Q99, the same question with the options in another order (zero, arbitrary, phase voltage, back emf).
+The armature is a circuit of three parts in series: the winding resistance $R_a$, its inductance $L_a$, and the back emf $E_b$.
 
-**Trap:** "zero" would be a free-wheeling interval, when current does flow through the diode.
+```formula
+$$v_a = R_ai_a + L_a\frac{di_a}{dt} + E_b$$
+$v_a$ is the voltage at the motor terminals.
+```
 
-**Answer: (B).** *(Our solution.)*
+![When the current is zero, only the back emf is left](fig:sol-gate-2000-1-17)
+
+### This question, step by step
+At certain moments the armature current becomes zero and stays zero for a while. (This is called **discontinuous conduction**. All thyristors and diodes are off, and the motor is cut off from the converter.)
+
+1. $i_a = 0$, so the drop $R_ai_a = 0$.
+2. The current stays at zero, so it does not change: $L_a\dfrac{di_a}{dt} = 0$.
+3. What is left is $v_a = E_b$. Option **(B)**.
+
+If you put a voltmeter at the terminals at this moment, it reads the back emf. The heavy rotor keeps turning at almost the same speed, so $E_b$ is a nearly flat line.
+
+It is like a cyclist who stops pedalling for a moment: the wheel goes on turning.
+
+### Why not the others
+- **(D) zero** is the trap. "No current, so no voltage" is true for a **resistor**. A motor has its own voltage source inside. The terminal voltage is zero only while the free-wheeling diode conducts, and then the current is **not** zero.
+- **(A) AC phase voltage:** the converter is off. The supply is not joined to the motor at that moment.
+- **(C) arbitrary:** nothing is arbitrary. The speed fixes $E_b$.
+
+```remember
+Motor current zero → terminal voltage = **back emf**. A dead resistor shows 0 V, a turning motor does not.
+```
+
+**Asked before (APSC):** APGCL 2023 Q99, the same question with the options in another order.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three phase semi-converter feeds the armature of a separately excited dc motor, supplying a non-zero torque. For steady state operation, the motor...'), stem_md = 'A three phase semi-converter feeds the armature of a separately excited dc motor, supplying a non-zero torque. For steady state operation, the motor armature current is found to drop to zero at certain instances of time. At such instances, the voltage across the motor armature assumes a value that is
-', solution_md = '**Idea used:** see *Three-phase converters → Discontinuous current and the back emf*, Worked example 9, which is this question.
+', solution_md = '**Answer: (B) equal to the instantaneous value of the motor back emf.**
 
-1. With zero current there is no $IR$ drop and no $L\,di/dt$.
-2. The armature terminals show only the induced voltage: the back emf.
+### The idea
+A running DC motor is also a generator. Its armature turns in a magnetic field, so a voltage is induced in it, the **back emf** $E_b$. Whether the converter feeds it or not, as long as it turns, this voltage is there.
 
-**Asked before (APSC):** APGCL Assistant Manager 2023 Q99, the same question with the options in another order (zero, arbitrary, phase voltage, back emf).
+The armature is a circuit of three parts in series: the winding resistance $R_a$, its inductance $L_a$, and the back emf $E_b$.
 
-**Trap:** "zero" would be a free-wheeling interval, when current does flow through the diode.
+```formula
+$$v_a = R_ai_a + L_a\frac{di_a}{dt} + E_b$$
+$v_a$ is the voltage at the motor terminals.
+```
 
-**Answer: (B).** *(Our solution.)*
+![When the current is zero, only the back emf is left](fig:sol-gate-2000-1-17)
+
+### This question, step by step
+At certain moments the armature current becomes zero and stays zero for a while. (This is called **discontinuous conduction**. All thyristors and diodes are off, and the motor is cut off from the converter.)
+
+1. $i_a = 0$, so the drop $R_ai_a = 0$.
+2. The current stays at zero, so it does not change: $L_a\dfrac{di_a}{dt} = 0$.
+3. What is left is $v_a = E_b$. Option **(B)**.
+
+If you put a voltmeter at the terminals at this moment, it reads the back emf. The heavy rotor keeps turning at almost the same speed, so $E_b$ is a nearly flat line.
+
+It is like a cyclist who stops pedalling for a moment: the wheel goes on turning.
+
+### Why not the others
+- **(D) zero** is the trap. "No current, so no voltage" is true for a **resistor**. A motor has its own voltage source inside. The terminal voltage is zero only while the free-wheeling diode conducts, and then the current is **not** zero.
+- **(A) AC phase voltage:** the converter is off. The supply is not joined to the motor at that moment.
+- **(C) arbitrary:** nothing is arbitrary. The speed fixes $E_b$.
+
+```remember
+Motor current zero → terminal voltage = **back emf**. A dead resistor shows 0 V, a turning motor does not.
+```
+
+**Asked before (APSC):** APGCL 2023 Q99, the same question with the options in another order.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22486,6 +23195,30 @@ The kVA rating of the input transformer is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'arbitrary', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2000-1-17', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="40.0" cy="50.0" r="4" fill="currentColor"/>
+<circle cx="40.0" cy="140.0" r="4" fill="currentColor"/>
+<line x1="40.0" y1="50.0" x2="85.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="85.0,50.0 90.0,56.0 95.0,44.0 100.0,56.0 105.0,44.0 110.0,56.0 115.0,44.0 120.0,56.0 125.0,44.0 130.0,56.0 135.0,44.0 140.0,56.0 145.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="145.0" y1="50.0" x2="175.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 175.0 50.0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="235.0" y1="50.0" x2="290.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="50.0" x2="290.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="290.0" cy="95.0" r="25.0" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="290.0" y="95.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">E</text>
+<text x="326.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">back emf:</text>
+<text x="326.0" y="97.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">the rotor is</text>
+<text x="326.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">still turning</text>
+<line x1="290.0" y1="120.0" x2="290.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="140.0" x2="40.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<text x="115.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Ra: 0 V</text>
+<text x="205.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">La: 0 V</text>
+<line x1="255.0" y1="50.0" x2="266.0" y2="50.0" stroke="#8a8f98" stroke-width="2"/><polygon points="275.0,50.0 266.0,54.0 266.0,46.0" fill="#8a8f98"/>
+<text x="265.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">i = 0</text>
+<text x="24.0" y="95.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">vₐ</text>
+<text x="200.0" y="172.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">nothing drops on the way, so vₐ = E</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -22589,29 +23322,77 @@ The kVA rating of the input transformer is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase fully controlled thyristor bridge ac-dc converter is operating at a firing angle of 25° and an overlap angle of 10° with constant dc output...', 'A single-phase fully controlled thyristor bridge ac-dc converter is operating at a firing angle of 25° and an overlap angle of 10° with constant dc output current of 20 A. The fundamental power factor (displacement factor) at input ac mains is
-', '**Idea used:** see *Source inductance (overlap) and dual converter → Displacement factor with overlap*, Worked example 2, which is this question.
+', '**Answer: (C) 0.866.**
 
-1. With overlap, displacement factor $\approx \cos(\alpha + \mu/2)$.
-2. $\cos(25° + 5°) = \cos30° = 0.866$.
+### The idea
+In a thyristor bridge the current passes from one pair of thyristors to the next pair. In an ideal circuit this happens in no time. But the supply lines and the transformer have some **inductance**, and in an inductance the current cannot jump. So for a short time the old pair''s current falls slowly while the new pair''s current rises slowly. **Both pairs conduct together.** This time, measured as an angle, is the **overlap angle** $\mu$.
 
-**Asked before (APSC):** APGCL Assistant Manager 2023 Q86, the same question.
+![The current changes over in a slope from α to α + μ](fig:sol-gate-2007-13)
 
-**Trap:** $\cos25° = 0.906$ ignores the overlap.
+### What it does to the power factor
+The **displacement factor** is $\cos\phi_1$, where $\phi_1$ is the lag of the fundamental (the 50 Hz part) of the mains current.
 
-**Answer: (C) 0.866.** *(Official GATE 2007 key.)*
+- Without overlap, the mains current turns over suddenly at $\alpha$. So it lags by $\alpha$.
+- With overlap, it turns over in a slope that begins at $\alpha$ and ends at $\alpha + \mu$. The **middle** of the slope, where the current passes zero, is at $\alpha + \dfrac\mu2$. So the whole wave is late by about this much.
+
+```formula
+$$\text{displacement factor} \approx \cos\left(\alpha + \frac\mu2\right)$$
+```
+
+### This question, step by step
+1. $\alpha = 25°$, $\mu = 10°$.
+2. $\dfrac\mu2 = 5°$.
+3. $\cos(25° + 5°) = \cos30° = 0.866$. Option **(C)**.
+
+The 20 A is not needed. It has already done its work: together with the inductance it made the overlap of 10°.
+
+### Why not the others
+- **(D) 0.9** is near $\cos25° = 0.906$, with the overlap ignored. The trap.
+- **(B) 0.827** is near $\cos35° = 0.819$, where the full $\mu$ is added in place of half.
+- **(A) 0.78** is $0.9 \times 0.866$, the **whole** power factor with the shape of the wave included. The question asks only for the **fundamental** (displacement) part. Read the bracket in the question.
+
+```remember
+Overlap makes the current later by **half** of $\mu$. And: displacement factor ≠ power factor.
+```
+
+**Asked before (APSC):** APGCL 2023 Q86, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2007-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase fully controlled thyristor bridge ac-dc converter is operating at a firing angle of 25° and an overlap angle of 10° with constant dc output...'), stem_md = 'A single-phase fully controlled thyristor bridge ac-dc converter is operating at a firing angle of 25° and an overlap angle of 10° with constant dc output current of 20 A. The fundamental power factor (displacement factor) at input ac mains is
-', solution_md = '**Idea used:** see *Source inductance (overlap) and dual converter → Displacement factor with overlap*, Worked example 2, which is this question.
+', solution_md = '**Answer: (C) 0.866.**
 
-1. With overlap, displacement factor $\approx \cos(\alpha + \mu/2)$.
-2. $\cos(25° + 5°) = \cos30° = 0.866$.
+### The idea
+In a thyristor bridge the current passes from one pair of thyristors to the next pair. In an ideal circuit this happens in no time. But the supply lines and the transformer have some **inductance**, and in an inductance the current cannot jump. So for a short time the old pair''s current falls slowly while the new pair''s current rises slowly. **Both pairs conduct together.** This time, measured as an angle, is the **overlap angle** $\mu$.
 
-**Asked before (APSC):** APGCL Assistant Manager 2023 Q86, the same question.
+![The current changes over in a slope from α to α + μ](fig:sol-gate-2007-13)
 
-**Trap:** $\cos25° = 0.906$ ignores the overlap.
+### What it does to the power factor
+The **displacement factor** is $\cos\phi_1$, where $\phi_1$ is the lag of the fundamental (the 50 Hz part) of the mains current.
 
-**Answer: (C) 0.866.** *(Official GATE 2007 key.)*
+- Without overlap, the mains current turns over suddenly at $\alpha$. So it lags by $\alpha$.
+- With overlap, it turns over in a slope that begins at $\alpha$ and ends at $\alpha + \mu$. The **middle** of the slope, where the current passes zero, is at $\alpha + \dfrac\mu2$. So the whole wave is late by about this much.
+
+```formula
+$$\text{displacement factor} \approx \cos\left(\alpha + \frac\mu2\right)$$
+```
+
+### This question, step by step
+1. $\alpha = 25°$, $\mu = 10°$.
+2. $\dfrac\mu2 = 5°$.
+3. $\cos(25° + 5°) = \cos30° = 0.866$. Option **(C)**.
+
+The 20 A is not needed. It has already done its work: together with the inductance it made the overlap of 10°.
+
+### Why not the others
+- **(D) 0.9** is near $\cos25° = 0.906$, with the overlap ignored. The trap.
+- **(B) 0.827** is near $\cos35° = 0.819$, where the full $\mu$ is added in place of half.
+- **(A) 0.78** is $0.9 \times 0.866$, the **whole** power factor with the shape of the wave included. The question asks only for the **fundamental** (displacement) part. Read the bracket in the question.
+
+```remember
+Overlap makes the current later by **half** of $\mu$. And: displacement factor ≠ power factor.
+```
+
+**Asked before (APSC):** APGCL 2023 Q86, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2007-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '13', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22623,6 +23404,22 @@ The kVA rating of the input transformer is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.866', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2007-13', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<line x1="45.0" y1="80.0" x2="375.0" y2="80.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="377.0,80.0 371.0,77.0 371.0,83.0" fill="currentColor"/>
+<line x1="45.0" y1="135.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<polyline points="45.0,122.3 151.7,122.3 194.3,37.7 365.0,37.7" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="151.7" y1="122.3" x2="151.7" y2="29.2" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<line x1="194.3" y1="37.7" x2="194.3" y2="130.8" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<circle cx="173.0" cy="80.0" r="6" fill="#e5484d"/>
+<text x="202.3" y="97.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">middle: 30°</text>
+<text x="145.7" y="67.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">α = 25°</text>
+<text x="200.3" y="24.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">α + μ = 35°</text>
+<text x="292.5" y="49.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">mains current</text>
+<text x="210.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the current passes zero 30° after the voltage</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-converters');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -23863,29 +24660,89 @@ The firing angle does not matter. It changes the shape of each slice, but there 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A step-down chopper is operated in the continuous conduction mode in steady state with a constant duty ratio $D$. If $Vo$ is the DC output voltage and $Vs$...', 'A step-down chopper is operated in the continuous conduction mode in steady state with a constant duty ratio $D$. If $V_o$ is the DC output voltage and $V_s$ is the DC input voltage, the ratio $V_o/V_s$ is
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The step-down chopper with a resistive load*, Worked example 1, which is this question.
+', '**Answer: (A) $D$.**
 
-1. The load voltage is a pulse train: $V_s$ for $DT$, 0 for $(1 - D)T$.
-2. Its average is $V_o = DV_s$, so $V_o/V_s = D$.
+### The idea
+A **step-down chopper** (buck converter) makes a lower DC voltage from a higher one, almost without loss. How? By switching on and off very fast.
 
-**Asked before:** GATE 2002 Q1.25 is the same question, word for word.
+Think of a tap that is either fully open or fully closed. If you keep it open 40% of the time, you get 40% of the full flow on average.
 
-**Trap:** $1/(1 - D)$ is the boost ratio and $D/(1 - D)$ the buck-boost ratio.
+- Switch **on** for a time $T_{on}$: the output end is joined to the supply, voltage $V_s$.
+- Switch **off** for the rest: the current flows on through the free-wheeling diode, voltage 0.
 
-**Answer: (A) $D$.** *(APGCL 2023 key.)*
+The **duty ratio** $D = \dfrac{T_{on}}{T}$ is the part of the time for which the switch is on.
+
+![Buck chopper: the output pulses average to D times the supply](fig:sol-apgcl-2023-90)
+
+### Where the formula comes from
+The inductor lets only the average voltage reach the load, because in steady state its own average voltage is zero.
+
+1. Area of one pulse: $V_s \times DT$.
+2. Period: $T$.
+3. Average: $V_o = \dfrac{V_s \times DT}{T} = DV_s$.
+
+```formula
+$$\frac{V_o}{V_s} = D$$
+```
+
+Option **(A)**. $D$ lies between 0 and 1, so the output is always less than the input: step-**down**.
+
+"Continuous conduction" matters. It means that the inductor current never becomes zero. If it did, the voltage in the off time would not be zero, and this simple formula would fail.
+
+### Why not the others
+Test each with $D = 0.5$:
+- **(C) $\dfrac{1}{1 - D}$** gives 2. The output is bigger than the input: this is the step-**up** (boost) chopper.
+- **(D) $\dfrac{D}{1 - D}$** gives 1, and more than 1 for larger $D$: this is the **buck-boost** chopper, which can do both.
+- **(B) $1 - D$** says that longer on-time gives **less** output. That cannot be right for a buck.
+
+```remember
+Buck $D$, boost $\dfrac{1}{1 - D}$, buck-boost $\dfrac{D}{1 - D}$. Buck-boost is buck × boost.
+```
+
+**Asked before (APSC):** APGCL 2023 Q90. GATE 2002 is the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A step-down chopper is operated in the continuous conduction mode in steady state with a constant duty ratio $D$. If $Vo$ is the DC output voltage and $Vs$...'), stem_md = 'A step-down chopper is operated in the continuous conduction mode in steady state with a constant duty ratio $D$. If $V_o$ is the DC output voltage and $V_s$ is the DC input voltage, the ratio $V_o/V_s$ is
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The step-down chopper with a resistive load*, Worked example 1, which is this question.
+', solution_md = '**Answer: (A) $D$.**
 
-1. The load voltage is a pulse train: $V_s$ for $DT$, 0 for $(1 - D)T$.
-2. Its average is $V_o = DV_s$, so $V_o/V_s = D$.
+### The idea
+A **step-down chopper** (buck converter) makes a lower DC voltage from a higher one, almost without loss. How? By switching on and off very fast.
 
-**Asked before:** GATE 2002 Q1.25 is the same question, word for word.
+Think of a tap that is either fully open or fully closed. If you keep it open 40% of the time, you get 40% of the full flow on average.
 
-**Trap:** $1/(1 - D)$ is the boost ratio and $D/(1 - D)$ the buck-boost ratio.
+- Switch **on** for a time $T_{on}$: the output end is joined to the supply, voltage $V_s$.
+- Switch **off** for the rest: the current flows on through the free-wheeling diode, voltage 0.
 
-**Answer: (A) $D$.** *(APGCL 2023 key.)*
+The **duty ratio** $D = \dfrac{T_{on}}{T}$ is the part of the time for which the switch is on.
+
+![Buck chopper: the output pulses average to D times the supply](fig:sol-apgcl-2023-90)
+
+### Where the formula comes from
+The inductor lets only the average voltage reach the load, because in steady state its own average voltage is zero.
+
+1. Area of one pulse: $V_s \times DT$.
+2. Period: $T$.
+3. Average: $V_o = \dfrac{V_s \times DT}{T} = DV_s$.
+
+```formula
+$$\frac{V_o}{V_s} = D$$
+```
+
+Option **(A)**. $D$ lies between 0 and 1, so the output is always less than the input: step-**down**.
+
+"Continuous conduction" matters. It means that the inductor current never becomes zero. If it did, the voltage in the off time would not be zero, and this simple formula would fail.
+
+### Why not the others
+Test each with $D = 0.5$:
+- **(C) $\dfrac{1}{1 - D}$** gives 2. The output is bigger than the input: this is the step-**up** (boost) chopper.
+- **(D) $\dfrac{D}{1 - D}$** gives 1, and more than 1 for larger $D$: this is the **buck-boost** chopper, which can do both.
+- **(B) $1 - D$** says that longer on-time gives **less** output. That cannot be right for a buck.
+
+```remember
+Buck $D$, boost $\dfrac{1}{1 - D}$, buck-boost $\dfrac{D}{1 - D}$. Buck-boost is buck × boost.
+```
+
+**Asked before (APSC):** APGCL 2023 Q90. GATE 2002 is the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '90', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23897,6 +24754,35 @@ The firing angle does not matter. It changes the shape of each slice, but there 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{1 - D}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{D}{1 - D}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-90', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 305">
+<line x1="50.0" y1="114.0" x2="510.5" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.5,114.0 506.5,111.0 506.5,117.0" fill="currentColor"/>
+<line x1="50.0" y1="118.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
+<text x="518.5" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="105.8" y1="111.0" x2="105.8" y2="117.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="105.8" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DT</text>
+<line x1="189.5" y1="111.0" x2="189.5" y2="117.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="189.5" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="47.0" y1="47.8" x2="53.0" y2="47.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="47.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vs</text>
+<line x1="50.0" y1="87.5" x2="468.6" y2="87.5" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,114.0 50.0,47.8 105.8,47.8 105.8,114.0 189.5,114.0 189.5,47.8 245.3,47.8 245.3,114.0 329.1,114.0 329.1,47.8 384.9,47.8 384.9,114.0 468.6,114.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="50.0" y1="244.0" x2="510.5" y2="244.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.5,244.0 506.5,241.0 506.5,247.0" fill="currentColor"/>
+<line x1="50.0" y1="248.0" x2="50.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,146.0 47.0,152.0 53.0,152.0" fill="currentColor"/>
+<text x="518.5" y="244.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="47.0" y1="186.7" x2="53.0" y2="186.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="186.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Io</text>
+<line x1="50.0" y1="186.7" x2="468.6" y2="186.7" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,203.9 105.8,169.5 189.5,203.9 245.3,169.5 329.1,203.9 384.9,169.5 468.6,203.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="475.6" y="80.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">average = D·Vs</text>
+<text x="475.6" y="175.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">inductor current</text>
+<text x="475.6" y="190.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">ripples around Io</text>
+<text x="300.0" y="292.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">buck chopper: switch on for DT, off for the rest of T, so Vo = D·Vs</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -25176,25 +26062,85 @@ A switched-mode power supply is a dc-dc converter (buck, boost and so on) with f
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A step-up chopper has input voltage of 100 V and output voltage of 300 V. If the non-conducting time of thyristor chopper is 100 µs, the pulse width of the...', 'A step-up chopper has input voltage of 100 V and output voltage of 300 V. If the non-conducting time of thyristor chopper is 100 µs, the pulse width of the output voltage is
-', '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 3, which is this question.
+', '**Answer: (A) 200 µs.**
 
-1. $V_o/V_s = T/T_{off}$: $T = 100 \times 300/100 = 300$ µs.
-2. Pulse width (on time) $= 300 - 100 = 200$ µs.
+### The idea
+A **step-up chopper** gives more voltage than it takes. While its thyristor is **on**, the inductor stores energy. While it is **off**, the inductor''s voltage adds to the supply and both feed the load.
 
-**Trap:** 300 µs is the whole period, not the pulse width.
+The longer the storing time compared with the giving time, the higher the output.
 
-**Answer: (A) 200 µs.** *(Our solution.)*
+### Where the formula comes from
+In steady state, the inductor must gain and lose the same amount of current. So voltage × time in both parts must be equal:
+
+$$V_sT_{on} = (V_o - V_s)T_{off}$$
+
+```formula
+$$V_o = V_s\,\frac{T_{on} + T_{off}}{T_{off}}$$
+```
+
+### This question, step by step
+1. $V_s = 100$ V, $V_o = 300$ V, $T_{off} = 100$ µs (the "non-conducting time").
+2. $\dfrac{V_o}{V_s} = 3$, so $\dfrac{T_{on} + T_{off}}{T_{off}} = 3$.
+3. The whole period: $T = 3 \times 100 = 300$ µs.
+4. $T_{on} = 300 - 100 = 200$ µs.
+
+The **pulse width** is the on time of the thyristor: **200 µs**. Option **(A)**.
+
+![200 µs on, 100 µs off](fig:sol-aephe-2024-52)
+
+**Check with volt-seconds:** on: $100 \times 200 = 20\,000$. Off: $(300 - 100) \times 100 = 20\,000$ ✓
+
+**In the head:** the inductor has 100 V while charging and 200 V while discharging. Discharging is twice as strong, so charging must last twice as long: $2 \times 100 = 200$ µs.
+
+### Why not the others
+- **(C) 300 µs** is the full period, not the pulse. This is the trap.
+- **(B) 100 µs** is the off time given in the question. Equal times would only double the voltage, to 200 V.
+- **(D) 50 µs** takes the ratio upside down.
+
+```remember
+Boost: $\dfrac{T_{on}}{T_{off}} = \dfrac{V_o - V_s}{V_s}$. Here $\dfrac{200}{100} = 2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A step-up chopper has input voltage of 100 V and output voltage of 300 V. If the non-conducting time of thyristor chopper is 100 µs, the pulse width of the...'), stem_md = 'A step-up chopper has input voltage of 100 V and output voltage of 300 V. If the non-conducting time of thyristor chopper is 100 µs, the pulse width of the output voltage is
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 3, which is this question.
+', solution_md = '**Answer: (A) 200 µs.**
 
-1. $V_o/V_s = T/T_{off}$: $T = 100 \times 300/100 = 300$ µs.
-2. Pulse width (on time) $= 300 - 100 = 200$ µs.
+### The idea
+A **step-up chopper** gives more voltage than it takes. While its thyristor is **on**, the inductor stores energy. While it is **off**, the inductor''s voltage adds to the supply and both feed the load.
 
-**Trap:** 300 µs is the whole period, not the pulse width.
+The longer the storing time compared with the giving time, the higher the output.
 
-**Answer: (A) 200 µs.** *(Our solution.)*
+### Where the formula comes from
+In steady state, the inductor must gain and lose the same amount of current. So voltage × time in both parts must be equal:
+
+$$V_sT_{on} = (V_o - V_s)T_{off}$$
+
+```formula
+$$V_o = V_s\,\frac{T_{on} + T_{off}}{T_{off}}$$
+```
+
+### This question, step by step
+1. $V_s = 100$ V, $V_o = 300$ V, $T_{off} = 100$ µs (the "non-conducting time").
+2. $\dfrac{V_o}{V_s} = 3$, so $\dfrac{T_{on} + T_{off}}{T_{off}} = 3$.
+3. The whole period: $T = 3 \times 100 = 300$ µs.
+4. $T_{on} = 300 - 100 = 200$ µs.
+
+The **pulse width** is the on time of the thyristor: **200 µs**. Option **(A)**.
+
+![200 µs on, 100 µs off](fig:sol-aephe-2024-52)
+
+**Check with volt-seconds:** on: $100 \times 200 = 20\,000$. Off: $(300 - 100) \times 100 = 20\,000$ ✓
+
+**In the head:** the inductor has 100 V while charging and 200 V while discharging. Discharging is twice as strong, so charging must last twice as long: $2 \times 100 = 200$ µs.
+
+### Why not the others
+- **(C) 300 µs** is the full period, not the pulse. This is the trap.
+- **(B) 100 µs** is the off time given in the question. Equal times would only double the voltage, to 200 V.
+- **(D) 50 µs** takes the ratio upside down.
+
+```remember
+Boost: $\dfrac{T_{on}}{T_{off}} = \dfrac{V_o - V_s}{V_s}$. Here $\dfrac{200}{100} = 2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '52', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25205,6 +26151,19 @@ A switched-mode power supply is a dc-dc converter (buck, boost and so on) with f
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '300 µs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50 µs', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-52', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<text x="45.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor"></text>
+<rect x="55.0" y="25.0" width="220.0" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="165.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">on: 200 µs</text>
+<rect x="275.0" y="25.0" width="110.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<text x="330.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off: 100 µs</text>
+<text x="165.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">inductor +100 V</text>
+<text x="330.0" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">inductor −200 V</text>
+<text x="165.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">100 × 200 = 20 000</text>
+<text x="330.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">200 × 100 = 20 000</text>
+<text x="220.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">what is stored must be given back: both equal</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-boost');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -25220,31 +26179,91 @@ A switched-mode power supply is a dc-dc converter (buck, boost and so on) with f
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept...', 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept constant and the pulse width is halved, what will be the new output voltage?
-', '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 4, which is this question.
+', '**Answer: (B) 300 V.**
 
-1. $600 = 200/(1 - D)$, so $D = 2/3$ and $T = 200/(2/3) = 300$ µs.
-2. Halved pulse width: $T_{on} = 100$ µs, $D = 1/3$.
-3. $V_o = 200/(2/3) = 300$ V.
+### The idea
+A **step-up chopper** (boost) gives a DC voltage **higher** than its supply. The secret is an inductor.
 
-**Asked before:** DFCCIL Junior Executive (Electrical) 2021 asked the same question.
+- **Switch on:** the inductor is joined straight across the supply. Its current grows, and it stores energy.
+- **Switch off:** the current cannot stop suddenly. The inductor pushes it on into the load, and its own voltage now **adds** to the supply.
 
-**Trap:** 400 V assumes the output falls in proportion to the pulse width; a boost does not work that way.
+It is like throwing a ball with a run-up: the energy collected in the run is given in the throw.
 
-**Answer: (B) 300 V.** *(AEGCL 2023 key.)*
+### Where the formula comes from
+In steady state the inductor gains as much current in the on time as it loses in the off time. So (voltage × time) must balance:
+
+1. On: the inductor has $V_s$ for $T_{on}$.
+2. Off: it has $V_o - V_s$ for $T_{off}$.
+3. $V_sT_{on} = (V_o - V_s)T_{off}$, so $V_oT_{off} = V_s(T_{on} + T_{off}) = V_sT$.
+
+```formula
+$$V_o = V_s\,\frac{T}{T_{off}} = \frac{V_s}{1 - D}, \qquad D = \frac{T_{on}}{T}$$
+```
+
+### This question, step by step
+**First find the period.**
+1. $600 = 200 \times \dfrac{T}{T_{off}}$, so $\dfrac{T}{T_{off}} = 3$: the off time is **one third** of the period.
+2. So the on time is **two thirds**: $200\ \mu\text{s} = \dfrac23T$, and $T = 300$ µs.
+
+**Now halve the pulse.** The frequency stays, so $T$ stays 300 µs.
+3. New $T_{on} = 100$ µs.
+4. New $T_{off} = 300 - 100 = 200$ µs.
+5. $V_o = 200 \times \dfrac{300}{200} = 300$ V. Option **(B)**.
+
+![Same period, half the pulse](fig:sol-aegcl-2023-71)
+
+### Why not the others
+- **(C) 400 V:** the thought is "the part above the supply was 400 V, half of it is 200, so 200 + 200". The boost does not follow the pulse in a straight line. Its formula has $1 - D$ **below**, so it rises faster and faster.
+- **(A) 600 V** says that nothing changed.
+- **(D) 200 V** is the output with no switching at all.
+
+```remember
+Boost: $V_o = V_s \times \dfrac{T}{T_{off}}$. Find $T$ first. It stays the same when the frequency is constant.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept...'), stem_md = 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept constant and the pulse width is halved, what will be the new output voltage?
-', solution_md = '**Idea used:** see *Step-up (boost) chopper → How the boost chopper works*, Worked example 4, which is this question.
+', solution_md = '**Answer: (B) 300 V.**
 
-1. $600 = 200/(1 - D)$, so $D = 2/3$ and $T = 200/(2/3) = 300$ µs.
-2. Halved pulse width: $T_{on} = 100$ µs, $D = 1/3$.
-3. $V_o = 200/(2/3) = 300$ V.
+### The idea
+A **step-up chopper** (boost) gives a DC voltage **higher** than its supply. The secret is an inductor.
 
-**Asked before:** DFCCIL Junior Executive (Electrical) 2021 asked the same question.
+- **Switch on:** the inductor is joined straight across the supply. Its current grows, and it stores energy.
+- **Switch off:** the current cannot stop suddenly. The inductor pushes it on into the load, and its own voltage now **adds** to the supply.
 
-**Trap:** 400 V assumes the output falls in proportion to the pulse width; a boost does not work that way.
+It is like throwing a ball with a run-up: the energy collected in the run is given in the throw.
 
-**Answer: (B) 300 V.** *(AEGCL 2023 key.)*
+### Where the formula comes from
+In steady state the inductor gains as much current in the on time as it loses in the off time. So (voltage × time) must balance:
+
+1. On: the inductor has $V_s$ for $T_{on}$.
+2. Off: it has $V_o - V_s$ for $T_{off}$.
+3. $V_sT_{on} = (V_o - V_s)T_{off}$, so $V_oT_{off} = V_s(T_{on} + T_{off}) = V_sT$.
+
+```formula
+$$V_o = V_s\,\frac{T}{T_{off}} = \frac{V_s}{1 - D}, \qquad D = \frac{T_{on}}{T}$$
+```
+
+### This question, step by step
+**First find the period.**
+1. $600 = 200 \times \dfrac{T}{T_{off}}$, so $\dfrac{T}{T_{off}} = 3$: the off time is **one third** of the period.
+2. So the on time is **two thirds**: $200\ \mu\text{s} = \dfrac23T$, and $T = 300$ µs.
+
+**Now halve the pulse.** The frequency stays, so $T$ stays 300 µs.
+3. New $T_{on} = 100$ µs.
+4. New $T_{off} = 300 - 100 = 200$ µs.
+5. $V_o = 200 \times \dfrac{300}{200} = 300$ V. Option **(B)**.
+
+![Same period, half the pulse](fig:sol-aegcl-2023-71)
+
+### Why not the others
+- **(C) 400 V:** the thought is "the part above the supply was 400 V, half of it is 200, so 200 + 200". The boost does not follow the pulse in a straight line. Its formula has $1 - D$ **below**, so it rises faster and faster.
+- **(A) 600 V** says that nothing changed.
+- **(D) 200 V** is the output with no switching at all.
+
+```remember
+Boost: $V_o = V_s \times \dfrac{T}{T_{off}}$. Find $T$ first. It stays the same when the frequency is constant.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '71', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25255,6 +26274,25 @@ A switched-mode power supply is a dc-dc converter (buck, boost and so on) with f
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '400 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-71', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<text x="100.0" y="35.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">before</text>
+<rect x="110.0" y="20.0" width="156.0" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="188.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">on 200</text>
+<rect x="266.0" y="20.0" width="78.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<text x="305.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off 100</text>
+<text x="354.0" y="35.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">gives × 3</text>
+<text x="100.0" y="85.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">after</text>
+<rect x="110.0" y="70.0" width="78.0" height="30.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="149.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">on 100</text>
+<rect x="188.0" y="70.0" width="156.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<text x="266.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off 200</text>
+<text x="354.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">gives × 1.5</text>
+<line x1="220.0" y1="118.0" x2="118.0" y2="118.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="111.0,118.0 118.0,114.8 118.0,121.2" fill="#8a8f98"/>
+<line x1="220.0" y1="118.0" x2="336.0" y2="118.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="343.0,118.0 336.0,121.2 336.0,114.8" fill="#8a8f98"/>
+<text x="227.0" y="133.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">period 300 µs, the same</text>
+<text x="220.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">output: 200 × 3 = 600 V, then 200 × 1.5 = 300 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-boost');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -27418,29 +28456,75 @@ The average output voltage of the chopper will be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.', 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.
-', '**Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 3, which is this question.
+', '**Answer: (B) 207 V.**
 
-1. A full bridge gives a square wave of $\pm V_{dc}$; its fundamental has peak $\dfrac{4V_{dc}}{\pi}$ and rms $\dfrac{2\sqrt2}{\pi}V_{dc} = 0.9V_{dc}$.
-2. $0.9 \times 230 = 207$ V.
+### The idea
+An **inverter** makes AC from DC. A full bridge has four switches. It joins the battery to the load one way for half a cycle, and the other way for the next half. So the load sees $+230$ V, then $-230$ V: a **square wave**.
 
-**Asked before:** HPCL Engineer (Electrical) 2022, the same question.
+A square wave is AC, but not a sine. **Fourier** showed that any repeating wave is a sum of sines: one with the same frequency, the **fundamental**, and smaller ones with 3, 5, 7... times the frequency, the **harmonics**. A motor uses mainly the fundamental. So we want to know its size.
 
-**Trap:** a half bridge would give $0.45V_{dc}$ (option A is close to it); 230 V is the rms of the whole square wave.
+![A square wave and its fundamental](fig:sol-apdcl-2023-23)
 
-**Answer: (B) 207 V.** *(APDCL 2023 key.)*
+### Where the 0.9 comes from
+1. The peak of the fundamental of a square wave of height $V$ is found by multiplying the wave by $\sin\theta$ and taking twice the average: $2 \times \dfrac1\pi\displaystyle\int_0^\pi V\sin\theta\,d\theta = \dfrac{2V}{\pi} \times 2 = \dfrac{4V}{\pi}$.
+2. That is $1.273V$. The fundamental''s peak is **higher** than the square wave itself.
+3. R.m.s. value: divide by $\sqrt2$: $\dfrac{4}{\pi\sqrt2}V = 0.9V$.
+
+```formula
+Full bridge: $\quad V_1 = \dfrac{2\sqrt2}{\pi}V_{dc} = 0.9\,V_{dc}$
+
+Half bridge: $\quad V_1 = 0.45\,V_{dc}$
+```
+
+### This question, step by step
+1. $V_{dc} = 230$ V, full bridge.
+2. $V_1 = 0.9 \times 230 = 207$ V. Option **(B)**.
+
+### Why not the others
+- **(A) 90 V:** near the half-bridge value $0.45 \times 230 = 103.5$ V, but it is not even that.
+- **(C) 196 V** has no basis. It is close, so do not guess: calculate.
+- **(D) 325 V** is $230\sqrt2$. That treats 230 V as the r.m.s. value of a sine. Here 230 V is a **DC** voltage. This is the trap.
+- 293 V is the **peak** of the fundamental. The question asks for r.m.s.
+
+```remember
+Square wave: fundamental r.m.s. $= 0.9 \times$ height. The same 0.9 appears in rectifiers.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.'), stem_md = 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.
-', solution_md = '**Idea used:** see *Single-phase square-wave inverters → The square wave and its harmonics*, Worked example 3, which is this question.
+', solution_md = '**Answer: (B) 207 V.**
 
-1. A full bridge gives a square wave of $\pm V_{dc}$; its fundamental has peak $\dfrac{4V_{dc}}{\pi}$ and rms $\dfrac{2\sqrt2}{\pi}V_{dc} = 0.9V_{dc}$.
-2. $0.9 \times 230 = 207$ V.
+### The idea
+An **inverter** makes AC from DC. A full bridge has four switches. It joins the battery to the load one way for half a cycle, and the other way for the next half. So the load sees $+230$ V, then $-230$ V: a **square wave**.
 
-**Asked before:** HPCL Engineer (Electrical) 2022, the same question.
+A square wave is AC, but not a sine. **Fourier** showed that any repeating wave is a sum of sines: one with the same frequency, the **fundamental**, and smaller ones with 3, 5, 7... times the frequency, the **harmonics**. A motor uses mainly the fundamental. So we want to know its size.
 
-**Trap:** a half bridge would give $0.45V_{dc}$ (option A is close to it); 230 V is the rms of the whole square wave.
+![A square wave and its fundamental](fig:sol-apdcl-2023-23)
 
-**Answer: (B) 207 V.** *(APDCL 2023 key.)*
+### Where the 0.9 comes from
+1. The peak of the fundamental of a square wave of height $V$ is found by multiplying the wave by $\sin\theta$ and taking twice the average: $2 \times \dfrac1\pi\displaystyle\int_0^\pi V\sin\theta\,d\theta = \dfrac{2V}{\pi} \times 2 = \dfrac{4V}{\pi}$.
+2. That is $1.273V$. The fundamental''s peak is **higher** than the square wave itself.
+3. R.m.s. value: divide by $\sqrt2$: $\dfrac{4}{\pi\sqrt2}V = 0.9V$.
+
+```formula
+Full bridge: $\quad V_1 = \dfrac{2\sqrt2}{\pi}V_{dc} = 0.9\,V_{dc}$
+
+Half bridge: $\quad V_1 = 0.45\,V_{dc}$
+```
+
+### This question, step by step
+1. $V_{dc} = 230$ V, full bridge.
+2. $V_1 = 0.9 \times 230 = 207$ V. Option **(B)**.
+
+### Why not the others
+- **(A) 90 V:** near the half-bridge value $0.45 \times 230 = 103.5$ V, but it is not even that.
+- **(C) 196 V** has no basis. It is close, so do not guess: calculate.
+- **(D) 325 V** is $230\sqrt2$. That treats 230 V as the r.m.s. value of a sine. Here 230 V is a **DC** voltage. This is the trap.
+- 293 V is the **peak** of the fundamental. The question asks for r.m.s.
+
+```remember
+Square wave: fundamental r.m.s. $= 0.9 \times$ height. The same 0.9 appears in rectifiers.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '23', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27451,6 +28535,20 @@ The average output voltage of the chopper will be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '196 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '325 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-23', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<line x1="50.0" y1="85.0" x2="340.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="342.0,85.0 336.0,82.0 336.0,88.0" fill="currentColor"/>
+<line x1="50.0" y1="150.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<polyline points="50.0,85.0 50.0,38.6 180.2,38.6 180.2,131.4 310.5,131.4 310.5,85.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,85.0 52.2,81.9 54.3,78.8 56.5,75.8 58.7,72.7 60.9,69.7 63.0,66.7 65.2,63.8 67.4,61.0 69.5,58.2 71.7,55.4 73.9,52.8 76.0,50.3 78.2,47.8 80.4,45.5 82.6,43.2 84.7,41.1 86.9,39.1 89.1,37.2 91.2,35.4 93.4,33.8 95.6,32.3 97.8,31.0 99.9,29.8 102.1,28.8 104.3,27.9 106.4,27.2 108.6,26.6 110.8,26.2 112.9,26.0 115.1,25.9 117.3,26.0 119.5,26.2 121.6,26.6 123.8,27.2 126.0,27.9 128.1,28.8 130.3,29.8 132.5,31.0 134.7,32.3 136.8,33.8 139.0,35.4 141.2,37.2 143.3,39.1 145.5,41.1 147.7,43.2 149.8,45.5 152.0,47.8 154.2,50.3 156.4,52.8 158.5,55.4 160.7,58.2 162.9,61.0 165.0,63.8 167.2,66.7 169.4,69.7 171.6,72.7 173.7,75.8 175.9,78.8 178.1,81.9 180.2,85.0 182.4,88.1 184.6,91.2 186.7,94.2 188.9,97.3 191.1,100.3 193.3,103.3 195.4,106.2 197.6,109.0 199.8,111.8 201.9,114.6 204.1,117.2 206.3,119.7 208.4,122.2 210.6,124.5 212.8,126.8 215.0,128.9 217.1,130.9 219.3,132.8 221.5,134.6 223.6,136.2 225.8,137.7 228.0,139.0 230.2,140.2 232.3,141.2 234.5,142.1 236.7,142.8 238.8,143.4 241.0,143.8 243.2,144.0 245.3,144.1 247.5,144.0 249.7,143.8 251.9,143.4 254.0,142.8 256.2,142.1 258.4,141.2 260.5,140.2 262.7,139.0 264.9,137.7 267.1,136.2 269.2,134.6 271.4,132.8 273.6,130.9 275.7,128.9 277.9,126.8 280.1,124.5 282.2,122.2 284.4,119.7 286.6,117.2 288.8,114.6 290.9,111.8 293.1,109.0 295.3,106.2 297.4,103.3 299.6,100.3 301.8,97.3 304.0,94.2 306.1,91.2 308.3,88.1 310.5,85.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="44.0" y="41.6" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">230</text>
+<text x="194.2" y="36.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">red: fundamental</text>
+<text x="194.2" y="51.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">peak 293 V, r.m.s. 207 V</text>
+<text x="194.2" y="71.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue: output</text>
+<text x="200.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the sine hidden inside the square wave</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -28278,29 +29376,101 @@ The rms value of the current through the switch $S_1$ is:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in...', 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in each half cycle. The r.m.s. value of the fundamental component of the output voltage, in volts, is
-', '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 1, which is this question.
+', '**Answer: (A) 234 V.**
 
+### The idea
+A full-bridge inverter can give $+V_{dc}$, $-V_{dc}$ or **zero** to the load. If it gives $+V_{dc}$ for the whole half cycle, the output is a full square wave. If we make the pulse narrower and leave a gap of zero on both sides, the output becomes smaller. This is how the AC voltage is controlled without touching the battery.
+
+![A pulse centred in each half cycle, and its fundamental](fig:sol-apgcl-2023-91)
+
+The **fundamental** is the 50 Hz sine hidden in this wave.
+
+### Where the formula comes from
+Let the pulse have the width $2d$, centred in the half cycle. So it lies from $90° - d$ to $90° + d$.
+
+The peak of the fundamental is $\dfrac2\pi$ times the area under (wave × $\sin\theta$) over half a cycle:
+
+1. $\displaystyle\int_{90° - d}^{90° + d}V_{dc}\sin\theta\,d\theta = V_{dc}\left[\cos(90° - d) - \cos(90° + d)\right] = 2V_{dc}\sin d$.
+2. Peak $= \dfrac{4V_{dc}}{\pi}\sin d$.
+3. R.m.s.: divide by $\sqrt2$.
+
+```formula
+$$V_1 = 0.9\,V_{dc}\,\sin d$$
+
+$$(d = \text{half the pulse width})$$
+```
+
+Check: a full square wave has $2d = 180°$, so $d = 90°$, $\sin d = 1$, and $V_1 = 0.9V_{dc}$ ✓
+
+### This question, step by step
 1. Pulse width $2d = 120°$, so $d = 60°$.
-2. $V_{1,rms} = 0.9V_{dc}\sin d = 0.9 \times 300 \times 0.866 = 234$ V.
+2. $\sin60° = 0.866$.
+3. $0.9 \times 300 = 270$ V.
+4. $V_1 = 270 \times 0.866 = 233.8$ V, about **234 V**. Option **(A)**.
 
-**Without a calculator:** $270 \times 0.866 \approx 270 - 270 \times 0.134 = 270 - 36 = 234$.
+**A useful extra:** with a 120° pulse the **third harmonic** is zero, because it goes with $\sin3d = \sin180° = 0$. That is why 120° is a favourite width.
 
-**Trap:** 270 V would be the full square wave; 300 V is the battery.
+### Why not the others
+- **(B) 245 V** is the r.m.s. value of the **whole** wave: $300\sqrt{\dfrac{120}{180}} = 245$ V. It includes the harmonics. The question asks only for the **fundamental**. This is the trap.
+- **(C) 300 V** is the battery.
+- **(D) 331 V** is the **peak** of the fundamental: $1.273 \times 300 \times 0.866 = 331$ V.
 
-**Answer: (A) 234.** *(APGCL 2023 key.)*
+Each wrong option is the answer to a slightly different question. Underline "r.m.s." and "fundamental" before you start.
+
+```remember
+$V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{width}/180°}$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q91, from GATE 2016.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-91', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in...'), stem_md = 'A single-phase full-bridge voltage source inverter (VSI) is fed from a 300 V battery. A pulse of 120° duration is used to trigger the appropriate devices in each half cycle. The r.m.s. value of the fundamental component of the output voltage, in volts, is
-', solution_md = '**Idea used:** see *Controlling the output voltage: pulse width and PWM → The harmonics of a single pulse*, Worked example 1, which is this question.
+', solution_md = '**Answer: (A) 234 V.**
 
+### The idea
+A full-bridge inverter can give $+V_{dc}$, $-V_{dc}$ or **zero** to the load. If it gives $+V_{dc}$ for the whole half cycle, the output is a full square wave. If we make the pulse narrower and leave a gap of zero on both sides, the output becomes smaller. This is how the AC voltage is controlled without touching the battery.
+
+![A pulse centred in each half cycle, and its fundamental](fig:sol-apgcl-2023-91)
+
+The **fundamental** is the 50 Hz sine hidden in this wave.
+
+### Where the formula comes from
+Let the pulse have the width $2d$, centred in the half cycle. So it lies from $90° - d$ to $90° + d$.
+
+The peak of the fundamental is $\dfrac2\pi$ times the area under (wave × $\sin\theta$) over half a cycle:
+
+1. $\displaystyle\int_{90° - d}^{90° + d}V_{dc}\sin\theta\,d\theta = V_{dc}\left[\cos(90° - d) - \cos(90° + d)\right] = 2V_{dc}\sin d$.
+2. Peak $= \dfrac{4V_{dc}}{\pi}\sin d$.
+3. R.m.s.: divide by $\sqrt2$.
+
+```formula
+$$V_1 = 0.9\,V_{dc}\,\sin d$$
+
+$$(d = \text{half the pulse width})$$
+```
+
+Check: a full square wave has $2d = 180°$, so $d = 90°$, $\sin d = 1$, and $V_1 = 0.9V_{dc}$ ✓
+
+### This question, step by step
 1. Pulse width $2d = 120°$, so $d = 60°$.
-2. $V_{1,rms} = 0.9V_{dc}\sin d = 0.9 \times 300 \times 0.866 = 234$ V.
+2. $\sin60° = 0.866$.
+3. $0.9 \times 300 = 270$ V.
+4. $V_1 = 270 \times 0.866 = 233.8$ V, about **234 V**. Option **(A)**.
 
-**Without a calculator:** $270 \times 0.866 \approx 270 - 270 \times 0.134 = 270 - 36 = 234$.
+**A useful extra:** with a 120° pulse the **third harmonic** is zero, because it goes with $\sin3d = \sin180° = 0$. That is why 120° is a favourite width.
 
-**Trap:** 270 V would be the full square wave; 300 V is the battery.
+### Why not the others
+- **(B) 245 V** is the r.m.s. value of the **whole** wave: $300\sqrt{\dfrac{120}{180}} = 245$ V. It includes the harmonics. The question asks only for the **fundamental**. This is the trap.
+- **(C) 300 V** is the battery.
+- **(D) 331 V** is the **peak** of the fundamental: $1.273 \times 300 \times 0.866 = 331$ V.
 
-**Answer: (A) 234.** *(APGCL 2023 key.)*
+Each wrong option is the answer to a slightly different question. Underline "r.m.s." and "fundamental" before you start.
+
+```remember
+$V_1 = 0.9V_{dc}\sin(\text{half the width})$. Whole wave: $V_{dc}\sqrt{\text{width}/180°}$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q91, from GATE 2016.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-91', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '91', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28312,6 +29482,32 @@ The rms value of the current through the switch $S_1$ is:
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '300', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '331', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-91', '<svg xmlns="http://www.w3.org/2000/svg" width="650" viewBox="0 0 650 292">
+<line x1="50.0" y1="126.1" x2="583.0" y2="126.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="585.0,126.1 579.0,123.1 579.0,129.1" fill="currentColor"/>
+<line x1="50.0" y1="218.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
+<text x="591.0" y="126.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="179.8" y1="123.1" x2="179.8" y2="129.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="179.8" y="139.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π/2</text>
+<line x1="309.5" y1="123.1" x2="309.5" y2="129.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="309.5" y="139.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="569.0" y1="123.1" x2="569.0" y2="129.1" stroke="currentColor" stroke-width="1.2"/>
+<text x="569.0" y="139.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="47.0" y1="58.4" x2="53.0" y2="58.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="58.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vdc</text>
+<polyline points="50.0,126.1 52.6,123.7 55.2,121.4 57.8,119.1 60.4,116.7 63.0,114.4 65.6,112.1 68.2,109.8 70.8,107.5 73.4,105.3 76.0,103.0 78.5,100.8 81.1,98.6 83.7,96.5 86.3,94.3 88.9,92.2 91.5,90.1 94.1,88.1 96.7,86.1 99.3,84.2 101.9,82.2 104.5,80.4 107.1,78.5 109.7,76.8 112.3,75.0 114.9,73.3 117.5,71.7 120.1,70.1 122.7,68.6 125.3,67.1 127.8,65.7 130.4,64.4 133.0,63.1 135.6,61.9 138.2,60.7 140.8,59.6 143.4,58.6 146.0,57.6 148.6,56.7 151.2,55.9 153.8,55.1 156.4,54.5 159.0,53.8 161.6,53.3 164.2,52.8 166.8,52.4 169.4,52.1 172.0,51.8 174.6,51.6 177.2,51.5 179.8,51.5 182.3,51.5 184.9,51.6 187.5,51.8 190.1,52.1 192.7,52.4 195.3,52.8 197.9,53.3 200.5,53.8 203.1,54.5 205.7,55.1 208.3,55.9 210.9,56.7 213.5,57.6 216.1,58.6 218.7,59.6 221.3,60.7 223.9,61.9 226.5,63.1 229.1,64.4 231.6,65.7 234.2,67.1 236.8,68.6 239.4,70.1 242.0,71.7 244.6,73.3 247.2,75.0 249.8,76.8 252.4,78.5 255.0,80.4 257.6,82.2 260.2,84.2 262.8,86.1 265.4,88.1 268.0,90.1 270.6,92.2 273.2,94.3 275.8,96.5 278.4,98.6 281.0,100.8 283.6,103.0 286.1,105.3 288.7,107.5 291.3,109.8 293.9,112.1 296.5,114.4 299.1,116.7 301.7,119.1 304.3,121.4 306.9,123.7 309.5,126.1 312.1,128.4 314.7,130.8 317.3,133.1 319.9,135.4 322.5,137.7 325.1,140.0 327.7,142.3 330.3,144.6 332.9,146.9 335.5,149.1 338.0,151.3 340.6,153.5 343.2,155.7 345.8,157.8 348.4,159.9 351.0,162.0 353.6,164.0 356.2,166.0 358.8,168.0 361.4,169.9 364.0,171.8 366.6,173.6 369.2,175.4 371.8,177.1 374.4,178.8 377.0,180.4 379.6,182.0 382.2,183.5 384.8,185.0 387.4,186.4 389.9,187.8 392.5,189.0 395.1,190.3 397.7,191.4 400.3,192.5 402.9,193.6 405.5,194.5 408.1,195.4 410.7,196.2 413.3,197.0 415.9,197.7 418.5,198.3 421.1,198.9 423.7,199.3 426.3,199.7 428.9,200.1 431.5,200.3 434.1,200.5 436.7,200.6 439.2,200.7 441.8,200.6 444.4,200.5 447.0,200.3 449.6,200.1 452.2,199.7 454.8,199.3 457.4,198.9 460.0,198.3 462.6,197.7 465.2,197.0 467.8,196.2 470.4,195.4 473.0,194.5 475.6,193.6 478.2,192.5 480.8,191.4 483.4,190.3 486.0,189.0 488.6,187.8 491.1,186.4 493.7,185.0 496.3,183.5 498.9,182.0 501.5,180.4 504.1,178.8 506.7,177.1 509.3,175.4 511.9,173.6 514.5,171.8 517.1,169.9 519.7,168.0 522.3,166.0 524.9,164.0 527.5,162.0 530.1,159.9 532.7,157.8 535.3,155.7 537.9,153.5 540.5,151.3 543.0,149.1 545.6,146.9 548.2,144.6 550.8,142.3 553.4,140.0 556.0,137.7 558.6,135.4 561.2,133.1 563.8,130.8 566.4,128.4 569.0,126.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="50.0,126.1 93.2,126.1 93.2,58.4 266.2,58.4 266.2,126.1 352.8,126.1 352.8,193.7 525.8,193.7 525.8,126.1 569.0,126.1" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="93.2" y1="41.5" x2="259.2" y2="41.5" stroke="#d9822b" stroke-width="1.4"/><polygon points="266.2,41.5 259.2,44.7 259.2,38.4" fill="#d9822b"/>
+<line x1="266.2" y1="41.5" x2="100.2" y2="41.5" stroke="#d9822b" stroke-width="1.4"/><polygon points="93.2,41.5 100.2,38.4 100.2,44.7" fill="#d9822b"/>
+<text x="179.8" y="32.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">pulse width 2d (centred)</text>
+<text x="179.8" y="92.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">S1 S2</text>
+<text x="309.5" y="116.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">zero: S1 S3 (or S4 S2) on</text>
+<text x="439.2" y="159.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">S3 S4</text>
+<text x="320.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">quasi-square (single-pulse) output; dashed: its fundamental, peak (4Vdc/π) sin d</text>
+<text x="320.0" y="280.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rms of the wave = Vdc √(2d/π); harmonic n disappears when sin(nd) = 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-pwm');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -30498,25 +31694,85 @@ VSI: anti-parallel diode, current both ways. CSI: series diode (or a thyristor),
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called', 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called
-', '**Idea used:** see *Cycloconverters → What a cycloconverter does*, Worked example 1, which is this question.
+', '**Answer: (D) cycloconverter.**
 
-1. "Directly" means ac in, ac out, with no dc link in between.
-2. The converter that changes the frequency in one stage is the cycloconverter. A regulator (ac voltage controller) keeps the frequency.
+### The idea
+Suppose a slow, heavy mill needs a 15 Hz supply, but we have only 50 Hz. There are two ways.
 
-**Asked before:** GATE EE 1994 Q4.18, as a fill-in-the-blank.
+- **In two steps:** rectify the AC to DC, then make new AC with an inverter. There is a DC stage in between.
+- **In one step:** build the slow wave directly out of **pieces** of the fast wave. This is the **cycloconverter**.
 
-**Answer: (D) cycloconverter.** *(Our solution.)*
+### How it works
+![Three positive humps, then three negative humps](fig:sol-aephe-2024-45)
+
+A cycloconverter has two groups of thyristors.
+
+1. The **positive** group works as a rectifier for some half cycles. The load sees a row of positive humps.
+2. Then the **negative** group takes over. The load sees a row of negative humps.
+3. Three humps up and three humps down make one cycle of the output. The input made three cycles in the same time. So the output frequency is $\dfrac{50}{3} = 16.7$ Hz.
+
+By changing the firing angle from hump to hump, the output is given a shape close to a sine.
+
+```formula
+AC of one frequency → **cycloconverter** → AC of another frequency (no DC in between)
+```
+
+The output is normally limited to about **one third** of the input frequency, because the wave needs enough pieces to have a good shape. It is used for very large slow motors: cement mills, mine hoists, ship drives.
+
+### This question
+The key word is **directly**: AC to AC, another frequency, no DC stage. That is a cycloconverter. Option **(D)**.
+
+### Why not the others
+- **(A) regulator** (AC voltage controller): also AC to AC with thyristors, but it changes only the **voltage**. The frequency stays the same. This is the nearest wrong option.
+- **(B) converter:** in thyristor books this word means AC to **DC** (a controlled rectifier). It is also a general name, so it is not the exact word.
+- **(C) bidirectional converter** (dual converter): AC to DC with current in both directions. The output is DC.
+
+```remember
+Rectifier: AC → DC. Inverter: DC → AC. Chopper: DC → DC. AC regulator: AC → AC, **same** frequency. Cycloconverter: AC → AC, **other** frequency.
+```
+
+**Asked before:** GATE EE 1994, as a fill-in-the-blank.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called'), stem_md = 'Thyristor circuits that directly convert polyphase AC voltage from one frequency to another frequency are called
-', solution_md = '**Idea used:** see *Cycloconverters → What a cycloconverter does*, Worked example 1, which is this question.
+', solution_md = '**Answer: (D) cycloconverter.**
 
-1. "Directly" means ac in, ac out, with no dc link in between.
-2. The converter that changes the frequency in one stage is the cycloconverter. A regulator (ac voltage controller) keeps the frequency.
+### The idea
+Suppose a slow, heavy mill needs a 15 Hz supply, but we have only 50 Hz. There are two ways.
 
-**Asked before:** GATE EE 1994 Q4.18, as a fill-in-the-blank.
+- **In two steps:** rectify the AC to DC, then make new AC with an inverter. There is a DC stage in between.
+- **In one step:** build the slow wave directly out of **pieces** of the fast wave. This is the **cycloconverter**.
 
-**Answer: (D) cycloconverter.** *(Our solution.)*
+### How it works
+![Three positive humps, then three negative humps](fig:sol-aephe-2024-45)
+
+A cycloconverter has two groups of thyristors.
+
+1. The **positive** group works as a rectifier for some half cycles. The load sees a row of positive humps.
+2. Then the **negative** group takes over. The load sees a row of negative humps.
+3. Three humps up and three humps down make one cycle of the output. The input made three cycles in the same time. So the output frequency is $\dfrac{50}{3} = 16.7$ Hz.
+
+By changing the firing angle from hump to hump, the output is given a shape close to a sine.
+
+```formula
+AC of one frequency → **cycloconverter** → AC of another frequency (no DC in between)
+```
+
+The output is normally limited to about **one third** of the input frequency, because the wave needs enough pieces to have a good shape. It is used for very large slow motors: cement mills, mine hoists, ship drives.
+
+### This question
+The key word is **directly**: AC to AC, another frequency, no DC stage. That is a cycloconverter. Option **(D)**.
+
+### Why not the others
+- **(A) regulator** (AC voltage controller): also AC to AC with thyristors, but it changes only the **voltage**. The frequency stays the same. This is the nearest wrong option.
+- **(B) converter:** in thyristor books this word means AC to **DC** (a controlled rectifier). It is also a general name, so it is not the exact word.
+- **(C) bidirectional converter** (dual converter): AC to DC with current in both directions. The output is DC.
+
+```remember
+Rectifier: AC → DC. Inverter: DC → AC. Chopper: DC → DC. AC regulator: AC → AC, **same** frequency. Cycloconverter: AC → AC, **other** frequency.
+```
+
+**Asked before:** GATE EE 1994, as a fill-in-the-blank.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '45', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30527,6 +31783,33 @@ VSI: anti-parallel diode, current both ways. CSI: series diode (or a thyristor),
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'bidirectional converter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'cycloconverter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-45', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 272">
+<line x1="50.0" y1="124.3" x2="663.0" y2="124.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="665.0,124.3 659.0,121.3 659.0,127.3" fill="currentColor"/>
+<line x1="50.0" y1="218.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
+<text x="671.0" y="124.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ωt</text>
+<line x1="146.6" y1="121.3" x2="146.6" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="146.6" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="243.2" y1="121.3" x2="243.2" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="243.2" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2π</text>
+<line x1="339.8" y1="121.3" x2="339.8" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="339.8" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3π</text>
+<line x1="436.5" y1="121.3" x2="436.5" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="436.5" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4π</text>
+<line x1="629.7" y1="121.3" x2="629.7" y2="127.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="629.7" y="137.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6π</text>
+<polyline points="50.0,124.3 50.6,122.9 51.3,121.5 51.9,120.2 52.6,118.8 53.2,117.4 53.9,116.0 54.5,114.6 55.2,113.2 55.8,111.9 56.4,110.5 57.1,109.2 57.7,107.8 58.4,106.5 59.0,105.1 59.7,103.8 60.3,102.5 60.9,101.2 61.6,99.9 62.2,98.6 62.9,97.3 63.5,96.0 64.2,94.8 64.8,93.5 65.5,92.3 66.1,91.1 66.7,89.9 67.4,88.7 68.0,87.6 68.7,86.4 69.3,85.3 70.0,84.2 70.6,83.1 71.3,82.0 71.9,80.9 72.5,79.9 73.2,78.8 73.8,77.8 74.5,76.9 75.1,75.9 75.8,75.0 76.4,74.0 77.1,73.1 77.7,72.3 78.3,71.4 79.0,70.6 79.6,69.8 80.3,69.0 80.9,68.2 81.6,67.5 82.2,66.8 82.8,66.1 83.5,65.5 84.1,64.8 84.8,64.2 85.4,63.6 86.1,63.1 86.7,62.6 87.4,62.1 88.0,61.6 88.6,61.1 89.3,60.7 89.9,60.3 90.6,60.0 91.2,59.6 91.9,59.3 92.5,59.1 93.2,58.8 93.8,58.6 94.4,58.4 95.1,58.3 95.7,58.1 96.4,58.0 97.0,58.0 97.7,57.9 98.3,57.9 99.0,57.9 99.6,58.0 100.2,58.0 100.9,58.1 101.5,58.3 102.2,58.4 102.8,58.6 103.5,58.8 104.1,59.1 104.7,59.3 105.4,59.6 106.0,60.0 106.7,60.3 107.3,60.7 108.0,61.1 108.6,61.6 109.3,62.1 109.9,62.6 110.5,63.1 111.2,63.6 111.8,64.2 112.5,64.8 113.1,65.5 113.8,66.1 114.4,66.8 115.1,67.5 115.7,68.2 116.3,69.0 117.0,69.8 117.6,70.6 118.3,71.4 118.9,72.3 119.6,73.1 120.2,74.0 120.8,75.0 121.5,75.9 122.1,76.9 122.8,77.8 123.4,78.8 124.1,79.9 124.7,80.9 125.4,82.0 126.0,83.1 126.6,84.2 127.3,85.3 127.9,86.4 128.6,87.6 129.2,88.7 129.9,89.9 130.5,91.1 131.2,92.3 131.8,93.5 132.4,94.8 133.1,96.0 133.7,97.3 134.4,98.6 135.0,99.9 135.7,101.2 136.3,102.5 137.0,103.8 137.6,105.1 138.2,106.5 138.9,107.8 139.5,109.2 140.2,110.5 140.8,111.9 141.5,113.2 142.1,114.6 142.7,116.0 143.4,117.4 144.0,118.8 144.7,120.2 145.3,121.5 146.0,122.9 146.6,124.3 147.3,125.7 147.9,127.1 148.5,128.5 149.2,129.9 149.8,131.3 150.5,132.6 151.1,134.0 151.8,135.4 152.4,136.8 153.1,138.1 153.7,139.5 154.3,140.8 155.0,142.2 155.6,143.5 156.3,144.8 156.9,146.2 157.6,147.5 158.2,148.8 158.9,150.1 159.5,151.3 160.1,152.6 160.8,153.9 161.4,155.1 162.1,156.3 162.7,157.5 163.4,158.7 164.0,159.9 164.6,161.1 165.3,162.2 165.9,163.4 166.6,164.5 167.2,165.6 167.9,166.7 168.5,167.7 169.2,168.8 169.8,169.8 170.4,170.8 171.1,171.8 171.7,172.7 172.4,173.7 173.0,174.6 173.7,175.5 174.3,176.4 175.0,177.2 175.6,178.1 176.2,178.9 176.9,179.7 177.5,180.4 178.2,181.1 178.8,181.9 179.5,182.5 180.1,183.2 180.7,183.8 181.4,184.4 182.0,185.0 182.7,185.6 183.3,186.1 184.0,186.6 184.6,187.1 185.3,187.5 185.9,187.9 186.5,188.3 187.2,188.7 187.8,189.0 188.5,189.3 189.1,189.6 189.8,189.8 190.4,190.0 191.1,190.2 191.7,190.4 192.3,190.5 193.0,190.6 193.6,190.7 194.3,190.7 194.9,190.8 195.6,190.7 196.2,190.7 196.9,190.6 197.5,190.5 198.1,190.4 198.8,190.2 199.4,190.0 200.1,189.8 200.7,189.6 201.4,189.3 202.0,189.0 202.6,188.7 203.3,188.3 203.9,187.9 204.6,187.5 205.2,187.1 205.9,186.6 206.5,186.1 207.2,185.6 207.8,185.0 208.4,184.4 209.1,183.8 209.7,183.2 210.4,182.5 211.0,181.9 211.7,181.1 212.3,180.4 213.0,179.7 213.6,178.9 214.2,178.1 214.9,177.2 215.5,176.4 216.2,175.5 216.8,174.6 217.5,173.7 218.1,172.7 218.8,171.8 219.4,170.8 220.0,169.8 220.7,168.8 221.3,167.7 222.0,166.7 222.6,165.6 223.3,164.5 223.9,163.4 224.5,162.2 225.2,161.1 225.8,159.9 226.5,158.7 227.1,157.5 227.8,156.3 228.4,155.1 229.1,153.9 229.7,152.6 230.3,151.3 231.0,150.1 231.6,148.8 232.3,147.5 232.9,146.2 233.6,144.8 234.2,143.5 234.9,142.2 235.5,140.8 236.1,139.5 236.8,138.1 237.4,136.8 238.1,135.4 238.7,134.0 239.4,132.6 240.0,131.3 240.6,129.9 241.3,128.5 241.9,127.1 242.6,125.7 243.2,124.3 243.9,122.9 244.5,121.5 245.2,120.2 245.8,118.8 246.4,117.4 247.1,116.0 247.7,114.6 248.4,113.2 249.0,111.9 249.7,110.5 250.3,109.2 251.0,107.8 251.6,106.5 252.2,105.1 252.9,103.8 253.5,102.5 254.2,101.2 254.8,99.9 255.5,98.6 256.1,97.3 256.8,96.0 257.4,94.8 258.0,93.5 258.7,92.3 259.3,91.1 260.0,89.9 260.6,88.7 261.3,87.6 261.9,86.4 262.5,85.3 263.2,84.2 263.8,83.1 264.5,82.0 265.1,80.9 265.8,79.9 266.4,78.8 267.1,77.8 267.7,76.9 268.3,75.9 269.0,75.0 269.6,74.0 270.3,73.1 270.9,72.3 271.6,71.4 272.2,70.6 272.9,69.8 273.5,69.0 274.1,68.2 274.8,67.5 275.4,66.8 276.1,66.1 276.7,65.5 277.4,64.8 278.0,64.2 278.7,63.6 279.3,63.1 279.9,62.6 280.6,62.1 281.2,61.6 281.9,61.1 282.5,60.7 283.2,60.3 283.8,60.0 284.4,59.6 285.1,59.3 285.7,59.1 286.4,58.8 287.0,58.6 287.7,58.4 288.3,58.3 289.0,58.1 289.6,58.0 290.2,58.0 290.9,57.9 291.5,57.9 292.2,57.9 292.8,58.0 293.5,58.0 294.1,58.1 294.8,58.3 295.4,58.4 296.0,58.6 296.7,58.8 297.3,59.1 298.0,59.3 298.6,59.6 299.3,60.0 299.9,60.3 300.5,60.7 301.2,61.1 301.8,61.6 302.5,62.1 303.1,62.6 303.8,63.1 304.4,63.6 305.1,64.2 305.7,64.8 306.3,65.5 307.0,66.1 307.6,66.8 308.3,67.5 308.9,68.2 309.6,69.0 310.2,69.8 310.9,70.6 311.5,71.4 312.1,72.3 312.8,73.1 313.4,74.0 314.1,75.0 314.7,75.9 315.4,76.9 316.0,77.8 316.7,78.8 317.3,79.9 317.9,80.9 318.6,82.0 319.2,83.1 319.9,84.2 320.5,85.3 321.2,86.4 321.8,87.6 322.4,88.7 323.1,89.9 323.7,91.1 324.4,92.3 325.0,93.5 325.7,94.8 326.3,96.0 327.0,97.3 327.6,98.6 328.2,99.9 328.9,101.2 329.5,102.5 330.2,103.8 330.8,105.1 331.5,106.5 332.1,107.8 332.8,109.2 333.4,110.5 334.0,111.9 334.7,113.2 335.3,114.6 336.0,116.0 336.6,117.4 337.3,118.8 337.9,120.2 338.6,121.5 339.2,122.9 339.8,124.3 340.5,125.7 341.1,127.1 341.8,128.5 342.4,129.9 343.1,131.3 343.7,132.6 344.3,134.0 345.0,135.4 345.6,136.8 346.3,138.1 346.9,139.5 347.6,140.8 348.2,142.2 348.9,143.5 349.5,144.8 350.1,146.2 350.8,147.5 351.4,148.8 352.1,150.1 352.7,151.3 353.4,152.6 354.0,153.9 354.7,155.1 355.3,156.3 355.9,157.5 356.6,158.7 357.2,159.9 357.9,161.1 358.5,162.2 359.2,163.4 359.8,164.5 360.4,165.6 361.1,166.7 361.7,167.7 362.4,168.8 363.0,169.8 363.7,170.8 364.3,171.8 365.0,172.7 365.6,173.7 366.2,174.6 366.9,175.5 367.5,176.4 368.2,177.2 368.8,178.1 369.5,178.9 370.1,179.7 370.8,180.4 371.4,181.1 372.0,181.9 372.7,182.5 373.3,183.2 374.0,183.8 374.6,184.4 375.3,185.0 375.9,185.6 376.6,186.1 377.2,186.6 377.8,187.1 378.5,187.5 379.1,187.9 379.8,188.3 380.4,188.7 381.1,189.0 381.7,189.3 382.3,189.6 383.0,189.8 383.6,190.0 384.3,190.2 384.9,190.4 385.6,190.5 386.2,190.6 386.9,190.7 387.5,190.7 388.1,190.8 388.8,190.7 389.4,190.7 390.1,190.6 390.7,190.5 391.4,190.4 392.0,190.2 392.7,190.0 393.3,189.8 393.9,189.6 394.6,189.3 395.2,189.0 395.9,188.7 396.5,188.3 397.2,187.9 397.8,187.5 398.5,187.1 399.1,186.6 399.7,186.1 400.4,185.6 401.0,185.0 401.7,184.4 402.3,183.8 403.0,183.2 403.6,182.5 404.2,181.9 404.9,181.1 405.5,180.4 406.2,179.7 406.8,178.9 407.5,178.1 408.1,177.2 408.8,176.4 409.4,175.5 410.0,174.6 410.7,173.7 411.3,172.7 412.0,171.8 412.6,170.8 413.3,169.8 413.9,168.8 414.6,167.7 415.2,166.7 415.8,165.6 416.5,164.5 417.1,163.4 417.8,162.2 418.4,161.1 419.1,159.9 419.7,158.7 420.3,157.5 421.0,156.3 421.6,155.1 422.3,153.9 422.9,152.6 423.6,151.3 424.2,150.1 424.9,148.8 425.5,147.5 426.1,146.2 426.8,144.8 427.4,143.5 428.1,142.2 428.7,140.8 429.4,139.5 430.0,138.1 430.7,136.8 431.3,135.4 431.9,134.0 432.6,132.6 433.2,131.3 433.9,129.9 434.5,128.5 435.2,127.1 435.8,125.7 436.5,124.3 437.1,122.9 437.7,121.5 438.4,120.2 439.0,118.8 439.7,117.4 440.3,116.0 441.0,114.6 441.6,113.2 442.2,111.9 442.9,110.5 443.5,109.2 444.2,107.8 444.8,106.5 445.5,105.1 446.1,103.8 446.8,102.5 447.4,101.2 448.0,99.9 448.7,98.6 449.3,97.3 450.0,96.0 450.6,94.8 451.3,93.5 451.9,92.3 452.6,91.1 453.2,89.9 453.8,88.7 454.5,87.6 455.1,86.4 455.8,85.3 456.4,84.2 457.1,83.1 457.7,82.0 458.4,80.9 459.0,79.9 459.6,78.8 460.3,77.8 460.9,76.9 461.6,75.9 462.2,75.0 462.9,74.0 463.5,73.1 464.1,72.3 464.8,71.4 465.4,70.6 466.1,69.8 466.7,69.0 467.4,68.2 468.0,67.5 468.7,66.8 469.3,66.1 469.9,65.5 470.6,64.8 471.2,64.2 471.9,63.6 472.5,63.1 473.2,62.6 473.8,62.1 474.5,61.6 475.1,61.1 475.7,60.7 476.4,60.3 477.0,60.0 477.7,59.6 478.3,59.3 479.0,59.1 479.6,58.8 480.2,58.6 480.9,58.4 481.5,58.3 482.2,58.1 482.8,58.0 483.5,58.0 484.1,57.9 484.8,57.9 485.4,57.9 486.0,58.0 486.7,58.0 487.3,58.1 488.0,58.3 488.6,58.4 489.3,58.6 489.9,58.8 490.6,59.1 491.2,59.3 491.8,59.6 492.5,60.0 493.1,60.3 493.8,60.7 494.4,61.1 495.1,61.6 495.7,62.1 496.4,62.6 497.0,63.1 497.6,63.6 498.3,64.2 498.9,64.8 499.6,65.5 500.2,66.1 500.9,66.8 501.5,67.5 502.1,68.2 502.8,69.0 503.4,69.8 504.1,70.6 504.7,71.4 505.4,72.3 506.0,73.1 506.7,74.0 507.3,75.0 507.9,75.9 508.6,76.9 509.2,77.8 509.9,78.8 510.5,79.9 511.2,80.9 511.8,82.0 512.5,83.1 513.1,84.2 513.7,85.3 514.4,86.4 515.0,87.6 515.7,88.7 516.3,89.9 517.0,91.1 517.6,92.3 518.3,93.5 518.9,94.8 519.5,96.0 520.2,97.3 520.8,98.6 521.5,99.9 522.1,101.2 522.8,102.5 523.4,103.8 524.0,105.1 524.7,106.5 525.3,107.8 526.0,109.2 526.6,110.5 527.3,111.9 527.9,113.2 528.6,114.6 529.2,116.0 529.8,117.4 530.5,118.8 531.1,120.2 531.8,121.5 532.4,122.9 533.1,124.3 533.7,125.7 534.4,127.1 535.0,128.5 535.6,129.9 536.3,131.3 536.9,132.6 537.6,134.0 538.2,135.4 538.9,136.8 539.5,138.1 540.1,139.5 540.8,140.8 541.4,142.2 542.1,143.5 542.7,144.8 543.4,146.2 544.0,147.5 544.7,148.8 545.3,150.1 545.9,151.3 546.6,152.6 547.2,153.9 547.9,155.1 548.5,156.3 549.2,157.5 549.8,158.7 550.5,159.9 551.1,161.1 551.7,162.2 552.4,163.4 553.0,164.5 553.7,165.6 554.3,166.7 555.0,167.7 555.6,168.8 556.3,169.8 556.9,170.8 557.5,171.8 558.2,172.7 558.8,173.7 559.5,174.6 560.1,175.5 560.8,176.4 561.4,177.2 562.0,178.1 562.7,178.9 563.3,179.7 564.0,180.4 564.6,181.1 565.3,181.9 565.9,182.5 566.6,183.2 567.2,183.8 567.8,184.4 568.5,185.0 569.1,185.6 569.8,186.1 570.4,186.6 571.1,187.1 571.7,187.5 572.4,187.9 573.0,188.3 573.6,188.7 574.3,189.0 574.9,189.3 575.6,189.6 576.2,189.8 576.9,190.0 577.5,190.2 578.2,190.4 578.8,190.5 579.4,190.6 580.1,190.7 580.7,190.7 581.4,190.8 582.0,190.7 582.7,190.7 583.3,190.6 583.9,190.5 584.6,190.4 585.2,190.2 585.9,190.0 586.5,189.8 587.2,189.6 587.8,189.3 588.5,189.0 589.1,188.7 589.7,188.3 590.4,187.9 591.0,187.5 591.7,187.1 592.3,186.6 593.0,186.1 593.6,185.6 594.3,185.0 594.9,184.4 595.5,183.8 596.2,183.2 596.8,182.5 597.5,181.9 598.1,181.1 598.8,180.4 599.4,179.7 600.0,178.9 600.7,178.1 601.3,177.2 602.0,176.4 602.6,175.5 603.3,174.6 603.9,173.7 604.6,172.7 605.2,171.8 605.8,170.8 606.5,169.8 607.1,168.8 607.8,167.7 608.4,166.7 609.1,165.6 609.7,164.5 610.4,163.4 611.0,162.2 611.6,161.1 612.3,159.9 612.9,158.7 613.6,157.5 614.2,156.3 614.9,155.1 615.5,153.9 616.2,152.6 616.8,151.3 617.4,150.1 618.1,148.8 618.7,147.5 619.4,146.2 620.0,144.8 620.7,143.5 621.3,142.2 621.9,140.8 622.6,139.5 623.2,138.1 623.9,136.8 624.5,135.4 625.2,134.0 625.8,132.6 626.5,131.3 627.1,129.9 627.7,128.5 628.4,127.1 629.0,125.7 629.7,124.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="50.0,124.3 50.6,123.8 51.3,123.2 51.9,122.6 52.6,122.1 53.2,121.5 53.9,121.0 54.5,120.4 55.2,119.8 55.8,119.3 56.4,118.7 57.1,118.2 57.7,117.6 58.4,117.0 59.0,116.5 59.7,115.9 60.3,115.4 60.9,114.8 61.6,114.3 62.2,113.7 62.9,113.1 63.5,112.6 64.2,112.0 64.8,111.5 65.5,110.9 66.1,110.4 66.7,109.8 67.4,109.3 68.0,108.7 68.7,108.2 69.3,107.6 70.0,107.1 70.6,106.5 71.3,106.0 71.9,105.4 72.5,104.9 73.2,104.3 73.8,103.8 74.5,103.3 75.1,102.7 75.8,102.2 76.4,101.6 77.1,101.1 77.7,100.6 78.3,100.0 79.0,99.5 79.6,99.0 80.3,98.4 80.9,97.9 81.6,97.4 82.2,96.8 82.8,96.3 83.5,95.8 84.1,95.3 84.8,94.7 85.4,94.2 86.1,93.7 86.7,93.2 87.4,92.7 88.0,92.2 88.6,91.6 89.3,91.1 89.9,90.6 90.6,90.1 91.2,89.6 91.9,89.1 92.5,88.6 93.2,88.1 93.8,87.6 94.4,87.1 95.1,86.6 95.7,86.1 96.4,85.6 97.0,85.1 97.7,84.6 98.3,84.1 99.0,83.7 99.6,83.2 100.2,82.7 100.9,82.2 101.5,81.7 102.2,81.3 102.8,80.8 103.5,80.3 104.1,79.9 104.7,79.4 105.4,78.9 106.0,78.5 106.7,78.0 107.3,77.5 108.0,77.1 108.6,76.6 109.3,76.2 109.9,75.7 110.5,75.3 111.2,74.9 111.8,74.4 112.5,74.0 113.1,73.5 113.8,73.1 114.4,72.7 115.1,72.2 115.7,71.8 116.3,71.4 117.0,71.0 117.6,70.6 118.3,70.1 118.9,69.7 119.6,69.3 120.2,68.9 120.8,68.5 121.5,68.1 122.1,67.7 122.8,67.3 123.4,66.9 124.1,66.5 124.7,66.1 125.4,65.7 126.0,65.4 126.6,65.0 127.3,64.6 127.9,64.2 128.6,63.9 129.2,63.5 129.9,63.1 130.5,62.8 131.2,62.4 131.8,62.1 132.4,61.7 133.1,61.4 133.7,61.0 134.4,60.7 135.0,60.3 135.7,60.0 136.3,59.6 137.0,59.3 137.6,59.0 138.2,58.7 138.9,58.3 139.5,58.0 140.2,57.7 140.8,57.4 141.5,57.1 142.1,56.8 142.7,56.5 143.4,56.2 144.0,55.9 144.7,55.6 145.3,55.3 146.0,55.0 146.6,54.7 147.3,54.5 147.9,54.2 148.5,53.9 149.2,53.6 149.8,53.4 150.5,53.1 151.1,52.9 151.8,52.6 152.4,52.4 153.1,52.1 153.7,51.9 154.3,51.6 155.0,51.4 155.6,51.1 156.3,50.9 156.9,50.7 157.6,50.5 158.2,50.2 158.9,50.0 159.5,49.8 160.1,49.6 160.8,49.4 161.4,49.2 162.1,49.0 162.7,48.8 163.4,48.6 164.0,48.4 164.6,48.3 165.3,48.1 165.9,47.9 166.6,47.7 167.2,47.6 167.9,47.4 168.5,47.2 169.2,47.1 169.8,46.9 170.4,46.8 171.1,46.6 171.7,46.5 172.4,46.4 173.0,46.2 173.7,46.1 174.3,46.0 175.0,45.8 175.6,45.7 176.2,45.6 176.9,45.5 177.5,45.4 178.2,45.3 178.8,45.2 179.5,45.1 180.1,45.0 180.7,44.9 181.4,44.8 182.0,44.8 182.7,44.7 183.3,44.6 184.0,44.5 184.6,44.5 185.3,44.4 185.9,44.4 186.5,44.3 187.2,44.3 187.8,44.2 188.5,44.2 189.1,44.1 189.8,44.1 190.4,44.1 191.1,44.0 191.7,44.0 192.3,44.0 193.0,44.0 193.6,44.0 194.3,44.0 194.9,44.0 195.6,44.0 196.2,44.0 196.9,44.0 197.5,44.0 198.1,44.0 198.8,44.0 199.4,44.1 200.1,44.1 200.7,44.1 201.4,44.2 202.0,44.2 202.6,44.3 203.3,44.3 203.9,44.4 204.6,44.4 205.2,44.5 205.9,44.5 206.5,44.6 207.2,44.7 207.8,44.8 208.4,44.8 209.1,44.9 209.7,45.0 210.4,45.1 211.0,45.2 211.7,45.3 212.3,45.4 213.0,45.5 213.6,45.6 214.2,45.7 214.9,45.8 215.5,46.0 216.2,46.1 216.8,46.2 217.5,46.4 218.1,46.5 218.8,46.6 219.4,46.8 220.0,46.9 220.7,47.1 221.3,47.2 222.0,47.4 222.6,47.6 223.3,47.7 223.9,47.9 224.5,48.1 225.2,48.3 225.8,48.4 226.5,48.6 227.1,48.8 227.8,49.0 228.4,49.2 229.1,49.4 229.7,49.6 230.3,49.8 231.0,50.0 231.6,50.2 232.3,50.5 232.9,50.7 233.6,50.9 234.2,51.1 234.9,51.4 235.5,51.6 236.1,51.9 236.8,52.1 237.4,52.4 238.1,52.6 238.7,52.9 239.4,53.1 240.0,53.4 240.6,53.6 241.3,53.9 241.9,54.2 242.6,54.5 243.2,54.7 243.9,55.0 244.5,55.3 245.2,55.6 245.8,55.9 246.4,56.2 247.1,56.5 247.7,56.8 248.4,57.1 249.0,57.4 249.7,57.7 250.3,58.0 251.0,58.3 251.6,58.7 252.2,59.0 252.9,59.3 253.5,59.6 254.2,60.0 254.8,60.3 255.5,60.7 256.1,61.0 256.8,61.4 257.4,61.7 258.0,62.1 258.7,62.4 259.3,62.8 260.0,63.1 260.6,63.5 261.3,63.9 261.9,64.2 262.5,64.6 263.2,65.0 263.8,65.4 264.5,65.7 265.1,66.1 265.8,66.5 266.4,66.9 267.1,67.3 267.7,67.7 268.3,68.1 269.0,68.5 269.6,68.9 270.3,69.3 270.9,69.7 271.6,70.1 272.2,70.6 272.9,71.0 273.5,71.4 274.1,71.8 274.8,72.2 275.4,72.7 276.1,73.1 276.7,73.5 277.4,74.0 278.0,74.4 278.7,74.9 279.3,75.3 279.9,75.7 280.6,76.2 281.2,76.6 281.9,77.1 282.5,77.5 283.2,78.0 283.8,78.5 284.4,78.9 285.1,79.4 285.7,79.9 286.4,80.3 287.0,80.8 287.7,81.3 288.3,81.7 289.0,82.2 289.6,82.7 290.2,83.2 290.9,83.7 291.5,84.1 292.2,84.6 292.8,85.1 293.5,85.6 294.1,86.1 294.8,86.6 295.4,87.1 296.0,87.6 296.7,88.1 297.3,88.6 298.0,89.1 298.6,89.6 299.3,90.1 299.9,90.6 300.5,91.1 301.2,91.6 301.8,92.2 302.5,92.7 303.1,93.2 303.8,93.7 304.4,94.2 305.1,94.7 305.7,95.3 306.3,95.8 307.0,96.3 307.6,96.8 308.3,97.4 308.9,97.9 309.6,98.4 310.2,99.0 310.9,99.5 311.5,100.0 312.1,100.6 312.8,101.1 313.4,101.6 314.1,102.2 314.7,102.7 315.4,103.3 316.0,103.8 316.7,104.3 317.3,104.9 317.9,105.4 318.6,106.0 319.2,106.5 319.9,107.1 320.5,107.6 321.2,108.2 321.8,108.7 322.4,109.3 323.1,109.8 323.7,110.4 324.4,110.9 325.0,111.5 325.7,112.0 326.3,112.6 327.0,113.1 327.6,113.7 328.2,114.3 328.9,114.8 329.5,115.4 330.2,115.9 330.8,116.5 331.5,117.0 332.1,117.6 332.8,118.2 333.4,118.7 334.0,119.3 334.7,119.8 335.3,120.4 336.0,121.0 336.6,121.5 337.3,122.1 337.9,122.6 338.6,123.2 339.2,123.8 339.8,124.3 340.5,124.9 341.1,125.4 341.8,126.0 342.4,126.6 343.1,127.1 343.7,127.7 344.3,128.2 345.0,128.8 345.6,129.4 346.3,129.9 346.9,130.5 347.6,131.0 348.2,131.6 348.9,132.2 349.5,132.7 350.1,133.3 350.8,133.8 351.4,134.4 352.1,134.9 352.7,135.5 353.4,136.1 354.0,136.6 354.7,137.2 355.3,137.7 355.9,138.3 356.6,138.8 357.2,139.4 357.9,139.9 358.5,140.5 359.2,141.0 359.8,141.6 360.4,142.1 361.1,142.7 361.7,143.2 362.4,143.8 363.0,144.3 363.7,144.8 364.3,145.4 365.0,145.9 365.6,146.5 366.2,147.0 366.9,147.5 367.5,148.1 368.2,148.6 368.8,149.2 369.5,149.7 370.1,150.2 370.8,150.7 371.4,151.3 372.0,151.8 372.7,152.3 373.3,152.9 374.0,153.4 374.6,153.9 375.3,154.4 375.9,154.9 376.6,155.5 377.2,156.0 377.8,156.5 378.5,157.0 379.1,157.5 379.8,158.0 380.4,158.5 381.1,159.0 381.7,159.5 382.3,160.0 383.0,160.5 383.6,161.0 384.3,161.5 384.9,162.0 385.6,162.5 386.2,163.0 386.9,163.5 387.5,164.0 388.1,164.5 388.8,165.0 389.4,165.5 390.1,165.9 390.7,166.4 391.4,166.9 392.0,167.4 392.7,167.8 393.3,168.3 393.9,168.8 394.6,169.3 395.2,169.7 395.9,170.2 396.5,170.6 397.2,171.1 397.8,171.6 398.5,172.0 399.1,172.5 399.7,172.9 400.4,173.3 401.0,173.8 401.7,174.2 402.3,174.7 403.0,175.1 403.6,175.5 404.2,176.0 404.9,176.4 405.5,176.8 406.2,177.2 406.8,177.7 407.5,178.1 408.1,178.5 408.8,178.9 409.4,179.3 410.0,179.7 410.7,180.1 411.3,180.5 412.0,180.9 412.6,181.3 413.3,181.7 413.9,182.1 414.6,182.5 415.2,182.9 415.8,183.3 416.5,183.7 417.1,184.0 417.8,184.4 418.4,184.8 419.1,185.1 419.7,185.5 420.3,185.9 421.0,186.2 421.6,186.6 422.3,186.9 422.9,187.3 423.6,187.6 424.2,188.0 424.9,188.3 425.5,188.7 426.1,189.0 426.8,189.3 427.4,189.7 428.1,190.0 428.7,190.3 429.4,190.6 430.0,190.9 430.7,191.2 431.3,191.6 431.9,191.9 432.6,192.2 433.2,192.5 433.9,192.8 434.5,193.1 435.2,193.3 435.8,193.6 436.5,193.9 437.1,194.2 437.7,194.5 438.4,194.7 439.0,195.0 439.7,195.3 440.3,195.5 441.0,195.8 441.6,196.0 442.2,196.3 442.9,196.5 443.5,196.8 444.2,197.0 444.8,197.3 445.5,197.5 446.1,197.7 446.8,198.0 447.4,198.2 448.0,198.4 448.7,198.6 449.3,198.8 450.0,199.0 450.6,199.2 451.3,199.4 451.9,199.6 452.6,199.8 453.2,200.0 453.8,200.2 454.5,200.4 455.1,200.6 455.8,200.7 456.4,200.9 457.1,201.1 457.7,201.2 458.4,201.4 459.0,201.6 459.6,201.7 460.3,201.9 460.9,202.0 461.6,202.1 462.2,202.3 462.9,202.4 463.5,202.5 464.1,202.7 464.8,202.8 465.4,202.9 466.1,203.0 466.7,203.1 467.4,203.2 468.0,203.4 468.7,203.5 469.3,203.5 469.9,203.6 470.6,203.7 471.2,203.8 471.9,203.9 472.5,204.0 473.2,204.0 473.8,204.1 474.5,204.2 475.1,204.2 475.7,204.3 476.4,204.3 477.0,204.4 477.7,204.4 478.3,204.5 479.0,204.5 479.6,204.5 480.2,204.6 480.9,204.6 481.5,204.6 482.2,204.6 482.8,204.7 483.5,204.7 484.1,204.7 484.8,204.7 485.4,204.7 486.0,204.7 486.7,204.7 487.3,204.6 488.0,204.6 488.6,204.6 489.3,204.6 489.9,204.5 490.6,204.5 491.2,204.5 491.8,204.4 492.5,204.4 493.1,204.3 493.8,204.3 494.4,204.2 495.1,204.2 495.7,204.1 496.4,204.0 497.0,204.0 497.6,203.9 498.3,203.8 498.9,203.7 499.6,203.6 500.2,203.5 500.9,203.5 501.5,203.4 502.1,203.2 502.8,203.1 503.4,203.0 504.1,202.9 504.7,202.8 505.4,202.7 506.0,202.5 506.7,202.4 507.3,202.3 507.9,202.1 508.6,202.0 509.2,201.9 509.9,201.7 510.5,201.6 511.2,201.4 511.8,201.2 512.5,201.1 513.1,200.9 513.7,200.7 514.4,200.6 515.0,200.4 515.7,200.2 516.3,200.0 517.0,199.8 517.6,199.6 518.3,199.4 518.9,199.2 519.5,199.0 520.2,198.8 520.8,198.6 521.5,198.4 522.1,198.2 522.8,198.0 523.4,197.7 524.0,197.5 524.7,197.3 525.3,197.0 526.0,196.8 526.6,196.5 527.3,196.3 527.9,196.0 528.6,195.8 529.2,195.5 529.8,195.3 530.5,195.0 531.1,194.7 531.8,194.5 532.4,194.2 533.1,193.9 533.7,193.6 534.4,193.3 535.0,193.1 535.6,192.8 536.3,192.5 536.9,192.2 537.6,191.9 538.2,191.6 538.9,191.2 539.5,190.9 540.1,190.6 540.8,190.3 541.4,190.0 542.1,189.7 542.7,189.3 543.4,189.0 544.0,188.7 544.7,188.3 545.3,188.0 545.9,187.6 546.6,187.3 547.2,186.9 547.9,186.6 548.5,186.2 549.2,185.9 549.8,185.5 550.5,185.1 551.1,184.8 551.7,184.4 552.4,184.0 553.0,183.7 553.7,183.3 554.3,182.9 555.0,182.5 555.6,182.1 556.3,181.7 556.9,181.3 557.5,180.9 558.2,180.5 558.8,180.1 559.5,179.7 560.1,179.3 560.8,178.9 561.4,178.5 562.0,178.1 562.7,177.7 563.3,177.2 564.0,176.8 564.6,176.4 565.3,176.0 565.9,175.5 566.6,175.1 567.2,174.7 567.8,174.2 568.5,173.8 569.1,173.3 569.8,172.9 570.4,172.5 571.1,172.0 571.7,171.6 572.4,171.1 573.0,170.6 573.6,170.2 574.3,169.7 574.9,169.3 575.6,168.8 576.2,168.3 576.9,167.8 577.5,167.4 578.2,166.9 578.8,166.4 579.4,165.9 580.1,165.5 580.7,165.0 581.4,164.5 582.0,164.0 582.7,163.5 583.3,163.0 583.9,162.5 584.6,162.0 585.2,161.5 585.9,161.0 586.5,160.5 587.2,160.0 587.8,159.5 588.5,159.0 589.1,158.5 589.7,158.0 590.4,157.5 591.0,157.0 591.7,156.5 592.3,156.0 593.0,155.5 593.6,154.9 594.3,154.4 594.9,153.9 595.5,153.4 596.2,152.9 596.8,152.3 597.5,151.8 598.1,151.3 598.8,150.7 599.4,150.2 600.0,149.7 600.7,149.2 601.3,148.6 602.0,148.1 602.6,147.5 603.3,147.0 603.9,146.5 604.6,145.9 605.2,145.4 605.8,144.8 606.5,144.3 607.1,143.8 607.8,143.2 608.4,142.7 609.1,142.1 609.7,141.6 610.4,141.0 611.0,140.5 611.6,139.9 612.3,139.4 612.9,138.8 613.6,138.3 614.2,137.7 614.9,137.2 615.5,136.6 616.2,136.1 616.8,135.5 617.4,134.9 618.1,134.4 618.7,133.8 619.4,133.3 620.0,132.7 620.7,132.2 621.3,131.6 621.9,131.0 622.6,130.5 623.2,129.9 623.9,129.4 624.5,128.8 625.2,128.2 625.8,127.7 626.5,127.1 627.1,126.6 627.7,126.0 628.4,125.4 629.0,124.9 629.7,124.3" fill="none" stroke="#1f9d55" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="50.0,124.3 50.6,122.9 51.3,121.5 51.9,120.2 52.6,118.8 53.2,117.4 53.9,116.0 54.5,114.6 55.2,113.2 55.8,111.9 56.4,110.5 57.1,109.2 57.7,107.8 58.4,106.5 59.0,105.1 59.7,103.8 60.3,102.5 60.9,101.2 61.6,99.9 62.2,98.6 62.9,97.3 63.5,96.0 64.2,94.8 64.8,93.5 65.5,92.3 66.1,91.1 66.7,89.9 67.4,88.7 68.0,87.6 68.7,86.4 69.3,85.3 70.0,84.2 70.6,83.1 71.3,82.0 71.9,80.9 72.5,79.9 73.2,78.8 73.8,77.8 74.5,76.9 75.1,75.9 75.8,75.0 76.4,74.0 77.1,73.1 77.7,72.3 78.3,71.4 79.0,70.6 79.6,69.8 80.3,69.0 80.9,68.2 81.6,67.5 82.2,66.8 82.8,66.1 83.5,65.5 84.1,64.8 84.8,64.2 85.4,63.6 86.1,63.1 86.7,62.6 87.4,62.1 88.0,61.6 88.6,61.1 89.3,60.7 89.9,60.3 90.6,60.0 91.2,59.6 91.9,59.3 92.5,59.1 93.2,58.8 93.8,58.6 94.4,58.4 95.1,58.3 95.7,58.1 96.4,58.0 97.0,58.0 97.7,57.9 98.3,57.9 99.0,57.9 99.6,58.0 100.2,58.0 100.9,58.1 101.5,58.3 102.2,58.4 102.8,58.6 103.5,58.8 104.1,59.1 104.7,59.3 105.4,59.6 106.0,60.0 106.7,60.3 107.3,60.7 108.0,61.1 108.6,61.6 109.3,62.1 109.9,62.6 110.5,63.1 111.2,63.6 111.8,64.2 112.5,64.8 113.1,65.5 113.8,66.1 114.4,66.8 115.1,67.5 115.7,68.2 116.3,69.0 117.0,69.8 117.6,70.6 118.3,71.4 118.9,72.3 119.6,73.1 120.2,74.0 120.8,75.0 121.5,75.9 122.1,76.9 122.8,77.8 123.4,78.8 124.1,79.9 124.7,80.9 125.4,82.0 126.0,83.1 126.6,84.2 127.3,85.3 127.9,86.4 128.6,87.6 129.2,88.7 129.9,89.9 130.5,91.1 131.2,92.3 131.8,93.5 132.4,94.8 133.1,96.0 133.7,97.3 134.4,98.6 135.0,99.9 135.7,101.2 136.3,102.5 137.0,103.8 137.6,105.1 138.2,106.5 138.9,107.8 139.5,109.2 140.2,110.5 140.8,111.9 141.5,113.2 142.1,114.6 142.7,116.0 143.4,117.4 144.0,118.8 144.7,120.2 145.3,121.5 146.0,122.9 146.6,124.3 147.3,122.9 147.9,121.5 148.5,120.2 149.2,118.8 149.8,117.4 150.5,116.0 151.1,114.6 151.8,113.2 152.4,111.9 153.1,110.5 153.7,109.2 154.3,107.8 155.0,106.5 155.6,105.1 156.3,103.8 156.9,102.5 157.6,101.2 158.2,99.9 158.9,98.6 159.5,97.3 160.1,96.0 160.8,94.8 161.4,93.5 162.1,92.3 162.7,91.1 163.4,89.9 164.0,88.7 164.6,87.6 165.3,86.4 165.9,85.3 166.6,84.2 167.2,83.1 167.9,82.0 168.5,80.9 169.2,79.9 169.8,78.8 170.4,77.8 171.1,76.9 171.7,75.9 172.4,75.0 173.0,74.0 173.7,73.1 174.3,72.3 175.0,71.4 175.6,70.6 176.2,69.8 176.9,69.0 177.5,68.2 178.2,67.5 178.8,66.8 179.5,66.1 180.1,65.5 180.7,64.8 181.4,64.2 182.0,63.6 182.7,63.1 183.3,62.6 184.0,62.1 184.6,61.6 185.3,61.1 185.9,60.7 186.5,60.3 187.2,60.0 187.8,59.6 188.5,59.3 189.1,59.1 189.8,58.8 190.4,58.6 191.1,58.4 191.7,58.3 192.3,58.1 193.0,58.0 193.6,58.0 194.3,57.9 194.9,57.9 195.6,57.9 196.2,58.0 196.9,58.0 197.5,58.1 198.1,58.3 198.8,58.4 199.4,58.6 200.1,58.8 200.7,59.1 201.4,59.3 202.0,59.6 202.6,60.0 203.3,60.3 203.9,60.7 204.6,61.1 205.2,61.6 205.9,62.1 206.5,62.6 207.2,63.1 207.8,63.6 208.4,64.2 209.1,64.8 209.7,65.5 210.4,66.1 211.0,66.8 211.7,67.5 212.3,68.2 213.0,69.0 213.6,69.8 214.2,70.6 214.9,71.4 215.5,72.3 216.2,73.1 216.8,74.0 217.5,75.0 218.1,75.9 218.8,76.9 219.4,77.8 220.0,78.8 220.7,79.9 221.3,80.9 222.0,82.0 222.6,83.1 223.3,84.2 223.9,85.3 224.5,86.4 225.2,87.6 225.8,88.7 226.5,89.9 227.1,91.1 227.8,92.3 228.4,93.5 229.1,94.8 229.7,96.0 230.3,97.3 231.0,98.6 231.6,99.9 232.3,101.2 232.9,102.5 233.6,103.8 234.2,105.1 234.9,106.5 235.5,107.8 236.1,109.2 236.8,110.5 237.4,111.9 238.1,113.2 238.7,114.6 239.4,116.0 240.0,117.4 240.6,118.8 241.3,120.2 241.9,121.5 242.6,122.9 243.2,124.3 243.9,122.9 244.5,121.5 245.2,120.2 245.8,118.8 246.4,117.4 247.1,116.0 247.7,114.6 248.4,113.2 249.0,111.9 249.7,110.5 250.3,109.2 251.0,107.8 251.6,106.5 252.2,105.1 252.9,103.8 253.5,102.5 254.2,101.2 254.8,99.9 255.5,98.6 256.1,97.3 256.8,96.0 257.4,94.8 258.0,93.5 258.7,92.3 259.3,91.1 260.0,89.9 260.6,88.7 261.3,87.6 261.9,86.4 262.5,85.3 263.2,84.2 263.8,83.1 264.5,82.0 265.1,80.9 265.8,79.9 266.4,78.8 267.1,77.8 267.7,76.9 268.3,75.9 269.0,75.0 269.6,74.0 270.3,73.1 270.9,72.3 271.6,71.4 272.2,70.6 272.9,69.8 273.5,69.0 274.1,68.2 274.8,67.5 275.4,66.8 276.1,66.1 276.7,65.5 277.4,64.8 278.0,64.2 278.7,63.6 279.3,63.1 279.9,62.6 280.6,62.1 281.2,61.6 281.9,61.1 282.5,60.7 283.2,60.3 283.8,60.0 284.4,59.6 285.1,59.3 285.7,59.1 286.4,58.8 287.0,58.6 287.7,58.4 288.3,58.3 289.0,58.1 289.6,58.0 290.2,58.0 290.9,57.9 291.5,57.9 292.2,57.9 292.8,58.0 293.5,58.0 294.1,58.1 294.8,58.3 295.4,58.4 296.0,58.6 296.7,58.8 297.3,59.1 298.0,59.3 298.6,59.6 299.3,60.0 299.9,60.3 300.5,60.7 301.2,61.1 301.8,61.6 302.5,62.1 303.1,62.6 303.8,63.1 304.4,63.6 305.1,64.2 305.7,64.8 306.3,65.5 307.0,66.1 307.6,66.8 308.3,67.5 308.9,68.2 309.6,69.0 310.2,69.8 310.9,70.6 311.5,71.4 312.1,72.3 312.8,73.1 313.4,74.0 314.1,75.0 314.7,75.9 315.4,76.9 316.0,77.8 316.7,78.8 317.3,79.9 317.9,80.9 318.6,82.0 319.2,83.1 319.9,84.2 320.5,85.3 321.2,86.4 321.8,87.6 322.4,88.7 323.1,89.9 323.7,91.1 324.4,92.3 325.0,93.5 325.7,94.8 326.3,96.0 327.0,97.3 327.6,98.6 328.2,99.9 328.9,101.2 329.5,102.5 330.2,103.8 330.8,105.1 331.5,106.5 332.1,107.8 332.8,109.2 333.4,110.5 334.0,111.9 334.7,113.2 335.3,114.6 336.0,116.0 336.6,117.4 337.3,118.8 337.9,120.2 338.6,121.5 339.2,122.9 339.8,124.3 340.5,125.7 341.1,127.1 341.8,128.5 342.4,129.9 343.1,131.3 343.7,132.6 344.3,134.0 345.0,135.4 345.6,136.8 346.3,138.1 346.9,139.5 347.6,140.8 348.2,142.2 348.9,143.5 349.5,144.8 350.1,146.2 350.8,147.5 351.4,148.8 352.1,150.1 352.7,151.3 353.4,152.6 354.0,153.9 354.7,155.1 355.3,156.3 355.9,157.5 356.6,158.7 357.2,159.9 357.9,161.1 358.5,162.2 359.2,163.4 359.8,164.5 360.4,165.6 361.1,166.7 361.7,167.7 362.4,168.8 363.0,169.8 363.7,170.8 364.3,171.8 365.0,172.7 365.6,173.7 366.2,174.6 366.9,175.5 367.5,176.4 368.2,177.2 368.8,178.1 369.5,178.9 370.1,179.7 370.8,180.4 371.4,181.1 372.0,181.9 372.7,182.5 373.3,183.2 374.0,183.8 374.6,184.4 375.3,185.0 375.9,185.6 376.6,186.1 377.2,186.6 377.8,187.1 378.5,187.5 379.1,187.9 379.8,188.3 380.4,188.7 381.1,189.0 381.7,189.3 382.3,189.6 383.0,189.8 383.6,190.0 384.3,190.2 384.9,190.4 385.6,190.5 386.2,190.6 386.9,190.7 387.5,190.7 388.1,190.8 388.8,190.7 389.4,190.7 390.1,190.6 390.7,190.5 391.4,190.4 392.0,190.2 392.7,190.0 393.3,189.8 393.9,189.6 394.6,189.3 395.2,189.0 395.9,188.7 396.5,188.3 397.2,187.9 397.8,187.5 398.5,187.1 399.1,186.6 399.7,186.1 400.4,185.6 401.0,185.0 401.7,184.4 402.3,183.8 403.0,183.2 403.6,182.5 404.2,181.9 404.9,181.1 405.5,180.4 406.2,179.7 406.8,178.9 407.5,178.1 408.1,177.2 408.8,176.4 409.4,175.5 410.0,174.6 410.7,173.7 411.3,172.7 412.0,171.8 412.6,170.8 413.3,169.8 413.9,168.8 414.6,167.7 415.2,166.7 415.8,165.6 416.5,164.5 417.1,163.4 417.8,162.2 418.4,161.1 419.1,159.9 419.7,158.7 420.3,157.5 421.0,156.3 421.6,155.1 422.3,153.9 422.9,152.6 423.6,151.3 424.2,150.1 424.9,148.8 425.5,147.5 426.1,146.2 426.8,144.8 427.4,143.5 428.1,142.2 428.7,140.8 429.4,139.5 430.0,138.1 430.7,136.8 431.3,135.4 431.9,134.0 432.6,132.6 433.2,131.3 433.9,129.9 434.5,128.5 435.2,127.1 435.8,125.7 436.5,124.3 437.1,125.7 437.7,127.1 438.4,128.5 439.0,129.9 439.7,131.3 440.3,132.6 441.0,134.0 441.6,135.4 442.2,136.8 442.9,138.1 443.5,139.5 444.2,140.8 444.8,142.2 445.5,143.5 446.1,144.8 446.8,146.2 447.4,147.5 448.0,148.8 448.7,150.1 449.3,151.3 450.0,152.6 450.6,153.9 451.3,155.1 451.9,156.3 452.6,157.5 453.2,158.7 453.8,159.9 454.5,161.1 455.1,162.2 455.8,163.4 456.4,164.5 457.1,165.6 457.7,166.7 458.4,167.7 459.0,168.8 459.6,169.8 460.3,170.8 460.9,171.8 461.6,172.7 462.2,173.7 462.9,174.6 463.5,175.5 464.1,176.4 464.8,177.2 465.4,178.1 466.1,178.9 466.7,179.7 467.4,180.4 468.0,181.1 468.7,181.9 469.3,182.5 469.9,183.2 470.6,183.8 471.2,184.4 471.9,185.0 472.5,185.6 473.2,186.1 473.8,186.6 474.5,187.1 475.1,187.5 475.7,187.9 476.4,188.3 477.0,188.7 477.7,189.0 478.3,189.3 479.0,189.6 479.6,189.8 480.2,190.0 480.9,190.2 481.5,190.4 482.2,190.5 482.8,190.6 483.5,190.7 484.1,190.7 484.8,190.8 485.4,190.7 486.0,190.7 486.7,190.6 487.3,190.5 488.0,190.4 488.6,190.2 489.3,190.0 489.9,189.8 490.6,189.6 491.2,189.3 491.8,189.0 492.5,188.7 493.1,188.3 493.8,187.9 494.4,187.5 495.1,187.1 495.7,186.6 496.4,186.1 497.0,185.6 497.6,185.0 498.3,184.4 498.9,183.8 499.6,183.2 500.2,182.5 500.9,181.9 501.5,181.1 502.1,180.4 502.8,179.7 503.4,178.9 504.1,178.1 504.7,177.2 505.4,176.4 506.0,175.5 506.7,174.6 507.3,173.7 507.9,172.7 508.6,171.8 509.2,170.8 509.9,169.8 510.5,168.8 511.2,167.7 511.8,166.7 512.5,165.6 513.1,164.5 513.7,163.4 514.4,162.2 515.0,161.1 515.7,159.9 516.3,158.7 517.0,157.5 517.6,156.3 518.3,155.1 518.9,153.9 519.5,152.6 520.2,151.3 520.8,150.1 521.5,148.8 522.1,147.5 522.8,146.2 523.4,144.8 524.0,143.5 524.7,142.2 525.3,140.8 526.0,139.5 526.6,138.1 527.3,136.8 527.9,135.4 528.6,134.0 529.2,132.6 529.8,131.3 530.5,129.9 531.1,128.5 531.8,127.1 532.4,125.7 533.1,124.3 533.7,125.7 534.4,127.1 535.0,128.5 535.6,129.9 536.3,131.3 536.9,132.6 537.6,134.0 538.2,135.4 538.9,136.8 539.5,138.1 540.1,139.5 540.8,140.8 541.4,142.2 542.1,143.5 542.7,144.8 543.4,146.2 544.0,147.5 544.7,148.8 545.3,150.1 545.9,151.3 546.6,152.6 547.2,153.9 547.9,155.1 548.5,156.3 549.2,157.5 549.8,158.7 550.5,159.9 551.1,161.1 551.7,162.2 552.4,163.4 553.0,164.5 553.7,165.6 554.3,166.7 555.0,167.7 555.6,168.8 556.3,169.8 556.9,170.8 557.5,171.8 558.2,172.7 558.8,173.7 559.5,174.6 560.1,175.5 560.8,176.4 561.4,177.2 562.0,178.1 562.7,178.9 563.3,179.7 564.0,180.4 564.6,181.1 565.3,181.9 565.9,182.5 566.6,183.2 567.2,183.8 567.8,184.4 568.5,185.0 569.1,185.6 569.8,186.1 570.4,186.6 571.1,187.1 571.7,187.5 572.4,187.9 573.0,188.3 573.6,188.7 574.3,189.0 574.9,189.3 575.6,189.6 576.2,189.8 576.9,190.0 577.5,190.2 578.2,190.4 578.8,190.5 579.4,190.6 580.1,190.7 580.7,190.7 581.4,190.8 582.0,190.7 582.7,190.7 583.3,190.6 583.9,190.5 584.6,190.4 585.2,190.2 585.9,190.0 586.5,189.8 587.2,189.6 587.8,189.3 588.5,189.0 589.1,188.7 589.7,188.3 590.4,187.9 591.0,187.5 591.7,187.1 592.3,186.6 593.0,186.1 593.6,185.6 594.3,185.0 594.9,184.4 595.5,183.8 596.2,183.2 596.8,182.5 597.5,181.9 598.1,181.1 598.8,180.4 599.4,179.7 600.0,178.9 600.7,178.1 601.3,177.2 602.0,176.4 602.6,175.5 603.3,174.6 603.9,173.7 604.6,172.7 605.2,171.8 605.8,170.8 606.5,169.8 607.1,168.8 607.8,167.7 608.4,166.7 609.1,165.6 609.7,164.5 610.4,163.4 611.0,162.2 611.6,161.1 612.3,159.9 612.9,158.7 613.6,157.5 614.2,156.3 614.9,155.1 615.5,153.9 616.2,152.6 616.8,151.3 617.4,150.1 618.1,148.8 618.7,147.5 619.4,146.2 620.0,144.8 620.7,143.5 621.3,142.2 621.9,140.8 622.6,139.5 623.2,138.1 623.9,136.8 624.5,135.4 625.2,134.0 625.8,132.6 626.5,131.3 627.1,129.9 627.7,128.5 628.4,127.1 629.0,125.7 629.7,124.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="50.0" y="34.6" width="289.8" height="176.0" fill="#2f6bff" opacity="0.08"/>
+<rect x="339.8" y="34.6" width="289.8" height="176.0" fill="#d9822b" opacity="0.08"/>
+<text x="194.9" y="32.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">P group: T1, T2, T1</text>
+<text x="484.8" y="44.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">N group: T3, T4, T3</text>
+<text x="194.9" y="205.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">dashed green: output fundamental</text>
+<text x="360.0" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one output cycle = three input cycles: 50 Hz in, 50/3 = 16.7 Hz out</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-cycloconverter');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -30670,27 +31953,95 @@ VSI: anti-parallel diode, current both ways. CSI: series diode (or a thyristor),
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the...', 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting friction)
-', '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → The torque balance*, Worked example 2, which is this question.
+', '**Answer: (C) 4 kg m².**
 
-1. $T - T_L = J\dfrac{d\omega}{dt}$.
-2. Accelerating torque $= 15 - 7 = 8$ N m.
-3. $J = 8 \div 2 = 4$ kg m².
+### The idea
+Push a heavy box. Part of your push only fights friction. The **rest** makes the box go faster. How fast it speeds up depends on that rest and on its mass: force = mass × acceleration.
 
-**Trap:** dividing the motor torque alone by the acceleration gives 7.5 kg m² (option D). The load torque fights the acceleration.
+A motor shaft follows the same law, with turning words:
 
-**Answer: (C) 4 kg-m².** *(APGCL 2023 key.)*
+| Moving in a line | Turning |
+|---|---|
+| force $F$ (N) | torque $T$ (N m) |
+| mass $m$ (kg) | moment of inertia $J$ (kg m²) |
+| acceleration $a$ (m/s²) | angular acceleration $\dfrac{d\omega}{dt}$ (rad/s²) |
+
+The **moment of inertia** tells how hard it is to change the speed of a turning body.
+
+```formula
+$$T_{motor} - T_{load} = J\,\frac{d\omega}{dt}$$
+Only the torque that is **left over** speeds up the shaft.
+```
+
+![15 pushes, 7 holds back, 8 is left to accelerate](fig:sol-apgcl-2023-94)
+
+### This question, step by step
+1. Motor torque: 15 N m.
+2. Load torque: 7 N m, against the motion.
+3. Left over: $15 - 7 = 8$ N m.
+4. Acceleration: 2 rad/s².
+5. $J = \dfrac82 = 4$ kg m². Option **(C)**.
+
+"Neglecting friction" means that no third torque has to be subtracted.
+
+**When does it stop speeding up?** The motor torque falls as the speed rises. When it has fallen to 7 N m, nothing is left over, and the speed stays constant.
+
+### Why not the others
+- **(D) 7.5** is $\dfrac{15}{2}$. The load torque was forgotten. This is the trap.
+- **(B) 3.5** is $\dfrac72$. The load torque was used alone.
+- **(A) 2** is the acceleration itself.
+
+```remember
+First subtract, then divide: $J = \dfrac{T_{motor} - T_{load}}{\text{acceleration}}$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q94. GATE 2005 is the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the...'), stem_md = 'An electric motor, developing a starting torque of 15 N-m, starts with a load torque of 7 N-m on its shaft. If the acceleration at start is 2 rad/s², the moment of inertia of the system must be (neglecting friction)
-', solution_md = '**Idea used:** see *Drive basics: torque balance, load torques and quadrants → The torque balance*, Worked example 2, which is this question.
+', solution_md = '**Answer: (C) 4 kg m².**
 
-1. $T - T_L = J\dfrac{d\omega}{dt}$.
-2. Accelerating torque $= 15 - 7 = 8$ N m.
-3. $J = 8 \div 2 = 4$ kg m².
+### The idea
+Push a heavy box. Part of your push only fights friction. The **rest** makes the box go faster. How fast it speeds up depends on that rest and on its mass: force = mass × acceleration.
 
-**Trap:** dividing the motor torque alone by the acceleration gives 7.5 kg m² (option D). The load torque fights the acceleration.
+A motor shaft follows the same law, with turning words:
 
-**Answer: (C) 4 kg-m².** *(APGCL 2023 key.)*
+| Moving in a line | Turning |
+|---|---|
+| force $F$ (N) | torque $T$ (N m) |
+| mass $m$ (kg) | moment of inertia $J$ (kg m²) |
+| acceleration $a$ (m/s²) | angular acceleration $\dfrac{d\omega}{dt}$ (rad/s²) |
+
+The **moment of inertia** tells how hard it is to change the speed of a turning body.
+
+```formula
+$$T_{motor} - T_{load} = J\,\frac{d\omega}{dt}$$
+Only the torque that is **left over** speeds up the shaft.
+```
+
+![15 pushes, 7 holds back, 8 is left to accelerate](fig:sol-apgcl-2023-94)
+
+### This question, step by step
+1. Motor torque: 15 N m.
+2. Load torque: 7 N m, against the motion.
+3. Left over: $15 - 7 = 8$ N m.
+4. Acceleration: 2 rad/s².
+5. $J = \dfrac82 = 4$ kg m². Option **(C)**.
+
+"Neglecting friction" means that no third torque has to be subtracted.
+
+**When does it stop speeding up?** The motor torque falls as the speed rises. When it has fallen to 7 N m, nothing is left over, and the speed stays constant.
+
+### Why not the others
+- **(D) 7.5** is $\dfrac{15}{2}$. The load torque was forgotten. This is the trap.
+- **(B) 3.5** is $\dfrac72$. The load torque was used alone.
+- **(A) 2** is the acceleration itself.
+
+```remember
+First subtract, then divide: $J = \dfrac{T_{motor} - T_{load}}{\text{acceleration}}$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q94. GATE 2005 is the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '94', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30702,6 +32053,16 @@ VSI: anti-parallel diode, current both ways. CSI: series diode (or a thyristor),
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 kg-m²', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7.5 kg-m²', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-94', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 150">
+<rect x="40.0" y="25.0" width="345.0" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="212.5" y="40.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">motor torque 15 N m</text>
+<rect x="40.0" y="65.0" width="161.0" height="30.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="120.5" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">load 7 N m</text>
+<rect x="201.0" y="65.0" width="184.0" height="30.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="293.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">left over 8 N m</text>
+<text x="220.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only the green part speeds up the shaft: J = 8 ÷ 2 = 4</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe7-dynamics');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';

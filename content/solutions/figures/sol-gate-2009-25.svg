@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<text x="120.0" y="40.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<text x="150.0" y="40.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="180.0" y="40.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<text x="85.0" y="76.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="150.0" y="76.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">F</text>
+<text x="180.0" y="76.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<line x1="75.0" y1="96.0" x2="200.0" y2="96.0" stroke="currentColor" stroke-width="2"/>
+<text x="150.0" y="120.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1</text>
+<text x="180.0" y="120.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0</text>
+<text x="225.0" y="40.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">borrowed: CY = 1</text>
+<text x="225.0" y="76.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">256 − 240 = 16</text>
+<text x="225.0" y="120.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A = 10H</text>
+<text x="220.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">there is always a 1 waiting in front</text>
+</svg>
