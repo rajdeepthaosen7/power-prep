@@ -1,0 +1,7 @@
+title: Pictures show in the question lists
+lines:
+  - The list of a topic's questions, and the lists behind the PYQ table, now show the circuit or graph of a question. Before, they said that the figure was missing.
+links:
+  - page: /study
+    label: Study
+prs: [0]
