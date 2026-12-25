@@ -166,6 +166,13 @@ class JdbcMockTestRepository implements MockTestRepository {
     }
 
     @Override
+    public void saveComments(long attemptId, Map<Integer, String> comments) {
+        comments.forEach((questionId, comment) ->
+            jdbc.sql("INSERT INTO test_comment(test_attempt_id, question_id, comment) VALUES (:aid, :qid, :comment)")
+                .param("aid", attemptId).param("qid", questionId).param("comment", comment).update());
+    }
+
+    @Override
     public void saveScore(long attemptId, TestScore s, Long timeMs) {
         jdbc.sql("""
                 UPDATE test_attempt SET status = 'SUBMITTED', submitted_at = now(), score = :score, max_score = :max,
@@ -180,9 +187,10 @@ class JdbcMockTestRepository implements MockTestRepository {
                 SELECT q.id, q.num, tq.position, q.stem_md, q.solution_md, q.answer_status, q.origin, q.difficulty,
                        t.name AS topic, t.slug AS topic_slug, t.sort_order AS topic_sort,
                        a.chosen_labels AS chosen, a.is_correct AS correct, a.time_ms,
-                       q.answer_type, q.nat_min, q.nat_max, a.nat_value, a.self_mark, tq.marks, tq.section
+                       q.answer_type, q.nat_min, q.nat_max, a.nat_value, a.self_mark, tq.marks, tq.section, co.comment
                 FROM test_question tq JOIN question q ON q.id = tq.question_id JOIN topic t ON t.id = q.topic_id
                 LEFT JOIN attempt a ON a.test_attempt_id = :aid AND a.question_id = q.id
+                LEFT JOIN test_comment co ON co.test_attempt_id = :aid AND co.question_id = q.id
                 WHERE tq.test_id = :tid ORDER BY tq.position""")
             .param("aid", attemptId).param("tid", testId).query(Rows.of(TestResult.QuestionRow.class)).list();
     }

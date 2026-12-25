@@ -18,7 +18,7 @@ public record TestResult(long attemptId, TestMeta test, String mode, String styl
     public record QuestionRow(int id, Integer num, int position, String stemMd, String solutionMd, String answerStatus, String origin,
                               Integer difficulty, String topic, String topicSlug, int topicSort, String chosen,
                               Boolean correct, Integer timeMs, String answerType, BigDecimal natMin, BigDecimal natMax,
-                              BigDecimal natValue, String selfMark, BigDecimal marks, String section) {}
+                              BigDecimal natValue, String selfMark, BigDecimal marks, String section, String comment) {}
 
     /** {@code askedAs}: how the question was asked in this attempt (APSC style turns NAT and MSQ into MCQ). */
     public record Question(@JsonUnwrapped QuestionRow question, String askedAs, List<OptionView> options,
