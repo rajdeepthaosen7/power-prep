@@ -135,12 +135,13 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                   WHERE q.status = 'READY' AND q.stem_md IS NOT NULL AND q.origin = 'PYQ' AND q.topic_id IS NOT NULL
                     AND q.answer_type IN ('MCQ', 'NAT') AND sb.slug NOT IN ('engineering-maths', 'general-studies')),
                 asked AS (
-                  SELECT DISTINCT p.id, p.topic_id, s.id AS source_id, s.kind, s.code, s.year
+                  SELECT DISTINCT p.id, p.topic_id, s.id AS source_id, s.kind, s.code, s.year, qs.marks
                   FROM pool p JOIN question_source qs ON qs.question_id = p.id JOIN source s ON s.id = qs.source_id
                   WHERE qs.q_no NOT LIKE '~%' AND s.kind IN ('GATE', 'STATE')),
                 src AS (
                   SELECT id, min(year) FILTER (WHERE kind = 'GATE') AS gate_year, bool_or(code = 'APGCL-2023') AS apgcl2023,
-                         count(*) FILTER (WHERE kind = 'STATE' AND code <> 'APGCL-2023')::int AS other_apsc
+                         count(*) FILTER (WHERE kind = 'STATE' AND code <> 'APGCL-2023')::int AS other_apsc,
+                         bool_or(kind = 'STATE' OR marks <= 1) AS one_mark
                   FROM asked GROUP BY id),
                 topic_paper AS (
                   SELECT topic_id, code, count(*) AS n FROM asked WHERE kind = 'STATE' GROUP BY topic_id, code),
@@ -148,16 +149,22 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                   SELECT topic_id, count(*)::int AS papers, max(n)::int AS most,
                          coalesce(sum(n) FILTER (WHERE code = 'APGCL-2023'), 0)::int AS apgcl
                   FROM topic_paper GROUP BY topic_id),
-                last AS (
-                  SELECT DISTINCT ON (a.question_id) a.question_id, a.is_correct FROM attempt a
-                  WHERE a.user_id = :uid ORDER BY a.question_id, a.attempted_at DESC, a.id DESC),
+                seen AS (
+                  SELECT a.question_id, a.attempted_at AS at, (a.is_correct AND coalesce(a.self_mark, '') NOT IN ('GUESSED', 'DONT_KNOW')) AS knew
+                  FROM attempt a WHERE a.user_id = :uid AND a.is_correct IS NOT NULL
+                  UNION ALL
+                  -- left blank in a timed mock that was handed in with at least one answer
+                  SELECT tq.question_id, ta.submitted_at, false FROM test_attempt ta JOIN test_question tq ON tq.test_id = ta.test_id
+                  WHERE ta.user_id = :uid AND ta.status = 'SUBMITTED' AND ta.mode = 'TEST' AND coalesce(ta.n_correct, 0) + coalesce(ta.n_wrong, 0) > 0
+                    AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.test_attempt_id = ta.id AND a.question_id = tq.question_id)),
+                last AS (SELECT DISTINCT ON (question_id) question_id, knew, at FROM seen ORDER BY question_id, at DESC, knew),
                 opts AS (SELECT question_id, count(*) AS n FROM question_option GROUP BY question_id),
                 figs AS (SELECT DISTINCT question_id FROM figure WHERE question_id IS NOT NULL AND storage_key NOT LIKE 'sol-%')
                 SELECT p.id, sb.slug AS subject, p.topic_id, src.gate_year, src.apgcl2023, src.other_apsc,
                        coalesce(ta.papers, 0) AS topic_papers, coalesce(ta.apgcl, 0) AS topic_apgcl, coalesce(ta.most, 0) AS topic_most,
                        coalesce(p.difficulty, 2)::int AS difficulty, length(p.stem_md) AS stem_length,
                        (f.question_id IS NOT NULL) AS figure,
-                       (p.answer_type = 'MCQ' AND coalesce(o.n, 0) >= 4) AS four_options, l.is_correct AS last_correct
+                       (p.answer_type = 'MCQ' AND coalesce(o.n, 0) >= 4) AS four_options, src.one_mark, l.knew AS last_correct, l.at AS last_at
                 FROM pool p JOIN src ON src.id = p.id JOIN subject sb ON sb.id = p.subject_id
                 LEFT JOIN topic_ask ta ON ta.topic_id = p.topic_id LEFT JOIN last l ON l.question_id = p.id
                 LEFT JOIN opts o ON o.question_id = p.id LEFT JOIN figs f ON f.question_id = p.id""")

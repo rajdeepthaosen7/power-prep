@@ -25,6 +25,8 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   understand concepts but for mock and marks perspective, I think only PYQs must be there").** This is for every exam mock: Paper I
   and Paper II, full and half, made on press (package `studiedmock`), and everything on the week plan. When past questions run
   short they come back on other days (new and wrong ones first, never twice in one mock, also not as a copy under another number: `SameQuestions`); never fill with ours, use fewer and say so.
+  The electrical mock is 80 new, 10 weak (wrong, guessed or left blank in a mock) and 10 right before, oldest first, each at
+  least a day old; the half one 40, 5 and 5 (owner, 25 Dec 2026). New ones fill in when there are too few (`ApgclMockPicker`).
   Our own questions are for practice sets, and the page marks them as ours. Current affairs is practice only. The chapter mocks
   below (Fresh, Mixed) and the older `gs-model-*` papers stay as practice.
 - **Old current affairs** (owner, 26 Dec 2026: "is this not an old current affairs? is it relevant? if not please mind it with a tag"):

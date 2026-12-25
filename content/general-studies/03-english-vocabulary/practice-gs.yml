@@ -1056,3 +1056,1632 @@
     md: Mischeivous
   solution: |
     **Idea:** There is no extra *i* before *-ous*: mis-chie-vous.
+# Word stories and saying stories (Dec 2026): our own questions that use the story words again in new sentences.
+- key: gsv-p-053
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    The **contrite** driver paid for the broken gate and said sorry to the old man.
+  options:
+  - label: A
+    md: Proud
+  - label: B
+    md: Apologetic
+    correct: true
+  - label: C
+    md: Brief
+  - label: D
+    md: Careless
+  solution: |
+    **The picture:** *contrite* = ground to pieces: his pride is ground down, so he is truly sorry.
+
+    **The other options:** *Brief* is the trap for people who think of *concise*. *Proud* is the opposite.
+- key: gsv-p-054
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    He published his student's chapter under his own name and was dismissed for ____.
+  options:
+  - label: A
+    md: nepotism
+  - label: B
+    md: plagiarism
+    correct: true
+  - label: C
+    md: conjecture
+  - label: D
+    md: avarice
+  solution: |
+    **The picture:** plagiarism = kidnapping someone's idea and calling it your own.
+
+    **The other options:** *nepotism* favours relatives, *conjecture* is a guess, *avarice* is endless love of money. Nothing in the sentence is about relatives, guessing or money.
+- key: gsv-p-055
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Penitent
+  options:
+  - label: A
+    md: Remorseful
+  - label: B
+    md: Pertinent
+  - label: C
+    md: Unrepentant
+    correct: true
+  - label: D
+    md: Obedient
+  solution: |
+    **The picture:** penitent = feeling regret, so its opposite feels none: *unrepentant*.
+
+    **The other options:** *Remorseful* is the same meaning (the usual trap in an opposite question). *Pertinent* only looks alike; it means relevant.
+- key: gsv-p-056
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    The villagers did not name the thief, for fear of **reprisal**.
+  options:
+  - label: A
+    md: Reward
+  - label: B
+    md: Retaliation
+    correct: true
+  - label: C
+    md: Reluctance
+  - label: D
+    md: Arrest
+  solution: |
+    **The picture:** *re* = back: seizing back. If they name him, he will hit back.
+
+    **The other options:** *Reluctance* begins with the same letters, but means unwillingness.
+- key: gsv-p-057
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    The minister gave the three posts to his nephew, his brother-in-law and his cousin. The newspapers called it plain ____.
+  options:
+  - label: A
+    md: impartiality
+  - label: B
+    md: consanguinity
+  - label: C
+    md: veracity
+  - label: D
+    md: nepotism
+    correct: true
+  solution: |
+    **The picture:** nepotism comes from the word for nephew: jobs for relatives.
+
+    **The other options:** *Consanguinity* is the blood tie itself, not the unfair favour. *Impartiality* is the opposite of nepotism. *Veracity* is truth.
+- key: gsv-p-058
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to: Consanguinity
+  options:
+  - label: A
+    md: Kinship
+    correct: true
+  - label: B
+    md: Cheerfulness
+  - label: C
+    md: Estrangement
+  - label: D
+    md: Consent
+  solution: |
+    **The picture:** *con* (together) + *sanguis* (blood): of one blood, so kinship.
+
+    **The other options:** *Cheerfulness* belongs to *sanguine*, the blood brother of this word. *Estrangement* is the opposite.
+- key: gsv-p-059
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Impeccable
+  options:
+  - label: A
+    md: Flawless
+  - label: B
+    md: Faulty
+    correct: true
+  - label: C
+    md: Impatient
+  - label: D
+    md: Polished
+  solution: |
+    **The picture:** *im* (not) + *peccare* (to sin): not one fault. The opposite has faults.
+
+    **The other options:** *Flawless* and *Polished* are on the same side as the word. *Impatient* only looks alike.
+- key: gsv-p-060
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    Before printing the story, the editor asked two people to check its ____.
+  options:
+  - label: A
+    md: avarice
+  - label: B
+    md: cessation
+  - label: C
+    md: veracity
+    correct: true
+  - label: D
+    md: vigour
+  solution: |
+    **The picture:** *verus* = true (as in *verify*). An editor checks whether a story is true.
+
+    **The other options:** *avarice* = greed for money, *cessation* = stopping, *vigour* = lively strength.
+- key: gsv-p-061
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    After the result was declared, the office was **inundated** with calls.
+  options:
+  - label: A
+    md: Flooded
+    correct: true
+  - label: B
+    md: Informed
+  - label: C
+    md: Annoyed
+  - label: D
+    md: Invited
+  solution: |
+    **The picture:** *unda* = wave. The calls came in like waves.
+
+    **The other options:** The office may be annoyed too, but the word tells the **number** of calls, not the feeling.
+- key: gsv-p-062
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    He had taken three sleeping pills and lay in a ____ till noon.
+  options:
+  - label: A
+    md: vigour
+  - label: B
+    md: monticule
+  - label: C
+    md: menagerie
+  - label: D
+    md: stupor
+    correct: true
+  solution: |
+    **The picture:** *stupere* = to be stunned: the mind is switched off.
+
+    **The other options:** *vigour* is the opposite. *monticule* = small hill, *menagerie* = collection of animals.
+- key: gsv-p-063
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which word does NOT belong with the others?
+  options:
+  - label: A
+    md: Obstacle
+  - label: B
+    md: Impediment
+  - label: C
+    md: Commencement
+    correct: true
+  - label: D
+    md: Hindrance
+  solution: |
+    **The picture:** Three of them stop you: one stands in front, one ties the feet, one holds you behind. *Commencement* means a beginning.
+
+    **The other options:** Look at the direction of the meaning first; then the odd word shows itself.
+- key: gsv-p-064
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    From the old files she **gleaned** a few facts about her grandfather.
+  options:
+  - label: A
+    md: Hid
+  - label: B
+    md: Guessed
+  - label: C
+    md: Gathered little by little
+    correct: true
+  - label: D
+    md: Copied out in full
+  solution: |
+    **The picture:** glean = to pick up grains left in the field: bit by bit, with patience.
+
+    **The other options:** *Guessed* would be *conjecture*. *Copied in full* is the opposite of bit by bit.
+- key: gsv-p-065
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Rancid
+  options:
+  - label: A
+    md: Stale
+  - label: B
+    md: Fresh
+    correct: true
+  - label: C
+    md: Random
+  - label: D
+    md: Rotten
+  solution: |
+    **The picture:** rancid = stinking, said of old oil and butter.
+
+    **The other options:** *Stale* and *Rotten* mean the same as rancid. *Random* only looks alike.
+- key: gsv-p-066
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    After two weeks of fighting, both armies agreed to a complete ____ of firing.
+  options:
+  - label: A
+    md: commencement
+  - label: B
+    md: cessation
+    correct: true
+  - label: C
+    md: conjecture
+  - label: D
+    md: stupor
+  solution: |
+    **The picture:** *cease* = to stop, so cessation = stopping. (*Ceasefire* has the same *cease* inside.)
+
+    **The other options:** *commencement* is the opposite, a beginning; APSC used this pair in AEGCL 2023. *conjecture* = a guess, *stupor* = a mind switched off.
+- key: gsv-p-067
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    We avoided the seat beside the **garrulous** passenger.
+  options:
+  - label: A
+    md: Quarrelsome
+  - label: B
+    md: Talkative
+    correct: true
+  - label: C
+    md: Sleepy
+  - label: D
+    md: Dirty
+  solution: |
+    **The picture:** *garrire* = to chatter.
+
+    **The other options:** *Quarrelsome* is the trap: a garrulous person talks too much, but he does not fight.
+- key: gsv-p-068
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    The audience became **restive** when the minister was two hours late.
+  options:
+  - label: A
+    md: Restful
+  - label: B
+    md: Asleep
+  - label: C
+    md: Grateful
+  - label: D
+    md: Impatient
+    correct: true
+  solution: |
+    **The picture:** restive was first said of horses that would not stand still.
+
+    **The other options:** *Restful* looks alike but is nearly the opposite.
+- key: gsv-p-069
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    She is so ____ that she irons even her handkerchiefs and measures the sugar in her tea.
+  options:
+  - label: A
+    md: frugal
+  - label: B
+    md: fastidious
+    correct: true
+  - label: C
+    md: credulous
+  - label: D
+    md: licentious
+  solution: |
+    **The picture:** fastidious = very hard to please in small things, fussy.
+
+    **The other options:** *frugal* = wastes nothing, *credulous* = believes everything, *licentious* = without morals.
+- key: gsv-p-070
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to: Pertinent
+  options:
+  - label: A
+    md: Penitent
+  - label: B
+    md: Permanent
+  - label: C
+    md: Relevant
+    correct: true
+  - label: D
+    md: Stubborn
+  solution: |
+    **The picture:** It pertains to the matter: it holds on to the subject.
+
+    **The other options:** *Penitent* (sorry) and *Permanent* (lasting) only look alike. *Stubborn* is *pertinacious*, a different word.
+- key: gsv-p-071
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    When the factory closed, there was an ____ of workers from the town.
+  options:
+  - label: A
+    md: exodus
+    correct: true
+  - label: B
+    md: epitaph
+  - label: C
+    md: estrangement
+  - label: D
+    md: abortion
+  solution: |
+    **The picture:** *ex* (out) + *hodos* (road): the road out, taken by many people together.
+
+    **The other options:** *epitaph* = words on a tomb, *estrangement* = close people becoming strangers. The article *an* fits all four, so only the meaning decides.
+- key: gsv-p-072
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Feasible
+  options:
+  - label: A
+    md: Doable
+  - label: B
+    md: Flexible
+  - label: C
+    md: Unworkable
+    correct: true
+  - label: D
+    md: Cheap
+  solution: |
+    **The picture:** *faire* = to do: feasible = do-able.
+
+    **The other options:** *Doable* is the same meaning. *Flexible* looks alike. A cheap plan may or may not be feasible.
+- key: gsv-p-073
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    The captain was **sanguine** about winning the final.
+  options:
+  - label: A
+    md: Bloodthirsty
+  - label: B
+    md: Hopeful
+    correct: true
+  - label: C
+    md: Doubtful
+  - label: D
+    md: Silent
+  solution: |
+    **The picture:** Old doctors thought that much blood made a person cheerful and hopeful.
+
+    **The other options:** *Bloodthirsty* is the trap for those who see only *blood* in the word. *Doubtful* is the opposite.
+- key: gsv-p-074
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    The steep path did not ____ the old pilgrim; she kept climbing.
+  options:
+  - label: A
+    md: daunt
+    correct: true
+  - label: B
+    md: glean
+  - label: C
+    md: augment
+  - label: D
+    md: rectify
+  solution: |
+    **The picture:** daunt = to tame by fear, to discourage.
+
+    **The other options:** *glean* = gather bit by bit, *augment* = increase, *rectify* = make right.
+- key: gsv-p-075
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    The fine had a **salutary** effect: nobody parked on the footpath again.
+  options:
+  - label: A
+    md: Harmful
+  - label: B
+    md: Temporary
+  - label: C
+    md: Respectful
+  - label: D
+    md: Beneficial
+    correct: true
+  solution: |
+    **The picture:** *salus* = health: bitter like medicine, but good for you.
+
+    **The other options:** *Respectful* is the trap from the word *salute*. The sentence shows a good result, so *Harmful* is out.
+- key: gsv-p-076
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Dwindling
+  options:
+  - label: A
+    md: Fading
+  - label: B
+    md: Burgeoning
+    correct: true
+  - label: C
+    md: Wandering
+  - label: D
+    md: Dying
+  solution: |
+    **The picture:** dwindle = grow less day by day. *Burgeon* comes from a bud opening: grow fast.
+
+    **The other options:** *Fading* and *Dying* are on the same side as dwindling.
+- key: gsv-p-077
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    The detective had no proof; his theory was pure ____.
+  options:
+  - label: A
+    md: veracity
+  - label: B
+    md: cessation
+  - label: C
+    md: conjecture
+    correct: true
+  - label: D
+    md: commencement
+  solution: |
+    **The picture:** *con* (together) + throw: throwing bits together, a guess.
+
+    **The other options:** *No proof* in the sentence points to a guess. *veracity* (truth) is what he does not have.
+- key: gsv-p-078
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Amicable
+  options:
+  - label: A
+    md: Hostile
+    correct: true
+  - label: B
+    md: Friendly
+  - label: C
+    md: Amiable
+  - label: D
+    md: Lonely
+  solution: |
+    **The picture:** *amicus* = friend; *hostis* = enemy.
+
+    **The other options:** *Friendly* and *Amiable* mean the same as amicable. A lonely person is without friends, but he is not an enemy.
+- key: gsv-p-079
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Adversary
+  options:
+  - label: A
+    md: Opponent
+  - label: B
+    md: Adviser
+  - label: C
+    md: Rival
+  - label: D
+    md: Ally
+    correct: true
+  solution: |
+    **The picture:** An adversary is turned towards you to fight; an ally stands on your side.
+
+    **The other options:** *Opponent* and *Rival* are the same meaning. *Adviser* only begins alike.
+- key: gsv-p-080
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    Parliament **repealed** the old law.
+  options:
+  - label: A
+    md: Repeated
+  - label: B
+    md: Withdrew
+    correct: true
+  - label: C
+    md: Strengthened
+  - label: D
+    md: Read again
+  solution: |
+    **The picture:** *re* (back) + call: the law is called back.
+
+    **The other options:** *Repeated* and *Read again* use the wrong meaning of *re* (again).
+- key: gsv-p-081
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Defy
+  options:
+  - label: A
+    md: Deny
+  - label: B
+    md: Challenge
+  - label: C
+    md: Obey
+    correct: true
+  - label: D
+    md: Define
+  solution: |
+    **The picture:** defy = to break faith with the master, to refuse openly.
+
+    **The other options:** *Challenge* is the same meaning. *Deny* and *Define* only look alike.
+- key: gsv-p-082
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which word does NOT belong with the others?
+  options:
+  - label: A
+    md: Transient
+  - label: B
+    md: Ephemeral
+  - label: C
+    md: Fleeting
+  - label: D
+    md: Perpetual
+    correct: true
+  solution: |
+    **The picture:** Three of them pass quickly: passing through, one day, flying past. *Perpetual* never ends.
+
+    **The other options:** APSC asked an odd-one-out like this in the AE (PWD) paper of 2024.
+- key: gsv-p-083
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Which word does NOT belong with the others?
+  options:
+  - label: A
+    md: Augment
+    correct: true
+  - label: B
+    md: Mitigate
+  - label: C
+    md: Alleviate
+  - label: D
+    md: Abate
+  solution: |
+    **The picture:** Alleviate makes lighter, mitigate makes softer, abate beats down: all make trouble smaller. *Augment* makes a thing bigger.
+
+    **The other options:** Ask only: up or down?
+- key: gsv-p-084
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Lavish
+  options:
+  - label: A
+    md: Generous
+  - label: B
+    md: Frugal
+    correct: true
+  - label: C
+    md: Luxurious
+  - label: D
+    md: Lively
+  solution: |
+    **The picture:** lavish = poured like water; frugal = wasting nothing.
+
+    **The other options:** *Generous* and *Luxurious* lie near lavish.
+- key: gsv-p-085
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    The prescription was ____, so the chemist phoned the doctor to ask what was written.
+  options:
+  - label: A
+    md: illegal
+  - label: B
+    md: ineligible
+  - label: C
+    md: illegible
+    correct: true
+  - label: D
+    md: impeccable
+  solution: |
+    **The picture:** *il* (not) + *leg* (read) + *ible* (can be).
+
+    **The other options:** *illegal* = against the law, *ineligible* = not qualified, *impeccable* = without fault.
+- key: gsv-p-086
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Fill in the blank:
+
+    The film camera is almost ____ today; hardly anyone uses one.
+  options:
+  - label: A
+    md: primordial
+  - label: B
+    md: obsolete
+    correct: true
+  - label: C
+    md: perpetual
+  - label: D
+    md: bona fide
+  solution: |
+    **The picture:** obsolete = gone out of habit, no longer in use.
+
+    **The other options:** *primordial* = from the first beginning (very old, but not "out of use"). *perpetual* = everlasting. *bona fide* = genuine.
+- key: gsv-p-087
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the one word for: a false name used by a writer
+  options:
+  - label: A
+    md: Synonym
+  - label: B
+    md: Antonym
+  - label: C
+    md: Epitaph
+  - label: D
+    md: Pseudonym
+    correct: true
+  solution: |
+    **The picture:** *pseudo* (false) + *onyma* (name).
+
+    **The other options:** *Synonym* = same meaning, *antonym* = opposite meaning, *epitaph* = words over a tomb.
+- key: gsv-p-088
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the one word for: a person who believes things too easily
+  options:
+  - label: A
+    md: Credible
+  - label: B
+    md: Credulous
+    correct: true
+  - label: C
+    md: Creditable
+  - label: D
+    md: Cruel
+  solution: |
+    **The picture:** *credere* = to believe.
+
+    **The other options:** *Credible* = can be believed (a credible witness). *Creditable* = deserving praise.
+- key: gsv-p-089
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Botch
+  options:
+  - label: A
+    md: Spoil
+  - label: B
+    md: Rectify
+    correct: true
+  - label: C
+    md: Forsake
+  - label: D
+    md: Rebuke
+  solution: |
+    **The picture:** botch = spoil a job by careless work; rectify = make it straight again.
+
+    **The other options:** *Spoil* is the same meaning. *Forsake* = abandon, *Rebuke* = scold.
+- key: gsv-p-090
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word opposite in meaning to: Resolute
+  options:
+  - label: A
+    md: Determined
+  - label: B
+    md: Resentful
+  - label: C
+    md: Wavering
+    correct: true
+  - label: D
+    md: Loud
+  solution: |
+    **The picture:** resolute = the matter is resolved in the mind, no doubt left. The opposite wavers or falters.
+
+    **The other options:** *Determined* is the same meaning. *Resentful* (angry inside) only looks alike.
+- key: gsv-p-091
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 3
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to: Primordial
+  options:
+  - label: A
+    md: Of low quality
+  - label: B
+    md: Gloomy
+  - label: C
+    md: Existing from the beginning
+    correct: true
+  - label: D
+    md: Most expensive
+  solution: |
+    **The picture:** *primus* (first) + *ordiri* (to begin).
+
+    **The other options:** In AEGCL 2023 the right option was *Elementary*, in its sense of *first and basic*.
+- key: gsv-p-092
+  topic: gs-en-word-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the word nearest in meaning to the word in bold:
+
+    Only **bona fide** residents can apply for the card.
+  options:
+  - label: A
+    md: Local
+  - label: B
+    md: Faithful
+  - label: C
+    md: Wealthy
+  - label: D
+    md: Genuine
+    correct: true
+  solution: |
+    **The picture:** *bona fide* = in good faith: real, not false.
+
+    **The other options:** *Faithful* is the trap from the word *faith*. *Local* is already in *residents*.
+- key: gsv-p-093
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom: To burn one's fingers
+  options:
+  - label: A
+    md: To cook carelessly
+  - label: B
+    md: To suffer because one meddled
+    correct: true
+  - label: C
+    md: To get burnt on the hands
+  - label: D
+    md: To warm oneself
+  solution: |
+    **The picture:** You put your hand into a fire that was not yours.
+
+    **The other options:** *To get burnt on the hands* is the literal meaning: strike it out first.
+- key: gsv-p-094
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the phrase in bold:
+
+    My brother has left the city **for good**.
+  options:
+  - label: A
+    md: For a better job
+  - label: B
+    md: For a good reason
+  - label: C
+    md: For ever
+    correct: true
+  - label: D
+    md: For a few days
+  solution: |
+    **The picture:** Nothing to do with goodness: for good = for ever.
+
+    **The other options:** The first two options play on the word *good*. That is the trap.
+- key: gsv-p-095
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    Since the accounts clerk resigned, the office has been **at sixes and sevens**.
+  options:
+  - label: A
+    md: In good health
+  - label: B
+    md: In confusion
+    correct: true
+  - label: C
+    md: Working overtime
+  - label: D
+    md: Open all day
+  solution: |
+    **The picture:** Nothing is in its right number or place.
+
+    **The other options:** *In good health* is *fit as a fiddle*. *Open all day* is *round the clock*.
+- key: gsv-p-096
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom: Hobson's choice
+  options:
+  - label: A
+    md: No real choice
+    correct: true
+  - label: B
+    md: A wise choice
+  - label: C
+    md: A difficult choice between two
+  - label: D
+    md: The first choice
+  solution: |
+    **The picture:** The horse nearest the door, or no horse.
+
+    **The other options:** *A choice between two bad things* is *between the devil and the deep sea*. With Hobson there is only one thing on offer.
+- key: gsv-p-097
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The news of the transfer came like **a bolt from the blue**.
+  options:
+  - label: A
+    md: A welcome gift
+  - label: B
+    md: A slow change
+  - label: C
+    md: A sudden shock
+    correct: true
+  - label: D
+    md: A stormy night
+  solution: |
+    **The picture:** A bolt of lightning from a clear blue sky.
+
+    **The other options:** *A stormy night* is literal. The point is that nobody expected it.
+- key: gsv-p-098
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The leaders signed the paper, but **the rank and file** were unhappy.
+  options:
+  - label: A
+    md: The officers
+  - label: B
+    md: The office papers
+  - label: C
+    md: The queue at the gate
+  - label: D
+    md: The ordinary members
+    correct: true
+  solution: |
+    **The picture:** Soldiers stand in ranks and files; the officers stand outside.
+
+    **The other options:** *Office papers* comes from the other meaning of *file*. *Leaders ... but* in the sentence also points to the ordinary members.
+- key: gsv-p-099
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom: To nail one's colours to the mast
+  options:
+  - label: A
+    md: To paint a ship
+  - label: B
+    md: To refuse to give in
+    correct: true
+  - label: C
+    md: To hide one's opinion
+  - label: D
+    md: To decorate a house
+  solution: |
+    **The picture:** The ship's flag is nailed, so it cannot come down to surrender.
+
+    **The other options:** *To hide one's opinion* is nearly the opposite.
+- key: gsv-p-100
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom: To take to heart
+  options:
+  - label: A
+    md: To like very much
+  - label: B
+    md: To learn by heart
+  - label: C
+    md: To be deeply hurt by
+    correct: true
+  - label: D
+    md: To fall in love
+  solution: |
+    **The picture:** The words go in and stay there.
+
+    **The other options:** The options play on *heart* = love and *by heart* = memory.
+- key: gsv-p-101
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom: To turn over a new leaf
+  options:
+  - label: A
+    md: To change for the better
+    correct: true
+  - label: B
+    md: To start a garden
+  - label: C
+    md: To read a book
+  - label: D
+    md: To keep a secret
+  solution: |
+    **The picture:** *Leaf* = page: the spoilt page is turned and a clean one begins.
+
+    **The other options:** *Garden* and *book* are literal.
+- key: gsv-p-102
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom: To save one's face
+  options:
+  - label: A
+    md: To wash carefully
+  - label: B
+    md: To look young
+  - label: C
+    md: To escape disgrace
+    correct: true
+  - label: D
+    md: To tell the truth
+  solution: |
+    **The picture:** Your *face* is your honour before others.
+
+    **The other options:** *To wash* and *to look young* are literal.
+- key: gsv-p-103
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The two families have had **bad blood** between them for years.
+  options:
+  - label: A
+    md: A disease
+  - label: B
+    md: A marriage
+  - label: C
+    md: A debt
+  - label: D
+    md: Ill feeling
+    correct: true
+  solution: |
+    **The picture:** An old bitter feeling between two sides.
+
+    **The other options:** *A disease* is literal.
+- key: gsv-p-104
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The court let him **off the hook**.
+  options:
+  - label: A
+    md: Punished him
+  - label: B
+    md: Freed him from trouble
+    correct: true
+  - label: C
+    md: Caught him
+  - label: D
+    md: Called him by phone
+  solution: |
+    **The picture:** The fish slips off the hook and swims away.
+
+    **The other options:** *Caught him* is the opposite: that is being *on* the hook.
+- key: gsv-p-105
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    He loves music, but his father put him in charge of the accounts. He is ____ there.
+  options:
+  - label: A
+    md: the tip of the iceberg
+  - label: B
+    md: a square peg in a round hole
+    correct: true
+  - label: C
+    md: a bolt from the blue
+  - label: D
+    md: the rank and file
+  solution: |
+    **The picture:** Nothing is wrong with the peg; it is only in the wrong hole.
+
+    **The other options:** *tip of the iceberg* = small visible part, *bolt from the blue* = sudden shock, *rank and file* = ordinary members.
+- key: gsv-p-106
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    Ask her any train time and she tells you without looking. She has the timetable ____.
+  options:
+  - label: A
+    md: at her fingertips
+    correct: true
+  - label: B
+    md: at sixes and sevens
+  - label: C
+    md: off the hook
+  - label: D
+    md: for good
+  solution: |
+    **The picture:** So near that she only has to touch it.
+
+    **The other options:** *at sixes and sevens* would mean the timetable is in confusion.
+- key: gsv-p-107
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    He came to praise the team, but he only **blew his own trumpet**.
+  options:
+  - label: A
+    md: Played music
+  - label: B
+    md: Shouted at them
+  - label: C
+    md: Praised himself
+    correct: true
+  - label: D
+    md: Left early
+  solution: |
+    **The picture:** A king has men to blow trumpets for him; this man blows his own.
+
+    **The other options:** *Played music* is literal.
+- key: gsv-p-108
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    The shy scientist did all the work, but she never liked to be ____.
+  options:
+  - label: A
+    md: round the clock
+  - label: B
+    md: in the limelight
+    correct: true
+  - label: C
+    md: in a round hole
+  - label: D
+    md: out of the bag
+  solution: |
+    **The picture:** The glowing lime threw its light on the main actor: public attention.
+
+    **The other options:** *Shy* in the sentence points to what she avoids: being looked at by everybody.
+- key: gsv-p-109
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The new engineer **calls a spade a spade**.
+  options:
+  - label: A
+    md: He knows his tools
+  - label: B
+    md: He digs well
+  - label: C
+    md: He repeats himself
+  - label: D
+    md: He speaks frankly
+    correct: true
+  solution: |
+    **The picture:** No sweet name for a plain thing.
+
+    **The other options:** *Knows his tools* and *digs well* are literal.
+- key: gsv-p-110
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    He had pushed his partner out of the firm. At the farewell he wiped his eyes. Everyone knew these were ____.
+  options:
+  - label: A
+    md: crocodile tears
+    correct: true
+  - label: B
+    md: bad blood
+  - label: C
+    md: his own trumpet
+  - label: D
+    md: silver linings
+  solution: |
+    **The picture:** The crocodile weeps while it eats you: false tears.
+
+    **The other options:** *bad blood* is ill feeling between two sides; it does not run from the eyes.
+- key: gsv-p-111
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    If she takes the transfer, she leaves her sick mother. If she refuses, she loses the job. She is ____.
+  options:
+  - label: A
+    md: on the tip of the iceberg
+  - label: B
+    md: in the limelight
+  - label: C
+    md: between the devil and the deep sea
+    correct: true
+  - label: D
+    md: as fit as a fiddle
+  solution: |
+    **The picture:** Left, the devil; right, the water: both ways are bad.
+
+    **The other options:** Do not mix it with *Hobson's choice*. There, only **one** thing is on offer; here there are two, both bad.
+- key: gsv-p-112
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    His letter says he is happy in the hostel, but his mother **read between the lines**.
+  options:
+  - label: A
+    md: Read it slowly
+  - label: B
+    md: Found the hidden meaning
+    correct: true
+  - label: C
+    md: Found the spelling mistakes
+  - label: D
+    md: Read only half of it
+  solution: |
+    **The picture:** The black lines say one thing; the white space says the rest.
+
+    **The other options:** *Slowly* and *half of it* are about the act of reading, not the meaning found.
+- key: gsv-p-113
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom: To wear one's heart on one's sleeve
+  options:
+  - label: A
+    md: To dress well
+  - label: B
+    md: To be brave
+  - label: C
+    md: To be hurt by someone
+  - label: D
+    md: To show one's feelings openly
+    correct: true
+  solution: |
+    **The picture:** The heart is outside the shirt, where all can see it.
+
+    **The other options:** *To be hurt by someone's words* is close to *to take to heart*: there the words go **in**; here the feeling comes **out**.
+- key: gsv-p-114
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    Tighten that loose terminal today, or next month you will replace the whole panel. ____.
+  options:
+  - label: A
+    md: Every cloud has a silver lining
+  - label: B
+    md: The cat is out of the bag
+  - label: C
+    md: A stitch in time saves nine
+    correct: true
+  - label: D
+    md: It costs an arm and a leg
+  solution: |
+    **The picture:** One small stitch now, or nine when the tear has grown.
+
+    **The other options:** The panel may indeed cost *an arm and a leg*, but the advice in the sentence is to **repair early**.
+- key: gsv-p-115
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The hospital bill **cost us an arm and a leg**.
+  options:
+  - label: A
+    md: Was very expensive
+    correct: true
+  - label: B
+    md: Was for an operation on the arm
+  - label: C
+    md: Was paid in two parts
+  - label: D
+    md: Was wrong
+  solution: |
+    **The picture:** The price is part of your body.
+
+    **The other options:** The hospital in the sentence is there to pull you to the literal meaning.
+- key: gsv-p-116
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    He missed the bus, and so he met the friend who later gave him a job. ____.
+  options:
+  - label: A
+    md: A stitch in time saves nine
+  - label: B
+    md: Every cloud has a silver lining
+    correct: true
+  - label: C
+    md: He lost his marbles
+  - label: D
+    md: He called a spade a spade
+  solution: |
+    **The picture:** The edge of the dark cloud shines: some good hides in the trouble.
+
+    **The other options:** Nothing was repaired early here, so it is not the *stitch in time*.
+- key: gsv-p-117
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    She cycles to the office: she saves the bus fare and gets her exercise. She ____.
+  options:
+  - label: A
+    md: burns her fingers
+  - label: B
+    md: turns over a new leaf
+  - label: C
+    md: reads between the lines
+  - label: D
+    md: kills two birds with one stone
+    correct: true
+  solution: |
+    **The picture:** One effort, two results.
+
+    **The other options:** Count the results in the sentence: fare saved, exercise done.
+- key: gsv-p-118
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    The three fake bills are only **the tip of the iceberg**.
+  options:
+  - label: A
+    md: The coldest part
+  - label: B
+    md: The best proof
+  - label: C
+    md: A small visible part of a big problem
+    correct: true
+  - label: D
+    md: The last of many
+  solution: |
+    **The picture:** The small top is above the water; the great mass is below it.
+
+    **The other options:** *Only* in the sentence tells you that much more is hidden.
+- key: gsv-p-119
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    We had planned a surprise party, but the little brother told her everything. ____.
+  options:
+  - label: A
+    md: The cat is out of the bag
+    correct: true
+  - label: B
+    md: It was a bolt from the blue
+  - label: C
+    md: We killed two birds with one stone
+  - label: D
+    md: He nailed his colours to the mast
+  solution: |
+    **The picture:** Once the cat jumps out, you cannot hide it again.
+
+    **The other options:** A *bolt from the blue* is a shock to the person; here the point is that the **secret** is known.
+- key: gsv-p-120
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    After the storm the linemen worked **round the clock**.
+  options:
+  - label: A
+    md: Slowly
+  - label: B
+    md: Day and night
+    correct: true
+  - label: C
+    md: In a circle
+  - label: D
+    md: Only in office hours
+  solution: |
+    **The picture:** The hand goes all the way round and does not stop.
+
+    **The other options:** *In a circle* is literal. *Only in office hours* is the opposite.
+- key: gsv-p-121
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: |
+    Which saying fits?
+
+    My grandfather is eighty, but he walks five kilometres every morning. He is ____.
+  options:
+  - label: A
+    md: at sixes and sevens
+  - label: B
+    md: a square peg in a round hole
+  - label: C
+    md: off the hook
+  - label: D
+    md: as fit as a fiddle
+    correct: true
+  solution: |
+    **The picture:** In very good health.
+
+    **The other options:** *off the hook* = free from trouble or blame; no blame is spoken of here.
+- key: gsv-p-122
+  topic: gs-en-saying-stories
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: |
+    Choose the correct meaning of the idiom in bold:
+
+    You lent him money again? Have you **lost your marbles**?
+  options:
+  - label: A
+    md: Lost a game
+  - label: B
+    md: Lost your purse
+  - label: C
+    md: Gone mad
+    correct: true
+  - label: D
+    md: Become poor
+  solution: |
+    **The picture:** Not the glass ones: the sense in your head.
+
+    **The other options:** *Lost a game* is literal. The money in the sentence pulls you to *purse* and *poor*.
