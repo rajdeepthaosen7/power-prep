@@ -161,6 +161,14 @@ save("q-apdcl2023-65", svg(
     plot([pts], xmax=13, ymin=-5, ymax=60, w=380, h=155, xlabel="t (s)", ylabel="i (A)",
          xticks=[(4, "4"), (8, "8"), (12, "12")], yticks=[(50, "50")], guides=[((0, 50), (12, 50))])))
 
+# FOREST 2025 Q8 and EIPED 2024 Q35: sawtooth 0 -> 9 A in 3 s, repeating (one file each: a figure belongs to one question)
+pts = [(0, 0), (3, 9), (3, 0), (6, 9), (6, 0), (9, 9), (9, 0), (12, 9), (12, 0)]
+for name in ("q-forest2025-8", "q-eiped2024-35"):
+    save(name, svg(
+        380, 165,
+        plot([pts], xmax=13, ymin=-1, ymax=11, w=380, h=155, xlabel="t (s)", ylabel="i (A)",
+             xticks=[(3, "3"), (6, "6"), (9, "9"), (12, "12")], yticks=[(9, "9")], guides=[((0, 9), (12, 9))])))
+
 
 # =====================================================================================
 # Concept figures added in the Dec 2026 rewrite (colour carries meaning; lines/text currentColor)
