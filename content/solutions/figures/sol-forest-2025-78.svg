@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<line x1="110.0" y1="100.0" x2="306.0" y2="100.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="315.0,100.0 306.0,104.0 306.0,96.0" fill="#8a8f98"/>
+<line x1="210.0" y1="190.0" x2="210.0" y2="19.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="210.0,10.0 214.1,19.0 205.9,19.0" fill="#8a8f98"/>
+<circle cx="210.0" cy="100.0" r="70.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="280.0" cy="100.0" r="5.5" fill="#e5484d"/>
+<circle cx="259.5" cy="50.5" r="5.5" fill="#e5484d"/>
+<circle cx="210.0" cy="30.0" r="5.5" fill="#e5484d"/>
+<circle cx="160.5" cy="50.5" r="5.5" fill="#e5484d"/>
+<circle cx="140.0" cy="100.0" r="5.5" fill="#e5484d"/>
+<circle cx="160.5" cy="149.5" r="5.5" fill="#e5484d"/>
+<circle cx="210.0" cy="170.0" r="5.5" fill="#e5484d"/>
+<circle cx="259.5" cy="149.5" r="5.5" fill="#e5484d"/>
+<text x="292.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">k = 0</text>
+<text x="270.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">k = 1</text>
+<text x="120.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">z-plane</text>
+<text x="240.0" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">radius 1</text>
+</svg>

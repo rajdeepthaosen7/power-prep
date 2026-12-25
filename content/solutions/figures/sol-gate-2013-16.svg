@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<polyline points="20.0,75.0 80.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="80.0" cy="75.0" r="4" fill="currentColor"/>
+<line x1="80.0" y1="75.0" x2="118.0" y2="42.0" stroke="#2f6bff" stroke-width="3"/>
+<circle cx="122.0" cy="40.0" r="4" fill="currentColor"/>
+<circle cx="122.0" cy="110.0" r="4" fill="currentColor"/>
+<polyline points="122.0,40.0 250.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="122.0,110.0 250.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="250.0" cy="40.0" r="4" fill="currentColor"/>
+<circle cx="250.0" cy="110.0" r="4" fill="currentColor"/>
+<line x1="292.0" y1="75.0" x2="254.0" y2="108.0" stroke="#e5484d" stroke-width="3"/>
+<circle cx="292.0" cy="75.0" r="4" fill="currentColor"/>
+<polyline points="292.0,75.0 340.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="356.0" cy="75.0" r="16.0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.18"/>
+<text x="356.0" y="75.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">×</text>
+<polyline points="372.0,75.0 410.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="80.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">below</text>
+<text x="300.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">above</text>
+<text x="356.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off</text>
+<text x="215.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">move either one: the path closes and the lamp lights</text>
+</svg>

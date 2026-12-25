@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 205">
+<line x1="60.0" y1="95.0" x2="330.0" y2="95.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="260.0" y1="95.0" x2="224.0" y2="95.0" stroke="#2f6bff" stroke-width="3"/><polygon points="215.0,95.0 224.0,91.0 224.0,99.0" fill="#2f6bff"/>
+<line x1="60.0" y1="165.0" x2="330.0" y2="165.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="260.0" y1="165.0" x2="224.0" y2="165.0" stroke="#2f6bff" stroke-width="3"/><polygon points="215.0,165.0 224.0,160.9 224.0,169.1" fill="#2f6bff"/>
+<text x="290.0" y="82.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I</text>
+<text x="290.0" y="152.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I</text>
+<circle cx="140.0" cy="60.0" r="5" fill="#e5484d"/>
+<line x1="140.0" y1="60.0" x2="140.0" y2="95.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="132.0" y="78.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">L/2</text>
+<line x1="165.0" y1="60.0" x2="165.0" y2="165.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="173.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3L/2</text>
+<line x1="140.0" y1="60.0" x2="165.0" y2="60.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="140.0" y="36.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">both fields go into the page</text>
+<text x="340.0" y="95.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">y = L/2</text>
+<text x="340.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">y = −L/2</text>
+</svg>

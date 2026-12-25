@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<rect x="60" y="18" width="300" height="34" rx="2" fill="#e5484d" fill-opacity="0.14" stroke="#e5484d" stroke-width="1.8"/>
+<text x="210.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one pole of the field, moving to the right</text>
+<circle cx="80.0" cy="85.0" r="13.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="80.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<circle cx="123.0" cy="85.0" r="13.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="123.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2</text>
+<circle cx="166.0" cy="85.0" r="13.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="166.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">3</text>
+<circle cx="209.0" cy="85.0" r="13.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="209.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">4</text>
+<circle cx="252.0" cy="85.0" r="13.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="252.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">5</text>
+<circle cx="295.0" cy="85.0" r="13.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="295.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">6</text>
+<circle cx="338.0" cy="85.0" r="13.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="338.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">7</text>
+<text x="210.0" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bar 1 peaks first, then 2, then 3 ...: 7 different phases</text>
+<line x1="364.0" y1="35.0" x2="396.0" y2="35.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="405.0,35.0 396.0,39.0 396.0,30.9" fill="#e5484d"/>
+</svg>

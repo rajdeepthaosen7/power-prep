@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="40.0" y1="30.0" x2="300.0" y2="30.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="155.0" x2="300.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="28.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">300 V</text>
+<line x1="40.0" y1="30.0" x2="40.0" y2="78.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="106.0" x2="40.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="170.0,30.0 170.0,38.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="230.0,30.0 230.0,38.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,38.0 176.0,42.2 164.0,46.3 176.0,50.5 164.0,54.7 176.0,58.8 164.0,63.0 176.0,67.2 164.0,71.3 176.0,75.5 164.0,79.7 176.0,83.8 170.0,88.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="230.0,38.0 236.0,42.2 224.0,46.3 236.0,50.5 224.0,54.7 236.0,58.8 224.0,63.0 236.0,67.2 224.0,71.3 236.0,75.5 224.0,79.7 236.0,83.8 230.0,88.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,88.0 170.0,95.0 230.0,95.0 230.0,88.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,95.0 200.0,102.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,102.0 206.0,106.0 194.0,110.0 206.0,114.0 194.0,118.0 206.0,122.0 194.0,126.0 206.0,130.0 194.0,134.0 206.0,138.0 194.0,142.0 206.0,146.0 200.0,150.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,150.0 200.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="152.0" y="62.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R</text>
+<text x="248.0" y="62.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R</text>
+<text x="220.0" y="127.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">R</text>
+<text x="310.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">100 V</text>
+<text x="310.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">200 V</text>
+<text x="360.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="210.0" y="176.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">total: R/2 + R = 1.5R = 30 Ω</text>
+</svg>
