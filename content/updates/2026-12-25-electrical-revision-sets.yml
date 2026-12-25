@@ -1,0 +1,12 @@
+title: Electrical revision on the week plan, and mocks that bring old questions back
+lines:
+  - The week plan has nine sets of past electrical questions to solve, 141 in all, with the solution after each answer. At the weekend they come before the mock, and power systems comes on office nights. Four short sets of quick ones cover the chapters APSC rarely asks.
+  - From now on, an electrical mock is about 80 new questions, 10 that went wrong or were left blank before, and 10 that were right before. Half mocks have 40, 5 and 5.
+  - Two past questions are corrected. AE PHE 2024 Q39 now has the answer 4 rad/s, and an option of Electrical Inspector 2024 Q63 no longer carries the misprint of the paper.
+links:
+  - page: /plan
+    label: Week plan
+  - page: /tests
+    label: Mocks
+prs: [143]
+web_prs: [73]

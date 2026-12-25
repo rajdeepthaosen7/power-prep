@@ -63,8 +63,8 @@ class SameQuestionsTest {
 
     @Test
     void copiesOfAnElectricalQuestionBecomeOneCandidate() {
-        MockCandidate gate = new MockCandidate(664, "power-electronics", 7, 2012, false, 0, 3, 1, 2, 1, 80, false, true, null);
-        MockCandidate apsc = new MockCandidate(5536, "power-electronics", 7, null, false, 1, 3, 1, 2, 1, 80, false, true, null);
+        MockCandidate gate = new MockCandidate(664, "power-electronics", 7, 2012, false, 0, 3, 1, 2, 1, 80, false, true, true, false, T0);
+        MockCandidate apsc = new MockCandidate(5536, "power-electronics", 7, null, false, 1, 3, 1, 2, 1, 80, false, true, true, null, null);
         SameQuestions same = new SameQuestions(List.of(new Text(664, false, LATCH, "5\n2", "2", false, T0), t(5536, true, LATCH, "2\n5", "2")));
         List<MockCandidate> one = MockCandidate.onePerQuestion(List.of(gate, apsc), same);
         assertEquals(1, one.size());

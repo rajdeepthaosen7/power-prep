@@ -4661,7 +4661,9 @@ $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
 1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
 2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
 3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
-4. Sum: $2z\cos z^2$. The paper prints option (A) as "$22\cos z^2$", a misprint of $2z\cos z^2$, so **(A)**.
+4. Sum: $2z\cos z^2$. That is **(A)**.
+
+The printed paper has "$22\cos z^2$" in option (A). It is a misprint of $2z\cos z^2$, so it is corrected here.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is'), stem_md = 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is
@@ -4671,13 +4673,15 @@ $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
 1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
 2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
 3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
-4. Sum: $2z\cos z^2$. The paper prints option (A) as "$22\cos z^2$", a misprint of $2z\cos z^2$, so **(A)**.
+4. Sum: $2z\cos z^2$. That is **(A)**.
+
+The printed paper has "$22\cos z^2$" in option (A). It is a misprint of $2z\cos z^2$, so it is corrected here.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$22\cos z^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2z\cos z^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sin xy + 2z\cos z^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x\sin xy - \cos z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sin xy$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;

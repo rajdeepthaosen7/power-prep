@@ -3,7 +3,7 @@ package com.rajdeep.powerprep.mockreport;
 /** The kinds of mock on the portal, told apart by test kind and code. {@code fullLength}: counts as a full mock. */
 public enum MockGroup {
     FULL_PAPER_1("Paper I full mock (Electrical)", true,
-        "Made new on every press: 100 electrical questions, 120 minutes. It is set as an APSC examiner would: only short past questions on topics the APSC papers have asked, in the subject, source and level mix of APGCL 2023, untried ones first. A try of 120 questions was made on 25 December 2026 and also has 20 General Studies ones in its score; the result page gives its electrical part alone. It is one mock you can take again and again, so a plain count of ready tests misses it."),
+        "Made new on every press: 100 electrical questions, 120 minutes. It is set as an APSC examiner would: only short past questions on topics the APSC papers have asked, in the subject, source and level mix of APGCL 2023: about 80 new ones, 10 that went wrong or were left blank before and 10 that were right before. A try of 120 questions was made on 25 December 2026 and also has 20 General Studies ones in its score; the result page gives its electrical part alone. It is one mock you can take again and again, so a plain count of ready tests misses it."),
     HALF_PAPER_1("Paper I half mock (Electrical)", false,
         "The same mock at half size, for office days: 50 electrical questions, 60 minutes, new on every press. Not counted as a full mock."),
     FULL_PAPER_2("Paper II full mocks (GS and English)", true,
@@ -12,6 +12,8 @@ public enum MockGroup {
         "Made new on every press, for 9 PM on office days: 50 questions, 60 minutes, the four parts of the APGCL paper in equal shares. The past emotional intelligence questions come back on purpose. Not counted as a full mock."),
     PAPER_2_PAST("Paper II past papers, 2023", false, "Real APSC papers. A paper with fewer than 100 questions here is incomplete. Not counted as full mocks."),
     ROUND("Mixed electrical rounds", false, "Short sets of all the electrical subjects mixed (the crash course and revision rounds). Not full length."),
+    REVISION("Electrical revision sets, APGCL week", false,
+        "Past questions of one weak subject at a time, set by the week plan before the electrical mocks. Solved untimed, with the full solution after each answer, so the score is not a mock score."),
     PAPER_2_TOPIC("Paper II single-topic sets", false, "One part of Paper II at a time. Not full length."),
     CHAPTER("Chapter mocks", false, "One chapter at a time: past questions, fresh questions, or both mixed."),
     OWN_SET("Sets made on press", false,
@@ -43,7 +45,8 @@ public enum MockGroup {
         return switch (kind) {
             case "CHAPTER", "TOPIC" -> CHAPTER;
             case "PYQ_PAPER" -> PAPER_2_PAST;
-            default -> code.startsWith("gs-model-") ? FULL_PAPER_2 : code.startsWith("crash-gs-") ? PAPER_2_TOPIC : ROUND;
+            default -> code.startsWith("gs-model-") ? FULL_PAPER_2 : code.startsWith("crash-gs-") ? PAPER_2_TOPIC
+                : code.startsWith("crash-week-") ? REVISION : ROUND;
         };
     }
 }

@@ -19,17 +19,19 @@
     md: the frequency of this oscillation must be $\dfrac{4}{\sqrt3}$ rad/s
   - label: B
     md: the frequency of this oscillation must be 4 rad/s
+    correct: true
   - label: C
     md: the frequency of this oscillation must be 4 or $\dfrac{4}{\sqrt3}$ rad/s
   - label: D
     md: such $K$ does not exist
-    correct: true
   solution: |
-    **Idea:** sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis.
+    **Idea:** a sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis. For $s^2 + bs + c = 0$ that means $b = 0$ and $c > 0$, and the frequency is $\sqrt c$.
 
     **Steps:**
     1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
-    2. Roots on the $j\omega$ axis need the $s$ term to vanish: $16 + K = 0$, so $K = -16$.
-    3. A loop gain $K > 0$ can never do that: every coefficient stays positive and the system is stable for all $K > 0$. So **no such $K$ exists (D)**.
+    2. The $s$ term must vanish: $16 + K = 0$, so $K = -16$.
+    3. Then $c = 64 + 3(-16) = 16$, so $s^2 + 16 = 0$ and $\omega = 4$ rad/s. **Answer: (B).**
 
-    **Trap:** forcing $K = -16$ gives $s^2 + 16 = 0$, $\omega = 4$ rad/s (B), but that is positive feedback, not the system asked about.
+    **Trap:** for every positive $K$ all the coefficients stay positive, so the loop is stable and never oscillates. That is why some books mark (D). But the question does not say that $K$ is positive, and $K = -16$ does give the oscillation.
+
+    APSC took this question from GATE EE 2007 (Q38), word for word. We found no official key for either paper, so the answer is our own working.

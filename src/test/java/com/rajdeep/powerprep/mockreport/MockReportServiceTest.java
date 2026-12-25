@@ -43,6 +43,7 @@ class MockReportServiceTest {
         assertEquals(MockGroup.FULL_PAPER_2, MockGroup.of("MOCK", "gs-model-apgcl", false));
         assertEquals(MockGroup.PAPER_2_TOPIC, MockGroup.of("MOCK", "crash-gs-ei", false));
         assertEquals(MockGroup.ROUND, MockGroup.of("MOCK", "crash-r1-m1", false));
+        assertEquals(MockGroup.REVISION, MockGroup.of("MOCK", "crash-week-measurements", false));
         assertEquals(MockGroup.PAPER_2_PAST, MockGroup.of("PYQ_PAPER", "gs-paper-apgcl-2023", false));
         assertEquals(MockGroup.CHAPTER, MockGroup.of("CHAPTER", "ec-ch1-mock-pyq", false));
         assertEquals(MockGroup.HALF_PAPER_1, MockGroup.of("PYQ_SET", "own:1:apgcl-half:aa", true));

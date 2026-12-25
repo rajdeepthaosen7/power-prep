@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.rajdeep.powerprep.studiedmock.ApgclMix.Cell;
 import com.rajdeep.powerprep.studiedmock.ApgclMix.Origin;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -19,11 +21,12 @@ import org.junit.jupiter.api.Test;
 
 class ApgclMockPickerTest {
     private static final int EACH = 30;
+    private static final Instant NOW = Instant.parse("2026-12-26T05:30:00Z");
 
     private static MockCandidate q(int id, String subject, int topic, Integer year, int level) {
         // even topics came in 5 APSC papers and 3 times in APGCL 2023; odd ones in 1 paper
         return new MockCandidate(id, subject, topic, year, false, year == null ? 1 : 0, topic % 2 == 0 ? 5 : 1, topic % 2 == 0 ? 3 : 0,
-            5, level, 120, false, true, null);
+            5, level, 120, false, true, true, null, null);
     }
 
     /** 30 questions of every level for every subject and source, spread over 10 topics a subject. */
@@ -41,7 +44,7 @@ class ApgclMockPickerTest {
 
     private static List<MockCandidate> pick(List<MockCandidate> pool, boolean half, long seed) {
         Map<Integer, MockCandidate> byId = pool.stream().collect(Collectors.toMap(MockCandidate::id, c -> c));
-        List<Integer> ids = ApgclMockPicker.pick(pool, SameQuestions.NONE, half, new Random(seed));
+        List<Integer> ids = ApgclMockPicker.pick(pool, SameQuestions.NONE, half, NOW, new Random(seed));
         assertEquals(ids.size(), new HashSet<>(ids).size(), "no question twice");
         return ids.stream().map(byId::get).toList();
     }
@@ -103,20 +106,71 @@ class ApgclMockPickerTest {
         assertTrue(mock.stream().allMatch(MockCandidate::likely));
     }
 
+    /** A third of the pool each: new, wrong {@code days} ago, right {@code days} ago (the smaller the id, the older). */
+    private static List<MockCandidate> thirds(int days) {
+        return pool(c -> c.id() % 3 == 0 ? c : seen(c, c.id() % 3 == 1, NOW.minus(Duration.ofDays(days)).plusSeconds(c.id())));
+    }
+
     @Test
-    void untriedFirstThenWrongLastTime() {
-        List<MockCandidate> mock = pick(pool(c -> c.id() % 2 == 0 ? answered(c, true) : c.id() % 4 == 1 ? answered(c, false) : c), false, 3);
+    void eightyNewTenWeakTenRight() {
+        for (boolean half : new boolean[] {false, true}) for (int seed = 0; seed < 8; seed++) {
+            List<MockCandidate> mock = pick(thirds(5), half, seed);
+            int part = half ? 2 : 1;
+            assertEquals(100 / part, mock.size());
+            assertEquals(80 / part, count(mock, MockCandidate::unseen));
+            assertEquals(10 / part, count(mock, c -> c.weak(NOW)));
+            assertEquals(10 / part, count(mock, c -> c.known(NOW)));
+        }
+        List<MockCandidate> mock = pick(thirds(5), false, 1);   // the mix of the paper stays
+        for (Cell cell : ApgclMix.CELLS)
+            assertEquals(cell.total(), count(mock, c -> c.subject().equals(cell.subject()) && c.origin() == cell.origin()), cell.toString());
+        assertTrue(mock.stream().filter(c -> !c.unseen()).collect(Collectors.groupingBy(MockCandidate::subject, Collectors.counting()))
+            .entrySet().stream().allMatch(e -> e.getValue() <= Math.ceil(0.35 * sum(ApgclMix.CELLS, c -> c.subject().equals(e.getKey()) ? c.total() : 0))));
+    }
+
+    @Test
+    void theOldestRightOnesComeBackFirst() {
+        List<MockCandidate> pool = pool(c -> c.id() % 2 == 0 ? c : seen(c, true, NOW.minus(Duration.ofDays(c.id() % 4 == 1 ? 20 : 3))));
+        assertEquals(10, count(pick(pool, false, 6), c -> !c.unseen() && c.lastAt().isBefore(NOW.minus(Duration.ofDays(19)))));
+    }
+
+    @Test
+    void newOnesFillInWhenNothingIsADayOld() {
+        assertEquals(100, count(pick(pool(c -> c), false, 3), MockCandidate::unseen));
+        assertEquals(100, count(pick(thirds(0), false, 3), MockCandidate::unseen));   // all seen today
+    }
+
+    @Test
+    void nothingNewLeft() {
+        List<MockCandidate> mock = pick(pool(c -> seen(c, c.id() % 2 == 0, NOW.minus(Duration.ofDays(3)))), false, 3);
         assertEquals(100, mock.size());
-        assertEquals(0, count(mock, c -> Boolean.TRUE.equals(c.lastCorrect())));
+        assertTrue(count(mock, c -> c.weak(NOW)) > 85, "the weak ones fill the empty places");
+    }
+
+    @Test
+    void oneMarkAndApscQuestionsBeforeOtherNewOnes() {
+        assertEquals(100, count(pick(pool(c -> c.id() % 2 == 0 ? c : twoMarks(c)), false, 3), MockCandidate::oneMark));
         MockCandidate c = q(1, "power-systems", 2, 1998, 1);
-        assertTrue(ApgclMockPicker.rank(c, 1) < ApgclMockPicker.rank(answered(c, false), 1));
-        assertTrue(ApgclMockPicker.rank(answered(c, false), 1) < ApgclMockPicker.rank(c, 2));
+        assertTrue(ApgclMockPicker.rank(twoMarks(c), 1) < ApgclMockPicker.rank(c, 2));
+        assertTrue(ApgclMockPicker.rank(c, 2) < ApgclMockPicker.rank(seen(c, false, NOW), 1));
+    }
+
+    @Test
+    void copiesShareTheLatestTry() {
+        MockCandidate a = seen(q(1, "power-systems", 2, 1998, 1), true, NOW.minus(Duration.ofDays(9))), b = seen(q(2, "power-systems", 2, null, 1), false, NOW.minus(Duration.ofDays(2)));
+        SameQuestions same = new SameQuestions(List.of(
+            new SameQuestions.Text(1, false, "The skin effect in a long round conductor depends on supply frequency", "yes\nno", "yes", null, null),
+            new SameQuestions.Text(2, true, "The skin effect in a long round conductor depends on supply frequency", "yes\nno", "yes", null, null)));
+        List<MockCandidate> one = MockCandidate.onePerQuestion(List.of(a, b), same);
+        assertEquals(1, one.size());
+        assertEquals(2, one.getFirst().id());
+        assertTrue(one.getFirst().weak(NOW));
     }
 
     @Test
     void keepsTheLimitsOfAnApscPaper() {
         List<MockCandidate> mock = pick(pool(c -> new MockCandidate(c.id(), c.subject(), c.topicId(), c.gateYear(), c.id() % 7 == 0,
-            c.otherApsc(), c.topicPapers(), c.topicApgcl(), 2, c.difficulty(), 120, c.id() % 3 == 0, true, null)), false, 5);
+            c.otherApsc(), c.topicPapers(), c.topicApgcl(), 2, c.difficulty(), 120, c.id() % 3 == 0, true, true, null, null)), false, 5);
         assertTrue(count(mock, MockCandidate::apgcl2023) <= ApgclMockPicker.MAX_FROM_APGCL_2023);
         assertTrue(count(mock, MockCandidate::figure) <= ApgclMockPicker.MAX_WITH_FIGURE);
         assertTrue(mock.stream().collect(Collectors.groupingBy(MockCandidate::topicId, Collectors.counting())).values().stream().allMatch(n -> n <= 2));
@@ -133,13 +187,18 @@ class ApgclMockPickerTest {
         assertTrue(often > 2 * once, often + " and " + once);
     }
 
-    private static MockCandidate answered(MockCandidate c, boolean right) {
+    private static MockCandidate seen(MockCandidate c, boolean right, Instant at) {
         return new MockCandidate(c.id(), c.subject(), c.topicId(), c.gateYear(), c.apgcl2023(), c.otherApsc(), c.topicPapers(), c.topicApgcl(),
-            c.topicMost(), c.difficulty(), c.stemLength(), c.figure(), c.fourOptions(), right);
+            c.topicMost(), c.difficulty(), c.stemLength(), c.figure(), c.fourOptions(), c.oneMark(), right, at);
+    }
+
+    private static MockCandidate twoMarks(MockCandidate c) {
+        return new MockCandidate(c.id(), c.subject(), c.topicId(), c.gateYear(), c.apgcl2023(), c.otherApsc(), c.topicPapers(), c.topicApgcl(),
+            c.topicMost(), c.difficulty(), c.stemLength(), c.figure(), c.fourOptions(), false, c.lastCorrect(), c.lastAt());
     }
 
     private static MockCandidate with(MockCandidate c, int topicPapers, int length, boolean fourOptions, int otherApsc) {
         return new MockCandidate(c.id(), c.subject(), c.topicId(), c.gateYear() == null ? 1998 : c.gateYear(), false, otherApsc, topicPapers, 0,
-            c.topicMost(), c.difficulty(), length, c.figure(), fourOptions, c.lastCorrect());
+            c.topicMost(), c.difficulty(), length, c.figure(), fourOptions, true, c.lastCorrect(), c.lastAt());
     }
 }

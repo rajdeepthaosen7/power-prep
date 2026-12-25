@@ -21187,34 +21187,38 @@ I: Overdamped; II: Critically damped; III: Underdamped
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
-', '**Idea:** sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis.
+', '**Idea:** a sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis. For $s^2 + bs + c = 0$ that means $b = 0$ and $c > 0$, and the frequency is $\sqrt c$.
 
 **Steps:**
 1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
-2. Roots on the $j\omega$ axis need the $s$ term to vanish: $16 + K = 0$, so $K = -16$.
-3. A loop gain $K > 0$ can never do that: every coefficient stays positive and the system is stable for all $K > 0$. So **no such $K$ exists (D)**.
+2. The $s$ term must vanish: $16 + K = 0$, so $K = -16$.
+3. Then $c = 64 + 3(-16) = 16$, so $s^2 + 16 = 0$ and $\omega = 4$ rad/s. **Answer: (B).**
 
-**Trap:** forcing $K = -16$ gives $s^2 + 16 = 0$, $\omega = 4$ rad/s (B), but that is positive feedback, not the system asked about.
+**Trap:** for every positive $K$ all the coefficients stay positive, so the loop is stable and never oscillates. That is why some books mark (D). But the question does not say that $K$ is positive, and $K = -16$ does give the oscillation.
+
+APSC took this question from GATE EE 2007 (Q38), word for word. We found no official key for either paper, so the answer is our own working.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...'), stem_md = 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
-', solution_md = '**Idea:** sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis.
+', solution_md = '**Idea:** a sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis. For $s^2 + bs + c = 0$ that means $b = 0$ and $c > 0$, and the frequency is $\sqrt c$.
 
 **Steps:**
 1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
-2. Roots on the $j\omega$ axis need the $s$ term to vanish: $16 + K = 0$, so $K = -16$.
-3. A loop gain $K > 0$ can never do that: every coefficient stays positive and the system is stable for all $K > 0$. So **no such $K$ exists (D)**.
+2. The $s$ term must vanish: $16 + K = 0$, so $K = -16$.
+3. Then $c = 64 + 3(-16) = 16$, so $s^2 + 16 = 0$ and $\omega = 4$ rad/s. **Answer: (B).**
 
-**Trap:** forcing $K = -16$ gives $s^2 + 16 = 0$, $\omega = 4$ rad/s (B), but that is positive feedback, not the system asked about.
+**Trap:** for every positive $K$ all the coefficients stay positive, so the loop is stable and never oscillates. That is why some books mark (D). But the question does not say that $K$ is positive, and $K = -16$ does give the oscillation.
+
+APSC took this question from GATE EE 2007 (Q38), word for word. We found no official key for either paper, so the answer is our own working.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the frequency of this oscillation must be $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the frequency of this oscillation must be 4 rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the frequency of this oscillation must be 4 rad/s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the frequency of this oscillation must be 4 or $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'such $K$ does not exist', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'such $K$ does not exist', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
