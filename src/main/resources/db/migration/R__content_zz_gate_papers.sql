@@ -2581,23 +2581,87 @@ capacitor C behaves like
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If a two-port network is passive, then we have, with the usual notation, the following relationship', 'If a two-port network is passive, then we have, with the usual notation, the following relationship
-', '**Idea used:** a passive (linear, bilateral) network is reciprocal.
+', '**Answer: (B) $h_{12} = -h_{21}$.**
 
-1. Reciprocity in each parameter set: $z_{12} = z_{21}$, $y_{12} = y_{21}$, $h_{12} = -h_{21}$, $AD - BC = 1$.
+### The idea
+A **passive** network has no source inside: only resistors, coils, capacitors, transformers. Such a network has a beautiful property, **reciprocity**: it does not matter from which side you look. If 10 V at the left makes 2 A at the right, then 10 V at the right makes 2 A at the left.
 
-**Trap:** (D) looks like the ABCD condition, but written with h-parameters it is wrong. (The answer list in our copy says (D).)
+This one property gives one condition between the four parameters of a two-port. In the $h$-parameters it is written with a minus sign.
 
-**Answer: (B).**
+### Where the minus comes from
+The $h$-parameters are defined by
+
+$$V_1 = h_{11}I_1 + h_{12}V_2$$
+$$I_2 = h_{21}I_1 + h_{22}V_2$$
+
+See it on the simplest example, a transformer with the ratio $n = \dfrac{V_1}{V_2}$:
+
+![An ideal transformer shows the minus sign](fig:sol-gate1994-q1-3)
+
+1. Voltage: $V_1 = nV_2$. So $h_{12} = n$.
+2. Current: power in = power out. If $I_1$ flows in at the left, the current $nI_1$ flows **out** at the right. But $I_2$ is counted **into** the port. So $I_2 = -nI_1$, and $h_{21} = -n$.
+3. So $h_{12} = -h_{21}$ ✓
+
+```formula
+$Z_{12} = Z_{21}, \quad Y_{12} = Y_{21}$
+
+$h_{12} = -h_{21}$
+
+$AD - BC = 1$
+```
+
+Option **(B)**.
+
+### Why not the others
+- **(D) $h_{11}h_{22} - h_{12}h_{21} = 1$:** it looks like the rule $AD - BC = 1$, but that rule is for $ABCD$-parameters. For the transformer: $0 - n(-n) = n^2$, not 1. This is the trap. (Some old answer lists print (D) here. The transformer shows that it is wrong.)
+- **(A) $h_{12} = h_{21}$:** the minus is missing. That form is for $Z$ and $Y$.
+- **(C) $h_{11} = h_{22}$:** one is in ohms, the other in siemens. They cannot be equal.
+
+```remember
+$h$ mixes voltage and current → **minus** sign. $Z$ and $Y$ do not mix → plain equal.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q1.3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If a two-port network is passive, then we have, with the usual notation, the following relationship'), stem_md = 'If a two-port network is passive, then we have, with the usual notation, the following relationship
-', solution_md = '**Idea used:** a passive (linear, bilateral) network is reciprocal.
+', solution_md = '**Answer: (B) $h_{12} = -h_{21}$.**
 
-1. Reciprocity in each parameter set: $z_{12} = z_{21}$, $y_{12} = y_{21}$, $h_{12} = -h_{21}$, $AD - BC = 1$.
+### The idea
+A **passive** network has no source inside: only resistors, coils, capacitors, transformers. Such a network has a beautiful property, **reciprocity**: it does not matter from which side you look. If 10 V at the left makes 2 A at the right, then 10 V at the right makes 2 A at the left.
 
-**Trap:** (D) looks like the ABCD condition, but written with h-parameters it is wrong. (The answer list in our copy says (D).)
+This one property gives one condition between the four parameters of a two-port. In the $h$-parameters it is written with a minus sign.
 
-**Answer: (B).**
+### Where the minus comes from
+The $h$-parameters are defined by
+
+$$V_1 = h_{11}I_1 + h_{12}V_2$$
+$$I_2 = h_{21}I_1 + h_{22}V_2$$
+
+See it on the simplest example, a transformer with the ratio $n = \dfrac{V_1}{V_2}$:
+
+![An ideal transformer shows the minus sign](fig:sol-gate1994-q1-3)
+
+1. Voltage: $V_1 = nV_2$. So $h_{12} = n$.
+2. Current: power in = power out. If $I_1$ flows in at the left, the current $nI_1$ flows **out** at the right. But $I_2$ is counted **into** the port. So $I_2 = -nI_1$, and $h_{21} = -n$.
+3. So $h_{12} = -h_{21}$ ✓
+
+```formula
+$Z_{12} = Z_{21}, \quad Y_{12} = Y_{21}$
+
+$h_{12} = -h_{21}$
+
+$AD - BC = 1$
+```
+
+Option **(B)**.
+
+### Why not the others
+- **(D) $h_{11}h_{22} - h_{12}h_{21} = 1$:** it looks like the rule $AD - BC = 1$, but that rule is for $ABCD$-parameters. For the transformer: $0 - n(-n) = n^2$, not 1. This is the trap. (Some old answer lists print (D) here. The transformer shows that it is wrong.)
+- **(A) $h_{12} = h_{21}$:** the minus is missing. That form is for $Z$ and $Y$.
+- **(C) $h_{11} = h_{22}$:** one is in ohms, the other in siemens. They cannot be equal.
+
+```remember
+$h$ mixes voltage and current → **minus** sign. $Z$ and $Y$ do not mix → plain equal.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q1.3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '1.3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -2607,6 +2671,25 @@ capacitor C behaves like
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$h_{11} = h_{22}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$h_{11}h_{22} - h_{12}h_{21} = 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1994-q1-3', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<path d="M 200.0 40.0 a 7.0 7.0 0 0 1 0 14.0 a 7.0 7.0 0 0 1 0 14.0 a 7.0 7.0 0 0 1 0 14.0 a 7.0 7.0 0 0 1 0 14.0 a 7.0 7.0 0 0 1 0 14.0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<path d="M 240.0 40.0 a 7.0 7.0 0 0 1 0 14.0 a 7.0 7.0 0 0 1 0 14.0 a 7.0 7.0 0 0 1 0 14.0 a 7.0 7.0 0 0 1 0 14.0 a 7.0 7.0 0 0 1 0 14.0 " stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="217.0" y1="38.0" x2="217.0" y2="112.0" stroke="currentColor" stroke-width="2"/>
+<line x1="223.0" y1="38.0" x2="223.0" y2="112.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="40.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="110.0" x2="200.0" y2="110.0" stroke="currentColor" stroke-width="2"/>
+<line x1="240.0" y1="40.0" x2="360.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<line x1="240.0" y1="110.0" x2="360.0" y2="110.0" stroke="currentColor" stroke-width="2"/>
+<line x1="100.0" y1="40.0" x2="141.0" y2="40.0" stroke="#2f6bff" stroke-width="2.8"/><polygon points="150.0,40.0 141.0,44.0 141.0,36.0" fill="#2f6bff"/>
+<text x="125.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">I₁ goes in</text>
+<line x1="280.0" y1="40.0" x2="321.0" y2="40.0" stroke="#e5484d" stroke-width="2.8"/><polygon points="330.0,40.0 321.0,44.0 321.0,36.0" fill="#e5484d"/>
+<text x="315.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">n I₁ comes out</text>
+<text x="70.0" y="75.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">V₁ = nV₂</text>
+<text x="375.0" y="75.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">V₂</text>
+<text x="220.0" y="145.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I₂ is counted going in, so I₂ = −n I₁</text>
+<text x="220.0" y="167.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">h₁₂ = n and h₂₁ = −n</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q1.4';
   IF qid IS NULL THEN
@@ -16084,21 +16167,75 @@ Three values are worth keeping: $\zeta = 0.5$ → **16%**, $\zeta = 0.6$ → **9
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A passive 2-port network is in a steady state. Compared to its input, the steady state output can never offer', 'A passive 2-port network is in a steady state. Compared to its input, the steady state output can never offer
-', '**Idea used:** a passive network has no energy source inside it.
+', '**Answer: (C) greater power.**
 
-1. It can step voltage up (a transformer or a resonant circuit can), and it can change impedance.
-2. But it cannot **create** energy: output power ≤ input power.
+### The idea
+**Passive** means: no source of energy inside. Only resistors, coils, capacitors, transformers. Such a box can pass energy on, store it for a moment, or waste it as heat. It can **not make** any.
 
-**Answer: (C) greater power.**
+So whatever else it does, in the steady state:
+
+```formula
+$$P_{out} \le P_{in}$$
+(energy is never created)
+```
+
+It is like a pulley or a gear. A gear can give you more force or more speed, but never more **power**.
+
+![A passive box can change the shape of the power, not its amount](fig:sol-gate2001-q1-5)
+
+### This question: what is possible, what is not?
+- **(A) higher voltage:** possible ✓. A step-up transformer does it every day. The current becomes smaller in return.
+- **(B) lower impedance:** possible ✓. A transformer also changes impedance, by the square of the turns ratio.
+- **(D) better regulation:** possible ✓. For example a large capacitor or coil at the output makes the voltage steadier.
+- **(C) greater power:** **never** ✗. It would mean energy out of nothing.
+
+The question asks what it can **never** offer. Option **(C)**.
+
+### Why "steady state"?
+For a short moment a passive network **can** give more power than it takes. A camera flash does it: a capacitor is filled slowly and emptied quickly. But in the steady state nothing is taken from the store over a whole cycle, so the average out can never exceed the average in.
+
+### Why not the others
+**(A)** is the trap. Many think that more voltage means more of everything. Voltage alone is not energy. Voltage × current is.
+
+```remember
+Passive: more voltage, yes. More current, yes. More **power**, never. For that one needs an **amplifier** with its own supply.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q1.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A passive 2-port network is in a steady state. Compared to its input, the steady state output can never offer'), stem_md = 'A passive 2-port network is in a steady state. Compared to its input, the steady state output can never offer
-', solution_md = '**Idea used:** a passive network has no energy source inside it.
+', solution_md = '**Answer: (C) greater power.**
 
-1. It can step voltage up (a transformer or a resonant circuit can), and it can change impedance.
-2. But it cannot **create** energy: output power ≤ input power.
+### The idea
+**Passive** means: no source of energy inside. Only resistors, coils, capacitors, transformers. Such a box can pass energy on, store it for a moment, or waste it as heat. It can **not make** any.
 
-**Answer: (C) greater power.**
+So whatever else it does, in the steady state:
+
+```formula
+$$P_{out} \le P_{in}$$
+(energy is never created)
+```
+
+It is like a pulley or a gear. A gear can give you more force or more speed, but never more **power**.
+
+![A passive box can change the shape of the power, not its amount](fig:sol-gate2001-q1-5)
+
+### This question: what is possible, what is not?
+- **(A) higher voltage:** possible ✓. A step-up transformer does it every day. The current becomes smaller in return.
+- **(B) lower impedance:** possible ✓. A transformer also changes impedance, by the square of the turns ratio.
+- **(D) better regulation:** possible ✓. For example a large capacitor or coil at the output makes the voltage steadier.
+- **(C) greater power:** **never** ✗. It would mean energy out of nothing.
+
+The question asks what it can **never** offer. Option **(C)**.
+
+### Why "steady state"?
+For a short moment a passive network **can** give more power than it takes. A camera flash does it: a capacitor is filled slowly and emptied quickly. But in the steady state nothing is taken from the store over a whole cycle, so the average out can never exceed the average in.
+
+### Why not the others
+**(A)** is the trap. Many think that more voltage means more of everything. Voltage alone is not energy. Voltage × current is.
+
+```remember
+Passive: more voltage, yes. More current, yes. More **power**, never. For that one needs an **amplifier** with its own supply.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q1.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -16108,6 +16245,22 @@ Three values are worth keeping: $\zeta = 0.5$ → **16%**, $\zeta = 0.6$ → **9
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'greater power', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'better regulation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2001-q1-5', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<rect x="150.0" y="35.0" width="140.0" height="75.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="220.0" y="62.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">passive box</text>
+<text x="220.0" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R, L, C,</text>
+<text x="220.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">transformer</text>
+<rect x="20.0" y="58.0" width="120.0" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="80.0" y="73.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">100 W in</text>
+<rect x="300.0" y="60.0" width="108.0" height="26.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="354.0" y="73.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">98 W out</text>
+<line x1="220.0" y1="112.0" x2="220.0" y2="121.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="220.0,130.0 215.9,121.0 224.1,121.0" fill="#e5484d"/>
+<text x="232.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">2 W heat</text>
+<text x="220.0" y="154.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">volts may rise, watts never</text>
+<text x="80.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 V, 1 A</text>
+<text x="354.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">490 V, 0.2 A</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2001-q1.8';
   IF qid IS NULL THEN

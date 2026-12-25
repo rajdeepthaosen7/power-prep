@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<rect x="120.0" y="40.0" width="70.0" height="55.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.2"/>
+<text x="155.0" y="67.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">XOR</text>
+<rect x="260.0" y="35.0" width="85.0" height="75.0" rx="4" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="272.0" y="67.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">D</text>
+<text x="332.0" y="67.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Q</text>
+<polyline points="260.0,90.0 270.0,96.0 260.0,102.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="235.0" y1="96.0" x2="260.0" y2="96.0" stroke="currentColor" stroke-width="2"/>
+<text x="228.0" y="96.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">clock</text>
+<line x1="190.0" y1="67.0" x2="260.0" y2="67.0" stroke="currentColor" stroke-width="2"/>
+<line x1="50.0" y1="55.0" x2="120.0" y2="55.0" stroke="currentColor" stroke-width="2"/>
+<text x="38.0" y="55.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">X</text>
+<line x1="345.0" y1="67.0" x2="415.0" y2="67.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="380.0" cy="67.0" r="4" fill="currentColor"/>
+<polyline points="380.0,67.0 380.0,15.0 90.0,15.0 90.0,82.0 120.0,82.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="220.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X = 0: Q passes as it is, so Q stays</text>
+<text x="220.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">X = 1: Q is turned over at every clock pulse</text>
+</svg>

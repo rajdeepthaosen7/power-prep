@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<circle cx="130.0" cy="75.0" r="24.0" stroke="#e5484d" stroke-width="2" fill="#e5484d" fill-opacity="0.2"/>
+<circle cx="122.0" cy="67.0" r="3" fill="#e5484d"/>
+<circle cx="138.0" cy="67.0" r="3" fill="#e5484d"/>
+<circle cx="122.0" cy="83.0" r="3" fill="#e5484d"/>
+<circle cx="138.0" cy="83.0" r="3" fill="#e5484d"/>
+<polyline points="168.6,64.6 166.8,59.2 164.1,54.1 160.8,49.4 156.8,45.3 152.2,41.7 147.2,38.9 141.9,36.8 136.3,35.5 130.5,35.0 124.8,35.3 119.1,36.5 113.7,38.5 108.7,41.2 104.0,44.6 99.9,48.6 96.5,53.2 93.7,58.3 91.6,63.6 90.4,69.3 90.0,75.0 90.4,80.7 91.6,86.4 93.7,91.7 96.5,96.8 99.9,101.4 104.0,105.4 108.7,108.8 113.7,111.5 119.1,113.5 124.8,114.7 130.5,115.0 136.3,114.5 141.9,113.2 147.2,111.1 152.2,108.3 156.8,104.7 160.8,100.6 164.1,95.9 166.8,90.8 168.6,85.4" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="186.0,60.0 183.3,52.1 179.5,44.7 174.6,37.9 168.8,31.9 162.2,26.8 155.0,22.7 147.2,19.6 139.1,17.7 130.8,17.0 122.4,17.5 114.3,19.2 106.4,22.0 99.1,25.9 92.3,30.9 86.4,36.8 81.4,43.4 77.3,50.7 74.4,58.5 72.6,66.7 72.0,75.0 72.6,83.3 74.4,91.5 77.3,99.3 81.4,106.6 86.4,113.2 92.3,119.1 99.1,124.1 106.4,128.0 114.3,130.8 122.4,132.5 130.8,133.0 139.1,132.3 147.2,130.4 155.0,127.3 162.2,123.2 168.8,118.1 174.6,112.1 179.5,105.3 183.3,97.9 186.0,90.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="167.8" y1="88.0" x2="167.8" y2="88.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="169.8,79.2 171.8,88.8 163.9,87.1" fill="#2f6bff"/>
+<line x1="184.8" y1="93.9" x2="185.7" y2="89.8" stroke="#2f6bff" stroke-width="2.4"/><polygon points="187.7,81.1 189.7,90.7 181.8,89.0" fill="#2f6bff"/>
+<text x="130.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B changes, E goes round it</text>
+<text x="245.0" y="40.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">curl E = −∂B/∂t</text>
+<text x="245.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">arrow = arrow, possible</text>
+<text x="245.0" y="100.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">div E = −∂B/∂t</text>
+<text x="245.0" y="122.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">number = arrow, impossible</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<rect x="10.0" y="25.0" width="120.0" height="44.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.2"/>
+<text x="70.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">tie-line error</text>
+<text x="70.0" y="57.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">ΔP + B Δf</text>
+<rect x="165.0" y="25.0" width="110.0" height="44.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="220.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">controller</text>
+<text x="220.0" y="57.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">AGC</text>
+<line x1="133.0" y1="47.0" x2="154.0" y2="47.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="162.0,47.0 154.0,50.6 154.0,43.4" fill="#8a8f98"/>
+<rect x="310.0" y="25.0" width="120.0" height="44.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="370.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">power stations</text>
+<text x="370.0" y="57.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">more or less</text>
+<line x1="278.0" y1="47.0" x2="299.0" y2="47.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="307.0,47.0 299.0,50.6 299.0,43.4" fill="#8a8f98"/>
+<polyline points="370.0,72.0 370.0,110.0 70.0,110.0 70.0,76.0" fill="none" stroke="#8a8f98" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="70.0" y1="90.0" x2="70.0" y2="80.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="70.0,72.0 73.6,80.0 66.4,80.0" fill="#8a8f98"/>
+<text x="220.0" y="127.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the grid answers: the error becomes smaller</text>
+<text x="220.0" y="155.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">area control error is driven to zero</text>
+</svg>

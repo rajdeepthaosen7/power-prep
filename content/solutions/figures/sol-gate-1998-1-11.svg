@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<text x="20.0" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">what costs power in the line</text>
+<text x="300.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">AC</text>
+<text x="390.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">DC</text>
+<text x="20.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">current that only swings</text>
+<text x="300.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">yes</text>
+<text x="390.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">no</text>
+<text x="20.0" y="78.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">skin effect</text>
+<text x="300.0" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">yes</text>
+<text x="390.0" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">no</text>
+<text x="20.0" y="106.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">wires for the same power</text>
+<text x="300.0" y="106.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">3</text>
+<text x="390.0" y="106.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2</text>
+<text x="20.0" y="134.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">peak voltage (corona)</text>
+<text x="300.0" y="134.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1.41 V</text>
+<text x="390.0" y="134.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">V</text>
+<line x1="20.0" y1="34.0" x2="420.0" y2="34.0" stroke="#8a8f98" stroke-width="1.2"/>
+</svg>

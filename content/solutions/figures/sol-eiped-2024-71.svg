@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="60.0" y1="20.0" x2="330.0" y2="20.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="148.0" x2="330.0" y2="148.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="76.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="92.0" x2="60.0" y2="148.0" stroke="currentColor" stroke-width="2"/>
+<line x1="46.0" y1="76.0" x2="74.0" y2="76.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="52.0" y1="92.0" x2="68.0" y2="92.0" stroke="currentColor" stroke-width="4"/>
+<text x="36.0" y="84.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">DC</text>
+<line x1="170.0" y1="20.0" x2="170.0" y2="36.0" stroke="currentColor" stroke-width="2"/>
+<line x1="170.0" y1="36.0" x2="183.0" y2="58.0" stroke="#2f6bff" stroke-width="2.6"/>
+<circle cx="170.0" cy="36.0" r="2.5" fill="currentColor"/>
+<circle cx="170.0" cy="60.0" r="2.5" fill="currentColor"/>
+<line x1="170.0" y1="60.0" x2="170.0" y2="76.0" stroke="currentColor" stroke-width="2"/>
+<text x="158.0" y="48.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S1</text>
+<line x1="170.0" y1="92.0" x2="170.0" y2="108.0" stroke="currentColor" stroke-width="2"/>
+<line x1="170.0" y1="108.0" x2="183.0" y2="130.0" stroke="#e5484d" stroke-width="2.6"/>
+<circle cx="170.0" cy="108.0" r="2.5" fill="currentColor"/>
+<circle cx="170.0" cy="132.0" r="2.5" fill="currentColor"/>
+<line x1="170.0" y1="132.0" x2="170.0" y2="148.0" stroke="currentColor" stroke-width="2"/>
+<text x="158.0" y="120.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">S2</text>
+<line x1="330.0" y1="20.0" x2="330.0" y2="36.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="36.0" x2="343.0" y2="58.0" stroke="#e5484d" stroke-width="2.6"/>
+<circle cx="330.0" cy="36.0" r="2.5" fill="currentColor"/>
+<circle cx="330.0" cy="60.0" r="2.5" fill="currentColor"/>
+<line x1="330.0" y1="60.0" x2="330.0" y2="76.0" stroke="currentColor" stroke-width="2"/>
+<text x="318.0" y="48.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">S3</text>
+<line x1="330.0" y1="92.0" x2="330.0" y2="108.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="108.0" x2="343.0" y2="130.0" stroke="#2f6bff" stroke-width="2.6"/>
+<circle cx="330.0" cy="108.0" r="2.5" fill="currentColor"/>
+<circle cx="330.0" cy="132.0" r="2.5" fill="currentColor"/>
+<line x1="330.0" y1="132.0" x2="330.0" y2="148.0" stroke="currentColor" stroke-width="2"/>
+<text x="318.0" y="120.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S4</text>
+<line x1="170.0" y1="76.0" x2="170.0" y2="92.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="76.0" x2="330.0" y2="92.0" stroke="currentColor" stroke-width="2"/>
+<line x1="170.0" y1="84.0" x2="215.0" y2="84.0" stroke="currentColor" stroke-width="2"/>
+<line x1="285.0" y1="84.0" x2="330.0" y2="84.0" stroke="currentColor" stroke-width="2"/>
+<rect x="215.0" y="68.0" width="70.0" height="32.0" rx="4" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="250.0" y="84.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">load</text>
+<text x="352.0" y="78.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue pair:</text>
+<text x="352.0" y="94.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">+ V</text>
+<text x="352.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red pair:</text>
+<text x="352.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">− V</text>
+<text x="220.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">there is always DC on the left side</text>
+</svg>

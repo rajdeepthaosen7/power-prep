@@ -31386,29 +31386,69 @@ VSI: anti-parallel diode, current both ways. CSI: series diode (or a thyristor),
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which semiconductor device behaves like two SCRs?', 'Which semiconductor device behaves like two SCRs?
-', '**Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 1, which is this question.
+', '**Answer: (A) TRIAC.**
 
-1. A TRIAC is two thyristors in anti-parallel on one chip with one gate: it conducts in both directions.
-2. A MOSFET and a JFET are transistors (no latching); a UJT only makes firing pulses.
+### The idea
+An **SCR** (thyristor) is a one-way switch. It conducts from anode to cathode, never backwards. For DC that is fine. But a fan or a lamp runs on **AC**, and AC changes its direction 100 times a second. One SCR gives only half of each cycle.
 
-**Asked before:** SSC JE (Electrical) 2014, 25 May shift 1, the same question.
+**First solution:** take **two SCRs**, one for each direction, side by side but head to tail. This is called **anti-parallel**. It works, but it needs two devices and two gate circuits.
 
-**Trap:** the UJT is in the thyristor family''s chapter, but it is a trigger device, not a power switch.
+**Better idea (1960s):** build both SCRs into **one** crystal with **one** gate. This is the **TRIAC**, a **tri**ode for **AC**.
 
-**Answer: (A) TRIAC.** *(Our solution.)*
+![Two SCRs head to tail become one device](fig:sol-jmapgcl-2023-76)
+
+```formula
+TRIAC = two SCRs in **anti-parallel** + one common gate
+```
+
+Because it conducts both ways, its two main ends are not called anode and cathode, but simply **MT1** and **MT2**. Option **(A)**.
+
+It sits in the fan regulator of your room.
+
+### Its limits
+- Only for small and medium power (some tens of amperes).
+- It has little time to recover when the AC current crosses zero, so it is used at 50 Hz only and prefers loads without much inductance. For large powers one still takes two separate SCRs.
+
+### Why not the others
+- **(D) UJT:** has only one junction. It makes the small pulses that **fire** an SCR. It is in the same chapter, so it is the trap.
+- **(B) MOSFET** and **(C) JFET** are transistors. They do not latch. They stay on only as long as the gate voltage is there.
+
+```remember
+SCR: one way. **TRIAC: both ways, one gate.** DIAC: both ways, no gate, used to fire the TRIAC.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-76', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
-', solution_md = '**Idea used:** see *Single-phase ac voltage controllers: phase control → The switch: two SCRs in anti-parallel, or one TRIAC*, Worked example 1, which is this question.
+', solution_md = '**Answer: (A) TRIAC.**
 
-1. A TRIAC is two thyristors in anti-parallel on one chip with one gate: it conducts in both directions.
-2. A MOSFET and a JFET are transistors (no latching); a UJT only makes firing pulses.
+### The idea
+An **SCR** (thyristor) is a one-way switch. It conducts from anode to cathode, never backwards. For DC that is fine. But a fan or a lamp runs on **AC**, and AC changes its direction 100 times a second. One SCR gives only half of each cycle.
 
-**Asked before:** SSC JE (Electrical) 2014, 25 May shift 1, the same question.
+**First solution:** take **two SCRs**, one for each direction, side by side but head to tail. This is called **anti-parallel**. It works, but it needs two devices and two gate circuits.
 
-**Trap:** the UJT is in the thyristor family''s chapter, but it is a trigger device, not a power switch.
+**Better idea (1960s):** build both SCRs into **one** crystal with **one** gate. This is the **TRIAC**, a **tri**ode for **AC**.
 
-**Answer: (A) TRIAC.** *(Our solution.)*
+![Two SCRs head to tail become one device](fig:sol-jmapgcl-2023-76)
+
+```formula
+TRIAC = two SCRs in **anti-parallel** + one common gate
+```
+
+Because it conducts both ways, its two main ends are not called anode and cathode, but simply **MT1** and **MT2**. Option **(A)**.
+
+It sits in the fan regulator of your room.
+
+### Its limits
+- Only for small and medium power (some tens of amperes).
+- It has little time to recover when the AC current crosses zero, so it is used at 50 Hz only and prefers loads without much inductance. For large powers one still takes two separate SCRs.
+
+### Why not the others
+- **(D) UJT:** has only one junction. It makes the small pulses that **fire** an SCR. It is in the same chapter, so it is the trap.
+- **(B) MOSFET** and **(C) JFET** are transistors. They do not latch. They stay on only as long as the gate voltage is there.
+
+```remember
+SCR: one way. **TRIAC: both ways, one gate.** DIAC: both ways, no gate, used to fire the TRIAC.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-76', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '76', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31419,6 +31459,40 @@ VSI: anti-parallel diode, current both ways. CSI: series diode (or a thyristor),
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'JFET', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'UJT', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-76', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<polygon points="66.0,70.0 94.0,70.0 80.0,90.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.3"/>
+<polyline points="66.0,70.0 94.0,70.0 80.0,90.0 66.0,70.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="66.0" y1="90.0" x2="94.0" y2="90.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="80.0" y1="40.0" x2="80.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="90.0" x2="80.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<polygon points="136.0,90.0 164.0,90.0 150.0,70.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.3"/>
+<polyline points="136.0,90.0 164.0,90.0 150.0,70.0 136.0,90.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="136.0" y1="70.0" x2="164.0" y2="70.0" stroke="#e5484d" stroke-width="2.6"/>
+<line x1="150.0" y1="40.0" x2="150.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<line x1="150.0" y1="90.0" x2="150.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="40.0" x2="150.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="120.0" x2="150.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<line x1="115.0" y1="22.0" x2="115.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<line x1="115.0" y1="120.0" x2="115.0" y2="138.0" stroke="currentColor" stroke-width="2"/>
+<line x1="82.0" y1="91.0" x2="60.0" y2="104.0" stroke="#2f6bff" stroke-width="1.8"/>
+<line x1="152.0" y1="69.0" x2="176.0" y2="56.0" stroke="#e5484d" stroke-width="1.8"/>
+<line x1="195.0" y1="80.0" x2="241.0" y2="80.0" stroke="#8a8f98" stroke-width="2.6"/><polygon points="250.0,80.0 241.0,84.0 241.0,76.0" fill="#8a8f98"/>
+<polygon points="297.0,69.0 325.0,69.0 311.0,91.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.3"/>
+<polyline points="297.0,69.0 325.0,69.0 311.0,91.0 297.0,69.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="325.0,91.0 353.0,91.0 339.0,69.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.3"/>
+<polyline points="325.0,91.0 353.0,91.0 339.0,69.0 325.0,91.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="297.0" y1="69.0" x2="353.0" y2="69.0" stroke="currentColor" stroke-width="2.6"/>
+<line x1="297.0" y1="91.0" x2="353.0" y2="91.0" stroke="currentColor" stroke-width="2.6"/>
+<line x1="325.0" y1="22.0" x2="325.0" y2="69.0" stroke="currentColor" stroke-width="2"/>
+<line x1="325.0" y1="91.0" x2="325.0" y2="138.0" stroke="currentColor" stroke-width="2"/>
+<line x1="345.0" y1="91.0" x2="372.0" y2="108.0" stroke="currentColor" stroke-width="2"/>
+<text x="382.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">gate</text>
+<text x="338.0" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">MT2</text>
+<text x="338.0" y="132.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">MT1</text>
+<text x="115.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two SCRs, head to tail</text>
+<text x="325.0" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">TRIAC</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-ac-controllers');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -31825,21 +31899,71 @@ Rectifier: AC → DC. Inverter: DC → AC. Chopper: DC → DC. AC regulator: AC 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A four-quadrant chopper cannot be operated as', 'A four-quadrant chopper cannot be operated as
-', '**Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 6, which is this question.
+', '**Answer: (B) cycloconverter.**
 
-1. A four-quadrant chopper is an H-bridge fed from dc. Using one switch and one diode it is a one-quadrant chopper; switching its diagonal pairs it is a full-bridge inverter; with an ac source on its ac side it passes power both ways between ac and dc.
-2. A cycloconverter needs an **ac input** and gives ac at a new frequency with no dc link. A dc-fed chopper cannot be one.
+### The idea
+A **chopper** takes **DC** and gives DC of another size. "Four quadrants" means that both the output voltage and the output current can be positive or negative. So a DC motor can run forward, brake, run backward and brake again.
 
-**Answer: (B) cycloconverter.** *(Our solution.)*
+The circuit is an **H-bridge**: four switches, each with a diode beside it, and the load in the middle.
+
+![An H-bridge: four switches around the load](fig:sol-eiped-2024-71)
+
+This bridge is like a Swiss knife. With the same parts one can do several jobs, just by switching differently.
+
+### This question: test each option
+- **(A) one-quadrant chopper** ✓ Keep one switch always on, chop with another, leave the rest unused. The output is positive only.
+- **(C) inverter** ✓ Close S1 and S4, then S2 and S3, in turn. The load sees $+V$, $-V$, $+V$... That is AC from DC.
+- **(D) bidirectional rectifier** ✓ Put an AC source in place of the load. With the diodes and switches, power can go from AC to DC, and also back.
+- **(B) cycloconverter** ✗ A cycloconverter makes AC of a **new frequency directly from AC**, with no DC in between. But the H-bridge **always** has DC on one side. So it can never be a cycloconverter.
+
+```formula
+Chopper, inverter, rectifier: one side is **DC**
+
+Cycloconverter: **AC on both sides**
+```
+
+So the answer is **(B)**.
+
+### Why not the others
+The word "**cannot**" is the trap. All three others are things that it **can** do. Under time pressure one ticks the first thing that looks right.
+
+```remember
+H-bridge = DC on one side. No DC anywhere → **cycloconverter** → not an H-bridge.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A four-quadrant chopper cannot be operated as'), stem_md = 'A four-quadrant chopper cannot be operated as
-', solution_md = '**Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 6, which is this question.
+', solution_md = '**Answer: (B) cycloconverter.**
 
-1. A four-quadrant chopper is an H-bridge fed from dc. Using one switch and one diode it is a one-quadrant chopper; switching its diagonal pairs it is a full-bridge inverter; with an ac source on its ac side it passes power both ways between ac and dc.
-2. A cycloconverter needs an **ac input** and gives ac at a new frequency with no dc link. A dc-fed chopper cannot be one.
+### The idea
+A **chopper** takes **DC** and gives DC of another size. "Four quadrants" means that both the output voltage and the output current can be positive or negative. So a DC motor can run forward, brake, run backward and brake again.
 
-**Answer: (B) cycloconverter.** *(Our solution.)*
+The circuit is an **H-bridge**: four switches, each with a diode beside it, and the load in the middle.
+
+![An H-bridge: four switches around the load](fig:sol-eiped-2024-71)
+
+This bridge is like a Swiss knife. With the same parts one can do several jobs, just by switching differently.
+
+### This question: test each option
+- **(A) one-quadrant chopper** ✓ Keep one switch always on, chop with another, leave the rest unused. The output is positive only.
+- **(C) inverter** ✓ Close S1 and S4, then S2 and S3, in turn. The load sees $+V$, $-V$, $+V$... That is AC from DC.
+- **(D) bidirectional rectifier** ✓ Put an AC source in place of the load. With the diodes and switches, power can go from AC to DC, and also back.
+- **(B) cycloconverter** ✗ A cycloconverter makes AC of a **new frequency directly from AC**, with no DC in between. But the H-bridge **always** has DC on one side. So it can never be a cycloconverter.
+
+```formula
+Chopper, inverter, rectifier: one side is **DC**
+
+Cycloconverter: **AC on both sides**
+```
+
+So the answer is **(B)**.
+
+### Why not the others
+The word "**cannot**" is the trap. All three others are things that it **can** do. Under time pressure one ticks the first thing that looks right.
+
+```remember
+H-bridge = DC on one side. No DC anywhere → **cycloconverter** → not an H-bridge.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '71', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31850,6 +31974,51 @@ Rectifier: AC → DC. Inverter: DC → AC. Chopper: DC → DC. AC regulator: AC 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'inverter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'bidirectional rectifier', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-71', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="60.0" y1="20.0" x2="330.0" y2="20.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="148.0" x2="330.0" y2="148.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="76.0" stroke="currentColor" stroke-width="2"/>
+<line x1="60.0" y1="92.0" x2="60.0" y2="148.0" stroke="currentColor" stroke-width="2"/>
+<line x1="46.0" y1="76.0" x2="74.0" y2="76.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="52.0" y1="92.0" x2="68.0" y2="92.0" stroke="currentColor" stroke-width="4"/>
+<text x="36.0" y="84.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">DC</text>
+<line x1="170.0" y1="20.0" x2="170.0" y2="36.0" stroke="currentColor" stroke-width="2"/>
+<line x1="170.0" y1="36.0" x2="183.0" y2="58.0" stroke="#2f6bff" stroke-width="2.6"/>
+<circle cx="170.0" cy="36.0" r="2.5" fill="currentColor"/>
+<circle cx="170.0" cy="60.0" r="2.5" fill="currentColor"/>
+<line x1="170.0" y1="60.0" x2="170.0" y2="76.0" stroke="currentColor" stroke-width="2"/>
+<text x="158.0" y="48.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S1</text>
+<line x1="170.0" y1="92.0" x2="170.0" y2="108.0" stroke="currentColor" stroke-width="2"/>
+<line x1="170.0" y1="108.0" x2="183.0" y2="130.0" stroke="#e5484d" stroke-width="2.6"/>
+<circle cx="170.0" cy="108.0" r="2.5" fill="currentColor"/>
+<circle cx="170.0" cy="132.0" r="2.5" fill="currentColor"/>
+<line x1="170.0" y1="132.0" x2="170.0" y2="148.0" stroke="currentColor" stroke-width="2"/>
+<text x="158.0" y="120.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">S2</text>
+<line x1="330.0" y1="20.0" x2="330.0" y2="36.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="36.0" x2="343.0" y2="58.0" stroke="#e5484d" stroke-width="2.6"/>
+<circle cx="330.0" cy="36.0" r="2.5" fill="currentColor"/>
+<circle cx="330.0" cy="60.0" r="2.5" fill="currentColor"/>
+<line x1="330.0" y1="60.0" x2="330.0" y2="76.0" stroke="currentColor" stroke-width="2"/>
+<text x="318.0" y="48.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">S3</text>
+<line x1="330.0" y1="92.0" x2="330.0" y2="108.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="108.0" x2="343.0" y2="130.0" stroke="#2f6bff" stroke-width="2.6"/>
+<circle cx="330.0" cy="108.0" r="2.5" fill="currentColor"/>
+<circle cx="330.0" cy="132.0" r="2.5" fill="currentColor"/>
+<line x1="330.0" y1="132.0" x2="330.0" y2="148.0" stroke="currentColor" stroke-width="2"/>
+<text x="318.0" y="120.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S4</text>
+<line x1="170.0" y1="76.0" x2="170.0" y2="92.0" stroke="currentColor" stroke-width="2"/>
+<line x1="330.0" y1="76.0" x2="330.0" y2="92.0" stroke="currentColor" stroke-width="2"/>
+<line x1="170.0" y1="84.0" x2="215.0" y2="84.0" stroke="currentColor" stroke-width="2"/>
+<line x1="285.0" y1="84.0" x2="330.0" y2="84.0" stroke="currentColor" stroke-width="2"/>
+<rect x="215.0" y="68.0" width="70.0" height="32.0" rx="4" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="250.0" y="84.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">load</text>
+<text x="352.0" y="78.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue pair:</text>
+<text x="352.0" y="94.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">+ V</text>
+<text x="352.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red pair:</text>
+<text x="352.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">− V</text>
+<text x="220.0" y="175.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">there is always DC on the left side</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-cycloconverter');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -31865,27 +32034,65 @@ Rectifier: AC → DC. Inverter: DC → AC. Chopper: DC → DC. AC regulator: AC 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For low-speed, high-power reversible drives, the most suitable are', 'For low-speed, high-power reversible drives, the most suitable are
-', '**Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 5, which is this question.
+', '**Answer: (D) cycloconverter-fed AC drives.**
 
-1. Low speed needs a low output frequency: the natural range of a cycloconverter.
-2. High power: its thyristors are turned off by the supply, so large, cheap thyristors can be used, and there is no dc link to build.
-3. Reversible: its positive and negative groups carry current and power in both directions.
+### The idea
+Think of a **cement mill**: a drum as big as a house, turning 15 times a minute, driven by 5 to 10 MW. Or a mine hoist, which must also run backwards. We need three things at once: **slow**, **very strong**, **both directions**.
 
-**Trap:** a dual converter-fed dc drive is reversible too, but a dc motor of many megawatts is limited by its commutator.
+Let us see who can do it.
 
-**Answer: (D).** *(Our solution.)*
+1. **Slow.** An AC motor turns slowly if its supply has a low frequency. A **cycloconverter** makes its output from pieces of the 50 Hz wave. It is good only **below** about one third of 50 Hz. For others this is a weakness. Here it is just what we want.
+2. **Strong.** Its thyristors are turned off by the mains itself. No forced switching off, no DC stage. So big, simple, cheap thyristors can be used, for many megawatts.
+3. **Both directions.** It has a positive and a negative group in every phase. So current and power can go both ways, and braking gives energy back to the mains.
+
+![Low frequency is the home of the cycloconverter](fig:sol-eiped-2024-72)
+
+```formula
+$$N_s = \frac{120f}{p}$$
+$f = 5$ Hz, 40 poles: $\quad N_s = 15$ rpm, **without any gear**
+```
+
+So option **(D)**.
+
+### Why not the others
+- **(C) dual converter-fed DC drive:** it is slow and reversible too, so it is the trap. But a DC motor has a **commutator** with brushes. For many megawatts it sparks and cannot be built.
+- **(A) voltage source inverter:** very good for medium and high speed. At very low frequency its waveform and its use of the devices become poor, and for reversal of power it needs extra parts.
+- **(B) current source inverter:** at low speed its current blocks make the torque jerk.
+
+```remember
+**Slow + huge + reversible = cycloconverter**: cement mills, mine hoists, rolling mills, ship drives.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For low-speed, high-power reversible drives, the most suitable are'), stem_md = 'For low-speed, high-power reversible drives, the most suitable are
-', solution_md = '**Idea used:** see *Cycloconverters → Where cycloconverters are used*, Worked example 5, which is this question.
+', solution_md = '**Answer: (D) cycloconverter-fed AC drives.**
 
-1. Low speed needs a low output frequency: the natural range of a cycloconverter.
-2. High power: its thyristors are turned off by the supply, so large, cheap thyristors can be used, and there is no dc link to build.
-3. Reversible: its positive and negative groups carry current and power in both directions.
+### The idea
+Think of a **cement mill**: a drum as big as a house, turning 15 times a minute, driven by 5 to 10 MW. Or a mine hoist, which must also run backwards. We need three things at once: **slow**, **very strong**, **both directions**.
 
-**Trap:** a dual converter-fed dc drive is reversible too, but a dc motor of many megawatts is limited by its commutator.
+Let us see who can do it.
 
-**Answer: (D).** *(Our solution.)*
+1. **Slow.** An AC motor turns slowly if its supply has a low frequency. A **cycloconverter** makes its output from pieces of the 50 Hz wave. It is good only **below** about one third of 50 Hz. For others this is a weakness. Here it is just what we want.
+2. **Strong.** Its thyristors are turned off by the mains itself. No forced switching off, no DC stage. So big, simple, cheap thyristors can be used, for many megawatts.
+3. **Both directions.** It has a positive and a negative group in every phase. So current and power can go both ways, and braking gives energy back to the mains.
+
+![Low frequency is the home of the cycloconverter](fig:sol-eiped-2024-72)
+
+```formula
+$$N_s = \frac{120f}{p}$$
+$f = 5$ Hz, 40 poles: $\quad N_s = 15$ rpm, **without any gear**
+```
+
+So option **(D)**.
+
+### Why not the others
+- **(C) dual converter-fed DC drive:** it is slow and reversible too, so it is the trap. But a DC motor has a **commutator** with brushes. For many megawatts it sparks and cannot be built.
+- **(A) voltage source inverter:** very good for medium and high speed. At very low frequency its waveform and its use of the devices become poor, and for reversal of power it needs extra parts.
+- **(B) current source inverter:** at low speed its current blocks make the torque jerk.
+
+```remember
+**Slow + huge + reversible = cycloconverter**: cement mills, mine hoists, rolling mills, ship drives.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31896,6 +32103,20 @@ Rectifier: AC → DC. Inverter: DC → AC. Chopper: DC → DC. AC regulator: AC 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'dual converter-fed DC drives', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'cycloconverter-fed AC drives', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-72', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 155">
+<line x1="30.0" y1="90.0" x2="416.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/><polygon points="425.0,90.0 416.0,94.0 416.0,86.0" fill="currentColor"/>
+<line x1="30.0" y1="87.0" x2="30.0" y2="93.0" stroke="currentColor" stroke-width="1.2"/><text x="30.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="149.0" y1="87.0" x2="149.0" y2="93.0" stroke="currentColor" stroke-width="1.2"/><text x="149.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">17</text>
+<line x1="380.0" y1="87.0" x2="380.0" y2="93.0" stroke="currentColor" stroke-width="1.2"/><text x="380.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50</text>
+<text x="405.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Hz</text>
+<rect x="30.0" y="25.0" width="119.0" height="30.0" rx="4" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="90.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">cycloconverter</text>
+<rect x="100.0" y="60.0" width="300.0" height="24.0" rx="4" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="260.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">inverters with a DC stage</text>
+<text x="158.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">slow, huge, both directions</text>
+<text x="220.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">output frequency from a 50 Hz supply</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-cycloconverter');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -31911,23 +32132,75 @@ Rectifier: AC → DC. Inverter: DC → AC. Chopper: DC → DC. AC regulator: AC 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,', 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
-', '**Idea used:** see *Static VAR compensators: TCR, TSC and STATCOM → Putting them together: FC-TCR and TSC-TCR*, Worked example 8, which is this question.
+', '**Answer: (D) TCR banks and TSC banks.**
 
-1. A TCR absorbs VARs and is smoothly controlled; a TSC adds capacitive VARs in steps, fast and with no switching transient.
-2. With **banks** of both, the TSCs give coarse capacitive steps and the TCRs trim smoothly and give the inductive range, with low losses at light output.
-3. A TCR with a fixed capacitor (option A) works, but wastes reactor current cancelling the capacitor at low output.
+### The idea
+Motors take reactive power (VARs) from the line. The current becomes larger than needed, and the voltage falls. The cure is to **make the VARs near the load** with capacitors. But the load changes every second, as with an arc furnace. So the VARs must change just as quickly.
 
-**Answer: (D) TCR banks and TSC banks.** *(APDCL 2023 key.)*
+There are two building blocks, both switched by thyristors:
+
+- **TSC**, thyristor **switched** capacitor. It is either in or out. It gives VARs in **steps**, like coins of ₹ 10.
+- **TCR**, thyristor **controlled** reactor. By delaying the firing angle, its current can be set to **any** value. It **takes** VARs, smoothly, like water from a tap.
+
+![Big steps from the TSC, fine trimming from the TCR](fig:sol-apdcl-2023-26)
+
+### Put them together
+Say we need 43 units. Switch in five capacitor steps: 50. Then let the reactor take away 7. We get exactly 43. Coarse steps and fine trimming.
+
+```formula
+VARs given = (TSC steps) − (TCR, any value)
+```
+
+- **Accurate:** any value can be reached.
+- **Versatile:** it can give and take VARs.
+- **Low loss:** the reactor needs to cover only one step, so it is small.
+
+With **banks** of both, there are more steps and more freedom. So option **(D)**.
+
+### Why not the others
+- **(A) TCR + fixed capacitor:** it works, and it is simple. But the capacitor is always in. At light load the reactor must take away all of it, and a large current circulates for nothing. This is the trap.
+- **(B) TCR + capacitor bank:** nearly the same, the capacitors are switched by slow mechanical switches.
+- **(C) TCR bank + one TSC bank:** very close. "Banks" of both give the finest control, and the official key is (D).
+
+```remember
+**TSC = steps, TCR = smooth.** Together: a static VAR compensator (SVC). Newer and faster: STATCOM.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,'), stem_md = 'The most accurate and versatile method of achieving power factor improvement by reactive power compensation is by using, in parallel,
-', solution_md = '**Idea used:** see *Static VAR compensators: TCR, TSC and STATCOM → Putting them together: FC-TCR and TSC-TCR*, Worked example 8, which is this question.
+', solution_md = '**Answer: (D) TCR banks and TSC banks.**
 
-1. A TCR absorbs VARs and is smoothly controlled; a TSC adds capacitive VARs in steps, fast and with no switching transient.
-2. With **banks** of both, the TSCs give coarse capacitive steps and the TCRs trim smoothly and give the inductive range, with low losses at light output.
-3. A TCR with a fixed capacitor (option A) works, but wastes reactor current cancelling the capacitor at low output.
+### The idea
+Motors take reactive power (VARs) from the line. The current becomes larger than needed, and the voltage falls. The cure is to **make the VARs near the load** with capacitors. But the load changes every second, as with an arc furnace. So the VARs must change just as quickly.
 
-**Answer: (D) TCR banks and TSC banks.** *(APDCL 2023 key.)*
+There are two building blocks, both switched by thyristors:
+
+- **TSC**, thyristor **switched** capacitor. It is either in or out. It gives VARs in **steps**, like coins of ₹ 10.
+- **TCR**, thyristor **controlled** reactor. By delaying the firing angle, its current can be set to **any** value. It **takes** VARs, smoothly, like water from a tap.
+
+![Big steps from the TSC, fine trimming from the TCR](fig:sol-apdcl-2023-26)
+
+### Put them together
+Say we need 43 units. Switch in five capacitor steps: 50. Then let the reactor take away 7. We get exactly 43. Coarse steps and fine trimming.
+
+```formula
+VARs given = (TSC steps) − (TCR, any value)
+```
+
+- **Accurate:** any value can be reached.
+- **Versatile:** it can give and take VARs.
+- **Low loss:** the reactor needs to cover only one step, so it is small.
+
+With **banks** of both, there are more steps and more freedom. So option **(D)**.
+
+### Why not the others
+- **(A) TCR + fixed capacitor:** it works, and it is simple. But the capacitor is always in. At light load the reactor must take away all of it, and a large current circulates for nothing. This is the trap.
+- **(B) TCR + capacitor bank:** nearly the same, the capacitors are switched by slow mechanical switches.
+- **(C) TCR bank + one TSC bank:** very close. "Banks" of both give the finest control, and the official key is (D).
+
+```remember
+**TSC = steps, TCR = smooth.** Together: a static VAR compensator (SVC). Newer and faster: STATCOM.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '26', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31938,6 +32211,25 @@ Rectifier: AC → DC. Inverter: DC → AC. Chopper: DC → DC. AC regulator: AC 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'TCR bank and a thyristor-switched capacitor (TSC) bank', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'TCR banks and TSC banks', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-26', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<rect x="60.0" y="110.0" width="60.0" height="20.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<rect x="60.0" y="90.0" width="60.0" height="20.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<rect x="60.0" y="70.0" width="60.0" height="20.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<rect x="60.0" y="50.0" width="60.0" height="20.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<rect x="60.0" y="30.0" width="60.0" height="20.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="90.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">TSC: 5 steps</text>
+<text x="90.0" y="18.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">50</text>
+<text x="155.0" y="85.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−</text>
+<rect x="190.0" y="116.0" width="60.0" height="14.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<text x="220.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">TCR: any value</text>
+<text x="220.0" y="102.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">7</text>
+<text x="285.0" y="85.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">=</text>
+<rect x="320.0" y="44.0" width="60.0" height="86.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="350.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">given to the line</text>
+<text x="350.0" y="30.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">43</text>
+<text x="220.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">big steps, then fine trimming</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe6-svc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';

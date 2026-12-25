@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<line x1="20.0" y1="80.0" x2="170.0" y2="80.0" stroke="currentColor" stroke-width="3"/>
+<line x1="170.0" y1="35.0" x2="170.0" y2="125.0" stroke="currentColor" stroke-width="5"/>
+<line x1="270.0" y1="35.0" x2="270.0" y2="125.0" stroke="currentColor" stroke-width="5"/>
+<line x1="270.0" y1="80.0" x2="420.0" y2="80.0" stroke="currentColor" stroke-width="3"/>
+<line x1="45.0" y1="80.0" x2="86.0" y2="80.0" stroke="#e5484d" stroke-width="3"/><polygon points="95.0,80.0 86.0,84.0 86.0,76.0" fill="#e5484d"/>
+<text x="80.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current J</text>
+<line x1="330.0" y1="80.0" x2="376.0" y2="80.0" stroke="#e5484d" stroke-width="3"/><polygon points="385.0,80.0 376.0,84.0 376.0,76.0" fill="#e5484d"/>
+<text x="360.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current J</text>
+<line x1="178.0" y1="50.0" x2="252.0" y2="50.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="260.0,50.0 252.0,53.6 252.0,46.4" fill="#2f6bff"/>
+<line x1="178.0" y1="80.0" x2="252.0" y2="80.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="260.0,80.0 252.0,83.6 252.0,76.4" fill="#2f6bff"/>
+<line x1="178.0" y1="110.0" x2="252.0" y2="110.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="260.0,110.0 252.0,113.6 252.0,106.4" fill="#2f6bff"/>
+<text x="220.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">E grows: ∂D/∂t</text>
+<text x="220.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no charge crosses the gap</text>
+<text x="220.0" y="170.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">the growing field carries on for the current</text>
+</svg>

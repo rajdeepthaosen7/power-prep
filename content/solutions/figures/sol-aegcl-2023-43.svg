@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 160">
+<rect x="40.0" y="25.0" width="360.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<text x="220.0" y="40.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">the same real ohms</text>
+<line x1="40.0" y1="62.0" x2="40.0" y2="78.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="220.0" y1="62.0" x2="220.0" y2="78.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="400.0" y1="62.0" x2="400.0" y2="78.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="40.0" y1="70.0" x2="400.0" y2="70.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="130.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1 old base</text>
+<text x="310.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1 old base</text>
+<line x1="40.0" y1="102.0" x2="40.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="130.0" y1="102.0" x2="130.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="220.0" y1="102.0" x2="220.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="310.0" y1="102.0" x2="310.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="400.0" y1="102.0" x2="400.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="40.0" y1="110.0" x2="400.0" y2="110.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="85.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 new</text>
+<text x="175.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 new</text>
+<text x="265.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 new</text>
+<text x="355.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 new</text>
+<text x="220.0" y="151.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">twice the MVA: base ohms half, so 2 pu becomes 4 pu</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<rect x="150.0" y="10.0" width="140.0" height="50.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="220.0" y="35.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two-port</text>
+<line x1="98.0" y1="35.0" x2="150.0" y2="35.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="35.0" x2="342.0" y2="35.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="80.0" cy="35.0" r="18.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="80.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">10 V</text>
+<circle cx="360.0" cy="35.0" r="18.0" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="360.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2 A</text>
+<rect x="150.0" y="85.0" width="140.0" height="50.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="220.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two-port</text>
+<line x1="98.0" y1="110.0" x2="150.0" y2="110.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="110.0" x2="342.0" y2="110.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="80.0" cy="110.0" r="18.0" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="80.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2 A</text>
+<circle cx="360.0" cy="110.0" r="18.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="360.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">10 V</text>
+<text x="220.0" y="165.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">same reading from both sides: reciprocal</text>
+</svg>

@@ -29143,15 +29143,87 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The kVA rating of an alternator is 5000 kVA and the percentage reactance is 8%. When the base kVA is 25000, the percentage reactance will be', 'The kVA rating of an alternator is 5000 kVA and the percentage reactance is 8%. When the base kVA is 25000, the percentage reactance will be
-', '**Idea:** percentage reactance is proportional to the base kVA: $X_{new} = X_{old} \times \dfrac{\text{kVA}_{new}}{\text{kVA}_{old}}$.
+', '**Answer: (A) 40%.**
 
-**Steps:** $8\% \times \dfrac{25000}{5000} = 40\%$ **(A)**.
+### The idea
+"8% reactance" does not mean 8 ohms. It means: 8% **of the base**. And the base depends on the kVA we choose.
+
+Think of money. ₹ 80 is 8% of ₹ 1000, but 40% of ₹ 200. The money is the same, only the "whole" is different.
+
+Here the whole is the **base impedance**:
+
+$$Z_{base} = \frac{V^2}{S}$$
+
+If the base kVA becomes **larger**, the base impedance becomes **smaller**. So the same ohms are now a **larger** percentage.
+
+```formula
+$$X_{new}\% = X_{old}\% \times \frac{\text{kVA}_{new}}{\text{kVA}_{old}}$$
+(same voltage base)
+```
+
+### This question, step by step
+1. Old base: 5000 kVA, 8%.
+2. New base: 25 000 kVA.
+3. Ratio: $\dfrac{25\,000}{5000} = 5$.
+4. $X_{new} = 8 \times 5 = 40\%$. Option **(A)**.
+
+![A bigger kVA base makes the same ohms a bigger percentage](fig:sol-uto-2025-80)
+
+### Why is this done?
+In a fault calculation there are many machines, each with its own rating. One chooses a common base, changes every reactance to it, and then simply adds them.
+
+The fault level at this alternator: $\dfrac{100}{8} \times 5000 = 62\,500$ kVA. With the new base: $\dfrac{100}{40} \times 25\,000 = 62\,500$ kVA. The same ✓. The base is only our choice, the physics does not change.
+
+### Why not the others
+- 1.6% (not an option) would come from dividing by 5.
+- **(B) 4%, (C) 16%** halve and double the value.
+- **(D) 20%** is $\dfrac{5000}{25\,000}$ in per cent. It is the ratio, not the reactance.
+
+```remember
+kVA base ×5 → percentage ×5. Bigger base, bigger per cent.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The kVA rating of an alternator is 5000 kVA and the percentage reactance is 8%. When the base kVA is 25000, the percentage reactance will be'), stem_md = 'The kVA rating of an alternator is 5000 kVA and the percentage reactance is 8%. When the base kVA is 25000, the percentage reactance will be
-', solution_md = '**Idea:** percentage reactance is proportional to the base kVA: $X_{new} = X_{old} \times \dfrac{\text{kVA}_{new}}{\text{kVA}_{old}}$.
+', solution_md = '**Answer: (A) 40%.**
 
-**Steps:** $8\% \times \dfrac{25000}{5000} = 40\%$ **(A)**.
+### The idea
+"8% reactance" does not mean 8 ohms. It means: 8% **of the base**. And the base depends on the kVA we choose.
+
+Think of money. ₹ 80 is 8% of ₹ 1000, but 40% of ₹ 200. The money is the same, only the "whole" is different.
+
+Here the whole is the **base impedance**:
+
+$$Z_{base} = \frac{V^2}{S}$$
+
+If the base kVA becomes **larger**, the base impedance becomes **smaller**. So the same ohms are now a **larger** percentage.
+
+```formula
+$$X_{new}\% = X_{old}\% \times \frac{\text{kVA}_{new}}{\text{kVA}_{old}}$$
+(same voltage base)
+```
+
+### This question, step by step
+1. Old base: 5000 kVA, 8%.
+2. New base: 25 000 kVA.
+3. Ratio: $\dfrac{25\,000}{5000} = 5$.
+4. $X_{new} = 8 \times 5 = 40\%$. Option **(A)**.
+
+![A bigger kVA base makes the same ohms a bigger percentage](fig:sol-uto-2025-80)
+
+### Why is this done?
+In a fault calculation there are many machines, each with its own rating. One chooses a common base, changes every reactance to it, and then simply adds them.
+
+The fault level at this alternator: $\dfrac{100}{8} \times 5000 = 62\,500$ kVA. With the new base: $\dfrac{100}{40} \times 25\,000 = 62\,500$ kVA. The same ✓. The base is only our choice, the physics does not change.
+
+### Why not the others
+- 1.6% (not an option) would come from dividing by 5.
+- **(B) 4%, (C) 16%** halve and double the value.
+- **(D) 20%** is $\dfrac{5000}{25\,000}$ in per cent. It is the ratio, not the reactance.
+
+```remember
+kVA base ×5 → percentage ×5. Bigger base, bigger per cent.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '80', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29162,6 +29234,20 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '16%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-80', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<text x="100.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">5000 kVA</text>
+<rect x="110.0" y="26.0" width="200.0" height="28.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<rect x="110.0" y="26.0" width="16.0" height="28.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.55"/>
+<text x="320.0" y="40.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">8%</text>
+<text x="100.0" y="90.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">25 000 kVA</text>
+<rect x="110.0" y="76.0" width="40.0" height="28.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<rect x="110.0" y="76.0" width="16.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.55"/>
+<text x="160.0" y="90.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">40%</text>
+<text x="210.0" y="11.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grey: base ohms, colour: real ohms</text>
+<text x="220.0" y="130.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5 times the kVA: the base becomes 5 times smaller,</text>
+<text x="220.0" y="149.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the real ohms stay the same</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps8-per-unit');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29219,23 +29305,75 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '$Z{pu,old}$ is the per unit impedance on the power base $S{old}$ and voltage base $V{old}$. What would be the per unit impedance on the new power base...', '$Z_{pu,old}$ is the per unit impedance on the power base $S_{old}$ and voltage base $V_{old}$. What would be the per unit impedance on the new power base $S_{new}$ and voltage base $V_{new}$?
-', '**Idea:** $Z_{pu} = \dfrac{Z_\Omega}{Z_{base}} = Z_\Omega\dfrac{S_{base}}{V_{base}^2}$: proportional to $S$, inversely to $V^2$.
+', '**Answer: (B)** $Z_{pu,old}\left(\dfrac{S_{new}}{S_{old}}\right)\left(\dfrac{V_{old}}{V_{new}}\right)^2$.
 
-**Steps:** $Z_{new} = Z_{old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$ **(B)**.
+### The idea
+A power system has parts at 11 kV, 132 kV and 400 kV. Ohms at one voltage cannot be added to ohms at another. So engineers say everything as a **part of a base value**, like marks in per cent. This is the **per unit** system.
 
-**Trap:** Flipping either ratio.
+Each maker gives the per unit value on the machine''s **own** rating. If we put two machines in one drawing, both must use the **same** base. So we must change the base, and that is this formula.
 
-**Also remember:** check: doubling the MVA base doubles the pu impedance.
+### Where the formula comes from
+1. The real ohms of the machine never change. Only our way of writing them does.
+2. Per unit: $Z_{pu} = \dfrac{Z_{ohm}}{Z_{base}}$.
+3. The base impedance is $Z_{base} = \dfrac{V_{base}^2}{S_{base}}$ (from $S = \dfrac{V^2}{Z}$).
+4. Put 3 into 2: $Z_{pu} = Z_{ohm} \times \dfrac{S_{base}}{V_{base}^2}$.
+
+So per unit goes **up with $S$** and **down with $V^2$**. Divide the new by the old, and the ohms cancel:
+
+```formula
+$$Z_{new} = Z_{old}\left(\frac{S_{new}}{S_{old}}\right)\left(\frac{V_{old}}{V_{new}}\right)^2$$
+$S$: **new** on top, no square. $V$: **old** on top, squared.
+```
+
+![The ohms stay, only the measuring stick changes](fig:sol-aegcl-2023-43)
+
+### Why not the others
+Test with an easy case: keep $V$, and double $S$. The per unit value must double.
+- **(A)** has $\dfrac{S_{old}}{S_{new}}$: it would become half ✗
+- **(C)** has the square on $S$: it would become four times ✗
+
+Now keep $S$, and double $V$. The per unit value must become one fourth.
+- **(D)** has $\left(\dfrac{V_{new}}{V_{old}}\right)^2$: it would become four times ✗
+
+```remember
+$Z_{base} = \dfrac{(\text{kV})^2}{\text{MVA}}$. From this one line the whole formula comes back.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '$Z{pu,old}$ is the per unit impedance on the power base $S{old}$ and voltage base $V{old}$. What would be the per unit impedance on the new power base...'), stem_md = '$Z_{pu,old}$ is the per unit impedance on the power base $S_{old}$ and voltage base $V_{old}$. What would be the per unit impedance on the new power base $S_{new}$ and voltage base $V_{new}$?
-', solution_md = '**Idea:** $Z_{pu} = \dfrac{Z_\Omega}{Z_{base}} = Z_\Omega\dfrac{S_{base}}{V_{base}^2}$: proportional to $S$, inversely to $V^2$.
+', solution_md = '**Answer: (B)** $Z_{pu,old}\left(\dfrac{S_{new}}{S_{old}}\right)\left(\dfrac{V_{old}}{V_{new}}\right)^2$.
 
-**Steps:** $Z_{new} = Z_{old}\dfrac{S_{new}}{S_{old}}\left(\dfrac{V_{old}}{V_{new}}\right)^2$ **(B)**.
+### The idea
+A power system has parts at 11 kV, 132 kV and 400 kV. Ohms at one voltage cannot be added to ohms at another. So engineers say everything as a **part of a base value**, like marks in per cent. This is the **per unit** system.
 
-**Trap:** Flipping either ratio.
+Each maker gives the per unit value on the machine''s **own** rating. If we put two machines in one drawing, both must use the **same** base. So we must change the base, and that is this formula.
 
-**Also remember:** check: doubling the MVA base doubles the pu impedance.
+### Where the formula comes from
+1. The real ohms of the machine never change. Only our way of writing them does.
+2. Per unit: $Z_{pu} = \dfrac{Z_{ohm}}{Z_{base}}$.
+3. The base impedance is $Z_{base} = \dfrac{V_{base}^2}{S_{base}}$ (from $S = \dfrac{V^2}{Z}$).
+4. Put 3 into 2: $Z_{pu} = Z_{ohm} \times \dfrac{S_{base}}{V_{base}^2}$.
+
+So per unit goes **up with $S$** and **down with $V^2$**. Divide the new by the old, and the ohms cancel:
+
+```formula
+$$Z_{new} = Z_{old}\left(\frac{S_{new}}{S_{old}}\right)\left(\frac{V_{old}}{V_{new}}\right)^2$$
+$S$: **new** on top, no square. $V$: **old** on top, squared.
+```
+
+![The ohms stay, only the measuring stick changes](fig:sol-aegcl-2023-43)
+
+### Why not the others
+Test with an easy case: keep $V$, and double $S$. The per unit value must double.
+- **(A)** has $\dfrac{S_{old}}{S_{new}}$: it would become half ✗
+- **(C)** has the square on $S$: it would become four times ✗
+
+Now keep $S$, and double $V$. The per unit value must become one fourth.
+- **(D)** has $\left(\dfrac{V_{new}}{V_{old}}\right)^2$: it would become four times ✗
+
+```remember
+$Z_{base} = \dfrac{(\text{kV})^2}{\text{MVA}}$. From this one line the whole formula comes back.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '43', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29246,6 +29384,28 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$Z_{pu,old}\left(\dfrac{S_{new}}{S_{old}}\right)^2\left(\dfrac{V_{old}}{V_{new}}\right)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$Z_{pu,old}\left(\dfrac{S_{new}}{S_{old}}\right)\left(\dfrac{V_{new}}{V_{old}}\right)^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-43', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 160">
+<rect x="40.0" y="25.0" width="360.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<text x="220.0" y="40.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">the same real ohms</text>
+<line x1="40.0" y1="62.0" x2="40.0" y2="78.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="220.0" y1="62.0" x2="220.0" y2="78.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="400.0" y1="62.0" x2="400.0" y2="78.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="40.0" y1="70.0" x2="400.0" y2="70.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="130.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1 old base</text>
+<text x="310.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">1 old base</text>
+<line x1="40.0" y1="102.0" x2="40.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="130.0" y1="102.0" x2="130.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="220.0" y1="102.0" x2="220.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="310.0" y1="102.0" x2="310.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="400.0" y1="102.0" x2="400.0" y2="118.0" stroke="#e5484d" stroke-width="2"/>
+<line x1="40.0" y1="110.0" x2="400.0" y2="110.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="85.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 new</text>
+<text x="175.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 new</text>
+<text x="265.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 new</text>
+<text x="355.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1 new</text>
+<text x="220.0" y="151.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">twice the MVA: base ohms half, so 2 pu becomes 4 pu</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps8-per-unit');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -29261,23 +29421,75 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The per unit impedance of a circuit element is 0.30. If the base kV and the base MVA are halved, then the new value of the per unit impedance will be', 'The per unit impedance of a circuit element is 0.30. If the base kV and the base MVA are halved, then the new value of the per unit impedance will be
-', '**Idea:** $Z_{pu} \propto \dfrac{S_{base}}{V_{base}^2}$.
+', '**Answer: (D) 0.60.**
 
-**Steps:** $\dfrac{1/2}{(1/2)^2} = 2$ → $0.30\times2 = $ **0.60**.
+### The idea
+A per unit value is "real ohms ÷ base ohms". The real ohms of a machine do not change. If we choose other base values, only the base ohms change, and with them the per unit value.
 
-**Trap:** Halving both and thinking they cancel.
+The base ohms are
 
-**Also remember:** pu impedance of a transformer is the same on both sides.
+$$Z_{base} = \frac{(\text{base kV})^2}{\text{base MVA}}$$
+
+Look at the formula: the kV is **squared**, the MVA is not. So halving both does **not** cancel.
+
+```formula
+$$Z_{pu,new} = Z_{pu,old} \times \frac{\text{MVA}_{new}}{\text{MVA}_{old}} \times \left(\frac{\text{kV}_{old}}{\text{kV}_{new}}\right)^2$$
+```
+
+### This question, step by step
+1. MVA is halved: factor $\dfrac12$.
+2. kV is halved: factor $\left(\dfrac{1}{1/2}\right)^2 = 2^2 = 4$.
+3. Together: $\dfrac12 \times 4 = 2$.
+4. $Z_{pu,new} = 0.30 \times 2 = 0.60$. Option **(D)**.
+
+![The base ohms become half, so the per unit value doubles](fig:sol-aephe-2024-81)
+
+**Check with real numbers.** Take 10 kV and 100 MVA: base ohms $= \dfrac{100}{100} = 1$ Ω, so 0.30 pu is 0.30 Ω. New base 5 kV and 50 MVA: base ohms $= \dfrac{25}{50} = 0.5$ Ω. $\dfrac{0.30}{0.5} = 0.60$ ✓
+
+### Why not the others
+- **(C) 0.30:** "both are halved, so nothing changes". The square was forgotten. This is the trap.
+- **(B) 0.15** is only the MVA effect, or the ratio upside down.
+- **(A) 0.075** turns the voltage factor upside down: $\dfrac14$.
+
+```remember
+MVA: straight. kV: upside down and **squared**. Both halved → pu **doubles**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The per unit impedance of a circuit element is 0.30. If the base kV and the base MVA are halved, then the new value of the per unit impedance will be'), stem_md = 'The per unit impedance of a circuit element is 0.30. If the base kV and the base MVA are halved, then the new value of the per unit impedance will be
-', solution_md = '**Idea:** $Z_{pu} \propto \dfrac{S_{base}}{V_{base}^2}$.
+', solution_md = '**Answer: (D) 0.60.**
 
-**Steps:** $\dfrac{1/2}{(1/2)^2} = 2$ → $0.30\times2 = $ **0.60**.
+### The idea
+A per unit value is "real ohms ÷ base ohms". The real ohms of a machine do not change. If we choose other base values, only the base ohms change, and with them the per unit value.
 
-**Trap:** Halving both and thinking they cancel.
+The base ohms are
 
-**Also remember:** pu impedance of a transformer is the same on both sides.
+$$Z_{base} = \frac{(\text{base kV})^2}{\text{base MVA}}$$
+
+Look at the formula: the kV is **squared**, the MVA is not. So halving both does **not** cancel.
+
+```formula
+$$Z_{pu,new} = Z_{pu,old} \times \frac{\text{MVA}_{new}}{\text{MVA}_{old}} \times \left(\frac{\text{kV}_{old}}{\text{kV}_{new}}\right)^2$$
+```
+
+### This question, step by step
+1. MVA is halved: factor $\dfrac12$.
+2. kV is halved: factor $\left(\dfrac{1}{1/2}\right)^2 = 2^2 = 4$.
+3. Together: $\dfrac12 \times 4 = 2$.
+4. $Z_{pu,new} = 0.30 \times 2 = 0.60$. Option **(D)**.
+
+![The base ohms become half, so the per unit value doubles](fig:sol-aephe-2024-81)
+
+**Check with real numbers.** Take 10 kV and 100 MVA: base ohms $= \dfrac{100}{100} = 1$ Ω, so 0.30 pu is 0.30 Ω. New base 5 kV and 50 MVA: base ohms $= \dfrac{25}{50} = 0.5$ Ω. $\dfrac{0.30}{0.5} = 0.60$ ✓
+
+### Why not the others
+- **(C) 0.30:** "both are halved, so nothing changes". The square was forgotten. This is the trap.
+- **(B) 0.15** is only the MVA effect, or the ratio upside down.
+- **(A) 0.075** turns the voltage factor upside down: $\dfrac14$.
+
+```remember
+MVA: straight. kV: upside down and **squared**. Both halved → pu **doubles**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '81', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29288,6 +29500,20 @@ series $L$ and $R$; all three share the bottom wire. $P_1$, $P_2$, $P_3$ are the
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.30', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.60', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-81', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<text x="105.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 Ω base</text>
+<rect x="115.0" y="26.0" width="200.0" height="28.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<rect x="115.0" y="26.0" width="60.0" height="28.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.5"/>
+<text x="325.0" y="40.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0.30 pu</text>
+<text x="105.0" y="90.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.5 Ω base</text>
+<rect x="115.0" y="76.0" width="100.0" height="28.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<rect x="115.0" y="76.0" width="60.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.5"/>
+<text x="225.0" y="90.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0.60 pu</text>
+<text x="220.0" y="11.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the machine''s 0.30 Ω never changes</text>
+<text x="220.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">base ohms = kV² ÷ MVA</text>
+<text x="220.0" y="148.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">both halved: ¼ ÷ ½ = ½</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps8-per-unit');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -31582,15 +31808,73 @@ off to the nearest integer).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'During load shedding', 'During load shedding
-', '**Idea:** load shedding means switching off **some** consumers when generation cannot meet demand. The total system load is reduced **(A)**, which lets the frequency recover.
+', '**Answer: (A) system load is reduced.**
 
-**Trap:** (B) is the cause, not the action: frequency falls first, and shedding is done to stop the fall. (C) as written sounds like switching off all loads, which is a blackout, not load shedding.
+### The idea
+Electricity cannot be stored in the grid. At every moment, power made = power used. What if a big generator suddenly fails?
+
+1. More power is used than made.
+2. The missing part is taken from the turning energy of all the machines. So they **slow down**.
+3. The **frequency falls** below 50 Hz.
+4. If it falls too far, more generators switch themselves off to save their turbines. Then even more power is missing. In seconds the whole country can go dark.
+
+**The way out:** if we cannot make more, we must use less. Switch off **some** consumers quickly, so that the rest can live. This is **load shedding**. It is like throwing some cargo from a boat, so that the boat does not sink.
+
+![Some load is taken off, and the balance comes back](fig:sol-jmapgcl-2023-q63)
+
+```formula
+load > generation → frequency falls
+
+shed load → load = generation → frequency recovers
+```
+
+So during load shedding the **system load is reduced**. Option **(A)**.
+
+### Why not the others
+- **(B) system frequency is reduced:** this is the **reason** for load shedding, not what shedding does. After it, the frequency goes **up** again. The trap.
+- **(C) system loads are switched off:** it sounds nearly the same. But as written it means the loads in general, all of them. That would be a blackout. Shedding takes away only a part.
+- **(D) power factor is changed:** that is the work of capacitors.
+
+It is done by hand (planned cuts in turn), or automatically by **under-frequency relays**, in steps, for example at 49.4, 49.2, 49.0 Hz.
+
+```remember
+Load shedding = **less load** to save the **frequency**. Too little load → frequency rises. Too much load → it falls.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'During load shedding'), stem_md = 'During load shedding
-', solution_md = '**Idea:** load shedding means switching off **some** consumers when generation cannot meet demand. The total system load is reduced **(A)**, which lets the frequency recover.
+', solution_md = '**Answer: (A) system load is reduced.**
 
-**Trap:** (B) is the cause, not the action: frequency falls first, and shedding is done to stop the fall. (C) as written sounds like switching off all loads, which is a blackout, not load shedding.
+### The idea
+Electricity cannot be stored in the grid. At every moment, power made = power used. What if a big generator suddenly fails?
+
+1. More power is used than made.
+2. The missing part is taken from the turning energy of all the machines. So they **slow down**.
+3. The **frequency falls** below 50 Hz.
+4. If it falls too far, more generators switch themselves off to save their turbines. Then even more power is missing. In seconds the whole country can go dark.
+
+**The way out:** if we cannot make more, we must use less. Switch off **some** consumers quickly, so that the rest can live. This is **load shedding**. It is like throwing some cargo from a boat, so that the boat does not sink.
+
+![Some load is taken off, and the balance comes back](fig:sol-jmapgcl-2023-q63)
+
+```formula
+load > generation → frequency falls
+
+shed load → load = generation → frequency recovers
+```
+
+So during load shedding the **system load is reduced**. Option **(A)**.
+
+### Why not the others
+- **(B) system frequency is reduced:** this is the **reason** for load shedding, not what shedding does. After it, the frequency goes **up** again. The trap.
+- **(C) system loads are switched off:** it sounds nearly the same. But as written it means the loads in general, all of them. That would be a blackout. Shedding takes away only a part.
+- **(D) power factor is changed:** that is the work of capacitors.
+
+It is done by hand (planned cuts in turn), or automatically by **under-frequency relays**, in steps, for example at 49.4, 49.2, 49.0 Hz.
+
+```remember
+Load shedding = **less load** to save the **frequency**. Too little load → frequency rises. Too much load → it falls.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31601,6 +31885,27 @@ off to the nearest integer).
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'system loads are switched off', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'system power factor is changed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-q63', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<text x="80.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">generator lost</text>
+<rect x="25.0" y="70.0" width="45.0" height="60.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="47.5" y="58.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold"></text>
+<text x="47.5" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">made</text>
+<rect x="90.0" y="35.0" width="45.0" height="95.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="112.5" y="23.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold"></text>
+<text x="112.5" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">used</text>
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">after shedding</text>
+<rect x="290.0" y="70.0" width="45.0" height="60.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="312.5" y="58.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold"></text>
+<text x="312.5" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">made</text>
+<rect x="355.0" y="70.0" width="45.0" height="60.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="377.5" y="58.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold"></text>
+<text x="377.5" y="144.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">used</text>
+<line x1="165.0" y1="85.0" x2="261.0" y2="85.0" stroke="#8a8f98" stroke-width="2.6"/><polygon points="270.0,85.0 261.0,89.0 261.0,81.0" fill="#8a8f98"/>
+<text x="217.0" y="66.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">shed some load</text>
+<text x="80.0" y="167.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">frequency falls</text>
+<text x="345.0" y="167.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">frequency recovers</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -31616,11 +31921,79 @@ off to the nearest integer).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In central AGC (Automatic Generation Control) of a given control area, the change (error) in frequency is', 'In central AGC (Automatic Generation Control) of a given control area, the change (error) in frequency is
-', '**Idea:** AGC acts on the area control error, ACE $= \Delta P_{tie} + B\Delta f$. For a single area there is no tie line, so the ACE is just the frequency error **(A)**.
+', '**Answer: (A) area control error.**
+
+### The idea
+A grid is divided into **control areas**, for example the states or regions. Each area should follow two rules:
+
+1. Keep the **frequency** at 50 Hz (together with the others).
+2. Exchange with the neighbours only the power that was **agreed**.
+
+How does an area know whether it is doing its duty? A computer in the control centre takes both faults and adds them to one number. This number is the **area control error** (ACE):
+
+```formula
+$$\text{ACE} = \Delta P_{tie} + B\,\Delta f$$
+$\Delta P_{tie}$: extra power sent to the neighbours
+
+$\Delta f$: change of frequency, $B$: frequency bias
+```
+
+If ACE is zero, all is well. If it is negative, the area makes too little power, and the computer sends "more" to its power stations. If positive, "less". This works by itself every few seconds and is called **AGC**, automatic generation control.
+
+![The error goes to the controller, which moves the generators](fig:sol-aephe-2024-99)
+
+### This question
+"The change (error) in frequency of a **given control area**." If we look at one area alone, there is no tie line, so $\Delta P_{tie} = 0$ and the ACE is nothing but the frequency error (times $B$). Of the four names only **area control error** exists in this subject. Option **(A)**.
+
+### Why not the others
+**(B) volume**, **(C) non-linear** and **(D) optimal** control error are invented names. In such questions the letters help: control **area** → **area** control error.
+
+### Three steps of control, for order
+1. **Governor** (primary): acts in seconds, stops the fall, but leaves a small error.
+2. **AGC** (secondary): takes the error back to zero in minutes.
+3. **Economic dispatch** (tertiary): shares the load again in the cheapest way.
+
+```remember
+ACE = tie-line error + $B$ × frequency error. AGC drives it to **zero**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In central AGC (Automatic Generation Control) of a given control area, the change (error) in frequency is'), stem_md = 'In central AGC (Automatic Generation Control) of a given control area, the change (error) in frequency is
-', solution_md = '**Idea:** AGC acts on the area control error, ACE $= \Delta P_{tie} + B\Delta f$. For a single area there is no tie line, so the ACE is just the frequency error **(A)**.
+', solution_md = '**Answer: (A) area control error.**
+
+### The idea
+A grid is divided into **control areas**, for example the states or regions. Each area should follow two rules:
+
+1. Keep the **frequency** at 50 Hz (together with the others).
+2. Exchange with the neighbours only the power that was **agreed**.
+
+How does an area know whether it is doing its duty? A computer in the control centre takes both faults and adds them to one number. This number is the **area control error** (ACE):
+
+```formula
+$$\text{ACE} = \Delta P_{tie} + B\,\Delta f$$
+$\Delta P_{tie}$: extra power sent to the neighbours
+
+$\Delta f$: change of frequency, $B$: frequency bias
+```
+
+If ACE is zero, all is well. If it is negative, the area makes too little power, and the computer sends "more" to its power stations. If positive, "less". This works by itself every few seconds and is called **AGC**, automatic generation control.
+
+![The error goes to the controller, which moves the generators](fig:sol-aephe-2024-99)
+
+### This question
+"The change (error) in frequency of a **given control area**." If we look at one area alone, there is no tie line, so $\Delta P_{tie} = 0$ and the ACE is nothing but the frequency error (times $B$). Of the four names only **area control error** exists in this subject. Option **(A)**.
+
+### Why not the others
+**(B) volume**, **(C) non-linear** and **(D) optimal** control error are invented names. In such questions the letters help: control **area** → **area** control error.
+
+### Three steps of control, for order
+1. **Governor** (primary): acts in seconds, stops the fall, but leaves a small error.
+2. **AGC** (secondary): takes the error back to zero in minutes.
+3. **Economic dispatch** (tertiary): shares the load again in the cheapest way.
+
+```remember
+ACE = tie-line error + $B$ × frequency error. AGC drives it to **zero**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '99', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31631,6 +32004,24 @@ off to the nearest integer).
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'non-linear control error', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'optimal control error', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-99', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<rect x="10.0" y="25.0" width="120.0" height="44.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.2"/>
+<text x="70.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">tie-line error</text>
+<text x="70.0" y="57.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">ΔP + B Δf</text>
+<rect x="165.0" y="25.0" width="110.0" height="44.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="220.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">controller</text>
+<text x="220.0" y="57.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">AGC</text>
+<line x1="133.0" y1="47.0" x2="154.0" y2="47.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="162.0,47.0 154.0,50.6 154.0,43.4" fill="#8a8f98"/>
+<rect x="310.0" y="25.0" width="120.0" height="44.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="370.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">power stations</text>
+<text x="370.0" y="57.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">more or less</text>
+<line x1="278.0" y1="47.0" x2="299.0" y2="47.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="307.0,47.0 299.0,50.6 299.0,43.4" fill="#8a8f98"/>
+<polyline points="370.0,72.0 370.0,110.0 70.0,110.0 70.0,76.0" fill="none" stroke="#8a8f98" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="70.0" y1="90.0" x2="70.0" y2="80.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="70.0,72.0 73.6,80.0 66.4,80.0" fill="#8a8f98"/>
+<text x="220.0" y="127.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the grid answers: the error becomes smaller</text>
+<text x="220.0" y="155.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">area control error is driven to zero</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -31646,11 +32037,65 @@ off to the nearest integer).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If the normal system frequency is 50 Hz and if it is operating at 53 Hz, the equipment on the system most adversely affected is', 'If the normal system frequency is 50 Hz and if it is operating at 53 Hz, the equipment on the system most adversely affected is
-', '**Idea:** a steam turbine''s long blades are tuned away from their natural (resonant) frequencies at rated speed. Running 6% fast brings blade vibration near resonance and raises stress, so the turbine suffers most **(B)**. Transformers actually run cooler at higher frequency.
+', '**Answer: (B) turbine.**
+
+### The idea
+The frequency tells how fast the machines turn. At 53 Hz every turbine and generator turns 6% too fast. Which part suffers most?
+
+Look at a **steam turbine**. Its last blades are up to one metre long and thin, like the blades of a fan. Every blade is also like the string of a guitar: it has its own **natural frequency**, at which it loves to swing. If it is pushed again and again at just this frequency, it swings more and more, until it cracks. This is **resonance**.
+
+The designer makes the blades so that at 50 Hz (3000 turns per minute) they are safely away from resonance. At 47 Hz or at 53 Hz they may come close to it. The steam pushes in the wrong rhythm, and the metal gets tired. This damage **adds up** over the years and cannot be repaired.
+
+![Safe near 50 Hz, resonance on both sides](fig:sol-jephe-2025-73)
+
+There is also the **centrifugal force**. It goes with the square of the speed: $1.06^2 = 1.12$, so 12% more pull at the blade roots.
+
+```formula
+$$\text{force} \propto N^2$$
+speed +6% → pull on the blades +12%
+```
+
+So the **turbine** is hurt most. Option **(B)**.
+
+### Why not the others
+- **(A) transformer:** the flux is $\phi \propto \dfrac Vf$. Higher frequency means **less** flux, so the core is even relieved. For a transformer **low** frequency is the danger.
+- **(C) alternator:** its rotor is one solid heavy piece without long thin blades. 6% more speed is within its test limits (it is tested at 20 to 25% over-speed).
+- **(D) all:** the transformer is not harmed.
+
+```remember
+Wrong frequency, **high or low** → turbine **blades** (resonance). **Low** frequency → transformers too (core saturates).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-73', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If the normal system frequency is 50 Hz and if it is operating at 53 Hz, the equipment on the system most adversely affected is'), stem_md = 'If the normal system frequency is 50 Hz and if it is operating at 53 Hz, the equipment on the system most adversely affected is
-', solution_md = '**Idea:** a steam turbine''s long blades are tuned away from their natural (resonant) frequencies at rated speed. Running 6% fast brings blade vibration near resonance and raises stress, so the turbine suffers most **(B)**. Transformers actually run cooler at higher frequency.
+', solution_md = '**Answer: (B) turbine.**
+
+### The idea
+The frequency tells how fast the machines turn. At 53 Hz every turbine and generator turns 6% too fast. Which part suffers most?
+
+Look at a **steam turbine**. Its last blades are up to one metre long and thin, like the blades of a fan. Every blade is also like the string of a guitar: it has its own **natural frequency**, at which it loves to swing. If it is pushed again and again at just this frequency, it swings more and more, until it cracks. This is **resonance**.
+
+The designer makes the blades so that at 50 Hz (3000 turns per minute) they are safely away from resonance. At 47 Hz or at 53 Hz they may come close to it. The steam pushes in the wrong rhythm, and the metal gets tired. This damage **adds up** over the years and cannot be repaired.
+
+![Safe near 50 Hz, resonance on both sides](fig:sol-jephe-2025-73)
+
+There is also the **centrifugal force**. It goes with the square of the speed: $1.06^2 = 1.12$, so 12% more pull at the blade roots.
+
+```formula
+$$\text{force} \propto N^2$$
+speed +6% → pull on the blades +12%
+```
+
+So the **turbine** is hurt most. Option **(B)**.
+
+### Why not the others
+- **(A) transformer:** the flux is $\phi \propto \dfrac Vf$. Higher frequency means **less** flux, so the core is even relieved. For a transformer **low** frequency is the danger.
+- **(C) alternator:** its rotor is one solid heavy piece without long thin blades. 6% more speed is within its test limits (it is tested at 20 to 25% over-speed).
+- **(D) all:** the transformer is not harmed.
+
+```remember
+Wrong frequency, **high or low** → turbine **blades** (resonance). **Low** frequency → transformers too (core saturates).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-73', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '73', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31661,6 +32106,22 @@ off to the nearest integer).
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'alternator', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'All of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-73', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<polygon points="182.0,140.0 248.0,140.0 248.0,30.0 182.0,30.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.2"/>
+<line x1="50.0" y1="140.0" x2="390.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,140.0 386.0,137.0 386.0,143.0" fill="currentColor"/>
+<line x1="50.0" y1="140.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">swing of the blades</text>
+<polyline points="50.0,126.4 51.6,125.9 53.3,125.5 54.9,124.9 56.6,124.3 58.2,123.7 59.9,123.0 61.6,122.2 63.2,121.4 64.9,120.4 66.5,119.3 68.1,118.2 69.8,116.8 71.4,115.3 73.1,113.7 74.8,111.8 76.4,109.6 78.1,107.2 79.7,104.4 81.4,101.2 83.0,97.6 84.6,93.5 86.3,88.9 87.9,83.6 89.6,77.7 91.2,71.3 92.9,64.4 94.6,57.2 96.2,50.1 97.9,43.6 99.5,38.3 101.1,34.8 102.8,33.6 104.4,34.8 106.1,38.3 107.8,43.5 109.4,50.0 111.1,57.1 112.7,64.3 114.4,71.2 116.0,77.6 117.6,83.5 119.3,88.7 120.9,93.4 122.6,97.5 124.2,101.1 125.9,104.2 127.6,107.0 129.2,109.4 130.9,111.5 132.5,113.4 134.1,115.1 135.8,116.6 137.4,117.9 139.1,119.0 140.8,120.1 142.4,121.0 144.1,121.9 145.7,122.6 147.4,123.3 149.0,123.9 150.6,124.5 152.3,125.0 153.9,125.5 155.6,125.9 157.2,126.3 158.9,126.7 160.6,127.0 162.2,127.3 163.9,127.6 165.5,127.9 167.1,128.1 168.8,128.3 170.4,128.5 172.1,128.7 173.8,128.9 175.4,129.0 177.1,129.2 178.7,129.3 180.4,129.5 182.0,129.6 183.6,129.7 185.3,129.8 186.9,129.9 188.6,130.0 190.2,130.0 191.9,130.1 193.6,130.2 195.2,130.2 196.9,130.3 198.5,130.3 200.1,130.4 201.8,130.4 203.4,130.4 205.1,130.5 206.8,130.5 208.4,130.5 210.1,130.5 211.7,130.5 213.4,130.6 215.0,130.6 216.6,130.6 218.3,130.5 219.9,130.5 221.6,130.5 223.2,130.5 224.9,130.5 226.6,130.4 228.2,130.4 229.9,130.4 231.5,130.3 233.1,130.3 234.8,130.2 236.4,130.2 238.1,130.1 239.7,130.0 241.4,130.0 243.1,129.9 244.7,129.8 246.4,129.7 248.0,129.6 249.6,129.5 251.3,129.3 252.9,129.2 254.6,129.0 256.2,128.9 257.9,128.7 259.6,128.5 261.2,128.3 262.9,128.1 264.5,127.9 266.1,127.6 267.8,127.3 269.4,127.0 271.1,126.7 272.8,126.3 274.4,125.9 276.1,125.5 277.7,125.0 279.4,124.5 281.0,123.9 282.6,123.3 284.3,122.6 285.9,121.9 287.6,121.0 289.2,120.1 290.9,119.0 292.6,117.9 294.2,116.6 295.9,115.1 297.5,113.4 299.1,111.5 300.8,109.4 302.4,107.0 304.1,104.2 305.8,101.1 307.4,97.5 309.1,93.4 310.7,88.7 312.4,83.5 314.0,77.6 315.6,71.2 317.3,64.3 318.9,57.1 320.6,50.0 322.2,43.5 323.9,38.3 325.6,34.8 327.2,33.6 328.9,34.8 330.5,38.3 332.1,43.6 333.8,50.1 335.4,57.2 337.1,64.4 338.8,71.3 340.4,77.7 342.1,83.6 343.7,88.9 345.4,93.5 347.0,97.6 348.6,101.2 350.3,104.4 351.9,107.2 353.6,109.6 355.2,111.8 356.9,113.7 358.6,115.3 360.2,116.8 361.9,118.2 363.5,119.3 365.1,120.4 366.8,121.4 368.4,122.2 370.1,123.0 371.8,123.7 373.4,124.3 375.1,124.9 376.7,125.5 378.4,125.9 380.0,126.4" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="116.0" y1="137.0" x2="116.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="116.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">47</text>
+<line x1="215.0" y1="137.0" x2="215.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="215.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50</text>
+<line x1="314.0" y1="137.0" x2="314.0" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="314.0" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">53</text>
+<text x="215.0" y="65.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">safe</text>
+<text x="304.1" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">resonance</text>
+<text x="215.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">frequency in Hz (the place of the peaks is only a picture)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -31794,27 +32255,91 @@ off to the nearest integer).
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values...', 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values are on a common base. If there is no frequency-dependent load, the steady-state change in frequency is
-', '**Idea:** Units in parallel: their $1/R$ add.
+', '**Answer: (A) −0.004 pu.**
 
-**Steps:** $\dfrac1{0.1} + \dfrac1{0.08} = 10 + 12.5 = 22.5$. $\Delta f = -\dfrac{0.09}{22.5} = $ **−0.004 pu** (0.2 Hz on 50 Hz).
+### The idea
+When the load grows, a generator slows down a little. Its **governor** notices this and opens the steam valve more. The more the speed falls, the more it opens. So a new balance is reached, at a slightly **lower** frequency.
 
-**Trap:** Adding R values.
+The **speed regulation** (droop) $R$ tells how much the frequency falls for a change of power:
 
-**Also remember:** unit 1 takes $0.004\times10 = 0.04$ pu; unit 2 takes 0.05 pu.
+$$\Delta f = -R\,\Delta P \quad\text{or}\quad \Delta P = -\frac{\Delta f}{R}$$
 
-**Asked before:** Hadi Saadat, Power System Analysis (load frequency control example), the same question with different numbers.
+A **small** $R$ is a stiff machine: a small fall of speed already brings a lot of power.
+
+### Two machines together
+Both are in the same grid, so both feel the **same** $\Delta f$. Their powers **add**. This is just like resistors in parallel: same voltage, currents add.
+
+```formula
+$$\Delta f = -\frac{\Delta P_L}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + D}$$
+$D$: loads that depend on the frequency. Here $D = 0$.
+```
+
+### This question, step by step
+1. $\dfrac{1}{R_1} = \dfrac{1}{0.1} = 10$.
+2. $\dfrac{1}{R_2} = \dfrac{1}{0.08} = 12.5$.
+3. Sum: 22.5.
+4. $\Delta f = -\dfrac{0.09}{22.5} = -0.004$ pu. Option **(A)**.
+
+On 50 Hz this is $0.004 \times 50 = 0.2$ Hz, so 49.8 Hz.
+
+![Same fall of frequency, and the powers add up to the load](fig:sol-apdcl-2023-84)
+
+**Check:** unit 1 gives $0.004 \times 10 = 0.04$, unit 2 gives $0.004 \times 12.5 = 0.05$. Together 0.09 ✓. The one with the smaller $R$ gives more.
+
+### Why not the others
+- **(B) −0.009** is $0.09 \times 0.1$: only unit 1 was used.
+- **(C) −0.0072** is $0.09 \times 0.08$: only unit 2 was used.
+- **(D) −0.04** is ten times too large, a slip of the decimal point.
+
+Adding the two $R$ gives $0.09 \times 0.18 = 0.0162$. That is a common slip, but not an option.
+
+```remember
+Like resistors in parallel: add the $\dfrac1R$. More load → frequency **down** → minus sign.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values...'), stem_md = 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values are on a common base. If there is no frequency-dependent load, the steady-state change in frequency is
-', solution_md = '**Idea:** Units in parallel: their $1/R$ add.
+', solution_md = '**Answer: (A) −0.004 pu.**
 
-**Steps:** $\dfrac1{0.1} + \dfrac1{0.08} = 10 + 12.5 = 22.5$. $\Delta f = -\dfrac{0.09}{22.5} = $ **−0.004 pu** (0.2 Hz on 50 Hz).
+### The idea
+When the load grows, a generator slows down a little. Its **governor** notices this and opens the steam valve more. The more the speed falls, the more it opens. So a new balance is reached, at a slightly **lower** frequency.
 
-**Trap:** Adding R values.
+The **speed regulation** (droop) $R$ tells how much the frequency falls for a change of power:
 
-**Also remember:** unit 1 takes $0.004\times10 = 0.04$ pu; unit 2 takes 0.05 pu.
+$$\Delta f = -R\,\Delta P \quad\text{or}\quad \Delta P = -\frac{\Delta f}{R}$$
 
-**Asked before:** Hadi Saadat, Power System Analysis (load frequency control example), the same question with different numbers.
+A **small** $R$ is a stiff machine: a small fall of speed already brings a lot of power.
+
+### Two machines together
+Both are in the same grid, so both feel the **same** $\Delta f$. Their powers **add**. This is just like resistors in parallel: same voltage, currents add.
+
+```formula
+$$\Delta f = -\frac{\Delta P_L}{\dfrac{1}{R_1} + \dfrac{1}{R_2} + D}$$
+$D$: loads that depend on the frequency. Here $D = 0$.
+```
+
+### This question, step by step
+1. $\dfrac{1}{R_1} = \dfrac{1}{0.1} = 10$.
+2. $\dfrac{1}{R_2} = \dfrac{1}{0.08} = 12.5$.
+3. Sum: 22.5.
+4. $\Delta f = -\dfrac{0.09}{22.5} = -0.004$ pu. Option **(A)**.
+
+On 50 Hz this is $0.004 \times 50 = 0.2$ Hz, so 49.8 Hz.
+
+![Same fall of frequency, and the powers add up to the load](fig:sol-apdcl-2023-84)
+
+**Check:** unit 1 gives $0.004 \times 10 = 0.04$, unit 2 gives $0.004 \times 12.5 = 0.05$. Together 0.09 ✓. The one with the smaller $R$ gives more.
+
+### Why not the others
+- **(B) −0.009** is $0.09 \times 0.1$: only unit 1 was used.
+- **(C) −0.0072** is $0.09 \times 0.08$: only unit 2 was used.
+- **(D) −0.04** is ten times too large, a slip of the decimal point.
+
+Adding the two $R$ gives $0.09 \times 0.18 = 0.0162$. That is a common slip, but not an option.
+
+```remember
+Like resistors in parallel: add the $\dfrac1R$. More load → frequency **down** → minus sign.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '84', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31825,6 +32350,20 @@ off to the nearest integer).
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−0.0072 pu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−0.04 pu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-84', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<rect x="110.0" y="11.0" width="112.0" height="28.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="100.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">unit 1</text>
+<text x="232.0" y="25.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">0.004 × 10 = 0.04</text>
+<rect x="110.0" y="51.0" width="140.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="100.0" y="65.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">unit 2</text>
+<text x="260.0" y="65.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">0.004 × 12.5 = 0.05</text>
+<rect x="110.0" y="91.0" width="112.0" height="28.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<rect x="222.0" y="91.0" width="140.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="100.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">load</text>
+<text x="372.0" y="105.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">0.09</text>
+<text x="220.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">same fall of frequency for both: 0.004 pu</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps11-lfc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -32280,11 +32819,83 @@ of the rotor angle $\delta$ shows the transient correctly?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Normally $Z{bus}$ matrix of a power system is a', 'Normally $Z_{bus}$ matrix of a power system is a
-', '**Idea:** $Y_{bus}$ is sparse (a bus connects to only a few others), but its inverse $Z_{bus}$ is full: a current injected at any bus changes the voltage at every bus **(C)**.
+', '**Answer: (C) full matrix.**
+
+### The idea
+A power system has many meeting points, called **buses**. For calculation we write the network as a table of numbers, a **matrix**. There are two such tables:
+
+- **$Y_{bus}$** (admittance): made directly from the drawing. $I = Y_{bus}V$.
+- **$Z_{bus}$** (impedance): the inverse of it. $V = Z_{bus}I$.
+
+What does a number in the table mean?
+
+**$Y_{bus}$, row 2, column 5:** "Is there a line from bus 2 **directly** to bus 5?" Mostly there is not. A bus in India''s grid has perhaps three or four neighbours among thousands of buses. So most places hold a **zero**. Such a table is called **sparse** (thinly filled).
+
+**$Z_{bus}$, row 2, column 5:** "If I push 1 ampere into bus 5, how much does the voltage of bus 2 **change**?" In a connected network, every bus feels it a little, near or far. So **no** place is zero. The table is **full**.
+
+![Y has holes, Z has none](fig:sol-aephe-2024-92)
+
+It is like a village. Direct friends: each person has a few (sparse). But news reaches everybody (full).
+
+```formula
+$Y_{bus}$: sparse, easy to build
+
+$Z_{bus} = Y_{bus}^{-1}$: **full**
+```
+
+Option **(C)**.
+
+### Why both are used
+- $Y_{bus}$ for **load flow**: few numbers to store, quick on a computer.
+- $Z_{bus}$ for **fault studies**: its diagonal number $Z_{kk}$ is the Thevenin impedance at bus $k$, so the fault current is simply $\dfrac{V}{Z_{kk}}$.
+
+### Why not the others
+- **(B) sparse** is $Y_{bus}$. This is the trap.
+- **(A) null** (all zeros) and **(D) unity** (ones on the diagonal) would mean no network at all.
+
+```remember
+**Y** = who is my neighbour? few → **sparse**. **Z** = who feels me? all → **full**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-92', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Normally $Z{bus}$ matrix of a power system is a'), stem_md = 'Normally $Z_{bus}$ matrix of a power system is a
-', solution_md = '**Idea:** $Y_{bus}$ is sparse (a bus connects to only a few others), but its inverse $Z_{bus}$ is full: a current injected at any bus changes the voltage at every bus **(C)**.
+', solution_md = '**Answer: (C) full matrix.**
+
+### The idea
+A power system has many meeting points, called **buses**. For calculation we write the network as a table of numbers, a **matrix**. There are two such tables:
+
+- **$Y_{bus}$** (admittance): made directly from the drawing. $I = Y_{bus}V$.
+- **$Z_{bus}$** (impedance): the inverse of it. $V = Z_{bus}I$.
+
+What does a number in the table mean?
+
+**$Y_{bus}$, row 2, column 5:** "Is there a line from bus 2 **directly** to bus 5?" Mostly there is not. A bus in India''s grid has perhaps three or four neighbours among thousands of buses. So most places hold a **zero**. Such a table is called **sparse** (thinly filled).
+
+**$Z_{bus}$, row 2, column 5:** "If I push 1 ampere into bus 5, how much does the voltage of bus 2 **change**?" In a connected network, every bus feels it a little, near or far. So **no** place is zero. The table is **full**.
+
+![Y has holes, Z has none](fig:sol-aephe-2024-92)
+
+It is like a village. Direct friends: each person has a few (sparse). But news reaches everybody (full).
+
+```formula
+$Y_{bus}$: sparse, easy to build
+
+$Z_{bus} = Y_{bus}^{-1}$: **full**
+```
+
+Option **(C)**.
+
+### Why both are used
+- $Y_{bus}$ for **load flow**: few numbers to store, quick on a computer.
+- $Z_{bus}$ for **fault studies**: its diagonal number $Z_{kk}$ is the Thevenin impedance at bus $k$, so the fault current is simply $\dfrac{V}{Z_{kk}}$.
+
+### Why not the others
+- **(B) sparse** is $Y_{bus}$. This is the trap.
+- **(A) null** (all zeros) and **(D) unity** (ones on the diagonal) would mean no network at all.
+
+```remember
+**Y** = who is my neighbour? few → **sparse**. **Z** = who feels me? all → **full**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-92', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '92', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -32295,6 +32906,113 @@ of the rotor angle $\delta$ shows the transient correctly?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'full matrix', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unity matrix', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-92', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<rect x="40.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="68.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="96.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="108.5" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="124.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="136.5" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="152.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="40.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="68.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="96.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="124.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="136.5" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="152.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="164.5" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="40.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="52.5" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="68.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="96.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="124.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="152.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="164.5" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="40.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="52.5" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="68.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="80.5" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="96.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="124.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="152.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="40.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="68.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="80.5" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="96.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.05"/>
+<text x="108.5" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<rect x="124.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<rect x="152.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.4"/>
+
+<text x="110.0" y="152.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Y bus: sparse</text>
+<rect x="260.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="288.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="316.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="344.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="372.0" y="15.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="260.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="288.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="316.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="344.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="372.0" y="39.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="260.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="288.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="316.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="344.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="372.0" y="63.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="260.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="288.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="316.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="344.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="372.0" y="87.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="260.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="288.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="316.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="344.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<rect x="372.0" y="111.0" width="25.0" height="21.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+
+<text x="330.0" y="152.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Z bus: full</text>
+<text x="110.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only direct neighbours</text>
+<text x="330.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">everybody feels it</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps13-zbus');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -37504,11 +38222,75 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In an HVDC system', 'In an HVDC system
-', '**Idea:** in HVDC only the **transmission** link is DC. Power is generated as AC, turned into DC by a rectifier at the sending end, sent over the line, and turned back to AC by an inverter, so it is distributed as AC **(D)**.
+', '**Answer: (D) both generation and distribution are AC.**
+
+### The idea
+HVDC means **h**igh **v**oltage **d**irect **c**urrent. The name can mislead: not the whole system is DC. Only **one part** is.
+
+Follow the power from the power station to your house:
+
+![AC, then DC only in the middle, then AC again](fig:sol-jmapgcl-2023-42)
+
+1. The generator makes **AC**, as always.
+2. A transformer raises the voltage. It works only with **AC**.
+3. A **rectifier** station changes AC to DC.
+4. The long line carries **DC**.
+5. An **inverter** station changes DC back to AC.
+6. A transformer lowers the voltage, and the power is distributed as **AC**.
+
+So generation: AC. Distribution: AC. Only the **transmission** between the two converter stations is DC. Option **(D)**.
+
+```formula
+generation AC → rectifier → **DC line** → inverter → distribution AC
+```
+
+### Why not DC everywhere?
+Because of the transformer. Homes need 230 V, long lines need hundreds of kV. With AC a transformer changes the voltage simply and with 99% efficiency. DC has no such simple machine. That is why AC won the "war of the currents" around 1890, and why DC came back only when large valves and thyristors were invented.
+
+### Why not the others
+Each of (A), (B) and (C) puts DC at a place where it is not. **(B)** is the trap: one thinks "the line is DC, so what comes out is DC".
+
+An Assam example: the ±800 kV line from **Biswanath Chariali** to Agra (about 1700 km) carries hydro power from the North-East as DC. At both ends it is AC.
+
+```remember
+In HVDC only the **H**ighway is DC. Both ends are AC.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In an HVDC system'), stem_md = 'In an HVDC system
-', solution_md = '**Idea:** in HVDC only the **transmission** link is DC. Power is generated as AC, turned into DC by a rectifier at the sending end, sent over the line, and turned back to AC by an inverter, so it is distributed as AC **(D)**.
+', solution_md = '**Answer: (D) both generation and distribution are AC.**
+
+### The idea
+HVDC means **h**igh **v**oltage **d**irect **c**urrent. The name can mislead: not the whole system is DC. Only **one part** is.
+
+Follow the power from the power station to your house:
+
+![AC, then DC only in the middle, then AC again](fig:sol-jmapgcl-2023-42)
+
+1. The generator makes **AC**, as always.
+2. A transformer raises the voltage. It works only with **AC**.
+3. A **rectifier** station changes AC to DC.
+4. The long line carries **DC**.
+5. An **inverter** station changes DC back to AC.
+6. A transformer lowers the voltage, and the power is distributed as **AC**.
+
+So generation: AC. Distribution: AC. Only the **transmission** between the two converter stations is DC. Option **(D)**.
+
+```formula
+generation AC → rectifier → **DC line** → inverter → distribution AC
+```
+
+### Why not DC everywhere?
+Because of the transformer. Homes need 230 V, long lines need hundreds of kV. With AC a transformer changes the voltage simply and with 99% efficiency. DC has no such simple machine. That is why AC won the "war of the currents" around 1890, and why DC came back only when large valves and thyristors were invented.
+
+### Why not the others
+Each of (A), (B) and (C) puts DC at a place where it is not. **(B)** is the trap: one thinks "the line is DC, so what comes out is DC".
+
+An Assam example: the ±800 kV line from **Biswanath Chariali** to Agra (about 1700 km) carries hydro power from the North-East as DC. At both ends it is AC.
+
+```remember
+In HVDC only the **H**ighway is DC. Both ends are AC.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '42', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37519,6 +38301,30 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'generation is DC and distribution is AC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both generation and distribution are AC', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-42', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 160">
+<rect x="5.0" y="45.0" width="80.0" height="36.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="45.0" y="63.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">generator</text>
+
+<rect x="105.0" y="45.0" width="75.0" height="36.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.2"/>
+<text x="142.5" y="63.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">rectifier</text>
+
+<line x1="88.0" y1="63.0" x2="94.0" y2="63.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="102.0,63.0 94.0,66.6 94.0,59.4" fill="#8a8f98"/>
+<rect x="265.0" y="45.0" width="75.0" height="36.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.2"/>
+<text x="302.5" y="63.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">inverter</text>
+
+<line x1="183.0" y1="63.0" x2="254.0" y2="63.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="262.0,63.0 254.0,66.6 254.0,59.4" fill="#8a8f98"/>
+<rect x="360.0" y="45.0" width="75.0" height="36.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="397.5" y="63.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">homes</text>
+
+<line x1="343.0" y1="63.0" x2="349.0" y2="63.0" stroke="#8a8f98" stroke-width="2.2"/><polygon points="357.0,63.0 349.0,66.6 349.0,59.4" fill="#8a8f98"/>
+<text x="95.0" y="30.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">AC</text>
+<text x="222.0" y="30.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">DC line</text>
+<text x="350.0" y="30.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">AC</text>
+<line x1="184.0" y1="63.0" x2="258.0" y2="63.0" stroke="#e5484d" stroke-width="5"/>
+<text x="220.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">only the long middle part is DC</text>
+<text x="220.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">example: Biswanath Chariali to Agra</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps17-hvdc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -37534,15 +38340,73 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'High-voltage DC transmission is mainly used for', 'High-voltage DC transmission is mainly used for
-', '**Idea:** an HVDC line costs less per km than an AC line (two conductors, no reactive power, no stability limit), but its converter stations are costly.
+', '**Answer: (A) bulk power transmission over long distance.**
 
-**Steps:** beyond the break-even distance, HVDC wins for bulk power over long distances **(A)**. Converters actually need reactive power and make harmonics, so (C) and (D) are wrong.
+### The idea
+Why change AC to DC and back again? The converter stations cost a lot of money. There must be a good reason.
+
+Compare the two bills:
+
+- **AC line:** cheap stations at the ends (transformers), but a **costly line**: three wires, bigger towers, and the line''s own inductance and capacitance cause trouble that grows with the length.
+- **DC line:** very **costly stations**, but a **cheap line**: two wires, small towers, no reactive power, no stability limit.
+
+![Below the crossing AC is cheaper, above it DC](fig:sol-uto-2025-38)
+
+For a short line the stations decide, so AC wins. For a long line the line decides, so DC wins. In between the two lines cross at the **break-even distance**:
+
+```formula
+overhead line: about **500 to 800 km**
+
+cable under the sea or ground: about **50 km**
+```
+
+And because the stations are so costly, it pays only for **large** powers. So: bulk power, long distance. Option **(A)**.
+
+### Why not the others
+- **(B) two systems with the same frequency:** these can simply be joined by an AC line. DC is needed if the frequencies are **different**, or not in step. Read the word "same". This is the trap.
+- **(C) eliminating the need for reactive power:** the DC **line** needs none, but the **converters** need a lot, about 50 to 60% of the real power.
+- **(D) minimizing harmonics:** the converters **make** harmonics. One must add filters.
+
+An Indian example: Biswanath Chariali (Assam) to Agra, ±800 kV, about 1700 km, 6000 MW.
+
+```remember
+DC: dear stations, cheap line → **long and big**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-38', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'High-voltage DC transmission is mainly used for'), stem_md = 'High-voltage DC transmission is mainly used for
-', solution_md = '**Idea:** an HVDC line costs less per km than an AC line (two conductors, no reactive power, no stability limit), but its converter stations are costly.
+', solution_md = '**Answer: (A) bulk power transmission over long distance.**
 
-**Steps:** beyond the break-even distance, HVDC wins for bulk power over long distances **(A)**. Converters actually need reactive power and make harmonics, so (C) and (D) are wrong.
+### The idea
+Why change AC to DC and back again? The converter stations cost a lot of money. There must be a good reason.
+
+Compare the two bills:
+
+- **AC line:** cheap stations at the ends (transformers), but a **costly line**: three wires, bigger towers, and the line''s own inductance and capacitance cause trouble that grows with the length.
+- **DC line:** very **costly stations**, but a **cheap line**: two wires, small towers, no reactive power, no stability limit.
+
+![Below the crossing AC is cheaper, above it DC](fig:sol-uto-2025-38)
+
+For a short line the stations decide, so AC wins. For a long line the line decides, so DC wins. In between the two lines cross at the **break-even distance**:
+
+```formula
+overhead line: about **500 to 800 km**
+
+cable under the sea or ground: about **50 km**
+```
+
+And because the stations are so costly, it pays only for **large** powers. So: bulk power, long distance. Option **(A)**.
+
+### Why not the others
+- **(B) two systems with the same frequency:** these can simply be joined by an AC line. DC is needed if the frequencies are **different**, or not in step. Read the word "same". This is the trap.
+- **(C) eliminating the need for reactive power:** the DC **line** needs none, but the **converters** need a lot, about 50 to 60% of the real power.
+- **(D) minimizing harmonics:** the converters **make** harmonics. One must add filters.
+
+An Indian example: Biswanath Chariali (Assam) to Agra, ±800 kV, about 1700 km, 6000 MW.
+
+```remember
+DC: dear stations, cheap line → **long and big**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '38', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37553,6 +38417,22 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'eliminating reactive power requirement in the operation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'minimizing harmonics at the converter stations', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-38', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<line x1="50.0" y1="145.0" x2="370.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="372.0,145.0 366.0,142.0 366.0,148.0" fill="currentColor"/>
+<line x1="50.0" y1="145.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">cost</text>
+<polyline points="50.0,131.9 347.1,30.5" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="50.0,101.4 360.0,59.9" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="206.3" cy="79.5" r="6" fill="currentColor"/>
+<line x1="206.3" y1="79.5" x2="206.3" y2="145.0" stroke="#8a8f98" stroke-width="1.1" stroke-dasharray="3 3"/>
+<text x="206.3" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">500 to 800 km</text>
+<text x="282.5" y="35.9" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">AC</text>
+<text x="55.2" y="77.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">DC stations are dear</text>
+<text x="210.0" y="182.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">length of the line</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps17-hvdc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -37568,23 +38448,73 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In HVDC transmission, there are predominant', 'In HVDC transmission, there are predominant
-', '**Idea:** A line-commutated converter with a big DC smoothing reactor is a **current-source** converter.
+', '**Answer: (A) voltage harmonics on the DC side and current harmonics on the AC side.**
 
-**Steps:** DC current is smooth, so DC **voltage** carries the ripple (6n harmonics); AC side gets quasi-square **currents** ($6n \pm 1$). **(A)**.
+### The idea
+A converter cuts pieces out of AC waves and joins them. Cut waves are not smooth. By Fourier they contain extra frequencies, the **harmonics**. The question is: on each side, is it the **voltage** or the **current** that is not smooth?
 
-**Trap:** The voltage-source converter (VSC-HVDC) is the reverse.
+Do not learn it. Look at what holds each quantity smooth.
 
-**Also remember:** AC filters (also supplying VARs) and DC filters are installed.
+**DC side:** there is a very large coil, the **smoothing reactor**. A coil does not let the current change. So the DC **current** is smooth. The DC **voltage** is made of pieces of sine waves, so it goes up and down. → **voltage harmonics**.
+
+**AC side:** the grid is strong and holds its voltage as a pure sine. So the AC **voltage** is smooth. But the **current** is switched from phase to phase in blocks. → **current harmonics**.
+
+![The coil keeps the DC current smooth, the grid keeps the AC voltage smooth](fig:sol-aegcl-2023-45)
+
+So option **(A)**.
+
+```formula
+$p$-pulse converter ($k = 1, 2, 3 \dots$):
+
+DC side **voltage**: order $kp$
+
+AC side **current**: order $kp \pm 1$
+```
+
+For 6 pulses: DC 6, 12, 18...; AC 5, 7, 11, 13... For 12 pulses: DC 12, 24...; AC 11, 13, 23, 25... So 12-pulse converters are cleaner.
+
+### Why not the others
+- **(B)** exchanges the two. It would be right for a **voltage source** converter (the newer VSC type), where a big capacitor holds the DC voltage. "HVDC" without another word means the thyristor type. This is the trap.
+- **(C), (D)** say the same quantity on both sides.
+
+```remember
+DC side: coil → current smooth → **voltage** harmonics. AC side: grid → voltage smooth → **current** harmonics.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In HVDC transmission, there are predominant'), stem_md = 'In HVDC transmission, there are predominant
-', solution_md = '**Idea:** A line-commutated converter with a big DC smoothing reactor is a **current-source** converter.
+', solution_md = '**Answer: (A) voltage harmonics on the DC side and current harmonics on the AC side.**
 
-**Steps:** DC current is smooth, so DC **voltage** carries the ripple (6n harmonics); AC side gets quasi-square **currents** ($6n \pm 1$). **(A)**.
+### The idea
+A converter cuts pieces out of AC waves and joins them. Cut waves are not smooth. By Fourier they contain extra frequencies, the **harmonics**. The question is: on each side, is it the **voltage** or the **current** that is not smooth?
 
-**Trap:** The voltage-source converter (VSC-HVDC) is the reverse.
+Do not learn it. Look at what holds each quantity smooth.
 
-**Also remember:** AC filters (also supplying VARs) and DC filters are installed.
+**DC side:** there is a very large coil, the **smoothing reactor**. A coil does not let the current change. So the DC **current** is smooth. The DC **voltage** is made of pieces of sine waves, so it goes up and down. → **voltage harmonics**.
+
+**AC side:** the grid is strong and holds its voltage as a pure sine. So the AC **voltage** is smooth. But the **current** is switched from phase to phase in blocks. → **current harmonics**.
+
+![The coil keeps the DC current smooth, the grid keeps the AC voltage smooth](fig:sol-aegcl-2023-45)
+
+So option **(A)**.
+
+```formula
+$p$-pulse converter ($k = 1, 2, 3 \dots$):
+
+DC side **voltage**: order $kp$
+
+AC side **current**: order $kp \pm 1$
+```
+
+For 6 pulses: DC 6, 12, 18...; AC 5, 7, 11, 13... For 12 pulses: DC 12, 24...; AC 11, 13, 23, 25... So 12-pulse converters are cleaner.
+
+### Why not the others
+- **(B)** exchanges the two. It would be right for a **voltage source** converter (the newer VSC type), where a big capacitor holds the DC voltage. "HVDC" without another word means the thyristor type. This is the trap.
+- **(C), (D)** say the same quantity on both sides.
+
+```remember
+DC side: coil → current smooth → **voltage** harmonics. AC side: grid → voltage smooth → **current** harmonics.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '45', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37595,6 +38525,27 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'voltage harmonics on both sides of converters', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'current harmonics on both sides of converters', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-45', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<line x1="30.0" y1="107.0" x2="205.0" y2="107.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="207.0,107.0 201.0,104.0 201.0,110.0" fill="currentColor"/>
+<line x1="30.0" y1="107.0" x2="30.0" y2="14.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,12.0 27.0,18.0 33.0,18.0" fill="currentColor"/>
+<line x1="255.0" y1="64.5" x2="430.0" y2="64.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="432.0,64.5 426.0,61.5 426.0,67.5" fill="currentColor"/>
+<line x1="255.0" y1="107.0" x2="255.0" y2="14.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="255.0,12.0 252.0,18.0 258.0,18.0" fill="currentColor"/>
+<polyline points="30.0,36.2 30.8,36.3 31.6,36.6 32.5,37.1 33.3,37.8 34.1,38.8 35.0,39.9 35.8,41.3 36.6,42.8 37.4,44.6 38.2,46.6 39.1,48.7 39.9,51.1 40.7,53.6 41.5,56.4 42.4,59.3 43.2,62.5 44.0,63.5 44.9,60.3 45.7,57.3 46.5,54.5 47.3,51.9 48.1,49.5 49.0,47.3 49.8,45.2 50.6,43.4 51.5,41.8 52.3,40.4 53.1,39.1 53.9,38.1 54.8,37.3 55.6,36.7 56.4,36.4 57.2,36.2 58.1,36.2 58.9,36.5 59.7,36.9 60.5,37.6 61.3,38.4 62.2,39.5 63.0,40.8 63.8,42.3 64.7,44.0 65.5,45.9 66.3,48.0 67.1,50.3 67.9,52.8 68.8,55.5 69.6,58.3 70.4,61.4 71.2,64.6 72.1,61.4 72.9,58.3 73.7,55.5 74.6,52.8 75.4,50.3 76.2,48.0 77.0,45.9 77.9,44.0 78.7,42.3 79.5,40.8 80.3,39.5 81.2,38.4 82.0,37.6 82.8,36.9 83.6,36.5 84.5,36.2 85.3,36.2 86.1,36.4 86.9,36.7 87.8,37.3 88.6,38.1 89.4,39.1 90.2,40.4 91.1,41.8 91.9,43.4 92.7,45.2 93.5,47.3 94.4,49.5 95.2,51.9 96.0,54.5 96.8,57.3 97.6,60.3 98.5,63.5 99.3,62.5 100.1,59.3 101.0,56.4 101.8,53.6 102.6,51.1 103.4,48.7 104.2,46.6 105.1,44.6 105.9,42.8 106.7,41.3 107.6,39.9 108.4,38.8 109.2,37.8 110.0,37.1 110.8,36.6 111.7,36.3 112.5,36.2 113.3,36.3 114.2,36.6 115.0,37.1 115.8,37.8 116.6,38.8 117.5,39.9 118.3,41.3 119.1,42.8 119.9,44.6 120.8,46.6 121.6,48.7 122.4,51.1 123.2,53.6 124.0,56.4 124.9,59.3 125.7,62.5 126.5,63.5 127.3,60.3 128.2,57.3 129.0,54.5 129.8,51.9 130.6,49.5 131.5,47.3 132.3,45.2 133.1,43.4 133.9,41.8 134.8,40.4 135.6,39.1 136.4,38.1 137.2,37.3 138.1,36.7 138.9,36.4 139.7,36.2 140.6,36.2 141.4,36.5 142.2,36.9 143.0,37.6 143.9,38.4 144.7,39.5 145.5,40.8 146.3,42.3 147.2,44.0 148.0,45.9 148.8,48.0 149.6,50.3 150.4,52.8 151.3,55.5 152.1,58.3 152.9,61.4 153.8,64.6 154.6,61.4 155.4,58.3 156.2,55.5 157.1,52.8 157.9,50.3 158.7,48.0 159.5,45.9 160.3,44.0 161.2,42.3 162.0,40.8 162.8,39.5 163.6,38.4 164.5,37.6 165.3,36.9 166.1,36.5 167.0,36.2 167.8,36.2 168.6,36.4 169.4,36.7 170.2,37.3 171.1,38.1 171.9,39.1 172.7,40.4 173.5,41.8 174.4,43.4 175.2,45.2 176.0,47.3 176.8,49.5 177.7,51.9 178.5,54.5 179.3,57.3 180.1,60.3 181.0,63.5 181.8,62.5 182.6,59.3 183.4,56.4 184.3,53.6 185.1,51.1 185.9,48.7 186.8,46.6 187.6,44.6 188.4,42.8 189.2,41.3 190.0,39.9 190.9,38.8 191.7,37.8 192.5,37.1 193.4,36.6 194.2,36.3 195.0,36.2" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="30.0" y1="82.2" x2="195.0" y2="82.2" stroke="#1f9d55" stroke-width="2.8"/>
+<polyline points="255.0,64.5 256.4,62.6 257.8,60.8 259.1,59.0 260.5,57.1 261.9,55.3 263.2,53.6 264.6,51.8 266.0,50.1 267.4,48.4 268.8,46.8 270.1,45.2 271.5,43.7 272.9,42.2 274.2,40.8 275.6,39.5 277.0,38.2 278.4,37.0 279.8,35.8 281.1,34.8 282.5,33.8 283.9,32.9 285.2,32.1 286.6,31.4 288.0,30.8 289.4,30.3 290.8,29.9 292.1,29.5 293.5,29.3 294.9,29.1 296.2,29.1 297.6,29.1 299.0,29.3 300.4,29.5 301.8,29.9 303.1,30.3 304.5,30.8 305.9,31.4 307.2,32.1 308.6,32.9 310.0,33.8 311.4,34.8 312.8,35.8 314.1,37.0 315.5,38.2 316.9,39.5 318.2,40.8 319.6,42.2 321.0,43.7 322.4,45.2 323.8,46.8 325.1,48.4 326.5,50.1 327.9,51.8 329.2,53.6 330.6,55.3 332.0,57.1 333.4,59.0 334.8,60.8 336.1,62.6 337.5,64.5 338.9,66.4 340.2,68.2 341.6,70.0 343.0,71.9 344.4,73.7 345.8,75.4 347.1,77.2 348.5,78.9 349.9,80.6 351.2,82.2 352.6,83.8 354.0,85.3 355.4,86.8 356.8,88.2 358.1,89.5 359.5,90.8 360.9,92.0 362.2,93.2 363.6,94.2 365.0,95.2 366.4,96.1 367.8,96.9 369.1,97.6 370.5,98.2 371.9,98.7 373.2,99.1 374.6,99.5 376.0,99.7 377.4,99.9 378.8,99.9 380.1,99.9 381.5,99.7 382.9,99.5 384.2,99.1 385.6,98.7 387.0,98.2 388.4,97.6 389.8,96.9 391.1,96.1 392.5,95.2 393.9,94.2 395.2,93.2 396.6,92.0 398.0,90.8 399.4,89.5 400.8,88.2 402.1,86.8 403.5,85.3 404.9,83.8 406.2,82.2 407.6,80.6 409.0,78.9 410.4,77.2 411.8,75.4 413.1,73.7 414.5,71.9 415.9,70.0 417.2,68.2 418.6,66.4 420.0,64.5" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="255.0,64.5 268.8,64.5 268.8,39.0 323.8,39.0 323.8,64.5 351.2,64.5 351.2,90.0 406.2,90.0 406.2,64.5 420.0,64.5" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="112.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">DC side</text>
+<text x="337.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">AC side</text>
+<text x="112.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">voltage rough</text>
+<text x="112.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">current smooth (coil)</text>
+<text x="337.0" y="145.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">current rough</text>
+<text x="337.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">voltage smooth (grid)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps17-hvdc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';
@@ -37610,27 +38561,67 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Bulk power transmission over long HVDC lines is preferred on account of', 'Bulk power transmission over long HVDC lines is preferred on account of
-', '**Idea:** DC lines have no reactive current, no skin effect, two (or one) conductors.
+', '**Answer: (C) minimum line power losses.**
 
-**Steps:** → **lower line losses** (and cheaper line) over long distances.
+### The idea
+For very long lines with a lot of power, DC is chosen in place of AC. One reason is money, another is **loss**. Let us see why a DC line wastes less.
 
-**Trap:** HVDC terminals are **expensive** and make harmonics; DC breaking is hard.
+![What an AC line loses and a DC line does not](fig:sol-gate-1998-1-11)
 
-**Also remember:** break-even distance ≈ 500–800 km overhead, 30–50 km cable.
+1. **No reactive current.** An AC line has inductance and capacitance. A part of the current only swings back and forth to fill them. It brings no power, but it heats the wire. In DC the voltage does not change, so this current is zero.
+2. **No skin effect.** AC pushes itself to the surface of the wire, so the inside is not used and the resistance is larger. DC uses the whole wire.
+3. **Less corona.** For DC the peak voltage is the working voltage. An AC line of the same r.m.s. value has a peak 1.41 times higher.
+4. **Two wires in place of three** (with ground return even one). Fewer wires, less $I^2R$ loss for the same power.
 
-**Asked before (APSC):** UTO 2025 Q34 (HVDC is mainly used for bulk power over long distances)
+```formula
+DC line: loss is only $I^2R$, with the smallest $I$ and the smallest $R$.
+```
+
+So option **(C)**.
+
+### Why not the others
+All three say the opposite of the truth:
+- **(A) low cost of terminals:** the converter stations are the **costly** part. This is the trap.
+- **(B) no harmonic problems:** converters make strong harmonics. Large filters are needed on both sides.
+- **(D) simple protection:** DC has no natural current zero, so breaking a DC fault is hard.
+
+```remember
+HVDC: the **line** is good (low loss, cheap), the **terminals** are bad (dear, harmonics, need reactive power).
+```
+
+**Asked before (APSC):** the same idea in UTO 2025, "HVDC is mainly used for bulk power over long distance".
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bulk power transmission over long HVDC lines is preferred on account of'), stem_md = 'Bulk power transmission over long HVDC lines is preferred on account of
-', solution_md = '**Idea:** DC lines have no reactive current, no skin effect, two (or one) conductors.
+', solution_md = '**Answer: (C) minimum line power losses.**
 
-**Steps:** → **lower line losses** (and cheaper line) over long distances.
+### The idea
+For very long lines with a lot of power, DC is chosen in place of AC. One reason is money, another is **loss**. Let us see why a DC line wastes less.
 
-**Trap:** HVDC terminals are **expensive** and make harmonics; DC breaking is hard.
+![What an AC line loses and a DC line does not](fig:sol-gate-1998-1-11)
 
-**Also remember:** break-even distance ≈ 500–800 km overhead, 30–50 km cable.
+1. **No reactive current.** An AC line has inductance and capacitance. A part of the current only swings back and forth to fill them. It brings no power, but it heats the wire. In DC the voltage does not change, so this current is zero.
+2. **No skin effect.** AC pushes itself to the surface of the wire, so the inside is not used and the resistance is larger. DC uses the whole wire.
+3. **Less corona.** For DC the peak voltage is the working voltage. An AC line of the same r.m.s. value has a peak 1.41 times higher.
+4. **Two wires in place of three** (with ground return even one). Fewer wires, less $I^2R$ loss for the same power.
 
-**Asked before (APSC):** UTO 2025 Q34 (HVDC is mainly used for bulk power over long distances)
+```formula
+DC line: loss is only $I^2R$, with the smallest $I$ and the smallest $R$.
+```
+
+So option **(C)**.
+
+### Why not the others
+All three say the opposite of the truth:
+- **(A) low cost of terminals:** the converter stations are the **costly** part. This is the trap.
+- **(B) no harmonic problems:** converters make strong harmonics. Large filters are needed on both sides.
+- **(D) simple protection:** DC has no natural current zero, so breaking a DC fault is hard.
+
+```remember
+HVDC: the **line** is good (low loss, cheap), the **terminals** are bad (dear, harmonics, need reactive power).
+```
+
+**Asked before (APSC):** the same idea in UTO 2025, "HVDC is mainly used for bulk power over long distance".
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -37641,6 +38632,25 @@ Capacitor bank → fear of **restrike** → **vacuum**. Small inductive current 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'minimum line power losses', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'simple protection', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1998-1-11', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<text x="20.0" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">what costs power in the line</text>
+<text x="300.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">AC</text>
+<text x="390.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">DC</text>
+<text x="20.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">current that only swings</text>
+<text x="300.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">yes</text>
+<text x="390.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">no</text>
+<text x="20.0" y="78.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">skin effect</text>
+<text x="300.0" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">yes</text>
+<text x="390.0" y="78.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">no</text>
+<text x="20.0" y="106.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">wires for the same power</text>
+<text x="300.0" y="106.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">3</text>
+<text x="390.0" y="106.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2</text>
+<text x="20.0" y="134.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">peak voltage (corona)</text>
+<text x="300.0" y="134.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1.41 V</text>
+<text x="390.0" y="134.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">V</text>
+<line x1="20.0" y1="34.0" x2="420.0" y2="34.0" stroke="#8a8f98" stroke-width="1.2"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps17-hvdc');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';

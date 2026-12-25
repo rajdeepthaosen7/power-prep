@@ -25539,15 +25539,77 @@ Star on one side, dot on the other. The $\frac{1}{2\pi}$ comes only when you **m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For a prototype low-pass filter, the series and shunt elements are respectively', 'For a prototype low-pass filter, the series and shunt elements are respectively
-', '**Idea:** a low-pass filter must pass low frequencies and block high ones. A series inductor ($X_L = \omega L$) blocks high frequencies, and a shunt capacitor ($X_C = 1/\omega C$) shorts them to ground. So series **L**, shunt **C** **(A)**.
+', '**Answer: (A) inductive and capacitive.**
 
-**Trap:** (B) is the prototype **high-pass** filter.
+### The idea
+A **low-pass filter** should let slow signals through and stop fast ones. Which parts can feel the difference between slow and fast?
+
+- An **inductor** hates change. $X_L = \omega L$. Slow signal: small resistance. Fast signal: large resistance.
+- A **capacitor** is just the opposite. $X_C = \dfrac{1}{\omega C}$. Slow signal: large resistance. Fast signal: small resistance.
+
+Now place them. There are two places:
+- **Series**: in the way of the signal. Here we want something that **blocks** the fast signals → the **inductor**.
+- **Shunt**: a side road to ground. Here we want something that **leads away** the fast signals → the **capacitor**.
+
+![Series L blocks the fast, shunt C leads it to ground](fig:sol-jmapgcl-2023-86)
+
+So series: inductive, shunt: capacitive. Option **(A)**.
+
+```formula
+Low-pass: series **L**, shunt **C**
+
+High-pass: series **C**, shunt **L**
+
+Cut-off of the prototype (constant-k): $\quad f_c = \dfrac{1}{\pi\sqrt{LC}}$
+```
+
+**Check the two ends.** At 0 Hz: $L$ is a plain wire, $C$ is an open gap → everything passes ✓. At very high frequency: $L$ is open, $C$ is a short → nothing passes ✓
+
+### Why not the others
+- **(B) capacitive and inductive:** exactly the other way → the **high-pass** filter. This is the trap.
+- **(C) resistive and capacitive:** an RC circuit is also a low-pass filter! But a "**prototype**" filter in filter theory is made only of $L$ and $C$, so that it wastes no power.
+- **(D) resistive and inductive:** at high frequency the shunt coil is open, so the fast signals pass → high-pass.
+
+```remember
+**L in the way, C to the ground** = low-pass. Always test at 0 Hz and at very high frequency.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-86', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For a prototype low-pass filter, the series and shunt elements are respectively'), stem_md = 'For a prototype low-pass filter, the series and shunt elements are respectively
-', solution_md = '**Idea:** a low-pass filter must pass low frequencies and block high ones. A series inductor ($X_L = \omega L$) blocks high frequencies, and a shunt capacitor ($X_C = 1/\omega C$) shorts them to ground. So series **L**, shunt **C** **(A)**.
+', solution_md = '**Answer: (A) inductive and capacitive.**
 
-**Trap:** (B) is the prototype **high-pass** filter.
+### The idea
+A **low-pass filter** should let slow signals through and stop fast ones. Which parts can feel the difference between slow and fast?
+
+- An **inductor** hates change. $X_L = \omega L$. Slow signal: small resistance. Fast signal: large resistance.
+- A **capacitor** is just the opposite. $X_C = \dfrac{1}{\omega C}$. Slow signal: large resistance. Fast signal: small resistance.
+
+Now place them. There are two places:
+- **Series**: in the way of the signal. Here we want something that **blocks** the fast signals → the **inductor**.
+- **Shunt**: a side road to ground. Here we want something that **leads away** the fast signals → the **capacitor**.
+
+![Series L blocks the fast, shunt C leads it to ground](fig:sol-jmapgcl-2023-86)
+
+So series: inductive, shunt: capacitive. Option **(A)**.
+
+```formula
+Low-pass: series **L**, shunt **C**
+
+High-pass: series **C**, shunt **L**
+
+Cut-off of the prototype (constant-k): $\quad f_c = \dfrac{1}{\pi\sqrt{LC}}$
+```
+
+**Check the two ends.** At 0 Hz: $L$ is a plain wire, $C$ is an open gap → everything passes ✓. At very high frequency: $L$ is open, $C$ is a short → nothing passes ✓
+
+### Why not the others
+- **(B) capacitive and inductive:** exactly the other way → the **high-pass** filter. This is the trap.
+- **(C) resistive and capacitive:** an RC circuit is also a low-pass filter! But a "**prototype**" filter in filter theory is made only of $L$ and $C$, so that it wastes no power.
+- **(D) resistive and inductive:** at high frequency the shunt coil is open, so the fast signals pass → high-pass.
+
+```remember
+**L in the way, C to the ground** = low-pass. Always test at 0 Hz and at very high frequency.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-86', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '86', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25558,6 +25620,29 @@ Star on one side, dot on the other. The $\frac{1}{2\pi}$ comes only when you **m
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'resistive and capacitive', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'resistive and inductive', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-86', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<circle cx="30.0" cy="45.0" r="4" fill="currentColor"/>
+<line x1="30.0" y1="45.0" x2="95.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 95.0 45.0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="135.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">L: blocks the fast</text>
+<line x1="175.0" y1="45.0" x2="400.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="240.0" cy="45.0" r="4" fill="currentColor"/>
+<line x1="240.0" y1="45.0" x2="240.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="222.0" y1="80.0" x2="258.0" y2="80.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="222.0" y1="90.0" x2="258.0" y2="90.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="240.0" y1="90.0" x2="240.0" y2="125.0" stroke="currentColor" stroke-width="2"/>
+<text x="268.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">C: leads the fast to ground</text>
+<line x1="30.0" y1="125.0" x2="400.0" y2="125.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="30.0" cy="125.0" r="4" fill="currentColor"/>
+<circle cx="400.0" cy="45.0" r="4" fill="currentColor"/>
+<circle cx="400.0" cy="125.0" r="4" fill="currentColor"/>
+<line x1="320.0" y1="45.0" x2="361.0" y2="45.0" stroke="#1f9d55" stroke-width="2.8"/><polygon points="370.0,45.0 361.0,49.0 361.0,41.0" fill="#1f9d55"/>
+<text x="345.0" y="27.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">slow passes</text>
+<text x="30.0" y="85.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">in</text>
+<text x="405.0" y="108.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">out</text>
+<text x="220.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 Hz: L is a wire, C is a gap, everything passes</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-filters');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -25573,23 +25658,93 @@ Star on one side, dot on the other. The $\frac{1}{2\pi}$ comes only when you **m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A function $f(t)$ is $+\tfrac12$ for $0 < t < T/2$ and $-\tfrac12$ for $-T/2 < t < 0$ (zero elsewhere). The Fourier transform $F(\omega)$ of $f(t)$ is', 'A function $f(t)$ is $+\tfrac12$ for $0 < t < T/2$ and $-\tfrac12$ for $-T/2 < t < 0$ (zero elsewhere). The Fourier transform $F(\omega)$ of $f(t)$ is
-', '**Idea:** Symmetry carries over: real + even ↔ real + even; real + odd ↔ **imaginary + odd**.
+', '**Answer: (C) imaginary and odd function of ω.**
 
-**Steps:** $f(-t) = -f(t)$ and $f$ is real → $F(\omega)$ is **imaginary and odd**.
+### The idea
+The Fourier transform asks: "How much of each cosine and each sine is inside this signal?" A **cosine** is a mirror picture of itself around $t = 0$ (**even**). A **sine** turns over when mirrored (**odd**).
 
-**Trap:** Thinking odd in time gives "real and odd".
+So:
+- An **even** signal is built only from cosines.
+- An **odd** signal is built only from sines.
 
-**Also remember:** $F(\omega) = -2j\int_0^\infty f(t)\sin\omega t\,dt$ for an odd real $f$.
+In the transform, cosines go to the **real** part and sines to the **imaginary** part, because
+
+$$e^{-j\omega t} = \cos\omega t - j\sin\omega t$$
+
+The $j$ stands beside the sine.
+
+### Look at our signal
+$f(t)$ is $+\dfrac12$ on the right and $-\dfrac12$ on the left. Mirror it, and it turns over: $f(-t) = -f(t)$. It is **odd**.
+
+![Odd in time: the two halves are opposite](fig:sol-gate-2014-s3-5)
+
+### This question, step by step
+1. $F(\omega) = \displaystyle\int f(t)\cos\omega t\,dt - j\int f(t)\sin\omega t\,dt$.
+2. First part: odd × even = odd. The left half cancels the right half → **0**. So nothing real is left.
+3. Second part: odd × odd = even. The two halves add up. It stands with $-j$ → **imaginary**.
+4. In $\omega$ it is made of $\sin\omega t$. Replace $\omega$ by $-\omega$, and the sine changes its sign → **odd** in $\omega$.
+
+Imaginary and odd: option **(C)**.
+
+```formula
+real and **even** $f(t)$ → $F(\omega)$ **real** and even
+
+real and **odd** $f(t)$ → $F(\omega)$ **imaginary** and odd
+```
+
+### Why not the others
+- **(B) real and odd:** "odd stays odd" is right, but the $j$ was forgotten. This is the trap.
+- **(A) real and even** belongs to an even signal, such as a pulse centred at 0.
+- **(D) imaginary and even** never comes from a real signal.
+
+```remember
+Even ↔ cosine ↔ **real**. Odd ↔ sine ↔ **imaginary**. Odd stays odd, even stays even.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s3-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A function $f(t)$ is $+\tfrac12$ for $0 < t < T/2$ and $-\tfrac12$ for $-T/2 < t < 0$ (zero elsewhere). The Fourier transform $F(\omega)$ of $f(t)$ is'), stem_md = 'A function $f(t)$ is $+\tfrac12$ for $0 < t < T/2$ and $-\tfrac12$ for $-T/2 < t < 0$ (zero elsewhere). The Fourier transform $F(\omega)$ of $f(t)$ is
-', solution_md = '**Idea:** Symmetry carries over: real + even ↔ real + even; real + odd ↔ **imaginary + odd**.
+', solution_md = '**Answer: (C) imaginary and odd function of ω.**
 
-**Steps:** $f(-t) = -f(t)$ and $f$ is real → $F(\omega)$ is **imaginary and odd**.
+### The idea
+The Fourier transform asks: "How much of each cosine and each sine is inside this signal?" A **cosine** is a mirror picture of itself around $t = 0$ (**even**). A **sine** turns over when mirrored (**odd**).
 
-**Trap:** Thinking odd in time gives "real and odd".
+So:
+- An **even** signal is built only from cosines.
+- An **odd** signal is built only from sines.
 
-**Also remember:** $F(\omega) = -2j\int_0^\infty f(t)\sin\omega t\,dt$ for an odd real $f$.
+In the transform, cosines go to the **real** part and sines to the **imaginary** part, because
+
+$$e^{-j\omega t} = \cos\omega t - j\sin\omega t$$
+
+The $j$ stands beside the sine.
+
+### Look at our signal
+$f(t)$ is $+\dfrac12$ on the right and $-\dfrac12$ on the left. Mirror it, and it turns over: $f(-t) = -f(t)$. It is **odd**.
+
+![Odd in time: the two halves are opposite](fig:sol-gate-2014-s3-5)
+
+### This question, step by step
+1. $F(\omega) = \displaystyle\int f(t)\cos\omega t\,dt - j\int f(t)\sin\omega t\,dt$.
+2. First part: odd × even = odd. The left half cancels the right half → **0**. So nothing real is left.
+3. Second part: odd × odd = even. The two halves add up. It stands with $-j$ → **imaginary**.
+4. In $\omega$ it is made of $\sin\omega t$. Replace $\omega$ by $-\omega$, and the sine changes its sign → **odd** in $\omega$.
+
+Imaginary and odd: option **(C)**.
+
+```formula
+real and **even** $f(t)$ → $F(\omega)$ **real** and even
+
+real and **odd** $f(t)$ → $F(\omega)$ **imaginary** and odd
+```
+
+### Why not the others
+- **(B) real and odd:** "odd stays odd" is right, but the $j$ was forgotten. This is the trap.
+- **(A) real and even** belongs to an even signal, such as a pulse centred at 0.
+- **(D) imaginary and even** never comes from a real signal.
+
+```remember
+Even ↔ cosine ↔ **real**. Odd ↔ sine ↔ **imaginary**. Odd stays odd, even stays even.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25600,6 +25755,20 @@ Star on one side, dot on the other. The $\frac{1}{2\pi}$ comes only when you **m
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'imaginary and odd function of ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'imaginary and even function of ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s3-5', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="60.0" y1="81.5" x2="364.0" y2="81.5" stroke="currentColor" stroke-width="1.6"/><polygon points="372.0,81.5 364.0,85.1 364.0,77.9" fill="currentColor"/>
+<line x1="210.0" y1="148.0" x2="210.0" y2="22.0" stroke="currentColor" stroke-width="1.6"/><polygon points="210.0,14.0 213.6,22.0 206.4,22.0" fill="currentColor"/>
+<polygon points="210.0,81.5 210.0,51.8 303.8,51.8 303.8,81.5" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.25"/>
+<polygon points="210.0,81.5 210.0,111.2 116.2,111.2 116.2,81.5" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.25"/>
+<polyline points="116.2,81.5 116.2,111.2 210.0,111.2 210.0,51.8 303.8,51.8 303.8,81.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="256.9" y="39.8" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">+½</text>
+<text x="163.1" y="125.2" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−½</text>
+<text x="303.8" y="96.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T/2</text>
+<text x="116.2" y="68.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−T/2</text>
+<text x="374.0" y="81.5" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="215.0" y="177.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mirror it and it turns over: odd, so only sines</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-properties');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -25742,23 +25911,93 @@ Star on one side, dot on the other. The $\frac{1}{2\pi}$ comes only when you **m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A system transfer function is $H(s) = \dfrac{a1s^2 + b1s + c1}{a2s^2 + b2s + c2}$. If $a1 = b1 = 0$ and all other coefficients are positive, the transfer...', 'A system transfer function is $H(s) = \dfrac{a_1s^2 + b_1s + c_1}{a_2s^2 + b_2s + c_2}$. If $a_1 = b_1 = 0$ and all other coefficients are positive, the transfer function represents a
-', '**Idea:** Check $|H|$ at $\omega = 0$ and $\omega \to \infty$.
+', '**Answer: (A) low pass filter.**
 
-**Steps:** $H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$: at DC $= c_1/c_2$ (finite), at high frequency → 0. **Low pass.**
+### The idea
+To know what kind of filter a formula is, you need only look at **two frequencies**: very slow and very fast.
 
-**Trap:** Numerator $s^2$ would make high pass; $s$ alone band pass.
+- **Very slow:** $s \to 0$. Only the terms **without** $s$ are left.
+- **Very fast:** $s \to \infty$. Only the terms with the **highest** power of $s$ count.
 
-**Also remember:** numerator $s^2 + \omega_0^2$ → notch.
+Then compare: what passes, what is stopped?
+
+### This question, step by step
+1. With $a_1 = b_1 = 0$: $H(s) = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$.
+2. Slow, $s \to 0$: $H = \dfrac{c_1}{c_2}$. A normal number: slow signals **pass**.
+3. Fast, $s \to \infty$: the denominator grows without end, $H \to 0$. Fast signals are **stopped**.
+4. Slow passes, fast is stopped: **low pass**. Option **(A)**.
+
+![The numerator tells the kind of filter](fig:sol-gate-2019-6)
+
+```formula
+Denominator $a_2s^2 + b_2s + c_2$ always the same. Numerator:
+
+only a **constant** → low pass
+
+only **$s$** → band pass
+
+only **$s^2$** → high pass
+
+$s^2$ **+ constant** → notch
+```
+
+**Why?** The numerator says where $H$ is zero. $s^2$ is zero at slow frequencies, so slow is stopped: high pass. A constant is never zero, so only the denominator stops the fast ones: low pass. $s$ is stopped at both ends: band pass.
+
+### Why not the others
+- **(B) high pass** needs $a_1$ to be non-zero, and here $a_1 = 0$.
+- **(C) band pass** needs only $b_1$.
+- **(D) notch** needs both $a_1$ and $c_1$.
+
+An example of our case: a series $R$-$L$ with a capacitor at the output.
+
+```remember
+Constant → **low**, $s$ → **band**, $s^2$ → **high**. The power of $s$ climbs with the frequency that passes.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A system transfer function is $H(s) = \dfrac{a1s^2 + b1s + c1}{a2s^2 + b2s + c2}$. If $a1 = b1 = 0$ and all other coefficients are positive, the transfer...'), stem_md = 'A system transfer function is $H(s) = \dfrac{a_1s^2 + b_1s + c_1}{a_2s^2 + b_2s + c_2}$. If $a_1 = b_1 = 0$ and all other coefficients are positive, the transfer function represents a
-', solution_md = '**Idea:** Check $|H|$ at $\omega = 0$ and $\omega \to \infty$.
+', solution_md = '**Answer: (A) low pass filter.**
 
-**Steps:** $H = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$: at DC $= c_1/c_2$ (finite), at high frequency → 0. **Low pass.**
+### The idea
+To know what kind of filter a formula is, you need only look at **two frequencies**: very slow and very fast.
 
-**Trap:** Numerator $s^2$ would make high pass; $s$ alone band pass.
+- **Very slow:** $s \to 0$. Only the terms **without** $s$ are left.
+- **Very fast:** $s \to \infty$. Only the terms with the **highest** power of $s$ count.
 
-**Also remember:** numerator $s^2 + \omega_0^2$ → notch.
+Then compare: what passes, what is stopped?
+
+### This question, step by step
+1. With $a_1 = b_1 = 0$: $H(s) = \dfrac{c_1}{a_2s^2 + b_2s + c_2}$.
+2. Slow, $s \to 0$: $H = \dfrac{c_1}{c_2}$. A normal number: slow signals **pass**.
+3. Fast, $s \to \infty$: the denominator grows without end, $H \to 0$. Fast signals are **stopped**.
+4. Slow passes, fast is stopped: **low pass**. Option **(A)**.
+
+![The numerator tells the kind of filter](fig:sol-gate-2019-6)
+
+```formula
+Denominator $a_2s^2 + b_2s + c_2$ always the same. Numerator:
+
+only a **constant** → low pass
+
+only **$s$** → band pass
+
+only **$s^2$** → high pass
+
+$s^2$ **+ constant** → notch
+```
+
+**Why?** The numerator says where $H$ is zero. $s^2$ is zero at slow frequencies, so slow is stopped: high pass. A constant is never zero, so only the denominator stops the fast ones: low pass. $s$ is stopped at both ends: band pass.
+
+### Why not the others
+- **(B) high pass** needs $a_1$ to be non-zero, and here $a_1 = 0$.
+- **(C) band pass** needs only $b_1$.
+- **(D) notch** needs both $a_1$ and $c_1$.
+
+An example of our case: a series $R$-$L$ with a capacitor at the output.
+
+```remember
+Constant → **low**, $s$ → **band**, $s^2$ → **high**. The power of $s$ climbs with the frequency that passes.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25769,6 +26008,38 @@ Star on one side, dot on the other. The $\frac{1}{2\pi}$ comes only when you **m
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'band pass filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'notch filter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2019-6', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<line x1="18.0" y1="95.0" x2="110.0" y2="95.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="112.0,95.0 106.0,92.0 106.0,98.0" fill="currentColor"/>
+<line x1="18.0" y1="95.0" x2="18.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="18.0,10.0 15.0,16.0 21.0,16.0" fill="currentColor"/>
+<polyline points="18.0,35.0 19.1,35.0 20.1,34.9 21.1,34.8 22.1,34.6 23.1,34.4 24.2,34.1 25.2,33.8 26.2,33.5 27.2,33.2 28.3,33.0 29.3,32.7 30.3,32.6 31.3,32.5 32.4,32.5 33.4,32.7 34.4,33.1 35.4,33.6 36.5,34.4 37.5,35.3 38.5,36.5 39.5,37.9 40.6,39.5 41.6,41.2 42.6,43.1 43.6,45.0 44.7,47.1 45.7,49.1 46.7,51.2 47.7,53.2 48.8,55.2 49.8,57.1 50.8,59.0 51.8,60.7 52.9,62.4 53.9,64.0 54.9,65.5 55.9,67.0 57.0,68.3 58.0,69.6 59.0,70.8 60.0,71.9 61.1,72.9 62.1,73.9 63.1,74.9 64.1,75.7 65.2,76.6 66.2,77.3 67.2,78.1 68.2,78.7 69.3,79.4 70.3,80.0 71.3,80.6 72.3,81.1 73.4,81.6 74.4,82.1 75.4,82.6 76.4,83.0 77.5,83.4 78.5,83.8 79.5,84.2 80.5,84.6 81.6,84.9 82.6,85.2 83.6,85.5 84.6,85.8 85.7,86.1 86.7,86.4 87.7,86.6 88.7,86.9 89.8,87.1 90.8,87.4 91.8,87.6 92.8,87.8 93.9,88.0 94.9,88.2 95.9,88.3 96.9,88.5 98.0,88.7 99.0,88.8 100.0,89.0" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="59.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">low pass</text>
+<text x="59.0" y="132.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="125.0" y1="95.0" x2="217.0" y2="95.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="219.0,95.0 213.0,92.0 213.0,98.0" fill="currentColor"/>
+<line x1="125.0" y1="95.0" x2="125.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="125.0,10.0 122.0,16.0 128.0,16.0" fill="currentColor"/>
+<polyline points="125.0,94.9 126.1,92.5 127.1,90.1 128.1,87.7 129.1,85.2 130.1,82.7 131.2,80.0 132.2,77.4 133.2,74.6 134.2,71.7 135.3,68.7 136.3,65.5 137.3,62.3 138.3,58.9 139.4,55.5 140.4,51.9 141.4,48.4 142.4,44.8 143.5,41.4 144.5,38.2 145.5,35.3 146.5,32.8 147.6,30.9 148.6,29.4 149.6,28.6 150.6,28.3 151.7,28.6 152.7,29.3 153.7,30.4 154.7,31.7 155.8,33.3 156.8,35.0 157.8,36.7 158.8,38.5 159.9,40.3 160.9,42.0 161.9,43.7 162.9,45.3 164.0,46.9 165.0,48.4 166.0,49.8 167.0,51.2 168.1,52.4 169.1,53.7 170.1,54.8 171.1,55.9 172.2,57.0 173.2,58.0 174.2,58.9 175.2,59.8 176.3,60.7 177.3,61.5 178.3,62.3 179.3,63.1 180.4,63.8 181.4,64.5 182.4,65.1 183.4,65.7 184.5,66.3 185.5,66.9 186.5,67.5 187.5,68.0 188.6,68.5 189.6,69.0 190.6,69.5 191.6,69.9 192.7,70.3 193.7,70.8 194.7,71.2 195.7,71.6 196.8,72.0 197.8,72.3 198.8,72.7 199.8,73.0 200.9,73.4 201.9,73.7 202.9,74.0 203.9,74.3 205.0,74.6 206.0,74.9 207.0,75.2" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="166.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">band pass</text>
+<text x="166.0" y="132.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s</text>
+<line x1="232.0" y1="95.0" x2="324.0" y2="95.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="326.0,95.0 320.0,92.0 320.0,98.0" fill="currentColor"/>
+<line x1="232.0" y1="95.0" x2="232.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="232.0,10.0 229.0,16.0 235.0,16.0" fill="currentColor"/>
+<polyline points="232.0,95.0 233.1,94.9 234.1,94.6 235.1,94.1 236.1,93.4 237.1,92.6 238.2,91.5 239.2,90.2 240.2,88.7 241.2,87.0 242.3,85.0 243.3,82.9 244.3,80.6 245.3,78.0 246.4,75.4 247.4,72.5 248.4,69.6 249.4,66.5 250.5,63.5 251.5,60.5 252.5,57.5 253.5,54.6 254.6,51.9 255.6,49.4 256.6,47.1 257.6,45.0 258.7,43.1 259.7,41.4 260.7,40.0 261.7,38.7 262.8,37.6 263.8,36.7 264.8,35.9 265.8,35.2 266.9,34.7 267.9,34.2 268.9,33.8 269.9,33.5 271.0,33.3 272.0,33.1 273.0,32.9 274.0,32.8 275.1,32.7 276.1,32.6 277.1,32.6 278.1,32.5 279.2,32.5 280.2,32.5 281.2,32.5 282.2,32.5 283.3,32.5 284.3,32.6 285.3,32.6 286.3,32.6 287.4,32.6 288.4,32.7 289.4,32.7 290.4,32.8 291.5,32.8 292.5,32.8 293.5,32.9 294.5,32.9 295.6,33.0 296.6,33.0 297.6,33.0 298.6,33.1 299.7,33.1 300.7,33.2 301.7,33.2 302.7,33.2 303.8,33.3 304.8,33.3 305.8,33.3 306.8,33.4 307.9,33.4 308.9,33.4 309.9,33.5 310.9,33.5 312.0,33.5 313.0,33.6 314.0,33.6" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="273.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">high pass</text>
+<text x="273.0" y="132.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s²</text>
+<line x1="339.0" y1="95.0" x2="431.0" y2="95.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="433.0,95.0 427.0,92.0 427.0,98.0" fill="currentColor"/>
+<line x1="339.0" y1="95.0" x2="339.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="339.0,10.0 336.0,16.0 342.0,16.0" fill="currentColor"/>
+<polyline points="339.0,35.0 340.1,35.0 341.1,35.1 342.1,35.2 343.1,35.4 344.1,35.6 345.2,35.9 346.2,36.3 347.2,36.8 348.2,37.4 349.3,38.1 350.3,39.0 351.3,40.0 352.3,41.3 353.4,42.9 354.4,44.9 355.4,47.3 356.4,50.1 357.5,53.6 358.5,57.8 359.5,62.7 360.5,68.2 361.6,74.5 362.6,81.2 363.6,88.2 364.6,94.9 365.7,88.2 366.7,82.0 367.7,76.4 368.7,71.4 369.8,67.1 370.8,63.4 371.8,60.1 372.8,57.4 373.9,55.0 374.9,53.0 375.9,51.2 376.9,49.7 378.0,48.4 379.0,47.3 380.0,46.2 381.0,45.4 382.1,44.6 383.1,43.9 384.1,43.3 385.1,42.7 386.2,42.2 387.2,41.7 388.2,41.3 389.2,41.0 390.3,40.6 391.3,40.3 392.3,40.0 393.3,39.8 394.4,39.5 395.4,39.3 396.4,39.1 397.4,38.9 398.5,38.7 399.5,38.6 400.5,38.4 401.5,38.3 402.6,38.1 403.6,38.0 404.6,37.9 405.6,37.8 406.7,37.7 407.7,37.6 408.7,37.5 409.7,37.4 410.8,37.3 411.8,37.2 412.8,37.2 413.8,37.1 414.9,37.0 415.9,37.0 416.9,36.9 417.9,36.8 419.0,36.8 420.0,36.7 421.0,36.7" fill="none" stroke="#8e4ec6" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="380.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">notch</text>
+<text x="380.0" y="132.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s² + 1</text>
+<text x="220.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the term on top decides, the bottom is always the same</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-filters');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -25788,16 +26059,38 @@ Star on one side, dot on the other. The $\frac{1}{2\pi}$ comes only when you **m
 $$H(s) = \frac{As + B}{s^2 + Cs + D}$$
 
 where $A$, $B$, $C$ and $D$ are positive constants. This system cannot operate as
-', '**Idea:** Look at very high frequencies. The denominator has a higher power of $s$ than the numerator.
+', '**Answer: (B) high pass filter.**
 
-**Steps:**
-1. As $\omega \to \infty$: $H(j\omega) \approx \dfrac{A}{j\omega} \to 0$. High frequencies are always **blocked**.
-2. A high-pass filter must pass high frequencies, so it is **impossible**: answer **(B)**.
-3. Others are possible: low-pass (small $A$: $H \approx \dfrac{B}{s^2 + Cs + D}$); band-pass (small $B$: $H \approx \dfrac{As}{s^2 + Cs + D}$); integrator (above the poles, $H \approx A/s$).
+### The idea
+A **high-pass** filter must let very fast signals through. So test the formula at very high frequency. One look can settle it.
 
-**Trap:** Thinking "an integrator" is impossible because the formula is not exactly $1/s$; over a range of frequencies it behaves as $A/s$.
+For $s \to \infty$ only the highest powers count. Above: $As$. Below: $s^2$.
 
-**Also remember:** numerator degree < denominator degree → $H(\infty) = 0$ (no high-pass, no band-stop).
+$$H(s) \to \frac{As}{s^2} = \frac As \to 0$$
+
+Fast signals always die, whatever $A$, $B$, $C$, $D$ are. So it can **never** be a high-pass filter. Option **(B)**.
+
+![At high frequency every version falls to zero](fig:sol-gate-2022-11)
+
+```formula
+Highest power above **smaller** than below → $H(\infty) = 0$ → never high pass
+
+Highest powers **equal** → fast signals pass
+```
+
+### Can it be the other three?
+The constants are positive, but we may choose them as we like, very small or very large.
+
+1. **Low pass (A)** ✓ Take $A$ very small. Then $H \approx \dfrac{B}{s^2 + Cs + D}$: slow passes, fast is stopped.
+2. **Band pass (C)** ✓ Take $B$ very small. Then $H \approx \dfrac{As}{s^2 + Cs + D}$: zero at both ends, large in the middle.
+3. **Integrator (D)** ✓ An integrator is $\dfrac1s$. For frequencies far above the poles, $H \approx \dfrac As$. So in this range it integrates.
+
+### Why not the others
+**(D)** is the trap. One thinks "$H$ is not exactly $\dfrac1s$, so it cannot be an integrator". But the question says "cannot **operate as**". A real integrator is also only good in a range of frequencies.
+
+```remember
+Test at infinity first. If $H(\infty) = 0$: no high pass and no notch.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a real system, $H(s)$, is given as: $$H(s) = \frac{As + B}{s^2 + Cs + D}$$ where $A$, $B$, $C$ and $D$ are positive constants. This...'), stem_md = 'The transfer function of a real system, $H(s)$, is given as:
@@ -25805,16 +26098,38 @@ where $A$, $B$, $C$ and $D$ are positive constants. This system cannot operate a
 $$H(s) = \frac{As + B}{s^2 + Cs + D}$$
 
 where $A$, $B$, $C$ and $D$ are positive constants. This system cannot operate as
-', solution_md = '**Idea:** Look at very high frequencies. The denominator has a higher power of $s$ than the numerator.
+', solution_md = '**Answer: (B) high pass filter.**
 
-**Steps:**
-1. As $\omega \to \infty$: $H(j\omega) \approx \dfrac{A}{j\omega} \to 0$. High frequencies are always **blocked**.
-2. A high-pass filter must pass high frequencies, so it is **impossible**: answer **(B)**.
-3. Others are possible: low-pass (small $A$: $H \approx \dfrac{B}{s^2 + Cs + D}$); band-pass (small $B$: $H \approx \dfrac{As}{s^2 + Cs + D}$); integrator (above the poles, $H \approx A/s$).
+### The idea
+A **high-pass** filter must let very fast signals through. So test the formula at very high frequency. One look can settle it.
 
-**Trap:** Thinking "an integrator" is impossible because the formula is not exactly $1/s$; over a range of frequencies it behaves as $A/s$.
+For $s \to \infty$ only the highest powers count. Above: $As$. Below: $s^2$.
 
-**Also remember:** numerator degree < denominator degree → $H(\infty) = 0$ (no high-pass, no band-stop).
+$$H(s) \to \frac{As}{s^2} = \frac As \to 0$$
+
+Fast signals always die, whatever $A$, $B$, $C$, $D$ are. So it can **never** be a high-pass filter. Option **(B)**.
+
+![At high frequency every version falls to zero](fig:sol-gate-2022-11)
+
+```formula
+Highest power above **smaller** than below → $H(\infty) = 0$ → never high pass
+
+Highest powers **equal** → fast signals pass
+```
+
+### Can it be the other three?
+The constants are positive, but we may choose them as we like, very small or very large.
+
+1. **Low pass (A)** ✓ Take $A$ very small. Then $H \approx \dfrac{B}{s^2 + Cs + D}$: slow passes, fast is stopped.
+2. **Band pass (C)** ✓ Take $B$ very small. Then $H \approx \dfrac{As}{s^2 + Cs + D}$: zero at both ends, large in the middle.
+3. **Integrator (D)** ✓ An integrator is $\dfrac1s$. For frequencies far above the poles, $H \approx \dfrac As$. So in this range it integrates.
+
+### Why not the others
+**(D)** is the trap. One thinks "$H$ is not exactly $\dfrac1s$, so it cannot be an integrator". But the question says "cannot **operate as**". A real integrator is also only good in a range of frequencies.
+
+```remember
+Test at infinity first. If $H(\infty) = 0$: no high pass and no notch.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25825,6 +26140,22 @@ where $A$, $B$, $C$ and $D$ are positive constants. This system cannot operate a
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'band pass filter.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'an integrator.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2022-11', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<line x1="50.0" y1="140.0" x2="380.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.0,140.0 376.0,137.0 376.0,143.0" fill="currentColor"/>
+<line x1="50.0" y1="140.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<text x="56.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">size of H</text>
+<polyline points="50.0,47.7 52.7,47.6 55.3,47.5 58.0,47.3 60.7,47.0 63.3,46.6 66.0,46.2 68.7,45.8 71.3,45.3 74.0,44.8 76.7,44.4 79.3,44.1 82.0,43.9 84.7,43.9 87.3,44.0 90.0,44.5 92.7,45.2 95.3,46.3 98.0,47.8 100.7,49.6 103.3,51.7 106.0,54.2 108.7,57.0 111.3,59.9 114.0,63.1 116.7,66.3 119.3,69.6 122.0,72.9 124.7,76.2 127.3,79.3 130.0,82.4 132.7,85.3 135.3,88.1 138.0,90.8 140.7,93.3 143.3,95.7 146.0,97.9 148.7,100.0 151.3,101.9 154.0,103.8 156.7,105.5 159.3,107.1 162.0,108.6 164.7,110.1 167.3,111.4 170.0,112.6 172.7,113.8 175.3,114.9 178.0,116.0 180.7,117.0 183.3,117.9 186.0,118.7 188.7,119.6 191.3,120.3 194.0,121.1 196.7,121.8 199.3,122.4 202.0,123.1 204.7,123.6 207.3,124.2 210.0,124.7 212.7,125.2 215.3,125.7 218.0,126.2 220.7,126.6 223.3,127.0 226.0,127.4 228.7,127.8 231.3,128.2 234.0,128.5 236.7,128.9 239.3,129.2 242.0,129.5 244.7,129.8 247.3,130.0 250.0,130.3 252.7,130.6 255.3,130.8 258.0,131.1 260.7,131.3 263.3,131.5 266.0,131.7 268.7,131.9 271.3,132.1 274.0,132.3 276.7,132.5 279.3,132.7 282.0,132.8 284.7,133.0 287.3,133.2 290.0,133.3 292.7,133.5 295.3,133.6 298.0,133.7 300.7,133.9 303.3,134.0 306.0,134.1 308.7,134.3 311.3,134.4 314.0,134.5 316.7,134.6 319.3,134.7 322.0,134.8 324.7,134.9 327.3,135.0 330.0,135.1 332.7,135.2 335.3,135.3 338.0,135.4 340.7,135.5 343.3,135.6 346.0,135.6 348.7,135.7 351.3,135.8 354.0,135.9 356.7,135.9 359.3,136.0 362.0,136.1 364.7,136.1 367.3,136.2 370.0,136.3" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,140.0 52.7,136.1 55.3,132.3 58.0,128.4 60.7,124.4 63.3,120.3 66.0,116.1 68.7,111.7 71.3,107.2 74.0,102.5 76.7,97.6 79.3,92.5 82.0,87.2 84.7,81.8 87.3,76.1 90.0,70.4 92.7,64.7 95.3,59.2 98.0,53.9 100.7,49.1 103.3,45.0 106.0,41.7 108.7,39.3 111.3,37.9 114.0,37.4 116.7,37.9 119.3,39.0 122.0,40.8 124.7,43.0 127.3,45.5 130.0,48.3 132.7,51.1 135.3,53.9 138.0,56.8 140.7,59.5 143.3,62.2 146.0,64.7 148.7,67.2 151.3,69.5 154.0,71.8 156.7,73.9 159.3,75.9 162.0,77.8 164.7,79.5 167.3,81.2 170.0,82.9 172.7,84.4 175.3,85.8 178.0,87.2 180.7,88.5 183.3,89.8 186.0,91.0 188.7,92.1 191.3,93.2 194.0,94.2 196.7,95.2 199.3,96.2 202.0,97.1 204.7,98.0 207.3,98.8 210.0,99.6 212.7,100.4 215.3,101.1 218.0,101.8 220.7,102.5 223.3,103.2 226.0,103.8 228.7,104.4 231.3,105.0 234.0,105.6 236.7,106.1 239.3,106.7 242.0,107.2 244.7,107.7 247.3,108.2 250.0,108.7 252.7,109.1 255.3,109.6 258.0,110.0 260.7,110.4 263.3,110.8 266.0,111.2 268.7,111.6 271.3,112.0 274.0,112.3 276.7,112.7 279.3,113.0 282.0,113.4 284.7,113.7 287.3,114.0 290.0,114.3 292.7,114.6 295.3,114.9 298.0,115.2 300.7,115.5 303.3,115.8 306.0,116.1 308.7,116.3 311.3,116.6 314.0,116.8 316.7,117.1 319.3,117.3 322.0,117.6 324.7,117.8 327.3,118.0 330.0,118.2 332.7,118.5 335.3,118.7 338.0,118.9 340.7,119.1 343.3,119.3 346.0,119.5 348.7,119.7 351.3,119.9 354.0,120.1 356.7,120.2 359.3,120.4 362.0,120.6 364.7,120.8 367.3,120.9 370.0,121.1" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,140.0 52.7,139.8 55.3,139.4 58.0,138.6 60.7,137.4 63.3,135.9 66.0,134.1 68.7,132.0 71.3,129.5 74.0,126.6 76.7,123.4 79.3,119.9 82.0,116.0 84.7,111.8 87.3,107.3 90.0,102.7 92.7,97.9 95.3,93.0 98.0,88.1 100.7,83.3 103.3,78.7 106.0,74.3 108.7,70.2 111.3,66.5 114.0,63.1 116.7,60.1 119.3,57.4 122.0,55.1 124.7,53.1 127.3,51.4 130.0,50.0 132.7,48.8 135.3,47.8 138.0,46.9 140.7,46.2 143.3,45.7 146.0,45.2 148.7,44.9 151.3,44.6 154.0,44.4 156.7,44.2 159.3,44.1 162.0,44.0 164.7,43.9 167.3,43.9 170.0,43.8 172.7,43.8 175.3,43.9 178.0,43.9 180.7,43.9 183.3,44.0 186.0,44.0 188.7,44.1 191.3,44.1 194.0,44.2 196.7,44.3 199.3,44.3 202.0,44.4 204.7,44.5 207.3,44.5 210.0,44.6 212.7,44.7 215.3,44.7 218.0,44.8 220.7,44.8 223.3,44.9 226.0,45.0 228.7,45.0 231.3,45.1 234.0,45.1 236.7,45.2 239.3,45.2 242.0,45.3 244.7,45.4 247.3,45.4 250.0,45.5 252.7,45.5 255.3,45.5 258.0,45.6 260.7,45.6 263.3,45.7 266.0,45.7 268.7,45.8 271.3,45.8 274.0,45.8 276.7,45.9 279.3,45.9 282.0,45.9 284.7,46.0 287.3,46.0 290.0,46.0 292.7,46.1 295.3,46.1 298.0,46.1 300.7,46.2 303.3,46.2 306.0,46.2 308.7,46.2 311.3,46.3 314.0,46.3 316.7,46.3 319.3,46.4 322.0,46.4 324.7,46.4 327.3,46.4 330.0,46.4 332.7,46.5 335.3,46.5 338.0,46.5 340.7,46.5 343.3,46.5 346.0,46.6 348.7,46.6 351.3,46.6 354.0,46.6 356.7,46.6 359.3,46.7 362.0,46.7 364.7,46.7 367.3,46.7 370.0,46.7" fill="none" stroke="#8a8f98" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="267.6" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">high pass: not possible</text>
+<text x="56.4" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">low pass</text>
+<text x="171.6" y="73.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">band pass</text>
+<text x="312.4" y="101.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">falls to 0</text>
+<text x="210.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">frequency</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-filters');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
