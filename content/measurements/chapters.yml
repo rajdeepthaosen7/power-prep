@@ -43,9 +43,11 @@ chapters:
       - {slug: me3-wattmeter-errors, name: "Wattmeter connections, errors, LPF wattmeter, calibration", note: 02-wattmeter-errors.md}
       - {slug: me3-three-phase, name: "Three-phase power: Blondel and the two-wattmeter method", note: 03-three-phase.md}
       - {slug: me3-energy-meter, name: "Induction energy meter", note: 04-energy-meter.md}
+      - {slug: me3-pf-meter, name: "Power factor meter, three voltmeters, frequency", note: 05-pf-meter.md}
+      - {slug: me3-chapter-summary, name: "Chapter 3 at a glance", note: 06-chapter-summary.md}
     name: Measurement of power and energy
     sort: 3
-    description: Dynamometer wattmeter, its connections and errors, low power factor wattmeter; one, two and three wattmeter methods; three-voltmeter method; induction energy meter, meter constant, creeping, calibration and phantom loading.
+    description: Dynamometer wattmeter, its connections and errors, low power factor wattmeter; one, two and three wattmeter methods; three-voltmeter method; induction energy meter, meter constant, creeping, calibration and phantom loading; power factor meter and frequency meters.
     legacy_topics: [power-measurement-blondel-two-wattmeter-120, wattmeter-connections-errors-86, wattmeter-calibration-phantom-loading-2,
                     three-voltmeter-method-238, energy-meter-constant-rev-kwh-3]
 

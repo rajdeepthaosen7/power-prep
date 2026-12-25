@@ -54,7 +54,7 @@ INSERT INTO source(code, kind, exam, year, title) VALUES ('UTO-2025', 'STATE', '
 -- chapters
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Measurement basics, errors and indicating instruments', 'measurement-basics', 1, 'Accuracy, precision, resolution, sensitivity and standards; types of error, limiting error and how errors combine; the three torques of an indicating instrument; PMMC, rectifier-type, moving-iron, dynamometer, thermocouple and electrostatic instruments; ammeter shunts, voltmeter multipliers, ohms per volt and loading.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Bridges and potentiometers', 'bridges-potentiometers', 2, 'Wheatstone bridge and its sensitivity, Kelvin double bridge; ac bridges (Maxwell, Hay, Anderson, Schering, Wien, Owen, Heaviside-Campbell) and their balance; loss angle and tan delta; dc and ac potentiometers.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
-INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Measurement of power and energy', 'power-energy', 3, 'Dynamometer wattmeter, its connections and errors, low power factor wattmeter; one, two and three wattmeter methods; three-voltmeter method; induction energy meter, meter constant, creeping, calibration and phantom loading.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
+INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Measurement of power and energy', 'power-energy', 3, 'Dynamometer wattmeter, its connections and errors, low power factor wattmeter; one, two and three wattmeter methods; three-voltmeter method; induction energy meter, meter constant, creeping, calibration and phantom loading; power factor meter and frequency meters.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Instrument transformers', 'instrument-transformers', 4, 'Current and potential transformers, ratio and phase angle errors, burden, why a CT secondary must never be opened.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'CRO and digital instruments', 'cro-digital', 5, 'Cathode ray oscilloscope, time base and triggering, Lissajous figures, probes; digital voltmeters, resolution and counts, frequency and period counters.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), 'Transducers', 'transducers', 6, 'Strain gauge and gauge factor, LVDT, thermistor, thermocouple and RTD, transducer bridges.') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, updated_at = now();
@@ -75,6 +75,8 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Wattmeter connections, errors, LPF wattmeter, calibration', 'me3-wattmeter-errors', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Three-phase power: Blondel and the two-wattmeter method', 'me3-three-phase', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Induction energy meter', 'me3-energy-meter', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Power factor meter, three voltmeters, frequency', 'me3-pf-meter', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), 'Chapter 3 at a glance', 'me3-chapter-summary', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'power-energy'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug IN ('power-measurement-blondel-two-wattmeter-120', 'wattmeter-connections-errors-86', 'wattmeter-calibration-phantom-loading-2', 'three-voltmeter-method-238', 'energy-meter-constant-rev-kwh-3');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'instrument-transformers'), 'Current transformer', 'me4-ct', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'measurements'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'instrument-transformers'), 'Potential transformer', 'me4-pt', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -1767,59 +1769,55 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="472.0" y="240.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">no current drawn from Ex at balance</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter'), 1, 'AC power and the dynamometer wattmeter', '## What power is in an AC circuit
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter'), 1, 'AC power and the dynamometer wattmeter', 'On a dc line you need no wattmeter. Read the voltmeter, read the ammeter, multiply. When ac came, engineers did the same and got answers that made no sense: a motor running light seemed to take several hundred watts, yet the coal burnt at the power station said it took almost none. Volts times amperes was no longer the power. This lesson finds out why, and then builds a meter that gets it right.
 
-In a DC circuit, power is simply $P = VI$. In an AC circuit the voltage and current change every instant, so the **instantaneous power** $p = v\,i$ also changes every instant. What we pay for, and what heats a resistor or turns a motor, is its **average** value.
+## What power is in an AC circuit
 
-For $v = V_m\sin\omega t$ and $i = I_m\sin(\omega t - \phi)$:
+In a dc circuit $V$ and $I$ stay still, so $P = VI$. In an ac circuit both keep changing, and with a motor or a coil they do not change **together**: the current comes a little after the voltage.
+
+At any instant the power is $p = v \times i$. When $v$ and $i$ have the same sign, energy goes into the load. When they have opposite signs, for a short part of each cycle, the load gives energy **back**. The bill, the heat and the work depend on what is left over: the **average**.
+
+For $v = V_m\sin\omega t$ and $i = I_m\sin(\omega t - \phi)$, the product rule for sines gives two parts:
 
 ```formula
 $$p = vi = \frac{V_mI_m}{2}\left[\cos\phi - \cos(2\omega t - \phi)\right]$$
 $$P_{avg} = \frac{V_mI_m}{2}\cos\phi = VI\cos\phi \quad(V, I \text{ rms})$$
 ```
 
-The second term pulses at **twice** the supply frequency (100 Hz on 50 Hz mains) and averages to zero. So a wattmeter must measure the **average of $v\times i$**, and ignore the 100 Hz pulsation.
+The first part, $\cos\phi$, is steady. The second swings up and down at **twice** the supply frequency (100 Hz on 50 Hz mains) and averages to zero. So the meter we need must do two jobs: **multiply** $v$ and $i$ at every instant, and then **average** the result.
 
 ## The dynamometer (electrodynamic) wattmeter
 
+We have already met a meter that multiplies. In chapter 1, the dynamometer''s torque was the product of the currents in its two coils, $i_1i_2$, and its heavy pointer took the average. As an ammeter we sent the same current through both coils. Now do something smarter: let one coil feel the load''s **current** and let the other feel the load''s **voltage**.
+
+![The two coils of a wattmeter in the circuit](fig:me3-wattmeter)
+
+- **Current coil (CC).** The fixed coil, made of a few turns of thick wire, in **series** with the load. Its field follows the load current $i$.
+- **Pressure coil (PC)**, or potential coil. The moving coil, made of many turns of fine wire with a **big resistor in series**, connected **across** the load. Its current is $v/R_p$, so it follows the load voltage $v$.
+
+The torque is (field of the CC) × (current of the PC), which goes with $i \times v$: the power at that instant. The moving part is far too heavy to follow a 100 Hz swing, so it settles where the spring balances the **average** torque. And the average of $v \times i$ is $VI\cos\phi$. The meter does in one stroke what the voltmeter and ammeter could not do.
+
 ```definition
-A **dynamometer wattmeter** has two coils:
-- **Current coil (CC)** — two **fixed** coils, a few turns of thick wire, connected **in series with the load**. It carries the load current $i$ and makes a magnetic field $\propto i$.
-- **Pressure coil (PC)** or voltage coil — a **moving** coil of many turns of fine wire, with a **large non-inductive resistance** in series, connected **across** the load (in parallel). Its current $i_p = v/R_p \propto v$.
+- **CC**: fixed, series, thick wire. **PC**: moving, across the load, fine wire + large series resistance.
+- Reads the **average active power** $VI\cos\phi$: not the peak, not the reactive power.
+- Works on **ac and dc** (both coils reverse together). Scale nearly **uniform**, because the deflection goes with power itself.
+- Spring control, **air-friction** damping (a damping magnet would disturb the weak field).
 ```
-
-The moving coil sits in the field of the fixed coils. The force between them gives a torque proportional to (fixed-coil current) × (moving-coil current):
-
-```formula
-$$T_{inst} \propto i \times i_p \propto v\,i = p$$
-```
-
-The moving system (coil, spindle, pointer) is heavy compared with a 100 Hz pulsation, so it cannot follow it. It settles where the control spring''s torque balances the **average** deflecting torque:
-
-```formula
-$$\text{Deflection} \propto \frac1T\int_0^T v\,i\,dt = VI\cos\phi \quad\text{(average active power)}$$
-```
-
-```remember
-- The dynamometer wattmeter reads the **average active (real) power**, not the peak and not reactive power.
-- It works on **both AC and DC** (both coils reverse together on AC, like the universal motor).
-- **Spring control**; **air-friction damping** (eddy-current damping is avoided because a permanent magnet would disturb the weak working field).
-- Air-cored, so the working field is weak; stray fields can cause errors and the meter is shielded.
-- The scale is nearly **uniform** (deflection ∝ power).
-```
-
-![Dynamometer wattmeter: current coil in series, pressure coil across the load](fig:me3-wattmeter)
 
 ## Why the pressure coil is highly resistive
 
-For the reading to be $VI\cos\phi$, the PC current must be **exactly in phase** with $V$. So the PC circuit should be a pure resistance. A large non-inductive resistance (several kΩ) is put in series with the moving coil. Its small inductance cannot be removed fully, so the PC circuit is **highly resistive, but not purely resistive**. That leftover inductance causes an error at low power factor (topic 2).
+The PC must feel the voltage, and nothing else. If its circuit had much inductance, its current would lag the voltage, and the meter would multiply $i$ by a voltage that is a little late. So a large **non-inductive** resistance (several kΩ) is put in series, to make the coil''s own small inductance unimportant.
+
+The inductance is made small, but it is never zero. So the right words are "**highly resistive**", not "purely resistive". The little that is left causes the main error of the next lesson.
 
 ## What exactly the wattmeter reads
 
-A wattmeter does not "know" which load you mean. It multiplies:
+A wattmeter does not know which load you had in mind. It simply multiplies
 
 ```remember
-**the voltage across its pressure coil** × **the current through its current coil** × cos (angle between them).
+**(voltage across its PC) × (current through its CC) × cos(angle between those two)**.
+
+To find any reading, follow the two coils. Never guess from the picture.
 ```
 
 ```example Follow the coils
@@ -1837,13 +1835,16 @@ $V_2I\cos(\text{angle of } Z_2)$
 The power consumed by $Z_2$.
 ```
 
+### If the pointer goes the wrong way
+
+Sometimes the pointer tries to go below zero. The torque is a product, so reversing **one** of the two coils turns it round. Reversing both changes nothing. Either coil will do, but the PC carries only a few milliamperes, so it is easier and safer to swap. The JE PHE 2025 key gives this answer: change the **potential coil**. (Many books reverse the current coil in the two-wattmeter test. The result is the same.)
+
 ## Power with harmonics
 
-If voltage and current both contain harmonics, the meter still reads the average of $v\,i$. Products of **different** frequencies average to zero over a cycle; only **same-frequency** pairs give average power.
+Suppose the voltage has a third harmonic and the current has a third and a fifth. Which pairs give power? Take two swings of different speeds and multiply them. As often as they agree in sign, they disagree, so over a full cycle the product averages to **zero**. Only a voltage and a current of the **same** frequency work together.
 
 ```formula
-$$P = \sum_n V_nI_n\cos\phi_n \quad(\text{rms values, same harmonic order } n \text{ only})$$
-With peak values: $P = \frac12\sum E_nI_n\cos\phi_n$.
+$$P = \sum_n V_nI_n\cos\phi_n \quad(\text{rms, same order } n)\qquad\text{or with peaks } \tfrac12\sum E_nI_n\cos\phi_n$$
 ```
 
 ```example Harmonics in v and i
@@ -1863,59 +1864,52 @@ $P = \tfrac12\left[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3\right]$.
 
 ## How the exam asks it
 
-```remember
-- AC power = average of $vi$ = $VI\cos\phi$; the 100 Hz part averages out.
-- CC fixed, series, thick; PC moving, parallel, fine wire + big series resistance.
-- Reads **average active power**; works on AC and DC; spring control, air damping.
-- PC is highly resistive (not purely resistive).
-- Reading = PC voltage × CC current × cos(angle).
-- Harmonics: only same-order $V$ and $I$ give power.
-```
-
-```watchout
-- "Highly inductive" pressure coil is wrong; it is highly **resistive**.
-- Don''t add a power term for a current harmonic that has no matching voltage harmonic.
-```
+- AC power = average of $vi$ $= VI\cos\phi$; the 100 Hz part averages out.
+- Reads average active power, on ac and dc.
+- PC: highly **resistive** (not purely, not inductive).
+- Reading = PC voltage × CC current × cos(angle between them).
+- Down-scale reading: change over the potential coil.
 
 **Typical GATE-style question:** A dynamometer wattmeter reads V I cos φ where φ is the angle between (A) V and the pressure-coil current (B) the voltage across the pressure coil and the current in the current coil (C) the two coil fluxes in space (D) supply and load voltage. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter') AND cs.slug = 'main'), 'me3-wattmeter', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 315">
-<text x="40.0" y="80.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">supply</text>
-<line x1="90.0" y1="100.0" x2="180.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<line x1="180.0" y1="100.0" x2="280.0" y2="100.0" stroke="#e5484d" stroke-width="5"/>
-<text x="230.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">current coil (CC)</text>
-<text x="230.0" y="120.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">in SERIES: few thick turns</text>
-<line x1="280.0" y1="100.0" x2="520.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<circle cx="330.0" cy="100.0" r="3.5" fill="currentColor" stroke="none"/>
-<line x1="330.0" y1="100.0" x2="330.0" y2="150.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<polyline points="330.0,150.0 323.0,157.5 337.0,165.0 323.0,172.5 337.0,180.0 323.0,187.5 337.0,195.0 323.0,202.5 330.0,210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="330.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic"></text>
-<text x="345.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">pressure coil (PC) + series R</text>
-<text x="345.0" y="198.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">across the load: high resistance</text>
-<line x1="330.0" y1="210.0" x2="330.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<circle cx="330.0" cy="260.0" r="3.5" fill="currentColor" stroke="none"/>
-<rect x="520" y="90" width="70" height="180" rx="6" stroke="currentColor" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.6"/>
-<text x="555.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
-<line x1="90.0" y1="260.0" x2="520.0" y2="260.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
-<text x="320.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">reading = average of (current in CC) × (voltage across PC) = V I cos φ</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter') AND cs.slug = 'main'), 'me3-wattmeter', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 250">
+<line x1="30.0" y1="60.0" x2="90.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 90.0 60.0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="190.0" y1="60.0" x2="340.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<line x1="340.0" y1="60.0" x2="340.0" y2="90.0" stroke="currentColor" stroke-width="2"/><rect x="306.0" y="90.0" width="68.0" height="60.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="340.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="340.0" y1="150.0" x2="340.0" y2="190.0" stroke="currentColor" stroke-width="2"/><line x1="340.0" y1="190.0" x2="30.0" y2="190.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="236.0" cy="60.0" r="3.5" fill="currentColor"/><circle cx="236.0" cy="190.0" r="3.5" fill="currentColor"/><line x1="236.0" y1="60.0" x2="236.0" y2="72.0" stroke="#2f6bff" stroke-width="1.6"/><path d="M 236.0 72.0 a 6.7 6.7 0 0 1 0 13.3 a 6.7 6.7 0 0 1 0 13.3 a 6.7 6.7 0 0 1 0 13.3 " stroke="#2f6bff" stroke-width="1.6" fill="none"/><polyline points="236.0,116.0 242.0,120.7 230.0,125.3 242.0,130.0 230.0,134.7 242.0,139.3 230.0,144.0 242.0,148.7 230.0,153.3 242.0,158.0 230.0,162.7 242.0,167.3 236.0,172.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="236.0" y1="112.0" x2="236.0" y2="116.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="236.0" y1="172.0" x2="236.0" y2="190.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="140.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current coil (CC)</text>
+<text x="140.0" y="34.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fixed, thick wire, in series</text>
+<text x="224.0" y="92.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">pressure coil (PC)</text>
+<text x="224.0" y="108.0" font-size="11.5" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">moving, fine wire</text>
+<text x="224.0" y="144.0" font-size="11.5" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">big series resistor</text>
+<text x="24.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">supply</text>
+<text x="210.0" y="222.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The CC feels the load current i, the PC feels the load voltage v.</text>
+<text x="210.0" y="240.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Torque ∝ v × i: the pointer shows the average power.</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter-errors'), 1, 'Wattmeter connections, errors, LPF wattmeter, calibration', '## Two ways to connect a wattmeter
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter-errors'), 1, 'Wattmeter connections, errors, LPF wattmeter, calibration', 'The wattmeter of the last lesson was perfect. A real one takes a little power for its own coils, and its pressure coil is not a pure resistance. Both faults are small. But at low power factor the thing we want to measure is small too, and then a small fault is a big error. This lesson takes the faults one at a time, with the cure for each.
 
-The current coil must be in series with the load and the pressure coil across it. But the PC can be joined on either side of the CC, and each way adds the power loss of one coil to the reading.
+## Two ways to connect a wattmeter
 
-```formula
-| Connection | The meter also reads | Use when |
-|---|---|---|
-| PC on the **supply side** of the CC (PC across CC + load) | the loss in the **current coil**, $I^2R_{CC}$ | load current is **small** (high-impedance load) |
-| PC on the **load side** of the CC (PC across load only) | the loss in the **pressure coil**, $V^2/R_{PC}$ | load current is **large** (low-impedance load) |
-```
+The CC goes in series and the PC goes across. But across what? The PC can be joined **before** the CC or **after** it, and each choice makes the meter count one of its own coils.
 
-Why: in the supply-side connection, the PC voltage includes the small drop across the CC, so the meter reads load power + CC loss. In the load-side connection, the CC current includes the PC current, so the meter reads load power + PC loss. Choose the connection whose extra loss is smaller.
+![The two connections and the extra loss each one reads](fig:me3-pc-sides)
+
+**PC on the supply side.** The PC sees the load voltage **plus** the small drop in the CC. So the meter reads load power plus the loss in the **current coil**, $I^2R_{CC}$.
+
+**PC on the load side.** The PC sees the exact load voltage. But now the CC carries the load current **plus** the small PC current. So the meter reads load power plus the loss in the **pressure coil**, $V^2/R_{PC}$.
+
+Which is better? The one with the smaller extra loss. If the load takes a **small current** (high impedance), $I^2R_{CC}$ is tiny, so use the supply side. If the load takes a **large current** (low impedance), $I^2R_{CC}$ is big, so use the load side.
 
 ```remember
-- High load impedance (small current) → $I^2R_{CC}$ is tiny → PC on the **supply side**.
-- Low load impedance (large current) → $V^2/R_{PC}$ is smaller → PC on the **load side**.
+| PC connected | Also reads | Use for |
+|---|---|---|
+| on the **supply side** of the CC | CC loss $I^2R_{CC}$ | small current, **high** load impedance |
+| on the **load side** of the CC | PC loss $V^2/R_{PC}$ | large current, **low** load impedance |
+
+Either way the meter reads a little **high**.
 ```
 
 ```example Size of the connection error
@@ -1935,29 +1929,30 @@ The meter reads **0.2 % more**. (Load side would add $200^2/1000 = 40$ W, i.e. 1
 
 ### Compensated wattmeter
 
-To remove the PC-current error of the load-side connection, a **compensating coil** is wound together with the current coil, carrying the **pressure-coil current** in the **opposite** direction. Its field cancels the field of the PC current that flows through the CC, so the meter reads the load power alone.
+The load-side error comes from one thing: the PC current passing through the CC. So wind a second, thin coil right on top of the current coil, and send the **PC current** through it in the **opposite** direction. The extra field and its copy cancel, and the meter reads the load alone. This is the **compensating coil**.
 
 ```remember
-The compensating coil of a (low power factor) wattmeter compensates the effect of the **pressure-coil current**, not the impedance of the current coil.
+The compensating coil cancels the effect of the **pressure-coil current** (the voltage coil circuit). It does not compensate the current coil''s impedance.
 ```
 
 ## The pressure-coil inductance error
 
-The PC circuit has resistance $R_p$ and a small inductance $L_p$, so its current lags the voltage by a small angle
+The PC still has a small inductance, so its current lags the voltage by a small angle $\beta$. See what that does.
 
-$$\beta = \tan^{-1}\frac{\omega L_p}{R_p}$$
+![The pressure-coil current lags V, so its angle to I is smaller than φ](fig:me3-pc-phasor)
 
-The meter then reads $VI\cos(\phi - \beta)\cos\beta$ instead of $VI\cos\phi$ (lagging load).
+The meter multiplies with the PC''s current, not with $V$ itself. For a **lagging** load, the load current is behind $V$ by $\phi$. The PC current is also a little behind $V$, so the angle between the two is only $\phi - \beta$. A smaller angle has a bigger cosine, so the meter reads **high**. For a leading load it reads low.
+
+How big is the error? Compare $\cos(\phi - \beta)$ with $\cos\phi$:
+$$\cos(\phi - \beta) = \cos\phi\cos\beta + \sin\phi\sin\beta$$
+Divide by $\cos\phi$, and use $\cos\beta \approx 1$ for a small angle. What is left over is $\tan\phi\tan\beta$.
 
 ```formula
-$$\text{Error fraction} \approx \tan\phi\,\tan\beta$$
+$$\beta = \tan^{-1}\frac{\omega L_p}{R_p}, \qquad \text{error (as a fraction of the true power)} \approx \tan\phi\,\tan\beta$$
+- Lagging load: reads **high**. Leading load: reads **low**.
 ```
 
-```remember
-- $\tan\phi$ is small at unity pf but **very large at low pf** ($\phi$ near 90°). So the error is serious at **low power factor**.
-- The cause: the voltage across and current through the **pressure coil are not in phase**.
-- Cure: a small **capacitor across part of the series resistance** makes the PC circuit purely resistive.
-```
+At unity pf, $\tan\phi = 0$ and there is no error. At pf 0.1, $\tan\phi$ is about 10, and the same small $\beta$ hurts ten times more than at pf 0.707. So the error is **higher at low power factor**.
 
 ```example Why low pf is bad
 :::given
@@ -1972,12 +1967,21 @@ $10\times0.0087 = 0.087$
 No error at unity pf, but **8.7 %** at pf 0.1.
 ```
 
+**Cure:** a small capacitor across part of the series resistance. Its lead cancels the coil''s lag, and the PC circuit behaves like a pure resistance.
+
+```remember
+The error at low pf comes because the voltage across and the current through the **pressure coil are not in phase**. Higher at **lower** pf. Cure: capacitor across part of the series resistor.
+```
+
 ## Low power factor (LPF) wattmeter
 
-In no-load tests of transformers and motors, the power factor is very low (0.1–0.3). An ordinary wattmeter would deflect only a little (current and voltage at rated value but power small) and with large errors. An **LPF wattmeter** is made for this:
-- the PC has **low resistance**, so it takes more current and gives full-scale deflection at low pf;
-- it is **compensated** for PC current and for PC inductance;
-- it is marked with a **rated pf** (e.g. 0.2): full scale = $V\times I\times\text{rated pf}$.
+Test a transformer on no load. It takes full voltage and some current, but the pf is about 0.1 to 0.2, so the power is tiny. An ordinary wattmeter has two troubles here: the pointer hardly moves, and the pf error is at its worst. So a special meter is made:
+
+- its PC has **lower resistance**, so it carries more current and gives more push for the same power;
+- it has the **compensating coil** and the **capacitor** described above;
+- it has weaker springs, and its scale is marked for a low rated pf, such as 0.2.
+
+One division of the scale is then worth less than on an ordinary wattmeter:
 
 ```formula
 $$\text{Multiplying factor} = \frac{V_{range}\times I_{range}\times\text{rated pf}}{\text{full-scale divisions}}$$
@@ -1998,104 +2002,150 @@ $300/150 = 2$
 
 ## Calibration and phantom loading
 
-A wattmeter is calibrated against a **DC potentiometer** (very accurate). Feeding a real load at rated current and voltage would waste a lot of power. **Phantom (fictitious) loading** avoids this:
-- the **current coil** is fed from a separate **low-voltage, high-current** source;
-- the **pressure coil** is fed from a separate **normal-voltage, low-current** source.
+To check a 250 V, 100 A wattmeter you need 250 V on one coil and 100 A in the other. With a real load that is 25 kW, wasted as heat for an hour. But look at the meter again: its two coils are separate. Nobody says they must be fed from the **same** source.
 
-The meter "sees" rated $V$ and rated $I$, but the total power drawn from the sources is small (only the coil losses).
+So feed the current coil from a **low-voltage** supply that can push 100 A through its tiny resistance, and feed the pressure coil from a normal 250 V supply that gives only milliamperes. The meter "feels" 25 kW, but the two sources together give only a few watts. The load is a ghost, so this is called **phantom loading** (or fictitious loading). The exact values are measured with a dc **potentiometer** (chapter 2).
 
 ```remember
-Phantom loading is used because **the power consumed during calibration is very small**.
+Phantom loading: CC and PC fed from **separate** sources. Used because **very little power is consumed** during calibration.
 ```
 
 ## Accuracy
 
+Read the maker''s promise carefully, because two different promises look alike.
+
 ```remember
-- "±1 % of **true value**" → the band scales with the reading. True 1250 W → ±12.5 W → **1237.5 W to 1262.5 W**.
-- "±1 % of **full scale**" → a fixed number of watts at every reading, so the **percentage** error grows at low readings. Always use a meter near full scale.
+- "±1 % of **true value**": the band moves with the reading. True 1250 W: ±12.5 W, so **1237.5 W to 1262.5 W**.
+- "±1 % of **full scale**": the same watts at every reading, so the percentage error grows at low readings.
 ```
 
 ## How the exam asks it
 
-```remember
-- PC on supply side → reads + CC loss; for small current (high-Z load).
-- PC on load side → reads + PC loss; for large current (low-Z load).
-- Compensating coil cancels the PC-current error.
-- PC inductance error ≈ $\tan\phi\tan\beta$: large at low pf.
-- LPF wattmeter: low-R PC, compensated; MF $= VI\cdot pf_{rated}/\text{divisions}$.
-- Phantom loading: separate sources for CC and PC; very little power used.
-```
-
-```watchout
-- High load impedance → supply side (not load side).
-- "% of true value" vs "% of full scale" give different bands.
-```
+- PC on the supply side: high load impedance; adds $I^2R_{CC}$.
+- PC on the load side: low load impedance; adds $V^2/R_{PC}$.
+- PC inductance: error $\approx \tan\phi\tan\beta$, larger at low pf, reads high on lagging loads.
+- Compensating coil: for the pressure-coil current. Phantom loading: to save power.
 
 **Typical GATE-style question:** In a wattmeter, the error caused by pressure-coil inductance makes it read (A) low on lagging pf loads (B) high on lagging pf loads (C) correctly at all pf (D) zero at unity pf. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-three-phase'), 1, 'Three-phase power: Blondel and the two-wattmeter method', '## How many wattmeters?
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter-errors') AND cs.slug = 'main'), 'me3-pc-sides', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 400">
+<text x="210.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1. PC on the supply side</text>
+<line x1="30.0" y1="52.0" x2="130.0" y2="52.0" stroke="currentColor" stroke-width="2"/><path d="M 130.0 52.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="210.0" y1="52.0" x2="350.0" y2="52.0" stroke="currentColor" stroke-width="2"/>
+<line x1="350.0" y1="52.0" x2="350.0" y2="72.0" stroke="currentColor" stroke-width="2"/><rect x="320.0" y="72.0" width="60.0" height="46.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="350.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="350.0" y1="118.0" x2="350.0" y2="140.0" stroke="currentColor" stroke-width="2"/><line x1="350.0" y1="140.0" x2="30.0" y2="140.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="90.0" cy="52.0" r="3.5" fill="currentColor"/><circle cx="90.0" cy="140.0" r="3.5" fill="currentColor"/><line x1="90.0" y1="52.0" x2="90.0" y2="68.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="90.0,68.0 96.0,72.7 84.0,77.3 96.0,82.0 84.0,86.7 96.0,91.3 84.0,96.0 96.0,100.7 84.0,105.3 96.0,110.0 84.0,114.7 96.0,119.3 90.0,124.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="90.0" y1="124.0" x2="90.0" y2="140.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="170.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">CC</text><text x="104.0" y="96.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">PC</text>
+<text x="210.0" y="162.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">PC voltage = load + the small drop in the CC.</text>
+<text x="210.0" y="177.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Extra reading: the CC''s own loss I²R.</text>
+<text x="210.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2. PC on the load side</text>
+<line x1="30.0" y1="248.0" x2="130.0" y2="248.0" stroke="currentColor" stroke-width="2"/><path d="M 130.0 248.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="210.0" y1="248.0" x2="350.0" y2="248.0" stroke="currentColor" stroke-width="2"/>
+<line x1="350.0" y1="248.0" x2="350.0" y2="268.0" stroke="currentColor" stroke-width="2"/><rect x="320.0" y="268.0" width="60.0" height="46.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="350.0" y="291.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="350.0" y1="314.0" x2="350.0" y2="336.0" stroke="currentColor" stroke-width="2"/><line x1="350.0" y1="336.0" x2="30.0" y2="336.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="256.0" cy="248.0" r="3.5" fill="currentColor"/><circle cx="256.0" cy="336.0" r="3.5" fill="currentColor"/><line x1="256.0" y1="248.0" x2="256.0" y2="264.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="256.0,264.0 262.0,268.7 250.0,273.3 262.0,278.0 250.0,282.7 262.0,287.3 250.0,292.0 262.0,296.7 250.0,301.3 262.0,306.0 250.0,310.7 262.0,315.3 256.0,320.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="256.0" y1="320.0" x2="256.0" y2="336.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="170.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">CC</text><text x="270.0" y="292.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">PC</text>
+<text x="210.0" y="358.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CC current = load + the small PC current.</text>
+<text x="210.0" y="373.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Extra reading: the PC''s own loss V²/R.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-wattmeter-errors') AND cs.slug = 'main'), 'me3-pc-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 228">
+<line x1="60.0" y1="60.0" x2="301.0" y2="60.0" stroke="currentColor" stroke-width="2.2"/><polygon points="310.0,60.0 301.0,64.0 301.0,56.0" fill="currentColor"/><text x="324.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="60.0" y1="60.0" x2="256.6" y2="101.8" stroke="#2f6bff" stroke-width="2.2"/><polygon points="265.4,103.7 255.8,105.8 257.4,97.8" fill="#2f6bff"/><text x="279.1" y="106.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff"></text>
+<line x1="60.0" y1="60.0" x2="134.5" y2="155.3" stroke="#e5484d" stroke-width="2.2"/><polygon points="140.0,162.4 131.3,157.8 137.7,152.9" fill="#e5484d"/><text x="148.7" y="173.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I</text>
+<text x="277.2" y="113.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">current of the PC</text>
+<polyline points="190.0,60.0 190.0,60.9 190.0,61.8 190.0,62.7 189.9,63.6 189.9,64.5 189.9,65.4 189.8,66.4 189.8,67.3 189.7,68.2 189.7,69.1 189.6,70.0 189.5,70.9 189.5,71.8 189.4,72.7 189.3,73.6 189.2,74.5 189.1,75.4 189.0,76.3 188.9,77.2 188.7,78.1 188.6,79.0 188.5,79.9 188.3,80.8 188.2,81.7 188.0,82.6 187.9,83.5 187.7,84.4 187.5,85.3 187.3,86.1 187.2,87.0" fill="none" stroke="#d9822b" stroke-width="2" stroke-linejoin="round"/><text x="206.0" y="76.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">β</text>
+<polyline points="130.0,60.0 130.0,62.1 129.9,64.2 129.7,66.3 129.5,68.5 129.2,70.5 128.9,72.6 128.4,74.7 128.0,76.8 127.4,78.8 126.8,80.9 126.2,82.9 125.4,84.9 124.7,86.8 123.8,88.8 122.9,90.7 122.0,92.6 120.9,94.4 119.9,96.3 118.8,98.1 117.6,99.8 116.3,101.5 115.1,103.2 113.7,104.9 112.3,106.5 110.9,108.0 109.4,109.6 107.9,111.0 106.4,112.5 104.7,113.8 103.1,115.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="124.0" y="108.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">φ</text>
+<polyline points="157.8,80.8 157.3,83.1 156.7,85.3 156.1,87.6 155.5,89.8 154.7,92.0 154.0,94.2 153.1,96.4 152.3,98.5 151.4,100.7 150.4,102.8 149.4,104.9 148.3,106.9 147.2,109.0 146.0,111.0 144.8,113.0 143.5,115.0 142.2,116.9 140.9,118.8 139.5,120.6 138.1,122.5 136.6,124.3 135.1,126.0 133.5,127.8 131.9,129.5 130.3,131.1 128.6,132.7 126.9,134.3 125.2,135.9 123.4,137.3 121.6,138.8" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linejoin="round"/><text x="150.0" y="118.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">φ − β</text>
+<text x="210.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The coil lags V by β, so it is closer to I than V is.</text>
+<text x="210.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Smaller angle, bigger cosine: the meter reads high.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-three-phase'), 1, 'Three-phase power: Blondel and the two-wattmeter method', 'A three-phase motor has three lines, so the first idea is three wattmeters. But most motors have only three wires and no neutral. Where would the other end of each pressure coil go? While solving that small problem, engineers found something better: two meters are enough, whatever the load. And the two readings tell you the power factor as a gift.
 
-A three-phase load could be measured with three wattmeters, one per phase. But fewer will do.
+## How many wattmeters?
+
+Join the free ends of all three pressure coils to **any** common point. The three readings still add up to the total power, whatever that point''s voltage is (we prove it below). So choose the point cleverly: put it **on one of the lines**. The wattmeter in that line now has both ends of its PC on the same wire. Its voltage is zero, so it reads zero, and you can put it back in the cupboard.
+
+The same trick saves one meter in any system. That is **Blondel''s theorem**.
 
 ```definition
-**Blondel''s theorem:** In an $n$-wire system, the total power can be measured with **$n - 1$ wattmeters**. Each current coil is in one line; each pressure coil is connected from that line to a **common** line (the line that has no current coil).
-```
-
-```formula
-| System | Wattmeters needed (balanced or unbalanced) |
-|---|---|
-| 1-phase, 2-wire | 1 |
-| 3-phase, **3-wire** | **2** |
-| 3-phase, 4-wire | 3 |
-```
-
-Only for a **balanced** load can a single wattmeter give the total (reading × 3, with an artificial star point).
-
-Why $n - 1$ works: we can take any point as the common reference for the pressure coils. If we choose one of the lines, the wattmeter on that line would have zero voltage on its PC and read zero, so it can be removed.
-
-## Two-wattmeter method: why the sum is the total power
-
-Let the lines be R, Y, B. $W_1$ has its CC in line R and its PC between R and B; $W_2$ has its CC in Y and its PC between Y and B (B is the common line).
-
-In terms of instantaneous values:
-$$W_1 + W_2 = i_R(v_R - v_B) + i_Y(v_Y - v_B) = i_Rv_R + i_Yv_Y - v_B(i_R + i_Y)$$
-In a 3-wire system $i_R + i_Y + i_B = 0$, so $-(i_R + i_Y) = i_B$:
-$$W_1 + W_2 = v_Ri_R + v_Yi_Y + v_Bi_B = \text{total power}$$
-
-This works for **any** load, balanced or not, star or delta.
-
-## Readings for a balanced load
-
-For a balanced load with line voltage $V_L$, line current $I_L$ and load angle $\phi$ (lagging), work out the angle between each PC voltage and CC current. It comes out as $30^\circ - \phi$ for one meter and $30^\circ + \phi$ for the other:
-
-```formula
-$$W_1 = V_LI_L\cos(30^\circ - \phi), \qquad W_2 = V_LI_L\cos(30^\circ + \phi)$$
-$$W_1 + W_2 = \sqrt3V_LI_L\cos\phi = P \qquad W_1 - W_2 = V_LI_L\sin\phi$$
-$$\tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}$$
-```
-
-(The sum uses $\cos(A - B) + \cos(A + B) = 2\cos A\cos B$ with $A = 30^\circ$: $2\cos30^\circ = \sqrt3$. The difference uses $2\sin A\sin B$ with $2\sin30^\circ = 1$.)
-
-Also, $\sqrt3(W_1 - W_2) = \sqrt3V_LI_L\sin\phi$ = total **reactive** power $Q$.
-
-## How the readings change with power factor
-
-Put values of $\phi$ into the two formulas:
-
-```formula
-| pf | $\phi$ | $W_1$ ∝ cos(30° − φ) | $W_2$ ∝ cos(30° + φ) | So |
-|---|---|---|---|---|
-| 1 | 0° | cos 30° | cos 30° | $W_1 = W_2$ |
-| 0.866 | 30° | cos 0° = 1 | cos 60° = 0.5 | $W_1 = 2W_2$ |
-| 0.5 | 60° | cos(−30°) | cos 90° = 0 | $W_2 = 0$ |
-| below 0.5 | > 60° | positive | **negative** | one reads backwards |
-| 0 | 90° | cos(−60°) = 0.5 | cos 120° = −0.5 | equal and opposite, total 0 |
+**Blondel''s theorem:** in a system of $n$ wires, the total power can be measured with **$n - 1$** wattmeters. Each has its CC in one line; all PCs end on the line that has no CC.
 ```
 
 ```remember
-- Equal readings → pf 1. One twice the other → pf 0.866 ($\phi = 30^\circ = \pi/6$). One zero → pf 0.5. Equal and opposite → pf 0.
-- A wattmeter that tries to read **backwards** (down-scale): reverse its **current-coil** connections, read it, and take that reading as **negative** when adding.
+| System | Wattmeters (balanced or not) |
+|---|---|
+| 1-phase, 2-wire | 1 |
+| 3-phase, **3-wire** | **2** |
+| 3-phase, **4-wire** (unbalanced) | **3** |
+
+If the load is known to be **balanced**, one wattmeter on one phase is enough: multiply by 3.
 ```
+
+## Two-wattmeter method: why the sum is the total power
+
+![Two wattmeters on a three-wire load](fig:me3-two-circuit)
+
+Meter 1 has the current $i_R$ and the voltage $v_R - v_B$. Meter 2 has the current $i_Y$ and the voltage $v_Y - v_B$. Add them:
+
+$$W_1 + W_2 = i_R(v_R - v_B) + i_Y(v_Y - v_B) = i_Rv_R + i_Yv_Y - v_B(i_R + i_Y)$$
+
+With only three wires, whatever goes in must come out: $i_R + i_Y + i_B = 0$, so $-(i_R + i_Y) = i_B$. Put that in:
+
+$$W_1 + W_2 = v_Ri_R + v_Yi_Y + v_Bi_B = \text{total power}$$
+
+We never said the load was balanced, or star, or even that the voltages were equal. So the method is right for **any** three-wire load, balanced or unbalanced.
+
+## Readings for a balanced load
+
+Now make the load balanced, and see what each meter shows. Each wattmeter reads (its voltage) × (its current) × cos(angle between them), so we only need two angles. Take the picture slowly.
+
+![Where the 30° comes from](fig:me3-two-phasor)
+
+1. Each line current lags its **own phase voltage** by $\phi$. So $I_R$ is $\phi$ behind $V_R$.
+2. But meter 1''s voltage is $V_{RB} = V_R - V_B$, and that is $30°$ behind $V_R$. So the angle between $V_{RB}$ and $I_R$ is $30° - \phi$.
+3. Meter 2''s voltage is $V_{YB} = V_Y - V_B$, and that is $30°$ **ahead** of $V_Y$. $I_Y$ is $\phi$ behind $V_Y$. So the angle is $30° + \phi$.
+
+The two 30° angles are just the angles between line and phase voltages. One helps and one hurts, and that is why the two readings differ.
+
+```formula
+$$W_1 = V_LI_L\cos(30^\circ - \phi), \qquad W_2 = V_LI_L\cos(30^\circ + \phi)$$
+$$W_1 + W_2 = \sqrt3V_LI_L\cos\phi = P, \qquad W_1 - W_2 = V_LI_L\sin\phi$$
+$$\tan\phi = \sqrt3\,\frac{W_1 - W_2}{W_1 + W_2}, \qquad Q = \sqrt3\,(W_1 - W_2)$$
+```
+
+(Expand the two cosines and add: the $\sin$ parts cancel and $2\cos30° = \sqrt3$ is left. Subtract: the $\cos$ parts cancel and $2\sin30° = 1$ is left.)
+
+```example The two readings from V, I and the angle
+A balanced load takes 20 A at 415 V (line values) with a power factor angle of 30° lagging. What do the two wattmeters read?
+:::given $\given{V_L = 415}$ V, $\given{I_L = 20}$ A, $\given{\phi = 30°}$
+:::find $W_1$ and $W_2$
+:::step Multiply volts and amperes.
+$415 \times 20 = 8300$
+:::step First angle: $30° - 30° = 0°$.
+$W_1 = 8300 \times \cos0° = 8300$ W
+:::step Second angle: $30° + 30° = 60°$.
+$W_2 = 8300 \times \cos60° = 4150$ W
+:::answer $\ans{8300\ \text{W and } 4150\ \text{W}}$
+One is exactly twice the other. Keep this in mind for the next section.
+```
+
+## How the readings change with power factor
+
+Start at pf 1 and slowly make the load more inductive. Watch the two curves.
+
+![The two readings as the angle grows](fig:me3-twowatt)
+
+- **pf 1** ($\phi = 0$): both angles are 30°. **Equal** readings.
+- **pf 0.866** ($\phi = 30°$): angles 0° and 60°. One is **twice** the other.
+- **pf 0.5** ($\phi = 60°$): the second angle is 90°. That meter reads **zero**.
+- **below 0.5**: the second angle passes 90°, its cosine is negative, and the pointer tries to go backwards.
+- **pf 0** ($\phi = 90°$): angles −60° and 120°. **Equal and opposite**, total zero.
+
+```remember
+Equal: pf **1**. Two to one: pf **0.866** ($\phi = 30° = \pi/6$ rad). One zero: pf **0.5**. One negative: pf **below 0.5**. Equal and opposite: pf **0**.
+```
+
+When a meter goes backwards, reverse one of its coils, read it, and count that reading as **negative**. If the meters show 4 kW and 3 kW, and the 3 kW came after reversing, the total is $4 - 3 = 1$ kW.
 
 ```example Readings 100 W and 250 W
 :::given
@@ -2131,96 +2181,153 @@ $W_2 = 5 - 3.94 = 1.06$ kW
 3.94 kW and 1.06 kW.
 ```
 
-```example One reads half the other
-:::given
-Both positive; one is half the other.
-:::find
-pf.
-:::step Let $W_2 = 1$, $W_1 = 2$: ratio of difference to sum
-$\dfrac{2-1}{2+1} = \dfrac13$
-:::step Times $\sqrt3$
-$\tan\phi = \dfrac{\sqrt3}{3} = \dfrac{1}{\sqrt3}$
-:::answer
-$\phi = 30^\circ$, pf = 0.866.
-```
+## Reactive power with one wattmeter
 
-![Two-wattmeter readings as the power factor angle changes](fig:me3-twowatt)
+One more trick, asked by GATE. In a balanced system put the CC in line R and the PC between the **other two** lines, Y and B. The voltage $V_{YB}$ is at 90° to $V_R$, and it is $\sqrt3$ times as big as a phase voltage. So the angle to $I_R$ is $90° - \phi$, and $\cos(90° - \phi) = \sin\phi$. The wattmeter now shows **reactive** power.
+
+```formula
+CC in R, PC across Y and B: reading $= V_LI_L\sin\phi$. Total reactive power $Q = \sqrt3 \times$ reading.
+```
 
 ## How the exam asks it
 
-```remember
-- Blondel: $n - 1$ wattmeters; 3-phase 3-wire → 2 (balanced or unbalanced).
-- $P = W_1 + W_2$; $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$; $Q = \sqrt3(W_1 - W_2)$.
-- pf 1: equal; 0.866: 2:1; 0.5: one zero; below 0.5: one negative; 0: equal and opposite.
-```
-
-```watchout
-- Don''t forget $\sqrt3$ in $\tan\phi$.
-- Keep the minus sign of a reversed reading when adding.
-```
+- $n$ wires: $n - 1$ wattmeters. Three-wire: 2, balanced or unbalanced. Four-wire: 3.
+- $P = W_1 + W_2$; $\tan\phi = \sqrt3(W_1 - W_2)/(W_1 + W_2)$. Do not forget the $\sqrt3$.
+- Equal, 2:1, one zero, equal and opposite: pf 1, 0.866, 0.5, 0.
+- Reversed coil: subtract that reading.
 
 **Typical GATE-style question:** In the two-wattmeter method on a balanced load, one wattmeter reads zero. The power factor is (A) 1 (B) 0.866 (C) 0.5 (D) 0. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-three-phase') AND cs.slug = 'main'), 'me3-twowatt', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 260">
-<line x1="120.0" y1="160.0" x2="588.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/><polygon points="595.0,160.0 588.0,163.2 588.0,156.8" fill="currentColor"/>
-<line x1="120.0" y1="226.0" x2="120.0" y2="40.5" stroke="currentColor" stroke-width="1.2"/><polygon points="120.0,33.5 123.2,40.5 116.8,40.5" fill="currentColor"/>
-<text x="601.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">φ (deg)</text>
-<text x="128.0" y="33.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">reading / (VL IL)</text>
-<polyline points="120.0,64.7 125.0,63.8 130.0,62.9 135.0,62.0 140.0,61.1 145.0,60.3 150.0,59.5 155.0,58.7 160.0,58.0 165.0,57.3 170.0,56.6 175.0,56.0 180.0,55.4 185.0,54.8 190.0,54.3 195.0,53.7 200.0,53.3 205.0,52.8 210.0,52.4 215.0,52.0 220.0,51.7 225.0,51.4 230.0,51.1 235.0,50.8 240.0,50.6 245.0,50.4 250.0,50.3 255.0,50.2 260.0,50.1 265.0,50.0 270.0,50.0 275.0,50.0 280.0,50.1 285.0,50.2 290.0,50.3 295.0,50.4 300.0,50.6 305.0,50.8 310.0,51.1 315.0,51.4 320.0,51.7 325.0,52.0 330.0,52.4 335.0,52.8 340.0,53.3 345.0,53.7 350.0,54.3 355.0,54.8 360.0,55.4 365.0,56.0 370.0,56.6 375.0,57.3 380.0,58.0 385.0,58.7 390.0,59.5 395.0,60.3 400.0,61.1 405.0,62.0 410.0,62.9 415.0,63.8 420.0,64.7 425.0,65.7 430.0,66.7 435.0,67.7 440.0,68.8 445.0,69.9 450.0,71.0 455.0,72.2 460.0,73.3 465.0,74.5 470.0,75.7 475.0,77.0 480.0,78.3 485.0,79.6 490.0,80.9 495.0,82.2 500.0,83.6 505.0,85.0 510.0,86.4 515.0,87.8 520.0,89.3 525.0,90.8 530.0,92.3 535.0,93.8 540.0,95.3 545.0,96.9 550.0,98.5 555.0,100.1 560.0,101.7 565.0,103.3 570.0,105.0" stroke="#2f6bff" fill="none" stroke-width="2.4"/>
-<polyline points="120.0,64.7 125.0,65.7 130.0,66.7 135.0,67.7 140.0,68.8 145.0,69.9 150.0,71.0 155.0,72.2 160.0,73.3 165.0,74.5 170.0,75.7 175.0,77.0 180.0,78.3 185.0,79.6 190.0,80.9 195.0,82.2 200.0,83.6 205.0,85.0 210.0,86.4 215.0,87.8 220.0,89.3 225.0,90.8 230.0,92.3 235.0,93.8 240.0,95.3 245.0,96.9 250.0,98.5 255.0,100.1 260.0,101.7 265.0,103.3 270.0,105.0 275.0,106.7 280.0,108.4 285.0,110.1 290.0,111.8 295.0,113.5 300.0,115.3 305.0,117.0 310.0,118.8 315.0,120.6 320.0,122.4 325.0,124.2 330.0,126.0 335.0,127.8 340.0,129.7 345.0,131.5 350.0,133.4 355.0,135.3 360.0,137.1 365.0,139.0 370.0,140.9 375.0,142.8 380.0,144.7 385.0,146.6 390.0,148.5 395.0,150.4 400.0,152.3 405.0,154.2 410.0,156.2 415.0,158.1 420.0,160.0 425.0,161.9 430.0,163.8 435.0,165.8 440.0,167.7 445.0,169.6 450.0,171.5 455.0,173.4 460.0,175.3 465.0,177.2 470.0,179.1 475.0,181.0 480.0,182.9 485.0,184.7 490.0,186.6 495.0,188.5 500.0,190.3 505.0,192.2 510.0,194.0 515.0,195.8 520.0,197.6 525.0,199.4 530.0,201.2 535.0,203.0 540.0,204.7 545.0,206.5 550.0,208.2 555.0,209.9 560.0,211.6 565.0,213.3 570.0,215.0" stroke="#e5484d" fill="none" stroke-width="2.4"/>
-<line x1="120.0" y1="157.0" x2="120.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="120.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 (upf)</text>
-<line x1="420.0" y1="157.0" x2="420.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="420.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60 (pf 0.5)</text>
-<line x1="570.0" y1="157.0" x2="570.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="570.0" y="174.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90 (pf 0)</text>
-<circle cx="120.0" cy="64.7" r="4.0" fill="#1f9d55" stroke="none"/>
-<text x="112.0" y="64.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">upf: W1 = W2</text>
-<circle cx="420.0" cy="160.0" r="4.0" fill="#1f9d55" stroke="none"/>
-<text x="428.0" y="146.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">W2 = 0</text>
-<text x="495.0" y="209.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">W2 reads negative</text>
-<text x="350.0" y="47.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">W1 = VL IL cos(30° − φ)</text>
-<text x="140.0" y="143.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">W2 = VL IL cos(30° + φ)</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-three-phase') AND cs.slug = 'main'), 'me3-two-circuit', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 265">
+<text x="24.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R</text>
+<line x1="40.0" y1="50.0" x2="90.0" y2="50.0" stroke="currentColor" stroke-width="2"/><path d="M 90.0 50.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="150.0" y1="50.0" x2="330.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<text x="24.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Y</text>
+<line x1="40.0" y1="120.0" x2="90.0" y2="120.0" stroke="currentColor" stroke-width="2"/><path d="M 90.0 120.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="150.0" y1="120.0" x2="330.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="24.0" y="190.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<line x1="40.0" y1="190.0" x2="330.0" y2="190.0" stroke="currentColor" stroke-width="2"/>
+<rect x="330.0" y="34.0" width="66.0" height="172.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="363.0" y="104.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-phase</text>
+<text x="363.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="363.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(any)</text>
+<circle cx="190.0" cy="50.0" r="3.5" fill="currentColor"/><circle cx="190.0" cy="190.0" r="3.5" fill="currentColor"/><line x1="190.0" y1="50.0" x2="190.0" y2="66.0" stroke="#2f6bff" stroke-width="1.6"/>
+<line x1="190.0" y1="66.0" x2="190.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><path d="M 190 112 a 8 8 0 0 1 0 16" stroke="#2f6bff" stroke-width="1.6" fill="none"/><polyline points="190.0,128.0 196.0,131.8 184.0,135.7 196.0,139.5 184.0,143.3 196.0,147.2 184.0,151.0 196.0,154.8 184.0,158.7 196.0,162.5 184.0,166.3 196.0,170.2 190.0,174.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="190.0" y1="174.0" x2="190.0" y2="190.0" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="270.0" cy="120.0" r="3.5" fill="currentColor"/><circle cx="270.0" cy="190.0" r="3.5" fill="currentColor"/><line x1="270.0" y1="120.0" x2="270.0" y2="136.0" stroke="#2f6bff" stroke-width="1.6"/>
+<polyline points="270.0,136.0 276.0,139.2 264.0,142.3 276.0,145.5 264.0,148.7 276.0,151.8 264.0,155.0 276.0,158.2 264.0,161.3 276.0,164.5 264.0,167.7 276.0,170.8 270.0,174.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="270.0" y1="174.0" x2="270.0" y2="190.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="120.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">W1 current coil</text><text x="120.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">W2 current coil</text>
+<text x="180.0" y="78.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">W1 PC</text><text x="280.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">W2 PC</text>
+<text x="210.0" y="224.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line B has no current coil; both pressure coils end on it.</text>
+<text x="210.0" y="244.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">W1 + W2 = total power, balanced load or not.</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-energy-meter'), 1, 'Induction energy meter', '## Power vs energy
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-three-phase') AND cs.slug = 'main'), 'me3-two-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 372">
+<line x1="200.0" y1="160.0" x2="200.0" y2="69.0" stroke="currentColor" stroke-width="2.2"/><polygon points="200.0,60.0 204.1,69.0 195.9,69.0" fill="currentColor"/><text x="200.0" y="46.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">VR</text>
+<line x1="200.0" y1="160.0" x2="278.8" y2="205.5" stroke="currentColor" stroke-width="2.2"/><polygon points="286.6,210.0 276.8,209.0 280.8,202.0" fill="currentColor"/><text x="298.7" y="217.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">VY</text>
+<line x1="200.0" y1="160.0" x2="121.2" y2="205.5" stroke="currentColor" stroke-width="2.2"/><polygon points="113.4,210.0 119.2,202.0 123.2,209.0" fill="currentColor"/><text x="101.3" y="217.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">VB</text>
+<line x1="200.0" y1="160.0" x2="270.5" y2="37.9" stroke="#2f6bff" stroke-width="2.2"/><polygon points="275.0,30.1 274.0,39.9 267.0,35.9" fill="#2f6bff"/><text x="282.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff"></text>
+<text x="281.0" y="24.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">VRB</text>
+<line x1="200.0" y1="160.0" x2="341.0" y2="160.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="350.0,160.0 341.0,164.1 341.0,155.9" fill="#2f6bff"/><text x="364.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff"></text>
+<text x="358.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">VYB</text>
+<line x1="200.0" y1="160.0" x2="222.2" y2="98.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="225.3,90.5 226.0,100.3 218.4,97.5" fill="#e5484d"/><text x="230.1" y="77.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d"></text><line x1="200.0" y1="160.0" x2="241.8" y2="209.8" stroke="#e5484d" stroke-width="2.2"/><polygon points="247.6,216.7 238.7,212.4 244.9,207.2" fill="#e5484d"/><text x="256.6" y="227.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d"></text>
+<text x="229.3" y="81.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">IR</text>
+<text x="257.6" y="226.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">IY</text>
+<polyline points="217.1,113.0 217.4,113.1 217.6,113.2 217.9,113.3 218.2,113.4 218.5,113.5 218.7,113.6 219.0,113.8 219.3,113.9 219.5,114.0 219.8,114.1 220.1,114.2 220.3,114.3 220.6,114.4 220.9,114.6 221.1,114.7 221.4,114.8 221.7,114.9 221.9,115.1 222.2,115.2 222.4,115.3 222.7,115.4 223.0,115.6 223.2,115.7 223.5,115.9 223.7,116.0 224.0,116.1 224.2,116.3 224.5,116.4 224.7,116.6 225.0,116.7" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linejoin="round"/><polyline points="240.0,160.0 240.0,161.2 239.9,162.3 239.8,163.5 239.7,164.6 239.6,165.8 239.4,166.9 239.2,168.1 238.9,169.2 238.6,170.4 238.3,171.5 238.0,172.6 237.6,173.7 237.2,174.8 236.7,175.8 236.3,176.9 235.7,178.0 235.2,179.0 234.6,180.0 234.0,181.0 233.4,182.0 232.8,182.9 232.1,183.9 231.4,184.8 230.6,185.7 229.9,186.6 229.1,187.4 228.3,188.3 227.4,189.1 226.6,189.9 225.7,190.6" fill="none" stroke="#d9822b" stroke-width="3" stroke-linejoin="round"/>
+<text x="210.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">W1 uses VRB and IR: angle 30° − φ</text>
+<text x="210.0" y="306.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">W2 uses VYB and IY: angle 30° + φ</text>
+<text x="210.0" y="332.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Each current lags its own phase voltage by φ.</text>
+<text x="210.0" y="348.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">VRB = VR − VB lags VR by 30°; VYB = VY − VB leads VY by 30°.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-three-phase') AND cs.slug = 'main'), 'me3-twowatt', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 265">
+<line x1="48.0" y1="141.9" x2="368.0" y2="141.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="370.0,141.9 364.0,138.9 364.0,144.9" fill="currentColor"/>
+<line x1="48.0" y1="206.0" x2="48.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="48.0,16.0 45.0,22.0 51.0,22.0" fill="currentColor"/>
+<text x="56.0" y="14.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">reading ÷ (VL IL)</text><text x="384.0" y="141.9" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">φ</text>
+<polyline points="48.0,52.3 50.6,51.6 53.2,50.9 55.8,50.3 58.3,49.7 60.9,49.1 63.5,48.5 66.1,47.9 68.7,47.4 71.2,46.8 73.8,46.3 76.4,45.8 79.0,45.3 81.6,44.8 84.2,44.3 86.8,43.9 89.3,43.5 91.9,43.1 94.5,42.7 97.1,42.3 99.7,41.9 102.2,41.6 104.8,41.3 107.4,41.0 110.0,40.7 112.6,40.4 115.2,40.1 117.8,39.9 120.3,39.7 122.9,39.5 125.5,39.3 128.1,39.1 130.7,39.0 133.2,38.8 135.8,38.7 138.4,38.6 141.0,38.6 143.6,38.5 146.2,38.4 148.8,38.4 151.3,38.4 153.9,38.4 156.5,38.4 159.1,38.5 161.7,38.6 164.2,38.6 166.8,38.7 169.4,38.8 172.0,39.0 174.6,39.1 177.2,39.3 179.8,39.5 182.3,39.7 184.9,39.9 187.5,40.1 190.1,40.4 192.7,40.7 195.2,41.0 197.8,41.3 200.4,41.6 203.0,41.9 205.6,42.3 208.2,42.7 210.8,43.1 213.3,43.5 215.9,43.9 218.5,44.3 221.1,44.8 223.7,45.3 226.2,45.8 228.8,46.3 231.4,46.8 234.0,47.4 236.6,47.9 239.2,48.5 241.8,49.1 244.3,49.7 246.9,50.3 249.5,50.9 252.1,51.6 254.7,52.3 257.2,53.0 259.8,53.7 262.4,54.4 265.0,55.1 267.6,55.8 270.2,56.6 272.8,57.4 275.3,58.2 277.9,59.0 280.5,59.8 283.1,60.6 285.7,61.5 288.2,62.3 290.8,63.2 293.4,64.1 296.0,65.0 298.6,65.9 301.2,66.8 303.8,67.8 306.3,68.7 308.9,69.7 311.5,70.7 314.1,71.6 316.7,72.6 319.2,73.7 321.8,74.7 324.4,75.7 327.0,76.8 329.6,77.8 332.2,78.9 334.8,80.0 337.3,81.1 339.9,82.2 342.5,83.3 345.1,84.4 347.7,85.5 350.2,86.7 352.8,87.8 355.4,89.0 358.0,90.1" fill="none" stroke="#1f9d55" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="48.0,52.3 50.6,53.0 53.2,53.7 55.8,54.4 58.3,55.1 60.9,55.8 63.5,56.6 66.1,57.4 68.7,58.2 71.2,59.0 73.8,59.8 76.4,60.6 79.0,61.5 81.6,62.3 84.2,63.2 86.8,64.1 89.3,65.0 91.9,65.9 94.5,66.8 97.1,67.8 99.7,68.7 102.2,69.7 104.8,70.7 107.4,71.6 110.0,72.6 112.6,73.7 115.2,74.7 117.8,75.7 120.3,76.8 122.9,77.8 125.5,78.9 128.1,80.0 130.7,81.1 133.2,82.2 135.8,83.3 138.4,84.4 141.0,85.5 143.6,86.7 146.2,87.8 148.8,89.0 151.3,90.1 153.9,91.3 156.5,92.5 159.1,93.7 161.7,94.9 164.2,96.1 166.8,97.3 169.4,98.6 172.0,99.8 174.6,101.0 177.2,102.3 179.8,103.5 182.3,104.8 184.9,106.1 187.5,107.3 190.1,108.6 192.7,109.9 195.2,111.2 197.8,112.5 200.4,113.8 203.0,115.1 205.6,116.4 208.2,117.7 210.8,119.0 213.3,120.4 215.9,121.7 218.5,123.0 221.1,124.3 223.7,125.7 226.2,127.0 228.8,128.4 231.4,129.7 234.0,131.0 236.6,132.4 239.2,133.7 241.8,135.1 244.3,136.4 246.9,137.8 249.5,139.2 252.1,140.5 254.7,141.9 257.2,143.2 259.8,144.6 262.4,145.9 265.0,147.3 267.6,148.6 270.2,150.0 272.8,151.3 275.3,152.7 277.9,154.0 280.5,155.4 283.1,156.7 285.7,158.0 288.2,159.4 290.8,160.7 293.4,162.0 296.0,163.4 298.6,164.7 301.2,166.0 303.8,167.3 306.3,168.6 308.9,169.9 311.5,171.2 314.1,172.5 316.7,173.8 319.2,175.1 321.8,176.4 324.4,177.7 327.0,178.9 329.6,180.2 332.2,181.5 334.8,182.7 337.3,183.9 339.9,185.2 342.5,186.4 345.1,187.6 347.7,188.8 350.2,190.0 352.8,191.2 355.4,192.4 358.0,193.6" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="151.3" y1="138.9" x2="151.3" y2="144.9" stroke="currentColor" stroke-width="1.2"/><line x1="151.3" y1="198.8" x2="151.3" y2="36.3" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="254.7" y1="138.9" x2="254.7" y2="144.9" stroke="currentColor" stroke-width="1.2"/><line x1="254.7" y1="198.8" x2="254.7" y2="36.3" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 4"/>
+<line x1="358.0" y1="138.9" x2="358.0" y2="144.9" stroke="currentColor" stroke-width="1.2"/><line x1="358.0" y1="198.8" x2="358.0" y2="36.3" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="306.3" y="46.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">W1</text><text x="116.9" y="98.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">W2</text>
+<text x="261.6" y="129.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">W2 = 0</text>
+<text x="54.9" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">φ = 0</text>
+<text x="54.9" y="231.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pf 1</text>
+<text x="151.3" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30°</text>
+<text x="151.3" y="231.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pf 0.866</text>
+<text x="254.7" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">60°</text>
+<text x="254.7" y="231.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pf 0.5</text>
+<text x="351.1" y="216.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<text x="351.1" y="231.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pf 0</text>
+<text x="58.9" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">equal</text><text x="151.3" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2 : 1</text><text x="254.7" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">one zero</text><text x="344.2" y="250.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">opposite</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-energy-meter'), 1, 'Induction energy meter', 'A wattmeter tells you how fast energy is being used at this moment. The electricity company does not care about this moment. It wants the total for the month. Someone could stand there writing down watts every minute and adding them up. The energy meter does that job by itself with a turning disc: **the faster you use energy, the faster it turns, and it simply counts its own turns**.
 
-A wattmeter shows **power** at this moment (watts). The electricity bill is for **energy**: power × time. The unit used is the **kilowatt-hour (kWh)**, also called one "unit":
+## Power vs energy
+
+Power is like the speed of a car. Energy is like the distance on its odometer. A 100 W bulb for 10 hours and a 1000 W heater for 1 hour travel the same "distance": 1 kilowatt-hour, or one **unit** on your bill.
 
 ```formula
-$$\text{Energy (kWh)} = P\text{ (kW)}\times t\text{ (h)}, \qquad 1\ \text{kWh} = 1000\ \text{W}\times3600\ \text{s} = 3.6\times10^6\ \text{J}$$
+$$\text{Energy (kWh)} = P\,(\text{kW})\times t\,(\text{h}), \qquad 1\ \text{kWh} = 1\ \text{unit} = 3.6\times10^6\ \text{J}$$
 ```
 
-An **energy meter** is an **integrating** instrument: it adds up power over time. The classic one is the **single-phase induction-type energy meter**.
+An instrument that adds up over time is an **integrating** instrument.
 
 ## Construction
 
+![Parts of the induction energy meter](fig:me3-energy-build)
+
+What do we need? Something that turns with a push proportional to power, and something that holds it back in proportion to speed. Look for these two in the picture.
+
 ```definition
-- **Shunt magnet** (pressure coil): many turns of fine wire, connected **across** the supply. Its flux $\phi_p$ is proportional to $V$ and lags $V$ by almost 90° (the coil is highly inductive).
-- **Series magnet** (current coil): a few turns of thick wire, in **series** with the load. Its flux $\phi_c$ is proportional to $I$ and in phase with $I$.
-- **Aluminium disc**: mounted on a spindle between the two magnets. It is non-magnetic but conducting.
-- **Brake magnet**: a permanent magnet near the edge of the disc.
-- **Register** (counting mechanism): gears from the spindle that count revolutions and show kWh.
+- **Shunt magnet** (pressure coil): many fine turns **across** the supply. Its flux follows $V$.
+- **Series magnet** (current coil): a few thick turns in **series** with the load. Its flux follows $I$.
+- **Aluminium disc** between them: light, not magnetic, but a good conductor.
+- **Brake magnet**: a permanent magnet gripping the rim of the disc.
+- **Register**: gears on the spindle that count the turns in kWh.
 ```
 
 ## How it works
 
-1. The two alternating fluxes $\phi_p$ and $\phi_c$ cut the disc and induce **eddy currents** in it.
-2. Each flux reacts with the eddy currents of the other, producing a **driving torque**. Because the two fluxes are displaced in phase (by $90^\circ - \phi$) and in space, the torque is
-$$T_d \propto \phi_p\phi_c\sin(90^\circ - \phi) \propto VI\cos\phi = P$$
-So the driving torque is proportional to **power**. This needs the shunt flux to lag $V$ by **exactly 90°** (adjusted by the "lag adjustment").
-3. As the disc turns through the field of the **brake magnet**, eddy currents are induced that oppose the motion. This **braking torque is proportional to the speed** $N$.
-4. The disc settles at the speed where the two torques balance:
-$$N \propto P$$
-5. So the number of revolutions in a time $t$ is $\int N\,dt \propto \int P\,dt$ = **energy**. The register counts revolutions.
+**The push.** Nothing touches the disc, and aluminium is not attracted by a magnet. So what turns it? The two fluxes are alternating, so each one makes **eddy currents** in the disc. The eddy currents of one flux lie in the field of the other, and a current in a field feels a force. The two fluxes are at slightly different places and reach their peaks at different times, so together they act like one flux sweeping across the disc, and they drag it along. This is the same idea as the induction motor.
 
-```formula
-$$\text{Meter constant } K = \frac{\text{revolutions}}{\text{energy in kWh}}\ \ (\text{rev/kWh}), \qquad \text{revolutions} = K\times P(\text{kW})\times t(\text{h})$$
+How strong is the drag? For two fluxes it is proportional to $\phi_p\,\phi_c\,\sin(\text{angle between them})$. If they were in step there would be no sweep, and no torque.
+
+![Why the torque is proportional to the power](fig:me3-energy-phasor)
+
+The series flux is in step with $I$. The shunt coil is highly inductive, so its flux is 90° behind $V$. The angle between the two is therefore $90° - \phi$. And $\sin(90° - \phi) = \cos\phi$. So the push is proportional to $VI\cos\phi$, the **power**. Notice the need: the shunt flux must lag $V$ by **exactly 90°**. The copper shading band is there to set this.
+
+**The hold-back.** With only a push the disc would go faster and faster. But its rim passes through the brake magnet, and there the motion itself makes eddy currents that oppose it. This braking torque grows with the **speed**.
+
+**The balance.** The disc settles at the speed where push = hold-back. So speed ∝ power. Turns = speed × time, so turns ∝ power × time = **energy**.
+
+```remember
+Driving torque ∝ **power**; braking torque ∝ **speed**; so speed ∝ power, and **revolutions ∝ energy**. The induction meter works on **ac only** and is the meter used everywhere for ac kWh.
 ```
 
 ## Meter constant problems
 
-The recipe is always the same: **convert to kW and hours**, then use rev = $K \times$ kWh.
+The maker prints on the meter how many turns make one kWh. This is the **meter constant** $K$.
+
+```formula
+$$K = \frac{\text{revolutions}}{\text{kWh}}, \qquad \text{revolutions} = K\times P\,(\text{kW})\times t\,(\text{h})$$
+**Without a calculator:** first find the turns in **one hour**, then $\text{kW} = \dfrac{\text{turns per hour}}{K}$.
+```
+
+```example Load power from disc speed
+:::given
+$K = 1200$ rev/kWh; 5 revolutions in 75 s.
+:::find
+Load power.
+:::step Energy for 5 revs: $5/1200$
+$0.004167$ kWh
+:::step Hours: $75/3600$
+$0.02083$ h
+:::step Power = energy ÷ time
+$0.004167/0.02083 = 0.2$ kW
+:::answer
+200 W. Without a calculator: revs per hour $= 5\times3600/75 = 240$; $240/1200 = 0.2$ kW ✓.
+```
 
 ```example Meter constant
 :::given
@@ -2239,21 +2346,6 @@ $800$
 800 rev/kWh. Without a calculator: in 1 hour (36 × 100 s) it would make 360 rev for 0.45 kWh; $360/0.45 = 800$ ✓.
 ```
 
-```example Load power from disc speed
-:::given
-$K = 1200$ rev/kWh; 5 revolutions in 75 s.
-:::find
-Load power.
-:::step Energy for 5 revs: $5/1200$
-$0.004167$ kWh
-:::step Hours: $75/3600$
-$0.02083$ h
-:::step Power = energy ÷ time
-$0.004167/0.02083 = 0.2$ kW
-:::answer
-200 W. Without a calculator: revs per hour $= 5\times3600/75 = 240$; $240/1200 = 0.2$ kW ✓.
-```
-
 ```example Meter constant from current and time
 :::given
 230 V, 20 A, unity pf; 2300 revolutions in 2 hours.
@@ -2269,38 +2361,277 @@ $250$
 250 rev/kWh.
 ```
 
+Sometimes the question asks for units used in an hour. Same recipe: a 600 rev/unit meter that makes 500 turns in 30 s makes $500 \times 120 = 60\,000$ turns in an hour, so $60\,000/600 = 100$ units.
+
 ## Errors and adjustments
 
-```formula
-| Problem / adjustment | What it is | Cure / how |
-|---|---|---|
-| **Creeping** | the disc keeps turning slowly with **no load** (only the pressure coil energised), due to over-compensated friction, overvoltage or vibration | two small **holes** drilled on opposite sides of the disc (the disc stops when a hole comes under the shunt magnet), or a small iron piece on the spindle |
-| **Lag (pf) adjustment** | the shunt flux must lag $V$ by exactly 90° | **shading band / copper loop** on the shunt magnet |
-| **Light-load (friction) adjustment** | friction makes the meter slow at light loads | a small extra driving torque (shading vane) |
-| **Full-load (speed) adjustment** | sets the correct speed at full load | move the **brake magnet** (in/out from the disc centre) |
+Each part of the picture has its own small screw or band, and each fault has a natural place to be cured.
+
+**It runs when nothing is on: creeping.** To beat friction, makers give the disc a tiny extra push. If this push is a little too much, or the supply voltage is high, or the meter shakes, the disc turns slowly even with **no load**, because the shunt magnet is always energised. You would pay for nothing. Cure: **two small holes** on opposite sides of the disc. When a hole comes under the shunt magnet it breaks the eddy-current path, and the disc stops there. An ammeter, voltmeter or wattmeter cannot creep, because its spring stops it. So creeping belongs to **energy meters** alone.
+
+**It is wrong at low power factor.** The shunt flux does not lag by exactly 90°. Move the **shading band** (lag adjustment). An example shows why this matters most at low pf.
+
+```example Lag angle 85° in place of 90°
+The shunt flux lags the voltage by only 85°. What is the error at unity pf and at pf 0.5 lagging?
+:::given lag $\given{85°}$; $\phi = \given{0°}$ and $\given{60°}$
+:::find percentage error
+:::step The disc now registers $VI\sin(85° - \phi)$ in place of $VI\cos\phi$. At unity pf:
+$\sin85° = 0.996$ against $\cos0° = 1$: error $-0.4\%$
+:::step At pf 0.5:
+$\sin(85° - 60°) = \sin25° = 0.423$ against $\cos60° = 0.5$
+:::step As a percentage.
+$(0.423 - 0.5)/0.5 = -0.155$
+:::answer $\ans{-0.4\%\ \text{and}\ -15.5\%}$
+The same small fault is almost invisible at unity pf and large at low pf.
 ```
 
+**It is slow at light load.** Friction matters most when the push is small. A small extra torque is added by a shading loop (light-load adjustment, done at unity pf).
+
+**It is fast or slow at full load.** Move the **brake magnet**: further out from the centre, more braking, slower disc.
+
 ```remember
-- **Creeping** happens only in **energy meters**; indicating instruments (ammeters, voltmeters, wattmeters) have control springs, so they cannot keep turning.
-- Energy meters are tested at many loads using **phantom loading** (as for wattmeters).
-- Today, most consumer meters are **electronic (static)** meters, but the induction meter is still asked in exams.
+| Fault | Cure |
+|---|---|
+| **Creeping**: turns with no load | two **holes** in the disc |
+| Wrong at low pf | **shading band** on the shunt magnet (lag adjustment, exactly 90°) |
+| Slow at light load | extra torque (friction compensation) |
+| Wrong speed at full load | move the **brake magnet** |
 ```
+
+Like a wattmeter, an energy meter is tested by **phantom loading**. For dc, an old type called the mercury motor meter was used; for ac it has always been the induction type, and now electronic meters do the same job.
 
 ## How the exam asks it
 
-```remember
-- Energy meter = integrating instrument; driving torque ∝ $P$, braking torque ∝ $N$ → $N \propto P$ → revolutions ∝ energy.
-- $K$ = rev/kWh; rev $= K\times\text{kW}\times\text{h}$.
-- Creeping: no-load rotation; holes in the disc.
-- Brake magnet → speed (full-load) adjustment; shading band → lag adjustment.
-```
-
-```watchout
-- Convert seconds to hours before using kWh.
-- Watts to kW: divide by 1000.
-```
+- Integrating instrument; push ∝ power, brake ∝ speed, turns ∝ energy.
+- $K$ in rev/kWh: go to turns per hour first.
+- 1200 rev/kWh, 5 turns in 75 s: 240 turns an hour, so 0.2 kW = 200 W.
+- Creeping: only in energy meters; holes in the disc.
 
 **Typical GATE-style question:** An energy meter constant is 600 rev/kWh. With a 1 kW load for 1 hour the disc makes (A) 60 (B) 600 (C) 6000 (D) 10 revolutions. Answer: (B)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-energy-meter') AND cs.slug = 'main'), 'me3-energy-build', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 420">
+<text x="220.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Induction energy meter, seen from the front</text>
+<polygon points="84.6,40.0 199.4,40.0 199.4,150.0 179.7,150.0 179.7,66.0 151.8,66.0 151.8,178.0 132.2,178.0 132.2,66.0 104.3,66.0 104.3,150.0 84.6,150.0" stroke="currentColor" stroke-width="1.4" fill="#2f6bff" fill-opacity="0.25"/>
+<line x1="127.2" y1="82.0" x2="156.8" y2="86.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="95.0" x2="156.8" y2="99.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="108.0" x2="156.8" y2="112.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="121.0" x2="156.8" y2="125.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="134.0" x2="156.8" y2="138.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="127.2" y1="147.0" x2="156.8" y2="151.0" stroke="#2f6bff" stroke-width="3"/>
+<rect x="125.6" y="160.0" width="32.8" height="10.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/><line x1="158.4" y1="165.0" x2="226.0" y2="148.0" stroke="#d9822b" stroke-width="1.2"/>
+<text x="230.0" y="134.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">copper shading band:</text>
+<text x="230.0" y="149.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">sets the 90° lag</text>
+<text x="222.0" y="56.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">shunt magnet: many fine</text>
+<text x="222.0" y="71.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">turns across the supply</text>
+<text x="222.0" y="86.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">(flux ∝ V, 90° behind V)</text>
+<rect x="66" y="190" width="332" height="7" fill="#8a8f98" stroke="currentColor" stroke-width="1"/>
+<text x="20.0" y="176.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">aluminium</text><text x="20.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">disc</text>
+<polygon points="101.0,210.0 122.3,210.0 122.3,272.0 161.7,272.0 161.7,210.0 183.0,210.0 183.0,298.0 101.0,298.0" stroke="currentColor" stroke-width="1.4" fill="#e5484d" fill-opacity="0.25"/>
+<line x1="99.4" y1="230.0" x2="124.0" y2="234.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="99.4" y1="242.0" x2="124.0" y2="246.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="99.4" y1="254.0" x2="124.0" y2="258.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="230.0" x2="184.6" y2="234.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="242.0" x2="184.6" y2="246.0" stroke="#e5484d" stroke-width="5"/>
+<line x1="160.0" y1="254.0" x2="184.6" y2="258.0" stroke="#e5484d" stroke-width="5"/>
+<text x="40.0" y="322.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">series magnet: few thick turns</text>
+<text x="40.0" y="337.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">in the load line (flux ∝ I)</text>
+<polygon points="336.0,184.0 336.0,172.0 420.0,172.0 420.0,216.0 336.0,216.0 336.0,204.0 406.0,204.0 406.0,184.0" stroke="currentColor" stroke-width="1.4" fill="#8e4ec6" fill-opacity="0.35"/>
+<text x="378.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">brake magnet</text>
+<text x="378.0" y="249.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">(permanent)</text>
+<line x1="232.0" y1="197.0" x2="232.0" y2="268.0" stroke="currentColor" stroke-width="3"/><rect x="196.0" y="268.0" width="72.0" height="32.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="232.0" y="277.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">register</text>
+<text x="232.0" y="291.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(kWh)</text>
+<text x="242.0" y="234.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">spindle</text>
+<text x="220.0" y="368.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The two fluxes drag the disc round: push ∝ power.</text>
+<text x="220.0" y="386.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The brake magnet holds it back: drag ∝ speed.</text>
+<text x="220.0" y="404.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">So speed ∝ power, and turns counted ∝ energy.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-energy-meter') AND cs.slug = 'main'), 'me3-energy-phasor', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 222">
+<line x1="90.0" y1="60.0" x2="311.0" y2="60.0" stroke="currentColor" stroke-width="2.2"/><polygon points="320.0,60.0 311.0,64.0 311.0,56.0" fill="currentColor"/><text x="334.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="90.0" y1="60.0" x2="221.9" y2="152.3" stroke="#e5484d" stroke-width="2.2"/><polygon points="229.3,157.5 219.6,155.7 224.2,149.0" fill="#e5484d"/><text x="240.7" y="165.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d"></text>
+<line x1="90.0" y1="60.0" x2="90.0" y2="171.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="90.0,180.0 86.0,171.0 94.1,171.0" fill="#2f6bff"/><text x="90.0" y="194.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff"></text>
+<text x="238.2" y="166.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I and its flux</text>
+<text x="98.0" y="182.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">flux of the shunt magnet, 90° behind V</text>
+<polyline points="150.0,60.0 150.0,61.2 150.0,62.4 149.9,63.7 149.8,64.9 149.7,66.1 149.6,67.3 149.4,68.5 149.2,69.7 149.0,70.9 148.8,72.1 148.5,73.3 148.2,74.5 147.9,75.7 147.6,76.9 147.2,78.0 146.8,79.2 146.4,80.4 146.0,81.5 145.6,82.6 145.1,83.8 144.6,84.9 144.1,86.0 143.5,87.1 143.0,88.2 142.4,89.2 141.8,90.3 141.2,91.3 140.5,92.4 139.8,93.4 139.1,94.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="162.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">φ</text>
+<polyline points="126.0,85.2 125.2,86.4 124.4,87.5 123.5,88.6 122.5,89.6 121.6,90.7 120.6,91.7 119.5,92.6 118.5,93.5 117.4,94.4 116.3,95.3 115.1,96.1 114.0,96.9 112.8,97.6 111.6,98.4 110.3,99.0 109.1,99.7 107.8,100.2 106.5,100.8 105.2,101.3 103.8,101.8 102.5,102.2 101.1,102.6 99.8,102.9 98.4,103.2 97.0,103.4 95.6,103.6 94.2,103.8 92.8,103.9 91.4,104.0 90.0,104.0" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linejoin="round"/><text x="102.0" y="122.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">90° − φ</text>
+<text x="210.0" y="212.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">torque ∝ V × I × sin(90° − φ) = V I cos φ</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-pf-meter'), 1, 'Power factor meter, three voltmeters, frequency', 'So far we have needed a wattmeter to find power and some arithmetic to find the power factor. Two practical wishes are left. Can a pointer show the **power factor directly**? And if there is no wattmeter in the store, can we find the power with **three plain voltmeters**? Both answers are short, and both are nice pieces of thinking. The APSC syllabus names power factor measurement.
+
+## The power factor meter
+
+You could read a wattmeter, a voltmeter and an ammeter, and divide: $\cos\phi = \dfrac{W}{VI}$. But if the voltage changes while you read, the answer is wrong. A switchboard operator wants one needle that shows the pf and **nothing else**, whether the current is 10 A or 100 A.
+
+That is hard for every meter we have built. In each one, more current pushes harder against a **spring**, so the angle changes with the current. The idea that solved it: **take the spring away**, and let two pushes fight each other. If both pushes grow with the current, the current cancels, and only the ratio is left.
+
+![Power factor meter with crossed coils](fig:me3-pf-meter)
+
+It is a dynamometer with **two** moving coils fixed at 90° to each other on one spindle.
+
+- The **fixed coils** carry the load current $I$.
+- **Coil A** is joined to the supply through a resistance $R$, so its current is **in step with $V$**. Its push goes with $I\cos\phi$.
+- **Coil B** is joined through an inductance $L$, so its current is **90° behind $V$**. Its push goes with $I\cos(90° - \phi) = I\sin\phi$.
+- The coils are connected so that the two pushes are **opposite**. There is no spring.
+
+The strength of each push also depends on how the coil is turned: as the pair turns by $\theta$, A''s push goes with $\sin\theta$ and B''s with $\cos\theta$. The pair stops where the two are equal:
+
+$$VI\cos\phi\,\sin\theta = VI\sin\phi\,\cos\theta \quad\Rightarrow\quad \tan\theta = \tan\phi \quad\Rightarrow\quad \theta = \phi$$
+
+$V$ and $I$ have cancelled. **The needle turns through the phase angle itself**, and the scale is marked with its cosine: 1 in the middle, lagging on one side and leading on the other.
+
+Two things follow from this story.
+
+- With no spring, nothing brings the needle back. With the supply off, it stays **anywhere**.
+- Coil B needs $\omega L = R$, so the meter is right only at **its own frequency**. The three-phase type gets its two different phases from the lines themselves and needs no $L$, so frequency does not matter much there.
+
+```remember
+**Power factor meter** (crossed-coil dynamometer): fixed coils carry the load current; two moving coils at 90°, one through **R**, one through **L**; **no control spring**. At balance the deflection equals the phase angle, $\theta = \phi$. When it is switched off the pointer can rest at any position.
+```
+
+A **synchroscope**, used before joining a generator to the bus-bars, is a close cousin: it shows the angle between two voltages, and its needle turns if their frequencies differ.
+
+## The three-voltmeter method
+
+Put a known resistance $R$ in series with the load, and take three voltages: $V_1$ across the whole, $V_2$ across $R$, and $V_3$ across the load.
+
+![Three-voltmeter method: circuit and phasors](fig:me3-three-volt)
+
+Why does this give the power? A resistor''s voltage is always in step with its current. So $V_2$ **points along the current**: it is an ammeter and a direction sign in one. The load voltage $V_3$ leads it by $\phi$. The supply voltage $V_1$ is their sum. We know all three sides of a triangle, so we know its angles:
+
+$$V_1^2 = V_2^2 + V_3^2 + 2V_2V_3\cos\phi$$
+
+The current is $I = V_2/R$, and the load''s power is $P = V_3I\cos\phi = \dfrac{V_2V_3\cos\phi}{R}$. The equation above already contains $2V_2V_3\cos\phi$, so just substitute.
+
+```formula
+$$P = \frac{V_1^2 - V_2^2 - V_3^2}{2R}, \qquad \cos\phi = \frac{V_1^2 - V_2^2 - V_3^2}{2V_2V_3}$$
+($V_1$ supply, $V_2$ across the known $R$, $V_3$ across the load.)
+```
+
+```example Three voltmeters (GATE 2025)
+An RL load is fed through a 2 Ω resistor. The voltmeters read 200 V (source), 9 V (resistor) and 199 V (load). Find the power taken by the load.
+:::given $\given{V_1 = 200}$ V, $\given{V_2 = 9}$ V, $\given{V_3 = 199}$ V, $\given{R = 2\ \Omega}$
+:::find $P$
+:::step Difference of the two big squares: $(a - b)(a + b)$.
+$200^2 - 199^2 = 1 \times 399 = 399$
+:::step Take away $V_2^2$.
+$399 - 81 = 318$
+:::step Divide by $2R = 4$.
+$318/4 = 79.5$ W
+:::answer $\ans{79.5\ \text{W}}$
+The current is $9/2 = 4.5$ A, so the pf is $79.5/(199 \times 4.5) \approx 0.09$: a nearly pure inductor.
+```
+
+The weak point shows in this example. The answer comes from the small difference of large squares, so a 1 V mistake in one reading ruins it. That is why the method is used only when no wattmeter is at hand. It works best when $V_2$ and $V_3$ are about equal.
+
+The **three-ammeter method** is the same idea turned sideways: a known $R$ in **parallel** with the load, and $P = \dfrac{R}{2}\left(I_1^2 - I_2^2 - I_3^2\right)$, with $I_1$ the total, $I_2$ in $R$ and $I_3$ in the load.
+
+## Measuring frequency
+
+The pointer meter on a switchboard that shows 49.8 or 50.2 Hz often has no pointer at all.
+
+- **Vibrating-reed meter.** A row of thin steel strips stands beside an electromagnet fed from the supply. Each strip has its own natural speed, like the strings of a harp, and the one that matches the supply shakes the most. You read the number under the blurred strip. The magnet pulls **twice** in every cycle, so a strip marked 50 Hz really swings 100 times a second.
+- **Digital counter.** Count the cycles for exactly one second. (Chapter 5.)
+- **Wien''s bridge.** Balances at only one frequency. (Chapter 2.)
+
+## How the exam asks it
+
+- Power factor meter: crossed moving coils, one through R and one through L, no spring, $\theta = \phi$.
+- Three voltmeters: $P = (V_1^2 - V_2^2 - V_3^2)/2R$.
+- Frequency: vibrating reed, digital counter, Wien''s bridge.
+
+**Typical GATE-style question:** The control torque in a dynamometer power factor meter is provided by (A) a spring (B) gravity (C) eddy currents (D) no separate control device; the two crossed coils balance each other. Answer: (D)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-pf-meter') AND cs.slug = 'main'), 'me3-pf-meter', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 400">
+<text x="220.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Power factor meter: two crossed coils, no spring</text>
+<circle cx="99.0" cy="120.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="113.0" cy="120.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="99.0" cy="140.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="113.0" cy="140.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="99.0" cy="160.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="113.0" cy="160.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="99.0" cy="180.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="113.0" cy="180.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="99.0" cy="200.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="113.0" cy="200.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="99.0" cy="220.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="113.0" cy="220.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="307.0" cy="120.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="321.0" cy="120.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="307.0" cy="140.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="321.0" cy="140.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="307.0" cy="160.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="321.0" cy="160.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="307.0" cy="180.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="321.0" cy="180.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="307.0" cy="200.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="321.0" cy="200.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<circle cx="307.0" cy="220.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/><circle cx="321.0" cy="220.0" r="6.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<text x="48.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fixed coils:</text>
+<text x="48.0" y="171.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">carry the</text>
+<text x="48.0" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">load current</text>
+<line x1="126.0" y1="130.0" x2="287.0" y2="130.0" stroke="#8e4ec6" stroke-width="1.2" stroke-dasharray="6 4"/><polygon points="294.0,130.0 287.0,133.2 287.0,126.8" fill="#8e4ec6"/>
+<line x1="126.0" y1="210.0" x2="287.0" y2="210.0" stroke="#8e4ec6" stroke-width="1.2" stroke-dasharray="6 4"/><polygon points="294.0,210.0 287.0,213.2 287.0,206.8" fill="#8e4ec6"/>
+<line x1="239.0" y1="119.8" x2="181.0" y2="220.2" stroke="#2f6bff" stroke-width="6"/><circle cx="239.0" cy="119.8" r="7" fill="#2f6bff"/><circle cx="181.0" cy="220.2" r="7" fill="#2f6bff"/>
+<text x="248.0" y="104.2" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">A</text>
+<line x1="159.8" y1="141.0" x2="260.2" y2="199.0" stroke="#1f9d55" stroke-width="6"/><circle cx="159.8" cy="141.0" r="7" fill="#1f9d55"/><circle cx="260.2" cy="199.0" r="7" fill="#1f9d55"/>
+<text x="144.2" y="132.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">B</text>
+<line x1="210.0" y1="170.0" x2="183.6" y2="71.5" stroke="currentColor" stroke-width="2"/><polygon points="181.0,61.8 187.9,70.3 179.3,72.6" fill="currentColor"/><circle cx="210.0" cy="170.0" r="4.5" fill="currentColor"/>
+<polyline points="115.0,103.5 118.3,99.0 121.8,94.7 125.5,90.5 129.4,86.6 133.5,82.8 137.8,79.2 142.2,75.9 146.8,72.7 151.6,69.8 156.4,67.1 161.4,64.7 166.5,62.4 171.8,60.5 177.1,58.8 182.4,57.3 187.9,56.1 193.4,55.2 198.9,54.5 204.4,54.1 210.0,54.0 215.6,54.1 221.1,54.5 226.6,55.2 232.1,56.1 237.6,57.3 242.9,58.8 248.2,60.5 253.5,62.4 258.6,64.7 263.6,67.1 268.4,69.8 273.2,72.7 277.8,75.9 282.2,79.2 286.5,82.8 290.6,86.6 294.5,90.5 298.2,94.7 301.7,99.0 305.0,103.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="210.0" y1="54.0" x2="210.0" y2="47.0" stroke="currentColor" stroke-width="1.4"/><text x="210.0" y="37.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="279.8" y1="77.4" x2="284.0" y2="71.8" stroke="currentColor" stroke-width="1.4"/><text x="290.0" y="63.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.8</text>
+<line x1="140.2" y1="77.4" x2="136.0" y2="71.8" stroke="currentColor" stroke-width="1.4"/><text x="130.0" y="63.8" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.8</text>
+<text x="82.0" y="72.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">lead</text><text x="338.0" y="72.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">lag</text>
+<circle cx="40.0" cy="290.0" r="3.5" fill="currentColor"/><line x1="40.0" y1="290.0" x2="90.0" y2="290.0" stroke="#2f6bff" stroke-width="1.6"/><polyline points="90.0,290.0 95.0,296.0 100.0,284.0 105.0,296.0 110.0,284.0 115.0,296.0 120.0,284.0 125.0,296.0 130.0,284.0 135.0,296.0 140.0,284.0 145.0,296.0 150.0,290.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="150.0" y1="290.0" x2="180.0" y2="290.0" stroke="#2f6bff" stroke-width="1.6"/><path d="M 180.0 290.0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/><line x1="230.0" y1="290.0" x2="262.0" y2="290.0" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="40.0" cy="324.0" r="3.5" fill="currentColor"/><line x1="40.0" y1="324.0" x2="90.0" y2="324.0" stroke="#1f9d55" stroke-width="1.6"/><path d="M 90.0 324.0 a 6.0 6.0 0 0 1 12.0 0 a 6.0 6.0 0 0 1 12.0 0 a 6.0 6.0 0 0 1 12.0 0 a 6.0 6.0 0 0 1 12.0 0 a 6.0 6.0 0 0 1 12.0 0 " stroke="#1f9d55" stroke-width="1.6" fill="none"/><line x1="150.0" y1="324.0" x2="180.0" y2="324.0" stroke="#1f9d55" stroke-width="1.6"/><path d="M 180.0 324.0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 a 8.3 8.3 0 0 1 16.7 0 " stroke="#1f9d55" stroke-width="1.6" fill="none"/><line x1="230.0" y1="324.0" x2="262.0" y2="324.0" stroke="#1f9d55" stroke-width="1.6"/>
+<text x="270.0" y="290.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">A: through R, in step with V</text><text x="270.0" y="324.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">B: through L, 90° behind V</text>
+<text x="24.0" y="307.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<text x="220.0" y="362.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Their pushes are opposite. The pair turns until they are equal,</text>
+<text x="220.0" y="380.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">and that happens at the angle θ = φ of the load.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-pf-meter') AND cs.slug = 'main'), 'me3-three-volt', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 400">
+<text x="210.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The circuit</text>
+<circle cx="50.0" cy="110.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M 41.0 110.0 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="50.0" y1="92.0" x2="50.0" y2="50.0" stroke="currentColor" stroke-width="2"/><line x1="50.0" y1="50.0" x2="130.0" y2="50.0" stroke="currentColor" stroke-width="2"/><polyline points="130.0,50.0 136.7,56.0 143.3,44.0 150.0,56.0 156.7,44.0 163.3,56.0 170.0,44.0 176.7,56.0 183.3,44.0 190.0,56.0 196.7,44.0 203.3,56.0 210.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><line x1="210.0" y1="50.0" x2="330.0" y2="50.0" stroke="currentColor" stroke-width="2"/><line x1="330.0" y1="50.0" x2="330.0" y2="80.0" stroke="currentColor" stroke-width="2"/><rect x="296.0" y="80.0" width="68.0" height="54.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="330.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="330.0" y1="134.0" x2="330.0" y2="170.0" stroke="currentColor" stroke-width="2"/><line x1="330.0" y1="170.0" x2="50.0" y2="170.0" stroke="currentColor" stroke-width="2"/><line x1="50.0" y1="170.0" x2="50.0" y2="128.0" stroke="currentColor" stroke-width="2"/>
+<text x="170.0" y="72.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">known R</text><text x="170.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V2</text><text x="98.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">V1</text><text x="276.0" y="108.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">V3</text>
+<line x1="238.0" y1="40.0" x2="261.0" y2="40.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="270.0,40.0 261.0,44.0 261.0,36.0" fill="#e5484d"/><text x="284.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I</text>
+<text x="210.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Its phasors: I is the reference</text>
+<line x1="70.0" y1="330.0" x2="377.0" y2="330.0" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="6 4"/><polygon points="386.0,330.0 377.0,334.1 377.0,325.9" fill="#e5484d"/><text x="394.0" y="330.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-style="italic">I</text>
+<line x1="70.0" y1="330.0" x2="181.0" y2="330.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="190.0,330.0 181.0,334.1 181.0,325.9" fill="#2f6bff"/><text x="130.0" y="346.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V2 = I R</text>
+<line x1="190.0" y1="330.0" x2="271.0" y2="240.1" stroke="#d9822b" stroke-width="2.6"/><polygon points="277.0,233.4 274.0,242.8 268.0,237.4" fill="#d9822b"/><text x="247.5" y="287.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">V3</text>
+<line x1="70.0" y1="330.0" x2="268.8" y2="237.2" stroke="currentColor" stroke-width="2.6"/><polygon points="277.0,233.4 270.5,240.9 267.1,233.5" fill="currentColor"/><text x="161.5" y="269.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">V1</text>
+<polyline points="224.0,330.0 224.0,329.1 223.9,328.1 223.9,327.2 223.8,326.2 223.7,325.3 223.5,324.3 223.4,323.4 223.2,322.5 222.9,321.5 222.7,320.6 222.4,319.7 222.1,318.8 221.8,317.9 221.4,317.0 221.1,316.2 220.7,315.3 220.2,314.5 219.8,313.6 219.3,312.8 218.8,312.0 218.3,311.2 217.8,310.4 217.2,309.6 216.6,308.9 216.0,308.1 215.4,307.4 214.8,306.7 214.1,306.0 213.4,305.4 212.8,304.7" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linejoin="round"/><text x="236.0" y="316.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">φ</text>
+<text x="210.0" y="374.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">V1² = V2² + V3² + 2 V2 V3 cos φ</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me3-chapter-summary'), 1, 'Chapter 3 at a glance', '## The whole chapter on one page
+
+### Formulas
+
+```formula
+- Wattmeter reads $VI\cos\phi$ = (PC voltage)(CC current)(cos of the angle between them).
+- Connection error: PC on supply side $+I^2R_{CC}$; PC on load side $+V^2/R_{PC}$.
+- PC inductance error $\approx \tan\phi\tan\beta$ (high for lagging, low for leading).
+- LPF wattmeter: multiplying factor $= V \times I \times \text{rated pf} \div \text{divisions}$.
+- Two wattmeters: $W_{1,2} = V_LI_L\cos(30° \mp \phi)$; $P = W_1 + W_2$; $\tan\phi = \sqrt3\,\dfrac{W_1 - W_2}{W_1 + W_2}$; $Q = \sqrt3(W_1 - W_2)$.
+- One wattmeter, CC in R and PC across Y-B: $V_LI_L\sin\phi$.
+- Energy meter: rev $= K \times \text{kW} \times \text{h}$; kW = (turns per hour) ÷ $K$.
+- Three voltmeters: $P = (V_1^2 - V_2^2 - V_3^2)/2R$.
+```
+
+### One-line facts
+
+```remember
+- Wattmeter: CC fixed, series, thick; PC moving, across the load, **highly resistive**. Reads **average active power**, ac and dc.
+- High load impedance: PC on the **supply** side. Low load impedance: PC on the **load** side.
+- Low pf: large error, because the PC''s voltage and current are not in phase.
+- Compensating coil: cancels the **pressure-coil** current. **Phantom loading**: very little power used in calibration.
+- Down-scale reading: change the **potential coil** connection (JE PHE 2025 key).
+- $n$ wires: $n - 1$ wattmeters. 3-wire: 2. 4-wire unbalanced: 3.
+- pf 1: equal. pf 0.866: 2 : 1. pf 0.5: one zero. pf 0: equal and opposite.
+- Energy meter: induction, **ac only**, integrating. Push ∝ power, brake ∝ speed. **Creeping**: two holes in the disc. Lag: shading band. Full load: brake magnet.
+- Power factor meter: two crossed coils (R and L), **no spring**, $\theta = \phi$.
+```
+
+### Traps
+
+```watchout
+- A reversed wattmeter''s reading is **subtracted**.
+- $\tan\phi$ has a $\sqrt3$ in front.
+- Seconds to hours: use turns per hour.
+- "Of true value" and "of full scale" give different bands.
+```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'measurements') AND slug = 'me4-ct'), 1, 'Current transformer', 'A 132 kV line carrying 800 A would melt any ordinary meter and kill anyone reading it. So we put a small transformer around the line that hands the meter a safe copy of the current: 800 A in the line becomes 5 A in the meter circuit, in the same shape and phase. Read the meter, multiply by the ratio, and you know the line current. That little transformer is the current transformer, and its one golden rule (never open its secondary) comes up again and again in exams.
 

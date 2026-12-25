@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 265">
+<text x="24.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R</text>
+<line x1="40.0" y1="50.0" x2="90.0" y2="50.0" stroke="currentColor" stroke-width="2"/><path d="M 90.0 50.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="150.0" y1="50.0" x2="330.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<text x="24.0" y="120.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Y</text>
+<line x1="40.0" y1="120.0" x2="90.0" y2="120.0" stroke="currentColor" stroke-width="2"/><path d="M 90.0 120.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/><line x1="150.0" y1="120.0" x2="330.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="24.0" y="190.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<line x1="40.0" y1="190.0" x2="330.0" y2="190.0" stroke="currentColor" stroke-width="2"/>
+<rect x="330.0" y="34.0" width="66.0" height="172.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="363.0" y="104.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-phase</text>
+<text x="363.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="363.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(any)</text>
+<circle cx="190.0" cy="50.0" r="3.5" fill="currentColor"/><circle cx="190.0" cy="190.0" r="3.5" fill="currentColor"/><line x1="190.0" y1="50.0" x2="190.0" y2="66.0" stroke="#2f6bff" stroke-width="1.6"/>
+<line x1="190.0" y1="66.0" x2="190.0" y2="112.0" stroke="#2f6bff" stroke-width="1.6"/><path d="M 190 112 a 8 8 0 0 1 0 16" stroke="#2f6bff" stroke-width="1.6" fill="none"/><polyline points="190.0,128.0 196.0,131.8 184.0,135.7 196.0,139.5 184.0,143.3 196.0,147.2 184.0,151.0 196.0,154.8 184.0,158.7 196.0,162.5 184.0,166.3 196.0,170.2 190.0,174.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="190.0" y1="174.0" x2="190.0" y2="190.0" stroke="#2f6bff" stroke-width="1.6"/>
+<circle cx="270.0" cy="120.0" r="3.5" fill="currentColor"/><circle cx="270.0" cy="190.0" r="3.5" fill="currentColor"/><line x1="270.0" y1="120.0" x2="270.0" y2="136.0" stroke="#2f6bff" stroke-width="1.6"/>
+<polyline points="270.0,136.0 276.0,139.2 264.0,142.3 276.0,145.5 264.0,148.7 276.0,151.8 264.0,155.0 276.0,158.2 264.0,161.3 276.0,164.5 264.0,167.7 276.0,170.8 270.0,174.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="270.0" y1="174.0" x2="270.0" y2="190.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="120.0" y="28.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">W1 current coil</text><text x="120.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">W2 current coil</text>
+<text x="180.0" y="78.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">W1 PC</text><text x="280.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">W2 PC</text>
+<text x="210.0" y="224.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line B has no current coil; both pressure coils end on it.</text>
+<text x="210.0" y="244.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">W1 + W2 = total power, balanced load or not.</text>
+</svg>

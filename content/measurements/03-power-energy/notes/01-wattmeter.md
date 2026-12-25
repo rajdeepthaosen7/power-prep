@@ -1,56 +1,52 @@
+On a dc line you need no wattmeter. Read the voltmeter, read the ammeter, multiply. When ac came, engineers did the same and got answers that made no sense: a motor running light seemed to take several hundred watts, yet the coal burnt at the power station said it took almost none. Volts times amperes was no longer the power. This lesson finds out why, and then builds a meter that gets it right.
+
 ## What power is in an AC circuit
 
-In a DC circuit, power is simply $P = VI$. In an AC circuit the voltage and current change every instant, so the **instantaneous power** $p = v\,i$ also changes every instant. What we pay for, and what heats a resistor or turns a motor, is its **average** value.
+In a dc circuit $V$ and $I$ stay still, so $P = VI$. In an ac circuit both keep changing, and with a motor or a coil they do not change **together**: the current comes a little after the voltage.
 
-For $v = V_m\sin\omega t$ and $i = I_m\sin(\omega t - \phi)$:
+At any instant the power is $p = v \times i$. When $v$ and $i$ have the same sign, energy goes into the load. When they have opposite signs, for a short part of each cycle, the load gives energy **back**. The bill, the heat and the work depend on what is left over: the **average**.
+
+For $v = V_m\sin\omega t$ and $i = I_m\sin(\omega t - \phi)$, the product rule for sines gives two parts:
 
 ```formula
 $$p = vi = \frac{V_mI_m}{2}\left[\cos\phi - \cos(2\omega t - \phi)\right]$$
 $$P_{avg} = \frac{V_mI_m}{2}\cos\phi = VI\cos\phi \quad(V, I \text{ rms})$$
 ```
 
-The second term pulses at **twice** the supply frequency (100 Hz on 50 Hz mains) and averages to zero. So a wattmeter must measure the **average of $v\times i$**, and ignore the 100 Hz pulsation.
+The first part, $\cos\phi$, is steady. The second swings up and down at **twice** the supply frequency (100 Hz on 50 Hz mains) and averages to zero. So the meter we need must do two jobs: **multiply** $v$ and $i$ at every instant, and then **average** the result.
 
 ## The dynamometer (electrodynamic) wattmeter
 
+We have already met a meter that multiplies. In chapter 1, the dynamometer's torque was the product of the currents in its two coils, $i_1i_2$, and its heavy pointer took the average. As an ammeter we sent the same current through both coils. Now do something smarter: let one coil feel the load's **current** and let the other feel the load's **voltage**.
+
+![The two coils of a wattmeter in the circuit](fig:me3-wattmeter)
+
+- **Current coil (CC).** The fixed coil, made of a few turns of thick wire, in **series** with the load. Its field follows the load current $i$.
+- **Pressure coil (PC)**, or potential coil. The moving coil, made of many turns of fine wire with a **big resistor in series**, connected **across** the load. Its current is $v/R_p$, so it follows the load voltage $v$.
+
+The torque is (field of the CC) × (current of the PC), which goes with $i \times v$: the power at that instant. The moving part is far too heavy to follow a 100 Hz swing, so it settles where the spring balances the **average** torque. And the average of $v \times i$ is $VI\cos\phi$. The meter does in one stroke what the voltmeter and ammeter could not do.
+
 ```definition
-A **dynamometer wattmeter** has two coils:
-- **Current coil (CC)** — two **fixed** coils, a few turns of thick wire, connected **in series with the load**. It carries the load current $i$ and makes a magnetic field $\propto i$.
-- **Pressure coil (PC)** or voltage coil — a **moving** coil of many turns of fine wire, with a **large non-inductive resistance** in series, connected **across** the load (in parallel). Its current $i_p = v/R_p \propto v$.
+- **CC**: fixed, series, thick wire. **PC**: moving, across the load, fine wire + large series resistance.
+- Reads the **average active power** $VI\cos\phi$: not the peak, not the reactive power.
+- Works on **ac and dc** (both coils reverse together). Scale nearly **uniform**, because the deflection goes with power itself.
+- Spring control, **air-friction** damping (a damping magnet would disturb the weak field).
 ```
-
-The moving coil sits in the field of the fixed coils. The force between them gives a torque proportional to (fixed-coil current) × (moving-coil current):
-
-```formula
-$$T_{inst} \propto i \times i_p \propto v\,i = p$$
-```
-
-The moving system (coil, spindle, pointer) is heavy compared with a 100 Hz pulsation, so it cannot follow it. It settles where the control spring's torque balances the **average** deflecting torque:
-
-```formula
-$$\text{Deflection} \propto \frac1T\int_0^T v\,i\,dt = VI\cos\phi \quad\text{(average active power)}$$
-```
-
-```remember
-- The dynamometer wattmeter reads the **average active (real) power**, not the peak and not reactive power.
-- It works on **both AC and DC** (both coils reverse together on AC, like the universal motor).
-- **Spring control**; **air-friction damping** (eddy-current damping is avoided because a permanent magnet would disturb the weak working field).
-- Air-cored, so the working field is weak; stray fields can cause errors and the meter is shielded.
-- The scale is nearly **uniform** (deflection ∝ power).
-```
-
-![Dynamometer wattmeter: current coil in series, pressure coil across the load](fig:me3-wattmeter)
 
 ## Why the pressure coil is highly resistive
 
-For the reading to be $VI\cos\phi$, the PC current must be **exactly in phase** with $V$. So the PC circuit should be a pure resistance. A large non-inductive resistance (several kΩ) is put in series with the moving coil. Its small inductance cannot be removed fully, so the PC circuit is **highly resistive, but not purely resistive**. That leftover inductance causes an error at low power factor (topic 2).
+The PC must feel the voltage, and nothing else. If its circuit had much inductance, its current would lag the voltage, and the meter would multiply $i$ by a voltage that is a little late. So a large **non-inductive** resistance (several kΩ) is put in series, to make the coil's own small inductance unimportant.
+
+The inductance is made small, but it is never zero. So the right words are "**highly resistive**", not "purely resistive". The little that is left causes the main error of the next lesson.
 
 ## What exactly the wattmeter reads
 
-A wattmeter does not "know" which load you mean. It multiplies:
+A wattmeter does not know which load you had in mind. It simply multiplies
 
 ```remember
-**the voltage across its pressure coil** × **the current through its current coil** × cos (angle between them).
+**(voltage across its PC) × (current through its CC) × cos(angle between those two)**.
+
+To find any reading, follow the two coils. Never guess from the picture.
 ```
 
 ```example Follow the coils
@@ -68,13 +64,16 @@ $V_2I\cos(\text{angle of } Z_2)$
 The power consumed by $Z_2$.
 ```
 
+### If the pointer goes the wrong way
+
+Sometimes the pointer tries to go below zero. The torque is a product, so reversing **one** of the two coils turns it round. Reversing both changes nothing. Either coil will do, but the PC carries only a few milliamperes, so it is easier and safer to swap. The JE PHE 2025 key gives this answer: change the **potential coil**. (Many books reverse the current coil in the two-wattmeter test. The result is the same.)
+
 ## Power with harmonics
 
-If voltage and current both contain harmonics, the meter still reads the average of $v\,i$. Products of **different** frequencies average to zero over a cycle; only **same-frequency** pairs give average power.
+Suppose the voltage has a third harmonic and the current has a third and a fifth. Which pairs give power? Take two swings of different speeds and multiply them. As often as they agree in sign, they disagree, so over a full cycle the product averages to **zero**. Only a voltage and a current of the **same** frequency work together.
 
 ```formula
-$$P = \sum_n V_nI_n\cos\phi_n \quad(\text{rms values, same harmonic order } n \text{ only})$$
-With peak values: $P = \frac12\sum E_nI_n\cos\phi_n$.
+$$P = \sum_n V_nI_n\cos\phi_n \quad(\text{rms, same order } n)\qquad\text{or with peaks } \tfrac12\sum E_nI_n\cos\phi_n$$
 ```
 
 ```example Harmonics in v and i
@@ -94,18 +93,10 @@ $P = \tfrac12\left[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3\right]$.
 
 ## How the exam asks it
 
-```remember
-- AC power = average of $vi$ = $VI\cos\phi$; the 100 Hz part averages out.
-- CC fixed, series, thick; PC moving, parallel, fine wire + big series resistance.
-- Reads **average active power**; works on AC and DC; spring control, air damping.
-- PC is highly resistive (not purely resistive).
-- Reading = PC voltage × CC current × cos(angle).
-- Harmonics: only same-order $V$ and $I$ give power.
-```
-
-```watchout
-- "Highly inductive" pressure coil is wrong; it is highly **resistive**.
-- Don't add a power term for a current harmonic that has no matching voltage harmonic.
-```
+- AC power = average of $vi$ $= VI\cos\phi$; the 100 Hz part averages out.
+- Reads average active power, on ac and dc.
+- PC: highly **resistive** (not purely, not inductive).
+- Reading = PC voltage × CC current × cos(angle between them).
+- Down-scale reading: change over the potential coil.
 
 **Typical GATE-style question:** A dynamometer wattmeter reads V I cos φ where φ is the angle between (A) V and the pressure-coil current (B) the voltage across the pressure coil and the current in the current coil (C) the two coil fluxes in space (D) supply and load voltage. Answer: (B)

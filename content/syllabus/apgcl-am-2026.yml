@@ -442,6 +442,12 @@ sections:
     - me1-dynamometer-others
     - me1-range-extension
     - me1-chapter-summary
+    - me3-wattmeter
+    - me3-wattmeter-errors
+    - me3-three-phase
+    - me3-energy-meter
+    - me3-pf-meter
+    - me3-chapter-summary
     - power-measurement-blondel-two-wattmeter-120
     - wattmeter-connections-errors-86
     - wattmeter-calibration-phantom-loading-2
@@ -457,6 +463,7 @@ sections:
     - digital-meters-timer-counter-306
   - text: Phase, Time and Frequency measurement
     topics:
+    - me3-pf-meter
     - digital-meters-timer-counter-306
     - cro-6
   - text: Oscilloscopes
