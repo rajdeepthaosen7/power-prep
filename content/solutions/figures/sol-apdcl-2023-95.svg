@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<polygon points="180.0,20.0 310.0,20.0 310.0,140.0 180.0,140.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.1"/>
+<line x1="50.0" y1="80.0" x2="315.0" y2="80.0" stroke="currentColor" stroke-width="1.2"/><polygon points="322.0,80.0 315.0,83.2 315.0,76.8" fill="currentColor"/>
+<line x1="180.0" y1="140.0" x2="180.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/><polygon points="180.0,10.0 183.2,17.0 176.8,17.0" fill="currentColor"/>
+<text x="326.0" y="80.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="188.0" y="12.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="86.3" y1="73.0" x2="100.3" y2="87.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="86.3" y1="87.0" x2="100.3" y2="73.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="259.7" y1="73.0" x2="273.7" y2="87.0" stroke="#e5484d" stroke-width="2.4"/><line x1="259.7" y1="87.0" x2="273.7" y2="73.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="93.3" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">−4</text>
+<text x="266.7" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+4</text>
+<text x="93.3" y="45.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">dies out</text>
+<text x="249.3" y="45.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">grows</text>
+<text x="180.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one pole on the right is enough: unstable</text>
+</svg>

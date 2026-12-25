@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<text x="220.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">voltage across each meter as the current grows</text>
+<text x="100.0" y="55.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">meter 1</text>
+<rect x="110.0" y="40.0" width="260.0" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<rect x="110.0" y="40.0" width="195.0" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.28"/>
+<text x="207.5" y="55.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">7.5 A</text>
+<text x="376.0" y="55.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">10 A</text>
+<text x="100.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">meter 2</text>
+<rect x="110.0" y="90.0" width="195.0" height="30.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.32"/>
+<text x="207.5" y="105.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">15 A: full</text>
+<line x1="305.0" y1="32.0" x2="305.0" y2="134.0" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="5 4"/>
+<text x="305.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0.075 V: stop here</text>
+<text x="370.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0.1 V</text>
+<text x="220.0" y="180.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">7.5 + 15 = 22.5 A</text>
+</svg>

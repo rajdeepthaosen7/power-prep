@@ -424,3 +424,265 @@ def cone(ang):
 fig("gate-2012-38", 430, 230, [cone(d) for d in (-28, -14, 0, 14, 28)], dot(70, 115, 6, RED), T(70, 138, "source", RED, 13), arc(70, 115, 80, -28, 28, BLUE, 3.2), arc(70, 115, 160, -28, 28, GREEN, 3.2),
     T(150, 60, "at r", BLUE, 14, w="bold"), T(186, 22, "at 2r", GREEN, 14, w="bold"), T(275, 80, "at 2r: area × 4", GREEN, 13, "start"), T(275, 98, "so strength ÷ 4", GREEN, 13, "start"), T(275, 130, "flow = strength × area", CC, 13, "start"),
     T(275, 148, "stays the same", CC, 13, "start"), T(215, 220, "area grows as r², so the field must fall as 1/r²", CC, 13))
+
+
+# =====================================================================================
+# Revision sets, 26 to 31 December 2026
+# =====================================================================================
+
+# ---------------- measurements ----------------
+def res(x, y, n, c, lab):
+    """A small zigzag resistor with its label under it."""
+    return resistor_h(x, x + n, y, c) + T(x + n / 2, y + 22, lab, c, 13, w="bold")
+
+
+fig("jephe-2025-22", 440, 200, T(110, 18, "copper coil alone", ORANGE, 14, w="bold"), rbox(30, 45, 190, 80, ORANGE, ORANGE, 0.25), rbox(177, 45, 190, 80, RED, RED, 0.8),
+    T(100, 63, "10 Ω", CC, 14), T(184, 97, "+0.8", RED, 13), T(110, 125, "change 8%", RED, 14, w="bold"),
+    T(330, 18, "coil + manganin", TEAL, 14, w="bold"), rbox(230, 45, 246, 80, ORANGE, ORANGE, 0.25), rbox(246, 45, 415, 80, TEAL, TEAL, 0.18), rbox(415, 45, 417, 80, RED, RED, 0.8),
+    T(330, 63, "90 Ω, does not change", CC, 13), T(238, 97, "10 Ω", ORANGE, 12), T(415, 97, "+0.8", RED, 13), T(330, 125, "change 0.8%", GREEN, 14, w="bold"),
+    T(220, 168, "the red part is 0.8 Ω in both pictures", CC, 13), T(220, 187, "on the right it is drowned", CC, 13))
+
+X, Y, ax = axes(50, 20, 270, 140, 0, 4 * pi, -3.4, 9.4, "t", "i (A)")
+w = lambda t: 3 + 4 * math.sqrt(2) * math.sin(t)
+fig("aephe-2024-25", 440, 205, ax, poly(curve(w, 0, 4 * pi, X, Y), BLUE, 2.6), cline(X(0), Y(3), X(4 * pi), Y(3), RED, 2.2, "6 4"),
+    cline(X(0), Y(5), X(4 * pi), Y(5), GREEN, 1.6, "3 3"), T(X(4 * pi) + 6, Y(3) + 6, "PMMC: 3 A", RED, 13, "start", "bold"),
+    T(X(4 * pi) + 6, Y(5) - 5, "r.m.s.: 5 A", GREEN, 13, "start"), T(X(0) - 7, Y(3), "3", CC, 12, "end"), T(X(0) - 7, Y(8.66), "8.66", CC, 12, "end"), T(X(0) - 7, Y(-2.66), "−2.66", CC, 12, "end"),
+    T(220, 195, "the part above 3 A equals the part below it", CC, 13))
+
+k_ = 0.8
+fig("forest-2025-21", 440, 165, T(30, 20, "what the moving-iron meter adds", CC, 13, "start"),
+    rbox(30, 40, 30 + 324 * k_, 80, BLUE, BLUE, 0.25), T(30 + 162 * k_, 60, "18² = 324", BLUE, 14, w="bold"),
+    rbox(30 + 324 * k_, 40, 30 + 374 * k_, 80, ORANGE, ORANGE, 0.35), T(30 + 349 * k_, 60, "50", ORANGE, 14, w="bold"),
+    rbox(30 + 374 * k_, 40, 30 + 398.5 * k_, 80, PURPLE, PURPLE, 0.35), T(30 + 398.5 * k_ + 6, 60, "24.5", PURPLE, 14, "start", "bold"),
+    T(30 + 162 * k_, 97, "DC part", BLUE, 13), T(30 + 349 * k_ - 8, 97, "half of 10²", ORANGE, 12), T(30 + 398.5 * k_ + 30, 97, "half of 7²", PURPLE, 12),
+    T(220, 128, "total 398.5, and √398.5 ≈ 20 A", GREEN, 14, w="bold"), T(220, 150, "the PMMC sees only the DC part: 18 A", RED, 13))
+
+
+def meter(x, y, lab, c, r=24):
+    return circle(x, y, r, c, c, 0.12, 2) + T(x, y, lab, c, 14, w="bold")
+
+
+fig("eiped-2024-48", 440, 185, cline(30, 60, 106, 60, CC, 2), meter(130, 60, "V₁", BLUE), cline(154, 60, 276, 60, CC, 2), meter(300, 60, "V₂", ORANGE), cline(324, 60, 410, 60, CC, 2),
+    dot(30, 60, 4), dot(410, 60, 4), T(130, 22, "100 MΩ", BLUE, 13), T(300, 22, "125 MΩ", ORANGE, 13), vec(185, 60, 220, 60, GREEN, 2.4), T(212, 44, "same current", GREEN, 12),
+    vec(210, 105, 32, 105, BLUE, 1.6, head=7), vec(40, 105, 210, 105, BLUE, 1.6, head=7), T(120, 123, "400 V", BLUE, 14, w="bold"),
+    vec(400, 105, 214, 105, ORANGE, 1.6, head=7), vec(220, 105, 408, 105, ORANGE, 1.6, head=7), T(312, 123, "500 V", ORANGE, 14, w="bold"),
+    cline(212, 97, 212, 113, CC, 1.4), T(220, 160, "4 parts + 5 parts = 9 parts = 900 V", CC, 13))
+
+X = lambda v: 110 + v * 2600
+fig("jephe-2025-q27", 440, 195, T(220, 16, "voltage across each meter as the current grows", CC, 13),
+    T(100, 55, "meter 1", BLUE, 13, "end", "bold"), rbox(X(0), 40, X(0.1), 70, BLUE, None), rbox(X(0), 40, X(0.075), 70, BLUE, BLUE, 0.28), T(X(0.0375), 55, "7.5 A", BLUE, 14, w="bold"), T(X(0.1) + 6, 55, "10 A", GRAY, 12, "start"),
+    T(100, 105, "meter 2", ORANGE, 13, "end", "bold"), rbox(X(0), 90, X(0.075), 120, ORANGE, ORANGE, 0.32), T(X(0.0375), 105, "15 A: full", ORANGE, 14, w="bold"),
+    cline(X(0.075), 32, X(0.075), 134, RED, 2.2, "5 4"), T(X(0.075), 148, "0.075 V: stop here", RED, 13, w="bold"), T(X(0.1), 82, "0.1 V", GRAY, 12),
+    T(220, 180, "7.5 + 15 = 22.5 A", GREEN, 14, w="bold"))
+
+X = lambda v: 40 + v * 1.2
+fig("aegcl-2023-55", 440, 190, cline(X(0), 90, X(300), 90, CC, 2), [tick(X(v), 90, str(v)) for v in (0, 30, 100, 200, 300)], T(X(300) + 12, 90, "V", CC, 13, "start"),
+    [rbox(X(v) - 7.2, 66, X(v) + 7.2, 82, c, c, 0.4) for v, c in ((30, RED), (150, BLUE), (293, GREEN))],
+    T(X(30), 50, "24 to 36", RED, 13, w="bold"), T(X(150), 50, "±6 V", BLUE, 13, w="bold"), T(X(287), 50, "±6 V", GREEN, 13, w="bold"),
+    T(X(30), 128, "20% of 30", RED, 13), T(X(150), 128, "4% of 150", BLUE, 13), T(X(287), 128, "2% of 300", GREEN, 13),
+    T(220, 165, "the same 6 V everywhere: small readings suffer most", CC, 13))
+
+cx, cy, r = 200, 105, 72
+top, bot, lf, rt = (cx, cy - r), (cx, cy + r), (cx - r, cy), (cx + r, cy)
+
+
+def arm(p, q, c, lab, dx, dy):
+    m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
+    return cline(*p, *q, c, 5) + T(m[0] + dx, m[1] + dy, lab, c, 15, w="bold")
+
+
+fig("uto-2025-41", 430, 225, arm(top, lf, BLUE, "R₁", -20, -10), arm(bot, rt, BLUE, "R₂", 20, 12), arm(top, rt, ORANGE, "R₃", 20, -10), arm(bot, lf, ORANGE, "R₄", -20, 12),
+    cline(*lf, cx - 15, cy, CC, 1.6), cline(cx + 15, cy, *rt, CC, 1.6), circle(cx, cy, 15, CC, None), T(cx, cy, "G", CC, 14, w="bold"),
+    [dot(*p, 4) for p in (top, bot, lf, rt)], cline(*top, cx, 14, CC, 1.6), cline(cx, 14, 345, 14, CC, 1.6), cline(345, 14, 345, 92, CC, 1.6), cline(331, 92, 359, 92, CC, 2.4), cline(338, 102, 352, 102, CC, 2.4),
+    cline(345, 102, 345, 196, CC, 1.6), cline(345, 196, cx, 196, CC, 1.6), cline(cx, 196, *bot, CC, 1.6), T(366, 97, "battery", CC, 13, "start"),
+    T(215, 215, "blue × blue = orange × orange", CC, 13))
+
+X, Y, ax = axes(30, 20, 230, 140, 0, 4 * pi, -40, 40, "", "")
+x_ = X(4 * pi) + 22
+fig("eiped-2024-49", 440, 200, ax, poly(curve(lambda t: 35 * math.sin(t), 0, 4 * pi, X, Y), BLUE, 2.6),
+    cline(X(0), Y(24.75), X(4 * pi) + 8, Y(24.75), GREEN, 1.8, "5 4"), T(x_ + 12, Y(24.75), "r.m.s. = 24.75 V", GREEN, 13, "start", "bold"),
+    cline(X(pi / 2), Y(35), x_ + 6, Y(35), GRAY, 1, "3 3"), cline(X(3 * pi / 2), Y(-35), x_ + 6, Y(-35), GRAY, 1, "3 3"),
+    vec(x_, Y(0), x_, Y(35), PURPLE, 1.8, head=7), vec(x_, Y(0), x_, Y(-35), PURPLE, 1.8, head=7), T(x_ + 12, Y(-14), "peak to peak", PURPLE, 13, "start", "bold"),
+    T(x_ + 12, Y(-14) + 17, "14 cm = 70 V", PURPLE, 13, "start", "bold"),
+    vec(X(pi / 2), Y(0), X(pi / 2), Y(35), RED, 1.8, head=7), T(X(pi / 2), Y(-8), "35 V", RED, 13, w="bold"),
+    T(220, 190, "red: peak, half of the purple", CC, 13))
+
+
+# ---------------- control ----------------
+def roots(c):
+    """All roots of a polynomial with first coefficient 1 (Durand-Kerner)."""
+    n = len(c) - 1
+    z = [(0.4 + 0.9j) ** k * 3 for k in range(n)]
+    for _ in range(400):
+        new = []
+        for i_, zi in enumerate(z):
+            p_ = 0
+            for a in c:
+                p_ = p_ * zi + a
+            d_ = 1
+            for j_, zj in enumerate(z):
+                if j_ != i_:
+                    d_ *= zi - zj
+            new.append(zi - p_ / d_)
+        z = new
+    return z
+
+
+def locus(den, num, ks):
+    """Closed-loop poles of den + K num for each K, as one list of points per branch (nearest point joined)."""
+    num = [0] * (len(den) - len(num)) + num
+    branches = None
+    for k_ in ks:
+        z = roots([a + k_ * b for a, b in zip(den, num)])
+        if branches is None:
+            branches = [[r_] for r_ in z]
+            continue
+        for b in branches:
+            best = min(z, key=lambda r_: abs(r_ - b[-1]))
+            z.remove(best)
+            b.append(best)
+    return branches
+
+
+def near(kb, ks):
+    """The gains ks, with extra ones close to the breakaway gain kb, so that the corner is drawn sharp."""
+    return sorted(ks + [kb * (1 + e) for e in (-0.03, -0.01, -0.002, -0.0001, 0.0001, 0.002, 0.01, 0.03)])
+
+
+def draw_locus(X, Y, branches, c=BLUE, lim=None):
+    return [poly([(X(p.real), Y(p.imag)) for p in b if lim is None or (lim[0] <= p.real <= lim[1] and abs(p.imag) <= lim[2])], c, 2.6) for b in branches]
+
+
+def zero(x, y, c=GREEN):
+    return circle(x, y, 6, c, None, width=2.4)
+
+
+def step2(z, wn):
+    wd = wn * math.sqrt(1 - z * z)
+    return lambda t: 1 - math.exp(-z * wn * t) * (math.cos(wd * t) + z * wn / wd * math.sin(wd * t))
+
+
+# three loops of one signal flow graph
+xs = [40 + 60 * k for k in range(7)]
+y = 100
+
+
+def bend(x1, x2, h, c, lab, ly):
+    """Backward branch from x1 to x2 (h > 0: below)."""
+    m = (x1 + x2) / 2
+    s_ = 1 if h > 0 else -1
+    return [path(f"M {x1} {y + 5 * s_} C {x1} {y + h}, {x2} {y + h}, {x2} {y + 5 * s_}", c, 2.6), vec(m + 8, y + h * 0.77, m - 6, y + h * 0.77, c, 2.6), T(m, ly, lab, c, 13, w="bold")]
+
+
+fig("aephe-2024-40", 440, 270, [cline(xs[k], y, xs[k + 1], y, CC, 1.8) for k in range(6)], [vec(xs[k] + 20, y, xs[k] + 38, y, CC, 1.8, head=8) for k in range(6)],
+    [T((xs[k] + xs[k + 1]) / 2, y - 14, lab, CC, 13, i=True) for k, lab in enumerate(["1", "1", "G₁", "G₂", "G₃", "1"])],
+    bend(xs[4], xs[2], 60, BLUE, "−H₁", y + 62), bend(xs[5], xs[3], -78, ORANGE, "−H₂", y - 76), bend(xs[5], xs[1], 118, PURPLE, "−1", y + 108),
+    [dot(a, y, 4.5) for a in xs], T(24, y, "R", CC, 14, i=True), T(418, y, "C", CC, 14, i=True),
+    T(70, 236, "L₁ = −G₁G₂H₁", BLUE, 13, w="bold"), T(215, 236, "L₂ = −G₂G₃H₂", ORANGE, 13, w="bold"), T(360, 236, "L₃ = −G₁G₂G₃", PURPLE, 13, w="bold"), T(220, 259, "all three use G₂, so they all touch", CC, 13))
+
+for name, z, wn, tmax, unit in (("forest-2025-66", 0.5, 2, 5, 1), ("gate2000-q2-24", 0.6, 5, 1.8, 0.5)):
+    X, Y, ax = axes(50, 25, 290, 130, 0, tmax, 0, 1.25, "", "c(t)")
+    f_ = step2(z, wn)
+    tp = pi / (wn * math.sqrt(1 - z * z))
+    pk = f_(tp)
+    fig(name, 440, 205, ax, cline(X(0), Y(1), X(tmax), Y(1), GRAY, 1.3, "5 4"), T(X(0) - 7, Y(1), "1", CC, 12, "end"), poly(curve(f_, 0, tmax, X, Y), BLUE, 2.8),
+        vec(X(tp), Y(1), X(tp), Y(pk), RED, 2, head=6), T(X(tp) + 12, Y(pk) - 6, f"{(pk - 1) * 100:.0f}% overshoot" if z == 0.5 else f"{(pk - 1) * 100:.1f}% overshoot", RED, 13, "start", "bold"),
+        [tick(X(unit * k), Y(0), f"{unit * k:g}") for k in range(1, int(tmax / unit) + 1)], T(X(tmax) + 14, Y(0), "t (s)", CC, 12, "start"),
+        T(X(tmax) + 6, Y(1), "final value", GRAY, 12, "start"), T(220, 197, f"ζ = {z}, ωₙ = {wn} rad/s: first peak at {tp:.2f} s", CC, 13))
+
+X, Y, ax = axes(50, 25, 290, 130, 0, 1.0, 0, 1.25, "", "c(t)")
+f_ = step2(0.6, 11)
+fig("forest-2025-65", 440, 205, ax, hatch([(X(0), Y(1.05)), (X(1), Y(1.05)), (X(1), Y(0.95)), (X(0), Y(0.95))], GREEN, 0.0), rbox(X(0), Y(1.02), X(1), Y(0.98), GREEN, GREEN, 0.3, width=0.6),
+    poly(curve(f_, 0, 1, X, Y), BLUE, 2.8), poly(curve(lambda t: 1 + math.exp(-6.6 * t) / 0.8, 0.27, 1, X, Y), ORANGE, 1.5, "5 4"), poly(curve(lambda t: 1 - math.exp(-6.6 * t) / 0.8, 0.04, 1, X, Y), ORANGE, 1.5, "5 4"),
+    cline(X(0.606), Y(0), X(0.606), Y(1.1), RED, 1.8, "5 4"), T(X(0.606), Y(0) + 15, "0.6 s", RED, 13, w="bold"), T(X(1) + 6, Y(1), "2% band", GREEN, 13, "start", "bold"),
+    T(X(0.64), Y(0.6), "orange: the envelope", ORANGE, 13, "start"), T(X(1) + 14, Y(0), "t (s)", CC, 12, "start"), T(220, 197, "after 0.6 s the swing stays inside the band", CC, 13))
+
+
+def ramp_panel(ox, title, c, f_, note_):
+    X, Y, ax = axes(ox, 40, 165, 120, 0, 8, 0, 8, "", "")
+    return ax + [T(ox + 80, 16, title, CC, 14, w="bold"), cline(X(0), Y(0), X(8), Y(8), GRAY, 2, "6 4"), poly(curve(f_, 0, 8, X, Y), c, 2.8), T(ox + 85, 178, note_, c, 13, w="bold"), T(X(8) + 8, Y(0) + 14, "t", CC, 12)]
+
+
+# type 1: G = 1/(s(s+2))... error 1/Kv with closed loop poles at -1, -1: G = 1/(s(s+2)), Kv = 0.5
+e1 = lambda t: 2 - (2 + t) * math.exp(-t)
+# type 2: G = (2s+1)/s^2, closed loop (s+1)^2: E = 1/(s+1)^2
+e2 = lambda t: t * math.exp(-t)
+fig("forest-2025-64", 440, 215, ramp_panel(25, "type 1", ORANGE, lambda t: t - e1(t), "the gap stays"), ramp_panel(245, "type 2", GREEN, lambda t: t - e2(t), "the gap closes"),
+    T(220, 203, "dashed: the target, a steady ramp", GRAY, 13))
+
+X, Y, ax = axes(50, 25, 250, 130, 0, 5, 0, 1.15, "", "")
+wd_ = math.sqrt(3 - 2.25)
+f_ = lambda t: (1 / 3) * (1 - math.exp(-1.5 * t) * (math.cos(wd_ * t) + 1.5 / wd_ * math.sin(wd_ * t)))
+fig("gate-2018-25", 440, 195, ax, cline(X(0), Y(1), X(5), Y(1), GRAY, 2, "6 4"), T(X(0) - 7, Y(1), "1", CC, 12, "end"), T(X(5) + 8, Y(1), "wanted: 1", GRAY, 13, "start"),
+    poly(curve(f_, 0, 5, X, Y), BLUE, 2.8), T(X(5) + 14, Y(0.333), "output: 0.33", BLUE, 13, "start", "bold"), vec(X(4), Y(0.6), X(4), Y(1), RED, 2, head=7), vec(X(4), Y(0.6), X(4), Y(0.345), RED, 2, head=7),
+    T(X(4) - 8, Y(0.67), "error 0.67", RED, 14, "end", "bold"), T(X(5) + 14, Y(0), "t", CC, 12, "start"), T(200, 185, "type 0: the gap never closes", CC, 13))
+
+X = lambda k_: 60 + k_ * 5
+fig("aegcl-2023-49", 440, 130, rbox(X(0), 45, X(36), 75, GREEN, GREEN, 0.25), rbox(X(36), 45, X(68), 75, RED, RED, 0.22), cline(X(0), 60, X(70), 60, CC, 1.4), T(X(72), 60, "K", CC, 14, "start", i=True),
+    T(X(18), 32, "stable", GREEN, 14, w="bold"), T(X(52), 32, "unstable", RED, 14, w="bold"), dot(X(36), 60, 6, ORANGE), T(X(36), 92, "36", ORANGE, 14, w="bold"), T(X(0), 92, "0", CC, 13),
+    T(X(36), 116, "at 36: swings for ever at 2.45 rad/s", ORANGE, 13))
+
+X, Y, ax = splane(60, 22, 190, 160, -3, 1.6, -2.7, 2.7)
+fig("apgcl-2023-57", 440, 205, ax, [cross(X(0), Y(s_ * 2), ORANGE, 7) for s_ in (1, -1)], cross(X(-0.75), Y(0), GREEN, 7), T(X(0) + 14, Y(2), "+j2", ORANGE, 14, "start", "bold"), T(X(0) + 14, Y(-2), "−j2", ORANGE, 14, "start", "bold"),
+    T(X(-0.75), Y(0) + 18, "−0.75", GREEN, 13), T(290, 70, "this pair swings", ORANGE, 13, "start"), T(290, 87, "for ever at 2 rad/s", ORANGE, 13, "start"), T(290, 125, "this one dies out", GREEN, 13, "start"))
+
+X, Y, ax = splane(35, 22, 330, 200, -7, 2.4, -4.6, 4.6)
+br = locus([1, 7, 12, 0], [1], near(6.0651, [0.02 * 1.09 ** k for k in range(104)]))
+fig("aegcl-2023-50", 440, 245, ax, draw_locus(X, Y, br, BLUE, (-7, 0.75, 4.5)), [cross(X(-p), Y(0), CC) for p in (0, 3, 4)], T(X(-3) + 4, Y(0) + 18, "−3", CC, 13), T(X(-4), Y(0) + 18, "−4", CC, 13), T(X(0) + 12, Y(0) + 16, "0", CC, 13),
+    [dot(X(0), Y(s_ * 3.464), 5.5, ORANGE) for s_ in (1, -1)], T(X(0) - 14, Y(3.464), "K = 84: +j3.46", ORANGE, 13, "end", "bold"), T(X(0) - 14, Y(-3.464), "−j3.46", ORANGE, 13, "end", "bold"),
+    T(X(0.9), Y(2.6), "unstable", RED, 13, "start"), T(X(-4.2), Y(1.6), "stable for K below 84", BLUE, 13))
+
+X, Y, ax = splane(35, 22, 330, 190, -9.5, 1.6, -4.6, 4.6)
+br = locus([1, 12, 36, 0], [1], near(32, [0.05 * 1.05 ** k for k in range(180)]))
+fig("apdcl-2023-87", 440, 235, ax, draw_locus(X, Y, br, BLUE, (-9.4, 1.4, 4.5)), cross(X(0), Y(0), CC), cross(X(-6), Y(0), CC), cross(X(-6) + 5, Y(0), CC), T(X(-6), Y(0) + 20, "−6 (double)", CC, 13), T(X(0) + 12, Y(0) + 16, "0", CC, 13),
+    dot(X(-2), Y(0), 6, ORANGE), T(X(-2) - 12, Y(-1.1), "−2", ORANGE, 15, w="bold"), T(X(-4.4), Y(2.9), "they meet at −2", ORANGE, 13, w="bold"), T(X(-4.4), Y(2.2), "and leave the axis", ORANGE, 13, w="bold"),
+    vec(X(-0.4), Y(0) - 10, X(-1.5), Y(0) - 10, GREEN, 2, head=7), vec(X(-5), Y(0) - 10, X(-3), Y(0) - 10, GREEN, 2, head=7))
+
+X, Y, ax = splane(35, 22, 300, 190, -5.2, 1.6, -4.4, 4.4)
+br = locus([1, 5, 6, 0], [1, 1], near(max(-a * (a + 2) * (a + 3) / (a + 1) for a in [-2 - 0.0005 * k for k in range(1, 2000)]), [0.02 * 1.06 ** k for k in range(130)]))
+fig("forest-2025-67", 440, 235, ax, cline(X(-2), Y(4.4), X(-2), Y(-4.4), ORANGE, 2, "6 4"), draw_locus(X, Y, br, BLUE, (-5.2, 1.4, 4.4)), [cross(X(-p), Y(0), CC) for p in (0, 2, 3)], zero(X(-1), Y(0)), dot(X(-2), Y(0), 0.1, ORANGE),
+    T(X(-1), Y(0) + 19, "zero −1", GREEN, 12), T(X(-3) - 2, Y(0) + 18, "−3", CC, 13), T(X(-2) + 13, Y(0) + 18, "−2", ORANGE, 14, w="bold"), T(X(0) + 10, Y(0) + 16, "0", CC, 13),
+    T(X(-1.8), Y(3.8), "asymptote", ORANGE, 13, "start", "bold"), T(X(-1.8), Y(3.0), "through −2", ORANGE, 13, "start", "bold"), T(X(-2.95), Y(3.4), "branch", BLUE, 13, "end"))
+
+X = lambda d: 70 + d * 110
+Y = lambda m: 110 - m * 1.7
+fig("aegcl-2023-51", 440, 205, cline(X(0), 20, X(0), 185, CC, 1.2), cline(X(0), Y(0), X(2.5), Y(0), CC, 1.2), [cline(X(k), 25, X(k), 180, GRAY, 0.8, "3 4") for k in (1, 2)], poly([(X(0), Y(40)), (X(2), Y(-40))], BLUE, 3),
+    [T(X(0) - 7, Y(v), t_, CC, 12, "end") for v, t_ in ((40, "40"), (0, "0"), (-40, "−40"))], T(X(0) + 6, 12, "dB", CC, 12, "start"), T(X(0) + 10, Y(0) + 15, "1", CC, 12), T(X(1) + 12, Y(0) + 15, "10", CC, 12), T(X(2) + 14, Y(0) + 15, "100", CC, 12), T(X(2.5) + 4, Y(0) + 15, "ω (log)", CC, 12),
+    cline(X(0), Y(40), X(1), Y(40), RED, 1.6, "5 4"), vec(X(1), Y(40), X(1), Y(3), RED, 2.2), T(X(1) + 8, Y(24), "one decade:", RED, 13, "start", "bold"), T(X(1) + 8, Y(24) + 17, "falls 40 dB", RED, 13, "start", "bold"),
+    T(X(0) + 10, Y(-28), "ω × 10: gain ÷ 100", CC, 13, "start"))
+
+X = lambda ph: 60 + (-ph - 125) * 3.9
+Y = lambda g_: 160 - g_ * 95
+pts = [(-130, 1.3), (-140, 1.2), (-150, 1.0), (-160, 0.8), (-180, 0.5), (-200, 0.3)]
+fig("gate-2011-8", 440, 215, cline(X(-125), 20, X(-125), Y(0), CC, 1.2), cline(X(-125), Y(0), X(-210), Y(0), CC, 1.2), T(X(-125) + 5, 14, "gain |G|", CC, 12, "start"), poly([(X(a), Y(b)) for a, b in pts], BLUE, 2.4), [dot(X(a), Y(b), 4, BLUE) for a, b in pts],
+    [T(X(a), Y(0) + 15, f"−{-a}°", CC, 11) for a in (-130, -150, -180, -200)], cline(X(-125), Y(1), X(-205), Y(1), GRAY, 1.2, "4 3"), T(X(-125) - 6, Y(1), "1", CC, 13, "end"), cline(X(-180), Y(0), X(-180), Y(1.25), GRAY, 1.2, "4 3"),
+    dot(X(-180), Y(1), 6, RED), T(X(-180) + 8, Y(1) - 13, "danger point", RED, 13, "start", "bold"),
+    vec(X(-150), Y(1), X(-178), Y(1), GREEN, 2.4), T(X(-164), Y(1) - 13, "PM = 30°", GREEN, 13, w="bold"), vec(X(-180), Y(0.5), X(-180), Y(0.96), ORANGE, 2.4), T(X(-180) + 8, Y(0.72), "GM: × 2 = 6 dB", ORANGE, 13, "start", "bold"),
+    T(220, 206, "how far the curve stays from the danger point", CC, 13))
+
+X, Y, ax = splane(50, 20, 260, 120, -6, 6, -2.6, 2.6)
+fig("apdcl-2023-95", 440, 175, hatch([(X(0), Y(2.6)), (X(6), Y(2.6)), (X(6), Y(-2.6)), (X(0), Y(-2.6))], RED, 0.10), ax, cross(X(-4), Y(0), GREEN, 7), cross(X(4), Y(0), RED, 7), T(X(-4), Y(0) + 20, "−4", GREEN, 14, w="bold"), T(X(4), Y(0) + 20, "+4", RED, 14, w="bold"),
+    T(X(-4), Y(1.5), "dies out", GREEN, 13), T(X(3.2), Y(1.5), "grows", RED, 13), T(180, 165, "one pole on the right is enough: unstable", CC, 13))
+
+fig("eiped-2024-50", 440, 175, T(28, 50, "u", CC, 17, i=True, w="bold"), vec(42, 50, 119, 50, GREEN, 2.6), tbox(122, 24, 250, 76, ["x₁", "grows as e^(2t)"], BLUE, BLUE, 13, "bold"),
+    vec(330, 50, 253, 50, CC, 2.6), T(292, 35, "× 3", CC, 14, w="bold"), tbox(333, 24, 435, 76, ["x₂", "grows as e^(5t)"], RED, RED, 12, "bold"),
+    path("M 28 64 C 40 125, 330 125, 380 82", GRAY, 1.8, dash="5 5"), cross(205, 109, RED, 8), T(222, 128, "no road from u to x₂", RED, 13, w="bold"), T(220, 158, "x₂ runs away and nothing can stop it", CC, 13))
+
+
+def small_ramp(ox, title, c, f_, note_):
+    X, Y, ax = axes(ox, 42, 112, 100, 0, 8, 0, 8, "", "")
+    return ax + [T(ox + 55, 18, title, CC, 14, w="bold"), cline(X(0), Y(0), X(8), Y(8), GRAY, 2, "6 4"), poly(curve(f_, 0, 8, X, Y), c, 2.8), T(ox + 58, 160, note_, c, 13, w="bold")]
+
+
+# type 0: G = 2/(s+1): E = (s+1)/(s^2 (s+3)), error = 2/9 + t/3 - (2/9) e^(-3t)
+e0 = lambda t: 2 / 9 + t / 3 - 2 / 9 * math.exp(-3 * t)
+fig("eiped-2024-100", 440, 200, small_ramp(18, "type 0", RED, lambda t: t - e0(t), "gap grows"), small_ramp(164, "type 1", ORANGE, lambda t: t - e1(t), "gap stays"), small_ramp(310, "type 2", GREEN, lambda t: t - e2(t), "gap closes"),
+    T(220, 187, "dashed: the ramp. The fixed gap of type 1 is 1/Kv", CC, 13))
+
+X, Y, ax = axes(50, 20, 270, 140, 0, 8, 0, 1.55, "", "c(t)")
+f_ = step2(0.25, 2)
+wd2 = 2 * math.sqrt(1 - 0.75 ** 2)
+g_ = lambda t: 1 - math.exp(-1.5 * t) * (math.cos(wd2 * t) + (1.5 - 2) / wd2 * math.sin(wd2 * t))
+fig("apdcl-2023-94", 440, 205, ax, cline(X(0), Y(1), X(8), Y(1), GRAY, 1.3, "5 4"), T(X(0) - 7, Y(1), "1", CC, 12, "end"), poly(curve(f_, 0, 8, X, Y, 200), RED, 2.6), poly(curve(g_, 0, 8, X, Y, 200), BLUE, 2.8),
+    T(X(2.1), Y(1.42), "P only: ζ = 0.25, 44% overshoot", RED, 13, "start", "bold"), T(X(2.1), Y(0.55), "P and D: ζ = 0.75, 8%", BLUE, 13, "start", "bold"),
+    [tick(X(k), Y(0), str(k)) for k in (2, 4, 6, 8)], T(X(8) + 14, Y(0), "t (s)", CC, 12, "start"), T(220, 197, "with D action it is quiet much sooner", CC, 13))

@@ -15663,26 +15663,104 @@ the right half of the s-plane is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A unity feedback system has open-loop transfer function $G(s) = \dfrac{25}{s(s + 6)}$. The peak overshoot in the step-input response of the system is...', 'A unity feedback system has open-loop transfer function $G(s) = \dfrac{25}{s(s + 6)}$. The peak overshoot in the
 step-input response of the system is approximately equal to
-', '**Idea used:** closed loop $\dfrac{25}{s^2 + 6s + 25}$, so $\omega_n = 5$ and $2\zeta\omega_n = 6$.
+', '**Answer: (B) 10%.**
 
-1. $\zeta = 6/10 = 0.6$, $\sqrt{1 - \zeta^2} = 0.8$.
-2. $M_p = e^{-\pi \times 0.6/0.8} = e^{-2.36} = 0.095 \approx $ **10%**.
+### The idea
+Apply a step to a system with little friction, and the output shoots past the target before it settles. **Peak overshoot** $M_p$ is how far it goes past, as a percent of the final value.
 
-**Without a calculator:** remember ζ = 0.6 gives about 9.5% (and ζ = 0.5 gives 16%, ζ = 0.7 gives 4.6%).
+It depends on **only one** number, the damping ratio $\zeta$:
 
-**Answer: (B) 10%.**
+```formula
+$$M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$$
+```
+
+### Where it comes from
+The step response of an underdamped system is a swing inside a shrinking envelope. The swing has the damped frequency $\omega_d = \omega_n\sqrt{1 - \zeta^2}$.
+
+1. The first peak comes after **half** a swing: $t_p = \dfrac{\pi}{\omega_d}$.
+2. By that time the envelope $e^{-\zeta\omega_nt}$ has shrunk to $e^{-\zeta\omega_n\pi/\omega_d}$.
+3. Put $\omega_d$ in: $\omega_n$ cancels, and what is left is $e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$.
+
+So a fast system and a slow system with the same $\zeta$ have the same overshoot.
+
+### This question, step by step
+**First close the loop.** The given $G(s)$ is the **open** loop. With unity feedback:
+
+$$\frac{G}{1 + G} = \frac{25}{s(s + 6) + 25} = \frac{25}{s^2 + 6s + 25}$$
+
+1. Compare with $s^2 + 2\zeta\omega_ns + \omega_n^2$: $\omega_n^2 = 25$, so $\omega_n = 5$.
+2. $2\zeta \times 5 = 6$, so $\zeta = 0.6$.
+3. $\sqrt{1 - \zeta^2} = \sqrt{1 - 0.36} = \sqrt{0.64} = 0.8$.
+4. $\dfrac{\pi\zeta}{\sqrt{1 - \zeta^2}} = \dfrac{3.14 \times 0.6}{0.8} = 2.36$.
+5. $M_p = e^{-2.36} = 0.095 = 9.5\%$.
+
+The nearest option is **10%**. Option **(B)**.
+
+![The output goes to 1.095, then settles at 1](fig:sol-gate2000-q2-24)
+
+**Without a calculator:** $e^{-2.3} = \dfrac{1}{10}$ (because $\ln 10 = 2.3$). Our power is 2.36, a little more, so the answer is a little below 10%.
+
+### Why not the others
+- **(A) 5%** belongs to $\zeta = 0.7$ (4.6%).
+- **(C) 15%** is close to $\zeta = 0.5$ (16%).
+- **(D) 20%** is close to $\zeta = 0.45$.
+
+```remember
+Three values are worth keeping: $\zeta = 0.5$ → **16%**, $\zeta = 0.6$ → **9.5%**, $\zeta = 0.7$ → **4.6%**. And always close the loop first.
+```
+
+**Asked before (APSC):** APGCL 2023 Q52.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system has open-loop transfer function $G(s) = \dfrac{25}{s(s + 6)}$. The peak overshoot in the step-input response of the system is...'), stem_md = 'A unity feedback system has open-loop transfer function $G(s) = \dfrac{25}{s(s + 6)}$. The peak overshoot in the
 step-input response of the system is approximately equal to
-', solution_md = '**Idea used:** closed loop $\dfrac{25}{s^2 + 6s + 25}$, so $\omega_n = 5$ and $2\zeta\omega_n = 6$.
+', solution_md = '**Answer: (B) 10%.**
 
-1. $\zeta = 6/10 = 0.6$, $\sqrt{1 - \zeta^2} = 0.8$.
-2. $M_p = e^{-\pi \times 0.6/0.8} = e^{-2.36} = 0.095 \approx $ **10%**.
+### The idea
+Apply a step to a system with little friction, and the output shoots past the target before it settles. **Peak overshoot** $M_p$ is how far it goes past, as a percent of the final value.
 
-**Without a calculator:** remember ζ = 0.6 gives about 9.5% (and ζ = 0.5 gives 16%, ζ = 0.7 gives 4.6%).
+It depends on **only one** number, the damping ratio $\zeta$:
 
-**Answer: (B) 10%.**
+```formula
+$$M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$$
+```
+
+### Where it comes from
+The step response of an underdamped system is a swing inside a shrinking envelope. The swing has the damped frequency $\omega_d = \omega_n\sqrt{1 - \zeta^2}$.
+
+1. The first peak comes after **half** a swing: $t_p = \dfrac{\pi}{\omega_d}$.
+2. By that time the envelope $e^{-\zeta\omega_nt}$ has shrunk to $e^{-\zeta\omega_n\pi/\omega_d}$.
+3. Put $\omega_d$ in: $\omega_n$ cancels, and what is left is $e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$.
+
+So a fast system and a slow system with the same $\zeta$ have the same overshoot.
+
+### This question, step by step
+**First close the loop.** The given $G(s)$ is the **open** loop. With unity feedback:
+
+$$\frac{G}{1 + G} = \frac{25}{s(s + 6) + 25} = \frac{25}{s^2 + 6s + 25}$$
+
+1. Compare with $s^2 + 2\zeta\omega_ns + \omega_n^2$: $\omega_n^2 = 25$, so $\omega_n = 5$.
+2. $2\zeta \times 5 = 6$, so $\zeta = 0.6$.
+3. $\sqrt{1 - \zeta^2} = \sqrt{1 - 0.36} = \sqrt{0.64} = 0.8$.
+4. $\dfrac{\pi\zeta}{\sqrt{1 - \zeta^2}} = \dfrac{3.14 \times 0.6}{0.8} = 2.36$.
+5. $M_p = e^{-2.36} = 0.095 = 9.5\%$.
+
+The nearest option is **10%**. Option **(B)**.
+
+![The output goes to 1.095, then settles at 1](fig:sol-gate2000-q2-24)
+
+**Without a calculator:** $e^{-2.3} = \dfrac{1}{10}$ (because $\ln 10 = 2.3$). Our power is 2.36, a little more, so the answer is a little below 10%.
+
+### Why not the others
+- **(A) 5%** belongs to $\zeta = 0.7$ (4.6%).
+- **(C) 15%** is close to $\zeta = 0.5$ (16%).
+- **(D) 20%** is close to $\zeta = 0.45$.
+
+```remember
+Three values are worth keeping: $\zeta = 0.5$ → **16%**, $\zeta = 0.6$ → **9.5%**, $\zeta = 0.7$ → **4.6%**. And always close the loop first.
+```
+
+**Asked before (APSC):** APGCL 2023 Q52.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -15693,6 +15771,25 @@ step-input response of the system is approximately equal to
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2000-q2-24', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="50.0" y1="155.0" x2="350.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,155.0 346.0,152.0 346.0,158.0" fill="currentColor"/>
+<line x1="50.0" y1="155.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">c(t)</text>
+<line x1="50.0" y1="51.0" x2="340.0" y2="51.0" stroke="#8a8f98" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="43.0" y="51.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="50.0,155.0 52.4,154.7 54.8,153.9 57.2,152.6 59.7,150.9 62.1,148.7 64.5,146.3 66.9,143.5 69.3,140.5 71.8,137.2 74.2,133.8 76.6,130.2 79.0,126.5 81.4,122.8 83.8,118.9 86.2,115.0 88.7,111.1 91.1,107.3 93.5,103.4 95.9,99.6 98.3,95.9 100.8,92.2 103.2,88.7 105.6,85.2 108.0,81.9 110.4,78.6 112.8,75.6 115.2,72.6 117.7,69.8 120.1,67.1 122.5,64.6 124.9,62.2 127.3,59.9 129.8,57.8 132.2,55.9 134.6,54.1 137.0,52.4 139.4,50.9 141.8,49.5 144.2,48.2 146.7,47.0 149.1,46.0 151.5,45.1 153.9,44.3 156.3,43.6 158.8,43.0 161.2,42.5 163.6,42.1 166.0,41.7 168.4,41.5 170.8,41.3 173.2,41.2 175.7,41.1 178.1,41.2 180.5,41.2 182.9,41.3 185.3,41.5 187.8,41.7 190.2,41.9 192.6,42.1 195.0,42.4 197.4,42.7 199.8,43.0 202.2,43.4 204.7,43.7 207.1,44.1 209.5,44.4 211.9,44.8 214.3,45.2 216.8,45.5 219.2,45.9 221.6,46.3 224.0,46.6 226.4,47.0 228.8,47.3 231.2,47.6 233.7,48.0 236.1,48.3 238.5,48.6 240.9,48.9 243.3,49.1 245.8,49.4 248.2,49.6 250.6,49.9 253.0,50.1 255.4,50.3 257.8,50.5 260.2,50.6 262.7,50.8 265.1,51.0 267.5,51.1 269.9,51.2 272.3,51.3 274.8,51.4 277.2,51.5 279.6,51.6 282.0,51.7 284.4,51.7 286.8,51.8 289.2,51.8 291.7,51.9 294.1,51.9 296.5,51.9 298.9,51.9 301.3,51.9 303.8,51.9 306.2,51.9 308.6,51.9 311.0,51.9 313.4,51.9 315.8,51.9 318.2,51.8 320.7,51.8 323.1,51.8 325.5,51.8 327.9,51.7 330.3,51.7 332.7,51.7 335.2,51.6 337.6,51.6 340.0,51.6" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="176.5" y1="51.0" x2="176.5" y2="47.1" stroke="#e5484d" stroke-width="2"/><polygon points="176.5,41.1 179.2,47.1 173.8,47.1" fill="#e5484d"/>
+<text x="188.5" y="35.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">9.5% overshoot</text>
+<line x1="130.6" y1="152.0" x2="130.6" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="130.6" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.5</text>
+<line x1="211.1" y1="152.0" x2="211.1" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="211.1" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="291.7" y1="152.0" x2="291.7" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="291.7" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1.5</text>
+<text x="354.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="346.0" y="51.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">final value</text>
+<text x="220.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ζ = 0.6, ωₙ = 5 rad/s: first peak at 0.79 s</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2000-q2.25';
   IF qid IS NULL THEN
