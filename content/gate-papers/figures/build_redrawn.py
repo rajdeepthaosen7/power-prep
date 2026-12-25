@@ -35,31 +35,31 @@ def dash(x1, y1, x2, y2):
 # ---------- diodes ----------
 
 def gate2008_8():
-    """Diode model, the clipper and the four waves offered."""
+    """Diode model, the clipper and the four waves offered; narrow, so that a phone shows the letters large enough."""
     def pair(y, left, right):
-        return [odot(20, y), ln(23.5, y, 40, y), diode(40, y, 84, y, size=13), ln(84, y, 100.5, y), odot(104, y), label(20, y - 14, left, size=14), label(104, y - 14, right, size=14),
-                label(131, y, "≡", size=20), odot(158, y)]
-    g = [*pair(40, "+", "−"), ln(161.5, 40, 178, 40), ln(178, 28, 178, 52, w=1.8), ln(185, 33, 185, 47, w=3), ln(185, 40, 194, 40), zig(194, 40, 238, 40, n=6, amp=5, lead=0.12),
-         ln(238, 40, 242.5, 40), odot(246, 40), small(180, 17, "0.7 V"), small(216, 24, "R_d"),
-         *pair(100, "−", "+"), ln(161.5, 100, 188, 100), ln(188, 100, 212, 88), ln(214, 100, 242.5, 100), odot(246, 100)]
-    # the clipper
-    g += [vsrc(330, 72, 16), label(306, 72, "10 sin ωt", size=13, anchor="end"), ln(330, 56, 330, 24), zig(330, 24, 410, 24, n=6, amp=6, lead=0.2), small(370, 9, "10 kΩ"), ln(410, 24, 510, 24),
-          ln(330, 88, 330, 122), ln(330, 122, 510, 122), dot(420, 24), dot(420, 122), diode(420, 24, 420, 80, size=14), battery_v(420, 78, 122), small(440, 100, "5 V", "start"),
-          arrowto(478, 58, 478, 30), ln(478, 88, 478, 116), label(478, 73, "v_o", size=13), zig(510, 24, 510, 122, n=6, amp=6, lead=0.25), small(522, 73, "10 kΩ", "start")]
+        return [odot(20, y), ln(23.5, y, 50, y), diode(50, y, 100, y, size=14), ln(100, y, 126.5, y), odot(130, y), label(20, y - 15, left, size=15), label(130, y - 15, right, size=15),
+                label(168, y, "≡", size=22), odot(206, y)]
+    g = [*pair(42, "+", "−"), ln(209.5, 42, 236, 42), ln(236, 29, 236, 55, w=1.8), ln(244, 35, 244, 49, w=3), ln(244, 42, 262, 42), zig(262, 42, 322, 42, n=6, amp=6, lead=0.12),
+         ln(322, 42, 336.5, 42), odot(340, 42), label(240, 16, "0.7 V", size=14), label(292, 22, "R_d", size=14),
+         *pair(100, "−", "+"), ln(209.5, 100, 252, 100), ln(252, 100, 284, 84), ln(286, 100, 336.5, 100), odot(340, 100)]
+    t, b = 162, 272
+    g += [vsrc(120, 217, 17), label(94, 217, "10 sin ωt", size=14, anchor="end"), ln(120, 200, 120, t), zig(120, t, 220, t, n=6, amp=6, lead=0.22), label(170, t - 18, "10 kΩ", size=14), ln(220, t, 350, t),
+          ln(120, 234, 120, b), ln(120, b, 350, b), dot(230, t), dot(230, b), diode(230, t, 230, 228, size=15), battery_v(230, 224, b), label(250, 249, "5 V", size=14, anchor="start"),
+          arrowto(306, 200, 306, t + 8), ln(306, 234, 306, b - 6), label(306, 217, "v_o", size=14), zig(350, t, 350, b, n=6, amp=6, lead=0.25), label(364, 217, "10 kΩ", size=14, anchor="start")]
 
-    def wave(x, y, letter, top, bottom, f, marks):
-        """The output against time: one volt is 4.4 px, one cycle is 130 px."""
-        pts = [(x + 130 * k / 120, y - 4.4 * f(math.sin(2 * math.pi * k / 120))) for k in range(121)]
-        o = [label(x - 62, y - 48, letter, size=14), arrowto(x, y + bottom, x, y - top), arrowto(x, y, x + 165, y), small(x + 160, y + 14, "ωt"),
-             small(x - 8, y + 9, "0"), small(x + 58, y + 12, "π"), small(x + 137, y + 12, "2π"), poly(pts)]
-        for v, s, k in marks:
-            o += [dash(x, y - 4.4 * v, x + k, y - 4.4 * v), small(x - 6, y - 4.4 * v, s, "end")]
+    def wave(x, y, letter, f, marks):
+        """The output against time: one volt is 4.8 px, one cycle is 110 px."""
+        pts = [(x + 110 * k / 120, y - 4.8 * f(math.sin(2 * math.pi * k / 120))) for k in range(121)]
+        o = [label(x - 50, y - 66, letter, size=15), arrowto(x, y + 60, x, y - 62), arrowto(x, y, x + 142, y), small(x + 140, y + 15, "ωt"),
+             small(x - 8, y + 10, "0"), small(x + 47, y + 13, "π"), small(x + 118, y + 13, "2π"), poly(pts)]
+        for v, name, k in marks:
+            o += [dash(x, y - 4.8 * v, x + k, y - 4.8 * v), label(x - 5, y - 4.8 * v, name, size=13, anchor="end")]
         return o
-    g += wave(90, 210, "(A)", 56, 56, lambda s: 5 * s, [(5, "+5 V", 32), (-5, "−5 V", 98)])
-    g += wave(370, 210, "(B)", 56, 56, lambda s: 10 * s if 10 * s < 5.7 else 5.7 + (10 * s - 5.7) * 0.22, [(5.7, "+5.7 V", 56), (-10, "−10 V", 98)])
-    g += wave(90, 345, "(C)", 56, 56, lambda s: min(10 * s, 5.7), [(5.7, "+5.7 V", 14), (-10, "−10 V", 98)])
-    g += wave(370, 345, "(D)", 56, 56, lambda s: 10 * s if 10 * s > -5.7 else -5.7 + (10 * s + 5.7) * 0.22, [(10, "10 V", 32), (-5.7, "−5.7 V", 130)])
-    save("analog-digital/05-diodes", "q-gate2008-08", 580, 412, g, dx=4)
+    g += wave(72, 380, "(A)", lambda v: 5 * v, [(5, "+5 V", 27), (-5, "−5 V", 82)])
+    g += wave(292, 380, "(B)", lambda v: 10 * v if 10 * v < 5.7 else 5.7 + (10 * v - 5.7) * 0.22, [(5.7, "+5.7 V", 47), (-10, "−10 V", 82)])
+    g += wave(72, 530, "(C)", lambda v: min(10 * v, 5.7), [(5.7, "+5.7 V", 12), (-10, "−10 V", 82)])
+    g += wave(292, 530, "(D)", lambda v: 10 * v if 10 * v > -5.7 else -5.7 + (10 * v + 5.7) * 0.22, [(10, "10 V", 27), (-5.7, "−5.7 V", 110)])
+    save("analog-digital/05-diodes", "q-gate2008-08", 446, 600, g)
 
 
 def gate2010_22():
@@ -75,13 +75,13 @@ def gate2010_22():
 def gate2014_s2_23():
     """Bridge rectifier, capacitor, Rs, Zener and load; the wires cross once without joining, shown by a small hump."""
     xa, xb, t, b, m = 190, 250, 62, 178, 120
-    g = [vsrc(80, 120, 18), label(58, 120, "20/√2 V", size=14, anchor="end"), ln(80, 102, 80, 30), ln(80, 30, 220, 30), ln(220, 30, 220, t), ln(xa, t, xb, t),
+    g = [vsrc(80, 120, 18), label(58, 120, "20/√2 V", size=16, anchor="end"), ln(80, 102, 80, 30), ln(80, 30, 220, 30), ln(220, 30, 220, t), ln(xa, t, xb, t),
          ln(80, 138, 80, 214), ln(80, 214, 220, 214), ln(220, 214, 220, b), ln(xa, b, xb, b),
          diode(xa, m, xa, t, size=15), diode(xb, t, xb, m, size=15), diode(xa, m, xa, b, size=15), diode(xb, b, xb, m, size=15),
          ln(xb, m, 282, m), ln(282, m, 282, 30), ln(282, 30, 320, 30), ln(xa, m, 158, m), ln(158, m, 158, 196), ln(158, 196, 212, 196), path("M 212 196 A 8 8 0 0 1 228 196", w=1.5), ln(228, 196, 480, 196),
-         dot(310, 30), dot(310, 196), cap_v(310, 30, 196), zig(320, 30, 400, 30, n=6, amp=6, lead=0.2), label(360, 12, "R_s", size=14), ln(400, 30, 480, 30),
-         dot(410, 30), dot(410, 196), diode(410, 196, 410, 30, size=16), ln(398.8, 103.4, 394, 98, w=1.8), ln(421.2, 103.4, 426, 109, w=1.8), label(390, 104, "5 V", size=14, anchor="end"), label(390, 124, "1/4 W", size=14, anchor="end"),
-         zig(480, 30, 480, 196, n=6, amp=6, lead=0.32), label(494, 113, "R_L", size=14, anchor="start")]
+         dot(310, 30), dot(310, 196), cap_v(310, 30, 196), zig(320, 30, 400, 30, n=6, amp=6, lead=0.2), label(360, 12, "R_s", size=16), ln(400, 30, 480, 30),
+         dot(410, 30), dot(410, 196), diode(410, 196, 410, 30, size=16), ln(398.8, 103.4, 394, 98, w=1.8), ln(421.2, 103.4, 426, 109, w=1.8), label(390, 104, "5 V", size=16, anchor="end"), label(390, 124, "1/4 W", size=16, anchor="end"),
+         zig(480, 30, 480, 196, n=6, amp=6, lead=0.32), label(494, 113, "R_L", size=16, anchor="start")]
     save("analog-digital/05-diodes", "q-gate2014-s2-23", 528, 224, g)
 
 
@@ -144,13 +144,13 @@ def gate2011_12():
     (xi, yi), (xn, yn), (xo, yo) = p["inv"], p["non"], p["out"]
     (ui, vi), (un, vn), (uo, vo) = q["inv"], q["non"], q["out"]
     res = lambda x1, y1, x2, y2: zig(x1, y1, x2, y2, n=6, amp=6, lead=0.2)
-    pins = lambda x, y: [ln(x, y - 21, x, y - 40), small(x + 5, y - 44, "+12 V", "start"), ln(x, y + 21, x, y + 40), small(x + 5, y + 44, "−12 V", "start")]
+    pins = lambda x, y: [ln(x, y - 21, x, y - 40), label(x + 5, y - 45, "+12 V", size=14, anchor="start"), ln(x, y + 21, x, y + 40), label(x + 5, y + 46, "−12 V", size=14, anchor="start")]
     g = [a, b, *pins(202, 100), *pins(372, 118),
-         odot(40, yi), odot(40, yn), res(43.5, yi, 140, yi), res(43.5, yn, 140, yn), label(92, yi - 16, "R", size=14), label(92, yn + 18, "R", size=14), arrowto(28, yn, 28, yi), label(16, 100, "v_i", size=14, anchor="end"),
-         dot(140, yi), ln(140, yi, xi, yi), dot(140, yn), ln(140, yn, xn, yn), res(140, yn, 140, 190), label(154, 156, "R", size=14, anchor="start"), gnd(140, 190),
-         ln(140, yi, 140, 26), res(140, 26, 270, 26), label(205, 9, "R", size=14), ln(270, 26, 270, yo), dot(270, yo), ln(xo, yo, ui, vi),
-         ln(un, vn, 316, vn), ln(316, vn, 316, 200), dot(316, 200), res(236, 200, 316, 200), label(276, 218, "R", size=14), gnd(236, 200), res(316, 200, 440, 200), label(378, 218, "R", size=14), ln(440, 200, 440, vo), dot(440, vo),
-         ln(uo, vo, 470, vo), odot(473.5, vo), label(484, vo, "v_o", size=14, anchor="start"), arrowto(473.5, 176, 473.5, 130), odot(473.5, 184), ln(473.5, 187.5, 473.5, 192), gnd(473.5, 192)]
+         odot(40, yi), odot(40, yn), res(43.5, yi, 140, yi), res(43.5, yn, 140, yn), label(92, yi - 16, "R", size=16), label(92, yn + 18, "R", size=16), arrowto(28, yn, 28, yi), label(16, 100, "v_i", size=16, anchor="end"),
+         dot(140, yi), ln(140, yi, xi, yi), dot(140, yn), ln(140, yn, xn, yn), res(140, yn, 140, 190), label(154, 156, "R", size=16, anchor="start"), gnd(140, 190),
+         ln(140, yi, 140, 26), res(140, 26, 270, 26), label(205, 9, "R", size=16), ln(270, 26, 270, yo), dot(270, yo), ln(xo, yo, ui, vi),
+         ln(un, vn, 316, vn), ln(316, vn, 316, 200), dot(316, 200), res(236, 200, 316, 200), label(276, 218, "R", size=16), gnd(236, 200), res(316, 200, 440, 200), label(378, 218, "R", size=16), ln(440, 200, 440, vo), dot(440, vo),
+         ln(uo, vo, 470, vo), odot(473.5, vo), label(484, vo, "v_o", size=16, anchor="start"), arrowto(473.5, 176, 473.5, 130), odot(473.5, 184), ln(473.5, 187.5, 473.5, 192), gnd(473.5, 192)]
     save("analog-digital/07-op-amps", "q-gate2011-12", 524, 230, g, dx=6)
 
 
@@ -196,15 +196,16 @@ def gate2015_s2_35():
 
 def gate2018_23():
     """Supply voltage and the current of a semi-converter fired at 30 degrees, two cycles."""
+    big = lambda x, y, t, anchor="middle": label(x, y, t, size=15, anchor=anchor)
     x0, y, one = 90, 100, 190     # start, zero line, one cycle in px
     X = lambda deg: x0 + one * deg / 360
     sine = [(X(d), y - 66 * math.sin(math.radians(d))) for d in range(0, 721, 6)]
     cur = [(X(d), y - 26 * v) for d, v in ((0, 0), (30, 0), (30, 1), (180, 1), (180, 0), (210, 0), (210, -1), (360, -1), (360, 0), (390, 0), (390, 1), (540, 1), (540, 0), (570, 0), (570, -1), (720, -1), (720, 0))]
-    g = [arrowto(x0, y + 60, x0, y - 82), arrowto(x0, y, X(720) + 34, y), label(X(720) + 26, y + 16, "ωt", size=13), small(x0 - 8, y + 9, "0"), small(x0 - 8, y - 78, "voltage and", "end"), small(x0 - 8, y - 64, "current", "end"),
-         poly(sine, w=1.4), poly(cur, w=2.2), label(X(135) + 4, y - 74, "V_m sin(ωt)", size=13, anchor="start"),
-         dash(X(30), y - 30, X(30), y + 30), small(X(30) + 2, y + 40, "30°"), dash(X(180), y, X(180), y + 44), small(X(180) - 6, y + 54, "180°"), dash(X(210), y, X(210), y + 78), small(X(210), y + 88, "210°"),
-         small(X(105), y - 13, "I_0"), arrowto(X(105) - 20, y, X(105) - 20, y - 26, size=5), arrowto(X(105) - 20, y - 26, X(105) - 20, y, size=5),
-         small(X(290), y + 13, "I_0"), arrowto(X(290) - 20, y, X(290) - 20, y + 26, size=5), arrowto(X(290) - 20, y + 26, X(290) - 20, y, size=5)]
+    g = [arrowto(x0, y + 60, x0, y - 82), arrowto(x0, y, X(720) + 34, y), label(X(720) + 26, y + 16, "ωt", size=15), big(x0 - 8, y + 9, "0"), big(x0 - 8, y - 78, "voltage and", "end"), big(x0 - 8, y - 64, "current", "end"),
+         poly(sine, w=1.4), poly(cur, w=2.2), label(X(135) + 4, y - 74, "V_m sin(ωt)", size=15, anchor="start"),
+         dash(X(30), y - 30, X(30), y + 30), big(X(30) + 2, y + 40, "30°"), dash(X(180), y, X(180), y + 44), big(X(180) - 6, y + 54, "180°"), dash(X(210), y, X(210), y + 78), big(X(210), y + 88, "210°"),
+         big(X(105), y - 13, "I_0"), arrowto(X(105) - 20, y, X(105) - 20, y - 26, size=5), arrowto(X(105) - 20, y - 26, X(105) - 20, y, size=5),
+         big(X(290), y + 13, "I_0"), arrowto(X(290) - 20, y, X(290) - 20, y + 26, size=5), arrowto(X(290) - 20, y + 26, X(290) - 20, y, size=5)]
     save("power-electronics/03-controlled-rectifiers", "q-gate2018-23", 520, 196, g)
 
 
@@ -237,7 +238,7 @@ def gate2018_8():
 def star(x, y, s, earth):
     """The star sign beside a machine, its neutral earthed through a reactance on the side s (-1 left, 1 right)."""
     n = (x, y)
-    return [ln(x, y, x, y - 13), ln(x, y, x - 10, y + 8), ln(x, y, x + 10, y + 8), ln(x, y, x + 24 * s, y), coil(x + 24 * s, y, y + 30, turns=4, side=s), gnd(x + 24 * s, y + 30), label(x + 42 * s, y + 14, earth, size=13, anchor="end" if s < 0 else "start")]
+    return [ln(x, y, x, y - 13), ln(x, y, x - 10, y + 8), ln(x, y, x + 10, y + 8), ln(x, y, x + 24 * s, y), coil(x + 24 * s, y, y + 30, turns=4, side=s), gnd(x + 24 * s, y + 30), label(x + 40 * s, y + 14, earth, size=16, anchor="end" if s < 0 else "start")]
 
 
 def trafo(x, y):
@@ -247,46 +248,49 @@ def trafo(x, y):
 
 def gate2014_s1_16():
     """(a) the two-bus system, (b) its zero sequence network; the dots are the ends of the two gaps."""
+    big = lambda x, y, t: label(x, y, t, size=16)
     y = 60
-    g = [*star(78, y, -1, "X_Gn"), vsrc(116, y, 17), ln(133, y, 192, y), ln(160, y - 32, 160, y + 32, w=2.6), small(160, 14, "Bus 1"), *trafo(208, y), small(208, 14, "T_1"),
-         ln(214, y, 354, y), *trafo(368, y), small(368, 14, "T_2"), ln(384, y, 443, y), ln(416, y - 32, 416, y + 32, w=2.6), small(416, 14, "Bus 2"), vsrc(460, y, 17), *star(498, y, 1, "X_Mn"), label(288, 122, "(a)", size=14)]
+    g = [*star(78, y, -1, "X_Gn"), vsrc(116, y, 17), ln(133, y, 192, y), ln(160, y - 32, 160, y + 32, w=2.6), big(160, 14, "Bus 1"), *trafo(208, y), big(208, 14, "T_1"),
+         ln(214, y, 354, y), *trafo(368, y), big(368, 14, "T_2"), ln(384, y, 443, y), ln(416, y - 32, 416, y + 32, w=2.6), big(416, 14, "Bus 2"), vsrc(460, y, 17), *star(498, y, 1, "X_Mn"), label(288, 122, "(a)", size=16)]
     t, b = 170, 250
     g += [ln(90, t, 120, t), bumps(120, t, 160), ln(160, t, 180, t), bumps(180, t, 220), ln(220, t, 236, t), dot(236, t), dot(250, t), ln(250, t, 262, t), bumps(262, t, 302), ln(302, t, 322, t), bumps(322, t, 362), ln(362, t, 392, t), dot(392, t),
           dot(406, t), ln(406, t, 420, t), bumps(420, t, 460), ln(460, t, 486, t), ln(376, t, 376, b), ln(90, t, 90, 190), coil(90, 190, 230, turns=4, side=-1), ln(90, 230, 90, b), ln(486, t, 486, 190), coil(486, 190, 230, turns=4, side=1), ln(486, 230, 486, b), ln(90, b, 486, b),
-          label(72, 210, "3X_Gn", size=13, anchor="end"), label(504, 210, "3X_Mn", size=13, anchor="start"), label(288, 272, "(b)", size=14)]
-    g += [label(x, 148, s, size=13) for x, s in ((140, "X_0G"), (200, "X_0T1"), (282, "X_0L"), (342, "X_0T2"), (440, "X_0M"))]
+          label(72, 210, "3X_Gn", size=16, anchor="end"), label(504, 210, "3X_Mn", size=16, anchor="start"), label(288, 272, "(b)", size=16)]
+    g += [label(x, 148, s, size=16) for x, s in ((140, "X_0G"), (200, "X_0T1"), (282, "X_0L"), (342, "X_0T2"), (440, "X_0M"))]
     save("power-systems/14-unsymmetrical-faults", "q-gate2014-s1-16", 580, 286, g)
 
 
 def gate2023_20():
     """Three buses, two parallel lines, breakers B1 to B9 and two loads."""
-    br = lambda x, y, s, up=True: [box(x, y, 11, 11), label(x, y - 17 if up else y + 18, s, size=13)]
-    num = lambda x, y, s: [f'<circle cx="{x}" cy="{y}" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>', label(x, y + 1, s, size=13)]
-    load = lambda x1, x2, y: [ln(x1, y, x2, y, w=3), arrowto(x2, y - 1, x2, y + 34, w=3, size=11), label(x2 + 10, y + 18, "R-L", size=13, anchor="start", italic=True), label(x2 + 10, y + 34, "load", size=13, anchor="start")]
+    big = lambda x, y, t: label(x, y, t, size=16)
+    br = lambda x, y, s, up=True: [box(x, y, 11, 11), label(x, y - 21 if up else y + 22, s, size=16)]
+    num = lambda x, y, s: [f'<circle cx="{x}" cy="{y}" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/>', label(x, y + 1, s, size=16)]
+    load = lambda x1, x2, y: [ln(x1, y, x2, y, w=3), arrowto(x2, y - 1, x2, y + 34, w=3, size=11), label(x2 + 10, y + 18, "R-L", size=16, anchor="start", italic=True), label(x2 + 10, y + 34, "load", size=16, anchor="start")]
     g = [vsrc(34, 96, 18), ln(52, 96, 70.5, 96), *br(76, 96, "B_9"), ln(81.5, 96, 104, 96), ln(104, 46, 104, 146, w=3), *num(104, 26, "1"),
-         ln(104, 70, 126.5, 70), *br(132, 70, "B_1"), ln(137.5, 70, 246.5, 70), *br(252, 70, "B_3"), ln(257.5, 70, 280, 70), small(192, 56, "Line 1"),
-         ln(104, 122, 126.5, 122), *br(132, 122, "B_2"), ln(137.5, 122, 246.5, 122), *br(252, 122, "B_4"), ln(257.5, 122, 280, 122), small(192, 137, "Line 2"),
-         ln(280, 46, 280, 186, w=3), *num(280, 26, "2"), ln(280, 96, 302.5, 96), *br(308, 96, "B_5"), ln(313.5, 96, 426.5, 96), *br(432, 96, "B_7"), small(370, 82, "Line 3"), ln(437.5, 96, 460, 96), ln(460, 70, 460, 122, w=3), *num(460, 50, "3"),
+         ln(104, 70, 126.5, 70), *br(132, 70, "B_1"), ln(137.5, 70, 246.5, 70), *br(252, 70, "B_3"), ln(257.5, 70, 280, 70), big(192, 56, "Line 1"),
+         ln(104, 122, 126.5, 122), *br(132, 122, "B_2"), ln(137.5, 122, 246.5, 122), *br(252, 122, "B_4"), ln(257.5, 122, 280, 122), big(192, 137, "Line 2"),
+         ln(280, 46, 280, 186, w=3), *num(280, 26, "2"), ln(280, 96, 302.5, 96), *br(308, 96, "B_5"), ln(313.5, 96, 426.5, 96), *br(432, 96, "B_7"), big(370, 82, "Line 3"), ln(437.5, 96, 460, 96), ln(460, 70, 460, 122, w=3), *num(460, 50, "3"),
          ln(460, 96, 478.5, 96), *br(484, 96, "B_8"), *load(489.5, 512, 96), ln(280, 164, 302.5, 164), *br(308, 164, "B_6"), *load(313.5, 336, 164)]
     save("power-systems/15-protection", "q-gate2023-20", 560, 210, g)
 
 
 def gate2015_s2_26():
     """Generator and infinite bus joined by two lines, one of them opened, and the four rotor-angle curves."""
-    g = [vsrc(70, 56, 20), small(70, 22, "Synchronous generator"), label(70, 92, "E∠δ", size=14), ln(90, 56, 110, 56), bumps(110, 56, 160, n=4), label(135, 38, "X_s", size=13), ln(160, 56, 210, 56), ln(210, 22, 210, 96, w=2.4),
-         ln(210, 36, 224, 36), ln(224, 36, 240, 24), odot(224, 36, 2), odot(244, 36, 2), ln(246, 36, 300, 36), bumps(300, 36, 350, n=4), ln(350, 36, 406, 36), odot(408, 36, 2), odot(428, 36, 2), ln(428, 36, 412, 24), ln(430, 36, 440, 36), small(325, 16, "Line 1"),
-         ln(210, 80, 300, 80), bumps(300, 80, 350, n=4), ln(350, 80, 440, 80), small(325, 96, "Line 2"), ln(440, 22, 440, 96, w=2.4), *[ln(440, y, 450, y - 9, w=1.2) for y in range(32, 100, 10)], small(458, 46, "Infinite bus", "start"), label(458, 68, "1∠0", size=14, anchor="start")]
+    big = lambda x, y, t, anchor="middle": label(x, y, t, size=14, anchor=anchor)
+    g = [vsrc(34, 74, 20), big(8, 14, "Synchronous generator", "start"), big(34, 110, "E∠δ"), ln(54, 74, 70, 74), bumps(70, 74, 114, n=4), big(92, 54, "X_s"), ln(114, 74, 150, 74), ln(150, 38, 150, 114, w=2.4),
+         ln(150, 52, 164, 52), ln(164, 52, 180, 40), odot(164, 52, 2), odot(184, 52, 2), ln(186, 52, 226, 52), bumps(226, 52, 270, n=4), ln(270, 52, 306, 52), odot(308, 52, 2), odot(328, 52, 2), ln(328, 52, 312, 40), ln(330, 52, 344, 52), big(248, 32, "Line 1"),
+         ln(150, 98, 226, 98), bumps(226, 98, 270, n=4), ln(270, 98, 344, 98), big(248, 116, "Line 2"), ln(344, 38, 344, 114, w=2.4), *[ln(344, y, 354, y - 9, w=1.2) for y in range(48, 118, 10)], big(362, 62, "Infinite bus", "start"), big(362, 86, "1∠0", "start")]
 
-    def swing(x, zero, letter, before, after, first, top, bottom, lt):
-        """delta against time: level before t1, then a dying swing about the level after, the first swing going to one side."""
-        t1 = 44
-        pts = [(x + t1 + k * 1.5, zero - (after + (before - after) * math.cos(2 * math.pi * k / 24) * math.exp(-k / 150))) for k in range(97)]
-        return [label(x - 46, top + 8, letter, size=14), arrowto(x, bottom, x, top), label(x - 12, top + 8, "δ", size=14), arrowto(x, zero, x + 206, zero), small(x + 200, zero + 14, "time"), small(x - 6, zero, "δ = 0", "end"),
-                ln(x, zero - before, x + t1, zero - before, w=1.8), poly(pts), dash(x + t1, zero, x + t1, zero - before), small(x + t1, zero + lt, "t_1")]
-    a, b = 76, 350
-    g += swing(a, 260, "(A)", 45, 78, 1, 128, 272, 14) + swing(b, 225, "(B)", 58, 22, -1, 128, 272, 14)
-    g += swing(a, 330, "(C)", -40, -76, -1, 300, 452, -14) + swing(b, 345, "(D)", -58, -22, 1, 300, 452, -14)
-    save("power-systems/12-stability", "q-gate2015-s2-26", 580, 460, g)
+    def swing(x, zero, letter, before, after, top, bottom, lt):
+        """delta against time: level before t1, then a dying swing about the level after."""
+        t1 = 34
+        pts = [(x + t1 + k * 1.2, zero - (after + (before - after) * math.cos(2 * math.pi * k / 24) * math.exp(-k / 150))) for k in range(91)]
+        return [label(x - 46, top + 6, letter, size=15), arrowto(x, bottom, x, top), label(x - 12, top + 8, "δ", size=15), arrowto(x, zero, x + 158, zero), small(x + 146, zero + (-13 if letter == "(D)" else 15), "time"), label(x - 5, zero, "δ = 0", size=13, anchor="end"),
+                ln(x, zero - before, x + t1, zero - before, w=1.8), poly(pts), dash(x + t1, zero, x + t1, zero - before), label(x + t1, zero + lt, "t_1", size=13)]
+    a, b = 54, 276
+    g += swing(a, 294, "(A)", 45, 84, 150, 306, 15) + swing(b, 252, "(B)", 60, 24, 150, 306, 15)
+    g += swing(a, 366, "(C)", -42, -82, 336, 500, -14) + swing(b, 384, "(D)", -60, -24, 336, 500, -14)
+    save("power-systems/12-stability", "q-gate2015-s2-26", 460, 508, g, dx=10)
 
 
 if __name__ == "__main__":

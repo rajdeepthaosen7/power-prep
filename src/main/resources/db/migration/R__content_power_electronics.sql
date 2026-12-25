@@ -24192,23 +24192,23 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2018-23', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 196">
 <line x1="90.0" y1="160.0" x2="90.0" y2="18.0" stroke="currentColor" stroke-width="1.3"/><polygon points="90.0,18.0 92.4,23.5 87.6,23.5" fill="currentColor"/>
 <line x1="90.0" y1="100.0" x2="504.0" y2="100.0" stroke="currentColor" stroke-width="1.3"/><polygon points="504.0,100.0 498.5,102.4 498.5,97.6" fill="currentColor"/>
-<text x="496.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ωt</text>
-<text x="82.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<text x="82.0" y="22.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">voltage and</text>
-<text x="82.0" y="36.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">current</text>
+<text x="496.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ωt</text>
+<text x="82.0" y="109.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="82.0" y="22.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor">voltage and</text>
+<text x="82.0" y="36.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor">current</text>
 <polyline points="90.0,100.0 93.2,93.1 96.3,86.3 99.5,79.6 102.7,73.2 105.8,67.0 109.0,61.2 112.2,55.8 115.3,51.0 118.5,46.6 121.7,42.8 124.8,39.7 128.0,37.2 131.2,35.4 134.3,34.4 137.5,34.0 140.7,34.4 143.8,35.4 147.0,37.2 150.2,39.7 153.3,42.8 156.5,46.6 159.7,51.0 162.8,55.8 166.0,61.2 169.2,67.0 172.3,73.2 175.5,79.6 178.7,86.3 181.8,93.1 185.0,100.0 188.2,106.9 191.3,113.7 194.5,120.4 197.7,126.8 200.8,133.0 204.0,138.8 207.2,144.2 210.3,149.0 213.5,153.4 216.7,157.2 219.8,160.3 223.0,162.8 226.2,164.6 229.3,165.6 232.5,166.0 235.7,165.6 238.8,164.6 242.0,162.8 245.2,160.3 248.3,157.2 251.5,153.4 254.7,149.0 257.8,144.2 261.0,138.8 264.2,133.0 267.3,126.8 270.5,120.4 273.7,113.7 276.8,106.9 280.0,100.0 283.2,93.1 286.3,86.3 289.5,79.6 292.7,73.2 295.8,67.0 299.0,61.2 302.2,55.8 305.3,51.0 308.5,46.6 311.7,42.8 314.8,39.7 318.0,37.2 321.2,35.4 324.3,34.4 327.5,34.0 330.7,34.4 333.8,35.4 337.0,37.2 340.2,39.7 343.3,42.8 346.5,46.6 349.7,51.0 352.8,55.8 356.0,61.2 359.2,67.0 362.3,73.2 365.5,79.6 368.7,86.3 371.8,93.1 375.0,100.0 378.2,106.9 381.3,113.7 384.5,120.4 387.7,126.8 390.8,133.0 394.0,138.8 397.2,144.2 400.3,149.0 403.5,153.4 406.7,157.2 409.8,160.3 413.0,162.8 416.2,164.6 419.3,165.6 422.5,166.0 425.7,165.6 428.8,164.6 432.0,162.8 435.2,160.3 438.3,157.2 441.5,153.4 444.7,149.0 447.8,144.2 451.0,138.8 454.2,133.0 457.3,126.8 460.5,120.4 463.7,113.7 466.8,106.9 470.0,100.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
 <polyline points="90.0,100.0 105.8,100.0 105.8,74.0 185.0,74.0 185.0,100.0 200.8,100.0 200.8,126.0 280.0,126.0 280.0,100.0 295.8,100.0 295.8,74.0 375.0,74.0 375.0,100.0 390.8,100.0 390.8,126.0 470.0,126.0 470.0,100.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-<text x="165.2" y="26.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="10">m</tspan> sin(ωt)</text>
+<text x="165.2" y="26.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="12">m</tspan> sin(ωt)</text>
 <line x1="105.8" y1="70.0" x2="105.8" y2="130.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="107.8" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30°</text>
+<text x="107.8" y="140.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30°</text>
 <line x1="185.0" y1="100.0" x2="185.0" y2="144.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="179.0" y="154.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<text x="179.0" y="154.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
 <line x1="200.8" y1="100.0" x2="200.8" y2="178.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="200.8" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">210°</text>
-<text x="145.4" y="87.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+<text x="200.8" y="188.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">210°</text>
+<text x="145.4" y="87.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="12">0</tspan></text>
 <line x1="125.4" y1="100.0" x2="125.4" y2="74.0" stroke="currentColor" stroke-width="1.3"/><polygon points="125.4,74.0 127.5,78.6 123.4,78.6" fill="currentColor"/>
 <line x1="125.4" y1="74.0" x2="125.4" y2="100.0" stroke="currentColor" stroke-width="1.3"/><polygon points="125.4,100.0 123.4,95.4 127.5,95.4" fill="currentColor"/>
-<text x="243.1" y="113.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+<text x="243.1" y="113.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="12">0</tspan></text>
 <line x1="223.1" y1="100.0" x2="223.1" y2="126.0" stroke="currentColor" stroke-width="1.3"/><polygon points="223.1,126.0 221.0,121.4 225.1,121.4" fill="currentColor"/>
 <line x1="223.1" y1="126.0" x2="223.1" y2="100.0" stroke="currentColor" stroke-width="1.3"/><polygon points="223.1,100.0 225.1,104.6 221.0,104.6" fill="currentColor"/>
 </svg>

@@ -8,18 +8,18 @@
 <line x1="45.0" y1="98.0" x2="63.0" y2="98.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="48.0" y1="102.0" x2="60.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="51.0" y1="106.0" x2="57.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="36.0" y="74.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">Gn</tspan></text>
+<text x="38.0" y="74.0" font-size="16" text-anchor="end" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">Gn</tspan></text>
 <circle cx="116" cy="60" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 106.65 60 q 4.760000000000001 -9.350000000000001 9.350000000000001 0 t 9.350000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="133.0" y1="60.0" x2="192.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="160.0" y1="28.0" x2="160.0" y2="92.0" stroke="currentColor" stroke-width="2.6"/>
-<text x="160.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bus 1</text>
+<text x="160.0" y="14.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bus 1</text>
 <path d="M 203 34 C 215 35.3, 215 45.7, 203 47.0 C 215 48.3, 215 58.7, 203 60.0 C 215 61.3, 215 71.7, 203 73.0 C 215 74.3, 215 84.7, 203 86.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
 <path d="M 213 34 C 201 35.3, 201 45.7, 213 47.0 C 201 48.3, 201 58.7, 213 60.0 C 201 61.3, 201 71.7, 213 73.0 C 201 74.3, 201 84.7, 213 86.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
 <line x1="184.0" y1="34.0" x2="203.0" y2="34.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="184.0" y1="86.0" x2="203.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="213.0" y1="34.0" x2="232.0" y2="34.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="213.0" y1="86.0" x2="232.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="208.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="208.0" y="14.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan baseline-shift="sub" font-size="13">1</tspan></text>
 <line x1="214.0" y1="60.0" x2="354.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
 <path d="M 363 34 C 375 35.3, 375 45.7, 363 47.0 C 375 48.3, 375 58.7, 363 60.0 C 375 61.3, 375 71.7, 363 73.0 C 375 74.3, 375 84.7, 363 86.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
 <path d="M 373 34 C 361 35.3, 361 45.7, 373 47.0 C 361 48.3, 361 58.7, 373 60.0 C 361 61.3, 361 71.7, 373 73.0 C 361 74.3, 361 84.7, 373 86.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -27,10 +27,10 @@
 <line x1="344.0" y1="86.0" x2="363.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="373.0" y1="34.0" x2="392.0" y2="34.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="373.0" y1="86.0" x2="392.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="368.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<text x="368.0" y="14.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan baseline-shift="sub" font-size="13">2</tspan></text>
 <line x1="384.0" y1="60.0" x2="443.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="416.0" y1="28.0" x2="416.0" y2="92.0" stroke="currentColor" stroke-width="2.6"/>
-<text x="416.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bus 2</text>
+<text x="416.0" y="14.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bus 2</text>
 <circle cx="460" cy="60" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 450.65 60 q 4.760000000000001 -9.350000000000001 9.350000000000001 0 t 9.350000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="498.0" y1="60.0" x2="498.0" y2="47.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="498.0" y1="60.0" x2="488.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
@@ -41,8 +41,8 @@
 <line x1="513.0" y1="98.0" x2="531.0" y2="98.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="516.0" y1="102.0" x2="528.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="519.0" y1="106.0" x2="525.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="540.0" y="74.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">Mn</tspan></text>
-<text x="288.0" y="122.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a)</text>
+<text x="538.0" y="74.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">Mn</tspan></text>
+<text x="288.0" y="122.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a)</text>
 <line x1="90.0" y1="170.0" x2="120.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
 <path d="M 120 170 c 1.0 -9, 9.0 -9, 10.0 0 c 1.0 -9, 9.0 -9, 10.0 0 c 1.0 -9, 9.0 -9, 10.0 0 c 1.0 -9, 9.0 -9, 10.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="160.0" y1="170.0" x2="180.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
@@ -68,12 +68,12 @@
 <path d="M 486 190 C 498 191.0, 498 199.0, 486 200.0 C 498 201.0, 498 209.0, 486 210.0 C 498 211.0, 498 219.0, 486 220.0 C 498 221.0, 498 229.0, 486 230.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
 <line x1="486.0" y1="230.0" x2="486.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="90.0" y1="250.0" x2="486.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="72.0" y="210.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">3X<tspan baseline-shift="sub" font-size="10">Gn</tspan></text>
-<text x="504.0" y="210.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3X<tspan baseline-shift="sub" font-size="10">Mn</tspan></text>
-<text x="288.0" y="272.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b)</text>
-<text x="140.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0G</tspan></text>
-<text x="200.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0T1</tspan></text>
-<text x="282.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0L</tspan></text>
-<text x="342.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0T2</tspan></text>
-<text x="440.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0M</tspan></text>
+<text x="72.0" y="210.0" font-size="16" text-anchor="end" dominant-baseline="middle" fill="currentColor">3X<tspan baseline-shift="sub" font-size="13">Gn</tspan></text>
+<text x="504.0" y="210.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="currentColor">3X<tspan baseline-shift="sub" font-size="13">Mn</tspan></text>
+<text x="288.0" y="272.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b)</text>
+<text x="140.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0G</tspan></text>
+<text x="200.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0T1</tspan></text>
+<text x="282.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0L</tspan></text>
+<text x="342.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0T2</tspan></text>
+<text x="440.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0M</tspan></text>
 </svg>

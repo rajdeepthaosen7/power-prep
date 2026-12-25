@@ -90,13 +90,13 @@ def gate2014_s3_22():
     b, q = opamp(330, 101, w=80, h=76)
     (xi, yi), (xn, yn), (xo, yo) = p["inv"], p["non"], p["out"]
     (ui, vi), (un, vn), (uo, vo) = q["inv"], q["non"], q["out"]
-    g = [a, b, odot(40, yi), label(28, yi, "v_i", size=14, anchor="end"), ln(43.5, yi, xi, yi),
-         ln(xn, yn, 95, yn), ln(95, yn, 95, 196), dot(95, 196), zig(95, 196, 240, 196, n=6, amp=6, lead=0.3), label(168, 214, "R_2", size=14),
-         ln(240, 196, 240, yo), dot(240, yo), zig(95, 196, 95, 250, n=6, amp=6, lead=0.12), label(112, 224, "R_1", size=14, anchor="start"), gnd(95, 250),
+    g = [a, b, odot(40, yi), label(28, yi, "v_i", size=16, anchor="end"), ln(43.5, yi, xi, yi),
+         ln(xn, yn, 95, yn), ln(95, yn, 95, 196), dot(95, 196), zig(95, 196, 240, 196, n=6, amp=6, lead=0.3), label(168, 214, "R_2", size=16),
+         ln(240, 196, 240, yo), dot(240, yo), zig(95, 196, 95, 250, n=6, amp=6, lead=0.12), label(112, 224, "R_1", size=16, anchor="start"), gnd(95, 250),
          ln(xo, yo, un, vn),
-         gnd(236, vi), zig(236, vi, 300, vi, n=6, amp=6, lead=0.16), label(268, vi - 18, "R", size=14), dot(300, vi), ln(300, vi, ui, vi),
-         ln(300, vi, 300, 26), zig(300, 26, 440, 26, n=6, amp=6, lead=0.3), label(370, 9, "R", size=14), ln(440, 26, 440, vo), dot(440, vo),
-         ln(uo, vo, 480, vo), odot(483.5, vo), label(496, 121, "v_o", size=14), odot(483.5, 142), ln(483.5, 145.5, 483.5, 150), gnd(483.5, 150),
+         gnd(236, vi), zig(236, vi, 300, vi, n=6, amp=6, lead=0.16), label(268, vi - 18, "R", size=16), dot(300, vi), ln(300, vi, ui, vi),
+         ln(300, vi, 300, 26), zig(300, 26, 440, 26, n=6, amp=6, lead=0.3), label(370, 9, "R", size=16), ln(440, 26, 440, vo), dot(440, vo),
+         ln(uo, vo, 480, vo), odot(483.5, vo), label(496, 121, "v_o", size=16), odot(483.5, 142), ln(483.5, 145.5, 483.5, 150), gnd(483.5, 150),
          *supplies(130, 120, 80, 76, "+V_sat", "−V_sat"), *supplies(330, 101, 80, 76, "+V_sat", "−V_sat", lead=12)]
     save("q-gate2014s3-22", svg(514, 278, *g))
 

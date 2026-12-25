@@ -30554,81 +30554,83 @@ of the rotor angle $\delta$ shows the transient correctly?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\delta$ starts at a negative value, falls at $t_1$ and oscillates about a more negative value', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\delta$ starts at a negative value, rises at $t_1$ and oscillates about a value near zero', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2015-s2-26', '<svg xmlns="http://www.w3.org/2000/svg" width="580" viewBox="0 0 580 460">
-<circle cx="70" cy="56" r="20" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 59.0 56 q 5.6000000000000005 -11.0 11.0 0 t 11.0 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="70.0" y="22.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Synchronous generator</text>
-<text x="70.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E∠δ</text>
-<line x1="90.0" y1="56.0" x2="110.0" y2="56.0" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 110 56 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="135.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">s</tspan></text>
-<line x1="160.0" y1="56.0" x2="210.0" y2="56.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="210.0" y1="22.0" x2="210.0" y2="96.0" stroke="currentColor" stroke-width="2.4"/>
-<line x1="210.0" y1="36.0" x2="224.0" y2="36.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="224.0" y1="36.0" x2="240.0" y2="24.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="224.0" cy="36.0" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="244.0" cy="36.0" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<line x1="246.0" y1="36.0" x2="300.0" y2="36.0" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 300 36 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="350.0" y1="36.0" x2="406.0" y2="36.0" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="408.0" cy="36.0" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<circle cx="428.0" cy="36.0" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<line x1="428.0" y1="36.0" x2="412.0" y2="24.0" stroke="currentColor" stroke-width="1.5"/>
-<line x1="430.0" y1="36.0" x2="440.0" y2="36.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="325.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 1</text>
-<line x1="210.0" y1="80.0" x2="300.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
-<path d="M 300 80 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0 c 1.2 -9, 11.2 -9, 12.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="350.0" y1="80.0" x2="440.0" y2="80.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="325.0" y="96.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 2</text>
-<line x1="440.0" y1="22.0" x2="440.0" y2="96.0" stroke="currentColor" stroke-width="2.4"/>
-<line x1="440.0" y1="32.0" x2="450.0" y2="23.0" stroke="currentColor" stroke-width="1.2"/>
-<line x1="440.0" y1="42.0" x2="450.0" y2="33.0" stroke="currentColor" stroke-width="1.2"/>
-<line x1="440.0" y1="52.0" x2="450.0" y2="43.0" stroke="currentColor" stroke-width="1.2"/>
-<line x1="440.0" y1="62.0" x2="450.0" y2="53.0" stroke="currentColor" stroke-width="1.2"/>
-<line x1="440.0" y1="72.0" x2="450.0" y2="63.0" stroke="currentColor" stroke-width="1.2"/>
-<line x1="440.0" y1="82.0" x2="450.0" y2="73.0" stroke="currentColor" stroke-width="1.2"/>
-<line x1="440.0" y1="92.0" x2="450.0" y2="83.0" stroke="currentColor" stroke-width="1.2"/>
-<text x="458.0" y="46.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Infinite bus</text>
-<text x="458.0" y="68.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">1∠0</text>
-<text x="30.0" y="136.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(A)</text>
-<line x1="76.0" y1="272.0" x2="76.0" y2="128.0" stroke="currentColor" stroke-width="1.3"/><polygon points="76.0,128.0 78.4,133.5 73.6,133.5" fill="currentColor"/>
-<text x="64.0" y="136.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
-<line x1="76.0" y1="260.0" x2="282.0" y2="260.0" stroke="currentColor" stroke-width="1.3"/><polygon points="282.0,260.0 276.5,262.4 276.5,257.6" fill="currentColor"/>
-<text x="276.0" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time</text>
-<text x="70.0" y="260.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ = 0</text>
-<line x1="76.0" y1="215.0" x2="120.0" y2="215.0" stroke="currentColor" stroke-width="1.8"/>
-<polyline points="120.0,215.0 121.5,213.7 123.0,210.2 124.5,204.9 126.0,198.1 127.5,190.3 129.0,182.0 130.5,173.8 132.0,166.4 133.5,160.0 135.0,155.3 136.5,152.4 138.0,151.5 139.5,152.8 141.0,156.0 142.5,160.9 144.0,167.2 145.5,174.4 147.0,182.0 148.5,189.5 150.0,196.4 151.5,202.3 153.0,206.7 154.5,209.3 156.0,210.1 157.5,209.0 159.0,206.0 160.5,201.5 162.0,195.7 163.5,189.0 165.0,182.0 166.5,175.1 168.0,168.7 169.5,163.3 171.0,159.2 172.5,156.8 174.0,156.0 175.5,157.1 177.0,159.8 178.5,164.0 180.0,169.4 181.5,175.5 183.0,182.0 184.5,188.4 186.0,194.3 187.5,199.3 189.0,203.0 190.5,205.3 192.0,206.0 193.5,205.0 195.0,202.5 196.5,198.6 198.0,193.7 199.5,188.0 201.0,182.0 202.5,176.1 204.0,170.6 205.5,166.0 207.0,162.6 208.5,160.5 210.0,159.9 211.5,160.8 213.0,163.1 214.5,166.7 216.0,171.2 217.5,176.5 219.0,182.0 220.5,187.5 222.0,192.5 223.5,196.7 225.0,199.9 226.5,201.9 228.0,202.4 229.5,201.6 231.0,199.4 232.5,196.2 234.0,191.9 235.5,187.1 237.0,182.0 238.5,177.0 240.0,172.3 241.5,168.4 243.0,165.5 244.5,163.7 246.0,163.2 247.5,163.9 249.0,165.9 250.5,168.9 252.0,172.8 253.5,177.3 255.0,182.0 256.5,186.7 258.0,190.9 259.5,194.6 261.0,197.3 262.5,198.9 264.0,199.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-<line x1="120.0" y1="260.0" x2="120.0" y2="215.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="120.0" y="274.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t<tspan baseline-shift="sub" font-size="9">1</tspan></text>
-<text x="304.0" y="136.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(B)</text>
-<line x1="350.0" y1="272.0" x2="350.0" y2="128.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,128.0 352.4,133.5 347.6,133.5" fill="currentColor"/>
-<text x="338.0" y="136.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
-<line x1="350.0" y1="225.0" x2="556.0" y2="225.0" stroke="currentColor" stroke-width="1.3"/><polygon points="556.0,225.0 550.5,227.4 550.5,222.6" fill="currentColor"/>
-<text x="550.0" y="239.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time</text>
-<text x="344.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ = 0</text>
-<line x1="350.0" y1="167.0" x2="394.0" y2="167.0" stroke="currentColor" stroke-width="1.8"/>
-<polyline points="394.0,167.0 395.5,168.5 397.0,172.2 398.5,178.0 400.0,185.5 401.5,194.0 403.0,203.0 404.5,211.9 406.0,220.1 407.5,227.0 409.0,232.2 410.5,235.3 412.0,236.2 413.5,234.9 415.0,231.4 416.5,226.0 418.0,219.2 419.5,211.3 421.0,203.0 422.5,194.8 424.0,187.2 425.5,180.9 427.0,176.1 428.5,173.2 430.0,172.3 431.5,173.6 433.0,176.8 434.5,181.7 436.0,188.1 437.5,195.3 439.0,203.0 440.5,210.6 442.0,217.5 443.5,223.4 445.0,227.9 446.5,230.5 448.0,231.3 449.5,230.2 451.0,227.2 452.5,222.6 454.0,216.8 455.5,210.1 457.0,203.0 458.5,196.0 460.0,189.6 461.5,184.1 463.0,180.1 464.5,177.6 466.0,176.9 467.5,177.9 469.0,180.7 470.5,184.9 472.0,190.3 473.5,196.5 475.0,203.0 476.5,209.5 478.0,215.4 479.5,220.4 481.0,224.2 482.5,226.5 484.0,227.1 485.5,226.2 487.0,223.6 488.5,219.7 490.0,214.7 491.5,209.0 493.0,203.0 494.5,197.0 496.0,191.6 497.5,186.9 499.0,183.4 500.5,181.3 502.0,180.7 503.5,181.6 505.0,184.0 506.5,187.6 508.0,192.2 509.5,197.4 511.0,203.0 512.5,208.5 514.0,213.6 515.5,217.8 517.0,221.0 518.5,223.0 520.0,223.6 521.5,222.7 523.0,220.6 524.5,217.3 526.0,213.0 527.5,208.1 529.0,203.0 530.5,197.9 532.0,193.3 533.5,189.3 535.0,186.3 536.5,184.5 538.0,184.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-<line x1="394.0" y1="225.0" x2="394.0" y2="167.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="394.0" y="239.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t<tspan baseline-shift="sub" font-size="9">1</tspan></text>
-<text x="30.0" y="308.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(C)</text>
-<line x1="76.0" y1="452.0" x2="76.0" y2="300.0" stroke="currentColor" stroke-width="1.3"/><polygon points="76.0,300.0 78.4,305.5 73.6,305.5" fill="currentColor"/>
-<text x="64.0" y="308.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
-<line x1="76.0" y1="330.0" x2="282.0" y2="330.0" stroke="currentColor" stroke-width="1.3"/><polygon points="282.0,330.0 276.5,332.4 276.5,327.6" fill="currentColor"/>
-<text x="276.0" y="344.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time</text>
-<text x="70.0" y="330.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ = 0</text>
-<line x1="76.0" y1="370.0" x2="120.0" y2="370.0" stroke="currentColor" stroke-width="1.8"/>
-<polyline points="120.0,370.0 121.5,371.5 123.0,375.2 124.5,381.0 126.0,388.5 127.5,397.0 129.0,406.0 130.5,414.9 132.0,423.1 133.5,430.0 135.0,435.2 136.5,438.3 138.0,439.2 139.5,437.9 141.0,434.4 142.5,429.0 144.0,422.2 145.5,414.3 147.0,406.0 148.5,397.8 150.0,390.2 151.5,383.9 153.0,379.1 154.5,376.2 156.0,375.3 157.5,376.6 159.0,379.8 160.5,384.7 162.0,391.1 163.5,398.3 165.0,406.0 166.5,413.6 168.0,420.5 169.5,426.4 171.0,430.9 172.5,433.5 174.0,434.3 175.5,433.2 177.0,430.2 178.5,425.6 180.0,419.8 181.5,413.1 183.0,406.0 184.5,399.0 186.0,392.6 187.5,387.1 189.0,383.1 190.5,380.6 192.0,379.9 193.5,380.9 195.0,383.7 196.5,387.9 198.0,393.3 199.5,399.5 201.0,406.0 202.5,412.5 204.0,418.4 205.5,423.4 207.0,427.2 208.5,429.5 210.0,430.1 211.5,429.2 213.0,426.6 214.5,422.7 216.0,417.7 217.5,412.0 219.0,406.0 220.5,400.0 222.0,394.6 223.5,389.9 225.0,386.4 226.5,384.3 228.0,383.7 229.5,384.6 231.0,387.0 232.5,390.6 234.0,395.2 235.5,400.4 237.0,406.0 238.5,411.5 240.0,416.6 241.5,420.8 243.0,424.0 244.5,426.0 246.0,426.6 247.5,425.7 249.0,423.6 250.5,420.3 252.0,416.0 253.5,411.1 255.0,406.0 256.5,400.9 258.0,396.3 259.5,392.3 261.0,389.3 262.5,387.5 264.0,387.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-<line x1="120.0" y1="330.0" x2="120.0" y2="370.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="120.0" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t<tspan baseline-shift="sub" font-size="9">1</tspan></text>
-<text x="304.0" y="308.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(D)</text>
-<line x1="350.0" y1="452.0" x2="350.0" y2="300.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,300.0 352.4,305.5 347.6,305.5" fill="currentColor"/>
-<text x="338.0" y="308.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
-<line x1="350.0" y1="345.0" x2="556.0" y2="345.0" stroke="currentColor" stroke-width="1.3"/><polygon points="556.0,345.0 550.5,347.4 550.5,342.6" fill="currentColor"/>
-<text x="550.0" y="359.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time</text>
-<text x="344.0" y="345.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ = 0</text>
-<line x1="350.0" y1="403.0" x2="394.0" y2="403.0" stroke="currentColor" stroke-width="1.8"/>
-<polyline points="394.0,403.0 395.5,401.5 397.0,397.8 398.5,392.0 400.0,384.5 401.5,376.0 403.0,367.0 404.5,358.1 406.0,349.9 407.5,343.0 409.0,337.8 410.5,334.7 412.0,333.8 413.5,335.1 415.0,338.6 416.5,344.0 418.0,350.8 419.5,358.7 421.0,367.0 422.5,375.2 424.0,382.8 425.5,389.1 427.0,393.9 428.5,396.8 430.0,397.7 431.5,396.4 433.0,393.2 434.5,388.3 436.0,381.9 437.5,374.7 439.0,367.0 440.5,359.4 442.0,352.5 443.5,346.6 445.0,342.1 446.5,339.5 448.0,338.7 449.5,339.8 451.0,342.8 452.5,347.4 454.0,353.2 455.5,359.9 457.0,367.0 458.5,374.0 460.0,380.4 461.5,385.9 463.0,389.9 464.5,392.4 466.0,393.1 467.5,392.1 469.0,389.3 470.5,385.1 472.0,379.7 473.5,373.5 475.0,367.0 476.5,360.5 478.0,354.6 479.5,349.6 481.0,345.8 482.5,343.5 484.0,342.9 485.5,343.8 487.0,346.4 488.5,350.3 490.0,355.3 491.5,361.0 493.0,367.0 494.5,373.0 496.0,378.4 497.5,383.1 499.0,386.6 500.5,388.7 502.0,389.3 503.5,388.4 505.0,386.0 506.5,382.4 508.0,377.8 509.5,372.6 511.0,367.0 512.5,361.5 514.0,356.4 515.5,352.2 517.0,349.0 518.5,347.0 520.0,346.4 521.5,347.3 523.0,349.4 524.5,352.7 526.0,357.0 527.5,361.9 529.0,367.0 530.5,372.1 532.0,376.7 533.5,380.7 535.0,383.7 536.5,385.5 538.0,386.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-<line x1="394.0" y1="345.0" x2="394.0" y2="403.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
-<text x="394.0" y="331.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2015-s2-26', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 508">
+<g transform="translate(10,0)">
+<circle cx="34" cy="74" r="20" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 23.0 74 q 5.6000000000000005 -11.0 11.0 0 t 11.0 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="8.0" y="14.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">Synchronous generator</text>
+<text x="34.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E∠δ</text>
+<line x1="54.0" y1="74.0" x2="70.0" y2="74.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 70 74 c 1.1 -9, 9.9 -9, 11.0 0 c 1.1 -9, 9.9 -9, 11.0 0 c 1.1 -9, 9.9 -9, 11.0 0 c 1.1 -9, 9.9 -9, 11.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92.0" y="54.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="11">s</tspan></text>
+<line x1="114.0" y1="74.0" x2="150.0" y2="74.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="150.0" y1="38.0" x2="150.0" y2="114.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="150.0" y1="52.0" x2="164.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="164.0" y1="52.0" x2="180.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="164.0" cy="52.0" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="184.0" cy="52.0" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="186.0" y1="52.0" x2="226.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 226 52 c 1.1 -9, 9.9 -9, 11.0 0 c 1.1 -9, 9.9 -9, 11.0 0 c 1.1 -9, 9.9 -9, 11.0 0 c 1.1 -9, 9.9 -9, 11.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="270.0" y1="52.0" x2="306.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="308.0" cy="52.0" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="328.0" cy="52.0" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="328.0" y1="52.0" x2="312.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="330.0" y1="52.0" x2="344.0" y2="52.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="248.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 1</text>
+<line x1="150.0" y1="98.0" x2="226.0" y2="98.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 226 98 c 1.1 -9, 9.9 -9, 11.0 0 c 1.1 -9, 9.9 -9, 11.0 0 c 1.1 -9, 9.9 -9, 11.0 0 c 1.1 -9, 9.9 -9, 11.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="270.0" y1="98.0" x2="344.0" y2="98.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="248.0" y="116.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 2</text>
+<line x1="344.0" y1="38.0" x2="344.0" y2="114.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="344.0" y1="48.0" x2="354.0" y2="39.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="344.0" y1="58.0" x2="354.0" y2="49.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="344.0" y1="68.0" x2="354.0" y2="59.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="344.0" y1="78.0" x2="354.0" y2="69.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="344.0" y1="88.0" x2="354.0" y2="79.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="344.0" y1="98.0" x2="354.0" y2="89.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="344.0" y1="108.0" x2="354.0" y2="99.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="362.0" y="62.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">Infinite bus</text>
+<text x="362.0" y="86.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">1∠0</text>
+<text x="8.0" y="156.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(A)</text>
+<line x1="54.0" y1="306.0" x2="54.0" y2="150.0" stroke="currentColor" stroke-width="1.3"/><polygon points="54.0,150.0 56.4,155.5 51.6,155.5" fill="currentColor"/>
+<text x="42.0" y="158.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
+<line x1="54.0" y1="294.0" x2="212.0" y2="294.0" stroke="currentColor" stroke-width="1.3"/><polygon points="212.0,294.0 206.5,296.4 206.5,291.6" fill="currentColor"/>
+<text x="200.0" y="309.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="49.0" y="294.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ = 0</text>
+<line x1="54.0" y1="249.0" x2="88.0" y2="249.0" stroke="currentColor" stroke-width="1.8"/>
+<polyline points="88.0,249.0 89.2,247.4 90.4,243.3 91.6,237.0 92.8,229.0 94.0,219.8 95.2,210.0 96.4,200.4 97.6,191.5 98.8,184.0 100.0,178.4 101.2,175.0 102.4,174.0 103.6,175.5 104.8,179.2 106.0,185.0 107.2,192.5 108.4,201.0 109.6,210.0 110.8,218.9 112.0,227.1 113.2,234.0 114.4,239.2 115.6,242.3 116.8,243.2 118.0,241.9 119.2,238.4 120.4,233.0 121.6,226.2 122.8,218.3 124.0,210.0 125.2,201.8 126.4,194.2 127.6,187.9 128.8,183.1 130.0,180.2 131.2,179.3 132.4,180.6 133.6,183.8 134.8,188.7 136.0,195.1 137.2,202.3 138.4,210.0 139.6,217.6 140.8,224.5 142.0,230.4 143.2,234.9 144.4,237.5 145.6,238.3 146.8,237.2 148.0,234.2 149.2,229.6 150.4,223.8 151.6,217.1 152.8,210.0 154.0,203.0 155.2,196.6 156.4,191.1 157.6,187.1 158.8,184.6 160.0,183.9 161.2,184.9 162.4,187.7 163.6,191.9 164.8,197.3 166.0,203.5 167.2,210.0 168.4,216.5 169.6,222.4 170.8,227.4 172.0,231.2 173.2,233.5 174.4,234.1 175.6,233.2 176.8,230.6 178.0,226.7 179.2,221.7 180.4,216.0 181.6,210.0 182.8,204.0 184.0,198.6 185.2,193.9 186.4,190.4 187.6,188.3 188.8,187.7 190.0,188.6 191.2,191.0 192.4,194.6 193.6,199.2 194.8,204.4 196.0,210.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="88.0" y1="294.0" x2="88.0" y2="249.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="88.0" y="309.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<text x="230.0" y="156.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(B)</text>
+<line x1="276.0" y1="306.0" x2="276.0" y2="150.0" stroke="currentColor" stroke-width="1.3"/><polygon points="276.0,150.0 278.4,155.5 273.6,155.5" fill="currentColor"/>
+<text x="264.0" y="158.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
+<line x1="276.0" y1="252.0" x2="434.0" y2="252.0" stroke="currentColor" stroke-width="1.3"/><polygon points="434.0,252.0 428.5,254.4 428.5,249.6" fill="currentColor"/>
+<text x="422.0" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="271.0" y="252.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ = 0</text>
+<line x1="276.0" y1="192.0" x2="310.0" y2="192.0" stroke="currentColor" stroke-width="1.8"/>
+<polyline points="310.0,192.0 311.2,193.5 312.4,197.2 313.6,203.0 314.8,210.5 316.0,219.0 317.2,228.0 318.4,236.9 319.6,245.1 320.8,252.0 322.0,257.2 323.2,260.3 324.4,261.2 325.6,259.9 326.8,256.4 328.0,251.0 329.2,244.2 330.4,236.3 331.6,228.0 332.8,219.8 334.0,212.2 335.2,205.9 336.4,201.1 337.6,198.2 338.8,197.3 340.0,198.6 341.2,201.8 342.4,206.7 343.6,213.1 344.8,220.3 346.0,228.0 347.2,235.6 348.4,242.5 349.6,248.4 350.8,252.9 352.0,255.5 353.2,256.3 354.4,255.2 355.6,252.2 356.8,247.6 358.0,241.8 359.2,235.1 360.4,228.0 361.6,221.0 362.8,214.6 364.0,209.1 365.2,205.1 366.4,202.6 367.6,201.9 368.8,202.9 370.0,205.7 371.2,209.9 372.4,215.3 373.6,221.5 374.8,228.0 376.0,234.5 377.2,240.4 378.4,245.4 379.6,249.2 380.8,251.5 382.0,252.1 383.2,251.2 384.4,248.6 385.6,244.7 386.8,239.7 388.0,234.0 389.2,228.0 390.4,222.0 391.6,216.6 392.8,211.9 394.0,208.4 395.2,206.3 396.4,205.7 397.6,206.6 398.8,209.0 400.0,212.6 401.2,217.2 402.4,222.4 403.6,228.0 404.8,233.5 406.0,238.6 407.2,242.8 408.4,246.0 409.6,248.0 410.8,248.6 412.0,247.7 413.2,245.6 414.4,242.3 415.6,238.0 416.8,233.1 418.0,228.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="310.0" y1="252.0" x2="310.0" y2="192.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="310.0" y="267.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<text x="8.0" y="342.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(C)</text>
+<line x1="54.0" y1="500.0" x2="54.0" y2="336.0" stroke="currentColor" stroke-width="1.3"/><polygon points="54.0,336.0 56.4,341.5 51.6,341.5" fill="currentColor"/>
+<text x="42.0" y="344.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
+<line x1="54.0" y1="366.0" x2="212.0" y2="366.0" stroke="currentColor" stroke-width="1.3"/><polygon points="212.0,366.0 206.5,368.4 206.5,363.6" fill="currentColor"/>
+<text x="200.0" y="381.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="49.0" y="366.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ = 0</text>
+<line x1="54.0" y1="408.0" x2="88.0" y2="408.0" stroke="currentColor" stroke-width="1.8"/>
+<polyline points="88.0,408.0 89.2,409.6 90.4,413.8 91.6,420.3 92.8,428.5 94.0,438.0 95.2,448.0 96.4,457.9 97.6,467.0 98.8,474.6 100.0,480.4 101.2,483.9 102.4,484.9 103.6,483.4 104.8,479.6 106.0,473.6 107.2,466.0 108.4,457.2 109.6,448.0 110.8,438.9 112.0,430.5 113.2,423.4 114.4,418.1 115.6,414.9 116.8,413.9 118.0,415.3 119.2,418.9 120.4,424.4 121.6,431.4 122.8,439.5 124.0,448.0 125.2,456.4 126.4,464.2 127.6,470.7 128.8,475.6 130.0,478.6 131.2,479.5 132.4,478.2 133.6,474.9 134.8,469.8 136.0,463.3 137.2,455.9 138.4,448.0 139.6,440.2 140.8,433.1 142.0,427.0 143.2,422.5 144.4,419.8 145.6,419.0 146.8,420.1 148.0,423.2 149.2,427.9 150.4,433.9 151.6,440.7 152.8,448.0 154.0,455.2 155.2,461.8 156.4,467.3 157.6,471.5 158.8,474.1 160.0,474.8 161.2,473.7 162.4,470.9 163.6,466.6 164.8,461.1 166.0,454.7 167.2,448.0 168.4,441.4 169.6,435.3 170.8,430.1 172.0,426.3 173.2,423.9 174.4,423.2 175.6,424.3 176.8,426.8 178.0,430.8 179.2,435.9 180.4,441.8 181.6,448.0 182.8,454.1 184.0,459.7 185.2,464.5 186.4,468.1 187.6,470.2 188.8,470.8 190.0,469.9 191.2,467.5 192.4,463.8 193.6,459.1 194.8,453.7 196.0,448.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="88.0" y1="366.0" x2="88.0" y2="408.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="88.0" y="352.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<text x="230.0" y="342.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(D)</text>
+<line x1="276.0" y1="500.0" x2="276.0" y2="336.0" stroke="currentColor" stroke-width="1.3"/><polygon points="276.0,336.0 278.4,341.5 273.6,341.5" fill="currentColor"/>
+<text x="264.0" y="344.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
+<line x1="276.0" y1="384.0" x2="434.0" y2="384.0" stroke="currentColor" stroke-width="1.3"/><polygon points="434.0,384.0 428.5,386.4 428.5,381.6" fill="currentColor"/>
+<text x="422.0" y="371.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">time</text>
+<text x="271.0" y="384.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ = 0</text>
+<line x1="276.0" y1="444.0" x2="310.0" y2="444.0" stroke="currentColor" stroke-width="1.8"/>
+<polyline points="310.0,444.0 311.2,442.5 312.4,438.8 313.6,433.0 314.8,425.5 316.0,417.0 317.2,408.0 318.4,399.1 319.6,390.9 320.8,384.0 322.0,378.8 323.2,375.7 324.4,374.8 325.6,376.1 326.8,379.6 328.0,385.0 329.2,391.8 330.4,399.7 331.6,408.0 332.8,416.2 334.0,423.8 335.2,430.1 336.4,434.9 337.6,437.8 338.8,438.7 340.0,437.4 341.2,434.2 342.4,429.3 343.6,422.9 344.8,415.7 346.0,408.0 347.2,400.4 348.4,393.5 349.6,387.6 350.8,383.1 352.0,380.5 353.2,379.7 354.4,380.8 355.6,383.8 356.8,388.4 358.0,394.2 359.2,400.9 360.4,408.0 361.6,415.0 362.8,421.4 364.0,426.9 365.2,430.9 366.4,433.4 367.6,434.1 368.8,433.1 370.0,430.3 371.2,426.1 372.4,420.7 373.6,414.5 374.8,408.0 376.0,401.5 377.2,395.6 378.4,390.6 379.6,386.8 380.8,384.5 382.0,383.9 383.2,384.8 384.4,387.4 385.6,391.3 386.8,396.3 388.0,402.0 389.2,408.0 390.4,414.0 391.6,419.4 392.8,424.1 394.0,427.6 395.2,429.7 396.4,430.3 397.6,429.4 398.8,427.0 400.0,423.4 401.2,418.8 402.4,413.6 403.6,408.0 404.8,402.5 406.0,397.4 407.2,393.2 408.4,390.0 409.6,388.0 410.8,387.4 412.0,388.3 413.2,390.4 414.4,393.7 415.6,398.0 416.8,402.9 418.0,408.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="310.0" y1="384.0" x2="310.0" y2="444.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="310.0" y="370.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+</g>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
@@ -31701,18 +31703,18 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
 <line x1="45.0" y1="98.0" x2="63.0" y2="98.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="48.0" y1="102.0" x2="60.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="51.0" y1="106.0" x2="57.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="36.0" y="74.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">Gn</tspan></text>
+<text x="38.0" y="74.0" font-size="16" text-anchor="end" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">Gn</tspan></text>
 <circle cx="116" cy="60" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 106.65 60 q 4.760000000000001 -9.350000000000001 9.350000000000001 0 t 9.350000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="133.0" y1="60.0" x2="192.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="160.0" y1="28.0" x2="160.0" y2="92.0" stroke="currentColor" stroke-width="2.6"/>
-<text x="160.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bus 1</text>
+<text x="160.0" y="14.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bus 1</text>
 <path d="M 203 34 C 215 35.3, 215 45.7, 203 47.0 C 215 48.3, 215 58.7, 203 60.0 C 215 61.3, 215 71.7, 203 73.0 C 215 74.3, 215 84.7, 203 86.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
 <path d="M 213 34 C 201 35.3, 201 45.7, 213 47.0 C 201 48.3, 201 58.7, 213 60.0 C 201 61.3, 201 71.7, 213 73.0 C 201 74.3, 201 84.7, 213 86.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
 <line x1="184.0" y1="34.0" x2="203.0" y2="34.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="184.0" y1="86.0" x2="203.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="213.0" y1="34.0" x2="232.0" y2="34.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="213.0" y1="86.0" x2="232.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="208.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+<text x="208.0" y="14.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan baseline-shift="sub" font-size="13">1</tspan></text>
 <line x1="214.0" y1="60.0" x2="354.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
 <path d="M 363 34 C 375 35.3, 375 45.7, 363 47.0 C 375 48.3, 375 58.7, 363 60.0 C 375 61.3, 375 71.7, 363 73.0 C 375 74.3, 375 84.7, 363 86.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
 <path d="M 373 34 C 361 35.3, 361 45.7, 373 47.0 C 361 48.3, 361 58.7, 373 60.0 C 361 61.3, 361 71.7, 373 73.0 C 361 74.3, 361 84.7, 373 86.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -31720,10 +31722,10 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
 <line x1="344.0" y1="86.0" x2="363.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="373.0" y1="34.0" x2="392.0" y2="34.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="373.0" y1="86.0" x2="392.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="368.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+<text x="368.0" y="14.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T<tspan baseline-shift="sub" font-size="13">2</tspan></text>
 <line x1="384.0" y1="60.0" x2="443.0" y2="60.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="416.0" y1="28.0" x2="416.0" y2="92.0" stroke="currentColor" stroke-width="2.6"/>
-<text x="416.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bus 2</text>
+<text x="416.0" y="14.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Bus 2</text>
 <circle cx="460" cy="60" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 450.65 60 q 4.760000000000001 -9.350000000000001 9.350000000000001 0 t 9.350000000000001 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="498.0" y1="60.0" x2="498.0" y2="47.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="498.0" y1="60.0" x2="488.0" y2="68.0" stroke="currentColor" stroke-width="1.5"/>
@@ -31734,8 +31736,8 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
 <line x1="513.0" y1="98.0" x2="531.0" y2="98.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="516.0" y1="102.0" x2="528.0" y2="102.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="519.0" y1="106.0" x2="525.0" y2="106.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="540.0" y="74.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">Mn</tspan></text>
-<text x="288.0" y="122.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a)</text>
+<text x="538.0" y="74.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">Mn</tspan></text>
+<text x="288.0" y="122.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(a)</text>
 <line x1="90.0" y1="170.0" x2="120.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
 <path d="M 120 170 c 1.0 -9, 9.0 -9, 10.0 0 c 1.0 -9, 9.0 -9, 10.0 0 c 1.0 -9, 9.0 -9, 10.0 0 c 1.0 -9, 9.0 -9, 10.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="160.0" y1="170.0" x2="180.0" y2="170.0" stroke="currentColor" stroke-width="1.5"/>
@@ -31761,14 +31763,14 @@ The transformers $T_1$ and $T_2$ are connected as (each written left winding fir
 <path d="M 486 190 C 498 191.0, 498 199.0, 486 200.0 C 498 201.0, 498 209.0, 486 210.0 C 498 211.0, 498 219.0, 486 220.0 C 498 221.0, 498 229.0, 486 230.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
 <line x1="486.0" y1="230.0" x2="486.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="90.0" y1="250.0" x2="486.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="72.0" y="210.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">3X<tspan baseline-shift="sub" font-size="10">Gn</tspan></text>
-<text x="504.0" y="210.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3X<tspan baseline-shift="sub" font-size="10">Mn</tspan></text>
-<text x="288.0" y="272.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b)</text>
-<text x="140.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0G</tspan></text>
-<text x="200.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0T1</tspan></text>
-<text x="282.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0L</tspan></text>
-<text x="342.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0T2</tspan></text>
-<text x="440.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="10">0M</tspan></text>
+<text x="72.0" y="210.0" font-size="16" text-anchor="end" dominant-baseline="middle" fill="currentColor">3X<tspan baseline-shift="sub" font-size="13">Gn</tspan></text>
+<text x="504.0" y="210.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="currentColor">3X<tspan baseline-shift="sub" font-size="13">Mn</tspan></text>
+<text x="288.0" y="272.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(b)</text>
+<text x="140.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0G</tspan></text>
+<text x="200.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0T1</tspan></text>
+<text x="282.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0L</tspan></text>
+<text x="342.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0T2</tspan></text>
+<text x="440.0" y="148.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">X<tspan baseline-shift="sub" font-size="13">0M</tspan></text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
@@ -33159,55 +33161,55 @@ bus 2, B$_7$ at bus 3) to bus 3, which has an R-L load (B$_8$).)
 <circle cx="34" cy="96" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M 24.1 96 q 5.040000000000001 -9.9 9.9 0 t 9.9 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
 <line x1="52.0" y1="96.0" x2="70.5" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
 <rect x="70.5" y="90.5" width="11.0" height="11.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="76.0" y="79.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="10">9</tspan></text>
+<text x="76.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="13">9</tspan></text>
 <line x1="81.5" y1="96.0" x2="104.0" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="104.0" y1="46.0" x2="104.0" y2="146.0" stroke="currentColor" stroke-width="3"/>
-<circle cx="104" cy="26" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="104.0" y="27.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<circle cx="104" cy="26" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="104.0" y="27.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
 <line x1="104.0" y1="70.0" x2="126.5" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
 <rect x="126.5" y="64.5" width="11.0" height="11.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="132.0" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="10">1</tspan></text>
+<text x="132.0" y="49.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="13">1</tspan></text>
 <line x1="137.5" y1="70.0" x2="246.5" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
 <rect x="246.5" y="64.5" width="11.0" height="11.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="252.0" y="53.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="10">3</tspan></text>
+<text x="252.0" y="49.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="13">3</tspan></text>
 <line x1="257.5" y1="70.0" x2="280.0" y2="70.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="192.0" y="56.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 1</text>
+<text x="192.0" y="56.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 1</text>
 <line x1="104.0" y1="122.0" x2="126.5" y2="122.0" stroke="currentColor" stroke-width="1.5"/>
 <rect x="126.5" y="116.5" width="11.0" height="11.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="132.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="10">2</tspan></text>
+<text x="132.0" y="101.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="13">2</tspan></text>
 <line x1="137.5" y1="122.0" x2="246.5" y2="122.0" stroke="currentColor" stroke-width="1.5"/>
 <rect x="246.5" y="116.5" width="11.0" height="11.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="252.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="10">4</tspan></text>
+<text x="252.0" y="101.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="13">4</tspan></text>
 <line x1="257.5" y1="122.0" x2="280.0" y2="122.0" stroke="currentColor" stroke-width="1.5"/>
-<text x="192.0" y="137.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 2</text>
+<text x="192.0" y="137.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 2</text>
 <line x1="280.0" y1="46.0" x2="280.0" y2="186.0" stroke="currentColor" stroke-width="3"/>
-<circle cx="280" cy="26" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="280.0" y="27.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<circle cx="280" cy="26" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="280.0" y="27.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
 <line x1="280.0" y1="96.0" x2="302.5" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
 <rect x="302.5" y="90.5" width="11.0" height="11.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="308.0" y="79.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="10">5</tspan></text>
+<text x="308.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="13">5</tspan></text>
 <line x1="313.5" y1="96.0" x2="426.5" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
 <rect x="426.5" y="90.5" width="11.0" height="11.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="432.0" y="79.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="10">7</tspan></text>
-<text x="370.0" y="82.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 3</text>
+<text x="432.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="13">7</tspan></text>
+<text x="370.0" y="82.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Line 3</text>
 <line x1="437.5" y1="96.0" x2="460.0" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
 <line x1="460.0" y1="70.0" x2="460.0" y2="122.0" stroke="currentColor" stroke-width="3"/>
-<circle cx="460" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="460.0" y="51.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<circle cx="460" cy="50" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="460.0" y="51.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
 <line x1="460.0" y1="96.0" x2="478.5" y2="96.0" stroke="currentColor" stroke-width="1.5"/>
 <rect x="478.5" y="90.5" width="11.0" height="11.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="484.0" y="79.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="10">8</tspan></text>
+<text x="484.0" y="75.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="13">8</tspan></text>
 <line x1="489.5" y1="96.0" x2="512.0" y2="96.0" stroke="currentColor" stroke-width="3"/>
 <line x1="512.0" y1="95.0" x2="512.0" y2="130.0" stroke="currentColor" stroke-width="3"/><polygon points="512.0,130.0 507.5,120.0 516.5,120.0" fill="currentColor"/>
-<text x="522.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R-L</text>
-<text x="522.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="522.0" y="114.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R-L</text>
+<text x="522.0" y="130.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
 <line x1="280.0" y1="164.0" x2="302.5" y2="164.0" stroke="currentColor" stroke-width="1.5"/>
 <rect x="302.5" y="158.5" width="11.0" height="11.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="308.0" y="147.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="10">6</tspan></text>
+<text x="308.0" y="143.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B<tspan baseline-shift="sub" font-size="13">6</tspan></text>
 <line x1="313.5" y1="164.0" x2="336.0" y2="164.0" stroke="currentColor" stroke-width="3"/>
 <line x1="336.0" y1="163.0" x2="336.0" y2="198.0" stroke="currentColor" stroke-width="3"/><polygon points="336.0,198.0 331.5,188.0 340.5,188.0" fill="currentColor"/>
-<text x="346.0" y="182.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R-L</text>
-<text x="346.0" y="198.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="346.0" y="182.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R-L</text>
+<text x="346.0" y="198.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
