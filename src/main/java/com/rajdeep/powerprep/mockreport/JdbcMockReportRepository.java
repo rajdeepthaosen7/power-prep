@@ -49,4 +49,20 @@ class JdbcMockReportRepository implements MockReportRepository {
                 ORDER BY ta.id, s.sort_order, c.sort_order, t.sort_order""")
             .param("uid", userId).query(Rows.of(TopicRow.class)).list();
     }
+
+    @Override
+    public List<CommentRow> comments(long userId) {
+        return jdbc.sql("""
+                SELECT ta.id AS try_id, ta.style, q.id AS question_id, q.num,
+                       (SELECT count(*) FROM test_question x WHERE x.test_id = tq.test_id AND x.position <= tq.position)::int AS question_no,
+                       coalesce(c.part, s.name) AS subject, c.name AS chapter, t.name AS topic, co.comment, q.stem_md,
+                       q.answer_type, q.nat_min, q.nat_max, a.chosen_labels AS chosen, a.nat_value, a.is_correct AS correct, a.self_mark
+                FROM test_comment co JOIN test_attempt ta ON ta.id = co.test_attempt_id
+                JOIN test_question tq ON tq.test_id = ta.test_id AND tq.question_id = co.question_id
+                JOIN question q ON q.id = co.question_id JOIN subject s ON s.id = q.subject_id
+                LEFT JOIN topic t ON t.id = q.topic_id LEFT JOIN chapter c ON c.id = t.chapter_id
+                LEFT JOIN attempt a ON a.test_attempt_id = ta.id AND a.question_id = q.id
+                WHERE ta.user_id = :uid ORDER BY ta.started_at DESC, ta.id DESC, tq.position""")
+            .param("uid", userId).query(Rows.of(CommentRow.class)).list();
+    }
 }

@@ -159,7 +159,7 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-mock-repor
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-nabard-page', COALESCE(NULL, now()), 'A page for the NABARD Grade A (Electrical) exam')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
-INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-report-a-problem', COALESCE(NULL, now()), 'Report a problem on any question, and see where a mock question is from')
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-report-a-problem', COALESCE(NULL, now()), 'Mock questions: report a problem, add your comment, see the source')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-12-8085-and-revision-round', 1, 'The 8085 microprocessor now has its own chapter in Study, with notes, figures and 28 past questions.'),
@@ -348,9 +348,9 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-25-nabard-page', 1, 'Dates, which marks count, and the electrical syllabus with links to the chapters you already have.'),
   ('2026-12-25-nabard-page', 2, 'A to-do list you can tick. Ticks are saved on your study board under NABARD, and you can add your own lines.'),
   ('2026-12-25-nabard-page', 3, 'It also lists what the portal does not have yet, such as farming, the economy and lighting design.'),
-  ('2026-12-25-report-a-problem', 1, 'When a question looks broken, tap "Report a problem" under it. A comment is optional. In a mock, the clock and your answers stay as they are.'),
-  ('2026-12-25-report-a-problem', 2, 'Everything you report is kept in one list, with what is still to fix and what is fixed.'),
-  ('2026-12-25-report-a-problem', 3, 'Every mock question has an i button at the top right. Hover on it, or tap it on a phone, to see the paper it came from, without the marks.');
+  ('2026-12-25-report-a-problem', 1, 'When a question looks broken, tap "Report a problem" under it. A comment is optional. Everything you report is in one list, with what is fixed.'),
+  ('2026-12-25-report-a-problem', 2, 'Every mock question has an i button at the top right. Hover on it, or tap it on a phone, to see the paper it came from, without the marks.'),
+  ('2026-12-25-report-a-problem', 3, 'In a mock, "Add comment" keeps what you knew, like which options were out. You see it again in the result, and Claude reads it on the mock report. The clock and your answers stay as they are.');
 INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-12-8085-and-revision-round', 1, 'chapter', 'Ch 1. The 8085 microprocessor', '8085 Microprocessor', '/study/8085-microprocessor/c/the-8085'),
   ('2026-12-12-8085-and-revision-round', 2, 'page', 'Crash course, Revision round', '', '/crash'),
@@ -677,5 +677,6 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-25-nabard-page', 1, 'page', 'NABARD exam', '', '/exams/nabard'),
   ('2026-12-25-nabard-page', 2, 'pr', 'Site PR #59', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/59'),
   ('2026-12-25-report-a-problem', 1, 'page', 'Reported questions', '', '/reports'),
-  ('2026-12-25-report-a-problem', 2, 'pr', 'Content PR #141', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/141'),
-  ('2026-12-25-report-a-problem', 3, 'pr', 'Site PR #71', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/71');
+  ('2026-12-25-report-a-problem', 2, 'page', 'Mock report', '', '/mock-report'),
+  ('2026-12-25-report-a-problem', 3, 'pr', 'Content PR #141', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/141'),
+  ('2026-12-25-report-a-problem', 4, 'pr', 'Site PR #71', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/71');

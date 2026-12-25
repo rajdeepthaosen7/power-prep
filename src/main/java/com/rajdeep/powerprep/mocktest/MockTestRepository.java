@@ -33,6 +33,8 @@ public interface MockTestRepository {
 
     record AnsweredRow(int questionId, String chosenLabels, java.math.BigDecimal natValue, boolean correct, String selfMark) {}
 
+    /** The user's comments on questions of this attempt, by question id. */
+    void saveComments(long attemptId, Map<Integer, String> comments);
     void saveScore(long attemptId, TestScore score, Long timeMs);
     List<TestResult.QuestionRow> resultQuestions(long attemptId, int testId);
     List<TestResult.HistoryEntry> history(long userId, int testId);
