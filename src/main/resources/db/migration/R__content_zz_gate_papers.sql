@@ -444,21 +444,53 @@ that tends
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The selection of size of conductors for a distributor in a distribution system is governed by', 'The selection of size of conductors for a distributor in a distribution system is governed by
-', '**Idea used:** consumers on a distributor need voltage within limits (about ±6%).
+', '**Answer: (D) voltage drop.**
 
-1. A distributor is tapped all along its length, so its size is set by the **voltage drop**.
-2. (A feeder, which has no tappings, is sized by current capacity, i.e. temperature rise.)
+### The idea
+Let us build it from the consumer''s side.
 
-**Answer: (D).**
+A **distributor** is the line in your street, with houses tapped off all along it. The current starts large at the feeding end and becomes smaller after each house, because each house takes its share.
+
+![The feeder has no taps. The distributor feeds house after house.](fig:sol-gate1992-q1-23)
+
+Every section of wire has a small resistance, and each section drops a little voltage ($I \times R$). These drops **add up** along the way. So the last house gets the lowest voltage.
+
+**A small example.** A 230 V distributor has a total drop of 20 V up to the last house. That house gets 210 V. Its fan runs slowly and its tube light may not start. The rule is that every consumer must get within ±6% of 230 V, so not less than about 216 V. The engineer must cut the drop from 20 V to under 14 V. The way to do it is a thicker conductor, because $R = \dfrac{\rho l}{a}$ and a larger area $a$ gives a smaller $R$.
+
+So the **size** (the area $a$) is decided by the allowed **voltage drop**. Option **(D)**.
+
+### Why not the others
+- **(B) temperature rise:** this decides the size of a **feeder**, which carries a large, constant current with no consumers on the way. For a distributor the voltage limit is usually reached before the heating limit. This is the trap.
+- **(A) corona loss** and **(C) radio interference:** both come from a strong electric field around high-voltage conductors. A 400/230 V line has no such problem.
+
+```remember
+Ask yourself "is anybody connected along the way?" Yes: distributor, voltage drop. No: feeder, current-carrying capacity.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q1.23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The selection of size of conductors for a distributor in a distribution system is governed by'), stem_md = 'The selection of size of conductors for a distributor in a distribution system is governed by
-', solution_md = '**Idea used:** consumers on a distributor need voltage within limits (about ±6%).
+', solution_md = '**Answer: (D) voltage drop.**
 
-1. A distributor is tapped all along its length, so its size is set by the **voltage drop**.
-2. (A feeder, which has no tappings, is sized by current capacity, i.e. temperature rise.)
+### The idea
+Let us build it from the consumer''s side.
 
-**Answer: (D).**
+A **distributor** is the line in your street, with houses tapped off all along it. The current starts large at the feeding end and becomes smaller after each house, because each house takes its share.
+
+![The feeder has no taps. The distributor feeds house after house.](fig:sol-gate1992-q1-23)
+
+Every section of wire has a small resistance, and each section drops a little voltage ($I \times R$). These drops **add up** along the way. So the last house gets the lowest voltage.
+
+**A small example.** A 230 V distributor has a total drop of 20 V up to the last house. That house gets 210 V. Its fan runs slowly and its tube light may not start. The rule is that every consumer must get within ±6% of 230 V, so not less than about 216 V. The engineer must cut the drop from 20 V to under 14 V. The way to do it is a thicker conductor, because $R = \dfrac{\rho l}{a}$ and a larger area $a$ gives a smaller $R$.
+
+So the **size** (the area $a$) is decided by the allowed **voltage drop**. Option **(D)**.
+
+### Why not the others
+- **(B) temperature rise:** this decides the size of a **feeder**, which carries a large, constant current with no consumers on the way. For a distributor the voltage limit is usually reached before the heating limit. This is the trap.
+- **(A) corona loss** and **(C) radio interference:** both come from a strong electric field around high-voltage conductors. A 400/230 V line has no such problem.
+
+```remember
+Ask yourself "is anybody connected along the way?" Yes: distributor, voltage drop. No: feeder, current-carrying capacity.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q1.23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.23', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -468,6 +500,31 @@ that tends
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'radio interference', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'voltage drop', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1992-q1-23', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 240">
+<rect x="10.0" y="70.0" width="90.0" height="50.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="55.0" y="88.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">substation</text>
+<text x="55.0" y="102.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">11 kV / 400 V</text>
+<line x1="100.0" y1="95.0" x2="240.0" y2="95.0" stroke="#e5484d" stroke-width="3.5"/>
+<text x="170.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">feeder: no taps</text>
+<text x="170.0" y="114.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">same current all along</text>
+<circle cx="240.0" cy="95.0" r="5" fill="currentColor"/>
+<line x1="240.0" y1="95.0" x2="520.0" y2="95.0" stroke="#2f6bff" stroke-width="2.6"/>
+<text x="380.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">distributor: taps all along</text>
+<line x1="270.0" y1="95.0" x2="270.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="260.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<line x1="320.0" y1="95.0" x2="320.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="310.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<line x1="370.0" y1="95.0" x2="370.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="360.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<line x1="420.0" y1="95.0" x2="420.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="410.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<line x1="470.0" y1="95.0" x2="470.0" y2="140.0" stroke="#1f9d55" stroke-width="1.4"/>
+<rect x="460.0" y="140.0" width="20.0" height="18.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="395.0" y="180.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">service mains into each house</text>
+<text x="380.0" y="210.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feeder: sized for current (heating)</text>
+<text x="380.0" y="225.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">distributor: sized for voltage drop at the far end</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q1.24';
   IF qid IS NULL THEN
@@ -482,23 +539,69 @@ that tends
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A Buchholz relay is used for', 'A Buchholz relay is used for
-', '**Idea used:** the Buchholz relay works on the gas made when oil breaks down inside the tank.
+', '**Answer: (A) protection of a transformer against all internal faults.**
 
-1. Only faults **inside** the transformer (winding faults, core faults, oil loss) make gas, so it cannot see external faults.
+### The idea
+A large transformer sits in a tank filled with oil. The oil insulates and cools. If something goes wrong **inside** the tank, for example a short between two turns, a bad joint or a hot spot in the core, the place becomes very hot. The hot oil breaks down and gives off **gas**. Gas is lighter than oil, so it bubbles up.
 
-**Answer: (A).**
+The **Buchholz relay** uses this. It is a small chamber fitted in the pipe between the tank and the conservator (the small oil drum on top). All gas that rises must pass through it.
 
-**JM APGCL 2023 Q41** asks the same question with option (D) "protection of AC generator"; the answer is still (A).
+![The Buchholz relay sits in the pipe between the main tank and the conservator](fig:sol-gate1992-q1-24)
+
+### How it works
+1. **Small, slow fault:** gas collects slowly at the top of the relay. The oil level in it falls, the upper float sinks and closes a contact. This rings an **alarm**.
+2. **Serious fault:** a lot of gas forms at once and pushes a rush of oil towards the conservator. The oil hits a flap (lower float), which closes the **trip** contact. The transformer is switched off.
+3. **Oil leak:** if the oil level falls too far, the floats drop as well.
+
+It can notice a fault between turns that is far too small for a differential relay to see. That is its special strength.
+
+### This question, option by option
+- **(A) internal faults:** these make gas inside the tank, so the relay sees them. Correct.
+- **(B), (C) external faults:** a short circuit on the line outside makes no gas in the tank. The relay cannot see it. An overcurrent relay does that work.
+- **(D) induction motors:** a motor has no oil tank and no conservator.
+
+```watchout
+"All internal faults" is a little generous. The relay works only for **oil-immersed** transformers with a conservator, and only for faults below the oil level. Of the four options (A) is still the right one, and it is the answer APSC used too.
+```
+
+```remember
+Buchholz = gas in oil = inside faults only. Upper float: alarm. Lower float: trip. Used on transformers of about 500 kVA and above.
+```
+
+**Asked before (APSC):** Junior Manager APGCL 2023 Q41.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1992-q1.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A Buchholz relay is used for'), stem_md = 'A Buchholz relay is used for
-', solution_md = '**Idea used:** the Buchholz relay works on the gas made when oil breaks down inside the tank.
+', solution_md = '**Answer: (A) protection of a transformer against all internal faults.**
 
-1. Only faults **inside** the transformer (winding faults, core faults, oil loss) make gas, so it cannot see external faults.
+### The idea
+A large transformer sits in a tank filled with oil. The oil insulates and cools. If something goes wrong **inside** the tank, for example a short between two turns, a bad joint or a hot spot in the core, the place becomes very hot. The hot oil breaks down and gives off **gas**. Gas is lighter than oil, so it bubbles up.
 
-**Answer: (A).**
+The **Buchholz relay** uses this. It is a small chamber fitted in the pipe between the tank and the conservator (the small oil drum on top). All gas that rises must pass through it.
 
-**JM APGCL 2023 Q41** asks the same question with option (D) "protection of AC generator"; the answer is still (A).
+![The Buchholz relay sits in the pipe between the main tank and the conservator](fig:sol-gate1992-q1-24)
+
+### How it works
+1. **Small, slow fault:** gas collects slowly at the top of the relay. The oil level in it falls, the upper float sinks and closes a contact. This rings an **alarm**.
+2. **Serious fault:** a lot of gas forms at once and pushes a rush of oil towards the conservator. The oil hits a flap (lower float), which closes the **trip** contact. The transformer is switched off.
+3. **Oil leak:** if the oil level falls too far, the floats drop as well.
+
+It can notice a fault between turns that is far too small for a differential relay to see. That is its special strength.
+
+### This question, option by option
+- **(A) internal faults:** these make gas inside the tank, so the relay sees them. Correct.
+- **(B), (C) external faults:** a short circuit on the line outside makes no gas in the tank. The relay cannot see it. An overcurrent relay does that work.
+- **(D) induction motors:** a motor has no oil tank and no conservator.
+
+```watchout
+"All internal faults" is a little generous. The relay works only for **oil-immersed** transformers with a conservator, and only for faults below the oil level. Of the four options (A) is still the right one, and it is the answer APSC used too.
+```
+
+```remember
+Buchholz = gas in oil = inside faults only. Upper float: alarm. Lower float: trip. Used on transformers of about 500 kVA and above.
+```
+
+**Asked before (APSC):** Junior Manager APGCL 2023 Q41.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1992-q1.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1992'), '1.24', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -509,6 +612,36 @@ that tends
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'protection of a transformer against both internal and external faults', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'protection of induction motors', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1992-q1-24', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 300">
+<rect x="30.0" y="100.0" width="190.0" height="170.0" rx="0" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="32.0" y="122.0" width="186.0" height="146.0" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="125.0" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">main tank (full of oil)</text>
+<path d="M 85.0 160.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 165.0 160.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 " stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="125.0" y="290.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">windings</text>
+<polyline points="220.0,112.0 300.0,100.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="220.0,128.0 300.0,116.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="400.0,86.0 470.0,76.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="400.0,102.0 470.0,92.0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<rect x="300.0" y="60.0" width="100.0" height="90.0" rx="0" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<rect x="302.0" y="84.0" width="96.0" height="64.0" rx="0" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.15"/>
+<rect x="302.0" y="62.0" width="96.0" height="22.0" rx="0" stroke="#8a8f98" stroke-width="0" fill="#8a8f98" fill-opacity="0.12"/>
+<text x="350.0" y="77.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">gas</text>
+<circle cx="330.0" cy="92.0" r="9.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<polyline points="330.0,92.0 360.0,92.0" fill="none" stroke="#d9822b" stroke-width="2" stroke-linejoin="round"/>
+<rect x="365.0" y="110.0" width="10.0" height="35.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.5"/>
+<text x="350.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Buchholz relay</text>
+<rect x="470.0" y="40.0" width="170.0" height="80.0" rx="30" stroke="currentColor" stroke-width="2" fill="none"/>
+<rect x="472.0" y="72.0" width="166.0" height="46.0" rx="20" stroke="#2f6bff" stroke-width="0" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="555.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">conservator</text>
+<line x1="260.0" y1="180.0" x2="314.6" y2="107.2" stroke="#8a8f98" stroke-width="1.4"/><polygon points="320.0,100.0 317.8,109.6 311.4,104.8" fill="#8a8f98"/>
+<text x="240.0" y="196.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">slow fault: oil breaks down into gas,</text>
+<text x="240.0" y="212.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">gas rises, upper float drops: ALARM</text>
+<line x1="480.0" y1="232.0" x2="378.9" y2="145.8" stroke="#8a8f98" stroke-width="1.4"/><polygon points="372.0,140.0 381.5,142.8 376.2,148.9" fill="#8a8f98"/>
+<text x="460.0" y="250.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">severe fault: oil surges towards the</text>
+<text x="460.0" y="266.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">conservator, flap tilts: TRIP</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1992-q2.8';
   IF qid IS NULL THEN
@@ -2127,19 +2260,73 @@ current relays will be required at locations
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In load flow analysis, the load connected at a bus is represented as', 'In load flow analysis, the load connected at a bus is represented as
-', '**Idea used:** load buses are PQ buses.
+', '**Answer: (D) constant real and reactive power drawn from the bus.**
 
-1. The load is given as fixed P and Q, and the load flow finds V and δ.
+### The idea
+A **load flow** study answers this question: "With these loads and these generators, what will the voltage be at every bus, and how much power will flow in every line?" A **bus** is a junction point of the system.
 
-**Answer: (D).**
+At each bus there are four quantities:
+- $P$ real power, $Q$ reactive power,
+- $\lvert V\rvert$ size of the voltage, $\delta$ angle of the voltage.
+
+Two of them are known and the study finds the other two. Which two are known depends on the kind of bus.
+
+![The three kinds of buses and what is known at each](fig:sol-gate1993-q6-22)
+
+| Bus | Known | To find |
+|---|---|---|
+| Load bus (PQ) | $P$, $Q$ | $\lvert V\rvert$, $\delta$ |
+| Generator bus (PV) | $P$, $\lvert V\rvert$ | $Q$, $\delta$ |
+| Slack bus | $\lvert V\rvert$, $\delta$ | $P$, $Q$ |
+
+### Why a load is taken as constant $P$ and $Q$
+Think about what the planning engineer knows about a town: "it will need 50 MW and 20 MVAR at 7 pm." That is power, not current and not impedance. Also, transformers with automatic tap changers keep the voltage at the consumers nearly constant, so the power they draw stays nearly the same even if the high-voltage side changes a little. So in load flow the load is simply a fixed $P$ and a fixed $Q$ taken out of the bus. Option **(D)**.
+
+(This also explains why load flow needs repeated trials. The current is $I = \left(\dfrac{P + jQ}{V}\right)^*$, and $V$ is not known yet. So we guess $V$, calculate, and improve the guess.)
+
+### Why not the others
+- **(B) constant impedance:** this is how loads are taken in **fault and stability** studies. This is the trap.
+- **(A) constant current:** used only for some special loads.
+- **(C) a source:** a load takes power, it does not give it.
+
+```remember
+Load flow: load = constant $P$ and $Q$. Stability and fault studies: load = constant impedance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1993-q6.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In load flow analysis, the load connected at a bus is represented as'), stem_md = 'In load flow analysis, the load connected at a bus is represented as
-', solution_md = '**Idea used:** load buses are PQ buses.
+', solution_md = '**Answer: (D) constant real and reactive power drawn from the bus.**
 
-1. The load is given as fixed P and Q, and the load flow finds V and δ.
+### The idea
+A **load flow** study answers this question: "With these loads and these generators, what will the voltage be at every bus, and how much power will flow in every line?" A **bus** is a junction point of the system.
 
-**Answer: (D).**
+At each bus there are four quantities:
+- $P$ real power, $Q$ reactive power,
+- $\lvert V\rvert$ size of the voltage, $\delta$ angle of the voltage.
+
+Two of them are known and the study finds the other two. Which two are known depends on the kind of bus.
+
+![The three kinds of buses and what is known at each](fig:sol-gate1993-q6-22)
+
+| Bus | Known | To find |
+|---|---|---|
+| Load bus (PQ) | $P$, $Q$ | $\lvert V\rvert$, $\delta$ |
+| Generator bus (PV) | $P$, $\lvert V\rvert$ | $Q$, $\delta$ |
+| Slack bus | $\lvert V\rvert$, $\delta$ | $P$, $Q$ |
+
+### Why a load is taken as constant $P$ and $Q$
+Think about what the planning engineer knows about a town: "it will need 50 MW and 20 MVAR at 7 pm." That is power, not current and not impedance. Also, transformers with automatic tap changers keep the voltage at the consumers nearly constant, so the power they draw stays nearly the same even if the high-voltage side changes a little. So in load flow the load is simply a fixed $P$ and a fixed $Q$ taken out of the bus. Option **(D)**.
+
+(This also explains why load flow needs repeated trials. The current is $I = \left(\dfrac{P + jQ}{V}\right)^*$, and $V$ is not known yet. So we guess $V$, calculate, and improve the guess.)
+
+### Why not the others
+- **(B) constant impedance:** this is how loads are taken in **fault and stability** studies. This is the trap.
+- **(A) constant current:** used only for some special loads.
+- **(C) a source:** a load takes power, it does not give it.
+
+```remember
+Load flow: load = constant $P$ and $Q$. Stability and fault studies: load = constant impedance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1993-q6.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -2149,6 +2336,26 @@ current relays will be required at locations
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'voltage and frequency dependent source at the bus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'constant real and reactive power drawn from the bus', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1993-q6-22', '<svg xmlns="http://www.w3.org/2000/svg" width="560" viewBox="0 0 560 265">
+<line x1="90.0" y1="70.0" x2="430.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="90.0" y1="70.0" x2="260.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="430.0" y1="70.0" x2="260.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="60.0" y1="70.0" x2="120.0" y2="70.0" stroke="currentColor" stroke-width="5"/>
+<line x1="400.0" y1="70.0" x2="460.0" y2="70.0" stroke="currentColor" stroke-width="5"/>
+<line x1="230.0" y1="210.0" x2="290.0" y2="210.0" stroke="currentColor" stroke-width="5"/>
+<circle cx="40.0" cy="70.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="58.0" y1="70.0" x2="60.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<circle cx="480.0" cy="70.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="480.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="260.0" y1="210.0" x2="260.0" y2="236.0" stroke="currentColor" stroke-width="2"/><polygon points="260.0,245.0 255.9,236.0 264.1,236.0" fill="currentColor"/>
+<text x="90.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">slack: |V| and δ = 0 given</text>
+<text x="90.0" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">finds P and Q (covers the losses)</text>
+<text x="430.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">PV (generator): P and |V| given</text>
+<text x="430.0" y="106.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">finds Q and δ</text>
+<text x="330.0" y="232.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">PQ (load): P and Q given; finds |V| and δ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1993-q6.23';
   IF qid IS NULL THEN
@@ -3055,22 +3262,76 @@ same. (The paper gave no options; these four are ours.)
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A six pole 50 Hz induction motor rotating at 1400 rpm is in mode. (The paper gave no options; these four are ours.)', 'A six pole 50 Hz induction motor rotating at 1400 rpm is in ______ mode. (The paper gave no options; these four are
 ours.)
-', '**Idea used:** compare the speed with $N_s = 120f/P$.
+', '**Answer: (B) generating.**
 
-1. $N_s = 120 \times 50/6 = 1000$ rpm.
-2. 1400 rpm is **above** synchronous speed (slip $= -0.4$), so the machine is **generating**.
+### The idea
+The stator field turns at **synchronous speed** $N_s$. What the machine does depends only on whether the rotor is slower or faster than this field.
 
-**Answer: (B).**
+- **Rotor slower than the field:** the field overtakes the rotor bars and drags them forward. The machine is a **motor**.
+- **Rotor at the same speed:** the bars see a field that is not changing. No voltage, no rotor current, no torque.
+- **Rotor faster than the field:** something else (an engine, a wind turbine) is pushing it. Now the bars overtake the field. The direction of cutting is reversed, so the rotor current is reversed, the torque is reversed and it holds the rotor back. Mechanical power goes in and electrical power comes out. The machine is a **generator**.
+- **Rotor turning against the field:** the torque opposes the motion. This is **plugging** (braking).
+
+```formula
+$$N_s = \frac{120f}{P} \qquad s = \frac{N_s - N}{N_s}$$
+$f$ = supply frequency, $P$ = number of poles, $N$ = rotor speed, $s$ = slip.
+```
+
+**Where the 120 comes from:** in one cycle the field moves past one **pair** of poles, that is $\dfrac{1}{P/2}$ of a turn. In one second it makes $\dfrac{2f}{P}$ turns, and in one minute 60 times that: $\dfrac{120f}{P}$.
+
+### This question, step by step
+1. $N_s = \dfrac{120 \times 50}{6} = \dfrac{6000}{6} = 1000$ rpm.
+2. The rotor turns at 1400 rpm, which is **more** than 1000.
+3. $s = \dfrac{1000 - 1400}{1000} = -0.4$. The slip is negative.
+4. Faster than the field means **generating**. Option **(B)**.
+
+![Torque against speed: above synchronous speed the torque is negative, and the machine generates](fig:sol-gate1994-q4-5)
+
+### Why not the others
+- **(A) motoring** needs a speed between 0 and 1000 rpm ($0 < s < 1$). The trap: for a **4-pole** machine $N_s$ is 1500 rpm and 1400 rpm would be a normal motor. Always calculate $N_s$ first.
+- **(C) plugging** needs the rotor to turn backwards ($s > 1$).
+- **(D) standstill** means speed zero ($s = 1$).
+
+```remember
+Slip between 0 and 1: motor. Negative slip: generator. Slip above 1: braking. 50 Hz speeds: 2 poles 3000, 4 poles 1500, 6 poles 1000, 8 poles 750.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1994-q4.5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A six pole 50 Hz induction motor rotating at 1400 rpm is in mode. (The paper gave no options; these four are ours.)'), stem_md = 'A six pole 50 Hz induction motor rotating at 1400 rpm is in ______ mode. (The paper gave no options; these four are
 ours.)
-', solution_md = '**Idea used:** compare the speed with $N_s = 120f/P$.
+', solution_md = '**Answer: (B) generating.**
 
-1. $N_s = 120 \times 50/6 = 1000$ rpm.
-2. 1400 rpm is **above** synchronous speed (slip $= -0.4$), so the machine is **generating**.
+### The idea
+The stator field turns at **synchronous speed** $N_s$. What the machine does depends only on whether the rotor is slower or faster than this field.
 
-**Answer: (B).**
+- **Rotor slower than the field:** the field overtakes the rotor bars and drags them forward. The machine is a **motor**.
+- **Rotor at the same speed:** the bars see a field that is not changing. No voltage, no rotor current, no torque.
+- **Rotor faster than the field:** something else (an engine, a wind turbine) is pushing it. Now the bars overtake the field. The direction of cutting is reversed, so the rotor current is reversed, the torque is reversed and it holds the rotor back. Mechanical power goes in and electrical power comes out. The machine is a **generator**.
+- **Rotor turning against the field:** the torque opposes the motion. This is **plugging** (braking).
+
+```formula
+$$N_s = \frac{120f}{P} \qquad s = \frac{N_s - N}{N_s}$$
+$f$ = supply frequency, $P$ = number of poles, $N$ = rotor speed, $s$ = slip.
+```
+
+**Where the 120 comes from:** in one cycle the field moves past one **pair** of poles, that is $\dfrac{1}{P/2}$ of a turn. In one second it makes $\dfrac{2f}{P}$ turns, and in one minute 60 times that: $\dfrac{120f}{P}$.
+
+### This question, step by step
+1. $N_s = \dfrac{120 \times 50}{6} = \dfrac{6000}{6} = 1000$ rpm.
+2. The rotor turns at 1400 rpm, which is **more** than 1000.
+3. $s = \dfrac{1000 - 1400}{1000} = -0.4$. The slip is negative.
+4. Faster than the field means **generating**. Option **(B)**.
+
+![Torque against speed: above synchronous speed the torque is negative, and the machine generates](fig:sol-gate1994-q4-5)
+
+### Why not the others
+- **(A) motoring** needs a speed between 0 and 1000 rpm ($0 < s < 1$). The trap: for a **4-pole** machine $N_s$ is 1500 rpm and 1400 rpm would be a normal motor. Always calculate $N_s$ first.
+- **(C) plugging** needs the rotor to turn backwards ($s > 1$).
+- **(D) standstill** means speed zero ($s = 1$).
+
+```remember
+Slip between 0 and 1: motor. Negative slip: generator. Slip above 1: braking. 50 Hz speeds: 2 poles 3000, 4 poles 1500, 6 poles 1000, 8 poles 750.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1994-q4.5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1994'), '4.5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -3080,6 +3341,32 @@ ours.)
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'plugging (braking)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'standstill', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1994-q4-5', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 340">
+<line x1="40.0" y1="166.7" x2="710.5" y2="166.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="712.5,166.7 706.5,163.7 706.5,169.7" fill="currentColor"/>
+<line x1="40.0" y1="308.0" x2="40.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,6.0 37.0,12.0 43.0,12.0" fill="currentColor"/>
+<text x="718.5" y="166.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">speed</text>
+<text x="46.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">torque</text>
+<line x1="251.8" y1="163.7" x2="251.8" y2="169.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="251.8" y="179.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="463.5" y1="163.7" x2="463.5" y2="169.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="463.5" y="179.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ns</text>
+<line x1="675.3" y1="163.7" x2="675.3" y2="169.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="675.3" y="179.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2Ns</text>
+<line x1="251.8" y1="292.6" x2="251.8" y2="29.4" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<line x1="463.5" y1="292.6" x2="463.5" y2="29.4" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="675.3,210.7 673.2,211.1 671.1,211.5 669.0,212.0 666.9,212.4 664.7,212.8 662.6,213.3 660.5,213.7 658.4,214.2 656.3,214.7 654.1,215.2 652.0,215.7 649.9,216.2 647.8,216.7 645.7,217.2 643.6,217.7 641.4,218.3 639.3,218.8 637.2,219.4 635.1,220.0 633.0,220.6 630.9,221.2 628.7,221.8 626.6,222.4 624.5,223.0 622.4,223.7 620.3,224.3 618.1,225.0 616.0,225.7 613.9,226.4 611.8,227.2 609.7,227.9 607.6,228.7 605.4,229.4 603.3,230.2 601.2,231.0 599.1,231.9 597.0,232.7 594.8,233.6 592.7,234.5 590.6,235.4 588.5,236.3 586.4,237.2 584.3,238.2 582.1,239.2 580.0,240.2 577.9,241.2 575.8,242.3 573.7,243.4 571.6,244.5 569.4,245.6 567.3,246.8 565.2,248.0 563.1,249.2 561.0,250.4 558.8,251.6 556.7,252.9 554.6,254.2 552.5,255.5 550.4,256.9 548.3,258.2 546.1,259.6 544.0,261.0 541.9,262.4 539.8,263.9 537.7,265.3 535.6,266.7 533.4,268.1 531.3,269.6 529.2,270.9 527.1,272.3 525.0,273.7 522.8,274.9 520.7,276.2 518.6,277.3 516.5,278.3 514.4,279.2 512.3,280.0 510.1,280.6 508.0,281.0 505.9,281.1 503.8,281.0 501.7,280.5 499.5,279.6 497.4,278.3 495.3,276.5 493.2,274.2 491.1,271.3 489.0,267.7 486.8,263.3 484.7,258.2 482.6,252.3 480.5,245.6 478.4,238.1 476.3,229.7 474.1,220.6 472.0,210.7 469.9,200.3 467.8,189.4 465.7,178.1 463.5,166.7 461.4,155.3 459.3,144.1 457.2,133.2 455.1,122.7 453.0,112.9 450.8,103.7 448.7,95.4 446.6,87.8 444.5,81.1 442.4,75.2 440.3,70.1 438.1,65.8 436.0,62.2 433.9,59.2 431.8,56.9 429.7,55.1 427.5,53.8 425.4,53.0 423.3,52.5 421.2,52.3 419.1,52.5 417.0,52.8 414.8,53.4 412.7,54.2 410.6,55.1 408.5,56.1 406.4,57.3 404.3,58.5 402.1,59.8 400.0,61.1 397.9,62.5 395.8,63.9 393.7,65.3 391.5,66.7 389.4,68.2 387.3,69.6 385.2,71.0 383.1,72.4 381.0,73.8 378.8,75.2 376.7,76.6 374.6,77.9 372.5,79.2 370.4,80.5 368.2,81.8 366.1,83.1 364.0,84.3 361.9,85.5 359.8,86.7 357.7,87.8 355.5,89.0 353.4,90.1 351.3,91.1 349.2,92.2 347.1,93.2 345.0,94.2 342.8,95.2 340.7,96.2 338.6,97.2 336.5,98.1 334.4,99.0 332.2,99.9 330.1,100.7 328.0,101.6 325.9,102.4 323.8,103.2 321.7,104.0 319.5,104.8 317.4,105.5 315.3,106.3 313.2,107.0 311.1,107.7 309.0,108.4 306.8,109.1 304.7,109.8 302.6,110.4 300.5,111.0 298.4,111.7 296.2,112.3 294.1,112.9 292.0,113.5 289.9,114.0 287.8,114.6 285.7,115.2 283.5,115.7 281.4,116.2 279.3,116.8 277.2,117.3 275.1,117.8 273.0,118.3 270.8,118.8 268.7,119.2 266.6,119.7 264.5,120.1 262.4,120.6 260.2,121.0 258.1,121.5 256.0,121.9 253.9,122.3 251.8,122.7 249.7,123.1 247.5,123.5 245.4,123.9 243.3,124.3 241.2,124.7 239.1,125.0 237.0,125.4 234.8,125.8 232.7,126.1 230.6,126.5 228.5,126.8 226.4,127.1 224.2,127.5 222.1,127.8 220.0,128.1 217.9,128.4 215.8,128.7 213.7,129.0 211.5,129.3 209.4,129.6 207.3,129.9 205.2,130.2 203.1,130.5 200.9,130.8 198.8,131.0 196.7,131.3 194.6,131.6 192.5,131.8 190.4,132.1 188.2,132.3 186.1,132.6 184.0,132.8 181.9,133.1 179.8,133.3 177.7,133.6 175.5,133.8 173.4,134.0 171.3,134.2 169.2,134.5 167.1,134.7 164.9,134.9 162.8,135.1 160.7,135.3 158.6,135.5 156.5,135.8 154.4,136.0 152.2,136.2 150.1,136.4 148.0,136.6 145.9,136.7 143.8,136.9 141.7,137.1 139.5,137.3 137.4,137.5 135.3,137.7 133.2,137.9 131.1,138.0 128.9,138.2 126.8,138.4 124.7,138.6 122.6,138.7 120.5,138.9 118.4,139.1 116.2,139.2 114.1,139.4 112.0,139.5 109.9,139.7 107.8,139.9 105.7,140.0 103.5,140.2 101.4,140.3 99.3,140.5 97.2,140.6 95.1,140.8 92.9,140.9 90.8,141.1 88.7,141.2 86.6,141.3 84.5,141.5 82.4,141.6 80.2,141.7 78.1,141.9 76.0,142.0 73.9,142.1 71.8,142.3 69.6,142.4 67.5,142.5 65.4,142.7 63.3,142.8 61.2,142.9 59.1,143.0 56.9,143.1 54.8,143.3 52.7,143.4 50.6,143.5 48.5,143.6 46.4,143.7 44.2,143.8 42.1,144.0 40.0,144.1" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="145.9" y="35.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">BRAKING</text>
+<text x="145.9" y="48.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 &lt; s &lt; 2</text>
+<text x="357.7" y="35.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">MOTOR</text>
+<text x="357.7" y="48.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 &lt; s &lt; 1</text>
+<text x="569.4" y="35.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">GENERATOR</text>
+<text x="569.4" y="48.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s &lt; 0</text>
+<text x="145.9" y="229.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rotor driven against the field</text>
+<text x="569.4" y="290.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">driven above Ns: torque reverses</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1994-q4.6';
   IF qid IS NULL THEN
@@ -4930,20 +5217,68 @@ sensitivities are same, the oscilloscope will display a
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A single phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The ac supply side current...', 'A single phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple
 free. The ac supply side current waveform will be
-', '**Idea used:** the bridge passes the constant load current $I_d$ to the supply with its sign flipped every half cycle.
+', '**Answer: (C) square.**
 
-1. Supply current $= +I_d$ in the positive half, $-I_d$ in the negative half: a **square wave**.
+### The idea
+A diode bridge is like a set of four one-way doors. Whatever the direction of the supply voltage, the doors open so that the load always gets current in the **same** direction.
 
-**Answer: (C).**
+The load is highly inductive. An inductor does not like its current to change. A very large one keeps the current almost perfectly steady. So the load current is a flat line, $I_d$. ("Ripple free" in the question says exactly this.)
+
+Now stand on the **supply side** and watch:
+1. **Positive half cycle:** diodes D1 and D2 conduct. The current leaves the supply from its upper end, goes through the load and comes back to the lower end. Supply current $= +I_d$.
+2. **Negative half cycle:** diodes D3 and D4 conduct. The current now leaves from the lower end. The load still sees the same direction, but the supply sees it **reversed**. Supply current $= -I_d$.
+3. The load current never changes in size. So the supply current is flat at $+I_d$, then jumps to flat at $-I_d$.
+
+![The load current is a flat line. The supply current is the same line turned over every half cycle, which makes a square wave.](fig:sol-gate1995-q1-22)
+
+A wave with flat tops that jumps between plus and minus is a **square wave**. Option **(C)**.
+
+### Why not the others
+- **(A) sinusoidal:** this would be right for a purely **resistive** load. There the current follows the voltage. An inductive load breaks this link. This is the trap.
+- **(B) constant DC:** that is the **load** side. On an AC supply the current has to reverse.
+- **(D) triangular:** the current of a pure inductor connected directly to a *square* voltage looks like that, but not here.
+
+### Useful numbers of this square wave
+- R.m.s. value $= I_d$ (a flat wave).
+- R.m.s. of the 50 Hz part $= \dfrac{2\sqrt2}{\pi}I_d = 0.9I_d$.
+- The rest is harmonics: 150 Hz, 250 Hz and so on.
+
+```remember
+Flat load current + bridge = square supply current. Its fundamental is 0.9 of it, and that 0.9 comes back in every power factor question on converters.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1995-q1.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The ac supply side current...'), stem_md = 'A single phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple
 free. The ac supply side current waveform will be
-', solution_md = '**Idea used:** the bridge passes the constant load current $I_d$ to the supply with its sign flipped every half cycle.
+', solution_md = '**Answer: (C) square.**
 
-1. Supply current $= +I_d$ in the positive half, $-I_d$ in the negative half: a **square wave**.
+### The idea
+A diode bridge is like a set of four one-way doors. Whatever the direction of the supply voltage, the doors open so that the load always gets current in the **same** direction.
 
-**Answer: (C).**
+The load is highly inductive. An inductor does not like its current to change. A very large one keeps the current almost perfectly steady. So the load current is a flat line, $I_d$. ("Ripple free" in the question says exactly this.)
+
+Now stand on the **supply side** and watch:
+1. **Positive half cycle:** diodes D1 and D2 conduct. The current leaves the supply from its upper end, goes through the load and comes back to the lower end. Supply current $= +I_d$.
+2. **Negative half cycle:** diodes D3 and D4 conduct. The current now leaves from the lower end. The load still sees the same direction, but the supply sees it **reversed**. Supply current $= -I_d$.
+3. The load current never changes in size. So the supply current is flat at $+I_d$, then jumps to flat at $-I_d$.
+
+![The load current is a flat line. The supply current is the same line turned over every half cycle, which makes a square wave.](fig:sol-gate1995-q1-22)
+
+A wave with flat tops that jumps between plus and minus is a **square wave**. Option **(C)**.
+
+### Why not the others
+- **(A) sinusoidal:** this would be right for a purely **resistive** load. There the current follows the voltage. An inductive load breaks this link. This is the trap.
+- **(B) constant DC:** that is the **load** side. On an AC supply the current has to reverse.
+- **(D) triangular:** the current of a pure inductor connected directly to a *square* voltage looks like that, but not here.
+
+### Useful numbers of this square wave
+- R.m.s. value $= I_d$ (a flat wave).
+- R.m.s. of the 50 Hz part $= \dfrac{2\sqrt2}{\pi}I_d = 0.9I_d$.
+- The rest is harmonics: 150 Hz, 250 Hz and so on.
+
+```remember
+Flat load current + bridge = square supply current. Its fundamental is 0.9 of it, and that 0.9 comes back in every power factor question on converters.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1995-q1.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1995'), '1.22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -4953,6 +5288,25 @@ free. The ac supply side current waveform will be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'square', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'triangular', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1995-q1-22', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 235">
+<line x1="60.0" y1="80.0" x2="360.0" y2="80.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,80.0 356.0,77.0 356.0,83.0" fill="currentColor"/>
+<line x1="60.0" y1="80.0" x2="60.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,15.0 57.0,21.0 63.0,21.0" fill="currentColor"/>
+<line x1="60.0" y1="37.7" x2="350.0" y2="37.7" stroke="#1f9d55" stroke-width="2.8"/>
+<text x="53.0" y="37.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Id</text>
+<text x="205.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">load current: flat</text>
+<line x1="60.0" y1="165.0" x2="360.0" y2="165.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,165.0 356.0,162.0 356.0,168.0" fill="currentColor"/>
+<line x1="60.0" y1="210.0" x2="60.0" y2="112.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,110.0 57.0,116.0 63.0,116.0" fill="currentColor"/>
+<polyline points="60.0,165.0 62.4,160.8 64.8,156.7 67.2,152.7 69.7,148.8 72.1,145.1 74.5,141.6 76.9,138.4 79.3,135.4 81.8,132.8 84.2,130.5 86.6,128.6 89.0,127.1 91.4,126.1 93.8,125.4 96.2,125.2 98.7,125.4 101.1,126.1 103.5,127.1 105.9,128.6 108.3,130.5 110.8,132.8 113.2,135.4 115.6,138.4 118.0,141.6 120.4,145.1 122.8,148.8 125.2,152.7 127.7,156.7 130.1,160.8 132.5,165.0 134.9,169.2 137.3,173.3 139.8,177.3 142.2,181.2 144.6,184.9 147.0,188.4 149.4,191.6 151.8,194.6 154.2,197.2 156.7,199.5 159.1,201.4 161.5,202.9 163.9,203.9 166.3,204.6 168.8,204.8 171.2,204.6 173.6,203.9 176.0,202.9 178.4,201.4 180.8,199.5 183.2,197.2 185.7,194.6 188.1,191.6 190.5,188.4 192.9,184.9 195.3,181.2 197.8,177.3 200.2,173.3 202.6,169.2 205.0,165.0 207.4,160.8 209.8,156.7 212.2,152.7 214.7,148.8 217.1,145.1 219.5,141.6 221.9,138.4 224.3,135.4 226.8,132.8 229.2,130.5 231.6,128.6 234.0,127.1 236.4,126.1 238.8,125.4 241.2,125.2 243.7,125.4 246.1,126.1 248.5,127.1 250.9,128.6 253.3,130.5 255.8,132.8 258.2,135.4 260.6,138.4 263.0,141.6 265.4,145.1 267.8,148.8 270.2,152.7 272.7,156.7 275.1,160.8 277.5,165.0 279.9,169.2 282.3,173.3 284.8,177.3 287.2,181.2 289.6,184.9 292.0,188.4 294.4,191.6 296.8,194.6 299.2,197.2 301.7,199.5 304.1,201.4 306.5,202.9 308.9,203.9 311.3,204.6 313.8,204.8 316.2,204.6 318.6,203.9 321.0,202.9 323.4,201.4 325.8,199.5 328.2,197.2 330.7,194.6 333.1,191.6 335.5,188.4 337.9,184.9 340.3,181.2 342.8,177.3 345.2,173.3 347.6,169.2 350.0,165.0" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<polyline points="60.0,130.4 132.5,130.4 132.5,199.6 205.0,199.6 205.0,130.4 277.5,130.4 277.5,199.6 350.0,199.6" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="53.0" y="130.4" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">+Id</text>
+<text x="53.0" y="199.6" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">−Id</text>
+<text x="205.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">supply current: square (dashed: supply voltage)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1995-q1.23';
   IF qid IS NULL THEN
@@ -7209,21 +7563,73 @@ the same supply voltage, if the motor is changed to star-connection, the startin
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Which of the following does not cause permanent damage of an SCR?', 'Which of the following does not cause permanent damage of an SCR?
-', '**Idea used:** high dv/dt charges the junction capacitance and turns the SCR **on** falsely.
+', '**Answer: (D) high rate of rise of voltage.**
 
-1. That is a malfunction (false triggering), not damage by itself.
-2. High di/dt makes local hot spots near the gate; high current and high temperature also destroy the device.
+### The idea
+An SCR can go wrong in two ways:
+- it can be **destroyed**: something melts or breaks inside, and it never works again,
+- it can **misbehave**: it turns on when it should not, but it is still healthy.
 
-**Answer: (D).**
+The question asks which of the four is only a misbehaviour.
+
+### What a high dv/dt does
+Remember the layers p-n-p-n with the junctions J1, J2, J3. When the SCR is OFF with a positive anode, the middle junction J2 is reverse biased and holds the whole voltage. A reverse-biased junction is a layer without free charges between two conducting layers. That is a **capacitor** $C_j$.
+
+![The four layers of the SCR. In the OFF state the middle junction J2 blocks the voltage.](fig:sol-gate1996-q1-30)
+
+If the anode voltage rises quickly, this capacitor draws a charging current:
+
+```formula
+$$i = C_j\,\frac{dv}{dt}$$
+```
+
+The current flows through the inner layers and acts just like a gate current. If $\dfrac{dv}{dt}$ is high enough, the SCR **turns on without any gate pulse**. This is **false triggering**. The device itself is not hurt. When the current later falls to zero, it turns off and works as before. So this is the answer: **(D)**.
+
+The cure is a **snubber**: a resistor and a capacitor in series, connected across the SCR. The capacitor makes the voltage rise more slowly.
+
+### Why the others do destroy it
+- **(A) High current:** more current means more heat, and the junction melts. A fuse protects against it.
+- **(B) High di/dt:** at turn-on only a tiny area near the gate conducts at first. The conducting area spreads slowly (about 0.1 mm in a microsecond). If the current rises faster than the area spreads, the whole current is squeezed into that small spot. A **hot spot** forms and burns a hole in the silicon. The cure is a small **inductor in series**.
+- **(C) High temperature:** above about 125 °C the blocking ability is lost, and with more heat the crystal itself is damaged. A heat sink protects against it.
+
+```remember
+di/dt **d**estroys (hot spot, cure: series L). dv/dt only **t**riggers (cure: RC snubber across the SCR).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which of the following does not cause permanent damage of an SCR?'), stem_md = 'Which of the following does not cause permanent damage of an SCR?
-', solution_md = '**Idea used:** high dv/dt charges the junction capacitance and turns the SCR **on** falsely.
+', solution_md = '**Answer: (D) high rate of rise of voltage.**
 
-1. That is a malfunction (false triggering), not damage by itself.
-2. High di/dt makes local hot spots near the gate; high current and high temperature also destroy the device.
+### The idea
+An SCR can go wrong in two ways:
+- it can be **destroyed**: something melts or breaks inside, and it never works again,
+- it can **misbehave**: it turns on when it should not, but it is still healthy.
 
-**Answer: (D).**
+The question asks which of the four is only a misbehaviour.
+
+### What a high dv/dt does
+Remember the layers p-n-p-n with the junctions J1, J2, J3. When the SCR is OFF with a positive anode, the middle junction J2 is reverse biased and holds the whole voltage. A reverse-biased junction is a layer without free charges between two conducting layers. That is a **capacitor** $C_j$.
+
+![The four layers of the SCR. In the OFF state the middle junction J2 blocks the voltage.](fig:sol-gate1996-q1-30)
+
+If the anode voltage rises quickly, this capacitor draws a charging current:
+
+```formula
+$$i = C_j\,\frac{dv}{dt}$$
+```
+
+The current flows through the inner layers and acts just like a gate current. If $\dfrac{dv}{dt}$ is high enough, the SCR **turns on without any gate pulse**. This is **false triggering**. The device itself is not hurt. When the current later falls to zero, it turns off and works as before. So this is the answer: **(D)**.
+
+The cure is a **snubber**: a resistor and a capacitor in series, connected across the SCR. The capacitor makes the voltage rise more slowly.
+
+### Why the others do destroy it
+- **(A) High current:** more current means more heat, and the junction melts. A fuse protects against it.
+- **(B) High di/dt:** at turn-on only a tiny area near the gate conducts at first. The conducting area spreads slowly (about 0.1 mm in a microsecond). If the current rises faster than the area spreads, the whole current is squeezed into that small spot. A **hot spot** forms and burns a hole in the silicon. The cure is a small **inductor in series**.
+- **(C) High temperature:** above about 125 °C the blocking ability is lost, and with more heat the crystal itself is damaged. A heat sink protects against it.
+
+```remember
+di/dt **d**estroys (hot spot, cure: series L). dv/dt only **t**riggers (cure: RC snubber across the SCR).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.30', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7233,6 +7639,32 @@ the same supply voltage, if the motor is changed to star-connection, the startin
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'High temperature rise', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'High rate of rise of voltage', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1996-q1-30', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 270">
+<rect x="90.0" y="26.0" width="150.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="165.0" y="33.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">anode (A)</text>
+<rect x="90.0" y="40.0" width="150.0" height="40.0" fill="#e5484d" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="165.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₁</text>
+<rect x="90.0" y="80.0" width="150.0" height="80.0" fill="#2f6bff" fill-opacity="0.1" stroke="currentColor" stroke-width="1"/><text x="165.0" y="120.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₁ (thick, lightly doped)</text>
+<rect x="90.0" y="160.0" width="150.0" height="40.0" fill="#e5484d" fill-opacity="0.22" stroke="currentColor" stroke-width="1"/><text x="165.0" y="180.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">p₂</text>
+<rect x="90.0" y="200.0" width="150.0" height="40.0" fill="#2f6bff" fill-opacity="0.4" stroke="currentColor" stroke-width="1"/><text x="165.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">n₂</text>
+<rect x="90.0" y="240.0" width="150.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/><text x="165.0" y="247.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#111" font-weight="bold">cathode (K)</text>
+<rect x="56.0" y="172.0" width="34.0" height="14.0" fill="#8a8f98" stroke="currentColor" stroke-width="1"/>
+<line x1="56.0" y1="179.0" x2="30.0" y2="179.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="24.0" y="179.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">G</text>
+<line x1="240.0" y1="80.0" x2="254.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="260.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">J₁</text>
+<line x1="240.0" y1="160.0" x2="254.0" y2="160.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="260.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">J₂</text>
+<line x1="240.0" y1="200.0" x2="254.0" y2="200.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="260.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">J₃</text>
+<text x="300.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Anode positive, no gate pulse:</text>
+<text x="300.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">J₁ and J₃ forward biased,</text>
+<text x="300.0" y="105.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">J₂ reverse biased: forward blocking</text>
+<text x="300.0" y="135.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Anode negative:</text>
+<text x="300.0" y="153.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">J₁ and J₃ reverse biased: reverse blocking</text>
+<text x="300.0" y="183.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Conducting (ON):</text>
+<text x="300.0" y="201.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">J₂ flooded with carriers,</text>
+<text x="300.0" y="218.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">all three junctions forward biased</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1996-q1.32';
   IF qid IS NULL THEN
@@ -7593,19 +8025,63 @@ reference bus in the first run is taken as the specified P and Q in the latter r
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The depletion region or space charge region or transition region in a semiconductor p-n junction diode has', 'The depletion region or space charge region or transition region in a semiconductor p-n junction diode has
-', '**Idea used:** the depletion region is "depleted" of free carriers.
+', '**Answer: (C) positive ions and negative ions.**
 
-1. What is left are the fixed charged atoms: **positive donor ions** on the n side and **negative acceptor ions** on the p side.
+### The idea
+Pure silicon has very few free charges. We add other atoms to it (doping):
+- **n-type:** atoms such as phosphorus give away one electron each. So there are many free **electrons**. The atom that gave the electron is now a **positive ion**. It is fixed in the crystal and cannot move.
+- **p-type:** atoms such as boron take one electron each and leave a **hole**. The atom that took it is now a **negative ion**, also fixed.
 
-**Answer: (C).**
+Each side alone is neutral, because the free charges and the fixed ions balance.
+
+### What happens when the two sides touch
+1. On the n side there are many electrons, on the p side few. So electrons **diffuse** across to the p side, like perfume spreading in a room. Holes go the other way.
+2. Near the junction they meet and cancel each other (they **recombine**).
+3. So close to the junction the free charges are gone. What is left are the fixed ions that cannot move: **positive ions on the n side** and **negative ions on the p side**.
+4. These two layers of charge make an electric field from n to p. It pushes back the electrons and holes that still try to cross. When the push balances the diffusion, everything stops. For silicon this **barrier** is about 0.7 V.
+
+The region is called the **depletion region** because it is *depleted* (emptied) of free carriers. It is also called the **space charge region** because of the fixed charges that remain. The two names together give the answer: no free carriers, only ions. Option **(C)**.
+
+![Free electrons and holes have left the middle. Only fixed positive and negative ions remain.](fig:sol-gate1996-q1-44)
+
+### Why not the others
+- **(A) electrons and holes:** these are exactly what is **missing** there.
+- **(B)** and **(D):** each pairs an ion with a free carrier. Free carriers have left from both sides.
+- **(E) nothing at all:** the ions stay, because they are part of the crystal. Without them there would be no field and no barrier.
+
+```remember
+Depleted of **free** charges, full of **fixed** charges. n side: plus. p side: minus. Reverse bias makes the region wider, forward bias makes it thinner.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1996-q1.44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The depletion region or space charge region or transition region in a semiconductor p-n junction diode has'), stem_md = 'The depletion region or space charge region or transition region in a semiconductor p-n junction diode has
-', solution_md = '**Idea used:** the depletion region is "depleted" of free carriers.
+', solution_md = '**Answer: (C) positive ions and negative ions.**
 
-1. What is left are the fixed charged atoms: **positive donor ions** on the n side and **negative acceptor ions** on the p side.
+### The idea
+Pure silicon has very few free charges. We add other atoms to it (doping):
+- **n-type:** atoms such as phosphorus give away one electron each. So there are many free **electrons**. The atom that gave the electron is now a **positive ion**. It is fixed in the crystal and cannot move.
+- **p-type:** atoms such as boron take one electron each and leave a **hole**. The atom that took it is now a **negative ion**, also fixed.
 
-**Answer: (C).**
+Each side alone is neutral, because the free charges and the fixed ions balance.
+
+### What happens when the two sides touch
+1. On the n side there are many electrons, on the p side few. So electrons **diffuse** across to the p side, like perfume spreading in a room. Holes go the other way.
+2. Near the junction they meet and cancel each other (they **recombine**).
+3. So close to the junction the free charges are gone. What is left are the fixed ions that cannot move: **positive ions on the n side** and **negative ions on the p side**.
+4. These two layers of charge make an electric field from n to p. It pushes back the electrons and holes that still try to cross. When the push balances the diffusion, everything stops. For silicon this **barrier** is about 0.7 V.
+
+The region is called the **depletion region** because it is *depleted* (emptied) of free carriers. It is also called the **space charge region** because of the fixed charges that remain. The two names together give the answer: no free carriers, only ions. Option **(C)**.
+
+![Free electrons and holes have left the middle. Only fixed positive and negative ions remain.](fig:sol-gate1996-q1-44)
+
+### Why not the others
+- **(A) electrons and holes:** these are exactly what is **missing** there.
+- **(B)** and **(D):** each pairs an ion with a free carrier. Free carriers have left from both sides.
+- **(E) nothing at all:** the ions stay, because they are part of the crystal. Without them there would be no field and no barrier.
+
+```remember
+Depleted of **free** charges, full of **fixed** charges. n side: plus. p side: minus. Reverse bias makes the region wider, forward bias makes it thinner.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1996-q1.44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.44', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -7616,6 +8092,52 @@ reference bus in the first run is taken as the specified P and Q in the latter r
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'negative ions and holes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'E', 'no ions, electrons or holes', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1996-q1-44', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<rect x="20.0" y="40.0" width="400.0" height="100.0" rx="0" stroke="currentColor" stroke-width="1.4" fill="none"/>
+<polygon points="165.0,40.0 275.0,40.0 275.0,140.0 165.0,140.0" stroke="none" stroke-width="0" fill="#d9822b" fill-opacity="0.14"/>
+<line x1="220.0" y1="40.0" x2="220.0" y2="140.0" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="45.0" cy="60.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="45.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="77.0" cy="60.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="77.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="109.0" cy="60.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="109.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="141.0" cy="60.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="141.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="295.0" cy="60.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="295.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<circle cx="327.0" cy="60.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="327.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<circle cx="359.0" cy="60.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="359.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<circle cx="391.0" cy="60.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="391.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<rect x="172.0" y="52.0" width="16.0" height="16.0" rx="2" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.15"/><text x="180.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<rect x="197.0" y="52.0" width="16.0" height="16.0" rx="2" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.15"/><text x="205.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<rect x="227.0" y="52.0" width="16.0" height="16.0" rx="2" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.15"/><text x="235.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<rect x="252.0" y="52.0" width="16.0" height="16.0" rx="2" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.15"/><text x="260.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="53.0" cy="90.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="53.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="85.0" cy="90.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="85.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="117.0" cy="90.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="117.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="149.0" cy="90.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="149.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="303.0" cy="90.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="303.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<circle cx="335.0" cy="90.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="335.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<circle cx="367.0" cy="90.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="367.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<circle cx="399.0" cy="90.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="399.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<rect x="172.0" y="82.0" width="16.0" height="16.0" rx="2" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.15"/><text x="180.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<rect x="197.0" y="82.0" width="16.0" height="16.0" rx="2" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.15"/><text x="205.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<rect x="227.0" y="82.0" width="16.0" height="16.0" rx="2" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.15"/><text x="235.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<rect x="252.0" y="82.0" width="16.0" height="16.0" rx="2" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.15"/><text x="260.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="45.0" cy="120.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="45.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="77.0" cy="120.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="77.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="109.0" cy="120.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="109.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="141.0" cy="120.0" r="6.5" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.25"/><text x="141.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<circle cx="295.0" cy="120.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="295.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<circle cx="327.0" cy="120.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="327.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<circle cx="359.0" cy="120.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="359.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<circle cx="391.0" cy="120.0" r="6.5" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.25"/><text x="391.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<rect x="172.0" y="112.0" width="16.0" height="16.0" rx="2" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.15"/><text x="180.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<rect x="197.0" y="112.0" width="16.0" height="16.0" rx="2" stroke="#2f6bff" stroke-width="1.3" fill="#2f6bff" fill-opacity="0.15"/><text x="205.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<rect x="227.0" y="112.0" width="16.0" height="16.0" rx="2" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.15"/><text x="235.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<rect x="252.0" y="112.0" width="16.0" height="16.0" rx="2" stroke="#e5484d" stroke-width="1.3" fill="#e5484d" fill-opacity="0.15"/><text x="260.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+</text>
+<text x="90.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">p side: free holes</text>
+<text x="350.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">n side: free electrons</text>
+<text x="220.0" y="157.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">depletion region</text>
+<text x="220.0" y="176.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">squares = fixed ions (cannot move), circles = free carriers</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1996-q1.46';
   IF qid IS NULL THEN
@@ -7949,29 +8471,83 @@ then the Q-factor and the active power P consumed by the coil will be affected a
     VALUES (subj, tid, 'A non-inverting op-amp amplifier is shown in the figure. The output voltage $Vo$ is ![The inverting input goes to ground through R and to the output through...', 'A non-inverting op-amp amplifier is shown in the figure. The output voltage $V_o$ is
 
 ![The inverting input goes to ground through R and to the output through 2R. The non-inverting input is fed by −2 V through R and by [2 + sin(100t)] V through another R](fig:q-gate1996-1-45)
-', '**Idea used:** two equal resistors feeding the + input give the **average** of the two input voltages. Then multiply by the gain $1 + \dfrac{R_f}{R_1}$.
+', '**Answer: (A) $\dfrac32\sin(100t)$.**
 
-1. $V_+ = \dfrac{-2 + 2 + \sin(100t)}{2} = \dfrac{1}{2}\sin(100t)$.
-2. Gain $= 1 + \dfrac{2R}{R} = 3$.
-3. $V_o = 3 \times \dfrac{1}{2}\sin(100t) = \dfrac{3}{2}\sin(100t)$.
+### The idea
+The circuit has two parts. Take them one at a time.
 
-**Trap:** forgetting to divide by 2 gives option (B). The gain is $1 + 2$, not 2, otherwise you get only $\sin(100t)$.
+**Part 1: what voltage reaches the + input?** Two sources are joined to it, each through a resistor $R$. No current enters the op-amp. So the current that comes in through one resistor must go out through the other:
 
-**Answer: (A).**
+$$\frac{V_a - V_+}{R} + \frac{V_b - V_+}{R} = 0$$
+
+$$\Rightarrow\quad V_+ = \frac{V_a + V_b}{2}$$
+
+With equal resistors the point takes the **average** of the two voltages, like the middle point of a rope whose ends are held at two heights.
+
+**Part 2: how much does the amplifier multiply it?** This is a non-inverting amplifier. The op-amp keeps the − input at the same voltage as the + input, $V_+$. The − input is joined to ground through $R_1 = R$ and to the output through $R_f = 2R$.
+- Current through $R_1$ to ground: $\dfrac{V_+}{R_1}$.
+- The same current comes from the output through $R_f$. So $V_o = V_+ + \dfrac{V_+}{R_1}R_f$.
+
+```formula
+$$V_o = \left(1 + \frac{R_f}{R_1}\right)V_+$$
+```
+
+### This question, step by step
+1. $V_a = -2$ V and $V_b = 2 + \sin(100t)$ V.
+2. Add: $-2 + 2 + \sin(100t) = \sin(100t)$. The DC parts cancel.
+3. Half of it: $V_+ = \dfrac12\sin(100t)$.
+4. Gain: $1 + \dfrac{2R}{R} = 1 + 2 = 3$.
+5. $V_o = 3 \times \dfrac12\sin(100t) = \dfrac32\sin(100t)$. Option **(A)**.
+
+### Why not the others
+- **(B) $3\sin(100t)$** forgets the averaging and takes the sum of the two inputs. This is the main trap.
+- **(C) $2\sin(100t)$** uses the gain 2, which is only $\dfrac{R_f}{R_1}$ (the size of the gain of an *inverting* amplifier), together with the sum.
+- With the gain 2 and the average you would get $\sin(100t)$, which is not given.
+
+```remember
+Two equal resistors into one point: take the **average**. Non-inverting gain: $1 + R_f/R_1$. Never forget the 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q1.45', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A non-inverting op-amp amplifier is shown in the figure. The output voltage $Vo$ is ![The inverting input goes to ground through R and to the output through...'), stem_md = 'A non-inverting op-amp amplifier is shown in the figure. The output voltage $V_o$ is
 
 ![The inverting input goes to ground through R and to the output through 2R. The non-inverting input is fed by −2 V through R and by [2 + sin(100t)] V through another R](fig:q-gate1996-1-45)
-', solution_md = '**Idea used:** two equal resistors feeding the + input give the **average** of the two input voltages. Then multiply by the gain $1 + \dfrac{R_f}{R_1}$.
+', solution_md = '**Answer: (A) $\dfrac32\sin(100t)$.**
 
-1. $V_+ = \dfrac{-2 + 2 + \sin(100t)}{2} = \dfrac{1}{2}\sin(100t)$.
-2. Gain $= 1 + \dfrac{2R}{R} = 3$.
-3. $V_o = 3 \times \dfrac{1}{2}\sin(100t) = \dfrac{3}{2}\sin(100t)$.
+### The idea
+The circuit has two parts. Take them one at a time.
 
-**Trap:** forgetting to divide by 2 gives option (B). The gain is $1 + 2$, not 2, otherwise you get only $\sin(100t)$.
+**Part 1: what voltage reaches the + input?** Two sources are joined to it, each through a resistor $R$. No current enters the op-amp. So the current that comes in through one resistor must go out through the other:
 
-**Answer: (A).**
+$$\frac{V_a - V_+}{R} + \frac{V_b - V_+}{R} = 0$$
+
+$$\Rightarrow\quad V_+ = \frac{V_a + V_b}{2}$$
+
+With equal resistors the point takes the **average** of the two voltages, like the middle point of a rope whose ends are held at two heights.
+
+**Part 2: how much does the amplifier multiply it?** This is a non-inverting amplifier. The op-amp keeps the − input at the same voltage as the + input, $V_+$. The − input is joined to ground through $R_1 = R$ and to the output through $R_f = 2R$.
+- Current through $R_1$ to ground: $\dfrac{V_+}{R_1}$.
+- The same current comes from the output through $R_f$. So $V_o = V_+ + \dfrac{V_+}{R_1}R_f$.
+
+```formula
+$$V_o = \left(1 + \frac{R_f}{R_1}\right)V_+$$
+```
+
+### This question, step by step
+1. $V_a = -2$ V and $V_b = 2 + \sin(100t)$ V.
+2. Add: $-2 + 2 + \sin(100t) = \sin(100t)$. The DC parts cancel.
+3. Half of it: $V_+ = \dfrac12\sin(100t)$.
+4. Gain: $1 + \dfrac{2R}{R} = 1 + 2 = 3$.
+5. $V_o = 3 \times \dfrac12\sin(100t) = \dfrac32\sin(100t)$. Option **(A)**.
+
+### Why not the others
+- **(B) $3\sin(100t)$** forgets the averaging and takes the sum of the two inputs. This is the main trap.
+- **(C) $2\sin(100t)$** uses the gain 2, which is only $\dfrac{R_f}{R_1}$ (the size of the gain of an *inverting* amplifier), together with the sum.
+- With the gain 2 and the average you would get $\sin(100t)$, which is not given.
+
+```remember
+Two equal resistors into one point: take the **average**. Non-inverting gain: $1 + R_f/R_1$. Never forget the 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q1.45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1996'), '1.45', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -10909,13 +11485,34 @@ Instrument: (P) Signal generator; (Q) Spectrum analyzer; (R) Digital storage osc
 Test: (A) No load and blocked rotor test; (B) Sumpner''s test; (C) Swinburne''s test.
 
 Machine: (P) Transformer; (Q) Induction machine; (R) Synchronous machine; (S) DC machine.
-', '**Idea used:** "blocked rotor" needs a rotor that can be locked; Sumpner''s is the back-to-back test of two transformers; Swinburne''s is the no-load loss test of a dc machine.
+', '**Answer: (B) A-Q, B-P, C-S.**
 
-1. No load and blocked rotor: **induction machine** (Q).
-2. Sumpner''s (back-to-back) test: **transformer** (P).
-3. Swinburne''s test: **dc machine** (S).
+### The idea
+All three tests have the same aim: find the losses (and so the efficiency) of a big machine **without** really loading it. Loading a large machine needs a huge load and wastes a lot of energy. Each machine has its own clever trick. If you see the trick, the match is easy.
 
-**Answer: (B) A-Q, B-P, C-S.**
+### Test A: no-load and blocked-rotor test → induction machine (Q)
+- **No load:** the motor runs free. It takes only the magnetising current and the power for core loss, friction and windage.
+- **Blocked rotor:** the rotor is held still and a low voltage is applied. The slip is 1, so the machine is like a transformer with a short-circuited secondary. The power goes mostly into copper loss.
+
+The words "blocked rotor" are the clue. It must be a machine with a rotor, and in which holding the rotor still gives a useful result: the **induction machine**. These two tests are the twins of the open-circuit and short-circuit tests of a transformer.
+
+### Test B: Sumpner''s test → transformer (P)
+Also called the **back-to-back** test. Take two identical transformers. Join the primaries in parallel to the supply, so both have full flux and full core loss. Join the secondaries in opposition, so their voltages cancel. Now a small injected voltage can push the full-load current round the secondaries. Both transformers are fully "working", yet the supply gives only the losses. So we can check the **temperature rise** at full load.
+
+![Sumpner''s test: two identical transformers back to back](fig:sol-gate1998-q2-22)
+
+### Test C: Swinburne''s test → DC machine (S)
+Run a DC shunt machine at no load, at its rated voltage and speed. The input is almost only the constant losses (iron, friction, windage). Measure the armature resistance separately. Then calculate the copper loss $I_a^2R_a$ for any load, and so the efficiency, both as a motor and as a generator. It works only when the flux is nearly constant, so it is for **shunt and compound** machines, not for a series motor.
+
+![Swinburne''s test: a DC shunt machine running with a free shaft](fig:sol-gate1998-q2-22-2)
+
+### Match and check the options
+1. A-Q leaves (A) and (B).
+2. B-P leaves only **(B)**. C-S agrees.
+
+```remember
+Blocked rotor: induction motor. Sumpner (back to back): transformer. Swinburne (no load) and Hopkinson (back to back): DC machine. Open-circuit, short-circuit and slip tests: synchronous machine.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1998-q2.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the test with the machine. Test: (A) No load and blocked rotor test; (B) Sumpner''s test; (C) Swinburne''s test. Machine: (P) Transformer; (Q) Induction...'), stem_md = 'Match the test with the machine.
@@ -10923,13 +11520,34 @@ Machine: (P) Transformer; (Q) Induction machine; (R) Synchronous machine; (S) DC
 Test: (A) No load and blocked rotor test; (B) Sumpner''s test; (C) Swinburne''s test.
 
 Machine: (P) Transformer; (Q) Induction machine; (R) Synchronous machine; (S) DC machine.
-', solution_md = '**Idea used:** "blocked rotor" needs a rotor that can be locked; Sumpner''s is the back-to-back test of two transformers; Swinburne''s is the no-load loss test of a dc machine.
+', solution_md = '**Answer: (B) A-Q, B-P, C-S.**
 
-1. No load and blocked rotor: **induction machine** (Q).
-2. Sumpner''s (back-to-back) test: **transformer** (P).
-3. Swinburne''s test: **dc machine** (S).
+### The idea
+All three tests have the same aim: find the losses (and so the efficiency) of a big machine **without** really loading it. Loading a large machine needs a huge load and wastes a lot of energy. Each machine has its own clever trick. If you see the trick, the match is easy.
 
-**Answer: (B) A-Q, B-P, C-S.**
+### Test A: no-load and blocked-rotor test → induction machine (Q)
+- **No load:** the motor runs free. It takes only the magnetising current and the power for core loss, friction and windage.
+- **Blocked rotor:** the rotor is held still and a low voltage is applied. The slip is 1, so the machine is like a transformer with a short-circuited secondary. The power goes mostly into copper loss.
+
+The words "blocked rotor" are the clue. It must be a machine with a rotor, and in which holding the rotor still gives a useful result: the **induction machine**. These two tests are the twins of the open-circuit and short-circuit tests of a transformer.
+
+### Test B: Sumpner''s test → transformer (P)
+Also called the **back-to-back** test. Take two identical transformers. Join the primaries in parallel to the supply, so both have full flux and full core loss. Join the secondaries in opposition, so their voltages cancel. Now a small injected voltage can push the full-load current round the secondaries. Both transformers are fully "working", yet the supply gives only the losses. So we can check the **temperature rise** at full load.
+
+![Sumpner''s test: two identical transformers back to back](fig:sol-gate1998-q2-22)
+
+### Test C: Swinburne''s test → DC machine (S)
+Run a DC shunt machine at no load, at its rated voltage and speed. The input is almost only the constant losses (iron, friction, windage). Measure the armature resistance separately. Then calculate the copper loss $I_a^2R_a$ for any load, and so the efficiency, both as a motor and as a generator. It works only when the flux is nearly constant, so it is for **shunt and compound** machines, not for a series motor.
+
+![Swinburne''s test: a DC shunt machine running with a free shaft](fig:sol-gate1998-q2-22-2)
+
+### Match and check the options
+1. A-Q leaves (A) and (B).
+2. B-P leaves only **(B)**. C-S agrees.
+
+```remember
+Blocked rotor: induction motor. Sumpner (back to back): transformer. Swinburne (no load) and Hopkinson (back to back): DC machine. Open-circuit, short-circuit and slip tests: synchronous machine.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1998-q2.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.22', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -10939,6 +11557,81 @@ Machine: (P) Transformer; (Q) Induction machine; (R) Synchronous machine; (S) DC
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A-R, B-P, C-S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'A-P, B-Q, C-S', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1998-q2-22', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 316">
+<circle cx="50.0" cy="150.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 41 150 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rated V</text>
+<text x="50.0" y="207.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rated f</text>
+<line x1="50.0" y1="132.0" x2="50.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="168.0" x2="50.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="70.0" x2="90.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="90.0" y="58.0" width="50.0" height="24.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="115.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">W₁</text>
+<line x1="140.0" y1="70.0" x2="170.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="230.0" x2="150.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 200.0 40.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="226.0" y1="42.0" x2="226.0" y2="118.0" stroke="currentColor" stroke-width="2"/>
+<line x1="232.0" y1="42.0" x2="232.0" y2="118.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 258 40 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="229.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">T₁</text>
+<line x1="170.0" y1="40.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="120.0" x2="164.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="176.0" y1="120.0" x2="200.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 200.0 180.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="226.0" y1="182.0" x2="226.0" y2="258.0" stroke="currentColor" stroke-width="2"/>
+<line x1="232.0" y1="182.0" x2="232.0" y2="258.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 258 180 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="229.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">T₂</text>
+<line x1="170.0" y1="180.0" x2="200.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="260.0" x2="200.0" y2="260.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="40.0" x2="170.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="120.0" x2="150.0" y2="260.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="170.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="150.0" cy="230.0" r="3.5" fill="currentColor"/>
+<path d="M 176 120 a 6 6 0 0 0 -12 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="258.0" y1="40.0" x2="420.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="120.0" x2="300.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="300.0" y1="120.0" x2="300.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="180.0" x2="300.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="260.0" x2="420.0" y2="260.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="312.0" y="150.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">joined so their</text>
+<text x="312.0" y="165.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltages cancel</text>
+<line x1="420.0" y1="40.0" x2="420.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="190.0" x2="420.0" y2="260.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="400.0" y="110.0" width="40.0" height="24.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="420.0" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">W₂</text>
+<circle cx="420.0" cy="160.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 412 160 q 4 -7 8 0 t 8 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="420.0" y1="134.0" x2="420.0" y2="144.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="176.0" x2="420.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="446.0" y="154.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">small injected</text>
+<text x="446.0" y="169.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage drives</text>
+<text x="446.0" y="184.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">full-load current</text>
+<text x="446.0" y="199.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">round this loop</text>
+<text x="620.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">W₁ reads the iron loss</text>
+<text x="620.0" y="75.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">of both transformers</text>
+<text x="620.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">W₂ reads the full-load</text>
+<text x="620.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">copper loss of both</text>
+<text x="380.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Sumpner''s (back-to-back) test: full flux and full current at the same time, yet only the losses are drawn</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1998-q2-22-2', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 300">
+<text x="20.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="20.0" y="230.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="30.0" y1="50.0" x2="90.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><circle cx="110.0" cy="50.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="110.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text><line x1="126.0" y1="50.0" x2="480.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="110.0" y="24.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I0 (total, no load)</text>
+<line x1="30.0" y1="230.0" x2="480.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="230.0" cy="50.0" r="3.5" fill="currentColor"/><circle cx="230.0" cy="230.0" r="3.5" fill="currentColor"/>
+<line x1="230.0" y1="50.0" x2="230.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/><circle cx="230.0" cy="86.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="230.0" y="86.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text><line x1="230.0" y1="102.0" x2="230.0" y2="112.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="254.0" y="86.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">Ish</text>
+<path d="M 230.0 112.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 a 7.5 7.5 0 0 1 0 15.0 " stroke="currentColor" stroke-width="1.6" fill="none"/><line x1="230.0" y1="172.0" x2="230.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/><text x="250.0" y="142.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">shunt field</text>
+<circle cx="150.0" cy="50.0" r="3.5" fill="currentColor"/><circle cx="150.0" cy="230.0" r="3.5" fill="currentColor"/><line x1="150.0" y1="50.0" x2="150.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/><circle cx="150.0" cy="140.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="150.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V</text><line x1="150.0" y1="156.0" x2="150.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="50.0" x2="400.0" y2="118.0" stroke="currentColor" stroke-width="1.6"/><circle cx="400.0" cy="140.0" r="22.0" stroke="currentColor" stroke-width="1.6" fill="none"/><text x="400.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">M</text><line x1="400.0" y1="162.0" x2="400.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="422.0" y1="140.0" x2="470.0" y2="140.0" stroke="currentColor" stroke-width="4"/><text x="500.0" y="132.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">shaft free:</text><text x="500.0" y="148.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">no load</text>
+<text x="380.0" y="98.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">Ia0 = I0 − Ish</text>
+<text x="300.0" y="266.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Rated voltage, rated speed (set by the field rheostat), nothing on the shaft.</text>
+<text x="300.0" y="282.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Input V × I0 = constant losses + the tiny Ia0² Ra.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1998-q2.23';
   IF qid IS NULL THEN
@@ -11992,21 +12685,69 @@ between the plates
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Steady state stability of a power system is the ability of the power system to', 'Steady state stability of a power system is the ability of the power system to
-', '**Idea used:** stability (rotor angle stability) is about machines staying in step.
+', '**Answer: (D) maintain synchronism between machines and on external tie lines.**
 
-1. Steady-state stability: staying in synchronism under **small, slow** changes of load.
-2. Voltage, frequency and reserve are separate matters.
+### The idea
+All the alternators of a grid are tied together electrically. They must all turn at exactly the same electrical speed, like cyclists holding one rope. This is called being **in synchronism** (in step). If one machine runs ahead and slips a pole, huge currents and power swings follow, and it has to be tripped.
 
-**Answer: (D).**
+**Stability** is the ability to stay in step after something disturbs the system. **Steady-state stability** is about **small and slow** changes, such as the load growing little by little.
+
+### Why there is a limit
+The power that a machine sends out depends on its angle $\delta$ (how far its rotor is ahead):
+
+```formula
+$$P = \frac{EV}{X}\sin\delta$$
+$E$ is the machine e.m.f., $V$ the voltage at the other end, $X$ the reactance between them.
+```
+
+![The power-angle curve. Point a is stable, point b is not.](fig:sol-gate1999-q1-18)
+
+- **Below 90°:** if the load rises a little, $\delta$ rises a little and more power goes out. The balance comes back. Stable.
+- **Above 90°:** if $\delta$ rises, **less** power goes out. The turbine still pushes as before, so the rotor speeds up, $\delta$ rises more, and the machine falls out of step.
+
+So the steady-state stability limit is $P_{max} = \dfrac{EV}{X}$, at $\delta = 90°$. The whole subject is about angle and staying in step, which is option **(D)**.
+
+### Why not the others
+- **(A) voltage at the rated level:** this is voltage control (exciters, tap changers, capacitors). It has its own name, voltage stability.
+- **(B) frequency exactly at 50 Hz:** this is load-frequency control. The frequency of a real grid is never *exactly* 50 Hz.
+- **(C) spinning reserve:** this is planning of generation.
+
+```remember
+Stability = staying **in step**. Small slow change: steady-state stability. Sudden big change such as a fault: transient stability.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate1999-q1.18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Steady state stability of a power system is the ability of the power system to'), stem_md = 'Steady state stability of a power system is the ability of the power system to
-', solution_md = '**Idea used:** stability (rotor angle stability) is about machines staying in step.
+', solution_md = '**Answer: (D) maintain synchronism between machines and on external tie lines.**
 
-1. Steady-state stability: staying in synchronism under **small, slow** changes of load.
-2. Voltage, frequency and reserve are separate matters.
+### The idea
+All the alternators of a grid are tied together electrically. They must all turn at exactly the same electrical speed, like cyclists holding one rope. This is called being **in synchronism** (in step). If one machine runs ahead and slips a pole, huge currents and power swings follow, and it has to be tripped.
 
-**Answer: (D).**
+**Stability** is the ability to stay in step after something disturbs the system. **Steady-state stability** is about **small and slow** changes, such as the load growing little by little.
+
+### Why there is a limit
+The power that a machine sends out depends on its angle $\delta$ (how far its rotor is ahead):
+
+```formula
+$$P = \frac{EV}{X}\sin\delta$$
+$E$ is the machine e.m.f., $V$ the voltage at the other end, $X$ the reactance between them.
+```
+
+![The power-angle curve. Point a is stable, point b is not.](fig:sol-gate1999-q1-18)
+
+- **Below 90°:** if the load rises a little, $\delta$ rises a little and more power goes out. The balance comes back. Stable.
+- **Above 90°:** if $\delta$ rises, **less** power goes out. The turbine still pushes as before, so the rotor speeds up, $\delta$ rises more, and the machine falls out of step.
+
+So the steady-state stability limit is $P_{max} = \dfrac{EV}{X}$, at $\delta = 90°$. The whole subject is about angle and staying in step, which is option **(D)**.
+
+### Why not the others
+- **(A) voltage at the rated level:** this is voltage control (exciters, tap changers, capacitors). It has its own name, voltage stability.
+- **(B) frequency exactly at 50 Hz:** this is load-frequency control. The frequency of a real grid is never *exactly* 50 Hz.
+- **(C) spinning reserve:** this is planning of generation.
+
+```remember
+Stability = staying **in step**. Small slow change: steady-state stability. Sudden big change such as a fault: transient stability.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate1999-q1.18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.18', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -12016,6 +12757,31 @@ between the plates
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'maintain a spinning reserve margin at all times', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'maintain synchronism between machines and on external tie lines', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate1999-q1-18', '<svg xmlns="http://www.w3.org/2000/svg" width="540" viewBox="0 0 540 325">
+<line x1="70.0" y1="255.0" x2="500.0" y2="255.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="502.0,255.0 496.0,252.0 496.0,258.0" fill="currentColor"/>
+<line x1="70.0" y1="255.0" x2="70.0" y2="47.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,45.0 67.0,51.0 73.0,51.0" fill="currentColor"/>
+<text x="500.0" y="285.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">δ (degrees)</text>
+<text x="76.0" y="47.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P (pu)</text>
+<polyline points="70.0,255.0 73.5,250.4 77.0,245.9 80.5,241.4 84.0,236.8 87.5,232.3 91.0,227.8 94.5,223.3 98.0,218.8 101.5,214.4 105.0,210.0 108.5,205.6 112.0,201.3 115.5,196.9 119.0,192.7 122.5,188.4 126.0,184.3 129.5,180.1 133.0,176.0 136.5,172.0 140.0,168.0 143.5,164.1 147.0,160.3 150.5,156.5 154.0,152.8 157.5,149.1 161.0,145.6 164.5,142.1 168.0,138.6 171.5,135.3 175.0,132.0 178.5,128.8 182.0,125.8 185.5,122.8 189.0,119.8 192.5,117.0 196.0,114.3 199.5,111.7 203.0,109.1 206.5,106.7 210.0,104.4 213.5,102.2 217.0,100.0 220.5,98.0 224.0,96.1 227.5,94.3 231.0,92.6 234.5,91.1 238.0,89.6 241.5,88.2 245.0,87.0 248.5,85.9 252.0,84.9 255.5,84.0 259.0,83.2 262.5,82.6 266.0,82.0 269.5,81.6 273.0,81.3 276.5,81.1 280.0,81.1 283.5,81.1 287.0,81.3 290.5,81.6 294.0,82.0 297.5,82.6 301.0,83.2 304.5,84.0 308.0,84.9 311.5,85.9 315.0,87.0 318.5,88.2 322.0,89.6 325.5,91.1 329.0,92.6 332.5,94.3 336.0,96.1 339.5,98.0 343.0,100.0 346.5,102.2 350.0,104.4 353.5,106.7 357.0,109.1 360.5,111.7 364.0,114.3 367.5,117.0 371.0,119.8 374.5,122.8 378.0,125.8 381.5,128.8 385.0,132.0 388.5,135.3 392.0,138.6 395.5,142.1 399.0,145.6 402.5,149.1 406.0,152.8 409.5,156.5 413.0,160.3 416.5,164.1 420.0,168.0 423.5,172.0 427.0,176.0 430.5,180.1 434.0,184.3 437.5,188.4 441.0,192.7 444.5,196.9 448.0,201.3 451.5,205.6 455.0,210.0 458.5,214.4 462.0,218.8 465.5,223.3 469.0,227.8 472.5,232.3 476.0,236.8 479.5,241.4 483.0,245.9 486.5,250.4 490.0,255.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="70.0" y1="168.0" x2="490.0" y2="168.0" stroke="#1f9d55" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="494.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Pm = 1</text>
+<text x="280.0" y="71.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Pmax = EV/X = 2 at 90°</text>
+<line x1="280.0" y1="255.0" x2="280.0" y2="81.1" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="140.0" cy="168.0" r="6" fill="#1f9d55"/>
+<circle cx="420.0" cy="168.0" r="6" fill="#e5484d"/>
+<text x="130.0" y="158.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">a: 30°</text>
+<text x="430.0" y="158.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">b: 150°</text>
+<text x="70.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<text x="140.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">30</text>
+<text x="280.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">90</text>
+<text x="420.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">150</text>
+<text x="490.0" y="271.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">180</text>
+<text x="270.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at a, a nudge forward makes Pe bigger than Pm: the rotor is pushed back (stable)</text>
+<text x="270.0" y="315.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">at b, a nudge forward makes Pe smaller than Pm: the rotor runs away (unstable)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate1999-q1.19';
   IF qid IS NULL THEN
@@ -13658,21 +14424,83 @@ instantaneous voltage level responds slowly to changes in the input signal due t
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The ratio of the rotor reactance X to the rotor resistance R for a two-phase servomotor', 'The ratio of the rotor reactance X to the rotor resistance R for a two-phase servomotor
-', '**Idea used:** a servomotor needs a torque-speed curve that falls in a straight line (negative slope) for stability, with maximum torque at standstill.
+', '**Answer: (B) it is less than that of a normal induction motor.**
 
-1. That needs a **high rotor resistance**, so X/R is small (maximum torque slip $s = R/X \ge 1$).
-2. A normal motor has low R (high X/R) for good efficiency.
+### The idea
+A **two-phase servomotor** is a small induction motor used in control systems, for example to turn a valve or an antenna to an exact position. It must obey the control voltage. Two things are needed from it:
+1. a large torque at **standstill**, so that it moves at once when told,
+2. a torque that **falls steadily** as the speed rises, in nearly a straight line. This acts like natural friction (damping), so the system stops at the right place and does not swing round it.
 
-**Answer: (B) is less.**
+A normal induction motor has neither. Its torque first **rises** with speed, reaches a peak near full speed, and only then falls. In the rising part, more speed gives more torque, which gives still more speed. For a control system that is dangerous.
+
+### How the rotor resistance shapes the curve
+The torque has its peak at the slip
+
+```formula
+$$s_{max} = \frac RX$$
+$R$ is the rotor resistance per phase, $X$ the rotor reactance at standstill.
+```
+
+(Reason: the rotor gives the most torque when its resistance equals its reactance at that slip, $R = sX$.)
+
+- **Normal motor:** $R$ is small and $X$ is several times larger. Then $s_{max}$ is about 0.1 to 0.2. The peak is close to synchronous speed.
+- **Servomotor:** we want the peak at standstill or even beyond it, so $s_{max} \ge 1$. That needs $R \ge X$. So $R$ is made **large** (thin, high-resistance rotor bars).
+
+![As the rotor resistance grows, the peak moves to the left. For the servomotor it sits at standstill or beyond, and the curve only falls.](fig:sol-gate2000-q1-22)
+
+### This question, step by step
+1. Servomotor: large $R$.
+2. So the ratio $\dfrac XR$ is **small**.
+3. Normal motor: small $R$, so $\dfrac XR$ is large.
+4. The ratio is **less** for the servomotor. Option **(B)**.
+
+### Why not the others
+- **(C) greater:** this comes from remembering "high ratio" without checking which way the ratio is written. The question gives $X/R$, not $R/X$.
+- **(A), (D):** the difference is made on purpose, so it is always there, and always in the same direction.
+
+```remember
+Servomotor: high $R$, low $X/R$, straight falling torque-speed line. The price is low efficiency, but these motors are tiny, so nobody minds.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q1.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The ratio of the rotor reactance X to the rotor resistance R for a two-phase servomotor'), stem_md = 'The ratio of the rotor reactance X to the rotor resistance R for a two-phase servomotor
-', solution_md = '**Idea used:** a servomotor needs a torque-speed curve that falls in a straight line (negative slope) for stability, with maximum torque at standstill.
+', solution_md = '**Answer: (B) it is less than that of a normal induction motor.**
 
-1. That needs a **high rotor resistance**, so X/R is small (maximum torque slip $s = R/X \ge 1$).
-2. A normal motor has low R (high X/R) for good efficiency.
+### The idea
+A **two-phase servomotor** is a small induction motor used in control systems, for example to turn a valve or an antenna to an exact position. It must obey the control voltage. Two things are needed from it:
+1. a large torque at **standstill**, so that it moves at once when told,
+2. a torque that **falls steadily** as the speed rises, in nearly a straight line. This acts like natural friction (damping), so the system stops at the right place and does not swing round it.
 
-**Answer: (B) is less.**
+A normal induction motor has neither. Its torque first **rises** with speed, reaches a peak near full speed, and only then falls. In the rising part, more speed gives more torque, which gives still more speed. For a control system that is dangerous.
+
+### How the rotor resistance shapes the curve
+The torque has its peak at the slip
+
+```formula
+$$s_{max} = \frac RX$$
+$R$ is the rotor resistance per phase, $X$ the rotor reactance at standstill.
+```
+
+(Reason: the rotor gives the most torque when its resistance equals its reactance at that slip, $R = sX$.)
+
+- **Normal motor:** $R$ is small and $X$ is several times larger. Then $s_{max}$ is about 0.1 to 0.2. The peak is close to synchronous speed.
+- **Servomotor:** we want the peak at standstill or even beyond it, so $s_{max} \ge 1$. That needs $R \ge X$. So $R$ is made **large** (thin, high-resistance rotor bars).
+
+![As the rotor resistance grows, the peak moves to the left. For the servomotor it sits at standstill or beyond, and the curve only falls.](fig:sol-gate2000-q1-22)
+
+### This question, step by step
+1. Servomotor: large $R$.
+2. So the ratio $\dfrac XR$ is **small**.
+3. Normal motor: small $R$, so $\dfrac XR$ is large.
+4. The ratio is **less** for the servomotor. Option **(B)**.
+
+### Why not the others
+- **(C) greater:** this comes from remembering "high ratio" without checking which way the ratio is written. The question gives $X/R$, not $R/X$.
+- **(A), (D):** the difference is made on purpose, so it is always there, and always in the same direction.
+
+```remember
+Servomotor: high $R$, low $X/R$, straight falling torque-speed line. The price is low efficiency, but these motors are tiny, so nobody minds.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q1.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -13682,6 +14510,30 @@ instantaneous voltage level responds slowly to changes in the input signal due t
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'is greater than that of a normal induction motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'may be less or greater than that of a normal induction motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2000-q1-22', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 310">
+<line x1="70.0" y1="274.0" x2="565.5" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="567.5,274.0 561.5,271.0 561.5,277.0" fill="currentColor"/>
+<line x1="70.0" y1="278.0" x2="70.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,6.0 67.0,12.0 73.0,12.0" fill="currentColor"/>
+<text x="573.5" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">speed N</text>
+<text x="76.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">T</text>
+<text x="63.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="515.8" y1="271.0" x2="515.8" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="515.8" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Ns</text>
+<line x1="67.0" y1="60.7" x2="73.0" y2="60.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="64.0" y="60.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">T(max)</text>
+<polyline points="70.0,231.8 72.2,231.5 74.5,231.3 76.7,231.1 78.9,230.9 81.1,230.7 83.4,230.5 85.6,230.3 87.8,230.0 90.1,229.8 92.3,229.6 94.5,229.4 96.8,229.1 99.0,228.9 101.2,228.6 103.4,228.4 105.7,228.2 107.9,227.9 110.1,227.7 112.4,227.4 114.6,227.2 116.8,226.9 119.0,226.7 121.3,226.4 123.5,226.1 125.7,225.9 128.0,225.6 130.2,225.3 132.4,225.0 134.6,224.8 136.9,224.5 139.1,224.2 141.3,223.9 143.6,223.6 145.8,223.3 148.0,223.0 150.2,222.7 152.5,222.4 154.7,222.1 156.9,221.8 159.2,221.5 161.4,221.2 163.6,220.8 165.9,220.5 168.1,220.2 170.3,219.8 172.5,219.5 174.8,219.2 177.0,218.8 179.2,218.5 181.5,218.1 183.7,217.7 185.9,217.4 188.1,217.0 190.4,216.6 192.6,216.2 194.8,215.9 197.1,215.5 199.3,215.1 201.5,214.7 203.7,214.3 206.0,213.9 208.2,213.4 210.4,213.0 212.7,212.6 214.9,212.1 217.1,211.7 219.4,211.3 221.6,210.8 223.8,210.3 226.0,209.9 228.3,209.4 230.5,208.9 232.7,208.4 235.0,207.9 237.2,207.4 239.4,206.9 241.6,206.4 243.9,205.9 246.1,205.4 248.3,204.8 250.6,204.3 252.8,203.7 255.0,203.1 257.2,202.6 259.5,202.0 261.7,201.4 263.9,200.8 266.2,200.2 268.4,199.5 270.6,198.9 272.9,198.3 275.1,197.6 277.3,196.9 279.5,196.3 281.8,195.6 284.0,194.9 286.2,194.2 288.5,193.4 290.7,192.7 292.9,191.9 295.1,191.2 297.4,190.4 299.6,189.6 301.8,188.8 304.1,188.0 306.3,187.2 308.5,186.3 310.8,185.4 313.0,184.5 315.2,183.6 317.4,182.7 319.7,181.8 321.9,180.8 324.1,179.9 326.4,178.9 328.6,177.9 330.8,176.8 333.0,175.8 335.3,174.7 337.5,173.6 339.7,172.5 342.0,171.3 344.2,170.2 346.4,169.0 348.6,167.8 350.9,166.5 353.1,165.3 355.3,164.0 357.6,162.6 359.8,161.3 362.0,159.9 364.2,158.5 366.5,157.1 368.7,155.6 370.9,154.1 373.2,152.5 375.4,151.0 377.6,149.3 379.9,147.7 382.1,146.0 384.3,144.3 386.5,142.5 388.8,140.7 391.0,138.9 393.2,137.0 395.5,135.0 397.7,133.1 399.9,131.0 402.1,129.0 404.4,126.9 406.6,124.7 408.8,122.5 411.1,120.3 413.3,118.0 415.5,115.6 417.8,113.3 420.0,110.8 422.2,108.4 424.4,105.9 426.7,103.3 428.9,100.8 431.1,98.2 433.4,95.5 435.6,92.9 437.8,90.2 440.0,87.5 442.3,84.9 444.5,82.2 446.7,79.6 449.0,77.1 451.2,74.6 453.4,72.2 455.6,69.9 457.9,67.8 460.1,65.9 462.3,64.2 464.6,62.7 466.8,61.6 469.0,60.9 471.2,60.7 473.5,60.9 475.7,61.8 477.9,63.5 480.2,65.9 482.4,69.2 484.6,73.6 486.9,79.0 489.1,85.8 491.3,93.8 493.5,103.3 495.8,114.3 498.0,126.9 500.2,141.0 502.5,156.6 504.7,173.6 506.9,191.9 509.1,211.4 511.4,231.8 513.6,252.7 515.8,274.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="70.0,156.6 72.2,156.1 74.5,155.6 76.7,155.1 78.9,154.6 81.1,154.1 83.4,153.6 85.6,153.0 87.8,152.5 90.1,152.0 92.3,151.5 94.5,151.0 96.8,150.4 99.0,149.9 101.2,149.3 103.4,148.8 105.7,148.2 107.9,147.7 110.1,147.1 112.4,146.6 114.6,146.0 116.8,145.4 119.0,144.9 121.3,144.3 123.5,143.7 125.7,143.1 128.0,142.5 130.2,141.9 132.4,141.3 134.6,140.7 136.9,140.1 139.1,139.5 141.3,138.9 143.6,138.2 145.8,137.6 148.0,137.0 150.2,136.3 152.5,135.7 154.7,135.0 156.9,134.4 159.2,133.7 161.4,133.1 163.6,132.4 165.9,131.7 168.1,131.0 170.3,130.4 172.5,129.7 174.8,129.0 177.0,128.3 179.2,127.6 181.5,126.9 183.7,126.2 185.9,125.4 188.1,124.7 190.4,124.0 192.6,123.3 194.8,122.5 197.1,121.8 199.3,121.0 201.5,120.3 203.7,119.5 206.0,118.8 208.2,118.0 210.4,117.2 212.7,116.4 214.9,115.6 217.1,114.9 219.4,114.1 221.6,113.3 223.8,112.5 226.0,111.7 228.3,110.8 230.5,110.0 232.7,109.2 235.0,108.4 237.2,107.6 239.4,106.7 241.6,105.9 243.9,105.0 246.1,104.2 248.3,103.3 250.6,102.5 252.8,101.6 255.0,100.8 257.2,99.9 259.5,99.0 261.7,98.2 263.9,97.3 266.2,96.4 268.4,95.5 270.6,94.6 272.9,93.8 275.1,92.9 277.3,92.0 279.5,91.1 281.8,90.2 284.0,89.3 286.2,88.4 288.5,87.5 290.7,86.7 292.9,85.8 295.1,84.9 297.4,84.0 299.6,83.1 301.8,82.2 304.1,81.4 306.3,80.5 308.5,79.6 310.8,78.8 313.0,77.9 315.2,77.1 317.4,76.2 319.7,75.4 321.9,74.6 324.1,73.8 326.4,73.0 328.6,72.2 330.8,71.4 333.0,70.7 335.3,69.9 337.5,69.2 339.7,68.5 342.0,67.8 344.2,67.1 346.4,66.5 348.6,65.9 350.9,65.3 353.1,64.7 355.3,64.2 357.6,63.7 359.8,63.2 362.0,62.7 364.2,62.3 366.5,62.0 368.7,61.6 370.9,61.3 373.2,61.1 375.4,60.9 377.6,60.8 379.9,60.7 382.1,60.7 384.3,60.7 386.5,60.8 388.8,60.9 391.0,61.2 393.2,61.5 395.5,61.8 397.7,62.3 399.9,62.8 402.1,63.5 404.4,64.2 406.6,65.0 408.8,65.9 411.1,66.9 413.3,68.0 415.5,69.2 417.8,70.5 420.0,72.0 422.2,73.6 424.4,75.2 426.7,77.1 428.9,79.0 431.1,81.1 433.4,83.4 435.6,85.8 437.8,88.3 440.0,91.0 442.3,93.8 444.5,96.8 446.7,100.0 449.0,103.3 451.2,106.8 453.4,110.5 455.6,114.3 457.9,118.3 460.1,122.5 462.3,126.9 464.6,131.4 466.8,136.1 469.0,141.0 471.2,146.0 473.5,151.2 475.7,156.6 477.9,162.1 480.2,167.8 482.4,173.6 484.6,179.6 486.9,185.7 489.1,191.9 491.3,198.3 493.5,204.8 495.8,211.4 498.0,218.1 500.2,224.9 502.5,231.8 504.7,238.7 506.9,245.7 509.1,252.7 511.4,259.8 513.6,266.9 515.8,274.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="70.0,85.8 72.2,85.3 74.5,84.9 76.7,84.4 78.9,84.0 81.1,83.6 83.4,83.1 85.6,82.7 87.8,82.2 90.1,81.8 92.3,81.4 94.5,80.9 96.8,80.5 99.0,80.1 101.2,79.6 103.4,79.2 105.7,78.8 107.9,78.3 110.1,77.9 112.4,77.5 114.6,77.1 116.8,76.7 119.0,76.2 121.3,75.8 123.5,75.4 125.7,75.0 128.0,74.6 130.2,74.2 132.4,73.8 134.6,73.4 136.9,73.0 139.1,72.6 141.3,72.2 143.6,71.8 145.8,71.4 148.0,71.0 150.2,70.7 152.5,70.3 154.7,69.9 156.9,69.6 159.2,69.2 161.4,68.8 163.6,68.5 165.9,68.1 168.1,67.8 170.3,67.5 172.5,67.1 174.8,66.8 177.0,66.5 179.2,66.2 181.5,65.9 183.7,65.6 185.9,65.3 188.1,65.0 190.4,64.7 192.6,64.4 194.8,64.2 197.1,63.9 199.3,63.7 201.5,63.4 203.7,63.2 206.0,63.0 208.2,62.7 210.4,62.5 212.7,62.3 214.9,62.1 217.1,62.0 219.4,61.8 221.6,61.6 223.8,61.5 226.0,61.3 228.3,61.2 230.5,61.1 232.7,61.0 235.0,60.9 237.2,60.8 239.4,60.8 241.6,60.7 243.9,60.7 246.1,60.7 248.3,60.7 250.6,60.7 252.8,60.7 255.0,60.7 257.2,60.8 259.5,60.9 261.7,60.9 263.9,61.1 266.2,61.2 268.4,61.3 270.6,61.5 272.9,61.6 275.1,61.8 277.3,62.1 279.5,62.3 281.8,62.6 284.0,62.8 286.2,63.1 288.5,63.5 290.7,63.8 292.9,64.2 295.1,64.6 297.4,65.0 299.6,65.4 301.8,65.9 304.1,66.4 306.3,66.9 308.5,67.4 310.8,68.0 313.0,68.6 315.2,69.2 317.4,69.9 319.7,70.5 321.9,71.2 324.1,72.0 326.4,72.8 328.6,73.6 330.8,74.4 333.0,75.2 335.3,76.1 337.5,77.1 339.7,78.0 342.0,79.0 344.2,80.1 346.4,81.1 348.6,82.2 350.9,83.4 353.1,84.6 355.3,85.8 357.6,87.0 359.8,88.3 362.0,89.6 364.2,91.0 366.5,92.4 368.7,93.8 370.9,95.3 373.2,96.8 375.4,98.4 377.6,100.0 379.9,101.6 382.1,103.3 384.3,105.1 386.5,106.8 388.8,108.6 391.0,110.5 393.2,112.4 395.5,114.3 397.7,116.3 399.9,118.3 402.1,120.4 404.4,122.5 406.6,124.7 408.8,126.9 411.1,129.1 413.3,131.4 415.5,133.7 417.8,136.1 420.0,138.5 422.2,141.0 424.4,143.5 426.7,146.0 428.9,148.6 431.1,151.2 433.4,153.9 435.6,156.6 437.8,159.3 440.0,162.1 442.3,164.9 444.5,167.8 446.7,170.7 449.0,173.6 451.2,176.6 453.4,179.6 455.6,182.6 457.9,185.7 460.1,188.8 462.3,191.9 464.6,195.1 466.8,198.3 469.0,201.6 471.2,204.8 473.5,208.1 475.7,211.4 477.9,214.7 480.2,218.1 482.4,221.5 484.6,224.9 486.9,228.3 489.1,231.8 491.3,235.2 493.5,238.7 495.8,242.2 498.0,245.7 500.2,249.2 502.5,252.7 504.7,256.3 506.9,259.8 509.1,263.3 511.4,266.9 513.6,270.4 515.8,274.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="70.0,60.7 72.2,60.7 74.5,60.7 76.7,60.7 78.9,60.7 81.1,60.7 83.4,60.8 85.6,60.8 87.8,60.8 90.1,60.9 92.3,60.9 94.5,61.0 96.8,61.1 99.0,61.1 101.2,61.2 103.4,61.3 105.7,61.4 107.9,61.5 110.1,61.6 112.4,61.7 114.6,61.8 116.8,62.0 119.0,62.1 121.3,62.2 123.5,62.4 125.7,62.6 128.0,62.7 130.2,62.9 132.4,63.1 134.6,63.3 136.9,63.5 139.1,63.7 141.3,63.9 143.6,64.1 145.8,64.3 148.0,64.6 150.2,64.8 152.5,65.1 154.7,65.3 156.9,65.6 159.2,65.9 161.4,66.2 163.6,66.5 165.9,66.8 168.1,67.1 170.3,67.4 172.5,67.8 174.8,68.1 177.0,68.5 179.2,68.8 181.5,69.2 183.7,69.6 185.9,70.0 188.1,70.4 190.4,70.8 192.6,71.2 194.8,71.7 197.1,72.1 199.3,72.6 201.5,73.1 203.7,73.6 206.0,74.0 208.2,74.6 210.4,75.1 212.7,75.6 214.9,76.1 217.1,76.7 219.4,77.3 221.6,77.8 223.8,78.4 226.0,79.0 228.3,79.7 230.5,80.3 232.7,80.9 235.0,81.6 237.2,82.2 239.4,82.9 241.6,83.6 243.9,84.3 246.1,85.0 248.3,85.8 250.6,86.5 252.8,87.3 255.0,88.0 257.2,88.8 259.5,89.6 261.7,90.4 263.9,91.3 266.2,92.1 268.4,93.0 270.6,93.8 272.9,94.7 275.1,95.6 277.3,96.5 279.5,97.5 281.8,98.4 284.0,99.4 286.2,100.3 288.5,101.3 290.7,102.3 292.9,103.3 295.1,104.4 297.4,105.4 299.6,106.5 301.8,107.6 304.1,108.6 306.3,109.7 308.5,110.9 310.8,112.0 313.0,113.2 315.2,114.3 317.4,115.5 319.7,116.7 321.9,117.9 324.1,119.2 326.4,120.4 328.6,121.7 330.8,122.9 333.0,124.2 335.3,125.5 337.5,126.9 339.7,128.2 342.0,129.6 344.2,130.9 346.4,132.3 348.6,133.7 350.9,135.1 353.1,136.6 355.3,138.0 357.6,139.5 359.8,141.0 362.0,142.5 364.2,144.0 366.5,145.5 368.7,147.0 370.9,148.6 373.2,150.1 375.4,151.7 377.6,153.3 379.9,154.9 382.1,156.6 384.3,158.2 386.5,159.9 388.8,161.5 391.0,163.2 393.2,164.9 395.5,166.6 397.7,168.4 399.9,170.1 402.1,171.8 404.4,173.6 406.6,175.4 408.8,177.2 411.1,179.0 413.3,180.8 415.5,182.6 417.8,184.5 420.0,186.3 422.2,188.2 424.4,190.1 426.7,191.9 428.9,193.8 431.1,195.8 433.4,197.7 435.6,199.6 437.8,201.6 440.0,203.5 442.3,205.5 444.5,207.4 446.7,209.4 449.0,211.4 451.2,213.4 453.4,215.4 455.6,217.4 457.9,219.5 460.1,221.5 462.3,223.5 464.6,225.6 466.8,227.6 469.0,229.7 471.2,231.8 473.5,233.8 475.7,235.9 477.9,238.0 480.2,240.1 482.4,242.2 484.6,244.3 486.9,246.4 489.1,248.5 491.3,250.6 493.5,252.7 495.8,254.8 498.0,257.0 500.2,259.1 502.5,261.2 504.7,263.3 506.9,265.5 509.1,267.6 511.4,269.7 513.6,271.9 515.8,274.0" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="484.6" y="47.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small R₂</text>
+<text x="382.1" y="47.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="248.3" y="47.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="83.4" y="35.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R₂ = X₂: T(max) at start</text>
+<text x="315.2" y="220.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same T(max) every time;</text>
+<text x="315.2" y="237.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only the slip at which it comes moves</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2000-q1.23';
   IF qid IS NULL THEN
@@ -14478,23 +15330,79 @@ $t_0$, in every chopping cycle. Then the average dc voltage across the freewheel
     VALUES (subj, tid, 'A three phase, wound rotor induction motor is to be operated with slip energy recovery in the constant torque mode, when it delivers an output power $P0$ at...', 'A three phase, wound rotor induction motor is to be operated with slip energy recovery in the constant torque mode,
 when it delivers an output power $P_0$ at slip s. Then, theoretically, the maximum power that is available for
 recovery at the rotor terminals is equal to
-', '**Idea used:** air-gap power splits as $(1 - s)$ mechanical and $s$ slip power.
+', '**Answer: (D) $\dfrac{P_0\,s}{1 - s}$.**
 
+### The idea
+When a wound-rotor motor runs slowly (with a large slip), a big share of the power that crosses the air gap does not reach the shaft. It stays in the rotor circuit as **slip power**. With plain resistors on the slip rings, this power is burnt as heat. In **slip energy recovery** (Kramer or Scherbius drive), we take it out through the slip rings and send it back to the supply.
+
+The question asks: if the shaft gives $P_0$ at slip $s$, how much slip power is there to recover?
+
+### Where the formula comes from
+Same torque $T$ on both sides of the air gap, but different speeds:
+- Power crossing the gap: $P_g = T\omega_s$
+- Power to the shaft: $P_0 = T\omega_r = T(1-s)\omega_s = (1-s)P_g$
+- What is left stays in the rotor: $P_g - P_0 = sP_g$
+
+```formula
+$$P_g : P_{slip} : P_0 = 1 : s : (1 - s)$$
+```
+
+![Slip power leaves by the slip rings and goes back to the supply](fig:sol-gate2000-q2-20)
+
+### This question, step by step
 1. $P_0 = (1 - s)P_g$, so $P_g = \dfrac{P_0}{1 - s}$.
-2. Slip power $= sP_g = \dfrac{sP_0}{1 - s}$ (the most that can be recovered, ignoring losses).
+2. Slip power $= s \times P_g = \dfrac{s\,P_0}{1 - s}$.
+3. "Theoretically maximum" means that we neglect the rotor''s own copper loss, so all of it can be recovered. Option **(D)**.
 
-**Answer: (D).**
+**Try numbers:** output 8 kW at $s = 0.2$. Then $P_g = 8 \div 0.8 = 10$ kW and slip power $= 0.2 \times 10 = 2$ kW. Check: $8 + 2 = 10$ ✓. Option (D) gives $\dfrac{8 \times 0.2}{0.8} = 2$ ✓.
+
+### Why not the others
+- **(B) $P_0s$** takes the slip share of the **output**. It must be the slip share of the **air-gap power**. In our example it gives 1.6 kW, not 2. This is the trap.
+- **(C) $\dfrac{P_0}{1-s}$** is the air-gap power itself (10 kW).
+- **(A) $P_0$** would be true only at $s = 0.5$, when half goes each way.
+
+```remember
+Slip power is $s$ times the **air-gap** power, not $s$ times the output. From the output: multiply by $\dfrac{s}{1-s}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2000-q2.20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A three phase, wound rotor induction motor is to be operated with slip energy recovery in the constant torque mode, when it delivers an output power $P0$ at...'), stem_md = 'A three phase, wound rotor induction motor is to be operated with slip energy recovery in the constant torque mode,
 when it delivers an output power $P_0$ at slip s. Then, theoretically, the maximum power that is available for
 recovery at the rotor terminals is equal to
-', solution_md = '**Idea used:** air-gap power splits as $(1 - s)$ mechanical and $s$ slip power.
+', solution_md = '**Answer: (D) $\dfrac{P_0\,s}{1 - s}$.**
 
+### The idea
+When a wound-rotor motor runs slowly (with a large slip), a big share of the power that crosses the air gap does not reach the shaft. It stays in the rotor circuit as **slip power**. With plain resistors on the slip rings, this power is burnt as heat. In **slip energy recovery** (Kramer or Scherbius drive), we take it out through the slip rings and send it back to the supply.
+
+The question asks: if the shaft gives $P_0$ at slip $s$, how much slip power is there to recover?
+
+### Where the formula comes from
+Same torque $T$ on both sides of the air gap, but different speeds:
+- Power crossing the gap: $P_g = T\omega_s$
+- Power to the shaft: $P_0 = T\omega_r = T(1-s)\omega_s = (1-s)P_g$
+- What is left stays in the rotor: $P_g - P_0 = sP_g$
+
+```formula
+$$P_g : P_{slip} : P_0 = 1 : s : (1 - s)$$
+```
+
+![Slip power leaves by the slip rings and goes back to the supply](fig:sol-gate2000-q2-20)
+
+### This question, step by step
 1. $P_0 = (1 - s)P_g$, so $P_g = \dfrac{P_0}{1 - s}$.
-2. Slip power $= sP_g = \dfrac{sP_0}{1 - s}$ (the most that can be recovered, ignoring losses).
+2. Slip power $= s \times P_g = \dfrac{s\,P_0}{1 - s}$.
+3. "Theoretically maximum" means that we neglect the rotor''s own copper loss, so all of it can be recovered. Option **(D)**.
 
-**Answer: (D).**
+**Try numbers:** output 8 kW at $s = 0.2$. Then $P_g = 8 \div 0.8 = 10$ kW and slip power $= 0.2 \times 10 = 2$ kW. Check: $8 + 2 = 10$ ✓. Option (D) gives $\dfrac{8 \times 0.2}{0.8} = 2$ ✓.
+
+### Why not the others
+- **(B) $P_0s$** takes the slip share of the **output**. It must be the slip share of the **air-gap power**. In our example it gives 1.6 kW, not 2. This is the trap.
+- **(C) $\dfrac{P_0}{1-s}$** is the air-gap power itself (10 kW).
+- **(A) $P_0$** would be true only at $s = 0.5$, when half goes each way.
+
+```remember
+Slip power is $s$ times the **air-gap** power, not $s$ times the output. From the output: multiply by $\dfrac{s}{1-s}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2000-q2.20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.20', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14504,6 +15412,45 @@ recovery at the rotor terminals is equal to
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{P_0}{1 - s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{P_0 s}{1 - s}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2000-q2-20', '<svg xmlns="http://www.w3.org/2000/svg" width="740" viewBox="0 0 740 280">
+<text x="380.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Static Kramer drive: the slip power goes back to the supply instead of into resistors</text>
+<line x1="30.0" y1="50.0" x2="720.0" y2="50.0" stroke="#8e4ec6" stroke-width="3"/>
+<text x="200.0" y="38.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">3-phase supply bus</text>
+<line x1="90.0" y1="50.0" x2="90.0" y2="100.0" stroke="#8e4ec6" stroke-width="2"/>
+<circle cx="90.0" cy="140.0" r="40.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="90.0" y="134.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">slip-ring</text>
+<text x="90.0" y="148.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">motor</text>
+<line x1="70.0" y1="58.0" x2="70.0" y2="89.0" stroke="#2f6bff" stroke-width="2"/><polygon points="70.0,96.0 66.8,89.0 73.2,89.0" fill="#2f6bff"/>
+<text x="62.0" y="78.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Pg</text>
+<line x1="90.0" y1="180.0" x2="90.0" y2="222.0" stroke="currentColor" stroke-width="3"/>
+<text x="98.0" y="214.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="600">shaft: (1 − s) Pg</text>
+<line x1="130.0" y1="140.0" x2="200.0" y2="140.0" stroke="#d9822b" stroke-width="2"/>
+<text x="165.0" y="128.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">slip rings</text>
+<line x1="140.0" y1="156.0" x2="188.0" y2="156.0" stroke="#d9822b" stroke-width="2"/><polygon points="195.0,156.0 188.0,159.2 188.0,152.8" fill="#d9822b"/>
+<text x="168.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">s Pg</text>
+<rect x="200.0" y="115.0" width="120.0" height="50.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="260.0" y="132.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">diode</text>
+<text x="260.0" y="147.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rectifier</text>
+<line x1="320.0" y1="140.0" x2="360.0" y2="140.0" stroke="#d9822b" stroke-width="2"/>
+<path d="M 360.0 140.0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 a 10.0 10.0 0 0 1 20.0 0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="420.0" y1="140.0" x2="450.0" y2="140.0" stroke="#d9822b" stroke-width="2"/>
+<text x="390.0" y="118.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">DC link</text>
+<rect x="450.0" y="115.0" width="120.0" height="50.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="510.0" y="132.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">thyristor</text>
+<text x="510.0" y="147.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inverter</text>
+<line x1="570.0" y1="140.0" x2="620.0" y2="140.0" stroke="#d9822b" stroke-width="2"/>
+<rect x="620.0" y="115.0" width="80.0" height="50.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="660.0" y="132.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">trans-</text>
+<text x="660.0" y="147.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">former</text>
+<line x1="660.0" y1="115.0" x2="660.0" y2="50.0" stroke="#d9822b" stroke-width="2"/>
+<line x1="680.0" y1="108.0" x2="680.0" y2="67.0" stroke="#d9822b" stroke-width="2"/><polygon points="680.0,60.0 683.1,67.0 676.9,67.0" fill="#d9822b"/>
+<text x="688.0" y="86.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#d9822b">back</text>
+<text x="450.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Power flows one way only (rotor to supply), so speed can only go BELOW Ns.</text>
+<rect x="200.0" y="220.0" width="520.0" height="48.0" rx="6" stroke="#0f9d9a" stroke-width="1.6" fill="#0f9d9a" fill-opacity="0.08"/>
+<text x="460.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="600">Static Scherbius drive: a two-way converter in place of rectifier + inverter.</text>
+<text x="460.0" y="254.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a">Power can also flow into the rotor: speed above or below Ns (as in a wind-turbine DFIG).</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2000-q2.21';
   IF qid IS NULL THEN
@@ -14562,24 +15509,76 @@ are unbalanced, then the power reading is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If an ac voltage wave is corrupted with an arbitrary number of harmonics, then the overall voltage waveform differs from its fundamental frequency component...', 'If an ac voltage wave is corrupted with an arbitrary number of harmonics, then the overall voltage waveform differs
 from its fundamental frequency component in terms of
-', '**Idea used:** harmonics change the shape of the wave.
+', '**Answer: (D) all the three measures (peak, rms and average values).**
 
-1. The peak changes (harmonics add to or cut the crest).
-2. The rms becomes $\sqrt{V_1^2 + V_h^2 + \dots}$, always larger.
-3. The (half-cycle) average changes with the shape too.
+### The idea
+A pure sine wave has one frequency, called the **fundamental**. Real voltages often have extra sine waves mixed in, with 2, 3, 5, 7 ... times the frequency. These are **harmonics**. They come from devices such as rectifiers and saturated transformers. When they are added, the **shape** of the wave changes.
 
-**Answer: (D).**
+The question asks which measures of the wave change when harmonics are added. Take each measure in turn and add a 3rd harmonic as an example.
+
+![A sine with some third harmonic added: the shape, the peak and the area all change](fig:sol-gate2000-q2-22)
+
+### 1. Peak value: changes
+The crest of the new wave depends on what the harmonics are doing at the moment when the fundamental is at its top. If they are positive there, the crest gets higher (a pointed wave). If they are negative there, the crest gets lower (a flat-topped wave).
+
+### 2. R.m.s. value: changes
+Heat from different frequencies simply adds:
+
+```formula
+$$V_{rms} = \sqrt{V_1^2 + V_2^2 + V_3^2 + \dots}$$
+$V_1$ is the r.m.s. of the fundamental, the others are the r.m.s. values of the harmonics.
+```
+
+All squares are positive, so any harmonic makes the r.m.s. **larger**.
+
+### 3. Average value: changes
+For AC, "average value" means the average over **half** a cycle (over a full cycle it is zero for both). It is the area under one hump. A 3rd harmonic adds two positive bumps and one negative bump, or the other way round, inside the half cycle. They do not cancel completely. So the area changes.
+
+So all three change. Option **(D)**.
+
+### Why not the others
+**(A), (B) and (C)** each say "**only** ...". One can always find harmonics that change the other two as well. With an "arbitrary number of harmonics" there is no reason why any one of the three should stay fixed.
+
+```remember
+Harmonics change the **shape**, so they change everything that is read from the shape: peak, r.m.s., average, form factor and peak factor. Only the r.m.s. has a fixed direction: it always goes **up**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If an ac voltage wave is corrupted with an arbitrary number of harmonics, then the overall voltage waveform differs from its fundamental frequency component...'), stem_md = 'If an ac voltage wave is corrupted with an arbitrary number of harmonics, then the overall voltage waveform differs
 from its fundamental frequency component in terms of
-', solution_md = '**Idea used:** harmonics change the shape of the wave.
+', solution_md = '**Answer: (D) all the three measures (peak, rms and average values).**
 
-1. The peak changes (harmonics add to or cut the crest).
-2. The rms becomes $\sqrt{V_1^2 + V_h^2 + \dots}$, always larger.
-3. The (half-cycle) average changes with the shape too.
+### The idea
+A pure sine wave has one frequency, called the **fundamental**. Real voltages often have extra sine waves mixed in, with 2, 3, 5, 7 ... times the frequency. These are **harmonics**. They come from devices such as rectifiers and saturated transformers. When they are added, the **shape** of the wave changes.
 
-**Answer: (D).**
+The question asks which measures of the wave change when harmonics are added. Take each measure in turn and add a 3rd harmonic as an example.
+
+![A sine with some third harmonic added: the shape, the peak and the area all change](fig:sol-gate2000-q2-22)
+
+### 1. Peak value: changes
+The crest of the new wave depends on what the harmonics are doing at the moment when the fundamental is at its top. If they are positive there, the crest gets higher (a pointed wave). If they are negative there, the crest gets lower (a flat-topped wave).
+
+### 2. R.m.s. value: changes
+Heat from different frequencies simply adds:
+
+```formula
+$$V_{rms} = \sqrt{V_1^2 + V_2^2 + V_3^2 + \dots}$$
+$V_1$ is the r.m.s. of the fundamental, the others are the r.m.s. values of the harmonics.
+```
+
+All squares are positive, so any harmonic makes the r.m.s. **larger**.
+
+### 3. Average value: changes
+For AC, "average value" means the average over **half** a cycle (over a full cycle it is zero for both). It is the area under one hump. A 3rd harmonic adds two positive bumps and one negative bump, or the other way round, inside the half cycle. They do not cancel completely. So the area changes.
+
+So all three change. Option **(D)**.
+
+### Why not the others
+**(A), (B) and (C)** each say "**only** ...". One can always find harmonics that change the other two as well. With an "arbitrary number of harmonics" there is no reason why any one of the three should stay fixed.
+
+```remember
+Harmonics change the **shape**, so they change everything that is read from the shape: peak, r.m.s., average, form factor and peak factor. Only the r.m.s. has a fixed direction: it always goes **up**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.22', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -14589,6 +15588,20 @@ from its fundamental frequency component in terms of
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'only the average values', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'all the three measures (peak, rms and average values)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2000-q2-22', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 200">
+<line x1="40.0" y1="90.0" x2="390.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="392.0,90.0 386.0,87.0 386.0,93.0" fill="currentColor"/>
+<line x1="40.0" y1="155.0" x2="40.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,15.0 37.0,21.0 43.0,21.0" fill="currentColor"/>
+<polyline points="40.0,90.0 42.8,87.4 45.5,84.8 48.3,82.2 51.1,79.6 53.8,77.1 56.6,74.5 59.3,72.1 62.1,69.7 64.9,67.3 67.6,65.0 70.4,62.8 73.2,60.6 75.9,58.5 78.7,56.5 81.5,54.6 84.2,52.8 87.0,51.1 89.8,49.5 92.5,48.1 95.3,46.7 98.0,45.4 100.8,44.3 103.6,43.3 106.3,42.4 109.1,41.7 111.9,41.1 114.6,40.6 117.4,40.3 120.2,40.1 122.9,40.0 125.7,40.1 128.5,40.3 131.2,40.6 134.0,41.1 136.7,41.7 139.5,42.4 142.3,43.3 145.0,44.3 147.8,45.4 150.6,46.7 153.3,48.1 156.1,49.5 158.9,51.1 161.6,52.8 164.4,54.6 167.2,56.5 169.9,58.5 172.7,60.6 175.4,62.8 178.2,65.0 181.0,67.3 183.7,69.7 186.5,72.1 189.3,74.5 192.0,77.1 194.8,79.6 197.6,82.2 200.3,84.8 203.1,87.4 205.9,90.0 208.6,92.6 211.4,95.2 214.1,97.8 216.9,100.4 219.7,102.9 222.4,105.5 225.2,107.9 228.0,110.3 230.7,112.7 233.5,115.0 236.3,117.2 239.0,119.4 241.8,121.5 244.6,123.5 247.3,125.4 250.1,127.2 252.8,128.9 255.6,130.5 258.4,131.9 261.1,133.3 263.9,134.6 266.7,135.7 269.4,136.7 272.2,137.6 275.0,138.3 277.7,138.9 280.5,139.4 283.3,139.7 286.0,139.9 288.8,140.0 291.5,139.9 294.3,139.7 297.1,139.4 299.8,138.9 302.6,138.3 305.4,137.6 308.1,136.7 310.9,135.7 313.7,134.6 316.4,133.3 319.2,131.9 322.0,130.5 324.7,128.9 327.5,127.2 330.2,125.4 333.0,123.5 335.8,121.5 338.5,119.4 341.3,117.2 344.1,115.0 346.8,112.7 349.6,110.3 352.4,107.9 355.1,105.5 357.9,102.9 360.7,100.4 363.4,97.8 366.2,95.2 368.9,92.6 371.7,90.0" fill="none" stroke="#8a8f98" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="40.0,90.0 42.8,87.7 45.5,85.4 48.3,83.2 51.1,81.2 53.8,79.4 56.6,77.9 59.3,76.6 62.1,75.7 64.9,75.2 67.6,75.0 70.4,75.2 73.2,75.7 75.9,76.6 78.7,77.9 81.5,79.4 84.2,81.2 87.0,83.2 89.8,85.4 92.5,87.7 95.3,90.0 98.0,92.3 100.8,94.6 103.6,96.8 106.3,98.8 109.1,100.6 111.9,102.1 114.6,103.4 117.4,104.3 120.2,104.8 122.9,105.0 125.7,104.8 128.5,104.3 131.2,103.4 134.0,102.1 136.7,100.6 139.5,98.8 142.3,96.8 145.0,94.6 147.8,92.3 150.6,90.0 153.3,87.7 156.1,85.4 158.9,83.2 161.6,81.2 164.4,79.4 167.2,77.9 169.9,76.6 172.7,75.7 175.4,75.2 178.2,75.0 181.0,75.2 183.7,75.7 186.5,76.6 189.3,77.9 192.0,79.4 194.8,81.2 197.6,83.2 200.3,85.4 203.1,87.7 205.9,90.0 208.6,92.3 211.4,94.6 214.1,96.8 216.9,98.8 219.7,100.6 222.4,102.1 225.2,103.4 228.0,104.3 230.7,104.8 233.5,105.0 236.3,104.8 239.0,104.3 241.8,103.4 244.6,102.1 247.3,100.6 250.1,98.8 252.8,96.8 255.6,94.6 258.4,92.3 261.1,90.0 263.9,87.7 266.7,85.4 269.4,83.2 272.2,81.2 275.0,79.4 277.7,77.9 280.5,76.6 283.3,75.7 286.0,75.2 288.8,75.0 291.5,75.2 294.3,75.7 297.1,76.6 299.8,77.9 302.6,79.4 305.4,81.2 308.1,83.2 310.9,85.4 313.7,87.7 316.4,90.0 319.2,92.3 322.0,94.6 324.7,96.8 327.5,98.8 330.2,100.6 333.0,102.1 335.8,103.4 338.5,104.3 341.3,104.8 344.1,105.0 346.8,104.8 349.6,104.3 352.4,103.4 355.1,102.1 357.9,100.6 360.7,98.8 363.4,96.8 366.2,94.6 368.9,92.3 371.7,90.0" fill="none" stroke="#d9822b" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,90.0 42.8,85.0 45.5,80.1 48.3,75.4 51.1,70.8 53.8,66.5 56.6,62.4 59.3,58.7 62.1,55.4 64.9,52.5 67.6,50.0 70.4,48.0 73.2,46.3 75.9,45.2 78.7,44.4 81.5,44.0 84.2,44.0 87.0,44.3 89.8,44.9 92.5,45.7 95.3,46.7 98.0,47.8 100.8,49.0 103.6,50.1 106.3,51.3 109.1,52.3 111.9,53.2 114.6,54.0 117.4,54.5 120.2,54.9 122.9,55.0 125.7,54.9 128.5,54.5 131.2,54.0 134.0,53.2 136.7,52.3 139.5,51.3 142.3,50.1 145.0,49.0 147.8,47.8 150.6,46.7 153.3,45.7 156.1,44.9 158.9,44.3 161.6,44.0 164.4,44.0 167.2,44.4 169.9,45.2 172.7,46.3 175.4,48.0 178.2,50.0 181.0,52.5 183.7,55.4 186.5,58.7 189.3,62.4 192.0,66.5 194.8,70.8 197.6,75.4 200.3,80.1 203.1,85.0 205.9,90.0 208.6,95.0 211.4,99.9 214.1,104.6 216.9,109.2 219.7,113.5 222.4,117.6 225.2,121.3 228.0,124.6 230.7,127.5 233.5,130.0 236.3,132.0 239.0,133.7 241.8,134.8 244.6,135.6 247.3,136.0 250.1,136.0 252.8,135.7 255.6,135.1 258.4,134.3 261.1,133.3 263.9,132.2 266.7,131.0 269.4,129.9 272.2,128.7 275.0,127.7 277.7,126.8 280.5,126.0 283.3,125.5 286.0,125.1 288.8,125.0 291.5,125.1 294.3,125.5 297.1,126.0 299.8,126.8 302.6,127.7 305.4,128.7 308.1,129.9 310.9,131.0 313.7,132.2 316.4,133.3 319.2,134.3 322.0,135.1 324.7,135.7 327.5,136.0 330.2,136.0 333.0,135.6 335.8,134.8 338.5,133.7 341.3,132.0 344.1,130.0 346.8,127.5 349.6,124.6 352.4,121.3 355.1,117.6 357.9,113.5 360.7,109.2 363.4,104.6 366.2,99.9 368.9,95.0 371.7,90.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="224.8" y="37.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">blue: with harmonic (flat top)</text>
+<text x="224.8" y="52.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">grey: pure sine</text>
+<text x="224.8" y="67.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">orange: 3rd harmonic alone</text>
+<text x="215.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">different peak, different r.m.s., different area</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2000-q2.23';
   IF qid IS NULL THEN
@@ -17760,22 +18773,82 @@ $y = [4 \;\; 0]X$, with $u$ a unit impulse and zero initial state, the output $y
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix}0 & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\\0 & 0 & 0 & 1\end{bmatrix}X$ are', 'The eigenvalues of the system represented by
 $\dot X = \begin{bmatrix}0 & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\\0 & 0 & 0 & 1\end{bmatrix}X$ are
-', '**Idea used:** the eigenvalues of a triangular matrix are its diagonal entries.
+', '**Answer: (D) 1, 0, 0, 0.**
 
-1. The matrix is upper triangular with diagonal 0, 0, 0, 1.
-2. Eigenvalues: 0, 0, 0, 1.
+### The idea
+For most vectors, multiplying by a matrix changes both the length and the direction. But for a few special directions the matrix only **stretches** the vector. The stretching factor is an **eigenvalue** $\lambda$. For a system $\dot X = AX$, each eigenvalue is a **pole** and gives a term $e^{\lambda t}$ in the response.
 
-**Answer: (D) 1, 0, 0, 0.**
+The rule to find them is
+
+```formula
+$$\det(\lambda I - A) = 0$$
+$I$ is the matrix with 1 on the diagonal and 0 elsewhere.
+```
+
+A 4 × 4 determinant looks frightening. But look at the shape of this matrix first.
+
+### The shortcut and why it works
+All numbers **below** the diagonal are zero. Such a matrix is called **upper triangular**. When you work out the determinant of a triangular matrix by going down the first column, only the diagonal number remains at each step, because all below it are zero. So the determinant is just the product of the diagonal numbers:
+
+$$(\lambda - a_{11})(\lambda - a_{22})(\lambda - a_{33})(\lambda - a_{44})$$
+
+This is zero when $\lambda$ equals one of the diagonal numbers. So **the eigenvalues of a triangular matrix are its diagonal numbers.** The 1s above the diagonal do not matter at all.
+
+### This question, step by step
+1. Check the shape: rows are $(0,1,0,0)$, $(0,0,1,0)$, $(0,0,0,1)$, $(0,0,0,1)$. Below the diagonal all are zero ✓
+2. Read the diagonal: row 1 → 0, row 2 → 0, row 3 → 0, row 4 → **1**.
+3. Eigenvalues: 0, 0, 0, 1. Option **(D)**.
+
+**Check with the trace:** the sum of the eigenvalues must equal the sum of the diagonal, $0+0+0+1 = 1$. (A) gives 0, (B) gives 4, (C) gives $-1$. Only (D) gives 1.
+
+### Why not the others
+- **(B) 1, 1, 1, 1:** comes from reading the line of 1s **above** the diagonal.
+- **(A) 0, 0, 0, 0:** forgets the last 1, which is on the diagonal.
+- **(C) $-1$:** in the usual "companion form", the last row holds the coefficients with a **minus** sign, so some people change the sign here. The matrix is given, so take its number as it is.
+
+```remember
+Triangular (or diagonal) matrix: read the diagonal. And always: sum of eigenvalues = sum of the diagonal, product = determinant. (This system is unstable, because $e^{1t}$ grows.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2002-q2.21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The eigenvalues of the system represented by $\dot X = \begin{bmatrix}0 & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\\0 & 0 & 0 & 1\end{bmatrix}X$ are'), stem_md = 'The eigenvalues of the system represented by
 $\dot X = \begin{bmatrix}0 & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\\0 & 0 & 0 & 1\end{bmatrix}X$ are
-', solution_md = '**Idea used:** the eigenvalues of a triangular matrix are its diagonal entries.
+', solution_md = '**Answer: (D) 1, 0, 0, 0.**
 
-1. The matrix is upper triangular with diagonal 0, 0, 0, 1.
-2. Eigenvalues: 0, 0, 0, 1.
+### The idea
+For most vectors, multiplying by a matrix changes both the length and the direction. But for a few special directions the matrix only **stretches** the vector. The stretching factor is an **eigenvalue** $\lambda$. For a system $\dot X = AX$, each eigenvalue is a **pole** and gives a term $e^{\lambda t}$ in the response.
 
-**Answer: (D) 1, 0, 0, 0.**
+The rule to find them is
+
+```formula
+$$\det(\lambda I - A) = 0$$
+$I$ is the matrix with 1 on the diagonal and 0 elsewhere.
+```
+
+A 4 × 4 determinant looks frightening. But look at the shape of this matrix first.
+
+### The shortcut and why it works
+All numbers **below** the diagonal are zero. Such a matrix is called **upper triangular**. When you work out the determinant of a triangular matrix by going down the first column, only the diagonal number remains at each step, because all below it are zero. So the determinant is just the product of the diagonal numbers:
+
+$$(\lambda - a_{11})(\lambda - a_{22})(\lambda - a_{33})(\lambda - a_{44})$$
+
+This is zero when $\lambda$ equals one of the diagonal numbers. So **the eigenvalues of a triangular matrix are its diagonal numbers.** The 1s above the diagonal do not matter at all.
+
+### This question, step by step
+1. Check the shape: rows are $(0,1,0,0)$, $(0,0,1,0)$, $(0,0,0,1)$, $(0,0,0,1)$. Below the diagonal all are zero ✓
+2. Read the diagonal: row 1 → 0, row 2 → 0, row 3 → 0, row 4 → **1**.
+3. Eigenvalues: 0, 0, 0, 1. Option **(D)**.
+
+**Check with the trace:** the sum of the eigenvalues must equal the sum of the diagonal, $0+0+0+1 = 1$. (A) gives 0, (B) gives 4, (C) gives $-1$. Only (D) gives 1.
+
+### Why not the others
+- **(B) 1, 1, 1, 1:** comes from reading the line of 1s **above** the diagonal.
+- **(A) 0, 0, 0, 0:** forgets the last 1, which is on the diagonal.
+- **(C) $-1$:** in the usual "companion form", the last row holds the coefficients with a **minus** sign, so some people change the sign here. The matrix is given, so take its number as it is.
+
+```remember
+Triangular (or diagonal) matrix: read the diagonal. And always: sum of eigenvalues = sum of the diagonal, product = determinant. (This system is unstable, because $e^{1t}$ grows.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2002-q2.21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '2.21', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18830,26 +19903,84 @@ negative $V_{GS}$, and falls to zero at a positive $V_{GS}$. The MOSFET is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A transistor ($h{FE} = 99$, $V{BE} = 0.7$ V) has its base fed from a 4 V source through 33 kΩ, a 3.3 kΩ emitter resistor to ground, and a 3.3 kΩ collector...', 'A transistor ($h_{FE} = 99$, $V_{BE} = 0.7$ V) has its base fed from a 4 V source through 33 kΩ, a 3.3 kΩ emitter
 resistor to ground, and a 3.3 kΩ collector resistor to 12 V. The value of the collector current $I_C$ is approximately
-', '**Idea used:** base loop: $4 = I_B(33\text{ k}) + 0.7 + I_E(3.3\text{ k})$, with $I_B = I_E/(h_{FE} + 1) = I_E/100$.
+', '**Answer: (B) $\left[\dfrac{3.3}{3.3 + 0.33}\right]$ mA.**
 
-1. $3.3 = I_E\left(\dfrac{33}{100} + 3.3\right)$ kΩ $= I_E(0.33 + 3.3)$ kΩ.
-2. $I_E = \dfrac{3.3}{3.3 + 0.33}$ mA, and $I_C \approx I_E$ (it is 0.99 of it).
+### The idea
+A transistor lets a small base current $I_B$ control a large collector current $I_C$:
 
-**Check:** $V_{CE} = 12 - 3.3 \times 0.9 - 3.3 \times 0.9 \approx 6$ V, so it is in the active region.
+$$I_C = h_{FE}\,I_B$$
 
-**Answer: (B).**
+$$I_E = I_C + I_B = (h_{FE} + 1)\,I_B$$
+
+($h_{FE}$, also called $\beta$, is the current gain.) Here $h_{FE} + 1 = 100$. So **the emitter current is 100 times the base current**.
+
+To find the current, walk round the **base loop**: from the 4 V source, through the 33 kΩ, across the base-emitter junction (0.7 V), through the 3.3 kΩ emitter resistor to ground. The three drops must add up to 4 V.
+
+![The base loop: 4 V source, 33 kΩ, 0.7 V junction, 3.3 kΩ emitter resistor](fig:sol-gate2003-q17)
+
+### This question, step by step
+1. KVL: $4 = I_B \times 33 + 0.7 + I_E \times 3.3$ (mA and kΩ give volts).
+2. Move 0.7 over: $4 - 0.7 = 3.3$. So $3.3 = 33I_B + 3.3I_E$.
+3. Write $I_B$ with $I_E$: $I_B = \dfrac{I_E}{100}$, so $33I_B = \dfrac{33}{100}I_E = 0.33I_E$.
+4. $3.3 = 0.33I_E + 3.3I_E = (3.3 + 0.33)\,I_E$.
+5. $I_E = \dfrac{3.3}{3.3 + 0.33} = \dfrac{3.3}{3.63} = 0.91$ mA.
+6. $I_C$ is 0.99 of $I_E$, so nearly the same: $I_C \approx \dfrac{3.3}{3.3 + 0.33}$ mA. Option **(B)**.
+
+### What step 3 really means
+Seen from the emitter, the 33 kΩ base resistor looks **100 times smaller** (0.33 kΩ), because it carries only 1/100 of the emitter current. Seen from the base, the emitter resistor looks 100 times **bigger** (330 kΩ). This trick of moving a resistor across the junction is used in every BJT bias question.
+
+### Is the transistor really in the active region?
+$I_C = h_{FE}I_B$ is true only there, so we must check. $V_{CE} = 12 - 3.3 \times 0.9 - 3.3 \times 0.9 = 12 - 6 = 6$ V. It is much more than 0.2 V, so yes, it is active ✓
+
+### Why not the others
+- **(A) $\dfrac{3.3}{3.3}$** ignores the base resistor completely. It gives 1 mA. It is near, but option (B) is more exact.
+- **(D) $\dfrac{3.3}{33 + 3.3}$** adds the two resistors directly, as if the **same** current flowed in both. This is the main trap.
+- **(C) $\dfrac{3.3}{33}$** forgets the emitter resistor.
+
+```remember
+Move a base resistor to the emitter side: divide by $(\beta + 1)$. Move an emitter resistor to the base side: multiply by $(\beta + 1)$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2003-q17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A transistor ($h{FE} = 99$, $V{BE} = 0.7$ V) has its base fed from a 4 V source through 33 kΩ, a 3.3 kΩ emitter resistor to ground, and a 3.3 kΩ collector...'), stem_md = 'A transistor ($h_{FE} = 99$, $V_{BE} = 0.7$ V) has its base fed from a 4 V source through 33 kΩ, a 3.3 kΩ emitter
 resistor to ground, and a 3.3 kΩ collector resistor to 12 V. The value of the collector current $I_C$ is approximately
-', solution_md = '**Idea used:** base loop: $4 = I_B(33\text{ k}) + 0.7 + I_E(3.3\text{ k})$, with $I_B = I_E/(h_{FE} + 1) = I_E/100$.
+', solution_md = '**Answer: (B) $\left[\dfrac{3.3}{3.3 + 0.33}\right]$ mA.**
 
-1. $3.3 = I_E\left(\dfrac{33}{100} + 3.3\right)$ kΩ $= I_E(0.33 + 3.3)$ kΩ.
-2. $I_E = \dfrac{3.3}{3.3 + 0.33}$ mA, and $I_C \approx I_E$ (it is 0.99 of it).
+### The idea
+A transistor lets a small base current $I_B$ control a large collector current $I_C$:
 
-**Check:** $V_{CE} = 12 - 3.3 \times 0.9 - 3.3 \times 0.9 \approx 6$ V, so it is in the active region.
+$$I_C = h_{FE}\,I_B$$
 
-**Answer: (B).**
+$$I_E = I_C + I_B = (h_{FE} + 1)\,I_B$$
+
+($h_{FE}$, also called $\beta$, is the current gain.) Here $h_{FE} + 1 = 100$. So **the emitter current is 100 times the base current**.
+
+To find the current, walk round the **base loop**: from the 4 V source, through the 33 kΩ, across the base-emitter junction (0.7 V), through the 3.3 kΩ emitter resistor to ground. The three drops must add up to 4 V.
+
+![The base loop: 4 V source, 33 kΩ, 0.7 V junction, 3.3 kΩ emitter resistor](fig:sol-gate2003-q17)
+
+### This question, step by step
+1. KVL: $4 = I_B \times 33 + 0.7 + I_E \times 3.3$ (mA and kΩ give volts).
+2. Move 0.7 over: $4 - 0.7 = 3.3$. So $3.3 = 33I_B + 3.3I_E$.
+3. Write $I_B$ with $I_E$: $I_B = \dfrac{I_E}{100}$, so $33I_B = \dfrac{33}{100}I_E = 0.33I_E$.
+4. $3.3 = 0.33I_E + 3.3I_E = (3.3 + 0.33)\,I_E$.
+5. $I_E = \dfrac{3.3}{3.3 + 0.33} = \dfrac{3.3}{3.63} = 0.91$ mA.
+6. $I_C$ is 0.99 of $I_E$, so nearly the same: $I_C \approx \dfrac{3.3}{3.3 + 0.33}$ mA. Option **(B)**.
+
+### What step 3 really means
+Seen from the emitter, the 33 kΩ base resistor looks **100 times smaller** (0.33 kΩ), because it carries only 1/100 of the emitter current. Seen from the base, the emitter resistor looks 100 times **bigger** (330 kΩ). This trick of moving a resistor across the junction is used in every BJT bias question.
+
+### Is the transistor really in the active region?
+$I_C = h_{FE}I_B$ is true only there, so we must check. $V_{CE} = 12 - 3.3 \times 0.9 - 3.3 \times 0.9 = 12 - 6 = 6$ V. It is much more than 0.2 V, so yes, it is active ✓
+
+### Why not the others
+- **(A) $\dfrac{3.3}{3.3}$** ignores the base resistor completely. It gives 1 mA. It is near, but option (B) is more exact.
+- **(D) $\dfrac{3.3}{33 + 3.3}$** adds the two resistors directly, as if the **same** current flowed in both. This is the main trap.
+- **(C) $\dfrac{3.3}{33}$** forgets the emitter resistor.
+
+```remember
+Move a base resistor to the emitter side: divide by $(\beta + 1)$. Move an emitter resistor to the base side: multiply by $(\beta + 1)$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2003-q17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '17', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -18859,6 +19990,33 @@ resistor to ground, and a 3.3 kΩ collector resistor to 12 V. The value of the c
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '[3.3/33] mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '[3.3/(33 + 3.3)] mA', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2003-q17', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 225">
+<text x="26.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">4 V</text>
+<circle cx="44.0" cy="110.0" r="3.5" fill="#1f9d55"/>
+<line x1="44.0" y1="110.0" x2="70.0" y2="110.0" stroke="#1f9d55" stroke-width="2"/>
+<polyline points="70.0,110.0 76.7,116.0 83.3,104.0 90.0,116.0 96.7,104.0 103.3,116.0 110.0,104.0 116.7,116.0 123.3,104.0 130.0,116.0 136.7,104.0 143.3,116.0 150.0,110.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="110.0" y="93.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">33 kΩ</text>
+<text x="110.0" y="130.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">IB (small)</text>
+<line x1="150.0" y1="110.0" x2="205.0" y2="110.0" stroke="#1f9d55" stroke-width="2"/>
+<line x1="205.0" y1="85.0" x2="205.0" y2="135.0" stroke="currentColor" stroke-width="3"/>
+<line x1="205.0" y1="98.0" x2="235.0" y2="75.0" stroke="currentColor" stroke-width="2"/>
+<line x1="205.0" y1="122.0" x2="227.9" y2="139.5" stroke="#1f9d55" stroke-width="2.2"/><polygon points="235.0,145.0 225.4,142.7 230.3,136.3" fill="#1f9d55"/>
+<text x="188.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">0.7 V</text>
+<line x1="235.0" y1="75.0" x2="235.0" y2="62.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="235.0,20.0 241.0,23.5 229.0,27.0 241.0,30.5 229.0,34.0 241.0,37.5 229.0,41.0 241.0,44.5 229.0,48.0 241.0,51.5 229.0,55.0 241.0,58.5 235.0,62.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="235.0" y1="20.0" x2="235.0" y2="10.0" stroke="currentColor" stroke-width="2"/>
+<text x="248.0" y="12.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">12 V</text>
+<text x="250.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3.3 kΩ</text>
+<line x1="235.0" y1="145.0" x2="235.0" y2="152.0" stroke="#1f9d55" stroke-width="2"/>
+<polyline points="235.0,152.0 241.0,155.5 229.0,159.0 241.0,162.5 229.0,166.0 241.0,169.5 229.0,173.0 241.0,176.5 229.0,180.0 241.0,183.5 229.0,187.0 241.0,190.5 235.0,194.0" fill="none" stroke="#1f9d55" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="250.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">3.3 kΩ</text>
+<line x1="235.0" y1="194.0" x2="235.0" y2="202.0" stroke="#1f9d55" stroke-width="2"/>
+<line x1="235.0" y1="202.0" x2="235.0" y2="208.0" stroke="#1f9d55" stroke-width="1.6"/><line x1="225.0" y1="208.0" x2="245.0" y2="208.0" stroke="#1f9d55" stroke-width="1.6"/><line x1="229.0" y1="212.0" x2="241.0" y2="212.0" stroke="#1f9d55" stroke-width="1.6"/><line x1="233.0" y1="216.0" x2="237.0" y2="216.0" stroke="#1f9d55" stroke-width="1.6"/>
+<text x="300.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">IE = 100 IB</text>
+<text x="300.0" y="95.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">green = base loop:</text>
+<text x="300.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">its drops add to 4 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2003-q19';
   IF qid IS NULL THEN
@@ -20361,27 +21519,91 @@ approximately
     VALUES (subj, tid, 'A control system with a certain excitation is governed by $\dfrac{d^2x}{dt^2} + \dfrac12\dfrac{dx}{dt} + \dfrac{1}{18}x = 10 + 5e^{-4t} + 2e^{-5t}$. The...', 'A control system with a certain excitation is governed by
 $\dfrac{d^2x}{dt^2} + \dfrac12\dfrac{dx}{dt} + \dfrac{1}{18}x = 10 + 5e^{-4t} + 2e^{-5t}$. The natural time constants of
 the response of the system are
-', '**Idea used:** natural time constants come from the roots of the characteristic equation, not from the input.
+', '**Answer: (B) 3 s and 6 s.**
 
-1. $s^2 + \tfrac12 s + \tfrac{1}{18} = 0$; multiply by 18: $18s^2 + 9s + 1 = 0 = (6s + 1)(3s + 1)$.
-2. Roots $-1/6$ and $-1/3$, so time constants **6 s and 3 s**.
+### The idea
+The response of any linear system has two parts:
+- the **natural response**: how the system moves by its own nature, like a swing going on after one push,
+- the **forced response**: what the input on the right-hand side makes it do.
 
-**Trap:** (D) gives the root values, not the time constants; (C) takes the input''s exponents.
+The question asks for the **natural** time constants. So the whole right-hand side, $10 + 5e^{-4t} + 2e^{-5t}$, is of no use. Only the left-hand side (the system) counts.
 
-**Answer: (B).**
+A **time constant** $\tau$ tells how slowly a term dies out. A term $e^{-t/\tau}$ falls to 37% of its value in $\tau$ seconds.
+
+### Where the roots come from
+Put the right side to zero and try $x = e^{st}$. Each derivative brings down one $s$:
+
+$$s^2 + \frac12s + \frac1{18} = 0$$
+
+This is the **characteristic equation**. Each root $s$ gives a natural term $e^{st}$. Compare $e^{st}$ with $e^{-t/\tau}$:
+
+```formula
+$$\tau = -\frac1s = \frac{1}{\lvert s\rvert}$$
+```
+
+### This question, step by step
+1. $s^2 + \dfrac12s + \dfrac1{18} = 0$.
+2. Multiply by 18 to remove the fractions: $18s^2 + 9s + 1 = 0$.
+3. Factorise. We need two numbers with product $18 \times 1 = 18$ and sum 9: they are 6 and 3.
+4. $18s^2 + 6s + 3s + 1 = 6s(3s+1) + 1(3s+1) = (6s+1)(3s+1)$.
+5. Roots: $s = -\dfrac16$ and $s = -\dfrac13$.
+6. Time constants: $6$ s and $3$ s. Option **(B)**.
+
+**Fast check with the options:** for time constants $\tau_1, \tau_2$ the equation is $s^2 + \left(\dfrac1{\tau_1} + \dfrac1{\tau_2}\right)s + \dfrac1{\tau_1\tau_2}$. So the product $\tau_1\tau_2$ must be 18. Only $3 \times 6$ gives 18.
+
+### Why not the others
+- **(D) 1/3 s and 1/6 s:** these are the sizes of the **roots**. They must be turned upside down. This is the main trap.
+- **(C) 4 s and 5 s:** the exponents 4 and 5 of the input. They belong to the forced part.
+- **(A) 2 s and 5 s:** also made from numbers on the right side.
+
+```remember
+"Natural" means left side only. Root $\to$ turn it upside down $\to$ time constant. A small root gives a long time.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2003-q71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A control system with a certain excitation is governed by $\dfrac{d^2x}{dt^2} + \dfrac12\dfrac{dx}{dt} + \dfrac{1}{18}x = 10 + 5e^{-4t} + 2e^{-5t}$. The...'), stem_md = 'A control system with a certain excitation is governed by
 $\dfrac{d^2x}{dt^2} + \dfrac12\dfrac{dx}{dt} + \dfrac{1}{18}x = 10 + 5e^{-4t} + 2e^{-5t}$. The natural time constants of
 the response of the system are
-', solution_md = '**Idea used:** natural time constants come from the roots of the characteristic equation, not from the input.
+', solution_md = '**Answer: (B) 3 s and 6 s.**
 
-1. $s^2 + \tfrac12 s + \tfrac{1}{18} = 0$; multiply by 18: $18s^2 + 9s + 1 = 0 = (6s + 1)(3s + 1)$.
-2. Roots $-1/6$ and $-1/3$, so time constants **6 s and 3 s**.
+### The idea
+The response of any linear system has two parts:
+- the **natural response**: how the system moves by its own nature, like a swing going on after one push,
+- the **forced response**: what the input on the right-hand side makes it do.
 
-**Trap:** (D) gives the root values, not the time constants; (C) takes the input''s exponents.
+The question asks for the **natural** time constants. So the whole right-hand side, $10 + 5e^{-4t} + 2e^{-5t}$, is of no use. Only the left-hand side (the system) counts.
 
-**Answer: (B).**
+A **time constant** $\tau$ tells how slowly a term dies out. A term $e^{-t/\tau}$ falls to 37% of its value in $\tau$ seconds.
+
+### Where the roots come from
+Put the right side to zero and try $x = e^{st}$. Each derivative brings down one $s$:
+
+$$s^2 + \frac12s + \frac1{18} = 0$$
+
+This is the **characteristic equation**. Each root $s$ gives a natural term $e^{st}$. Compare $e^{st}$ with $e^{-t/\tau}$:
+
+```formula
+$$\tau = -\frac1s = \frac{1}{\lvert s\rvert}$$
+```
+
+### This question, step by step
+1. $s^2 + \dfrac12s + \dfrac1{18} = 0$.
+2. Multiply by 18 to remove the fractions: $18s^2 + 9s + 1 = 0$.
+3. Factorise. We need two numbers with product $18 \times 1 = 18$ and sum 9: they are 6 and 3.
+4. $18s^2 + 6s + 3s + 1 = 6s(3s+1) + 1(3s+1) = (6s+1)(3s+1)$.
+5. Roots: $s = -\dfrac16$ and $s = -\dfrac13$.
+6. Time constants: $6$ s and $3$ s. Option **(B)**.
+
+**Fast check with the options:** for time constants $\tau_1, \tau_2$ the equation is $s^2 + \left(\dfrac1{\tau_1} + \dfrac1{\tau_2}\right)s + \dfrac1{\tau_1\tau_2}$. So the product $\tau_1\tau_2$ must be 18. Only $3 \times 6$ gives 18.
+
+### Why not the others
+- **(D) 1/3 s and 1/6 s:** these are the sizes of the **roots**. They must be turned upside down. This is the main trap.
+- **(C) 4 s and 5 s:** the exponents 4 and 5 of the input. They belong to the forced part.
+- **(A) 2 s and 5 s:** also made from numbers on the right side.
+
+```remember
+"Natural" means left side only. Root $\to$ turn it upside down $\to$ time constant. A small root gives a long time.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2003-q71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '71', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -24619,27 +25841,79 @@ output logic low level ($V_{OL}$) is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For the equation $s^3 - 4s^2 + s + 6 = 0$, the number of roots in the left half of the s-plane will be', 'For the equation $s^3 - 4s^2 + s + 6 = 0$, the number of roots in the left half of the s-plane will be
-', '**Idea used:** Routh array: sign changes in the first column = roots in the right half.
+', '**Answer: (B) one.**
 
-1. Rows: $s^3$: 1, 1; $s^2$: −4, 6; $s^1$: $\dfrac{(-4)(1) - (1)(6)}{-4} = 2.5$; $s^0$: 6.
-2. First column: 1, −4, 2.5, 6: two sign changes, so two right-half roots.
-3. Left-half roots $= 3 - 2 = $ **one**.
+### The idea
+We must count the roots in the **left** half of the $s$-plane. The Routh array counts the roots in the **right** half: one for each **change of sign** in its first column. The total number of roots equals the degree of the equation. So
 
-**Check:** $s = -1$ gives $-1 - 4 - 1 + 6 = 0$, so $(s + 1)(s^2 - 5s + 6) = (s + 1)(s - 2)(s - 3)$: roots −1, 2, 3.
+```formula
+left = degree − right − (roots on the $j\omega$ axis)
+```
 
-**Answer: (B) one.**
+![Three cubic equations: the number of sign changes in the first column equals the number of roots on the right](fig:sol-gate2004-q71)
+
+### This question, step by step
+$s^3 - 4s^2 + s + 6 = 0$
+
+1. Row $s^3$: 1, 1. Row $s^2$: $-4$, 6. (Every second coefficient.)
+2. Row $s^1$: $\dfrac{(-4)(1) - (1)(6)}{-4} = \dfrac{-4 - 6}{-4} = \dfrac{-10}{-4} = 2.5$.
+3. Row $s^0$: 6.
+4. First column: $1,\ -4,\ 2.5,\ 6$.
+5. Signs: $+ \to -$ (one change), $- \to +$ (second change), $+ \to +$ (none). **Two** changes, so two roots are on the right.
+6. No row of zeros, so no root is on the axis.
+7. Left $= 3 - 2 = 1$. Option **(B)**.
+
+### Check by finding the roots
+A cubic with small whole numbers often has a small whole root. Try $s = -1$: $-1 - 4 - 1 + 6 = 0$ ✓. Divide by $(s+1)$: $s^2 - 5s + 6 = (s-2)(s-3)$. The roots are $-1, 2, 3$. One on the left, two on the right ✓
+
+For this question that is even faster than Routh.
+
+### Why not the others
+- **(C) two** is the number on the **right**. The Routh count answers "right", but the question asks "left". This is the trap.
+- **(D) three** would need a stable system. But one coefficient ($-4$) is negative while the others are positive. For a stable system all the coefficients must have the same sign, so (D) is out at the first look.
+- **(A) zero** is wrong because $-1$ is a root. (Also, the product of the roots is $-6$, which is negative, so there must be at least one negative root.)
+
+```remember
+Routh counts the **right** side. Read the question again before marking: left or right?
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For the equation $s^3 - 4s^2 + s + 6 = 0$, the number of roots in the left half of the s-plane will be'), stem_md = 'For the equation $s^3 - 4s^2 + s + 6 = 0$, the number of roots in the left half of the s-plane will be
-', solution_md = '**Idea used:** Routh array: sign changes in the first column = roots in the right half.
+', solution_md = '**Answer: (B) one.**
 
-1. Rows: $s^3$: 1, 1; $s^2$: −4, 6; $s^1$: $\dfrac{(-4)(1) - (1)(6)}{-4} = 2.5$; $s^0$: 6.
-2. First column: 1, −4, 2.5, 6: two sign changes, so two right-half roots.
-3. Left-half roots $= 3 - 2 = $ **one**.
+### The idea
+We must count the roots in the **left** half of the $s$-plane. The Routh array counts the roots in the **right** half: one for each **change of sign** in its first column. The total number of roots equals the degree of the equation. So
 
-**Check:** $s = -1$ gives $-1 - 4 - 1 + 6 = 0$, so $(s + 1)(s^2 - 5s + 6) = (s + 1)(s - 2)(s - 3)$: roots −1, 2, 3.
+```formula
+left = degree − right − (roots on the $j\omega$ axis)
+```
 
-**Answer: (B) one.**
+![Three cubic equations: the number of sign changes in the first column equals the number of roots on the right](fig:sol-gate2004-q71)
+
+### This question, step by step
+$s^3 - 4s^2 + s + 6 = 0$
+
+1. Row $s^3$: 1, 1. Row $s^2$: $-4$, 6. (Every second coefficient.)
+2. Row $s^1$: $\dfrac{(-4)(1) - (1)(6)}{-4} = \dfrac{-4 - 6}{-4} = \dfrac{-10}{-4} = 2.5$.
+3. Row $s^0$: 6.
+4. First column: $1,\ -4,\ 2.5,\ 6$.
+5. Signs: $+ \to -$ (one change), $- \to +$ (second change), $+ \to +$ (none). **Two** changes, so two roots are on the right.
+6. No row of zeros, so no root is on the axis.
+7. Left $= 3 - 2 = 1$. Option **(B)**.
+
+### Check by finding the roots
+A cubic with small whole numbers often has a small whole root. Try $s = -1$: $-1 - 4 - 1 + 6 = 0$ ✓. Divide by $(s+1)$: $s^2 - 5s + 6 = (s-2)(s-3)$. The roots are $-1, 2, 3$. One on the left, two on the right ✓
+
+For this question that is even faster than Routh.
+
+### Why not the others
+- **(C) two** is the number on the **right**. The Routh count answers "right", but the question asks "left". This is the trap.
+- **(D) three** would need a stable system. But one coefficient ($-4$) is negative while the others are positive. For a stable system all the coefficients must have the same sign, so (D) is out at the first look.
+- **(A) zero** is wrong because $-1$ is a root. (Also, the product of the roots is $-6$, which is negative, so there must be at least one negative root.)
+
+```remember
+Routh counts the **right** side. Read the question again before marking: left or right?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '71', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -24649,6 +25923,81 @@ output logic low level ($V_{OL}$) is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'two', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'three', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2004-q71', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 330">
+<rect x="15.0" y="10.0" width="215.0" height="310.0" rx="8" stroke="#1f9d55" stroke-width="1.2" fill="#1f9d55" fill-opacity="0.05"/>
+<text x="122.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(s + 1)(s + 2)(s + 3)</text>
+<text x="122.0" y="48.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">= s³ + 6s² + 11s + 6</text>
+<line x1="27.0" y1="105.0" x2="218.0" y2="105.0" stroke="currentColor" stroke-width="1.0"/>
+<line x1="122.0" y1="67.0" x2="122.0" y2="143.0" stroke="currentColor" stroke-width="1.0"/>
+<text x="126.0" y="71.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="99.5" y1="99.5" x2="110.5" y2="110.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="99.5" y1="110.5" x2="110.5" y2="99.5" stroke="#1f9d55" stroke-width="2.2"/>
+<text x="105.0" y="122.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−1</text>
+<line x1="82.5" y1="99.5" x2="93.5" y2="110.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="82.5" y1="110.5" x2="93.5" y2="99.5" stroke="#1f9d55" stroke-width="2.2"/>
+<text x="88.0" y="122.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−2</text>
+<line x1="65.5" y1="99.5" x2="76.5" y2="110.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="65.5" y1="110.5" x2="76.5" y2="99.5" stroke="#1f9d55" stroke-width="2.2"/>
+<text x="71.0" y="122.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−3</text>
+<text x="122.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">first column of the array</text>
+<text x="95.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s³</text>
+<text x="140.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="95.0" y="211.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s²</text>
+<text x="140.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">6</text>
+<text x="95.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s¹</text>
+<text x="140.0" y="237.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">10</text>
+<text x="95.0" y="263.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s⁰</text>
+<text x="140.0" y="263.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">6</text>
+<text x="122.0" y="300.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0 sign changes: 0 roots on the right</text>
+<rect x="243.0" y="10.0" width="215.0" height="310.0" rx="8" stroke="#e5484d" stroke-width="1.2" fill="#e5484d" fill-opacity="0.05"/>
+<text x="350.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(s − 1)(s + 2)(s + 3)</text>
+<text x="350.0" y="48.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">= s³ + 4s² + s − 6</text>
+<line x1="255.0" y1="105.0" x2="446.0" y2="105.0" stroke="currentColor" stroke-width="1.0"/>
+<line x1="350.0" y1="67.0" x2="350.0" y2="143.0" stroke="currentColor" stroke-width="1.0"/>
+<text x="354.0" y="71.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="361.5" y1="99.5" x2="372.5" y2="110.5" stroke="#e5484d" stroke-width="2.2"/><line x1="361.5" y1="110.5" x2="372.5" y2="99.5" stroke="#e5484d" stroke-width="2.2"/>
+<text x="367.0" y="122.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+1</text>
+<line x1="310.5" y1="99.5" x2="321.5" y2="110.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="310.5" y1="110.5" x2="321.5" y2="99.5" stroke="#1f9d55" stroke-width="2.2"/>
+<text x="316.0" y="122.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−2</text>
+<line x1="293.5" y1="99.5" x2="304.5" y2="110.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="293.5" y1="110.5" x2="304.5" y2="99.5" stroke="#1f9d55" stroke-width="2.2"/>
+<text x="299.0" y="122.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−3</text>
+<text x="350.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">first column of the array</text>
+<text x="323.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s³</text>
+<text x="368.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="323.0" y="211.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s²</text>
+<text x="368.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">4</text>
+<text x="323.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s¹</text>
+<text x="368.0" y="237.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2.5</text>
+<text x="323.0" y="263.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s⁰</text>
+<text x="368.0" y="263.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−6</text>
+<line x1="403.0" y1="241.0" x2="403.0" y2="253.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="403.0,259.0 400.3,253.0 405.7,253.0" fill="#e5484d"/>
+<text x="410.0" y="250.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5484d">change</text>
+<text x="350.0" y="300.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1 sign change: 1 root on the right</text>
+<rect x="471.0" y="10.0" width="215.0" height="310.0" rx="8" stroke="#e5484d" stroke-width="1.2" fill="#e5484d" fill-opacity="0.05"/>
+<text x="578.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">(s − 1)(s − 2)(s + 5)</text>
+<text x="578.0" y="48.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">= s³ + 2s² − 13s + 10</text>
+<line x1="483.0" y1="105.0" x2="674.0" y2="105.0" stroke="currentColor" stroke-width="1.0"/>
+<line x1="578.0" y1="67.0" x2="578.0" y2="143.0" stroke="currentColor" stroke-width="1.0"/>
+<text x="582.0" y="71.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="589.5" y1="99.5" x2="600.5" y2="110.5" stroke="#e5484d" stroke-width="2.2"/><line x1="589.5" y1="110.5" x2="600.5" y2="99.5" stroke="#e5484d" stroke-width="2.2"/>
+<text x="595.0" y="122.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+1</text>
+<line x1="606.5" y1="99.5" x2="617.5" y2="110.5" stroke="#e5484d" stroke-width="2.2"/><line x1="606.5" y1="110.5" x2="617.5" y2="99.5" stroke="#e5484d" stroke-width="2.2"/>
+<text x="612.0" y="122.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+2</text>
+<line x1="487.5" y1="99.5" x2="498.5" y2="110.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="487.5" y1="110.5" x2="498.5" y2="99.5" stroke="#1f9d55" stroke-width="2.2"/>
+<text x="493.0" y="122.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−5</text>
+<text x="578.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">first column of the array</text>
+<text x="551.0" y="185.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s³</text>
+<text x="596.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1</text>
+<text x="551.0" y="211.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s²</text>
+<text x="596.0" y="211.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2</text>
+<text x="551.0" y="237.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s¹</text>
+<text x="596.0" y="237.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−18</text>
+<line x1="631.0" y1="215.0" x2="631.0" y2="227.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="631.0,233.0 628.3,227.0 633.7,227.0" fill="#e5484d"/>
+<text x="638.0" y="224.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5484d">change</text>
+<text x="551.0" y="263.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">s⁰</text>
+<text x="596.0" y="263.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">10</text>
+<line x1="631.0" y1="241.0" x2="631.0" y2="253.0" stroke="#e5484d" stroke-width="1.6"/><polygon points="631.0,259.0 628.3,253.0 633.7,253.0" fill="#e5484d"/>
+<text x="638.0" y="250.0" font-size="10" text-anchor="start" dominant-baseline="middle" fill="#e5484d">change</text>
+<text x="578.0" y="300.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2 sign changes: 2 roots on the right</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2004-q73';
   IF qid IS NULL THEN
@@ -24969,22 +26318,88 @@ voltage between P and Q as shown in the figure. The measured voltage will be
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A dc A-h meter is rated for 15 A, 250 V. The meter constant is 14.4 A-sec/rev. The meter constant at rated voltage may be expressed as', 'A dc A-h meter is rated for 15 A, 250 V. The meter constant is 14.4 A-sec/rev. The meter constant at rated voltage may
 be expressed as
-', '**Idea used:** at a fixed voltage, energy = voltage × ampere-seconds.
+', '**Answer: (C) 1000 rev/kWh.**
 
-1. One revolution $= 14.4$ A·s $\times 250$ V $= 3600$ J $= 3600/(3.6\times10^6)$ kWh $= 0.001$ kWh.
-2. So 1 kWh $= $ **1000 rev**.
+### The idea
+An **ampere-hour meter** has a disc that turns when current flows. It counts **charge** (current × time), not energy. This one turns once for every 14.4 ampere-seconds.
 
-**Answer: (C) 1000 rev/kWh.**
+But we pay for **energy**, and energy also needs the voltage. If the voltage is fixed at its rated value (250 V), then energy is simply charge × 250. So we can mark the meter in kWh. That is what "at rated voltage" means in the question.
+
+```formula
+Energy in joules = volts × ampere-seconds, because $E = V \times I \times t$.
+$$1\ \text{kWh} = 1000 \times 3600 = 3.6 \times 10^6\ \text{J}$$
+```
+
+### This question, step by step
+**First, the energy for one turn:**
+1. Charge for one turn $= 14.4$ A·s.
+2. Energy for one turn $= 250 \times 14.4$.
+3. $14.4 \times 1000 = 14400$, and a quarter of that is $3600$ J.
+
+**Then, the turns in one kWh:**
+
+4. $\dfrac{3.6 \times 10^6}{3600} = \dfrac{3600000}{3600} = 1000$.
+5. So the meter makes 1000 turns for each kWh. Option **(C)**.
+
+### Another way, with the rated load (as a check)
+1. At 15 A one turn takes $14.4 \div 15 = 0.96$ s.
+2. In one hour: $3600 \div 0.96 = 3750$ turns.
+3. Energy in one hour at rated load: $250 \times 15 = 3750$ W for 1 h $= 3.75$ kWh.
+4. $3750 \div 3.75 = 1000$ rev/kWh ✓
+
+### Why not the others
+- **(A) 3750** is the number of turns in **one hour** at rated load, not per kWh. This is the trap.
+- **(B) 3600** is the joules for one turn (or the seconds in an hour).
+- **(D) 960** comes from the 0.96 s for one turn.
+
+The current rating (15 A) is not needed. The meter constant does not depend on how much current flows.
+
+```remember
+A meter constant in rev/kWh = $3.6 \times 10^6 \div$ (joules per turn). Joules per turn = volts × ampere-seconds per turn.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2004-q80', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dc A-h meter is rated for 15 A, 250 V. The meter constant is 14.4 A-sec/rev. The meter constant at rated voltage may be expressed as'), stem_md = 'A dc A-h meter is rated for 15 A, 250 V. The meter constant is 14.4 A-sec/rev. The meter constant at rated voltage may
 be expressed as
-', solution_md = '**Idea used:** at a fixed voltage, energy = voltage × ampere-seconds.
+', solution_md = '**Answer: (C) 1000 rev/kWh.**
 
-1. One revolution $= 14.4$ A·s $\times 250$ V $= 3600$ J $= 3600/(3.6\times10^6)$ kWh $= 0.001$ kWh.
-2. So 1 kWh $= $ **1000 rev**.
+### The idea
+An **ampere-hour meter** has a disc that turns when current flows. It counts **charge** (current × time), not energy. This one turns once for every 14.4 ampere-seconds.
 
-**Answer: (C) 1000 rev/kWh.**
+But we pay for **energy**, and energy also needs the voltage. If the voltage is fixed at its rated value (250 V), then energy is simply charge × 250. So we can mark the meter in kWh. That is what "at rated voltage" means in the question.
+
+```formula
+Energy in joules = volts × ampere-seconds, because $E = V \times I \times t$.
+$$1\ \text{kWh} = 1000 \times 3600 = 3.6 \times 10^6\ \text{J}$$
+```
+
+### This question, step by step
+**First, the energy for one turn:**
+1. Charge for one turn $= 14.4$ A·s.
+2. Energy for one turn $= 250 \times 14.4$.
+3. $14.4 \times 1000 = 14400$, and a quarter of that is $3600$ J.
+
+**Then, the turns in one kWh:**
+
+4. $\dfrac{3.6 \times 10^6}{3600} = \dfrac{3600000}{3600} = 1000$.
+5. So the meter makes 1000 turns for each kWh. Option **(C)**.
+
+### Another way, with the rated load (as a check)
+1. At 15 A one turn takes $14.4 \div 15 = 0.96$ s.
+2. In one hour: $3600 \div 0.96 = 3750$ turns.
+3. Energy in one hour at rated load: $250 \times 15 = 3750$ W for 1 h $= 3.75$ kWh.
+4. $3750 \div 3.75 = 1000$ rev/kWh ✓
+
+### Why not the others
+- **(A) 3750** is the number of turns in **one hour** at rated load, not per kWh. This is the trap.
+- **(B) 3600** is the joules for one turn (or the seconds in an hour).
+- **(D) 960** comes from the 0.96 s for one turn.
+
+The current rating (15 A) is not needed. The meter constant does not depend on how much current flows.
+
+```remember
+A meter constant in rev/kWh = $3.6 \times 10^6 \div$ (joules per turn). Joules per turn = volts × ampere-seconds per turn.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2004-q80', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '80', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25895,19 +27310,81 @@ and Z. Which one of them represents the operation at a slip greater than 1?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For an induction motor operating at a slip $s$, the ratio of gross power output to air gap power is equal to', 'For an induction motor operating at a slip $s$, the ratio of gross power output to air gap power is equal to
-', '**Idea used:** air-gap power splits as $P_g$ : rotor copper loss : gross mechanical power $= 1 : s : (1 - s)$.
+', '**Answer: (B) $(1 - s)$.**
 
-1. $P_{mech} = (1 - s)P_g$, so the ratio is $(1 - s)$.
+### The idea
+In an induction motor the stator makes a magnetic field that turns at synchronous speed $\omega_s$. The rotor follows it, a little slower, at $\omega_r$. The **slip** $s$ tells how much slower, as a fraction:
 
-**Answer: (B) $(1 - s)$.**
+$$s = \frac{\omega_s - \omega_r}{\omega_s} \quad\Rightarrow\quad \omega_r = (1 - s)\,\omega_s$$
+
+Think of a clutch in a car that slips a little. The torque is the same on both sides. But the two sides turn at different speeds, so the powers are different. The difference becomes heat in the clutch.
+
+The motor is the same:
+- The field turns at $\omega_s$ and pushes the rotor with torque $T$. So the power crossing the **air gap** is $P_g = T\omega_s$.
+- The rotor receives the same torque $T$ but turns at $\omega_r$. So the **gross mechanical power** is $P_m = T\omega_r$.
+- The difference is the **rotor copper loss**.
+
+![Where the power goes in an induction motor](fig:sol-gate2005-q16)
+
+### This question, step by step
+1. Ratio $= \dfrac{P_m}{P_g} = \dfrac{T\omega_r}{T\omega_s}$.
+2. The torque cancels: $\dfrac{\omega_r}{\omega_s}$.
+3. Put $\omega_r = (1-s)\omega_s$: ratio $= 1 - s$. Option **(B)**.
+
+```formula
+$$P_g : P_{\text{rotor copper}} : P_m = 1 : s : (1 - s)$$
+```
+
+**Small example:** 10 kW crosses the gap and the slip is 0.04. Rotor copper loss $= 0.04 \times 10 = 0.4$ kW. Gross mechanical power $= 0.96 \times 10 = 9.6$ kW.
+
+### Why not the others
+- **(A)** squares it. No step here multiplies by the speed twice.
+- **(C), (D)** bring in a square root. Power here is torque times speed, so speed comes in only to the first power.
+
+**Check at the ends:** at standstill $s = 1$, and there is no mechanical power: $1 - 1 = 0$ ✓. At $s \to 0$ there is no loss, so the ratio is 1 ✓. (All four options pass this check, so you do need the reasoning.)
+
+```remember
+$1 : s : (1 - s)$ is the most used line in induction motors. It also says that the rotor efficiency can never be more than $(1 - s)$, so a good motor must run with a small slip.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For an induction motor operating at a slip $s$, the ratio of gross power output to air gap power is equal to'), stem_md = 'For an induction motor operating at a slip $s$, the ratio of gross power output to air gap power is equal to
-', solution_md = '**Idea used:** air-gap power splits as $P_g$ : rotor copper loss : gross mechanical power $= 1 : s : (1 - s)$.
+', solution_md = '**Answer: (B) $(1 - s)$.**
 
-1. $P_{mech} = (1 - s)P_g$, so the ratio is $(1 - s)$.
+### The idea
+In an induction motor the stator makes a magnetic field that turns at synchronous speed $\omega_s$. The rotor follows it, a little slower, at $\omega_r$. The **slip** $s$ tells how much slower, as a fraction:
 
-**Answer: (B) $(1 - s)$.**
+$$s = \frac{\omega_s - \omega_r}{\omega_s} \quad\Rightarrow\quad \omega_r = (1 - s)\,\omega_s$$
+
+Think of a clutch in a car that slips a little. The torque is the same on both sides. But the two sides turn at different speeds, so the powers are different. The difference becomes heat in the clutch.
+
+The motor is the same:
+- The field turns at $\omega_s$ and pushes the rotor with torque $T$. So the power crossing the **air gap** is $P_g = T\omega_s$.
+- The rotor receives the same torque $T$ but turns at $\omega_r$. So the **gross mechanical power** is $P_m = T\omega_r$.
+- The difference is the **rotor copper loss**.
+
+![Where the power goes in an induction motor](fig:sol-gate2005-q16)
+
+### This question, step by step
+1. Ratio $= \dfrac{P_m}{P_g} = \dfrac{T\omega_r}{T\omega_s}$.
+2. The torque cancels: $\dfrac{\omega_r}{\omega_s}$.
+3. Put $\omega_r = (1-s)\omega_s$: ratio $= 1 - s$. Option **(B)**.
+
+```formula
+$$P_g : P_{\text{rotor copper}} : P_m = 1 : s : (1 - s)$$
+```
+
+**Small example:** 10 kW crosses the gap and the slip is 0.04. Rotor copper loss $= 0.04 \times 10 = 0.4$ kW. Gross mechanical power $= 0.96 \times 10 = 9.6$ kW.
+
+### Why not the others
+- **(A)** squares it. No step here multiplies by the speed twice.
+- **(C), (D)** bring in a square root. Power here is torque times speed, so speed comes in only to the first power.
+
+**Check at the ends:** at standstill $s = 1$, and there is no mechanical power: $1 - 1 = 0$ ✓. At $s \to 0$ there is no loss, so the ratio is 1 ✓. (All four options pass this check, so you do need the reasoning.)
+
+```remember
+$1 : s : (1 - s)$ is the most used line in induction motors. It also says that the rotor efficiency can never be more than $(1 - s)$, so a good motor must run with a small slip.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '16', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -25917,6 +27394,27 @@ and Z. Which one of them represents the operation at a slip greater than 1?
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\sqrt{1 - s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(1 - \sqrt s)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2005-q16', '<svg xmlns="http://www.w3.org/2000/svg" width="880" viewBox="0 0 880 285">
+<rect x="20" y="75.0" width="170" height="90" rx="6" fill="#2f6bff" fill-opacity="0.22" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="105.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Input P(in)</text>
+<line x1="190.0" y1="120.0" x2="219.0" y2="120.0" stroke="currentColor" stroke-width="2"/><polygon points="228.0,120.0 219.0,124.0 219.0,116.0" fill="currentColor"/>
+<rect x="230" y="81.0" width="170" height="78" rx="6" fill="#8e4ec6" fill-opacity="0.22" stroke="#8e4ec6" stroke-width="1.6"/>
+<text x="315.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Air-gap power Pg</text>
+<line x1="400.0" y1="120.0" x2="439.0" y2="120.0" stroke="currentColor" stroke-width="2"/><polygon points="448.0,120.0 439.0,124.0 439.0,116.0" fill="currentColor"/>
+<rect x="450" y="85.0" width="170" height="70" rx="6" fill="#1f9d55" fill-opacity="0.22" stroke="#1f9d55" stroke-width="1.6"/>
+<text x="535.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Mechanical Pm = (1 − s)Pg</text>
+<line x1="620.0" y1="120.0" x2="659.0" y2="120.0" stroke="currentColor" stroke-width="2"/><polygon points="668.0,120.0 659.0,124.0 659.0,116.0" fill="currentColor"/>
+<rect x="670" y="89.0" width="190" height="62" rx="6" fill="#d9822b" fill-opacity="0.22" stroke="#d9822b" stroke-width="1.6"/>
+<text x="765.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Shaft output P(out)</text>
+<line x1="210.0" y1="120.0" x2="210.0" y2="201.0" stroke="#e5484d" stroke-width="2"/><polygon points="210.0,210.0 205.9,201.0 214.1,201.0" fill="#e5484d"/>
+<text x="210.0" y="226.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">stator Cu + iron loss</text>
+<line x1="425.0" y1="120.0" x2="425.0" y2="201.0" stroke="#e5484d" stroke-width="2"/><polygon points="425.0,210.0 420.9,201.0 429.1,201.0" fill="#e5484d"/>
+<text x="425.0" y="226.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">rotor Cu loss = s × Pg</text>
+<line x1="645.0" y1="120.0" x2="645.0" y2="201.0" stroke="#e5484d" stroke-width="2"/><polygon points="645.0,210.0 641.0,201.0 649.0,201.0" fill="#e5484d"/>
+<text x="645.0" y="226.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">friction + windage</text>
+<text x="450.0" y="260.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Pg  :  rotor Cu loss  :  Pm   =   1  :  s  :  (1 − s)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2005-q17';
   IF qid IS NULL THEN
@@ -26096,26 +27594,76 @@ values of inertia and reactance on a 100 MVA common base, respectively, are
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A PMMC voltmeter is connected across a series combination of a DC voltage source $V1 = 2$ V and an AC voltage source $v2(t) = 3\sin(4t)$ V. The meter reads', 'A PMMC voltmeter is connected across a series combination of a DC voltage source $V_1 = 2$ V and an AC voltage source
 $v_2(t) = 3\sin(4t)$ V. The meter reads
-', '**Idea used:** a PMMC meter reads the **average** value.
+', '**Answer: (A) 2 V.**
 
-1. Average of $3\sin 4t$ over a cycle is 0.
-2. Reading $= 2 + 0 = $ **2 V**.
+### The idea
+**PMMC** means Permanent Magnet Moving Coil. The field comes from a permanent magnet, so it is fixed. The coil carries the current to be measured. The turning force is
 
-**Trap:** $\sqrt{17/2}$ V is the rms value (a moving-iron meter would read that).
+$$T = BANI$$
 
-**Answer: (A) 2 V.**
+($B$ is the flux density of the magnet, $A$ the area of the coil, $N$ its turns, $I$ the current.) $B$, $A$ and $N$ are fixed. So the torque follows the current, **with its sign**: a positive current pushes the pointer right, a negative current pushes it left.
+
+Now send in a current that changes fast. The torque goes right, left, right, left. The pointer has weight and cannot follow. It stays at the **average** torque. So:
+
+```formula
+A PMMC meter reads the **average (DC) value**.
+```
+
+### This question, step by step
+1. The total voltage is $v = 2 + 3\sin4t$ (the two sources are in series, so they add).
+2. Average of the steady part: 2 V.
+3. Average of $3\sin4t$ over a full cycle: 0, because the positive half and the negative half cancel.
+4. Reading $= 2 + 0 = 2$ V. Option **(A)**.
+
+![The voltage swings between minus 1 and plus 5 V, but its average is 2 V](fig:sol-gate2005-q22)
+
+(The frequency here is quite low, $4/2\pi = 0.64$ Hz. A real pointer would shake a little around 2 V. The question means the ordinary reading, which is the average.)
+
+### Why not the others
+- **(B) 5 V** is the highest value, $2 + 3$.
+- **(D) $\dfrac{\sqrt{17}}{2}$ V** is a wrongly printed form of the r.m.s. value. The correct r.m.s. is $\sqrt{2^2 + \dfrac{3^2}{2}} = \sqrt{4 + 4.5} = \sqrt{8.5} = \sqrt{\dfrac{17}{2}} = 2.9$ V. A moving-iron meter would show that.
+- **(C)** mixes the DC value with a piece of a sine value. No meter works like that.
+
+```remember
+PMMC → average. Moving iron, dynamometer, thermocouple, electrostatic → r.m.s. Rectifier type → measures the average but its scale is marked in r.m.s. (reading × 1.11).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2005-q22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A PMMC voltmeter is connected across a series combination of a DC voltage source $V1 = 2$ V and an AC voltage source $v2(t) = 3\sin(4t)$ V. The meter reads'), stem_md = 'A PMMC voltmeter is connected across a series combination of a DC voltage source $V_1 = 2$ V and an AC voltage source
 $v_2(t) = 3\sin(4t)$ V. The meter reads
-', solution_md = '**Idea used:** a PMMC meter reads the **average** value.
+', solution_md = '**Answer: (A) 2 V.**
 
-1. Average of $3\sin 4t$ over a cycle is 0.
-2. Reading $= 2 + 0 = $ **2 V**.
+### The idea
+**PMMC** means Permanent Magnet Moving Coil. The field comes from a permanent magnet, so it is fixed. The coil carries the current to be measured. The turning force is
 
-**Trap:** $\sqrt{17/2}$ V is the rms value (a moving-iron meter would read that).
+$$T = BANI$$
 
-**Answer: (A) 2 V.**
+($B$ is the flux density of the magnet, $A$ the area of the coil, $N$ its turns, $I$ the current.) $B$, $A$ and $N$ are fixed. So the torque follows the current, **with its sign**: a positive current pushes the pointer right, a negative current pushes it left.
+
+Now send in a current that changes fast. The torque goes right, left, right, left. The pointer has weight and cannot follow. It stays at the **average** torque. So:
+
+```formula
+A PMMC meter reads the **average (DC) value**.
+```
+
+### This question, step by step
+1. The total voltage is $v = 2 + 3\sin4t$ (the two sources are in series, so they add).
+2. Average of the steady part: 2 V.
+3. Average of $3\sin4t$ over a full cycle: 0, because the positive half and the negative half cancel.
+4. Reading $= 2 + 0 = 2$ V. Option **(A)**.
+
+![The voltage swings between minus 1 and plus 5 V, but its average is 2 V](fig:sol-gate2005-q22)
+
+(The frequency here is quite low, $4/2\pi = 0.64$ Hz. A real pointer would shake a little around 2 V. The question means the ordinary reading, which is the average.)
+
+### Why not the others
+- **(B) 5 V** is the highest value, $2 + 3$.
+- **(D) $\dfrac{\sqrt{17}}{2}$ V** is a wrongly printed form of the r.m.s. value. The correct r.m.s. is $\sqrt{2^2 + \dfrac{3^2}{2}} = \sqrt{4 + 4.5} = \sqrt{8.5} = \sqrt{\dfrac{17}{2}} = 2.9$ V. A moving-iron meter would show that.
+- **(C)** mixes the DC value with a piece of a sine value. No meter works like that.
+
+```remember
+PMMC → average. Moving iron, dynamometer, thermocouple, electrostatic → r.m.s. Rectifier type → measures the average but its scale is marked in r.m.s. (reading × 1.11).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2005-q22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26125,6 +27673,21 @@ $v_2(t) = 3\sin(4t)$ V. The meter reads
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\left(2 + \dfrac{\sqrt3}{2}\right)$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\left(\dfrac{\sqrt{17}}{2}\right)$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2005-q22', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 190">
+<line x1="55.0" y1="126.1" x2="355.0" y2="126.1" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,126.1 351.0,123.1 351.0,129.1" fill="currentColor"/>
+<line x1="55.0" y1="155.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">v (volt)</text>
+<polyline points="55.0,90.0 57.2,84.3 59.4,78.7 61.6,73.3 63.8,68.0 66.0,62.9 68.2,58.2 70.4,53.8 72.6,49.7 74.8,46.2 77.0,43.1 79.2,40.5 81.4,38.5 83.6,37.0 85.8,36.1 88.0,35.8 90.2,36.1 92.3,37.0 94.5,38.5 96.7,40.5 98.9,43.1 101.1,46.2 103.3,49.7 105.5,53.8 107.7,58.2 109.9,62.9 112.1,68.0 114.3,73.3 116.5,78.7 118.7,84.3 120.9,90.0 123.1,95.7 125.3,101.3 127.5,106.7 129.7,112.0 131.9,117.1 134.1,121.8 136.3,126.2 138.5,130.3 140.7,133.8 142.9,136.9 145.1,139.5 147.3,141.5 149.5,143.0 151.7,143.9 153.9,144.2 156.1,143.9 158.3,143.0 160.5,141.5 162.7,139.5 164.8,136.9 167.0,133.8 169.2,130.3 171.4,126.2 173.6,121.8 175.8,117.1 178.0,112.0 180.2,106.7 182.4,101.3 184.6,95.7 186.8,90.0 189.0,84.3 191.2,78.7 193.4,73.3 195.6,68.0 197.8,62.9 200.0,58.2 202.2,53.8 204.4,49.7 206.6,46.2 208.8,43.1 211.0,40.5 213.2,38.5 215.4,37.0 217.6,36.1 219.8,35.8 222.0,36.1 224.2,37.0 226.4,38.5 228.6,40.5 230.8,43.1 233.0,46.2 235.2,49.7 237.3,53.8 239.5,58.2 241.7,62.9 243.9,68.0 246.1,73.3 248.3,78.7 250.5,84.3 252.7,90.0 254.9,95.7 257.1,101.3 259.3,106.7 261.5,112.0 263.7,117.1 265.9,121.8 268.1,126.2 270.3,130.3 272.5,133.8 274.7,136.9 276.9,139.5 279.1,141.5 281.3,143.0 283.5,143.9 285.7,144.2 287.9,143.9 290.1,143.0 292.3,141.5 294.5,139.5 296.7,136.9 298.9,133.8 301.1,130.3 303.3,126.2 305.5,121.8 307.7,117.1 309.8,112.0 312.0,106.7 314.2,101.3 316.4,95.7 318.6,90.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="55.0" y1="90.0" x2="318.6" y2="90.0" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="324.6" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">PMMC: 2 V</text>
+<text x="48.0" y="35.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="48.0" y="90.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="48.0" y="144.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1</text>
+<text x="215.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the part above 2 V equals the part below it</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2005-q23';
   IF qid IS NULL THEN
@@ -26867,30 +28430,104 @@ field $|E|$ along $x$ is
 value of the gain $K$ is
 
 ![Unity feedback system: controller K + 0.366s in series with the plant 1/(s(s + 1))](fig:q-gate2005-40)
-', '**Idea used:** PM $= 180° + \angle G(j\omega_c)$.
+', '**Answer: (C) 1.366.**
 
-1. At $\omega = 1$: $\angle G = \tan^{-1}(0.366/K) - 90° - 45°$.
-2. PM $= 60°$ means $\angle G = -120°$, so $\tan^{-1}(0.366/K) = 15°$.
-3. $\tan15° = 0.268$, so $K = 0.366/0.268 = $ **1.366**.
+### The idea
+**Phase margin (PM)** is the safety gap of a feedback loop, measured as an angle. Here is the story:
+- A loop signal goes round and comes back. If it comes back with the **same size** (gain 1) and turned by exactly **180°**, it helps itself for ever and the loop swings without stopping.
+- The frequency where the gain is 1 is the **gain crossover frequency** $\omega_c$.
+- So look at the phase at $\omega_c$ and ask: how many degrees are left before $-180°$? That is the phase margin.
 
-**Check:** $|G(j1)| = \dfrac{\sqrt{1.366^2 + 0.366^2}}{1 \times \sqrt2} = \dfrac{\sqrt2}{\sqrt2} = 1$. So 1 rad/s really is the gain crossover.
+```formula
+$$PM = 180° + \angle G(j\omega_c)$$
+```
 
-**Answer: (C) 1.366.**
+### How each block gives its angle
+- $\dfrac1s$ gives $-90°$ always.
+- $\dfrac{1}{s+1}$ gives $-\tan^{-1}\omega$.
+- The controller $K + 0.366s$ (a PD controller) at $s = j\omega$ is $K + j0.366\omega$: it has a real part $K$ and an imaginary part $0.366\omega$. So it **adds** $+\tan^{-1}\dfrac{0.366\omega}{K}$.
+
+### This question, step by step
+1. $\omega_c = 1$ rad/s and $PM = 60°$.
+2. $60° = 180° + \angle G$, so $\angle G = -120°$.
+3. Add up the angles at $\omega = 1$: $\tan^{-1}\dfrac{0.366}{K} - 90° - 45° = -120°$.
+4. So $\tan^{-1}\dfrac{0.366}{K} = -120° + 135° = 15°$.
+5. $\tan15° = 0.268$ (it is $2 - \sqrt3 = 2 - 1.732$).
+6. $K = \dfrac{0.366}{0.268} = 1.366$. Option **(C)**.
+
+![The controller as a small triangle: K along, 0.366 up, angle 15 degrees](fig:sol-gate2005-q40)
+
+### Check with the gain, or use it as a shortcut
+The gain must be 1 at $\omega = 1$:
+
+$$\frac{\sqrt{K^2 + 0.366^2}}{1 \times \sqrt2} = 1$$
+
+$$\Rightarrow\quad K^2 = 2 - 0.134 = 1.866$$
+
+$$\Rightarrow\quad K = 1.366 \;✓$$
+
+This uses only "crossover at 1 rad/s" and needs no $\tan15°$.
+
+### Why not the others
+- **(A) 0.366** would make the angle $45°$, so PM would be 90°.
+- **(B) 0.732** is $2 \times 0.366$ and gives an angle of 26.6°.
+- **(D) 2.738** gives about 7.6°.
+
+```remember
+PM question: write the sum of angles at $\omega_c$, set it to $PM - 180°$. A PD controller adds lead, so it raises the phase margin. Learn $\tan15° = 0.268$ and $\tan75° = 3.732$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2005-q40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If the compensated system shown in the figure has a phase margin of 60° at the crossover frequency of 1 rad/sec, then value of the gain $K$ is'), stem_md = 'If the compensated system shown in the figure has a phase margin of 60° at the crossover frequency of 1 rad/sec, then
 value of the gain $K$ is
 
 ![Unity feedback system: controller K + 0.366s in series with the plant 1/(s(s + 1))](fig:q-gate2005-40)
-', solution_md = '**Idea used:** PM $= 180° + \angle G(j\omega_c)$.
+', solution_md = '**Answer: (C) 1.366.**
 
-1. At $\omega = 1$: $\angle G = \tan^{-1}(0.366/K) - 90° - 45°$.
-2. PM $= 60°$ means $\angle G = -120°$, so $\tan^{-1}(0.366/K) = 15°$.
-3. $\tan15° = 0.268$, so $K = 0.366/0.268 = $ **1.366**.
+### The idea
+**Phase margin (PM)** is the safety gap of a feedback loop, measured as an angle. Here is the story:
+- A loop signal goes round and comes back. If it comes back with the **same size** (gain 1) and turned by exactly **180°**, it helps itself for ever and the loop swings without stopping.
+- The frequency where the gain is 1 is the **gain crossover frequency** $\omega_c$.
+- So look at the phase at $\omega_c$ and ask: how many degrees are left before $-180°$? That is the phase margin.
 
-**Check:** $|G(j1)| = \dfrac{\sqrt{1.366^2 + 0.366^2}}{1 \times \sqrt2} = \dfrac{\sqrt2}{\sqrt2} = 1$. So 1 rad/s really is the gain crossover.
+```formula
+$$PM = 180° + \angle G(j\omega_c)$$
+```
 
-**Answer: (C) 1.366.**
+### How each block gives its angle
+- $\dfrac1s$ gives $-90°$ always.
+- $\dfrac{1}{s+1}$ gives $-\tan^{-1}\omega$.
+- The controller $K + 0.366s$ (a PD controller) at $s = j\omega$ is $K + j0.366\omega$: it has a real part $K$ and an imaginary part $0.366\omega$. So it **adds** $+\tan^{-1}\dfrac{0.366\omega}{K}$.
+
+### This question, step by step
+1. $\omega_c = 1$ rad/s and $PM = 60°$.
+2. $60° = 180° + \angle G$, so $\angle G = -120°$.
+3. Add up the angles at $\omega = 1$: $\tan^{-1}\dfrac{0.366}{K} - 90° - 45° = -120°$.
+4. So $\tan^{-1}\dfrac{0.366}{K} = -120° + 135° = 15°$.
+5. $\tan15° = 0.268$ (it is $2 - \sqrt3 = 2 - 1.732$).
+6. $K = \dfrac{0.366}{0.268} = 1.366$. Option **(C)**.
+
+![The controller as a small triangle: K along, 0.366 up, angle 15 degrees](fig:sol-gate2005-q40)
+
+### Check with the gain, or use it as a shortcut
+The gain must be 1 at $\omega = 1$:
+
+$$\frac{\sqrt{K^2 + 0.366^2}}{1 \times \sqrt2} = 1$$
+
+$$\Rightarrow\quad K^2 = 2 - 0.134 = 1.866$$
+
+$$\Rightarrow\quad K = 1.366 \;✓$$
+
+This uses only "crossover at 1 rad/s" and needs no $\tan15°$.
+
+### Why not the others
+- **(A) 0.366** would make the angle $45°$, so PM would be 90°.
+- **(B) 0.732** is $2 \times 0.366$ and gives an angle of 26.6°.
+- **(D) 2.738** gives about 7.6°.
+
+```remember
+PM question: write the sum of angles at $\omega_c$, set it to $PM - 180°$. A PD controller adds lead, so it raises the phase margin. Learn $\tan15° = 0.268$ and $\tan75° = 3.732$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2005-q40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '40', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -26923,6 +28560,18 @@ value of the gain $K$ is
 <polygon points="80.0,61.0 82.9,67.4 77.1,67.4" fill="currentColor"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2005-q40', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<line x1="45.0" y1="120.0" x2="316.0" y2="120.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="325.0,120.0 316.0,124.0 316.0,116.0" fill="#2f6bff"/>
+<text x="185.0" y="137.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">K = 1.366</text>
+<line x1="325.0" y1="120.0" x2="325.0" y2="54.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="325.0,45.0 329.1,54.0 320.9,54.0" fill="#e5484d"/>
+<text x="335.0" y="82.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0.366</text>
+<line x1="45.0" y1="120.0" x2="325.0" y2="45.0" stroke="#1f9d55" stroke-width="2.4"/>
+<polyline points="137.0,120.0 137.0,119.4 137.0,118.8 137.0,118.2 137.0,117.6 137.0,117.0 136.9,116.4 136.9,115.8 136.9,115.2 136.8,114.6 136.8,114.0 136.8,113.4 136.7,112.8 136.7,112.2 136.6,111.6 136.6,111.0 136.5,110.4 136.4,109.8 136.4,109.2 136.3,108.6 136.2,108.0 136.1,107.4 136.0,106.8 136.0,106.2 135.9,105.6 135.8,105.0 135.7,104.4 135.6,103.8 135.5,103.2 135.3,102.6 135.2,102.1 135.1,101.5 135.0,100.9 134.9,100.3 134.7,99.7 134.6,99.1 134.5,98.5 134.3,97.9 134.2,97.4 134.0,96.8 133.9,96.2" fill="none" stroke="#8e4ec6" stroke-width="2" stroke-linejoin="round"/>
+<text x="147.0" y="107.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">15°</text>
+<text x="165.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">size √2</text>
+<text x="210.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">K + j0.366 at ω = 1 rad/s</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2005-q47';
   IF qid IS NULL THEN
@@ -30287,29 +31936,73 @@ $\leftrightarrow$ denotes a transform-pair relationship, is orthogonal to the si
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The running integrator, given by $y(t) = \displaystyle\int{-\infty}^{t} x(t'')\,dt''$', 'The running integrator, given by $y(t) = \displaystyle\int_{-\infty}^{t} x(t'')\,dt''$
-', '**Idea used:** the running integrator is the system with transfer function $H(s) = 1/s$ (Y(s) in the options means this system function).
+', '**Answer: (D) it has no finite zeroes.**
 
-1. (A) is false: $1/s$ has a pole at $s = 0$, a finite singularity.
-2. (B) is false: the unit step $u(t)$ is causal and bounded, but the output is the ramp $t\,u(t)$, which grows without limit.
-3. (C) is false: $x(t) = u(-t)$ (equal to 1 for all $t \le 0$) is anticausal and bounded, but $\int_{-\infty}^{t} 1\,dt''$ is infinite.
-4. (D) is true: $1/s$ has no zero anywhere in the finite s-plane (its only zero is at $s = \infty$).
+### The idea
+A **running integrator** keeps adding up its input from the far past until now. Think of a water tank with an open tap and no drain: the level is the total of all the water that has come in so far.
 
-**Note:** some answer lists give (B), but the step input shows the integrator is not BIBO stable.
+To find its transfer function, use the Laplace rule: integrating in time means dividing by $s$.
 
-**Answer: (D).**
+```formula
+$$H(s) = \frac{Y(s)}{X(s)} = \frac1s$$
+```
+
+(The options write $Y(s)$. What they mean is this transfer function, the output for an impulse input.)
+
+- A **pole** is a value of $s$ where the function becomes infinite.
+- A **zero** is a value of $s$ where the function becomes zero.
+- "Finite" means at an ordinary value of $s$, not at infinity.
+
+### This question, option by option
+1. **(A) "no finite singularities":** a singularity here is a pole. $1/s$ becomes infinite at $s = 0$. So it **has** a finite pole. False.
+2. **(B) "bounded output for every causal bounded input":** try the unit step $u(t)$. It is causal (zero before $t = 0$) and bounded (never above 1). The integrator gives $1 + 1 + 1 + \dots$, the ramp $t$, which grows without limit. One such example is enough. False.
+3. **(C) "bounded output for every anticausal bounded input":** try $x(t) = 1$ for all $t \le 0$. The integral has been collecting 1 every second since the endless past, so it is infinite. False.
+4. **(D) "no finite zeroes":** the top of $1/s$ is 1. It is never zero, whatever finite $s$ you put. True.
+
+![A bounded step goes in and an unbounded ramp comes out, so the integrator is not BIBO stable](fig:sol-gate2006-q26)
+
+```watchout
+Some answer lists print (B) for this question. The step input shows that (B) cannot be right: a constant input of only 1 already sends the output to infinity.
+```
+
+```remember
+Integrator $= 1/s$: one pole at the origin, no finite zero, and **not** BIBO stable. A pole exactly on the $j\omega$ axis means marginally stable: some bounded inputs (here a DC input) make the output run away.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The running integrator, given by $y(t) = \displaystyle\int{-\infty}^{t} x(t'')\,dt''$'), stem_md = 'The running integrator, given by $y(t) = \displaystyle\int_{-\infty}^{t} x(t'')\,dt''$
-', solution_md = '**Idea used:** the running integrator is the system with transfer function $H(s) = 1/s$ (Y(s) in the options means this system function).
+', solution_md = '**Answer: (D) it has no finite zeroes.**
 
-1. (A) is false: $1/s$ has a pole at $s = 0$, a finite singularity.
-2. (B) is false: the unit step $u(t)$ is causal and bounded, but the output is the ramp $t\,u(t)$, which grows without limit.
-3. (C) is false: $x(t) = u(-t)$ (equal to 1 for all $t \le 0$) is anticausal and bounded, but $\int_{-\infty}^{t} 1\,dt''$ is infinite.
-4. (D) is true: $1/s$ has no zero anywhere in the finite s-plane (its only zero is at $s = \infty$).
+### The idea
+A **running integrator** keeps adding up its input from the far past until now. Think of a water tank with an open tap and no drain: the level is the total of all the water that has come in so far.
 
-**Note:** some answer lists give (B), but the step input shows the integrator is not BIBO stable.
+To find its transfer function, use the Laplace rule: integrating in time means dividing by $s$.
 
-**Answer: (D).**
+```formula
+$$H(s) = \frac{Y(s)}{X(s)} = \frac1s$$
+```
+
+(The options write $Y(s)$. What they mean is this transfer function, the output for an impulse input.)
+
+- A **pole** is a value of $s$ where the function becomes infinite.
+- A **zero** is a value of $s$ where the function becomes zero.
+- "Finite" means at an ordinary value of $s$, not at infinity.
+
+### This question, option by option
+1. **(A) "no finite singularities":** a singularity here is a pole. $1/s$ becomes infinite at $s = 0$. So it **has** a finite pole. False.
+2. **(B) "bounded output for every causal bounded input":** try the unit step $u(t)$. It is causal (zero before $t = 0$) and bounded (never above 1). The integrator gives $1 + 1 + 1 + \dots$, the ramp $t$, which grows without limit. One such example is enough. False.
+3. **(C) "bounded output for every anticausal bounded input":** try $x(t) = 1$ for all $t \le 0$. The integral has been collecting 1 every second since the endless past, so it is infinite. False.
+4. **(D) "no finite zeroes":** the top of $1/s$ is 1. It is never zero, whatever finite $s$ you put. True.
+
+![A bounded step goes in and an unbounded ramp comes out, so the integrator is not BIBO stable](fig:sol-gate2006-q26)
+
+```watchout
+Some answer lists print (B) for this question. The step input shows that (B) cannot be right: a constant input of only 1 already sends the output to infinity.
+```
+
+```remember
+Integrator $= 1/s$: one pole at the origin, no finite zero, and **not** BIBO stable. A pole exactly on the $j\omega$ axis means marginally stable: some bounded inputs (here a DC input) make the output run away.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '26', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30319,6 +32012,29 @@ $\leftrightarrow$ denotes a transform-pair relationship, is orthogonal to the si
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'produces a bounded output for every anticausal bounded input', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'has no finite zeroes in its double sided Laplace Transform Y(s)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2006-q26', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<line x1="48.3" y1="125.0" x2="150.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="152.0,125.0 146.0,122.0 146.0,128.0" fill="currentColor"/>
+<line x1="48.3" y1="125.0" x2="48.3" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="48.3,30.0 45.3,36.0 51.3,36.0" fill="currentColor"/>
+<text x="150.0" y="155.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="30.0,125.0 48.3,125.0 48.3,96.7 140.0,96.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="90.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">in: a step, never above 1</text>
+<line x1="158.0" y1="85.0" x2="169.0" y2="85.0" stroke="currentColor" stroke-width="2.0"/><polygon points="178.0,85.0 169.0,89.0 169.0,81.0" fill="currentColor"/>
+<rect x="180.0" y="62.0" width="66.0" height="46.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="213.0" y="85.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">1/s</text>
+<line x1="248.0" y1="85.0" x2="259.0" y2="85.0" stroke="currentColor" stroke-width="2.0"/><polygon points="268.0,85.0 259.0,89.0 259.0,81.0" fill="currentColor"/>
+<line x1="308.3" y1="125.0" x2="410.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="412.0,125.0 406.0,122.0 406.0,128.0" fill="currentColor"/>
+<line x1="308.3" y1="125.0" x2="308.3" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="308.3,30.0 305.3,36.0 311.3,36.0" fill="currentColor"/>
+<text x="410.0" y="155.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="290.0,125.0 308.3,125.0 400.0,40.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="350.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">out: grows for ever</text>
+<text x="41.3" y="96.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="220.0" y="175.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bounded in, unbounded out: not BIBO stable</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2006-q28';
   IF qid IS NULL THEN
@@ -30781,21 +32497,93 @@ capacitor at time $t > 0$ is given by
     VALUES (subj, tid, 'A 400 V, 50 Hz, three phase balanced source supplies power to a star connected load whose rating is $12\sqrt3$ kVA, 0.8 pf (lag). The rating (in kVAR) of...', 'A 400 V, 50 Hz, three phase balanced source supplies power to a star connected load whose rating is $12\sqrt3$ kVA,
 0.8 pf (lag). The rating (in kVAR) of the delta connected (capacitive) reactive power bank necessary to bring the pf
 to unity is
-', '**Idea used:** for unity pf the bank must supply all the load''s kVAR; the bank''s connection does not change the total kVAR.
+', '**Answer: (D) 12.47 kVAR.**
 
-1. $Q = S\sin\phi = 12\sqrt3 \times 0.6 = 20.78 \times 0.6 = 12.47$ kVAR.
+### The idea
+A motor-type load takes two kinds of power:
+- **Real power $P$ (kW):** does the actual work.
+- **Reactive power $Q$ (kVAR):** builds up the magnetic field and gives it back, again and again. It does no work, but the current for it still flows in the wires.
 
-**Answer: (D).**
+Together they make the **apparent power $S$ (kVA)**. The three form a right-angled triangle:
+
+```formula
+$$P = S\cos\phi$$
+
+$$Q = S\sin\phi$$
+
+$$S^2 = P^2 + Q^2$$
+$\cos\phi$ is the power factor.
+```
+
+A capacitor works the opposite way to an inductor. When the load wants reactive power, the capacitor is ready to give it. So if a capacitor bank stands beside the load and gives **all** of $Q$, the supply has to send only $P$. Then the power factor is 1 (unity).
+
+So the rule for unity power factor is: **kVAR of the bank = kVAR of the load.**
+
+![The capacitor bank cancels the whole vertical side Q, so only P is left](fig:sol-gate2006-q34)
+
+### This question, step by step
+1. $S = 12\sqrt3 = 12 \times 1.732 = 20.78$ kVA.
+2. $\cos\phi = 0.8$.
+3. $\sin\phi = \sqrt{1 - 0.8^2} = \sqrt{1 - 0.64} = \sqrt{0.36} = 0.6$.
+4. $Q = S\sin\phi = 20.78 \times 0.6 = 12.47$ kVAR.
+5. The bank must give 12.47 kVAR. Option **(D)**.
+
+### What about star, delta, 400 V and 50 Hz?
+They are there to distract you. The load is in star and the bank is in delta, but kVAR is kVAR: we are balancing **total** power, and total power does not depend on how the bank is connected. The connection matters only when you are asked for the **capacitance in µF** (in delta each capacitor gets the full line voltage, so it needs only one third of the µF).
+
+### Why not the others
+- **(C) 16.60** is close to the real power $P = 20.78 \times 0.8 = 16.63$ kW. It comes from using cos in place of sin.
+- **(B) 21.60** and **(A) 28.78** are bigger than the whole kVA of the load, so they cannot be right.
+
+```remember
+Unity power factor: $Q_C = S\sin\phi$. Learn the pair 0.8 and 0.6: if one is the cos, the other is the sin.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A 400 V, 50 Hz, three phase balanced source supplies power to a star connected load whose rating is $12\sqrt3$ kVA, 0.8 pf (lag). The rating (in kVAR) of...'), stem_md = 'A 400 V, 50 Hz, three phase balanced source supplies power to a star connected load whose rating is $12\sqrt3$ kVA,
 0.8 pf (lag). The rating (in kVAR) of the delta connected (capacitive) reactive power bank necessary to bring the pf
 to unity is
-', solution_md = '**Idea used:** for unity pf the bank must supply all the load''s kVAR; the bank''s connection does not change the total kVAR.
+', solution_md = '**Answer: (D) 12.47 kVAR.**
 
-1. $Q = S\sin\phi = 12\sqrt3 \times 0.6 = 20.78 \times 0.6 = 12.47$ kVAR.
+### The idea
+A motor-type load takes two kinds of power:
+- **Real power $P$ (kW):** does the actual work.
+- **Reactive power $Q$ (kVAR):** builds up the magnetic field and gives it back, again and again. It does no work, but the current for it still flows in the wires.
 
-**Answer: (D).**
+Together they make the **apparent power $S$ (kVA)**. The three form a right-angled triangle:
+
+```formula
+$$P = S\cos\phi$$
+
+$$Q = S\sin\phi$$
+
+$$S^2 = P^2 + Q^2$$
+$\cos\phi$ is the power factor.
+```
+
+A capacitor works the opposite way to an inductor. When the load wants reactive power, the capacitor is ready to give it. So if a capacitor bank stands beside the load and gives **all** of $Q$, the supply has to send only $P$. Then the power factor is 1 (unity).
+
+So the rule for unity power factor is: **kVAR of the bank = kVAR of the load.**
+
+![The capacitor bank cancels the whole vertical side Q, so only P is left](fig:sol-gate2006-q34)
+
+### This question, step by step
+1. $S = 12\sqrt3 = 12 \times 1.732 = 20.78$ kVA.
+2. $\cos\phi = 0.8$.
+3. $\sin\phi = \sqrt{1 - 0.8^2} = \sqrt{1 - 0.64} = \sqrt{0.36} = 0.6$.
+4. $Q = S\sin\phi = 20.78 \times 0.6 = 12.47$ kVAR.
+5. The bank must give 12.47 kVAR. Option **(D)**.
+
+### What about star, delta, 400 V and 50 Hz?
+They are there to distract you. The load is in star and the bank is in delta, but kVAR is kVAR: we are balancing **total** power, and total power does not depend on how the bank is connected. The connection matters only when you are asked for the **capacitance in µF** (in delta each capacitor gets the full line voltage, so it needs only one third of the µF).
+
+### Why not the others
+- **(C) 16.60** is close to the real power $P = 20.78 \times 0.8 = 16.63$ kW. It comes from using cos in place of sin.
+- **(B) 21.60** and **(A) 28.78** are bigger than the whole kVA of the load, so they cannot be right.
+
+```remember
+Unity power factor: $Q_C = S\sin\phi$. Learn the pair 0.8 and 0.6: if one is the cos, the other is the sin.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '34', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -30805,6 +32593,22 @@ to unity is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '16.60', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12.47', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2006-q34', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 262">
+<polygon points="40.0,215.0 306.0,215.0 306.0,15.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.1"/>
+<line x1="40.0" y1="215.0" x2="306.0" y2="215.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="173.0" y="232.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">P = 16.63 kW</text>
+<line x1="40.0" y1="215.0" x2="306.0" y2="15.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="149.0" y="99.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">S = 20.78 kVA</text>
+<line x1="306.0" y1="215.0" x2="306.0" y2="24.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="306.0,15.0 310.1,24.0 301.9,24.0" fill="#e5484d"/>
+<text x="298.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Q = 12.47</text>
+<line x1="328.0" y1="15.0" x2="328.0" y2="206.0" stroke="#0f9d9a" stroke-width="2.6"/><polygon points="328.0,215.0 323.9,206.0 332.1,206.0" fill="#0f9d9a"/>
+<text x="338.0" y="107.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">capacitor</text>
+<text x="338.0" y="124.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">gives 12.47</text>
+<polyline points="86.0,215.0 86.0,214.3 86.0,213.5 85.9,212.8 85.9,212.0 85.9,211.3 85.8,210.6 85.7,209.8 85.6,209.1 85.5,208.4 85.4,207.6 85.3,206.9 85.1,206.2 85.0,205.4 84.8,204.7 84.7,204.0 84.5,203.3 84.3,202.6 84.1,201.9 83.9,201.1 83.6,200.4 83.4,199.7 83.1,199.0 82.9,198.4 82.6,197.7 82.3,197.0 82.0,196.3 81.7,195.6 81.4,195.0 81.1,194.3 80.7,193.6 80.4,193.0 80.0,192.3 79.7,191.7 79.3,191.1 78.9,190.4 78.5,189.8 78.1,189.2 77.7,188.6 77.2,188.0 76.8,187.4" fill="none" stroke="#8e4ec6" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="98.0" y="199.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">φ</text>
+<text x="230.0" y="252.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q and the capacitor cancel. The supply sends only P.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2006-q35';
   IF qid IS NULL THEN
@@ -31689,29 +33493,103 @@ $y[n] - 0.8y[n-1] = x[n] + 1.25x[n+1]$. Its right-sided impulse response is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The algebraic equation $F(s) = s^5 - 3s^4 + 5s^3 - 7s^2 + 4s + 20$ is given. $F(s) = 0$ has', 'The algebraic equation $F(s) = s^5 - 3s^4 + 5s^3 - 7s^2 + 4s + 20$ is given. $F(s) = 0$ has
-', '**Idea used:** Routh array; a row of zeros means roots on the imaginary axis (from the auxiliary polynomial).
+', '**Answer: (C) one negative real root, two imaginary roots, and two roots with positive real parts.**
 
-1. Rows: $s^5$: 1, 5, 4; $s^4$: −3, −7, 20; $s^3$: 2.667, 10.667; $s^2$: 5, 20; $s^1$: 0 (row of zeros).
-2. Auxiliary polynomial $5s^2 + 20 = 0$ gives $s = \pm j2$.
-3. Dividing out: $F(s) = (s^2 + 4)(s^3 - 3s^2 + s + 5) = (s^2 + 4)(s + 1)(s^2 - 4s + 5)$.
-4. Roots: $\pm j2$, $-1$, $2 \pm j$.
+### The idea
+The roots of $F(s) = 0$ are the poles of a system, and their places tell if it is stable. A 5th-degree equation is hard to solve. The **Routh array** tells us how many roots are on the right side **without solving**.
 
-**Quick check:** $F(-1) = -1 - 3 - 5 - 7 - 4 + 20 = 0$ ✓.
+Two rules are needed:
+1. **Each sign change in the first column = one root in the right half plane.**
+2. **A full row of zeros** means that some roots are placed like mirror images through the origin, most often a pair on the imaginary axis, $\pm j\omega$. The row just above the zeros gives their equation, called the **auxiliary equation**.
 
-**Answer: (C).**
+### How each number in the array is made
+Write the coefficients in two rows, taking every second one. Each new number comes from a small square of four numbers in the two rows above it, always using the **first column** and the **next column**:
+
+$$\begin{matrix} a & b \\ c & d \end{matrix}$$
+
+$$\Rightarrow\quad \text{new} = \frac{c \times b - a \times d}{c}$$
+
+Here $a, c$ are the two first numbers, $b, d$ the two numbers in the next column, and we divide by $c$, the first number of the lower row.
+
+### This question, step by step
+$F(s) = s^5 - 3s^4 + 5s^3 - 7s^2 + 4s + 20$
+
+1. Row $s^5$: $1,\ 5,\ 4$. Row $s^4$: $-3,\ -7,\ 20$.
+2. Row $s^3$, first: $\dfrac{(-3)(5) - (1)(-7)}{-3} = \dfrac{-15 + 7}{-3} = \dfrac{-8}{-3} = \dfrac83$.
+3. Row $s^3$, second: $\dfrac{(-3)(4) - (1)(20)}{-3} = \dfrac{-32}{-3} = \dfrac{32}{3}$.
+4. A row may be multiplied by any positive number. Take $\dfrac38$ of this row: $1,\ 4$.
+5. Row $s^2$, first: $\dfrac{(1)(-7) - (-3)(4)}{1} = -7 + 12 = 5$. Second: 20.
+6. Row $s^1$: $\dfrac{(5)(4) - (1)(20)}{5} = 0$. A **row of zeros**.
+7. Auxiliary equation from the row above: $5s^2 + 20 = 0$, so $s^2 = -4$ and $s = \pm j2$. These are the **two imaginary roots**.
+8. Divide $F(s)$ by $(s^2 + 4)$: the result is $s^3 - 3s^2 + s + 5$.
+9. Try $s = -1$ in it: $-1 - 3 - 1 + 5 = 0$ ✓. So $-1$ is a root: **one negative real root**.
+10. Divide by $(s+1)$: $s^2 - 4s + 5 = 0$, so $s = \dfrac{4 \pm \sqrt{16 - 20}}{2} = 2 \pm j1$. **Two roots with positive real parts.**
+
+![The five roots: minus 1, plus and minus j2, and 2 plus and minus j1](fig:sol-gate2006-q51)
+
+This is option **(C)**.
+
+### Fast way
+Test $s = -1$ in $F(s)$ first: $-1 - 3 - 5 - 7 - 4 + 20 = 0$ ✓. So there is a **negative** real root. Only (C) says that. Done in 15 seconds.
+
+### Why not the others
+- **(A):** complex roots of an equation with real coefficients always come in **pairs**. "A single complex root" can never happen.
+- **(B):** says that there is no negative real root, but $-1$ is one.
+- **(D):** has the signs of the real parts turned round.
+
+```remember
+Row of zeros: go one row up, write it as an equation in $s^2$, solve it. And before any long work, try $s = \pm1$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate2006-q51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The algebraic equation $F(s) = s^5 - 3s^4 + 5s^3 - 7s^2 + 4s + 20$ is given. $F(s) = 0$ has'), stem_md = 'The algebraic equation $F(s) = s^5 - 3s^4 + 5s^3 - 7s^2 + 4s + 20$ is given. $F(s) = 0$ has
-', solution_md = '**Idea used:** Routh array; a row of zeros means roots on the imaginary axis (from the auxiliary polynomial).
+', solution_md = '**Answer: (C) one negative real root, two imaginary roots, and two roots with positive real parts.**
 
-1. Rows: $s^5$: 1, 5, 4; $s^4$: −3, −7, 20; $s^3$: 2.667, 10.667; $s^2$: 5, 20; $s^1$: 0 (row of zeros).
-2. Auxiliary polynomial $5s^2 + 20 = 0$ gives $s = \pm j2$.
-3. Dividing out: $F(s) = (s^2 + 4)(s^3 - 3s^2 + s + 5) = (s^2 + 4)(s + 1)(s^2 - 4s + 5)$.
-4. Roots: $\pm j2$, $-1$, $2 \pm j$.
+### The idea
+The roots of $F(s) = 0$ are the poles of a system, and their places tell if it is stable. A 5th-degree equation is hard to solve. The **Routh array** tells us how many roots are on the right side **without solving**.
 
-**Quick check:** $F(-1) = -1 - 3 - 5 - 7 - 4 + 20 = 0$ ✓.
+Two rules are needed:
+1. **Each sign change in the first column = one root in the right half plane.**
+2. **A full row of zeros** means that some roots are placed like mirror images through the origin, most often a pair on the imaginary axis, $\pm j\omega$. The row just above the zeros gives their equation, called the **auxiliary equation**.
 
-**Answer: (C).**
+### How each number in the array is made
+Write the coefficients in two rows, taking every second one. Each new number comes from a small square of four numbers in the two rows above it, always using the **first column** and the **next column**:
+
+$$\begin{matrix} a & b \\ c & d \end{matrix}$$
+
+$$\Rightarrow\quad \text{new} = \frac{c \times b - a \times d}{c}$$
+
+Here $a, c$ are the two first numbers, $b, d$ the two numbers in the next column, and we divide by $c$, the first number of the lower row.
+
+### This question, step by step
+$F(s) = s^5 - 3s^4 + 5s^3 - 7s^2 + 4s + 20$
+
+1. Row $s^5$: $1,\ 5,\ 4$. Row $s^4$: $-3,\ -7,\ 20$.
+2. Row $s^3$, first: $\dfrac{(-3)(5) - (1)(-7)}{-3} = \dfrac{-15 + 7}{-3} = \dfrac{-8}{-3} = \dfrac83$.
+3. Row $s^3$, second: $\dfrac{(-3)(4) - (1)(20)}{-3} = \dfrac{-32}{-3} = \dfrac{32}{3}$.
+4. A row may be multiplied by any positive number. Take $\dfrac38$ of this row: $1,\ 4$.
+5. Row $s^2$, first: $\dfrac{(1)(-7) - (-3)(4)}{1} = -7 + 12 = 5$. Second: 20.
+6. Row $s^1$: $\dfrac{(5)(4) - (1)(20)}{5} = 0$. A **row of zeros**.
+7. Auxiliary equation from the row above: $5s^2 + 20 = 0$, so $s^2 = -4$ and $s = \pm j2$. These are the **two imaginary roots**.
+8. Divide $F(s)$ by $(s^2 + 4)$: the result is $s^3 - 3s^2 + s + 5$.
+9. Try $s = -1$ in it: $-1 - 3 - 1 + 5 = 0$ ✓. So $-1$ is a root: **one negative real root**.
+10. Divide by $(s+1)$: $s^2 - 4s + 5 = 0$, so $s = \dfrac{4 \pm \sqrt{16 - 20}}{2} = 2 \pm j1$. **Two roots with positive real parts.**
+
+![The five roots: minus 1, plus and minus j2, and 2 plus and minus j1](fig:sol-gate2006-q51)
+
+This is option **(C)**.
+
+### Fast way
+Test $s = -1$ in $F(s)$ first: $-1 - 3 - 5 - 7 - 4 + 20 = 0$ ✓. So there is a **negative** real root. Only (C) says that. Done in 15 seconds.
+
+### Why not the others
+- **(A):** complex roots of an equation with real coefficients always come in **pairs**. "A single complex root" can never happen.
+- **(B):** says that there is no negative real root, but $-1$ is one.
+- **(D):** has the signs of the real parts turned round.
+
+```remember
+Row of zeros: go one row up, write it as an equation in $s^2$, solve it. And before any long work, try $s = \pm1$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate2006-q51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '51', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -31721,6 +33599,26 @@ $y[n] - 0.8y[n-1] = x[n] + 1.25x[n+1]$. Its right-sided impulse response is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'one negative real root, two imaginary roots, and two roots with positive real parts', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'one positive real root, two imaginary roots, and two roots with negative real parts', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2006-q51', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 225">
+<polygon points="181.4,205.0 181.4,25.0 370.0,25.0 370.0,205.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.09"/>
+<line x1="40.0" y1="115.0" x2="375.0" y2="115.0" stroke="currentColor" stroke-width="1.2"/><polygon points="382.0,115.0 375.0,118.2 375.0,111.8" fill="currentColor"/>
+<line x1="181.4" y1="205.0" x2="181.4" y2="22.0" stroke="currentColor" stroke-width="1.2"/><polygon points="181.4,15.0 184.6,22.0 178.3,22.0" fill="currentColor"/>
+<text x="386.0" y="115.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="189.4" y="17.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="128.3" y1="109.0" x2="140.3" y2="121.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="128.3" y1="121.0" x2="140.3" y2="109.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="134.3" y="133.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">−1</text>
+<line x1="175.4" y1="39.8" x2="187.4" y2="51.8" stroke="#d9822b" stroke-width="2.4"/><line x1="175.4" y1="51.8" x2="187.4" y2="39.8" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="175.4" y1="178.2" x2="187.4" y2="190.2" stroke="#d9822b" stroke-width="2.4"/><line x1="175.4" y1="190.2" x2="187.4" y2="178.2" stroke="#d9822b" stroke-width="2.4"/>
+<text x="169.4" y="45.8" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">+j2</text>
+<text x="169.4" y="184.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">−j2</text>
+<line x1="269.7" y1="74.4" x2="281.7" y2="86.4" stroke="#e5484d" stroke-width="2.4"/><line x1="269.7" y1="86.4" x2="281.7" y2="74.4" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="269.7" y1="143.6" x2="281.7" y2="155.6" stroke="#e5484d" stroke-width="2.4"/><line x1="269.7" y1="155.6" x2="281.7" y2="143.6" stroke="#e5484d" stroke-width="2.4"/>
+<text x="287.7" y="80.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2 + j1</text>
+<text x="287.7" y="149.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2 − j1</text>
+<text x="322.9" y="194.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">right half</text>
+<text x="87.1" y="194.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">left half</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2006-q52';
   IF qid IS NULL THEN
@@ -31827,22 +33725,100 @@ represents a stable closed loop system?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A current of $-8 + 6\sqrt2\sin(\omega t + 30°)$ A is passed through three meters. They are a centre zero PMMC meter, a true rms meter and a moving iron...', 'A current of $-8 + 6\sqrt2\sin(\omega t + 30°)$ A is passed through three meters. They are a centre zero PMMC meter,
 a true rms meter and a moving iron instrument. The respective readings (in A) will be
-', '**Idea used:** PMMC reads the average (with sign on a centre-zero meter); true rms and moving iron read rms.
+', '**Answer: (C) −8, 10, 10.**
 
-1. PMMC: average $= -8$ A.
-2. RMS $= \sqrt{8^2 + 6^2} = 10$ A (the sine part has rms 6 A); moving iron also reads 10 A.
+### The idea
+The same current goes through three different meters. Each meter answers a different question:
+- **PMMC meter:** "What is the **average**?" Its torque follows the current with its sign, and the pointer rests at the average. A **centre-zero** scale has 0 in the middle, so it can also show negative values.
+- **True r.m.s. meter:** "What is the **heating value**?"
+- **Moving-iron meter:** a piece of iron is pulled in by the field of the coil. The pull depends on $i^2$, so it is the same for both directions of current. It also shows the **r.m.s.** value.
 
-**Answer: (C).**
+So we need two numbers: the average and the r.m.s.
+
+### This question, step by step
+The current is $i = -8 + 6\sqrt2\sin(\omega t + 30°)$.
+
+**Average:**
+1. The steady part is $-8$ A.
+2. The sine part averages to 0.
+3. Average $= -8$ A. The PMMC reads **−8**.
+
+**R.m.s.:**
+
+4. The DC part has the r.m.s. value 8 A. (Squaring removes the sign.)
+5. The sine has the peak $6\sqrt2$, so its r.m.s. is $6\sqrt2 \div \sqrt2 = 6$ A.
+6. Parts of different frequency add as squares:
+
+```formula
+$$I_{rms} = \sqrt{I_{dc}^2 + I_{ac,rms}^2}$$
+```
+
+7. $= \sqrt{8^2 + 6^2} = \sqrt{64 + 36} = \sqrt{100} = 10$ A.
+8. The true r.m.s. meter and the moving-iron meter both read **10**.
+
+Answer: $-8, 10, 10$. Option **(C)**.
+
+**Why do they add as squares?** Square $(a + b)$ and you get $a^2 + 2ab + b^2$. The middle part is DC × sine, whose average is zero. So only $a^2$ and the average of $b^2$ remain.
+
+### Why not the others
+- **(A), (B)** give +8 for the PMMC. On a centre-zero scale the needle goes to the **negative** side. The words "centre zero" in the question are the hint.
+- **(D) −8, 2, 2** subtracts 6 from 8. R.m.s. values are never subtracted.
+- **6** in (A) and (B) is the r.m.s. of the sine alone, with the DC forgotten.
+
+The 30° and the value of $\omega$ do not matter for any of the meters.
+
+```remember
+PMMC keeps the sign and gives the average. R.m.s. meters lose the sign and add the squares. The 6, 8, 10 triangle is an exam favourite.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2006-q53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A current of $-8 + 6\sqrt2\sin(\omega t + 30°)$ A is passed through three meters. They are a centre zero PMMC meter, a true rms meter and a moving iron...'), stem_md = 'A current of $-8 + 6\sqrt2\sin(\omega t + 30°)$ A is passed through three meters. They are a centre zero PMMC meter,
 a true rms meter and a moving iron instrument. The respective readings (in A) will be
-', solution_md = '**Idea used:** PMMC reads the average (with sign on a centre-zero meter); true rms and moving iron read rms.
+', solution_md = '**Answer: (C) −8, 10, 10.**
 
-1. PMMC: average $= -8$ A.
-2. RMS $= \sqrt{8^2 + 6^2} = 10$ A (the sine part has rms 6 A); moving iron also reads 10 A.
+### The idea
+The same current goes through three different meters. Each meter answers a different question:
+- **PMMC meter:** "What is the **average**?" Its torque follows the current with its sign, and the pointer rests at the average. A **centre-zero** scale has 0 in the middle, so it can also show negative values.
+- **True r.m.s. meter:** "What is the **heating value**?"
+- **Moving-iron meter:** a piece of iron is pulled in by the field of the coil. The pull depends on $i^2$, so it is the same for both directions of current. It also shows the **r.m.s.** value.
 
-**Answer: (C).**
+So we need two numbers: the average and the r.m.s.
+
+### This question, step by step
+The current is $i = -8 + 6\sqrt2\sin(\omega t + 30°)$.
+
+**Average:**
+1. The steady part is $-8$ A.
+2. The sine part averages to 0.
+3. Average $= -8$ A. The PMMC reads **−8**.
+
+**R.m.s.:**
+
+4. The DC part has the r.m.s. value 8 A. (Squaring removes the sign.)
+5. The sine has the peak $6\sqrt2$, so its r.m.s. is $6\sqrt2 \div \sqrt2 = 6$ A.
+6. Parts of different frequency add as squares:
+
+```formula
+$$I_{rms} = \sqrt{I_{dc}^2 + I_{ac,rms}^2}$$
+```
+
+7. $= \sqrt{8^2 + 6^2} = \sqrt{64 + 36} = \sqrt{100} = 10$ A.
+8. The true r.m.s. meter and the moving-iron meter both read **10**.
+
+Answer: $-8, 10, 10$. Option **(C)**.
+
+**Why do they add as squares?** Square $(a + b)$ and you get $a^2 + 2ab + b^2$. The middle part is DC × sine, whose average is zero. So only $a^2$ and the average of $b^2$ remain.
+
+### Why not the others
+- **(A), (B)** give +8 for the PMMC. On a centre-zero scale the needle goes to the **negative** side. The words "centre zero" in the question are the hint.
+- **(D) −8, 2, 2** subtracts 6 from 8. R.m.s. values are never subtracted.
+- **6** in (A) and (B) is the r.m.s. of the sine alone, with the DC forgotten.
+
+The 30° and the value of $\omega$ do not matter for any of the meters.
+
+```remember
+PMMC keeps the sign and gives the average. R.m.s. meters lose the sign and add the squares. The 6, 8, 10 triangle is an exam favourite.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2006-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2006'), '53', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38761,16 +40737,42 @@ total 8 is 3 and 5, which needs the middle load on the lightly loaded left side.
 ![Magnitude in dB against log frequency: slope −40 dB/decade down to 20 dB at ω = 0.1, then −20 dB/decade down to −20 dB, then flat (0 dB/decade)](fig:q-gate2008-q66)
 
 This transfer function has
-', '**Idea used:** each pole bends the slope by −20 dB/decade and each zero by +20 dB/decade.
+', '**Answer: (C) two poles and two zeros.**
 
-1. At the lowest frequencies the slope is −40 dB/decade. This comes from two poles at the origin.
-2. At $\omega = 0.1$ the slope changes from −40 to −20: a change of +20, so one zero.
-3. At the next corner the slope changes from −20 to 0: again +20, so a second zero.
-4. Total: two poles and two zeros.
+### The idea
+A Bode magnitude plot shows how strongly a system passes each frequency. The clever part is that both axes are logarithmic. So multiplying factors becomes **adding** straight lines, and each pole and zero shows itself as a **bend**.
 
-**Quick check:** a flat line at high frequency means the number of poles equals the number of zeros. Only (C) has equal numbers.
+Why does a pole bend the line down by 20 dB per decade?
+1. A pole gives a factor $\dfrac{1}{1 + j\omega/\omega_c}$, where $\omega_c$ is its corner frequency.
+2. Far below $\omega_c$ it is about 1, which is 0 dB. No effect.
+3. Far above $\omega_c$ its size is about $\dfrac{\omega_c}{\omega}$. When $\omega$ becomes 10 times larger (one **decade**), the size becomes 10 times smaller, which is $20\log_{10}\dfrac1{10} = -20$ dB.
 
-**Answer: (C).**
+A zero is the same factor on top, so it bends the line **up** by 20.
+
+```formula
+Each pole changes the slope by $-20$ dB/decade. Each zero changes the slope by $+20$ dB/decade. Poles at the origin have no bend: they set the **starting** slope.
+```
+
+### This question, step by step
+Read the plot from left to right and write down the slope.
+1. **Start:** the slope is $-40$ dB/decade right from the lowest frequencies. $-40 = 2 \times (-20)$, so there are **two poles at the origin**.
+2. **At $\omega = 0.1$:** the slope goes from $-40$ to $-20$. The change is $+20$. That is **one zero**.
+3. **At the next corner:** the slope goes from $-20$ to $0$. The change is $+20$ again. That is a **second zero**.
+4. Count: **2 poles, 2 zeros**. Option **(C)**.
+
+![The same plot with the reason for each slope written on it](fig:sol-gate2008-q66)
+
+### The one-second check
+At the far right the line is **flat**. A flat end means that the top and the bottom of the transfer function grow equally fast. So the number of poles equals the number of zeros. Only (C) has equal numbers.
+
+### Why not the others
+- **(A) 3 poles, 1 zero** would end with slope $-40$.
+- **(B) 2 poles, 1 zero** would end with $-20$. The last corner was missed.
+- **(D) 1 pole, 2 zeros** would end with $+20$.
+
+```remember
+Final slope $= -20 \times (\text{poles} - \text{zeros})$. Starting slope $= -20 \times (\text{poles at the origin})$. ("Minimum phase" means that no zero or pole is in the right half, so the magnitude plot alone is enough.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2008-q66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The asymptotic Bode magnitude plot of a minimum phase transfer function is shown in the figure: This transfer function has'), stem_md = 'The asymptotic Bode magnitude plot of a minimum phase transfer function is shown in the figure:
@@ -38778,16 +40780,42 @@ This transfer function has
 ![Magnitude in dB against log frequency: slope −40 dB/decade down to 20 dB at ω = 0.1, then −20 dB/decade down to −20 dB, then flat (0 dB/decade)](fig:q-gate2008-q66)
 
 This transfer function has
-', solution_md = '**Idea used:** each pole bends the slope by −20 dB/decade and each zero by +20 dB/decade.
+', solution_md = '**Answer: (C) two poles and two zeros.**
 
-1. At the lowest frequencies the slope is −40 dB/decade. This comes from two poles at the origin.
-2. At $\omega = 0.1$ the slope changes from −40 to −20: a change of +20, so one zero.
-3. At the next corner the slope changes from −20 to 0: again +20, so a second zero.
-4. Total: two poles and two zeros.
+### The idea
+A Bode magnitude plot shows how strongly a system passes each frequency. The clever part is that both axes are logarithmic. So multiplying factors becomes **adding** straight lines, and each pole and zero shows itself as a **bend**.
 
-**Quick check:** a flat line at high frequency means the number of poles equals the number of zeros. Only (C) has equal numbers.
+Why does a pole bend the line down by 20 dB per decade?
+1. A pole gives a factor $\dfrac{1}{1 + j\omega/\omega_c}$, where $\omega_c$ is its corner frequency.
+2. Far below $\omega_c$ it is about 1, which is 0 dB. No effect.
+3. Far above $\omega_c$ its size is about $\dfrac{\omega_c}{\omega}$. When $\omega$ becomes 10 times larger (one **decade**), the size becomes 10 times smaller, which is $20\log_{10}\dfrac1{10} = -20$ dB.
 
-**Answer: (C).**
+A zero is the same factor on top, so it bends the line **up** by 20.
+
+```formula
+Each pole changes the slope by $-20$ dB/decade. Each zero changes the slope by $+20$ dB/decade. Poles at the origin have no bend: they set the **starting** slope.
+```
+
+### This question, step by step
+Read the plot from left to right and write down the slope.
+1. **Start:** the slope is $-40$ dB/decade right from the lowest frequencies. $-40 = 2 \times (-20)$, so there are **two poles at the origin**.
+2. **At $\omega = 0.1$:** the slope goes from $-40$ to $-20$. The change is $+20$. That is **one zero**.
+3. **At the next corner:** the slope goes from $-20$ to $0$. The change is $+20$ again. That is a **second zero**.
+4. Count: **2 poles, 2 zeros**. Option **(C)**.
+
+![The same plot with the reason for each slope written on it](fig:sol-gate2008-q66)
+
+### The one-second check
+At the far right the line is **flat**. A flat end means that the top and the bottom of the transfer function grow equally fast. So the number of poles equals the number of zeros. Only (C) has equal numbers.
+
+### Why not the others
+- **(A) 3 poles, 1 zero** would end with slope $-40$.
+- **(B) 2 poles, 1 zero** would end with $-20$. The last corner was missed.
+- **(D) 1 pole, 2 zeros** would end with $+20$.
+
+```remember
+Final slope $= -20 \times (\text{poles} - \text{zeros})$. Starting slope $= -20 \times (\text{poles at the origin})$. ("Minimum phase" means that no zero or pole is in the right half, so the magnitude plot alone is enough.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2008-q66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '66', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -38819,6 +40847,24 @@ This transfer function has
 <text x="234.6" y="-20.8" font-size="13" text-anchor="middle" fill="currentColor">0 dB/decade</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2008-q66', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 245">
+<line x1="60.0" y1="20.0" x2="60.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="60.0" y1="133.0" x2="403.2" y2="133.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="54.0" y="133.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="54.0" y="102.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">20</text>
+<text x="54.0" y="164.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−20</text>
+<text x="66.0" y="16.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dB</text>
+<polyline points="68.8,40.0 156.8,102.0 332.8,164.0 403.2,164.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="156.8" cy="102.0" r="5" fill="#1f9d55"/>
+<circle cx="332.8" cy="164.0" r="5" fill="#1f9d55"/>
+<text x="124.6" y="64.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−40: two poles at the origin</text>
+<text x="166.8" y="94.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">+20: first zero (ω = 0.1)</text>
+<text x="246.0" y="150.1" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">slope −20</text>
+<text x="326.8" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">+20: second zero</text>
+<text x="372.4" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flat</text>
+<text x="376.8" y="123.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω (log)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2008-q67';
   IF qid IS NULL THEN
@@ -43057,31 +45103,103 @@ So the line is at $-3/4$: plot (A).
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The system $\dot{x} = Ax + Bu$ with $A = \begin{bmatrix} -1 & 2 \\ 0 & 2 \end{bmatrix}$, $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ is', 'The system $\dot{x} = Ax + Bu$ with $A = \begin{bmatrix} -1 & 2 \\ 0 & 2 \end{bmatrix}$, $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ is
-', '**Idea used:** stability comes from the eigenvalues of A. Controllability needs $\det[B \;\; AB] \ne 0$.
+', '**Answer: (C) unstable but controllable.**
 
-1. A is triangular, so its eigenvalues are on the diagonal: −1 and +2.
-2. +2 is positive: **unstable**.
-3. $AB = \begin{bmatrix} -1 \times 0 + 2 \times 1 \\ 0 \times 0 + 2 \times 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}$.
-4. $[B \;\; AB] = \begin{bmatrix} 0 & 2 \\ 1 & 2 \end{bmatrix}$, determinant $= 0 \times 2 - 2 \times 1 = -2$.
-5. Not zero: **controllable**.
+### The idea
+In state-space form, a system is described by a few inside quantities called **states**. Here there are two, $x_1$ and $x_2$. The matrix $A$ says how the states act on each other. The matrix $B$ says where the input $u$ enters.
 
-**Meaning:** the input acts on $x_2$, and $x_2$ acts on $x_1$, so the input can reach both states.
+Write the matrices as ordinary equations. That makes everything clear:
+- $\dot x_1 = -1\,x_1 + 2\,x_2$
+- $\dot x_2 = 0\,x_1 + 2\,x_2 + 1\,u$
 
-**Answer: (C).**
+Now two separate questions.
+
+### Question 1: is it stable?
+Left alone (no input), do the states die out? Each state behaves like $e^{\lambda t}$, where $\lambda$ is an **eigenvalue** of $A$. The eigenvalues are the poles of the system. All of them must be negative for stability.
+
+1. $A$ has a zero below the diagonal, so it is **triangular**. The eigenvalues of a triangular matrix are simply the numbers on the diagonal.
+2. $\lambda = -1$ and $\lambda = +2$.
+3. $e^{+2t}$ grows without limit. So the system is **unstable**.
+
+You can see it in the second equation: $\dot x_2 = 2x_2$. The bigger $x_2$ is, the faster it grows.
+
+### Question 2: is it controllable?
+Can the input $u$ push **every** state to where we want? Follow the arrows: $u$ enters $x_2$ directly. And $x_2$ acts on $x_1$ through the 2. So $u$ reaches both.
+
+![The input reaches x2 directly, and x1 through x2](fig:sol-gate2010-q37)
+
+The formal test (Kalman) says the same:
+
+```formula
+For two states: the system is controllable if $\det\,[\,B \;\; AB\,] \ne 0$.
+```
+
+1. $AB = \begin{bmatrix} -1 & 2\\ 0 & 2\end{bmatrix}\begin{bmatrix}0\\1\end{bmatrix} = \begin{bmatrix}(-1)(0) + (2)(1)\\(0)(0) + (2)(1)\end{bmatrix} = \begin{bmatrix}2\\2\end{bmatrix}$.
+2. Put $B$ and $AB$ side by side: $\begin{bmatrix}0 & 2\\1 & 2\end{bmatrix}$.
+3. Determinant $= 0 \times 2 - 2 \times 1 = -2$. It is not zero, so the system is **controllable**.
+
+Answer: **(C)**.
+
+### Why the test works
+$B$ is the direction in which the input pushes at once. $AB$ is the direction it reaches one step later, through the system itself. If the two directions are different, the input can reach the whole plane.
+
+### Why not the others
+- **(A), (B) stable:** the $+2$ on the diagonal rules it out.
+- **(D) uncontrollable:** a 0 in $B$ makes many people say "uncontrollable" at once. That shortcut is true only when $A$ is **diagonal**. Here $x_2$ passes the input on to $x_1$.
+
+```remember
+Unstable and controllable is good news: a feedback controller can still make it stable. Triangular matrix: read the eigenvalues on the diagonal.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The system $\dot{x} = Ax + Bu$ with $A = \begin{bmatrix} -1 & 2 \\ 0 & 2 \end{bmatrix}$, $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ is'), stem_md = 'The system $\dot{x} = Ax + Bu$ with $A = \begin{bmatrix} -1 & 2 \\ 0 & 2 \end{bmatrix}$, $B = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ is
-', solution_md = '**Idea used:** stability comes from the eigenvalues of A. Controllability needs $\det[B \;\; AB] \ne 0$.
+', solution_md = '**Answer: (C) unstable but controllable.**
 
-1. A is triangular, so its eigenvalues are on the diagonal: −1 and +2.
-2. +2 is positive: **unstable**.
-3. $AB = \begin{bmatrix} -1 \times 0 + 2 \times 1 \\ 0 \times 0 + 2 \times 1 \end{bmatrix} = \begin{bmatrix} 2 \\ 2 \end{bmatrix}$.
-4. $[B \;\; AB] = \begin{bmatrix} 0 & 2 \\ 1 & 2 \end{bmatrix}$, determinant $= 0 \times 2 - 2 \times 1 = -2$.
-5. Not zero: **controllable**.
+### The idea
+In state-space form, a system is described by a few inside quantities called **states**. Here there are two, $x_1$ and $x_2$. The matrix $A$ says how the states act on each other. The matrix $B$ says where the input $u$ enters.
 
-**Meaning:** the input acts on $x_2$, and $x_2$ acts on $x_1$, so the input can reach both states.
+Write the matrices as ordinary equations. That makes everything clear:
+- $\dot x_1 = -1\,x_1 + 2\,x_2$
+- $\dot x_2 = 0\,x_1 + 2\,x_2 + 1\,u$
 
-**Answer: (C).**
+Now two separate questions.
+
+### Question 1: is it stable?
+Left alone (no input), do the states die out? Each state behaves like $e^{\lambda t}$, where $\lambda$ is an **eigenvalue** of $A$. The eigenvalues are the poles of the system. All of them must be negative for stability.
+
+1. $A$ has a zero below the diagonal, so it is **triangular**. The eigenvalues of a triangular matrix are simply the numbers on the diagonal.
+2. $\lambda = -1$ and $\lambda = +2$.
+3. $e^{+2t}$ grows without limit. So the system is **unstable**.
+
+You can see it in the second equation: $\dot x_2 = 2x_2$. The bigger $x_2$ is, the faster it grows.
+
+### Question 2: is it controllable?
+Can the input $u$ push **every** state to where we want? Follow the arrows: $u$ enters $x_2$ directly. And $x_2$ acts on $x_1$ through the 2. So $u$ reaches both.
+
+![The input reaches x2 directly, and x1 through x2](fig:sol-gate2010-q37)
+
+The formal test (Kalman) says the same:
+
+```formula
+For two states: the system is controllable if $\det\,[\,B \;\; AB\,] \ne 0$.
+```
+
+1. $AB = \begin{bmatrix} -1 & 2\\ 0 & 2\end{bmatrix}\begin{bmatrix}0\\1\end{bmatrix} = \begin{bmatrix}(-1)(0) + (2)(1)\\(0)(0) + (2)(1)\end{bmatrix} = \begin{bmatrix}2\\2\end{bmatrix}$.
+2. Put $B$ and $AB$ side by side: $\begin{bmatrix}0 & 2\\1 & 2\end{bmatrix}$.
+3. Determinant $= 0 \times 2 - 2 \times 1 = -2$. It is not zero, so the system is **controllable**.
+
+Answer: **(C)**.
+
+### Why the test works
+$B$ is the direction in which the input pushes at once. $AB$ is the direction it reaches one step later, through the system itself. If the two directions are different, the input can reach the whole plane.
+
+### Why not the others
+- **(A), (B) stable:** the $+2$ on the diagonal rules it out.
+- **(D) uncontrollable:** a 0 in $B$ makes many people say "uncontrollable" at once. That shortcut is true only when $A$ is **diagonal**. Here $x_2$ passes the input on to $x_1$.
+
+```remember
+Unstable and controllable is good news: a feedback controller can still make it stable. Triangular matrix: read the eigenvalues on the diagonal.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '37', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -43091,6 +45209,21 @@ So the line is at $-3/4$: plot (A).
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'unstable but controllable', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unstable and uncontrollable', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2010-q37', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<text x="28.0" y="75.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic" font-weight="bold">u</text>
+<line x1="42.0" y1="75.0" x2="80.0" y2="75.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="89.0,75.0 80.0,79.0 80.0,71.0" fill="#1f9d55"/>
+<rect x="92.0" y="48.0" width="108.0" height="54.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="146.0" y="67.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">x₂</text>
+<text x="146.0" y="83.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grows as e^(2t)</text>
+<line x1="202.0" y1="75.0" x2="271.0" y2="75.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="280.0,75.0 271.0,79.0 271.0,71.0" fill="#1f9d55"/>
+<text x="241.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">× 2</text>
+<rect x="283.0" y="48.0" width="108.0" height="54.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="337.0" y="67.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">x₁</text>
+<text x="337.0" y="83.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dies as e^(−t)</text>
+<text x="220.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">the input has a road to both states: controllable</text>
+<text x="220.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one state grows by itself: unstable</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2010-q38';
   IF qid IS NULL THEN
@@ -51074,19 +53207,45 @@ So P gets 0 A from $S_1$ and 100 A from $S_2$.
 ![Generator G1 at bus 1 with voltage V1∠0°, a shunt reactor j2 at bus 1, a line j0.1 to bus 2 with voltage 1∠δ2 and a load 1.0 + j0.5](fig:q-gate2014-s1-q41)
 
 The values of $V_1$ in p.u. and $\delta_2$ respectively are
-', '**Idea used:** start from the load. $V_1 = V_2 + (\text{line drop})$. Take $V_2$ as the reference first.
+', '**Answer: (B) 1.05 and −5.44°.**
 
-1. Load current: $I = \left(\dfrac{1 + j0.5}{1}\right)^* = 1 - j0.5$ pu.
-2. Line drop: $j0.1(1 - j0.5) = 0.05 + j0.1$.
-3. $V_1 = 1 + 0.05 + j0.1 = 1.05 + j0.1$.
-4. Size: $\sqrt{1.05^2 + 0.1^2} = 1.055$. Angle: $\tan^{-1}\dfrac{0.1}{1.05} = 5.44^\circ$.
-5. Bus 1 is ahead of bus 2 by 5.44°. With bus 1 at 0°, $\delta_2 = -5.44^\circ$.
+### The idea
+A load at bus 2 is fed through a line with reactance $j0.1$ pu. We know the voltage size at the load (1 pu) and the power it takes. So we can find the current, then the drop in the line, then the voltage at the sending end:
 
-The reactor $j2$ is directly at bus 1. It loads the generator but does not change this answer.
+```formula
+$$V_1 = V_2 + I\,(jX) \qquad I = \left(\frac{P + jQ}{V_2}\right)^*$$
+The star means "change the sign of the $j$ part". It is there because $S = VI^*$.
+```
 
-**Without a calculator:** power flows from bus 1 to bus 2, so $\delta_2$ is negative, and $\sin\delta \approx \dfrac{PX}{V_1V_2} \approx 0.1$ gives between 5° and 6°. The drop of about 5% ($0.5 \times 0.1$) gives 1.05.
+**A useful trick:** the question measures angles from bus 1. But we know more about bus 2. So first take **bus 2** as the zero of angle, find the *difference* between the two buses, and turn it round at the end. Only the difference is real.
 
-**Answer: (B).**
+**What about the reactor $j2$?** It is connected directly at bus 1. It loads the generator, but the current in the line does not pass through it. So it does not change $V_1$ or $\delta_2$. It is there to distract you.
+
+### This question, step by step
+1. Take $V_2 = 1\angle0°$ for now.
+2. Load power is $1.0 + j0.5$, so $I = (1 + j0.5)^* = 1 - j0.5$ pu. (It lags, as an inductive load should.)
+3. Drop in the line: $j0.1 \times (1 - j0.5) = j0.1 - j^2\,0.05$.
+4. $j^2 = -1$, so the drop is $0.05 + j0.1$.
+5. $V_1 = 1 + 0.05 + j0.1 = 1.05 + j0.1$.
+6. Size: $\sqrt{1.05^2 + 0.1^2} = \sqrt{1.1025 + 0.01} = \sqrt{1.1125} = 1.055 \approx 1.05$.
+7. Angle: $\tan^{-1}\dfrac{0.1}{1.05} = \tan^{-1}0.0952 = 5.44°$.
+8. So bus 1 is **ahead** of bus 2 by 5.44°. The question puts bus 1 at 0°, so bus 2 is at **−5.44°**. Option **(B)**.
+
+![V2 is the flat arrow. The line drop adds 0.05 along it and 0.1 across it, which gives V1 ahead by 5.44 degrees.](fig:sol-gate2014-s1-q41)
+
+### Without a calculator
+- Real power flows from the leading bus to the lagging bus. So $\delta_2$ must be negative. That removes (A).
+- The rise in voltage is about $QX = 0.5 \times 0.1 = 0.05$, so $V_1 \approx 1.05$. That removes (C) and (D).
+
+Two quick checks and only (B) is left.
+
+### Why not the others
+- **(A)** has the wrong sign: power would flow from the load to the generator.
+- **(C), (D)** have too much voltage at bus 1. An angle of 27° would mean about five times as much real power.
+
+```remember
+Over a reactance, **real power needs an angle** ($\sin\delta \approx PX$) and **reactive power needs a voltage difference** ($\Delta V \approx QX$).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-q41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A two bus power system shown in the figure supplies load of $1.0 + j0.5$ p.u. The values of $V1$ in p.u. and $\delta2$ respectively are'), stem_md = 'A two bus power system shown in the figure supplies load of $1.0 + j0.5$ p.u.
@@ -51094,19 +53253,45 @@ The reactor $j2$ is directly at bus 1. It loads the generator but does not chang
 ![Generator G1 at bus 1 with voltage V1∠0°, a shunt reactor j2 at bus 1, a line j0.1 to bus 2 with voltage 1∠δ2 and a load 1.0 + j0.5](fig:q-gate2014-s1-q41)
 
 The values of $V_1$ in p.u. and $\delta_2$ respectively are
-', solution_md = '**Idea used:** start from the load. $V_1 = V_2 + (\text{line drop})$. Take $V_2$ as the reference first.
+', solution_md = '**Answer: (B) 1.05 and −5.44°.**
 
-1. Load current: $I = \left(\dfrac{1 + j0.5}{1}\right)^* = 1 - j0.5$ pu.
-2. Line drop: $j0.1(1 - j0.5) = 0.05 + j0.1$.
-3. $V_1 = 1 + 0.05 + j0.1 = 1.05 + j0.1$.
-4. Size: $\sqrt{1.05^2 + 0.1^2} = 1.055$. Angle: $\tan^{-1}\dfrac{0.1}{1.05} = 5.44^\circ$.
-5. Bus 1 is ahead of bus 2 by 5.44°. With bus 1 at 0°, $\delta_2 = -5.44^\circ$.
+### The idea
+A load at bus 2 is fed through a line with reactance $j0.1$ pu. We know the voltage size at the load (1 pu) and the power it takes. So we can find the current, then the drop in the line, then the voltage at the sending end:
 
-The reactor $j2$ is directly at bus 1. It loads the generator but does not change this answer.
+```formula
+$$V_1 = V_2 + I\,(jX) \qquad I = \left(\frac{P + jQ}{V_2}\right)^*$$
+The star means "change the sign of the $j$ part". It is there because $S = VI^*$.
+```
 
-**Without a calculator:** power flows from bus 1 to bus 2, so $\delta_2$ is negative, and $\sin\delta \approx \dfrac{PX}{V_1V_2} \approx 0.1$ gives between 5° and 6°. The drop of about 5% ($0.5 \times 0.1$) gives 1.05.
+**A useful trick:** the question measures angles from bus 1. But we know more about bus 2. So first take **bus 2** as the zero of angle, find the *difference* between the two buses, and turn it round at the end. Only the difference is real.
 
-**Answer: (B).**
+**What about the reactor $j2$?** It is connected directly at bus 1. It loads the generator, but the current in the line does not pass through it. So it does not change $V_1$ or $\delta_2$. It is there to distract you.
+
+### This question, step by step
+1. Take $V_2 = 1\angle0°$ for now.
+2. Load power is $1.0 + j0.5$, so $I = (1 + j0.5)^* = 1 - j0.5$ pu. (It lags, as an inductive load should.)
+3. Drop in the line: $j0.1 \times (1 - j0.5) = j0.1 - j^2\,0.05$.
+4. $j^2 = -1$, so the drop is $0.05 + j0.1$.
+5. $V_1 = 1 + 0.05 + j0.1 = 1.05 + j0.1$.
+6. Size: $\sqrt{1.05^2 + 0.1^2} = \sqrt{1.1025 + 0.01} = \sqrt{1.1125} = 1.055 \approx 1.05$.
+7. Angle: $\tan^{-1}\dfrac{0.1}{1.05} = \tan^{-1}0.0952 = 5.44°$.
+8. So bus 1 is **ahead** of bus 2 by 5.44°. The question puts bus 1 at 0°, so bus 2 is at **−5.44°**. Option **(B)**.
+
+![V2 is the flat arrow. The line drop adds 0.05 along it and 0.1 across it, which gives V1 ahead by 5.44 degrees.](fig:sol-gate2014-s1-q41)
+
+### Without a calculator
+- Real power flows from the leading bus to the lagging bus. So $\delta_2$ must be negative. That removes (A).
+- The rise in voltage is about $QX = 0.5 \times 0.1 = 0.05$, so $V_1 \approx 1.05$. That removes (C) and (D).
+
+Two quick checks and only (B) is left.
+
+### Why not the others
+- **(A)** has the wrong sign: power would flow from the load to the generator.
+- **(C), (D)** have too much voltage at bus 1. An angle of 27° would mean about five times as much real power.
+
+```remember
+Over a reactance, **real power needs an angle** ($\sin\delta \approx PX$) and **reactive power needs a voltage difference** ($\Delta V \approx QX$).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-q41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q41', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -51148,6 +53333,20 @@ The reactor $j2$ is directly at bus 1. It loads the generator but does not chang
 <text x="239.2" y="-13.9" font-size="13" text-anchor="middle" fill="currentColor">1.0 + j0.5</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2014-s1-q41', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 200">
+<line x1="45.0" y1="150.0" x2="286.0" y2="150.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="295.0,150.0 286.0,154.1 286.0,145.9" fill="#2f6bff"/>
+<text x="170.0" y="167.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">V₂ = 1</text>
+<line x1="295.0" y1="150.0" x2="326.0" y2="150.0" stroke="#d9822b" stroke-width="2.6"/><polygon points="335.0,150.0 326.0,154.1 326.0,145.9" fill="#d9822b"/>
+<text x="319.0" y="167.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">0.05</text>
+<line x1="335.0" y1="150.0" x2="335.0" y2="79.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="335.0,70.0 339.1,79.0 330.9,79.0" fill="#e5484d"/>
+<text x="343.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">0.1</text>
+<line x1="45.0" y1="150.0" x2="326.3" y2="72.4" stroke="#1f9d55" stroke-width="2.6"/><polygon points="335.0,70.0 327.4,76.3 325.2,68.5" fill="#1f9d55"/>
+<text x="175.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">V₁ = 1.055</text>
+<polyline points="155.0,150.0 155.0,149.3 155.0,148.5 155.0,147.8 155.0,147.0 154.9,146.3 154.9,145.6 154.9,144.8 154.8,144.1 154.8,143.4 154.8,142.6 154.7,141.9 154.6,141.1 154.6,140.4 154.5,139.7 154.4,138.9 154.4,138.2 154.3,137.5 154.2,136.7 154.1,136.0 154.0,135.3 153.9,134.5 153.8,133.8 153.7,133.1 153.6,132.3 153.5,131.6 153.3,130.9 153.2,130.2 153.1,129.4 152.9,128.7 152.8,128.0 152.6,127.3 152.5,126.5 152.3,125.8 152.1,125.1 152.0,124.4 151.8,123.6 151.6,122.9 151.4,122.2 151.2,121.5 151.1,120.8" fill="none" stroke="#8e4ec6" stroke-width="2" stroke-linejoin="round"/>
+<text x="163.0" y="136.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">5.44°</text>
+<text x="215.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">(the line drop is drawn larger than it is)</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2014-s1-q42';
   IF qid IS NULL THEN
@@ -65863,32 +68062,86 @@ $\sqrt3$; option B turns the ratio upside down.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The gain at the breakaway point of the root locus of a unity feedback system with open loop transfer function $G(s) = \dfrac{Ks}{(s - 1)(s - 4)}$ is', 'The gain at the breakaway point of the root locus of a unity feedback system with open loop transfer function
 $G(s) = \dfrac{Ks}{(s - 1)(s - 4)}$ is
-', '**Idea used:** on the real axis write $K$ as a function of $s$; breakaway and break-in points are where $dK/ds = 0$.
+', '**Answer: (A) 1.**
 
-1. $1 + G = 0$ gives $K = -\dfrac{(s - 1)(s - 4)}{s} = -\left(s - 5 + \dfrac{4}{s}\right)$.
-2. $\dfrac{dK}{ds} = -\left(1 - \dfrac{4}{s^2}\right) = 0$, so $s = \pm 2$.
-3. Root locus on the real axis: between the poles 1 and 4, and to the left of the zero at 0. Two poles meet and **break away** at
-   $s = 2$; the branches come back and **break in** at $s = -2$.
-4. Gain at $s = 2$: $K = -\dfrac{(1)(-2)}{2} = 1$. (At $s = -2$: $K = 9$, the break-in gain.)
+### The idea
+In a closed loop, the poles move as we turn up the gain $K$. The **root locus** is the path they draw. Each branch starts at an open-loop pole (at $K = 0$) and ends at a zero (at $K = \infty$).
 
-**Without a calculator:** breakaway lies between the two poles, so only $s = 2$ qualifies. Option D is the break-in gain.
+Here the open-loop poles are at $s = 1$ and $s = 4$, and there is one zero at $s = 0$. Two branches start from 1 and 4 and move towards each other on the real axis. They meet and then cannot go on along the axis, so they **leave** it, one going up and one going down. That meeting point is the **breakaway point**. Later the two branches come back to the axis at another point, the **break-in point**.
 
-**Answer: (A).**
+### Where the formula comes from
+Between the two poles, $K$ starts at 0 at each pole and grows towards the meeting point. So at the breakaway point $K$ is the **highest** on that stretch, like the top of a hill. At the top of a hill the slope is zero:
+
+```formula
+$$1 + G(s) = 0 \;\Rightarrow\; K = K(s)$$
+
+Then set the slope to zero:
+
+$$\frac{dK}{ds} = 0$$
+```
+
+### This question, step by step
+1. $1 + \dfrac{Ks}{(s-1)(s-4)} = 0$, so $K = -\dfrac{(s-1)(s-4)}{s}$.
+2. Multiply out: $(s-1)(s-4) = s^2 - 5s + 4$.
+3. $K = -\left(s - 5 + \dfrac4s\right)$.
+4. $\dfrac{dK}{ds} = -\left(1 - \dfrac{4}{s^2}\right) = 0$, so $s^2 = 4$ and $s = +2$ or $-2$.
+5. Which one is the **breakaway** point? It must lie between the two poles 1 and 4. That is $s = +2$.
+6. Gain there: $K = -\dfrac{(2-1)(2-4)}{2} = -\dfrac{(1)(-2)}{2} = 1$. Option **(A)**.
+
+![The branches leave the poles 1 and 4, meet at plus 2, go round a circle and come back at minus 2](fig:sol-gate2016-s2-q52)
+
+The other point, $s = -2$, is the break-in point: $K = -\dfrac{(-3)(-6)}{-2} = \dfrac{18}{2} = 9$.
+
+### Why not the others
+- **(D) 9** is the gain at the break-in point. This is the trap for those who take both answers of $s^2 = 4$ and pick the wrong one.
+- **(B) 2** is the place $s = 2$, not the gain there.
+- **(C) 5** is the sum of the poles. ($K = 5$ is where the branches cross the imaginary axis, because the closed-loop equation is $s^2 + (K-5)s + 4 = 0$. So the system is stable for $K > 5$.)
+
+```remember
+Between two **poles**: breakaway. Between two **zeros** (one of them may be at infinity): break-in. Find $s$ first, then put it back to get $K$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The gain at the breakaway point of the root locus of a unity feedback system with open loop transfer function $G(s) = \dfrac{Ks}{(s - 1)(s - 4)}$ is'), stem_md = 'The gain at the breakaway point of the root locus of a unity feedback system with open loop transfer function
 $G(s) = \dfrac{Ks}{(s - 1)(s - 4)}$ is
-', solution_md = '**Idea used:** on the real axis write $K$ as a function of $s$; breakaway and break-in points are where $dK/ds = 0$.
+', solution_md = '**Answer: (A) 1.**
 
-1. $1 + G = 0$ gives $K = -\dfrac{(s - 1)(s - 4)}{s} = -\left(s - 5 + \dfrac{4}{s}\right)$.
-2. $\dfrac{dK}{ds} = -\left(1 - \dfrac{4}{s^2}\right) = 0$, so $s = \pm 2$.
-3. Root locus on the real axis: between the poles 1 and 4, and to the left of the zero at 0. Two poles meet and **break away** at
-   $s = 2$; the branches come back and **break in** at $s = -2$.
-4. Gain at $s = 2$: $K = -\dfrac{(1)(-2)}{2} = 1$. (At $s = -2$: $K = 9$, the break-in gain.)
+### The idea
+In a closed loop, the poles move as we turn up the gain $K$. The **root locus** is the path they draw. Each branch starts at an open-loop pole (at $K = 0$) and ends at a zero (at $K = \infty$).
 
-**Without a calculator:** breakaway lies between the two poles, so only $s = 2$ qualifies. Option D is the break-in gain.
+Here the open-loop poles are at $s = 1$ and $s = 4$, and there is one zero at $s = 0$. Two branches start from 1 and 4 and move towards each other on the real axis. They meet and then cannot go on along the axis, so they **leave** it, one going up and one going down. That meeting point is the **breakaway point**. Later the two branches come back to the axis at another point, the **break-in point**.
 
-**Answer: (A).**
+### Where the formula comes from
+Between the two poles, $K$ starts at 0 at each pole and grows towards the meeting point. So at the breakaway point $K$ is the **highest** on that stretch, like the top of a hill. At the top of a hill the slope is zero:
+
+```formula
+$$1 + G(s) = 0 \;\Rightarrow\; K = K(s)$$
+
+Then set the slope to zero:
+
+$$\frac{dK}{ds} = 0$$
+```
+
+### This question, step by step
+1. $1 + \dfrac{Ks}{(s-1)(s-4)} = 0$, so $K = -\dfrac{(s-1)(s-4)}{s}$.
+2. Multiply out: $(s-1)(s-4) = s^2 - 5s + 4$.
+3. $K = -\left(s - 5 + \dfrac4s\right)$.
+4. $\dfrac{dK}{ds} = -\left(1 - \dfrac{4}{s^2}\right) = 0$, so $s^2 = 4$ and $s = +2$ or $-2$.
+5. Which one is the **breakaway** point? It must lie between the two poles 1 and 4. That is $s = +2$.
+6. Gain there: $K = -\dfrac{(2-1)(2-4)}{2} = -\dfrac{(1)(-2)}{2} = 1$. Option **(A)**.
+
+![The branches leave the poles 1 and 4, meet at plus 2, go round a circle and come back at minus 2](fig:sol-gate2016-s2-q52)
+
+The other point, $s = -2$, is the break-in point: $K = -\dfrac{(-3)(-6)}{-2} = \dfrac{18}{2} = 9$.
+
+### Why not the others
+- **(D) 9** is the gain at the break-in point. This is the trap for those who take both answers of $s^2 = 4$ and pick the wrong one.
+- **(B) 2** is the place $s = 2$, not the gain there.
+- **(C) 5** is the sum of the poles. ($K = 5$ is where the branches cross the imaginary axis, because the closed-loop equation is $s^2 + (K-5)s + 4 = 0$. So the system is stable for $K > 5$.)
+
+```remember
+Between two **poles**: breakaway. Between two **zeros** (one of them may be at infinity): break-in. Find $s$ first, then put it back to get $K$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-Q52', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65898,6 +68151,29 @@ $G(s) = \dfrac{Ks}{(s - 1)(s - 4)}$ is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '9', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2016-s2-q52', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 245">
+<line x1="35.0" y1="125.0" x2="370.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><polygon points="377.0,125.0 370.0,128.2 370.0,121.8" fill="currentColor"/>
+<line x1="170.0" y1="225.0" x2="170.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/><polygon points="170.0,15.0 173.2,22.0 166.8,22.0" fill="currentColor"/>
+<text x="381.0" y="125.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="178.0" y="17.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<polyline points="207.5,125.0 320.0,125.0" fill="none" stroke="#2f6bff" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="35.0,125.0 170.0,125.0" fill="none" stroke="#2f6bff" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="245.0,125.0 244.8,119.0 244.1,113.0 242.9,107.0 241.3,101.2 239.3,95.6 236.8,90.1 233.9,84.8 230.7,79.8 227.0,75.0 223.0,70.6 218.7,66.5 214.1,62.8 209.2,59.4 204.0,56.5 198.7,53.9 193.2,51.8 187.5,50.2 181.7,49.0 175.9,48.3 170.0,48.1 164.1,48.3 158.3,49.0 152.5,50.2 146.8,51.8 141.3,53.9 136.0,56.5 130.8,59.4 125.9,62.8 121.3,66.5 117.0,70.6 113.0,75.0 109.3,79.8 106.1,84.8 103.2,90.1 100.7,95.6 98.7,101.2 97.1,107.0 95.9,113.0 95.2,119.0 95.0,125.0 95.2,131.0 95.9,137.0 97.1,143.0 98.7,148.8 100.7,154.4 103.2,159.9 106.1,165.2 109.3,170.2 113.0,175.0 117.0,179.4 121.3,183.5 125.9,187.2 130.8,190.6 136.0,193.5 141.3,196.1 146.8,198.2 152.5,199.8 158.3,201.0 164.1,201.7 170.0,201.9 175.9,201.7 181.7,201.0 187.5,199.8 193.2,198.2 198.7,196.1 204.0,193.5 209.2,190.6 214.1,187.2 218.7,183.5 223.0,179.4 227.0,175.0 230.7,170.2 233.9,165.2 236.8,159.9 239.3,154.4 241.3,148.8 242.9,143.0 244.1,137.0 244.8,131.0 245.0,125.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="201.5" y1="119.0" x2="213.5" y2="131.0" stroke="#e5484d" stroke-width="2.4"/><line x1="201.5" y1="131.0" x2="213.5" y2="119.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="314.0" y1="119.0" x2="326.0" y2="131.0" stroke="#e5484d" stroke-width="2.4"/><line x1="314.0" y1="131.0" x2="326.0" y2="119.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="170.0" cy="125.0" r="6.0" stroke="#1f9d55" stroke-width="2.4" fill="none"/>
+<text x="207.5" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<text x="320.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">4</text>
+<circle cx="245.0" cy="125.0" r="5.5" fill="#8e4ec6"/>
+<text x="253.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">breakaway s = 2</text>
+<text x="253.0" y="163.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">K = 1</text>
+<circle cx="95.0" cy="125.0" r="5.5" fill="#d9822b"/>
+<text x="89.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">break-in</text>
+<text x="89.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">K = 9</text>
+<text x="180.0" y="38.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">K = 5 here</text>
+<text x="160.0" y="143.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">zero</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s2-q53';
   IF qid IS NULL THEN
@@ -69128,23 +71404,99 @@ the machine, the current drawn by the motor from the 220 V supply is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Which of the following systems has maximum peak overshoot due to a unit step input?', 'Which of the following systems has maximum peak overshoot due to a unit step input?
-', '**Idea used:** the overshoot depends only on $\zeta$. Small $\zeta$ → large overshoot.
+', '**Answer: (C) $\dfrac{100}{s^2 + 5s + 100}$.**
 
-1. All have $\omega_n = 10$. The middle term is $2\zeta\omega_n = 20\zeta$.
-2. $\zeta$: (A) 0.5, (B) 0.75, (C) 0.25, (D) 1.
-3. (C) has the smallest $\zeta$.
+### The idea
+Push a swing and let it go. With little friction, it goes far past the middle and swings many times. With a lot of friction, it just comes back slowly. In a second-order system the friction is described by one number, the **damping ratio** $\zeta$ (zeta).
 
-**Answer: (C).**
+- $\zeta = 0$: no damping, swings for ever.
+- $\zeta$ between 0 and 1: goes past the target (**overshoots**) and then settles.
+- $\zeta = 1$ or more: no overshoot at all.
+
+![Step response for different damping: the smaller the damping ratio, the higher the first peak](fig:sol-gate2017-s2-q36)
+
+So **the smallest $\zeta$ gives the largest overshoot**. The exact formula agrees:
+
+```formula
+$$\text{Peak overshoot} = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$$
+It depends only on $\zeta$, not on $\omega_n$.
+```
+
+### How to read ζ from the transfer function
+The standard form is $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_ns + \omega_n^2}$.
+- The last number is $\omega_n^2$.
+- The middle number is $2\zeta\omega_n$.
+
+### This question, step by step
+1. In all four the last number is 100, so $\omega_n = 10$ rad/s for all.
+2. The middle number is $2\zeta \times 10 = 20\zeta$, so $\zeta = \dfrac{\text{middle}}{20}$.
+
+| Option | Middle | $\zeta$ | Overshoot |
+|---|---|---|---|
+| (A) | 10 | 0.50 | 16% |
+| (B) | 15 | 0.75 | 3% |
+| **(C)** | **5** | **0.25** | **44%** |
+| (D) | 20 | 1.00 | 0% |
+
+3. (C) has the smallest $\zeta$, so the largest overshoot.
+
+**In five seconds:** same $\omega_n$ everywhere, so pick the smallest middle number.
+
+### Why not the others
+- **(D)** has the biggest middle number. If you think "bigger number, bigger overshoot" you fall into this trap. A bigger middle term is more **friction**.
+- **(A)** and **(B)** lie in between.
+
+```remember
+Small $\zeta$, big overshoot. Values worth knowing: $\zeta = 0.5$ gives 16%, $\zeta = 0.25$ gives 44%, $\zeta = 0.7$ gives about 5%.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s2-q36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which of the following systems has maximum peak overshoot due to a unit step input?'), stem_md = 'Which of the following systems has maximum peak overshoot due to a unit step input?
-', solution_md = '**Idea used:** the overshoot depends only on $\zeta$. Small $\zeta$ → large overshoot.
+', solution_md = '**Answer: (C) $\dfrac{100}{s^2 + 5s + 100}$.**
 
-1. All have $\omega_n = 10$. The middle term is $2\zeta\omega_n = 20\zeta$.
-2. $\zeta$: (A) 0.5, (B) 0.75, (C) 0.25, (D) 1.
-3. (C) has the smallest $\zeta$.
+### The idea
+Push a swing and let it go. With little friction, it goes far past the middle and swings many times. With a lot of friction, it just comes back slowly. In a second-order system the friction is described by one number, the **damping ratio** $\zeta$ (zeta).
 
-**Answer: (C).**
+- $\zeta = 0$: no damping, swings for ever.
+- $\zeta$ between 0 and 1: goes past the target (**overshoots**) and then settles.
+- $\zeta = 1$ or more: no overshoot at all.
+
+![Step response for different damping: the smaller the damping ratio, the higher the first peak](fig:sol-gate2017-s2-q36)
+
+So **the smallest $\zeta$ gives the largest overshoot**. The exact formula agrees:
+
+```formula
+$$\text{Peak overshoot} = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$$
+It depends only on $\zeta$, not on $\omega_n$.
+```
+
+### How to read ζ from the transfer function
+The standard form is $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_ns + \omega_n^2}$.
+- The last number is $\omega_n^2$.
+- The middle number is $2\zeta\omega_n$.
+
+### This question, step by step
+1. In all four the last number is 100, so $\omega_n = 10$ rad/s for all.
+2. The middle number is $2\zeta \times 10 = 20\zeta$, so $\zeta = \dfrac{\text{middle}}{20}$.
+
+| Option | Middle | $\zeta$ | Overshoot |
+|---|---|---|---|
+| (A) | 10 | 0.50 | 16% |
+| (B) | 15 | 0.75 | 3% |
+| **(C)** | **5** | **0.25** | **44%** |
+| (D) | 20 | 1.00 | 0% |
+
+3. (C) has the smallest $\zeta$, so the largest overshoot.
+
+**In five seconds:** same $\omega_n$ everywhere, so pick the smallest middle number.
+
+### Why not the others
+- **(D)** has the biggest middle number. If you think "bigger number, bigger overshoot" you fall into this trap. A bigger middle term is more **friction**.
+- **(A)** and **(B)** lie in between.
+
+```remember
+Small $\zeta$, big overshoot. Values worth knowing: $\zeta = 0.5$ gives 16%, $\zeta = 0.25$ gives 44%, $\zeta = 0.7$ gives about 5%.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '36', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -69154,6 +71506,24 @@ the machine, the current drawn by the motor from the 220 V supply is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{100}{s^2 + 5s + 100}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{100}{s^2 + 20s + 100}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2017-s2-q36', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 330">
+<line x1="55.0" y1="294.0" x2="620.5" y2="294.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.5,294.0 616.5,291.0 616.5,297.0" fill="currentColor"/>
+<line x1="55.0" y1="298.0" x2="55.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,6.0 52.0,12.0 58.0,12.0" fill="currentColor"/>
+<text x="628.5" y="294.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="61.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">c(t)</text>
+<text x="48.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="52.0" y1="198.8" x2="58.0" y2="198.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="198.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="52.0" y1="103.7" x2="58.0" y2="103.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="103.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<polyline points="55.0,294.0 60.4,293.3 65.8,291.3 71.1,287.9 76.5,283.2 81.9,277.4 87.3,270.4 92.7,262.4 98.0,253.4 103.4,243.7 108.8,233.3 114.2,222.4 119.6,211.2 124.9,199.9 130.3,188.5 135.7,177.2 141.1,166.3 146.5,155.8 151.8,145.9 157.2,136.8 162.6,128.6 168.0,121.5 173.4,115.4 178.8,110.5 184.1,106.9 189.5,104.6 194.9,103.7 200.3,104.1 205.7,105.9 211.0,109.1 216.4,113.5 221.8,119.1 227.2,125.9 232.6,133.8 237.9,142.6 243.3,152.2 248.7,162.4 254.1,173.2 259.5,184.4 264.8,195.7 270.2,207.2 275.6,218.4 281.0,229.5 286.4,240.0 291.7,250.0 297.1,259.2 302.5,267.6 307.9,275.0 313.3,281.3 318.6,286.4 324.0,290.2 329.4,292.7 334.8,293.9 340.2,293.7 345.5,292.2 350.9,289.3 356.3,285.1 361.7,279.6 367.1,273.0 372.4,265.4 377.8,256.7 383.2,247.3 388.6,237.1 394.0,226.4 399.4,215.3 404.7,204.0 410.1,192.5 415.5,181.2 420.9,170.2 426.3,159.5 431.6,149.4 437.0,140.0 442.4,131.5 447.8,123.9 453.2,117.4 458.5,112.1 463.9,108.0 469.3,105.3 474.7,103.9 480.1,103.8 485.4,105.1 490.8,107.8 496.2,111.7 501.6,117.0 507.0,123.4 512.3,130.8 517.7,139.3 523.1,148.6 528.5,158.7 533.9,169.3 539.2,180.3 544.6,191.6 550.0,203.1 555.4,214.4 560.8,225.5 566.1,236.3 571.5,246.5 576.9,256.0 582.3,264.7 587.7,272.4 593.0,279.1" fill="none" stroke="#8e4ec6" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,294.0 60.4,293.3 65.8,291.4 71.1,288.3 76.5,284.2 81.9,279.2 87.3,273.4 92.7,267.0 98.0,260.1 103.4,252.8 108.8,245.3 114.2,237.6 119.6,230.0 124.9,222.4 130.3,215.1 135.7,208.0 141.1,201.3 146.5,195.0 151.8,189.2 157.2,184.0 162.6,179.3 168.0,175.2 173.4,171.7 178.8,168.9 184.1,166.6 189.5,165.0 194.9,163.9 200.3,163.4 205.7,163.5 211.0,164.0 216.4,164.9 221.8,166.3 227.2,168.0 232.6,170.1 237.9,172.4 243.3,174.9 248.7,177.5 254.1,180.3 259.5,183.1 264.8,186.0 270.2,188.8 275.6,191.6 281.0,194.3 286.4,196.8 291.7,199.2 297.1,201.5 302.5,203.5 307.9,205.4 313.3,207.0 318.6,208.4 324.0,209.5 329.4,210.5 334.8,211.2 340.2,211.7 345.5,211.9 350.9,212.0 356.3,211.9 361.7,211.6 367.1,211.2 372.4,210.6 377.8,209.9 383.2,209.1 388.6,208.2 394.0,207.2 399.4,206.2 404.7,205.1 410.1,204.1 415.5,203.0 420.9,202.0 426.3,201.0 431.6,200.0 437.0,199.1 442.4,198.2 447.8,197.4 453.2,196.7 458.5,196.1 463.9,195.5 469.3,195.0 474.7,194.6 480.1,194.3 485.4,194.1 490.8,194.0 496.2,193.9 501.6,193.9 507.0,194.0 512.3,194.1 517.7,194.3 523.1,194.6 528.5,194.9 533.9,195.2 539.2,195.5 544.6,195.9 550.0,196.3 555.4,196.7 560.8,197.1 566.1,197.5 571.5,197.9 576.9,198.2 582.3,198.6 587.7,198.9 593.0,199.2" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,294.0 60.4,293.4 65.8,291.7 71.1,289.1 76.5,286.0 81.9,282.4 87.3,278.5 92.7,274.4 98.0,270.3 103.4,266.1 108.8,261.9 114.2,257.8 119.6,253.8 124.9,250.0 130.3,246.4 135.7,242.9 141.1,239.6 146.5,236.4 151.8,233.5 157.2,230.8 162.6,228.2 168.0,225.8 173.4,223.5 178.8,221.5 184.1,219.6 189.5,217.8 194.9,216.1 200.3,214.6 205.7,213.2 211.0,212.0 216.4,210.8 221.8,209.7 227.2,208.7 232.6,207.8 237.9,207.0 243.3,206.2 248.7,205.6 254.1,204.9 259.5,204.4 264.8,203.8 270.2,203.4 275.6,202.9 281.0,202.5 286.4,202.2 291.7,201.9 297.1,201.6 302.5,201.3 307.9,201.1 313.3,200.9 318.6,200.7 324.0,200.5 329.4,200.3 334.8,200.2 340.2,200.0 345.5,199.9 350.9,199.8 356.3,199.7 361.7,199.6 367.1,199.5 372.4,199.5 377.8,199.4 383.2,199.4 388.6,199.3 394.0,199.3 399.4,199.2 404.7,199.2 410.1,199.1 415.5,199.1 420.9,199.1 426.3,199.1 431.6,199.0 437.0,199.0 442.4,199.0 447.8,199.0 453.2,199.0 458.5,198.9 463.9,198.9 469.3,198.9 474.7,198.9 480.1,198.9 485.4,198.9 490.8,198.9 496.2,198.9 501.6,198.9 507.0,198.9 512.3,198.9 517.7,198.9 523.1,198.9 528.5,198.9 533.9,198.9 539.2,198.9 544.6,198.8 550.0,198.8 555.4,198.8 560.8,198.8 566.1,198.8 571.5,198.8 576.9,198.8 582.3,198.8 587.7,198.8 593.0,198.8" fill="none" stroke="#1f9d55" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,294.0 60.4,293.4 65.8,292.0 71.1,290.0 76.5,287.8 81.9,285.3 87.3,282.9 92.7,280.4 98.0,277.9 103.4,275.5 108.8,273.1 114.2,270.8 119.6,268.5 124.9,266.3 130.3,264.2 135.7,262.1 141.1,260.1 146.5,258.2 151.8,256.3 157.2,254.5 162.6,252.7 168.0,251.0 173.4,249.4 178.8,247.8 184.1,246.2 189.5,244.7 194.9,243.3 200.3,241.9 205.7,240.5 211.0,239.2 216.4,237.9 221.8,236.7 227.2,235.5 232.6,234.3 237.9,233.2 243.3,232.1 248.7,231.0 254.1,230.0 259.5,229.0 264.8,228.1 270.2,227.2 275.6,226.3 281.0,225.4 286.4,224.6 291.7,223.7 297.1,223.0 302.5,222.2 307.9,221.5 313.3,220.7 318.6,220.0 324.0,219.4 329.4,218.7 334.8,218.1 340.2,217.5 345.5,216.9 350.9,216.3 356.3,215.8 361.7,215.2 367.1,214.7 372.4,214.2 377.8,213.7 383.2,213.3 388.6,212.8 394.0,212.4 399.4,211.9 404.7,211.5 410.1,211.1 415.5,210.7 420.9,210.3 426.3,210.0 431.6,209.6 437.0,209.3 442.4,209.0 447.8,208.6 453.2,208.3 458.5,208.0 463.9,207.7 469.3,207.4 474.7,207.2 480.1,206.9 485.4,206.7 490.8,206.4 496.2,206.2 501.6,205.9 507.0,205.7 512.3,205.5 517.7,205.3 523.1,205.1 528.5,204.9 533.9,204.7 539.2,204.5 544.6,204.3 550.0,204.2 555.4,204.0 560.8,203.8 566.1,203.7 571.5,203.5 576.9,203.4 582.3,203.2 587.7,203.1 593.0,202.9" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/><line x1="330" y1="34" x2="356" y2="34" stroke="#8e4ec6" stroke-width="2.5"/><text x="364.0" y="34.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ζ = 0: never settles</text><line x1="330" y1="52" x2="356" y2="52" stroke="#e5484d" stroke-width="2.5"/><text x="364.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ζ = 0.3: overshoots, then settles</text><line x1="330" y1="70" x2="356" y2="70" stroke="#1f9d55" stroke-width="2.5"/><text x="364.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ζ = 1: fastest with no overshoot</text><line x1="330" y1="88" x2="356" y2="88" stroke="#2f6bff" stroke-width="2.5"/><text x="364.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ζ = 2: slow and sluggish</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2017-s2-q37';
   IF qid IS NULL THEN

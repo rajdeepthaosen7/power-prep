@@ -113,7 +113,8 @@ public class MockTestService {
         }).toList();
         List<PreparedAnswer> answered = mode == TestMode.PREPARE ? preparedAnswers(attemptId, asked) : List.of();
         return new StartedTest(attemptId, attempt.startedAt().toString(), clock.instant().toString(), test, mode.name(),
-            style.name(), mode == TestMode.TEST ? timeLimitMin(test, style, rows) : null, questions, tests.figuresOf(testId), answered);
+            style.name(), mode == TestMode.TEST ? timeLimitMin(test, style, rows) : null, questions,
+            tests.figuresOf(testId, mode == TestMode.PREPARE), answered);
     }
 
     /**
@@ -208,7 +209,7 @@ public class MockTestService {
         return new TestResult(attemptId, test, a.testMode().name(), a.testStyle().name(),
             a.startedAt(), a.submittedAt(), a.timeMs(), a.score(), a.maxScore(), a.nCorrect(), a.nWrong(), a.nUnattempted(),
             TestScore.accuracyPct(nCorrect, nWrong), sectionScores(a.testStyle(), test, rows, asked),
-            topicScores(rows), questions, tests.figuresOf(a.testId()),
+            topicScores(rows), questions, tests.figuresOf(a.testId(), true),
             tests.history(userId, a.testId()));
     }
 

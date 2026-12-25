@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 245">
+<line x1="35.0" y1="125.0" x2="370.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/><polygon points="377.0,125.0 370.0,128.2 370.0,121.8" fill="currentColor"/>
+<line x1="170.0" y1="225.0" x2="170.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/><polygon points="170.0,15.0 173.2,22.0 166.8,22.0" fill="currentColor"/>
+<text x="381.0" y="125.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="178.0" y="17.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<polyline points="207.5,125.0 320.0,125.0" fill="none" stroke="#2f6bff" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="35.0,125.0 170.0,125.0" fill="none" stroke="#2f6bff" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="245.0,125.0 244.8,119.0 244.1,113.0 242.9,107.0 241.3,101.2 239.3,95.6 236.8,90.1 233.9,84.8 230.7,79.8 227.0,75.0 223.0,70.6 218.7,66.5 214.1,62.8 209.2,59.4 204.0,56.5 198.7,53.9 193.2,51.8 187.5,50.2 181.7,49.0 175.9,48.3 170.0,48.1 164.1,48.3 158.3,49.0 152.5,50.2 146.8,51.8 141.3,53.9 136.0,56.5 130.8,59.4 125.9,62.8 121.3,66.5 117.0,70.6 113.0,75.0 109.3,79.8 106.1,84.8 103.2,90.1 100.7,95.6 98.7,101.2 97.1,107.0 95.9,113.0 95.2,119.0 95.0,125.0 95.2,131.0 95.9,137.0 97.1,143.0 98.7,148.8 100.7,154.4 103.2,159.9 106.1,165.2 109.3,170.2 113.0,175.0 117.0,179.4 121.3,183.5 125.9,187.2 130.8,190.6 136.0,193.5 141.3,196.1 146.8,198.2 152.5,199.8 158.3,201.0 164.1,201.7 170.0,201.9 175.9,201.7 181.7,201.0 187.5,199.8 193.2,198.2 198.7,196.1 204.0,193.5 209.2,190.6 214.1,187.2 218.7,183.5 223.0,179.4 227.0,175.0 230.7,170.2 233.9,165.2 236.8,159.9 239.3,154.4 241.3,148.8 242.9,143.0 244.1,137.0 244.8,131.0 245.0,125.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="201.5" y1="119.0" x2="213.5" y2="131.0" stroke="#e5484d" stroke-width="2.4"/><line x1="201.5" y1="131.0" x2="213.5" y2="119.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="314.0" y1="119.0" x2="326.0" y2="131.0" stroke="#e5484d" stroke-width="2.4"/><line x1="314.0" y1="131.0" x2="326.0" y2="119.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="170.0" cy="125.0" r="6.0" stroke="#1f9d55" stroke-width="2.4" fill="none"/>
+<text x="207.5" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<text x="320.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">4</text>
+<circle cx="245.0" cy="125.0" r="5.5" fill="#8e4ec6"/>
+<text x="253.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">breakaway s = 2</text>
+<text x="253.0" y="163.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">K = 1</text>
+<circle cx="95.0" cy="125.0" r="5.5" fill="#d9822b"/>
+<text x="89.0" y="105.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">break-in</text>
+<text x="89.0" y="145.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">K = 9</text>
+<text x="180.0" y="38.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">K = 5 here</text>
+<text x="160.0" y="143.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">zero</text>
+</svg>

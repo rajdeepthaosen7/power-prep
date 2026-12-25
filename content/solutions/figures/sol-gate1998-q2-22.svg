@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 316">
+<circle cx="50.0" cy="150.0" r="18.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 41 150 q 4.5 -8 9 0 t 9 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="50.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rated V</text>
+<text x="50.0" y="207.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rated f</text>
+<line x1="50.0" y1="132.0" x2="50.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="168.0" x2="50.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="70.0" x2="90.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="90.0" y="58.0" width="50.0" height="24.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="115.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">W₁</text>
+<line x1="140.0" y1="70.0" x2="170.0" y2="70.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="50.0" y1="230.0" x2="150.0" y2="230.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 200.0 40.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="226.0" y1="42.0" x2="226.0" y2="118.0" stroke="currentColor" stroke-width="2"/>
+<line x1="232.0" y1="42.0" x2="232.0" y2="118.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 258 40 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="229.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">T₁</text>
+<line x1="170.0" y1="40.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="120.0" x2="164.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="176.0" y1="120.0" x2="200.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M 200.0 180.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 a 10.0 10.0 0 0 1 0 20.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="226.0" y1="182.0" x2="226.0" y2="258.0" stroke="currentColor" stroke-width="2"/>
+<line x1="232.0" y1="182.0" x2="232.0" y2="258.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 258 180 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 a 10.0 10.0 0 0 0 0 20.0 " stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<text x="229.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">T₂</text>
+<line x1="170.0" y1="180.0" x2="200.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="260.0" x2="200.0" y2="260.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="40.0" x2="170.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="120.0" x2="150.0" y2="260.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="170.0" cy="70.0" r="3.5" fill="currentColor"/>
+<circle cx="150.0" cy="230.0" r="3.5" fill="currentColor"/>
+<path d="M 176 120 a 6 6 0 0 0 -12 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="258.0" y1="40.0" x2="420.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="120.0" x2="300.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="300.0" y1="120.0" x2="300.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="180.0" x2="300.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="258.0" y1="260.0" x2="420.0" y2="260.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="312.0" y="150.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">joined so their</text>
+<text x="312.0" y="165.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltages cancel</text>
+<line x1="420.0" y1="40.0" x2="420.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="190.0" x2="420.0" y2="260.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="400.0" y="110.0" width="40.0" height="24.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="420.0" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">W₂</text>
+<circle cx="420.0" cy="160.0" r="16.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<path d="M 412 160 q 4 -7 8 0 t 8 0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="420.0" y1="134.0" x2="420.0" y2="144.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="176.0" x2="420.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="446.0" y="154.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">small injected</text>
+<text x="446.0" y="169.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">voltage drives</text>
+<text x="446.0" y="184.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">full-load current</text>
+<text x="446.0" y="199.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">round this loop</text>
+<text x="620.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">W₁ reads the iron loss</text>
+<text x="620.0" y="75.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">of both transformers</text>
+<text x="620.0" y="220.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">W₂ reads the full-load</text>
+<text x="620.0" y="235.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">copper loss of both</text>
+<text x="380.0" y="300.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Sumpner's (back-to-back) test: full flux and full current at the same time, yet only the losses are drawn</text>
+</svg>

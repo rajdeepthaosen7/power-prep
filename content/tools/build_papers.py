@@ -37,7 +37,7 @@ import sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(__file__))
-from build_sql import ROOT, TAG, figure_keys, one_block, q, source_meta, summary_of  # noqa: E402
+from build_sql import ROOT, TAG, figure_keys, figure_svg, one_block, q, solution_of, source_meta, summary_of  # noqa: E402
 
 PAPERS = os.path.join(ROOT, "content", "gate-papers")
 OUT = os.path.join(ROOT, "src", "main", "resources", "db", "migration", "R__content_zz_gate_papers.sql")
@@ -91,7 +91,7 @@ def main():
                       [dict(s, primary=False) for s in it.get("also") or []]
             for s in sources:
                 codes.add(s["code"])
-            stem, sol = it["stem"].strip() + "\n", it["solution"].strip() + "\n"
+            stem, sol = it["stem"].strip() + "\n", solution_of(key, it["solution"])
             status = it.get("status", "OFFICIAL_KEY")
             topic = it.get("topic")
             pairs = ", ".join(f"({q(s['code'])}, {q(str(s['q']))})" for s in sources)
@@ -142,7 +142,7 @@ def main():
                     if fk not in fkeys:
                         fkeys.append(fk)
             for k, fk in enumerate(fkeys, 1):
-                svg = open(os.path.join(PAPERS, "figures", fk + ".svg"), encoding="utf-8").read()
+                svg = figure_svg(fk, os.path.join(PAPERS, "figures"))
                 b.append(f"  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, {q(fk)}, {q(svg)}, {k}) "
                          "ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, "
                          "svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;")

@@ -2310,15 +2310,81 @@ $.632$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is an invalid state in an 8-4-2-1 Binary Coded Decimal counter', 'Which of the following is an invalid state in an 8-4-2-1 Binary Coded Decimal counter
-', '**Idea used:** BCD uses only 0000 to 1001 (see *Number systems and codes → Codes*). 1100 = 12 is not a decimal digit.
+', '**Answer: (D) 1 1 0 0.**
 
-**Answer: (D).** *(Official GATE 2014 key.)*
+### The idea
+Computers count in binary, people read decimal. **BCD (Binary Coded Decimal)** is a bridge between the two: each **decimal digit** is written by itself with 4 bits. For example 59 is 0101 1001: first a 5, then a 9.
+
+"8-4-2-1" gives the worth of each of the four places. So to read a code, add the worths where there is a 1:
+
+```formula
+$$\text{value} = 8a + 4b + 2c + 1d$$
+$a, b, c, d$ are the four bits, from left to right.
+```
+
+Four bits can make 16 patterns, for 0 to 15. But a decimal digit is only 0 to 9. So **10 patterns are valid and 6 are never used**: 1010, 1011, 1100, 1101, 1110 and 1111 (10 to 15).
+
+A **BCD counter** counts 0, 1, 2, ... 9 and then goes back to 0. It should never stop in one of the six other states. That is why these are called **invalid states**.
+
+### This question, step by step
+
+| Option | Bits | Value | Valid? |
+|---|---|---|---|
+| (A) | 1 0 0 0 | $8$ | yes |
+| (B) | 1 0 0 1 | $8 + 1 = 9$ | yes |
+| (C) | 0 0 1 1 | $2 + 1 = 3$ | yes |
+| **(D)** | **1 1 0 0** | $8 + 4 = 12$ | **no**, 12 is not a single digit |
+
+Option **(D)**.
+
+### Fast way
+The number is bigger than 9 if the first bit is 1 **and** at least one of the two middle bits is 1. (8 with a 4 or with a 2 is at least 10.) In 1100 the 8 and the 4 are both on, so it is invalid at one look.
+
+### Why not the others
+**(B) 1001** is the usual doubt. It is 9, the **last** valid state. After it the counter goes to 0000.
+
+```remember
+BCD: 0000 to 1001 valid, 1010 to 1111 invalid (six states). When adding BCD numbers, a sum above 9 is corrected by adding 6 (0110), because six states must be jumped over.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s2-q21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is an invalid state in an 8-4-2-1 Binary Coded Decimal counter'), stem_md = 'Which of the following is an invalid state in an 8-4-2-1 Binary Coded Decimal counter
-', solution_md = '**Idea used:** BCD uses only 0000 to 1001 (see *Number systems and codes → Codes*). 1100 = 12 is not a decimal digit.
+', solution_md = '**Answer: (D) 1 1 0 0.**
 
-**Answer: (D).** *(Official GATE 2014 key.)*
+### The idea
+Computers count in binary, people read decimal. **BCD (Binary Coded Decimal)** is a bridge between the two: each **decimal digit** is written by itself with 4 bits. For example 59 is 0101 1001: first a 5, then a 9.
+
+"8-4-2-1" gives the worth of each of the four places. So to read a code, add the worths where there is a 1:
+
+```formula
+$$\text{value} = 8a + 4b + 2c + 1d$$
+$a, b, c, d$ are the four bits, from left to right.
+```
+
+Four bits can make 16 patterns, for 0 to 15. But a decimal digit is only 0 to 9. So **10 patterns are valid and 6 are never used**: 1010, 1011, 1100, 1101, 1110 and 1111 (10 to 15).
+
+A **BCD counter** counts 0, 1, 2, ... 9 and then goes back to 0. It should never stop in one of the six other states. That is why these are called **invalid states**.
+
+### This question, step by step
+
+| Option | Bits | Value | Valid? |
+|---|---|---|---|
+| (A) | 1 0 0 0 | $8$ | yes |
+| (B) | 1 0 0 1 | $8 + 1 = 9$ | yes |
+| (C) | 0 0 1 1 | $2 + 1 = 3$ | yes |
+| **(D)** | **1 1 0 0** | $8 + 4 = 12$ | **no**, 12 is not a single digit |
+
+Option **(D)**.
+
+### Fast way
+The number is bigger than 9 if the first bit is 1 **and** at least one of the two middle bits is 1. (8 with a 4 or with a 2 is at least 10.) In 1100 the 8 and the 4 are both on, so it is invalid at one look.
+
+### Why not the others
+**(B) 1001** is the usual doubt. It is 9, the **last** valid state. After it the counter goes to 0000.
+
+```remember
+BCD: 0000 to 1001 valid, 1010 to 1111 invalid (six states). When adding BCD numbers, a sum above 9 is corrected by adding 6 (0110), because six states must be jumped over.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6135,23 +6201,73 @@ bit 1
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A voltage comparator (op-amp with $V1$ on the + input and $V2$ on the − input, no feedback) can be used in analog-to-digital conversion as', 'A voltage comparator (op-amp with $V_1$ on the + input and $V_2$ on the − input, no feedback) can be used in analog-to-digital conversion as
-', '**Idea:** A comparator output has only two levels.
+', '**Answer: (A) a 1-bit quantizer.**
 
-**Steps:** Two levels = one bit: **1-bit quantizer**.
+### The idea
+A **comparator** is an op-amp without feedback. Its gain is so large (100 000 or more) that even a tiny difference between its two inputs drives the output fully to one side:
+- $V_1 > V_2$: output goes to the positive limit. Call it **1**.
+- $V_1 < V_2$: output goes to the negative limit. Call it **0**.
 
-**Trap:** A flash ADC of $n$ bits needs $2^n - 1$ comparators.
+So it answers just one yes/no question: "Is $V_1$ bigger than $V_2$?"
 
-**Also remember:** comparators are the building blocks of flash ADCs.
+**Quantizing** means sorting a smoothly changing voltage into a limited number of steps. How many steps do we get from $n$ bits?
+
+```formula
+$$\text{number of levels} = 2^n$$
+```
+
+![Whatever the input is, the comparator''s output has only two levels](fig:sol-gate-2004-20)
+
+### This question, step by step
+1. A comparator has 2 output levels.
+2. $2^n = 2$ gives $n = 1$.
+3. So it is a **1-bit quantizer**. Option **(A)**. It is the smallest possible ADC: it splits the whole range into "above the reference" and "below the reference".
+
+### How bigger ADCs are built from it
+Put several comparators side by side, each with its own reference voltage. For 2 bits we need 4 levels, and 4 levels have 3 borders between them. So we need 3 comparators. In general an $n$-bit **flash ADC** needs $2^n - 1$ comparators. For 8 bits that is 255. It is very fast, because all comparators decide at the same moment, but it needs many parts.
+
+### Why not the others
+- **(B) 2 bits** would need 4 different output levels. The trap: the comparator has two *inputs* and two *levels*, but two levels make only **one** bit.
+- **(C) 4 bits** and **(D) 8 bits** need 16 and 256 levels.
+
+```remember
+Two levels = one bit. Flash ADC: $2^n - 1$ comparators.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A voltage comparator (op-amp with $V1$ on the + input and $V2$ on the − input, no feedback) can be used in analog-to-digital conversion as'), stem_md = 'A voltage comparator (op-amp with $V_1$ on the + input and $V_2$ on the − input, no feedback) can be used in analog-to-digital conversion as
-', solution_md = '**Idea:** A comparator output has only two levels.
+', solution_md = '**Answer: (A) a 1-bit quantizer.**
 
-**Steps:** Two levels = one bit: **1-bit quantizer**.
+### The idea
+A **comparator** is an op-amp without feedback. Its gain is so large (100 000 or more) that even a tiny difference between its two inputs drives the output fully to one side:
+- $V_1 > V_2$: output goes to the positive limit. Call it **1**.
+- $V_1 < V_2$: output goes to the negative limit. Call it **0**.
 
-**Trap:** A flash ADC of $n$ bits needs $2^n - 1$ comparators.
+So it answers just one yes/no question: "Is $V_1$ bigger than $V_2$?"
 
-**Also remember:** comparators are the building blocks of flash ADCs.
+**Quantizing** means sorting a smoothly changing voltage into a limited number of steps. How many steps do we get from $n$ bits?
+
+```formula
+$$\text{number of levels} = 2^n$$
+```
+
+![Whatever the input is, the comparator''s output has only two levels](fig:sol-gate-2004-20)
+
+### This question, step by step
+1. A comparator has 2 output levels.
+2. $2^n = 2$ gives $n = 1$.
+3. So it is a **1-bit quantizer**. Option **(A)**. It is the smallest possible ADC: it splits the whole range into "above the reference" and "below the reference".
+
+### How bigger ADCs are built from it
+Put several comparators side by side, each with its own reference voltage. For 2 bits we need 4 levels, and 4 levels have 3 borders between them. So we need 3 comparators. In general an $n$-bit **flash ADC** needs $2^n - 1$ comparators. For 8 bits that is 255. It is very fast, because all comparators decide at the same moment, but it needs many parts.
+
+### Why not the others
+- **(B) 2 bits** would need 4 different output levels. The trap: the comparator has two *inputs* and two *levels*, but two levels make only **one** bit.
+- **(C) 4 bits** and **(D) 8 bits** need 16 and 256 levels.
+
+```remember
+Two levels = one bit. Flash ADC: $2^n - 1$ comparators.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6162,6 +6278,20 @@ bit 1
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a 4-bit quantizer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'an 8-bit quantizer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2004-20', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<line x1="200.0" y1="85.0" x2="360.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,85.0 356.0,82.0 356.0,88.0" fill="currentColor"/>
+<line x1="200.0" y1="145.0" x2="200.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="200.0,15.0 197.0,21.0 203.0,21.0" fill="currentColor"/>
+<text x="206.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">output</text>
+<polyline points="50.0,131.2 200.0,131.2 200.0,38.8 350.0,38.8" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="275.0" y="25.8" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">level 1</text>
+<text x="125.0" y="146.2" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">level 0</text>
+<text x="281.0" y="101.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V₁ above V₂</text>
+<text x="119.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V₁ below V₂</text>
+<text x="210.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only two answers: one bit</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad2-comparator');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -7044,23 +7174,93 @@ The output sequence at Q is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The...', 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the ADC at the end of the 3rd clock pulse after the start of conversion is
-', '**Idea:** SAR tries one bit per clock from the MSB (binary search).
+', '**Answer: (A) 1010 0000.**
 
-**Steps:** Clock 1: try 2.5 V ≤ 3.5 → keep 1. Clock 2: try 2.5 + 1.25 = 3.75 > 3.5 → 0. Clock 3: try 2.5 + 0.625 = 3.125 ≤ 3.5 → 1. → **1010 0000**.
+### The idea
+An **ADC** (analog-to-digital converter) turns a voltage into a binary number. The **successive approximation (SAR)** type works like weighing something on a balance with a fixed set of weights. You start with the largest weight:
+- If the pan with the object is still heavier, **keep** the weight (write 1).
+- If the weight is too much, **take it off** (write 0).
+- Go on with the next weight, which is half as heavy.
 
-**Trap:** Keeping the 2nd bit (3.75 V is too high).
+Each trial takes **one clock pulse** and decides **one bit**, starting from the largest bit (MSB).
 
-**Also remember:** an n-bit SAR always takes n clocks, whatever the input.
+The "weights" are fractions of the reference voltage:
+
+```formula
+$$\frac{V_{ref}}{2},\ \frac{V_{ref}}{4},\ \frac{V_{ref}}{8},\ \dots$$
+With $V_{ref} = 5$ V: 2.5 V, 1.25 V, 0.625 V, ...
+```
+
+### This question, step by step
+The input is 3.5 V.
+
+| Clock | Try (V) | Compare with 3.5 V | Bit | Kept so far (V) |
+|---|---|---|---|---|
+| 1 | $2.5$ | $2.5 < 3.5$, keep | **1** | 2.5 |
+| 2 | $2.5 + 1.25 = 3.75$ | $3.75 > 3.5$, too much, remove | **0** | 2.5 |
+| 3 | $2.5 + 0.625 = 3.125$ | $3.125 < 3.5$, keep | **1** | 3.125 |
+
+After three clocks, three bits are decided: **1 0 1**. The other five have not been tried yet, so they are still 0. The register shows **1010 0000**. Option **(A)**.
+
+![The trial voltage steps closer and closer to 3.5 V: keep, remove, keep](fig:sol-apgcl-2023-81)
+
+**Quick check with fractions:** $\dfrac{3.5}{5} = 0.7$. In eighths: $0.7 \times 8 = 5.6$. The whole part is 5, which is 101 in binary ✓
+
+### Why not the others
+- **(B) 1100 0000:** keeps the second weight, although 3.75 V is more than 3.5 V.
+- **(C) 1011 0000:** this is the state after the **4th** clock: $3.125 + 0.3125 = 3.4375 < 3.5$, so the 4th bit is 1 too. The question asks for the 3rd.
+- **(D) 0110 0000:** starts with 0, which would mean that the input is below 2.5 V.
+
+```remember
+One clock, one bit, from the largest down: too big → 0, not too big → 1. An $n$-bit SAR ADC always needs $n$ clocks, whatever the input is.
+```
+
+**Asked before:** GATE EE 2015 (Set 1) Q50.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-81', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The...'), stem_md = 'An 8-bit unipolar successive approximation register type ADC is used to convert 3.5 V to digital equivalent output. The reference voltage is +5 V. The output of the ADC at the end of the 3rd clock pulse after the start of conversion is
-', solution_md = '**Idea:** SAR tries one bit per clock from the MSB (binary search).
+', solution_md = '**Answer: (A) 1010 0000.**
 
-**Steps:** Clock 1: try 2.5 V ≤ 3.5 → keep 1. Clock 2: try 2.5 + 1.25 = 3.75 > 3.5 → 0. Clock 3: try 2.5 + 0.625 = 3.125 ≤ 3.5 → 1. → **1010 0000**.
+### The idea
+An **ADC** (analog-to-digital converter) turns a voltage into a binary number. The **successive approximation (SAR)** type works like weighing something on a balance with a fixed set of weights. You start with the largest weight:
+- If the pan with the object is still heavier, **keep** the weight (write 1).
+- If the weight is too much, **take it off** (write 0).
+- Go on with the next weight, which is half as heavy.
 
-**Trap:** Keeping the 2nd bit (3.75 V is too high).
+Each trial takes **one clock pulse** and decides **one bit**, starting from the largest bit (MSB).
 
-**Also remember:** an n-bit SAR always takes n clocks, whatever the input.
+The "weights" are fractions of the reference voltage:
+
+```formula
+$$\frac{V_{ref}}{2},\ \frac{V_{ref}}{4},\ \frac{V_{ref}}{8},\ \dots$$
+With $V_{ref} = 5$ V: 2.5 V, 1.25 V, 0.625 V, ...
+```
+
+### This question, step by step
+The input is 3.5 V.
+
+| Clock | Try (V) | Compare with 3.5 V | Bit | Kept so far (V) |
+|---|---|---|---|---|
+| 1 | $2.5$ | $2.5 < 3.5$, keep | **1** | 2.5 |
+| 2 | $2.5 + 1.25 = 3.75$ | $3.75 > 3.5$, too much, remove | **0** | 2.5 |
+| 3 | $2.5 + 0.625 = 3.125$ | $3.125 < 3.5$, keep | **1** | 3.125 |
+
+After three clocks, three bits are decided: **1 0 1**. The other five have not been tried yet, so they are still 0. The register shows **1010 0000**. Option **(A)**.
+
+![The trial voltage steps closer and closer to 3.5 V: keep, remove, keep](fig:sol-apgcl-2023-81)
+
+**Quick check with fractions:** $\dfrac{3.5}{5} = 0.7$. In eighths: $0.7 \times 8 = 5.6$. The whole part is 5, which is 101 in binary ✓
+
+### Why not the others
+- **(B) 1100 0000:** keeps the second weight, although 3.75 V is more than 3.5 V.
+- **(C) 1011 0000:** this is the state after the **4th** clock: $3.125 + 0.3125 = 3.4375 < 3.5$, so the 4th bit is 1 too. The question asks for the 3rd.
+- **(D) 0110 0000:** starts with 0, which would mean that the input is below 2.5 V.
+
+```remember
+One clock, one bit, from the largest down: too big → 0, not too big → 1. An $n$-bit SAR ADC always needs $n$ clocks, whatever the input is.
+```
+
+**Asked before:** GATE EE 2015 (Set 1) Q50.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-81', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '81', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7072,6 +7272,24 @@ The output sequence at Q is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1011 0000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0110 0000', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-81', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 225">
+<line x1="60.0" y1="185.0" x2="60.0" y2="19.4" stroke="currentColor" stroke-width="1.2"/>
+<line x1="60.0" y1="185.0" x2="396.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="60.0" y1="59.0" x2="380.0" y2="59.0" stroke="#2f6bff" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="384.0" y="49.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">input 3.5</text>
+<polyline points="60.0,185.0 100.0,185.0 100.0,95.0 180.0,95.0 180.0,50.0 260.0,50.0 260.0,72.5 340.0,72.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="140.0" y="111.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2.5 V</text>
+<text x="220.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">3.75 V</text>
+<text x="300.0" y="88.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">3.125 V</text>
+<text x="140.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">clock 1</text>
+<text x="220.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">clock 2</text>
+<text x="300.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">clock 3</text>
+<text x="140.0" y="168.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">keep: 1</text>
+<text x="220.0" y="168.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">too big: 0</text>
+<text x="300.0" y="168.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">keep: 1</text>
+<text x="210.0" y="217.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bits so far: 1 0 1, the rest still 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad4-converters');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -8683,23 +8901,87 @@ The transistor has $\beta = 150$ and $h_{ie} = 3$ kΩ. Which expression best app
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When a bipolar junction transistor is operating in the saturation mode, which one of the following statements is TRUE about the state of its collector-base...', 'When a bipolar junction transistor is operating in the saturation mode, which one of the following statements is TRUE about the state of its collector-base (CB) and the base-emitter (BE) junctions?
-', '**Idea:** Four modes from the two junction biases.
+', '**Answer: (C) both the CB and BE junctions are forward biased.**
 
-**Steps:** Saturation: **both forward biased** ($V_{CE} \approx 0.2$ V).
+### The idea
+A transistor (BJT) has two p-n junctions: base-emitter (BE) and collector-base (CB). Each can be forward or reverse biased. That gives four combinations, and each is a **mode** of the transistor.
 
-**Trap:** (B) is the active (amplifier) region.
+Think of a water tap. The base current is the hand on the tap, the collector current is the water.
+- **Cut-off:** the tap is closed. No current.
+- **Active:** half open. The flow follows the hand: $I_C = \beta I_B$. Used in amplifiers.
+- **Saturation:** fully open. Turning the hand further gives no more water, because now the pipe (the outside circuit) limits the flow. Used as an ON switch.
 
-**Also remember:** cut-off: both reverse; reverse-active: CB forward, BE reverse.
+### How the CB junction becomes forward biased
+Take an n-p-n transistor with a resistor $R_C$ from the supply $V_{CC}$ to the collector.
+
+1. The BE junction is forward biased, so the base is at about 0.7 V above the emitter.
+2. Raise the base current. The collector current rises, and the drop $I_CR_C$ rises.
+3. So the collector voltage $V_{CE} = V_{CC} - I_CR_C$ falls.
+4. While $V_{CE}$ is more than 0.7 V, the collector is more positive than the base. The CB junction is **reverse** biased: active mode.
+5. When $V_{CE}$ falls below 0.7 V, to about 0.2 V, the base (0.7 V) is more positive than the collector (0.2 V). The base is p-type and the collector is n-type. So the CB junction is now **forward** biased too.
+
+This is saturation: **both junctions forward**. Option **(C)**.
+
+![The saturation region is the steep part on the left, where V_CE is very small](fig:sol-gate-2015-s2-25)
+
+### All four modes
+
+| Mode | BE junction | CB junction | Use |
+|---|---|---|---|
+| Cut-off | reverse | reverse | switch OFF |
+| Active | forward | reverse | amplifier |
+| **Saturation** | **forward** | **forward** | switch ON |
+| Reverse active | reverse | forward | hardly used |
+
+### Why not the others
+- **(B)** is the **active** mode, the one we know best. This is the trap.
+- **(D)** is cut-off. **(A)** is the reverse active mode.
+
+```remember
+Both forward: fully ON. Both reverse: fully OFF. One of each: in between (active). In saturation $V_{CE} \approx 0.2$ V and $I_C$ is **less** than $\beta I_B$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s2-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a bipolar junction transistor is operating in the saturation mode, which one of the following statements is TRUE about the state of its collector-base...'), stem_md = 'When a bipolar junction transistor is operating in the saturation mode, which one of the following statements is TRUE about the state of its collector-base (CB) and the base-emitter (BE) junctions?
-', solution_md = '**Idea:** Four modes from the two junction biases.
+', solution_md = '**Answer: (C) both the CB and BE junctions are forward biased.**
 
-**Steps:** Saturation: **both forward biased** ($V_{CE} \approx 0.2$ V).
+### The idea
+A transistor (BJT) has two p-n junctions: base-emitter (BE) and collector-base (CB). Each can be forward or reverse biased. That gives four combinations, and each is a **mode** of the transistor.
 
-**Trap:** (B) is the active (amplifier) region.
+Think of a water tap. The base current is the hand on the tap, the collector current is the water.
+- **Cut-off:** the tap is closed. No current.
+- **Active:** half open. The flow follows the hand: $I_C = \beta I_B$. Used in amplifiers.
+- **Saturation:** fully open. Turning the hand further gives no more water, because now the pipe (the outside circuit) limits the flow. Used as an ON switch.
 
-**Also remember:** cut-off: both reverse; reverse-active: CB forward, BE reverse.
+### How the CB junction becomes forward biased
+Take an n-p-n transistor with a resistor $R_C$ from the supply $V_{CC}$ to the collector.
+
+1. The BE junction is forward biased, so the base is at about 0.7 V above the emitter.
+2. Raise the base current. The collector current rises, and the drop $I_CR_C$ rises.
+3. So the collector voltage $V_{CE} = V_{CC} - I_CR_C$ falls.
+4. While $V_{CE}$ is more than 0.7 V, the collector is more positive than the base. The CB junction is **reverse** biased: active mode.
+5. When $V_{CE}$ falls below 0.7 V, to about 0.2 V, the base (0.7 V) is more positive than the collector (0.2 V). The base is p-type and the collector is n-type. So the CB junction is now **forward** biased too.
+
+This is saturation: **both junctions forward**. Option **(C)**.
+
+![The saturation region is the steep part on the left, where V_CE is very small](fig:sol-gate-2015-s2-25)
+
+### All four modes
+
+| Mode | BE junction | CB junction | Use |
+|---|---|---|---|
+| Cut-off | reverse | reverse | switch OFF |
+| Active | forward | reverse | amplifier |
+| **Saturation** | **forward** | **forward** | switch ON |
+| Reverse active | reverse | forward | hardly used |
+
+### Why not the others
+- **(B)** is the **active** mode, the one we know best. This is the trap.
+- **(D)** is cut-off. **(A)** is the reverse active mode.
+
+```remember
+Both forward: fully ON. Both reverse: fully OFF. One of each: in between (active). In saturation $V_{CE} \approx 0.2$ V and $I_C$ is **less** than $\beta I_B$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8710,6 +8992,36 @@ The transistor has $\beta = 150$ and $h_{ie} = 3$ kΩ. Which expression best app
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Both the CB and BE junctions are forward biased.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Both the CB and BE junctions are reverse biased.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2015-s2-25', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 310">
+<line x1="85.0" y1="274.0" x2="495.5" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="497.5,274.0 491.5,271.0 491.5,277.0" fill="currentColor"/>
+<line x1="85.0" y1="278.0" x2="85.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="85.0,16.0 82.0,22.0 88.0,22.0" fill="currentColor"/>
+<text x="503.5" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">VCE</text>
+<text x="91.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">IC</text>
+<text x="78.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="451.0" y1="271.0" x2="451.0" y2="277.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="451.0" y="287.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">VCC</text>
+<line x1="82.0" y1="77.2" x2="88.0" y2="77.2" stroke="currentColor" stroke-width="1.2"/>
+<text x="79.0" y="77.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">VCC/RC</text>
+<polyline points="85.0,274.0 86.8,266.2 88.7,259.7 90.5,254.2 92.3,249.5 94.2,245.6 96.0,242.3 97.8,239.4 99.6,237.1 101.5,235.1 103.3,233.4 105.1,231.9 107.0,230.7 108.8,229.7 110.6,228.8 112.5,228.1 114.3,227.4 116.1,226.9 117.9,226.4 119.8,226.0 121.6,225.7 123.4,225.4 125.3,225.2 127.1,225.0 128.9,224.8 130.8,224.6 132.6,224.5 134.4,224.3 136.2,224.2 138.1,224.1 139.9,224.0 141.7,223.9 143.6,223.9 145.4,223.8 147.2,223.7 149.1,223.7 150.9,223.6 152.7,223.6 154.5,223.5 156.4,223.5 158.2,223.4 160.0,223.4 161.9,223.4 163.7,223.3 165.5,223.3 167.4,223.2 169.2,223.2 171.0,223.2 172.8,223.1 174.7,223.1 176.5,223.0 178.3,223.0 180.2,223.0 182.0,222.9 183.8,222.9 185.6,222.9 187.5,222.8 189.3,222.8 191.1,222.7 193.0,222.7 194.8,222.7 196.6,222.6 198.5,222.6 200.3,222.6 202.1,222.5 203.9,222.5 205.8,222.5 207.6,222.4 209.4,222.4 211.3,222.4 213.1,222.3 214.9,222.3 216.8,222.2 218.6,222.2 220.4,222.2 222.2,222.1 224.1,222.1 225.9,222.1 227.7,222.0 229.6,222.0 231.4,222.0 233.2,221.9 235.1,221.9 236.9,221.9 238.7,221.8 240.6,221.8 242.4,221.8 244.2,221.7 246.0,221.7 247.9,221.6 249.7,221.6 251.5,221.6 253.4,221.5 255.2,221.5 257.0,221.5 258.9,221.4 260.7,221.4 262.5,221.4 264.3,221.3 266.2,221.3 268.0,221.3 269.8,221.2 271.7,221.2 273.5,221.2 275.3,221.1 277.1,221.1 279.0,221.0 280.8,221.0 282.6,221.0 284.5,220.9 286.3,220.9 288.1,220.9 290.0,220.8 291.8,220.8 293.6,220.8 295.4,220.7 297.3,220.7 299.1,220.7 300.9,220.6 302.8,220.6 304.6,220.5 306.4,220.5 308.3,220.5 310.1,220.4 311.9,220.4 313.8,220.4 315.6,220.3 317.4,220.3 319.2,220.3 321.1,220.2 322.9,220.2 324.7,220.2 326.6,220.1 328.4,220.1 330.2,220.1 332.1,220.0 333.9,220.0 335.7,219.9 337.5,219.9 339.4,219.9 341.2,219.8 343.0,219.8 344.9,219.8 346.7,219.7 348.5,219.7 350.3,219.7 352.2,219.6 354.0,219.6 355.8,219.6 357.7,219.5 359.5,219.5 361.3,219.5 363.2,219.4 365.0,219.4 366.8,219.3 368.6,219.3 370.5,219.3 372.3,219.2 374.1,219.2 376.0,219.2 377.8,219.1 379.6,219.1 381.5,219.1 383.3,219.0 385.1,219.0 387.0,219.0 388.8,218.9 390.6,218.9 392.4,218.8 394.3,218.8 396.1,218.8 397.9,218.7 399.8,218.7 401.6,218.7 403.4,218.6 405.2,218.6 407.1,218.6 408.9,218.5 410.7,218.5 412.6,218.5 414.4,218.4 416.2,218.4 418.1,218.4 419.9,218.3 421.7,218.3 423.6,218.2 425.4,218.2 427.2,218.2 429.0,218.1 430.9,218.1 432.7,218.1 434.5,218.0 436.4,218.0 438.2,218.0 440.0,217.9 441.8,217.9 443.7,217.9 445.5,217.8 447.3,217.8 449.2,217.8 451.0,217.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="85.0,274.0 86.8,258.5 88.7,245.4 90.5,234.4 92.3,225.0 94.2,217.2 96.0,210.5 97.8,204.9 99.6,200.1 101.5,196.1 103.3,192.7 105.1,189.9 107.0,187.4 108.8,185.4 110.6,183.6 112.5,182.1 114.3,180.9 116.1,179.8 117.9,178.9 119.8,178.1 121.6,177.4 123.4,176.8 125.3,176.3 127.1,175.9 128.9,175.5 130.8,175.2 132.6,174.9 134.4,174.7 136.2,174.4 138.1,174.2 139.9,174.1 141.7,173.9 143.6,173.8 145.4,173.6 147.2,173.5 149.1,173.4 150.9,173.3 152.7,173.2 154.5,173.1 156.4,173.0 158.2,172.9 160.0,172.8 161.9,172.7 163.7,172.6 165.5,172.5 167.4,172.5 169.2,172.4 171.0,172.3 172.8,172.2 174.7,172.2 176.5,172.1 178.3,172.0 180.2,171.9 182.0,171.9 183.8,171.8 185.6,171.7 187.5,171.6 189.3,171.6 191.1,171.5 193.0,171.4 194.8,171.4 196.6,171.3 198.5,171.2 200.3,171.1 202.1,171.1 203.9,171.0 205.8,170.9 207.6,170.9 209.4,170.8 211.3,170.7 213.1,170.6 214.9,170.6 216.8,170.5 218.6,170.4 220.4,170.4 222.2,170.3 224.1,170.2 225.9,170.1 227.7,170.1 229.6,170.0 231.4,169.9 233.2,169.9 235.1,169.8 236.9,169.7 238.7,169.6 240.6,169.6 242.4,169.5 244.2,169.4 246.0,169.4 247.9,169.3 249.7,169.2 251.5,169.2 253.4,169.1 255.2,169.0 257.0,168.9 258.9,168.9 260.7,168.8 262.5,168.7 264.3,168.7 266.2,168.6 268.0,168.5 269.8,168.4 271.7,168.4 273.5,168.3 275.3,168.2 277.1,168.2 279.0,168.1 280.8,168.0 282.6,167.9 284.5,167.9 286.3,167.8 288.1,167.7 290.0,167.7 291.8,167.6 293.6,167.5 295.4,167.5 297.3,167.4 299.1,167.3 300.9,167.2 302.8,167.2 304.6,167.1 306.4,167.0 308.3,167.0 310.1,166.9 311.9,166.8 313.8,166.7 315.6,166.7 317.4,166.6 319.2,166.5 321.1,166.5 322.9,166.4 324.7,166.3 326.6,166.2 328.4,166.2 330.2,166.1 332.1,166.0 333.9,166.0 335.7,165.9 337.5,165.8 339.4,165.8 341.2,165.7 343.0,165.6 344.9,165.5 346.7,165.5 348.5,165.4 350.3,165.3 352.2,165.3 354.0,165.2 355.8,165.1 357.7,165.0 359.5,165.0 361.3,164.9 363.2,164.8 365.0,164.8 366.8,164.7 368.6,164.6 370.5,164.5 372.3,164.5 374.1,164.4 376.0,164.3 377.8,164.3 379.6,164.2 381.5,164.1 383.3,164.1 385.1,164.0 387.0,163.9 388.8,163.8 390.6,163.8 392.4,163.7 394.3,163.6 396.1,163.6 397.9,163.5 399.8,163.4 401.6,163.3 403.4,163.3 405.2,163.2 407.1,163.1 408.9,163.1 410.7,163.0 412.6,162.9 414.4,162.8 416.2,162.8 418.1,162.7 419.9,162.6 421.7,162.6 423.6,162.5 425.4,162.4 427.2,162.4 429.0,162.3 430.9,162.2 432.7,162.1 434.5,162.1 436.4,162.0 438.2,161.9 440.0,161.9 441.8,161.8 443.7,161.7 445.5,161.6 447.3,161.6 449.2,161.5 451.0,161.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="85.0,274.0 86.8,250.7 88.7,231.1 90.5,214.5 92.3,200.5 94.2,188.7 96.0,178.8 97.8,170.3 99.6,163.2 101.5,157.2 103.3,152.1 105.1,147.8 107.0,144.2 108.8,141.1 110.6,138.4 112.5,136.2 114.3,134.3 116.1,132.7 117.9,131.3 119.8,130.1 121.6,129.1 123.4,128.3 125.3,127.5 127.1,126.9 128.9,126.3 130.8,125.8 132.6,125.4 134.4,125.0 136.2,124.7 138.1,124.4 139.9,124.1 141.7,123.8 143.6,123.6 145.4,123.4 147.2,123.2 149.1,123.1 150.9,122.9 152.7,122.7 154.5,122.6 156.4,122.4 158.2,122.3 160.0,122.2 161.9,122.1 163.7,121.9 165.5,121.8 167.4,121.7 169.2,121.6 171.0,121.5 172.8,121.3 174.7,121.2 176.5,121.1 178.3,121.0 180.2,120.9 182.0,120.8 183.8,120.7 185.6,120.6 187.5,120.5 189.3,120.4 191.1,120.2 193.0,120.1 194.8,120.0 196.6,119.9 198.5,119.8 200.3,119.7 202.1,119.6 203.9,119.5 205.8,119.4 207.6,119.3 209.4,119.2 211.3,119.1 213.1,119.0 214.9,118.9 216.8,118.7 218.6,118.6 220.4,118.5 222.2,118.4 224.1,118.3 225.9,118.2 227.7,118.1 229.6,118.0 231.4,117.9 233.2,117.8 235.1,117.7 236.9,117.6 238.7,117.5 240.6,117.4 242.4,117.3 244.2,117.2 246.0,117.0 247.9,116.9 249.7,116.8 251.5,116.7 253.4,116.6 255.2,116.5 257.0,116.4 258.9,116.3 260.7,116.2 262.5,116.1 264.3,116.0 266.2,115.9 268.0,115.8 269.8,115.7 271.7,115.6 273.5,115.5 275.3,115.3 277.1,115.2 279.0,115.1 280.8,115.0 282.6,114.9 284.5,114.8 286.3,114.7 288.1,114.6 290.0,114.5 291.8,114.4 293.6,114.3 295.4,114.2 297.3,114.1 299.1,114.0 300.9,113.9 302.8,113.8 304.6,113.6 306.4,113.5 308.3,113.4 310.1,113.3 311.9,113.2 313.8,113.1 315.6,113.0 317.4,112.9 319.2,112.8 321.1,112.7 322.9,112.6 324.7,112.5 326.6,112.4 328.4,112.3 330.2,112.2 332.1,112.1 333.9,111.9 335.7,111.8 337.5,111.7 339.4,111.6 341.2,111.5 343.0,111.4 344.9,111.3 346.7,111.2 348.5,111.1 350.3,111.0 352.2,110.9 354.0,110.8 355.8,110.7 357.7,110.6 359.5,110.5 361.3,110.4 363.2,110.2 365.0,110.1 366.8,110.0 368.6,109.9 370.5,109.8 372.3,109.7 374.1,109.6 376.0,109.5 377.8,109.4 379.6,109.3 381.5,109.2 383.3,109.1 385.1,109.0 387.0,108.9 388.8,108.8 390.6,108.7 392.4,108.5 394.3,108.4 396.1,108.3 397.9,108.2 399.8,108.1 401.6,108.0 403.4,107.9 405.2,107.8 407.1,107.7 408.9,107.6 410.7,107.5 412.6,107.4 414.4,107.3 416.2,107.2 418.1,107.1 419.9,107.0 421.7,106.8 423.6,106.7 425.4,106.6 427.2,106.5 429.0,106.4 430.9,106.3 432.7,106.2 434.5,106.1 436.4,106.0 438.2,105.9 440.0,105.8 441.8,105.7 443.7,105.6 445.5,105.5 447.3,105.4 449.2,105.3 451.0,105.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="85.0,274.0 86.8,243.0 88.7,216.8 90.5,194.7 92.3,176.1 94.2,160.3 96.0,147.0 97.8,135.8 99.6,126.3 101.5,118.3 103.3,111.5 105.1,105.7 107.0,100.9 108.8,96.7 110.6,93.2 112.5,90.3 114.3,87.8 116.1,85.6 117.9,83.8 119.8,82.2 121.6,80.8 123.4,79.7 125.3,78.7 127.1,77.8 128.9,77.1 130.8,76.4 132.6,75.8 134.4,75.3 136.2,74.9 138.1,74.5 139.9,74.1 141.7,73.8 143.6,73.5 145.4,73.2 147.2,73.0 149.1,72.7 150.9,72.5 152.7,72.3 154.5,72.1 156.4,71.9 158.2,71.7 160.0,71.6 161.9,71.4 163.7,71.2 165.5,71.1 167.4,70.9 169.2,70.8 171.0,70.6 172.8,70.5 174.7,70.3 176.5,70.2 178.3,70.0 180.2,69.9 182.0,69.7 183.8,69.6 185.6,69.4 187.5,69.3 189.3,69.1 191.1,69.0 193.0,68.8 194.8,68.7 196.6,68.6 198.5,68.4 200.3,68.3 202.1,68.1 203.9,68.0 205.8,67.9 207.6,67.7 209.4,67.6 211.3,67.4 213.1,67.3 214.9,67.1 216.8,67.0 218.6,66.9 220.4,66.7 222.2,66.6 224.1,66.4 225.9,66.3 227.7,66.1 229.6,66.0 231.4,65.9 233.2,65.7 235.1,65.6 236.9,65.4 238.7,65.3 240.6,65.2 242.4,65.0 244.2,64.9 246.0,64.7 247.9,64.6 249.7,64.4 251.5,64.3 253.4,64.2 255.2,64.0 257.0,63.9 258.9,63.7 260.7,63.6 262.5,63.5 264.3,63.3 266.2,63.2 268.0,63.0 269.8,62.9 271.7,62.7 273.5,62.6 275.3,62.5 277.1,62.3 279.0,62.2 280.8,62.0 282.6,61.9 284.5,61.8 286.3,61.6 288.1,61.5 290.0,61.3 291.8,61.2 293.6,61.0 295.4,60.9 297.3,60.8 299.1,60.6 300.9,60.5 302.8,60.3 304.6,60.2 306.4,60.1 308.3,59.9 310.1,59.8 311.9,59.6 313.8,59.5 315.6,59.3 317.4,59.2 319.2,59.1 321.1,58.9 322.9,58.8 324.7,58.6 326.6,58.5 328.4,58.4 330.2,58.2 332.1,58.1 333.9,57.9 335.7,57.8 337.5,57.6 339.4,57.5 341.2,57.4 343.0,57.2 344.9,57.1 346.7,56.9 348.5,56.8 350.3,56.7 352.2,56.5 354.0,56.4 355.8,56.2 357.7,56.1 359.5,55.9 361.3,55.8 363.2,55.7 365.0,55.5 366.8,55.4 368.6,55.2 370.5,55.1 372.3,55.0 374.1,54.8 376.0,54.7 377.8,54.5 379.6,54.4 381.5,54.2 383.3,54.1 385.1,54.0 387.0,53.8 388.8,53.7 390.6,53.5 392.4,53.4 394.3,53.3 396.1,53.1 397.9,53.0 399.8,52.8 401.6,52.7 403.4,52.5 405.2,52.4 407.1,52.3 408.9,52.1 410.7,52.0 412.6,51.8 414.4,51.7 416.2,51.6 418.1,51.4 419.9,51.3 421.7,51.1 423.6,51.0 425.4,50.8 427.2,50.7 429.0,50.6 430.9,50.4 432.7,50.3 434.5,50.1 436.4,50.0 438.2,49.9 440.0,49.7 441.8,49.6 443.7,49.4 445.5,49.3 447.3,49.1 449.2,49.0 451.0,48.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="85.0,77.2 451.0,274.0" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="460.2" y="221.9" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">IB1</text>
+<text x="460.2" y="165.8" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">IB2</text>
+<text x="460.2" y="109.7" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">IB3</text>
+<text x="460.2" y="53.6" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">IB4</text>
+<circle cx="271.1" cy="177.2" r="5.0" fill="#1f9d55" stroke="none"/>
+<text x="261.1" y="195.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">Q point</text>
+<text x="368.6" y="203.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">dc load line</text>
+<rect x="85" y="28" width="15" height="246" fill="#e5484d" opacity="0.12"/>
+<text x="107.3" y="42.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">saturation</text>
+<text x="268.0" y="259.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cut-off (IB = 0) along the axis</text>
+<text x="313.8" y="89.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">active region: IC = β IB (flat curves)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-bjt');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -10044,25 +10356,79 @@ S. High output impedance
     VALUES (subj, tid, 'THEORY', 'The steady state output $V{out}$ of the circuit shown below will', 'The steady state output $V_{out}$ of the circuit shown below will
 
 ![Circuit](fig:q-gate2022-16)
-', '**Idea:** The circuit is an integrator (only $C_1$ in feedback) with a +0.1 V DC input.
+', '**Answer: (B) saturate to $-V_{EE}$.**
 
-**Steps:** A constant input into an inverting integrator gives a ramp going **negative** without limit, so it saturates at **$-V_{EE}$**.
+### The idea
+Look at what joins the output back to the inverting input: only a **capacitor** $C_1$. That makes the circuit an **integrator**. It keeps adding up the input as time goes on.
 
-**Trap:** There is no resistor across $C_1$, so there is no finite DC gain.
+Two rules of an op-amp with negative feedback are enough:
+1. No current goes into its input terminals.
+2. The two input terminals stay at the same voltage (**virtual short**). Here the + input goes to ground through $R_2$. No current flows in $R_2$, so there is no drop in it, and the + input is at 0 V. So the − input is at 0 V as well.
 
-**Also remember:** practical integrators put a large resistor across $C$ to limit DC gain.
+### Where the output goes
+1. The source gives a steady $+0.1$ V. The − input is at 0 V. So a constant current $I = \dfrac{0.1}{R_1}$ flows in through $R_1$.
+2. This current cannot enter the op-amp. It must go into the capacitor.
+3. A capacitor fed with a constant current charges steadily: its voltage grows in a **straight line** and never settles.
+4. The left plate is held at 0 V and gets positive charge. So the right plate, the output, must go **negative**.
+
+```formula
+$$V_{out} = -\frac{1}{R_1C_1}\int V\,dt = -\frac{0.1}{R_1C_1}\,t$$
+```
+
+5. The output cannot go down for ever. The op-amp can give no voltage below its negative supply. So it stops there: it **saturates at $-V_{EE}$**. Option **(B)**.
+
+![The output runs down in a straight line and stops at the negative supply](fig:sol-gate-2022-16)
+
+### See it another way
+In steady state (DC) a capacitor is an **open circuit**. Then there is no feedback at all. The op-amp works with its full open-loop gain, perhaps 100 000. With a small positive voltage on the − input, the output is driven fully negative.
+
+### Why not the others
+- **(A) $+V_{DD}$:** the input comes to the **inverting** terminal, so a positive input drives the output negative.
+- **(D) −0.1 V:** this would be right if a **resistor** equal to $R_1$ were there in place of the capacitor (an inverting amplifier with gain $-1$).
+- **(C) +0.1 V:** a voltage follower would do that.
+
+```remember
+Integrator + steady DC input = ramp = **saturation**. That is why practical integrators have a large resistor across the capacitor: it gives DC a path and holds the gain down.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The steady state output $V{out}$ of the circuit shown below will'), stem_md = 'The steady state output $V_{out}$ of the circuit shown below will
 
 ![Circuit](fig:q-gate2022-16)
-', solution_md = '**Idea:** The circuit is an integrator (only $C_1$ in feedback) with a +0.1 V DC input.
+', solution_md = '**Answer: (B) saturate to $-V_{EE}$.**
 
-**Steps:** A constant input into an inverting integrator gives a ramp going **negative** without limit, so it saturates at **$-V_{EE}$**.
+### The idea
+Look at what joins the output back to the inverting input: only a **capacitor** $C_1$. That makes the circuit an **integrator**. It keeps adding up the input as time goes on.
 
-**Trap:** There is no resistor across $C_1$, so there is no finite DC gain.
+Two rules of an op-amp with negative feedback are enough:
+1. No current goes into its input terminals.
+2. The two input terminals stay at the same voltage (**virtual short**). Here the + input goes to ground through $R_2$. No current flows in $R_2$, so there is no drop in it, and the + input is at 0 V. So the − input is at 0 V as well.
 
-**Also remember:** practical integrators put a large resistor across $C$ to limit DC gain.
+### Where the output goes
+1. The source gives a steady $+0.1$ V. The − input is at 0 V. So a constant current $I = \dfrac{0.1}{R_1}$ flows in through $R_1$.
+2. This current cannot enter the op-amp. It must go into the capacitor.
+3. A capacitor fed with a constant current charges steadily: its voltage grows in a **straight line** and never settles.
+4. The left plate is held at 0 V and gets positive charge. So the right plate, the output, must go **negative**.
+
+```formula
+$$V_{out} = -\frac{1}{R_1C_1}\int V\,dt = -\frac{0.1}{R_1C_1}\,t$$
+```
+
+5. The output cannot go down for ever. The op-amp can give no voltage below its negative supply. So it stops there: it **saturates at $-V_{EE}$**. Option **(B)**.
+
+![The output runs down in a straight line and stops at the negative supply](fig:sol-gate-2022-16)
+
+### See it another way
+In steady state (DC) a capacitor is an **open circuit**. Then there is no feedback at all. The op-amp works with its full open-loop gain, perhaps 100 000. With a small positive voltage on the − input, the output is driven fully negative.
+
+### Why not the others
+- **(A) $+V_{DD}$:** the input comes to the **inverting** terminal, so a positive input drives the output negative.
+- **(D) −0.1 V:** this would be right if a **resistor** equal to $R_1$ were there in place of the capacitor (an inverting amplifier with gain $-1$).
+- **(C) +0.1 V:** a voltage follower would do that.
+
+```remember
+Integrator + steady DC input = ramp = **saturation**. That is why practical integrators have a large resistor across the capacitor: it gives DC a path and holds the gain down.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -10074,6 +10440,22 @@ S. High output impedance
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'become equal to −0.1 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2022-16', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 424 254" width="424" height="254" class="scan"><image width="424" height="254" href="data:image/png;base64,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" xlink:href="data:image/png;base64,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"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2022-16', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 185">
+<line x1="60.0" y1="48.4" x2="370.0" y2="48.4" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="372.0,48.4 366.0,45.4 366.0,51.4" fill="currentColor"/>
+<line x1="60.0" y1="150.0" x2="60.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,10.0 57.0,16.0 63.0,16.0" fill="currentColor"/>
+<line x1="60.0" y1="38.7" x2="360.0" y2="38.7" stroke="#2f6bff" stroke-width="2.2"/>
+<text x="252.0" y="26.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">input: steady +0.1 V</text>
+<polyline points="60.0,48.4 240.0,129.7 360.0,129.7" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="162.0" y="82.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">output: straight ramp down</text>
+<line x1="60.0" y1="129.7" x2="240.0" y2="129.7" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="53.0" y="129.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">−VEE</text>
+<text x="53.0" y="48.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="300.0" y="142.7" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">stuck here: saturated</text>
+<text x="374.0" y="48.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -10136,23 +10518,67 @@ S. High output impedance
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A major advantage of active filters is that they can be realized without using', 'A major advantage of active filters is that they can be realized without using
-', '**Idea:** Op-amp + RC can give any filter response that an RLC network gives.
+', '**Answer: (B) inductors.**
 
-**Steps:** So bulky, costly **inductors** are avoided.
+### The idea
+A **filter** lets some frequencies pass and stops others. To do that, its behaviour must change with frequency. A resistor alone cannot do it, because it treats all frequencies alike. We need parts whose impedance changes with frequency: capacitors ($\dfrac{1}{\omega C}$, falls with frequency) and inductors ($\omega L$, rises with frequency).
 
-**Trap:** Active filters always use op-amps.
+- A **passive filter** uses $R$, $L$ and $C$ only.
+- An **active filter** uses an amplifying device, usually an **op-amp**, together with resistors and capacitors.
 
-**Also remember:** active filters can also give gain and buffering.
+### Why do we want to get rid of inductors?
+At audio and lower frequencies the needed inductance is large. A coil of 1 H means many turns of wire on an iron core. Such a coil
+- is big, heavy and costly,
+- has resistance in its wire, so it is far from ideal,
+- picks up stray magnetic fields,
+- cannot be made inside an integrated circuit.
+
+Resistors and capacitors have none of these troubles.
+
+### But how can RC alone do the job of an L?
+For a sharp cut-off or a resonance peak we need complex poles. A plain RC circuit can never give them. Its poles are always real, because no energy swings to and fro between two different stores. In an LC circuit the energy swings between $L$ and $C$.
+
+The op-amp solves this. It feeds a part of the output back into the RC network and supplies energy from its own DC supply. With this feedback the poles can be made complex. So **R + C + op-amp** gives any response that an RLC filter can give, with **no inductor**. Option **(B)**.
+
+### Why not the others
+- **(A) op-amps:** they are the "active" part. Without them the filter would not be active.
+- **(C) resistors** and **(D) capacitors:** both are needed. Together they set the cut-off frequency, for example $f_c = \dfrac{1}{2\pi RC}$.
+
+```remember
+Active filter = op-amp + R + C, **no L**. Two bonuses: it can give gain, and its low output resistance means that the load does not spoil the filter. The price: it needs a DC supply and does not work at very high frequencies.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A major advantage of active filters is that they can be realized without using'), stem_md = 'A major advantage of active filters is that they can be realized without using
-', solution_md = '**Idea:** Op-amp + RC can give any filter response that an RLC network gives.
+', solution_md = '**Answer: (B) inductors.**
 
-**Steps:** So bulky, costly **inductors** are avoided.
+### The idea
+A **filter** lets some frequencies pass and stops others. To do that, its behaviour must change with frequency. A resistor alone cannot do it, because it treats all frequencies alike. We need parts whose impedance changes with frequency: capacitors ($\dfrac{1}{\omega C}$, falls with frequency) and inductors ($\omega L$, rises with frequency).
 
-**Trap:** Active filters always use op-amps.
+- A **passive filter** uses $R$, $L$ and $C$ only.
+- An **active filter** uses an amplifying device, usually an **op-amp**, together with resistors and capacitors.
 
-**Also remember:** active filters can also give gain and buffering.
+### Why do we want to get rid of inductors?
+At audio and lower frequencies the needed inductance is large. A coil of 1 H means many turns of wire on an iron core. Such a coil
+- is big, heavy and costly,
+- has resistance in its wire, so it is far from ideal,
+- picks up stray magnetic fields,
+- cannot be made inside an integrated circuit.
+
+Resistors and capacitors have none of these troubles.
+
+### But how can RC alone do the job of an L?
+For a sharp cut-off or a resonance peak we need complex poles. A plain RC circuit can never give them. Its poles are always real, because no energy swings to and fro between two different stores. In an LC circuit the energy swings between $L$ and $C$.
+
+The op-amp solves this. It feeds a part of the output back into the RC network and supplies energy from its own DC supply. With this feedback the poles can be made complex. So **R + C + op-amp** gives any response that an RLC filter can give, with **no inductor**. Option **(B)**.
+
+### Why not the others
+- **(A) op-amps:** they are the "active" part. Without them the filter would not be active.
+- **(C) resistors** and **(D) capacitors:** both are needed. Together they set the cut-off frequency, for example $f_c = \dfrac{1}{2\pi RC}$.
+
+```remember
+Active filter = op-amp + R + C, **no L**. Two bonuses: it can give gain, and its low output resistance means that the load does not spoil the filter. The price: it needs a DC supply and does not work at very high frequencies.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

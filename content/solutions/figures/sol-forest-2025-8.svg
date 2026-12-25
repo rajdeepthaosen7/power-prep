@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" viewBox="0 0 790 215">
+<line x1="50.0" y1="100.0" x2="360.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,100.0 356.0,97.0 356.0,103.0" fill="currentColor"/>
+<line x1="50.0" y1="170.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">sawtooth 0 to A</text>
+<text x="366.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="43.0" y="111.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="50.0,100.0 146.8,44.0 146.8,100.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="146.8,100.0 243.5,44.0 243.5,100.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="243.5,100.0 340.3,44.0 340.3,100.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="50.0" y1="67.7" x2="350.0" y2="67.7" stroke="#e5484d" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="47.0" y1="44.0" x2="53.0" y2="44.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="44.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="47.0" y1="67.7" x2="53.0" y2="67.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="67.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">A/√3</text>
+<line x1="440.0" y1="100.0" x2="750.0" y2="100.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="752.0,100.0 746.0,97.0 746.0,103.0" fill="currentColor"/>
+<line x1="440.0" y1="170.0" x2="440.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="440.0,20.0 437.0,26.0 443.0,26.0" fill="currentColor"/>
+<text x="446.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">triangle −A to A</text>
+<text x="756.0" y="100.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="433.0" y="111.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="440.0,156.0 488.4,44.0 536.8,156.0 585.2,44.0 633.5,156.0 681.9,44.0 730.3,156.0" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="440.0" y1="67.7" x2="740.0" y2="67.7" stroke="#e5484d" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="437.0" y1="44.0" x2="443.0" y2="44.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="434.0" y="44.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="437.0" y1="156.0" x2="443.0" y2="156.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="434.0" y="156.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">−A</text>
+<line x1="437.0" y1="67.7" x2="443.0" y2="67.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="434.0" y="67.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">A/√3</text>
+<text x="200.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">average A/2, RMS A/√3</text>
+<text x="590.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">average 0, RMS still A/√3 (every piece is a straight ramp)</text>
+</svg>
