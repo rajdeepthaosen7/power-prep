@@ -159,7 +159,7 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-mock-repor
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-nabard-page', COALESCE(NULL, now()), 'A page for the NABARD Grade A (Electrical) exam')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
-INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-report-a-problem', COALESCE(NULL, now()), 'Report a problem: a button on every question')
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-report-a-problem', COALESCE(NULL, now()), 'Report a problem on any question, and see where a mock question is from')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-12-8085-and-revision-round', 1, 'The 8085 microprocessor now has its own chapter in Study, with notes, figures and 28 past questions.'),
@@ -349,7 +349,8 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-25-nabard-page', 2, 'A to-do list you can tick. Ticks are saved on your study board under NABARD, and you can add your own lines.'),
   ('2026-12-25-nabard-page', 3, 'It also lists what the portal does not have yet, such as farming, the economy and lighting design.'),
   ('2026-12-25-report-a-problem', 1, 'When a question looks broken, tap "Report a problem" under it. A comment is optional. In a mock, the clock and your answers stay as they are.'),
-  ('2026-12-25-report-a-problem', 2, 'Everything you report is kept in one list, with what is still to fix and what is fixed.');
+  ('2026-12-25-report-a-problem', 2, 'Everything you report is kept in one list, with what is still to fix and what is fixed.'),
+  ('2026-12-25-report-a-problem', 3, 'Every mock question has an i button at the top right. Hover on it, or tap it on a phone, to see the paper it came from, without the marks.');
 INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-12-8085-and-revision-round', 1, 'chapter', 'Ch 1. The 8085 microprocessor', '8085 Microprocessor', '/study/8085-microprocessor/c/the-8085'),
   ('2026-12-12-8085-and-revision-round', 2, 'page', 'Crash course, Revision round', '', '/crash'),

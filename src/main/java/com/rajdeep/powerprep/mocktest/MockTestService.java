@@ -103,10 +103,12 @@ public class MockTestService {
         TestAttemptRow attempt = tests.attempt(attemptId, userId).orElseThrow();
         List<StartedTest.QuestionRow> rows = tests.questionsOf(testId);
         Map<Integer, AskedQuestion> asked = asked(testId, style, rows);
+        Map<Integer, List<SourceView>> sources = bank.sources(rows.stream().map(StartedTest.QuestionRow::id).toList());
         List<StartedTest.Question> questions = rows.stream().map(q -> {
             AskedQuestion a = asked.get(q.id());
             return new StartedTest.Question(q.id(), q.position(), q.stemMd(), a.options().stream().map(OptionView::of).toList(),
-                a.askedAs().name(), q.marks(), q.section());
+                a.askedAs().name(), q.marks(), q.section(),
+                sources.getOrDefault(q.id(), List.of()).stream().map(SourceView::paperOnly).toList());
         }).toList();
         List<PreparedAnswer> answered = mode == TestMode.PREPARE ? preparedAnswers(attemptId, asked) : List.of();
         return new StartedTest(attemptId, attempt.startedAt().toString(), clock.instant().toString(), test, mode.name(),

@@ -88,6 +88,8 @@ included (lessons `gs-*`; numbered `GA1`-`GA10` where the paper numbers them apa
   first: one entry per question with its key, stored text and options, where it was reported from and his comments. After a fix is live, press
   "Mark as fixed" there. Reported again after a fix = open again, old reports kept. Package `questionreport`, table `question_report`,
   API `/api/question-reports`; admin sees everyone's reports, others their own.
+- The i button on a mock question (owner, 25 Dec 2026) shows where it was asked, never the marks there: `StartedTest.Question.sources`,
+  cut down by `SourceView.paperOnly()`. A running test must never carry a topic, solution or answer status.
 - Mocks made on press (package `studiedmock`, `/api/office/studied-mock`): `apgcl` = Paper I, electrical only (100 or 50), `gs` = Paper II in four
   equal parts (`GsMix`, 100 or 50), `mistakes` = what was wrong or blank in one test. Electrical and GS are separate mocks (owner, 25 Dec 2026).
 - Spaced revision: `chapter_progress` (studied, then revisions after 1, 7, 21 days). A chapter is marked studied automatically when all

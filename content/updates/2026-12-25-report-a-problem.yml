@@ -1,7 +1,8 @@
-title: "Report a problem: a button on every question"
+title: "Report a problem on any question, and see where a mock question is from"
 lines:
   - When a question looks broken, tap "Report a problem" under it. A comment is optional. In a mock, the clock and your answers stay as they are.
   - Everything you report is kept in one list, with what is still to fix and what is fixed.
+  - Every mock question has an i button at the top right. Hover on it, or tap it on a phone, to see the paper it came from, without the marks.
 links:
   - page: /reports
     label: Reported questions
