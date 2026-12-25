@@ -1,5 +1,6 @@
 package com.rajdeep.powerprep.studiedmock;
 
+import com.rajdeep.powerprep.common.error.BadRequestException;
 import com.rajdeep.powerprep.common.web.CurrentUser;
 import com.rajdeep.powerprep.mocktest.StartedTest;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -34,11 +35,20 @@ public class StudiedMockController {
         return mocks.startWrongSprint(user.requireId(), r.length(), r.mode(), r.style());
     }
 
-    /** APGCL-pattern full mock: 100 past questions, subjects as APGCL 2023 asked them. */
+    /** {@code size}: FULL (the default: about 100 electrical and 20 General Studies questions) or HALF (about 50 and 10). */
+    public record ApgclMockRequest(String size, String mode, String style) {
+        boolean half() {
+            if (size == null || size.isBlank() || size.equalsIgnoreCase("FULL")) return false;
+            if (size.equalsIgnoreCase("HALF")) return true;
+            throw new BadRequestException("size must be FULL or HALF");
+        }
+    }
+
+    /** APGCL-pattern mock: likely past questions in the subject, source and level mix of APGCL 2023. */
     @PostMapping("/apgcl")
-    public StartedTest apgcl(@RequestBody(required = false) OwnMockRequest request, CurrentUser user) {
-        OwnMockRequest r = request == null ? new OwnMockRequest(null, null, null) : request;
-        return mocks.startApgclMock(user.requireId(), r.mode(), r.style());
+    public StartedTest apgcl(@RequestBody(required = false) ApgclMockRequest request, CurrentUser user) {
+        ApgclMockRequest r = request == null ? new ApgclMockRequest(null, null, null) : request;
+        return mocks.startApgclMock(user.requireId(), r.half(), r.mode(), r.style());
     }
 
     /** Makes a new mock and starts it; then the Tests screens run it through /api/test-attempts/... */

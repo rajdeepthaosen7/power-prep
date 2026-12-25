@@ -43,6 +43,7 @@ class MockReportServiceTest {
         assertEquals(MockGroup.ROUND, MockGroup.of("MOCK", "crash-r1-m1", false));
         assertEquals(MockGroup.PAPER_2_PAST, MockGroup.of("PYQ_PAPER", "gs-paper-apgcl-2023", false));
         assertEquals(MockGroup.CHAPTER, MockGroup.of("CHAPTER", "ec-ch1-mock-pyq", false));
+        assertEquals(MockGroup.HALF_PAPER_1, MockGroup.of("PYQ_SET", "own:1:apgcl-half:aa", true));
     }
 
     @Test
@@ -52,7 +53,9 @@ class MockReportServiceTest {
         assertEquals(0, r.totals().fullMocksFinished());
         assertEquals(1, r.totals().readyMade());
         assertNull(r.mocks().get(0).testId());
-        assertEquals(100, r.mocks().get(0).questions());
+        assertEquals(120, r.mocks().get(0).questions());
+        assertEquals(144, r.mocks().get(0).minutes());
+        assertEquals(MockGroup.HALF_PAPER_1, r.mocks().stream().filter(m -> m.questions() == 60).findFirst().orElseThrow().group());
     }
 
     @Test
@@ -78,7 +81,7 @@ class MockReportServiceTest {
             List.of(submitted(1, 1, 0, 1, 9, "-0.25", "10", "TEST"), submitted(2, 1, 6, 2, 2, "5.5", "10", "REVISION")), topics);
         assertEquals(1, r.totals().abandonedTries());
         assertEquals(1, r.totals().realTries());
-        assertTrue(r.mocks().get(1).finished());
+        assertTrue(r.mocks().stream().anyMatch(m -> Integer.valueOf(1).equals(m.testId()) && m.finished()));
         assertFalse(r.tries().get(1).timed());
         a = r.subjects().get(0);
         assertEquals(9, a.answered());

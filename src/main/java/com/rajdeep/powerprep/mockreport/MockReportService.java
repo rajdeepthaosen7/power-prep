@@ -87,22 +87,27 @@ public class MockReportService {
             areas(topics, Map.of(r.id(), kind), x -> new AreaKey(x.subject(), null, null)));
     }
 
-    /** The ready-made mocks in site order, with the made-on-press Paper I mock as one entry; then the user's own sets. */
+    /** The ready-made mocks in site order, with the made-on-press Paper I mocks as one entry each; then the user's own sets. */
     private static List<Mock> mocks(List<TestRow> tests, List<Try> tries) {
         Map<Integer, List<Try>> byTest = tries.stream().collect(Collectors.groupingBy(Try::testId));
         List<Mock> out = new ArrayList<>();
-        List<Try> paperOne = tries.stream().filter(t -> t.group() == MockGroup.FULL_PAPER_1).toList();
-        out.add(new Mock(null, null, "APGCL-pattern full mock", MockGroup.FULL_PAPER_1, null, null, null, "PYQ",
-            StudiedMockService.APGCL_QUESTIONS, 120, ids(paperOne), finished(paperOne)));
+        out.add(madeOnPress("APGCL-pattern full mock", MockGroup.FULL_PAPER_1, StudiedMockService.APGCL_QUESTIONS, tries));
+        out.add(madeOnPress("APGCL-pattern half mock", MockGroup.HALF_PAPER_1, StudiedMockService.APGCL_HALF_QUESTIONS, tries));
         for (TestRow t : tests) {
             MockGroup g = groupOf(t);
-            if (g == MockGroup.FULL_PAPER_1) continue;
+            if (g == MockGroup.FULL_PAPER_1 || g == MockGroup.HALF_PAPER_1) continue;
             List<Try> own = byTest.getOrDefault(t.id(), List.of());
             out.add(new Mock(t.id(), t.num(), t.title(), g, t.subject(), t.chapterNo(), t.chapter(), t.variant(), t.questions(),
                 t.durationMin(), ids(own), finished(own)));
         }
         out.sort(Comparator.comparing(Mock::group));   // stable: keeps the site order inside a group
         return out;
+    }
+
+    private static Mock madeOnPress(String title, MockGroup group, int questions, List<Try> tries) {
+        List<Try> own = tries.stream().filter(t -> t.group() == group).toList();
+        int minutes = MIN_PER_QUESTION.multiply(BigDecimal.valueOf(questions)).setScale(0, RoundingMode.CEILING).intValue();
+        return new Mock(null, null, title, group, null, null, null, "PYQ", questions, minutes, ids(own), finished(own));
     }
 
     private static List<Long> ids(List<Try> tries) { return tries.stream().map(Try::id).toList(); }

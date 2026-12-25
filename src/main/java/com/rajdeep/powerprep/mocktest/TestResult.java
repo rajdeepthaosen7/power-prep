@@ -9,16 +9,16 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
-/** A submitted test: score, topic-wise split, every question with its analysis, and earlier scores. */
+/** A submitted test: score, the score of each section (empty when the test has fewer than two), topic-wise split, every question with its analysis, and earlier scores. */
 public record TestResult(long attemptId, TestMeta test, String mode, String style, Instant startedAt, Instant submittedAt, Long timeMs,
                          BigDecimal score, BigDecimal maxScore, Integer nCorrect, Integer nWrong, Integer nSkipped,
-                         BigDecimal accuracy, List<TopicScore> topics, List<Question> questions,
+                         BigDecimal accuracy, List<SectionScore> sections, List<TopicScore> topics, List<Question> questions,
                          Map<String, String> figures, List<HistoryEntry> history) {
 
     public record QuestionRow(int id, Integer num, int position, String stemMd, String solutionMd, String answerStatus, String origin,
                               Integer difficulty, String topic, String topicSlug, int topicSort, String chosen,
                               Boolean correct, Integer timeMs, String answerType, BigDecimal natMin, BigDecimal natMax,
-                              BigDecimal natValue, String selfMark, BigDecimal marks) {}
+                              BigDecimal natValue, String selfMark, BigDecimal marks, String section) {}
 
     /** {@code askedAs}: how the question was asked in this attempt (APSC style turns NAT and MSQ into MCQ). */
     public record Question(@JsonUnwrapped QuestionRow question, String askedAs, List<OptionView> options,

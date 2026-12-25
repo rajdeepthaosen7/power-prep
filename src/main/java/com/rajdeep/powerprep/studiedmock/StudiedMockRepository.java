@@ -19,8 +19,11 @@ interface StudiedMockRepository {
 
     long wrongOpen(long userId);
 
-    /** Past questions of one subject, untried first, then wrong last time, then the rest, at random. */
-    List<Integer> pickSubject(long userId, String subjectSlug, int count, Collection<Integer> exclude);
+    /** Every Paper I past question the APGCL-pattern mock may ask (GATE and state papers, no MSQ), with the user's latest answer. */
+    List<MockCandidate> apgclCandidates(long userId);
+
+    /** Every General Studies question the full mock may add (past ones and ours), with the user's latest answer. */
+    List<GsCandidate> gsCandidates(long userId);
 
     List<StudiedMockSummary.OldGate> oldGate(long userId);
 
@@ -29,5 +32,8 @@ interface StudiedMockRepository {
 
     Integer testIdByCode(String code);
 
-    int createTest(String code, String title, String description, long ownerId, List<Integer> questionIds);
+    /** A named part of a test ({@code name} null: the test has no parts). */
+    record Section(String name, List<Integer> questionIds) {}
+
+    int createTest(String code, String title, String description, long ownerId, List<Section> sections);
 }

@@ -19,7 +19,7 @@ public record MockReport(Instant asOf, Totals totals, List<Group> groups, List<M
     public record Group(MockGroup key, String label, String about, boolean fullLength, int ready, int tried, int finished,
                         BigDecimal averagePct, BigDecimal bestPct) {}
 
-    /** {@code testId} null: the Paper I full mock, made when it is started. {@code tryIds}: the tries at it, oldest first. */
+    /** {@code testId} null: the Paper I full and half mocks, made when they are started. {@code tryIds}: the tries at it, oldest first. */
     public record Mock(Integer testId, Integer num, String title, MockGroup group, String subject, Integer chapterNo,
                        String chapter, String variant, int questions, Integer minutes, List<Long> tryIds, boolean finished) {}
 
