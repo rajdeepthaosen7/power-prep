@@ -15663,26 +15663,104 @@ the right half of the s-plane is
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A unity feedback system has open-loop transfer function $G(s) = \dfrac{25}{s(s + 6)}$. The peak overshoot in the step-input response of the system is...', 'A unity feedback system has open-loop transfer function $G(s) = \dfrac{25}{s(s + 6)}$. The peak overshoot in the
 step-input response of the system is approximately equal to
-', '**Idea used:** closed loop $\dfrac{25}{s^2 + 6s + 25}$, so $\omega_n = 5$ and $2\zeta\omega_n = 6$.
+', '**Answer: (B) 10%.**
 
-1. $\zeta = 6/10 = 0.6$, $\sqrt{1 - \zeta^2} = 0.8$.
-2. $M_p = e^{-\pi \times 0.6/0.8} = e^{-2.36} = 0.095 \approx $ **10%**.
+### The idea
+Apply a step to a system with little friction, and the output shoots past the target before it settles. **Peak overshoot** $M_p$ is how far it goes past, as a percent of the final value.
 
-**Without a calculator:** remember ζ = 0.6 gives about 9.5% (and ζ = 0.5 gives 16%, ζ = 0.7 gives 4.6%).
+It depends on **only one** number, the damping ratio $\zeta$:
 
-**Answer: (B) 10%.**
+```formula
+$$M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$$
+```
+
+### Where it comes from
+The step response of an underdamped system is a swing inside a shrinking envelope. The swing has the damped frequency $\omega_d = \omega_n\sqrt{1 - \zeta^2}$.
+
+1. The first peak comes after **half** a swing: $t_p = \dfrac{\pi}{\omega_d}$.
+2. By that time the envelope $e^{-\zeta\omega_nt}$ has shrunk to $e^{-\zeta\omega_n\pi/\omega_d}$.
+3. Put $\omega_d$ in: $\omega_n$ cancels, and what is left is $e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$.
+
+So a fast system and a slow system with the same $\zeta$ have the same overshoot.
+
+### This question, step by step
+**First close the loop.** The given $G(s)$ is the **open** loop. With unity feedback:
+
+$$\frac{G}{1 + G} = \frac{25}{s(s + 6) + 25} = \frac{25}{s^2 + 6s + 25}$$
+
+1. Compare with $s^2 + 2\zeta\omega_ns + \omega_n^2$: $\omega_n^2 = 25$, so $\omega_n = 5$.
+2. $2\zeta \times 5 = 6$, so $\zeta = 0.6$.
+3. $\sqrt{1 - \zeta^2} = \sqrt{1 - 0.36} = \sqrt{0.64} = 0.8$.
+4. $\dfrac{\pi\zeta}{\sqrt{1 - \zeta^2}} = \dfrac{3.14 \times 0.6}{0.8} = 2.36$.
+5. $M_p = e^{-2.36} = 0.095 = 9.5\%$.
+
+The nearest option is **10%**. Option **(B)**.
+
+![The output goes to 1.095, then settles at 1](fig:sol-gate2000-q2-24)
+
+**Without a calculator:** $e^{-2.3} = \dfrac{1}{10}$ (because $\ln 10 = 2.3$). Our power is 2.36, a little more, so the answer is a little below 10%.
+
+### Why not the others
+- **(A) 5%** belongs to $\zeta = 0.7$ (4.6%).
+- **(C) 15%** is close to $\zeta = 0.5$ (16%).
+- **(D) 20%** is close to $\zeta = 0.45$.
+
+```remember
+Three values are worth keeping: $\zeta = 0.5$ → **16%**, $\zeta = 0.6$ → **9.5%**, $\zeta = 0.7$ → **4.6%**. And always close the loop first.
+```
+
+**Asked before (APSC):** APGCL 2023 Q52.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2000-q2.24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system has open-loop transfer function $G(s) = \dfrac{25}{s(s + 6)}$. The peak overshoot in the step-input response of the system is...'), stem_md = 'A unity feedback system has open-loop transfer function $G(s) = \dfrac{25}{s(s + 6)}$. The peak overshoot in the
 step-input response of the system is approximately equal to
-', solution_md = '**Idea used:** closed loop $\dfrac{25}{s^2 + 6s + 25}$, so $\omega_n = 5$ and $2\zeta\omega_n = 6$.
+', solution_md = '**Answer: (B) 10%.**
 
-1. $\zeta = 6/10 = 0.6$, $\sqrt{1 - \zeta^2} = 0.8$.
-2. $M_p = e^{-\pi \times 0.6/0.8} = e^{-2.36} = 0.095 \approx $ **10%**.
+### The idea
+Apply a step to a system with little friction, and the output shoots past the target before it settles. **Peak overshoot** $M_p$ is how far it goes past, as a percent of the final value.
 
-**Without a calculator:** remember ζ = 0.6 gives about 9.5% (and ζ = 0.5 gives 16%, ζ = 0.7 gives 4.6%).
+It depends on **only one** number, the damping ratio $\zeta$:
 
-**Answer: (B) 10%.**
+```formula
+$$M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$$
+```
+
+### Where it comes from
+The step response of an underdamped system is a swing inside a shrinking envelope. The swing has the damped frequency $\omega_d = \omega_n\sqrt{1 - \zeta^2}$.
+
+1. The first peak comes after **half** a swing: $t_p = \dfrac{\pi}{\omega_d}$.
+2. By that time the envelope $e^{-\zeta\omega_nt}$ has shrunk to $e^{-\zeta\omega_n\pi/\omega_d}$.
+3. Put $\omega_d$ in: $\omega_n$ cancels, and what is left is $e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$.
+
+So a fast system and a slow system with the same $\zeta$ have the same overshoot.
+
+### This question, step by step
+**First close the loop.** The given $G(s)$ is the **open** loop. With unity feedback:
+
+$$\frac{G}{1 + G} = \frac{25}{s(s + 6) + 25} = \frac{25}{s^2 + 6s + 25}$$
+
+1. Compare with $s^2 + 2\zeta\omega_ns + \omega_n^2$: $\omega_n^2 = 25$, so $\omega_n = 5$.
+2. $2\zeta \times 5 = 6$, so $\zeta = 0.6$.
+3. $\sqrt{1 - \zeta^2} = \sqrt{1 - 0.36} = \sqrt{0.64} = 0.8$.
+4. $\dfrac{\pi\zeta}{\sqrt{1 - \zeta^2}} = \dfrac{3.14 \times 0.6}{0.8} = 2.36$.
+5. $M_p = e^{-2.36} = 0.095 = 9.5\%$.
+
+The nearest option is **10%**. Option **(B)**.
+
+![The output goes to 1.095, then settles at 1](fig:sol-gate2000-q2-24)
+
+**Without a calculator:** $e^{-2.3} = \dfrac{1}{10}$ (because $\ln 10 = 2.3$). Our power is 2.36, a little more, so the answer is a little below 10%.
+
+### Why not the others
+- **(A) 5%** belongs to $\zeta = 0.7$ (4.6%).
+- **(C) 15%** is close to $\zeta = 0.5$ (16%).
+- **(D) 20%** is close to $\zeta = 0.45$.
+
+```remember
+Three values are worth keeping: $\zeta = 0.5$ → **16%**, $\zeta = 0.6$ → **9.5%**, $\zeta = 0.7$ → **4.6%**. And always close the loop first.
+```
+
+**Asked before (APSC):** APGCL 2023 Q52.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2000-q2.24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '2.24', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -15693,6 +15771,25 @@ step-input response of the system is approximately equal to
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2000-q2-24', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="50.0" y1="155.0" x2="350.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,155.0 346.0,152.0 346.0,158.0" fill="currentColor"/>
+<line x1="50.0" y1="155.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">c(t)</text>
+<line x1="50.0" y1="51.0" x2="340.0" y2="51.0" stroke="#8a8f98" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="43.0" y="51.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="50.0,155.0 52.4,154.7 54.8,153.9 57.2,152.6 59.7,150.9 62.1,148.7 64.5,146.3 66.9,143.5 69.3,140.5 71.8,137.2 74.2,133.8 76.6,130.2 79.0,126.5 81.4,122.8 83.8,118.9 86.2,115.0 88.7,111.1 91.1,107.3 93.5,103.4 95.9,99.6 98.3,95.9 100.8,92.2 103.2,88.7 105.6,85.2 108.0,81.9 110.4,78.6 112.8,75.6 115.2,72.6 117.7,69.8 120.1,67.1 122.5,64.6 124.9,62.2 127.3,59.9 129.8,57.8 132.2,55.9 134.6,54.1 137.0,52.4 139.4,50.9 141.8,49.5 144.2,48.2 146.7,47.0 149.1,46.0 151.5,45.1 153.9,44.3 156.3,43.6 158.8,43.0 161.2,42.5 163.6,42.1 166.0,41.7 168.4,41.5 170.8,41.3 173.2,41.2 175.7,41.1 178.1,41.2 180.5,41.2 182.9,41.3 185.3,41.5 187.8,41.7 190.2,41.9 192.6,42.1 195.0,42.4 197.4,42.7 199.8,43.0 202.2,43.4 204.7,43.7 207.1,44.1 209.5,44.4 211.9,44.8 214.3,45.2 216.8,45.5 219.2,45.9 221.6,46.3 224.0,46.6 226.4,47.0 228.8,47.3 231.2,47.6 233.7,48.0 236.1,48.3 238.5,48.6 240.9,48.9 243.3,49.1 245.8,49.4 248.2,49.6 250.6,49.9 253.0,50.1 255.4,50.3 257.8,50.5 260.2,50.6 262.7,50.8 265.1,51.0 267.5,51.1 269.9,51.2 272.3,51.3 274.8,51.4 277.2,51.5 279.6,51.6 282.0,51.7 284.4,51.7 286.8,51.8 289.2,51.8 291.7,51.9 294.1,51.9 296.5,51.9 298.9,51.9 301.3,51.9 303.8,51.9 306.2,51.9 308.6,51.9 311.0,51.9 313.4,51.9 315.8,51.9 318.2,51.8 320.7,51.8 323.1,51.8 325.5,51.8 327.9,51.7 330.3,51.7 332.7,51.7 335.2,51.6 337.6,51.6 340.0,51.6" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="176.5" y1="51.0" x2="176.5" y2="47.1" stroke="#e5484d" stroke-width="2"/><polygon points="176.5,41.1 179.2,47.1 173.8,47.1" fill="#e5484d"/>
+<text x="188.5" y="35.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">9.5% overshoot</text>
+<line x1="130.6" y1="152.0" x2="130.6" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="130.6" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.5</text>
+<line x1="211.1" y1="152.0" x2="211.1" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="211.1" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="291.7" y1="152.0" x2="291.7" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="291.7" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1.5</text>
+<text x="354.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="346.0" y="51.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">final value</text>
+<text x="220.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ζ = 0.6, ωₙ = 5 rad/s: first peak at 0.79 s</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2000-q2.25';
   IF qid IS NULL THEN
@@ -16309,22 +16406,84 @@ is read as tied to VCC. (If input 3 were 0, f would be $x \oplus y$, which is no
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'An op-amp has an open-loop gain of $10^5$ and an open-loop upper cutoff frequency of 10 Hz. If this op-amp is connected as an amplifier with a closed-loop...', 'An op-amp has an open-loop gain of $10^5$ and an open-loop upper cutoff frequency of 10 Hz. If this op-amp is
 connected as an amplifier with a closed-loop gain of 100, then the new upper cutoff frequency is
-', '**Idea used:** gain × bandwidth is constant.
+', '**Answer: (C) 10 kHz.**
 
-1. GBW $= 10^5 \times 10 = 10^6$ Hz.
-2. New bandwidth $= 10^6/100 = $ **10 kHz**.
+### The idea
+An op-amp alone has a huge gain, here 100 000. But it is slow: this gain holds only up to 10 Hz. Above that the gain falls, in proportion to the frequency. Ten times the frequency, one tenth of the gain.
 
-**Answer: (C) 10 kHz.**
+So for each op-amp, one product always stays the same:
+
+```formula
+$$\text{gain} \times \text{bandwidth} = \text{constant}$$
+```
+
+Nobody needs a gain of 100 000 that works only up to 10 Hz. So we use **negative feedback**: a part of the output is sent back to the input against the signal. The gain falls, but the amplifier becomes fast. We **sell gain and buy bandwidth**.
+
+![Less gain, more bandwidth. The sloping line is the same](fig:sol-gate2001-q1-22)
+
+### Why the product is constant
+Open loop: $A(f) \approx \dfrac{A_0f_0}{f}$ for frequencies far above $f_0$. With feedback the gain is held at the flat value $A_{cl}$ as long as the op-amp itself has more than that. The limit is where the op-amp''s own gain has fallen to $A_{cl}$:
+
+$$\frac{A_0f_0}{f} = A_{cl} \quad\Rightarrow\quad f = \frac{A_0f_0}{A_{cl}}$$
+
+### This question, step by step
+1. Product: $10^5 \times 10 = 10^6$ Hz = 1 MHz.
+2. New gain: 100.
+3. New bandwidth: $\dfrac{10^6}{100} = 10^4$ Hz = 10 kHz. Option **(C)**.
+
+**In the head:** the gain falls from 100 000 to 100, that is 1000 times. So the bandwidth rises 1000 times: $10\text{ Hz} \times 1000 = 10$ kHz.
+
+### Why not the others
+- **(A) 10 Hz** says that feedback changes nothing.
+- **(B) 100 Hz** mixes up the closed-loop gain (100) with a frequency.
+- **(D) 100 kHz** is a slip of one zero.
+
+```remember
+Gain down by $k$, bandwidth **up** by $k$. The product is 1 MHz here, also called the unity-gain frequency.
+```
+
+**Asked before (APSC):** APGCL 2023 Q75, the same question from GATE 2001.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gate2001-q1.22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An op-amp has an open-loop gain of $10^5$ and an open-loop upper cutoff frequency of 10 Hz. If this op-amp is connected as an amplifier with a closed-loop...'), stem_md = 'An op-amp has an open-loop gain of $10^5$ and an open-loop upper cutoff frequency of 10 Hz. If this op-amp is
 connected as an amplifier with a closed-loop gain of 100, then the new upper cutoff frequency is
-', solution_md = '**Idea used:** gain × bandwidth is constant.
+', solution_md = '**Answer: (C) 10 kHz.**
 
-1. GBW $= 10^5 \times 10 = 10^6$ Hz.
-2. New bandwidth $= 10^6/100 = $ **10 kHz**.
+### The idea
+An op-amp alone has a huge gain, here 100 000. But it is slow: this gain holds only up to 10 Hz. Above that the gain falls, in proportion to the frequency. Ten times the frequency, one tenth of the gain.
 
-**Answer: (C) 10 kHz.**
+So for each op-amp, one product always stays the same:
+
+```formula
+$$\text{gain} \times \text{bandwidth} = \text{constant}$$
+```
+
+Nobody needs a gain of 100 000 that works only up to 10 Hz. So we use **negative feedback**: a part of the output is sent back to the input against the signal. The gain falls, but the amplifier becomes fast. We **sell gain and buy bandwidth**.
+
+![Less gain, more bandwidth. The sloping line is the same](fig:sol-gate2001-q1-22)
+
+### Why the product is constant
+Open loop: $A(f) \approx \dfrac{A_0f_0}{f}$ for frequencies far above $f_0$. With feedback the gain is held at the flat value $A_{cl}$ as long as the op-amp itself has more than that. The limit is where the op-amp''s own gain has fallen to $A_{cl}$:
+
+$$\frac{A_0f_0}{f} = A_{cl} \quad\Rightarrow\quad f = \frac{A_0f_0}{A_{cl}}$$
+
+### This question, step by step
+1. Product: $10^5 \times 10 = 10^6$ Hz = 1 MHz.
+2. New gain: 100.
+3. New bandwidth: $\dfrac{10^6}{100} = 10^4$ Hz = 10 kHz. Option **(C)**.
+
+**In the head:** the gain falls from 100 000 to 100, that is 1000 times. So the bandwidth rises 1000 times: $10\text{ Hz} \times 1000 = 10$ kHz.
+
+### Why not the others
+- **(A) 10 Hz** says that feedback changes nothing.
+- **(B) 100 Hz** mixes up the closed-loop gain (100) with a frequency.
+- **(D) 100 kHz** is a slip of one zero.
+
+```remember
+Gain down by $k$, bandwidth **up** by $k$. The product is 1 MHz here, also called the unity-gain frequency.
+```
+
+**Asked before (APSC):** APGCL 2023 Q75, the same question from GATE 2001.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gate2001-q1.22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.22', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -16335,6 +16494,30 @@ connected as an amplifier with a closed-loop gain of 100, then the new upper cut
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10 kHz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '100 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2001-q1-22', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 215">
+<line x1="60.0" y1="160.0" x2="380.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.0,160.0 376.0,157.0 376.0,163.0" fill="currentColor"/>
+<line x1="60.0" y1="160.0" x2="60.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,20.0 57.0,26.0 63.0,26.0" fill="currentColor"/>
+<text x="66.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">gain</text>
+<polyline points="60.0,47.9 107.0,47.9 341.8,160.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="60.0,115.2 247.9,115.2 341.8,160.0" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="107.0" cy="47.9" r="5" fill="#2f6bff"/>
+<circle cx="247.9" cy="115.2" r="5" fill="#e5484d"/>
+<text x="117.0" y="43.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">alone: 10 Hz</text>
+<text x="261.9" y="91.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">with feedback:</text>
+<text x="261.9" y="108.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">10 kHz</text>
+<text x="54.0" y="47.9" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">10⁵</text>
+<text x="54.0" y="115.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">10²</text>
+<line x1="107.0" y1="157.0" x2="107.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="107.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<line x1="153.9" y1="157.0" x2="153.9" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="153.9" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100</text>
+<line x1="200.9" y1="157.0" x2="200.9" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="200.9" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 k</text>
+<line x1="247.9" y1="157.0" x2="247.9" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="247.9" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 k</text>
+<line x1="294.8" y1="157.0" x2="294.8" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="294.8" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 k</text>
+<line x1="341.8" y1="157.0" x2="341.8" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="341.8" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 M</text>
+<text x="215.0" y="203.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">frequency in Hz, every step is × 10</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2001-q1.24';
   IF qid IS NULL THEN
@@ -64968,34 +65151,98 @@ negative-sequence voltages by the same 30° the **other** way. It can never be 6
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current of 10 A, at firing...', 'A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current
 of 10 A, at firing angle of 30°, then value of the power factor at AC mains is
-', '**Idea used:** see *Input current, harmonics and power factor → Single-phase full converter: square-wave current*, Worked example 5,
-which is this question. With a constant dc current the supply current is a square wave of height $I_d$, delayed by $\alpha$.
+', '**Answer: (C) 0.78.**
 
-1. **Distortion factor** $= \dfrac{I_{1,rms}}{I_{rms}} = \dfrac{0.9I_d}{I_d} = 0.9$.
-2. **Displacement factor** $= \cos\alpha = \cos 30^\circ = 0.866$.
-3. Power factor $= 0.9 \times 0.866 = 0.78$.
+### The idea
+**Power factor** is real power ÷ (r.m.s. voltage × r.m.s. current). For pure sine waves it is simply $\cos\phi$. But a converter draws a current that is **not a sine**. So there are two reasons why the power factor is below 1:
 
-**Asked before (APSC):** APGCL Assistant Manager 2023 Q89 asks the same question, word for word, with the same options.
+1. The current is **late**: it is shifted by the firing angle.
+2. The current has a **bad shape**: it contains harmonics. They heat the wires but bring no power.
 
-**Trap:** option A is only $\cos\alpha$ and option B only the distortion factor; the 230 V and the 10 A are not needed.
+```formula
+$$\text{power factor} = \underbrace{\frac{I_1}{I}}_{\text{shape}} \times \underbrace{\cos\phi_1}_{\text{shift}}$$
+$I_1$ is the r.m.s. value of the 50 Hz part (the fundamental) of the current, $I$ the r.m.s. value of the whole current, $\phi_1$ the lag of the fundamental.
+```
 
-**Answer: (C) 0.78.**
+**Why only the fundamental?** The voltage is a pure 50 Hz sine. A 150 Hz current multiplied by it is as often positive as negative, so its average power is zero.
+
+### The current of this converter
+The DC current is constant, 10 A. In one half cycle one pair of thyristors sends it to the mains as $+10$ A. In the other half the other pair sends it as $-10$ A. So the mains current is a **square wave**, and it starts late by $\alpha = 30°$.
+
+![A square wave, 30 degrees late, and its fundamental](fig:sol-gate2016-s1-q43)
+
+### This question, step by step
+**Shape**
+1. R.m.s. value of a square wave of height 10 A: 10 A.
+2. The fundamental of a square wave of height $I_d$ has the peak $\dfrac{4I_d}{\pi}$ (Fourier). Its r.m.s. value is $\dfrac{4}{\pi\sqrt2}I_d = 0.9I_d = 9$ A.
+3. $\dfrac{I_1}{I} = \dfrac{9}{10} = 0.9$.
+
+**Shift**
+4. The wave is late by the firing angle, so $\phi_1 = \alpha = 30°$. $\cos30° = 0.866$.
+
+**Together**
+5. Power factor $= 0.9 \times 0.866 = 0.78$. Option **(C)**.
+
+**Check by power:** DC voltage $= 0.9 \times 230 \times \cos30° = 179.3$ V. Power $= 179.3 \times 10 = 1793$ W. Mains: $230 \times 10 = 2300$ VA. $\dfrac{1793}{2300} = 0.78$ ✓
+
+### Why not the others
+- **(A) 0.87** is only $\cos30°$: the shape was forgotten. The main trap.
+- **(B) 0.9** is only the shape: the shift was forgotten.
+- **(D) 0.45** is half of 0.9.
+
+```remember
+Single-phase full converter, constant current: power factor $= 0.9\cos\alpha$. The 230 V and 10 A are not needed.
+```
+
+**Asked before (APSC):** APGCL 2023 Q89, word for word.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-q43', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current of 10 A, at firing...'), stem_md = 'A single-phase thyristor-bridge rectifier is fed from a 230 V, 50 Hz, single-phase AC mains. If it is delivering a constant DC current
 of 10 A, at firing angle of 30°, then value of the power factor at AC mains is
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Single-phase full converter: square-wave current*, Worked example 5,
-which is this question. With a constant dc current the supply current is a square wave of height $I_d$, delayed by $\alpha$.
+', solution_md = '**Answer: (C) 0.78.**
 
-1. **Distortion factor** $= \dfrac{I_{1,rms}}{I_{rms}} = \dfrac{0.9I_d}{I_d} = 0.9$.
-2. **Displacement factor** $= \cos\alpha = \cos 30^\circ = 0.866$.
-3. Power factor $= 0.9 \times 0.866 = 0.78$.
+### The idea
+**Power factor** is real power ÷ (r.m.s. voltage × r.m.s. current). For pure sine waves it is simply $\cos\phi$. But a converter draws a current that is **not a sine**. So there are two reasons why the power factor is below 1:
 
-**Asked before (APSC):** APGCL Assistant Manager 2023 Q89 asks the same question, word for word, with the same options.
+1. The current is **late**: it is shifted by the firing angle.
+2. The current has a **bad shape**: it contains harmonics. They heat the wires but bring no power.
 
-**Trap:** option A is only $\cos\alpha$ and option B only the distortion factor; the 230 V and the 10 A are not needed.
+```formula
+$$\text{power factor} = \underbrace{\frac{I_1}{I}}_{\text{shape}} \times \underbrace{\cos\phi_1}_{\text{shift}}$$
+$I_1$ is the r.m.s. value of the 50 Hz part (the fundamental) of the current, $I$ the r.m.s. value of the whole current, $\phi_1$ the lag of the fundamental.
+```
 
-**Answer: (C) 0.78.**
+**Why only the fundamental?** The voltage is a pure 50 Hz sine. A 150 Hz current multiplied by it is as often positive as negative, so its average power is zero.
+
+### The current of this converter
+The DC current is constant, 10 A. In one half cycle one pair of thyristors sends it to the mains as $+10$ A. In the other half the other pair sends it as $-10$ A. So the mains current is a **square wave**, and it starts late by $\alpha = 30°$.
+
+![A square wave, 30 degrees late, and its fundamental](fig:sol-gate2016-s1-q43)
+
+### This question, step by step
+**Shape**
+1. R.m.s. value of a square wave of height 10 A: 10 A.
+2. The fundamental of a square wave of height $I_d$ has the peak $\dfrac{4I_d}{\pi}$ (Fourier). Its r.m.s. value is $\dfrac{4}{\pi\sqrt2}I_d = 0.9I_d = 9$ A.
+3. $\dfrac{I_1}{I} = \dfrac{9}{10} = 0.9$.
+
+**Shift**
+4. The wave is late by the firing angle, so $\phi_1 = \alpha = 30°$. $\cos30° = 0.866$.
+
+**Together**
+5. Power factor $= 0.9 \times 0.866 = 0.78$. Option **(C)**.
+
+**Check by power:** DC voltage $= 0.9 \times 230 \times \cos30° = 179.3$ V. Power $= 179.3 \times 10 = 1793$ W. Mains: $230 \times 10 = 2300$ VA. $\dfrac{1793}{2300} = 0.78$ ✓
+
+### Why not the others
+- **(A) 0.87** is only $\cos30°$: the shape was forgotten. The main trap.
+- **(B) 0.9** is only the shape: the shift was forgotten.
+- **(D) 0.45** is half of 0.9.
+
+```remember
+Single-phase full converter, constant current: power factor $= 0.9\cos\alpha$. The 230 V and 10 A are not needed.
+```
+
+**Asked before (APSC):** APGCL 2023 Q89, word for word.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q43', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -65006,6 +65253,21 @@ which is this question. With a constant dc current the supply current is a squar
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.78', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.45', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate2016-s1-q43', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<line x1="45.0" y1="85.0" x2="355.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,85.0 351.0,82.0 351.0,88.0" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polyline points="45.0,85.0 47.0,83.4 49.0,81.8 51.0,80.3 53.0,78.7 55.0,77.1 57.0,75.6 59.0,74.1 61.0,72.6 63.0,71.2 65.0,69.7 67.0,68.4 69.0,67.0 71.0,65.7 73.0,64.5 75.0,63.3 77.0,62.1 79.0,61.0 81.0,60.0 83.0,59.0 85.0,58.1 87.0,57.2 89.0,56.4 91.0,55.7 93.0,55.0 95.0,54.5 97.0,54.0 99.0,53.5 101.0,53.2 103.0,52.9 105.0,52.7 107.0,52.6 109.0,52.5 111.0,52.5 113.0,52.6 115.0,52.8 117.0,53.1 119.0,53.4 121.0,53.8 123.0,54.3 125.0,54.9 127.0,55.5 129.0,56.2 131.0,57.0 133.0,57.8 135.0,58.7 137.0,59.7 139.0,60.7 141.0,61.8 143.0,62.9 145.0,64.1 147.0,65.4 149.0,66.6 151.0,68.0 153.0,69.3 155.0,70.8 157.0,72.2 159.0,73.7 161.0,75.2 163.0,76.7 165.0,78.2 167.0,79.8 169.0,81.4 171.0,83.0 173.0,84.5 175.0,86.1 177.0,87.7 179.0,89.3 181.0,90.9 183.0,92.4 185.0,94.0 187.0,95.5 189.0,97.0 191.0,98.4 193.0,99.9 195.0,101.2 197.0,102.6 199.0,103.9 201.0,105.2 203.0,106.4 205.0,107.6 207.0,108.7 209.0,109.7 211.0,110.7 213.0,111.7 215.0,112.6 217.0,113.4 219.0,114.1 221.0,114.8 223.0,115.4 225.0,115.9 227.0,116.4 229.0,116.7 231.0,117.0 233.0,117.3 235.0,117.4 237.0,117.5 239.0,117.5 241.0,117.4 243.0,117.2 245.0,117.0 247.0,116.7 249.0,116.3 251.0,115.8 253.0,115.3 255.0,114.7 257.0,114.0 259.0,113.3 261.0,112.4 263.0,111.6 265.0,110.6 267.0,109.6 269.0,108.5 271.0,107.4 273.0,106.2 275.0,105.0 277.0,103.7 279.0,102.4 281.0,101.1 283.0,99.7 285.0,98.2 287.0,96.8 289.0,95.3 291.0,93.7 293.0,92.2 295.0,90.6 297.0,89.1 299.0,87.5 301.0,85.9 303.0,84.3 305.0,82.7 307.0,81.2 309.0,79.6 311.0,78.0 313.0,76.5 315.0,75.0 317.0,73.5 319.0,72.0 321.0,70.5 323.0,69.1 325.0,67.8 327.0,66.5 329.0,65.2 331.0,63.9 333.0,62.8 335.0,61.6 337.0,60.5 339.0,59.5 341.0,58.6 343.0,57.7 345.0,56.9" fill="none" stroke="#8a8f98" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="45.0,131.4 66.4,131.4 66.4,38.6 195.0,38.6 195.0,131.4 323.6,131.4 323.6,38.6 345.0,38.6" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,114.6 47.0,112.0 49.0,109.4 51.0,106.8 53.0,104.0 55.0,101.3 57.0,98.5 59.0,95.7 61.0,92.8 63.0,89.9 65.0,87.1 67.0,84.2 69.0,81.3 71.0,78.4 73.0,75.6 75.0,72.7 77.0,69.9 79.0,67.1 81.0,64.4 83.0,61.7 85.0,59.1 87.0,56.5 89.0,54.0 91.0,51.6 93.0,49.3 95.0,47.0 97.0,44.8 99.0,42.8 101.0,40.8 103.0,38.9 105.0,37.2 107.0,35.5 109.0,34.0 111.0,32.6 113.0,31.3 115.0,30.2 117.0,29.2 119.0,28.3 121.0,27.6 123.0,26.9 125.0,26.5 127.0,26.1 129.0,25.9 131.0,25.9 133.0,26.0 135.0,26.2 137.0,26.6 139.0,27.1 141.0,27.8 143.0,28.5 145.0,29.5 147.0,30.5 149.0,31.7 151.0,33.0 153.0,34.4 155.0,36.0 157.0,37.7 159.0,39.5 161.0,41.4 163.0,43.4 165.0,45.5 167.0,47.6 169.0,49.9 171.0,52.3 173.0,54.7 175.0,57.3 177.0,59.8 179.0,62.5 181.0,65.2 183.0,67.9 185.0,70.7 187.0,73.5 189.0,76.4 191.0,79.2 193.0,82.1 195.0,85.0 197.0,87.9 199.0,90.8 201.0,93.6 203.0,96.5 205.0,99.3 207.0,102.1 209.0,104.8 211.0,107.5 213.0,110.2 215.0,112.7 217.0,115.3 219.0,117.7 221.0,120.1 223.0,122.4 225.0,124.5 227.0,126.6 229.0,128.6 231.0,130.5 233.0,132.3 235.0,134.0 237.0,135.6 239.0,137.0 241.0,138.3 243.0,139.5 245.0,140.5 247.0,141.5 249.0,142.2 251.0,142.9 253.0,143.4 255.0,143.8 257.0,144.0 259.0,144.1 261.0,144.1 263.0,143.9 265.0,143.5 267.0,143.1 269.0,142.4 271.0,141.7 273.0,140.8 275.0,139.8 277.0,138.7 279.0,137.4 281.0,136.0 283.0,134.5 285.0,132.8 287.0,131.1 289.0,129.2 291.0,127.2 293.0,125.2 295.0,123.0 297.0,120.7 299.0,118.4 301.0,116.0 303.0,113.5 305.0,110.9 307.0,108.3 309.0,105.6 311.0,102.9 313.0,100.1 315.0,97.3 317.0,94.4 319.0,91.6 321.0,88.7 323.0,85.8 325.0,82.9 327.0,80.1 329.0,77.2 331.0,74.3 333.0,71.5 335.0,68.7 337.0,66.0 339.0,63.2 341.0,60.6 343.0,58.0 345.0,55.4" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="350.0" y="38.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">10 A</text>
+<text x="71.4" y="99.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">30°</text>
+<text x="75.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">grey: voltage</text>
+<text x="200.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">blue: mains current</text>
+<text x="345.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">red: fundamental</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   tid := NULL; subj := NULL; qid := NULL;
   SELECT id INTO qid FROM question WHERE content_key = 'gate2016-s1-q44';
   IF qid IS NULL THEN

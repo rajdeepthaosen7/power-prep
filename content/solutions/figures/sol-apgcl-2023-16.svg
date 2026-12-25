@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 228">
+<text x="80.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+5 V</text>
+<line x1="80.0" y1="25.0" x2="80.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="80.0,40.0 86.0,43.3 74.0,46.7 86.0,50.0 74.0,53.3 86.0,56.7 74.0,60.0 86.0,63.3 74.0,66.7 86.0,70.0 74.0,73.3 86.0,76.7 80.0,80.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="80.0" y1="80.0" x2="80.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="80.0" cy="100.0" r="4" fill="currentColor"/>
+<rect x="48.0" y="120.0" width="64.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="80.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">transistor</text>
+<line x1="80.0" y1="152.0" x2="80.0" y2="164.0" stroke="currentColor" stroke-width="2"/>
+<line x1="80.0" y1="164.0" x2="80.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><line x1="70.0" y1="170.0" x2="90.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><line x1="74.0" y1="174.0" x2="86.0" y2="174.0" stroke="currentColor" stroke-width="1.6"/><line x1="78.0" y1="178.0" x2="82.0" y2="178.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="80.0" y1="100.0" x2="150.0" y2="100.0" stroke="currentColor" stroke-width="2"/>
+<line x1="150.0" y1="100.0" x2="150.0" y2="126.0" stroke="currentColor" stroke-width="2"/>
+<line x1="138.0" y1="126.0" x2="162.0" y2="126.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="138.0" y1="132.0" x2="162.0" y2="132.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="150.0" y1="132.0" x2="150.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<line x1="150.0" y1="150.0" x2="150.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="140.0" y1="156.0" x2="160.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="144.0" y1="160.0" x2="156.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><line x1="148.0" y1="164.0" x2="152.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="150.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wire</text>
+<text x="105.0" y="195.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">old: resistor on top</text>
+<text x="105.0" y="213.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fills slowly</text>
+<text x="295.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+5 V</text>
+<line x1="295.0" y1="25.0" x2="295.0" y2="40.0" stroke="currentColor" stroke-width="2"/>
+<rect x="263.0" y="40.0" width="64.0" height="34.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="295.0" y="57.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">transistor</text>
+<line x1="295.0" y1="74.0" x2="295.0" y2="82.0" stroke="currentColor" stroke-width="2"/>
+<line x1="295.0" y1="80.0" x2="295.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="295.0" cy="100.0" r="4" fill="currentColor"/>
+<rect x="263.0" y="120.0" width="64.0" height="32.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="295.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">transistor</text>
+<line x1="295.0" y1="152.0" x2="295.0" y2="164.0" stroke="currentColor" stroke-width="2"/>
+<line x1="295.0" y1="164.0" x2="295.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><line x1="285.0" y1="170.0" x2="305.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><line x1="289.0" y1="174.0" x2="301.0" y2="174.0" stroke="currentColor" stroke-width="1.6"/><line x1="293.0" y1="178.0" x2="297.0" y2="178.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="295.0" y1="100.0" x2="365.0" y2="100.0" stroke="currentColor" stroke-width="2"/>
+<line x1="365.0" y1="100.0" x2="365.0" y2="126.0" stroke="currentColor" stroke-width="2"/>
+<line x1="353.0" y1="126.0" x2="377.0" y2="126.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="353.0" y1="132.0" x2="377.0" y2="132.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="365.0" y1="132.0" x2="365.0" y2="150.0" stroke="currentColor" stroke-width="2"/>
+<line x1="365.0" y1="150.0" x2="365.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="355.0" y1="156.0" x2="375.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/><line x1="359.0" y1="160.0" x2="371.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/><line x1="363.0" y1="164.0" x2="367.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="365.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wire</text>
+<text x="320.0" y="195.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">totem pole</text>
+<text x="320.0" y="213.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fills and empties fast</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="50.0" y1="122.8" x2="330.0" y2="122.8" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="332.0,122.8 326.0,119.8 326.0,125.8" fill="currentColor"/>
+<line x1="50.0" y1="160.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<text x="330.0" y="152.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="56.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">i (A)</text>
+<polyline points="50.0,90.0 52.2,83.5 54.5,77.1 56.8,70.9 59.0,64.8 61.2,59.1 63.5,53.6 65.8,48.6 68.0,44.0 70.2,39.9 72.5,36.4 74.8,33.5 77.0,31.2 79.2,29.5 81.5,28.5 83.8,28.1 86.0,28.5 88.2,29.5 90.5,31.2 92.8,33.5 95.0,36.4 97.2,39.9 99.5,44.0 101.8,48.6 104.0,53.6 106.2,59.1 108.5,64.8 110.8,70.9 113.0,77.1 115.3,83.5 117.5,90.0 119.7,96.5 122.0,102.9 124.2,109.1 126.5,115.2 128.8,120.9 131.0,126.4 133.2,131.4 135.5,136.0 137.8,140.1 140.0,143.6 142.2,146.5 144.5,148.8 146.8,150.5 149.0,151.5 151.2,151.9 153.5,151.5 155.8,150.5 158.0,148.8 160.2,146.5 162.5,143.6 164.8,140.1 167.0,136.0 169.2,131.4 171.5,126.4 173.8,120.9 176.0,115.2 178.2,109.1 180.5,102.9 182.8,96.5 185.0,90.0 187.2,83.5 189.5,77.1 191.8,70.9 194.0,64.8 196.2,59.1 198.5,53.6 200.8,48.6 203.0,44.0 205.2,39.9 207.5,36.4 209.8,33.5 212.0,31.2 214.2,29.5 216.5,28.5 218.8,28.1 221.0,28.5 223.2,29.5 225.5,31.2 227.8,33.5 230.0,36.4 232.2,39.9 234.5,44.0 236.8,48.6 239.0,53.6 241.2,59.1 243.5,64.8 245.8,70.9 248.0,77.1 250.3,83.5 252.5,90.0 254.8,96.5 257.0,102.9 259.2,109.1 261.5,115.2 263.8,120.9 266.0,126.4 268.2,131.4 270.5,136.0 272.8,140.1 275.0,143.6 277.2,146.5 279.5,148.8 281.8,150.5 284.0,151.5 286.2,151.9 288.5,151.5 290.8,150.5 293.0,148.8 295.2,146.5 297.5,143.6 299.8,140.1 302.0,136.0 304.2,131.4 306.5,126.4 308.8,120.9 311.0,115.2 313.2,109.1 315.5,102.9 317.8,96.5 320.0,90.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="50.0" y1="90.0" x2="320.0" y2="90.0" stroke="#e5484d" stroke-width="2.2" stroke-dasharray="6 4"/>
+<line x1="50.0" y1="68.1" x2="320.0" y2="68.1" stroke="#1f9d55" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="326.0" y="96.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">PMMC: 3 A</text>
+<text x="326.0" y="63.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">r.m.s.: 5 A</text>
+<text x="43.0" y="90.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">3</text>
+<text x="43.0" y="28.1" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">8.66</text>
+<text x="43.0" y="151.9" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−2.66</text>
+<text x="220.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the part above 3 A equals the part below it</text>
+</svg>

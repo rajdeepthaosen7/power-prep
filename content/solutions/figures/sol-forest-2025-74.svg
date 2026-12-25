@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<path d="M75 26 Q105 26 123 45 Q105 64 75 64 Q88 45 75 26 Z" fill="#2f6bff" fill-opacity="0.15" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="128.0" cy="45.0" r="5.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<line x1="63.0" y1="36.0" x2="80.0" y2="36.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="54.0" x2="80.0" y2="54.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="36.0" x2="63.0" y2="54.0" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="63.0" cy="45.0" r="3" fill="currentColor"/>
+<line x1="35.0" y1="45.0" x2="63.0" y2="45.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="24.0" y="45.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<path d="M75 116 Q105 116 123 135 Q105 154 75 154 Q88 135 75 116 Z" fill="#2f6bff" fill-opacity="0.15" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="128.0" cy="135.0" r="5.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<line x1="63.0" y1="126.0" x2="80.0" y2="126.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="144.0" x2="80.0" y2="144.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="63.0" y1="126.0" x2="63.0" y2="144.0" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="63.0" cy="135.0" r="3" fill="currentColor"/>
+<line x1="35.0" y1="135.0" x2="63.0" y2="135.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="24.0" y="135.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<path d="M205 71 Q235 71 253 90 Q235 109 205 109 Q218 90 205 71 Z" fill="#2f6bff" fill-opacity="0.15" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="258.0" cy="90.0" r="5.0" stroke="#2f6bff" stroke-width="2.2" fill="none"/>
+<line x1="133.0" y1="45.0" x2="170.0" y2="45.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="170.0" y1="45.0" x2="170.0" y2="81.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="170.0" y1="81.0" x2="210.0" y2="81.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="133.0" y1="135.0" x2="170.0" y2="135.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="170.0" y1="135.0" x2="170.0" y2="99.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="170.0" y1="99.0" x2="210.0" y2="99.0" stroke="currentColor" stroke-width="1.8"/>
+<path d="M318 71 Q348 71 366 90 Q348 109 318 109 Q331 90 318 71 Z" fill="#d9822b" fill-opacity="0.15" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="371.0" cy="90.0" r="5.0" stroke="#d9822b" stroke-width="2.2" fill="none"/>
+<line x1="306.0" y1="81.0" x2="323.0" y2="81.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="99.0" x2="323.0" y2="99.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="306.0" y1="81.0" x2="306.0" y2="99.0" stroke="currentColor" stroke-width="1.8"/>
+<circle cx="306.0" cy="90.0" r="3" fill="currentColor"/>
+<line x1="263.0" y1="90.0" x2="306.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="376.0" y1="90.0" x2="398.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/>
+<text x="412.0" y="90.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Q</text>
+<text x="153.0" y="30.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">not A</text>
+<text x="153.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">not B</text>
+<text x="284.0" y="74.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A·B</text>
+<text x="342.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">inverter</text>
+<text x="230.0" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">NOR</text>
+<text x="220.0" y="182.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">NOT, NOT, then AND, then NOT = NAND</text>
+</svg>

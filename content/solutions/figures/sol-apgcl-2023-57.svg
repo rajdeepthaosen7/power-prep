@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="60.0" y1="102.0" x2="255.0" y2="102.0" stroke="currentColor" stroke-width="1.2"/><polygon points="262.0,102.0 255.0,105.2 255.0,98.8" fill="currentColor"/>
+<line x1="183.9" y1="182.0" x2="183.9" y2="19.0" stroke="currentColor" stroke-width="1.2"/><polygon points="183.9,12.0 187.1,19.0 180.8,19.0" fill="currentColor"/>
+<text x="266.0" y="102.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="191.9" y="14.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="176.9" y1="35.7" x2="190.9" y2="49.7" stroke="#d9822b" stroke-width="2.4"/><line x1="176.9" y1="49.7" x2="190.9" y2="35.7" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="176.9" y1="154.3" x2="190.9" y2="168.3" stroke="#d9822b" stroke-width="2.4"/><line x1="176.9" y1="168.3" x2="190.9" y2="154.3" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="145.9" y1="95.0" x2="159.9" y2="109.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="145.9" y1="109.0" x2="159.9" y2="95.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="197.9" y="42.7" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">+j2</text>
+<text x="197.9" y="161.3" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">−j2</text>
+<text x="152.9" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−0.75</text>
+<text x="290.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">this pair swings</text>
+<text x="290.0" y="87.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">for ever at 2 rad/s</text>
+<text x="290.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">this one dies out</text>
+</svg>

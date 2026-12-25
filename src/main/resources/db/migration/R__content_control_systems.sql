@@ -17673,19 +17673,99 @@ $0.1 \times 10\% = 1\%$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Negative feedback in a closed-loop control system does not', 'Negative feedback in a closed-loop control system does not
-', '**Idea used:** effects of negative feedback (see *Effects of feedback → What negative feedback buys*). It reduces gain (A), improves disturbance rejection (C), reduces sensitivity (D) and **increases** bandwidth. So it does **not** reduce bandwidth.
+', '**Answer: (B) reduce bandwidth.** Negative feedback **increases** the bandwidth.
 
-**Asked before:** GATE EC 2015 (Set 1).
+### The idea
+In **negative feedback** we measure the output, compare it with what we wanted, and let the system act only on the **difference**. Think of filling a bucket with your eye on the water level.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+Let the forward gain be $G$ and the feedback gain be $H$:
+
+```formula
+$$\text{closed loop gain} = \frac{G}{1 + GH}$$
+```
+
+Everything in this question follows from the number $1 + GH$, which is bigger than 1.
+
+### Take the options one by one
+**(A) Overall gain: reduced.** $G$ is divided by $1 + GH$. If $G = 100$ and $H = 0.1$, the gain falls from 100 to $\dfrac{100}{1 + 10} = 9.1$. This is the price we pay.
+
+**(D) Sensitivity to parameter variation: reduced.** Suppose $G$ falls from 100 to 80 because a part gets old, a change of 20%. The closed loop gain becomes $\dfrac{80}{1 + 8} = 8.9$. It fell by only about 2%. The loop hides the change.
+
+**(C) Disturbance rejection: improved.** If something from outside pushes the output, the feedback sees the change and corrects it. The effect is again divided by $1 + GH$.
+
+**(B) Bandwidth: increased, not reduced.** Let us see why.
+
+### Why bandwidth grows
+**Bandwidth** is the range of frequencies that the system can follow. It ends where the gain falls to 0.707 of its low-frequency value.
+
+Take $G = \dfrac{10}{s + 1}$. It follows signals up to 1 rad/s. Now close a loop with $H = 1$:
+
+$$\frac{G}{1 + G} = \frac{10}{s + 1 + 10} = \frac{10}{s + 11}$$
+
+The pole moved from $-1$ to $-11$. So the bandwidth grew from 1 rad/s to **11 rad/s**.
+
+![The closed loop has less gain but follows much higher frequencies](fig:sol-aegcl-2023-46)
+
+And the DC gain fell from 10 to $\dfrac{10}{11} = 0.91$, also 11 times. So we **exchange gain for speed**: gain × bandwidth stays the same.
+
+The question asks what negative feedback does **not** do. It does not reduce bandwidth. Option **(B)**.
+
+### Watch the word "not"
+Three options are true effects. The answer is the false one. In a hurry one marks (A), (C) or (D) because they look right. Circle the word "not" first.
+
+```remember
+Negative feedback: gain **down**; sensitivity, distortion and disturbance **down**; bandwidth and speed **up**. (It may also make a loop unstable if the gain is too high.)
+```
+
+**Asked before:** GATE EC 2015.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-46', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Negative feedback in a closed-loop control system does not'), stem_md = 'Negative feedback in a closed-loop control system does not
-', solution_md = '**Idea used:** effects of negative feedback (see *Effects of feedback → What negative feedback buys*). It reduces gain (A), improves disturbance rejection (C), reduces sensitivity (D) and **increases** bandwidth. So it does **not** reduce bandwidth.
+', solution_md = '**Answer: (B) reduce bandwidth.** Negative feedback **increases** the bandwidth.
 
-**Asked before:** GATE EC 2015 (Set 1).
+### The idea
+In **negative feedback** we measure the output, compare it with what we wanted, and let the system act only on the **difference**. Think of filling a bucket with your eye on the water level.
 
-**Answer: (B).** *(Our solution; APSC key not yet in the dump.)*
+Let the forward gain be $G$ and the feedback gain be $H$:
+
+```formula
+$$\text{closed loop gain} = \frac{G}{1 + GH}$$
+```
+
+Everything in this question follows from the number $1 + GH$, which is bigger than 1.
+
+### Take the options one by one
+**(A) Overall gain: reduced.** $G$ is divided by $1 + GH$. If $G = 100$ and $H = 0.1$, the gain falls from 100 to $\dfrac{100}{1 + 10} = 9.1$. This is the price we pay.
+
+**(D) Sensitivity to parameter variation: reduced.** Suppose $G$ falls from 100 to 80 because a part gets old, a change of 20%. The closed loop gain becomes $\dfrac{80}{1 + 8} = 8.9$. It fell by only about 2%. The loop hides the change.
+
+**(C) Disturbance rejection: improved.** If something from outside pushes the output, the feedback sees the change and corrects it. The effect is again divided by $1 + GH$.
+
+**(B) Bandwidth: increased, not reduced.** Let us see why.
+
+### Why bandwidth grows
+**Bandwidth** is the range of frequencies that the system can follow. It ends where the gain falls to 0.707 of its low-frequency value.
+
+Take $G = \dfrac{10}{s + 1}$. It follows signals up to 1 rad/s. Now close a loop with $H = 1$:
+
+$$\frac{G}{1 + G} = \frac{10}{s + 1 + 10} = \frac{10}{s + 11}$$
+
+The pole moved from $-1$ to $-11$. So the bandwidth grew from 1 rad/s to **11 rad/s**.
+
+![The closed loop has less gain but follows much higher frequencies](fig:sol-aegcl-2023-46)
+
+And the DC gain fell from 10 to $\dfrac{10}{11} = 0.91$, also 11 times. So we **exchange gain for speed**: gain × bandwidth stays the same.
+
+The question asks what negative feedback does **not** do. It does not reduce bandwidth. Option **(B)**.
+
+### Watch the word "not"
+Three options are true effects. The answer is the false one. In a hurry one marks (A), (C) or (D) because they look right. Circle the word "not" first.
+
+```remember
+Negative feedback: gain **down**; sensitivity, distortion and disturbance **down**; bandwidth and speed **up**. (It may also make a loop unstable if the gain is too high.)
+```
+
+**Asked before:** GATE EC 2015.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-46', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '46', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17696,6 +17776,29 @@ $0.1 \times 10\% = 1\%$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'improve disturbance rejection', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reduce sensitivity to parameter variation', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-46', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 245">
+<text x="345.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Bandwidth: where the gain falls to 0.707 of its DC value</text>
+<line x1="60.0" y1="210.0" x2="610.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="612.0,210.0 606.0,207.0 606.0,213.0" fill="currentColor"/>
+<line x1="60.0" y1="210.0" x2="60.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,30.0 57.0,36.0 63.0,36.0" fill="currentColor"/>
+<text x="66.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">gain ÷ DC gain</text>
+<text x="618.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω (rad/s)</text>
+<line x1="60.0" y1="100.7" x2="600.0" y2="100.7" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="54.0" y="100.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.707</text>
+<text x="54.0" y="55.5" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="60.0,55.5 61.8,56.0 63.6,57.6 65.4,60.1 67.2,63.4 69.0,67.3 70.8,71.8 72.6,76.5 74.4,81.4 76.2,86.4 78.0,91.3 79.8,96.1 81.6,100.7 83.4,105.2 85.2,109.4 87.0,113.5 88.8,117.3 90.6,120.9 92.4,124.3 94.2,127.5 96.0,130.5 97.8,133.3 99.6,136.0 101.4,138.5 103.2,140.9 105.0,143.1 106.8,145.2 108.6,147.2 110.4,149.1 112.2,150.9 114.0,152.6 115.8,154.2 117.6,155.7 119.4,157.2 121.2,158.6 123.0,159.9 124.8,161.1 126.6,162.3 128.4,163.5 130.2,164.6 132.0,165.6 133.8,166.6 135.6,167.5 137.4,168.5 139.2,169.3 141.0,170.2 142.8,171.0 144.6,171.8 146.4,172.5 148.2,173.2 150.0,173.9 151.8,174.6 153.6,175.2 155.4,175.9 157.2,176.5 159.0,177.1 160.8,177.6 162.6,178.2 164.4,178.7 166.2,179.2 168.0,179.7 169.8,180.2 171.6,180.6 173.4,181.1 175.2,181.5 177.0,181.9 178.8,182.4 180.6,182.8 182.4,183.1 184.2,183.5 186.0,183.9 187.8,184.2 189.6,184.6 191.4,184.9 193.2,185.3 195.0,185.6 196.8,185.9 198.6,186.2 200.4,186.5 202.2,186.8 204.0,187.1 205.8,187.4 207.6,187.6 209.4,187.9 211.2,188.1 213.0,188.4 214.8,188.6 216.6,188.9 218.4,189.1 220.2,189.3 222.0,189.6 223.8,189.8 225.6,190.0 227.4,190.2 229.2,190.4 231.0,190.6 232.8,190.8 234.6,191.0 236.4,191.2 238.2,191.4 240.0,191.6 241.8,191.8 243.6,191.9 245.4,192.1 247.2,192.3 249.0,192.5 250.8,192.6 252.6,192.8 254.4,192.9 256.2,193.1 258.0,193.2 259.8,193.4 261.6,193.5 263.4,193.7 265.2,193.8 267.0,194.0 268.8,194.1 270.6,194.2 272.4,194.4 274.2,194.5 276.0,194.6 277.8,194.7 279.6,194.9 281.4,195.0 283.2,195.1 285.0,195.2 286.8,195.3 288.6,195.5 290.4,195.6 292.2,195.7 294.0,195.8 295.8,195.9 297.6,196.0 299.4,196.1 301.2,196.2 303.0,196.3 304.8,196.4 306.6,196.5 308.4,196.6 310.2,196.7 312.0,196.8 313.8,196.9 315.6,197.0 317.4,197.1 319.2,197.2 321.0,197.3 322.8,197.3 324.6,197.4 326.4,197.5 328.2,197.6 330.0,197.7 331.8,197.8 333.6,197.8 335.4,197.9 337.2,198.0 339.0,198.1 340.8,198.1 342.6,198.2 344.4,198.3 346.2,198.4 348.0,198.4 349.8,198.5 351.6,198.6 353.4,198.7 355.2,198.7 357.0,198.8 358.8,198.9 360.6,198.9 362.4,199.0 364.2,199.1 366.0,199.1 367.8,199.2 369.6,199.2 371.4,199.3 373.2,199.4 375.0,199.4 376.8,199.5 378.6,199.5 380.4,199.6 382.2,199.7 384.0,199.7 385.8,199.8 387.6,199.8 389.4,199.9 391.2,199.9 393.0,200.0 394.8,200.1 396.6,200.1 398.4,200.2 400.2,200.2 402.0,200.3 403.8,200.3 405.6,200.4 407.4,200.4 409.2,200.5 411.0,200.5 412.8,200.6 414.6,200.6 416.4,200.7 418.2,200.7 420.0,200.7 421.8,200.8 423.6,200.8 425.4,200.9 427.2,200.9 429.0,201.0 430.8,201.0 432.6,201.1 434.4,201.1 436.2,201.1 438.0,201.2 439.8,201.2 441.6,201.3 443.4,201.3 445.2,201.3 447.0,201.4 448.8,201.4 450.6,201.5 452.4,201.5 454.2,201.5 456.0,201.6 457.8,201.6 459.6,201.7 461.4,201.7 463.2,201.7 465.0,201.8 466.8,201.8 468.6,201.8 470.4,201.9 472.2,201.9 474.0,201.9 475.8,202.0 477.6,202.0 479.4,202.1 481.2,202.1 483.0,202.1 484.8,202.2 486.6,202.2 488.4,202.2 490.2,202.3 492.0,202.3 493.8,202.3 495.6,202.3 497.4,202.4 499.2,202.4 501.0,202.4 502.8,202.5 504.6,202.5 506.4,202.5 508.2,202.6 510.0,202.6 511.8,202.6 513.6,202.6 515.4,202.7 517.2,202.7 519.0,202.7 520.8,202.8 522.6,202.8 524.4,202.8 526.2,202.8 528.0,202.9 529.8,202.9 531.6,202.9 533.4,203.0 535.2,203.0 537.0,203.0 538.8,203.0 540.6,203.1 542.4,203.1 544.2,203.1 546.0,203.1 547.8,203.2 549.6,203.2 551.4,203.2 553.2,203.2 555.0,203.3 556.8,203.3 558.6,203.3 560.4,203.3 562.2,203.4 564.0,203.4 565.8,203.4 567.6,203.4 569.4,203.5 571.2,203.5 573.0,203.5 574.8,203.5 576.6,203.5 578.4,203.6 580.2,203.6 582.0,203.6 583.8,203.6 585.6,203.7 587.4,203.7 589.2,203.7 591.0,203.7 592.8,203.7 594.6,203.8 596.4,203.8 598.2,203.8 600.0,203.8" fill="none" stroke="#8a8f98" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="60.0,55.5 61.8,55.5 63.6,55.5 65.4,55.5 67.2,55.5 69.0,55.6 70.8,55.6 72.6,55.7 74.4,55.7 76.2,55.8 78.0,55.9 79.8,56.0 81.6,56.1 83.4,56.2 85.2,56.3 87.0,56.4 88.8,56.6 90.6,56.7 92.4,56.9 94.2,57.0 96.0,57.2 97.8,57.4 99.6,57.6 101.4,57.7 103.2,57.9 105.0,58.2 106.8,58.4 108.6,58.6 110.4,58.8 112.2,59.1 114.0,59.3 115.8,59.5 117.6,59.8 119.4,60.1 121.2,60.3 123.0,60.6 124.8,60.9 126.6,61.2 128.4,61.5 130.2,61.8 132.0,62.1 133.8,62.4 135.6,62.7 137.4,63.1 139.2,63.4 141.0,63.7 142.8,64.1 144.6,64.4 146.4,64.8 148.2,65.1 150.0,65.5 151.8,65.8 153.6,66.2 155.4,66.6 157.2,67.0 159.0,67.3 160.8,67.7 162.6,68.1 164.4,68.5 166.2,68.9 168.0,69.3 169.8,69.7 171.6,70.1 173.4,70.5 175.2,70.9 177.0,71.4 178.8,71.8 180.6,72.2 182.4,72.6 184.2,73.0 186.0,73.5 187.8,73.9 189.6,74.3 191.4,74.8 193.2,75.2 195.0,75.6 196.8,76.1 198.6,76.5 200.4,76.9 202.2,77.4 204.0,77.8 205.8,78.3 207.6,78.7 209.4,79.2 211.2,79.6 213.0,80.1 214.8,80.5 216.6,81.0 218.4,81.4 220.2,81.9 222.0,82.3 223.8,82.8 225.6,83.2 227.4,83.7 229.2,84.1 231.0,84.6 232.8,85.0 234.6,85.5 236.4,85.9 238.2,86.4 240.0,86.8 241.8,87.3 243.6,87.7 245.4,88.2 247.2,88.6 249.0,89.1 250.8,89.5 252.6,89.9 254.4,90.4 256.2,90.8 258.0,91.3 259.8,91.7 261.6,92.2 263.4,92.6 265.2,93.0 267.0,93.5 268.8,93.9 270.6,94.3 272.4,94.8 274.2,95.2 276.0,95.6 277.8,96.1 279.6,96.5 281.4,96.9 283.2,97.4 285.0,97.8 286.8,98.2 288.6,98.6 290.4,99.1 292.2,99.5 294.0,99.9 295.8,100.3 297.6,100.7 299.4,101.1 301.2,101.5 303.0,102.0 304.8,102.4 306.6,102.8 308.4,103.2 310.2,103.6 312.0,104.0 313.8,104.4 315.6,104.8 317.4,105.2 319.2,105.6 321.0,106.0 322.8,106.4 324.6,106.7 326.4,107.1 328.2,107.5 330.0,107.9 331.8,108.3 333.6,108.7 335.4,109.0 337.2,109.4 339.0,109.8 340.8,110.2 342.6,110.5 344.4,110.9 346.2,111.3 348.0,111.6 349.8,112.0 351.6,112.4 353.4,112.7 355.2,113.1 357.0,113.5 358.8,113.8 360.6,114.2 362.4,114.5 364.2,114.9 366.0,115.2 367.8,115.6 369.6,115.9 371.4,116.3 373.2,116.6 375.0,116.9 376.8,117.3 378.6,117.6 380.4,117.9 382.2,118.3 384.0,118.6 385.8,118.9 387.6,119.3 389.4,119.6 391.2,119.9 393.0,120.2 394.8,120.6 396.6,120.9 398.4,121.2 400.2,121.5 402.0,121.8 403.8,122.1 405.6,122.4 407.4,122.8 409.2,123.1 411.0,123.4 412.8,123.7 414.6,124.0 416.4,124.3 418.2,124.6 420.0,124.9 421.8,125.2 423.6,125.5 425.4,125.8 427.2,126.0 429.0,126.3 430.8,126.6 432.6,126.9 434.4,127.2 436.2,127.5 438.0,127.8 439.8,128.0 441.6,128.3 443.4,128.6 445.2,128.9 447.0,129.1 448.8,129.4 450.6,129.7 452.4,130.0 454.2,130.2 456.0,130.5 457.8,130.8 459.6,131.0 461.4,131.3 463.2,131.5 465.0,131.8 466.8,132.1 468.6,132.3 470.4,132.6 472.2,132.8 474.0,133.1 475.8,133.3 477.6,133.6 479.4,133.8 481.2,134.1 483.0,134.3 484.8,134.6 486.6,134.8 488.4,135.0 490.2,135.3 492.0,135.5 493.8,135.8 495.6,136.0 497.4,136.2 499.2,136.5 501.0,136.7 502.8,136.9 504.6,137.2 506.4,137.4 508.2,137.6 510.0,137.8 511.8,138.1 513.6,138.3 515.4,138.5 517.2,138.7 519.0,139.0 520.8,139.2 522.6,139.4 524.4,139.6 526.2,139.8 528.0,140.0 529.8,140.3 531.6,140.5 533.4,140.7 535.2,140.9 537.0,141.1 538.8,141.3 540.6,141.5 542.4,141.7 544.2,141.9 546.0,142.1 547.8,142.3 549.6,142.5 551.4,142.7 553.2,142.9 555.0,143.1 556.8,143.3 558.6,143.5 560.4,143.7 562.2,143.9 564.0,144.1 565.8,144.3 567.6,144.5 569.4,144.7 571.2,144.9 573.0,145.0 574.8,145.2 576.6,145.4 578.4,145.6 580.2,145.8 582.0,146.0 583.8,146.2 585.6,146.3 587.4,146.5 589.2,146.7 591.0,146.9 592.8,147.1 594.6,147.2 596.4,147.4 598.2,147.6 600.0,147.8" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="81.6" y1="100.7" x2="81.6" y2="210.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="81.6" cy="100.7" r="4" fill="#8a8f98"/>
+<text x="81.6" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">1</text>
+<line x1="297.6" y1="100.7" x2="297.6" y2="210.0" stroke="#2f6bff" stroke-width="1.2" stroke-dasharray="3 3"/>
+<circle cx="297.6" cy="100.7" r="4" fill="#2f6bff"/>
+<text x="297.6" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">11</text>
+<text x="146.4" y="148.2" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">open loop 10/(s + 1): bandwidth 1 rad/s</text>
+<text x="330.0" y="77.1" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">closed loop 10/(s + 11): bandwidth 11 rad/s</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-feedback-effects');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -17945,27 +18048,129 @@ The inflow is the current source. Tank 1 stores liquid: A (to ground). The conne
     VALUES (subj, tid, 'NUMERICAL', 'Consider the signal flow graph shown in the given figure. The $C(s)/R(s)$ will be', 'Consider the signal flow graph shown in the given figure. The $C(s)/R(s)$ will be
 
 ![Forward path: R(s), gain 1, gain 1, G1, G2, G3, gain 1, C(s). Feedback branches: -H1 from the node after G2 back to the node before G1; -H2 from the node after G3 back to the node between G1 and G2; -1 from the node after G3 back to the node after the first unit gain.](fig:q-aephe2024-40)
-', '**Idea:** Mason''s formula. With one forward path that touches every loop, $T = \dfrac{P_1}{1 - (\text{sum of loop gains})}$.
+', '**Answer: (B) $\dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3}$.**
 
-**Steps:**
-1. Forward path: $P_1 = G_1G_2G_3$.
-2. Loops: $-G_1G_2H_1$, $-G_2G_3H_2$ and $-G_1G_2G_3$ (the $-1$ branch). They all share $G_2$, so no two loops are apart; $\Delta_1 = 1$.
-3. $\Delta = 1 - (-G_1G_2H_1 - G_2G_3H_2 - G_1G_2G_3) = 1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3$ **(B)**.
+### The idea
+A **signal flow graph** is a road map for signals. Each dot (**node**) is a signal. Each arrow (**branch**) carries the signal to the next node and multiplies it by the number written on it, its **gain**.
 
-**Trap:** (C) forgets that the minus signs are part of the loop gains.
+We want one number for the whole map: output ÷ input. **Mason''s formula** gives it by only looking at the map.
+
+Three words are needed:
+
+- **Forward path:** a way from input to output that passes no node twice. Its gain $P$ is the product of all its branches.
+- **Loop:** a way that comes back to where it started, passing no other node twice. Its gain $L$ is the product of its branches, **with their signs**.
+- **Touching:** a loop and a path (or two loops) touch if they share a node.
+
+```formula
+$$\frac{C}{R} = \frac{\sum P_k\Delta_k}{\Delta}$$
+
+$\Delta = 1$ − (sum of all loop gains) + (products of pairs of loops that do **not** touch) − ...
+
+$\Delta_k$ is $\Delta$ made only from the loops that do **not** touch path $k$.
+```
+
+**Why does a loop go to the bottom?** Take one amplifier $G$ whose output comes back through a gain $L/G$. The signal goes round and round: $G(1 + L + L^2 + L^3 + \dots)$. This sum is $\dfrac{G}{1 - L}$. So each loop puts "$1 - L$" below the line.
+
+### This question, step by step
+**Forward paths.** There is only one: $1 \to 1 \to G_1 \to G_2 \to G_3 \to 1$.
+
+$$P_1 = G_1G_2G_3$$
+
+**Loops.** Follow each backward arrow and close the circle.
+
+![The three loops, each with its gain](fig:sol-aephe-2024-40)
+
+1. Arrow $-H_1$ comes back over $G_1$ and $G_2$: $L_1 = -G_1G_2H_1$.
+2. Arrow $-H_2$ comes back over $G_2$ and $G_3$: $L_2 = -G_2G_3H_2$.
+3. Arrow $-1$ comes back over $G_1$, $G_2$ and $G_3$: $L_3 = -G_1G_2G_3$.
+
+**Do any two loops stand apart?** All three contain the branch $G_2$. So every pair touches, and there are no products of pairs.
+
+**The bottom:**
+
+$$\Delta = 1 - (L_1 + L_2 + L_3)$$
+
+$$\Delta = 1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3$$
+
+**The top:** the forward path touches all loops, so $\Delta_1 = 1$.
+
+$$\frac{C}{R} = \frac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3}$$
+
+Option **(B)**.
+
+### Why not the others
+- **(C)** has minus signs everywhere. It uses "1 minus the loops" but forgets that the loop gains are **already negative**. Minus times minus gives plus. This is the trap.
+- **(A)** has one minus sign for the $H_1$ loop only. But $-H_1$, $-H_2$ and $-1$ all have the same sign, so all three terms must look alike.
+
+**Quick check:** put $H_1 = H_2 = 0$. Only the unity feedback is left, and the answer must be $\dfrac{G}{1 + G}$ with $G = G_1G_2G_3$. (B) gives that. (C) does not.
+
+```remember
+Negative feedback loops make **plus** signs below the line. First find the loops, then ask "do any two stand apart?"
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-40', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider the signal flow graph shown in the given figure. The $C(s)/R(s)$ will be'), stem_md = 'Consider the signal flow graph shown in the given figure. The $C(s)/R(s)$ will be
 
 ![Forward path: R(s), gain 1, gain 1, G1, G2, G3, gain 1, C(s). Feedback branches: -H1 from the node after G2 back to the node before G1; -H2 from the node after G3 back to the node between G1 and G2; -1 from the node after G3 back to the node after the first unit gain.](fig:q-aephe2024-40)
-', solution_md = '**Idea:** Mason''s formula. With one forward path that touches every loop, $T = \dfrac{P_1}{1 - (\text{sum of loop gains})}$.
+', solution_md = '**Answer: (B) $\dfrac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3}$.**
 
-**Steps:**
-1. Forward path: $P_1 = G_1G_2G_3$.
-2. Loops: $-G_1G_2H_1$, $-G_2G_3H_2$ and $-G_1G_2G_3$ (the $-1$ branch). They all share $G_2$, so no two loops are apart; $\Delta_1 = 1$.
-3. $\Delta = 1 - (-G_1G_2H_1 - G_2G_3H_2 - G_1G_2G_3) = 1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3$ **(B)**.
+### The idea
+A **signal flow graph** is a road map for signals. Each dot (**node**) is a signal. Each arrow (**branch**) carries the signal to the next node and multiplies it by the number written on it, its **gain**.
 
-**Trap:** (C) forgets that the minus signs are part of the loop gains.
+We want one number for the whole map: output ÷ input. **Mason''s formula** gives it by only looking at the map.
+
+Three words are needed:
+
+- **Forward path:** a way from input to output that passes no node twice. Its gain $P$ is the product of all its branches.
+- **Loop:** a way that comes back to where it started, passing no other node twice. Its gain $L$ is the product of its branches, **with their signs**.
+- **Touching:** a loop and a path (or two loops) touch if they share a node.
+
+```formula
+$$\frac{C}{R} = \frac{\sum P_k\Delta_k}{\Delta}$$
+
+$\Delta = 1$ − (sum of all loop gains) + (products of pairs of loops that do **not** touch) − ...
+
+$\Delta_k$ is $\Delta$ made only from the loops that do **not** touch path $k$.
+```
+
+**Why does a loop go to the bottom?** Take one amplifier $G$ whose output comes back through a gain $L/G$. The signal goes round and round: $G(1 + L + L^2 + L^3 + \dots)$. This sum is $\dfrac{G}{1 - L}$. So each loop puts "$1 - L$" below the line.
+
+### This question, step by step
+**Forward paths.** There is only one: $1 \to 1 \to G_1 \to G_2 \to G_3 \to 1$.
+
+$$P_1 = G_1G_2G_3$$
+
+**Loops.** Follow each backward arrow and close the circle.
+
+![The three loops, each with its gain](fig:sol-aephe-2024-40)
+
+1. Arrow $-H_1$ comes back over $G_1$ and $G_2$: $L_1 = -G_1G_2H_1$.
+2. Arrow $-H_2$ comes back over $G_2$ and $G_3$: $L_2 = -G_2G_3H_2$.
+3. Arrow $-1$ comes back over $G_1$, $G_2$ and $G_3$: $L_3 = -G_1G_2G_3$.
+
+**Do any two loops stand apart?** All three contain the branch $G_2$. So every pair touches, and there are no products of pairs.
+
+**The bottom:**
+
+$$\Delta = 1 - (L_1 + L_2 + L_3)$$
+
+$$\Delta = 1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3$$
+
+**The top:** the forward path touches all loops, so $\Delta_1 = 1$.
+
+$$\frac{C}{R} = \frac{G_1G_2G_3}{1 + G_1G_2H_1 + G_2G_3H_2 + G_1G_2G_3}$$
+
+Option **(B)**.
+
+### Why not the others
+- **(C)** has minus signs everywhere. It uses "1 minus the loops" but forgets that the loop gains are **already negative**. Minus times minus gives plus. This is the trap.
+- **(A)** has one minus sign for the $H_1$ loop only. But $-H_1$, $-H_2$ and $-1$ all have the same sign, so all three terms must look alike.
+
+**Quick check:** put $H_1 = H_2 = 0$. Only the unity feedback is left, and the answer must be $\dfrac{G}{1 + G}$ with $G = G_1G_2G_3$. (B) gives that. (C) does not.
+
+```remember
+Negative feedback loops make **plus** signs below the line. First find the loops, then ask "do any two stand apart?"
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-40', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '40', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18015,6 +18220,49 @@ The inflow is the current source. Tank 1 stores liquid: A (to ground). The conne
 <text x="250.0" y="210.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-40', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 270">
+<line x1="40.0" y1="100.0" x2="100.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="100.0" y1="100.0" x2="160.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="160.0" y1="100.0" x2="220.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="220.0" y1="100.0" x2="280.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="280.0" y1="100.0" x2="340.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="340.0" y1="100.0" x2="400.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="60.0" y1="100.0" x2="70.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/><polygon points="78.0,100.0 70.0,103.6 70.0,96.4" fill="currentColor"/>
+<line x1="120.0" y1="100.0" x2="130.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/><polygon points="138.0,100.0 130.0,103.6 130.0,96.4" fill="currentColor"/>
+<line x1="180.0" y1="100.0" x2="190.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/><polygon points="198.0,100.0 190.0,103.6 190.0,96.4" fill="currentColor"/>
+<line x1="240.0" y1="100.0" x2="250.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/><polygon points="258.0,100.0 250.0,103.6 250.0,96.4" fill="currentColor"/>
+<line x1="300.0" y1="100.0" x2="310.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/><polygon points="318.0,100.0 310.0,103.6 310.0,96.4" fill="currentColor"/>
+<line x1="360.0" y1="100.0" x2="370.0" y2="100.0" stroke="currentColor" stroke-width="1.8"/><polygon points="378.0,100.0 370.0,103.6 370.0,96.4" fill="currentColor"/>
+<text x="70.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1</text>
+<text x="130.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1</text>
+<text x="190.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₁</text>
+<text x="250.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₂</text>
+<text x="310.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">G₃</text>
+<text x="370.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">1</text>
+<path d="M 280 105 C 280 160, 160 160, 160 105" stroke="#2f6bff" stroke-width="2.6" fill="none"/>
+<line x1="228.0" y1="146.2" x2="223.0" y2="146.2" stroke="#2f6bff" stroke-width="2.6"/><polygon points="214.0,146.2 223.0,142.1 223.0,150.2" fill="#2f6bff"/>
+<text x="220.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−H₁</text>
+<path d="M 340 95 C 340 22, 220 22, 220 95" stroke="#d9822b" stroke-width="2.6" fill="none"/>
+<line x1="288.0" y1="39.9" x2="283.0" y2="39.9" stroke="#d9822b" stroke-width="2.6"/><polygon points="274.0,39.9 283.0,35.9 283.0,44.0" fill="#d9822b"/>
+<text x="280.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">−H₂</text>
+<path d="M 340 105 C 340 218, 100 218, 100 105" stroke="#8e4ec6" stroke-width="2.6" fill="none"/>
+<line x1="228.0" y1="190.9" x2="223.0" y2="190.9" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="214.0,190.9 223.0,186.8 223.0,194.9" fill="#8e4ec6"/>
+<text x="220.0" y="208.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">−1</text>
+<circle cx="40.0" cy="100.0" r="4.5" fill="currentColor"/>
+<circle cx="100.0" cy="100.0" r="4.5" fill="currentColor"/>
+<circle cx="160.0" cy="100.0" r="4.5" fill="currentColor"/>
+<circle cx="220.0" cy="100.0" r="4.5" fill="currentColor"/>
+<circle cx="280.0" cy="100.0" r="4.5" fill="currentColor"/>
+<circle cx="340.0" cy="100.0" r="4.5" fill="currentColor"/>
+<circle cx="400.0" cy="100.0" r="4.5" fill="currentColor"/>
+<text x="24.0" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="418.0" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">C</text>
+<text x="70.0" y="236.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">L₁ = −G₁G₂H₁</text>
+<text x="215.0" y="236.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">L₂ = −G₂G₃H₂</text>
+<text x="360.0" y="236.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">L₃ = −G₁G₂G₃</text>
+<text x="220.0" y="259.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">all three use G₂, so they all touch</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-signal-flow-graphs');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -20105,11 +20353,49 @@ The closed-loop system is
 $$T(s) = \frac{10}{s + 5}$$
 
 The time constant of the system is
-', '**Idea:** write it as $\dfrac{K}{1 + sT}$; $T$ is the time constant.
+', '**Answer: (A) 0.2 sec.**
 
-**Steps:** $\dfrac{10}{s + 5} = \dfrac{2}{1 + 0.2s}$. So $T = 0.2$ s **(A)** (and the DC gain is 2).
+### The idea
+A **first-order** system has one pole. When you apply a step, its output rises quickly at first, then more and more slowly, like a cup of hot tea cooling. One number tells how fast: the **time constant** $T$.
 
-**Trap:** the pole is at $s = -5$; the time constant is $1/5$, not 5.
+$T$ is the time in which the output covers **63.2%** of its way.
+
+![First-order step response](fig:sol-apdcl-2023-90)
+
+### Where the standard form comes from
+The step response of a first-order system is
+
+$$c(t) = K\left(1 - e^{-t/T}\right)$$
+
+and its transfer function is
+
+```formula
+$$\frac{K}{1 + sT}$$
+$K$ is the DC gain (the final value for a unit step), $T$ the time constant.
+```
+
+At $t = T$ the missing part is $e^{-1} = 0.368$, so 63.2% is reached.
+
+Look at the form carefully: the constant term in the bottom is **1**. Our transfer function has 5 there. So we must first make it 1.
+
+### This question, step by step
+1. $T(s) = \dfrac{10}{s + 5}$.
+2. Take 5 out of the bottom: $s + 5 = 5\left(1 + \dfrac s5\right)$.
+3. $T(s) = \dfrac{10}{5\,(1 + s/5)} = \dfrac{2}{1 + 0.2s}$.
+4. Compare: $K = 2$ and time constant $= 0.2$ s. Option **(A)**.
+
+**The short way:** the pole is at $s = -5$. The time constant is one over the size of the pole: $\dfrac15 = 0.2$ s.
+
+This makes sense: a pole **far** from the origin means a fast system, so a **small** time constant.
+
+### Why not the others
+- **(C) 5 sec** reads the 5 directly. But 5 is the pole, in "per second", not a time. This is the trap.
+- **(B) 2 sec** is the DC gain $\dfrac{10}{5}$. It has nothing to do with speed.
+- **(D) 10 sec** is the number on top. It only changes the height.
+
+```remember
+Time constant = 1 ÷ (distance of the pole from the origin). It settles in about $4T$, here 0.8 s.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-90', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a first-order system is $$T(s) = \frac{10}{s + 5}$$ The time constant of the system is'), stem_md = 'The transfer function of a first-order system is
@@ -20117,11 +20403,49 @@ The time constant of the system is
 $$T(s) = \frac{10}{s + 5}$$
 
 The time constant of the system is
-', solution_md = '**Idea:** write it as $\dfrac{K}{1 + sT}$; $T$ is the time constant.
+', solution_md = '**Answer: (A) 0.2 sec.**
 
-**Steps:** $\dfrac{10}{s + 5} = \dfrac{2}{1 + 0.2s}$. So $T = 0.2$ s **(A)** (and the DC gain is 2).
+### The idea
+A **first-order** system has one pole. When you apply a step, its output rises quickly at first, then more and more slowly, like a cup of hot tea cooling. One number tells how fast: the **time constant** $T$.
 
-**Trap:** the pole is at $s = -5$; the time constant is $1/5$, not 5.
+$T$ is the time in which the output covers **63.2%** of its way.
+
+![First-order step response](fig:sol-apdcl-2023-90)
+
+### Where the standard form comes from
+The step response of a first-order system is
+
+$$c(t) = K\left(1 - e^{-t/T}\right)$$
+
+and its transfer function is
+
+```formula
+$$\frac{K}{1 + sT}$$
+$K$ is the DC gain (the final value for a unit step), $T$ the time constant.
+```
+
+At $t = T$ the missing part is $e^{-1} = 0.368$, so 63.2% is reached.
+
+Look at the form carefully: the constant term in the bottom is **1**. Our transfer function has 5 there. So we must first make it 1.
+
+### This question, step by step
+1. $T(s) = \dfrac{10}{s + 5}$.
+2. Take 5 out of the bottom: $s + 5 = 5\left(1 + \dfrac s5\right)$.
+3. $T(s) = \dfrac{10}{5\,(1 + s/5)} = \dfrac{2}{1 + 0.2s}$.
+4. Compare: $K = 2$ and time constant $= 0.2$ s. Option **(A)**.
+
+**The short way:** the pole is at $s = -5$. The time constant is one over the size of the pole: $\dfrac15 = 0.2$ s.
+
+This makes sense: a pole **far** from the origin means a fast system, so a **small** time constant.
+
+### Why not the others
+- **(C) 5 sec** reads the 5 directly. But 5 is the pole, in "per second", not a time. This is the trap.
+- **(B) 2 sec** is the DC gain $\dfrac{10}{5}$. It has nothing to do with speed.
+- **(D) 10 sec** is the number on top. It only changes the height.
+
+```remember
+Time constant = 1 ÷ (distance of the pole from the origin). It settles in about $4T$, here 0.8 s.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-90', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '90', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20132,6 +20456,36 @@ The time constant of the system is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 sec', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 sec', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-90', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 290">
+<line x1="55.0" y1="254.0" x2="600.5" y2="254.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="602.5,254.0 596.5,251.0 596.5,257.0" fill="currentColor"/>
+<line x1="55.0" y1="258.0" x2="55.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,6.0 52.0,12.0 58.0,12.0" fill="currentColor"/>
+<text x="608.5" y="254.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="61.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">c(t)</text>
+<text x="48.0" y="265.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="159.2" y1="251.0" x2="159.2" y2="257.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="159.2" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">τ</text>
+<line x1="263.4" y1="251.0" x2="263.4" y2="257.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="263.4" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2τ</text>
+<line x1="367.6" y1="251.0" x2="367.6" y2="257.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="367.6" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3τ</text>
+<line x1="471.9" y1="251.0" x2="471.9" y2="257.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="471.9" y="267.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4τ</text>
+<line x1="52.0" y1="124.3" x2="58.0" y2="124.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="124.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0.632</text>
+<line x1="52.0" y1="48.8" x2="58.0" y2="48.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="48.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="159.2" y1="254.0" x2="159.2" y2="124.3" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<line x1="55.0" y1="124.3" x2="159.2" y2="124.3" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<line x1="471.9" y1="254.0" x2="471.9" y2="52.9" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="55.0,254.0 60.2,244.0 65.4,234.5 70.6,225.4 75.8,216.8 81.1,208.6 86.3,200.8 91.5,193.4 96.7,186.3 101.9,179.6 107.1,173.3 112.3,167.2 117.5,161.4 122.7,155.9 128.0,150.7 133.2,145.7 138.4,141.0 143.6,136.5 148.8,132.2 154.0,128.1 159.2,124.3 164.4,120.6 169.6,117.1 174.8,113.8 180.1,110.6 185.3,107.6 190.5,104.7 195.7,102.0 200.9,99.4 206.1,96.9 211.3,94.6 216.5,92.3 221.7,90.2 227.0,88.2 232.2,86.3 237.4,84.4 242.6,82.7 247.8,81.1 253.0,79.5 258.2,78.0 263.4,76.6 268.6,75.2 273.9,73.9 279.1,72.7 284.3,71.5 289.5,70.4 294.7,69.4 299.9,68.4 305.1,67.4 310.3,66.5 315.5,65.6 320.8,64.8 326.0,64.0 331.2,63.3 336.4,62.6 341.6,61.9 346.8,61.3 352.0,60.7 357.2,60.1 362.4,59.5 367.6,59.0 372.9,58.5 378.1,58.0 383.3,57.6 388.5,57.1 393.7,56.7 398.9,56.4 404.1,56.0 409.3,55.6 414.5,55.3 419.8,55.0 425.0,54.7 430.2,54.4 435.4,54.1 440.6,53.9 445.8,53.6 451.0,53.4 456.2,53.1 461.4,52.9 466.7,52.7 471.9,52.5 477.1,52.4 482.3,52.2 487.5,52.0 492.7,51.9 497.9,51.7 503.1,51.6 508.3,51.4 513.5,51.3 518.8,51.2 524.0,51.1 529.2,51.0 534.4,50.8 539.6,50.7 544.8,50.6 550.0,50.6 555.2,50.5 560.4,50.4 565.7,50.3 570.9,50.2 576.1,50.2" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,254.0 60.2,243.7 65.4,233.5 70.6,223.2 75.8,213.0 81.1,202.7 86.3,192.4 91.5,182.2 96.7,171.9 101.9,161.7 107.1,151.4 112.3,141.1 117.5,130.9 122.7,120.6 128.0,110.3 133.2,100.1 138.4,89.8 143.6,79.6 148.8,69.3 154.0,59.0 159.2,48.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="174.8" y="151.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">at t = τ the output reaches 63.2 %</text>
+<text x="86.3" y="32.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">initial slope 1/τ: would finish at τ</text>
+<text x="477.1" y="79.6" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">settled (2 %) at 4τ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -20147,15 +20501,93 @@ The time constant of the system is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A second-order control system is defined by the following differential equation: $4\dfrac{d^2c(t)}{dt^2} + 8\dfrac{dc(t)}{dt} + 16c(t) = 16u(t)$. The...', 'A second-order control system is defined by the following differential equation: $4\dfrac{d^2c(t)}{dt^2} + 8\dfrac{dc(t)}{dt} + 16c(t) = 16u(t)$. The damping ratio and natural frequency of this system are respectively
-', '**Idea:** divide by 4 to get the standard form $s^2 + 2\zeta\omega_ns + \omega_n^2$.
+', '**Answer: (B) 0.50 and 2 rad/s.**
 
-**Steps:** $s^2 + 2s + 4$: $\omega_n = 2$ rad/s, $2\zeta \times 2 = 2$, so $\zeta = 0.5$ **(B)**.
+### The idea
+Hang a weight on a spring and pull it. Two things decide how it moves:
+
+- how fast it **wants** to swing if there were no friction at all: the **natural frequency** $\omega_n$ (rad/s),
+- how much **friction** there is compared with the amount that would just stop all swinging: the **damping ratio** $\zeta$ (zeta), a plain number.
+
+Every second-order system, a motor, a circuit or a car spring, can be written in the same standard form. Then we read the two numbers from it:
+
+```formula
+$$\frac{d^2c}{dt^2} + 2\zeta\omega_n\frac{dc}{dt} + \omega_n^2\,c = \omega_n^2\,u$$
+In $s$: $\quad s^2 + 2\zeta\omega_n s + \omega_n^2$
+```
+
+The first coefficient must be **1**.
+
+### This question, step by step
+1. $4c'''' + 8c'' + 16c = 16u$. The first coefficient is 4, so divide **everything** by 4:
+
+$$c'''' + 2c'' + 4c = 4u$$
+
+2. Compare the last term: $\omega_n^2 = 4$, so $\omega_n = 2$ rad/s.
+3. Compare the middle term: $2\zeta\omega_n = 2$.
+4. Put $\omega_n = 2$: $4\zeta = 2$, so $\zeta = 0.5$.
+
+Damping ratio **0.50**, natural frequency **2 rad/s**. Option **(B)**.
+
+### What does it mean?
+$\zeta = 0.5$ is less than 1, so the output swings past the target before it settles. The first overshoot for $\zeta = 0.5$ is about 16%.
+
+![The step response of this very system](fig:sol-forest-2025-66)
+
+### Why not the others
+- **(D) 0.50 and 4 rad/s:** 4 is $\omega_n^2$. One forgot the square root.
+- **(C) 0.25 and 4 rad/s:** the same slip, and then $\zeta = \dfrac{2}{2 \times 4} = 0.25$.
+- **(A) 0.25 and 2 rad/s:** the 2 in "$2\zeta\omega_n$" was used twice.
+- If you do not divide by 4 first, you get $\omega_n^2 = 16$ and $\omega_n = 4$. This is the main trap.
+
+```remember
+First make the $s^2$ coefficient **1**. Then: last term → $\omega_n$ (take the root), middle term → $\zeta$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-66', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A second-order control system is defined by the following differential equation: $4\dfrac{d^2c(t)}{dt^2} + 8\dfrac{dc(t)}{dt} + 16c(t) = 16u(t)$. The...'), stem_md = 'A second-order control system is defined by the following differential equation: $4\dfrac{d^2c(t)}{dt^2} + 8\dfrac{dc(t)}{dt} + 16c(t) = 16u(t)$. The damping ratio and natural frequency of this system are respectively
-', solution_md = '**Idea:** divide by 4 to get the standard form $s^2 + 2\zeta\omega_ns + \omega_n^2$.
+', solution_md = '**Answer: (B) 0.50 and 2 rad/s.**
 
-**Steps:** $s^2 + 2s + 4$: $\omega_n = 2$ rad/s, $2\zeta \times 2 = 2$, so $\zeta = 0.5$ **(B)**.
+### The idea
+Hang a weight on a spring and pull it. Two things decide how it moves:
+
+- how fast it **wants** to swing if there were no friction at all: the **natural frequency** $\omega_n$ (rad/s),
+- how much **friction** there is compared with the amount that would just stop all swinging: the **damping ratio** $\zeta$ (zeta), a plain number.
+
+Every second-order system, a motor, a circuit or a car spring, can be written in the same standard form. Then we read the two numbers from it:
+
+```formula
+$$\frac{d^2c}{dt^2} + 2\zeta\omega_n\frac{dc}{dt} + \omega_n^2\,c = \omega_n^2\,u$$
+In $s$: $\quad s^2 + 2\zeta\omega_n s + \omega_n^2$
+```
+
+The first coefficient must be **1**.
+
+### This question, step by step
+1. $4c'''' + 8c'' + 16c = 16u$. The first coefficient is 4, so divide **everything** by 4:
+
+$$c'''' + 2c'' + 4c = 4u$$
+
+2. Compare the last term: $\omega_n^2 = 4$, so $\omega_n = 2$ rad/s.
+3. Compare the middle term: $2\zeta\omega_n = 2$.
+4. Put $\omega_n = 2$: $4\zeta = 2$, so $\zeta = 0.5$.
+
+Damping ratio **0.50**, natural frequency **2 rad/s**. Option **(B)**.
+
+### What does it mean?
+$\zeta = 0.5$ is less than 1, so the output swings past the target before it settles. The first overshoot for $\zeta = 0.5$ is about 16%.
+
+![The step response of this very system](fig:sol-forest-2025-66)
+
+### Why not the others
+- **(D) 0.50 and 4 rad/s:** 4 is $\omega_n^2$. One forgot the square root.
+- **(C) 0.25 and 4 rad/s:** the same slip, and then $\zeta = \dfrac{2}{2 \times 4} = 0.25$.
+- **(A) 0.25 and 2 rad/s:** the 2 in "$2\zeta\omega_n$" was used twice.
+- If you do not divide by 4 first, you get $\omega_n^2 = 16$ and $\omega_n = 4$. This is the main trap.
+
+```remember
+First make the $s^2$ coefficient **1**. Then: last term → $\omega_n$ (take the root), middle term → $\zeta$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-66', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '66', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20166,6 +20598,27 @@ The time constant of the system is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.25 and 4 rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.50 and 4 rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-66', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="50.0" y1="155.0" x2="350.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,155.0 346.0,152.0 346.0,158.0" fill="currentColor"/>
+<line x1="50.0" y1="155.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">c(t)</text>
+<line x1="50.0" y1="51.0" x2="340.0" y2="51.0" stroke="#8a8f98" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="43.0" y="51.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="50.0,155.0 52.4,154.6 54.8,153.6 57.2,152.0 59.7,149.9 62.1,147.2 64.5,144.1 66.9,140.7 69.3,136.9 71.8,132.9 74.2,128.6 76.6,124.2 79.0,119.6 81.4,114.9 83.8,110.2 86.2,105.5 88.7,100.8 91.1,96.1 93.5,91.5 95.9,87.0 98.3,82.6 100.8,78.4 103.2,74.3 105.6,70.4 108.0,66.7 110.4,63.1 112.8,59.8 115.2,56.7 117.7,53.8 120.1,51.1 122.5,48.6 124.9,46.3 127.3,44.2 129.8,42.4 132.2,40.8 134.6,39.3 137.0,38.1 139.4,37.0 141.8,36.1 144.2,35.4 146.7,34.9 149.1,34.4 151.5,34.2 153.9,34.1 156.3,34.1 158.8,34.2 161.2,34.4 163.6,34.7 166.0,35.1 168.4,35.5 170.8,36.1 173.2,36.7 175.7,37.3 178.1,38.0 180.5,38.7 182.9,39.4 185.3,40.2 187.8,40.9 190.2,41.7 192.6,42.5 195.0,43.2 197.4,44.0 199.8,44.7 202.2,45.5 204.7,46.2 207.1,46.9 209.5,47.5 211.9,48.1 214.3,48.7 216.8,49.3 219.2,49.8 221.6,50.3 224.0,50.8 226.4,51.2 228.8,51.6 231.2,51.9 233.7,52.2 236.1,52.5 238.5,52.8 240.9,53.0 243.3,53.2 245.8,53.4 248.2,53.5 250.6,53.6 253.0,53.7 255.4,53.7 257.8,53.8 260.2,53.8 262.7,53.8 265.1,53.7 267.5,53.7 269.9,53.6 272.3,53.6 274.8,53.5 277.2,53.4 279.6,53.3 282.0,53.2 284.4,53.1 286.8,53.0 289.2,52.8 291.7,52.7 294.1,52.6 296.5,52.5 298.9,52.3 301.3,52.2 303.8,52.1 306.2,52.0 308.6,51.8 311.0,51.7 313.4,51.6 315.8,51.5 318.2,51.4 320.7,51.3 323.1,51.2 325.5,51.2 327.9,51.1 330.3,51.0 332.8,50.9 335.2,50.9 337.6,50.8 340.0,50.8" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="155.2" y1="51.0" x2="155.2" y2="40.0" stroke="#e5484d" stroke-width="2"/><polygon points="155.2,34.0 157.9,40.0 152.5,40.0" fill="#e5484d"/>
+<text x="167.2" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">16% overshoot</text>
+<line x1="108.0" y1="152.0" x2="108.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="108.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="166.0" y1="152.0" x2="166.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="166.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="224.0" y1="152.0" x2="224.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="224.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="282.0" y1="152.0" x2="282.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="282.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="340.0" y1="152.0" x2="340.0" y2="158.0" stroke="currentColor" stroke-width="1.2"/><text x="340.0" y="170.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<text x="354.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="346.0" y="51.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">final value</text>
+<text x="220.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ζ = 0.5, ωₙ = 2 rad/s: first peak at 1.81 s</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -20549,23 +21002,81 @@ So $t = 4\tau = 4 \times 1 = 4$ s.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Consider a unity feedback system with forward transfer function $G(s) = \dfrac{1}{(s+1)(s+2)}$. The steady-state error in the output of the system for a...', 'Consider a unity feedback system with forward transfer function $G(s) = \dfrac{1}{(s+1)(s+2)}$. The steady-state error in the output of the system for a unit-step input is (up to 2 decimal places)
-', '**Idea:** Type 0: $e_{ss} = \dfrac{1}{1+K_p}$, $K_p = G(0)$.
+', '**Answer: (C) 0.67.**
 
-**Steps:** $K_p = 1/2$, $e_{ss} = 1/1.5 = $ **0.67**.
+### The idea
+Ask a control system for an output of 1. After everything has become quiet, does it really give 1? The gap that stays is the **steady-state error**.
 
-**Trap:** 0.5 is $K_p$ itself.
+This $G(s)$ has no factor $s$ in the bottom, so there is no integrator. It is a **type 0** system. Such a system needs an error to work at all: output = $G$ × error. If the error were zero, the output would be zero too! So some error **must** stay.
 
-**Also remember:** type 0 gives finite step error, infinite ramp error.
+### Where the formula comes from
+At steady state everything is constant, so put $s = 0$. Let $K_p = G(0)$ be the DC gain of the forward path. For a unit step input:
+
+1. error = input − output, so $e = 1 - c$.
+2. output = gain × error, so $c = K_pe$.
+3. Put the second into the first: $e = 1 - K_pe$, so $e(1 + K_p) = 1$.
+
+```formula
+$$e_{ss} = \frac{1}{1 + K_p}, \qquad K_p = \lim_{s \to 0}G(s)$$
+```
+
+### This question, step by step
+1. $K_p = G(0) = \dfrac{1}{(0 + 1)(0 + 2)} = \dfrac12 = 0.5$.
+2. $e_{ss} = \dfrac{1}{1 + 0.5} = \dfrac{1}{1.5} = \dfrac23 = 0.67$. Option **(C)**.
+
+**Check:** output $= K_p \times e = 0.5 \times 0.67 = 0.33$. And $1 - 0.33 = 0.67$ ✓
+
+![The output stops at 0.33, so a gap of 0.67 stays](fig:sol-gate-2018-25)
+
+The gap is large because the gain is small. With a gain 100 times larger, $K_p = 50$ and the error would be only $\dfrac{1}{51} = 0.02$.
+
+### Why not the others
+- **(A) 0.33** is the **output**, not the error. This is the trap: the question says "error in the output".
+- **(B) 0.50** is $K_p$ itself.
+- **(D) 1.00** would mean no output at all.
+
+```remember
+Type 0, unit step: error $= \dfrac{1}{1 + G(0)}$. Output and error always add up to 1.
+```
 ', 'READY', 'NAT', 0.65, 0.68, 1, 'UNVERIFIED', 'gate-2018-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Consider a unity feedback system with forward transfer function $G(s) = \dfrac{1}{(s+1)(s+2)}$. The steady-state error in the output of the system for a...'), stem_md = 'Consider a unity feedback system with forward transfer function $G(s) = \dfrac{1}{(s+1)(s+2)}$. The steady-state error in the output of the system for a unit-step input is (up to 2 decimal places)
-', solution_md = '**Idea:** Type 0: $e_{ss} = \dfrac{1}{1+K_p}$, $K_p = G(0)$.
+', solution_md = '**Answer: (C) 0.67.**
 
-**Steps:** $K_p = 1/2$, $e_{ss} = 1/1.5 = $ **0.67**.
+### The idea
+Ask a control system for an output of 1. After everything has become quiet, does it really give 1? The gap that stays is the **steady-state error**.
 
-**Trap:** 0.5 is $K_p$ itself.
+This $G(s)$ has no factor $s$ in the bottom, so there is no integrator. It is a **type 0** system. Such a system needs an error to work at all: output = $G$ × error. If the error were zero, the output would be zero too! So some error **must** stay.
 
-**Also remember:** type 0 gives finite step error, infinite ramp error.
+### Where the formula comes from
+At steady state everything is constant, so put $s = 0$. Let $K_p = G(0)$ be the DC gain of the forward path. For a unit step input:
+
+1. error = input − output, so $e = 1 - c$.
+2. output = gain × error, so $c = K_pe$.
+3. Put the second into the first: $e = 1 - K_pe$, so $e(1 + K_p) = 1$.
+
+```formula
+$$e_{ss} = \frac{1}{1 + K_p}, \qquad K_p = \lim_{s \to 0}G(s)$$
+```
+
+### This question, step by step
+1. $K_p = G(0) = \dfrac{1}{(0 + 1)(0 + 2)} = \dfrac12 = 0.5$.
+2. $e_{ss} = \dfrac{1}{1 + 0.5} = \dfrac{1}{1.5} = \dfrac23 = 0.67$. Option **(C)**.
+
+**Check:** output $= K_p \times e = 0.5 \times 0.67 = 0.33$. And $1 - 0.33 = 0.67$ ✓
+
+![The output stops at 0.33, so a gap of 0.67 stays](fig:sol-gate-2018-25)
+
+The gap is large because the gain is small. With a gain 100 times larger, $K_p = 50$ and the error would be only $\dfrac{1}{51} = 0.02$.
+
+### Why not the others
+- **(A) 0.33** is the **output**, not the error. This is the trap: the question says "error in the output".
+- **(B) 0.50** is $K_p$ itself.
+- **(D) 1.00** would mean no output at all.
+
+```remember
+Type 0, unit step: error $= \dfrac{1}{1 + G(0)}$. Output and error always add up to 1.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.65, nat_max = 0.68, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20576,6 +21087,23 @@ So $t = 4\tau = 4 \times 1 = 4$ s.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.67', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.00', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2018-25', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 195">
+<line x1="50.0" y1="155.0" x2="310.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="312.0,155.0 306.0,152.0 306.0,158.0" fill="currentColor"/>
+<line x1="50.0" y1="155.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<line x1="50.0" y1="42.0" x2="300.0" y2="42.0" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="43.0" y="42.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="308.0" y="42.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">wanted: 1</text>
+<polyline points="50.0,155.0 52.1,154.9 54.2,154.6 56.2,154.2 58.3,153.7 60.4,153.0 62.5,152.2 64.6,151.4 66.7,150.5 68.8,149.5 70.8,148.5 72.9,147.5 75.0,146.4 77.1,145.3 79.2,144.2 81.2,143.1 83.3,142.0 85.4,141.0 87.5,139.9 89.6,138.8 91.7,137.8 93.8,136.8 95.8,135.8 97.9,134.8 100.0,133.9 102.1,132.9 104.2,132.1 106.2,131.2 108.3,130.4 110.4,129.6 112.5,128.9 114.6,128.1 116.7,127.5 118.8,126.8 120.8,126.2 122.9,125.6 125.0,125.0 127.1,124.5 129.2,124.0 131.2,123.5 133.3,123.0 135.4,122.6 137.5,122.2 139.6,121.8 141.7,121.4 143.8,121.1 145.8,120.8 147.9,120.5 150.0,120.2 152.1,120.0 154.2,119.7 156.2,119.5 158.3,119.3 160.4,119.1 162.5,118.9 164.6,118.8 166.7,118.6 168.8,118.5 170.8,118.3 172.9,118.2 175.0,118.1 177.1,118.0 179.2,117.9 181.2,117.8 183.3,117.7 185.4,117.7 187.5,117.6 189.6,117.5 191.7,117.5 193.8,117.4 195.8,117.4 197.9,117.4 200.0,117.3 202.1,117.3 204.2,117.3 206.2,117.3 208.3,117.2 210.4,117.2 212.5,117.2 214.6,117.2 216.7,117.2 218.8,117.2 220.8,117.2 222.9,117.2 225.0,117.2 227.1,117.2 229.2,117.2 231.2,117.2 233.3,117.2 235.4,117.2 237.5,117.2 239.6,117.2 241.7,117.2 243.8,117.2 245.8,117.2 247.9,117.2 250.0,117.2 252.1,117.2 254.2,117.2 256.2,117.2 258.3,117.2 260.4,117.2 262.5,117.2 264.6,117.2 266.7,117.2 268.8,117.2 270.8,117.2 272.9,117.2 275.0,117.2 277.1,117.2 279.2,117.2 281.2,117.2 283.3,117.3 285.4,117.3 287.5,117.3 289.6,117.3 291.7,117.3 293.8,117.3 295.8,117.3 297.9,117.3 300.0,117.3" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="314.0" y="117.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">output: 0.33</text>
+<line x1="250.0" y1="87.2" x2="250.0" y2="49.0" stroke="#e5484d" stroke-width="2"/><polygon points="250.0,42.0 253.2,49.0 246.8,49.0" fill="#e5484d"/>
+<line x1="250.0" y1="87.2" x2="250.0" y2="109.0" stroke="#e5484d" stroke-width="2"/><polygon points="250.0,116.0 246.8,109.0 253.2,109.0" fill="#e5484d"/>
+<text x="242.0" y="79.3" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">error 0.67</text>
+<text x="314.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="200.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">type 0: the gap never closes</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21019,23 +21547,85 @@ I: Overdamped; II: Critically damped; III: Underdamped
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The...', 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The response of the system will exhibit a peak overshoot of
-', '**Idea:** Overshoot only when $\zeta < 1$.
+', '**Answer: (C) zero.**
 
-**Steps:** $\omega_n = 7$, $2\zeta\omega_n = 16 \Rightarrow \zeta = 1.14 > 1$: overdamped, overshoot **zero**.
+### The idea
+A second-order system can answer a step in different ways. A door closer shows them all. With little oil in it, the door swings past and comes back. With a lot of oil, it creeps shut and never goes past.
 
-**Trap:** Plugging numbers into the overshoot formula without checking $\zeta$.
+The **damping ratio** $\zeta$ decides it:
 
-**Also remember:** $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, only for $\zeta < 1$.
+| $\zeta$ | Name | What happens |
+|---|---|---|
+| less than 1 | underdamped | goes past the target, swings, settles |
+| exactly 1 | critically damped | fastest without going past |
+| more than 1 | overdamped | slow, **never goes past** |
+
+![Step responses for different damping](fig:sol-aegcl-2023-48)
+
+**Peak overshoot** is how far the output goes past its final value. So there is an overshoot only if $\zeta < 1$.
+
+### Why $\zeta > 1$ gives no overshoot
+The poles are the roots of $s^2 + 2\zeta\omega_ns + \omega_n^2 = 0$. When $\zeta > 1$, the roots are **real** numbers. The response is then made only of dying exponentials $e^{-at}$ and $e^{-bt}$. There is no sine in it, so nothing can swing.
+
+### This question, step by step
+1. $s^2 + 16s + 49 = 0$. Compare with $s^2 + 2\zeta\omega_ns + \omega_n^2$.
+2. $\omega_n^2 = 49$, so $\omega_n = 7$ rad/s.
+3. $2\zeta \times 7 = 16$, so $\zeta = \dfrac{16}{14} = 1.14$.
+4. 1.14 is more than 1: **overdamped**.
+5. Peak overshoot: **zero**. Option **(C)**.
+
+**A faster check:** look at the discriminant $b^2 - 4ac = 16^2 - 4 \times 49 = 256 - 196 = 60$. It is positive, so the roots are real, so no overshoot. (The roots are about $-4.1$ and $-11.9$.)
+
+### Why not the others
+- **(A) 16%** looks attractive because the equation contains 16, and because 16% is the well-known overshoot for $\zeta = 0.5$. Not here.
+- **(B) 9%** is near the overshoot for $\zeta = 0.6$ (9.5%).
+- The formula $M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$ cannot even be used here: the square root would be of a negative number. That is the formula''s way of saying "no overshoot".
+- **(D) infinity** would need an unstable system. Both roots are negative, so it is stable.
+
+```remember
+Before you use the overshoot formula, check $\zeta$. $\zeta \ge 1$ → overshoot **zero**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-48', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The...'), stem_md = 'A linear second-order control system with characteristic equation $s^2 + 16s + 49 = 0$ is initially at rest and subjected to a step input signal. The response of the system will exhibit a peak overshoot of
-', solution_md = '**Idea:** Overshoot only when $\zeta < 1$.
+', solution_md = '**Answer: (C) zero.**
 
-**Steps:** $\omega_n = 7$, $2\zeta\omega_n = 16 \Rightarrow \zeta = 1.14 > 1$: overdamped, overshoot **zero**.
+### The idea
+A second-order system can answer a step in different ways. A door closer shows them all. With little oil in it, the door swings past and comes back. With a lot of oil, it creeps shut and never goes past.
 
-**Trap:** Plugging numbers into the overshoot formula without checking $\zeta$.
+The **damping ratio** $\zeta$ decides it:
 
-**Also remember:** $M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, only for $\zeta < 1$.
+| $\zeta$ | Name | What happens |
+|---|---|---|
+| less than 1 | underdamped | goes past the target, swings, settles |
+| exactly 1 | critically damped | fastest without going past |
+| more than 1 | overdamped | slow, **never goes past** |
+
+![Step responses for different damping](fig:sol-aegcl-2023-48)
+
+**Peak overshoot** is how far the output goes past its final value. So there is an overshoot only if $\zeta < 1$.
+
+### Why $\zeta > 1$ gives no overshoot
+The poles are the roots of $s^2 + 2\zeta\omega_ns + \omega_n^2 = 0$. When $\zeta > 1$, the roots are **real** numbers. The response is then made only of dying exponentials $e^{-at}$ and $e^{-bt}$. There is no sine in it, so nothing can swing.
+
+### This question, step by step
+1. $s^2 + 16s + 49 = 0$. Compare with $s^2 + 2\zeta\omega_ns + \omega_n^2$.
+2. $\omega_n^2 = 49$, so $\omega_n = 7$ rad/s.
+3. $2\zeta \times 7 = 16$, so $\zeta = \dfrac{16}{14} = 1.14$.
+4. 1.14 is more than 1: **overdamped**.
+5. Peak overshoot: **zero**. Option **(C)**.
+
+**A faster check:** look at the discriminant $b^2 - 4ac = 16^2 - 4 \times 49 = 256 - 196 = 60$. It is positive, so the roots are real, so no overshoot. (The roots are about $-4.1$ and $-11.9$.)
+
+### Why not the others
+- **(A) 16%** looks attractive because the equation contains 16, and because 16% is the well-known overshoot for $\zeta = 0.5$. Not here.
+- **(B) 9%** is near the overshoot for $\zeta = 0.6$ (9.5%).
+- The formula $M_p = e^{-\pi\zeta/\sqrt{1 - \zeta^2}}$ cannot even be used here: the square root would be of a negative number. That is the formula''s way of saying "no overshoot".
+- **(D) infinity** would need an unstable system. Both roots are negative, so it is stable.
+
+```remember
+Before you use the overshoot formula, check $\zeta$. $\zeta \ge 1$ → overshoot **zero**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '48', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21046,6 +21636,24 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-48', '<svg xmlns="http://www.w3.org/2000/svg" width="690" viewBox="0 0 690 330">
+<line x1="55.0" y1="294.0" x2="620.5" y2="294.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="622.5,294.0 616.5,291.0 616.5,297.0" fill="currentColor"/>
+<line x1="55.0" y1="298.0" x2="55.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,6.0 52.0,12.0 58.0,12.0" fill="currentColor"/>
+<text x="628.5" y="294.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="61.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">c(t)</text>
+<text x="48.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="52.0" y1="198.8" x2="58.0" y2="198.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="198.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="52.0" y1="103.7" x2="58.0" y2="103.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="49.0" y="103.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<polyline points="55.0,294.0 60.4,293.3 65.8,291.3 71.1,287.9 76.5,283.2 81.9,277.4 87.3,270.4 92.7,262.4 98.0,253.4 103.4,243.7 108.8,233.3 114.2,222.4 119.6,211.2 124.9,199.9 130.3,188.5 135.7,177.2 141.1,166.3 146.5,155.8 151.8,145.9 157.2,136.8 162.6,128.6 168.0,121.5 173.4,115.4 178.8,110.5 184.1,106.9 189.5,104.6 194.9,103.7 200.3,104.1 205.7,105.9 211.0,109.1 216.4,113.5 221.8,119.1 227.2,125.9 232.6,133.8 237.9,142.6 243.3,152.2 248.7,162.4 254.1,173.2 259.5,184.4 264.8,195.7 270.2,207.2 275.6,218.4 281.0,229.5 286.4,240.0 291.7,250.0 297.1,259.2 302.5,267.6 307.9,275.0 313.3,281.3 318.6,286.4 324.0,290.2 329.4,292.7 334.8,293.9 340.2,293.7 345.5,292.2 350.9,289.3 356.3,285.1 361.7,279.6 367.1,273.0 372.4,265.4 377.8,256.7 383.2,247.3 388.6,237.1 394.0,226.4 399.4,215.3 404.7,204.0 410.1,192.5 415.5,181.2 420.9,170.2 426.3,159.5 431.6,149.4 437.0,140.0 442.4,131.5 447.8,123.9 453.2,117.4 458.5,112.1 463.9,108.0 469.3,105.3 474.7,103.9 480.1,103.8 485.4,105.1 490.8,107.8 496.2,111.7 501.6,117.0 507.0,123.4 512.3,130.8 517.7,139.3 523.1,148.6 528.5,158.7 533.9,169.3 539.2,180.3 544.6,191.6 550.0,203.1 555.4,214.4 560.8,225.5 566.1,236.3 571.5,246.5 576.9,256.0 582.3,264.7 587.7,272.4 593.0,279.1" fill="none" stroke="#8e4ec6" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,294.0 60.4,293.3 65.8,291.4 71.1,288.3 76.5,284.2 81.9,279.2 87.3,273.4 92.7,267.0 98.0,260.1 103.4,252.8 108.8,245.3 114.2,237.6 119.6,230.0 124.9,222.4 130.3,215.1 135.7,208.0 141.1,201.3 146.5,195.0 151.8,189.2 157.2,184.0 162.6,179.3 168.0,175.2 173.4,171.7 178.8,168.9 184.1,166.6 189.5,165.0 194.9,163.9 200.3,163.4 205.7,163.5 211.0,164.0 216.4,164.9 221.8,166.3 227.2,168.0 232.6,170.1 237.9,172.4 243.3,174.9 248.7,177.5 254.1,180.3 259.5,183.1 264.8,186.0 270.2,188.8 275.6,191.6 281.0,194.3 286.4,196.8 291.7,199.2 297.1,201.5 302.5,203.5 307.9,205.4 313.3,207.0 318.6,208.4 324.0,209.5 329.4,210.5 334.8,211.2 340.2,211.7 345.5,211.9 350.9,212.0 356.3,211.9 361.7,211.6 367.1,211.2 372.4,210.6 377.8,209.9 383.2,209.1 388.6,208.2 394.0,207.2 399.4,206.2 404.7,205.1 410.1,204.1 415.5,203.0 420.9,202.0 426.3,201.0 431.6,200.0 437.0,199.1 442.4,198.2 447.8,197.4 453.2,196.7 458.5,196.1 463.9,195.5 469.3,195.0 474.7,194.6 480.1,194.3 485.4,194.1 490.8,194.0 496.2,193.9 501.6,193.9 507.0,194.0 512.3,194.1 517.7,194.3 523.1,194.6 528.5,194.9 533.9,195.2 539.2,195.5 544.6,195.9 550.0,196.3 555.4,196.7 560.8,197.1 566.1,197.5 571.5,197.9 576.9,198.2 582.3,198.6 587.7,198.9 593.0,199.2" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,294.0 60.4,293.4 65.8,291.7 71.1,289.1 76.5,286.0 81.9,282.4 87.3,278.5 92.7,274.4 98.0,270.3 103.4,266.1 108.8,261.9 114.2,257.8 119.6,253.8 124.9,250.0 130.3,246.4 135.7,242.9 141.1,239.6 146.5,236.4 151.8,233.5 157.2,230.8 162.6,228.2 168.0,225.8 173.4,223.5 178.8,221.5 184.1,219.6 189.5,217.8 194.9,216.1 200.3,214.6 205.7,213.2 211.0,212.0 216.4,210.8 221.8,209.7 227.2,208.7 232.6,207.8 237.9,207.0 243.3,206.2 248.7,205.6 254.1,204.9 259.5,204.4 264.8,203.8 270.2,203.4 275.6,202.9 281.0,202.5 286.4,202.2 291.7,201.9 297.1,201.6 302.5,201.3 307.9,201.1 313.3,200.9 318.6,200.7 324.0,200.5 329.4,200.3 334.8,200.2 340.2,200.0 345.5,199.9 350.9,199.8 356.3,199.7 361.7,199.6 367.1,199.5 372.4,199.5 377.8,199.4 383.2,199.4 388.6,199.3 394.0,199.3 399.4,199.2 404.7,199.2 410.1,199.1 415.5,199.1 420.9,199.1 426.3,199.1 431.6,199.0 437.0,199.0 442.4,199.0 447.8,199.0 453.2,199.0 458.5,198.9 463.9,198.9 469.3,198.9 474.7,198.9 480.1,198.9 485.4,198.9 490.8,198.9 496.2,198.9 501.6,198.9 507.0,198.9 512.3,198.9 517.7,198.9 523.1,198.9 528.5,198.9 533.9,198.9 539.2,198.9 544.6,198.8 550.0,198.8 555.4,198.8 560.8,198.8 566.1,198.8 571.5,198.8 576.9,198.8 582.3,198.8 587.7,198.8 593.0,198.8" fill="none" stroke="#1f9d55" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="55.0,294.0 60.4,293.4 65.8,292.0 71.1,290.0 76.5,287.8 81.9,285.3 87.3,282.9 92.7,280.4 98.0,277.9 103.4,275.5 108.8,273.1 114.2,270.8 119.6,268.5 124.9,266.3 130.3,264.2 135.7,262.1 141.1,260.1 146.5,258.2 151.8,256.3 157.2,254.5 162.6,252.7 168.0,251.0 173.4,249.4 178.8,247.8 184.1,246.2 189.5,244.7 194.9,243.3 200.3,241.9 205.7,240.5 211.0,239.2 216.4,237.9 221.8,236.7 227.2,235.5 232.6,234.3 237.9,233.2 243.3,232.1 248.7,231.0 254.1,230.0 259.5,229.0 264.8,228.1 270.2,227.2 275.6,226.3 281.0,225.4 286.4,224.6 291.7,223.7 297.1,223.0 302.5,222.2 307.9,221.5 313.3,220.7 318.6,220.0 324.0,219.4 329.4,218.7 334.8,218.1 340.2,217.5 345.5,216.9 350.9,216.3 356.3,215.8 361.7,215.2 367.1,214.7 372.4,214.2 377.8,213.7 383.2,213.3 388.6,212.8 394.0,212.4 399.4,211.9 404.7,211.5 410.1,211.1 415.5,210.7 420.9,210.3 426.3,210.0 431.6,209.6 437.0,209.3 442.4,209.0 447.8,208.6 453.2,208.3 458.5,208.0 463.9,207.7 469.3,207.4 474.7,207.2 480.1,206.9 485.4,206.7 490.8,206.4 496.2,206.2 501.6,205.9 507.0,205.7 512.3,205.5 517.7,205.3 523.1,205.1 528.5,204.9 533.9,204.7 539.2,204.5 544.6,204.3 550.0,204.2 555.4,204.0 560.8,203.8 566.1,203.7 571.5,203.5 576.9,203.4 582.3,203.2 587.7,203.1 593.0,202.9" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/><line x1="330" y1="34" x2="356" y2="34" stroke="#8e4ec6" stroke-width="2.5"/><text x="364.0" y="34.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ζ = 0: never settles</text><line x1="330" y1="52" x2="356" y2="52" stroke="#e5484d" stroke-width="2.5"/><text x="364.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ζ = 0.3: overshoots, then settles</text><line x1="330" y1="70" x2="356" y2="70" stroke="#1f9d55" stroke-width="2.5"/><text x="364.0" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ζ = 1: fastest with no overshoot</text><line x1="330" y1="88" x2="356" y2="88" stroke="#2f6bff" stroke-width="2.5"/><text x="364.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">ζ = 2: slow and sluggish</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21061,23 +21669,95 @@ I: Overdamped; II: Critically damped; III: Underdamped
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If a ramp input is applied to a Type-2 system, the steady-state error is', 'If a ramp input is applied to a Type-2 system, the steady-state error is
-', '**Idea:** Type 2 has $K_v = \infty$.
+', '**Answer: (C) zero.**
 
-**Steps:** $e_{ss} = 1/K_v = $ **0**.
+### The idea
+A **ramp** input is a target that moves at a steady speed, like a car on a highway that a camera must follow. **Steady-state error** is the gap that is left after a long time.
 
-**Trap:** Type 1 would give a constant.
+The **type** of a system is the number of pure integrators $\left(\dfrac1s\right)$ in its open loop.
 
-**Also remember:** type 2 with a parabolic input gives a constant error $1/K_a$.
+**What do integrators do?** An integrator can hold its output even when its input is zero. Think of a water tank: close the tap and the level stays.
+
+- **One** integrator: to keep the output moving at a steady speed, the integrator needs a steady input. That input comes from the error. So a fixed **error must stay**.
+- **Two** integrators: the first one holds the steady speed all by itself, with zero input. The second one turns the speed into a moving position. So the error can go to **zero**.
+
+### The same by formula
+```formula
+$$e_{ss}\ (\text{unit ramp}) = \frac{1}{K_v},$$
+
+$$K_v = \lim_{s \to 0} s\,G(s)$$
+```
+
+### This question, step by step
+1. A type 2 system: $G(s) = \dfrac{K(\dots)}{s^2(\dots)}$.
+2. $K_v = \lim_{s\to0} s \times \dfrac{K}{s^2} = \lim_{s\to0}\dfrac Ks = \infty$.
+3. $e_{ss} = \dfrac{1}{\infty} = 0$. Option **(C)**.
+
+![Type 1 follows with a fixed gap, type 2 closes the gap](fig:sol-forest-2025-64)
+
+### The full table
+| Input | Type 0 | Type 1 | Type 2 |
+|---|---|---|---|
+| Step (fixed target) | constant | 0 | 0 |
+| Ramp (steady speed) | $\infty$ | constant | **0** |
+| Parabola (steady acceleration) | $\infty$ | $\infty$ | constant |
+
+You need not learn it by heart. The "constant" stands on the diagonal: the type equals the "difficulty" of the input (0, 1, 2). Left of it the system is too weak ($\infty$), right of it the system is strong enough (0).
+
+### Why not the others
+- **(A) a positive constant** is right for **type 1**. This is the trap.
+- **(B) a negative constant** does not come for a normal positive gain.
+- **(D) infinity** is right for type 0.
+
+```remember
+Type **equal** to the input''s order → constant error. Type **more** → zero. Type **less** → infinite. (Step 0, ramp 1, parabola 2.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a ramp input is applied to a Type-2 system, the steady-state error is'), stem_md = 'If a ramp input is applied to a Type-2 system, the steady-state error is
-', solution_md = '**Idea:** Type 2 has $K_v = \infty$.
+', solution_md = '**Answer: (C) zero.**
 
-**Steps:** $e_{ss} = 1/K_v = $ **0**.
+### The idea
+A **ramp** input is a target that moves at a steady speed, like a car on a highway that a camera must follow. **Steady-state error** is the gap that is left after a long time.
 
-**Trap:** Type 1 would give a constant.
+The **type** of a system is the number of pure integrators $\left(\dfrac1s\right)$ in its open loop.
 
-**Also remember:** type 2 with a parabolic input gives a constant error $1/K_a$.
+**What do integrators do?** An integrator can hold its output even when its input is zero. Think of a water tank: close the tap and the level stays.
+
+- **One** integrator: to keep the output moving at a steady speed, the integrator needs a steady input. That input comes from the error. So a fixed **error must stay**.
+- **Two** integrators: the first one holds the steady speed all by itself, with zero input. The second one turns the speed into a moving position. So the error can go to **zero**.
+
+### The same by formula
+```formula
+$$e_{ss}\ (\text{unit ramp}) = \frac{1}{K_v},$$
+
+$$K_v = \lim_{s \to 0} s\,G(s)$$
+```
+
+### This question, step by step
+1. A type 2 system: $G(s) = \dfrac{K(\dots)}{s^2(\dots)}$.
+2. $K_v = \lim_{s\to0} s \times \dfrac{K}{s^2} = \lim_{s\to0}\dfrac Ks = \infty$.
+3. $e_{ss} = \dfrac{1}{\infty} = 0$. Option **(C)**.
+
+![Type 1 follows with a fixed gap, type 2 closes the gap](fig:sol-forest-2025-64)
+
+### The full table
+| Input | Type 0 | Type 1 | Type 2 |
+|---|---|---|---|
+| Step (fixed target) | constant | 0 | 0 |
+| Ramp (steady speed) | $\infty$ | constant | **0** |
+| Parabola (steady acceleration) | $\infty$ | $\infty$ | constant |
+
+You need not learn it by heart. The "constant" stands on the diagonal: the type equals the "difficulty" of the input (0, 1, 2). Left of it the system is too weak ($\infty$), right of it the system is strong enough (0).
+
+### Why not the others
+- **(A) a positive constant** is right for **type 1**. This is the trap.
+- **(B) a negative constant** does not come for a normal positive gain.
+- **(D) infinity** is right for type 0.
+
+```remember
+Type **equal** to the input''s order → constant error. Type **more** → zero. Type **less** → infinite. (Step 0, ramp 1, parabola 2.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '64', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21088,6 +21768,28 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'zero', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'positive infinity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-64', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 215">
+<line x1="25.0" y1="160.0" x2="200.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="202.0,160.0 196.0,157.0 196.0,163.0" fill="currentColor"/>
+<line x1="25.0" y1="160.0" x2="25.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="25.0,30.0 22.0,36.0 28.0,36.0" fill="currentColor"/>
+<text x="105.0" y="16.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">type 1</text>
+<line x1="25.0" y1="160.0" x2="190.0" y2="40.0" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="25.0,160.0 26.4,160.0 27.8,160.0 29.1,160.0 30.5,160.0 31.9,159.9 33.2,159.9 34.6,159.8 36.0,159.7 37.4,159.6 38.8,159.5 40.1,159.3 41.5,159.1 42.9,158.9 44.2,158.7 45.6,158.4 47.0,158.2 48.4,157.9 49.8,157.5 51.1,157.2 52.5,156.8 53.9,156.4 55.2,156.0 56.6,155.6 58.0,155.1 59.4,154.6 60.8,154.1 62.1,153.6 63.5,153.0 64.9,152.5 66.2,151.9 67.6,151.3 69.0,150.7 70.4,150.0 71.8,149.4 73.1,148.7 74.5,148.0 75.9,147.3 77.2,146.6 78.6,145.9 80.0,145.1 81.4,144.4 82.8,143.6 84.1,142.8 85.5,142.1 86.9,141.3 88.2,140.5 89.6,139.6 91.0,138.8 92.4,138.0 93.8,137.1 95.1,136.3 96.5,135.4 97.9,134.6 99.2,133.7 100.6,132.8 102.0,131.9 103.4,131.1 104.8,130.2 106.1,129.3 107.5,128.4 108.9,127.4 110.3,126.5 111.6,125.6 113.0,124.7 114.4,123.8 115.8,122.8 117.1,121.9 118.5,120.9 119.9,120.0 121.2,119.1 122.6,118.1 124.0,117.2 125.4,116.2 126.8,115.3 128.1,114.3 129.5,113.3 130.9,112.4 132.2,111.4 133.6,110.4 135.0,109.5 136.4,108.5 137.8,107.5 139.1,106.6 140.5,105.6 141.9,104.6 143.2,103.6 144.6,102.6 146.0,101.7 147.4,100.7 148.8,99.7 150.1,98.7 151.5,97.7 152.9,96.8 154.2,95.8 155.6,94.8 157.0,93.8 158.4,92.8 159.8,91.8 161.1,90.8 162.5,89.8 163.9,88.8 165.2,87.9 166.6,86.9 168.0,85.9 169.4,84.9 170.8,83.9 172.1,82.9 173.5,81.9 174.9,80.9 176.2,79.9 177.6,78.9 179.0,77.9 180.4,76.9 181.8,75.9 183.1,74.9 184.5,73.9 185.9,72.9 187.2,71.9 188.6,70.9 190.0,69.9" fill="none" stroke="#d9822b" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="110.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">the gap stays</text>
+<text x="198.0" y="174.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
+<line x1="245.0" y1="160.0" x2="420.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="422.0,160.0 416.0,157.0 416.0,163.0" fill="currentColor"/>
+<line x1="245.0" y1="160.0" x2="245.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="245.0,30.0 242.0,36.0 248.0,36.0" fill="currentColor"/>
+<text x="325.0" y="16.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">type 2</text>
+<line x1="245.0" y1="160.0" x2="410.0" y2="40.0" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="245.0,160.0 246.4,159.9 247.8,159.8 249.1,159.5 250.5,159.1 251.9,158.6 253.2,158.0 254.6,157.4 256.0,156.7 257.4,155.9 258.8,155.1 260.1,154.3 261.5,153.4 262.9,152.5 264.2,151.5 265.6,150.5 267.0,149.5 268.4,148.5 269.8,147.4 271.1,146.4 272.5,145.3 273.9,144.2 275.2,143.1 276.6,142.0 278.0,140.8 279.4,139.7 280.8,138.6 282.1,137.5 283.5,136.3 284.9,135.2 286.2,134.1 287.6,132.9 289.0,131.8 290.4,130.7 291.8,129.5 293.1,128.4 294.5,127.3 295.9,126.1 297.2,125.0 298.6,123.9 300.0,122.8 301.4,121.7 302.8,120.6 304.1,119.4 305.5,118.3 306.9,117.2 308.2,116.1 309.6,115.0 311.0,114.0 312.4,112.9 313.8,111.8 315.1,110.7 316.5,109.6 317.9,108.5 319.2,107.5 320.6,106.4 322.0,105.3 323.4,104.3 324.8,103.2 326.1,102.2 327.5,101.1 328.9,100.0 330.2,99.0 331.6,97.9 333.0,96.9 334.4,95.9 335.8,94.8 337.1,93.8 338.5,92.7 339.9,91.7 341.2,90.7 342.6,89.6 344.0,88.6 345.4,87.6 346.8,86.5 348.1,85.5 349.5,84.5 350.9,83.5 352.2,82.4 353.6,81.4 355.0,80.4 356.4,79.4 357.8,78.3 359.1,77.3 360.5,76.3 361.9,75.3 363.2,74.3 364.6,73.3 366.0,72.2 367.4,71.2 368.8,70.2 370.1,69.2 371.5,68.2 372.9,67.2 374.2,66.2 375.6,65.2 377.0,64.2 378.4,63.2 379.8,62.1 381.1,61.1 382.5,60.1 383.9,59.1 385.2,58.1 386.6,57.1 388.0,56.1 389.4,55.1 390.8,54.1 392.1,53.1 393.5,52.1 394.9,51.1 396.2,50.1 397.6,49.1 399.0,48.1 400.4,47.1 401.8,46.1 403.1,45.1 404.5,44.1 405.9,43.0 407.2,42.0 408.6,41.0 410.0,40.0" fill="none" stroke="#1f9d55" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="330.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">the gap closes</text>
+<text x="418.0" y="174.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t</text>
+<text x="220.0" y="203.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">dashed: the target, a steady ramp</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21103,23 +21805,95 @@ I: Overdamped; II: Critically damped; III: Underdamped
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?', 'For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?
-', '**Idea:** Read $\omega_n$ and $\zeta$, then $T_s = 4/(\zeta\omega_n)$.
+', '**Answer: (B) underdamped and settling time 0.6 s.**
 
-**Steps:** $\omega_n = 11$, $\zeta = 13.2/22 = 0.6$ (underdamped). $T_s = 4/6.6 = $ **0.6 s**.
+### The idea
+Two questions are packed into one: **does it swing?** and **how soon is it quiet?** Both answers come from the bottom of the transfer function.
 
-**Trap:** $\zeta\omega_n = 6.6$ is half the $s$-coefficient.
+Compare it with the standard form:
 
-**Also remember:** 2 % band uses 4; 5 % band uses 3.
+```formula
+$$s^2 + 2\zeta\omega_ns + \omega_n^2$$
+$\zeta$ = damping ratio, $\omega_n$ = natural frequency
+
+$\zeta < 1$: underdamped (it swings). $\zeta = 1$: critically damped. $\zeta > 1$: overdamped.
+
+Settling time for a 2% band: $\quad T_s = \dfrac{4}{\zeta\omega_n}$
+```
+
+### Where the settling time comes from
+The swing of the output lives inside a shrinking envelope, $e^{-\zeta\omega_nt}$. We call the system settled when the swing is smaller than 2% of the final value.
+
+1. So we need $e^{-\zeta\omega_nt} = 0.02$.
+2. $\zeta\omega_nt = \ln50 = 3.9$, which is about 4.
+3. $t = \dfrac{4}{\zeta\omega_n}$.
+
+So settling needs four time constants of the envelope, just as in a first-order system.
+
+### This question, step by step
+1. $\omega_n^2 = 121$, so $\omega_n = 11$ rad/s.
+2. $2\zeta\omega_n = 13.2$, so $\zeta\omega_n = 6.6$.
+3. $\zeta = \dfrac{6.6}{11} = 0.6$. It is less than 1: **underdamped**.
+4. $T_s = \dfrac{4}{6.6} = 0.606$ s, about **0.6 s**. Option **(B)**.
+
+![The output enters the 2 percent band and stays there](fig:sol-forest-2025-65)
+
+### Why not the others
+- **(D) underdamped and 0.707 s:** the first half is right. The 0.707 is only a famous number put there to attract you.
+- **(A) overdamped** would need $\zeta > 1$. For that the middle coefficient must be more than $2 \times 11 = 22$. It is only 13.2.
+- **(C) critically damped** would need exactly 22.
+
+**Small trap:** if you use 13.2 in place of 6.6, you get $\dfrac{4}{13.2} = 0.3$ s. The formula needs $\zeta\omega_n$, which is **half** of the middle coefficient.
+
+```remember
+$T_s = \dfrac{4}{\text{half the middle coefficient}}$ for 2%, and 3 in place of 4 for a 5% band.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?'), stem_md = 'For the transfer function $\dfrac{121}{s^2+13.2s+121}$ of a system, which of the following is true?
-', solution_md = '**Idea:** Read $\omega_n$ and $\zeta$, then $T_s = 4/(\zeta\omega_n)$.
+', solution_md = '**Answer: (B) underdamped and settling time 0.6 s.**
 
-**Steps:** $\omega_n = 11$, $\zeta = 13.2/22 = 0.6$ (underdamped). $T_s = 4/6.6 = $ **0.6 s**.
+### The idea
+Two questions are packed into one: **does it swing?** and **how soon is it quiet?** Both answers come from the bottom of the transfer function.
 
-**Trap:** $\zeta\omega_n = 6.6$ is half the $s$-coefficient.
+Compare it with the standard form:
 
-**Also remember:** 2 % band uses 4; 5 % band uses 3.
+```formula
+$$s^2 + 2\zeta\omega_ns + \omega_n^2$$
+$\zeta$ = damping ratio, $\omega_n$ = natural frequency
+
+$\zeta < 1$: underdamped (it swings). $\zeta = 1$: critically damped. $\zeta > 1$: overdamped.
+
+Settling time for a 2% band: $\quad T_s = \dfrac{4}{\zeta\omega_n}$
+```
+
+### Where the settling time comes from
+The swing of the output lives inside a shrinking envelope, $e^{-\zeta\omega_nt}$. We call the system settled when the swing is smaller than 2% of the final value.
+
+1. So we need $e^{-\zeta\omega_nt} = 0.02$.
+2. $\zeta\omega_nt = \ln50 = 3.9$, which is about 4.
+3. $t = \dfrac{4}{\zeta\omega_n}$.
+
+So settling needs four time constants of the envelope, just as in a first-order system.
+
+### This question, step by step
+1. $\omega_n^2 = 121$, so $\omega_n = 11$ rad/s.
+2. $2\zeta\omega_n = 13.2$, so $\zeta\omega_n = 6.6$.
+3. $\zeta = \dfrac{6.6}{11} = 0.6$. It is less than 1: **underdamped**.
+4. $T_s = \dfrac{4}{6.6} = 0.606$ s, about **0.6 s**. Option **(B)**.
+
+![The output enters the 2 percent band and stays there](fig:sol-forest-2025-65)
+
+### Why not the others
+- **(D) underdamped and 0.707 s:** the first half is right. The 0.707 is only a famous number put there to attract you.
+- **(A) overdamped** would need $\zeta > 1$. For that the middle coefficient must be more than $2 \times 11 = 22$. It is only 13.2.
+- **(C) critically damped** would need exactly 22.
+
+**Small trap:** if you use 13.2 in place of 6.6, you get $\dfrac{4}{13.2} = 0.3$ s. The formula needs $\zeta\omega_n$, which is **half** of the middle coefficient.
+
+```remember
+$T_s = \dfrac{4}{\text{half the middle coefficient}}$ for 2%, and 3 in place of 4 for a 5% band.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '65', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21130,6 +21904,25 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Critically damped and settling time 0.8 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Underdamped and settling time 0.707 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-65', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="50.0" y1="155.0" x2="350.0" y2="155.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,155.0 346.0,152.0 346.0,158.0" fill="currentColor"/>
+<line x1="50.0" y1="155.0" x2="50.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,15.0 47.0,21.0 53.0,21.0" fill="currentColor"/>
+<text x="56.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">c(t)</text>
+<polygon points="50.0,45.8 340.0,45.8 340.0,56.2 50.0,56.2" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.0"/>
+<rect x="50.0" y="48.9" width="290.0" height="4.2" rx="0" stroke="#1f9d55" stroke-width="0.6" fill="#1f9d55" fill-opacity="0.3"/>
+<polyline points="50.0,155.0 52.4,154.6 54.8,153.4 57.2,151.5 59.7,149.0 62.1,146.0 64.5,142.5 66.9,138.7 69.3,134.6 71.8,130.2 74.2,125.7 76.6,121.0 79.0,116.3 81.4,111.6 83.8,106.8 86.2,102.1 88.7,97.5 91.1,93.0 93.5,88.7 95.9,84.5 98.3,80.4 100.8,76.6 103.2,72.9 105.6,69.5 108.0,66.2 110.4,63.2 112.8,60.4 115.2,57.8 117.7,55.5 120.1,53.3 122.5,51.4 124.9,49.6 127.3,48.0 129.8,46.7 132.2,45.5 134.6,44.5 137.0,43.6 139.4,42.9 141.8,42.3 144.2,41.8 146.7,41.5 149.1,41.3 151.5,41.2 153.9,41.1 156.3,41.2 158.8,41.3 161.2,41.5 163.6,41.8 166.0,42.0 168.4,42.4 170.8,42.7 173.2,43.1 175.7,43.6 178.1,44.0 180.5,44.4 182.9,44.9 185.3,45.3 187.8,45.8 190.2,46.2 192.6,46.7 195.0,47.1 197.4,47.5 199.8,47.9 202.2,48.3 204.7,48.6 207.1,49.0 209.5,49.3 211.9,49.6 214.3,49.9 216.8,50.1 219.2,50.4 221.6,50.6 224.0,50.8 226.4,51.0 228.8,51.2 231.2,51.3 233.7,51.4 236.1,51.5 238.5,51.6 240.9,51.7 243.3,51.8 245.8,51.8 248.2,51.9 250.6,51.9 253.0,51.9 255.4,51.9 257.8,51.9 260.2,51.9 262.7,51.9 265.1,51.9 267.5,51.9 269.9,51.8 272.3,51.8 274.8,51.8 277.2,51.7 279.6,51.7 282.0,51.7 284.4,51.6 286.8,51.6 289.2,51.5 291.7,51.5 294.1,51.4 296.5,51.4 298.9,51.4 301.3,51.3 303.8,51.3 306.2,51.3 308.6,51.2 311.0,51.2 313.4,51.2 315.8,51.1 318.2,51.1 320.7,51.1 323.1,51.1 325.5,51.0 327.9,51.0 330.3,51.0 332.8,51.0 335.2,51.0 337.6,51.0 340.0,50.9" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="128.3,29.1 130.1,30.0 131.8,30.8 133.6,31.6 135.4,32.4 137.1,33.1 138.9,33.8 140.6,34.5 142.4,35.1 144.2,35.8 145.9,36.4 147.7,36.9 149.5,37.5 151.2,38.0 153.0,38.5 154.8,39.0 156.5,39.5 158.3,39.9 160.1,40.4 161.8,40.8 163.6,41.2 165.3,41.6 167.1,42.0 168.9,42.3 170.6,42.7 172.4,43.0 174.2,43.3 175.9,43.6 177.7,43.9 179.5,44.2 181.2,44.4 183.0,44.7 184.8,44.9 186.5,45.2 188.3,45.4 190.0,45.6 191.8,45.8 193.6,46.0 195.3,46.2 197.1,46.4 198.9,46.6 200.6,46.8 202.4,46.9 204.2,47.1 205.9,47.3 207.7,47.4 209.5,47.5 211.2,47.7 213.0,47.8 214.7,47.9 216.5,48.1 218.3,48.2 220.0,48.3 221.8,48.4 223.6,48.5 225.3,48.6 227.1,48.7 228.9,48.8 230.6,48.9 232.4,49.0 234.2,49.0 235.9,49.1 237.7,49.2 239.4,49.3 241.2,49.3 243.0,49.4 244.7,49.5 246.5,49.5 248.3,49.6 250.0,49.6 251.8,49.7 253.6,49.7 255.3,49.8 257.1,49.8 258.8,49.9 260.6,49.9 262.4,50.0 264.1,50.0 265.9,50.0 267.7,50.1 269.4,50.1 271.2,50.2 273.0,50.2 274.7,50.2 276.5,50.2 278.3,50.3 280.0,50.3 281.8,50.3 283.5,50.4 285.3,50.4 287.1,50.4 288.8,50.4 290.6,50.5 292.4,50.5 294.1,50.5 295.9,50.5 297.7,50.5 299.4,50.6 301.2,50.6 303.0,50.6 304.7,50.6 306.5,50.6 308.2,50.6 310.0,50.7 311.8,50.7 313.5,50.7 315.3,50.7 317.1,50.7 318.8,50.7 320.6,50.7 322.4,50.7 324.1,50.7 325.9,50.8 327.7,50.8 329.4,50.8 331.2,50.8 332.9,50.8 334.7,50.8 336.5,50.8 338.2,50.8 340.0,50.8" fill="none" stroke="#d9822b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="61.6,150.8 63.9,145.7 66.2,140.8 68.6,136.2 70.9,131.8 73.2,127.7 75.5,123.7 77.8,120.0 80.2,116.4 82.5,113.1 84.8,109.9 87.1,106.9 89.4,104.0 91.8,101.3 94.1,98.7 96.4,96.2 98.7,93.9 101.0,91.7 103.4,89.6 105.7,87.6 108.0,85.7 110.3,83.9 112.6,82.2 115.0,80.6 117.3,79.1 119.6,77.7 121.9,76.3 124.2,75.0 126.6,73.8 128.9,72.6 131.2,71.5 133.5,70.4 135.8,69.4 138.2,68.5 140.5,67.6 142.8,66.7 145.1,65.9 147.4,65.2 149.8,64.4 152.1,63.7 154.4,63.1 156.7,62.5 159.0,61.9 161.4,61.3 163.7,60.8 166.0,60.3 168.3,59.8 170.6,59.3 173.0,58.9 175.3,58.5 177.6,58.1 179.9,57.8 182.2,57.4 184.6,57.1 186.9,56.8 189.2,56.5 191.5,56.2 193.8,55.9 196.2,55.7 198.5,55.4 200.8,55.2 203.1,55.0 205.4,54.8 207.8,54.6 210.1,54.4 212.4,54.2 214.7,54.1 217.0,53.9 219.4,53.8 221.7,53.6 224.0,53.5 226.3,53.4 228.6,53.2 231.0,53.1 233.3,53.0 235.6,52.9 237.9,52.8 240.2,52.7 242.6,52.6 244.9,52.5 247.2,52.5 249.5,52.4 251.8,52.3 254.2,52.2 256.5,52.2 258.8,52.1 261.1,52.1 263.4,52.0 265.8,52.0 268.1,51.9 270.4,51.9 272.7,51.8 275.0,51.8 277.4,51.7 279.7,51.7 282.0,51.7 284.3,51.6 286.6,51.6 289.0,51.6 291.3,51.5 293.6,51.5 295.9,51.5 298.2,51.5 300.6,51.4 302.9,51.4 305.2,51.4 307.5,51.4 309.8,51.4 312.2,51.3 314.5,51.3 316.8,51.3 319.1,51.3 321.4,51.3 323.8,51.3 326.1,51.2 328.4,51.2 330.7,51.2 333.0,51.2 335.4,51.2 337.7,51.2 340.0,51.2" fill="none" stroke="#d9822b" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<line x1="225.7" y1="155.0" x2="225.7" y2="40.6" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="225.7" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0.6 s</text>
+<text x="346.0" y="51.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2% band</text>
+<text x="235.6" y="92.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">orange: the envelope</text>
+<text x="354.0" y="155.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="220.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">after 0.6 s the swing stays inside the band</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-specs');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21145,23 +21938,93 @@ I: Overdamped; II: Critically damped; III: Underdamped
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The steady-state performance of a control system yields a non-zero finite value of the velocity error constant. The type of the system is', 'The steady-state performance of a control system yields a non-zero finite value of the velocity error constant. The type of the system is
-', '**Idea:** $K_v = \lim_{s\to0} sG(s)$.
+', '**Answer: (B) Type 1.**
 
-**Steps:** Finite non-zero $K_v$ needs exactly one pole at the origin: **Type 1**.
+### The idea
+Give a control system a moving target, for example an aeroplane that an antenna must follow. After some time, does it follow exactly, lag behind by a fixed amount, or fall further and further back? The **type** of the system tells.
 
-**Trap:** Type 0 gives $K_v = 0$, Type 2 gives $K_v = \infty$.
+The **type** is the number of pure integrators in the open loop, that is, the number of factors $s$ in the bottom of $G(s)$ (poles at the origin).
 
-**Also remember:** same rule: finite $K_p$ means type 0, finite $K_a$ means type 2.
+| $G(s)$ | Type |
+|---|---|
+| $\dfrac{10}{s + 2}$ | 0 |
+| $\dfrac{10}{s(s + 2)}$ | **1** |
+| $\dfrac{10}{s^2(s + 2)}$ | 2 |
+
+**Why do integrators matter?** An integrator keeps adding as long as its input is not zero. So it can hold a steady output even when the error has become zero. Each integrator lets the system follow one harder kind of target.
+
+![The same steady ramp given to the three types](fig:sol-eiped-2024-100)
+
+### The velocity error constant
+A target that moves at a steady speed is a **ramp**. The final error for a unit ramp is $\dfrac{1}{K_v}$, where
+
+```formula
+$$K_v = \lim_{s \to 0} s\,G(s)$$
+```
+
+**Where it comes from:** the error is $E(s) = \dfrac{R(s)}{1 + G(s)}$ with $R(s) = \dfrac{1}{s^2}$. The final value theorem gives $\lim_{s\to0} s \times \dfrac{1}{s^2(1 + G)} = \lim_{s\to0}\dfrac{1}{s + sG} = \dfrac{1}{K_v}$.
+
+### This question, step by step
+We need $K_v$ to be a normal number: not zero, not infinite. Try each type and let $s \to 0$.
+
+1. **Type 0:** $s \times \dfrac{10}{s + 2} \to 0$. So $K_v = 0$.
+2. **Type 1:** $s \times \dfrac{10}{s(s + 2)} = \dfrac{10}{s + 2} \to 5$. A **finite, non-zero** number.
+3. **Type 2:** $s \times \dfrac{10}{s^2(s + 2)} = \dfrac{10}{s(s + 2)} \to \infty$.
+
+Only type 1 fits. Option **(B)**. In words: the one $s$ of the formula must cancel exactly **one** $s$ below.
+
+### Why not the others
+- **(A) Type 0:** $K_v = 0$, the ramp error grows without end.
+- **(C) Type 2** and **(D) Type 3:** $K_v = \infty$, the ramp error is zero.
+
+```remember
+Finite and non-zero: $K_p$ ↔ type **0**, $K_v$ ↔ type **1**, $K_a$ ↔ type **2**. (Position, velocity, acceleration: 0, 1, 2.)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-100', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The steady-state performance of a control system yields a non-zero finite value of the velocity error constant. The type of the system is'), stem_md = 'The steady-state performance of a control system yields a non-zero finite value of the velocity error constant. The type of the system is
-', solution_md = '**Idea:** $K_v = \lim_{s\to0} sG(s)$.
+', solution_md = '**Answer: (B) Type 1.**
 
-**Steps:** Finite non-zero $K_v$ needs exactly one pole at the origin: **Type 1**.
+### The idea
+Give a control system a moving target, for example an aeroplane that an antenna must follow. After some time, does it follow exactly, lag behind by a fixed amount, or fall further and further back? The **type** of the system tells.
 
-**Trap:** Type 0 gives $K_v = 0$, Type 2 gives $K_v = \infty$.
+The **type** is the number of pure integrators in the open loop, that is, the number of factors $s$ in the bottom of $G(s)$ (poles at the origin).
 
-**Also remember:** same rule: finite $K_p$ means type 0, finite $K_a$ means type 2.
+| $G(s)$ | Type |
+|---|---|
+| $\dfrac{10}{s + 2}$ | 0 |
+| $\dfrac{10}{s(s + 2)}$ | **1** |
+| $\dfrac{10}{s^2(s + 2)}$ | 2 |
+
+**Why do integrators matter?** An integrator keeps adding as long as its input is not zero. So it can hold a steady output even when the error has become zero. Each integrator lets the system follow one harder kind of target.
+
+![The same steady ramp given to the three types](fig:sol-eiped-2024-100)
+
+### The velocity error constant
+A target that moves at a steady speed is a **ramp**. The final error for a unit ramp is $\dfrac{1}{K_v}$, where
+
+```formula
+$$K_v = \lim_{s \to 0} s\,G(s)$$
+```
+
+**Where it comes from:** the error is $E(s) = \dfrac{R(s)}{1 + G(s)}$ with $R(s) = \dfrac{1}{s^2}$. The final value theorem gives $\lim_{s\to0} s \times \dfrac{1}{s^2(1 + G)} = \lim_{s\to0}\dfrac{1}{s + sG} = \dfrac{1}{K_v}$.
+
+### This question, step by step
+We need $K_v$ to be a normal number: not zero, not infinite. Try each type and let $s \to 0$.
+
+1. **Type 0:** $s \times \dfrac{10}{s + 2} \to 0$. So $K_v = 0$.
+2. **Type 1:** $s \times \dfrac{10}{s(s + 2)} = \dfrac{10}{s + 2} \to 5$. A **finite, non-zero** number.
+3. **Type 2:** $s \times \dfrac{10}{s^2(s + 2)} = \dfrac{10}{s(s + 2)} \to \infty$.
+
+Only type 1 fits. Option **(B)**. In words: the one $s$ of the formula must cancel exactly **one** $s$ below.
+
+### Why not the others
+- **(A) Type 0:** $K_v = 0$, the ramp error grows without end.
+- **(C) Type 2** and **(D) Type 3:** $K_v = \infty$, the ramp error is zero.
+
+```remember
+Finite and non-zero: $K_p$ ↔ type **0**, $K_v$ ↔ type **1**, $K_a$ ↔ type **2**. (Position, velocity, acceleration: 0, 1, 2.)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-100', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '100', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21172,6 +22035,34 @@ I: Overdamped; II: Critically damped; III: Underdamped
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Type 2', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Type 3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-100', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<line x1="18.0" y1="142.0" x2="140.0" y2="142.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="142.0,142.0 136.0,139.0 136.0,145.0" fill="currentColor"/>
+<line x1="18.0" y1="142.0" x2="18.0" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="18.0,32.0 15.0,38.0 21.0,38.0" fill="currentColor"/>
+<text x="73.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">type 0</text>
+<line x1="18.0" y1="142.0" x2="130.0" y2="42.0" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="18.0,142.0 18.9,141.9 19.9,141.8 20.8,141.6 21.7,141.3 22.7,141.0 23.6,140.6 24.5,140.2 25.5,139.8 26.4,139.3 27.3,138.8 28.3,138.4 29.2,137.9 30.1,137.3 31.1,136.8 32.0,136.3 32.9,135.8 33.9,135.2 34.8,134.7 35.7,134.2 36.7,133.6 37.6,133.1 38.5,132.5 39.5,132.0 40.4,131.4 41.3,130.9 42.3,130.3 43.2,129.8 44.1,129.2 45.1,128.7 46.0,128.1 46.9,127.5 47.9,127.0 48.8,126.4 49.7,125.9 50.7,125.3 51.6,124.8 52.5,124.2 53.5,123.7 54.4,123.1 55.3,122.6 56.3,122.0 57.2,121.4 58.1,120.9 59.1,120.3 60.0,119.8 60.9,119.2 61.9,118.7 62.8,118.1 63.7,117.6 64.7,117.0 65.6,116.4 66.5,115.9 67.5,115.3 68.4,114.8 69.3,114.2 70.3,113.7 71.2,113.1 72.1,112.6 73.1,112.0 74.0,111.4 74.9,110.9 75.9,110.3 76.8,109.8 77.7,109.2 78.7,108.7 79.6,108.1 80.5,107.6 81.5,107.0 82.4,106.4 83.3,105.9 84.3,105.3 85.2,104.8 86.1,104.2 87.1,103.7 88.0,103.1 88.9,102.6 89.9,102.0 90.8,101.4 91.7,100.9 92.7,100.3 93.6,99.8 94.5,99.2 95.5,98.7 96.4,98.1 97.3,97.6 98.3,97.0 99.2,96.4 100.1,95.9 101.1,95.3 102.0,94.8 102.9,94.2 103.9,93.7 104.8,93.1 105.7,92.6 106.7,92.0 107.6,91.4 108.5,90.9 109.5,90.3 110.4,89.8 111.3,89.2 112.3,88.7 113.2,88.1 114.1,87.6 115.1,87.0 116.0,86.4 116.9,85.9 117.9,85.3 118.8,84.8 119.7,84.2 120.7,83.7 121.6,83.1 122.5,82.6 123.5,82.0 124.4,81.4 125.3,80.9 126.3,80.3 127.2,79.8 128.1,79.2 129.1,78.7 130.0,78.1" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="76.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">gap grows</text>
+<line x1="164.0" y1="142.0" x2="286.0" y2="142.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="288.0,142.0 282.0,139.0 282.0,145.0" fill="currentColor"/>
+<line x1="164.0" y1="142.0" x2="164.0" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="164.0,32.0 161.0,38.0 167.0,38.0" fill="currentColor"/>
+<text x="219.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">type 1</text>
+<line x1="164.0" y1="142.0" x2="276.0" y2="42.0" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="164.0,142.0 164.9,142.0 165.9,142.0 166.8,142.0 167.7,142.0 168.7,141.9 169.6,141.9 170.5,141.8 171.5,141.8 172.4,141.7 173.3,141.6 174.3,141.4 175.2,141.3 176.1,141.1 177.1,140.9 178.0,140.7 178.9,140.5 179.9,140.2 180.8,140.0 181.7,139.7 182.7,139.4 183.6,139.0 184.5,138.7 185.5,138.3 186.4,137.9 187.3,137.5 188.3,137.1 189.2,136.6 190.1,136.2 191.1,135.7 192.0,135.2 192.9,134.7 193.9,134.2 194.8,133.7 195.7,133.1 196.7,132.6 197.6,132.0 198.5,131.4 199.5,130.8 200.4,130.2 201.3,129.6 202.3,129.0 203.2,128.4 204.1,127.7 205.1,127.1 206.0,126.4 206.9,125.7 207.9,125.0 208.8,124.4 209.7,123.7 210.7,123.0 211.6,122.2 212.5,121.5 213.5,120.8 214.4,120.1 215.3,119.4 216.3,118.6 217.2,117.9 218.1,117.1 219.1,116.4 220.0,115.6 220.9,114.9 221.9,114.1 222.8,113.3 223.7,112.6 224.7,111.8 225.6,111.0 226.5,110.2 227.5,109.5 228.4,108.7 229.3,107.9 230.3,107.1 231.2,106.3 232.1,105.5 233.1,104.7 234.0,103.9 234.9,103.1 235.9,102.3 236.8,101.5 237.7,100.7 238.7,99.9 239.6,99.1 240.5,98.3 241.5,97.5 242.4,96.6 243.3,95.8 244.3,95.0 245.2,94.2 246.1,93.4 247.1,92.6 248.0,91.8 248.9,90.9 249.9,90.1 250.8,89.3 251.7,88.5 252.7,87.6 253.6,86.8 254.5,86.0 255.5,85.2 256.4,84.4 257.3,83.5 258.3,82.7 259.2,81.9 260.1,81.1 261.1,80.2 262.0,79.4 262.9,78.6 263.9,77.7 264.8,76.9 265.7,76.1 266.7,75.3 267.6,74.4 268.5,73.6 269.5,72.8 270.4,71.9 271.3,71.1 272.3,70.3 273.2,69.4 274.1,68.6 275.1,67.8 276.0,67.0" fill="none" stroke="#d9822b" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="222.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">gap stays</text>
+<line x1="310.0" y1="142.0" x2="432.0" y2="142.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="434.0,142.0 428.0,139.0 428.0,145.0" fill="currentColor"/>
+<line x1="310.0" y1="142.0" x2="310.0" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="310.0,32.0 307.0,38.0 313.0,38.0" fill="currentColor"/>
+<text x="365.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">type 2</text>
+<line x1="310.0" y1="142.0" x2="422.0" y2="42.0" stroke="#8a8f98" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="310.0,142.0 310.9,141.9 311.9,141.8 312.8,141.5 313.7,141.2 314.7,140.8 315.6,140.4 316.5,139.8 317.5,139.2 318.4,138.6 319.3,137.9 320.3,137.2 321.2,136.5 322.1,135.7 323.1,134.9 324.0,134.1 324.9,133.3 325.9,132.4 326.8,131.5 327.7,130.6 328.7,129.7 329.6,128.8 330.5,127.9 331.5,127.0 332.4,126.0 333.3,125.1 334.3,124.2 335.2,123.2 336.1,122.3 337.1,121.3 338.0,120.4 338.9,119.4 339.9,118.5 340.8,117.5 341.7,116.6 342.7,115.7 343.6,114.7 344.5,113.8 345.5,112.8 346.4,111.9 347.3,111.0 348.3,110.1 349.2,109.1 350.1,108.2 351.1,107.3 352.0,106.4 352.9,105.5 353.9,104.5 354.8,103.6 355.7,102.7 356.7,101.8 357.6,100.9 358.5,100.0 359.5,99.1 360.4,98.2 361.3,97.3 362.3,96.4 363.2,95.6 364.1,94.7 365.1,93.8 366.0,92.9 366.9,92.0 367.9,91.2 368.8,90.3 369.7,89.4 370.7,88.5 371.6,87.7 372.5,86.8 373.5,85.9 374.4,85.1 375.3,84.2 376.3,83.4 377.2,82.5 378.1,81.6 379.1,80.8 380.0,79.9 380.9,79.1 381.9,78.2 382.8,77.4 383.7,76.5 384.7,75.7 385.6,74.8 386.5,74.0 387.5,73.1 388.4,72.3 389.3,71.4 390.3,70.6 391.2,69.7 392.1,68.9 393.1,68.0 394.0,67.2 394.9,66.3 395.9,65.5 396.8,64.7 397.7,63.8 398.7,63.0 399.6,62.1 400.5,61.3 401.5,60.5 402.4,59.6 403.3,58.8 404.3,57.9 405.2,57.1 406.1,56.3 407.1,55.4 408.0,54.6 408.9,53.7 409.9,52.9 410.8,52.1 411.7,51.2 412.7,50.4 413.6,49.6 414.5,48.7 415.5,47.9 416.4,47.0 417.3,46.2 418.3,45.4 419.2,44.5 420.1,43.7 421.1,42.9 422.0,42.0" fill="none" stroke="#1f9d55" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="368.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">gap closes</text>
+<text x="220.0" y="187.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dashed: the ramp. The fixed gap of type 1 is 1/Kv</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21235,23 +22126,101 @@ APSC took this question from GATE EE 2007 (Q38), word for word. We found no offi
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is', 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is
-', '**Idea:** Cubic $s^3 + a s^2 + b s + c$: stable iff all positive and $ab > c$.
+', '**Answer: (A) $0 < K < 6$.**
 
-**Steps:** $3\times2 = 6 > K$ and $K > 0$: **$0 < K < 6$**.
+### The idea
+A system is **stable** if its natural movements die out. Each root $s$ of the characteristic equation gives a movement $e^{st}$. It dies out only if the root has a **negative** real part, that is, if it lies in the **left half** of the $s$-plane.
 
-**Trap:** Forgetting $K > 0$.
+We could solve the cubic for every $K$, but that is hard. **Routh''s test** tells how many roots are on the right side **without solving** anything.
 
-**Also remember:** at $K = 6$ the roots are $\pm j\sqrt2$ (oscillation at $\sqrt2$ rad/s).
+### The test for a cubic
+For $s^3 + as^2 + bs + c = 0$ make a small table:
+
+| | | |
+|---|---|---|
+| $s^3$ | 1 | $b$ |
+| $s^2$ | $a$ | $c$ |
+| $s^1$ | $\dfrac{ab - c}{a}$ | 0 |
+| $s^0$ | $c$ | |
+
+The rule: all numbers in the **first column** must be positive. So we need $a > 0$, $ab - c > 0$ and $c > 0$.
+
+```formula
+Cubic is stable when all coefficients are positive **and** $\quad ab > c$
+inner product $(a \times b)$ bigger than outer product $(1 \times c)$
+```
+
+### This question, step by step
+1. $s^3 + 3s^2 + 2s + K = 0$, so $a = 3$, $b = 2$, $c = K$.
+2. From $ab > c$: $3 \times 2 > K$, so $K < 6$.
+3. From $c > 0$: $K > 0$.
+4. Together: $0 < K < 6$. Option **(A)**.
+
+![Where the three roots go as K rises](fig:sol-apgcl-2023-56)
+
+### What happens at the two ends?
+- **$K = 0$:** the equation is $s(s^2 + 3s + 2) = 0$. One root is at $s = 0$, on the border. For negative $K$ it goes to the right side.
+- **$K = 6$:** the $s^1$ row becomes zero. A pair of roots sits exactly on the imaginary axis: $3s^2 + 6 = 0$ gives $s = \pm j\sqrt2$. The system swings for ever at 1.41 rad/s. Check: $s^3 + 3s^2 + 2s + 6 = (s + 3)(s^2 + 2)$ ✓
+
+### Why not the others
+- **(B) $0 < K < 16$** and **(C), (D)** contain values above 6. Try $K = 10$: $ab = 6 < 10$, unstable.
+- (C) and (D) begin at 6. That is where stability **ends**, not where it begins.
+- Do not forget $K > 0$. "K < 6" alone would let in negative values.
+
+```remember
+Cubic: **inner product > outer product**, and every coefficient positive.
+```
+
+**Asked before (APSC):** APGCL 2023 Q56. GATE 2017 (Set 2) Q35 is the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is'), stem_md = 'The range of $K$ for which all the roots of the equation $s^3 + 3s^2 + 2s + K = 0$ are in the left half of the complex $s$-plane is
-', solution_md = '**Idea:** Cubic $s^3 + a s^2 + b s + c$: stable iff all positive and $ab > c$.
+', solution_md = '**Answer: (A) $0 < K < 6$.**
 
-**Steps:** $3\times2 = 6 > K$ and $K > 0$: **$0 < K < 6$**.
+### The idea
+A system is **stable** if its natural movements die out. Each root $s$ of the characteristic equation gives a movement $e^{st}$. It dies out only if the root has a **negative** real part, that is, if it lies in the **left half** of the $s$-plane.
 
-**Trap:** Forgetting $K > 0$.
+We could solve the cubic for every $K$, but that is hard. **Routh''s test** tells how many roots are on the right side **without solving** anything.
 
-**Also remember:** at $K = 6$ the roots are $\pm j\sqrt2$ (oscillation at $\sqrt2$ rad/s).
+### The test for a cubic
+For $s^3 + as^2 + bs + c = 0$ make a small table:
+
+| | | |
+|---|---|---|
+| $s^3$ | 1 | $b$ |
+| $s^2$ | $a$ | $c$ |
+| $s^1$ | $\dfrac{ab - c}{a}$ | 0 |
+| $s^0$ | $c$ | |
+
+The rule: all numbers in the **first column** must be positive. So we need $a > 0$, $ab - c > 0$ and $c > 0$.
+
+```formula
+Cubic is stable when all coefficients are positive **and** $\quad ab > c$
+inner product $(a \times b)$ bigger than outer product $(1 \times c)$
+```
+
+### This question, step by step
+1. $s^3 + 3s^2 + 2s + K = 0$, so $a = 3$, $b = 2$, $c = K$.
+2. From $ab > c$: $3 \times 2 > K$, so $K < 6$.
+3. From $c > 0$: $K > 0$.
+4. Together: $0 < K < 6$. Option **(A)**.
+
+![Where the three roots go as K rises](fig:sol-apgcl-2023-56)
+
+### What happens at the two ends?
+- **$K = 0$:** the equation is $s(s^2 + 3s + 2) = 0$. One root is at $s = 0$, on the border. For negative $K$ it goes to the right side.
+- **$K = 6$:** the $s^1$ row becomes zero. A pair of roots sits exactly on the imaginary axis: $3s^2 + 6 = 0$ gives $s = \pm j\sqrt2$. The system swings for ever at 1.41 rad/s. Check: $s^3 + 3s^2 + 2s + 6 = (s + 3)(s^2 + 2)$ ✓
+
+### Why not the others
+- **(B) $0 < K < 16$** and **(C), (D)** contain values above 6. Try $K = 10$: $ab = 6 < 10$, unstable.
+- (C) and (D) begin at 6. That is where stability **ends**, not where it begins.
+- Do not forget $K > 0$. "K < 6" alone would let in negative values.
+
+```remember
+Cubic: **inner product > outer product**, and every coefficient positive.
+```
+
+**Asked before (APSC):** APGCL 2023 Q56. GATE 2017 (Set 2) Q35 is the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '56', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21263,6 +22232,56 @@ APSC took this question from GATE EE 2007 (Q38), word for word. We found no offi
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$6 < K < 36$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$6 < K < 16$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-56', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 398">
+<line x1="66.0" y1="178.0" x2="423.0" y2="178.0" stroke="currentColor" stroke-width="1.2"/><polygon points="430.0,178.0 423.0,181.2 423.0,174.8" fill="currentColor"/>
+<line x1="330.0" y1="310.0" x2="330.0" y2="41.0" stroke="currentColor" stroke-width="1.2"/><polygon points="330.0,34.0 333.1,41.0 326.9,41.0" fill="currentColor"/>
+<text x="434.0" y="178.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="338.0" y="34.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="165.0" y1="175.0" x2="165.0" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="165.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−3</text>
+<line x1="220.0" y1="175.0" x2="220.0" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="220.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<line x1="275.0" y1="175.0" x2="275.0" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="275.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−1</text>
+<line x1="385.0" y1="175.0" x2="385.0" y2="181.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="385.0" y="192.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="220.0,178.0 220.0,178.0 219.9,178.0 219.9,178.0 219.9,178.0 219.8,178.0 219.8,178.0 219.8,178.0 219.7,178.0 219.7,178.0 219.6,178.0 219.6,178.0 219.6,178.0 219.5,178.0 219.5,178.0 219.5,178.0 219.4,178.0 219.4,178.0 219.4,178.0 219.3,178.0 219.3,178.0 219.3,178.0 219.2,178.0 219.2,178.0 219.2,178.0 219.1,178.0 219.1,178.0 219.1,178.0 219.0,178.0 219.0,178.0 219.0,178.0 218.9,178.0 218.9,178.0 218.9,178.0 218.8,178.0 218.8,178.0 218.8,178.0 218.7,178.0 218.7,178.0 218.7,178.0 218.6,178.0 218.6,178.0 218.6,178.0 218.5,178.0 218.5,178.0 218.5,178.0 218.4,178.0 218.4,178.0 218.4,178.0 218.3,178.0 218.3,178.0 218.3,178.0 218.2,178.0 218.2,178.0 218.2,178.0 218.1,178.0 218.1,178.0 218.1,178.0 218.1,178.0 218.0,178.0 218.0,178.0 218.0,178.0 217.9,178.0 217.9,178.0 217.9,178.0 217.8,178.0 217.8,178.0 217.8,178.0 217.7,178.0 217.7,178.0 217.7,178.0 217.6,178.0 217.6,178.0 217.6,178.0 217.5,178.0 217.5,178.0 217.5,178.0 217.5,178.0 217.4,178.0 217.4,178.0 217.4,178.0 217.3,178.0 217.3,178.0 217.3,178.0 217.2,178.0 217.2,178.0 217.2,178.0 217.1,178.0 217.1,178.0 217.1,178.0 217.1,178.0 217.0,178.0 217.0,178.0 217.0,178.0 216.9,178.0 216.9,178.0 216.9,178.0 216.8,178.0 216.8,178.0 216.8,178.0 216.8,178.0 216.7,178.0 216.7,178.0 216.7,178.0 216.6,178.0 216.6,178.0 216.6,178.0 216.5,178.0 216.5,178.0 216.5,178.0 216.5,178.0 216.4,178.0 216.4,178.0 216.4,178.0 216.3,178.0 216.3,178.0 216.3,178.0 216.2,178.0 216.2,178.0 216.2,178.0 216.2,178.0 216.1,178.0 216.1,178.0 216.1,178.0 216.0,178.0 216.0,178.0 216.0,178.0 216.0,178.0 215.9,178.0 215.9,178.0 215.9,178.0 215.8,178.0 215.8,178.0 215.8,178.0 215.8,178.0 215.7,178.0 215.7,178.0 215.7,178.0 215.6,178.0 215.6,178.0 215.6,178.0 215.6,178.0 215.5,178.0 215.5,178.0 215.5,178.0 215.4,178.0 215.4,178.0 215.4,178.0 215.4,178.0 215.3,178.0 215.3,178.0 215.3,178.0 215.3,178.0 215.2,178.0 215.2,178.0 215.2,178.0 215.1,178.0 215.1,178.0 215.1,178.0 215.1,178.0 215.0,178.0 215.0,178.0 215.0,178.0 214.9,178.0 214.9,178.0 214.9,178.0 214.9,178.0 214.8,178.0 214.8,178.0 214.8,178.0 214.8,178.0 214.7,178.0 214.7,178.0 214.7,178.0 214.6,178.0 214.6,178.0 214.6,178.0 214.6,178.0 214.5,178.0 214.5,178.0 214.5,178.0 214.5,178.0 214.4,178.0 214.4,178.0 214.4,178.0 214.3,178.0 214.3,178.0 214.3,178.0 214.3,178.0 214.2,178.0 214.2,178.0 214.2,178.0 214.2,178.0 214.1,178.0 214.1,178.0 214.1,178.0 214.1,178.0 214.0,178.0 214.0,178.0 214.0,178.0 214.0,178.0 213.9,178.0 213.9,178.0 213.9,178.0 213.8,178.0 213.8,178.0 213.8,178.0 213.8,178.0 213.7,178.0 213.7,178.0 213.7,178.0 213.7,178.0 213.6,178.0 213.6,178.0 213.6,178.0 213.6,178.0 213.5,178.0 213.5,178.0 213.5,178.0 213.5,178.0 213.4,178.0 213.4,178.0 213.4,178.0 213.4,178.0 213.3,178.0 213.3,178.0 213.3,178.0 213.3,178.0 213.2,178.0 213.2,178.0 213.2,178.0 213.2,178.0 213.1,178.0 213.1,178.0 213.1,178.0 213.1,178.0 213.0,178.0 213.0,178.0 213.0,178.0 213.0,178.0 212.9,178.0 212.9,178.0 212.9,178.0 212.9,178.0 212.8,178.0 212.8,178.0 212.8,178.0 212.8,178.0 212.7,178.0 212.7,178.0 212.7,178.0 212.7,178.0 212.6,178.0 212.6,178.0 212.6,178.0 212.6,178.0 212.5,178.0 212.5,178.0 212.5,178.0 212.5,178.0 212.4,178.0 212.4,178.0 212.4,178.0 212.4,178.0 212.3,178.0 212.3,178.0 212.3,178.0 212.3,178.0 212.2,178.0 212.2,178.0 212.2,178.0 212.2,178.0 212.1,178.0 212.1,178.0 212.1,178.0 212.1,178.0 212.0,178.0 212.0,178.0 212.0,178.0 212.0,178.0 211.9,178.0 211.9,178.0 211.9,178.0 211.9,178.0 211.8,178.0 211.8,178.0 211.8,178.0 211.8,178.0 211.8,178.0 211.7,178.0 211.7,178.0 211.7,178.0 211.7,178.0 211.6,178.0 211.6,178.0 211.6,178.0 211.6,178.0 211.5,178.0 211.5,178.0 211.5,178.0 211.5,178.0 211.0,178.0 210.6,178.0 210.2,178.0 209.8,178.0 209.3,178.0 208.9,178.0 208.5,178.0 208.1,178.0 207.7,178.0 207.4,178.0 207.0,178.0 206.6,178.0 206.2,178.0 205.9,178.0 205.5,178.0 205.2,178.0 204.8,178.0 204.5,178.0 204.1,178.0 203.8,178.0 203.5,178.0 203.1,178.0 202.8,178.0 202.5,178.0 202.2,178.0 201.8,178.0 201.5,178.0 201.2,178.0 200.9,178.0 200.6,178.0 200.3,178.0 200.0,178.0 199.7,178.0 199.4,178.0 199.1,178.0 198.9,178.0 198.6,178.0 198.3,178.0 198.0,178.0 197.7,178.0 197.5,178.0 197.2,178.0 196.9,178.0 196.7,178.0 196.4,178.0 196.1,178.0 195.9,178.0 195.6,178.0 195.4,178.0 195.1,178.0 194.9,178.0 194.6,178.0 194.4,178.0 194.1,178.0 193.9,178.0 193.6,178.0 193.4,178.0 193.1,178.0 192.9,178.0 192.7,178.0 192.4,178.0 192.2,178.0 192.0,178.0 191.7,178.0 191.5,178.0 191.3,178.0 191.0,178.0 190.8,178.0 190.6,178.0 190.4,178.0 190.2,178.0 189.9,178.0 189.7,178.0 189.5,178.0 189.3,178.0 189.1,178.0 188.9,178.0 188.6,178.0 188.4,178.0 188.2,178.0 188.0,178.0 187.8,178.0 187.6,178.0 187.4,178.0 187.2,178.0 187.0,178.0 186.8,178.0 186.6,178.0 186.4,178.0 186.2,178.0 186.0,178.0 185.8,178.0 185.6,178.0 185.4,178.0 185.2,178.0 185.0,178.0 184.8,178.0 184.6,178.0 184.5,178.0 184.3,178.0 184.1,178.0 183.9,178.0 183.7,178.0 183.5,178.0 183.3,178.0 183.2,178.0 183.0,178.0 182.8,178.0 182.6,178.0 182.4,178.0 182.2,178.0 182.1,178.0 181.9,178.0 181.7,178.0 181.5,178.0 181.4,178.0 181.2,178.0 181.0,178.0 180.8,178.0 180.7,178.0 180.5,178.0 180.3,178.0 180.1,178.0 180.0,178.0 179.8,178.0 179.6,178.0 179.5,178.0 179.3,178.0 179.1,178.0 179.0,178.0 178.8,178.0 178.6,178.0 178.5,178.0 178.3,178.0 178.2,178.0 178.0,178.0 177.8,178.0 177.7,178.0 177.5,178.0 177.3,178.0 177.2,178.0 177.0,178.0 176.9,178.0 176.7,178.0 176.6,178.0 176.4,178.0 176.2,178.0 176.1,178.0 175.9,178.0 175.8,178.0 175.6,178.0 175.5,178.0 175.3,178.0 175.2,178.0 175.0,178.0 174.9,178.0 174.7,178.0 174.6,178.0 174.4,178.0 174.3,178.0 174.1,178.0 174.0,178.0 173.8,178.0 173.7,178.0 173.5,178.0 173.4,178.0 173.2,178.0 173.1,178.0 172.9,178.0 172.8,178.0 172.7,178.0 172.5,178.0 172.4,178.0 172.2,178.0 172.1,178.0 171.9,178.0 171.8,178.0 171.7,178.0 171.5,178.0 171.4,178.0 171.2,178.0 171.1,178.0 171.0,178.0 170.8,178.0 170.7,178.0 170.5,178.0 170.4,178.0 170.3,178.0 170.1,178.0 170.0,178.0 169.9,178.0 169.7,178.0 169.6,178.0 169.5,178.0 169.3,178.0 169.2,178.0 169.1,178.0 168.9,178.0 168.8,178.0 168.7,178.0 168.5,178.0 168.4,178.0 168.3,178.0 168.1,178.0 168.0,178.0 167.9,178.0 167.7,178.0 167.6,178.0 167.5,178.0 167.4,178.0 167.2,178.0 167.1,178.0 167.0,178.0 166.8,178.0 166.7,178.0 166.6,178.0 166.5,178.0 166.3,178.0 166.2,178.0 166.1,178.0 166.0,178.0 165.8,178.0 165.7,178.0 165.6,178.0 165.5,178.0 165.3,178.0 165.2,178.0 165.1,178.0" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="165.0,178.0 164.8,178.0 164.7,178.0 164.6,178.0 164.5,178.0 164.4,178.0 164.2,178.0 164.1,178.0 164.0,178.0 163.9,178.0 163.8,178.0 163.6,178.0 163.5,178.0 163.4,178.0 163.3,178.0 163.2,178.0 163.0,178.0 162.9,178.0 162.8,178.0 162.7,178.0 162.6,178.0 162.5,178.0 162.3,178.0 162.2,178.0 162.1,178.0 162.0,178.0 161.9,178.0 161.8,178.0 161.6,178.0 161.5,178.0 161.4,178.0 161.3,178.0 161.2,178.0 161.1,178.0 161.0,178.0 160.8,178.0 160.7,178.0 160.6,178.0 160.5,178.0 160.4,178.0 160.3,178.0 160.2,178.0 160.1,178.0 159.9,178.0 159.8,178.0 159.7,178.0 159.6,178.0 159.5,178.0 159.4,178.0 159.3,178.0 159.2,178.0 159.1,178.0 159.0,178.0 158.8,178.0 158.7,178.0 158.6,178.0 158.5,178.0 158.4,178.0 158.3,178.0 158.2,178.0 158.1,178.0 158.0,178.0 157.9,178.0 157.8,178.0 157.7,178.0 157.5,178.0 157.4,178.0 157.3,178.0 157.2,178.0 157.1,178.0 157.0,178.0 156.9,178.0 156.8,178.0 156.7,178.0 156.6,178.0 156.5,178.0 156.4,178.0 156.3,178.0 156.2,178.0 156.1,178.0 156.0,178.0 155.9,178.0 155.8,178.0 155.7,178.0 155.6,178.0 155.5,178.0 155.4,178.0 155.3,178.0 155.2,178.0 155.1,178.0 155.0,178.0 154.8,178.0 154.7,178.0 154.6,178.0 154.5,178.0 154.4,178.0 154.3,178.0 154.2,178.0 154.1,178.0 154.0,178.0 153.9,178.0 153.8,178.0 153.7,178.0 153.6,178.0 153.5,178.0 153.4,178.0 153.3,178.0 153.2,178.0 153.2,178.0 153.1,178.0 153.0,178.0 152.9,178.0 152.8,178.0 152.7,178.0 152.6,178.0 152.5,178.0 152.4,178.0 152.3,178.0 152.2,178.0 152.1,178.0 152.0,178.0 151.9,178.0 151.8,178.0 151.7,178.0 151.6,178.0 151.5,178.0 151.4,178.0 151.3,178.0 151.2,178.0 151.1,178.0 151.0,178.0 150.9,178.0 150.8,178.0 150.7,178.0 150.6,178.0 150.6,178.0 150.5,178.0 150.4,178.0 150.3,178.0 150.2,178.0 150.1,178.0 150.0,178.0 149.9,178.0 149.8,178.0 149.7,178.0 149.6,178.0 149.5,178.0 149.4,178.0 149.3,178.0 149.3,178.0 149.2,178.0 149.1,178.0 149.0,178.0 148.9,178.0 148.8,178.0 148.7,178.0 148.6,178.0 148.5,178.0 148.4,178.0 148.3,178.0 148.2,178.0 148.2,178.0 148.1,178.0 148.0,178.0 147.9,178.0 147.8,178.0 147.7,178.0 147.6,178.0 147.5,178.0 147.4,178.0 147.4,178.0 147.3,178.0 147.2,178.0 147.1,178.0 147.0,178.0 146.9,178.0 146.8,178.0 146.7,178.0 146.6,178.0 146.6,178.0 146.5,178.0 146.4,178.0 146.3,178.0 146.2,178.0 146.1,178.0 146.0,178.0 145.9,178.0 145.9,178.0 145.8,178.0 145.7,178.0 145.6,178.0 145.5,178.0 145.4,178.0 145.3,178.0 145.3,178.0 145.2,178.0 145.1,178.0 145.0,178.0 144.9,178.0 144.8,178.0 144.7,178.0 144.7,178.0 144.6,178.0 144.5,178.0 144.4,178.0 144.3,178.0 144.2,178.0 144.1,178.0 144.1,178.0 144.0,178.0 143.9,178.0 143.8,178.0 143.7,178.0 143.6,178.0 143.6,178.0 143.5,178.0 143.4,178.0 143.3,178.0 143.2,178.0 143.1,178.0 143.1,178.0 143.0,178.0 142.9,178.0 142.8,178.0 142.7,178.0 142.6,178.0 142.6,178.0 142.5,178.0 142.4,178.0 142.3,178.0 142.2,178.0 142.1,178.0 142.1,178.0 142.0,178.0 141.9,178.0 141.8,178.0 141.7,178.0 141.7,178.0 141.6,178.0 141.5,178.0 141.4,178.0 141.3,178.0 141.3,178.0 141.2,178.0 141.1,178.0 141.0,178.0 140.9,178.0 140.9,178.0 140.8,178.0 140.7,178.0 140.6,178.0 140.5,178.0 140.5,178.0 140.4,178.0 140.3,178.0 140.2,178.0 140.1,178.0 140.1,178.0 140.0,178.0 139.9,178.0 139.8,178.0 139.7,178.0 139.7,178.0 139.6,178.0 139.5,178.0 139.4,178.0 139.3,178.0 139.3,178.0 139.2,178.0 139.1,178.0 139.0,178.0 139.0,178.0 138.9,178.0 138.8,178.0 138.7,178.0 138.6,178.0 138.6,178.0 138.5,178.0 138.4,178.0 138.3,178.0 138.3,178.0 138.2,178.0 138.1,178.0 138.0,178.0 138.0,178.0 137.9,178.0 137.8,178.0 137.7,178.0 137.6,178.0 137.6,178.0 137.5,178.0 137.4,178.0 137.3,178.0 137.3,178.0 137.2,178.0 137.1,178.0 137.0,178.0 137.0,178.0 136.9,178.0 136.8,178.0 136.7,178.0 136.7,178.0 136.6,178.0 136.5,178.0 136.4,178.0 136.4,178.0 136.3,178.0 136.2,178.0 136.1,178.0 136.1,178.0 136.0,178.0 135.9,178.0 135.8,178.0 135.8,178.0 135.7,178.0 135.6,178.0 135.5,178.0 135.5,178.0 135.4,178.0 135.3,178.0 135.3,178.0 135.2,178.0 135.1,178.0 135.0,178.0 135.0,178.0 134.9,178.0 134.8,178.0 134.7,178.0 134.7,178.0 134.6,178.0 134.5,178.0 134.4,178.0 134.4,178.0 134.3,178.0 134.2,178.0 134.2,178.0 134.1,178.0 134.0,178.0 133.9,178.0 133.9,178.0 133.8,178.0 133.7,178.0 133.7,178.0 133.6,178.0 133.5,178.0 133.4,178.0 133.4,178.0 133.3,178.0 133.2,178.0 133.2,178.0 133.1,178.0 133.0,178.0 132.9,178.0 132.9,178.0 132.8,178.0 132.7,178.0 132.7,178.0 132.6,178.0 132.5,178.0 132.4,178.0 132.4,178.0 132.3,178.0 132.2,178.0 132.2,178.0 132.1,178.0 132.0,178.0 132.0,178.0 131.9,178.0 131.8,178.0 131.7,178.0 131.7,178.0 131.6,178.0 131.5,178.0 131.5,178.0 131.4,178.0 131.3,178.0 131.3,178.0 131.2,178.0 131.1,178.0 131.1,178.0 131.0,178.0 130.9,178.0 130.8,178.0 130.8,178.0 130.7,178.0 130.6,178.0 130.6,178.0 130.5,178.0 130.4,178.0 130.4,178.0 130.3,178.0 130.2,178.0 130.2,178.0 130.1,178.0 130.0,178.0 130.0,178.0 129.9,178.0 129.8,178.0 129.8,178.0 129.7,178.0 129.6,178.0 129.5,178.0 129.5,178.0 129.4,178.0 129.3,178.0 129.3,178.0 129.2,178.0 129.1,178.0 129.1,178.0 129.0,178.0 128.9,178.0 128.9,178.0 128.8,178.0 128.7,178.0 128.7,178.0 128.6,178.0 128.5,178.0 128.5,178.0 128.4,178.0 128.3,178.0 128.3,178.0 128.2,178.0 128.1,178.0 128.1,178.0 128.0,178.0 127.9,178.0 127.9,178.0 127.8,178.0 127.7,178.0 127.7,178.0 127.6,178.0 127.5,178.0 127.5,178.0 127.4,178.0 127.4,178.0 127.3,178.0 127.2,178.0 127.2,178.0 127.1,178.0 127.0,178.0 127.0,178.0 126.9,178.0 126.8,178.0 126.8,178.0 126.7,178.0 126.6,178.0 126.6,178.0 126.5,178.0 126.4,178.0 126.4,178.0 126.3,178.0 126.2,178.0 126.2,178.0 126.1,178.0 126.1,178.0 126.0,178.0 125.9,178.0 125.9,178.0 125.8,178.0 125.7,178.0 125.7,178.0 125.6,178.0 125.5,178.0 125.5,178.0 125.4,178.0 125.4,178.0 125.3,178.0 125.2,178.0 125.2,178.0 125.1,178.0 125.0,178.0 125.0,178.0 124.9,178.0 124.8,178.0 124.8,178.0 124.7,178.0 124.7,178.0 124.6,178.0 124.5,178.0 124.5,178.0 124.4,178.0 124.3,178.0 124.3,178.0 124.2,178.0 124.2,178.0 124.1,178.0 124.0,178.0 124.0,178.0 123.9,178.0 123.8,178.0 123.8,178.0 123.7,178.0 123.7,178.0 123.6,178.0 123.5,178.0 123.5,178.0 123.4,178.0 123.3,178.0 123.3,178.0 123.2,178.0 123.2,178.0 123.1,178.0 123.0,178.0 123.0,178.0 122.9,178.0 122.8,178.0 122.8,178.0 122.7,178.0 122.7,178.0 122.6,178.0 122.5,178.0 122.5,178.0 122.4,178.0 122.4,178.0 122.3,178.0 122.2,178.0 122.2,178.0 122.1,178.0 122.1,178.0 122.0,178.0 121.9,178.0 121.9,178.0 121.8,178.0 121.8,178.0 121.7,178.0 121.6,178.0 121.6,178.0 121.5,178.0 121.4,178.0 121.4,178.0 121.3,178.0 121.3,178.0 121.2,178.0 121.1,178.0 121.1,178.0 121.0,178.0 121.0,178.0 120.9,178.0 120.8,178.0 120.8,178.0 120.7,178.0 120.7,178.0 120.6,178.0 120.5,178.0 120.5,178.0 120.4,178.0 120.4,178.0 120.3,178.0 120.3,178.0 120.2,178.0 120.1,178.0 120.1,178.0 120.0,178.0 120.0,178.0 119.9,178.0 119.8,178.0 119.8,178.0 119.7,178.0 119.7,178.0 119.6,178.0 119.5,178.0 119.5,178.0 119.4,178.0 119.4,178.0 119.3,178.0 119.2,178.0 119.2,178.0 119.1,178.0 119.1,178.0 119.0,178.0 119.0,178.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="119.6" y1="178.0" x2="128.0" y2="178.0" stroke="#1f9d55" stroke-width="2"/><polygon points="119.0,178.0 128.0,173.9 128.0,182.1" fill="#1f9d55"/>
+<polyline points="275.0,178.0 275.1,178.0 275.1,178.0 275.2,178.0 275.3,178.0 275.4,178.0 275.4,178.0 275.5,178.0 275.6,178.0 275.6,178.0 275.7,178.0 275.8,178.0 275.9,178.0 275.9,178.0 276.0,178.0 276.1,178.0 276.1,178.0 276.2,178.0 276.3,178.0 276.3,178.0 276.4,178.0 276.5,178.0 276.6,178.0 276.6,178.0 276.7,178.0 276.8,178.0 276.8,178.0 276.9,178.0 277.0,178.0 277.1,178.0 277.1,178.0 277.2,178.0 277.3,178.0 277.3,178.0 277.4,178.0 277.5,178.0 277.6,178.0 277.6,178.0 277.7,178.0 277.8,178.0 277.8,178.0 277.9,178.0 278.0,178.0 278.1,178.0 278.1,178.0 278.2,178.0 278.3,178.0 278.3,178.0 278.4,178.0 278.5,178.0 278.6,178.0 278.6,178.0 278.7,178.0 278.8,178.0 278.8,178.0 278.9,178.0 279.0,178.0 279.1,178.0 279.1,178.0 279.2,178.0 279.3,178.0 279.3,178.0 279.4,178.0 279.5,178.0 279.6,178.0 279.6,178.0 279.7,178.0 279.8,178.0 279.9,178.0 279.9,178.0 280.0,178.0 280.1,178.0 280.1,178.0 280.2,178.0 280.3,178.0 280.4,178.0 280.4,178.0 280.5,178.0 280.6,178.0 280.7,178.0 280.7,178.0 280.8,178.0 280.9,178.0 280.9,178.0 281.0,178.0 281.1,178.0 281.2,178.0 281.2,178.0 281.3,178.0 281.4,178.0 281.5,178.0 281.5,178.0 281.6,178.0 281.7,178.0 281.8,178.0 281.8,178.0 281.9,178.0 282.0,178.0 282.1,178.0 282.1,178.0 282.2,178.0 282.3,178.0 282.4,178.0 282.4,178.0 282.5,178.0 282.6,178.0 282.7,178.0 282.7,178.0 282.8,178.0 282.9,178.0 283.0,178.0 283.0,178.0 283.1,178.0 283.2,178.0 283.3,178.0 283.3,178.0 283.4,178.0 283.5,178.0 283.6,178.0 283.6,178.0 283.7,178.0 283.8,178.0 283.9,178.0 283.9,178.0 284.0,178.0 284.1,178.0 284.2,178.0 284.3,178.0 284.3,178.0 284.4,178.0 284.5,178.0 284.6,178.0 284.6,178.0 284.7,178.0 284.8,178.0 284.9,178.0 285.0,178.0 285.0,178.0 285.1,178.0 285.2,178.0 285.3,178.0 285.4,178.0 285.4,178.0 285.5,178.0 285.6,178.0 285.7,178.0 285.8,178.0 285.8,178.0 285.9,178.0 286.0,178.0 286.1,178.0 286.2,178.0 286.2,178.0 286.3,178.0 286.4,178.0 286.5,178.0 286.6,178.0 286.6,178.0 286.7,178.0 286.8,178.0 286.9,178.0 287.0,178.0 287.1,178.0 287.1,178.0 287.2,178.0 287.3,178.0 287.4,178.0 287.5,178.0 287.6,178.0 287.6,178.0 287.7,178.0 287.8,178.0 287.9,178.0 288.0,178.0 288.1,178.0 288.1,178.0 288.2,178.0 288.3,178.0 288.4,178.0 288.5,178.0 288.6,178.0 288.7,178.0 288.7,178.0 288.8,178.0 288.9,178.0 289.0,178.0 289.1,178.0 289.2,178.0 289.3,178.0 289.4,178.0 289.5,178.0 289.5,178.0 289.6,178.0 289.7,178.0 289.8,178.0 289.9,178.0 290.0,178.0 290.1,178.0 290.2,178.0 290.3,178.0 290.4,178.0 290.5,178.0 290.5,178.0 290.6,178.0 290.7,178.0 290.8,178.0 290.9,178.0 291.0,178.0 291.1,178.0 291.2,178.0 291.3,178.0 291.4,178.0 291.5,178.0 291.6,178.0 291.7,178.0 291.8,178.0 291.9,178.0 292.0,178.0 292.1,178.0 292.2,178.0 292.3,178.0 292.4,178.0 292.5,178.0 292.6,178.0 292.7,178.0 292.8,178.0 292.9,178.0 293.0,178.0 293.1,178.0 293.2,178.0 293.3,178.0 293.4,178.0 293.5,178.0 293.6,178.0 293.8,178.0 293.9,178.0 294.0,178.0 294.1,178.0 294.2,178.0 294.3,178.0 294.4,178.0 294.5,178.0 294.6,178.0 294.8,178.0 294.9,178.0 295.0,178.0 295.1,178.0 295.2,178.0 295.3,178.0 295.5,178.0 295.6,178.0 295.7,178.0 295.8,178.0 296.0,178.0 296.1,178.0 296.2,178.0 296.3,178.0 296.5,178.0 296.6,178.0 296.7,178.0 296.9,178.0 297.0,178.0 297.1,178.0 297.3,178.0 297.4,178.0 297.6,178.0 297.7,178.0 297.9,178.0 298.0,178.0 298.2,178.0 298.3,178.0 298.5,178.0 298.6,178.0 298.8,178.0 298.9,178.0 299.1,178.0 299.3,178.0 299.4,178.0 299.6,178.0 299.8,178.0 300.0,178.0 300.2,178.0 300.4,178.0 300.6,178.0 300.8,178.0 301.0,178.0 301.2,178.0 301.4,178.0 301.7,178.0 301.9,178.0 302.2,178.0 302.4,178.0 302.7,178.0 303.0,178.0 303.4,178.0 303.7,178.0 304.2,178.0 304.7,178.0 305.3,178.0 306.8,177.6 306.8,177.4 307.0,171.4 307.2,168.8 307.4,166.7 307.6,165.0 307.8,163.5 308.0,162.2 308.2,161.0 308.4,159.9 308.6,158.8 308.8,157.8 309.0,156.9 309.2,156.0 309.4,155.2 309.6,154.4 309.7,153.6 309.9,152.8 310.1,152.1 310.3,151.4 310.4,150.7 310.6,150.1 310.8,149.5 310.9,148.8 311.1,148.3 311.3,147.7 311.4,147.1 311.6,146.5 311.7,146.0 311.9,145.5 312.0,145.0 312.2,144.5 312.3,144.0 312.5,143.5 312.6,143.0 312.8,142.5 312.9,142.1 313.1,141.6 313.2,141.2 313.4,140.7 313.5,140.3 313.6,139.9 313.8,139.5 313.9,139.1 314.0,138.7 314.2,138.3 314.3,137.9 314.4,137.5 314.6,137.1 314.7,136.8 314.8,136.4 314.9,136.0 315.1,135.7 315.2,135.3 315.3,135.0 315.4,134.6 315.6,134.3 315.7,133.9 315.8,133.6 315.9,133.3 316.1,132.9 316.2,132.6 316.3,132.3 316.4,132.0 316.5,131.7 316.6,131.4 316.7,131.1 316.9,130.8 317.0,130.5 317.1,130.2 317.2,129.9 317.3,129.6 317.4,129.3 317.5,129.0 317.6,128.7 317.7,128.4 317.9,128.2 318.0,127.9 318.1,127.6 318.2,127.3 318.3,127.1 318.4,126.8 318.5,126.5 318.6,126.3 318.7,126.0 318.8,125.8 318.9,125.5 319.0,125.2 319.1,125.0 319.2,124.7 319.3,124.5 319.4,124.2 319.5,124.0 319.6,123.8 319.7,123.5 319.8,123.3 319.9,123.0 320.0,122.8 320.1,122.6 320.2,122.3 320.3,122.1 320.4,121.9 320.5,121.7 320.6,121.4 320.6,121.2 320.7,121.0 320.8,120.8 320.9,120.5 321.0,120.3 321.1,120.1 321.2,119.9 321.3,119.7 321.4,119.5 321.5,119.2 321.6,119.0 321.6,118.8 321.7,118.6 321.8,118.4 321.9,118.2 322.0,118.0 322.1,117.8 322.2,117.6 322.3,117.4 322.3,117.2 322.4,117.0 322.5,116.8 322.6,116.6 322.7,116.4 322.8,116.2 322.8,116.0 322.9,115.8 323.0,115.6 323.1,115.4 323.2,115.2 323.3,115.1 323.3,114.9 323.4,114.7 323.5,114.5 323.6,114.3 323.7,114.1 323.7,113.9 323.8,113.8 323.9,113.6 324.0,113.4 324.1,113.2 324.1,113.0 324.2,112.9 324.3,112.7 324.4,112.5 324.5,112.3 324.5,112.2 324.6,112.0 324.7,111.8 324.8,111.6 324.8,111.5 324.9,111.3 325.0,111.1 325.1,110.9 325.1,110.8 325.2,110.6 325.3,110.4 325.4,110.3 325.4,110.1 325.5,109.9 325.6,109.8 325.7,109.6 325.7,109.5 325.8,109.3 325.9,109.1 326.0,109.0 326.0,108.8 326.1,108.7 326.2,108.5 326.2,108.3 326.3,108.2 326.4,108.0 326.5,107.9 326.5,107.7 326.6,107.6 326.7,107.4 326.7,107.2 326.8,107.1 326.9,106.9 327.0,106.8 327.0,106.6 327.1,106.5 327.2,106.3 327.2,106.2 327.3,106.0 327.4,105.9 327.4,105.7 327.5,105.6 327.6,105.4 327.6,105.3 327.7,105.1 327.8,105.0 327.8,104.8 327.9,104.7 328.0,104.6 328.0,104.4 328.1,104.3 328.2,104.1 328.2,104.0 328.3,103.8 328.4,103.7 328.4,103.6 328.5,103.4 328.6,103.3 328.6,103.1 328.7,103.0 328.8,102.9 328.8,102.7 328.9,102.6 329.0,102.5 329.0,102.3 329.1,102.2 329.1,102.0 329.2,101.9 329.3,101.8 329.3,101.6 329.4,101.5 329.5,101.4 329.5,101.2 329.6,101.1 329.6,101.0 329.7,100.8 329.8,100.7 329.8,100.6 329.9,100.4 330.0,100.3" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="330.0,100.2 330.1,100.1 330.1,99.9 330.2,99.8 330.3,99.7 330.3,99.5 330.4,99.4 330.4,99.3 330.5,99.2 330.6,99.0 330.6,98.9 330.7,98.8 330.7,98.6 330.8,98.5 330.9,98.4 330.9,98.3 331.0,98.1 331.0,98.0 331.1,97.9 331.2,97.8 331.2,97.7 331.3,97.5 331.3,97.4 331.4,97.3 331.4,97.2 331.5,97.0 331.6,96.9 331.6,96.8 331.7,96.7 331.7,96.6 331.8,96.4 331.9,96.3 331.9,96.2 332.0,96.1 332.0,96.0 332.1,95.8 332.1,95.7 332.2,95.6 332.2,95.5 332.3,95.4 332.4,95.3 332.4,95.1 332.5,95.0 332.5,94.9 332.6,94.8 332.6,94.7 332.7,94.6 332.7,94.5 332.8,94.3 332.9,94.2 332.9,94.1 333.0,94.0 333.0,93.9 333.1,93.8 333.1,93.7 333.2,93.5 333.2,93.4 333.3,93.3 333.3,93.2 333.4,93.1 333.5,93.0 333.5,92.9 333.6,92.8 333.6,92.7 333.7,92.5 333.7,92.4 333.8,92.3 333.8,92.2 333.9,92.1 333.9,92.0 334.0,91.9 334.0,91.8 334.1,91.7 334.1,91.6 334.2,91.5 334.3,91.4 334.3,91.2 334.4,91.1 334.4,91.0 334.5,90.9 334.5,90.8 334.6,90.7 334.6,90.6 334.7,90.5 334.7,90.4 334.8,90.3 334.8,90.2 334.9,90.1 334.9,90.0 335.0,89.9 335.0,89.8 335.1,89.7 335.1,89.6 335.2,89.5 335.2,89.4 335.3,89.3 335.3,89.2 335.4,89.1 335.4,89.0 335.5,88.8 335.5,88.7 335.6,88.6 335.6,88.5 335.7,88.4 335.7,88.3 335.8,88.2 335.8,88.1 335.9,88.0 335.9,87.9 336.0,87.8 336.0,87.7 336.1,87.6 336.1,87.5 336.2,87.4 336.2,87.3 336.3,87.2 336.3,87.2 336.4,87.1 336.4,87.0 336.5,86.9 336.5,86.8 336.6,86.7 336.6,86.6 336.7,86.5 336.7,86.4 336.7,86.3 336.8,86.2 336.8,86.1 336.9,86.0 336.9,85.9 337.0,85.8 337.0,85.7 337.1,85.6 337.1,85.5 337.2,85.4 337.2,85.3 337.3,85.2 337.3,85.1 337.4,85.0 337.4,84.9 337.5,84.8 337.5,84.8 337.5,84.7 337.6,84.6 337.6,84.5 337.7,84.4 337.7,84.3 337.8,84.2 337.8,84.1 337.9,84.0 337.9,83.9 338.0,83.8 338.0,83.7 338.1,83.6 338.1,83.5 338.1,83.5 338.2,83.4 338.2,83.3 338.3,83.2 338.3,83.1 338.4,83.0 338.4,82.9 338.5,82.8 338.5,82.7 338.6,82.6 338.6,82.6 338.6,82.5 338.7,82.4 338.7,82.3 338.8,82.2 338.8,82.1 338.9,82.0 338.9,81.9 339.0,81.8 339.0,81.8 339.0,81.7 339.1,81.6 339.1,81.5 339.2,81.4 339.2,81.3 339.3,81.2 339.3,81.1 339.4,81.1 339.4,81.0 339.4,80.9 339.5,80.8 339.5,80.7 339.6,80.6 339.6,80.5 339.7,80.4 339.7,80.4 339.7,80.3 339.8,80.2 339.8,80.1 339.9,80.0 339.9,79.9 340.0,79.8 340.0,79.8 340.0,79.7 340.1,79.6 340.1,79.5 340.2,79.4 340.2,79.3 340.3,79.3 340.3,79.2 340.3,79.1 340.4,79.0 340.4,78.9 340.5,78.8 340.5,78.7 340.6,78.7 340.6,78.6 340.6,78.5 340.7,78.4 340.7,78.3 340.8,78.3 340.8,78.2 340.8,78.1 340.9,78.0 340.9,77.9 341.0,77.8 341.0,77.8 341.1,77.7 341.1,77.6 341.1,77.5 341.2,77.4 341.2,77.3 341.3,77.3 341.3,77.2 341.3,77.1 341.4,77.0 341.4,76.9 341.5,76.9 341.5,76.8 341.5,76.7 341.6,76.6 341.6,76.5 341.7,76.5 341.7,76.4 341.8,76.3 341.8,76.2 341.8,76.1 341.9,76.1 341.9,76.0 342.0,75.9 342.0,75.8 342.0,75.7 342.1,75.7 342.1,75.6 342.2,75.5 342.2,75.4 342.2,75.4 342.3,75.3 342.3,75.2 342.4,75.1 342.4,75.0 342.4,75.0 342.5,74.9 342.5,74.8 342.6,74.7 342.6,74.7 342.6,74.6 342.7,74.5 342.7,74.4 342.7,74.3 342.8,74.3 342.8,74.2 342.9,74.1 342.9,74.0 342.9,74.0 343.0,73.9 343.0,73.8 343.1,73.7 343.1,73.7 343.1,73.6 343.2,73.5 343.2,73.4 343.3,73.4 343.3,73.3 343.3,73.2 343.4,73.1 343.4,73.1 343.4,73.0 343.5,72.9 343.5,72.8 343.6,72.8 343.6,72.7 343.6,72.6 343.7,72.5 343.7,72.5 343.8,72.4 343.8,72.3 343.8,72.2 343.9,72.2 343.9,72.1 343.9,72.0 344.0,71.9 344.0,71.9 344.1,71.8 344.1,71.7 344.1,71.6 344.2,71.6 344.2,71.5 344.2,71.4 344.3,71.4 344.3,71.3 344.4,71.2 344.4,71.1 344.4,71.1 344.5,71.0 344.5,70.9 344.5,70.8 344.6,70.8 344.6,70.7 344.7,70.6 344.7,70.6 344.7,70.5 344.8,70.4 344.8,70.3 344.8,70.3 344.9,70.2 344.9,70.1 344.9,70.1 345.0,70.0 345.0,69.9 345.1,69.8 345.1,69.8 345.1,69.7 345.2,69.6 345.2,69.6 345.2,69.5 345.3,69.4 345.3,69.3 345.3,69.3 345.4,69.2 345.4,69.1 345.5,69.1 345.5,69.0 345.5,68.9 345.6,68.9 345.6,68.8 345.6,68.7 345.7,68.6 345.7,68.6 345.7,68.5 345.8,68.4 345.8,68.4 345.9,68.3 345.9,68.2 345.9,68.2 346.0,68.1 346.0,68.0 346.0,68.0 346.1,67.9 346.1,67.8 346.1,67.7 346.2,67.7 346.2,67.6 346.2,67.5 346.3,67.5 346.3,67.4 346.3,67.3 346.4,67.3 346.4,67.2 346.5,67.1 346.5,67.1 346.5,67.0 346.6,66.9 346.6,66.9 346.6,66.8 346.7,66.7 346.7,66.7 346.7,66.6 346.8,66.5 346.8,66.5 346.8,66.4 346.9,66.3 346.9,66.3 346.9,66.2 347.0,66.1 347.0,66.1 347.0,66.0 347.1,65.9 347.1,65.9 347.1,65.8 347.2,65.7 347.2,65.7 347.2,65.6 347.3,65.5 347.3,65.5 347.4,65.4 347.4,65.3 347.4,65.3 347.5,65.2 347.5,65.1 347.5,65.1 347.6,65.0 347.6,64.9 347.6,64.9 347.7,64.8 347.7,64.7 347.7,64.7 347.8,64.6 347.8,64.5 347.8,64.5 347.9,64.4 347.9,64.4 347.9,64.3 348.0,64.2 348.0,64.2 348.0,64.1 348.1,64.0 348.1,64.0 348.1,63.9 348.2,63.8 348.2,63.8 348.2,63.7 348.3,63.6 348.3,63.6 348.3,63.5 348.4,63.5 348.4,63.4 348.4,63.3 348.5,63.3 348.5,63.2 348.5,63.1 348.6,63.1 348.6,63.0 348.6,62.9 348.7,62.9 348.7,62.8 348.7,62.8 348.8,62.7 348.8,62.6 348.8,62.6 348.9,62.5 348.9,62.4 348.9,62.4 349.0,62.3 349.0,62.3 349.0,62.2 349.1,62.1 349.1,62.1 349.1,62.0 349.1,61.9 349.2,61.9 349.2,61.8 349.2,61.8 349.3,61.7 349.3,61.6 349.3,61.6 349.4,61.5 349.4,61.4 349.4,61.4 349.5,61.3 349.5,61.3 349.5,61.2 349.6,61.1 349.6,61.1 349.6,61.0 349.7,61.0 349.7,60.9 349.7,60.8 349.8,60.8 349.8,60.7 349.8,60.7 349.9,60.6 349.9,60.5 349.9,60.5 350.0,60.4 350.0,60.3 350.0,60.3 350.0,60.2 350.1,60.2 350.1,60.1 350.1,60.0 350.2,60.0 350.2,59.9 350.2,59.9 350.3,59.8 350.3,59.7 350.3,59.7 350.4,59.6 350.4,59.6 350.4,59.5 350.5,59.4 350.5,59.4 350.5,59.3 350.5,59.3 350.6,59.2 350.6,59.1 350.6,59.1 350.7,59.0 350.7,59.0 350.7,58.9 350.8,58.8 350.8,58.8 350.8,58.7 350.9,58.7 350.9,58.6 350.9,58.6 351.0,58.5 351.0,58.4 351.0,58.4 351.0,58.3 351.1,58.3 351.1,58.2 351.1,58.1 351.2,58.1 351.2,58.0 351.2,58.0 351.3,57.9 351.3,57.9 351.3,57.8 351.4,57.7 351.4,57.7 351.4,57.6 351.4,57.6 351.5,57.5 351.5,57.4 351.5,57.4 351.6,57.3 351.6,57.3 351.6,57.2 351.7,57.2 351.7,57.1 351.7,57.0 351.7,57.0 351.8,56.9 351.8,56.9 351.8,56.8 351.9,56.8 351.9,56.7 351.9,56.6 352.0,56.6 352.0,56.5 352.0,56.5 352.0,56.4 352.1,56.4 352.1,56.3 352.1,56.2 352.2,56.2 352.2,56.1 352.2,56.1 352.3,56.0 352.3,56.0 352.3,55.9 352.3,55.8 352.4,55.8 352.4,55.7 352.4,55.7 352.5,55.6 352.5,55.6 352.5,55.5 352.6,55.5 352.6,55.4 352.6,55.3 352.6,55.3 352.7,55.2 352.7,55.2 352.7,55.1 352.8,55.1 352.8,55.0 352.8,55.0 352.8,54.9 352.9,54.8 352.9,54.8 352.9,54.7 353.0,54.7 353.0,54.6 353.0,54.6" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="352.7" y1="55.2" x2="348.8" y2="62.5" stroke="#e5484d" stroke-width="2"/><polygon points="353.0,54.6 352.4,64.4 345.2,60.6" fill="#e5484d"/>
+<polyline points="330.0,178.0 330.0,178.0 329.9,178.0 329.9,178.0 329.9,178.0 329.8,178.0 329.8,178.0 329.8,178.0 329.7,178.0 329.7,178.0 329.6,178.0 329.6,178.0 329.6,178.0 329.5,178.0 329.5,178.0 329.5,178.0 329.4,178.0 329.4,178.0 329.4,178.0 329.3,178.0 329.3,178.0 329.2,178.0 329.2,178.0 329.2,178.0 329.1,178.0 329.1,178.0 329.1,178.0 329.0,178.0 329.0,178.0 328.9,178.0 328.9,178.0 328.9,178.0 328.8,178.0 328.8,178.0 328.8,178.0 328.7,178.0 328.7,178.0 328.6,178.0 328.6,178.0 328.6,178.0 328.5,178.0 328.5,178.0 328.4,178.0 328.4,178.0 328.4,178.0 328.3,178.0 328.3,178.0 328.3,178.0 328.2,178.0 328.2,178.0 328.1,178.0 328.1,178.0 328.1,178.0 328.0,178.0 328.0,178.0 327.9,178.0 327.9,178.0 327.9,178.0 327.8,178.0 327.8,178.0 327.7,178.0 327.7,178.0 327.7,178.0 327.6,178.0 327.6,178.0 327.5,178.0 327.5,178.0 327.5,178.0 327.4,178.0 327.4,178.0 327.3,178.0 327.3,178.0 327.2,178.0 327.2,178.0 327.2,178.0 327.1,178.0 327.1,178.0 327.0,178.0 327.0,178.0 327.0,178.0 326.9,178.0 326.9,178.0 326.8,178.0 326.8,178.0 326.7,178.0 326.7,178.0 326.7,178.0 326.6,178.0 326.6,178.0 326.5,178.0 326.5,178.0 326.4,178.0 326.4,178.0 326.4,178.0 326.3,178.0 326.3,178.0 326.2,178.0 326.2,178.0 326.1,178.0 326.1,178.0 326.0,178.0 326.0,178.0 326.0,178.0 325.9,178.0 325.9,178.0 325.8,178.0 325.8,178.0 325.7,178.0 325.7,178.0 325.6,178.0 325.6,178.0 325.5,178.0 325.5,178.0 325.4,178.0 325.4,178.0 325.4,178.0 325.3,178.0 325.3,178.0 325.2,178.0 325.2,178.0 325.1,178.0 325.1,178.0 325.0,178.0 325.0,178.0 324.9,178.0 324.9,178.0 324.8,178.0 324.8,178.0 324.7,178.0 324.7,178.0 324.6,178.0 324.6,178.0 324.5,178.0 324.5,178.0 324.4,178.0 324.4,178.0 324.3,178.0 324.3,178.0 324.2,178.0 324.2,178.0 324.1,178.0 324.1,178.0 324.0,178.0 324.0,178.0 323.9,178.0 323.9,178.0 323.8,178.0 323.8,178.0 323.7,178.0 323.7,178.0 323.6,178.0 323.6,178.0 323.5,178.0 323.5,178.0 323.4,178.0 323.4,178.0 323.3,178.0 323.2,178.0 323.2,178.0 323.1,178.0 323.1,178.0 323.0,178.0 323.0,178.0 322.9,178.0 322.9,178.0 322.8,178.0 322.8,178.0 322.7,178.0 322.6,178.0 322.6,178.0 322.5,178.0 322.5,178.0 322.4,178.0 322.4,178.0 322.3,178.0 322.2,178.0 322.2,178.0 322.1,178.0 322.1,178.0 322.0,178.0 321.9,178.0 321.9,178.0 321.8,178.0 321.8,178.0 321.7,178.0 321.6,178.0 321.6,178.0 321.5,178.0 321.5,178.0 321.4,178.0 321.3,178.0 321.3,178.0 321.2,178.0 321.1,178.0 321.1,178.0 321.0,178.0 320.9,178.0 320.9,178.0 320.8,178.0 320.8,178.0 320.7,178.0 320.6,178.0 320.6,178.0 320.5,178.0 320.4,178.0 320.3,178.0 320.3,178.0 320.2,178.0 320.1,178.0 320.1,178.0 320.0,178.0 319.9,178.0 319.9,178.0 319.8,178.0 319.7,178.0 319.6,178.0 319.6,178.0 319.5,178.0 319.4,178.0 319.4,178.0 319.3,178.0 319.2,178.0 319.1,178.0 319.1,178.0 319.0,178.0 318.9,178.0 318.8,178.0 318.7,178.0 318.7,178.0 318.6,178.0 318.5,178.0 318.4,178.0 318.3,178.0 318.3,178.0 318.2,178.0 318.1,178.0 318.0,178.0 317.9,178.0 317.8,178.0 317.7,178.0 317.7,178.0 317.6,178.0 317.5,178.0 317.4,178.0 317.3,178.0 317.2,178.0 317.1,178.0 317.0,178.0 316.9,178.0 316.8,178.0 316.7,178.0 316.6,178.0 316.5,178.0 316.4,178.0 316.3,178.0 316.2,178.0 316.1,178.0 316.0,178.0 315.9,178.0 315.8,178.0 315.7,178.0 315.6,178.0 315.5,178.0 315.4,178.0 315.2,178.0 315.1,178.0 315.0,178.0 314.9,178.0 314.8,178.0 314.6,178.0 314.5,178.0 314.4,178.0 314.2,178.0 314.1,178.0 314.0,178.0 313.8,178.0 313.7,178.0 313.5,178.0 313.4,178.0 313.2,178.0 313.1,178.0 312.9,178.0 312.7,178.0 312.6,178.0 312.4,178.0 312.2,178.0 312.0,178.0 311.8,178.0 311.6,178.0 311.4,178.0 311.1,178.0 310.9,178.0 310.6,178.0 310.3,178.0 310.0,178.0 309.7,178.0 309.3,178.0 308.8,178.0 308.2,178.0 306.8,178.4 306.8,178.6 307.0,184.6 307.2,187.2 307.4,189.3 307.6,191.0 307.8,192.5 308.0,193.8 308.2,195.0 308.4,196.1 308.6,197.2 308.8,198.2 309.0,199.1 309.2,200.0 309.4,200.8 309.6,201.6 309.7,202.4 309.9,203.2 310.1,203.9 310.3,204.6 310.4,205.3 310.6,205.9 310.8,206.5 310.9,207.2 311.1,207.7 311.3,208.3 311.4,208.9 311.6,209.5 311.7,210.0 311.9,210.5 312.0,211.0 312.2,211.5 312.3,212.0 312.5,212.5 312.6,213.0 312.8,213.5 312.9,213.9 313.1,214.4 313.2,214.8 313.4,215.3 313.5,215.7 313.6,216.1 313.8,216.5 313.9,216.9 314.0,217.3 314.2,217.7 314.3,218.1 314.4,218.5 314.6,218.9 314.7,219.2 314.8,219.6 314.9,220.0 315.1,220.3 315.2,220.7 315.3,221.0 315.4,221.4 315.6,221.7 315.7,222.1 315.8,222.4 315.9,222.7 316.1,223.1 316.2,223.4 316.3,223.7 316.4,224.0 316.5,224.3 316.6,224.6 316.7,224.9 316.9,225.2 317.0,225.5 317.1,225.8 317.2,226.1 317.3,226.4 317.4,226.7 317.5,227.0 317.6,227.3 317.7,227.6 317.9,227.8 318.0,228.1 318.1,228.4 318.2,228.7 318.3,228.9 318.4,229.2 318.5,229.5 318.6,229.7 318.7,230.0 318.8,230.2 318.9,230.5 319.0,230.8 319.1,231.0 319.2,231.3 319.3,231.5 319.4,231.8 319.5,232.0 319.6,232.2 319.7,232.5 319.8,232.7 319.9,233.0 320.0,233.2 320.1,233.4 320.2,233.7 320.3,233.9 320.4,234.1 320.5,234.3 320.6,234.6 320.6,234.8 320.7,235.0 320.8,235.2 320.9,235.5 321.0,235.7 321.1,235.9 321.2,236.1 321.3,236.3 321.4,236.5 321.5,236.8 321.6,237.0 321.6,237.2 321.7,237.4 321.8,237.6 321.9,237.8 322.0,238.0 322.1,238.2 322.2,238.4 322.3,238.6 322.3,238.8 322.4,239.0 322.5,239.2 322.6,239.4 322.7,239.6 322.8,239.8 322.8,240.0 322.9,240.2 323.0,240.4 323.1,240.6 323.2,240.8 323.3,240.9 323.3,241.1 323.4,241.3 323.5,241.5 323.6,241.7 323.7,241.9 323.7,242.1 323.8,242.2 323.9,242.4 324.0,242.6 324.1,242.8 324.1,243.0 324.2,243.1 324.3,243.3 324.4,243.5 324.5,243.7 324.5,243.8 324.6,244.0 324.7,244.2 324.8,244.4 324.8,244.5 324.9,244.7 325.0,244.9 325.1,245.1 325.1,245.2 325.2,245.4 325.3,245.6 325.4,245.7 325.4,245.9 325.5,246.1 325.6,246.2 325.7,246.4 325.7,246.5 325.8,246.7 325.9,246.9 326.0,247.0 326.0,247.2 326.1,247.3 326.2,247.5 326.2,247.7 326.3,247.8 326.4,248.0 326.5,248.1 326.5,248.3 326.6,248.4 326.7,248.6 326.7,248.8 326.8,248.9 326.9,249.1 327.0,249.2 327.0,249.4 327.1,249.5 327.2,249.7 327.2,249.8 327.3,250.0 327.4,250.1 327.4,250.3 327.5,250.4 327.6,250.6 327.6,250.7 327.7,250.9 327.8,251.0 327.8,251.2 327.9,251.3 328.0,251.4 328.0,251.6 328.1,251.7 328.2,251.9 328.2,252.0 328.3,252.2 328.4,252.3 328.4,252.4 328.5,252.6 328.6,252.7 328.6,252.9 328.7,253.0 328.8,253.1 328.8,253.3 328.9,253.4 329.0,253.5 329.0,253.7 329.1,253.8 329.1,254.0 329.2,254.1 329.3,254.2 329.3,254.4 329.4,254.5 329.5,254.6 329.5,254.8 329.6,254.9 329.6,255.0 329.7,255.2 329.8,255.3 329.8,255.4 329.9,255.6 330.0,255.7" fill="none" stroke="#1f9d55" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="330.0,255.8 330.1,255.9 330.1,256.1 330.2,256.2 330.3,256.3 330.3,256.5 330.4,256.6 330.4,256.7 330.5,256.8 330.6,257.0 330.6,257.1 330.7,257.2 330.7,257.4 330.8,257.5 330.9,257.6 330.9,257.7 331.0,257.9 331.0,258.0 331.1,258.1 331.2,258.2 331.2,258.3 331.3,258.5 331.3,258.6 331.4,258.7 331.4,258.8 331.5,259.0 331.6,259.1 331.6,259.2 331.7,259.3 331.7,259.4 331.8,259.6 331.9,259.7 331.9,259.8 332.0,259.9 332.0,260.0 332.1,260.2 332.1,260.3 332.2,260.4 332.2,260.5 332.3,260.6 332.4,260.7 332.4,260.9 332.5,261.0 332.5,261.1 332.6,261.2 332.6,261.3 332.7,261.4 332.7,261.5 332.8,261.7 332.9,261.8 332.9,261.9 333.0,262.0 333.0,262.1 333.1,262.2 333.1,262.3 333.2,262.5 333.2,262.6 333.3,262.7 333.3,262.8 333.4,262.9 333.5,263.0 333.5,263.1 333.6,263.2 333.6,263.3 333.7,263.5 333.7,263.6 333.8,263.7 333.8,263.8 333.9,263.9 333.9,264.0 334.0,264.1 334.0,264.2 334.1,264.3 334.1,264.4 334.2,264.5 334.3,264.6 334.3,264.8 334.4,264.9 334.4,265.0 334.5,265.1 334.5,265.2 334.6,265.3 334.6,265.4 334.7,265.5 334.7,265.6 334.8,265.7 334.8,265.8 334.9,265.9 334.9,266.0 335.0,266.1 335.0,266.2 335.1,266.3 335.1,266.4 335.2,266.5 335.2,266.6 335.3,266.7 335.3,266.8 335.4,266.9 335.4,267.0 335.5,267.2 335.5,267.3 335.6,267.4 335.6,267.5 335.7,267.6 335.7,267.7 335.8,267.8 335.8,267.9 335.9,268.0 335.9,268.1 336.0,268.2 336.0,268.3 336.1,268.4 336.1,268.5 336.2,268.6 336.2,268.7 336.3,268.8 336.3,268.8 336.4,268.9 336.4,269.0 336.5,269.1 336.5,269.2 336.6,269.3 336.6,269.4 336.7,269.5 336.7,269.6 336.7,269.7 336.8,269.8 336.8,269.9 336.9,270.0 336.9,270.1 337.0,270.2 337.0,270.3 337.1,270.4 337.1,270.5 337.2,270.6 337.2,270.7 337.3,270.8 337.3,270.9 337.4,271.0 337.4,271.1 337.5,271.2 337.5,271.2 337.5,271.3 337.6,271.4 337.6,271.5 337.7,271.6 337.7,271.7 337.8,271.8 337.8,271.9 337.9,272.0 337.9,272.1 338.0,272.2 338.0,272.3 338.1,272.4 338.1,272.5 338.1,272.5 338.2,272.6 338.2,272.7 338.3,272.8 338.3,272.9 338.4,273.0 338.4,273.1 338.5,273.2 338.5,273.3 338.6,273.4 338.6,273.4 338.6,273.5 338.7,273.6 338.7,273.7 338.8,273.8 338.8,273.9 338.9,274.0 338.9,274.1 339.0,274.2 339.0,274.2 339.0,274.3 339.1,274.4 339.1,274.5 339.2,274.6 339.2,274.7 339.3,274.8 339.3,274.9 339.4,274.9 339.4,275.0 339.4,275.1 339.5,275.2 339.5,275.3 339.6,275.4 339.6,275.5 339.7,275.6 339.7,275.6 339.7,275.7 339.8,275.8 339.8,275.9 339.9,276.0 339.9,276.1 340.0,276.2 340.0,276.2 340.0,276.3 340.1,276.4 340.1,276.5 340.2,276.6 340.2,276.7 340.3,276.7 340.3,276.8 340.3,276.9 340.4,277.0 340.4,277.1 340.5,277.2 340.5,277.3 340.6,277.3 340.6,277.4 340.6,277.5 340.7,277.6 340.7,277.7 340.8,277.7 340.8,277.8 340.8,277.9 340.9,278.0 340.9,278.1 341.0,278.2 341.0,278.2 341.1,278.3 341.1,278.4 341.1,278.5 341.2,278.6 341.2,278.7 341.3,278.7 341.3,278.8 341.3,278.9 341.4,279.0 341.4,279.1 341.5,279.1 341.5,279.2 341.5,279.3 341.6,279.4 341.6,279.5 341.7,279.5 341.7,279.6 341.8,279.7 341.8,279.8 341.8,279.9 341.9,279.9 341.9,280.0 342.0,280.1 342.0,280.2 342.0,280.3 342.1,280.3 342.1,280.4 342.2,280.5 342.2,280.6 342.2,280.6 342.3,280.7 342.3,280.8 342.4,280.9 342.4,281.0 342.4,281.0 342.5,281.1 342.5,281.2 342.6,281.3 342.6,281.3 342.6,281.4 342.7,281.5 342.7,281.6 342.7,281.7 342.8,281.7 342.8,281.8 342.9,281.9 342.9,282.0 342.9,282.0 343.0,282.1 343.0,282.2 343.1,282.3 343.1,282.3 343.1,282.4 343.2,282.5 343.2,282.6 343.3,282.6 343.3,282.7 343.3,282.8 343.4,282.9 343.4,282.9 343.4,283.0 343.5,283.1 343.5,283.2 343.6,283.2 343.6,283.3 343.6,283.4 343.7,283.5 343.7,283.5 343.8,283.6 343.8,283.7 343.8,283.8 343.9,283.8 343.9,283.9 343.9,284.0 344.0,284.1 344.0,284.1 344.1,284.2 344.1,284.3 344.1,284.4 344.2,284.4 344.2,284.5 344.2,284.6 344.3,284.6 344.3,284.7 344.4,284.8 344.4,284.9 344.4,284.9 344.5,285.0 344.5,285.1 344.5,285.2 344.6,285.2 344.6,285.3 344.7,285.4 344.7,285.4 344.7,285.5 344.8,285.6 344.8,285.7 344.8,285.7 344.9,285.8 344.9,285.9 344.9,285.9 345.0,286.0 345.0,286.1 345.1,286.2 345.1,286.2 345.1,286.3 345.2,286.4 345.2,286.4 345.2,286.5 345.3,286.6 345.3,286.7 345.3,286.7 345.4,286.8 345.4,286.9 345.5,286.9 345.5,287.0 345.5,287.1 345.6,287.1 345.6,287.2 345.6,287.3 345.7,287.4 345.7,287.4 345.7,287.5 345.8,287.6 345.8,287.6 345.9,287.7 345.9,287.8 345.9,287.8 346.0,287.9 346.0,288.0 346.0,288.0 346.1,288.1 346.1,288.2 346.1,288.3 346.2,288.3 346.2,288.4 346.2,288.5 346.3,288.5 346.3,288.6 346.3,288.7 346.4,288.7 346.4,288.8 346.5,288.9 346.5,288.9 346.5,289.0 346.6,289.1 346.6,289.1 346.6,289.2 346.7,289.3 346.7,289.3 346.7,289.4 346.8,289.5 346.8,289.5 346.8,289.6 346.9,289.7 346.9,289.7 346.9,289.8 347.0,289.9 347.0,289.9 347.0,290.0 347.1,290.1 347.1,290.1 347.1,290.2 347.2,290.3 347.2,290.3 347.2,290.4 347.3,290.5 347.3,290.5 347.4,290.6 347.4,290.7 347.4,290.7 347.5,290.8 347.5,290.9 347.5,290.9 347.6,291.0 347.6,291.1 347.6,291.1 347.7,291.2 347.7,291.3 347.7,291.3 347.8,291.4 347.8,291.5 347.8,291.5 347.9,291.6 347.9,291.6 347.9,291.7 348.0,291.8 348.0,291.8 348.0,291.9 348.1,292.0 348.1,292.0 348.1,292.1 348.2,292.2 348.2,292.2 348.2,292.3 348.3,292.4 348.3,292.4 348.3,292.5 348.4,292.5 348.4,292.6 348.4,292.7 348.5,292.7 348.5,292.8 348.5,292.9 348.6,292.9 348.6,293.0 348.6,293.1 348.7,293.1 348.7,293.2 348.7,293.2 348.8,293.3 348.8,293.4 348.8,293.4 348.9,293.5 348.9,293.6 348.9,293.6 349.0,293.7 349.0,293.7 349.0,293.8 349.1,293.9 349.1,293.9 349.1,294.0 349.1,294.1 349.2,294.1 349.2,294.2 349.2,294.2 349.3,294.3 349.3,294.4 349.3,294.4 349.4,294.5 349.4,294.6 349.4,294.6 349.5,294.7 349.5,294.7 349.5,294.8 349.6,294.9 349.6,294.9 349.6,295.0 349.7,295.0 349.7,295.1 349.7,295.2 349.8,295.2 349.8,295.3 349.8,295.3 349.9,295.4 349.9,295.5 349.9,295.5 350.0,295.6 350.0,295.7 350.0,295.7 350.0,295.8 350.1,295.8 350.1,295.9 350.1,296.0 350.2,296.0 350.2,296.1 350.2,296.1 350.3,296.2 350.3,296.3 350.3,296.3 350.4,296.4 350.4,296.4 350.4,296.5 350.5,296.6 350.5,296.6 350.5,296.7 350.5,296.7 350.6,296.8 350.6,296.9 350.6,296.9 350.7,297.0 350.7,297.0 350.7,297.1 350.8,297.2 350.8,297.2 350.8,297.3 350.9,297.3 350.9,297.4 350.9,297.4 351.0,297.5 351.0,297.6 351.0,297.6 351.0,297.7 351.1,297.7 351.1,297.8 351.1,297.9 351.2,297.9 351.2,298.0 351.2,298.0 351.3,298.1 351.3,298.1 351.3,298.2 351.4,298.3 351.4,298.3 351.4,298.4 351.4,298.4 351.5,298.5 351.5,298.6 351.5,298.6 351.6,298.7 351.6,298.7 351.6,298.8 351.7,298.8 351.7,298.9 351.7,299.0 351.7,299.0 351.8,299.1 351.8,299.1 351.8,299.2 351.9,299.2 351.9,299.3 351.9,299.4 352.0,299.4 352.0,299.5 352.0,299.5 352.0,299.6 352.1,299.6 352.1,299.7 352.1,299.8 352.2,299.8 352.2,299.9 352.2,299.9 352.3,300.0 352.3,300.0 352.3,300.1 352.3,300.2 352.4,300.2 352.4,300.3 352.4,300.3 352.5,300.4 352.5,300.4 352.5,300.5 352.6,300.5 352.6,300.6 352.6,300.7 352.6,300.7 352.7,300.8 352.7,300.8 352.7,300.9 352.8,300.9 352.8,301.0 352.8,301.0 352.8,301.1 352.9,301.2 352.9,301.2 352.9,301.3 353.0,301.3 353.0,301.4 353.0,301.4" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="352.7" y1="300.8" x2="348.8" y2="293.5" stroke="#e5484d" stroke-width="2"/><polygon points="353.0,301.4 345.2,295.4 352.4,291.6" fill="#e5484d"/>
+<line x1="324.0" y1="172.0" x2="336.0" y2="184.0" stroke="currentColor" stroke-width="2.2"/><line x1="324.0" y1="184.0" x2="336.0" y2="172.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="269.0" y1="172.0" x2="281.0" y2="184.0" stroke="currentColor" stroke-width="2.2"/><line x1="269.0" y1="184.0" x2="281.0" y2="172.0" stroke="currentColor" stroke-width="2.2"/>
+<line x1="214.0" y1="172.0" x2="226.0" y2="184.0" stroke="currentColor" stroke-width="2.2"/><line x1="214.0" y1="184.0" x2="226.0" y2="172.0" stroke="currentColor" stroke-width="2.2"/>
+<circle cx="330.0" cy="100.2" r="7.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.4"/>
+<circle cx="330.0" cy="255.8" r="7.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.4"/>
+<circle cx="165.0" cy="178.0" r="6.0" stroke="#d9822b" stroke-width="2" fill="#d9822b" fill-opacity="0.4"/>
+<text x="344.0" y="102.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#d9822b">K = 6: the pair crosses at ± j1.41</text>
+<text x="345.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">s³ + 3s² + 2s + K = 0: where the three roots go as K rises</text>
+<text x="71.5" y="218.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">× = roots at K = 0: 0, −1, −2</text>
+<text x="71.5" y="286.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">green: 0 &lt; K &lt; 6, all roots on the left</text>
+<text x="71.5" y="302.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">red: K &gt; 6, one pair has crossed to the right</text>
+<line x1="80.0" y1="352.0" x2="627.0" y2="352.0" stroke="currentColor" stroke-width="1.2"/><polygon points="634.0,352.0 627.0,355.1 627.0,348.9" fill="currentColor"/>
+<text x="640.0" y="352.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">K</text>
+<rect x="80.0" y="343" width="108.0" height="18" fill="#e5484d" fill-opacity="0.25"/>
+<rect x="188.0" y="343" width="216.0" height="18" fill="#1f9d55" fill-opacity="0.3"/>
+<rect x="404.0" y="343" width="216.0" height="18" fill="#e5484d" fill-opacity="0.25"/>
+<circle cx="188.0" cy="352.0" r="5" fill="#d9822b"/>
+<text x="188.0" y="333.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">0</text>
+<circle cx="404.0" cy="352.0" r="5" fill="#d9822b"/>
+<text x="404.0" y="333.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">6</text>
+<text x="134.0" y="376.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">K &lt; 0: one real root</text>
+<text x="134.0" y="391.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">on the right</text>
+<text x="296.0" y="376.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">0 &lt; K &lt; 6</text>
+<text x="296.0" y="391.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">STABLE</text>
+<text x="512.0" y="376.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">K &gt; 6: two roots</text>
+<text x="512.0" y="391.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">on the right</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21278,23 +22297,103 @@ APSC took this question from GATE EE 2007 (Q38), word for word. We found no offi
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for', 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for
-', '**Idea:** Characteristic equation $s^3 + 6s^2 + 6s + K = 0$.
+', '**Answer: (B) $K > 36$.**
 
-**Steps:** Stable for $6\times6 > K$, i.e. $0 < K < 36$. Unstable for **$K > 36$** (at 36 it oscillates).
+### The idea
+Turn up the volume of a microphone system. At some point it starts to howl by itself. A control loop is the same: for a small gain $K$ it is stable, and above a limit it becomes **unstable**. We have to find the limit.
 
-**Trap:** $K = 36$ is marginal, not unstable in the usual sense.
+A loop is stable when all roots of the closed-loop equation $1 + G(s) = 0$ have negative real parts.
 
-**Also remember:** frequency at $K = 36$: $\omega^2 = 6$.
+### Step 1: get the equation
+$$1 + \frac{K}{s(s^2 + 6s + 6)} = 0$$
+
+Multiply by the bottom:
+
+$$s(s^2 + 6s + 6) + K = 0$$
+
+$$\Rightarrow\quad s^3 + 6s^2 + 6s + K = 0$$
+
+### Step 2: Routh''s test
+For $s^3 + as^2 + bs + c$, the Routh table has $\dfrac{ab - c}{a}$ in the third place of its first column. All entries must be positive:
+
+```formula
+stable: $ab > c$ (and $c > 0$)
+
+border: $ab = c$
+
+unstable: $ab < c$
+```
+
+1. $a = 6$, $b = 6$, $c = K$.
+2. $ab = 36$.
+3. Stable: $0 < K < 36$.
+4. On the border: $K = 36$.
+5. **Unstable: $K > 36$.** Option **(B)**.
+
+![Stable below 36, unstable above](fig:sol-aegcl-2023-49)
+
+### At the border
+When $K = 36$, the $s^2$ row gives $6s^2 + 36 = 0$, so $s = \pm j\sqrt6$. The system swings for ever at $\sqrt6 = 2.45$ rad/s. Check: $(s + 6)(s^2 + 6) = s^3 + 6s^2 + 6s + 36$ ✓
+
+### Why not the others
+- **(A) $0 < K < 36$** is the **stable** range. The question asks for **unstable**. This is the trap: many solve it correctly and then mark the wrong option.
+- **(C) $K < 36$** contains the whole stable range too.
+- **(D) $K = 36$** is the border: the swing neither grows nor dies. We call it **marginally stable**.
+- To be exact, $K < 0$ is unstable as well. But a gain is taken as positive, and no option offers it.
+
+```remember
+Read the last word: **stable** or **unstable**? For $s^3 + as^2 + bs + K$: the limit is $K = ab$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for'), stem_md = 'The open-loop transfer function of a unity feedback control system is $G(s) = \dfrac{K}{s(s^2 + 6s + 6)}$, and the system is unstable for
-', solution_md = '**Idea:** Characteristic equation $s^3 + 6s^2 + 6s + K = 0$.
+', solution_md = '**Answer: (B) $K > 36$.**
 
-**Steps:** Stable for $6\times6 > K$, i.e. $0 < K < 36$. Unstable for **$K > 36$** (at 36 it oscillates).
+### The idea
+Turn up the volume of a microphone system. At some point it starts to howl by itself. A control loop is the same: for a small gain $K$ it is stable, and above a limit it becomes **unstable**. We have to find the limit.
 
-**Trap:** $K = 36$ is marginal, not unstable in the usual sense.
+A loop is stable when all roots of the closed-loop equation $1 + G(s) = 0$ have negative real parts.
 
-**Also remember:** frequency at $K = 36$: $\omega^2 = 6$.
+### Step 1: get the equation
+$$1 + \frac{K}{s(s^2 + 6s + 6)} = 0$$
+
+Multiply by the bottom:
+
+$$s(s^2 + 6s + 6) + K = 0$$
+
+$$\Rightarrow\quad s^3 + 6s^2 + 6s + K = 0$$
+
+### Step 2: Routh''s test
+For $s^3 + as^2 + bs + c$, the Routh table has $\dfrac{ab - c}{a}$ in the third place of its first column. All entries must be positive:
+
+```formula
+stable: $ab > c$ (and $c > 0$)
+
+border: $ab = c$
+
+unstable: $ab < c$
+```
+
+1. $a = 6$, $b = 6$, $c = K$.
+2. $ab = 36$.
+3. Stable: $0 < K < 36$.
+4. On the border: $K = 36$.
+5. **Unstable: $K > 36$.** Option **(B)**.
+
+![Stable below 36, unstable above](fig:sol-aegcl-2023-49)
+
+### At the border
+When $K = 36$, the $s^2$ row gives $6s^2 + 36 = 0$, so $s = \pm j\sqrt6$. The system swings for ever at $\sqrt6 = 2.45$ rad/s. Check: $(s + 6)(s^2 + 6) = s^3 + 6s^2 + 6s + 36$ ✓
+
+### Why not the others
+- **(A) $0 < K < 36$** is the **stable** range. The question asks for **unstable**. This is the trap: many solve it correctly and then mark the wrong option.
+- **(C) $K < 36$** contains the whole stable range too.
+- **(D) $K = 36$** is the border: the swing neither grows nor dies. We call it **marginally stable**.
+- To be exact, $K < 0$ is unstable as well. But a gain is taken as positive, and no option offers it.
+
+```remember
+Read the last word: **stable** or **unstable**? For $s^3 + as^2 + bs + K$: the limit is $K = ab$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '49', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21305,6 +22404,19 @@ APSC took this question from GATE EE 2007 (Q38), word for word. We found no offi
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$K < 36$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K = 36$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-49', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 130">
+<rect x="60.0" y="45.0" width="180.0" height="30.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<rect x="240.0" y="45.0" width="160.0" height="30.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.22"/>
+<line x1="60.0" y1="60.0" x2="410.0" y2="60.0" stroke="currentColor" stroke-width="1.4"/>
+<text x="420.0" y="60.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">K</text>
+<text x="150.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">stable</text>
+<text x="320.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">unstable</text>
+<circle cx="240.0" cy="60.0" r="6" fill="#d9822b"/>
+<text x="240.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">36</text>
+<text x="60.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="240.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">at 36: swings for ever at 2.45 rad/s</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21627,27 +22739,111 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when', 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when
-', '**Idea:** Closed loop: $s^3 + as^2 + (2 + K)s + (1 + K) = 0$. Sustained oscillation: the $s^1$ row is zero and $\omega^2 = (2 + K)$ from the $s^3$ and $s^1$ coefficients.
+', '**Answer: (A) $K = 2$ and $a = 0.75$.**
 
-**Steps:** $\omega = 2$ → $2 + K = 4$ → $K = 2$. Zero row: $a(2 + K) = 1 + K$ → $4a = 3$ → $a = 0.75$. **K = 2, a = 0.75.**
+### The idea
+"The system oscillates at 2 rad/s" means: it swings for ever with the same size, neither growing nor dying. That happens when a pair of closed-loop poles sits exactly **on** the imaginary axis, at $s = \pm j2$.
 
-**Trap:** Using the open-loop denominator alone.
+So $s = j2$ must be a **root** of the closed-loop equation. This gives us two equations (one for the real part, one for the imaginary part), and we have two unknowns, $K$ and $a$. 
 
-**Also remember:** for $s^3 + As^2 + Bs + C$ at the margin, $\omega = \sqrt B = \sqrt{C/A}$.
+### Step 1: the closed-loop equation
+With unity feedback the equation is $1 + G(s) = 0$:
 
-**Asked before (APSC):** GATE 2008 (same question)
+$$s^3 + as^2 + 2s + 1 + K(s + 1) = 0$$
+
+Collect the terms:
+
+```formula
+$$s^3 + a\,s^2 + (2 + K)\,s + (1 + K) = 0$$
+```
+
+### Step 2: put $s = j\omega$
+Remember $j^2 = -1$ and $j^3 = -j$. So $s^2 = -\omega^2$ and $s^3 = -j\omega^3$.
+
+$$-j\omega^3 - a\omega^2 + j(2 + K)\omega + (1 + K) = 0$$
+
+**Terms with $j$:** $-\omega^3 + (2 + K)\omega = 0$, so $\omega^2 = 2 + K$.
+
+**Terms without $j$:** $-a\omega^2 + (1 + K) = 0$, so $a\,\omega^2 = 1 + K$.
+
+### Step 3: use $\omega = 2$
+1. $\omega^2 = 4$.
+2. $2 + K = 4$, so $K = 2$.
+3. $a \times 4 = 1 + 2 = 3$, so $a = \dfrac34 = 0.75$.
+
+Option **(A)**.
+
+![A pair of poles on the imaginary axis at plus and minus j2](fig:sol-apgcl-2023-57)
+
+**Check:** the equation becomes $s^3 + 0.75s^2 + 4s + 3 = (s + 0.75)(s^2 + 4)$ ✓. The factor $s^2 + 4$ gives $s = \pm j2$, and the third root $-0.75$ is safely on the left.
+
+### The same with Routh
+For $s^3 + As^2 + Bs + C$ the border is $AB = C$, and there $\omega = \sqrt B$. Here $B = 2 + K = 4$ and $A = \dfrac CB = \dfrac34$. Same answer, faster.
+
+### Why not the others
+- **(B) $K = 3$** gives $\omega^2 = 5$. **(C) $K = 4$** gives $\omega^2 = 6$. Neither swings at 2 rad/s. Only $K = 2$ does, so (B) and (C) go at once.
+- **(D) $K = 2$, $a = 0.5$:** right $K$, but $a\omega^2 = 2$, not 3. Then $AB = 0.5 \times 4 = 2 < 3$: the swing would **grow**.
+- If you forget to close the loop and use only $s^3 + as^2 + 2s + 1$, you get $\omega = \sqrt2$, which cannot be 2.
+
+```remember
+"Oscillates at $\omega$" → put $s = j\omega$ in the **closed-loop** equation. Real part zero, imaginary part zero.
+```
+
+**Asked before (APSC):** APGCL 2023 Q57. GATE 2008 is the same question.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when'), stem_md = 'A unity feedback system has forward transfer function $\dfrac{K(s + 1)}{s^3 + as^2 + 2s + 1}$. The system oscillates at 2 rad/s when
-', solution_md = '**Idea:** Closed loop: $s^3 + as^2 + (2 + K)s + (1 + K) = 0$. Sustained oscillation: the $s^1$ row is zero and $\omega^2 = (2 + K)$ from the $s^3$ and $s^1$ coefficients.
+', solution_md = '**Answer: (A) $K = 2$ and $a = 0.75$.**
 
-**Steps:** $\omega = 2$ → $2 + K = 4$ → $K = 2$. Zero row: $a(2 + K) = 1 + K$ → $4a = 3$ → $a = 0.75$. **K = 2, a = 0.75.**
+### The idea
+"The system oscillates at 2 rad/s" means: it swings for ever with the same size, neither growing nor dying. That happens when a pair of closed-loop poles sits exactly **on** the imaginary axis, at $s = \pm j2$.
 
-**Trap:** Using the open-loop denominator alone.
+So $s = j2$ must be a **root** of the closed-loop equation. This gives us two equations (one for the real part, one for the imaginary part), and we have two unknowns, $K$ and $a$. 
 
-**Also remember:** for $s^3 + As^2 + Bs + C$ at the margin, $\omega = \sqrt B = \sqrt{C/A}$.
+### Step 1: the closed-loop equation
+With unity feedback the equation is $1 + G(s) = 0$:
 
-**Asked before (APSC):** GATE 2008 (same question)
+$$s^3 + as^2 + 2s + 1 + K(s + 1) = 0$$
+
+Collect the terms:
+
+```formula
+$$s^3 + a\,s^2 + (2 + K)\,s + (1 + K) = 0$$
+```
+
+### Step 2: put $s = j\omega$
+Remember $j^2 = -1$ and $j^3 = -j$. So $s^2 = -\omega^2$ and $s^3 = -j\omega^3$.
+
+$$-j\omega^3 - a\omega^2 + j(2 + K)\omega + (1 + K) = 0$$
+
+**Terms with $j$:** $-\omega^3 + (2 + K)\omega = 0$, so $\omega^2 = 2 + K$.
+
+**Terms without $j$:** $-a\omega^2 + (1 + K) = 0$, so $a\,\omega^2 = 1 + K$.
+
+### Step 3: use $\omega = 2$
+1. $\omega^2 = 4$.
+2. $2 + K = 4$, so $K = 2$.
+3. $a \times 4 = 1 + 2 = 3$, so $a = \dfrac34 = 0.75$.
+
+Option **(A)**.
+
+![A pair of poles on the imaginary axis at plus and minus j2](fig:sol-apgcl-2023-57)
+
+**Check:** the equation becomes $s^3 + 0.75s^2 + 4s + 3 = (s + 0.75)(s^2 + 4)$ ✓. The factor $s^2 + 4$ gives $s = \pm j2$, and the third root $-0.75$ is safely on the left.
+
+### The same with Routh
+For $s^3 + As^2 + Bs + C$ the border is $AB = C$, and there $\omega = \sqrt B$. Here $B = 2 + K = 4$ and $A = \dfrac CB = \dfrac34$. Same answer, faster.
+
+### Why not the others
+- **(B) $K = 3$** gives $\omega^2 = 5$. **(C) $K = 4$** gives $\omega^2 = 6$. Neither swings at 2 rad/s. Only $K = 2$ does, so (B) and (C) go at once.
+- **(D) $K = 2$, $a = 0.5$:** right $K$, but $a\omega^2 = 2$, not 3. Then $AB = 0.5 \times 4 = 2 < 3$: the swing would **grow**.
+- If you forget to close the loop and use only $s^3 + as^2 + 2s + 1$, you get $\omega = \sqrt2$, which cannot be 2.
+
+```remember
+"Oscillates at $\omega$" → put $s = j\omega$ in the **closed-loop** equation. Real part zero, imaginary part zero.
+```
+
+**Asked before (APSC):** APGCL 2023 Q57. GATE 2008 is the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '57', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21658,6 +22854,22 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$K = 4$ and $a = 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K = 2$ and $a = 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-57', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="60.0" y1="102.0" x2="255.0" y2="102.0" stroke="currentColor" stroke-width="1.2"/><polygon points="262.0,102.0 255.0,105.2 255.0,98.8" fill="currentColor"/>
+<line x1="183.9" y1="182.0" x2="183.9" y2="19.0" stroke="currentColor" stroke-width="1.2"/><polygon points="183.9,12.0 187.1,19.0 180.8,19.0" fill="currentColor"/>
+<text x="266.0" y="102.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="191.9" y="14.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="176.9" y1="35.7" x2="190.9" y2="49.7" stroke="#d9822b" stroke-width="2.4"/><line x1="176.9" y1="49.7" x2="190.9" y2="35.7" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="176.9" y1="154.3" x2="190.9" y2="168.3" stroke="#d9822b" stroke-width="2.4"/><line x1="176.9" y1="168.3" x2="190.9" y2="154.3" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="145.9" y1="95.0" x2="159.9" y2="109.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="145.9" y1="109.0" x2="159.9" y2="95.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="197.9" y="42.7" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">+j2</text>
+<text x="197.9" y="161.3" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">−j2</text>
+<text x="152.9" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">−0.75</text>
+<text x="290.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">this pair swings</text>
+<text x="290.0" y="87.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">for ever at 2 rad/s</text>
+<text x="290.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">this one dies out</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21856,19 +23068,105 @@ This means there are
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The characteristic equation of a feedback control system is given by $s^3 + 5s^2 + (K + 6)s + K = 0$. In the root loci diagram, the asymptotes of the root...', 'The characteristic equation of a feedback control system is given by $s^3 + 5s^2 + (K + 6)s + K = 0$. In the root loci diagram, the asymptotes of the root loci for large $K$ meet at a point in the $s$-plane whose coordinates are
-', '**Idea:** write the equation as $1 + KG(s) = 0$ and use centroid $= \dfrac{\sum \text{poles} - \sum \text{zeros}}{n - m}$.
+', '**Answer: (C) (−2, 0).**
 
-**Steps:**
-1. $s^3 + 5s^2 + 6s + K(s + 1) = 0$, so $G(s) = \dfrac{s + 1}{s(s + 2)(s + 3)}$.
-2. Centroid $= \dfrac{(0 - 2 - 3) - (-1)}{3 - 1} = -2$, the point $(-2, 0)$ **(C)**.
+### The idea
+As the gain $K$ becomes very large, some branches of the root locus run away to infinity. Far away they follow straight lines, called **asymptotes**. All these lines start from **one** point on the real axis, called the **centroid**.
+
+**Why one point?** From very far away, a group of poles and zeros looks like a single spot, like a village seen from a hill. That spot is their "centre of weight": poles count plus, zeros count minus.
+
+```formula
+$$\sigma = \frac{\text{sum of poles} - \text{sum of zeros}}{P - Z}$$
+$P$ = number of open-loop poles, $Z$ = number of open-loop zeros
+```
+
+But the question gives the **closed-loop** equation. First we must find the open-loop poles and zeros.
+
+### Step 1: separate the terms with $K$
+$$s^3 + 5s^2 + (K + 6)s + K = 0$$
+
+1. Open the bracket: $s^3 + 5s^2 + 6s + Ks + K = 0$.
+2. Collect $K$: $(s^3 + 5s^2 + 6s) + K(s + 1) = 0$.
+3. Divide by the first part to get the form $1 + K\,\dfrac{\text{zeros}}{\text{poles}} = 0$:
+
+$$1 + \frac{K(s + 1)}{s(s^2 + 5s + 6)} = 0$$
+
+$$1 + \frac{K(s + 1)}{s(s + 2)(s + 3)} = 0$$
+
+So the poles are $0, -2, -3$ and the zero is $-1$.
+
+### Step 2: the centroid
+1. Sum of poles: $0 - 2 - 3 = -5$.
+2. Sum of zeros: $-1$.
+3. $P - Z = 3 - 1 = 2$.
+4. $\sigma = \dfrac{-5 - (-1)}{2} = \dfrac{-4}{2} = -2$.
+
+The asymptotes meet at **(−2, 0)**. Option **(C)**.
+
+![Two branches follow the vertical asymptote through −2](fig:sol-forest-2025-67)
+
+With $P - Z = 2$, two branches go to infinity, at $+90°$ and $-90°$: a vertical line through $-2$. The third branch ends at the zero $-1$.
+
+### Why not the others
+- **(D) (−3, 0)** comes from adding the zero in place of subtracting: $\dfrac{-5 - 1}{2} = -3$. This is the trap. Two minus signs meet here, so go slowly.
+- **(A) (2, 0)** is the right number with the wrong sign.
+- **(B) (−1, 0)** is the place of the zero.
+- If you divide by 3 (number of poles) and not by $P - Z$, you get $-1.33$.
+
+```remember
+First write the equation as $1 + K\dfrac{(\text{zeros})}{(\text{poles})} = 0$. Then centroid = (poles − zeros) ÷ (how many more poles).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-67', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The characteristic equation of a feedback control system is given by $s^3 + 5s^2 + (K + 6)s + K = 0$. In the root loci diagram, the asymptotes of the root...'), stem_md = 'The characteristic equation of a feedback control system is given by $s^3 + 5s^2 + (K + 6)s + K = 0$. In the root loci diagram, the asymptotes of the root loci for large $K$ meet at a point in the $s$-plane whose coordinates are
-', solution_md = '**Idea:** write the equation as $1 + KG(s) = 0$ and use centroid $= \dfrac{\sum \text{poles} - \sum \text{zeros}}{n - m}$.
+', solution_md = '**Answer: (C) (−2, 0).**
 
-**Steps:**
-1. $s^3 + 5s^2 + 6s + K(s + 1) = 0$, so $G(s) = \dfrac{s + 1}{s(s + 2)(s + 3)}$.
-2. Centroid $= \dfrac{(0 - 2 - 3) - (-1)}{3 - 1} = -2$, the point $(-2, 0)$ **(C)**.
+### The idea
+As the gain $K$ becomes very large, some branches of the root locus run away to infinity. Far away they follow straight lines, called **asymptotes**. All these lines start from **one** point on the real axis, called the **centroid**.
+
+**Why one point?** From very far away, a group of poles and zeros looks like a single spot, like a village seen from a hill. That spot is their "centre of weight": poles count plus, zeros count minus.
+
+```formula
+$$\sigma = \frac{\text{sum of poles} - \text{sum of zeros}}{P - Z}$$
+$P$ = number of open-loop poles, $Z$ = number of open-loop zeros
+```
+
+But the question gives the **closed-loop** equation. First we must find the open-loop poles and zeros.
+
+### Step 1: separate the terms with $K$
+$$s^3 + 5s^2 + (K + 6)s + K = 0$$
+
+1. Open the bracket: $s^3 + 5s^2 + 6s + Ks + K = 0$.
+2. Collect $K$: $(s^3 + 5s^2 + 6s) + K(s + 1) = 0$.
+3. Divide by the first part to get the form $1 + K\,\dfrac{\text{zeros}}{\text{poles}} = 0$:
+
+$$1 + \frac{K(s + 1)}{s(s^2 + 5s + 6)} = 0$$
+
+$$1 + \frac{K(s + 1)}{s(s + 2)(s + 3)} = 0$$
+
+So the poles are $0, -2, -3$ and the zero is $-1$.
+
+### Step 2: the centroid
+1. Sum of poles: $0 - 2 - 3 = -5$.
+2. Sum of zeros: $-1$.
+3. $P - Z = 3 - 1 = 2$.
+4. $\sigma = \dfrac{-5 - (-1)}{2} = \dfrac{-4}{2} = -2$.
+
+The asymptotes meet at **(−2, 0)**. Option **(C)**.
+
+![Two branches follow the vertical asymptote through −2](fig:sol-forest-2025-67)
+
+With $P - Z = 2$, two branches go to infinity, at $+90°$ and $-90°$: a vertical line through $-2$. The third branch ends at the zero $-1$.
+
+### Why not the others
+- **(D) (−3, 0)** comes from adding the zero in place of subtracting: $\dfrac{-5 - 1}{2} = -3$. This is the trap. Two minus signs meet here, so go slowly.
+- **(A) (2, 0)** is the right number with the wrong sign.
+- **(B) (−1, 0)** is the place of the zero.
+- If you divide by 3 (number of poles) and not by $P - Z$, you get $-1.33$.
+
+```remember
+First write the equation as $1 + K\dfrac{(\text{zeros})}{(\text{poles})} = 0$. Then centroid = (poles − zeros) ÷ (how many more poles).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '67', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21879,6 +23177,29 @@ This means there are
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(−2, 0)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(−3, 0)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-67', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 235">
+<line x1="35.0" y1="117.0" x2="340.0" y2="117.0" stroke="currentColor" stroke-width="1.2"/><polygon points="347.0,117.0 340.0,120.2 340.0,113.8" fill="currentColor"/>
+<line x1="264.4" y1="212.0" x2="264.4" y2="19.0" stroke="currentColor" stroke-width="1.2"/><polygon points="264.4,12.0 267.6,19.0 261.3,19.0" fill="currentColor"/>
+<text x="351.0" y="117.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="272.4" y="14.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="176.2" y1="22.0" x2="176.2" y2="212.0" stroke="#d9822b" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="264.3,117.0 264.3,117.0 264.2,117.0 264.2,117.0 264.2,117.0 264.2,117.0 264.2,117.0 264.2,117.0 264.2,117.0 264.2,117.0 264.1,117.0 264.1,117.0 264.1,117.0 264.1,117.0 264.1,117.0 264.1,117.0 264.0,117.0 264.0,117.0 264.0,117.0 264.0,117.0 263.9,117.0 263.9,117.0 263.9,117.0 263.9,117.0 263.8,117.0 263.8,117.0 263.7,117.0 263.7,117.0 263.7,117.0 263.6,117.0 263.6,117.0 263.5,117.0 263.5,117.0 263.4,117.0 263.3,117.0 263.3,117.0 263.2,117.0 263.1,117.0 263.1,117.0 263.0,117.0 262.9,117.0 262.8,117.0 262.7,117.0 262.6,117.0 262.5,117.0 262.4,117.0 262.3,117.0 262.2,117.0 262.0,117.0 261.9,117.0 261.7,117.0 261.6,117.0 261.5,117.0 261.4,117.0 261.4,117.0 261.4,117.0 261.4,117.0 261.4,117.0 261.4,117.0 261.3,117.0 261.3,117.0 261.2,117.0 261.0,117.0 260.8,117.0 260.6,117.0 260.4,117.0 260.2,117.0 259.9,117.0 259.7,117.0 259.4,117.0 259.1,117.0 258.8,117.0 258.5,117.0 258.1,117.0 257.8,117.0 257.4,117.0 257.0,117.0 256.6,117.0 256.1,117.0 255.6,117.0 255.1,117.0 254.6,117.0 254.1,117.0 253.5,117.0 252.9,117.0 252.3,117.0 251.7,117.0 251.0,117.0 250.3,117.0 249.6,117.0 248.8,117.0 248.1,117.0 247.3,117.0 246.5,117.0 245.6,117.0 244.8,117.0 243.9,117.0 243.1,117.0 242.2,117.0 241.3,117.0 240.4,117.0 239.6,117.0 238.7,117.0 237.9,117.0 237.0,117.0 236.2,117.0 235.4,117.0 234.6,117.0 233.9,117.0 233.2,117.0 232.5,117.0 231.8,117.0 231.2,117.0 230.6,117.0 230.0,117.0 229.4,117.0 228.9,117.0 228.4,117.0 227.9,117.0 227.5,117.0 227.1,117.0 226.7,117.0 226.3,117.0 226.0,117.0 225.6,117.0 225.3,117.0 225.0,117.0 224.8,117.0 224.5,117.0 224.3,117.0 224.0,117.0 223.8,117.0 223.6,117.0 223.4,117.0 223.2,117.0 223.1,117.0 222.9,117.0 222.8,117.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="132.7,117.0 132.7,117.0 132.7,117.0 132.8,117.0 132.8,117.0 132.9,117.0 132.9,117.0 133.0,117.0 133.0,117.0 133.1,117.0 133.1,117.0 133.2,117.0 133.3,117.0 133.3,117.0 133.4,117.0 133.5,117.0 133.6,117.0 133.7,117.0 133.8,117.0 133.9,117.0 134.0,117.0 134.1,117.0 134.3,117.0 134.4,117.0 134.6,117.0 134.7,117.0 134.9,117.0 135.1,117.0 135.3,117.0 135.5,117.0 135.7,117.0 135.9,117.0 136.2,117.0 136.5,117.0 136.7,117.0 137.1,117.0 137.4,117.0 137.8,117.0 138.2,117.0 138.6,117.0 139.0,117.0 139.6,117.0 140.1,117.0 140.7,117.0 141.4,117.0 142.1,117.0 142.9,117.0 143.9,117.0 144.9,117.0 146.2,117.0 147.7,117.0 149.8,117.0 151.7,117.0 153.3,117.0 153.4,117.0 154.6,117.0 155.4,117.0 155.6,117.1 155.6,117.5 155.7,118.1 155.7,118.9 155.7,119.4 155.8,120.6 155.9,121.6 156.0,122.5 156.1,123.2 156.2,124.0 156.4,124.7 156.5,125.3 156.6,126.0 156.8,126.7 156.9,127.3 157.1,128.0 157.3,128.7 157.4,129.3 157.6,130.0 157.8,130.7 158.0,131.4 158.3,132.1 158.5,132.8 158.8,133.5 159.0,134.3 159.3,135.0 159.6,135.8 159.9,136.6 160.2,137.5 160.5,138.3 160.8,139.2 161.2,140.1 161.5,141.0 161.9,142.0 162.3,143.0 162.7,144.0 163.1,145.1 163.5,146.2 163.9,147.3 164.4,148.5 164.8,149.7 165.2,150.9 165.7,152.2 166.1,153.6 166.5,155.0 167.0,156.4 167.4,157.9 167.8,159.4 168.2,161.0 168.6,162.6 169.0,164.3 169.4,166.1 169.7,167.9 170.1,169.7 170.4,171.6 170.7,173.5 171.0,175.6 171.3,177.6 171.6,179.7 171.9,181.9 172.1,184.2 172.4,186.5 172.6,188.8 172.8,191.3 173.0,193.7 173.2,196.3 173.3,198.9 173.5,201.6 173.7,204.4 173.8,207.3 173.9,210.2" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="175.7,117.0 175.7,117.0 175.7,117.0 175.6,117.0 175.6,117.0 175.6,117.0 175.5,117.0 175.5,117.0 175.5,117.0 175.4,117.0 175.4,117.0 175.3,117.0 175.3,117.0 175.2,117.0 175.1,117.0 175.1,117.0 175.0,117.0 174.9,117.0 174.9,117.0 174.8,117.0 174.7,117.0 174.6,117.0 174.5,117.0 174.4,117.0 174.3,117.0 174.1,117.0 174.0,117.0 173.9,117.0 173.7,117.0 173.6,117.0 173.4,117.0 173.2,117.0 173.0,117.0 172.8,117.0 172.6,117.0 172.3,117.0 172.0,117.0 171.7,117.0 171.4,117.0 171.1,117.0 170.7,117.0 170.3,117.0 169.8,117.0 169.3,117.0 168.8,117.0 168.1,117.0 167.4,117.0 166.6,117.0 165.7,117.0 164.6,117.0 163.2,117.0 161.3,117.0 159.5,117.0 158.0,117.0 157.9,117.0 156.6,117.0 155.9,117.0 155.6,116.9 155.6,116.5 155.7,115.9 155.7,115.1 155.7,114.6 155.8,113.4 155.9,112.4 156.0,111.5 156.1,110.8 156.2,110.0 156.4,109.3 156.5,108.7 156.6,108.0 156.8,107.3 156.9,106.7 157.1,106.0 157.3,105.3 157.4,104.7 157.6,104.0 157.8,103.3 158.0,102.6 158.3,101.9 158.5,101.2 158.8,100.5 159.0,99.7 159.3,99.0 159.6,98.2 159.9,97.4 160.2,96.5 160.5,95.7 160.8,94.8 161.2,93.9 161.5,93.0 161.9,92.0 162.3,91.0 162.7,90.0 163.1,88.9 163.5,87.8 163.9,86.7 164.4,85.5 164.8,84.3 165.2,83.1 165.7,81.8 166.1,80.4 166.5,79.0 167.0,77.6 167.4,76.1 167.8,74.6 168.2,73.0 168.6,71.4 169.0,69.7 169.4,67.9 169.7,66.1 170.1,64.3 170.4,62.4 170.7,60.5 171.0,58.4 171.3,56.4 171.6,54.3 171.9,52.1 172.1,49.8 172.4,47.5 172.6,45.2 172.8,42.7 173.0,40.3 173.2,37.7 173.3,35.1 173.5,32.4 173.7,29.6 173.8,26.7 173.9,23.8" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="258.4" y1="111.0" x2="270.4" y2="123.0" stroke="currentColor" stroke-width="2.4"/><line x1="258.4" y1="123.0" x2="270.4" y2="111.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="170.2" y1="111.0" x2="182.2" y2="123.0" stroke="currentColor" stroke-width="2.4"/><line x1="170.2" y1="123.0" x2="182.2" y2="111.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="126.1" y1="111.0" x2="138.1" y2="123.0" stroke="currentColor" stroke-width="2.4"/><line x1="126.1" y1="123.0" x2="138.1" y2="111.0" stroke="currentColor" stroke-width="2.4"/>
+<circle cx="220.3" cy="117.0" r="6.0" stroke="#1f9d55" stroke-width="2.4" fill="none"/>
+<circle cx="176.2" cy="117.0" r="0.1" fill="#d9822b"/>
+<text x="220.3" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">zero −1</text>
+<text x="130.1" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−3</text>
+<text x="189.2" y="135.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">−2</text>
+<text x="274.4" y="133.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="185.0" y="35.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">asymptote</text>
+<text x="185.0" y="52.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">through −2</text>
+<text x="134.3" y="43.6" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">branch</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21894,23 +23215,89 @@ This means there are
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at', 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at
-', '**Idea:** Crossing = marginal stability from Routh.
+', '**Answer: (C) $j\sqrt{12}$ and $-j\sqrt{12}$.**
 
-**Steps:** $s^3 + 7s^2 + 12s + K$: marginal at $K = 84$; $\omega^2 = 12$ → **$\pm j\sqrt{12}$**.
+### The idea
+The **root locus** is a drawing of where the closed-loop poles go as the gain $K$ rises from 0 to infinity.
 
-**Trap:** The branch starting at 0 moves left, so 0 is not a crossing for $K > 0$.
+Poles in the left half are safe. The **imaginary axis** is the border. The point where a branch crosses it is where the system just begins to swing for ever. At that point the pole is $s = j\omega$: it has no real part.
 
-**Also remember:** the root locus is symmetric about the real axis, so crossings come in ± pairs.
+So "where does the locus cut the imaginary axis?" is the same question as "at which $\omega$ does $s = j\omega$ solve the equation?"
+
+### This question, step by step
+1. $1 + GH = 0$ gives $s(s + 3)(s + 4) + K = 0$.
+2. $(s + 3)(s + 4) = s^2 + 7s + 12$, so
+
+$$s^3 + 7s^2 + 12s + K = 0$$
+
+3. Put $s = j\omega$. Then $s^2 = -\omega^2$ and $s^3 = -j\omega^3$:
+
+$$-j\omega^3 - 7\omega^2 + 12j\omega + K = 0$$
+
+4. The part with $j$ must be zero: $-\omega^3 + 12\omega = 0$, so $\omega^2 = 12$ (or $\omega = 0$).
+5. The part without $j$ must be zero: $K = 7\omega^2 = 7 \times 12 = 84$.
+
+So at $K = 84$ the locus crosses at $s = \pm j\sqrt{12} = \pm j3.46$. Option **(C)**.
+
+![The two branches cross the imaginary axis at plus and minus j3.46](fig:sol-aegcl-2023-50)
+
+```formula
+For $s^3 + as^2 + bs + K = 0$: the crossing is at $\omega = \sqrt b$, and there $K = ab$.
+```
+
+### What about $\omega = 0$?
+$\omega = 0$ goes with $K = 0$. It is the point $s = 0$, where a branch **starts** (there is an open-loop pole). For $K > 0$ this branch moves to the **left**. So it touches the axis at its start but does not cross it.
+
+### Why not the others
+- **(A)** and **(B)** give only one of the two crossings together with 0. The locus is always the **same above and below** the real axis, because complex roots come in pairs. So $+j\sqrt{12}$ and $-j\sqrt{12}$ must come together. This alone rules out (A) and (B).
+- **(D) $\pm j12$** forgets the square root. This is the trap.
+
+```remember
+Crossing of the imaginary axis: put $s = j\omega$ and let the $j$ part be zero. Take the **root** at the end.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at'), stem_md = 'A control system has the open-loop transfer function $GH(s) = \dfrac{K}{s(s + 3)(s + 4)}$. The root loci intersect the imaginary axis at
-', solution_md = '**Idea:** Crossing = marginal stability from Routh.
+', solution_md = '**Answer: (C) $j\sqrt{12}$ and $-j\sqrt{12}$.**
 
-**Steps:** $s^3 + 7s^2 + 12s + K$: marginal at $K = 84$; $\omega^2 = 12$ → **$\pm j\sqrt{12}$**.
+### The idea
+The **root locus** is a drawing of where the closed-loop poles go as the gain $K$ rises from 0 to infinity.
 
-**Trap:** The branch starting at 0 moves left, so 0 is not a crossing for $K > 0$.
+Poles in the left half are safe. The **imaginary axis** is the border. The point where a branch crosses it is where the system just begins to swing for ever. At that point the pole is $s = j\omega$: it has no real part.
 
-**Also remember:** the root locus is symmetric about the real axis, so crossings come in ± pairs.
+So "where does the locus cut the imaginary axis?" is the same question as "at which $\omega$ does $s = j\omega$ solve the equation?"
+
+### This question, step by step
+1. $1 + GH = 0$ gives $s(s + 3)(s + 4) + K = 0$.
+2. $(s + 3)(s + 4) = s^2 + 7s + 12$, so
+
+$$s^3 + 7s^2 + 12s + K = 0$$
+
+3. Put $s = j\omega$. Then $s^2 = -\omega^2$ and $s^3 = -j\omega^3$:
+
+$$-j\omega^3 - 7\omega^2 + 12j\omega + K = 0$$
+
+4. The part with $j$ must be zero: $-\omega^3 + 12\omega = 0$, so $\omega^2 = 12$ (or $\omega = 0$).
+5. The part without $j$ must be zero: $K = 7\omega^2 = 7 \times 12 = 84$.
+
+So at $K = 84$ the locus crosses at $s = \pm j\sqrt{12} = \pm j3.46$. Option **(C)**.
+
+![The two branches cross the imaginary axis at plus and minus j3.46](fig:sol-aegcl-2023-50)
+
+```formula
+For $s^3 + as^2 + bs + K = 0$: the crossing is at $\omega = \sqrt b$, and there $K = ab$.
+```
+
+### What about $\omega = 0$?
+$\omega = 0$ goes with $K = 0$. It is the point $s = 0$, where a branch **starts** (there is an open-loop pole). For $K > 0$ this branch moves to the **left**. So it touches the axis at its start but does not cross it.
+
+### Why not the others
+- **(A)** and **(B)** give only one of the two crossings together with 0. The locus is always the **same above and below** the real axis, because complex roots come in pairs. So $+j\sqrt{12}$ and $-j\sqrt{12}$ must come together. This alone rules out (A) and (B).
+- **(D) $\pm j12$** forgets the square root. This is the trap.
+
+```remember
+Crossing of the imaginary axis: put $s = j\omega$ and let the $j$ part be zero. Take the **root** at the end.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '50', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21921,6 +23308,28 @@ This means there are
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$j\sqrt{12}$ and $-j\sqrt{12}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$j12$ and $-j12$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-50', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 245">
+<line x1="35.0" y1="122.0" x2="370.0" y2="122.0" stroke="currentColor" stroke-width="1.2"/><polygon points="377.0,122.0 370.0,125.2 370.0,118.8" fill="currentColor"/>
+<line x1="280.7" y1="222.0" x2="280.7" y2="19.0" stroke="currentColor" stroke-width="1.2"/><polygon points="280.7,12.0 283.9,19.0 277.6,19.0" fill="currentColor"/>
+<text x="381.0" y="122.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="288.7" y="14.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<polyline points="175.7,122.0 175.7,122.0 175.7,122.0 175.7,122.0 175.8,122.0 175.8,122.0 175.8,122.0 175.8,122.0 175.9,122.0 175.9,122.0 176.0,122.0 176.0,122.0 176.1,122.0 176.1,122.0 176.2,122.0 176.3,122.0 176.3,122.0 176.4,122.0 176.5,122.0 176.6,122.0 176.7,122.0 176.8,122.0 176.9,122.0 177.1,122.0 177.2,122.0 177.4,122.0 177.5,122.0 177.7,122.0 177.9,122.0 178.1,122.0 178.4,122.0 178.6,122.0 178.9,122.0 179.2,122.0 179.5,122.0 179.9,122.0 180.2,122.0 180.6,122.0 181.1,122.0 181.5,122.0 182.0,122.0 182.6,122.0 183.2,122.0 183.8,122.0 184.5,122.0 185.2,122.0 186.0,122.0 186.8,122.0 187.7,122.0 188.7,122.0 189.7,122.0 190.9,122.0 192.1,122.0 193.4,122.0 194.8,122.0 196.4,122.0 198.0,122.0 199.9,122.0 201.8,122.0 204.0,122.0 206.4,122.0 209.1,122.0 212.2,122.0 215.7,122.0 219.8,122.0 225.1,122.0 232.9,122.0 233.4,122.0 236.4,122.0 239.0,122.0 240.8,122.0 241.0,122.4 241.0,123.3 241.1,124.8 241.3,126.9 241.5,128.9 242.3,133.0 243.0,136.1 243.8,138.8 244.7,141.2 245.5,143.5 246.4,145.7 247.4,147.8 248.4,149.8 249.4,151.8 250.4,153.8 251.5,155.8 252.6,157.8 253.8,159.8 255.0,161.8 256.3,163.8 257.6,165.8 258.9,167.9 260.3,169.9 261.7,172.0 263.2,174.2 264.8,176.3 266.4,178.5 268.0,180.8 269.7,183.1 271.5,185.4 273.3,187.8 275.1,190.2 277.1,192.7 279.1,195.2 281.1,197.8 283.3,200.5 285.5,203.2 287.7,205.9 290.1,208.8 292.5,211.7 295.0,214.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="140.1,122.0 140.1,122.0 140.1,122.0 140.1,122.0 140.1,122.0 140.1,122.0 140.0,122.0 140.0,122.0 140.0,122.0 139.9,122.0 139.9,122.0 139.9,122.0 139.8,122.0 139.8,122.0 139.7,122.0 139.7,122.0 139.6,122.0 139.6,122.0 139.5,122.0 139.4,122.0 139.4,122.0 139.3,122.0 139.2,122.0 139.1,122.0 139.0,122.0 138.9,122.0 138.8,122.0 138.6,122.0 138.5,122.0 138.3,122.0 138.2,122.0 138.0,122.0 137.8,122.0 137.6,122.0 137.4,122.0 137.1,122.0 136.9,122.0 136.6,122.0 136.3,122.0 136.0,122.0 135.6,122.0 135.3,122.0 134.9,122.0 134.4,122.0 134.0,122.0 133.5,122.0 133.0,122.0 132.5,122.0 131.9,122.0 131.4,122.0 130.7,122.0 130.1,122.0 129.4,122.0 128.6,122.0 127.8,122.0 127.0,122.0 126.2,122.0 125.2,122.0 124.3,122.0 123.3,122.0 122.2,122.0 121.2,122.0 120.0,122.0 118.8,122.0 117.6,122.0 116.2,122.0 114.9,122.0 114.9,122.0 114.6,122.0 114.5,122.0 114.4,122.0 114.4,122.0 114.4,122.0 114.3,122.0 114.0,122.0 113.5,122.0 112.0,122.0 110.4,122.0 108.8,122.0 107.2,122.0 105.4,122.0 103.6,122.0 101.7,122.0 99.8,122.0 97.8,122.0 95.7,122.0 93.5,122.0 91.2,122.0 88.9,122.0 86.5,122.0 84.0,122.0 81.4,122.0 78.7,122.0 75.9,122.0 73.0,122.0 70.0,122.0 67.0,122.0 63.8,122.0 60.5,122.0 57.1,122.0 53.6,122.0 49.9,122.0 46.2,122.0 42.3,122.0 38.3,122.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="280.7,122.0 280.7,122.0 280.7,122.0 280.7,122.0 280.7,122.0 280.7,122.0 280.6,122.0 280.6,122.0 280.6,122.0 280.6,122.0 280.6,122.0 280.6,122.0 280.6,122.0 280.6,122.0 280.5,122.0 280.5,122.0 280.5,122.0 280.5,122.0 280.5,122.0 280.4,122.0 280.4,122.0 280.4,122.0 280.4,122.0 280.3,122.0 280.3,122.0 280.2,122.0 280.2,122.0 280.1,122.0 280.1,122.0 280.0,122.0 280.0,122.0 279.9,122.0 279.8,122.0 279.7,122.0 279.6,122.0 279.5,122.0 279.4,122.0 279.3,122.0 279.2,122.0 279.0,122.0 278.8,122.0 278.7,122.0 278.5,122.0 278.3,122.0 278.0,122.0 277.8,122.0 277.5,122.0 277.2,122.0 276.8,122.0 276.5,122.0 276.0,122.0 275.6,122.0 275.0,122.0 274.5,122.0 273.8,122.0 273.1,122.0 272.3,122.0 271.4,122.0 270.4,122.0 269.2,122.0 267.8,122.0 266.2,122.0 264.3,122.0 262.0,122.0 259.1,122.0 255.1,122.0 248.7,122.0 248.2,122.0 245.5,122.0 243.0,122.0 241.2,122.0 241.0,121.6 241.0,120.7 241.1,119.2 241.3,117.1 241.5,115.1 242.3,111.0 243.0,107.9 243.8,105.2 244.7,102.8 245.5,100.5 246.4,98.3 247.4,96.2 248.4,94.2 249.4,92.2 250.4,90.2 251.5,88.2 252.6,86.2 253.8,84.2 255.0,82.2 256.3,80.2 257.6,78.2 258.9,76.1 260.3,74.1 261.7,72.0 263.2,69.8 264.8,67.7 266.4,65.5 268.0,63.2 269.7,60.9 271.5,58.6 273.3,56.2 275.1,53.8 277.1,51.3 279.1,48.8 281.1,46.2 283.3,43.5 285.5,40.8 287.7,38.1 290.1,35.2 292.5,32.3 295.0,29.3" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="274.7" y1="116.0" x2="286.7" y2="128.0" stroke="currentColor" stroke-width="2.4"/><line x1="274.7" y1="128.0" x2="286.7" y2="116.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="169.4" y1="116.0" x2="181.4" y2="128.0" stroke="currentColor" stroke-width="2.4"/><line x1="169.4" y1="128.0" x2="181.4" y2="116.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="134.3" y1="116.0" x2="146.3" y2="128.0" stroke="currentColor" stroke-width="2.4"/><line x1="134.3" y1="128.0" x2="146.3" y2="116.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="179.4" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−3</text>
+<text x="140.3" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−4</text>
+<text x="292.7" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<circle cx="280.7" cy="46.7" r="5.5" fill="#d9822b"/>
+<circle cx="280.7" cy="197.3" r="5.5" fill="#d9822b"/>
+<text x="266.7" y="46.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">K = 84: +j3.46</text>
+<text x="266.7" y="197.3" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">−j3.46</text>
+<text x="312.3" y="65.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">unstable</text>
+<text x="133.3" y="87.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">stable for K below 84</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -21936,23 +23345,93 @@ This means there are
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is', 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is
-', '**Idea:** Breakaway: $dK/ds = 0$ with $K = -s(s + 6)^2$.
+', '**Answer: (A) $-2$.**
 
-**Steps:** $\dfrac{d}{ds}[s(s + 6)^2] = (s + 6)^2 + 2s(s + 6) = (s + 6)(3s + 6) = 0$ → $s = -2$ (or $-6$, the double pole). The breakaway between 0 and −6 is **$s = -2$**.
+### The idea
+In the root locus, the closed-loop poles start at the open-loop poles (for $K = 0$) and move as $K$ rises. If two poles start on the real axis and move towards each other, they **meet**, and then leave the real axis, one going up and one going down. The meeting point is the **breakaway point**.
 
-**Trap:** $-3$ (the midpoint) is right only for two simple poles.
+### Why $\dfrac{dK}{ds} = 0$ there
+From $1 + GH = 0$ we can write $K$ for every point $s$ on the locus.
 
-**Also remember:** a breakaway point must lie on a real-axis part of the locus.
+While the two poles move towards each other on the real axis, $K$ is rising. At the point where they meet, $K$ has the **biggest** value it can have on that part of the axis. For more $K$ they must leave it. And at the top of a hill the slope is zero:
+
+```formula
+$$\frac{dK}{ds} = 0$$
+```
+
+### This question, step by step
+1. $1 + \dfrac{K}{s(s + 6)^2} = 0$ gives $K = -s(s + 6)^2$.
+2. Differentiate with the product rule:
+
+$$\frac{dK}{ds} = -\left[(s + 6)^2 + s \times 2(s + 6)\right]$$
+
+3. Take out $(s + 6)$: $-(s + 6)\left[(s + 6) + 2s\right] = -(s + 6)(3s + 6)$.
+4. Make it zero: $s = -6$ or $s = -2$.
+
+**Which one is the breakaway point?**
+
+5. The poles are at 0, $-6$ and $-6$. Between 0 and $-6$ there is one pole to the right, an odd number, so this part of the axis is on the locus. One pole starts at 0 and moves left. One starts at $-6$ and moves right. They must meet somewhere **between**: at $s = -2$. Option **(A)**.
+
+![The poles from 0 and −6 meet at −2 and leave the axis](fig:sol-apdcl-2023-87)
+
+At $s = -2$ the gain is $K = -(-2)(4)^2 = 32$.
+
+$s = -6$ is the double pole itself, where $K = 0$. The two poles there separate as soon as $K$ grows, so it is a starting point.
+
+### Why not the others
+- **(B) $-6$** is the second solution of the equation. It is the place of the double pole, not the meeting point of the branches. The trap.
+- **$-3$**, the middle of 0 and $-6$, would be right for two **single** poles. Here the pole at $-6$ is double. It pushes harder, so the meeting point moves towards 0.
+- **(C) $-4$** is the **centroid** $\dfrac{0 - 6 - 6}{3}$, where the asymptotes meet.
+- **(D) $-12$** is outside the poles.
+
+```remember
+Breakaway: $\dfrac{dK}{ds} = 0$, then keep the root that lies **between** two poles. For $\dfrac{K}{s(s + a)^2}$ it is $-\dfrac a3$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is'), stem_md = 'The open-loop transfer function of a feedback control system is $G(s)H(s) = \dfrac{K}{s(s + 6)^2}$. The breakaway point on the root locus is
-', solution_md = '**Idea:** Breakaway: $dK/ds = 0$ with $K = -s(s + 6)^2$.
+', solution_md = '**Answer: (A) $-2$.**
 
-**Steps:** $\dfrac{d}{ds}[s(s + 6)^2] = (s + 6)^2 + 2s(s + 6) = (s + 6)(3s + 6) = 0$ → $s = -2$ (or $-6$, the double pole). The breakaway between 0 and −6 is **$s = -2$**.
+### The idea
+In the root locus, the closed-loop poles start at the open-loop poles (for $K = 0$) and move as $K$ rises. If two poles start on the real axis and move towards each other, they **meet**, and then leave the real axis, one going up and one going down. The meeting point is the **breakaway point**.
 
-**Trap:** $-3$ (the midpoint) is right only for two simple poles.
+### Why $\dfrac{dK}{ds} = 0$ there
+From $1 + GH = 0$ we can write $K$ for every point $s$ on the locus.
 
-**Also remember:** a breakaway point must lie on a real-axis part of the locus.
+While the two poles move towards each other on the real axis, $K$ is rising. At the point where they meet, $K$ has the **biggest** value it can have on that part of the axis. For more $K$ they must leave it. And at the top of a hill the slope is zero:
+
+```formula
+$$\frac{dK}{ds} = 0$$
+```
+
+### This question, step by step
+1. $1 + \dfrac{K}{s(s + 6)^2} = 0$ gives $K = -s(s + 6)^2$.
+2. Differentiate with the product rule:
+
+$$\frac{dK}{ds} = -\left[(s + 6)^2 + s \times 2(s + 6)\right]$$
+
+3. Take out $(s + 6)$: $-(s + 6)\left[(s + 6) + 2s\right] = -(s + 6)(3s + 6)$.
+4. Make it zero: $s = -6$ or $s = -2$.
+
+**Which one is the breakaway point?**
+
+5. The poles are at 0, $-6$ and $-6$. Between 0 and $-6$ there is one pole to the right, an odd number, so this part of the axis is on the locus. One pole starts at 0 and moves left. One starts at $-6$ and moves right. They must meet somewhere **between**: at $s = -2$. Option **(A)**.
+
+![The poles from 0 and −6 meet at −2 and leave the axis](fig:sol-apdcl-2023-87)
+
+At $s = -2$ the gain is $K = -(-2)(4)^2 = 32$.
+
+$s = -6$ is the double pole itself, where $K = 0$. The two poles there separate as soon as $K$ grows, so it is a starting point.
+
+### Why not the others
+- **(B) $-6$** is the second solution of the equation. It is the place of the double pole, not the meeting point of the branches. The trap.
+- **$-3$**, the middle of 0 and $-6$, would be right for two **single** poles. Here the pole at $-6$ is double. It pushes harder, so the meeting point moves towards 0.
+- **(C) $-4$** is the **centroid** $\dfrac{0 - 6 - 6}{3}$, where the asymptotes meet.
+- **(D) $-12$** is outside the poles.
+
+```remember
+Breakaway: $\dfrac{dK}{ds} = 0$, then keep the root that lies **between** two poles. For $\dfrac{K}{s(s + a)^2}$ it is $-\dfrac a3$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '87', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21963,6 +23442,27 @@ This means there are
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$-4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-12$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-87', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 235">
+<line x1="35.0" y1="117.0" x2="370.0" y2="117.0" stroke="currentColor" stroke-width="1.2"/><polygon points="377.0,117.0 370.0,120.2 370.0,113.8" fill="currentColor"/>
+<line x1="317.4" y1="212.0" x2="317.4" y2="19.0" stroke="currentColor" stroke-width="1.2"/><polygon points="317.4,12.0 320.6,19.0 314.3,19.0" fill="currentColor"/>
+<text x="381.0" y="117.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="325.4" y="14.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<polyline points="141.8,117.0 141.9,117.0 141.9,117.0 142.0,117.0 142.1,117.0 142.1,117.0 142.2,117.0 142.3,117.0 142.4,117.0 142.5,117.0 142.6,117.0 142.6,117.0 142.7,117.0 142.8,117.0 142.9,117.0 143.0,117.0 143.1,117.0 143.2,117.0 143.3,117.0 143.4,117.0 143.5,117.0 143.6,117.0 143.8,117.0 143.9,117.0 144.0,117.0 144.1,117.0 144.2,117.0 144.4,117.0 144.5,117.0 144.6,117.0 144.8,117.0 144.9,117.0 145.1,117.0 145.2,117.0 145.4,117.0 145.5,117.0 145.7,117.0 145.9,117.0 146.1,117.0 146.2,117.0 146.4,117.0 146.6,117.0 146.8,117.0 147.0,117.0 147.2,117.0 147.4,117.0 147.6,117.0 147.8,117.0 148.0,117.0 148.3,117.0 148.5,117.0 148.7,117.0 149.0,117.0 149.2,117.0 149.5,117.0 149.8,117.0 150.0,117.0 150.3,117.0 150.6,117.0 150.9,117.0 151.2,117.0 151.5,117.0 151.8,117.0 152.2,117.0 152.5,117.0 152.8,117.0 153.2,117.0 153.6,117.0 153.9,117.0 154.3,117.0 154.7,117.0 155.1,117.0 155.6,117.0 156.0,117.0 156.4,117.0 156.9,117.0 157.3,117.0 157.8,117.0 158.3,117.0 158.8,117.0 159.3,117.0 159.9,117.0 160.4,117.0 161.0,117.0 161.6,117.0 162.2,117.0 162.8,117.0 163.4,117.0 164.1,117.0 164.8,117.0 165.5,117.0 166.2,117.0 166.9,117.0 167.7,117.0 168.5,117.0 169.3,117.0 170.1,117.0 171.0,117.0 171.9,117.0 172.8,117.0 173.7,117.0 174.7,117.0 175.7,117.0 176.8,117.0 177.8,117.0 179.0,117.0 180.1,117.0 181.3,117.0 182.6,117.0 183.8,117.0 185.2,117.0 186.6,117.0 188.0,117.0 189.5,117.0 191.1,117.0 192.7,117.0 194.4,117.0 196.2,117.0 198.1,117.0 200.0,117.0 202.1,117.0 204.3,117.0 206.6,117.0 209.0,117.0 211.6,117.0 214.4,117.0 217.4,117.0 220.7,117.0 224.4,117.0 228.5,117.0 233.2,117.0 239.1,117.0 245.6,117.0 247.7,117.0 251.0,117.0 254.9,117.0 257.3,117.0 258.0,117.5 258.0,119.1 258.1,121.8 258.3,125.0 258.4,125.2 259.0,130.3 259.7,134.2 260.4,137.5 261.1,140.3 261.8,143.0 262.5,145.4 263.2,147.8 264.0,150.0 264.8,152.1 265.5,154.2 266.3,156.3 267.2,158.3 268.0,160.3 268.8,162.2 269.7,164.1 270.6,166.0 271.5,167.9 272.4,169.8 273.3,171.6 274.3,173.5 275.3,175.4 276.2,177.2 277.2,179.1 278.3,181.0 279.3,182.8 280.4,184.7 281.5,186.6 282.6,188.5 283.7,190.4 284.8,192.3 286.0,194.2 287.2,196.2 288.4,198.1 289.6,200.1 290.9,202.1 292.2,204.1 293.5,206.1 294.8,208.1" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="136.4,117.0 136.3,117.0 136.2,117.0 136.2,117.0 136.1,117.0 136.0,117.0 135.9,117.0 135.9,117.0 135.8,117.0 135.7,117.0 135.6,117.0 135.5,117.0 135.5,117.0 135.4,117.0 135.3,117.0 135.2,117.0 135.1,117.0 135.0,117.0 134.9,117.0 134.8,117.0 134.7,117.0 134.6,117.0 134.5,117.0 134.4,117.0 134.2,117.0 134.1,117.0 134.0,117.0 133.9,117.0 133.8,117.0 133.6,117.0 133.5,117.0 133.4,117.0 133.2,117.0 133.1,117.0 132.9,117.0 132.8,117.0 132.6,117.0 132.5,117.0 132.3,117.0 132.2,117.0 132.0,117.0 131.8,117.0 131.6,117.0 131.5,117.0 131.3,117.0 131.1,117.0 130.9,117.0 130.7,117.0 130.5,117.0 130.3,117.0 130.1,117.0 129.9,117.0 129.6,117.0 129.4,117.0 129.2,117.0 129.0,117.0 128.7,117.0 128.5,117.0 128.2,117.0 127.9,117.0 127.7,117.0 127.4,117.0 127.1,117.0 126.8,117.0 126.6,117.0 126.3,117.0 125.9,117.0 125.6,117.0 125.3,117.0 125.0,117.0 124.7,117.0 124.3,117.0 124.0,117.0 123.6,117.0 123.2,117.0 122.9,117.0 122.5,117.0 122.1,117.0 121.7,117.0 121.3,117.0 120.9,117.0 120.4,117.0 120.0,117.0 119.5,117.0 119.1,117.0 118.6,117.0 118.1,117.0 117.6,117.0 117.1,117.0 116.6,117.0 116.1,117.0 115.6,117.0 115.0,117.0 114.5,117.0 113.9,117.0 113.3,117.0 112.7,117.0 112.1,117.0 111.5,117.0 110.8,117.0 110.2,117.0 109.5,117.0 108.8,117.0 108.1,117.0 107.4,117.0 106.7,117.0 106.0,117.0 105.2,117.0 104.4,117.0 103.6,117.0 102.8,117.0 102.0,117.0 101.2,117.0 100.3,117.0 99.4,117.0 98.5,117.0 97.6,117.0 96.7,117.0 95.7,117.0 94.8,117.0 93.8,117.0 92.8,117.0 91.7,117.0 90.7,117.0 89.6,117.0 88.5,117.0 87.4,117.0 86.2,117.0 85.1,117.0 83.9,117.0 82.7,117.0 81.4,117.0 80.4,117.0 80.2,117.0 79.9,117.0 79.6,117.0 79.6,117.0 79.6,117.0 79.5,117.0 79.3,117.0 78.9,117.0 78.8,117.0 77.5,117.0 76.2,117.0 74.8,117.0 73.4,117.0 72.0,117.0 70.6,117.0 69.1,117.0 67.6,117.0 66.0,117.0 64.5,117.0 62.8,117.0 61.2,117.0 59.6,117.0 57.9,117.0 56.1,117.0 54.4,117.0 52.6,117.0 50.7,117.0 48.9,117.0 47.0,117.0 45.0,117.0 43.1,117.0 41.0,117.0 39.0,117.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.4,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.3,117.0 317.2,117.0 317.2,117.0 317.2,117.0 317.2,117.0 317.2,117.0 317.2,117.0 317.2,117.0 317.2,117.0 317.2,117.0 317.1,117.0 317.1,117.0 317.1,117.0 317.1,117.0 317.1,117.0 317.1,117.0 317.0,117.0 317.0,117.0 317.0,117.0 317.0,117.0 317.0,117.0 316.9,117.0 316.9,117.0 316.9,117.0 316.9,117.0 316.8,117.0 316.8,117.0 316.8,117.0 316.7,117.0 316.7,117.0 316.7,117.0 316.6,117.0 316.6,117.0 316.5,117.0 316.5,117.0 316.4,117.0 316.4,117.0 316.3,117.0 316.3,117.0 316.2,117.0 316.2,117.0 316.1,117.0 316.0,117.0 316.0,117.0 315.9,117.0 315.8,117.0 315.7,117.0 315.6,117.0 315.5,117.0 315.4,117.0 315.3,117.0 315.2,117.0 315.1,117.0 315.0,117.0 314.9,117.0 314.7,117.0 314.6,117.0 314.5,117.0 314.3,117.0 314.1,117.0 314.0,117.0 313.8,117.0 313.6,117.0 313.4,117.0 313.2,117.0 313.0,117.0 312.7,117.0 312.5,117.0 312.2,117.0 311.9,117.0 311.6,117.0 311.3,117.0 311.0,117.0 310.6,117.0 310.3,117.0 309.9,117.0 309.5,117.0 309.0,117.0 308.5,117.0 308.0,117.0 307.5,117.0 306.9,117.0 306.3,117.0 305.7,117.0 305.0,117.0 304.3,117.0 303.5,117.0 302.6,117.0 301.7,117.0 300.7,117.0 299.7,117.0 298.5,117.0 297.2,117.0 295.8,117.0 294.3,117.0 292.6,117.0 290.7,117.0 288.6,117.0 286.1,117.0 283.2,117.0 279.7,117.0 275.0,117.0 269.5,117.0 267.7,117.0 264.7,117.0 261.0,117.0 258.7,117.0 258.0,116.5 258.0,114.9 258.1,112.2 258.3,109.0 258.4,108.8 259.0,103.7 259.7,99.8 260.4,96.5 261.1,93.7 261.8,91.0 262.5,88.6 263.2,86.2 264.0,84.0 264.8,81.9 265.5,79.8 266.3,77.7 267.2,75.7 268.0,73.7 268.8,71.8 269.7,69.9 270.6,68.0 271.5,66.1 272.4,64.2 273.3,62.4 274.3,60.5 275.3,58.6 276.2,56.8 277.2,54.9 278.3,53.0 279.3,51.2 280.4,49.3 281.5,47.4 282.6,45.5 283.7,43.6 284.8,41.7 286.0,39.8 287.2,37.8 288.4,35.9 289.6,33.9 290.9,31.9 292.2,29.9 293.5,27.9 294.8,25.9" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="311.4" y1="111.0" x2="323.4" y2="123.0" stroke="currentColor" stroke-width="2.4"/><line x1="311.4" y1="123.0" x2="323.4" y2="111.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="133.1" y1="111.0" x2="145.1" y2="123.0" stroke="currentColor" stroke-width="2.4"/><line x1="133.1" y1="123.0" x2="145.1" y2="111.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="138.1" y1="111.0" x2="150.1" y2="123.0" stroke="currentColor" stroke-width="2.4"/><line x1="138.1" y1="123.0" x2="150.1" y2="111.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="139.1" y="137.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−6 (double)</text>
+<text x="329.4" y="133.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<circle cx="258.0" cy="117.0" r="6" fill="#d9822b"/>
+<text x="246.0" y="139.7" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">−2</text>
+<text x="186.6" y="57.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">they meet at −2</text>
+<text x="186.6" y="71.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">and leave the axis</text>
+<line x1="305.5" y1="107.0" x2="279.8" y2="107.0" stroke="#1f9d55" stroke-width="2"/><polygon points="272.8,107.0 279.8,103.8 279.8,110.2" fill="#1f9d55"/>
+<line x1="168.8" y1="107.0" x2="221.2" y2="107.0" stroke="#1f9d55" stroke-width="2"/><polygon points="228.2,107.0 221.2,110.2 221.2,103.8" fill="#1f9d55"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -22287,23 +23787,89 @@ New GM = old GM ÷ the factor by which $K$ was raised. The limit $K_{max}$ is fi
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of...', 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of $c(t)$ is equal to
-', '**Idea:** Sinusoid in → same sinusoid out, scaled by $|T(j\omega)|$ and shifted by $\angle T(j\omega)$.
+', '**Answer: (D) $\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$.**
 
-**Steps:** $\omega = 1$: $T(j1) = \dfrac{1}{1 + j} = \dfrac{1}{\sqrt2}\angle-45^\circ$ → **$\dfrac{1}{\sqrt2}\sin(t - \pi/4)$**.
+### The idea
+Push a child on a swing, to and fro, at a steady rhythm. After a while the swing moves with **your** rhythm. Its size may be different from yours, and it may be a little late. But the frequency is the same.
 
-**Trap:** A pole gives phase **lag**, not lead.
+A linear system does the same with a sine input. After the start-up part has died out:
 
-**Also remember:** $\omega = 1/\tau$ is the corner (−3 dB) frequency.
+```formula
+input $\;\sin\omega t\;$ → output $\;M\sin(\omega t + \phi)$
+
+$$M = |T(j\omega)|, \qquad \phi = \angle T(j\omega)$$
+Same frequency, new size $M$, shifted by $\phi$.
+```
+
+To find $M$ and $\phi$, put $s = j\omega$ in the transfer function. Why $j\omega$? Because $s$ stands for "differentiate", and differentiating a sine multiplies its size by $\omega$ and moves it by 90°, which is exactly what multiplying by $j\omega$ does.
+
+### This question, step by step
+1. The input is $\sin t$, so $\omega = 1$ rad/s.
+2. Put $s = j1$: $T(j1) = \dfrac{1}{1 + j}$.
+3. Size of $1 + j$: $\sqrt{1^2 + 1^2} = \sqrt2$. So $M = \dfrac{1}{\sqrt2}$.
+4. Angle of $1 + j$: 45°. It is **below** the line, so its sign changes: $\phi = -45° = -\dfrac{\pi}{4}$.
+5. Output: $\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$. Option **(D)**.
+
+![Input and output: same frequency, smaller and 45 degrees late](fig:sol-apgcl-2023-59)
+
+### Does it make sense?
+$\dfrac{1}{1 + s}$ is an RC low-pass filter with $RC = 1$ s. The capacitor needs time to charge, so its voltage is always **late** and never reaches the full height. Smaller and late: yes.
+
+$\omega = 1$ is also the **corner frequency** of this filter, where the output is 0.707 of the input and lags by exactly 45°.
+
+### Why not the others
+- **(C) $\dfrac{1}{\sqrt2}\sin t$:** the right size, but the lag is forgotten. This is the trap.
+- **(A) $\dfrac{1}{\sqrt2}\cos t$** is $\sin(t + 90°)$: it is **early** by 90°. A low-pass filter cannot be early.
+- **(B) 1** is the final value for a **step** input. A sine input gives a sine output.
+
+```remember
+Sine in → same sine out, × size, + angle. A pole makes the output **late** (minus sign).
+```
+
+**Asked before (APSC):** APGCL 2023 Q59, from GATE 1996.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of...'), stem_md = 'The closed-loop transfer function of a control system is $\dfrac{C(s)}{R(s)} = \dfrac{1}{1 + s}$. For the input $r(t) = \sin t$, the steady-state value of $c(t)$ is equal to
-', solution_md = '**Idea:** Sinusoid in → same sinusoid out, scaled by $|T(j\omega)|$ and shifted by $\angle T(j\omega)$.
+', solution_md = '**Answer: (D) $\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$.**
 
-**Steps:** $\omega = 1$: $T(j1) = \dfrac{1}{1 + j} = \dfrac{1}{\sqrt2}\angle-45^\circ$ → **$\dfrac{1}{\sqrt2}\sin(t - \pi/4)$**.
+### The idea
+Push a child on a swing, to and fro, at a steady rhythm. After a while the swing moves with **your** rhythm. Its size may be different from yours, and it may be a little late. But the frequency is the same.
 
-**Trap:** A pole gives phase **lag**, not lead.
+A linear system does the same with a sine input. After the start-up part has died out:
 
-**Also remember:** $\omega = 1/\tau$ is the corner (−3 dB) frequency.
+```formula
+input $\;\sin\omega t\;$ → output $\;M\sin(\omega t + \phi)$
+
+$$M = |T(j\omega)|, \qquad \phi = \angle T(j\omega)$$
+Same frequency, new size $M$, shifted by $\phi$.
+```
+
+To find $M$ and $\phi$, put $s = j\omega$ in the transfer function. Why $j\omega$? Because $s$ stands for "differentiate", and differentiating a sine multiplies its size by $\omega$ and moves it by 90°, which is exactly what multiplying by $j\omega$ does.
+
+### This question, step by step
+1. The input is $\sin t$, so $\omega = 1$ rad/s.
+2. Put $s = j1$: $T(j1) = \dfrac{1}{1 + j}$.
+3. Size of $1 + j$: $\sqrt{1^2 + 1^2} = \sqrt2$. So $M = \dfrac{1}{\sqrt2}$.
+4. Angle of $1 + j$: 45°. It is **below** the line, so its sign changes: $\phi = -45° = -\dfrac{\pi}{4}$.
+5. Output: $\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$. Option **(D)**.
+
+![Input and output: same frequency, smaller and 45 degrees late](fig:sol-apgcl-2023-59)
+
+### Does it make sense?
+$\dfrac{1}{1 + s}$ is an RC low-pass filter with $RC = 1$ s. The capacitor needs time to charge, so its voltage is always **late** and never reaches the full height. Smaller and late: yes.
+
+$\omega = 1$ is also the **corner frequency** of this filter, where the output is 0.707 of the input and lags by exactly 45°.
+
+### Why not the others
+- **(C) $\dfrac{1}{\sqrt2}\sin t$:** the right size, but the lag is forgotten. This is the trap.
+- **(A) $\dfrac{1}{\sqrt2}\cos t$** is $\sin(t + 90°)$: it is **early** by 90°. A low-pass filter cannot be early.
+- **(B) 1** is the final value for a **step** input. A sine input gives a sine output.
+
+```remember
+Sine in → same sine out, × size, + angle. A pole makes the output **late** (minus sign).
+```
+
+**Asked before (APSC):** APGCL 2023 Q59, from GATE 1996.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '59', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22315,6 +23881,20 @@ New GM = old GM ÷ the factor by which $K$ was raised. The limit $K_{max}$ is fi
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{\sqrt2}\sin t$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{\sqrt2}\sin\left(t - \dfrac{\pi}{4}\right)$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-59', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 230">
+<line x1="60.0" y1="120.0" x2="592.6" y2="120.0" stroke="currentColor" stroke-width="1.2"/><polygon points="599.6,120.0 592.6,123.2 592.6,116.8" fill="currentColor"/>
+<line x1="60.0" y1="214.5" x2="60.0" y2="25.5" stroke="currentColor" stroke-width="1.2"/><polygon points="60.0,18.5 63.1,25.5 56.9,25.5" fill="currentColor"/>
+<text x="607.6" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<polyline points="60.0,120.0 61.9,116.5 63.8,113.0 65.7,109.5 67.6,106.1 69.5,102.7 71.4,99.3 73.3,96.0 75.2,92.7 77.1,89.6 79.0,86.4 80.9,83.4 82.8,80.5 84.7,77.6 86.6,74.9 88.5,72.3 90.4,69.8 92.3,67.4 94.2,65.2 96.1,63.1 98.0,61.1 99.9,59.3 101.8,57.6 103.7,56.1 105.6,54.8 107.5,53.6 109.4,52.6 111.3,51.7 113.2,51.0 115.1,50.5 117.0,50.2 118.9,50.0 120.8,50.0 122.7,50.2 124.6,50.6 126.5,51.1 128.4,51.8 130.3,52.7 132.2,53.8 134.1,55.0 136.0,56.3 137.9,57.9 139.8,59.6 141.7,61.4 143.6,63.4 145.5,65.5 147.4,67.8 149.3,70.2 151.2,72.7 153.1,75.4 155.0,78.1 156.9,81.0 158.8,83.9 160.7,87.0 162.6,90.1 164.5,93.3 166.4,96.6 168.3,99.9 170.2,103.3 172.1,106.7 174.0,110.1 175.9,113.6 177.8,117.1 179.7,120.6 181.6,124.1 183.5,127.6 185.4,131.0 187.3,134.5 189.2,137.9 191.1,141.2 193.0,144.6 194.9,147.8 196.8,151.0 198.7,154.1 200.6,157.1 202.5,160.0 204.4,162.8 206.3,165.5 208.2,168.1 210.1,170.6 212.0,173.0 213.9,175.2 215.8,177.3 217.7,179.2 219.6,181.0 221.5,182.6 223.4,184.1 225.3,185.5 227.2,186.6 229.1,187.6 231.0,188.4 232.9,189.1 234.8,189.6 236.7,189.9 238.6,190.0 240.5,190.0 242.4,189.7 244.3,189.3 246.2,188.8 248.1,188.0 250.0,187.1 251.9,186.0 253.8,184.8 255.7,183.4 257.6,181.8 259.5,180.1 261.4,178.3 263.3,176.2 265.2,174.1 267.1,171.8 269.0,169.4 270.9,166.8 272.8,164.2 274.7,161.4 276.6,158.5 278.5,155.6 280.4,152.5 282.3,149.4 284.2,146.2 286.1,142.9 288.0,139.6 289.9,136.2 291.8,132.8 293.7,129.3 295.6,125.8 297.5,122.3 299.4,118.8 301.3,115.3 303.2,111.8 305.1,108.4 307.0,104.9 308.9,101.5 310.8,98.2 312.7,94.9 314.6,91.7 316.5,88.5 318.4,85.4 320.3,82.4 322.2,79.5 324.1,76.7 326.0,74.0 327.9,71.4 329.8,69.0 331.7,66.6 333.6,64.4 335.5,62.4 337.4,60.5 339.3,58.7 341.2,57.1 343.1,55.6 345.0,54.3 346.9,53.2 348.8,52.2 350.7,51.5 352.6,50.8 354.5,50.4 356.4,50.1 358.3,50.0 360.2,50.1 362.1,50.3 364.0,50.7 365.9,51.3 367.8,52.1 369.7,53.0 371.6,54.1 373.5,55.4 375.4,56.8 377.3,58.4 379.2,60.2 381.1,62.1 383.0,64.1 384.9,66.3 386.8,68.6 388.7,71.0 390.6,73.6 392.5,76.3 394.4,79.1 396.3,81.9 398.2,84.9 400.1,88.0 402.0,91.2 403.9,94.4 405.8,97.7 407.7,101.0 409.6,104.4 411.5,107.8 413.4,111.3 415.3,114.8 417.2,118.3 419.1,121.8 421.0,125.3 422.9,128.7 424.8,132.2 426.7,135.6 428.6,139.0 430.5,142.4 432.4,145.7 434.3,148.9 436.2,152.0 438.1,155.1 440.0,158.1 441.9,161.0 443.8,163.8 445.7,166.4 447.6,169.0 449.5,171.4 451.4,173.7 453.3,175.9 455.2,177.9 457.1,179.8 459.0,181.6 460.9,183.2 462.8,184.6 464.7,185.9 466.6,187.0 468.5,187.9 470.4,188.7 472.3,189.3 474.2,189.7 476.1,189.9 478.0,190.0 479.9,189.9 481.8,189.6 483.7,189.2 485.6,188.5 487.5,187.7 489.4,186.8 491.3,185.6 493.2,184.4 495.1,182.9 497.0,181.3 498.9,179.5 500.8,177.6 502.7,175.5 504.6,173.3 506.5,171.0 508.4,168.5 510.3,166.0 512.2,163.3 514.1,160.5 516.0,157.6 517.9,154.6 519.8,151.5 521.7,148.3 523.6,145.1 525.5,141.8 527.4,138.4 529.3,135.0 531.2,131.6 533.1,128.1 535.0,124.6 536.9,121.1 538.8,117.6 540.7,114.2 542.6,110.7 544.5,107.2 546.4,103.8 548.3,100.4 550.2,97.1 552.1,93.8 554.0,90.6 555.9,87.5 557.8,84.4 559.7,81.4 561.6,78.6 563.5,75.8 565.4,73.1 567.3,70.6 569.2,68.2 571.1,65.9 573.0,63.7 574.9,61.7 576.8,59.9 578.7,58.1 580.6,56.6 582.5,55.2 584.4,53.9 586.3,52.9 588.2,52.0 590.1,51.2 592.0,50.7" stroke="#2f6bff" fill="none" stroke-width="2"/>
+<polyline points="60.0,155.0 61.9,153.2 63.8,151.3 65.7,149.4 67.6,147.3 69.5,145.2 71.4,143.1 73.3,140.9 75.2,138.6 77.1,136.3 79.0,133.9 80.9,131.5 82.8,129.1 84.7,126.7 86.6,124.2 88.5,121.8 90.4,119.3 92.3,116.8 94.2,114.3 96.1,111.9 98.0,109.5 99.9,107.1 101.8,104.7 103.7,102.4 105.6,100.1 107.5,97.8 109.4,95.6 111.3,93.5 113.2,91.5 115.1,89.5 117.0,87.6 118.9,85.7 120.8,84.0 122.7,82.3 124.6,80.8 126.5,79.3 128.4,78.0 130.3,76.7 132.2,75.6 134.1,74.5 136.0,73.6 137.9,72.8 139.8,72.1 141.7,71.6 143.6,71.1 145.5,70.8 147.4,70.6 149.3,70.5 151.2,70.6 153.1,70.7 155.0,71.0 156.9,71.4 158.8,72.0 160.7,72.6 162.6,73.4 164.5,74.3 166.4,75.3 168.3,76.4 170.2,77.6 172.1,79.0 174.0,80.4 175.9,82.0 177.8,83.6 179.7,85.3 181.6,87.1 183.5,89.0 185.4,91.0 187.3,93.0 189.2,95.1 191.1,97.3 193.0,99.5 194.9,101.8 196.8,104.1 198.7,106.5 200.6,108.9 202.5,111.3 204.4,113.7 206.3,116.2 208.2,118.7 210.1,121.1 212.0,123.6 213.9,126.1 215.8,128.5 217.7,130.9 219.6,133.3 221.5,135.7 223.4,138.0 225.3,140.3 227.2,142.5 229.1,144.7 231.0,146.8 232.9,148.9 234.8,150.8 236.7,152.7 238.6,154.6 240.5,156.3 242.4,157.9 244.3,159.5 246.2,160.9 248.1,162.2 250.0,163.5 251.9,164.6 253.8,165.6 255.7,166.5 257.6,167.3 259.5,168.0 261.4,168.5 263.3,169.0 265.2,169.3 267.1,169.4 269.0,169.5 270.9,169.4 272.8,169.2 274.7,168.9 276.6,168.5 278.5,167.9 280.4,167.2 282.3,166.5 284.2,165.5 286.1,164.5 288.0,163.4 289.9,162.1 291.8,160.8 293.7,159.3 295.6,157.8 297.5,156.1 299.4,154.4 301.3,152.6 303.2,150.7 305.1,148.7 307.0,146.6 308.9,144.5 310.8,142.4 312.7,140.1 314.6,137.8 316.5,135.5 318.4,133.1 320.3,130.7 322.2,128.3 324.1,125.9 326.0,123.4 327.9,120.9 329.8,118.4 331.7,116.0 333.6,113.5 335.5,111.1 337.4,108.6 339.3,106.3 341.2,103.9 343.1,101.6 345.0,99.3 346.9,97.1 348.8,94.9 350.7,92.8 352.6,90.8 354.5,88.8 356.4,86.9 358.3,85.1 360.2,83.4 362.1,81.8 364.0,80.3 365.9,78.9 367.8,77.5 369.7,76.3 371.6,75.2 373.5,74.2 375.4,73.3 377.3,72.6 379.2,71.9 381.1,71.4 383.0,71.0 384.9,70.7 386.8,70.5 388.7,70.5 390.6,70.6 392.5,70.8 394.4,71.1 396.3,71.6 398.2,72.2 400.1,72.9 402.0,73.7 403.9,74.6 405.8,75.7 407.7,76.8 409.6,78.1 411.5,79.5 413.4,80.9 415.3,82.5 417.2,84.1 419.1,85.9 421.0,87.7 422.9,89.6 424.8,91.6 426.7,93.7 428.6,95.8 430.5,98.0 432.4,100.3 434.3,102.6 436.2,104.9 438.1,107.3 440.0,109.7 441.9,112.1 443.8,114.6 445.7,117.0 447.6,119.5 449.5,122.0 451.4,124.4 453.3,126.9 455.2,129.3 457.1,131.8 459.0,134.1 460.9,136.5 462.8,138.8 464.7,141.1 466.6,143.3 468.5,145.4 470.4,147.5 472.3,149.5 474.2,151.5 476.1,153.4 478.0,155.1 479.9,156.8 481.8,158.5 483.7,160.0 485.6,161.4 487.5,162.7 489.4,163.9 491.3,165.0 493.2,165.9 495.1,166.8 497.0,167.5 498.9,168.2 500.8,168.7 502.7,169.1 504.6,169.3 506.5,169.5 508.4,169.5 510.3,169.4 512.2,169.1 514.1,168.8 516.0,168.3 517.9,167.7 519.8,167.0 521.7,166.2 523.6,165.2 525.5,164.1 527.4,163.0 529.3,161.7 531.2,160.3 533.1,158.8 535.0,157.2 536.9,155.6 538.8,153.8 540.7,151.9 542.6,150.0 544.5,148.0 546.4,145.9 548.3,143.8 550.2,141.6 552.1,139.4 554.0,137.1 555.9,134.7 557.8,132.3 559.7,129.9 561.6,127.5 563.5,125.0 565.4,122.6 567.3,120.1 569.2,117.6 571.1,115.1 573.0,112.7 574.9,110.3 576.8,107.8 578.7,105.5 580.6,103.1 582.5,100.8 584.4,98.6 586.3,96.4 588.2,94.2 590.1,92.1 592.0,90.1" stroke="#e5484d" fill="none" stroke-width="2"/>
+<line x1="358.5" y1="50.0" x2="358.5" y2="204.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="388.3" y1="70.5" x2="388.3" y2="204.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="358.5" y1="200.5" x2="382.3" y2="200.5" stroke="currentColor" stroke-width="1.2"/><polygon points="388.3,200.5 382.3,203.2 382.3,197.8" fill="currentColor"/>
+<text x="373.4" y="212.4" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">phase lag 45°</text>
+<text x="592.0" y="22.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">input: sin t (amplitude 1)</text>
+<text x="592.0" y="40.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d">output: 0.707 sin(t − 45°), same frequency</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-basics');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -22685,23 +24265,115 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The frequency response of a linear system $G(j\omega)$ is given in tabular form: $|G|$ = 1.3, 1.2, 1.0, 0.8, 0.5, 0.3 at phase $\angle G$ = −130°, −140°,...', 'The frequency response of a linear system $G(j\omega)$ is given in tabular form: $|G|$ = 1.3, 1.2, 1.0, 0.8, 0.5, 0.3 at phase $\angle G$ = −130°, −140°, −150°, −160°, −180°, −200° respectively. The gain margin and phase margin of the system are
-', '**Idea:** GM at the phase crossover (−180°); PM at the gain crossover ($|G| = 1$).
+', '**Answer: (A) 6 dB and 30°.**
 
-**Steps:** At −180°, $|G| = 0.5$ → GM $= 20\log(1/0.5) = $ **6 dB**. At $|G| = 1$, phase −150° → PM $= 180 - 150 = $ **30°**.
+### The idea
+In a feedback loop, the output comes back and is subtracted from the input. If the loop turns the signal by $-180°$, "subtract" becomes "add". And if the loop gain at that frequency is also 1, the signal feeds itself for ever. So the danger point is
 
-**Trap:** Sign: GM is positive when $|G| < 1$ at −180°.
+$$|G| = 1 \quad\text{and}\quad \angle G = -180°$$
 
-**Also remember:** both positive → stable closed loop (minimum-phase system).
+The two **margins** say how far we are from this point.
+
+- **Gain margin (GM):** stand where the angle is $-180°$. How many times can the gain be raised before it becomes 1?
+- **Phase margin (PM):** stand where the gain is 1. How many more degrees of lag are allowed before the angle becomes $-180°$?
+
+```formula
+Where $\angle G = -180°$: $\quad GM = 20\log_{10}\dfrac{1}{|G|}$
+
+Where $|G| = 1$: $\quad PM = 180° + \angle G$
+```
+
+### This question, step by step
+Write the table properly:
+
+| Gain | Angle |
+|---|---|
+| 1.3 | −130° |
+| 1.2 | −140° |
+| **1.0** | **−150°** |
+| 0.8 | −160° |
+| **0.5** | **−180°** |
+| 0.3 | −200° |
+
+**Gain margin**
+1. Find the row with $-180°$: $|G| = 0.5$.
+2. The gain can be made $\dfrac{1}{0.5} = 2$ times bigger.
+3. In dB: $20\log2 = 20 \times 0.301 = 6$ dB.
+
+**Phase margin**
+1. Find the row with $|G| = 1$: the angle is $-150°$.
+2. $PM = 180° - 150° = 30°$.
+
+So **6 dB and 30°**. Option **(A)**.
+
+![The two margins on the table''s own points](fig:sol-gate-2011-8)
+
+### Why the signs are plus
+At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: the margin is **positive**. At gain 1 the angle is $-150°$, still 30° away: also **positive**. Both positive means the closed loop is stable.
+
+### Why not the others
+- **(C), (D) −6 dB** come from $20\log0.5$, forgetting the "one over". Gain margin is $\dfrac{1}{|G|}$. This is the trap.
+- **(B), (D) −30°** come from $150° - 180°$, the subtraction the wrong way round.
+
+```remember
+**G**ain margin: go to $-180°$. **P**hase margin: go to gain 1 (0 dB). Each margin is read at the place where the **other** quantity is critical.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The frequency response of a linear system $G(j\omega)$ is given in tabular form: $|G|$ = 1.3, 1.2, 1.0, 0.8, 0.5, 0.3 at phase $\angle G$ = −130°, −140°,...'), stem_md = 'The frequency response of a linear system $G(j\omega)$ is given in tabular form: $|G|$ = 1.3, 1.2, 1.0, 0.8, 0.5, 0.3 at phase $\angle G$ = −130°, −140°, −150°, −160°, −180°, −200° respectively. The gain margin and phase margin of the system are
-', solution_md = '**Idea:** GM at the phase crossover (−180°); PM at the gain crossover ($|G| = 1$).
+', solution_md = '**Answer: (A) 6 dB and 30°.**
 
-**Steps:** At −180°, $|G| = 0.5$ → GM $= 20\log(1/0.5) = $ **6 dB**. At $|G| = 1$, phase −150° → PM $= 180 - 150 = $ **30°**.
+### The idea
+In a feedback loop, the output comes back and is subtracted from the input. If the loop turns the signal by $-180°$, "subtract" becomes "add". And if the loop gain at that frequency is also 1, the signal feeds itself for ever. So the danger point is
 
-**Trap:** Sign: GM is positive when $|G| < 1$ at −180°.
+$$|G| = 1 \quad\text{and}\quad \angle G = -180°$$
 
-**Also remember:** both positive → stable closed loop (minimum-phase system).
+The two **margins** say how far we are from this point.
+
+- **Gain margin (GM):** stand where the angle is $-180°$. How many times can the gain be raised before it becomes 1?
+- **Phase margin (PM):** stand where the gain is 1. How many more degrees of lag are allowed before the angle becomes $-180°$?
+
+```formula
+Where $\angle G = -180°$: $\quad GM = 20\log_{10}\dfrac{1}{|G|}$
+
+Where $|G| = 1$: $\quad PM = 180° + \angle G$
+```
+
+### This question, step by step
+Write the table properly:
+
+| Gain | Angle |
+|---|---|
+| 1.3 | −130° |
+| 1.2 | −140° |
+| **1.0** | **−150°** |
+| 0.8 | −160° |
+| **0.5** | **−180°** |
+| 0.3 | −200° |
+
+**Gain margin**
+1. Find the row with $-180°$: $|G| = 0.5$.
+2. The gain can be made $\dfrac{1}{0.5} = 2$ times bigger.
+3. In dB: $20\log2 = 20 \times 0.301 = 6$ dB.
+
+**Phase margin**
+1. Find the row with $|G| = 1$: the angle is $-150°$.
+2. $PM = 180° - 150° = 30°$.
+
+So **6 dB and 30°**. Option **(A)**.
+
+![The two margins on the table''s own points](fig:sol-gate-2011-8)
+
+### Why the signs are plus
+At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: the margin is **positive**. At gain 1 the angle is $-150°$, still 30° away: also **positive**. Both positive means the closed loop is stable.
+
+### Why not the others
+- **(C), (D) −6 dB** come from $20\log0.5$, forgetting the "one over". Gain margin is $\dfrac{1}{|G|}$. This is the trap.
+- **(B), (D) −30°** come from $150° - 180°$, the subtraction the wrong way round.
+
+```remember
+**G**ain margin: go to $-180°$. **P**hase margin: go to gain 1 (0 dB). Each margin is read at the place where the **other** quantity is critical.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '8', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -22712,6 +24384,33 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−6 dB and 30°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−6 dB and −30°', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-8', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 215">
+<line x1="60.0" y1="20.0" x2="60.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="60.0" y1="160.0" x2="391.5" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="65.0" y="14.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">gain |G|</text>
+<polyline points="79.5,36.5 118.5,46.0 157.5,65.0 196.5,84.0 274.5,112.5 352.5,131.5" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<circle cx="79.5" cy="36.5" r="4" fill="#2f6bff"/>
+<circle cx="118.5" cy="46.0" r="4" fill="#2f6bff"/>
+<circle cx="157.5" cy="65.0" r="4" fill="#2f6bff"/>
+<circle cx="196.5" cy="84.0" r="4" fill="#2f6bff"/>
+<circle cx="274.5" cy="112.5" r="4" fill="#2f6bff"/>
+<circle cx="352.5" cy="131.5" r="4" fill="#2f6bff"/>
+<text x="79.5" y="175.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−130°</text>
+<text x="157.5" y="175.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−150°</text>
+<text x="274.5" y="175.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−180°</text>
+<text x="352.5" y="175.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−200°</text>
+<line x1="60.0" y1="65.0" x2="372.0" y2="65.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="54.0" y="65.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="274.5" y1="160.0" x2="274.5" y2="41.2" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="274.5" cy="65.0" r="6" fill="#e5484d"/>
+<text x="282.5" y="52.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">danger point</text>
+<line x1="157.5" y1="65.0" x2="257.7" y2="65.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="266.7,65.0 257.7,69.0 257.7,61.0" fill="#1f9d55"/>
+<text x="212.1" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">PM = 30°</text>
+<line x1="274.5" y1="112.5" x2="274.5" y2="77.8" stroke="#d9822b" stroke-width="2.4"/><polygon points="274.5,68.8 278.6,77.8 270.4,77.8" fill="#d9822b"/>
+<text x="282.5" y="91.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">GM: × 2 = 6 dB</text>
+<text x="220.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">how far the curve stays from the danger point</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-margins');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23153,7 +24852,66 @@ Nyquist plot of the product of $G_1(s)$ and $G_2(s)$ is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A single point at the origin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The whole imaginary axis, from $-j\infty$ to $+j\infty$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2015-s2-35', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 675 621" width="675" height="621" class="scan"><image width="675" height="621" href="data:image/png;base64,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"/></svg>
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2015-s2-35', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 436">
+<line x1="58.0" y1="70.0" x2="192.0" y2="70.0" stroke="currentColor" stroke-width="1.3"/><polygon points="192.0,70.0 186.5,72.4 186.5,67.6" fill="currentColor"/>
+<line x1="120.0" y1="128.0" x2="120.0" y2="12.0" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,12.0 122.4,17.5 117.6,17.5" fill="currentColor"/>
+<text x="190.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="106.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<line x1="120.0" y1="70.0" x2="120.0" y2="120.0" stroke="currentColor" stroke-width="5"/>
+<text x="134.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="146.0" y1="92.0" x2="146.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="146.0,110.0 144.0,105.4 148.0,105.4" fill="currentColor"/>
+<text x="134.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="108.0" y="98.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">G<tspan baseline-shift="sub" font-size="10">1</tspan>(s)</text>
+<text x="166.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω = ∞</text>
+<line x1="148.0" y1="48.0" x2="125.0" y2="66.0" stroke="currentColor" stroke-width="1.3"/><polygon points="125.0,66.0 127.3,61.6 129.9,64.8" fill="currentColor"/>
+<line x1="288.0" y1="70.0" x2="422.0" y2="70.0" stroke="currentColor" stroke-width="1.3"/><polygon points="422.0,70.0 416.5,72.4 416.5,67.6" fill="currentColor"/>
+<line x1="350.0" y1="128.0" x2="350.0" y2="12.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,12.0 352.4,17.5 347.6,17.5" fill="currentColor"/>
+<text x="420.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="336.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<line x1="350.0" y1="70.0" x2="350.0" y2="20.0" stroke="currentColor" stroke-width="5"/>
+<text x="364.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="376.0" y1="48.0" x2="376.0" y2="30.0" stroke="currentColor" stroke-width="1.3"/><polygon points="376.0,30.0 378.0,34.6 374.0,34.6" fill="currentColor"/>
+<text x="364.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">∞</text>
+<text x="338.0" y="44.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">G<tspan baseline-shift="sub" font-size="10">2</tspan>(s)</text>
+<text x="400.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω = 0</text>
+<line x1="378.0" y1="92.0" x2="355.0" y2="75.0" stroke="currentColor" stroke-width="1.3"/><polygon points="355.0,75.0 359.9,76.1 357.5,79.4" fill="currentColor"/>
+<line x1="58.0" y1="220.0" x2="192.0" y2="220.0" stroke="currentColor" stroke-width="1.3"/><polygon points="192.0,220.0 186.5,222.4 186.5,217.6" fill="currentColor"/>
+<line x1="120.0" y1="278.0" x2="120.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,162.0 122.4,167.5 117.6,167.5" fill="currentColor"/>
+<text x="190.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="106.0" y="166.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<text x="24.0" y="168.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(A)</text>
+<line x1="64.0" y1="220.0" x2="120.0" y2="220.0" stroke="currentColor" stroke-width="5"/>
+<text x="166.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω = 0</text>
+<line x1="148.0" y1="198.0" x2="125.0" y2="215.0" stroke="currentColor" stroke-width="1.3"/><polygon points="125.0,215.0 127.5,210.6 129.9,213.9" fill="currentColor"/>
+<text x="66.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">∞</text>
+<line x1="92.0" y1="236.0" x2="76.0" y2="236.0" stroke="currentColor" stroke-width="1.3"/><polygon points="76.0,236.0 80.6,234.0 80.6,238.0" fill="currentColor"/>
+<text x="102.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="288.0" y1="220.0" x2="422.0" y2="220.0" stroke="currentColor" stroke-width="1.3"/><polygon points="422.0,220.0 416.5,222.4 416.5,217.6" fill="currentColor"/>
+<line x1="350.0" y1="278.0" x2="350.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,162.0 352.4,167.5 347.6,167.5" fill="currentColor"/>
+<text x="420.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="336.0" y="166.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<text x="254.0" y="168.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(B)</text>
+<circle cx="386.0" cy="220.0" r="4.5" fill="currentColor"/>
+<text x="386.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="58.0" y1="370.0" x2="192.0" y2="370.0" stroke="currentColor" stroke-width="1.3"/><polygon points="192.0,370.0 186.5,372.4 186.5,367.6" fill="currentColor"/>
+<line x1="120.0" y1="428.0" x2="120.0" y2="312.0" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,312.0 122.4,317.5 117.6,317.5" fill="currentColor"/>
+<text x="190.0" y="384.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="106.0" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<text x="24.0" y="318.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(C)</text>
+<circle cx="120.0" cy="370.0" r="4.5" fill="currentColor"/>
+<line x1="288.0" y1="370.0" x2="422.0" y2="370.0" stroke="currentColor" stroke-width="1.3"/><polygon points="422.0,370.0 416.5,372.4 416.5,367.6" fill="currentColor"/>
+<line x1="350.0" y1="428.0" x2="350.0" y2="312.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,312.0 352.4,317.5 347.6,317.5" fill="currentColor"/>
+<text x="420.0" y="384.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="336.0" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<text x="254.0" y="318.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(D)</text>
+<line x1="350.0" y1="320.0" x2="350.0" y2="420.0" stroke="currentColor" stroke-width="5"/>
+<text x="364.0" y="342.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="376.0" y1="348.0" x2="376.0" y2="330.0" stroke="currentColor" stroke-width="1.3"/><polygon points="376.0,330.0 378.0,334.6 374.0,334.6" fill="currentColor"/>
+<text x="364.0" y="324.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">∞</text>
+<text x="364.0" y="398.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="376.0" y1="392.0" x2="376.0" y2="410.0" stroke="currentColor" stroke-width="1.3"/><polygon points="376.0,410.0 374.0,405.4 378.0,405.4" fill="currentColor"/>
+<text x="364.0" y="416.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+</svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-nyquist');
@@ -23303,27 +25061,91 @@ shown. Its transfer function is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The slope of the asymptotic Bode magnitude plot for the transfer function $G(j\omega) = \dfrac{100}{(j\omega)^2}$ is', 'The slope of the asymptotic Bode magnitude plot for the transfer function $G(j\omega) = \dfrac{100}{(j\omega)^2}$ is
-', '**Idea:** each pole at the origin gives a slope of −20 dB/decade.
+', '**Answer: (A) −40 dB/decade.**
 
-**Steps:**
-1. $(j\omega)^2$ in the denominator: two poles at the origin.
-2. Slope $= 2 \times (-20) = -40$ dB/decade (at all frequencies; the 100 only shifts the line up by 40 dB).
+### The idea
+A **Bode magnitude plot** shows how the gain changes with frequency. Two tricks make it easy to draw:
 
-**Trap:** the gain 100 does not change the slope.
+- The gain is written in **decibels**: $20\log_{10}|G|$. Then multiplying becomes adding.
+- The frequency axis is **logarithmic**. One **decade** is a step of ×10, for example from 1 to 10 rad/s.
 
-**Also remember:** this line crosses 0 dB where $100/\omega^2 = 1$, i.e. at ω = 10 rad/s.
+With these two tricks, a power of $\omega$ becomes a **straight line**, and its slope is easy to find.
+
+### Where the slope comes from
+Take $|G| = \dfrac{1}{\omega}$ (one $j\omega$ below).
+
+1. Make $\omega$ ten times bigger. $|G|$ becomes ten times smaller.
+2. Ten times smaller in dB: $20\log\dfrac{1}{10} = -20$ dB.
+3. So the line falls 20 dB for every decade.
+
+```formula
+each $j\omega$ **below** the line: $-20$ dB/decade
+
+each $j\omega$ **above** the line: $+20$ dB/decade
+```
+
+### This question, step by step
+1. $G(j\omega) = \dfrac{100}{(j\omega)^2}$ has **two** factors $j\omega$ below.
+2. Slope $= 2 \times (-20) = -40$ dB/decade. Option **(A)**.
+
+**Check with numbers:** at $\omega = 1$: $|G| = 100$, which is 40 dB. At $\omega = 10$: $|G| = \dfrac{100}{100} = 1$, which is 0 dB. It fell from 40 to 0 dB in one decade ✓
+
+![A straight line that falls 40 dB for each decade](fig:sol-aegcl-2023-51)
+
+### What does the 100 do?
+$20\log100 = 40$ dB. It lifts the **whole line** by 40 dB. It does not change the slope. The $j$ does not matter for the size either. It gives the angle: $-180°$ here.
+
+### Why not the others
+- **(B) −20 dB/decade** is for one $j\omega$ only. The square was missed. This is the trap.
+- **(C)** and **(D)** have a plus sign. That is for factors **above** the line (zeros).
+
+```remember
+Count the $j\omega$ factors below: each gives −20 dB/decade (the same as −6 dB per octave). A constant only shifts the line.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The slope of the asymptotic Bode magnitude plot for the transfer function $G(j\omega) = \dfrac{100}{(j\omega)^2}$ is'), stem_md = 'The slope of the asymptotic Bode magnitude plot for the transfer function $G(j\omega) = \dfrac{100}{(j\omega)^2}$ is
-', solution_md = '**Idea:** each pole at the origin gives a slope of −20 dB/decade.
+', solution_md = '**Answer: (A) −40 dB/decade.**
 
-**Steps:**
-1. $(j\omega)^2$ in the denominator: two poles at the origin.
-2. Slope $= 2 \times (-20) = -40$ dB/decade (at all frequencies; the 100 only shifts the line up by 40 dB).
+### The idea
+A **Bode magnitude plot** shows how the gain changes with frequency. Two tricks make it easy to draw:
 
-**Trap:** the gain 100 does not change the slope.
+- The gain is written in **decibels**: $20\log_{10}|G|$. Then multiplying becomes adding.
+- The frequency axis is **logarithmic**. One **decade** is a step of ×10, for example from 1 to 10 rad/s.
 
-**Also remember:** this line crosses 0 dB where $100/\omega^2 = 1$, i.e. at ω = 10 rad/s.
+With these two tricks, a power of $\omega$ becomes a **straight line**, and its slope is easy to find.
+
+### Where the slope comes from
+Take $|G| = \dfrac{1}{\omega}$ (one $j\omega$ below).
+
+1. Make $\omega$ ten times bigger. $|G|$ becomes ten times smaller.
+2. Ten times smaller in dB: $20\log\dfrac{1}{10} = -20$ dB.
+3. So the line falls 20 dB for every decade.
+
+```formula
+each $j\omega$ **below** the line: $-20$ dB/decade
+
+each $j\omega$ **above** the line: $+20$ dB/decade
+```
+
+### This question, step by step
+1. $G(j\omega) = \dfrac{100}{(j\omega)^2}$ has **two** factors $j\omega$ below.
+2. Slope $= 2 \times (-20) = -40$ dB/decade. Option **(A)**.
+
+**Check with numbers:** at $\omega = 1$: $|G| = 100$, which is 40 dB. At $\omega = 10$: $|G| = \dfrac{100}{100} = 1$, which is 0 dB. It fell from 40 to 0 dB in one decade ✓
+
+![A straight line that falls 40 dB for each decade](fig:sol-aegcl-2023-51)
+
+### What does the 100 do?
+$20\log100 = 40$ dB. It lifts the **whole line** by 40 dB. It does not change the slope. The $j$ does not matter for the size either. It gives the angle: $-180°$ here.
+
+### Why not the others
+- **(B) −20 dB/decade** is for one $j\omega$ only. The square was missed. This is the trap.
+- **(C)** and **(D)** have a plus sign. That is for factors **above** the line (zeros).
+
+```remember
+Count the $j\omega$ factors below: each gives −20 dB/decade (the same as −6 dB per octave). A constant only shifts the line.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23334,6 +25156,27 @@ shown. Its transfer function is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '+20 dB/decade', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '+40 dB/decade', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-51', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="70.0" y1="20.0" x2="70.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="70.0" y1="110.0" x2="345.0" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="180.0" y1="25.0" x2="180.0" y2="180.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<line x1="290.0" y1="25.0" x2="290.0" y2="180.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<polyline points="70.0,42.0 290.0,178.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<text x="63.0" y="42.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">40</text>
+<text x="63.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="63.0" y="178.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−40</text>
+<text x="76.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dB</text>
+<text x="80.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="192.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="304.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100</text>
+<text x="349.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω (log)</text>
+<line x1="70.0" y1="42.0" x2="180.0" y2="42.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="180.0" y1="42.0" x2="180.0" y2="95.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="180.0,104.9 175.9,95.9 184.1,95.9" fill="#e5484d"/>
+<text x="188.0" y="69.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">one decade:</text>
+<text x="188.0" y="86.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">falls 40 dB</text>
+<text x="80.0" y="157.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">ω × 10: gain ÷ 100</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23523,23 +25366,103 @@ shown. Its transfer function is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A derivative controller in the system', 'A derivative controller in the system
-', '**Idea:** D-action adds a zero; it reacts to the rate of change of error (anticipates).
+', '**Answer: (C) increases the damping but decreases the settling time.**
 
-**Steps:** **More damping** (less overshoot) and **shorter settling time**.
+### The idea
+Three kinds of controller action look at the error in three different ways:
 
-**Trap:** Derivative action does not change steady-state error (type unchanged).
+- **Proportional (P)** looks at the error **now**.
+- **Integral (I)** adds up the error of the **past**.
+- **Derivative (D)** looks at how fast the error is changing, so it guesses the **future**.
 
-**Also remember:** D amplifies high-frequency noise.
+Think of stopping a car at a red light. If you brake only according to the distance left (P), you come in too fast and go past the line. A good driver also looks at the **speed**. If the line is coming fast, he brakes early. That is derivative action.
+
+### Why it increases damping
+When the output rushes towards the target, the error falls quickly. The D part sees this and gives a **push back**, before the target is reached. A force that opposes speed is exactly what friction does. And friction is **damping**.
+
+Let us see it in the equation. Take the plant $\dfrac{\omega_n^2}{s(s + 2\zeta\omega_n)}$ with the controller $1 + sT_d$. The closed-loop bottom is
+
+$$s^2 + 2\zeta\omega_ns + \omega_n^2(1 + sT_d)$$
+
+$$= s^2 + (2\zeta\omega_n + \omega_n^2T_d)\,s + \omega_n^2$$
+
+Compare the middle term with $2\zeta''\omega_n$:
+
+```formula
+$$\zeta'' = \zeta + \frac{\omega_nT_d}{2}$$
+$\omega_n$ is **unchanged**, the damping ratio is **bigger**.
+```
+
+### Why it reduces the settling time
+Settling time is $T_s = \dfrac{4}{\zeta\omega_n}$. $\zeta$ went up and $\omega_n$ stayed. So $T_s$ becomes **smaller**. In plain words: less swinging, so it is quiet sooner.
+
+![Without and with derivative action](fig:sol-apdcl-2023-94)
+
+In this example the damping ratio goes from 0.25 to 0.75. The overshoot falls from 44% to 8%, and the output is quiet in about 3 s in place of 8 s.
+
+So damping **up**, settling time **down**. Option **(C)**.
+
+### Why not the others
+- **(D) increases both:** "more friction makes it slower" sounds natural. It is true only when the system is already **over**damped ($\zeta > 1$). For a normal swinging system, more damping means that it settles sooner. This is the trap.
+- **(A), (B)** say that the damping falls. Integral action does that, not derivative.
+
+### Two more facts on D action
+- It does **not** remove the steady-state error. When the error is constant, its rate of change is zero and D does nothing.
+- It makes **noise** bigger, because noise changes very fast.
+
+```remember
+P: faster, less error. I: error **zero**, but more swing. D: **more damping**, less overshoot, settles sooner.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-94', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A derivative controller in the system'), stem_md = 'A derivative controller in the system
-', solution_md = '**Idea:** D-action adds a zero; it reacts to the rate of change of error (anticipates).
+', solution_md = '**Answer: (C) increases the damping but decreases the settling time.**
 
-**Steps:** **More damping** (less overshoot) and **shorter settling time**.
+### The idea
+Three kinds of controller action look at the error in three different ways:
 
-**Trap:** Derivative action does not change steady-state error (type unchanged).
+- **Proportional (P)** looks at the error **now**.
+- **Integral (I)** adds up the error of the **past**.
+- **Derivative (D)** looks at how fast the error is changing, so it guesses the **future**.
 
-**Also remember:** D amplifies high-frequency noise.
+Think of stopping a car at a red light. If you brake only according to the distance left (P), you come in too fast and go past the line. A good driver also looks at the **speed**. If the line is coming fast, he brakes early. That is derivative action.
+
+### Why it increases damping
+When the output rushes towards the target, the error falls quickly. The D part sees this and gives a **push back**, before the target is reached. A force that opposes speed is exactly what friction does. And friction is **damping**.
+
+Let us see it in the equation. Take the plant $\dfrac{\omega_n^2}{s(s + 2\zeta\omega_n)}$ with the controller $1 + sT_d$. The closed-loop bottom is
+
+$$s^2 + 2\zeta\omega_ns + \omega_n^2(1 + sT_d)$$
+
+$$= s^2 + (2\zeta\omega_n + \omega_n^2T_d)\,s + \omega_n^2$$
+
+Compare the middle term with $2\zeta''\omega_n$:
+
+```formula
+$$\zeta'' = \zeta + \frac{\omega_nT_d}{2}$$
+$\omega_n$ is **unchanged**, the damping ratio is **bigger**.
+```
+
+### Why it reduces the settling time
+Settling time is $T_s = \dfrac{4}{\zeta\omega_n}$. $\zeta$ went up and $\omega_n$ stayed. So $T_s$ becomes **smaller**. In plain words: less swinging, so it is quiet sooner.
+
+![Without and with derivative action](fig:sol-apdcl-2023-94)
+
+In this example the damping ratio goes from 0.25 to 0.75. The overshoot falls from 44% to 8%, and the output is quiet in about 3 s in place of 8 s.
+
+So damping **up**, settling time **down**. Option **(C)**.
+
+### Why not the others
+- **(D) increases both:** "more friction makes it slower" sounds natural. It is true only when the system is already **over**damped ($\zeta > 1$). For a normal swinging system, more damping means that it settles sooner. This is the trap.
+- **(A), (B)** say that the damping falls. Integral action does that, not derivative.
+
+### Two more facts on D action
+- It does **not** remove the steady-state error. When the error is constant, its rate of change is zero and D does nothing.
+- It makes **noise** bigger, because noise changes very fast.
+
+```remember
+P: faster, less error. I: error **zero**, but more swing. D: **more damping**, less overshoot, settles sooner.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-94', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '94', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23550,6 +25473,26 @@ shown. Its transfer function is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'increases the damping but decreases the settling time', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'increases the damping as well as the settling time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-94', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="50.0" y1="160.0" x2="330.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="332.0,160.0 326.0,157.0 326.0,163.0" fill="currentColor"/>
+<line x1="50.0" y1="160.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<text x="56.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">c(t)</text>
+<line x1="50.0" y1="69.7" x2="320.0" y2="69.7" stroke="#8a8f98" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="43.0" y="69.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">1</text>
+<polyline points="50.0,160.0 51.4,159.7 52.7,158.9 54.0,157.5 55.4,155.6 56.8,153.3 58.1,150.6 59.5,147.4 60.8,143.9 62.1,140.0 63.5,135.9 64.8,131.5 66.2,126.9 67.5,122.1 68.9,117.2 70.2,112.1 71.6,107.0 73.0,101.9 74.3,96.8 75.7,91.7 77.0,86.6 78.3,81.7 79.7,76.8 81.0,72.1 82.4,67.6 83.8,63.3 85.1,59.2 86.5,55.3 87.8,51.6 89.2,48.2 90.5,45.1 91.8,42.3 93.2,39.7 94.6,37.4 95.9,35.4 97.2,33.8 98.6,32.3 100.0,31.2 101.3,30.4 102.7,29.9 104.0,29.6 105.3,29.6 106.7,29.8 108.0,30.3 109.4,31.0 110.8,31.9 112.1,33.0 113.4,34.3 114.8,35.8 116.2,37.4 117.5,39.2 118.8,41.1 120.2,43.1 121.5,45.2 122.9,47.3 124.2,49.6 125.6,51.8 126.9,54.1 128.3,56.4 129.6,58.6 131.0,60.9 132.3,63.1 133.7,65.3 135.1,67.4 136.4,69.5 137.8,71.5 139.1,73.3 140.4,75.1 141.8,76.8 143.1,78.4 144.5,79.8 145.8,81.2 147.2,82.4 148.6,83.5 149.9,84.4 151.2,85.2 152.6,85.9 153.9,86.5 155.3,86.9 156.7,87.2 158.0,87.4 159.4,87.5 160.7,87.5 162.1,87.3 163.4,87.1 164.8,86.7 166.1,86.2 167.4,85.7 168.8,85.1 170.2,84.4 171.5,83.7 172.9,82.8 174.2,82.0 175.6,81.1 176.9,80.1 178.2,79.2 179.6,78.2 180.9,77.2 182.3,76.2 183.7,75.1 185.0,74.1 186.3,73.1 187.7,72.2 189.1,71.2 190.4,70.3 191.8,69.4 193.1,68.5 194.5,67.7 195.8,66.9 197.2,66.2 198.5,65.5 199.9,64.9 201.2,64.3 202.5,63.8 203.9,63.4 205.2,63.0 206.6,62.6 207.9,62.3 209.3,62.1 210.7,61.9 212.0,61.8 213.3,61.8 214.7,61.8 216.1,61.8 217.4,61.9 218.8,62.0 220.1,62.2 221.4,62.4 222.8,62.7 224.2,63.0 225.5,63.3 226.8,63.6 228.2,64.0 229.6,64.4 230.9,64.8 232.2,65.2 233.6,65.7 235.0,66.1 236.3,66.5 237.6,67.0 239.0,67.4 240.3,67.9 241.7,68.3 243.0,68.8 244.4,69.2 245.8,69.6 247.1,70.0 248.4,70.4 249.8,70.7 251.2,71.0 252.5,71.4 253.8,71.6 255.2,71.9 256.6,72.2 257.9,72.4 259.2,72.6 260.6,72.7 262.0,72.9 263.3,73.0 264.6,73.1 266.0,73.1 267.4,73.2 268.7,73.2 270.0,73.2 271.4,73.2 272.8,73.1 274.1,73.0 275.4,73.0 276.8,72.9 278.1,72.7 279.5,72.6 280.9,72.5 282.2,72.3 283.6,72.1 284.9,71.9 286.2,71.8 287.6,71.6 288.9,71.4 290.3,71.2 291.6,71.0 293.0,70.8 294.4,70.6 295.7,70.4 297.1,70.2 298.4,70.0 299.8,69.8 301.1,69.6 302.5,69.5 303.8,69.3 305.1,69.2 306.5,69.0 307.8,68.9 309.2,68.7 310.6,68.6 311.9,68.5 313.2,68.4 314.6,68.4 315.9,68.3 317.3,68.2 318.6,68.2 320.0,68.2" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,160.0 51.4,152.9 52.7,146.1 54.0,139.7 55.4,133.5 56.8,127.6 58.1,122.1 59.5,116.9 60.8,112.0 62.1,107.3 63.5,103.0 64.8,99.0 66.2,95.2 67.5,91.7 68.9,88.5 70.2,85.5 71.6,82.8 73.0,80.3 74.3,78.0 75.7,75.9 77.0,74.1 78.3,72.4 79.7,70.8 81.0,69.5 82.4,68.3 83.8,67.2 85.1,66.3 86.5,65.5 87.8,64.8 89.2,64.3 90.5,63.8 91.8,63.4 93.2,63.1 94.6,62.9 95.9,62.7 97.2,62.6 98.6,62.5 100.0,62.5 101.3,62.6 102.7,62.7 104.0,62.8 105.3,62.9 106.7,63.1 108.0,63.3 109.4,63.5 110.8,63.7 112.1,63.9 113.4,64.2 114.8,64.4 116.2,64.7 117.5,64.9 118.8,65.2 120.2,65.4 121.5,65.7 122.9,65.9 124.2,66.1 125.6,66.4 126.9,66.6 128.3,66.8 129.6,67.0 131.0,67.2 132.3,67.4 133.7,67.6 135.1,67.8 136.4,68.0 137.8,68.1 139.1,68.3 140.4,68.4 141.8,68.6 143.1,68.7 144.5,68.8 145.8,68.9 147.2,69.0 148.6,69.1 149.9,69.2 151.2,69.3 152.6,69.4 153.9,69.4 155.3,69.5 156.7,69.5 158.0,69.6 159.4,69.6 160.7,69.7 162.1,69.7 163.4,69.7 164.8,69.8 166.1,69.8 167.4,69.8 168.8,69.8 170.2,69.8 171.5,69.9 172.9,69.9 174.2,69.9 175.6,69.9 176.9,69.9 178.2,69.9 179.6,69.9 180.9,69.9 182.3,69.9 183.7,69.9 185.0,69.9 186.3,69.9 187.7,69.9 189.1,69.9 190.4,69.8 191.8,69.8 193.1,69.8 194.5,69.8 195.8,69.8 197.2,69.8 198.5,69.8 199.9,69.8 201.2,69.8 202.5,69.8 203.9,69.8 205.2,69.8 206.6,69.8 207.9,69.8 209.3,69.8 210.7,69.7 212.0,69.7 213.3,69.7 214.7,69.7 216.1,69.7 217.4,69.7 218.8,69.7 220.1,69.7 221.4,69.7 222.8,69.7 224.2,69.7 225.5,69.7 226.8,69.7 228.2,69.7 229.6,69.7 230.9,69.7 232.2,69.7 233.6,69.7 235.0,69.7 236.3,69.7 237.6,69.7 239.0,69.7 240.3,69.7 241.7,69.7 243.0,69.7 244.4,69.7 245.8,69.7 247.1,69.7 248.4,69.7 249.8,69.7 251.2,69.7 252.5,69.7 253.8,69.7 255.2,69.7 256.6,69.7 257.9,69.7 259.2,69.7 260.6,69.7 262.0,69.7 263.3,69.7 264.6,69.7 266.0,69.7 267.4,69.7 268.7,69.7 270.0,69.7 271.4,69.7 272.8,69.7 274.1,69.7 275.4,69.7 276.8,69.7 278.1,69.7 279.5,69.7 280.9,69.7 282.2,69.7 283.6,69.7 284.9,69.7 286.2,69.7 287.6,69.7 288.9,69.7 290.3,69.7 291.6,69.7 293.0,69.7 294.4,69.7 295.7,69.7 297.1,69.7 298.4,69.7 299.8,69.7 301.1,69.7 302.5,69.7 303.8,69.7 305.1,69.7 306.5,69.7 307.8,69.7 309.2,69.7 310.6,69.7 311.9,69.7 313.2,69.7 314.6,69.7 315.9,69.7 317.3,69.7 318.6,69.7 320.0,69.7" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="120.9" y="31.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">P only: ζ = 0.25, 44% overshoot</text>
+<text x="120.9" y="110.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">P and D: ζ = 0.75, 8%</text>
+<line x1="117.5" y1="157.0" x2="117.5" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="117.5" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="185.0" y1="157.0" x2="185.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="185.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="252.5" y1="157.0" x2="252.5" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="252.5" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="320.0" y1="157.0" x2="320.0" y2="163.0" stroke="currentColor" stroke-width="1.2"/><text x="320.0" y="175.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">8</text>
+<text x="334.0" y="160.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">t (s)</text>
+<text x="220.0" y="197.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">with D action it is quiet much sooner</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct6-pid');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23733,13 +25676,47 @@ The system is
 $$A = \begin{bmatrix} 0 & 2 \\ 8 & 0 \end{bmatrix}$$
 
 The poles of the corresponding system are located at
-', '**Idea:** the poles are the eigenvalues of $A$: $\det(sI - A) = 0$.
+', '**Answer: (D) $4,\ -4$.**
 
-**Steps:** $\det\begin{bmatrix} s & -2 \\ -8 & s \end{bmatrix} = s^2 - 16 = 0$, so $s = \pm 4$ **(D)**.
+### The idea
+A state model describes a system by its inside quantities, the **states** $x_1$ and $x_2$. "Autonomous" means that there is no input. The system moves by itself:
 
-**Trap:** $s^2 + 16 = 0$ (giving $\pm j4$) comes from a sign slip; the product $2 \times 8$ enters with a minus sign, $s^2 - 16$.
+$$\dot x_1 = 2x_2, \qquad \dot x_2 = 8x_1$$
 
-**Also remember:** one pole at $+4$ means this system is unstable.
+The **poles** tell how it moves. We look for movements of the form $e^{st}$, where both states grow or shrink together at the same rate. If $x = ve^{st}$, then $\dot x = sx$. Put it in $\dot x = Ax$:
+
+$$sx = Ax \quad\Rightarrow\quad (sI - A)x = 0$$
+
+A non-zero movement is possible only if the matrix $sI - A$ has a zero determinant. So:
+
+```formula
+$$\det(sI - A) = 0$$
+The poles are the **eigenvalues** of $A$.
+```
+
+### This question, step by step
+1. $sI - A = \begin{bmatrix} s & 0\\0 & s\end{bmatrix} - \begin{bmatrix}0 & 2\\8 & 0\end{bmatrix} = \begin{bmatrix} s & -2\\ -8 & s\end{bmatrix}$.
+2. Determinant of a 2×2: (main diagonal product) − (other diagonal product) $= s \times s - (-2)(-8)$.
+3. $(-2)(-8) = +16$, so the determinant is $s^2 - 16$.
+4. $s^2 = 16$, so $s = +4$ and $s = -4$. Option **(D)**.
+
+**Check with the two easy rules:** the sum of the eigenvalues must be the **trace** (sum of the main diagonal): $4 + (-4) = 0 = 0 + 0$ ✓. Their product must be $\det A = 0 - 16 = -16$, and $4 \times (-4) = -16$ ✓
+
+### What does it mean?
+The pole at $+4$ gives $e^{4t}$, which grows without limit. So the system is **unstable**.
+
+![One pole on the right side: unstable](fig:sol-apdcl-2023-95)
+
+You can feel it from the equations: $x_2$ makes $x_1$ grow, and $x_1$ makes $x_2$ grow. They push each other up for ever.
+
+### Why not the others
+- **(C) $\pm j4$** comes from $s^2 + 16 = 0$, a sign slip. It would be right if one of the numbers were negative, for example $\begin{bmatrix}0 & 2\\-8 & 0\end{bmatrix}$. Then the two states would pull each other back and the system would swing. This is the trap.
+- **(B) $-2, -8$** reads the numbers in the matrix as poles. That works only for a **triangular** or diagonal matrix, and only with the numbers **on the diagonal**.
+- **(A) $\pm j2$** has no path from this matrix.
+
+```remember
+For $\begin{bmatrix}0 & a\\b & 0\end{bmatrix}$: $s^2 = ab$. Same signs → $\pm\sqrt{ab}$ (unstable). Opposite signs → imaginary (swings).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The state matrix of an autonomous state model is given by $$A = \begin{bmatrix} 0 & 2 \\ 8 & 0 \end{bmatrix}$$ The poles of the corresponding system are...'), stem_md = 'The state matrix of an autonomous state model is given by
@@ -23747,13 +25724,47 @@ The poles of the corresponding system are located at
 $$A = \begin{bmatrix} 0 & 2 \\ 8 & 0 \end{bmatrix}$$
 
 The poles of the corresponding system are located at
-', solution_md = '**Idea:** the poles are the eigenvalues of $A$: $\det(sI - A) = 0$.
+', solution_md = '**Answer: (D) $4,\ -4$.**
 
-**Steps:** $\det\begin{bmatrix} s & -2 \\ -8 & s \end{bmatrix} = s^2 - 16 = 0$, so $s = \pm 4$ **(D)**.
+### The idea
+A state model describes a system by its inside quantities, the **states** $x_1$ and $x_2$. "Autonomous" means that there is no input. The system moves by itself:
 
-**Trap:** $s^2 + 16 = 0$ (giving $\pm j4$) comes from a sign slip; the product $2 \times 8$ enters with a minus sign, $s^2 - 16$.
+$$\dot x_1 = 2x_2, \qquad \dot x_2 = 8x_1$$
 
-**Also remember:** one pole at $+4$ means this system is unstable.
+The **poles** tell how it moves. We look for movements of the form $e^{st}$, where both states grow or shrink together at the same rate. If $x = ve^{st}$, then $\dot x = sx$. Put it in $\dot x = Ax$:
+
+$$sx = Ax \quad\Rightarrow\quad (sI - A)x = 0$$
+
+A non-zero movement is possible only if the matrix $sI - A$ has a zero determinant. So:
+
+```formula
+$$\det(sI - A) = 0$$
+The poles are the **eigenvalues** of $A$.
+```
+
+### This question, step by step
+1. $sI - A = \begin{bmatrix} s & 0\\0 & s\end{bmatrix} - \begin{bmatrix}0 & 2\\8 & 0\end{bmatrix} = \begin{bmatrix} s & -2\\ -8 & s\end{bmatrix}$.
+2. Determinant of a 2×2: (main diagonal product) − (other diagonal product) $= s \times s - (-2)(-8)$.
+3. $(-2)(-8) = +16$, so the determinant is $s^2 - 16$.
+4. $s^2 = 16$, so $s = +4$ and $s = -4$. Option **(D)**.
+
+**Check with the two easy rules:** the sum of the eigenvalues must be the **trace** (sum of the main diagonal): $4 + (-4) = 0 = 0 + 0$ ✓. Their product must be $\det A = 0 - 16 = -16$, and $4 \times (-4) = -16$ ✓
+
+### What does it mean?
+The pole at $+4$ gives $e^{4t}$, which grows without limit. So the system is **unstable**.
+
+![One pole on the right side: unstable](fig:sol-apdcl-2023-95)
+
+You can feel it from the equations: $x_2$ makes $x_1$ grow, and $x_1$ makes $x_2$ grow. They push each other up for ever.
+
+### Why not the others
+- **(C) $\pm j4$** comes from $s^2 + 16 = 0$, a sign slip. It would be right if one of the numbers were negative, for example $\begin{bmatrix}0 & 2\\-8 & 0\end{bmatrix}$. Then the two states would pull each other back and the system would swing. This is the trap.
+- **(B) $-2, -8$** reads the numbers in the matrix as poles. That works only for a **triangular** or diagonal matrix, and only with the numbers **on the diagonal**.
+- **(A) $\pm j2$** has no path from this matrix.
+
+```remember
+For $\begin{bmatrix}0 & a\\b & 0\end{bmatrix}$: $s^2 = ab$. Same signs → $\pm\sqrt{ab}$ (unstable). Opposite signs → imaginary (swings).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23764,6 +25775,21 @@ The poles of the corresponding system are located at
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$j4,\ -j4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4,\ -4$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-95', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<polygon points="180.0,20.0 310.0,20.0 310.0,140.0 180.0,140.0" stroke="none" stroke-width="0" fill="#e5484d" fill-opacity="0.1"/>
+<line x1="50.0" y1="80.0" x2="315.0" y2="80.0" stroke="currentColor" stroke-width="1.2"/><polygon points="322.0,80.0 315.0,83.2 315.0,76.8" fill="currentColor"/>
+<line x1="180.0" y1="140.0" x2="180.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/><polygon points="180.0,10.0 183.2,17.0 176.8,17.0" fill="currentColor"/>
+<text x="326.0" y="80.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="188.0" y="12.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="86.3" y1="73.0" x2="100.3" y2="87.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="86.3" y1="87.0" x2="100.3" y2="73.0" stroke="#1f9d55" stroke-width="2.4"/>
+<line x1="259.7" y1="73.0" x2="273.7" y2="87.0" stroke="#e5484d" stroke-width="2.4"/><line x1="259.7" y1="87.0" x2="273.7" y2="73.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="93.3" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">−4</text>
+<text x="266.7" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+4</text>
+<text x="93.3" y="45.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">dies out</text>
+<text x="249.3" y="45.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">grows</text>
+<text x="180.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one pole on the right is enough: unstable</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-model');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23779,23 +25805,103 @@ The poles of the corresponding system are located at
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the system $\dot X = \begin{bmatrix} 2 & 3 \\ 0 & 5 \end{bmatrix}X + \begin{bmatrix} 1 \\ 0 \end{bmatrix}u$, which of the following statements is true?', 'For the system $\dot X = \begin{bmatrix} 2 & 3 \\ 0 & 5 \end{bmatrix}X + \begin{bmatrix} 1 \\ 0 \end{bmatrix}u$, which of the following statements is true?
-', '**Idea:** controllable if $[B\ \ AB]$ has full rank; stable if every eigenvalue has a negative real part.
+', '**Answer: (B) the system is uncontrollable and unstable.**
 
-**Steps:**
-1. $AB = \begin{bmatrix} 2 \\ 0 \end{bmatrix}$, so $[B\ \ AB] = \begin{bmatrix} 1 & 2 \\ 0 & 0 \end{bmatrix}$, rank 1: uncontrollable.
-2. Eigenvalues (diagonal of a triangular matrix) are 2 and 5: unstable.
+### The idea
+Write the matrices as ordinary equations. Then you can see everything:
 
-So **(B)**.
+- $\dot x_1 = 2x_1 + 3x_2 + 1\,u$
+- $\dot x_2 = 0\,x_1 + 5x_2 + 0\,u$
+
+Now ask two separate questions.
+
+### Question 1: is it stable?
+Without any input, do the states die out? Look at $x_2$: $\dot x_2 = 5x_2$. The bigger it is, the faster it grows. It goes like $e^{5t}$. So the system is **unstable**.
+
+The general rule: the poles are the eigenvalues of $A$. This matrix has a zero below the diagonal, so it is **triangular**, and its eigenvalues are simply the numbers on the diagonal: 2 and 5. For stability every one must be **negative**. Here both are positive.
+
+### Question 2: is it controllable?
+Can the input $u$ push **every** state where we want?
+
+![The input reaches x1 only. Nothing leads to x2](fig:sol-eiped-2024-50)
+
+1. $u$ acts on $x_1$ directly.
+2. Does $u$ act on $x_2$? In the second equation there is no $u$ and no $x_1$. So neither $u$ nor $x_1$ can touch $x_2$.
+3. $x_2$ goes its own way for ever. The system is **uncontrollable**.
+
+**The formal test** (Kalman) gives the same:
+
+```formula
+Two states: controllable only if $\det\,[\,B \;\; AB\,] \ne 0$
+```
+
+1. $AB = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix} = \begin{bmatrix}2\\0\end{bmatrix}$.
+2. $[\,B \;\; AB\,] = \begin{bmatrix}1 & 2\\0 & 0\end{bmatrix}$.
+3. Determinant $= 1 \times 0 - 2 \times 0 = 0$. Not controllable.
+
+The lower row is all zeros: this row belongs to $x_2$, and the zeros say "the input never gets here".
+
+So **uncontrollable and unstable**. Option **(B)**.
+
+This is the worst case. The part that runs away ($x_2$) is exactly the part that we cannot touch. No feedback can save this system.
+
+### Why not the others
+- **(A) controllable but unstable** is the tempting one, because the matrix has a 3 that joins the two states. But look at its **direction**: 3 lets $x_2$ act on $x_1$, not $x_1$ on $x_2$. If $B$ were $\begin{bmatrix}0\\1\end{bmatrix}$, then the system would be controllable.
+- **(C), (D) stable:** positive numbers on the diagonal of a triangular matrix rule it out.
+
+```remember
+Write the equations and follow the arrows from $u$. A state that no arrow reaches is uncontrollable. Triangular matrix: poles on the diagonal, all must be **negative**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the system $\dot X = \begin{bmatrix} 2 & 3 \\ 0 & 5 \end{bmatrix}X + \begin{bmatrix} 1 \\ 0 \end{bmatrix}u$, which of the following statements is true?'), stem_md = 'For the system $\dot X = \begin{bmatrix} 2 & 3 \\ 0 & 5 \end{bmatrix}X + \begin{bmatrix} 1 \\ 0 \end{bmatrix}u$, which of the following statements is true?
-', solution_md = '**Idea:** controllable if $[B\ \ AB]$ has full rank; stable if every eigenvalue has a negative real part.
+', solution_md = '**Answer: (B) the system is uncontrollable and unstable.**
 
-**Steps:**
-1. $AB = \begin{bmatrix} 2 \\ 0 \end{bmatrix}$, so $[B\ \ AB] = \begin{bmatrix} 1 & 2 \\ 0 & 0 \end{bmatrix}$, rank 1: uncontrollable.
-2. Eigenvalues (diagonal of a triangular matrix) are 2 and 5: unstable.
+### The idea
+Write the matrices as ordinary equations. Then you can see everything:
 
-So **(B)**.
+- $\dot x_1 = 2x_1 + 3x_2 + 1\,u$
+- $\dot x_2 = 0\,x_1 + 5x_2 + 0\,u$
+
+Now ask two separate questions.
+
+### Question 1: is it stable?
+Without any input, do the states die out? Look at $x_2$: $\dot x_2 = 5x_2$. The bigger it is, the faster it grows. It goes like $e^{5t}$. So the system is **unstable**.
+
+The general rule: the poles are the eigenvalues of $A$. This matrix has a zero below the diagonal, so it is **triangular**, and its eigenvalues are simply the numbers on the diagonal: 2 and 5. For stability every one must be **negative**. Here both are positive.
+
+### Question 2: is it controllable?
+Can the input $u$ push **every** state where we want?
+
+![The input reaches x1 only. Nothing leads to x2](fig:sol-eiped-2024-50)
+
+1. $u$ acts on $x_1$ directly.
+2. Does $u$ act on $x_2$? In the second equation there is no $u$ and no $x_1$. So neither $u$ nor $x_1$ can touch $x_2$.
+3. $x_2$ goes its own way for ever. The system is **uncontrollable**.
+
+**The formal test** (Kalman) gives the same:
+
+```formula
+Two states: controllable only if $\det\,[\,B \;\; AB\,] \ne 0$
+```
+
+1. $AB = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix} = \begin{bmatrix}2\\0\end{bmatrix}$.
+2. $[\,B \;\; AB\,] = \begin{bmatrix}1 & 2\\0 & 0\end{bmatrix}$.
+3. Determinant $= 1 \times 0 - 2 \times 0 = 0$. Not controllable.
+
+The lower row is all zeros: this row belongs to $x_2$, and the zeros say "the input never gets here".
+
+So **uncontrollable and unstable**. Option **(B)**.
+
+This is the worst case. The part that runs away ($x_2$) is exactly the part that we cannot touch. No feedback can save this system.
+
+### Why not the others
+- **(A) controllable but unstable** is the tempting one, because the matrix has a 3 that joins the two states. But look at its **direction**: 3 lets $x_2$ act on $x_1$, not $x_1$ on $x_2$. If $B$ were $\begin{bmatrix}0\\1\end{bmatrix}$, then the system would be controllable.
+- **(C), (D) stable:** positive numbers on the diagonal of a triangular matrix rule it out.
+
+```remember
+Write the equations and follow the arrows from $u$. A state that no arrow reaches is uncontrollable. Triangular matrix: poles on the diagonal, all must be **negative**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '50', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23806,6 +25912,23 @@ So **(B)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'The system is controllable and stable.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The system is uncontrollable and stable.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-50', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<text x="28.0" y="50.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic" font-weight="bold">u</text>
+<line x1="42.0" y1="50.0" x2="110.0" y2="50.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="119.0,50.0 110.0,54.0 110.0,46.0" fill="#1f9d55"/>
+<rect x="122.0" y="24.0" width="128.0" height="52.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="186.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">x₁</text>
+<text x="186.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grows as e^(2t)</text>
+<line x1="330.0" y1="50.0" x2="262.0" y2="50.0" stroke="currentColor" stroke-width="2.6"/><polygon points="253.0,50.0 262.0,46.0 262.0,54.0" fill="currentColor"/>
+<text x="292.0" y="35.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">× 3</text>
+<rect x="333.0" y="24.0" width="102.0" height="52.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="384.0" y="42.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">x₂</text>
+<text x="384.0" y="57.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grows as e^(5t)</text>
+<path d="M 28 64 C 40 125, 330 125, 380 82" stroke="#8a8f98" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/>
+<line x1="197.0" y1="101.0" x2="213.0" y2="117.0" stroke="#e5484d" stroke-width="2.4"/><line x1="197.0" y1="117.0" x2="213.0" y2="101.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="222.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">no road from u to x₂</text>
+<text x="220.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x₂ runs away and nothing can stop it</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-model');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<text x="30.0" y="20.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">what the moving-iron meter adds</text>
+<rect x="30.0" y="40.0" width="259.2" height="40.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/>
+<text x="159.6" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">18² = 324</text>
+<rect x="289.2" y="40.0" width="40.0" height="40.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="309.2" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">50</text>
+<rect x="329.2" y="40.0" width="19.6" height="40.0" rx="0" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.35"/>
+<text x="354.8" y="60.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">24.5</text>
+<text x="159.6" y="97.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">DC part</text>
+<text x="301.2" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">half of 10²</text>
+<text x="378.8" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">half of 7²</text>
+<text x="220.0" y="128.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">total 398.5, and √398.5 ≈ 20 A</text>
+<text x="220.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">the PMMC sees only the DC part: 18 A</text>
+</svg>

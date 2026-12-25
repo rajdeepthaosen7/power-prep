@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<text x="100.0" y="35.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">before</text>
+<rect x="110.0" y="20.0" width="156.0" height="30.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="188.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">on 200</text>
+<rect x="266.0" y="20.0" width="78.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<text x="305.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off 100</text>
+<text x="354.0" y="35.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">gives × 3</text>
+<text x="100.0" y="85.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">after</text>
+<rect x="110.0" y="70.0" width="78.0" height="30.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.35"/>
+<text x="149.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">on 100</text>
+<rect x="188.0" y="70.0" width="156.0" height="30.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<text x="266.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">off 200</text>
+<text x="354.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">gives × 1.5</text>
+<line x1="220.0" y1="118.0" x2="118.0" y2="118.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="111.0,118.0 118.0,114.8 118.0,121.2" fill="#8a8f98"/>
+<line x1="220.0" y1="118.0" x2="336.0" y2="118.0" stroke="#8a8f98" stroke-width="1.6"/><polygon points="343.0,118.0 336.0,121.2 336.0,114.8" fill="#8a8f98"/>
+<text x="227.0" y="133.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">period 300 µs, the same</text>
+<text x="220.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">output: 200 × 3 = 600 V, then 200 × 1.5 = 300 V</text>
+</svg>

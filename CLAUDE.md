@@ -91,6 +91,10 @@ included (lessons `gs-*`; numbered `GA1`-`GA10` where the paper numbers them apa
   plain lines, for Claude to read when he asks about mocks. API `GET /api/mock-report` (package `mockreport`). The mocks made on
   press (full and half, Paper I and Paper II) are added by hand to the count (`MockReportService.mocks`). Only tries with half the questions answered count (`TryKind`).
   A new kind of mock needs a `MockGroup`.
+- Mock log (owner, 25 Dec 2026: "it need not be for users but for your easy access"): one entry for each reviewed mock, near the top of `/mock-report`, admins only.
+  API `GET /api/admin/mock-log` (package `mockreport`), table `mock_log`. **This repo is public: never put an entry, a score or a remark of
+  his in a file here.** An entry is one row, written straight into the database, so it needs no PR, no release and no What's new entry.
+  Its text is `- **Label:** text` lines; writing the same `test_attempt_id` again replaces the entry (`ON CONFLICT (test_attempt_id) DO UPDATE`).
 - Reported questions (`/reports`, owner 25 Dec 2026: "a report button that will collect such questions, with optional comments"): "Report a
   problem" is under every question, also in a running test (it never touches the attempt). When he says questions are broken, read this page
   first: one entry per question with its key, stored text and options, where it was reported from and his comments. After a fix is live, press

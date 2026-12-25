@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<rect x="40.0" y="15.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">TRAP</text>
+<line x1="136.0" y1="29.0" x2="201.0" y2="29.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,29.0 201.0,33.0 201.0,24.9" fill="#1f9d55"/>
+<rect x="216.0" y="15.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0024H</text>
+<rect x="40.0" y="49.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="64.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 7.5</text>
+<line x1="136.0" y1="63.0" x2="201.0" y2="63.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,63.0 201.0,67.0 201.0,59.0" fill="#1f9d55"/>
+<rect x="216.0" y="49.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="64.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">003CH</text>
+<rect x="40.0" y="83.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 6.5</text>
+<line x1="136.0" y1="97.0" x2="201.0" y2="97.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,97.0 201.0,101.0 201.0,93.0" fill="#1f9d55"/>
+<rect x="216.0" y="83.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0034H</text>
+<rect x="40.0" y="117.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<text x="85.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">RST 5.5</text>
+<line x1="136.0" y1="131.0" x2="201.0" y2="131.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="210.0,131.0 201.0,135.1 201.0,127.0" fill="#1f9d55"/>
+<rect x="216.0" y="117.0" width="90.0" height="28.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="261.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">002CH</text>
+<rect x="40.0" y="151.0" width="90.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.25"/>
+<text x="85.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">INTR</text>
+<line x1="136.0" y1="165.0" x2="201.0" y2="165.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="210.0,165.0 201.0,169.1 201.0,160.9" fill="#e5484d"/>
+<rect x="216.0" y="151.0" width="90.0" height="28.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="261.0" y="166.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">?</text>
+<text x="318.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">the way is fixed</text>
+<text x="318.0" y="158.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">must ask</text>
+<text x="318.0" y="174.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the device</text>
+<text x="170.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">highest priority on top, lowest at the bottom</text>
+</svg>

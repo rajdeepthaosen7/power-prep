@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 305">
+<line x1="50.0" y1="114.0" x2="510.5" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.5,114.0 506.5,111.0 506.5,117.0" fill="currentColor"/>
+<line x1="50.0" y1="118.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
+<text x="518.5" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="105.8" y1="111.0" x2="105.8" y2="117.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="105.8" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DT</text>
+<line x1="189.5" y1="111.0" x2="189.5" y2="117.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="189.5" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="47.0" y1="47.8" x2="53.0" y2="47.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="47.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vs</text>
+<line x1="50.0" y1="87.5" x2="468.6" y2="87.5" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,114.0 50.0,47.8 105.8,47.8 105.8,114.0 189.5,114.0 189.5,47.8 245.3,47.8 245.3,114.0 329.1,114.0 329.1,47.8 384.9,47.8 384.9,114.0 468.6,114.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="50.0" y1="244.0" x2="510.5" y2="244.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.5,244.0 506.5,241.0 506.5,247.0" fill="currentColor"/>
+<line x1="50.0" y1="248.0" x2="50.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,146.0 47.0,152.0 53.0,152.0" fill="currentColor"/>
+<text x="518.5" y="244.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="47.0" y1="186.7" x2="53.0" y2="186.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="186.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Io</text>
+<line x1="50.0" y1="186.7" x2="468.6" y2="186.7" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,203.9 105.8,169.5 189.5,203.9 245.3,169.5 329.1,203.9 384.9,169.5 468.6,203.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="475.6" y="80.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">average = D·Vs</text>
+<text x="475.6" y="175.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">inductor current</text>
+<text x="475.6" y="190.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">ripples around Io</text>
+<text x="300.0" y="292.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">buck chopper: switch on for DT, off for the rest of T, so Vo = D·Vs</text>
+</svg>
