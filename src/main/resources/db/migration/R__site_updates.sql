@@ -675,4 +675,6 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-25-mock-report', 2, 'pr', 'Site PR #61', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/61'),
   ('2026-12-25-nabard-page', 1, 'page', 'NABARD exam', '', '/exams/nabard'),
   ('2026-12-25-nabard-page', 2, 'pr', 'Site PR #59', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/59'),
-  ('2026-12-25-report-a-problem', 1, 'page', 'Reported questions', '', '/reports');
+  ('2026-12-25-report-a-problem', 1, 'page', 'Reported questions', '', '/reports'),
+  ('2026-12-25-report-a-problem', 2, 'pr', 'Content PR #141', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/141'),
+  ('2026-12-25-report-a-problem', 3, 'pr', 'Site PR #71', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/71');
