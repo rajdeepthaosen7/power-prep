@@ -1,0 +1,9 @@
+title: "Electrical and General Studies mocks are now separate"
+lines:
+  - "The Paper I mocks are electrical only again: 100 questions in 2 hours, or a half mock of 50 in 1 hour."
+  - "New General Studies mock, made fresh each time like APGCL Paper II: English, aptitude and reasoning, emotional intelligence and GK in equal parts. Full is 100 questions in 2 hours, half is 50 in 1 hour."
+  - "New on a mock's result page: solve again only what you got wrong or left blank in that mock."
+links:
+  - page: /tests
+    label: Mocks
+web_prs: [69]

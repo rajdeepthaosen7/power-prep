@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 /**
  * The user's own mocks made on the spot (under /api/office: signed-in, approved users): from the chapters marked studied,
- * the wrong-answers sprint and the APGCL-pattern full mock. GET also gives the old-GATE countdown for Today.
+ * the wrong-answers sprint, the APGCL-pattern mocks of both papers and the mistakes of one test again. GET also gives the old-GATE countdown for Today.
  */
 @RestController
 @RequestMapping("/api/office/studied-mock")
@@ -35,7 +35,7 @@ public class StudiedMockController {
         return mocks.startWrongSprint(user.requireId(), r.length(), r.mode(), r.style());
     }
 
-    /** {@code size}: FULL (the default: about 100 electrical and 20 General Studies questions) or HALF (about 50 and 10). */
+    /** {@code size}: FULL (the default: about 100 questions) or HALF (about 50). */
     public record ApgclMockRequest(String size, String mode, String style) {
         boolean half() {
             if (size == null || size.isBlank() || size.equalsIgnoreCase("FULL")) return false;
@@ -49,6 +49,22 @@ public class StudiedMockController {
     public StartedTest apgcl(@RequestBody(required = false) ApgclMockRequest request, CurrentUser user) {
         ApgclMockRequest r = request == null ? new ApgclMockRequest(null, null, null) : request;
         return mocks.startApgclMock(user.requireId(), r.half(), r.mode(), r.style());
+    }
+
+    /** The same for Paper II: English, aptitude and reasoning, emotional intelligence and GK in equal shares. */
+    @PostMapping("/gs")
+    public StartedTest gs(@RequestBody(required = false) ApgclMockRequest request, CurrentUser user) {
+        ApgclMockRequest r = request == null ? new ApgclMockRequest(null, null, null) : request;
+        return mocks.startGsMock(user.requireId(), r.half(), r.mode(), r.style());
+    }
+
+    public record MistakesRequest(Long attemptId, String mode, String style) {}
+
+    /** What was wrong or left blank in one of the user's submitted tests, as a set of its own. */
+    @PostMapping("/mistakes")
+    public StartedTest mistakes(@RequestBody MistakesRequest request, CurrentUser user) {
+        if (request.attemptId() == null) throw new BadRequestException("attemptId is missing");
+        return mocks.startMistakes(user.requireId(), request.attemptId(), request.mode(), request.style());
     }
 
     /** Makes a new mock and starts it; then the Tests screens run it through /api/test-attempts/... */

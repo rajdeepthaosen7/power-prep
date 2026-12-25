@@ -80,9 +80,11 @@ included (lessons `gs-*`; numbered `GA1`-`GA10` where the paper numbers them apa
   right one marked GUESSED / DONT_KNOW, until it is right and sure on two different days (RetestRule, view `retest_state`); one-tap reason in
   `mistake_note` (asked only for wrong answers). Re-attempts use mode REVISION; our practice questions can be re-attempted once the user has seen them in a mock.
 - Mock report (`/mock-report`, owner 25 Dec 2026: "a dashboard for you, not for me"): every mock and every try of the signed-in user as
-  plain lines, for Claude to read when he asks about mocks. API `GET /api/mock-report` (package `mockreport`). The Paper I full mock is made
-  on press, so it is added by hand to the count (`MockGroup.FULL_PAPER_1`). Only tries with half the questions answered count (`TryKind`).
+  plain lines, for Claude to read when he asks about mocks. API `GET /api/mock-report` (package `mockreport`). The mocks made on
+  press (full and half, Paper I and Paper II) are added by hand to the count (`MockReportService.mocks`). Only tries with half the questions answered count (`TryKind`).
   A new kind of mock needs a `MockGroup`.
+- Mocks made on press (package `studiedmock`, `/api/office/studied-mock`): `apgcl` = Paper I, electrical only (100 or 50), `gs` = Paper II in four
+  equal parts (`GsMix`, 100 or 50), `mistakes` = what was wrong or blank in one test. Electrical and GS are separate mocks (owner, 25 Dec 2026).
 - Spaced revision: `chapter_progress` (studied, then revisions after 1, 7, 21 days). A chapter is marked studied automatically when all
   its written PYQs are attempted, or by the "I have finished this chapter" button.
 - Syllabus tab: `content/syllabus/apgcl-am-2026.yml` -> `python3 content/tools/build_syllabus.py` -> `R__syllabus.sql`.

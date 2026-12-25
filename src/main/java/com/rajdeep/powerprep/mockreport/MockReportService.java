@@ -23,6 +23,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
@@ -87,15 +88,19 @@ public class MockReportService {
             areas(topics, Map.of(r.id(), kind), x -> new AreaKey(x.subject(), null, null)));
     }
 
-    /** The ready-made mocks in site order, with the made-on-press Paper I mocks as one entry each; then the user's own sets. */
+    /** The ready-made mocks in site order, with each kind of mock made on press as one entry; then the user's own sets. */
     private static List<Mock> mocks(List<TestRow> tests, List<Try> tries) {
         Map<Integer, List<Try>> byTest = tries.stream().collect(Collectors.groupingBy(Try::testId));
+        Set<Integer> ownTests = tests.stream().filter(TestRow::own).map(TestRow::id).collect(Collectors.toSet());
+        List<Try> made = tries.stream().filter(t -> ownTests.contains(t.testId())).toList();
         List<Mock> out = new ArrayList<>();
-        out.add(madeOnPress("APGCL-pattern full mock", MockGroup.FULL_PAPER_1, StudiedMockService.APGCL_QUESTIONS, tries));
-        out.add(madeOnPress("APGCL-pattern half mock", MockGroup.HALF_PAPER_1, StudiedMockService.APGCL_HALF_QUESTIONS, tries));
+        out.add(madeOnPress("APGCL-pattern full mock", MockGroup.FULL_PAPER_1, StudiedMockService.APGCL_QUESTIONS, made));
+        out.add(madeOnPress("APGCL-pattern half mock", MockGroup.HALF_PAPER_1, StudiedMockService.APGCL_HALF_QUESTIONS, made));
+        out.add(madeOnPress("APGCL-pattern Paper II full mock", MockGroup.FULL_PAPER_2, StudiedMockService.APGCL_QUESTIONS, made));
+        out.add(madeOnPress("APGCL-pattern Paper II half mock", MockGroup.HALF_PAPER_2, StudiedMockService.APGCL_HALF_QUESTIONS, made));
         for (TestRow t : tests) {
             MockGroup g = groupOf(t);
-            if (g == MockGroup.FULL_PAPER_1 || g == MockGroup.HALF_PAPER_1) continue;
+            if (t.own() && g != MockGroup.OWN_SET) continue;
             List<Try> own = byTest.getOrDefault(t.id(), List.of());
             out.add(new Mock(t.id(), t.num(), t.title(), g, t.subject(), t.chapterNo(), t.chapter(), t.variant(), t.questions(),
                 t.durationMin(), ids(own), finished(own)));
@@ -107,7 +112,7 @@ public class MockReportService {
     private static Mock madeOnPress(String title, MockGroup group, int questions, List<Try> tries) {
         List<Try> own = tries.stream().filter(t -> t.group() == group).toList();
         int minutes = MIN_PER_QUESTION.multiply(BigDecimal.valueOf(questions)).setScale(0, RoundingMode.CEILING).intValue();
-        return new Mock(null, null, title, group, null, null, null, "PYQ", questions, minutes, ids(own), finished(own));
+        return new Mock(null, null, title, group, null, null, null, group == MockGroup.FULL_PAPER_1 || group == MockGroup.HALF_PAPER_1 ? "PYQ" : "MIX", questions, minutes, ids(own), finished(own));
     }
 
     private static List<Long> ids(List<Try> tries) { return tries.stream().map(Try::id).toList(); }
