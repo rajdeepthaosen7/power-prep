@@ -70,7 +70,7 @@
     The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is
   options:
   - label: A
-    md: $22\cos z^2$
+    md: $2z\cos z^2$
     correct: true
   - label: B
     md: $\sin xy + 2z\cos z^2$
@@ -85,4 +85,6 @@
     1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
     2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
     3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
-    4. Sum: $2z\cos z^2$. The paper prints option (A) as "$22\cos z^2$", a misprint of $2z\cos z^2$, so **(A)**.
+    4. Sum: $2z\cos z^2$. That is **(A)**.
+
+    The printed paper has "$22\cos z^2$" in option (A). It is a misprint of $2z\cos z^2$, so it is corrected here.

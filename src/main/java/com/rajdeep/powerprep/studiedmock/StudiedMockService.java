@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.time.Instant;
 import java.util.HexFormat;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -73,12 +74,12 @@ public class StudiedMockService {
     public StartedTest startApgclMock(long userId, boolean half, String mode, String style) {
         SecureRandom random = new SecureRandom();
         List<MockCandidate> pool = repo.apgclCandidates(userId);
-        List<Integer> picked = ApgclMockPicker.pick(pool, new SameQuestions(repo.texts(userId, pool.stream().map(MockCandidate::id).toList())), half, random);
+        List<Integer> picked = ApgclMockPicker.pick(pool, new SameQuestions(repo.texts(userId, pool.stream().map(MockCandidate::id).toList())), half, Instant.now(), random);
         if (picked.isEmpty()) throw new BadRequestException("No past questions are written yet.");
         String title = "APGCL-pattern " + (half ? "half" : "full") + " mock (" + picked.size() + " Q)";
         String description = "Set as an APSC examiner would: short four-option past questions on topics the APSC electrical papers "
             + "have asked, with the subjects, sources (43% GATE 1992-2006, 33% newer GATE, 24% past APSC papers) and level of "
-            + "APGCL 2023. Untried questions first. It is a judgement from past papers, not a promise. The real paper gives "
+            + "APGCL 2023. About 80 of 100 are new to you, 10 went wrong or were left blank before, and 10 were right before. It is a judgement from past papers, not a promise. The real paper gives "
             + "1.5 marks a question and cuts a quarter for a wrong one.";
         return startOwn(userId, half ? "apgcl-half" : "apgcl", List.of(new Section(null, picked)), title, description, mode, style);
     }

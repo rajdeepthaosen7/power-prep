@@ -1,6 +1,9 @@
 package com.rajdeep.powerprep.studiedmock;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,11 +15,15 @@ import java.util.stream.Collectors;
  * {@code apgcl2023}: asked in the APGCL 2023 paper itself; {@code otherApsc}: how many other APSC electrical papers asked it;
  * {@code topicPapers} / {@code topicApgcl}: how many APSC electrical papers asked its topic, and how many questions APGCL 2023
  * had on it; {@code topicMost}: the most questions one APSC paper had on it; {@code stemLength}: characters of the question;
- * {@code fourOptions}: a single-answer MCQ with 4 options; {@code lastCorrect}: the user's latest answer (null = not tried).
+ * {@code fourOptions}: a single-answer MCQ with 4 options; {@code oneMark}: an APSC paper asked it, or GATE gave it 1 mark;
+ * {@code lastCorrect}: how it went the last time the user saw it (null = never seen). Only a right answer that was no guess
+ * is true: a wrong one, a guess and one left blank in a mock that was handed in are false. {@code lastAt}: when that was.
  */
 record MockCandidate(int id, String subject, int topicId, Integer gateYear, boolean apgcl2023, int otherApsc,
                      int topicPapers, int topicApgcl, int topicMost, int difficulty, int stemLength, boolean figure,
-                     boolean fourOptions, Boolean lastCorrect) {
+                     boolean fourOptions, boolean oneMark, Boolean lastCorrect, Instant lastAt) {
+    /** An earlier question comes back after at least this long. */
+    static final Duration REST = Duration.ofDays(1);
     static final int OLD_GATE_LAST = 2006;
     /** 97 of the 99 electrical questions of APGCL 2023 are this short; half of the newer GATE questions are longer. */
     static final int LONGEST_STEM = 300;
@@ -37,7 +44,7 @@ record MockCandidate(int id, String subject, int topicId, Integer gateYear, bool
 
     /**
      * One candidate for each question, however many numbers it has in the bank: the APSC copy, with the first GATE year, the
-     * APSC papers and the latest answer of all its copies.
+     * APSC papers and the latest try of all its copies.
      */
     static List<MockCandidate> onePerQuestion(List<MockCandidate> pool, SameQuestions same) {
         Map<Integer, MockCandidate> byId = pool.stream().collect(Collectors.toMap(MockCandidate::id, c -> c, (a, b) -> a, LinkedHashMap::new));
@@ -46,16 +53,23 @@ record MockCandidate(int id, String subject, int topicId, Integer gateYear, bool
             List<MockCandidate> copies = same.copiesOf(c.id()).stream().map(byId::get).filter(Objects::nonNull).toList();
             if (copies.size() < 2) { out.add(c); continue; }
             if (copies.get(0) != c) continue;
-            SameQuestions.Text last = same.latest(c.id());
+            MockCandidate last = copies.stream().filter(x -> x.lastAt != null).max(Comparator.comparing(MockCandidate::lastAt)).orElse(c);
             out.add(new MockCandidate(c.id, c.subject, c.topicId,
                 copies.stream().map(MockCandidate::gateYear).filter(Objects::nonNull).min(Integer::compare).orElse(null),
                 copies.stream().anyMatch(MockCandidate::apgcl2023), copies.stream().mapToInt(MockCandidate::otherApsc).sum(),
-                c.topicPapers, c.topicApgcl, c.topicMost, c.difficulty, c.stemLength, c.figure, c.fourOptions, last == null ? null : last.lastCorrect()));
+                c.topicPapers, c.topicApgcl, c.topicMost, c.difficulty, c.stemLength, c.figure, c.fourOptions,
+                copies.stream().anyMatch(MockCandidate::oneMark), last.lastCorrect, last.lastAt));
         }
         return out;
     }
 
-    boolean untried() { return lastCorrect == null; }
+    boolean unseen() { return lastCorrect == null; }
 
-    boolean wrongLastTime() { return Boolean.FALSE.equals(lastCorrect); }
+    /** Wrong, guessed or left blank the last time, and long enough ago. */
+    boolean weak(Instant now) { return Boolean.FALSE.equals(lastCorrect) && rested(now); }
+
+    /** Right the last time, and long enough ago. */
+    boolean known(Instant now) { return Boolean.TRUE.equals(lastCorrect) && rested(now); }
+
+    private boolean rested(Instant now) { return lastAt == null || !lastAt.isAfter(now.minus(REST)); }
 }

@@ -1283,3 +1283,239 @@
     - asca-p-064
     - asca-p-065
     - asca-p-066
+# Electrical revision before the APGCL exam (owner, 25 Dec 2026: "yes, but based on the question solve only, or the reding part I can do in
+# analysis itself"): the week plan opens each set untimed, with the full solution after every answer. Past questions only, APSC ones first,
+# in teaching order. None was answered before 25 Dec 2026, or in that day's mock. The quick ones are the easy questions of eleven chapters that
+# are not read before the exam (owner: "can you include that(the one liners from PYQ)"). The web page plans the sets by code (src/weekPlan.ts).
+- round: 60
+  name: Electrical revision, APGCL week
+  mocks:
+  - code: crash-week-measurements
+    title: "Measurements: past questions to revise"
+    description: How each meter is built and what it reads, range extension, wattmeters, energy meter, bridges, transformers and the CRO.
+    questions:
+    - jmapgcl-2023-14
+    - jephe-2025-31
+    - gate-2004-79
+    - jephe-2025-22
+    - aephe-2024-25
+    - jmaegcl-2023-19
+    - forest-2025-21
+    - apdcl-2023-99
+    - gate-2010-9
+    - eiped-2024-43
+    - eiped-2024-48
+    - jephe-2025-q27
+    - aegcl-2023-55
+    - gate-2009-1
+    - apdcl-2023-98
+    - aegcl-2023-60
+    - eiped-2024-39
+    - gate-2014-s1-19
+    - uto-2025-56
+    - jephe-2025-30
+    - jmaegcl-2023-5
+    - uto-2025-41
+    - forest-2025-19
+    - gate-2004-24
+    - uto-2025-64
+    - eiped-2024-49
+    - apgcl-2023-66
+  - code: crash-week-control
+    title: "Control systems: past questions to revise"
+    description: Transfer function, time response, errors, Routh, root locus, Bode and state space, in the order you would study them.
+    questions:
+    - aephe-2024-40
+    - aegcl-2023-46
+    - apdcl-2023-90
+    - forest-2025-66
+    - aegcl-2023-48
+    - gate2000-q2.24
+    - forest-2025-65
+    - eiped-2024-100
+    - forest-2025-64
+    - gate-2018-25
+    - apgcl-2023-56
+    - aegcl-2023-49
+    - apgcl-2023-57
+    - aegcl-2023-50
+    - apdcl-2023-87
+    - forest-2025-67
+    - apgcl-2023-59
+    - aegcl-2023-51
+    - gate-2011-8
+    - apdcl-2023-94
+    - apdcl-2023-95
+    - eiped-2024-50
+  - code: crash-week-power-electronics
+    title: "Power electronics: past questions to revise"
+    description: Thyristor basics, rectifiers, choppers and inverters.
+    questions:
+    - aegcl-2023-74
+    - jmaegcl-2023-100
+    - aegcl-2023-77
+    - gate-2011-25
+    - jmaegcl-2023-93
+    - gate-2007-59
+    - aegcl-2023-73
+    - gate-2010-25
+    - gate-2000-1-17
+    - gate2016-s1-q43
+    - gate-2007-13
+    - apgcl-2023-90
+    - aegcl-2023-71
+    - aephe-2024-52
+    - apdcl-2023-23
+    - apgcl-2023-91
+    - aephe-2024-45
+    - apgcl-2023-94
+  - code: crash-week-analog-digital
+    title: "Analog and digital: past questions to revise"
+    description: Number systems, gates, converters, diodes, transistors and op-amps.
+    questions:
+    - aegcl-2023-64
+    - aephe-2024-26
+    - forest-2025-74
+    - aegcl-2023-65
+    - gate-2004-66
+    - gate-2012-7
+    - aegcl-2023-66
+    - gate-2012-19
+    - apgcl-2023-16
+    - forest-2025-73
+    - gate-2012-18
+    - aegcl-2023-68
+    - aegcl-2023-70
+    - jmapgcl-2023-75
+    - aegcl-2023-63
+    - gate2001-q1.22
+    - gate-2011-11
+  - code: crash-week-8085
+    title: "8085: past questions to revise"
+    description: Registers, clock, instructions, flags and interrupts.
+    questions:
+    - forest-2025-94
+    - forest-2025-96
+    - jephe-2025-96
+    - jephe-2025-99
+    - gate-2014-s3-q23
+    - forest-2025-95
+    - forest-2025-97
+    - gate-2009-25
+    - forest-2025-99
+  - code: crash-week-protection
+    title: "Protection: past questions to revise"
+    description: Relay settings, distance and differential relays, transformer and generator protection.
+    questions:
+    - aephe-2024-79
+    - gate-2000-1-14
+    - apgcl-2023-49
+    - aegcl-2023-37
+    - gate-1997-1-22
+    - forest-2025-56
+    - jmapgcl-2023-52
+    - gate2001-q1.12
+    - jephe-2025-79
+    - apgcl-2023-45
+    - apdcl-2023-78
+    - jmaegcl-2023-69
+  - code: crash-week-quick-1
+    title: "Quick ones: per unit, faults and frequency control"
+    description: Easy one-liners from chapters APSC rarely asks. No need to read these chapters before 3 January.
+    questions:
+    - aegcl-2023-43
+    - uto-2025-80
+    - aephe-2024-81
+    - aephe-2024-92
+    - jmapgcl-2023-q63
+    - jephe-2025-73
+    - aephe-2024-99
+    - apdcl-2023-84
+  - code: crash-week-load-dispatch-lines
+    title: "Economic load dispatch and line parameters: past questions to revise"
+    description: Equal incremental cost, loss coefficients, then line inductance and GMD.
+    questions:
+    - aephe-2024-95
+    - forest-2025-61
+    - apgcl-2023-43
+    - gate2005-q61
+    - aephe-2024-94
+    - aephe-2024-91
+    - uto-2025-30
+    - gate2002-q1.15
+    - apgcl-2023-98
+    - aephe-2024-97
+    - forest-2025-52
+    - jmapgcl-2023-70
+  - code: crash-week-quick-2
+    title: "Quick ones: HVDC, AC controllers and current transformers"
+    description: Easy one-liners from chapters APSC rarely asks. No need to read these chapters before 3 January.
+    questions:
+    - jmapgcl-2023-42
+    - uto-2025-38
+    - gate-1998-1-11
+    - aegcl-2023-45
+    - jmapgcl-2023-76
+    - eiped-2024-71
+    - eiped-2024-72
+    - apdcl-2023-26
+    - uto-2025-54
+    - gate-2015-s1-33
+  - code: crash-week-breakers
+    title: "Circuit breakers and fuses: past questions to revise"
+    description: Fuses, MCB, ELCB, isolators, arc and the kinds of circuit breakers.
+    questions:
+    - jephe-2025-74
+    - jmaegcl-2023-q65
+    - uto-2025-47
+    - jmapgcl-2023-65
+    - jephe-2025-78
+    - jmapgcl-2023-32
+    - gate-2003-15
+    - jmapgcl-2023-54
+    - gate1996-q1.35
+    - gate1995-q2.14
+    - forest-2025-60
+    - gate-2006-14
+    - eiped-2024-85
+  - code: crash-week-quick-3
+    title: "Quick ones: flip-flops, coupled coils and two-port networks"
+    description: Easy one-liners from chapters APSC rarely asks. No need to read these chapters before 3 January.
+    questions:
+    - jmaegcl-2023-82
+    - gate-2005-26
+    - gate-2014-s1-21
+    - gate-2001-1-4
+    - uto-2025-16
+    - forest-2025-9
+    - jmapgcl-2023-q11
+    - gate1994-q1.3
+    - gate2001-q1.5
+    - apdcl-2023-41
+  - code: crash-week-cables-lines
+    title: "Cables and overhead lines: past questions to revise"
+    description: Cable insulation and sheaths, conductors, sag, insulators and corona.
+    questions:
+    - uto-2025-33
+    - uto-2025-77
+    - forest-2025-54
+    - jmaegcl-2023-79
+    - apdcl-2023-77
+    - jmapgcl-2023-31
+    - jmapgcl-2023-51
+    - forest-2025-55
+    - eiped-2024-62
+    - jephe-2025-40
+    - uto-2025-69
+  - code: crash-week-quick-4
+    title: "Quick ones: Fourier transform and Maxwell's equations"
+    description: Easy one-liners from chapters APSC rarely asks. No need to read these chapters before 3 January.
+    questions:
+    - aegcl-2023-7
+    - gate-2014-s3-5
+    - jmapgcl-2023-86
+    - gate-2019-6
+    - gate-2022-11
+    - aephe-2024-15
+    - apdcl-2023-50
+    - apdcl-2023-51
