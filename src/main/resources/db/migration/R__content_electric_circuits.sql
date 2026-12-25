@@ -38504,15 +38504,75 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two coils have self-inductances of 9 H and 4 H, and a mutual inductance of 0.15 H. The coefficient of coupling between the coils is', 'Two coils have self-inductances of 9 H and 4 H, and a mutual inductance of 0.15 H. The coefficient of coupling between the coils is
-', '**Idea:** $k = \dfrac{M}{\sqrt{L_1L_2}}$.
+', '**Answer: (D) 0.025.**
 
-**Steps:** $k = \dfrac{0.15}{\sqrt{9 \times 4}} = \dfrac{0.15}{6} = 0.025$ **(D)**.
+### The idea
+Put two coils near each other. Some of the magnetic flux of the first passes through the second. The **coefficient of coupling** $k$ tells which **part** of the flux is shared:
+
+- $k = 0$: the coils do not know of each other.
+- $k = 1$: all the flux is shared (a perfect transformer).
+
+The mutual inductance $M$ can be at most $\sqrt{L_1L_2}$. So $k$ is "what we have" divided by "the most we could have":
+
+```formula
+$$k = \frac{M}{\sqrt{L_1L_2}}$$
+```
+
+### This question, step by step
+1. $L_1L_2 = 9 \times 4 = 36$.
+2. $\sqrt{36} = 6$ H. This is the largest possible $M$.
+3. $k = \dfrac{0.15}{6} = 0.025$. Option **(D)**.
+
+So only 2.5% of the flux is shared. The coils are far apart, or have air between them.
+
+![M is only a small part of the largest possible value](fig:sol-uto-2025-16)
+
+### Why not the others
+- **(C) 0.04** comes near to $\dfrac{0.15}{4} = 0.0375$: only $L_2$ was used.
+- **(A) 0.9** and **(B) 1.0** would be strong coupling. Then $M$ would be about 5.4 to 6 H, but it is only 0.15 H. You can throw them out by looking.
+- $\dfrac{0.15}{36} = 0.0042$ (not an option) forgets the square root.
+
+**Quick sense check:** $k$ must lie between 0 and 1, and $M$ is tiny beside 4 H and 9 H. So $k$ must be tiny.
+
+```remember
+Multiply, take the root, divide: $\sqrt{9 \times 4} = 6$. $k$ has **no unit**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two coils have self-inductances of 9 H and 4 H, and a mutual inductance of 0.15 H. The coefficient of coupling between the coils is'), stem_md = 'Two coils have self-inductances of 9 H and 4 H, and a mutual inductance of 0.15 H. The coefficient of coupling between the coils is
-', solution_md = '**Idea:** $k = \dfrac{M}{\sqrt{L_1L_2}}$.
+', solution_md = '**Answer: (D) 0.025.**
 
-**Steps:** $k = \dfrac{0.15}{\sqrt{9 \times 4}} = \dfrac{0.15}{6} = 0.025$ **(D)**.
+### The idea
+Put two coils near each other. Some of the magnetic flux of the first passes through the second. The **coefficient of coupling** $k$ tells which **part** of the flux is shared:
+
+- $k = 0$: the coils do not know of each other.
+- $k = 1$: all the flux is shared (a perfect transformer).
+
+The mutual inductance $M$ can be at most $\sqrt{L_1L_2}$. So $k$ is "what we have" divided by "the most we could have":
+
+```formula
+$$k = \frac{M}{\sqrt{L_1L_2}}$$
+```
+
+### This question, step by step
+1. $L_1L_2 = 9 \times 4 = 36$.
+2. $\sqrt{36} = 6$ H. This is the largest possible $M$.
+3. $k = \dfrac{0.15}{6} = 0.025$. Option **(D)**.
+
+So only 2.5% of the flux is shared. The coils are far apart, or have air between them.
+
+![M is only a small part of the largest possible value](fig:sol-uto-2025-16)
+
+### Why not the others
+- **(C) 0.04** comes near to $\dfrac{0.15}{4} = 0.0375$: only $L_2$ was used.
+- **(A) 0.9** and **(B) 1.0** would be strong coupling. Then $M$ would be about 5.4 to 6 H, but it is only 0.15 H. You can throw them out by looking.
+- $\dfrac{0.15}{36} = 0.0042$ (not an option) forgets the square root.
+
+**Quick sense check:** $k$ must lie between 0 and 1, and $M$ is tiny beside 4 H and 9 H. So $k$ must be tiny.
+
+```remember
+Multiply, take the root, divide: $\sqrt{9 \times 4} = 6$. $k$ has **no unit**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38523,6 +38583,15 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.04', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.025', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-16', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 135">
+<rect x="40.0" y="35.0" width="360.0" height="27.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<rect x="40.0" y="35.0" width="9.0" height="27.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.7"/>
+<text x="220.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the largest possible M: √(9 × 4) = 6 H</text>
+<line x1="80.0" y1="92.0" x2="54.2" y2="71.0" stroke="#e5484d" stroke-width="2"/><polygon points="48.0,66.0 56.5,68.3 51.9,73.8" fill="#e5484d"/>
+<text x="86.0" y="94.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">real M = 0.15 H</text>
+<text x="220.0" y="121.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">k = 0.15 ÷ 6 = 0.025, only 2.5%</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec9-mutual');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -38538,15 +38607,77 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two coupled coils with $L1 = L2 = 0.6$ H have coupling coefficient of $K = 0.8$. The turn ratio $N1/N2$ is', 'Two coupled coils with $L_1 = L_2 = 0.6$ H have coupling coefficient of $K = 0.8$. The turn ratio $N_1/N_2$ is
-', '**Idea:** on the same magnetic path, $L \propto N^2$, so $\dfrac{N_1}{N_2} = \sqrt{\dfrac{L_1}{L_2}}$. The coupling coefficient does not enter.
+', '**Answer: (C) 1.**
 
-**Steps:** $\sqrt{0.6/0.6} = 1$ **(C)**.
+### The idea
+How does the inductance of a coil depend on its number of turns? Double the turns. Then two things happen:
+
+1. The same current makes **twice** the flux (twice the ampere-turns).
+2. This flux passes through **twice** as many turns.
+
+$2 \times 2 = 4$. So the inductance goes with the **square** of the turns:
+
+```formula
+$$L = \frac{\mu N^2A}{l} \quad\Rightarrow\quad \frac{L_1}{L_2} = \left(\frac{N_1}{N_2}\right)^2$$
+
+$$\frac{N_1}{N_2} = \sqrt{\frac{L_1}{L_2}}$$
+(both coils on the same kind of core)
+```
+
+![Equal inductances on one core mean equal turns](fig:sol-forest-2025-9)
+
+### This question, step by step
+1. $L_1 = L_2 = 0.6$ H.
+2. $\dfrac{N_1}{N_2} = \sqrt{\dfrac{0.6}{0.6}} = \sqrt1 = 1$. Option **(C)**.
+
+### And the 0.8?
+The coupling coefficient $K = 0.8$ is there to confuse you. It tells how much flux the coils **share**. It is needed only for the mutual inductance: $M = 0.8 \times \sqrt{0.6 \times 0.6} = 0.48$ H. It says nothing about the turns.
+
+In an exam not every given number must be used. Ask first which formula belongs to the question, then take only what it needs.
+
+### Why not the others
+- **(A) 4, (B) 2, (D) 0.5** would need different inductances. For example a turn ratio of 2 needs $L_1 = 4L_2$.
+
+```remember
+$L \propto N^2$. Same core, same $L$ → same turns. $K$ is only for $M$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two coupled coils with $L1 = L2 = 0.6$ H have coupling coefficient of $K = 0.8$. The turn ratio $N1/N2$ is'), stem_md = 'Two coupled coils with $L_1 = L_2 = 0.6$ H have coupling coefficient of $K = 0.8$. The turn ratio $N_1/N_2$ is
-', solution_md = '**Idea:** on the same magnetic path, $L \propto N^2$, so $\dfrac{N_1}{N_2} = \sqrt{\dfrac{L_1}{L_2}}$. The coupling coefficient does not enter.
+', solution_md = '**Answer: (C) 1.**
 
-**Steps:** $\sqrt{0.6/0.6} = 1$ **(C)**.
+### The idea
+How does the inductance of a coil depend on its number of turns? Double the turns. Then two things happen:
+
+1. The same current makes **twice** the flux (twice the ampere-turns).
+2. This flux passes through **twice** as many turns.
+
+$2 \times 2 = 4$. So the inductance goes with the **square** of the turns:
+
+```formula
+$$L = \frac{\mu N^2A}{l} \quad\Rightarrow\quad \frac{L_1}{L_2} = \left(\frac{N_1}{N_2}\right)^2$$
+
+$$\frac{N_1}{N_2} = \sqrt{\frac{L_1}{L_2}}$$
+(both coils on the same kind of core)
+```
+
+![Equal inductances on one core mean equal turns](fig:sol-forest-2025-9)
+
+### This question, step by step
+1. $L_1 = L_2 = 0.6$ H.
+2. $\dfrac{N_1}{N_2} = \sqrt{\dfrac{0.6}{0.6}} = \sqrt1 = 1$. Option **(C)**.
+
+### And the 0.8?
+The coupling coefficient $K = 0.8$ is there to confuse you. It tells how much flux the coils **share**. It is needed only for the mutual inductance: $M = 0.8 \times \sqrt{0.6 \times 0.6} = 0.48$ H. It says nothing about the turns.
+
+In an exam not every given number must be used. Ask first which formula belongs to the question, then take only what it needs.
+
+### Why not the others
+- **(A) 4, (B) 2, (D) 0.5** would need different inductances. For example a turn ratio of 2 needs $L_1 = 4L_2$.
+
+```remember
+$L \propto N^2$. Same core, same $L$ → same turns. $K$ is only for $M$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38557,6 +38688,26 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-9', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<rect x="120.0" y="20.0" width="200.0" height="100.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="155" y="48" width="130" height="44" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<line x1="112.0" y1="42.0" x2="163.0" y2="48.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="112.0" y1="54.0" x2="163.0" y2="60.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="112.0" y1="66.0" x2="163.0" y2="72.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="112.0" y1="78.0" x2="163.0" y2="84.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="112.0" y1="90.0" x2="163.0" y2="96.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="277.0" y1="48.0" x2="328.0" y2="42.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="277.0" y1="60.0" x2="328.0" y2="54.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="277.0" y1="72.0" x2="328.0" y2="66.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="277.0" y1="84.0" x2="328.0" y2="78.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="277.0" y1="96.0" x2="328.0" y2="90.0" stroke="#e5484d" stroke-width="3"/>
+<text x="100.0" y="60.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0.6 H</text>
+<text x="100.0" y="80.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">N turns</text>
+<text x="340.0" y="60.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0.6 H</text>
+<text x="340.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">N turns</text>
+<text x="220.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same core, same L, so the same number of turns</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec9-mutual');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -38614,23 +38765,79 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Given two coupled inductors $L1$ and $L2$, their mutual inductance M satisfies', 'Given two coupled inductors $L_1$ and $L_2$, their mutual inductance M satisfies
-', '**Idea:** $M = k\sqrt{L_1L_2}$ with coupling coefficient $0 \le k \le 1$.
+', '**Answer: (D) $M \le \sqrt{L_1L_2}$.**
 
-**Steps:** So **$M \le \sqrt{L_1L_2}$** (equal only for perfect coupling).
+### The idea
+Two coils stand near each other. Current in the first makes a magnetic flux. Some of this flux passes through the second coil, the rest goes past it. The **mutual inductance** $M$ tells how much is caught by the second coil.
 
-**Trap:** M can never exceed the geometric mean (energy would go negative).
+What is the **most** that can be caught? All of it. No coil can catch more flux than there is.
 
-**Also remember:** iron-core transformers: k ≈ 1; air-cored coils: k ≪ 1.
+![Only a part of the flux reaches the second coil](fig:sol-gate-2001-1-4)
+
+### Where the formula comes from
+Let the **coupling coefficient** $k$ be the part of the flux that reaches the other coil. $k = 0$: nothing, $k = 1$: all.
+
+1. Coil 1 with $N_1$ turns makes the flux $\phi$ for each ampere. Its own inductance: $L_1 = N_1\phi$, and $\phi$ goes with $N_1$, so $L_1 \propto N_1^2$. In the same way $L_2 \propto N_2^2$.
+2. Coil 2 catches $k\phi$ with its $N_2$ turns, so $M \propto kN_1N_2$.
+3. $N_1N_2 = \sqrt{N_1^2N_2^2}$. So:
+
+```formula
+$$M = k\sqrt{L_1L_2}, \qquad 0 \le k \le 1$$
+```
+
+Since $k$ is never more than 1, $M$ is never more than $\sqrt{L_1L_2}$. Option **(D)**.
+
+### Why not the others
+Put in two equal coils, $L_1 = L_2 = 1$ H. The most possible is $M = 1$ H.
+- **(A)** gives $\sqrt2 = 1.41$ ✗ too much.
+- **(B)** says $M > 1$ ✗
+- **(C)** says $M > 1$ ✗ It has the right expression with the wrong sign. This is the trap.
+
+**The energy check:** if $M$ were bigger than $\sqrt{L_1L_2}$, the two coils could hold a negative energy for some currents. That would be a free source of energy. Nature does not allow it.
+
+```remember
+$k = \dfrac{M}{\sqrt{L_1L_2}}$, never above 1. Iron-core transformer: near 1. Coils in air: small.
+```
+
+**Asked before (APSC):** AEPHE 2024 Q13, the same question from GATE 2001.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given two coupled inductors $L1$ and $L2$, their mutual inductance M satisfies'), stem_md = 'Given two coupled inductors $L_1$ and $L_2$, their mutual inductance M satisfies
-', solution_md = '**Idea:** $M = k\sqrt{L_1L_2}$ with coupling coefficient $0 \le k \le 1$.
+', solution_md = '**Answer: (D) $M \le \sqrt{L_1L_2}$.**
 
-**Steps:** So **$M \le \sqrt{L_1L_2}$** (equal only for perfect coupling).
+### The idea
+Two coils stand near each other. Current in the first makes a magnetic flux. Some of this flux passes through the second coil, the rest goes past it. The **mutual inductance** $M$ tells how much is caught by the second coil.
 
-**Trap:** M can never exceed the geometric mean (energy would go negative).
+What is the **most** that can be caught? All of it. No coil can catch more flux than there is.
 
-**Also remember:** iron-core transformers: k ≈ 1; air-cored coils: k ≪ 1.
+![Only a part of the flux reaches the second coil](fig:sol-gate-2001-1-4)
+
+### Where the formula comes from
+Let the **coupling coefficient** $k$ be the part of the flux that reaches the other coil. $k = 0$: nothing, $k = 1$: all.
+
+1. Coil 1 with $N_1$ turns makes the flux $\phi$ for each ampere. Its own inductance: $L_1 = N_1\phi$, and $\phi$ goes with $N_1$, so $L_1 \propto N_1^2$. In the same way $L_2 \propto N_2^2$.
+2. Coil 2 catches $k\phi$ with its $N_2$ turns, so $M \propto kN_1N_2$.
+3. $N_1N_2 = \sqrt{N_1^2N_2^2}$. So:
+
+```formula
+$$M = k\sqrt{L_1L_2}, \qquad 0 \le k \le 1$$
+```
+
+Since $k$ is never more than 1, $M$ is never more than $\sqrt{L_1L_2}$. Option **(D)**.
+
+### Why not the others
+Put in two equal coils, $L_1 = L_2 = 1$ H. The most possible is $M = 1$ H.
+- **(A)** gives $\sqrt2 = 1.41$ ✗ too much.
+- **(B)** says $M > 1$ ✗
+- **(C)** says $M > 1$ ✗ It has the right expression with the wrong sign. This is the trap.
+
+**The energy check:** if $M$ were bigger than $\sqrt{L_1L_2}$, the two coils could hold a negative energy for some currents. That would be a free source of energy. Nature does not allow it.
+
+```remember
+$k = \dfrac{M}{\sqrt{L_1L_2}}$, never above 1. Iron-core transformer: near 1. Coils in air: small.
+```
+
+**Asked before (APSC):** AEPHE 2024 Q13, the same question from GATE 2001.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38642,6 +38849,19 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$M > \sqrt{L_1L_2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$M \le \sqrt{L_1L_2}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2001-1-4', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 175">
+<path d="M 110.0 40.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<path d="M 290.0 40.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 a 8.0 8.0 0 0 1 0 16.0 " stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="80.0" y="80.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">L₁</text>
+<text x="330.0" y="80.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">L₂</text>
+<path d="M120 55 C180 30 220 30 282 55" fill="none" stroke="#1f9d55" stroke-width="2.4"/>
+<path d="M120 75 C180 50 220 50 282 75" fill="none" stroke="#1f9d55" stroke-width="2.4"/>
+<path d="M120 95 C165 97 185 113 150 123 C130 125 122 115 122 109" fill="none" stroke="#8a8f98" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="200.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">shared: part k</text>
+<text x="205.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">goes past</text>
+<text x="220.0" y="160.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">nobody can catch more flux than there is</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec9-mutual');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -38745,23 +38965,79 @@ excited with a sine wave voltage of angular frequency of 5000 rad/s.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A two-port network is not reciprocal if', 'A two-port network is **not** reciprocal if
-', '**Idea:** the reciprocity conditions are $Z_{12} = Z_{21}$, $Y_{12} = Y_{21}$, $AD - BC = 1$, $h_{12} = -h_{21}$ and $g_{12} = -g_{21}$.
+', '**Answer: (D) $h_{12} + h_{21} = 1$.**
 
-**Steps:**
-- (A) $BC - AD = -1$ is $AD - BC = 1$: reciprocal.
-- (B) $g_{12} + g_{21} = 0$ is $g_{12} = -g_{21}$: reciprocal.
-- (C) $Z_{12} = Z_{21}$: reciprocal.
-- (D) needs $h_{12} + h_{21} = 0$; with the sum equal to 1 the network is **not** reciprocal **(D)**.
+### The idea
+**Reciprocal** means: it works the same in both directions. Put a source at the left end and an ammeter at the right end, and note the current. Now exchange the two. If the ammeter shows the same, the network is reciprocal.
+
+Every network made only of $R$, $L$, $C$ and transformers is reciprocal. A network with a transistor or a controlled source normally is not: an amplifier works only one way.
+
+![Source and meter change places, the reading stays](fig:sol-jmapgcl-2023-q11)
+
+### The condition in each set of parameters
+A two-port can be described by several sets of four numbers. Reciprocity looks different in each:
+
+```formula
+$Z_{12} = Z_{21}$ and $Y_{12} = Y_{21}$ (equal)
+
+$h_{12} = -h_{21}$ and $g_{12} = -g_{21}$ (**opposite**)
+
+$AD - BC = 1$
+```
+
+**Why the minus in $h$ and $g$?** These sets mix a voltage and a current. $h_{12}$ is a voltage ratio, $h_{21}$ a current ratio. The current $I_2$ is counted **into** the port, but in the test it flows out. That brings the minus sign.
+
+### This question: test each option
+We look for the one that is **not** reciprocal.
+- **(A)** $BC - AD = -1$. Multiply by $-1$: $AD - BC = 1$ → reciprocal.
+- **(B)** $g_{12} + g_{21} = 0$ → $g_{12} = -g_{21}$ → reciprocal.
+- **(C)** $Z_{12} = Z_{21}$ → reciprocal.
+- **(D)** $h_{12} + h_{21} = 1$. For reciprocity the sum must be **0**, not 1 → **not** reciprocal ✓
+
+### Why not the others
+**(A)** is the trap: the signs look strange, but it is only the usual rule turned round. And read the word "**not**" in the question.
+
+```remember
+$Z$, $Y$: equal. $h$, $g$: sum is **0**. $ABCD$: determinant is **1**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-q11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A two-port network is not reciprocal if'), stem_md = 'A two-port network is **not** reciprocal if
-', solution_md = '**Idea:** the reciprocity conditions are $Z_{12} = Z_{21}$, $Y_{12} = Y_{21}$, $AD - BC = 1$, $h_{12} = -h_{21}$ and $g_{12} = -g_{21}$.
+', solution_md = '**Answer: (D) $h_{12} + h_{21} = 1$.**
 
-**Steps:**
-- (A) $BC - AD = -1$ is $AD - BC = 1$: reciprocal.
-- (B) $g_{12} + g_{21} = 0$ is $g_{12} = -g_{21}$: reciprocal.
-- (C) $Z_{12} = Z_{21}$: reciprocal.
-- (D) needs $h_{12} + h_{21} = 0$; with the sum equal to 1 the network is **not** reciprocal **(D)**.
+### The idea
+**Reciprocal** means: it works the same in both directions. Put a source at the left end and an ammeter at the right end, and note the current. Now exchange the two. If the ammeter shows the same, the network is reciprocal.
+
+Every network made only of $R$, $L$, $C$ and transformers is reciprocal. A network with a transistor or a controlled source normally is not: an amplifier works only one way.
+
+![Source and meter change places, the reading stays](fig:sol-jmapgcl-2023-q11)
+
+### The condition in each set of parameters
+A two-port can be described by several sets of four numbers. Reciprocity looks different in each:
+
+```formula
+$Z_{12} = Z_{21}$ and $Y_{12} = Y_{21}$ (equal)
+
+$h_{12} = -h_{21}$ and $g_{12} = -g_{21}$ (**opposite**)
+
+$AD - BC = 1$
+```
+
+**Why the minus in $h$ and $g$?** These sets mix a voltage and a current. $h_{12}$ is a voltage ratio, $h_{21}$ a current ratio. The current $I_2$ is counted **into** the port, but in the test it flows out. That brings the minus sign.
+
+### This question: test each option
+We look for the one that is **not** reciprocal.
+- **(A)** $BC - AD = -1$. Multiply by $-1$: $AD - BC = 1$ → reciprocal.
+- **(B)** $g_{12} + g_{21} = 0$ → $g_{12} = -g_{21}$ → reciprocal.
+- **(C)** $Z_{12} = Z_{21}$ → reciprocal.
+- **(D)** $h_{12} + h_{21} = 1$. For reciprocity the sum must be **0**, not 1 → **not** reciprocal ✓
+
+### Why not the others
+**(A)** is the trap: the signs look strange, but it is only the usual rule turned round. And read the word "**not**" in the question.
+
+```remember
+$Z$, $Y$: equal. $h$, $g$: sum is **0**. $ABCD$: determinant is **1**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-q11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38772,6 +39048,26 @@ excited with a sine wave voltage of angular frequency of 5000 rad/s.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$Z_{12} = Z_{21}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$h_{12} + h_{21} = 1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-q11', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<rect x="150.0" y="10.0" width="140.0" height="50.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="220.0" y="35.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two-port</text>
+<line x1="98.0" y1="35.0" x2="150.0" y2="35.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="35.0" x2="342.0" y2="35.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="80.0" cy="35.0" r="18.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="80.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">10 V</text>
+<circle cx="360.0" cy="35.0" r="18.0" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="360.0" y="35.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2 A</text>
+<rect x="150.0" y="85.0" width="140.0" height="50.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="220.0" y="110.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two-port</text>
+<line x1="98.0" y1="110.0" x2="150.0" y2="110.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="110.0" x2="342.0" y2="110.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="80.0" cy="110.0" r="18.0" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.2"/>
+<text x="80.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2 A</text>
+<circle cx="360.0" cy="110.0" r="18.0" stroke="#2f6bff" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="360.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">10 V</text>
+<text x="220.0" y="165.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">same reading from both sides: reciprocal</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec10-parameters');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -38787,23 +39083,89 @@ excited with a sine wave voltage of angular frequency of 5000 rad/s.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point...', 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point impedance $Z_{11}$ (looking from the input) and the transfer impedance $Z_{12}$ are
-', '**Idea:** Z-parameters are open-circuit parameters.
+', '**Answer: (C) 60 Ω, 50 Ω.**
 
-**Steps:** Output open: input sees $10 + 50 = 60$ Ω = $Z_{11}$. Voltage across the output (open) = drop on the shunt 50 Ω → $Z_{21} = Z_{12} = $ **50 Ω**.
+### The idea
+A **two-port** is a box with an input pair and an output pair of terminals. The **Z-parameters** tell the voltages if we know the currents:
 
-**Trap:** Adding the output arm (55 Ω) — no current flows in it when the output is open.
+$$V_1 = Z_{11}I_1 + Z_{12}I_2,$$
 
-**Also remember:** for a T: $Z_{11} = Z_a + Z_c$, $Z_{22} = Z_b + Z_c$, $Z_{12} = Z_c$.
+$$V_2 = Z_{21}I_1 + Z_{22}I_2$$
+
+To find them, leave one side **open** (current 0) and look:
+
+- $Z_{11}$: output open. What resistance does the input see?
+- $Z_{21}$: output open. How much voltage appears at the output for each ampere at the input?
+
+![Output open: no current in the 5 Ω arm](fig:sol-apdcl-2023-41)
+
+### This question, step by step
+Send 1 A into the input, with the output open.
+
+1. The 1 A flows through the 10 Ω arm, then down through the 50 Ω arm. The 5 Ω arm goes to an open end, so **no** current flows there.
+2. Input voltage: $1 \times (10 + 50) = 60$ V. So $Z_{11} = 60$ Ω.
+3. Output voltage: no current in the 5 Ω, so no drop there. The output shows just the voltage of the 50 Ω arm: $1 \times 50 = 50$ V. So $Z_{21} = 50$ Ω.
+4. The network has only resistors, so it is reciprocal: $Z_{12} = Z_{21} = 50$ Ω.
+
+Option **(C)**.
+
+```formula
+T-network: $\quad Z_{11} = Z_a + Z_c, \quad Z_{22} = Z_b + Z_c$
+
+$$Z_{12} = Z_{21} = Z_c \text{ (the shunt arm)}$$
+```
+
+### Why not the others
+- **(D) 60, 55:** the 5 Ω was added to the 50 Ω. But no current flows in it, so it has no voltage. And 55 Ω is $Z_{22}$. This is the main trap.
+- **(A) 10, 5** are only the series arms.
+- **(B) 60, 15:** $15 = 10 + 5$ has no meaning here.
+
+```remember
+T-network: the **middle leg** is the transfer impedance. Open end → no current → no drop.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point...'), stem_md = 'A T-network has a 10 Ω resistor in the input series arm, a 50 Ω resistor in the shunt arm and a 5 Ω resistor in the output series arm. The driving point impedance $Z_{11}$ (looking from the input) and the transfer impedance $Z_{12}$ are
-', solution_md = '**Idea:** Z-parameters are open-circuit parameters.
+', solution_md = '**Answer: (C) 60 Ω, 50 Ω.**
 
-**Steps:** Output open: input sees $10 + 50 = 60$ Ω = $Z_{11}$. Voltage across the output (open) = drop on the shunt 50 Ω → $Z_{21} = Z_{12} = $ **50 Ω**.
+### The idea
+A **two-port** is a box with an input pair and an output pair of terminals. The **Z-parameters** tell the voltages if we know the currents:
 
-**Trap:** Adding the output arm (55 Ω) — no current flows in it when the output is open.
+$$V_1 = Z_{11}I_1 + Z_{12}I_2,$$
 
-**Also remember:** for a T: $Z_{11} = Z_a + Z_c$, $Z_{22} = Z_b + Z_c$, $Z_{12} = Z_c$.
+$$V_2 = Z_{21}I_1 + Z_{22}I_2$$
+
+To find them, leave one side **open** (current 0) and look:
+
+- $Z_{11}$: output open. What resistance does the input see?
+- $Z_{21}$: output open. How much voltage appears at the output for each ampere at the input?
+
+![Output open: no current in the 5 Ω arm](fig:sol-apdcl-2023-41)
+
+### This question, step by step
+Send 1 A into the input, with the output open.
+
+1. The 1 A flows through the 10 Ω arm, then down through the 50 Ω arm. The 5 Ω arm goes to an open end, so **no** current flows there.
+2. Input voltage: $1 \times (10 + 50) = 60$ V. So $Z_{11} = 60$ Ω.
+3. Output voltage: no current in the 5 Ω, so no drop there. The output shows just the voltage of the 50 Ω arm: $1 \times 50 = 50$ V. So $Z_{21} = 50$ Ω.
+4. The network has only resistors, so it is reciprocal: $Z_{12} = Z_{21} = 50$ Ω.
+
+Option **(C)**.
+
+```formula
+T-network: $\quad Z_{11} = Z_a + Z_c, \quad Z_{22} = Z_b + Z_c$
+
+$$Z_{12} = Z_{21} = Z_c \text{ (the shunt arm)}$$
+```
+
+### Why not the others
+- **(D) 60, 55:** the 5 Ω was added to the 50 Ω. But no current flows in it, so it has no voltage. And 55 Ω is $Z_{22}$. This is the main trap.
+- **(A) 10, 5** are only the series arms.
+- **(B) 60, 15:** $15 = 10 + 5$ has no meaning here.
+
+```remember
+T-network: the **middle leg** is the transfer impedance. Open end → no current → no drop.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '41', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -38814,6 +39176,34 @@ excited with a sine wave voltage of angular frequency of 5000 rad/s.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '60 Ω, 50 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '60 Ω, 55 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-41', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<circle cx="30.0" cy="50.0" r="4" fill="currentColor"/>
+<line x1="30.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<polyline points="80.0,50.0 85.8,56.0 91.7,44.0 97.5,56.0 103.3,44.0 109.2,56.0 115.0,44.0 120.8,56.0 126.7,44.0 132.5,56.0 138.3,44.0 144.2,56.0 150.0,50.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="115.0" y="28.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">10 Ω</text>
+<line x1="150.0" y1="50.0" x2="260.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="205.0" cy="50.0" r="4" fill="currentColor"/>
+<polyline points="205.0,65.0 211.0,70.0 199.0,75.0 211.0,80.0 199.0,85.0 211.0,90.0 199.0,95.0 211.0,100.0 199.0,105.0 211.0,110.0 199.0,115.0 211.0,120.0 205.0,125.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="205.0" y1="50.0" x2="205.0" y2="65.0" stroke="currentColor" stroke-width="2"/>
+<line x1="205.0" y1="125.0" x2="205.0" y2="145.0" stroke="currentColor" stroke-width="2"/>
+<text x="222.0" y="88.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">50 Ω</text>
+<text x="222.0" y="106.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">50 V</text>
+<polyline points="260.0,50.0 265.8,56.0 271.7,44.0 277.5,56.0 283.3,44.0 289.2,56.0 295.0,44.0 300.8,56.0 306.7,44.0 312.5,56.0 318.3,44.0 324.2,56.0 330.0,50.0" fill="none" stroke="#8a8f98" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="295.0" y="28.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">5 Ω</text>
+<text x="295.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">no current</text>
+<line x1="330.0" y1="50.0" x2="380.0" y2="50.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="385.0" cy="50.0" r="4.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<line x1="30.0" y1="145.0" x2="380.0" y2="145.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="30.0" cy="145.0" r="4" fill="currentColor"/>
+<circle cx="385.0" cy="145.0" r="4.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<line x1="38.0" y1="50.0" x2="59.0" y2="50.0" stroke="#1f9d55" stroke-width="2.8"/><polygon points="68.0,50.0 59.0,54.0 59.0,46.0" fill="#1f9d55"/>
+<text x="50.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1 A</text>
+<text x="30.0" y="98.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">60 V</text>
+<text x="395.0" y="98.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">50 V</text>
+<text x="395.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">open</text>
+<text x="210.0" y="176.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">input sees 60 Ω, output shows 50 V for 1 A</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec10-parameters');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';

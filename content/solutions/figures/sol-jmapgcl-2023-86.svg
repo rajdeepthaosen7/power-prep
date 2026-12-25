@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 180">
+<circle cx="30.0" cy="45.0" r="4" fill="currentColor"/>
+<line x1="30.0" y1="45.0" x2="95.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 95.0 45.0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 a 8.0 8.0 0 0 1 16.0 0 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="135.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">L: blocks the fast</text>
+<line x1="175.0" y1="45.0" x2="400.0" y2="45.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="240.0" cy="45.0" r="4" fill="currentColor"/>
+<line x1="240.0" y1="45.0" x2="240.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="222.0" y1="80.0" x2="258.0" y2="80.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="222.0" y1="90.0" x2="258.0" y2="90.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="240.0" y1="90.0" x2="240.0" y2="125.0" stroke="currentColor" stroke-width="2"/>
+<text x="268.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">C: leads the fast to ground</text>
+<line x1="30.0" y1="125.0" x2="400.0" y2="125.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="30.0" cy="125.0" r="4" fill="currentColor"/>
+<circle cx="400.0" cy="45.0" r="4" fill="currentColor"/>
+<circle cx="400.0" cy="125.0" r="4" fill="currentColor"/>
+<line x1="320.0" y1="45.0" x2="361.0" y2="45.0" stroke="#1f9d55" stroke-width="2.8"/><polygon points="370.0,45.0 361.0,49.0 361.0,41.0" fill="#1f9d55"/>
+<text x="345.0" y="27.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">slow passes</text>
+<text x="30.0" y="85.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">in</text>
+<text x="405.0" y="108.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">out</text>
+<text x="220.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 Hz: L is a wire, C is a gap, everything passes</text>
+</svg>

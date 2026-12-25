@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<circle cx="50.0" cy="85.0" r="22.0" stroke="currentColor" stroke-width="2" fill="none"/>
+<text x="50.0" y="85.0" font-size="22" text-anchor="middle" dominant-baseline="middle" fill="currentColor">~</text>
+<line x1="50.0" y1="63.0" x2="50.0" y2="35.0" stroke="currentColor" stroke-width="4"/>
+<line x1="50.0" y1="35.0" x2="150.0" y2="35.0" stroke="currentColor" stroke-width="4"/>
+<line x1="150.0" y1="35.0" x2="235.0" y2="35.0" stroke="#e5484d" stroke-width="1.8"/>
+<circle cx="150.0" cy="35.0" r="5" fill="currentColor"/>
+<circle cx="235.0" cy="35.0" r="5" fill="currentColor"/>
+<line x1="235.0" y1="35.0" x2="370.0" y2="35.0" stroke="currentColor" stroke-width="4"/>
+<line x1="370.0" y1="35.0" x2="370.0" y2="65.0" stroke="currentColor" stroke-width="4"/>
+<rect x="340.0" y="65.0" width="60.0" height="40.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="370.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">motor</text>
+<line x1="370.0" y1="105.0" x2="370.0" y2="135.0" stroke="currentColor" stroke-width="4"/>
+<line x1="370.0" y1="135.0" x2="50.0" y2="135.0" stroke="currentColor" stroke-width="4"/>
+<line x1="50.0" y1="135.0" x2="50.0" y2="107.0" stroke="currentColor" stroke-width="4"/>
+<text x="192.0" y="17.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">fuse: thin, more R</text>
+<text x="192.0" y="57.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">heat = I²R, melts first</text>
+<text x="200.0" y="88.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the same current flows everywhere</text>
+<text x="200.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">thick copper stays cool</text>
+</svg>

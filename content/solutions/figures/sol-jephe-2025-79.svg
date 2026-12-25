@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 220">
+<rect x="15.0" y="80.0" width="125.0" height="105.0" rx="0" stroke="currentColor" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.12"/>
+<text x="77.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tank with oil</text>
+<text x="77.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">and windings</text>
+<line x1="140.0" y1="100.0" x2="185.0" y2="88.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="140.0" y1="116.0" x2="185.0" y2="104.0" stroke="currentColor" stroke-width="2.4"/>
+<rect x="185.0" y="55.0" width="70.0" height="70.0" rx="4" stroke="#d9822b" stroke-width="2.4" fill="#d9822b" fill-opacity="0.12"/>
+<text x="220.0" y="40.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Buchholz relay</text>
+<circle cx="208.0" cy="75.0" r="8.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.5"/>
+<line x1="216.0" y1="75.0" x2="240.0" y2="75.0" stroke="#e5484d" stroke-width="2"/>
+<rect x="226.0" y="95.0" width="8.0" height="27.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.5"/>
+<line x1="255.0" y1="84.0" x2="305.0" y2="70.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="255.0" y1="100.0" x2="305.0" y2="86.0" stroke="currentColor" stroke-width="2.4"/>
+<rect x="305.0" y="40.0" width="120.0" height="55.0" rx="20" stroke="currentColor" stroke-width="2.2" fill="#2f6bff" fill-opacity="0.12"/>
+<text x="365.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">conservator</text>
+<circle cx="90.0" cy="128.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="105.0" cy="116.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="122.0" cy="106.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="160.0" cy="101.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="178.0" cy="96.0" r="3.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<text x="262.0" y="142.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">gas rises: ALARM</text>
+<text x="262.0" y="164.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">oil rushes: TRIP</text>
+<text x="220.0" y="208.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gas or oil must pass through the relay on its way up</text>
+</svg>

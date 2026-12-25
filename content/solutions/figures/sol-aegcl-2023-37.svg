@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 215">
+<line x1="30.0" y1="170.0" x2="217.0" y2="170.0" stroke="currentColor" stroke-width="1.6"/><polygon points="225.0,170.0 217.0,173.6 217.0,166.4" fill="currentColor"/>
+<line x1="90.0" y1="195.0" x2="90.0" y2="16.0" stroke="currentColor" stroke-width="1.6"/><polygon points="90.0,8.0 93.6,16.0 86.4,16.0" fill="currentColor"/>
+<text x="232.0" y="170.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R</text>
+<text x="76.0" y="14.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<circle cx="109.8" cy="96.6" r="76.0" stroke="#2f6bff" stroke-width="2.4" fill="#2f6bff" fill-opacity="0.08"/>
+<circle cx="104.3" cy="116.9" r="55.0" stroke="#d9822b" stroke-width="2.4" fill="#d9822b" fill-opacity="0.08"/>
+<circle cx="99.6" cy="134.3" r="37.0" stroke="#e5484d" stroke-width="2.4" fill="#e5484d" fill-opacity="0.08"/>
+<line x1="90.0" y1="170.0" x2="113.0" y2="84.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="90.0" cy="170.0" r="5" fill="currentColor"/>
+<text x="240.0" y="45.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">zone 3: back-up, slow</text>
+<text x="240.0" y="75.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">zone 2: 120%, delayed</text>
+<text x="240.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">zone 1: 80 to 90%, at once</text>
+<text x="240.0" y="135.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">black: the line itself</text>
+<text x="220.0" y="206.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">all circles start at the relay and look forward only</text>
+</svg>

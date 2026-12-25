@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<line x1="40.0" y1="40.0" x2="400.0" y2="40.0" stroke="currentColor" stroke-width="3"/>
+<line x1="120.0" y1="40.0" x2="120.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="106.0" y1="80.0" x2="134.0" y2="80.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="106.0" y1="88.0" x2="134.0" y2="88.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="120.0" y1="88.0" x2="120.0" y2="122.0" stroke="currentColor" stroke-width="2"/>
+<line x1="120.0" y1="122.0" x2="120.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="110.0" y1="128.0" x2="130.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="114.0" y1="132.0" x2="126.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/><line x1="118.0" y1="136.0" x2="122.0" y2="136.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="144.0" y="85.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2000 Ω</text>
+<text x="120.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 km</text>
+<line x1="290.0" y1="40.0" x2="290.0" y2="80.0" stroke="currentColor" stroke-width="2"/>
+<line x1="276.0" y1="80.0" x2="304.0" y2="80.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="276.0" y1="88.0" x2="304.0" y2="88.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="290.0" y1="88.0" x2="290.0" y2="122.0" stroke="currentColor" stroke-width="2"/>
+<line x1="290.0" y1="122.0" x2="290.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="280.0" y1="128.0" x2="300.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="284.0" y1="132.0" x2="296.0" y2="132.0" stroke="currentColor" stroke-width="1.6"/><line x1="288.0" y1="136.0" x2="292.0" y2="136.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="314.0" y="85.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2000 Ω</text>
+<text x="290.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100 km</text>
+<text x="220.0" y="172.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">2000 Ω and 2000 Ω in parallel = 1000 Ω</text>
+</svg>

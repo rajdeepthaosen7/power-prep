@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<text x="75.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">air</text>
+<polyline points="59.0,40.0 67.0,62.0 83.0,62.0 91.0,40.0 59.0,40.0" fill="none" stroke="#8a8f98" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="60.0,46.0 67.0,62.0 83.0,62.0 90.0,46.0" stroke="none" stroke-width="0" fill="#8a8f98" fill-opacity="0.35"/>
+<text x="75.0" y="78.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">weight 29</text>
+<text x="210.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">SF₆</text>
+<polyline points="170.0,40.0 178.0,102.0 242.0,102.0 250.0,40.0 170.0,40.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="171.0,46.0 178.0,102.0 242.0,102.0 249.0,46.0" stroke="none" stroke-width="0" fill="#2f6bff" fill-opacity="0.35"/>
+<text x="210.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">weight 146</text>
+<line x1="290.0" y1="60.0" x2="401.0" y2="60.0" stroke="#1f9d55" stroke-width="3"/><polygon points="410.0,60.0 401.0,64.0 401.0,56.0" fill="#1f9d55"/>
+<line x1="290.0" y1="80.0" x2="401.0" y2="80.0" stroke="#1f9d55" stroke-width="3"/><polygon points="410.0,80.0 401.0,84.0 401.0,76.0" fill="#1f9d55"/>
+<text x="350.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">flows easily</text>
+<text x="350.0" y="102.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">low viscosity</text>
+<text x="220.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">big bucket and quick hands: much heat goes away</text>
+</svg>

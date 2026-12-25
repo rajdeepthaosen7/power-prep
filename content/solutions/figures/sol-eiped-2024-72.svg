@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 155">
+<line x1="30.0" y1="90.0" x2="416.0" y2="90.0" stroke="currentColor" stroke-width="1.8"/><polygon points="425.0,90.0 416.0,94.0 416.0,86.0" fill="currentColor"/>
+<line x1="30.0" y1="87.0" x2="30.0" y2="93.0" stroke="currentColor" stroke-width="1.2"/><text x="30.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="149.0" y1="87.0" x2="149.0" y2="93.0" stroke="currentColor" stroke-width="1.2"/><text x="149.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">17</text>
+<line x1="380.0" y1="87.0" x2="380.0" y2="93.0" stroke="currentColor" stroke-width="1.2"/><text x="380.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50</text>
+<text x="405.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Hz</text>
+<rect x="30.0" y="25.0" width="119.0" height="30.0" rx="4" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.35"/>
+<text x="90.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">cycloconverter</text>
+<rect x="100.0" y="60.0" width="300.0" height="24.0" rx="4" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="260.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">inverters with a DC stage</text>
+<text x="158.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">slow, huge, both directions</text>
+<text x="220.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">output frequency from a 50 Hz supply</text>
+</svg>

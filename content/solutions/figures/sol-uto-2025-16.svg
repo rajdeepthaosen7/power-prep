@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 135">
+<rect x="40.0" y="35.0" width="360.0" height="27.0" rx="0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<rect x="40.0" y="35.0" width="9.0" height="27.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.7"/>
+<text x="220.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the largest possible M: √(9 × 4) = 6 H</text>
+<line x1="80.0" y1="92.0" x2="54.2" y2="71.0" stroke="#e5484d" stroke-width="2"/><polygon points="48.0,66.0 56.5,68.3 51.9,73.8" fill="#e5484d"/>
+<text x="86.0" y="94.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">real M = 0.15 H</text>
+<text x="220.0" y="121.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">k = 0.15 ÷ 6 = 0.025, only 2.5%</text>
+</svg>

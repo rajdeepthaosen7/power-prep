@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<rect x="120.0" y="20.0" width="200.0" height="100.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.25"/>
+<rect x="155" y="48" width="130" height="44" fill="none" stroke="#8a8f98" stroke-width="1.6"/>
+<line x1="112.0" y1="42.0" x2="163.0" y2="48.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="112.0" y1="54.0" x2="163.0" y2="60.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="112.0" y1="66.0" x2="163.0" y2="72.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="112.0" y1="78.0" x2="163.0" y2="84.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="112.0" y1="90.0" x2="163.0" y2="96.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="277.0" y1="48.0" x2="328.0" y2="42.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="277.0" y1="60.0" x2="328.0" y2="54.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="277.0" y1="72.0" x2="328.0" y2="66.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="277.0" y1="84.0" x2="328.0" y2="78.0" stroke="#e5484d" stroke-width="3"/>
+<line x1="277.0" y1="96.0" x2="328.0" y2="90.0" stroke="#e5484d" stroke-width="3"/>
+<text x="100.0" y="60.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0.6 H</text>
+<text x="100.0" y="80.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">N turns</text>
+<text x="340.0" y="60.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0.6 H</text>
+<text x="340.0" y="80.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">N turns</text>
+<text x="220.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">same core, same L, so the same number of turns</text>
+</svg>

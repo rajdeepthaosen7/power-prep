@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<rect x="45.0" y="55.0" width="55.0" height="90.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.3"/>
+<text x="72.5" y="43.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">₹ 30</text>
+<text x="72.5" y="159.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit 1</text>
+<rect x="120.0" y="85.0" width="55.0" height="60.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="147.5" y="73.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">₹ 20</text>
+<text x="147.5" y="159.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit 2</text>
+<text x="110.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">price of the next MW</text>
+<line x1="195.0" y1="100.0" x2="236.0" y2="100.0" stroke="#8a8f98" stroke-width="2.6"/><polygon points="245.0,100.0 236.0,104.0 236.0,96.0" fill="#8a8f98"/>
+<text x="220.0" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">move 1 MW</text>
+<text x="220.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">again, again</text>
+<rect x="270.0" y="70.0" width="55.0" height="75.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="297.5" y="58.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">₹ 25</text>
+<text x="297.5" y="159.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit 1</text>
+<rect x="345.0" y="70.0" width="55.0" height="75.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.3"/>
+<text x="372.5" y="58.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">₹ 25</text>
+<text x="372.5" y="159.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unit 2</text>
+<text x="335.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">equal: nothing more to save</text>
+<text x="220.0" y="188.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">stop when both prices are the same</text>
+</svg>

@@ -17194,27 +17194,75 @@ CT secondary: **never open** (high voltage). PT secondary: **never shorted** (hi
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The primary mmf is least affected by the secondary terminal conditions in a', 'The primary mmf is least affected by the secondary terminal conditions in a
-', '**Idea:** A CT primary is in **series** with the line; its current is fixed by the line load, not by the CT secondary.
+', '**Answer: (C) current transformer.**
 
-**Steps:** So the primary mmf ($N_1I_1$) is set by the line → **current transformer**. In the others, secondary load changes the primary current.
+### The idea
+**mmf** is the "magnetizing push" of a coil: turns × current, $N_1I_1$. The question asks: in which transformer does the primary current **not care** what is connected to the secondary?
 
-**Trap:** In a PT (like a power transformer) the primary current follows the secondary burden.
+Look at how the primary is connected.
 
-**Also remember:** that is why a CT secondary must never be opened.
+**Power, distribution and potential transformers:** the primary stands **across** the supply (in parallel). The supply fixes the **voltage**. The current is free. If you load the secondary more, the primary takes more current. So $N_1I_1$ follows the secondary.
 
-**Asked before (APSC):** GATE 1997 Q1.8 (CT primary current is dictated by the load current)
+**Current transformer:** the primary is **in series** with the line. The line current is fixed by the big load far away, say a factory with 400 A. The tiny CT cannot change it. Connect a meter or not, 400 A flows. So $N_1I_1$ is fixed **from outside**.
+
+![Across the supply, or in series with the line](fig:sol-gate-2015-s1-33)
+
+It is like water. A tap across the main pipe: you decide how much flows. A small wheel inside the main pipe: the pipe decides, the wheel only turns.
+
+```formula
+Primary **across** the supply → voltage fixed, current follows the secondary
+
+Primary **in series** → **current fixed** by the line
+```
+
+So option **(C)**.
+
+### What follows from this: never open a CT
+Normally the secondary''s mmf $N_2I_2$ cancels almost all of $N_1I_1$. If the secondary is opened, $I_2 = 0$, but $N_1I_1$ **stays**. Now all of it magnetizes the core. The flux shoots up, and a voltage of thousands of volts appears at the open ends. It can kill, and the core is damaged.
+
+### Why not the others
+- **(B) potential transformer:** also an instrument transformer, so it is the trap. But it is connected **across** the lines, like a small power transformer.
+- **(A), (D):** ordinary transformers.
+
+```remember
+CT: in **series**, current forced. Open secondary = danger. PT: in **parallel**, voltage forced. Shorted secondary = danger.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The primary mmf is least affected by the secondary terminal conditions in a'), stem_md = 'The primary mmf is least affected by the secondary terminal conditions in a
-', solution_md = '**Idea:** A CT primary is in **series** with the line; its current is fixed by the line load, not by the CT secondary.
+', solution_md = '**Answer: (C) current transformer.**
 
-**Steps:** So the primary mmf ($N_1I_1$) is set by the line → **current transformer**. In the others, secondary load changes the primary current.
+### The idea
+**mmf** is the "magnetizing push" of a coil: turns × current, $N_1I_1$. The question asks: in which transformer does the primary current **not care** what is connected to the secondary?
 
-**Trap:** In a PT (like a power transformer) the primary current follows the secondary burden.
+Look at how the primary is connected.
 
-**Also remember:** that is why a CT secondary must never be opened.
+**Power, distribution and potential transformers:** the primary stands **across** the supply (in parallel). The supply fixes the **voltage**. The current is free. If you load the secondary more, the primary takes more current. So $N_1I_1$ follows the secondary.
 
-**Asked before (APSC):** GATE 1997 Q1.8 (CT primary current is dictated by the load current)
+**Current transformer:** the primary is **in series** with the line. The line current is fixed by the big load far away, say a factory with 400 A. The tiny CT cannot change it. Connect a meter or not, 400 A flows. So $N_1I_1$ is fixed **from outside**.
+
+![Across the supply, or in series with the line](fig:sol-gate-2015-s1-33)
+
+It is like water. A tap across the main pipe: you decide how much flows. A small wheel inside the main pipe: the pipe decides, the wheel only turns.
+
+```formula
+Primary **across** the supply → voltage fixed, current follows the secondary
+
+Primary **in series** → **current fixed** by the line
+```
+
+So option **(C)**.
+
+### What follows from this: never open a CT
+Normally the secondary''s mmf $N_2I_2$ cancels almost all of $N_1I_1$. If the secondary is opened, $I_2 = 0$, but $N_1I_1$ **stays**. Now all of it magnetizes the core. The flux shoots up, and a voltage of thousands of volts appears at the open ends. It can kill, and the core is damaged.
+
+### Why not the others
+- **(B) potential transformer:** also an instrument transformer, so it is the trap. But it is connected **across** the lines, like a small power transformer.
+- **(A), (D):** ordinary transformers.
+
+```remember
+CT: in **series**, current forced. Open secondary = danger. PT: in **parallel**, voltage forced. Shorted secondary = danger.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17225,6 +17273,29 @@ CT secondary: **never open** (high voltage). PT secondary: **never shorted** (hi
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'current transformer', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'distribution transformer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2015-s1-33', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<text x="110.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">potential transformer</text>
+<line x1="20.0" y1="40.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="3"/>
+<line x1="20.0" y1="130.0" x2="200.0" y2="130.0" stroke="currentColor" stroke-width="3"/>
+<line x1="110.0" y1="40.0" x2="110.0" y2="58.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 110.0 58.0 a 6.8 6.8 0 0 1 0 13.5 a 6.8 6.8 0 0 1 0 13.5 a 6.8 6.8 0 0 1 0 13.5 a 6.8 6.8 0 0 1 0 13.5 " stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="110.0" y1="112.0" x2="110.0" y2="130.0" stroke="currentColor" stroke-width="2"/>
+<text x="140.0" y="85.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">across</text>
+<text x="110.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">voltage is fixed,</text>
+<text x="110.0" y="169.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current is free</text>
+<text x="330.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">current transformer</text>
+<line x1="240.0" y1="60.0" x2="290.0" y2="60.0" stroke="currentColor" stroke-width="3"/>
+<path d="M 290.0 60.0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 a 7.5 7.5 0 0 1 15.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="350.0" y1="60.0" x2="395.0" y2="60.0" stroke="currentColor" stroke-width="3"/>
+<rect x="395.0" y="42.0" width="40.0" height="36.0" rx="4" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.3"/>
+<text x="415.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">400 A</text>
+<line x1="248.0" y1="44.0" x2="271.0" y2="44.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="280.0,44.0 271.0,48.0 271.0,40.0" fill="#e5484d"/>
+<text x="320.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">in series</text>
+<text x="330.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current is fixed</text>
+<text x="330.0" y="169.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">by the big load</text>
+<text x="415.0" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me4-ct');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
@@ -17282,23 +17353,69 @@ CT secondary: **never open** (high voltage). PT secondary: **never shorted** (hi
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be', 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be
-', '**Idea:** Line current = ammeter reading × CT ratio.
+', '**Answer: (B) $2.5 \times \dfrac{100}{5}$ A.**
 
-**Steps:** $2.5\times\dfrac{100}{5} = $ **50 A**.
+### The idea
+A line carries hundreds of amperes, sometimes at a very high voltage. No ammeter can be put there directly. So a **current transformer** (CT) makes a small, true copy of the current.
 
-**Trap:** Dividing by the ratio.
+**100 : 5** means: when 100 A flows in the line, 5 A flows in the ammeter. The first number is the line, the second is the meter. So the meter always shows $\dfrac{1}{20}$ of the line current.
 
-**Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
+![The CT makes a copy that is 20 times smaller](fig:sol-uto-2025-54)
+
+### Where the ratio comes from
+A CT is a transformer. Ampere-turns on both sides are equal: $N_1I_1 = N_2I_2$. The line itself is often just one turn. With 20 turns on the other side, the current there is 20 times smaller.
+
+```formula
+$$I_{line} = I_{meter} \times \frac{100}{5}$$
+```
+
+### This question, step by step
+1. Meter: 2.5 A.
+2. Ratio: $\dfrac{100}{5} = 20$.
+3. Line: $2.5 \times \dfrac{100}{5} = 50$ A. Option **(B)**.
+
+**Check by proportion:** 5 A in the meter ↔ 100 A in the line. Half of it, 2.5 A ↔ 50 A ✓
+
+### Why not the others
+- **(C) $2.5 \times \dfrac{5}{100}$** $= 0.125$ A. The line current would be smaller than the meter''s. Impossible, the CT is there to make it **smaller** for the meter. This is the trap.
+- **(A), (D)** have a **square**. Squares belong to **impedance**, not to current.
+
+```remember
+Line = meter × (big ÷ small). Never open the secondary of a CT while current flows: a dangerous voltage appears.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be'), stem_md = 'A 100 : 5 current transformer is used in conjunction with a 5 A ammeter. If the ammeter reads 2.5 A, the line current will be
-', solution_md = '**Idea:** Line current = ammeter reading × CT ratio.
+', solution_md = '**Answer: (B) $2.5 \times \dfrac{100}{5}$ A.**
 
-**Steps:** $2.5\times\dfrac{100}{5} = $ **50 A**.
+### The idea
+A line carries hundreds of amperes, sometimes at a very high voltage. No ammeter can be put there directly. So a **current transformer** (CT) makes a small, true copy of the current.
 
-**Trap:** Dividing by the ratio.
+**100 : 5** means: when 100 A flows in the line, 5 A flows in the ammeter. The first number is the line, the second is the meter. So the meter always shows $\dfrac{1}{20}$ of the line current.
 
-**Also remember:** ratio error and phase angle error make the real ratio differ slightly from the nominal one.
+![The CT makes a copy that is 20 times smaller](fig:sol-uto-2025-54)
+
+### Where the ratio comes from
+A CT is a transformer. Ampere-turns on both sides are equal: $N_1I_1 = N_2I_2$. The line itself is often just one turn. With 20 turns on the other side, the current there is 20 times smaller.
+
+```formula
+$$I_{line} = I_{meter} \times \frac{100}{5}$$
+```
+
+### This question, step by step
+1. Meter: 2.5 A.
+2. Ratio: $\dfrac{100}{5} = 20$.
+3. Line: $2.5 \times \dfrac{100}{5} = 50$ A. Option **(B)**.
+
+**Check by proportion:** 5 A in the meter ↔ 100 A in the line. Half of it, 2.5 A ↔ 50 A ✓
+
+### Why not the others
+- **(C) $2.5 \times \dfrac{5}{100}$** $= 0.125$ A. The line current would be smaller than the meter''s. Impossible, the CT is there to make it **smaller** for the meter. This is the trap.
+- **(A), (D)** have a **square**. Squares belong to **impedance**, not to current.
+
+```remember
+Line = meter × (big ÷ small). Never open the secondary of a CT while current flows: a dangerous voltage appears.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '58', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17309,6 +17426,22 @@ CT secondary: **never open** (high voltage). PT secondary: **never shorted** (hi
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$2.5\times(5/100)$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$2.5\times(100/5)^2$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-54', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<line x1="20.0" y1="50.0" x2="420.0" y2="50.0" stroke="currentColor" stroke-width="5"/>
+<line x1="40.0" y1="32.0" x2="91.0" y2="32.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="100.0,32.0 91.0,36.0 91.0,27.9" fill="#e5484d"/>
+<text x="118.0" y="32.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">50 A</text>
+<circle cx="230.0" cy="50.0" r="24.0" stroke="#2f6bff" stroke-width="7" fill="none"/>
+<text x="230.0" y="12.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">CT 100 : 5</text>
+<line x1="218.0" y1="72.0" x2="218.0" y2="118.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="242.0" y1="72.0" x2="242.0" y2="98.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="242.0" y1="98.0" x2="300.0" y2="98.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="218.0" y1="118.0" x2="300.0" y2="118.0" stroke="#2f6bff" stroke-width="2"/>
+<circle cx="318.0" cy="108.0" r="20.0" stroke="#1f9d55" stroke-width="2.2" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="318.0" y="108.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">A</text>
+<text x="348.0" y="108.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2.5 A</text>
+<text x="220.0" y="150.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">line = 20 × meter</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me4-ct');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';

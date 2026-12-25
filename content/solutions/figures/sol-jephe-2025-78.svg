@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 170">
+<line x1="20.0" y1="50.0" x2="80.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<rect x="80.0" y="25.0" width="90.0" height="50.0" rx="5" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.2"/>
+<text x="125.0" y="50.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">breaker</text>
+<line x1="170.0" y1="50.0" x2="270.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="270.0" cy="50.0" r="5" fill="currentColor"/>
+<line x1="270.0" y1="50.0" x2="322.0" y2="18.0" stroke="currentColor" stroke-width="3.4"/>
+<circle cx="340.0" cy="50.0" r="5" fill="currentColor"/>
+<line x1="340.0" y1="50.0" x2="420.0" y2="50.0" stroke="currentColor" stroke-width="3"/>
+<text x="305.0" y="74.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">isolator</text>
+<text x="125.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">kills the arc</text>
+<text x="125.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">gap is hidden</text>
+<text x="305.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">cannot kill an arc</text>
+<text x="305.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">gap can be seen</text>
+<text x="220.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">so the breaker opens first, the isolator without current</text>
+</svg>

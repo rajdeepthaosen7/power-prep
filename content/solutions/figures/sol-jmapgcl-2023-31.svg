@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<circle cx="46.1" cy="92.0" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="62.1" cy="119.7" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="78.0" cy="147.4" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="62.1" cy="64.3" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="78.0" cy="92.0" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="94.0" cy="119.7" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="110.0" cy="147.4" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="78.0" cy="36.6" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="94.0" cy="64.3" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="110.0" cy="92.0" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="126.0" cy="119.7" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="142.0" cy="147.4" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="110.0" cy="36.6" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="126.0" cy="64.3" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="142.0" cy="92.0" r="15.4" stroke="#8a8f98" stroke-width="2" fill="#8a8f98" fill-opacity="0.4"/>
+<circle cx="157.9" cy="119.7" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="142.0" cy="36.6" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="157.9" cy="64.3" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<circle cx="173.9" cy="92.0" r="15.4" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.4"/>
+<text x="230.0" y="50.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">steel inside</text>
+<text x="230.0" y="69.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">strength</text>
+<text x="230.0" y="108.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">aluminium outside</text>
+<text x="230.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">carries the current</text>
+</svg>
