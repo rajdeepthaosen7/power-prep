@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 130">
+<rect x="60.0" y="45.0" width="180.0" height="30.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.25"/>
+<rect x="240.0" y="45.0" width="160.0" height="30.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.22"/>
+<line x1="60.0" y1="60.0" x2="410.0" y2="60.0" stroke="currentColor" stroke-width="1.4"/>
+<text x="420.0" y="60.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">K</text>
+<text x="150.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">stable</text>
+<text x="320.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">unstable</text>
+<circle cx="240.0" cy="60.0" r="6" fill="#d9822b"/>
+<text x="240.0" y="92.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">36</text>
+<text x="60.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="240.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">at 36: swings for ever at 2.45 rad/s</text>
+</svg>

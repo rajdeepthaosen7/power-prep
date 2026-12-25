@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 250">
+<line x1="30.0" y1="60.0" x2="90.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<path d="M 90.0 60.0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 a 12.5 12.5 0 0 1 25.0 0 " stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<line x1="190.0" y1="60.0" x2="340.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<line x1="340.0" y1="60.0" x2="340.0" y2="90.0" stroke="currentColor" stroke-width="2"/><rect x="306.0" y="90.0" width="68.0" height="60.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="340.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load</text><line x1="340.0" y1="150.0" x2="340.0" y2="190.0" stroke="currentColor" stroke-width="2"/><line x1="340.0" y1="190.0" x2="30.0" y2="190.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="236.0" cy="60.0" r="3.5" fill="currentColor"/><circle cx="236.0" cy="190.0" r="3.5" fill="currentColor"/><line x1="236.0" y1="60.0" x2="236.0" y2="72.0" stroke="#2f6bff" stroke-width="1.6"/><path d="M 236.0 72.0 a 6.7 6.7 0 0 1 0 13.3 a 6.7 6.7 0 0 1 0 13.3 a 6.7 6.7 0 0 1 0 13.3 " stroke="#2f6bff" stroke-width="1.6" fill="none"/><polyline points="236.0,116.0 242.0,120.7 230.0,125.3 242.0,130.0 230.0,134.7 242.0,139.3 230.0,144.0 242.0,148.7 230.0,153.3 242.0,158.0 230.0,162.7 242.0,167.3 236.0,172.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/><line x1="236.0" y1="112.0" x2="236.0" y2="116.0" stroke="#2f6bff" stroke-width="1.6"/><line x1="236.0" y1="172.0" x2="236.0" y2="190.0" stroke="#2f6bff" stroke-width="1.6"/>
+<text x="140.0" y="16.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">current coil (CC)</text>
+<text x="140.0" y="34.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fixed, thick wire, in series</text>
+<text x="224.0" y="92.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">pressure coil (PC)</text>
+<text x="224.0" y="108.0" font-size="11.5" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">moving, fine wire</text>
+<text x="224.0" y="144.0" font-size="11.5" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">big series resistor</text>
+<text x="24.0" y="125.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">supply</text>
+<text x="210.0" y="222.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor">The CC feels the load current i, the PC feels the load voltage v.</text>
+<text x="210.0" y="240.0" font-size="11.5" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Torque ∝ v × i: the pointer shows the average power.</text>
+</svg>

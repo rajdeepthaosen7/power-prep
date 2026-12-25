@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 205">
+<line x1="70.0" y1="20.0" x2="70.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="70.0" y1="110.0" x2="345.0" y2="110.0" stroke="currentColor" stroke-width="1.2"/>
+<line x1="180.0" y1="25.0" x2="180.0" y2="180.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<line x1="290.0" y1="25.0" x2="290.0" y2="180.0" stroke="#8a8f98" stroke-width="0.8" stroke-dasharray="3 4"/>
+<polyline points="70.0,42.0 290.0,178.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<text x="63.0" y="42.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">40</text>
+<text x="63.0" y="110.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="63.0" y="178.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−40</text>
+<text x="76.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dB</text>
+<text x="80.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="192.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="304.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">100</text>
+<text x="349.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω (log)</text>
+<line x1="70.0" y1="42.0" x2="180.0" y2="42.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="180.0" y1="42.0" x2="180.0" y2="95.9" stroke="#e5484d" stroke-width="2.2"/><polygon points="180.0,104.9 175.9,95.9 184.1,95.9" fill="#e5484d"/>
+<text x="188.0" y="69.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">one decade:</text>
+<text x="188.0" y="86.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">falls 40 dB</text>
+<text x="80.0" y="157.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">ω × 10: gain ÷ 100</text>
+</svg>

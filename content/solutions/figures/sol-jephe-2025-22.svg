@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<text x="110.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">copper coil alone</text>
+<rect x="30.0" y="45.0" width="160.0" height="35.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<rect x="177.0" y="45.0" width="13.0" height="35.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.8"/>
+<text x="100.0" y="63.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<text x="184.0" y="97.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+0.8</text>
+<text x="110.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">change 8%</text>
+<text x="330.0" y="18.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">coil + manganin</text>
+<rect x="230.0" y="45.0" width="16.0" height="35.0" rx="0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.25"/>
+<rect x="246.0" y="45.0" width="169.0" height="35.0" rx="0" stroke="#0f9d9a" stroke-width="1.6" fill="#0f9d9a" fill-opacity="0.18"/>
+<rect x="415.0" y="45.0" width="2.0" height="35.0" rx="0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.8"/>
+<text x="330.0" y="63.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90 Ω, does not change</text>
+<text x="238.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">10 Ω</text>
+<text x="415.0" y="97.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+0.8</text>
+<text x="330.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">change 0.8%</text>
+<text x="220.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the red part is 0.8 Ω in both pictures</text>
+<text x="220.0" y="187.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">on the right it is drowned</text>
+</svg>
