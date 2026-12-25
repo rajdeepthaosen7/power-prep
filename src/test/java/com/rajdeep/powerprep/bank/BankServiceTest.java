@@ -18,12 +18,12 @@ class BankServiceTest {
     private static BankRepository.Row written(int id, int num) {
         return new BankRepository.Row(id, num, "WRITTEN", "PYQ", "power-systems", "Power Systems", "per-unit",
             "Per-unit system", "pu-base", "Choosing a base", "MCQ", 2, true, "A 100 MVA base …",
-            null, null, null, null, null, null, null, 2);
+            null, null, null, null, null, null, null, 2023, 2);
     }
 
     private static BankRepository.Row missing() {
         return new BankRepository.Row(null, null, "MISSING", "PYQ", null, null, null, null, null, null, null, null,
-            false, "", "GATE-2004", "GATE", 2004, "12", 1.0, "FIGURE", "The figure shows no source voltages.", 2);
+            false, "", "GATE-2004", "GATE", 2004, "12", 1.0, "FIGURE", "The figure shows no source voltages.", null, 2);
     }
 
     private final BankRepository repo = new BankRepository() {
@@ -64,7 +64,7 @@ class BankServiceTest {
         assertEquals("Q482", q.code());
         assertEquals(2, q.sources().size());
         assertEquals(List.of("Power Systems", "Per-unit system", "Choosing a base", "APGCL 2023", "GATE 2005", "1.5 marks",
-            "1 mark", "MCQ", "Past question", "Figure"), q.tags());
+            "1 mark", "MCQ", "Past question", "Old current affairs 2023", "Figure"), q.tags());
     }
 
     @Test
