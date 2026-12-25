@@ -361,7 +361,7 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-25-electrical-revision-sets', 2, 'From now on, an electrical mock is about 80 new questions, 10 that went wrong or were left blank before, and 10 that were right before. Half mocks have 40, 5 and 5.'),
   ('2026-12-25-electrical-revision-sets', 3, 'Two past questions are corrected. AE PHE 2024 Q39 now has the answer 4 rad/s, and an option of Electrical Inspector 2024 Q63 no longer carries the misprint of the paper.'),
   ('2026-12-25-electrical-revision-sets', 4, 'The week plan has a folded table of RMS and average values, with a link to its lesson.'),
-  ('2026-12-25-electrical-revision-sets', 5, '21 circuit pictures of GATE questions that were cut off at an edge are drawn again from the printed papers. In GATE 2010 Q22 the solution now follows the cells as printed; its answer stays 5 V.'),
+  ('2026-12-25-electrical-revision-sets', 5, '20 pictures of GATE questions that were cut off at an edge are drawn again from the printed papers. In GATE 2010 Q22 the solution now follows the cells as printed; its answer stays 5 V.'),
   ('2026-12-25-full-solutions-saturday-revision', 1, '27 measurements and 22 control questions of the 26 December revision, all from past papers, now teach the idea from the start, with the formula worked out, every step, a picture and why each other option is wrong.'),
   ('2026-12-25-full-solutions-saturday-revision', 2, 'The same solutions show wherever the question is solved: practice, mocks, Mistakes and Study.'),
   ('2026-12-25-full-solutions-sunday-revision', 1, 'The 44 past questions of the 27 December revision now teach the idea from the start, with the formula worked out, every step, a fresh picture and why each other option is wrong.'),
