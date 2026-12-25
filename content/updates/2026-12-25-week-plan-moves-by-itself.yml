@@ -1,12 +1,13 @@
-title: The week plan moves missed work by itself, and two mock questions are corrected
+title: The week plan moves missed work by itself, and three mock questions are corrected
 lines:
   - A mock you miss moves to your next free time, so no mock is dropped. Each change has one line that says why.
   - After a mock, the next day's topic time goes to the Paper II topic that lost you the most marks.
-  - "The convolution question (AEGCL 2023 Q7) shows its symbols again, and the sawtooth current question (Forest Ranger 2025 Q8) has its picture. The answers stay the same."
+  - "The convolution question (AEGCL 2023 Q7) shows its symbols again, and the sawtooth current question (Forest Ranger 2025 Q8) has its picture. The op-amp circuit of GATE 2022 (Q16) is drawn again in full. The answers stay the same."
 links:
   - page: /plan
     label: Week plan
   - chapter: signals-systems/fourier-transform
   - chapter: signals-systems/signals-basics
+  - chapter: analog-digital/op-amps
 prs: [140]
 web_prs: [70]

@@ -33,5 +33,23 @@ def apdcl2023_9():
     save("q-apdcl2023-9", svg(400, 200, '<g transform="translate(30,0)">', *g, "</g>"))
 
 
+def gate2022_16():
+    """GATE 2022 Q16, as on page 13 of the paper: 0.1 V DC through R1 to the (-) input, C1 from the output back to it,
+    (+) input to ground through R2, supplies +VDD and -VEE."""
+    oa, p = opamp(200, 110, w=80, h=84)
+    (xi, yi), (xn, yn), (xo, yo) = p["inv"], p["non"], p["out"]
+    xs, xf, yg, xr = 50, 155, 200, 170     # source, feedback node, ground level, R2
+    src = f'<circle cx="{xs}" cy="148" r="16" fill="none" stroke="currentColor" stroke-width="1.6"/>'
+    g = [oa, src, label(xs, 141, "+", size=13), label(xs, 155, "−", size=13), label(xs - 24, 148, "0.1 V", size=14, anchor="end"),
+         ln(xs, 132, xs, yi), ln(xs, yi, 75, yi), zig(75, yi, 135, yi, n=6, amp=6, lead=0.1), ln(135, yi, xi, yi), label(105, yi - 18, "R_1", size=14),
+         ln(xs, 164, xs, yg), gnd(xs, yg),
+         dot(xf, yi), ln(xf, yi, xf, 36), cap_h(xf, 315, 36), label(235, 14, "C_1", size=14), ln(315, 36, 315, yo), dot(315, yo),
+         ln(xo, yo, 350, yo), odot(353.5, yo), label(362, yo, "V_out", size=14, anchor="start"),
+         ln(xn, yn, xr, yn), zig(xr, yn, xr, yg, n=6, amp=6, lead=0.16), gnd(xr, yg), label(xr + 16, 168, "R_2", size=14, anchor="start"),
+         ln(236, 87, 236, 72), label(242, 66, "+V_DD", size=13), ln(236, 133, 236, 148), label(242, 158, "−V_EE", size=13)]
+    save("q-gate2022-16", svg(420, 224, '<g transform="translate(16,0)">', *g, "</g>"))
+
+
 if __name__ == "__main__":
     apdcl2023_9()
+    gate2022_16()

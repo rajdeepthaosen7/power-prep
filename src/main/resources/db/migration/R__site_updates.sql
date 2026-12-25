@@ -161,7 +161,7 @@ INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-mocks-past
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-nabard-page', COALESCE(NULL, now()), 'A page for the NABARD Grade A (Electrical) exam')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
-INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-week-plan-moves-by-itself', COALESCE(NULL, now()), 'The week plan moves missed work by itself, and two mock questions are corrected')
+INSERT INTO site_update(key, published_at, title) VALUES ('2026-12-25-week-plan-moves-by-itself', COALESCE(NULL, now()), 'The week plan moves missed work by itself, and three mock questions are corrected')
   ON CONFLICT (key) DO UPDATE SET title = EXCLUDED.title, published_at = COALESCE(NULL, site_update.published_at);
 INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-12-8085-and-revision-round', 1, 'The 8085 microprocessor now has its own chapter in Study, with notes, figures and 28 past questions.'),
@@ -355,7 +355,7 @@ INSERT INTO site_update_line(update_key, pos, text) VALUES
   ('2026-12-25-nabard-page', 3, 'It also lists what the portal does not have yet, such as farming, the economy and lighting design.'),
   ('2026-12-25-week-plan-moves-by-itself', 1, 'A mock you miss moves to your next free time, so no mock is dropped. Each change has one line that says why.'),
   ('2026-12-25-week-plan-moves-by-itself', 2, 'After a mock, the next day''s topic time goes to the Paper II topic that lost you the most marks.'),
-  ('2026-12-25-week-plan-moves-by-itself', 3, 'The convolution question (AEGCL 2023 Q7) shows its symbols again, and the sawtooth current question (Forest Ranger 2025 Q8) has its picture. The answers stay the same.');
+  ('2026-12-25-week-plan-moves-by-itself', 3, 'The convolution question (AEGCL 2023 Q7) shows its symbols again, and the sawtooth current question (Forest Ranger 2025 Q8) has its picture. The op-amp circuit of GATE 2022 (Q16) is drawn again in full. The answers stay the same.');
 INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-12-8085-and-revision-round', 1, 'chapter', 'Ch 1. The 8085 microprocessor', '8085 Microprocessor', '/study/8085-microprocessor/c/the-8085'),
   ('2026-12-12-8085-and-revision-round', 2, 'page', 'Crash course, Revision round', '', '/crash'),
@@ -688,5 +688,6 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-25-week-plan-moves-by-itself', 1, 'page', 'Week plan', '', '/plan'),
   ('2026-12-25-week-plan-moves-by-itself', 2, 'chapter', 'Ch 4. Fourier transform and frequency response', 'Signals & Systems', '/study/signals-systems/c/fourier-transform'),
   ('2026-12-25-week-plan-moves-by-itself', 3, 'chapter', 'Ch 1. Signals and system properties', 'Signals & Systems', '/study/signals-systems/c/signals-basics'),
-  ('2026-12-25-week-plan-moves-by-itself', 4, 'pr', 'Content PR #140', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/140'),
-  ('2026-12-25-week-plan-moves-by-itself', 5, 'pr', 'Site PR #70', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/70');
+  ('2026-12-25-week-plan-moves-by-itself', 4, 'chapter', 'Ch 7. Operational amplifiers and oscillators', 'Analog & Digital', '/study/analog-digital/c/op-amps'),
+  ('2026-12-25-week-plan-moves-by-itself', 5, 'pr', 'Content PR #140', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/140'),
+  ('2026-12-25-week-plan-moves-by-itself', 6, 'pr', 'Site PR #70', '', 'https://github.com/rajdeepthaosen7/power-prep-web/pull/70');
