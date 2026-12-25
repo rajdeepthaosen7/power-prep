@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<circle cx="200" cy="105" r="88" fill="none" stroke="#8a8f98" stroke-width="1.8" stroke-dasharray="6 4"/>
+<circle cx="200.0" cy="105.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="200.0" y="105.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold"></text>
+<line x1="209.2" y1="108.8" x2="284.1" y2="139.8" stroke="#e5484d" stroke-width="2"/><polygon points="292.4,143.3 282.5,143.6 285.6,136.1" fill="#e5484d"/>
+<line x1="203.8" y1="114.2" x2="234.8" y2="189.1" stroke="#e5484d" stroke-width="2"/><polygon points="238.3,197.4 231.1,190.6 238.6,187.5" fill="#e5484d"/>
+<line x1="196.2" y1="114.2" x2="165.2" y2="189.1" stroke="#e5484d" stroke-width="2"/><polygon points="161.7,197.4 161.4,187.5 168.9,190.6" fill="#e5484d"/>
+<line x1="190.8" y1="108.8" x2="115.9" y2="139.8" stroke="#e5484d" stroke-width="2"/><polygon points="107.6,143.3 114.4,136.1 117.5,143.6" fill="#e5484d"/>
+<line x1="190.8" y1="101.2" x2="115.9" y2="70.2" stroke="#e5484d" stroke-width="2"/><polygon points="107.6,66.7 117.5,66.4 114.4,73.9" fill="#e5484d"/>
+<line x1="196.2" y1="95.8" x2="165.2" y2="20.9" stroke="#e5484d" stroke-width="2"/><polygon points="161.7,12.6 168.9,19.4 161.4,22.5" fill="#e5484d"/>
+<line x1="203.8" y1="95.8" x2="234.8" y2="20.9" stroke="#e5484d" stroke-width="2"/><polygon points="238.3,12.6 238.6,22.5 231.1,19.4" fill="#e5484d"/>
+<line x1="209.2" y1="101.2" x2="284.1" y2="70.2" stroke="#e5484d" stroke-width="2"/><polygon points="292.4,66.7 285.6,73.9 282.5,66.4" fill="#e5484d"/>
+<text x="305.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">sphere R</text>
+<text x="305.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">same outflow</text>
+</svg>

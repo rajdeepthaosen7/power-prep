@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 165">
+<rect x="30.0" y="8.0" width="95.0" height="30.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="77.5" y="23.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">TRAP</text>
+<line x1="130.0" y1="23.0" x2="186.0" y2="23.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="195.0,23.0 186.0,27.1 186.0,18.9" fill="#e5484d"/>
+<text x="205.0" y="23.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0024H</text>
+<rect x="30.0" y="46.0" width="95.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="77.5" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RST 7.5</text>
+<line x1="130.0" y1="61.0" x2="186.0" y2="61.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="195.0,61.0 186.0,65.0 186.0,57.0" fill="#2f6bff"/>
+<text x="205.0" y="61.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">003CH</text>
+<rect x="30.0" y="84.0" width="95.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="77.5" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RST 3</text>
+<line x1="130.0" y1="99.0" x2="186.0" y2="99.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="195.0,99.0 186.0,103.0 186.0,95.0" fill="#2f6bff"/>
+<text x="205.0" y="99.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0018H</text>
+<rect x="30.0" y="122.0" width="95.0" height="30.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="77.5" y="137.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">INTR</text>
+<line x1="130.0" y1="137.0" x2="186.0" y2="137.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="195.0,137.0 186.0,141.1 186.0,132.9" fill="#d9822b"/>
+<text x="205.0" y="137.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">?  the device must tell</text>
+</svg>

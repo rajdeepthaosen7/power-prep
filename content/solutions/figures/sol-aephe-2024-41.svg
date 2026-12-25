@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<line x1="50.0" y1="90.0" x2="360.0" y2="90.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,90.0 356.0,87.0 356.0,93.0" fill="currentColor"/>
+<line x1="50.0" y1="155.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<text x="360.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polygon points="50.0,90.0 50.0,40.0 200.0,40.0 200.0,90.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.16"/>
+<polyline points="50.0,90.0 50.0,40.0 350.0,40.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="200.0,90.0 200.0,140.0 350.0,140.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="282.5" y="27.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">step up at 0</text>
+<text x="282.5" y="154.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">step down at t₀</text>
+<text x="125.0" y="65.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">area A</text>
+<text x="188.0" y="103.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">t₀</text>
+<text x="44.0" y="40.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">A/t₀</text>
+</svg>

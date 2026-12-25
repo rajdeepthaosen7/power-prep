@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<line x1="40.0" y1="125.0" x2="380.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.0,125.0 376.0,122.0 376.0,128.0" fill="currentColor"/>
+<line x1="40.0" y1="125.0" x2="40.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="40.0,10.0 37.0,16.0 43.0,16.0" fill="currentColor"/>
+<text x="380.0" y="155.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">t</text>
+<polyline points="40.0,125.0 40.0,50.0 370.0,50.0" fill="none" stroke="#8a8f98" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polyline points="40.0,125.0 172.0,125.0 172.0,50.0 370.0,50.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<line x1="46.6" y1="87.5" x2="156.4" y2="87.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="165.4,87.5 156.4,91.5 156.4,83.5" fill="#e5484d"/>
+<text x="106.0" y="74.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">later by τ</text>
+<line x1="172.0" y1="122.0" x2="172.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="172.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">τ</text>
+<text x="271.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">u(t − τ)</text>
+</svg>

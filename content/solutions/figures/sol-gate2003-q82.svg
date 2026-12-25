@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<line x1="40.0" y1="135.0" x2="251.0" y2="135.0" stroke="#2f6bff" stroke-width="3"/><polygon points="260.0,135.0 251.0,139.1 251.0,130.9" fill="#2f6bff"/>
+<line x1="260.0" y1="135.0" x2="260.0" y2="34.0" stroke="#e5484d" stroke-width="3"/><polygon points="260.0,25.0 264.1,34.0 255.9,34.0" fill="#e5484d"/>
+<line x1="40.0" y1="135.0" x2="249.9" y2="31.0" stroke="#8e4ec6" stroke-width="2.8"/><polygon points="258.0,27.0 251.7,34.6 248.1,27.4" fill="#8e4ec6"/>
+<text x="150.0" y="153.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">secondary: 500 AT</text>
+<text x="270.0" y="82.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">magnetising: 250 AT</text>
+<text x="130.0" y="66.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">primary: 559 AT</text>
+</svg>
