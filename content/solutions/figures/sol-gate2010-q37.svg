@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 165">
+<text x="28.0" y="75.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic" font-weight="bold">u</text>
+<line x1="42.0" y1="75.0" x2="80.0" y2="75.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="89.0,75.0 80.0,79.0 80.0,71.0" fill="#1f9d55"/>
+<rect x="92.0" y="48.0" width="108.0" height="54.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="146.0" y="67.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">x₂</text>
+<text x="146.0" y="83.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grows as e^(2t)</text>
+<line x1="202.0" y1="75.0" x2="271.0" y2="75.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="280.0,75.0 271.0,79.0 271.0,71.0" fill="#1f9d55"/>
+<text x="241.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">× 2</text>
+<rect x="283.0" y="48.0" width="108.0" height="54.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="337.0" y="67.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">x₁</text>
+<text x="337.0" y="83.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dies as e^(−t)</text>
+<text x="220.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">the input has a road to both states: controllable</text>
+<text x="220.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one state grows by itself: unstable</text>
+</svg>

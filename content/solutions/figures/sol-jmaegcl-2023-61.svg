@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 250">
+<line x1="55.0" y1="195.0" x2="355.0" y2="195.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,195.0 351.0,192.0 351.0,198.0" fill="currentColor"/>
+<line x1="55.0" y1="195.0" x2="55.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="55.0,15.0 52.0,21.0 58.0,21.0" fill="currentColor"/>
+<text x="355.0" y="225.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">distance x from the centre (cm)</text>
+<text x="61.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">field (kV/cm)</text>
+<polygon points="55.0,195.0 103.3,195.0 103.3,25.0 55.0,25.0" stroke="#8a8f98" stroke-width="0" fill="#8a8f98" fill-opacity="0.3"/>
+<text x="79.2" y="76.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">metal</text>
+<polyline points="103.3,67.5 105.3,72.6 107.4,77.3 109.4,81.7 111.4,85.7 113.4,89.5 115.4,93.0 117.4,96.3 119.4,99.4 121.5,102.3 123.5,105.0 125.5,107.6 127.5,110.0 129.5,112.3 131.5,114.5 133.5,116.5 135.6,118.5 137.6,120.4 139.6,122.1 141.6,123.8 143.6,125.5 145.6,127.0 147.6,128.5 149.7,129.9 151.7,131.2 153.7,132.6 155.7,133.8 157.7,135.0 159.7,136.2 161.7,137.3 163.8,138.3 165.8,139.4 167.8,140.4 169.8,141.3 171.8,142.2 173.8,143.1 175.8,144.0 177.8,144.8 179.9,145.6 181.9,146.4 183.9,147.2 185.9,147.9 187.9,148.6 189.9,149.3 191.9,150.0 194.0,150.7 196.0,151.3 198.0,151.9 200.0,152.5 202.0,153.1 204.0,153.6 206.0,154.2 208.1,154.7 210.1,155.3 212.1,155.8 214.1,156.3 216.1,156.8 218.1,157.2 220.1,157.7 222.2,158.1 224.2,158.6 226.2,159.0 228.2,159.4 230.2,159.8 232.2,160.2 234.2,160.6 236.2,161.0 238.3,161.4 240.3,161.7 242.3,162.1 244.3,162.4 246.3,162.8 248.3,163.1 250.3,163.5 252.4,163.8 254.4,164.1 256.4,164.4 258.4,164.7 260.4,165.0 262.4,165.3 264.4,165.6 266.5,165.9 268.5,166.1 270.5,166.4 272.5,166.7 274.5,166.9 276.5,167.2 278.5,167.4 280.6,167.7 282.6,167.9 284.6,168.2 286.6,168.4 288.6,168.6 290.6,168.8 292.6,169.1 294.7,169.3 296.7,169.5 298.7,169.7 300.7,169.9 302.7,170.1 304.7,170.3 306.7,170.5 308.8,170.7 310.8,170.9 312.8,171.1 314.8,171.3 316.8,171.5 318.8,171.6 320.8,171.8 322.8,172.0 324.9,172.2 326.9,172.3 328.9,172.5 330.9,172.7 332.9,172.8 334.9,173.0 336.9,173.1 339.0,173.3 341.0,173.5 343.0,173.6 345.0,173.8" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="55.0" y1="110.0" x2="345.0" y2="110.0" stroke="#e5484d" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="345.0" y="100.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="#e5484d">breakdown of air ≈ 30 kV/cm (peak)</text>
+<polygon points="103.3,195.0 127.5,195.0 127.5,110.0 103.3,67.5" stroke="#8e4ec6" stroke-width="0" fill="#8e4ec6" fill-opacity="0.25"/>
+<text x="132.3" y="59.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">corona: air ionised here</text>
+<text x="103.3" y="208.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text>
+<text x="248.3" y="144.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">E = V / (x ln(d/r))</text>
+</svg>

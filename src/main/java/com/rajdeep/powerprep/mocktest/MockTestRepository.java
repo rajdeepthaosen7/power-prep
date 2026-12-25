@@ -29,10 +29,13 @@ public interface MockTestRepository {
     Map<Integer, List<OptionRow>> mcqOptionsOf(int testId);
     /** Answers already saved inside this test attempt (PREPARE mode saves them one by one). */
     List<AnsweredRow> answeredIn(long attemptId);
-    Map<String, String> figuresOf(int testId);
+    /** SVG figures of the test's questions, by key; those of the full solutions (key {@code sol-...}) only when asked for. */
+    Map<String, String> figuresOf(int testId, boolean withSolutions);
 
     record AnsweredRow(int questionId, String chosenLabels, java.math.BigDecimal natValue, boolean correct, String selfMark) {}
 
+    /** The user's comments on questions of this attempt, by question id. */
+    void saveComments(long attemptId, Map<Integer, String> comments);
     void saveScore(long attemptId, TestScore score, Long timeMs);
     List<TestResult.QuestionRow> resultQuestions(long attemptId, int testId);
     List<TestResult.HistoryEntry> history(long userId, int testId);

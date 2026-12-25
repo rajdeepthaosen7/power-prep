@@ -23762,49 +23762,89 @@ The core flux is set by the supply voltage and frequency, not by the load, so th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 50 Hz transformer having equal hysteresis and eddy current losses at rated excitation is operated at 45 Hz at 90% of its rated voltage. Compared to rated...', 'A 50 Hz transformer having equal hysteresis and eddy current losses at rated excitation is operated at 45 Hz at 90% of its rated voltage. Compared to rated operating point, the core losses under this condition:
-', '**Idea used:** V/f unchanged means $B_m$ unchanged; then $P_h \propto f$ and $P_e \propto f^2$ (see *Core losses: hysteresis and eddy current → How the core loss changes*).
+', '**Answer: (C) reduce by 14.5%.**
 
-```example Working
-:::given $P_h = P_e$ at rated; new $V = 0.9 V_r$, new $f = 45\ \text{Hz} = 0.9 f_r$
-:::find change in core loss
-:::step V/f.
-$0.9 \div 0.9 = 1$: $B_m$ unchanged
-:::step Take each loss as 1 unit at rated (total 2 units). Hysteresis $\propto f$:
-$P_h = 1 \times 0.9 = 0.9$
-:::step Eddy $\propto f^2$:
-$P_e = 1 \times 0.9^2 = 0.81$
-:::step New total and change.
-$0.9 + 0.81 = 1.71$ units (was 2)
-$1.71 \div 2 = 0.855$: a fall of 14.5 %
-:::answer $\ans{\text{reduce by } 14.5\,\%}$
+### The idea
+A transformer core loses energy in two ways, and each depends on the frequency in its own way.
+
+- **Hysteresis loss $P_h$:** the tiny magnets in the iron are turned round and round. Each cycle costs a fixed amount of energy (for a fixed peak flux). More cycles per second means more loss. So $P_h \propto f$.
+- **Eddy current loss $P_e$:** the changing flux induces voltages in the iron itself, and these drive currents. The voltage is proportional to $f$, and loss is voltage squared over resistance. So $P_e \propto f^2$.
+
+Both also depend on the peak flux density $B_m$:
+
+$$P_h = k_h f B_m^{x} \qquad P_e = k_e f^2 B_m^2$$
+
+($k_h$, $k_e$ are constants of the core, and $x$ is about 1.6.)
+
+### First check what happens to the flux
+From $V = 4.44\,f\,N\,\Phi_m$, the peak flux depends on $\dfrac Vf$:
+
+$$B_m \propto \frac Vf$$
+
+Voltage becomes 0.9 of rated. Frequency becomes $45/50 = 0.9$ of rated. So $\dfrac Vf = \dfrac{0.9}{0.9} = 1$. **The flux does not change.** That is the key step. Now only the frequency matters.
+
+![With constant flux, hysteresis loss grows in a straight line with f and eddy loss grows as f squared](fig:sol-gate-1998-45hz-90pc)
+
+### This question, step by step
+Let each loss be 1 unit at rated conditions (they are equal).
+1. Old total $= 1 + 1 = 2$ units.
+2. New hysteresis loss $= 1 \times 0.9 = 0.9$.
+3. New eddy loss $= 1 \times 0.9^2 = 0.81$.
+4. New total $= 0.9 + 0.81 = 1.71$ units.
+5. Fall $= 2 - 1.71 = 0.29$ units.
+6. As a share of the old total: $\dfrac{0.29}{2} = 0.145 = 14.5\%$. Option **(C)**.
+
+### Why not the others
+- **(A) 10%** is the fall of the hysteresis part alone.
+- **(B) 19%** is the fall of the eddy part alone. The right answer must lie between these two, exactly in the middle, because the two losses were equal: $\dfrac{10 + 19}{2} = 14.5$. That is also the fastest way.
+- **(D)** would be true only if the core loss did not depend on frequency.
+
+```remember
+First compare $V/f$. If it is unchanged: hysteresis $\propto f$, eddy $\propto f^2$.
 ```
-
-Option A is the hysteresis change alone, B the eddy change alone.
-
-**Answer: (C).** *(Our solution.)*
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1998-45hz-90pc', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 50 Hz transformer having equal hysteresis and eddy current losses at rated excitation is operated at 45 Hz at 90% of its rated voltage. Compared to rated...'), stem_md = 'A 50 Hz transformer having equal hysteresis and eddy current losses at rated excitation is operated at 45 Hz at 90% of its rated voltage. Compared to rated operating point, the core losses under this condition:
-', solution_md = '**Idea used:** V/f unchanged means $B_m$ unchanged; then $P_h \propto f$ and $P_e \propto f^2$ (see *Core losses: hysteresis and eddy current → How the core loss changes*).
+', solution_md = '**Answer: (C) reduce by 14.5%.**
 
-```example Working
-:::given $P_h = P_e$ at rated; new $V = 0.9 V_r$, new $f = 45\ \text{Hz} = 0.9 f_r$
-:::find change in core loss
-:::step V/f.
-$0.9 \div 0.9 = 1$: $B_m$ unchanged
-:::step Take each loss as 1 unit at rated (total 2 units). Hysteresis $\propto f$:
-$P_h = 1 \times 0.9 = 0.9$
-:::step Eddy $\propto f^2$:
-$P_e = 1 \times 0.9^2 = 0.81$
-:::step New total and change.
-$0.9 + 0.81 = 1.71$ units (was 2)
-$1.71 \div 2 = 0.855$: a fall of 14.5 %
-:::answer $\ans{\text{reduce by } 14.5\,\%}$
+### The idea
+A transformer core loses energy in two ways, and each depends on the frequency in its own way.
+
+- **Hysteresis loss $P_h$:** the tiny magnets in the iron are turned round and round. Each cycle costs a fixed amount of energy (for a fixed peak flux). More cycles per second means more loss. So $P_h \propto f$.
+- **Eddy current loss $P_e$:** the changing flux induces voltages in the iron itself, and these drive currents. The voltage is proportional to $f$, and loss is voltage squared over resistance. So $P_e \propto f^2$.
+
+Both also depend on the peak flux density $B_m$:
+
+$$P_h = k_h f B_m^{x} \qquad P_e = k_e f^2 B_m^2$$
+
+($k_h$, $k_e$ are constants of the core, and $x$ is about 1.6.)
+
+### First check what happens to the flux
+From $V = 4.44\,f\,N\,\Phi_m$, the peak flux depends on $\dfrac Vf$:
+
+$$B_m \propto \frac Vf$$
+
+Voltage becomes 0.9 of rated. Frequency becomes $45/50 = 0.9$ of rated. So $\dfrac Vf = \dfrac{0.9}{0.9} = 1$. **The flux does not change.** That is the key step. Now only the frequency matters.
+
+![With constant flux, hysteresis loss grows in a straight line with f and eddy loss grows as f squared](fig:sol-gate-1998-45hz-90pc)
+
+### This question, step by step
+Let each loss be 1 unit at rated conditions (they are equal).
+1. Old total $= 1 + 1 = 2$ units.
+2. New hysteresis loss $= 1 \times 0.9 = 0.9$.
+3. New eddy loss $= 1 \times 0.9^2 = 0.81$.
+4. New total $= 0.9 + 0.81 = 1.71$ units.
+5. Fall $= 2 - 1.71 = 0.29$ units.
+6. As a share of the old total: $\dfrac{0.29}{2} = 0.145 = 14.5\%$. Option **(C)**.
+
+### Why not the others
+- **(A) 10%** is the fall of the hysteresis part alone.
+- **(B) 19%** is the fall of the eddy part alone. The right answer must lie between these two, exactly in the middle, because the two losses were equal: $\dfrac{10 + 19}{2} = 14.5$. That is also the fastest way.
+- **(D)** would be true only if the core loss did not depend on frequency.
+
+```remember
+First compare $V/f$. If it is unchanged: hysteresis $\propto f$, eddy $\propto f^2$.
 ```
-
-Option A is the hysteresis change alone, B the eddy change alone.
-
-**Answer: (C).** *(Our solution.)*
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1998-45hz-90pc', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '2.6', qid, 2, TRUE, 'https://questions.examside.com/past-years/gate/question/a-50-hz-transformer-having-equal-hysteresis-and-eddy-current-gate-ee-1998-marks-2-5aa26184c156c.htm') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23815,6 +23855,24 @@ Option A is the hysteresis change alone, B the eddy change alone.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce by 14.5%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'remain unchanged', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1998-45hz-90pc', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 320">
+<line x1="70.0" y1="250.0" x2="580.0" y2="250.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="582.0,250.0 576.0,247.0 576.0,253.0" fill="currentColor"/>
+<line x1="70.0" y1="250.0" x2="70.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,20.0 67.0,26.0 73.0,26.0" fill="currentColor"/>
+<text x="580.0" y="280.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">f (Hz)</text>
+<text x="76.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">loss (constant Bm)</text>
+<polyline points="70.0,250.0 74.2,249.2 78.3,248.4 82.5,247.5 86.7,246.7 90.8,245.9 95.0,245.1 99.2,244.2 103.3,243.4 107.5,242.6 111.7,241.8 115.8,240.9 120.0,240.1 124.2,239.3 128.3,238.4 132.5,237.6 136.7,236.8 140.8,236.0 145.0,235.2 149.2,234.3 153.3,233.5 157.5,232.7 161.7,231.8 165.8,231.0 170.0,230.2 174.2,229.4 178.3,228.6 182.5,227.7 186.7,226.9 190.8,226.1 195.0,225.3 199.2,224.4 203.3,223.6 207.5,222.8 211.7,222.0 215.8,221.1 220.0,220.3 224.2,219.5 228.3,218.7 232.5,217.8 236.7,217.0 240.8,216.2 245.0,215.3 249.2,214.5 253.3,213.7 257.5,212.9 261.7,212.1 265.8,211.2 270.0,210.4 274.2,209.6 278.3,208.8 282.5,207.9 286.7,207.1 290.8,206.3 295.0,205.4 299.2,204.6 303.3,203.8 307.5,203.0 311.7,202.2 315.8,201.3 320.0,200.5 324.2,199.7 328.3,198.9 332.5,198.0 336.7,197.2 340.8,196.4 345.0,195.6 349.2,194.7 353.3,193.9 357.5,193.1 361.7,192.2 365.8,191.4 370.0,190.6 374.2,189.8 378.3,189.0 382.5,188.1 386.7,187.3 390.8,186.5 395.0,185.7 399.2,184.8 403.3,184.0 407.5,183.2 411.7,182.3 415.8,181.5 420.0,180.7 424.2,179.9 428.3,179.1 432.5,178.2 436.7,177.4 440.8,176.6 445.0,175.8 449.2,174.9 453.3,174.1 457.5,173.3 461.7,172.4 465.8,171.6 470.0,170.8 474.2,170.0 478.3,169.1 482.5,168.3 486.7,167.5 490.8,166.7 495.0,165.9 499.2,165.0 503.3,164.2 507.5,163.4 511.7,162.6 515.8,161.7 520.0,160.9 524.2,160.1 528.3,159.2 532.5,158.4 536.7,157.6 540.8,156.8 545.0,155.9 549.2,155.1 553.3,154.3 557.5,153.5 561.7,152.7 565.8,151.8 570.0,151.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="70.0,250.0 74.2,250.0 78.3,250.0 82.5,249.9 86.7,249.9 90.8,249.8 95.0,249.7 99.2,249.6 103.3,249.5 107.5,249.3 111.7,249.2 115.8,249.0 120.0,248.8 124.2,248.6 128.3,248.4 132.5,248.1 136.7,247.9 140.8,247.6 145.0,247.3 149.2,247.0 153.3,246.7 157.5,246.4 161.7,246.0 165.8,245.6 170.0,245.2 174.2,244.8 178.3,244.4 182.5,244.0 186.7,243.5 190.8,243.1 195.0,242.6 199.2,242.1 203.3,241.6 207.5,241.0 211.7,240.5 215.8,239.9 220.0,239.3 224.2,238.7 228.3,238.1 232.5,237.5 236.7,236.8 240.8,236.1 245.0,235.4 249.2,234.7 253.3,234.0 257.5,233.3 261.7,232.5 265.8,231.8 270.0,231.0 274.2,230.2 278.3,229.4 282.5,228.5 286.7,227.7 290.8,226.8 295.0,225.9 299.2,225.0 303.3,224.1 307.5,223.2 311.7,222.2 315.8,221.3 320.0,220.3 324.2,219.3 328.3,218.3 332.5,217.3 336.7,216.2 340.8,215.1 345.0,214.1 349.2,213.0 353.3,211.9 357.5,210.7 361.7,209.6 365.8,208.4 370.0,207.2 374.2,206.0 378.3,204.8 382.5,203.6 386.7,202.3 390.8,201.1 395.0,199.8 399.2,198.5 403.3,197.2 407.5,195.9 411.7,194.5 415.8,193.2 420.0,191.8 424.2,190.4 428.3,189.0 432.5,187.6 436.7,186.1 440.8,184.7 445.0,183.2 449.2,181.7 453.3,180.2 457.5,178.6 461.7,177.1 465.8,175.5 470.0,174.0 474.2,172.4 478.3,170.8 482.5,169.1 486.7,167.5 490.8,165.8 495.0,164.2 499.2,162.5 503.3,160.8 507.5,159.0 511.7,157.3 515.8,155.5 520.0,153.8 524.2,152.0 528.3,150.2 532.5,148.4 536.7,146.5 540.8,144.7 545.0,142.8 549.2,140.9 553.3,139.0 557.5,137.1 561.7,135.1 565.8,133.2 570.0,131.2" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="70.0,250.0 74.2,249.2 78.3,248.3 82.5,247.5 86.7,246.6 90.8,245.7 95.0,244.8 99.2,243.8 103.3,242.9 107.5,241.9 111.7,240.9 115.8,239.9 120.0,238.9 124.2,237.9 128.3,236.8 132.5,235.8 136.7,234.7 140.8,233.6 145.0,232.5 149.2,231.3 153.3,230.2 157.5,229.0 161.7,227.9 165.8,226.7 170.0,225.4 174.2,224.2 178.3,223.0 182.5,221.7 186.7,220.4 190.8,219.1 195.0,217.8 199.2,216.5 203.3,215.2 207.5,213.8 211.7,212.4 215.8,211.0 220.0,209.6 224.2,208.2 228.3,206.7 232.5,205.3 236.7,203.8 240.8,202.3 245.0,200.8 249.2,199.3 253.3,197.7 257.5,196.2 261.7,194.6 265.8,193.0 270.0,191.4 274.2,189.8 278.3,188.1 282.5,186.5 286.7,184.8 290.8,183.1 295.0,181.4 299.2,179.7 303.3,177.9 307.5,176.2 311.7,174.4 315.8,172.6 320.0,170.8 324.2,169.0 328.3,167.1 332.5,165.3 336.7,163.4 340.8,161.5 345.0,159.6 349.2,157.7 353.3,155.8 357.5,153.8 361.7,151.8 365.8,149.8 370.0,147.8 374.2,145.8 378.3,143.8 382.5,141.7 386.7,139.6 390.8,137.6 395.0,135.5 399.2,133.3 403.3,131.2 407.5,129.0 411.7,126.9 415.8,124.7 420.0,122.5 424.2,120.3 428.3,118.0 432.5,115.8 436.7,113.5 440.8,111.2 445.0,108.9 449.2,106.6 453.3,104.3 457.5,101.9 461.7,99.6 465.8,97.2 470.0,94.8 474.2,92.4 478.3,89.9 482.5,87.5 486.7,85.0 490.8,82.5 495.0,80.0 499.2,77.5 503.3,75.0 507.5,72.4 511.7,69.9 515.8,67.3 520.0,64.7 524.2,62.1 528.3,59.4 532.5,56.8 536.7,54.1 540.8,51.4 545.0,48.7 549.2,46.0 553.3,43.3 557.5,40.5 561.7,37.8 565.8,35.0 570.0,32.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="576.0" y="151.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">hysteresis: grows as f</text>
+<text x="576.0" y="131.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">eddy: grows as f²</text>
+<text x="576.0" y="32.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">total core loss</text>
+<text x="278.3" y="263.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">25</text>
+<text x="486.7" y="263.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50</text>
+<text x="320.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Double the frequency (same Bm): hysteresis loss doubles, eddy loss becomes four times.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em1-core-losses');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -25094,17 +25152,77 @@ Option B is the ratio at 50 Hz; option C is the inverse.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which type of magnetic material has relative permeability slightly greater than unity and is magnetized slightly?', 'Which type of magnetic material has relative permeability slightly greater than unity and is magnetized slightly?
-', '**Idea:**
-- Paramagnetic (aluminium, platinum): $\mu_r$ just above 1, weakly pulled into a field **(B)**.
-- Diamagnetic (copper, bismuth): $\mu_r$ just below 1, weakly pushed out.
-- Ferromagnetic (iron, nickel): $\mu_r$ in hundreds or thousands.
+', '**Answer: (B) paramagnetic material.**
+
+### The idea
+Every atom has tiny magnets inside it, because its electrons spin and move round. What happens when we bring a magnet near depends on how these tiny magnets behave.
+
+**Relative permeability** $\mu_r$ is a simple score. It tells how many times more flux you get with the material inside a coil than with empty space inside it:
+
+```formula
+$$\mu_r = \frac{B \text{ with the material}}{B \text{ with vacuum}}$$
+
+$$B = \mu_0\mu_rH$$
+```
+
+So $\mu_r = 1$ means "no different from vacuum". A little above 1 means "helps a little". Far above 1 means "helps a lot". A little below 1 means "works slightly against the field".
+
+### The three families, and why they behave so
+- **Paramagnetic** (aluminium, platinum, oxygen): each atom is a small magnet, but heat keeps them pointing in all directions. An outside field turns only a few of them its way. So the material helps the field **slightly**: $\mu_r$ is just above 1, for example 1.00002 for aluminium. It is pulled weakly towards the magnet.
+- **Diamagnetic** (copper, bismuth, water): the atoms have no net magnet of their own. The outside field makes tiny loops of current in the atoms, and by Lenz''s law these oppose the field. So $\mu_r$ is just **below** 1. It is pushed away weakly.
+- **Ferromagnetic** (iron, nickel, cobalt): neighbouring atoms lock together in groups called **domains**, each with billions of atoms pointing the same way. A small field swings whole domains round. So $\mu_r$ is in the hundreds or thousands.
+
+![In the same outside field: a few atoms of a paramagnet turn along it, a diamagnet makes a weak field against it, whole domains of a ferromagnet line up](fig:sol-jmaegcl-2023-21)
+
+### This question, step by step
+1. "Slightly greater than unity": rules out diamagnetic (below 1) and ferromagnetic (far above 1).
+2. "Magnetised slightly": the same story, only a few atoms turn.
+3. So it is **paramagnetic**, option **(B)**.
+
+### Why not the others
+- **(A)** has $\mu_r$ much greater than 1, and is magnetised strongly.
+- **(C)** has $\mu_r$ slightly **less** than 1. The question changes only one word to make this trap.
+
+```remember
+**Para**: a little above 1. **Dia**: a little below 1 (think "dia = diminish"). **Ferro**: far above 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which type of magnetic material has relative permeability slightly greater than unity and is magnetized slightly?'), stem_md = 'Which type of magnetic material has relative permeability slightly greater than unity and is magnetized slightly?
-', solution_md = '**Idea:**
-- Paramagnetic (aluminium, platinum): $\mu_r$ just above 1, weakly pulled into a field **(B)**.
-- Diamagnetic (copper, bismuth): $\mu_r$ just below 1, weakly pushed out.
-- Ferromagnetic (iron, nickel): $\mu_r$ in hundreds or thousands.
+', solution_md = '**Answer: (B) paramagnetic material.**
+
+### The idea
+Every atom has tiny magnets inside it, because its electrons spin and move round. What happens when we bring a magnet near depends on how these tiny magnets behave.
+
+**Relative permeability** $\mu_r$ is a simple score. It tells how many times more flux you get with the material inside a coil than with empty space inside it:
+
+```formula
+$$\mu_r = \frac{B \text{ with the material}}{B \text{ with vacuum}}$$
+
+$$B = \mu_0\mu_rH$$
+```
+
+So $\mu_r = 1$ means "no different from vacuum". A little above 1 means "helps a little". Far above 1 means "helps a lot". A little below 1 means "works slightly against the field".
+
+### The three families, and why they behave so
+- **Paramagnetic** (aluminium, platinum, oxygen): each atom is a small magnet, but heat keeps them pointing in all directions. An outside field turns only a few of them its way. So the material helps the field **slightly**: $\mu_r$ is just above 1, for example 1.00002 for aluminium. It is pulled weakly towards the magnet.
+- **Diamagnetic** (copper, bismuth, water): the atoms have no net magnet of their own. The outside field makes tiny loops of current in the atoms, and by Lenz''s law these oppose the field. So $\mu_r$ is just **below** 1. It is pushed away weakly.
+- **Ferromagnetic** (iron, nickel, cobalt): neighbouring atoms lock together in groups called **domains**, each with billions of atoms pointing the same way. A small field swings whole domains round. So $\mu_r$ is in the hundreds or thousands.
+
+![In the same outside field: a few atoms of a paramagnet turn along it, a diamagnet makes a weak field against it, whole domains of a ferromagnet line up](fig:sol-jmaegcl-2023-21)
+
+### This question, step by step
+1. "Slightly greater than unity": rules out diamagnetic (below 1) and ferromagnetic (far above 1).
+2. "Magnetised slightly": the same story, only a few atoms turn.
+3. So it is **paramagnetic**, option **(B)**.
+
+### Why not the others
+- **(A)** has $\mu_r$ much greater than 1, and is magnetised strongly.
+- **(C)** has $\mu_r$ slightly **less** than 1. The question changes only one word to make this trap.
+
+```remember
+**Para**: a little above 1. **Dia**: a little below 1 (think "dia = diminish"). **Ferro**: far above 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25115,6 +25233,63 @@ Option B is the ratio at 50 Hz; option C is the inverse.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Diamagnetic material', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-21', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 212">
+<line x1="150.0" y1="12.0" x2="301.0" y2="12.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="310.0,12.0 301.0,16.1 301.0,8.0" fill="#2f6bff"/>
+<text x="318.0" y="12.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">outside field</text>
+<rect x="15.0" y="48.0" width="120.0" height="120.0" rx="4" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<text x="75.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Paramagnetic</text>
+<line x1="23.0" y1="66.0" x2="37.0" y2="66.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="43.0,66.0 37.0,68.7 37.0,63.3" fill="#e5484d"/>
+<line x1="57.6" y1="75.4" x2="62.4" y2="62.2" stroke="#e5484d" stroke-width="1.7"/><polygon points="64.4,56.6 64.9,63.2 59.8,61.3" fill="#e5484d"/>
+<line x1="98.4" y1="62.6" x2="85.2" y2="67.4" stroke="#e5484d" stroke-width="1.7"/><polygon points="79.6,69.4 84.3,64.8 86.2,69.9" fill="#e5484d"/>
+<line x1="107.2" y1="67.7" x2="120.9" y2="65.3" stroke="#e5484d" stroke-width="1.7"/><polygon points="126.8,64.3 121.4,68.0 120.5,62.6" fill="#e5484d"/>
+<line x1="39.4" y1="101.7" x2="30.4" y2="90.9" stroke="#e5484d" stroke-width="1.7"/><polygon points="26.6,86.3 32.5,89.2 28.4,92.7" fill="#e5484d"/>
+<line x1="51.0" y1="94.0" x2="65.0" y2="94.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="71.0,94.0 65.0,96.7 65.0,91.3" fill="#e5484d"/>
+<line x1="84.0" y1="85.3" x2="91.0" y2="97.5" stroke="#e5484d" stroke-width="1.7"/><polygon points="94.0,102.7 88.7,98.8 93.3,96.1" fill="#e5484d"/>
+<line x1="107.2" y1="92.3" x2="120.9" y2="94.7" stroke="#e5484d" stroke-width="1.7"/><polygon points="126.8,95.7 120.5,97.4 121.4,92.0" fill="#e5484d"/>
+<line x1="23.6" y1="125.4" x2="36.8" y2="120.6" stroke="#e5484d" stroke-width="1.7"/><polygon points="42.4,118.6 37.7,123.2 35.8,118.1" fill="#e5484d"/>
+<line x1="64.4" y1="112.6" x2="59.6" y2="125.8" stroke="#e5484d" stroke-width="1.7"/><polygon points="57.6,131.4 57.1,124.8 62.2,126.7" fill="#e5484d"/>
+<line x1="79.0" y1="122.0" x2="93.0" y2="122.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="99.0,122.0 93.0,124.7 93.0,119.3" fill="#e5484d"/>
+<line x1="126.4" y1="125.4" x2="113.2" y2="120.6" stroke="#e5484d" stroke-width="1.7"/><polygon points="107.6,118.6 114.2,118.1 112.3,123.2" fill="#e5484d"/>
+<line x1="23.0" y1="150.0" x2="37.0" y2="150.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="43.0,150.0 37.0,152.7 37.0,147.3" fill="#e5484d"/>
+<line x1="61.0" y1="160.0" x2="61.0" y2="146.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="61.0,140.0 63.7,146.0 58.3,146.0" fill="#e5484d"/>
+<line x1="80.3" y1="145.0" x2="92.5" y2="152.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="97.7,155.0 91.1,154.3 93.8,149.7" fill="#e5484d"/>
+<line x1="124.7" y1="143.6" x2="113.9" y2="152.6" stroke="#e5484d" stroke-width="1.7"/><polygon points="109.3,156.4 112.2,150.5 115.7,154.6" fill="#e5484d"/>
+<text x="75.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">μr just above 1</text>
+<text x="75.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">helps a little</text>
+<rect x="170.0" y="48.0" width="120.0" height="120.0" rx="4" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<text x="230.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Diamagnetic</text>
+<line x1="198.0" y1="66.0" x2="184.0" y2="66.0" stroke="#d9822b" stroke-width="1.7"/><polygon points="178.0,66.0 184.0,63.3 184.0,68.7" fill="#d9822b"/>
+<line x1="254.0" y1="66.0" x2="240.0" y2="66.0" stroke="#d9822b" stroke-width="1.7"/><polygon points="234.0,66.0 240.0,63.3 240.0,68.7" fill="#d9822b"/>
+<line x1="226.0" y1="94.0" x2="212.0" y2="94.0" stroke="#d9822b" stroke-width="1.7"/><polygon points="206.0,94.0 212.0,91.3 212.0,96.7" fill="#d9822b"/>
+<line x1="282.0" y1="94.0" x2="268.0" y2="94.0" stroke="#d9822b" stroke-width="1.7"/><polygon points="262.0,94.0 268.0,91.3 268.0,96.7" fill="#d9822b"/>
+<line x1="198.0" y1="122.0" x2="184.0" y2="122.0" stroke="#d9822b" stroke-width="1.7"/><polygon points="178.0,122.0 184.0,119.3 184.0,124.7" fill="#d9822b"/>
+<line x1="254.0" y1="122.0" x2="240.0" y2="122.0" stroke="#d9822b" stroke-width="1.7"/><polygon points="234.0,122.0 240.0,119.3 240.0,124.7" fill="#d9822b"/>
+<line x1="226.0" y1="150.0" x2="212.0" y2="150.0" stroke="#d9822b" stroke-width="1.7"/><polygon points="206.0,150.0 212.0,147.3 212.0,152.7" fill="#d9822b"/>
+<line x1="282.0" y1="150.0" x2="268.0" y2="150.0" stroke="#d9822b" stroke-width="1.7"/><polygon points="262.0,150.0 268.0,147.3 268.0,152.7" fill="#d9822b"/>
+<text x="230.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">μr just below 1</text>
+<text x="230.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">opposes a little</text>
+<rect x="325.0" y="48.0" width="120.0" height="120.0" rx="4" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<text x="385.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Ferromagnetic</text>
+<line x1="333.0" y1="66.0" x2="347.0" y2="66.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="353.0,66.0 347.0,68.7 347.0,63.3" fill="#e5484d"/>
+<line x1="361.0" y1="66.0" x2="375.0" y2="66.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="381.0,66.0 375.0,68.7 375.0,63.3" fill="#e5484d"/>
+<line x1="389.0" y1="66.0" x2="403.0" y2="66.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="409.0,66.0 403.0,68.7 403.0,63.3" fill="#e5484d"/>
+<line x1="417.0" y1="66.0" x2="431.0" y2="66.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="437.0,66.0 431.0,68.7 431.0,63.3" fill="#e5484d"/>
+<line x1="333.0" y1="94.0" x2="347.0" y2="94.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="353.0,94.0 347.0,96.7 347.0,91.3" fill="#e5484d"/>
+<line x1="361.0" y1="94.0" x2="375.0" y2="94.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="381.0,94.0 375.0,96.7 375.0,91.3" fill="#e5484d"/>
+<line x1="389.0" y1="94.0" x2="403.0" y2="94.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="409.0,94.0 403.0,96.7 403.0,91.3" fill="#e5484d"/>
+<line x1="417.0" y1="94.0" x2="431.0" y2="94.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="437.0,94.0 431.0,96.7 431.0,91.3" fill="#e5484d"/>
+<line x1="333.0" y1="122.0" x2="347.0" y2="122.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="353.0,122.0 347.0,124.7 347.0,119.3" fill="#e5484d"/>
+<line x1="361.0" y1="122.0" x2="375.0" y2="122.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="381.0,122.0 375.0,124.7 375.0,119.3" fill="#e5484d"/>
+<line x1="389.0" y1="122.0" x2="403.0" y2="122.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="409.0,122.0 403.0,124.7 403.0,119.3" fill="#e5484d"/>
+<line x1="417.0" y1="122.0" x2="431.0" y2="122.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="437.0,122.0 431.0,124.7 431.0,119.3" fill="#e5484d"/>
+<line x1="333.0" y1="150.0" x2="347.0" y2="150.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="353.0,150.0 347.0,152.7 347.0,147.3" fill="#e5484d"/>
+<line x1="361.0" y1="150.0" x2="375.0" y2="150.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="381.0,150.0 375.0,152.7 375.0,147.3" fill="#e5484d"/>
+<line x1="389.0" y1="150.0" x2="403.0" y2="150.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="409.0,150.0 403.0,152.7 403.0,147.3" fill="#e5484d"/>
+<line x1="417.0" y1="150.0" x2="431.0" y2="150.0" stroke="#e5484d" stroke-width="1.7"/><polygon points="437.0,150.0 431.0,152.7 431.0,147.3" fill="#e5484d"/>
+<text x="385.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">μr in thousands</text>
+<text x="385.0" y="200.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">helps a lot</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em1-magnetic-field');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -25130,15 +25305,73 @@ Option B is the ratio at 50 Hz; option C is the inverse.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An iron-core coil has an inductance of 2 H. If the reluctance of the magnetic path is 200 AT/Wb, the number of turns on the coil is', 'An iron-core coil has an inductance of 2 H. If the reluctance of the magnetic path is 200 AT/Wb, the number of turns on the coil is
-', '**Idea:** $L = \dfrac{N^2}{S}$.
+', '**Answer: (A) 20 turns.**
 
-**Steps:** $N = \sqrt{LS} = \sqrt{2 \times 200} = 20$ **(A)**.
+### The idea
+**Inductance** $L$ tells how much flux linkage a coil gets for each ampere. (Flux linkage = number of turns × flux through them.) **Reluctance** $S$ tells how hard it is for flux to pass through the core. It is like resistance, but for flux.
+
+### Where the formula comes from
+1. A coil of $N$ turns with current $I$ pushes flux with an m.m.f. of $NI$ ampere-turns.
+2. The flux is push ÷ difficulty, exactly like Ohm''s law: $\Phi = \dfrac{NI}{S}$.
+3. This flux goes through all $N$ turns, so the linkage is $N\Phi = \dfrac{N^2I}{S}$.
+4. Inductance is linkage per ampere, so divide by $I$:
+
+```formula
+$$L = \frac{N\Phi}{I} = \frac{N^2}{S}$$
+```
+
+**Why $N$ squared?** The turns work twice. More turns make more flux, and then the same turns catch that flux. So doubling the turns gives four times the inductance.
+
+### This question, step by step
+1. $L = 2$ H, $S = 200$ AT/Wb.
+2. $N^2 = L \times S = 2 \times 200 = 400$.
+3. $N = \sqrt{400} = 20$ turns. Option **(A)**.
+
+**Check:** $\dfrac{20^2}{200} = \dfrac{400}{200} = 2$ H ✓
+
+### Why not the others
+- **(D) 400** is $N^2$. The square root was forgotten. This is the trap.
+- **(C) 100** is $S \div L$, using the formula the wrong way.
+- **(B) 50** gives $\dfrac{2500}{200} = 12.5$ H, which is not 2 H.
+
+```remember
+$L = N^2/S$. In a hurry, test the options: square the option and divide by 200. Only 20 gives 2.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An iron-core coil has an inductance of 2 H. If the reluctance of the magnetic path is 200 AT/Wb, the number of turns on the coil is'), stem_md = 'An iron-core coil has an inductance of 2 H. If the reluctance of the magnetic path is 200 AT/Wb, the number of turns on the coil is
-', solution_md = '**Idea:** $L = \dfrac{N^2}{S}$.
+', solution_md = '**Answer: (A) 20 turns.**
 
-**Steps:** $N = \sqrt{LS} = \sqrt{2 \times 200} = 20$ **(A)**.
+### The idea
+**Inductance** $L$ tells how much flux linkage a coil gets for each ampere. (Flux linkage = number of turns × flux through them.) **Reluctance** $S$ tells how hard it is for flux to pass through the core. It is like resistance, but for flux.
+
+### Where the formula comes from
+1. A coil of $N$ turns with current $I$ pushes flux with an m.m.f. of $NI$ ampere-turns.
+2. The flux is push ÷ difficulty, exactly like Ohm''s law: $\Phi = \dfrac{NI}{S}$.
+3. This flux goes through all $N$ turns, so the linkage is $N\Phi = \dfrac{N^2I}{S}$.
+4. Inductance is linkage per ampere, so divide by $I$:
+
+```formula
+$$L = \frac{N\Phi}{I} = \frac{N^2}{S}$$
+```
+
+**Why $N$ squared?** The turns work twice. More turns make more flux, and then the same turns catch that flux. So doubling the turns gives four times the inductance.
+
+### This question, step by step
+1. $L = 2$ H, $S = 200$ AT/Wb.
+2. $N^2 = L \times S = 2 \times 200 = 400$.
+3. $N = \sqrt{400} = 20$ turns. Option **(A)**.
+
+**Check:** $\dfrac{20^2}{200} = \dfrac{400}{200} = 2$ H ✓
+
+### Why not the others
+- **(D) 400** is $N^2$. The square root was forgotten. This is the trap.
+- **(C) 100** is $S \div L$, using the formula the wrong way.
+- **(B) 50** gives $\dfrac{2500}{200} = 12.5$ H, which is not 2 H.
+
+```remember
+$L = N^2/S$. In a hurry, test the options: square the option and divide by 200. Only 20 gives 2.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29171,19 +29404,57 @@ $a = 1000/100 = 10$, $a^2 = 100$; $1000 \div 100 = 10$ Ω. Option A divides by $
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a DC machine, which of the following statements is true?', 'In a DC machine, which of the following statements is true?
-', '**Idea:**
-- The compensating winding sits in slots in the pole faces and carries armature current the opposite way, cancelling armature reaction under the poles.
-- Interpoles sit between the main poles and induce, in the coil being commutated, an emf that cancels its reactance voltage: better commutation.
+', '**Answer: (B).** Compensating winding neutralises armature reaction, interpoles improve commutation.
 
-So **(B)**.
+### The idea: two different troubles
+A loaded DC machine has two troubles. They come from the same cause (armature current) but happen in two different places.
+
+**Trouble 1: armature reaction (under the pole faces).** The armature conductors carry current, so they make their own flux, at right angles to the main flux. It pushes the main field to one side: one half of each pole face gets stronger and the other half weaker. The voltage between neighbouring commutator segments then becomes very uneven, and with sudden heavy loads it can flash over.
+
+**Trouble 2: bad commutation (between the poles).** When a coil passes the brush, its current must turn round from $+I$ to $-I$ in about a thousandth of a second. The coil has inductance, so it resists this change with a voltage $L\dfrac{di}{dt}$ (the **reactance voltage**). The current does not finish turning in time, and the rest jumps across as a **spark** at the brush.
+
+### Two cures, each placed where its trouble is
+- **Compensating winding:** conductors in slots cut in the **pole faces**, in series with the armature, carrying current in the **opposite** direction to the armature conductors facing them. The two m.m.f.s cancel, so the field under the pole stays straight. This neutralises **armature reaction**.
+- **Interpoles (commutating poles):** narrow poles fixed **between** the main poles, also in series with the armature. The coil that is being reversed sits just under them. They induce in it a voltage that opposes $L\dfrac{di}{dt}$, so the current turns round in time. This gives **sparkless commutation**.
+
+![Interpoles stand between the main poles. The compensating winding (purple) lies in the pole faces.](fig:sol-aephe-2024-72)
+
+Both are in **series** with the armature. The troubles grow with armature current, so the cures must grow with it too.
+
+### Why not the others
+- **(A), (D) "residual flux":** residual flux is the little magnetism that stays in the iron poles when the field is switched off. No winding is used for it.
+- **(C)** swaps the two jobs. This is the main trap.
+
+```remember
+Pole **face** → compensating winding → armature reaction. **Between** the poles → interpole → commutation. Interpoles also cancel armature reaction, but only in their own narrow zone.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-72', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a DC machine, which of the following statements is true?'), stem_md = 'In a DC machine, which of the following statements is true?
-', solution_md = '**Idea:**
-- The compensating winding sits in slots in the pole faces and carries armature current the opposite way, cancelling armature reaction under the poles.
-- Interpoles sit between the main poles and induce, in the coil being commutated, an emf that cancels its reactance voltage: better commutation.
+', solution_md = '**Answer: (B).** Compensating winding neutralises armature reaction, interpoles improve commutation.
 
-So **(B)**.
+### The idea: two different troubles
+A loaded DC machine has two troubles. They come from the same cause (armature current) but happen in two different places.
+
+**Trouble 1: armature reaction (under the pole faces).** The armature conductors carry current, so they make their own flux, at right angles to the main flux. It pushes the main field to one side: one half of each pole face gets stronger and the other half weaker. The voltage between neighbouring commutator segments then becomes very uneven, and with sudden heavy loads it can flash over.
+
+**Trouble 2: bad commutation (between the poles).** When a coil passes the brush, its current must turn round from $+I$ to $-I$ in about a thousandth of a second. The coil has inductance, so it resists this change with a voltage $L\dfrac{di}{dt}$ (the **reactance voltage**). The current does not finish turning in time, and the rest jumps across as a **spark** at the brush.
+
+### Two cures, each placed where its trouble is
+- **Compensating winding:** conductors in slots cut in the **pole faces**, in series with the armature, carrying current in the **opposite** direction to the armature conductors facing them. The two m.m.f.s cancel, so the field under the pole stays straight. This neutralises **armature reaction**.
+- **Interpoles (commutating poles):** narrow poles fixed **between** the main poles, also in series with the armature. The coil that is being reversed sits just under them. They induce in it a voltage that opposes $L\dfrac{di}{dt}$, so the current turns round in time. This gives **sparkless commutation**.
+
+![Interpoles stand between the main poles. The compensating winding (purple) lies in the pole faces.](fig:sol-aephe-2024-72)
+
+Both are in **series** with the armature. The troubles grow with armature current, so the cures must grow with it too.
+
+### Why not the others
+- **(A), (D) "residual flux":** residual flux is the little magnetism that stays in the iron poles when the field is switched off. No winding is used for it.
+- **(C)** swaps the two jobs. This is the main trap.
+
+```remember
+Pole **face** → compensating winding → armature reaction. **Between** the poles → interpole → commutation. Interpoles also cancel armature reaction, but only in their own narrow zone.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-72', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '72', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29194,6 +29465,60 @@ So **(B)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Compensating winding is used for improving commutation while inter-pole winding is used for neutralizing armature reaction.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Compensating winding is used for improving commutation while inter-pole winding is used for producing residual flux.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-72', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 345">
+<path d="M 50 175 a 150 150 0 1 0 300 0 a 150 150 0 1 0 -300 0 Z M 68 175 a 132 132 0 1 1 264 0 a 132 132 0 1 1 -264 0 Z" stroke="#8a8f98" stroke-width="1.2" fill="#8a8f98" fill-opacity="0.15"/>
+<polygon points="68.0,145.0 68.0,205.0 100.0,205.0 100.0,145.0" stroke="#e5484d" stroke-width="1.4" fill="#e5484d" fill-opacity="0.22"/>
+<polygon points="142.0,122.8 138.5,127.0 135.3,131.4 132.5,136.0 129.9,140.8 127.7,145.8 125.8,150.9 124.3,156.1 123.2,161.5 122.4,166.8 122.0,172.3 122.0,177.7 122.4,183.2 123.2,188.5 124.3,193.9 125.8,199.1 127.7,204.2 129.9,209.2 132.5,214.0 135.3,218.6 138.5,223.0 142.0,227.2 125.7,241.9 121.2,236.6 117.1,230.9 113.4,225.0 110.1,218.8 107.3,212.5 104.9,205.9 103.0,199.2 101.5,192.4 100.5,185.5 100.1,178.5 100.1,171.5 100.5,164.5 101.5,157.6 103.0,150.8 104.9,144.1 107.3,137.5 110.1,131.2 113.4,125.0 117.1,119.1 121.2,113.4 125.7,108.1" stroke="#e5484d" stroke-width="1.4" fill="#e5484d" fill-opacity="0.22"/>
+<text x="82.0" y="175.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+<circle cx="121.4" cy="133.2" r="5.0" stroke="#8e4ec6" stroke-width="1.3" fill="none"/><circle cx="121.4" cy="133.2" r="1.8" fill="#8e4ec6"/>
+<circle cx="112.4" cy="159.5" r="5.0" stroke="#8e4ec6" stroke-width="1.3" fill="none"/><circle cx="112.4" cy="159.5" r="1.8" fill="#8e4ec6"/>
+<circle cx="112.4" cy="190.5" r="5.0" stroke="#8e4ec6" stroke-width="1.3" fill="none"/><circle cx="112.4" cy="190.5" r="1.8" fill="#8e4ec6"/>
+<circle cx="121.4" cy="216.8" r="5.0" stroke="#8e4ec6" stroke-width="1.3" fill="none"/><circle cx="121.4" cy="216.8" r="1.8" fill="#8e4ec6"/>
+<polygon points="332.0,145.0 332.0,205.0 300.0,205.0 300.0,145.0" stroke="#2f6bff" stroke-width="1.4" fill="#2f6bff" fill-opacity="0.22"/>
+<polygon points="258.0,227.2 261.5,223.0 264.7,218.6 267.5,214.0 270.1,209.2 272.3,204.2 274.2,199.1 275.7,193.9 276.8,188.5 277.6,183.2 278.0,177.7 278.0,172.3 277.6,166.8 276.8,161.5 275.7,156.1 274.2,150.9 272.3,145.8 270.1,140.8 267.5,136.0 264.7,131.4 261.5,127.0 258.0,122.8 274.3,108.1 278.8,113.4 282.9,119.1 286.6,125.0 289.9,131.2 292.7,137.5 295.1,144.1 297.0,150.8 298.5,157.6 299.5,164.5 299.9,171.5 299.9,178.5 299.5,185.5 298.5,192.4 297.0,199.2 295.1,205.9 292.7,212.5 289.9,218.8 286.6,225.0 282.9,230.9 278.8,236.6 274.3,241.9" stroke="#2f6bff" stroke-width="1.4" fill="#2f6bff" fill-opacity="0.22"/>
+<text x="318.0" y="175.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">S</text>
+<circle cx="278.6" cy="216.8" r="5.0" stroke="#8e4ec6" stroke-width="1.3" fill="none"/><line x1="275.5" y1="213.7" x2="281.7" y2="219.9" stroke="#8e4ec6" stroke-width="1.3"/><line x1="275.5" y1="219.9" x2="281.7" y2="213.7" stroke="#8e4ec6" stroke-width="1.3"/>
+<circle cx="287.6" cy="190.5" r="5.0" stroke="#8e4ec6" stroke-width="1.3" fill="none"/><line x1="284.5" y1="187.4" x2="290.7" y2="193.6" stroke="#8e4ec6" stroke-width="1.3"/><line x1="284.5" y1="193.6" x2="290.7" y2="187.4" stroke="#8e4ec6" stroke-width="1.3"/>
+<circle cx="287.6" cy="159.5" r="5.0" stroke="#8e4ec6" stroke-width="1.3" fill="none"/><line x1="284.5" y1="156.4" x2="290.7" y2="162.6" stroke="#8e4ec6" stroke-width="1.3"/><line x1="284.5" y1="162.6" x2="290.7" y2="156.4" stroke="#8e4ec6" stroke-width="1.3"/>
+<circle cx="278.6" cy="133.2" r="5.0" stroke="#8e4ec6" stroke-width="1.3" fill="none"/><line x1="275.5" y1="130.1" x2="281.7" y2="136.3" stroke="#8e4ec6" stroke-width="1.3"/><line x1="275.5" y1="136.3" x2="281.7" y2="130.1" stroke="#8e4ec6" stroke-width="1.3"/>
+<polygon points="190.0,43.0 210.0,43.0 210.0,97.0 190.0,97.0" stroke="#2f6bff" stroke-width="1.4" fill="#2f6bff" fill-opacity="0.3"/>
+<text x="222.0" y="67.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">s</text>
+<polygon points="190.0,307.0 210.0,307.0 210.0,253.0 190.0,253.0" stroke="#e5484d" stroke-width="1.4" fill="#e5484d" fill-opacity="0.3"/>
+<text x="222.0" y="283.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">n</text>
+<circle cx="200.0" cy="175.0" r="70.0" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.12"/>
+<circle cx="258.8" cy="163.3" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="258.8" cy="163.3" r="1.8" fill="currentColor"/>
+<circle cx="249.9" cy="141.7" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="249.9" cy="141.7" r="1.8" fill="currentColor"/>
+<circle cx="233.3" cy="125.1" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="233.3" cy="125.1" r="1.8" fill="currentColor"/>
+<circle cx="211.7" cy="116.2" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="211.7" cy="116.2" r="1.8" fill="currentColor"/>
+<circle cx="188.3" cy="116.2" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="185.5" y1="113.4" x2="191.1" y2="118.9" stroke="currentColor" stroke-width="1.3"/><line x1="185.5" y1="118.9" x2="191.1" y2="113.4" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="166.7" cy="125.1" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="163.9" y1="122.3" x2="169.5" y2="127.9" stroke="currentColor" stroke-width="1.3"/><line x1="163.9" y1="127.9" x2="169.5" y2="122.3" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="150.1" cy="141.7" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="147.3" y1="138.9" x2="152.9" y2="144.5" stroke="currentColor" stroke-width="1.3"/><line x1="147.3" y1="144.5" x2="152.9" y2="138.9" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="141.2" cy="163.3" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="138.4" y1="160.5" x2="143.9" y2="166.1" stroke="currentColor" stroke-width="1.3"/><line x1="138.4" y1="166.1" x2="143.9" y2="160.5" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="141.2" cy="186.7" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="138.4" y1="183.9" x2="143.9" y2="189.5" stroke="currentColor" stroke-width="1.3"/><line x1="138.4" y1="189.5" x2="143.9" y2="183.9" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="150.1" cy="208.3" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="147.3" y1="205.5" x2="152.9" y2="211.1" stroke="currentColor" stroke-width="1.3"/><line x1="147.3" y1="211.1" x2="152.9" y2="205.5" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="166.7" cy="224.9" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="163.9" y1="222.1" x2="169.5" y2="227.7" stroke="currentColor" stroke-width="1.3"/><line x1="163.9" y1="227.7" x2="169.5" y2="222.1" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="188.3" cy="233.8" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><line x1="185.5" y1="231.1" x2="191.1" y2="236.6" stroke="currentColor" stroke-width="1.3"/><line x1="185.5" y1="236.6" x2="191.1" y2="231.1" stroke="currentColor" stroke-width="1.3"/>
+<circle cx="211.7" cy="233.8" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="211.7" cy="233.8" r="1.8" fill="currentColor"/>
+<circle cx="233.3" cy="224.9" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="233.3" cy="224.9" r="1.8" fill="currentColor"/>
+<circle cx="249.9" cy="208.3" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="249.9" cy="208.3" r="1.8" fill="currentColor"/>
+<circle cx="258.8" cy="186.7" r="4.5" stroke="currentColor" stroke-width="1.3" fill="none"/><circle cx="258.8" cy="186.7" r="1.8" fill="currentColor"/>
+<polyline points="165.4,155.0 166.8,152.6 168.5,150.4 170.3,148.2 172.2,146.2 174.3,144.4 176.5,142.6 178.8,141.1 181.2,139.7 183.7,138.5 186.3,137.4 189.0,136.5 191.7,135.9 194.4,135.4 197.2,135.1 200.0,135.0 202.8,135.1 205.6,135.4 208.3,135.9 211.0,136.5 213.7,137.4 216.3,138.5 218.8,139.7 221.2,141.1 223.5,142.6 225.7,144.4 227.8,146.2 229.7,148.2 231.5,150.4 233.2,152.6 234.6,155.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><line x1="231.5" y1="150.4" x2="230.2" y2="148.4" stroke="currentColor" stroke-width="1.4"/><polygon points="234.6,155.0 227.2,150.4 233.2,146.4" fill="currentColor"/>
+<text x="200.0" y="153.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">clockwise</text>
+<text x="200.0" y="189.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">generator</text>
+<text x="400.0" y="46.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Interpoles (n, s): narrow poles on the GNA,</text>
+<text x="400.0" y="62.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">in series with the armature.</text>
+<text x="400.0" y="78.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Going clockwise: N, s, S, n. Each interpole has</text>
+<text x="400.0" y="94.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the polarity of the main pole AHEAD of it</text>
+<text x="400.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">(generator). For a motor: the pole BEHIND.</text>
+<text x="400.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">Compensating winding (purple): conductors in</text>
+<text x="400.0" y="166.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">slots in the pole faces, in series with the</text>
+<text x="400.0" y="182.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">armature. Each carries current OPPOSITE to the</text>
+<text x="400.0" y="198.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">armature conductors facing it, so it cancels</text>
+<text x="400.0" y="214.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">the armature mmf under the whole pole face.</text>
+<text x="400.0" y="254.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">Armature current: into the page under N,</text>
+<text x="400.0" y="270.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">out of the page under S (generator, clockwise).</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-armature-reaction');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -29669,15 +29994,83 @@ So **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The starter is used in DC motor to', 'The starter is used in DC motor to
-', '**Idea:** at standstill there is no back emf, so the armature current would be $V/R_a$, many times rated.
+', '**Answer: (D) limit the starting current.**
 
-**Steps:** the starter puts resistance in the armature circuit and cuts it out as the motor speeds up, limiting the starting current **(D)**.
+### The idea
+When a DC motor runs, its armature turns in a magnetic field. So it also acts like a generator and makes its own voltage, which **opposes** the supply. This is the **back e.m.f.** $E_b$, and it grows with speed:
+
+$$E_b = k\phi N$$
+
+($k$ is a constant of the machine, $\phi$ is the flux per pole, $N$ is the speed.) Only the voltage left over pushes current through the armature resistance $R_a$:
+
+```formula
+$$I_a = \frac{V - E_b}{R_a}$$
+```
+
+### What goes wrong at the start
+At the moment of switching on, the motor is standing still: $N = 0$, so $E_b = 0$. Nothing opposes the supply:
+
+$$I_{start} = \frac{V}{R_a}$$
+
+$R_a$ is made very small to save power. Take a 220 V motor with $R_a = 0.5$ Ω and a rated current of 20 A:
+1. $I_{start} = 220 \div 0.5 = 440$ A.
+2. That is $440 \div 20 = 22$ times the rated current.
+
+Such a current can burn the winding, spark badly at the commutator, twist the shaft with a violent jerk, and pull down the supply voltage for others.
+
+### What the starter does
+It puts an extra resistance in **series with the armature**, only during starting. With 10 Ω extra, the current is $220 \div 10.5 = 21$ A. As the motor speeds up, $E_b$ grows and does the job itself. So the handle is moved step by step and the extra resistance is cut out. At full speed none is left.
+
+![A three-point starter: the handle moves over the studs and cuts out the resistance step by step](fig:sol-forest-2025-41)
+
+### Why not the others
+- **(A) limit the starting voltage:** the supply voltage stays full. The resistor takes a part of it, but the purpose is to hold down the **current**, because current is what does the damage.
+- **(B) increase the field resistance:** that would weaken the flux and reduce the starting torque. At the start we want full field.
+- **(C) reduce the armature resistance:** the opposite. The starter **adds** resistance to the armature circuit.
+
+```remember
+Standstill means no back e.m.f., so nothing limits the current except the tiny $R_a$. The starter stands in for the back e.m.f. until the motor makes its own.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-41', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The starter is used in DC motor to'), stem_md = 'The starter is used in DC motor to
-', solution_md = '**Idea:** at standstill there is no back emf, so the armature current would be $V/R_a$, many times rated.
+', solution_md = '**Answer: (D) limit the starting current.**
 
-**Steps:** the starter puts resistance in the armature circuit and cuts it out as the motor speeds up, limiting the starting current **(D)**.
+### The idea
+When a DC motor runs, its armature turns in a magnetic field. So it also acts like a generator and makes its own voltage, which **opposes** the supply. This is the **back e.m.f.** $E_b$, and it grows with speed:
+
+$$E_b = k\phi N$$
+
+($k$ is a constant of the machine, $\phi$ is the flux per pole, $N$ is the speed.) Only the voltage left over pushes current through the armature resistance $R_a$:
+
+```formula
+$$I_a = \frac{V - E_b}{R_a}$$
+```
+
+### What goes wrong at the start
+At the moment of switching on, the motor is standing still: $N = 0$, so $E_b = 0$. Nothing opposes the supply:
+
+$$I_{start} = \frac{V}{R_a}$$
+
+$R_a$ is made very small to save power. Take a 220 V motor with $R_a = 0.5$ Ω and a rated current of 20 A:
+1. $I_{start} = 220 \div 0.5 = 440$ A.
+2. That is $440 \div 20 = 22$ times the rated current.
+
+Such a current can burn the winding, spark badly at the commutator, twist the shaft with a violent jerk, and pull down the supply voltage for others.
+
+### What the starter does
+It puts an extra resistance in **series with the armature**, only during starting. With 10 Ω extra, the current is $220 \div 10.5 = 21$ A. As the motor speeds up, $E_b$ grows and does the job itself. So the handle is moved step by step and the extra resistance is cut out. At full speed none is left.
+
+![A three-point starter: the handle moves over the studs and cuts out the resistance step by step](fig:sol-forest-2025-41)
+
+### Why not the others
+- **(A) limit the starting voltage:** the supply voltage stays full. The resistor takes a part of it, but the purpose is to hold down the **current**, because current is what does the damage.
+- **(B) increase the field resistance:** that would weaken the flux and reduce the starting torque. At the start we want full field.
+- **(C) reduce the armature resistance:** the opposite. The starter **adds** resistance to the armature circuit.
+
+```remember
+Standstill means no back e.m.f., so nothing limits the current except the tiny $R_a$. The starter stands in for the back e.m.f. until the motor makes its own.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-41', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '41', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29688,6 +30081,42 @@ So **(B)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce the armature resistance', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'limit the starting current', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-41', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 320">
+<circle cx="124.7" cy="155.0" r="5.0" fill="currentColor" fill-opacity="0.7" stroke="currentColor"/>
+<path d="M 124.7 155.0 L 131.0 132.4 L 137.0 144.4 L 143.0 132.4 L 149.3 125.7" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="149.3" cy="125.7" r="5.0" fill="currentColor" fill-opacity="0.7" stroke="currentColor"/>
+<path d="M 149.3 125.7 L 159.8 108.2 L 165.8 120.2 L 171.8 108.2 L 182.4 106.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="182.4" cy="106.6" r="5.0" fill="currentColor" fill-opacity="0.7" stroke="currentColor"/>
+<path d="M 182.4 106.6 L 195.2 95.3 L 201.2 107.3 L 207.2 95.3 L 220.0 100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="220.0" cy="100.0" r="5.0" fill="currentColor" fill-opacity="0.7" stroke="currentColor"/>
+<path d="M 220.0 100.0 L 232.8 95.3 L 238.8 107.3 L 244.8 95.3 L 257.6 106.6" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="257.6" cy="106.6" r="5.0" fill="currentColor" fill-opacity="0.7" stroke="currentColor"/>
+<path d="M 257.6 106.6 L 268.2 108.2 L 274.2 120.2 L 280.2 108.2 L 290.7 125.7" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="290.7" cy="125.7" r="5.0" fill="currentColor" fill-opacity="0.7" stroke="currentColor"/>
+<text x="220.0" y="74.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">starting resistance (cut out step by step)</text>
+<line x1="220.0" y1="210.0" x2="128.7" y2="157.0" stroke="currentColor" stroke-width="3"/>
+<circle cx="220.0" cy="210.0" r="5.0" fill="currentColor"/>
+<text x="160.0" y="182.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">handle</text>
+<text x="14.0" y="210.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><line x1="22.0" y1="210.0" x2="70.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="70" y="200" width="46" height="20" rx="3" fill="#d9822b" fill-opacity="0.55" stroke="currentColor" stroke-width="1"/>
+<text x="93.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">overload coil</text>
+<line x1="116.0" y1="210.0" x2="220.0" y2="210.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="144.1,169.6 146.9,164.8 150.0,160.1 153.4,155.6 157.0,151.4 161.0,147.4 165.2,143.7 169.6,140.3 174.3,137.2 179.1,134.4 184.1,131.8 189.3,129.7 194.6,127.8 200.0,126.4 205.5,125.2 211.0,124.5 216.6,124.1 222.2,124.0 227.8,124.4 233.4,125.0 238.9,126.1 244.3,127.5 249.6,129.3 254.8,131.4 259.8,133.8 264.7,136.5 269.4,139.6 273.9,143.0 278.1,146.6 282.1,150.5 285.9,154.7" stroke="#d9822b" fill="none" stroke-width="4"/>
+<text x="220.0" y="150.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">brass arc</text>
+<line x1="285.9" y1="154.7" x2="355.9" y2="154.7" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<rect x="355.9" y="142.7" width="34" height="24" rx="3" fill="#d9822b" fill-opacity="0.55" stroke="currentColor" stroke-width="1"/>
+<text x="372.9" y="180.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no-volt coil</text>
+<line x1="389.9" y1="154.7" x2="520.0" y2="154.7" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="520.0" y1="154.7" x2="520.0" y2="230.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<path d="M 520 230 q 10 6 0 12 q 10 6 0 12 q 10 6 0 12 q 10 6 0 12" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="520.0" y1="278.0" x2="520.0" y2="300.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="510.0" y="254.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">shunt field</text>
+<line x1="290.7" y1="125.7" x2="290.7" y2="95.7" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="290.7" y1="95.7" x2="600.0" y2="95.7" stroke="currentColor" fill="none" stroke-width="1.6"/><line x1="600.0" y1="95.7" x2="600.0" y2="230.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="600.0" cy="250.0" r="20.0" stroke="currentColor" fill="none" stroke-width="1.6"/><text x="600.0" y="250.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="600.0" y1="270.0" x2="600.0" y2="300.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="626.0" y="250.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">armature</text>
+<text x="14.0" y="300.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text><line x1="22.0" y1="300.0" x2="600.0" y2="300.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-starting-control-braking');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -31529,19 +31958,93 @@ The full-load copper loss and iron loss will be
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to...', 'A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
-', '**Idea:** maximum efficiency occurs when copper loss ($x^2 \times$ full-load copper loss) equals iron loss.
+', '**Answer: (B) 70.7%.**
 
-**Steps:** $x = \sqrt{300/600} = 0.707$, that is 70.7% load **(B)**.
+### The idea
+A transformer has two losses:
+- **Iron loss $P_i$** (in the core): it depends on the voltage, so it is the **same at every load**, even at no load.
+- **Copper loss** (in the windings): it depends on the square of the current. At a fraction $x$ of full load it is $x^2P_{cu}$, where $P_{cu}$ is the full-load copper loss.
 
-**Trap:** (C) inverts the ratio.
+At light load, the fixed iron loss is a big share of the small output, so the efficiency is poor. At heavy load, the copper loss grows fast. Somewhere in between, the efficiency is the best.
+
+### Where the condition comes from
+Loss for each unit of output is
+
+$$\frac{P_i + x^2P_{cu}}{x} = \frac{P_i}{x} + xP_{cu}$$
+
+The first part **falls** as the load rises and the second part **grows**. Their product, $P_i \times P_{cu}$, does not depend on $x$. When two quantities have a fixed product, their sum is smallest when they are **equal**. So
+
+$$\frac{P_i}{x} = xP_{cu} \quad\Rightarrow\quad x^2P_{cu} = P_i$$
+
+```formula
+Maximum efficiency: **copper loss = iron loss**
+$$x = \sqrt{\frac{P_i}{P_{cu}}}$$
+```
+
+![The two losses cross at 70.7 percent of full load, and there the efficiency is highest](fig:sol-forest-2025-28)
+
+### This question, step by step
+1. $P_i = 300$ W, $P_{cu} = 600$ W.
+2. $x = \sqrt{\dfrac{300}{600}} = \sqrt{0.5} = 0.707$.
+3. So 70.7% of full load. Option **(B)**.
+
+**Check:** copper loss at this load $= 0.5 \times 600 = 300$ W, equal to the iron loss ✓
+
+The rating, 500 kVA, is not needed for the *percentage*. If the question asked for the kVA, it would be $0.707 \times 500 = 353.5$ kVA.
+
+### Why not the others
+- **(C) 141.1%** is $\sqrt{600/300}$: the ratio upside down.
+- **(A) 50%** is $300/600$ without the square root.
+- **(D) 200%** is $600/300$, with both mistakes.
+
+```remember
+$x = \sqrt{\text{iron}/\text{copper}}$. Iron on top. If the copper loss at full load is bigger than the iron loss, the best point is **below** full load.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to...'), stem_md = 'A 500 kVA, 3-phase transformer has an iron loss of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
-', solution_md = '**Idea:** maximum efficiency occurs when copper loss ($x^2 \times$ full-load copper loss) equals iron loss.
+', solution_md = '**Answer: (B) 70.7%.**
 
-**Steps:** $x = \sqrt{300/600} = 0.707$, that is 70.7% load **(B)**.
+### The idea
+A transformer has two losses:
+- **Iron loss $P_i$** (in the core): it depends on the voltage, so it is the **same at every load**, even at no load.
+- **Copper loss** (in the windings): it depends on the square of the current. At a fraction $x$ of full load it is $x^2P_{cu}$, where $P_{cu}$ is the full-load copper loss.
 
-**Trap:** (C) inverts the ratio.
+At light load, the fixed iron loss is a big share of the small output, so the efficiency is poor. At heavy load, the copper loss grows fast. Somewhere in between, the efficiency is the best.
+
+### Where the condition comes from
+Loss for each unit of output is
+
+$$\frac{P_i + x^2P_{cu}}{x} = \frac{P_i}{x} + xP_{cu}$$
+
+The first part **falls** as the load rises and the second part **grows**. Their product, $P_i \times P_{cu}$, does not depend on $x$. When two quantities have a fixed product, their sum is smallest when they are **equal**. So
+
+$$\frac{P_i}{x} = xP_{cu} \quad\Rightarrow\quad x^2P_{cu} = P_i$$
+
+```formula
+Maximum efficiency: **copper loss = iron loss**
+$$x = \sqrt{\frac{P_i}{P_{cu}}}$$
+```
+
+![The two losses cross at 70.7 percent of full load, and there the efficiency is highest](fig:sol-forest-2025-28)
+
+### This question, step by step
+1. $P_i = 300$ W, $P_{cu} = 600$ W.
+2. $x = \sqrt{\dfrac{300}{600}} = \sqrt{0.5} = 0.707$.
+3. So 70.7% of full load. Option **(B)**.
+
+**Check:** copper loss at this load $= 0.5 \times 600 = 300$ W, equal to the iron loss ✓
+
+The rating, 500 kVA, is not needed for the *percentage*. If the question asked for the kVA, it would be $0.707 \times 500 = 353.5$ kVA.
+
+### Why not the others
+- **(C) 141.1%** is $\sqrt{600/300}$: the ratio upside down.
+- **(A) 50%** is $300/600$ without the square root.
+- **(D) 200%** is $600/300$, with both mistakes.
+
+```remember
+$x = \sqrt{\text{iron}/\text{copper}}$. Iron on top. If the copper loss at full load is bigger than the iron loss, the best point is **below** full load.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31552,6 +32055,26 @@ The full-load copper loss and iron loss will be
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '141.1%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '200.0%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-28', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 220">
+<line x1="50.0" y1="175.0" x2="360.0" y2="175.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,175.0 356.0,172.0 356.0,178.0" fill="currentColor"/>
+<line x1="50.0" y1="175.0" x2="50.0" y2="22.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,20.0 47.0,26.0 53.0,26.0" fill="currentColor"/>
+<text x="56.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">loss (W)</text>
+<polyline points="50.0,175.0 52.4,175.0 54.8,175.0 57.2,174.9 59.6,174.8 62.0,174.8 64.4,174.7 66.8,174.5 69.2,174.4 71.6,174.2 74.0,174.0 76.4,173.8 78.8,173.6 81.2,173.4 83.6,173.1 86.0,172.8 88.4,172.5 90.8,172.2 93.2,171.9 95.6,171.5 98.0,171.1 100.4,170.7 102.8,170.3 105.2,169.9 107.6,169.4 110.0,169.0 112.4,168.5 114.8,168.0 117.2,167.4 119.6,166.9 122.0,166.3 124.4,165.7 126.8,165.1 129.2,164.5 131.6,163.8 134.0,163.2 136.4,162.5 138.8,161.8 141.2,161.0 143.6,160.3 146.0,159.5 148.4,158.8 150.8,157.9 153.2,157.1 155.6,156.3 158.0,155.4 160.4,154.5 162.8,153.6 165.2,152.7 167.6,151.8 170.0,150.8 172.4,149.9 174.8,148.9 177.2,147.8 179.6,146.8 182.0,145.8 184.4,144.7 186.8,143.6 189.2,142.5 191.6,141.4 194.0,140.2 196.4,139.0 198.8,137.8 201.2,136.6 203.6,135.4 206.0,134.2 208.4,132.9 210.8,131.6 213.2,130.3 215.6,129.0 218.0,127.6 220.4,126.3 222.8,124.9 225.2,123.5 227.6,122.1 230.0,120.6 232.4,119.2 234.8,117.7 237.2,116.2 239.6,114.7 242.0,113.1 244.4,111.6 246.8,110.0 249.2,108.4 251.6,106.8 254.0,105.2 256.4,103.5 258.8,101.8 261.2,100.1 263.6,98.4 266.0,96.7 268.4,95.0 270.8,93.2 273.2,91.4 275.6,89.6 278.0,87.8 280.4,85.9 282.8,84.0 285.2,82.2 287.6,80.3 290.0,78.3 292.4,76.4 294.8,74.4 297.2,72.4 299.6,70.4 302.0,68.4 304.4,66.4 306.8,64.3 309.2,62.2 311.6,60.2 314.0,58.0 316.4,55.9 318.8,53.7 321.2,51.6 323.6,49.4 326.0,47.2 328.4,44.9 330.8,42.7 333.2,40.4 335.6,38.1 338.0,35.8" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="342.0" y="36.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">copper 600x²</text>
+<line x1="50.0" y1="126.7" x2="338.0" y2="126.7" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="342.0" y="126.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">iron 300</text>
+<line x1="219.7" y1="126.7" x2="219.7" y2="175.0" stroke="#1f9d55" stroke-width="1.8" stroke-dasharray="4 3"/>
+<circle cx="219.7" cy="126.7" r="5" fill="#1f9d55"/>
+<text x="213.2" y="105.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">equal: best efficiency</text>
+<line x1="219.7" y1="172.0" x2="219.7" y2="178.0" stroke="#1f9d55" stroke-width="1.2"/><text x="219.7" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">0.707</text>
+<line x1="290.0" y1="172.0" x2="290.0" y2="178.0" stroke="currentColor" stroke-width="1.2"/><text x="290.0" y="190.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1.0</text>
+<text x="44.0" y="126.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">300</text>
+<text x="44.0" y="78.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">600</text>
+<text x="200.0" y="210.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x = load as a fraction of full load</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em3-efficiency');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -33792,15 +34315,75 @@ So the former during starting, the latter at a fraction of rated speed **(C)**. 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$....', 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$. For counterclockwise rotation of the motor, the phase sequence of the power supply should be
-', '**Idea:** the rotating field turns in the direction of the phase sequence. Interchanging any two supply lines reverses the sequence and so the rotation.
+', '**Answer: (C) $A$-$C$-$B$.**
 
-**Steps:** $B$-$C$-$A$ and $C$-$A$-$B$ are the same cyclic order as $A$-$B$-$C$. Only $A$-$C$-$B$ is reversed **(C)**.
+### The idea
+The three windings of the stator are placed 120° apart around the machine. The three currents reach their peaks **one after another**, a third of a cycle apart. When phase A is at its peak, the field points along winding A. A moment later B is at its peak, so the field points along winding B, then C, then A again. So the field **walks round the machine in the order in which the phases peak**. The rotor follows the field.
+
+So the direction of rotation is decided by the **phase sequence** and by nothing else.
+
+### Which sequences are the same?
+Write the letters on a circle and read them again and again:
+- $A$-$B$-$C$: A B C A B C A B C ...
+- $B$-$C$-$A$: B C A B C A ... This is the same endless row, we only started reading at B.
+- $C$-$A$-$B$: C A B C A B ... The same row again, started at C.
+
+So these three are **one** sequence. Now the other way:
+- $A$-$C$-$B$: A C B A C B ... Here C comes after A, not B. This is the reverse order.
+
+![Going round the circle one way gives ABC, BCA and CAB. Going the other way gives ACB, CBA and BAC.](fig:sol-uto-2025-27)
+
+### This question, step by step
+1. $A$-$B$-$C$ gives clockwise rotation.
+2. We need the reverse sequence for counterclockwise.
+3. Among the options only $A$-$C$-$B$ is reversed. Option **(C)**.
+
+### How it is done in practice
+Swap **any two** of the three supply wires. Swapping B and C turns $A$-$B$-$C$ into $A$-$C$-$B$. If you shift all three wires by one place, nothing changes, because $B$-$C$-$A$ is the same sequence. (Swapping two wires while the motor runs is also a way to brake it, called **plugging**.)
+
+### Why not the others
+- **(A), (B)** look different but are the same cyclic order, so the motor still turns clockwise.
+- **(D)** is the original sequence.
+
+```remember
+Swap two wires: reversed. Move all three: no change.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'uto-2025-27', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$....'), stem_md = 'The direction of rotation of a 3-phase induction motor is clockwise when it is supplied with 3-phase sinusoidal voltage having phase sequence $A$-$B$-$C$. For counterclockwise rotation of the motor, the phase sequence of the power supply should be
-', solution_md = '**Idea:** the rotating field turns in the direction of the phase sequence. Interchanging any two supply lines reverses the sequence and so the rotation.
+', solution_md = '**Answer: (C) $A$-$C$-$B$.**
 
-**Steps:** $B$-$C$-$A$ and $C$-$A$-$B$ are the same cyclic order as $A$-$B$-$C$. Only $A$-$C$-$B$ is reversed **(C)**.
+### The idea
+The three windings of the stator are placed 120° apart around the machine. The three currents reach their peaks **one after another**, a third of a cycle apart. When phase A is at its peak, the field points along winding A. A moment later B is at its peak, so the field points along winding B, then C, then A again. So the field **walks round the machine in the order in which the phases peak**. The rotor follows the field.
+
+So the direction of rotation is decided by the **phase sequence** and by nothing else.
+
+### Which sequences are the same?
+Write the letters on a circle and read them again and again:
+- $A$-$B$-$C$: A B C A B C A B C ...
+- $B$-$C$-$A$: B C A B C A ... This is the same endless row, we only started reading at B.
+- $C$-$A$-$B$: C A B C A B ... The same row again, started at C.
+
+So these three are **one** sequence. Now the other way:
+- $A$-$C$-$B$: A C B A C B ... Here C comes after A, not B. This is the reverse order.
+
+![Going round the circle one way gives ABC, BCA and CAB. Going the other way gives ACB, CBA and BAC.](fig:sol-uto-2025-27)
+
+### This question, step by step
+1. $A$-$B$-$C$ gives clockwise rotation.
+2. We need the reverse sequence for counterclockwise.
+3. Among the options only $A$-$C$-$B$ is reversed. Option **(C)**.
+
+### How it is done in practice
+Swap **any two** of the three supply wires. Swapping B and C turns $A$-$B$-$C$ into $A$-$C$-$B$. If you shift all three wires by one place, nothing changes, because $B$-$C$-$A$ is the same sequence. (Swapping two wires while the motor runs is also a way to brake it, called **plugging**.)
+
+### Why not the others
+- **(A), (B)** look different but are the same cyclic order, so the motor still turns clockwise.
+- **(D)** is the original sequence.
+
+```remember
+Swap two wires: reversed. Move all three: no change.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '27', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33811,6 +34394,37 @@ So the former during starting, the latter at a fraction of rated speed **(C)**. 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$A$-$C$-$B$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$A$-$B$-$C$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-27', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 185">
+<text x="110.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">clockwise</text>
+<polyline points="129.5,51.1 132.2,52.5 134.9,53.9 137.4,55.6 139.8,57.4 142.1,59.3 144.3,61.4 146.3,63.6 148.2,66.0 150.0,68.4 151.6,71.0 153.0,73.7 154.2,76.4 155.3,79.2 156.2,82.1 157.0,85.0 157.5,88.0 157.8,91.0 158.0,94.0 158.0,97.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="158.0" y1="97.0" x2="158.4" y2="91.0" stroke="#2f6bff" stroke-width="2"/><polygon points="157.7,100.0 154.4,90.7 162.4,91.3" fill="#2f6bff"/>
+<polyline points="138.2,133.8 135.7,135.5 133.1,137.1 130.4,138.4 127.7,139.6 124.8,140.7 121.9,141.5 119.0,142.1 116.0,142.6 113.0,142.9 110.0,143.0 107.0,142.9 104.0,142.6 101.0,142.1 98.1,141.5 95.2,140.7 92.3,139.6 89.6,138.4 86.9,137.1 84.3,135.5" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="84.3" y1="135.5" x2="89.2" y2="138.9" stroke="#2f6bff" stroke-width="2"/><polygon points="81.8,133.8 91.5,135.5 87.0,142.2" fill="#2f6bff"/>
+<polyline points="62.3,100.0 62.0,97.0 62.0,94.0 62.2,91.0 62.5,88.0 63.0,85.0 63.8,82.1 64.7,79.2 65.8,76.4 67.0,73.7 68.4,71.0 70.0,68.4 71.8,66.0 73.7,63.6 75.7,61.4 77.9,59.3 80.2,57.4 82.6,55.6 85.1,53.9 87.8,52.5" fill="none" stroke="#2f6bff" stroke-width="2" stroke-linejoin="round"/>
+<line x1="87.8" y1="52.5" x2="82.4" y2="55.1" stroke="#2f6bff" stroke-width="2"/><polygon points="90.5,51.1 84.1,58.7 80.6,51.4" fill="#2f6bff"/>
+<circle cx="110.0" cy="47.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="110.0" y="47.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<circle cx="151.6" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="151.6" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<circle cx="68.4" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="68.4" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<text x="110.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ABC = BCA = CAB</text>
+<text x="320.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">counterclockwise</text>
+<polyline points="367.7,100.0 368.0,97.0 368.0,94.0 367.8,91.0 367.5,88.0 367.0,85.0 366.2,82.1 365.3,79.2 364.2,76.4 363.0,73.7 361.6,71.0 360.0,68.4 358.2,66.0 356.3,63.6 354.3,61.4 352.1,59.3 349.8,57.4 347.4,55.6 344.9,53.9 342.2,52.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="342.2" y1="52.5" x2="347.6" y2="55.1" stroke="#e5484d" stroke-width="2"/><polygon points="339.5,51.1 349.4,51.4 345.9,58.7" fill="#e5484d"/>
+<polyline points="291.8,133.8 294.3,135.5 296.9,137.1 299.6,138.4 302.3,139.6 305.2,140.7 308.1,141.5 311.0,142.1 314.0,142.6 317.0,142.9 320.0,143.0 323.0,142.9 326.0,142.6 329.0,142.1 331.9,141.5 334.8,140.7 337.7,139.6 340.4,138.4 343.1,137.1 345.7,135.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="345.7" y1="135.5" x2="340.8" y2="138.9" stroke="#e5484d" stroke-width="2"/><polygon points="348.2,133.8 343.0,142.2 338.5,135.5" fill="#e5484d"/>
+<polyline points="300.5,51.1 297.8,52.5 295.1,53.9 292.6,55.6 290.2,57.4 287.9,59.3 285.7,61.4 283.7,63.6 281.8,66.0 280.0,68.4 278.4,71.0 277.0,73.7 275.8,76.4 274.7,79.2 273.8,82.1 273.0,85.0 272.5,88.0 272.2,91.0 272.0,94.0 272.0,97.0" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<line x1="272.0" y1="97.0" x2="271.6" y2="91.0" stroke="#e5484d" stroke-width="2"/><polygon points="272.3,100.0 267.6,91.3 275.6,90.7" fill="#e5484d"/>
+<circle cx="320.0" cy="47.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="320.0" y="47.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<circle cx="361.6" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="361.6" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<circle cx="278.4" cy="119.0" r="15.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="278.4" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">C</text>
+<text x="320.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ACB = CBA = BAC</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-rotating-field');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -34961,23 +35575,67 @@ The 690 rpm motor has the highest slip **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following motors will give a relatively high starting torque?', 'Which of the following motors will give a relatively high starting torque?
-', '**Idea:** Starting torque $\propto I_mI_a\sin\alpha$; a capacitor gives nearly 90° between the winding currents.
+', '**Answer: (C) capacitor-start motor.**
 
-**Steps:** A large start capacitor → biggest phase split → **capacitor-start** motor has the highest starting torque.
+### The idea
+A single-phase winding makes a field that only grows and shrinks along one line. It does not turn. So a plain single-phase motor cannot start by itself.
 
-**Trap:** The run capacitor is small (chosen for running), so less starting torque.
+To start it we add a second winding, the **auxiliary (starting) winding**, placed 90° away from the main one. If the currents in the two windings do not peak at the same time, the field moves from one winding to the other, and that gives a rotating push. How strong the push is depends on the angle $\alpha$ between the two currents:
 
-**Also remember:** split-phase (resistance start) gives only about 30° split.
+```formula
+$$T_{start} \propto I_m\,I_a\,\sin\alpha$$
+$I_m$ is the main winding current, $I_a$ the auxiliary winding current, $\alpha$ the angle between them. It is best when $\alpha = 90°$.
+```
+
+So the question "which motor has high starting torque?" really means "**which motor gets $\alpha$ closest to 90°, with a big $I_a$?**"
+
+### Compare the four
+- **Split-phase motor (D):** the auxiliary winding is made of thin wire, so it has more resistance and its current lags less. But both currents still **lag**. The angle is only about 30°. Torque is about 1.5 times full-load torque.
+- **Capacitor-start motor (C):** a capacitor in the auxiliary winding makes its current **lead** while the main current lags. The angle gets close to 90°. The capacitor is large (it is used only for a few seconds, then a centrifugal switch cuts it out), so $I_a$ is big too. Torque is about 3 to 4.5 times full-load torque: the highest.
+- **Capacitor-run motor (A):** here the capacitor stays in the circuit all the time, so its size is chosen for good *running*. That is a small capacitor, far too small for starting. The starting torque is low, below full-load torque.
+- **"Split motor" (B)** is not a standard type. It is only a filler.
+
+![The capacitor-start motor: capacitor and centrifugal switch in series with the auxiliary winding](fig:sol-forest-2025-30)
+
+![With the capacitor, one current leads and the other lags, so the angle is close to 90 degrees](fig:sol-forest-2025-30-2)
+
+So the answer is **(C)**. That is why compressors, pumps and conveyors, which are hard to start, use it. A ceiling fan starts easily, so it uses the capacitor-run type.
+
+```remember
+Order of starting torque: shaded pole < capacitor run < split phase < capacitor start. More angle, more torque.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following motors will give a relatively high starting torque?'), stem_md = 'Which of the following motors will give a relatively high starting torque?
-', solution_md = '**Idea:** Starting torque $\propto I_mI_a\sin\alpha$; a capacitor gives nearly 90° between the winding currents.
+', solution_md = '**Answer: (C) capacitor-start motor.**
 
-**Steps:** A large start capacitor → biggest phase split → **capacitor-start** motor has the highest starting torque.
+### The idea
+A single-phase winding makes a field that only grows and shrinks along one line. It does not turn. So a plain single-phase motor cannot start by itself.
 
-**Trap:** The run capacitor is small (chosen for running), so less starting torque.
+To start it we add a second winding, the **auxiliary (starting) winding**, placed 90° away from the main one. If the currents in the two windings do not peak at the same time, the field moves from one winding to the other, and that gives a rotating push. How strong the push is depends on the angle $\alpha$ between the two currents:
 
-**Also remember:** split-phase (resistance start) gives only about 30° split.
+```formula
+$$T_{start} \propto I_m\,I_a\,\sin\alpha$$
+$I_m$ is the main winding current, $I_a$ the auxiliary winding current, $\alpha$ the angle between them. It is best when $\alpha = 90°$.
+```
+
+So the question "which motor has high starting torque?" really means "**which motor gets $\alpha$ closest to 90°, with a big $I_a$?**"
+
+### Compare the four
+- **Split-phase motor (D):** the auxiliary winding is made of thin wire, so it has more resistance and its current lags less. But both currents still **lag**. The angle is only about 30°. Torque is about 1.5 times full-load torque.
+- **Capacitor-start motor (C):** a capacitor in the auxiliary winding makes its current **lead** while the main current lags. The angle gets close to 90°. The capacitor is large (it is used only for a few seconds, then a centrifugal switch cuts it out), so $I_a$ is big too. Torque is about 3 to 4.5 times full-load torque: the highest.
+- **Capacitor-run motor (A):** here the capacitor stays in the circuit all the time, so its size is chosen for good *running*. That is a small capacitor, far too small for starting. The starting torque is low, below full-load torque.
+- **"Split motor" (B)** is not a standard type. It is only a filler.
+
+![The capacitor-start motor: capacitor and centrifugal switch in series with the auxiliary winding](fig:sol-forest-2025-30)
+
+![With the capacitor, one current leads and the other lags, so the angle is close to 90 degrees](fig:sol-forest-2025-30-2)
+
+So the answer is **(C)**. That is why compressors, pumps and conveyors, which are hard to start, use it. A ceiling fan starts easily, so it uses the capacitor-run type.
+
+```remember
+Order of starting torque: shaded pole < capacitor run < split phase < capacitor start. More angle, more torque.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '34', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34988,6 +35646,20 @@ The 690 rpm motor has the highest slip **(A)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Capacitor-start motor', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Split-phase motor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-30', '<svg width="439" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-79.618 -11.100000000000001 381.95 176.8"><path d="M 231.45 65.51 a 9 13.5 -270 0 1 -13.43 4.63" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 234.803 59.369 L 233.819 66.807 L 229.079 64.219 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 0.0,-0.0 L 27,-0 L 54,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 54.0,-0.0 L 99,-0 L 144,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.0,-0.0 L 144,18 L 145.53,18.044 L 147.101,18.179 L 148.675,18.405 L 150.218,18.722 L 151.693,19.127 L 153.066,19.615 L 154.306,20.179 L 155.385,20.811 L 156.276,21.5 L 156.961,22.235 L 157.423,23.004 L 157.651,23.792 L 157.64,24.587 L 157.391,25.374 L 156.909,26.14 L 156.206,26.872 L 155.296,27.556 L 154.203,28.182 L 152.95,28.74 L 151.566,29.221 L 150.084,29.618 L 148.537,29.928 L 146.961,30.146 L 145.393,30.272 L 143.868,30.309 L 142.422,30.258 L 141.087,30.127 L 139.896,29.922 L 138.874,29.653 L 138.047,29.33 L 137.431,28.964 L 137.043,28.57 L 136.891,28.16 L 136.978,27.748 L 137.302,27.347 L 137.856,26.973 L 138.627,26.637 L 139.598,26.352 L 140.745,26.128 L 142.043,25.976 L 143.462,25.903 L 144.968,25.915 L 146.528,26.016 L 148.106,26.209 L 149.664,26.494 L 151.168,26.867 L 152.582,27.326 L 153.874,27.863 L 155.014,28.472 L 155.976,29.141 L 156.738,29.861 L 157.282,30.619 L 157.596,31.402 L 157.672,32.196 L 157.509,32.987 L 157.11,33.763 L 156.486,34.508 L 155.649,35.211 L 154.619,35.86 L 153.421,36.443 L 152.081,36.953 L 150.631,37.381 L 149.103,37.723 L 147.534,37.974 L 145.958,38.134 L 144.414,38.203 L 142.935,38.183 L 141.557,38.081 L 140.31,37.902 L 139.224,37.655 L 138.323,37.35 L 137.629,36.998 L 137.157,36.613 L 136.918,36.207 L 136.918,35.793 L 137.157,35.387 L 137.629,35.002 L 138.323,34.65 L 139.224,34.345 L 140.31,34.098 L 141.557,33.919 L 142.935,33.817 L 144.414,33.797 L 145.958,33.866 L 147.534,34.026 L 149.103,34.277 L 150.631,34.619 L 152.081,35.047 L 153.421,35.557 L 154.619,36.14 L 155.649,36.789 L 156.486,37.492 L 157.11,38.237 L 157.509,39.013 L 157.672,39.804 L 157.596,40.598 L 157.282,41.381 L 156.738,42.139 L 155.976,42.859 L 155.014,43.528 L 153.874,44.137 L 152.582,44.674 L 151.168,45.133 L 149.664,45.506 L 148.106,45.791 L 146.528,45.984 L 144.968,46.085 L 143.462,46.097 L 142.043,46.024 L 140.745,45.872 L 139.598,45.648 L 138.627,45.363 L 137.856,45.027 L 137.302,44.653 L 136.978,44.252 L 136.891,43.84 L 137.043,43.43 L 137.431,43.036 L 138.047,42.67 L 138.874,42.347 L 139.896,42.078 L 141.087,41.873 L 142.422,41.742 L 143.868,41.691 L 145.393,41.728 L 146.961,41.854 L 148.537,42.072 L 150.084,42.382 L 151.566,42.779 L 152.95,43.26 L 154.203,43.818 L 155.296,44.444 L 156.206,45.128 L 156.909,45.86 L 157.391,46.626 L 157.64,47.413 L 157.651,48.208 L 157.423,48.996 L 156.961,49.765 L 156.276,50.5 L 155.385,51.189 L 154.306,51.821 L 153.066,52.385 L 151.693,52.873 L 150.218,53.278 L 148.675,53.595 L 147.101,53.821 L 145.53,53.956 L 144,54 L 144,72" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.0,-0.0 L 180,-0 L 216,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 216.0,-0.0 L 216,18.36 M 225,18.36 L 207,18.36 M 225,24.84 L 207,24.84 M 216,24.84 L 216,43.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 216.0,43.199999999999996 L 216,46.8 M 219.6,55.44 L 232.2,75.6 M 216,82.8 L 216,86.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 216.0,86.4 L 216,104.4 L 217.53,104.444 L 219.101,104.579 L 220.675,104.805 L 222.218,105.122 L 223.693,105.527 L 225.066,106.015 L 226.306,106.579 L 227.385,107.211 L 228.276,107.9 L 228.961,108.635 L 229.423,109.404 L 229.651,110.192 L 229.64,110.987 L 229.391,111.774 L 228.909,112.54 L 228.206,113.272 L 227.296,113.956 L 226.203,114.582 L 224.95,115.14 L 223.566,115.621 L 222.084,116.018 L 220.537,116.328 L 218.961,116.546 L 217.393,116.672 L 215.868,116.709 L 214.422,116.658 L 213.087,116.527 L 211.896,116.322 L 210.874,116.053 L 210.047,115.73 L 209.431,115.364 L 209.043,114.97 L 208.891,114.56 L 208.978,114.148 L 209.302,113.747 L 209.856,113.373 L 210.627,113.037 L 211.598,112.752 L 212.745,112.528 L 214.043,112.376 L 215.462,112.303 L 216.968,112.315 L 218.528,112.416 L 220.106,112.609 L 221.664,112.894 L 223.168,113.267 L 224.582,113.726 L 225.874,114.263 L 227.014,114.872 L 227.976,115.541 L 228.738,116.261 L 229.282,117.019 L 229.596,117.802 L 229.672,118.596 L 229.509,119.387 L 229.11,120.163 L 228.486,120.908 L 227.649,121.611 L 226.619,122.26 L 225.421,122.843 L 224.081,123.353 L 222.631,123.781 L 221.103,124.123 L 219.534,124.374 L 217.958,124.534 L 216.414,124.603 L 214.935,124.583 L 213.557,124.481 L 212.31,124.302 L 211.224,124.055 L 210.323,123.75 L 209.629,123.398 L 209.157,123.013 L 208.918,122.607 L 208.918,122.193 L 209.157,121.787 L 209.629,121.402 L 210.323,121.05 L 211.224,120.745 L 212.31,120.498 L 213.557,120.319 L 214.935,120.217 L 216.414,120.197 L 217.958,120.266 L 219.534,120.426 L 221.103,120.677 L 222.631,121.019 L 224.081,121.447 L 225.421,121.957 L 226.619,122.54 L 227.649,123.189 L 228.486,123.892 L 229.11,124.637 L 229.509,125.413 L 229.672,126.204 L 229.596,126.998 L 229.282,127.781 L 228.738,128.539 L 227.976,129.259 L 227.014,129.928 L 225.874,130.537 L 224.582,131.074 L 223.168,131.533 L 221.664,131.906 L 220.106,132.191 L 218.528,132.384 L 216.968,132.485 L 215.462,132.497 L 214.043,132.424 L 212.745,132.272 L 211.598,132.048 L 210.627,131.763 L 209.856,131.427 L 209.302,131.053 L 208.978,130.652 L 208.891,130.24 L 209.043,129.83 L 209.431,129.436 L 210.047,129.07 L 210.874,128.747 L 211.896,128.478 L 213.087,128.273 L 214.422,128.142 L 215.868,128.091 L 217.393,128.128 L 218.961,128.254 L 220.537,128.472 L 222.084,128.782 L 223.566,129.179 L 224.95,129.66 L 226.203,130.218 L 227.296,130.844 L 228.206,131.528 L 228.909,132.26 L 229.391,133.026 L 229.64,133.813 L 229.651,134.608 L 229.423,135.396 L 228.961,136.165 L 228.276,136.9 L 227.385,137.589 L 226.306,138.221 L 225.066,138.785 L 223.693,139.273 L 222.218,139.678 L 220.675,139.995 L 219.101,140.221 L 217.53,140.356 L 216,140.4 L 216,158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 216.0,158.4 L 180,158.4 L 144,158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 144.0,72.0 L 144,115.2 L 144,158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 143.99999999999997,158.4 L 72,158.4 L 0,158.4" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="133.29077935093443" y="16.5" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="133.29077935093443" dy="13">main</tspan><tspan x="133.29077935093443" dy="13">winding</tspan></text><text x="228.6" y="8.600000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="228.6" dy="13">C</tspan></text><circle cx="216" cy="51.12" r="4.32" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="216" cy="78.48" r="4.32" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="235.79999999999998" y="45.3" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="235.79999999999998" dy="13">centrifugal</tspan><tspan x="235.79999999999998" dy="13">switch</tspan></text><text x="233.2719719632706" y="102.9" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="233.2719719632706" dy="13">auxiliary</tspan><tspan x="233.2719719632706" dy="13">winding</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">1-phase AC</tspan></text><circle cx="54" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="144" cy="-0" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="144" cy="72" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="216" cy="158.4" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="0" cy="158.4" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-30-2', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 300">
+<line x1="60.0" y1="150.0" x2="311.0" y2="150.0" stroke="currentColor" stroke-width="2.4"/><polygon points="320.0,150.0 311.0,154.1 311.0,145.9" fill="currentColor"/>
+<text x="330.0" y="150.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="60.0" y1="150.0" x2="168.0" y2="240.6" stroke="#2f6bff" stroke-width="2.2"/><polygon points="174.9,246.4 165.4,243.7 170.6,237.5" fill="#2f6bff"/>
+<text x="184.9" y="252.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I(main): lags a lot</text>
+<line x1="60.0" y1="150.0" x2="159.7" y2="50.3" stroke="#e5484d" stroke-width="2.2"/><polygon points="166.1,43.9 162.6,53.2 156.8,47.4" fill="#e5484d"/>
+<text x="174.1" y="37.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I(aux) with capacitor: leads</text>
+<path d="M 102.1 185.4 A 55 55 0 0 0 98.9 111.1" stroke="#8e4ec6" fill="none" stroke-width="1.6"/>
+<text x="150.4" y="179.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-style="italic">α ≈ 85°</text>
+<text x="220.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">T(start) grows with sin α: near 90° gives high torque</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em6-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -36043,11 +36715,59 @@ torque-speed characteristic of the motor is represented by
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A synchronous motor can run at', 'A synchronous motor can run at
-', '**Idea:** changing the field current changes the power factor: under-excited lagging, normal unity, over-excited leading. All three **(C)**.
+', '**Answer: (C) lagging, leading or unity p.f.**
+
+### The idea
+A synchronous motor has two supplies: AC in the stator and **DC in the rotor (the field)**. Both help to make the flux in the machine.
+
+The stator is joined to a fixed AC voltage. A fixed voltage needs a **fixed flux** (because $V \approx 4.44fN\Phi$). So the total flux must stay the same, whatever we do. If the field gives too little, the stator must make up the rest. If the field gives too much, the stator must take some away. The stator does this with **reactive current**.
+
+- **Field too weak (under-excited):** the stator has to help to magnetise. It draws a **lagging** current, like an inductor.
+- **Field just right (normal):** the stator brings no magnetising current at all. The power factor is **unity** and the current is the lowest.
+- **Field too strong (over-excited):** the stator has to cancel the extra flux. It draws a **leading** current, like a capacitor.
+
+So by turning one knob, the field current, we can choose the power factor. An induction motor cannot do this. It has no DC field, so it must always draw its magnetising current from the supply, and always lags.
+
+![V-curves: left of the lowest point the motor lags, right of it the motor leads, and at the lowest point the power factor is unity](fig:sol-jephe-2025-62)
+
+### This question
+All three conditions are possible in the same motor, so the complete answer is **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** are true but they tell only a part. When one option contains the others, take the complete one.
+- **(D) zero p.f.:** a motor that drives a load must take real power, so its power factor is not zero. An over-excited motor with **no** load comes close to zero power factor leading. Then it is called a **synchronous condenser** and is used only to supply kVAR.
+
+```remember
+Motor: under-excited lags, over-excited leads. (For a **generator** it is the opposite: over-excited supplies lagging current.) The curves of $I_a$ against $I_f$ are the V-curves.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A synchronous motor can run at'), stem_md = 'A synchronous motor can run at
-', solution_md = '**Idea:** changing the field current changes the power factor: under-excited lagging, normal unity, over-excited leading. All three **(C)**.
+', solution_md = '**Answer: (C) lagging, leading or unity p.f.**
+
+### The idea
+A synchronous motor has two supplies: AC in the stator and **DC in the rotor (the field)**. Both help to make the flux in the machine.
+
+The stator is joined to a fixed AC voltage. A fixed voltage needs a **fixed flux** (because $V \approx 4.44fN\Phi$). So the total flux must stay the same, whatever we do. If the field gives too little, the stator must make up the rest. If the field gives too much, the stator must take some away. The stator does this with **reactive current**.
+
+- **Field too weak (under-excited):** the stator has to help to magnetise. It draws a **lagging** current, like an inductor.
+- **Field just right (normal):** the stator brings no magnetising current at all. The power factor is **unity** and the current is the lowest.
+- **Field too strong (over-excited):** the stator has to cancel the extra flux. It draws a **leading** current, like a capacitor.
+
+So by turning one knob, the field current, we can choose the power factor. An induction motor cannot do this. It has no DC field, so it must always draw its magnetising current from the supply, and always lags.
+
+![V-curves: left of the lowest point the motor lags, right of it the motor leads, and at the lowest point the power factor is unity](fig:sol-jephe-2025-62)
+
+### This question
+All three conditions are possible in the same motor, so the complete answer is **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** are true but they tell only a part. When one option contains the others, take the complete one.
+- **(D) zero p.f.:** a motor that drives a load must take real power, so its power factor is not zero. An over-excited motor with **no** load comes close to zero power factor leading. Then it is called a **synchronous condenser** and is used only to supply kVAR.
+
+```remember
+Motor: under-excited lags, over-excited leads. (For a **generator** it is the opposite: over-excited supplies lagging current.) The curves of $I_a$ against $I_f$ are the V-curves.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '62', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36058,6 +36778,28 @@ torque-speed characteristic of the motor is represented by
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'lagging, leading or unity p.f.', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'zero p.f.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-62', '<svg xmlns="http://www.w3.org/2000/svg" width="670" viewBox="0 0 670 330">
+<line x1="50.0" y1="294.0" x2="488.0" y2="294.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="490.0,294.0 484.0,291.0 484.0,297.0" fill="currentColor"/>
+<line x1="50.0" y1="298.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="496.0" y="294.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">field current If</text>
+<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">armature current Ia</text>
+<text x="43.0" y="305.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="116.9,135.3 119.2,137.7 121.4,140.2 123.6,142.7 125.9,145.2 128.1,147.6 130.3,150.1 132.6,152.6 134.8,155.0 137.0,157.5 139.3,159.9 141.5,162.4 143.7,164.8 146.0,167.3 148.2,169.7 150.4,172.1 152.7,174.5 154.9,177.0 157.1,179.4 159.3,181.8 161.6,184.2 163.8,186.6 166.0,188.9 168.3,191.3 170.5,193.7 172.7,196.0 175.0,198.4 177.2,200.7 179.4,203.0 181.7,205.3 183.9,207.6 186.1,209.9 188.4,212.1 190.6,214.4 192.8,216.6 195.1,218.8 197.3,220.9 199.5,223.1 201.7,225.2 204.0,227.3 206.2,229.3 208.4,231.3 210.7,233.3 212.9,235.2 215.1,237.1 217.4,238.9 219.6,240.7 221.8,242.4 224.1,244.0 226.3,245.5 228.5,247.0 230.8,248.3 233.0,249.6 235.2,250.7 237.5,251.7 239.7,252.5 241.9,253.3 244.1,253.8 246.4,254.2 248.6,254.5 250.8,254.6 253.1,254.5 255.3,254.2 257.5,253.8 259.8,253.3 262.0,252.5 264.2,251.7 266.5,250.7 268.7,249.6 270.9,248.3 273.2,247.0 275.4,245.5 277.6,244.0 279.9,242.4 282.1,240.7 284.3,238.9 286.5,237.1 288.8,235.2 291.0,233.3 293.2,231.3 295.5,229.3 297.7,227.3 299.9,225.2 302.2,223.1 304.4,220.9 306.6,218.8 308.9,216.6 311.1,214.4 313.3,212.1 315.6,209.9 317.8,207.6 320.0,205.3 322.3,203.0 324.5,200.7 326.7,198.4 328.9,196.0 331.2,193.7 333.4,191.3 335.6,188.9 337.9,186.6 340.1,184.2 342.3,181.8 344.6,179.4 346.8,177.0 349.0,174.5 351.3,172.1 353.5,169.7 355.7,167.3 358.0,164.8 360.2,162.4 362.4,159.9 364.7,157.5 366.9,155.0 369.1,152.6 371.3,150.1 373.6,147.6 375.8,145.2 378.0,142.7 380.3,140.2 382.5,137.7 384.7,135.3 387.0,132.8 389.2,130.3 391.4,127.8 393.7,125.3 395.9,122.8 398.1,120.3 400.4,117.8 402.6,115.3 404.8,112.8 407.1,110.3 409.3,107.8 411.5,105.3 413.7,102.8 416.0,100.3 418.2,97.8 420.4,95.3 422.7,92.8 424.9,90.2 427.1,87.7 429.4,85.2 431.6,82.7 433.8,80.2 436.1,77.7 438.3,75.1 440.5,72.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="116.9,100.4 119.2,102.6 121.4,104.8 123.6,107.0 125.9,109.2 128.1,111.3 130.3,113.5 132.6,115.6 134.8,117.8 137.0,119.9 139.3,122.0 141.5,124.1 143.7,126.2 146.0,128.2 148.2,130.3 150.4,132.3 152.7,134.4 154.9,136.4 157.1,138.4 159.3,140.3 161.6,142.3 163.8,144.2 166.0,146.1 168.3,148.0 170.5,149.9 172.7,151.8 175.0,153.6 177.2,155.4 179.4,157.2 181.7,159.0 183.9,160.7 186.1,162.4 188.4,164.1 190.6,165.8 192.8,167.4 195.1,169.0 197.3,170.5 199.5,172.1 201.7,173.6 204.0,175.0 206.2,176.4 208.4,177.8 210.7,179.1 212.9,180.4 215.1,181.7 217.4,182.9 219.6,184.1 221.8,185.2 224.1,186.2 226.3,187.2 228.5,188.2 230.8,189.1 233.0,190.0 235.2,190.7 237.5,191.5 239.7,192.2 241.9,192.8 244.1,193.3 246.4,193.8 248.6,194.2 250.8,194.6 253.1,194.9 255.3,195.1 257.5,195.3 259.8,195.4 262.0,195.4 264.2,195.4 266.5,195.3 268.7,195.1 270.9,194.9 273.2,194.6 275.4,194.2 277.6,193.8 279.9,193.3 282.1,192.8 284.3,192.2 286.5,191.5 288.8,190.7 291.0,190.0 293.2,189.1 295.5,188.2 297.7,187.2 299.9,186.2 302.2,185.2 304.4,184.1 306.6,182.9 308.9,181.7 311.1,180.4 313.3,179.1 315.6,177.8 317.8,176.4 320.0,175.0 322.3,173.6 324.5,172.1 326.7,170.5 328.9,169.0 331.2,167.4 333.4,165.8 335.6,164.1 337.9,162.4 340.1,160.7 342.3,159.0 344.6,157.2 346.8,155.4 349.0,153.6 351.3,151.8 353.5,149.9 355.7,148.0 358.0,146.1 360.2,144.2 362.4,142.3 364.7,140.3 366.9,138.4 369.1,136.4 371.3,134.4 373.6,132.3 375.8,130.3 378.0,128.2 380.3,126.2 382.5,124.1 384.7,122.0 387.0,119.9 389.2,117.8 391.4,115.6 393.7,113.5 395.9,111.3 398.1,109.2 400.4,107.0 402.6,104.8 404.8,102.6 407.1,100.4 409.3,98.2 411.5,96.0 413.7,93.8 416.0,91.5 418.2,89.3 420.4,87.1 422.7,84.8 424.9,82.5 427.1,80.3 429.4,78.0 431.6,75.7 433.8,73.4 436.1,71.1 438.3,68.8 440.5,66.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="116.9,55.1 119.2,57.1 121.4,59.0 123.6,60.9 125.9,62.7 128.1,64.6 130.3,66.5 132.6,68.3 134.8,70.1 137.0,71.9 139.3,73.7 141.5,75.5 143.7,77.3 146.0,79.0 148.2,80.8 150.4,82.5 152.7,84.2 154.9,85.9 157.1,87.5 159.3,89.2 161.6,90.8 163.8,92.4 166.0,94.0 168.3,95.5 170.5,97.1 172.7,98.6 175.0,100.1 177.2,101.6 179.4,103.1 181.7,104.5 183.9,105.9 186.1,107.3 188.4,108.6 190.6,110.0 192.8,111.3 195.1,112.6 197.3,113.8 199.5,115.0 201.7,116.2 204.0,117.4 206.2,118.5 208.4,119.7 210.7,120.7 212.9,121.8 215.1,122.8 217.4,123.8 219.6,124.7 221.8,125.6 224.1,126.5 226.3,127.4 228.5,128.2 230.8,128.9 233.0,129.7 235.2,130.4 237.5,131.0 239.7,131.7 241.9,132.3 244.1,132.8 246.4,133.3 248.6,133.8 250.8,134.2 253.1,134.6 255.3,135.0 257.5,135.3 259.8,135.5 262.0,135.8 264.2,136.0 266.5,136.1 268.7,136.2 270.9,136.3 273.2,136.3 275.4,136.3 277.6,136.2 279.9,136.1 282.1,136.0 284.3,135.8 286.5,135.5 288.8,135.3 291.0,135.0 293.2,134.6 295.5,134.2 297.7,133.8 299.9,133.3 302.2,132.8 304.4,132.3 306.6,131.7 308.9,131.0 311.1,130.4 313.3,129.7 315.6,128.9 317.8,128.2 320.0,127.4 322.3,126.5 324.5,125.6 326.7,124.7 328.9,123.8 331.2,122.8 333.4,121.8 335.6,120.7 337.9,119.7 340.1,118.5 342.3,117.4 344.6,116.2 346.8,115.0 349.0,113.8 351.3,112.6 353.5,111.3 355.7,110.0 358.0,108.6 360.2,107.3 362.4,105.9 364.7,104.5 366.9,103.1 369.1,101.6 371.3,100.1 373.6,98.6 375.8,97.1 378.0,95.5 380.3,94.0 382.5,92.4 384.7,90.8 387.0,89.2 389.2,87.5 391.4,85.9 393.7,84.2 395.9,82.5 398.1,80.8 400.4,79.0 402.6,77.3 404.8,75.5 407.1,73.7 409.3,71.9 411.5,70.1 413.7,68.3 416.0,66.5 418.2,64.6 420.4,62.7 422.7,60.9 424.9,59.0 427.1,57.1 429.4,55.1 431.6,53.2 433.8,51.3 436.1,49.3 438.3,47.3 440.5,45.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="250.8,254.6 262.0,195.4 273.2,136.3 279.9,96.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="128.1" y="33.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">UNDER-EXCITED</text>
+<text x="128.1" y="51.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">motor: lagging pf</text>
+<text x="317.8" y="33.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">OVER-EXCITED</text>
+<text x="317.8" y="51.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">motor: leading pf</text>
+<text x="279.9" y="81.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unity-pf line (lowest points)</text>
+<text x="110.3" y="136.3" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">light load</text>
+<text x="110.3" y="100.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">half load</text>
+<text x="110.3" y="57.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">full load</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-v-curves');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -36461,23 +37203,87 @@ torque-speed characteristic of the motor is represented by
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 3-phase, 11 kV, 5 MVA alternator has a synchronous reactance of 10 Ω per phase. Its excitation is such that the generated e.m.f. is 14 kV (line). If the...', 'A 3-phase, 11 kV, 5 MVA alternator has a synchronous reactance of 10 Ω per phase. Its excitation is such that the generated e.m.f. is 14 kV (line). If the alternator is connected to an infinite busbar, the maximum output at the given excitation is
-', '**Idea:** $P_{max} = \dfrac{3E_{ph}V_{ph}}{X} = \dfrac{E_LV_L}{X}$.
+', '**Answer: (A) 15400 kW.**
 
-**Steps:** $\dfrac{14\times11}{10} = $ **15.4 MW** (at $\delta = 90^\circ$).
+### The idea
+An alternator joined to a big grid (infinite busbar) works like two people joined by a rubber band. One end is the generated e.m.f. $E$, the other is the grid voltage $V$. The rubber band is the synchronous reactance $X_s$. The turbine pushes the rotor ahead, so $E$ goes ahead of $V$ by an angle $\delta$, called the **load angle**. The more it is stretched, the more power passes, but only up to a limit.
 
-**Trap:** Multiplying line values by 3 gives 46.2 MW, which is wrong.
+### Where the formula comes from
+Neglect resistance. Per phase, the current is $I = \dfrac{E\angle\delta - V\angle0}{jX_s}$.
 
-**Also remember:** this is far above the 5 MVA rating — the limit here is only the stability limit.
+1. Only the part of the current in step with $V$ gives power. Call it $I\cos\phi$.
+2. In the phasor diagram the drop $IX_s$ is at right angles to $I$. Its vertical height is $IX_s\cos\phi$.
+3. The same height, seen from $E$, is $E\sin\delta$.
+4. So $IX_s\cos\phi = E\sin\delta$, which gives $I\cos\phi = \dfrac{E\sin\delta}{X_s}$.
+5. Power per phase $= V \times I\cos\phi = \dfrac{EV}{X_s}\sin\delta$.
+
+```formula
+$$P = \frac{3E_{ph}V_{ph}}{X_s}\sin\delta = \frac{E_LV_L}{X_s}\sin\delta$$
+The two forms are equal, because $E_{ph}V_{ph} = \dfrac{E_L}{\sqrt3} \times \dfrac{V_L}{\sqrt3} = \dfrac{E_LV_L}{3}$.
+```
+
+The biggest value of $\sin\delta$ is 1, at $\delta = 90°$. So $P_{max} = \dfrac{E_LV_L}{X_s}$.
+
+![Power against load angle: the most power passes at 90 degrees. Look at curve (a).](fig:sol-aegcl-2023-24)
+
+### This question, step by step
+1. $E_L = 14$ kV, $V_L = 11$ kV (both are line values), $X_s = 10$ Ω per phase.
+2. $E_LV_L = 14 \times 11 = 154$ (kV × kV).
+3. $P_{max} = \dfrac{154}{10} = 15.4$ MW. (kV × kV ÷ Ω gives MW directly.)
+4. $15.4$ MW $= 15400$ kW. Option **(A)**.
+
+### Does it look too big?
+The machine is rated 5 MVA, yet we got 15.4 MW. That is fine. 15.4 MW is the **stability limit**: beyond it the machine falls out of step. In real service heating limits it to about 5 MVA long before that.
+
+### Why not the others
+- **(D) 5135 kW** is $15400 \div 3$ (5133). It is the power of one phase only.
+- **(B) and (C)** do not come from the formula. The 5 MVA rating may tempt you towards the smaller numbers.
+
+```remember
+Line values: $P_{max} = E_LV_L/X_s$, no 3. Phase values: $P_{max} = 3E_{ph}V_{ph}/X_s$. Never put 3 with line values (that would give 46.2 MW).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 3-phase, 11 kV, 5 MVA alternator has a synchronous reactance of 10 Ω per phase. Its excitation is such that the generated e.m.f. is 14 kV (line). If the...'), stem_md = 'A 3-phase, 11 kV, 5 MVA alternator has a synchronous reactance of 10 Ω per phase. Its excitation is such that the generated e.m.f. is 14 kV (line). If the alternator is connected to an infinite busbar, the maximum output at the given excitation is
-', solution_md = '**Idea:** $P_{max} = \dfrac{3E_{ph}V_{ph}}{X} = \dfrac{E_LV_L}{X}$.
+', solution_md = '**Answer: (A) 15400 kW.**
 
-**Steps:** $\dfrac{14\times11}{10} = $ **15.4 MW** (at $\delta = 90^\circ$).
+### The idea
+An alternator joined to a big grid (infinite busbar) works like two people joined by a rubber band. One end is the generated e.m.f. $E$, the other is the grid voltage $V$. The rubber band is the synchronous reactance $X_s$. The turbine pushes the rotor ahead, so $E$ goes ahead of $V$ by an angle $\delta$, called the **load angle**. The more it is stretched, the more power passes, but only up to a limit.
 
-**Trap:** Multiplying line values by 3 gives 46.2 MW, which is wrong.
+### Where the formula comes from
+Neglect resistance. Per phase, the current is $I = \dfrac{E\angle\delta - V\angle0}{jX_s}$.
 
-**Also remember:** this is far above the 5 MVA rating — the limit here is only the stability limit.
+1. Only the part of the current in step with $V$ gives power. Call it $I\cos\phi$.
+2. In the phasor diagram the drop $IX_s$ is at right angles to $I$. Its vertical height is $IX_s\cos\phi$.
+3. The same height, seen from $E$, is $E\sin\delta$.
+4. So $IX_s\cos\phi = E\sin\delta$, which gives $I\cos\phi = \dfrac{E\sin\delta}{X_s}$.
+5. Power per phase $= V \times I\cos\phi = \dfrac{EV}{X_s}\sin\delta$.
+
+```formula
+$$P = \frac{3E_{ph}V_{ph}}{X_s}\sin\delta = \frac{E_LV_L}{X_s}\sin\delta$$
+The two forms are equal, because $E_{ph}V_{ph} = \dfrac{E_L}{\sqrt3} \times \dfrac{V_L}{\sqrt3} = \dfrac{E_LV_L}{3}$.
+```
+
+The biggest value of $\sin\delta$ is 1, at $\delta = 90°$. So $P_{max} = \dfrac{E_LV_L}{X_s}$.
+
+![Power against load angle: the most power passes at 90 degrees. Look at curve (a).](fig:sol-aegcl-2023-24)
+
+### This question, step by step
+1. $E_L = 14$ kV, $V_L = 11$ kV (both are line values), $X_s = 10$ Ω per phase.
+2. $E_LV_L = 14 \times 11 = 154$ (kV × kV).
+3. $P_{max} = \dfrac{154}{10} = 15.4$ MW. (kV × kV ÷ Ω gives MW directly.)
+4. $15.4$ MW $= 15400$ kW. Option **(A)**.
+
+### Does it look too big?
+The machine is rated 5 MVA, yet we got 15.4 MW. That is fine. 15.4 MW is the **stability limit**: beyond it the machine falls out of step. In real service heating limits it to about 5 MVA long before that.
+
+### Why not the others
+- **(D) 5135 kW** is $15400 \div 3$ (5133). It is the power of one phase only.
+- **(B) and (C)** do not come from the formula. The 5 MVA rating may tempt you towards the smaller numbers.
+
+```remember
+Line values: $P_{max} = E_LV_L/X_s$, no 3. Phase values: $P_{max} = 3E_{ph}V_{ph}/X_s$. Never put 3 with line values (that would give 46.2 MW).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '24', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -36488,6 +37294,49 @@ torque-speed characteristic of the motor is represented by
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '6200 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5135 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aegcl-2023-24', '<svg xmlns="http://www.w3.org/2000/svg" width="860" viewBox="0 0 860 312">
+<line x1="50.0" y1="227.9" x2="380.5" y2="227.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="382.5,227.9 376.5,224.9 376.5,230.9" fill="currentColor"/>
+<line x1="50.0" y1="248.0" x2="50.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,6.0 47.0,12.0 53.0,12.0" fill="currentColor"/>
+<text x="388.5" y="227.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">δ</text>
+<text x="56.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">P</text>
+<text x="43.0" y="238.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="199.9" y1="224.9" x2="199.9" y2="230.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="199.9" y="240.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<line x1="349.8" y1="224.9" x2="349.8" y2="230.9" stroke="currentColor" stroke-width="1.2"/>
+<text x="349.8" y="240.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="47.0" y1="66.4" x2="53.0" y2="66.4" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="66.4" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Pmax</text>
+<line x1="199.9" y1="227.9" x2="199.9" y2="66.4" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,227.9 51.7,225.0 53.3,222.2 55.0,219.4 56.7,216.6 58.3,213.8 60.0,211.0 61.7,208.2 63.3,205.4 65.0,202.6 66.7,199.8 68.3,197.1 70.0,194.3 71.7,191.5 73.3,188.8 75.0,186.1 76.7,183.4 78.3,180.7 80.0,178.0 81.7,175.3 83.3,172.6 85.0,170.0 86.6,167.4 88.3,164.8 90.0,162.2 91.6,159.6 93.3,157.1 95.0,154.6 96.6,152.1 98.3,149.6 100.0,147.1 101.6,144.7 103.3,142.3 105.0,139.9 106.6,137.6 108.3,135.3 110.0,133.0 111.6,130.7 113.3,128.5 115.0,126.3 116.6,124.1 118.3,122.0 120.0,119.8 121.6,117.8 123.3,115.7 125.0,113.7 126.6,111.7 128.3,109.8 130.0,107.9 131.6,106.0 133.3,104.2 135.0,102.4 136.6,100.6 138.3,98.9 140.0,97.3 141.6,95.6 143.3,94.0 144.9,92.5 146.6,91.0 148.3,89.5 149.9,88.1 151.6,86.7 153.3,85.3 154.9,84.0 156.6,82.8 158.3,81.6 159.9,80.4 161.6,79.3 163.3,78.2 164.9,77.2 166.6,76.2 168.3,75.2 169.9,74.3 171.6,73.5 173.3,72.7 174.9,71.9 176.6,71.2 178.3,70.6 179.9,70.0 181.6,69.4 183.3,68.9 184.9,68.4 186.6,68.0 188.3,67.6 189.9,67.3 191.6,67.0 193.3,66.8 194.9,66.6 196.6,66.5 198.3,66.5 199.9,66.4 201.6,66.5 203.3,66.5 204.9,66.6 206.6,66.8 208.2,67.0 209.9,67.3 211.6,67.6 213.2,68.0 214.9,68.4 216.6,68.9 218.2,69.4 219.9,70.0 221.6,70.6 223.2,71.2 224.9,71.9 226.6,72.7 228.2,73.5 229.9,74.3 231.6,75.2 233.2,76.2 234.9,77.2 236.6,78.2 238.2,79.3 239.9,80.4 241.6,81.6 243.2,82.8 244.9,84.0 246.6,85.3 248.2,86.7 249.9,88.1 251.6,89.5 253.2,91.0 254.9,92.5 256.6,94.0 258.2,95.6 259.9,97.3 261.6,98.9 263.2,100.6 264.9,102.4 266.6,104.2 268.2,106.0 269.9,107.9 271.5,109.8 273.2,111.7 274.9,113.7 276.5,115.7 278.2,117.8 279.9,119.8 281.5,122.0 283.2,124.1 284.9,126.3 286.5,128.5 288.2,130.7 289.9,133.0 291.5,135.3 293.2,137.6 294.9,139.9 296.5,142.3 298.2,144.7 299.9,147.1 301.5,149.6 303.2,152.1 304.9,154.6 306.5,157.1 308.2,159.6 309.9,162.2 311.5,164.8 313.2,167.4 314.9,170.0 316.5,172.6 318.2,175.3 319.9,178.0 321.5,180.7 323.2,183.4 324.9,186.1 326.5,188.8 328.2,191.5 329.9,194.3 331.5,197.1 333.2,199.8 334.9,202.6 336.5,205.4 338.2,208.2 339.8,211.0 341.5,213.8 343.2,216.6 344.8,219.4 346.5,222.2 348.2,225.0 349.8,227.9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<text x="83.3" y="34.1" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">P = (EV/Xs) sin δ</text>
+<text x="100.0" y="179.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">stable</text>
+<text x="283.2" y="179.4" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">unstable</text>
+<line x1="470.0" y1="190.5" x2="820.5" y2="190.5" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="822.5,190.5 816.5,187.5 816.5,193.5" fill="currentColor"/>
+<line x1="470.0" y1="248.0" x2="470.0" y2="8.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="470.0,6.0 467.0,12.0 473.0,12.0" fill="currentColor"/>
+<text x="828.5" y="190.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">δ</text>
+<text x="476.0" y="8.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">P</text>
+<text x="463.0" y="201.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="549.7" y1="187.5" x2="549.7" y2="193.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="549.7" y="203.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">45°</text>
+<line x1="629.4" y1="187.5" x2="629.4" y2="193.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="629.4" y="203.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">90°</text>
+<line x1="788.8" y1="187.5" x2="788.8" y2="193.5" stroke="currentColor" stroke-width="1.2"/>
+<text x="788.8" y="203.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="583.3" y1="190.5" x2="583.3" y2="50.8" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="470.0,190.5 471.8,186.9 473.5,183.4 475.3,179.9 477.1,176.4 478.9,172.9 480.6,169.4 482.4,165.9 484.2,162.4 485.9,159.0 487.7,155.6 489.5,152.2 491.3,148.8 493.0,145.5 494.8,142.2 496.6,138.9 498.3,135.6 500.1,132.4 501.9,129.2 503.6,126.1 505.4,123.0 507.2,120.0 509.0,117.0 510.7,114.0 512.5,111.2 514.3,108.3 516.0,105.5 517.8,102.8 519.6,100.1 521.4,97.5 523.1,94.9 524.9,92.5 526.7,90.0 528.4,87.7 530.2,85.4 532.0,83.1 533.8,81.0 535.5,78.9 537.3,76.8 539.1,74.9 540.8,73.0 542.6,71.2 544.4,69.5 546.2,67.8 547.9,66.2 549.7,64.7 551.5,63.3 553.2,62.0 555.0,60.7 556.8,59.5 558.6,58.4 560.3,57.3 562.1,56.3 563.9,55.5 565.6,54.6 567.4,53.9 569.2,53.3 571.0,52.7 572.7,52.2 574.5,51.8 576.3,51.4 578.0,51.1 579.8,50.9 581.6,50.8 583.3,50.8 585.1,50.8 586.9,50.9 588.7,51.0 590.4,51.3 592.2,51.6 594.0,51.9 595.7,52.4 597.5,52.9 599.3,53.4 601.1,54.1 602.8,54.8 604.6,55.5 606.4,56.3 608.1,57.2 609.9,58.1 611.7,59.1 613.5,60.1 615.2,61.2 617.0,62.3 618.8,63.5 620.5,64.7 622.3,66.0 624.1,67.3 625.9,68.7 627.6,70.1 629.4,71.5 631.2,73.0 632.9,74.5 634.7,76.0 636.5,77.6 638.2,79.2 640.0,80.8 641.8,82.5 643.6,84.2 645.3,85.9 647.1,87.6 648.9,89.3 650.6,91.1 652.4,92.8 654.2,94.6 656.0,96.4 657.7,98.2 659.5,100.0 661.3,101.8 663.0,103.6 664.8,105.5 666.6,107.3 668.4,109.1 670.1,110.9 671.9,112.7 673.7,114.6 675.4,116.4 677.2,118.2 679.0,120.0 680.8,121.7 682.5,123.5 684.3,125.3 686.1,127.0 687.8,128.7 689.6,130.5 691.4,132.2 693.2,133.8 694.9,135.5 696.7,137.1 698.5,138.8 700.2,140.4 702.0,141.9 703.8,143.5 705.5,145.0 707.3,146.5 709.1,148.0 710.9,149.5 712.6,150.9 714.4,152.3 716.2,153.7 717.9,155.0 719.7,156.3 721.5,157.6 723.3,158.9 725.0,160.2 726.8,161.4 728.6,162.6 730.3,163.7 732.1,164.9 733.9,166.0 735.7,167.1 737.4,168.1 739.2,169.1 741.0,170.2 742.7,171.1 744.5,172.1 746.3,173.0 748.1,173.9 749.8,174.8 751.6,175.7 753.4,176.6 755.1,177.4 756.9,178.2 758.7,179.0 760.5,179.7 762.2,180.5 764.0,181.2 765.8,182.0 767.5,182.7 769.3,183.4 771.1,184.1 772.9,184.7 774.6,185.4 776.4,186.0 778.2,186.7 779.9,187.3 781.7,188.0 783.5,188.6 785.2,189.2 787.0,189.9 788.8,190.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linejoin="round"/>
+<polyline points="470.0,190.5 471.8,188.4 473.5,186.3 475.3,184.2 477.1,182.2 478.9,180.1 480.6,178.0 482.4,176.0 484.2,173.9 485.9,171.9 487.7,169.8 489.5,167.8 491.3,165.7 493.0,163.7 494.8,161.7 496.6,159.7 498.3,157.7 500.1,155.7 501.9,153.7 503.6,151.7 505.4,149.8 507.2,147.8 509.0,145.9 510.7,144.0 512.5,142.1 514.3,140.2 516.0,138.3 517.8,136.5 519.6,134.6 521.4,132.8 523.1,131.0 524.9,129.2 526.7,127.4 528.4,125.7 530.2,124.0 532.0,122.2 533.8,120.6 535.5,118.9 537.3,117.2 539.1,115.6 540.8,114.0 542.6,112.4 544.4,110.9 546.2,109.4 547.9,107.8 549.7,106.4 551.5,104.9 553.2,103.5 555.0,102.1 556.8,100.7 558.6,99.4 560.3,98.0 562.1,96.7 563.9,95.5 565.6,94.2 567.4,93.0 569.2,91.9 571.0,90.7 572.7,89.6 574.5,88.5 576.3,87.5 578.0,86.4 579.8,85.4 581.6,84.5 583.3,83.6 585.1,82.7 586.9,81.8 588.7,81.0 590.4,80.2 592.2,79.4 594.0,78.7 595.7,78.0 597.5,77.3 599.3,76.7 601.1,76.1 602.8,75.6 604.6,75.1 606.4,74.6 608.1,74.1 609.9,73.7 611.7,73.3 613.5,73.0 615.2,72.7 617.0,72.4 618.8,72.2 620.5,72.0 622.3,71.8 624.1,71.7 625.9,71.6 627.6,71.5 629.4,71.5 631.2,71.5 632.9,71.6 634.7,71.7 636.5,71.8 638.2,72.0 640.0,72.2 641.8,72.4 643.6,72.7 645.3,73.0 647.1,73.3 648.9,73.7 650.6,74.1 652.4,74.6 654.2,75.1 656.0,75.6 657.7,76.1 659.5,76.7 661.3,77.3 663.0,78.0 664.8,78.7 666.6,79.4 668.4,80.2 670.1,81.0 671.9,81.8 673.7,82.7 675.4,83.6 677.2,84.5 679.0,85.4 680.8,86.4 682.5,87.5 684.3,88.5 686.1,89.6 687.8,90.7 689.6,91.9 691.4,93.0 693.2,94.2 694.9,95.5 696.7,96.7 698.5,98.0 700.2,99.4 702.0,100.7 703.8,102.1 705.5,103.5 707.3,104.9 709.1,106.4 710.9,107.8 712.6,109.4 714.4,110.9 716.2,112.4 717.9,114.0 719.7,115.6 721.5,117.2 723.3,118.9 725.0,120.6 726.8,122.2 728.6,124.0 730.3,125.7 732.1,127.4 733.9,129.2 735.7,131.0 737.4,132.8 739.2,134.6 741.0,136.5 742.7,138.3 744.5,140.2 746.3,142.1 748.1,144.0 749.8,145.9 751.6,147.8 753.4,149.8 755.1,151.7 756.9,153.7 758.7,155.7 760.5,157.7 762.2,159.7 764.0,161.7 765.8,163.7 767.5,165.7 769.3,167.8 771.1,169.8 772.9,171.9 774.6,173.9 776.4,176.0 778.2,178.0 779.9,180.1 781.7,182.2 783.5,184.2 785.2,186.3 787.0,188.4 788.8,190.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<polyline points="470.0,190.5 471.8,189.0 473.5,187.6 475.3,186.1 477.1,184.7 478.9,183.2 480.6,181.8 482.4,180.4 484.2,179.0 485.9,177.6 487.7,176.2 489.5,174.9 491.3,173.5 493.0,172.2 494.8,170.9 496.6,169.7 498.3,168.4 500.1,167.2 501.9,166.0 503.6,164.8 505.4,163.7 507.2,162.6 509.0,161.6 510.7,160.5 512.5,159.5 514.3,158.6 516.0,157.7 517.8,156.8 519.6,156.0 521.4,155.2 523.1,154.4 524.9,153.7 526.7,153.1 528.4,152.4 530.2,151.9 532.0,151.4 533.8,150.9 535.5,150.5 537.3,150.1 539.1,149.8 540.8,149.5 542.6,149.2 544.4,149.1 546.2,148.9 547.9,148.9 549.7,148.8 551.5,148.9 553.2,148.9 555.0,149.1 556.8,149.2 558.6,149.5 560.3,149.8 562.1,150.1 563.9,150.5 565.6,150.9 567.4,151.4 569.2,151.9 571.0,152.4 572.7,153.1 574.5,153.7 576.3,154.4 578.0,155.2 579.8,156.0 581.6,156.8 583.3,157.7 585.1,158.6 586.9,159.5 588.7,160.5 590.4,161.6 592.2,162.6 594.0,163.7 595.7,164.8 597.5,166.0 599.3,167.2 601.1,168.4 602.8,169.7 604.6,170.9 606.4,172.2 608.1,173.5 609.9,174.9 611.7,176.2 613.5,177.6 615.2,179.0 617.0,180.4 618.8,181.8 620.5,183.2 622.3,184.7 624.1,186.1 625.9,187.6 627.6,189.0 629.4,190.5 631.2,191.9 632.9,193.4 634.7,194.8 636.5,196.3 638.2,197.7 640.0,199.1 641.8,200.5 643.6,201.9 645.3,203.3 647.1,204.7 648.9,206.1 650.6,207.4 652.4,208.7 654.2,210.0 656.0,211.3 657.7,212.5 659.5,213.8 661.3,214.9 663.0,216.1 664.8,217.2 666.6,218.3 668.4,219.4 670.1,220.4 671.9,221.4 673.7,222.4 675.4,223.3 677.2,224.2 679.0,225.0 680.8,225.8 682.5,226.5 684.3,227.2 686.1,227.9 687.8,228.5 689.6,229.1 691.4,229.6 693.2,230.1 694.9,230.5 696.7,230.9 698.5,231.2 700.2,231.5 702.0,231.7 703.8,231.9 705.5,232.0 707.3,232.1 709.1,232.1 710.9,232.1 712.6,232.0 714.4,231.9 716.2,231.7 717.9,231.5 719.7,231.2 721.5,230.9 723.3,230.5 725.0,230.1 726.8,229.6 728.6,229.1 730.3,228.5 732.1,227.9 733.9,227.2 735.7,226.5 737.4,225.8 739.2,225.0 741.0,224.2 742.7,223.3 744.5,222.4 746.3,221.4 748.1,220.4 749.8,219.4 751.6,218.3 753.4,217.2 755.1,216.1 756.9,214.9 758.7,213.8 760.5,212.5 762.2,211.3 764.0,210.0 765.8,208.7 767.5,207.4 769.3,206.1 771.1,204.7 772.9,203.3 774.6,201.9 776.4,200.5 778.2,199.1 779.9,197.7 781.7,196.3 783.5,194.8 785.2,193.4 787.0,191.9 788.8,190.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+<text x="590.4" y="28.7" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">peak below 90° (here 64°)</text>
+<text x="549.7" y="229.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">reluctance term, peak at 45°</text>
+<text x="735.7" y="104.8" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">field term</text>
+<text x="220.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(a) Cylindrical rotor</text>
+<text x="640.0" y="300.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">(b) Salient pole: field + reluctance</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em9-power-angle');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';

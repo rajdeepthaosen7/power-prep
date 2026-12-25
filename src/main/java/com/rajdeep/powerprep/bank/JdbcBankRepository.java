@@ -45,7 +45,7 @@ class JdbcBankRepository implements BankRepository {
               FROM question q JOIN subject sub ON sub.id = q.subject_id
               LEFT JOIN topic t ON t.id = q.topic_id LEFT JOIN chapter c ON c.id = t.chapter_id
               LEFT JOIN src ON src.question_id = q.id LEFT JOIN gap_of go ON go.question_id = q.id
-              LEFT JOIN (SELECT DISTINCT question_id FROM figure WHERE question_id IS NOT NULL) fig ON fig.question_id = q.id
+              LEFT JOIN (SELECT DISTINCT question_id FROM figure WHERE question_id IS NOT NULL AND storage_key NOT LIKE 'sol-%') fig ON fig.question_id = q.id
               WHERE q.status <> 'RETIRED'
               UNION ALL
               SELECT NULL, NULL, 'MISSING', 'PYQ', NULL, NULL, 9999, NULL, NULL, NULL, NULL, NULL, NULL, FALSE,

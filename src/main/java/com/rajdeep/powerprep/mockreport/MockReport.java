@@ -1,5 +1,6 @@
 package com.rajdeep.powerprep.mockreport;
 
+import com.rajdeep.powerprep.question.OptionView;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
@@ -9,7 +10,20 @@ import java.util.List;
  * all these mocks are analysed, a dashboard for you, not for me"; "you" is the assistant that answers his questions).
  */
 public record MockReport(Instant asOf, Totals totals, List<Group> groups, List<Mock> mocks, List<Try> tries,
-                         List<Area> subjects, List<Area> chapters, List<Area> topics) {
+                         List<Area> subjects, List<Area> chapters, List<Area> topics, List<Comment> comments) {
+
+    MockReport withComments(List<Comment> comments) {
+        return new MockReport(asOf, totals, groups, mocks, tries, subjects, chapters, topics, comments);
+    }
+
+    /**
+     * What the user wrote on a question during a try, newest try first, with all one needs to judge it: the question as it
+     * was asked, what was chosen (nothing: left blank) and what is right. {@code natValue}, {@code natMin}, {@code natMax}:
+     * for a typed answer. {@code questionNo}: its place in that test.
+     */
+    public record Comment(long tryId, int questionNo, Integer num, String subject, String chapter, String topic, String comment,
+                          String stemMd, List<OptionView> options, List<String> chosen, List<String> right, BigDecimal natValue,
+                          BigDecimal natMin, BigDecimal natMax, Boolean correct, String selfMark) {}
 
     /** {@code fullMocks} counts the Paper I one, which is made on press, once. {@code readyMade}: tests stored for everyone. */
     public record Totals(int fullMocks, int fullMocksFinished, int readyMade, int realTries, int partialTries,

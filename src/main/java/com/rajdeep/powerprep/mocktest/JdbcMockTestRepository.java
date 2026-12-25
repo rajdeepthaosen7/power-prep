@@ -156,13 +156,20 @@ class JdbcMockTestRepository implements MockTestRepository {
     }
 
     @Override
-    public Map<String, String> figuresOf(int testId) {
+    public Map<String, String> figuresOf(int testId, boolean withSolutions) {
         Map<String, String> out = new LinkedHashMap<>();
         jdbc.sql("""
                 SELECT f.storage_key, f.svg FROM figure f JOIN test_question tq ON tq.question_id = f.question_id
-                WHERE tq.test_id = :id AND f.svg IS NOT NULL""")
-            .param("id", testId).query(rs -> { out.put(rs.getString(1), rs.getString(2)); });
+                WHERE tq.test_id = :id AND f.svg IS NOT NULL AND (:solutions OR f.storage_key NOT LIKE 'sol-%')""")
+            .param("id", testId).param("solutions", withSolutions).query(rs -> { out.put(rs.getString(1), rs.getString(2)); });
         return out;
+    }
+
+    @Override
+    public void saveComments(long attemptId, Map<Integer, String> comments) {
+        comments.forEach((questionId, comment) ->
+            jdbc.sql("INSERT INTO test_comment(test_attempt_id, question_id, comment) VALUES (:aid, :qid, :comment)")
+                .param("aid", attemptId).param("qid", questionId).param("comment", comment).update());
     }
 
     @Override
@@ -180,9 +187,10 @@ class JdbcMockTestRepository implements MockTestRepository {
                 SELECT q.id, q.num, tq.position, q.stem_md, q.solution_md, q.answer_status, q.origin, q.difficulty,
                        t.name AS topic, t.slug AS topic_slug, t.sort_order AS topic_sort,
                        a.chosen_labels AS chosen, a.is_correct AS correct, a.time_ms,
-                       q.answer_type, q.nat_min, q.nat_max, a.nat_value, a.self_mark, tq.marks, tq.section
+                       q.answer_type, q.nat_min, q.nat_max, a.nat_value, a.self_mark, tq.marks, tq.section, co.comment
                 FROM test_question tq JOIN question q ON q.id = tq.question_id JOIN topic t ON t.id = q.topic_id
                 LEFT JOIN attempt a ON a.test_attempt_id = :aid AND a.question_id = q.id
+                LEFT JOIN test_comment co ON co.test_attempt_id = :aid AND co.question_id = q.id
                 WHERE tq.test_id = :tid ORDER BY tq.position""")
             .param("aid", attemptId).param("tid", testId).query(Rows.of(TestResult.QuestionRow.class)).list();
     }

@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -103,22 +104,26 @@ public class MockTestService {
         TestAttemptRow attempt = tests.attempt(attemptId, userId).orElseThrow();
         List<StartedTest.QuestionRow> rows = tests.questionsOf(testId);
         Map<Integer, AskedQuestion> asked = asked(testId, style, rows);
+        Map<Integer, List<SourceView>> sources = bank.sources(rows.stream().map(StartedTest.QuestionRow::id).toList());
         List<StartedTest.Question> questions = rows.stream().map(q -> {
             AskedQuestion a = asked.get(q.id());
             return new StartedTest.Question(q.id(), q.position(), q.stemMd(), a.options().stream().map(OptionView::of).toList(),
-                a.askedAs().name(), q.marks(), q.section());
+                a.askedAs().name(), q.marks(), q.section(),
+                sources.getOrDefault(q.id(), List.of()).stream().map(SourceView::paperOnly).toList());
         }).toList();
         List<PreparedAnswer> answered = mode == TestMode.PREPARE ? preparedAnswers(attemptId, asked) : List.of();
         return new StartedTest(attemptId, attempt.startedAt().toString(), clock.instant().toString(), test, mode.name(),
-            style.name(), mode == TestMode.TEST ? timeLimitMin(test, style, rows) : null, questions, tests.figuresOf(testId), answered);
+            style.name(), mode == TestMode.TEST ? timeLimitMin(test, style, rows) : null, questions,
+            tests.figuresOf(testId, mode == TestMode.PREPARE), answered);
     }
 
     /**
      * One answer. {@code chosen} is the single label of an MCQ (kept for the chapter-mock screen); {@code chosenLabels}
      * carries MSQ labels; {@code natValue} a typed number. {@code selfMark}: KNEW, GUESSED or DONT_KNOW (optional).
+     * {@code comment}: the user's own note on the question (optional, also without an answer), taken when the test is submitted.
      */
     public record Answer(int questionId, String chosen, List<String> chosenLabels, BigDecimal natValue, Integer timeMs,
-                         Boolean marked, String selfMark) {
+                         Boolean marked, String selfMark, String comment) {
         GivenAnswer given() {
             List<String> labels = chosenLabels != null ? chosenLabels : chosen == null ? List.of() : List.of(chosen);
             return GivenAnswer.of(labels, natValue);
@@ -181,6 +186,7 @@ public class MockTestService {
                 scored.add(new ScoredAnswer(aq.askedAs(), q.marks(), right ? Outcome.CORRECT : Outcome.WRONG));
             }
         }
+        if (answers != null) saveComments(attemptId, answers, asked.keySet());
         tests.saveScore(attemptId, score(attempt.testStyle(), test, scored), timeMs);
         return result(userId, attemptId);
     }
@@ -203,11 +209,20 @@ public class MockTestService {
         return new TestResult(attemptId, test, a.testMode().name(), a.testStyle().name(),
             a.startedAt(), a.submittedAt(), a.timeMs(), a.score(), a.maxScore(), a.nCorrect(), a.nWrong(), a.nUnattempted(),
             TestScore.accuracyPct(nCorrect, nWrong), sectionScores(a.testStyle(), test, rows, asked),
-            topicScores(rows), questions, tests.figuresOf(a.testId()),
+            topicScores(rows), questions, tests.figuresOf(a.testId(), true),
             tests.history(userId, a.testId()));
     }
 
     // ------------------------------------------------------------------ helpers
+
+    private void saveComments(long attemptId, List<Answer> answers, Set<Integer> questionsOfTest) {
+        Map<Integer, String> comments = new LinkedHashMap<>();
+        for (Answer a : answers) {
+            String c = TestComment.cleanOrNull(a.comment());
+            if (c != null && questionsOfTest.contains(a.questionId())) comments.put(a.questionId(), c);
+        }
+        tests.saveComments(attemptId, comments);
+    }
 
     private TestMeta publishedTest(int testId, long userId) {
         return tests.publishedTest(testId, userId).orElseThrow(() -> new NotFoundException("test not found"));

@@ -1,0 +1,9 @@
+title: "Full solutions for the electrical mock of 25 December, on the result page itself"
+lines:
+  - "Each of the 100 questions now starts from the idea, says what every letter means, shows where the formula comes from, solves one step at a time and says why each other option is wrong. 89 pictures."
+  - "The result page opens with the wrong and blank questions together. Each solution ends with a button for the next question."
+links:
+  - page: /tests
+    label: Mocks
+prs: [142]
+web_prs: [72]
