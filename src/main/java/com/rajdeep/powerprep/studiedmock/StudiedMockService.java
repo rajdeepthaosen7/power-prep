@@ -72,7 +72,8 @@ public class StudiedMockService {
     @Transactional
     public StartedTest startApgclMock(long userId, boolean half, String mode, String style) {
         SecureRandom random = new SecureRandom();
-        List<Integer> picked = ApgclMockPicker.pick(repo.apgclCandidates(userId), half, random);
+        List<MockCandidate> pool = repo.apgclCandidates(userId);
+        List<Integer> picked = ApgclMockPicker.pick(pool, new SameQuestions(repo.texts(userId, pool.stream().map(MockCandidate::id).toList())), half, random);
         if (picked.isEmpty()) throw new BadRequestException("No past questions are written yet.");
         String title = "APGCL-pattern " + (half ? "half" : "full") + " mock (" + picked.size() + " Q)";
         String description = "Set as an APSC examiner would: short four-option past questions on topics the APSC electrical papers "
@@ -85,13 +86,16 @@ public class StudiedMockService {
     /** Paper II mock in the shape of APGCL 2023 (owner, 25 Dec 2026: a General Studies mock at 9 PM): {@link GsMix}. */
     @Transactional
     public StartedTest startGsMock(long userId, boolean half, String mode, String style) {
-        List<Section> sections = GsMix.pick(repo.gsCandidates(userId), half, new SecureRandom());
-        if (sections.isEmpty()) throw new BadRequestException("No General Studies questions are written yet.");
+        List<GsCandidate> pool = repo.gsCandidates(userId);
+        List<Section> sections = GsMix.pick(pool, new SameQuestions(repo.texts(userId, pool.stream().map(GsCandidate::id).toList())), half, new SecureRandom());
+        if (sections.isEmpty()) throw new BadRequestException("No past General Studies questions are written yet.");
         int n = sections.stream().mapToInt(s -> s.questionIds().size()).sum();
         String title = "Paper II (GS) APGCL-pattern " + (half ? "half" : "full") + " mock (" + n + " Q)";
-        String description = "The four parts of APGCL 2023 Paper II in equal shares: English, aptitude and reasoning, emotional "
-            + "intelligence, GK. Past APSC questions and ours on the topics APSC asked, untried ones first, none of them hard. The past "
-            + "emotional intelligence questions come back on purpose, to learn them by heart.";
+        String parts = sections.stream().map(s -> s.name() + " " + s.questionIds().size()).collect(Collectors.joining(", "));
+        int empty = GsMix.size(half) - n;
+        String description = "Past questions only, in the four parts of APGCL 2023 Paper II: " + parts + ". "
+            + (empty > 0 ? empty + " fewer than planned, because no more past questions fit. " : "")
+            + "New ones and the ones you got wrong come first, and some you have seen come back. None of them is hard.";
         return startOwn(userId, half ? "gs-half" : "gs", sections, title, description, mode, style);
     }
 

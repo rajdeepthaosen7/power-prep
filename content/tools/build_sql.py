@@ -251,6 +251,8 @@ def main(subject):
             assert len(mcq_opts) == 4 and sum(bool(o.get("correct")) for o in mcq_opts) == 1, "MSQ mcq_options need 4 with one correct: " + key
             assert [o["label"] for o in mcq_opts] == ["A", "B", "C", "D"], "MSQ mcq_options are labelled A-D: " + key
         stem, sol = it["stem"].strip() + "\n", solution_of(key, it["solution"])
+        # the one-line summary keeps its stored text; a `summary` written on the question replaces it
+        summary = q(it["summary"]) if it.get("summary") else f"COALESCE(NULLIF(summary, ''), {q(summary_of(stem))})"
         pairs = ", ".join(f"({q(s['code'])}, {q(str(s['q']))})" for s in it["sources"]) or "(NULL, NULL)"
         blk = [f"DO {TAG}", "DECLARE qid int; subj int; tid int;", "BEGIN",
                f"  SELECT id INTO subj FROM subject WHERE slug = {q(subject)};",
@@ -265,11 +267,11 @@ def main(subject):
                "  IF qid IS NULL THEN",
                "    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,",
                "                         difficulty, answer_status, content_key, origin)",
-               f"    VALUES (subj, tid, {q(it['nature'])}, {q(summary_of(stem))}, {q(stem)}, {q(sol)}, 'READY', {q(typ)}, "
+               f"    VALUES (subj, tid, {q(it['nature'])}, {q(it.get('summary') or summary_of(stem))}, {q(stem)}, {q(sol)}, 'READY', {q(typ)}, "
                f"{q(nat.get('min'))}, {q(nat.get('max'))}, {it.get('difficulty', 2)}, {q(it['status'])}, {q(key)}, {q(it['_origin'])}) RETURNING id INTO qid;",
                "  ELSE",
                f"    UPDATE question SET subject_id = subj, topic_id = tid, nature = {q(it['nature'])}, "
-               f"summary = COALESCE(NULLIF(summary, ''), {q(summary_of(stem))}), stem_md = {q(stem)}, solution_md = {q(sol)}, status = 'READY', "
+               f"summary = {summary}, stem_md = {q(stem)}, solution_md = {q(sol)}, status = 'READY', "
                f"answer_type = {q(typ)}, nat_min = {q(nat.get('min'))}, nat_max = {q(nat.get('max'))}, difficulty = {it.get('difficulty', 2)}, "
                f"answer_status = {q(it['status'])}, content_key = {q(key)}, origin = {q(it['_origin'])}, updated_at = now() WHERE id = qid;",
                "  END IF;"]
