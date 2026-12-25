@@ -116,6 +116,10 @@ $100/1.732 \approx 57.7$ V
 :::answer $\ans{\approx 57.7\ \text{V}}$
 ```
 
+```watchout
+The **needle's angle** goes with the square, but the **printed numbers** already allow for that. A moving-iron voltmeter that takes 1 mA at 100 V has 100 kΩ. At 0.5 mA the voltage is 50 V, and the meter reads **50 V**, not 25 V. (The needle is at a quarter of its full swing, and the maker has printed 50 there.)
+```
+
 ## Errors of moving-iron meters
 
 Iron brought us ac. Iron also brings most of this meter's faults. Follow each from its cause.

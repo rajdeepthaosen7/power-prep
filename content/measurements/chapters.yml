@@ -57,6 +57,7 @@ chapters:
     topics:
       - {slug: me4-ct, name: "Current transformer", note: 01-current-transformer.md}
       - {slug: me4-pt, name: "Potential transformer", note: 02-potential-transformer.md}
+      - {slug: me4-chapter-summary, name: "Chapter 4 at a glance", note: 03-chapter-summary.md}
     name: Instrument transformers
     sort: 4
     description: Current and potential transformers, ratio and phase angle errors, burden, why a CT secondary must never be opened.
@@ -67,6 +68,7 @@ chapters:
     topics:
       - {slug: me5-cro, name: "Cathode ray oscilloscope", note: 01-cro.md}
       - {slug: me5-digital, name: "Digital instruments", note: 02-digital-instruments.md}
+      - {slug: me5-chapter-summary, name: "Chapter 5 at a glance", note: 03-chapter-summary.md}
     name: CRO and digital instruments
     sort: 5
     description: Cathode ray oscilloscope, time base and triggering, Lissajous figures, probes; digital voltmeters, resolution and counts, frequency and period counters.
@@ -76,6 +78,7 @@ chapters:
     dir: 06-transducers
     topics:
       - {slug: me6-transducers, name: "Transducers", note: 01-transducers.md}
+      - {slug: me6-chapter-summary, name: "Chapter 6 at a glance", note: 02-chapter-summary.md}
     name: Transducers
     sort: 6
     description: Strain gauge and gauge factor, LVDT, thermistor, thermocouple and RTD, transducer bridges.

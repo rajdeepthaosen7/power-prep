@@ -457,13 +457,20 @@ sections:
     - wattmeter-calibration-phantom-loading-2
     - energy-meter-constant-rev-kwh-3
     - three-voltmeter-method-238
+    - me6-transducers
+    - me6-chapter-summary
     - transducers-strain-gauge-lvdt-123
   - text: Instrument transformers
     topics:
+    - me4-ct
+    - me4-pt
+    - me4-chapter-summary
     - instrument-transformers-ct-pt-271
     - instrument-transformers-ct-burden-319
   - text: Digital voltmeters and multi-meters
     topics:
+    - me5-digital
+    - me5-chapter-summary
     - digital-meters-timer-counter-306
   - text: Phase, Time and Frequency measurement
     topics:
@@ -472,6 +479,7 @@ sections:
     - cro-6
   - text: Oscilloscopes
     topics:
+    - me5-cro
     - cro-6
   - text: Error analysis
     topics:
