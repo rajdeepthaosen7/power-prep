@@ -18472,15 +18472,73 @@ Negative feedback loops make **plus** signs below the line. First find the loops
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transfer function of a system is $G(s) = \dfrac{s + 1}{s^2 + 5s + 10}$. What is the order of the system?', 'The transfer function of a system is $G(s) = \dfrac{s + 1}{s^2 + 5s + 10}$. What is the order of the system?
-', '**Idea:** the order is the highest power of $s$ in the denominator.
+', '**Answer: (B) 2.**
 
-**Steps:** $s^2$, so order 2 **(B)**.
+### The idea
+How many "stores" does a system have in which something can be kept: energy in a coil, energy in a capacitor, speed in a mass? Each store brings one power of $s$ into the **bottom** of the transfer function. The number of stores is the **order**.
+
+```formula
+order = highest power of $s$ in the **denominator** (bottom)
+```
+
+Why the bottom and not the top? The bottom, set to zero, is the characteristic equation. It describes how the system moves **by itself**. The top only says how the input comes in.
+
+### This question, step by step
+1. Bottom: $s^2 + 5s + 10$.
+2. Highest power: **2** → second order. Option **(B)**.
+
+### Why not the others
+- **(A) 1** is the main trap: this is the highest power of the **top**, $s + 1$. That is the number of zeros.
+- **(D) 3** = 2 + 1: top and bottom added.
+- **(C) 4** comes from nowhere.
+
+### What can one read more?
+- Order 2 → **2 poles**. Here $s = -2.5 \pm j1.94$: it swings a little and dies out.
+- Highest power of the top 1 → 1 zero, at −1.
+- $\omega_n = \sqrt{10} = 3.16$, $\zeta = \dfrac{5}{2 \times 3.16} = 0.79$.
+
+**Order or type?** *Type* is something else: the number of free $s$ at the bottom (poles at the origin). Here: type 0.
+
+```remember
+**Order** = highest power below = number of poles. **Type** = how many $s$ stand alone below. First cancel what is equal above and below.
+```
+
+**Asked before (APSC):** Forest 2025 Q69.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-69', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a system is $G(s) = \dfrac{s + 1}{s^2 + 5s + 10}$. What is the order of the system?'), stem_md = 'The transfer function of a system is $G(s) = \dfrac{s + 1}{s^2 + 5s + 10}$. What is the order of the system?
-', solution_md = '**Idea:** the order is the highest power of $s$ in the denominator.
+', solution_md = '**Answer: (B) 2.**
 
-**Steps:** $s^2$, so order 2 **(B)**.
+### The idea
+How many "stores" does a system have in which something can be kept: energy in a coil, energy in a capacitor, speed in a mass? Each store brings one power of $s$ into the **bottom** of the transfer function. The number of stores is the **order**.
+
+```formula
+order = highest power of $s$ in the **denominator** (bottom)
+```
+
+Why the bottom and not the top? The bottom, set to zero, is the characteristic equation. It describes how the system moves **by itself**. The top only says how the input comes in.
+
+### This question, step by step
+1. Bottom: $s^2 + 5s + 10$.
+2. Highest power: **2** → second order. Option **(B)**.
+
+### Why not the others
+- **(A) 1** is the main trap: this is the highest power of the **top**, $s + 1$. That is the number of zeros.
+- **(D) 3** = 2 + 1: top and bottom added.
+- **(C) 4** comes from nowhere.
+
+### What can one read more?
+- Order 2 → **2 poles**. Here $s = -2.5 \pm j1.94$: it swings a little and dies out.
+- Highest power of the top 1 → 1 zero, at −1.
+- $\omega_n = \sqrt{10} = 3.16$, $\zeta = \dfrac{5}{2 \times 3.16} = 0.79$.
+
+**Order or type?** *Type* is something else: the number of free $s$ at the bottom (poles at the origin). Here: type 0.
+
+```remember
+**Order** = highest power below = number of poles. **Type** = how many $s$ stand alone below. First cancel what is equal above and below.
+```
+
+**Asked before (APSC):** Forest 2025 Q69.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '69', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

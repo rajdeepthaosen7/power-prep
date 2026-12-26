@@ -17334,15 +17334,71 @@ The larger resistor takes the smaller current. (C) 144 A comes from multiplying 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In forward voltage triggering, thyristor', 'In forward voltage triggering, thyristor
-', '**Idea used:** raising the forward voltage above the forward breakover voltage breaks down the middle junction, and the SCR turns ON without a gate pulse (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). It is one of the ways of turning **on**; it is avoided in practice because it can damage the device.
+', '**Answer: (A) changes from OFF state to ON state.**
 
-**Answer: (A).** *(Our solution.)*
+### The idea
+A thyristor is a door with a strong spring lock. Normally one opens it with the key: a small pulse at the **gate**. But if somebody throws himself against the door with enough force, the lock breaks, and the door is open too.
+
+*Forward voltage triggering* is this second way: one raises the voltage between anode and cathode, without a gate pulse, until the middle junction **breaks through** (forward breakover voltage $V_{BO}$). Then the thyristor conducts.
+
+![At the breakover voltage the thyristor jumps from the lower line (off) to the upper one (on)](fig:sol-aephe-2024-49)
+
+### This question
+Triggering = switching on: **OFF → ON**. Option **(A)**.
+
+### Why not the others
+- **(C) ON to OFF** is called **commutation**. The main trap, for those who do not know the word *triggering*. (A *trigger* is what one pulls at a gun.)
+- **(B) inverts the state**: a thyristor is no toggle switch.
+- **(D) remains the same**: then it would not be a triggering.
+
+### All the ways to switch on
+1. **gate** pulse: the normal way
+2. forward voltage: can damage it, is avoided
+3. **dv/dt**: voltage rises too quickly (unwanted; a *snubber* prevents it)
+4. temperature: too hot
+5. **light**: LASCR, used in HVDC
+
+And off? Only when the current falls below the **holding current**. The gate cannot do it.
+
+```remember
+**Trigger = on, commutate = off.** More gate current → lower breakover voltage.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q49.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In forward voltage triggering, thyristor'), stem_md = 'In forward voltage triggering, thyristor
-', solution_md = '**Idea used:** raising the forward voltage above the forward breakover voltage breaks down the middle junction, and the SCR turns ON without a gate pulse (see *The thyristor (SCR): characteristics and triggering → Ways of turning an SCR on*). It is one of the ways of turning **on**; it is avoided in practice because it can damage the device.
+', solution_md = '**Answer: (A) changes from OFF state to ON state.**
 
-**Answer: (A).** *(Our solution.)*
+### The idea
+A thyristor is a door with a strong spring lock. Normally one opens it with the key: a small pulse at the **gate**. But if somebody throws himself against the door with enough force, the lock breaks, and the door is open too.
+
+*Forward voltage triggering* is this second way: one raises the voltage between anode and cathode, without a gate pulse, until the middle junction **breaks through** (forward breakover voltage $V_{BO}$). Then the thyristor conducts.
+
+![At the breakover voltage the thyristor jumps from the lower line (off) to the upper one (on)](fig:sol-aephe-2024-49)
+
+### This question
+Triggering = switching on: **OFF → ON**. Option **(A)**.
+
+### Why not the others
+- **(C) ON to OFF** is called **commutation**. The main trap, for those who do not know the word *triggering*. (A *trigger* is what one pulls at a gun.)
+- **(B) inverts the state**: a thyristor is no toggle switch.
+- **(D) remains the same**: then it would not be a triggering.
+
+### All the ways to switch on
+1. **gate** pulse: the normal way
+2. forward voltage: can damage it, is avoided
+3. **dv/dt**: voltage rises too quickly (unwanted; a *snubber* prevents it)
+4. temperature: too hot
+5. **light**: LASCR, used in HVDC
+
+And off? Only when the current falls below the **holding current**. The gate cannot do it.
+
+```remember
+**Trigger = on, commutate = off.** More gate current → lower breakover voltage.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q49.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '49', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -17353,6 +17409,27 @@ The larger resistor takes the smaller current. (C) 144 A comes from multiplying 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'changes from ON state to OFF state', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'state remains the same', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-49', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 320">
+<line x1="258.2" y1="207.6" x2="470.5" y2="207.6" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="472.5,207.6 466.5,204.6 466.5,210.6" fill="currentColor"/>
+<line x1="258.2" y1="288.0" x2="258.2" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="258.2,16.0 255.2,22.0 261.2,22.0" fill="currentColor"/>
+<text x="478.5" y="207.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">anode voltage</text>
+<text x="264.2" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">anode current</text>
+<polyline points="258.2,207.6 406.9,191.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="406.9,191.9 283.0,149.3" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="283.0,149.3 297.9,37.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="258.2,207.6 332.6,197.8" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="332.6,197.8 283.0,149.3" fill="none" stroke="#1f9d55" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
+<polyline points="258.2,207.6 109.6,216.6 94.7,275.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="412.9" y="185.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">breakover V<tspan dy="4" font-size="9">BO</tspan><tspan dy="-4"> (gate open)</tspan></text>
+<text x="337.5" y="225.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">with gate current it turns on earlier</text>
+<text x="293.0" y="149.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">holding current I<tspan dy="4" font-size="9">H</tspan></text>
+<text x="308.4" y="59.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">on state (about 1 to 2 V drop)</text>
+<text x="183.9" y="204.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">reverse blocking</text>
+<text x="102.7" y="266.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">reverse breakdown</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -20139,23 +20216,65 @@ From the **peak**: full wave $0.637V_m$, half wave $0.318V_m$. From the **r.m.s.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across...', 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across the diodes D1 and D2 is
-', '**Idea used:** see *Single-phase diode rectifiers → PIV: centre-tap against bridge*, Worked example 6, which is this question. The off diode sees the whole secondary.
+', '**Answer: (A) $100\sqrt2$ V.**
 
-PIV $= 2V_m = 2\times50\sqrt2 = 100\sqrt2$ V.
+### The idea
+*Peak reverse voltage* (PIV) = the highest voltage that a diode has to bear while it is **off**.
 
-**Trap:** $50\sqrt2$ V is the PIV of a bridge diode.
+Take the moment when D1 conducts. It is like a wire, and joins the upper end of the winding to the right side. D2 is off. Its one end hangs on the lower end of the winding, its other end is, through D1, on the upper end. So it has the **whole** winding across it, both halves!
 
-**Answer: (A).** *(Our solution.)*
+![The diode that is off feels both halves of the winding](fig:sol-gate-2004-28)
+
+```formula
+centre-tap: PIV $= 2V_m$, bridge: PIV $= V_m$  ($V_m$ = peak of one half or of the winding)
+```
+
+### This question, step by step
+1. Each half: 50 V rms → peak $50\sqrt2$ V.
+2. Both halves: $2 \times 50\sqrt2 = $ **$100\sqrt2$** = 141 V. Option **(A)**.
+
+### Why not the others
+- **(C) $50\sqrt2$** is the main trap: only one half. That would be right for a **bridge** on a 50 V winding.
+- **(B) 100 V** has both halves, but forgets the peak: 50 V is an rms value.
+- **(D) 50 V** forgets both.
+
+### Which circuit is better?
+Centre-tap: 2 diodes, but each must bear double, and the transformer needs two halves. Bridge: 4 diodes, each bears half. As diodes are cheap, today one nearly always takes the bridge.
+
+```remember
+Centre-tap: **2 diodes, 2 V_m**. Bridge: 4 diodes, 1 V_m. Always × √2, since the diode dies at the peak, not at the rms.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-28', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across...'), stem_md = 'A full-wave rectifier uses a centre-tapped transformer 230 V / 50–0–50 V and two diodes D1 and D2, fed from 230 V, 50 Hz. The peak reverse voltage across the diodes D1 and D2 is
-', solution_md = '**Idea used:** see *Single-phase diode rectifiers → PIV: centre-tap against bridge*, Worked example 6, which is this question. The off diode sees the whole secondary.
+', solution_md = '**Answer: (A) $100\sqrt2$ V.**
 
-PIV $= 2V_m = 2\times50\sqrt2 = 100\sqrt2$ V.
+### The idea
+*Peak reverse voltage* (PIV) = the highest voltage that a diode has to bear while it is **off**.
 
-**Trap:** $50\sqrt2$ V is the PIV of a bridge diode.
+Take the moment when D1 conducts. It is like a wire, and joins the upper end of the winding to the right side. D2 is off. Its one end hangs on the lower end of the winding, its other end is, through D1, on the upper end. So it has the **whole** winding across it, both halves!
 
-**Answer: (A).** *(Our solution.)*
+![The diode that is off feels both halves of the winding](fig:sol-gate-2004-28)
+
+```formula
+centre-tap: PIV $= 2V_m$, bridge: PIV $= V_m$  ($V_m$ = peak of one half or of the winding)
+```
+
+### This question, step by step
+1. Each half: 50 V rms → peak $50\sqrt2$ V.
+2. Both halves: $2 \times 50\sqrt2 = $ **$100\sqrt2$** = 141 V. Option **(A)**.
+
+### Why not the others
+- **(C) $50\sqrt2$** is the main trap: only one half. That would be right for a **bridge** on a 50 V winding.
+- **(B) 100 V** has both halves, but forgets the peak: 50 V is an rms value.
+- **(D) 50 V** forgets both.
+
+### Which circuit is better?
+Centre-tap: 2 diodes, but each must bear double, and the transformer needs two halves. Bridge: 4 diodes, each bears half. As diodes are cheap, today one nearly always takes the bridge.
+
+```remember
+Centre-tap: **2 diodes, 2 V_m**. Bridge: 4 diodes, 1 V_m. Always × √2, since the diode dies at the peak, not at the rms.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '28', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20166,6 +20285,27 @@ PIV $= 2V_m = 2\times50\sqrt2 = 100\sqrt2$ V.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$50\sqrt2$ V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2004-28', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 165">
+<polyline points="60.0,25.0 60.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="48.0" y="52.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">50 V</text>
+<text x="48.0" y="112.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">50 V</text>
+<circle cx="60.0" cy="82.0" r="4" fill="currentColor"/>
+<polyline points="60.0,25.0 180.0,25.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="60.0,140.0 180.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="180.0,16.0 180.0,34.0 198.0,25.0 180.0,16.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="198.0" y1="16.0" x2="198.0" y2="34.0" stroke="#1f9d55" stroke-width="2.4"/>
+<polyline points="180.0,131.0 180.0,149.0 198.0,140.0 180.0,131.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="198.0" y1="131.0" x2="198.0" y2="149.0" stroke="#e5484d" stroke-width="2.4"/>
+<polyline points="198.0,25.0 300.0,25.0 300.0,140.0 198.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="60.0,82.0 240.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="240.0,82.0 244.2,88.0 248.3,76.0 252.5,88.0 256.7,76.0 260.8,88.0 265.0,76.0 269.2,88.0 273.3,76.0 277.5,88.0 281.7,76.0 285.8,88.0 290.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="290.0,82.0 300.0,82.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="190.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">D1 on: like a wire</text>
+<text x="190.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">D2 off: feels both halves</text>
+<text x="315.0" y="70.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">50√2 + 50√2</text>
+<text x="315.0" y="92.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">= 100√2 V</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -24441,25 +24581,63 @@ Overlap: single-phase bridge → **zero**, three-phase → **half way**. In both
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a dual converter, the circulating current', 'In a dual converter, the circulating current
-', '**Idea used:** see *Source inductance (overlap) and dual converter → Circulating and non-circulating modes*, Worked example 5, which is this question.
+', '**Answer: (C) allows smooth reversal of load current with improved speed of response.**
 
-1. With circulating current both converters conduct all the time.
-2. No dead time is needed, so the load current reverses smoothly and at once.
+### The idea
+A single converter can send the current only in **one** direction. For a motor that must turn both ways (a lift, a rolling mill) one takes **two** converters back to back: a *dual converter*.
 
-**Trap:** the interconnecting reactor limits the circulating current; it does not stop it (D is wrong).
+There are two ways to work with them:
+- **Without circulating current:** only one is on. To change over, one must first wait until the current is zero, then wait a little more for safety, and only then start the other. A pause.
+- **With circulating current:** **both** are always on. A small current goes round between them. If the load current is to turn round, the other one is already awake. No pause, no gap.
 
-**Answer: (C).** *(Our solution.)*
+It is like two hands on a rope: one hand is always holding.
+
+![Two converters back to back across the armature](fig:sol-gate-1997-1-11)
+
+### This question
+Smooth reversal, and quick. Option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: the first half is right, the second is wrong. *Increases the response time* = becomes **slower**. Read carefully: more speed, less time.
+- **(B)** the first half is wrong.
+- **(D)** the coil between the two (*reactor*) does not prevent the circulating current, it only **limits** it. Without it, it would be dangerously large.
+
+### What is the price?
+Extra reactor, extra losses, poorer power factor. So for large drives one often prefers the kind without circulating current.
+
+```remember
+Circulating = both on = **smooth and fast**, but more loss. The angles always add up: $\alpha_1 + \alpha_2 = 180°$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1997-1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a dual converter, the circulating current'), stem_md = 'In a dual converter, the circulating current
-', solution_md = '**Idea used:** see *Source inductance (overlap) and dual converter → Circulating and non-circulating modes*, Worked example 5, which is this question.
+', solution_md = '**Answer: (C) allows smooth reversal of load current with improved speed of response.**
 
-1. With circulating current both converters conduct all the time.
-2. No dead time is needed, so the load current reverses smoothly and at once.
+### The idea
+A single converter can send the current only in **one** direction. For a motor that must turn both ways (a lift, a rolling mill) one takes **two** converters back to back: a *dual converter*.
 
-**Trap:** the interconnecting reactor limits the circulating current; it does not stop it (D is wrong).
+There are two ways to work with them:
+- **Without circulating current:** only one is on. To change over, one must first wait until the current is zero, then wait a little more for safety, and only then start the other. A pause.
+- **With circulating current:** **both** are always on. A small current goes round between them. If the load current is to turn round, the other one is already awake. No pause, no gap.
 
-**Answer: (C).** *(Our solution.)*
+It is like two hands on a rope: one hand is always holding.
+
+![Two converters back to back across the armature](fig:sol-gate-1997-1-11)
+
+### This question
+Smooth reversal, and quick. Option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: the first half is right, the second is wrong. *Increases the response time* = becomes **slower**. Read carefully: more speed, less time.
+- **(B)** the first half is wrong.
+- **(D)** the coil between the two (*reactor*) does not prevent the circulating current, it only **limits** it. Without it, it would be dangerously large.
+
+### What is the price?
+Extra reactor, extra losses, poorer power factor. So for large drives one often prefers the kind without circulating current.
+
+```remember
+Circulating = both on = **smooth and fast**, but more loss. The angles always add up: $\alpha_1 + \alpha_2 = 180°$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1997'), '1.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24470,6 +24648,51 @@ Overlap: single-phase bridge → **zero**, three-phase → **half way**. In both
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'allows smooth reversal of load current with improved speed of response', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'flows only if there is no interconnecting inductor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1997-1-11', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 300">
+<rect x="60.0" y="62.0" width="140.0" height="56.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="130.0" y="82.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Converter 1</text>
+<text x="94.4" y="97.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">carries +I<tspan baseline-shift="sub" font-size="9">a</tspan></text>
+<rect x="60.0" y="182.0" width="140.0" height="56.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="130.0" y="202.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Converter 2</text>
+<text x="94.4" y="217.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">carries −I<tspan baseline-shift="sub" font-size="9">a</tspan></text>
+<text x="207.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="207.0" y="114.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="207.0" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="207.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="200.0" y1="75.0" x2="250.0" y2="75.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="250.0" cy="75.0" r="3" fill="currentColor"/>
+<line x1="200.0" y1="105.0" x2="244.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 244 105 A 6 6 0 0 1 256 105" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="256.0" y1="105.0" x2="300.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="105.0" r="3" fill="currentColor"/>
+<line x1="200.0" y1="195.0" x2="244.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 244 195 A 6 6 0 0 1 256 195" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="256.0" y1="195.0" x2="300.0" y2="195.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="195.0" r="3" fill="currentColor"/>
+<line x1="200.0" y1="225.0" x2="250.0" y2="225.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="250.0" cy="225.0" r="3" fill="currentColor"/>
+<line x1="250.0" y1="50.0" x2="250.0" y2="225.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="105.0" x2="300.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="50.0" x2="400.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="300.0" y1="250.0" x2="400.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="400.0" y1="50.0" x2="400.0" y2="66.0" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 400 66.0 C 412 67.2, 412 76.8, 400 78.0 C 412 79.2, 412 88.8, 400 90.0 C 412 91.2, 412 100.8, 400 102.0 C 412 103.2, 412 112.8, 400 114.0 " fill="none" stroke="currentColor" stroke-width="1.6"/>
+<line x1="400.0" y1="114.0" x2="400.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="400.0,126.0 400.0,137.0 395.0,138.8 405.0,142.5 395.0,146.2 405.0,149.8 395.0,153.5 405.0,157.2 400.0,159.0 400.0,170.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="400.0" y1="170.0" x2="400.0" y2="196.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="400" cy="210.0" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="400.0" y="204.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="400.0" y="217.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="400.0" y1="224.0" x2="400.0" y2="250.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="418.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">L<tspan baseline-shift="sub" font-size="9">a</tspan></text>
+<text x="418.0" y="148.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">R<tspan baseline-shift="sub" font-size="9">a</tspan></text>
+<text x="420.0" y="210.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<line x1="60.0" y1="90.0" x2="30.0" y2="90.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="90.0" x2="30.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="210.0" x2="60.0" y2="210.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="30.0" y1="150.0" x2="10.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="14.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ac</text>
+<text x="230.0" y="285.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">converter 2 is connected the other way round, so it carries the reverse current</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-converters');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -27191,23 +27414,75 @@ Input moves, output fixed, $D$ does the work. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'SMPS is used for', 'SMPS is used for
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → A regulated supply (SMPS)*, Worked example 18, which is this question.
+', '**Answer: (B) obtaining controlled DC power supply.**
 
-A switched-mode power supply is a dc-dc converter (buck, boost and so on) with feedback control. It gives a **controlled, regulated dc** output.
+### The idea
+Open a phone charger or the power supply of a computer: there is an **SMPS** in it (*Switched Mode Power Supply*). From the uneven mains it makes a clean, fixed **dc** voltage: 5 V, 12 V.
 
-**Trap:** "storage" is the job of a battery or a UPS, not of an SMPS.
+How? Not by burning the surplus in a resistor, as the old ones did, but by quick **switching**:
+1. mains → rectifier → rough dc
+2. a MOSFET chops it, 50 000 times a second
+3. a tiny transformer brings it down
+4. rectifier and filter make it smooth
+5. a controller measures the output and changes the ON time (duty ratio), so that it stays constant
 
-**Answer: (B).** *(Our solution.)*
+![Short pulses, smoothed by coil and capacitor, give a steady dc voltage](fig:sol-jmaegcl-2023-98)
+
+### This question
+Controlled **DC** power supply. Option **(B)**.
+
+### Why not the others
+- **(A) controlled AC** is the main trap: for this one takes an inverter or an ac voltage controller (dimmer).
+- **(C) storage of DC** is what a **battery** does. An SMPS cannot store anything.
+
+### Why is it better than the old linear supply?
+| | Linear | SMPS |
+|---|---|---|
+| Efficiency | 30 to 50% | 80 to 95% |
+| Transformer | heavy, 50 Hz | tiny, 50 kHz |
+| Drawback | heat | radio noise |
+
+```remember
+SMPS = **regulated dc**, light, efficient, MOSFET at high frequency. Out: dc. If the output is ac: inverter.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q98.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmaegcl-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'SMPS is used for'), stem_md = 'SMPS is used for
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → A regulated supply (SMPS)*, Worked example 18, which is this question.
+', solution_md = '**Answer: (B) obtaining controlled DC power supply.**
 
-A switched-mode power supply is a dc-dc converter (buck, boost and so on) with feedback control. It gives a **controlled, regulated dc** output.
+### The idea
+Open a phone charger or the power supply of a computer: there is an **SMPS** in it (*Switched Mode Power Supply*). From the uneven mains it makes a clean, fixed **dc** voltage: 5 V, 12 V.
 
-**Trap:** "storage" is the job of a battery or a UPS, not of an SMPS.
+How? Not by burning the surplus in a resistor, as the old ones did, but by quick **switching**:
+1. mains → rectifier → rough dc
+2. a MOSFET chops it, 50 000 times a second
+3. a tiny transformer brings it down
+4. rectifier and filter make it smooth
+5. a controller measures the output and changes the ON time (duty ratio), so that it stays constant
 
-**Answer: (B).** *(Our solution.)*
+![Short pulses, smoothed by coil and capacitor, give a steady dc voltage](fig:sol-jmaegcl-2023-98)
+
+### This question
+Controlled **DC** power supply. Option **(B)**.
+
+### Why not the others
+- **(A) controlled AC** is the main trap: for this one takes an inverter or an ac voltage controller (dimmer).
+- **(C) storage of DC** is what a **battery** does. An SMPS cannot store anything.
+
+### Why is it better than the old linear supply?
+| | Linear | SMPS |
+|---|---|---|
+| Efficiency | 30 to 50% | 80 to 95% |
+| Transformer | heavy, 50 Hz | tiny, 50 kHz |
+| Drawback | heat | radio noise |
+
+```remember
+SMPS = **regulated dc**, light, efficient, MOSFET at high frequency. Out: dc. If the output is ac: inverter.
+```
+
+**Asked before (APSC):** JM AEGCL 2023 Q98.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmaegcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAEGCL-2023'), '98', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27218,6 +27493,35 @@ A switched-mode power supply is a dc-dc converter (buck, boost and so on) with f
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'storage of DC power', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'None of the above', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmaegcl-2023-98', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 305">
+<line x1="50.0" y1="114.0" x2="510.5" y2="114.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.5,114.0 506.5,111.0 506.5,117.0" fill="currentColor"/>
+<line x1="50.0" y1="118.0" x2="50.0" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,16.0 47.0,22.0 53.0,22.0" fill="currentColor"/>
+<text x="518.5" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="105.8" y1="111.0" x2="105.8" y2="117.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="105.8" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">DT</text>
+<line x1="189.5" y1="111.0" x2="189.5" y2="117.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="189.5" y="127.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T</text>
+<line x1="47.0" y1="47.8" x2="53.0" y2="47.8" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="47.8" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Vs</text>
+<line x1="50.0" y1="87.5" x2="468.6" y2="87.5" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,114.0 50.0,47.8 105.8,47.8 105.8,114.0 189.5,114.0 189.5,47.8 245.3,47.8 245.3,114.0 329.1,114.0 329.1,47.8 384.9,47.8 384.9,114.0 468.6,114.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="50.0" y1="244.0" x2="510.5" y2="244.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="512.5,244.0 506.5,241.0 506.5,247.0" fill="currentColor"/>
+<line x1="50.0" y1="248.0" x2="50.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,146.0 47.0,152.0 53.0,152.0" fill="currentColor"/>
+<text x="518.5" y="244.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<line x1="47.0" y1="186.7" x2="53.0" y2="186.7" stroke="currentColor" stroke-width="1.2"/>
+<text x="44.0" y="186.7" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Io</text>
+<line x1="50.0" y1="186.7" x2="468.6" y2="186.7" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
+<polyline points="50.0,203.9 105.8,169.5 189.5,203.9 245.3,169.5 329.1,203.9 384.9,169.5 468.6,203.9" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="475.6" y="80.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">average = D·Vs</text>
+<text x="475.6" y="175.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">inductor current</text>
+<text x="475.6" y="190.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">ripples around Io</text>
+<text x="300.0" y="292.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">buck chopper: switch on for DT, off for the rest of T, so Vo = D·Vs</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';

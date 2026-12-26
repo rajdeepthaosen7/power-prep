@@ -18008,41 +18008,67 @@ area $= 1/|a|$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The value of $\displaystyle\int{-\infty}^{+\infty} e^{-t}\,\delta(2t - 2)\,dt$, where $\delta(t)$ is the Dirac delta function, is', 'The value of $\displaystyle\int_{-\infty}^{+\infty} e^{-t}\,\delta(2t - 2)\,dt$, where $\delta(t)$ is the Dirac delta function, is
-', '**Idea used:** scaling then sifting (see *Basic signals: step, ramp, impulse, exponential → Worked example 2*).
+', '**Answer: (A) $\dfrac{1}{2e}$.**
 
-```example Working
-:::given $e^{-t}\,\delta(2t - 2)$
-:::find the integral
-:::step Take 2 out of the bracket.
-$2t - 2 = 2(t - 1)$
-$\delta(2(t - 1)) = \tfrac12\,\delta(t - 1)$
-:::step Sifting at $t = 1$. $\fx{\int x(t)\delta(t - t_0)dt = x(t_0)}$
-$\tfrac12 \times e^{-1}$
-:::answer $\ans{\dfrac{1}{2e}}$
+### The idea
+The impulse $\delta(t)$ is an extremely short, extremely high pulse with the **area 1**. Two things follow:
+
+**1. It picks out one value.** Multiply it by a curve: everything is zero except at the place of the pulse. So the integral is just the value of the curve there.
+
+**2. If one squeezes it, the area shrinks.** $\delta(2t)$ is the same pulse, but only half as wide, with the same height. So its area is only **½**.
+
+![Squeezed to half the width at the same height, the area is only a half](fig:sol-gate-2016-s1-q9)
+
+```formula
+$$\delta(a(t - t_0)) = \frac{1}{|a|}\,\delta(t - t_0)$$
 ```
 
-**Option elimination:** forgetting the $\tfrac12$ gives $1/e$ (not offered); putting the impulse at $t = 2$ gives $e^{-2}$ terms (C, D).
+### This question, step by step
+1. $2t - 2 = 2(t - 1)$ → $\delta(2t - 2) = \dfrac12\,\delta(t - 1)$.
+2. The pulse sits at $t = 1$. The value of $e^{-t}$ there: $e^{-1} = \dfrac1e$.
+3. Together: $\dfrac12 \times \dfrac1e = \dfrac{1}{2e}$. Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2016 key.)*
+### Why not the others
+- **(B) $\dfrac2e$** is the main trap: multiplied by 2 instead of divided.
+- **(C) $\dfrac{1}{e^2}$** and **(D) $\dfrac{1}{2e^2}$** put the pulse at $t = 2$. To find the place, set the bracket to **zero**: $2t - 2 = 0$ → $t = 1$.
+
+If you forget the ½, you get $1/e$. It is not offered, and so you are warned.
+
+```remember
+1. Take the number **out** of the bracket and divide by it. 2. Bracket = 0 gives the place. 3. Put the place into the curve.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2016-s1-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of $\displaystyle\int{-\infty}^{+\infty} e^{-t}\,\delta(2t - 2)\,dt$, where $\delta(t)$ is the Dirac delta function, is'), stem_md = 'The value of $\displaystyle\int_{-\infty}^{+\infty} e^{-t}\,\delta(2t - 2)\,dt$, where $\delta(t)$ is the Dirac delta function, is
-', solution_md = '**Idea used:** scaling then sifting (see *Basic signals: step, ramp, impulse, exponential → Worked example 2*).
+', solution_md = '**Answer: (A) $\dfrac{1}{2e}$.**
 
-```example Working
-:::given $e^{-t}\,\delta(2t - 2)$
-:::find the integral
-:::step Take 2 out of the bracket.
-$2t - 2 = 2(t - 1)$
-$\delta(2(t - 1)) = \tfrac12\,\delta(t - 1)$
-:::step Sifting at $t = 1$. $\fx{\int x(t)\delta(t - t_0)dt = x(t_0)}$
-$\tfrac12 \times e^{-1}$
-:::answer $\ans{\dfrac{1}{2e}}$
+### The idea
+The impulse $\delta(t)$ is an extremely short, extremely high pulse with the **area 1**. Two things follow:
+
+**1. It picks out one value.** Multiply it by a curve: everything is zero except at the place of the pulse. So the integral is just the value of the curve there.
+
+**2. If one squeezes it, the area shrinks.** $\delta(2t)$ is the same pulse, but only half as wide, with the same height. So its area is only **½**.
+
+![Squeezed to half the width at the same height, the area is only a half](fig:sol-gate-2016-s1-q9)
+
+```formula
+$$\delta(a(t - t_0)) = \frac{1}{|a|}\,\delta(t - t_0)$$
 ```
 
-**Option elimination:** forgetting the $\tfrac12$ gives $1/e$ (not offered); putting the impulse at $t = 2$ gives $e^{-2}$ terms (C, D).
+### This question, step by step
+1. $2t - 2 = 2(t - 1)$ → $\delta(2t - 2) = \dfrac12\,\delta(t - 1)$.
+2. The pulse sits at $t = 1$. The value of $e^{-t}$ there: $e^{-1} = \dfrac1e$.
+3. Together: $\dfrac12 \times \dfrac1e = \dfrac{1}{2e}$. Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2016 key.)*
+### Why not the others
+- **(B) $\dfrac2e$** is the main trap: multiplied by 2 instead of divided.
+- **(C) $\dfrac{1}{e^2}$** and **(D) $\dfrac{1}{2e^2}$** put the pulse at $t = 2$. To find the place, set the bracket to **zero**: $2t - 2 = 0$ → $t = 1$.
+
+If you forget the ½, you get $1/e$. It is not offered, and so you are warned.
+
+```remember
+1. Take the number **out** of the bracket and divide by it. 2. Bracket = 0 gives the place. 3. Put the place into the curve.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2016-s1-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-Q9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18053,6 +18079,39 @@ $\tfrac12 \times e^{-1}$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{e^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{2e^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2016-s1-q9', '<svg xmlns="http://www.w3.org/2000/svg" width="770" viewBox="0 0 770 210">
+<line x1="60.0" y1="165.0" x2="350.0" y2="165.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,165.0 346.0,162.0 346.0,168.0" fill="currentColor"/>
+<line x1="116.0" y1="165.0" x2="116.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="116.0,15.0 113.0,21.0 119.0,21.0" fill="currentColor"/>
+<text x="122.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">p(t)</text>
+<text x="356.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="109.0" y="176.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="60.0,165.0 116.0,165.0 116.0,65.0 265.3,65.0 265.3,165.0 340.0,165.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="265.3" y1="162.0" x2="265.3" y2="168.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="265.3" y="178.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ε</text>
+<line x1="113.0" y1="65.0" x2="119.0" y2="65.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="110.0" y="65.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1/ε</text>
+<polygon points="116.0,165.0 116.0,65.0 117.2,65.0 118.5,65.0 119.7,65.0 121.0,65.0 122.2,65.0 123.5,65.0 124.7,65.0 126.0,65.0 127.2,65.0 128.4,65.0 129.7,65.0 130.9,65.0 132.2,65.0 133.4,65.0 134.7,65.0 135.9,65.0 137.2,65.0 138.4,65.0 139.6,65.0 140.9,65.0 142.1,65.0 143.4,65.0 144.6,65.0 145.9,65.0 147.1,65.0 148.4,65.0 149.6,65.0 150.8,65.0 152.1,65.0 153.3,65.0 154.6,65.0 155.8,65.0 157.1,65.0 158.3,65.0 159.6,65.0 160.8,65.0 162.0,65.0 163.3,65.0 164.5,65.0 165.8,65.0 167.0,65.0 168.3,65.0 169.5,65.0 170.8,65.0 172.0,65.0 173.2,65.0 174.5,65.0 175.7,65.0 177.0,65.0 178.2,65.0 179.5,65.0 180.7,65.0 182.0,65.0 183.2,65.0 184.4,65.0 185.7,65.0 186.9,65.0 188.2,65.0 189.4,65.0 190.7,65.0 191.9,65.0 193.2,65.0 194.4,65.0 195.6,65.0 196.9,65.0 198.1,65.0 199.4,65.0 200.6,65.0 201.9,65.0 203.1,65.0 204.4,65.0 205.6,65.0 206.8,65.0 208.1,65.0 209.3,65.0 210.6,65.0 211.8,65.0 213.1,65.0 214.3,65.0 215.6,65.0 216.8,65.0 218.0,65.0 219.3,65.0 220.5,65.0 221.8,65.0 223.0,65.0 224.3,65.0 225.5,65.0 226.8,65.0 228.0,65.0 229.2,65.0 230.5,65.0 231.7,65.0 233.0,65.0 234.2,65.0 235.5,65.0 236.7,65.0 238.0,65.0 239.2,65.0 240.4,65.0 241.7,65.0 242.9,65.0 244.2,65.0 245.4,65.0 246.7,65.0 247.9,65.0 249.2,65.0 250.4,65.0 251.6,65.0 252.9,65.0 254.1,65.0 255.4,65.0 256.6,65.0 257.9,65.0 259.1,65.0 260.4,65.0 261.6,65.0 262.8,65.0 264.1,65.0 265.3,65.0 265.3,165.0" fill="#2f6bff" fill-opacity="0.15" stroke="none"/>
+<text x="190.7" y="115.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">area 1</text>
+<line x1="430.0" y1="165.0" x2="720.0" y2="165.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="722.0,165.0 716.0,162.0 716.0,168.0" fill="currentColor"/>
+<line x1="486.0" y1="165.0" x2="486.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="486.0,15.0 483.0,21.0 489.0,21.0" fill="currentColor"/>
+<text x="492.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">p(2t)</text>
+<text x="726.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">t</text>
+<text x="479.0" y="176.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<polyline points="430.0,165.0 486.0,165.0 486.0,65.0 560.7,65.0 560.7,165.0 710.0,165.0" fill="none" stroke="#e5484d" stroke-width="2.0" stroke-linejoin="round"/>
+<line x1="560.7" y1="162.0" x2="560.7" y2="168.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="560.7" y="178.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ε/2</text>
+<line x1="483.0" y1="65.0" x2="489.0" y2="65.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="480.0" y="65.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1/ε</text>
+<polygon points="486.0,165.0 486.0,65.0 486.6,65.0 487.2,65.0 487.9,65.0 488.5,65.0 489.1,65.0 489.7,65.0 490.4,65.0 491.0,65.0 491.6,65.0 492.2,65.0 492.8,65.0 493.5,65.0 494.1,65.0 494.7,65.0 495.3,65.0 496.0,65.0 496.6,65.0 497.2,65.0 497.8,65.0 498.4,65.0 499.1,65.0 499.7,65.0 500.3,65.0 500.9,65.0 501.6,65.0 502.2,65.0 502.8,65.0 503.4,65.0 504.0,65.0 504.7,65.0 505.3,65.0 505.9,65.0 506.5,65.0 507.2,65.0 507.8,65.0 508.4,65.0 509.0,65.0 509.6,65.0 510.3,65.0 510.9,65.0 511.5,65.0 512.1,65.0 512.8,65.0 513.4,65.0 514.0,65.0 514.6,65.0 515.2,65.0 515.9,65.0 516.5,65.0 517.1,65.0 517.7,65.0 518.4,65.0 519.0,65.0 519.6,65.0 520.2,65.0 520.8,65.0 521.5,65.0 522.1,65.0 522.7,65.0 523.3,65.0 524.0,65.0 524.6,65.0 525.2,65.0 525.8,65.0 526.4,65.0 527.1,65.0 527.7,65.0 528.3,65.0 528.9,65.0 529.6,65.0 530.2,65.0 530.8,65.0 531.4,65.0 532.0,65.0 532.7,65.0 533.3,65.0 533.9,65.0 534.5,65.0 535.2,65.0 535.8,65.0 536.4,65.0 537.0,65.0 537.6,65.0 538.3,65.0 538.9,65.0 539.5,65.0 540.1,65.0 540.8,65.0 541.4,65.0 542.0,65.0 542.6,65.0 543.2,65.0 543.9,65.0 544.5,65.0 545.1,65.0 545.7,65.0 546.4,65.0 547.0,65.0 547.6,65.0 548.2,65.0 548.8,65.0 549.5,65.0 550.1,65.0 550.7,65.0 551.3,65.0 552.0,65.0 552.6,65.0 553.2,65.0 553.8,65.0 554.4,65.0 555.1,65.0 555.7,65.0 556.3,65.0 556.9,65.0 557.6,65.0 558.2,65.0 558.8,65.0 559.4,65.0 560.0,65.0 560.7,65.0 560.7,165.0" fill="#e5484d" fill-opacity="0.15" stroke="none"/>
+<text x="601.7" y="115.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">area ½</text>
+<text x="200.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">narrow pulse of area 1 (becomes δ(t))</text>
+<text x="570.0" y="198.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">squeezed by 2: same height, half width</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg1-basic-signals');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -26978,23 +27037,69 @@ Even ↔ cosine ↔ **real**. Odd ↔ sine ↔ **imaginary**. Odd stays odd, eve
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship...', 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship between $f(t)$ and $g(t)$ is
-', '**Idea:** The inverse transform has $e^{+jut}$; here the sign is $e^{-jut}$.
+', '**Answer: (B) $g(t)$ would be proportional to $f(t)$ if $f(t)$ is an even function.**
 
-**Steps:** $g(t) = \int F(u)e^{ju(-t)}du = 2\pi f(-t)$. This equals $2\pi f(t)$ only when $f$ is **even**.
+### The idea
+The Fourier transform is a road to another country, the inverse transform is the way back. The two differ only in **one sign**: $e^{-j\omega t}$ on the way there, $e^{+j\omega t}$ on the way back.
 
-**Trap:** Treating $g$ as the inverse transform (option A).
+Here somebody goes there, and then uses the **outward** road once more in place of the way back. Where does he arrive? Almost at home, but he sees everything **in the mirror**: $t$ has become $-t$.
 
-**Also remember:** this is the **duality** property: transforming twice gives $2\pi f(-t)$.
+![Transformed twice in the same direction, the signal comes back mirrored](fig:sol-apdcl-2023-58)
+
+```formula
+$$g(t) = \int F(u)\,e^{-jut}\,du = 2\pi\,f(-t)$$
+```
+
+### This question, step by step
+1. The true way back: $\int F(u)e^{+jut}du = 2\pi f(t)$.
+2. With the minus: put $-t$ in place of $t$ → $2\pi f(-t)$.
+3. When is $f(-t)$ the same as $f(t)$? When the signal looks alike in the mirror: an **even** function.
+
+Option **(B)**.
+
+### Why not the others
+- **(A) always** is the main trap: the minus sign was overlooked, and $g$ taken for the inverse transform.
+- **(C) sinusoidal**: $\sin(-t) = -\sin t$. Proportional with −1, so for a pure sine it would even be true. But a sine with any other starting angle does not do it. (B) is the sure general statement.
+- **(D) never**: an even signal is an example against it.
+
+```remember
+Twice **the same** transform = mirrored, times 2π. Look at the **sign** in the exponent before you decide.
+```
+
+**Asked before (APSC):** APDCL 2023 Q58.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship...'), stem_md = 'Let $f(t)$ be a continuous-time signal and $F(\omega) = \int f(t)e^{-j\omega t}dt$ its Fourier transform. Let $g(t) = \int F(u)e^{-jut}du$. The relationship between $f(t)$ and $g(t)$ is
-', solution_md = '**Idea:** The inverse transform has $e^{+jut}$; here the sign is $e^{-jut}$.
+', solution_md = '**Answer: (B) $g(t)$ would be proportional to $f(t)$ if $f(t)$ is an even function.**
 
-**Steps:** $g(t) = \int F(u)e^{ju(-t)}du = 2\pi f(-t)$. This equals $2\pi f(t)$ only when $f$ is **even**.
+### The idea
+The Fourier transform is a road to another country, the inverse transform is the way back. The two differ only in **one sign**: $e^{-j\omega t}$ on the way there, $e^{+j\omega t}$ on the way back.
 
-**Trap:** Treating $g$ as the inverse transform (option A).
+Here somebody goes there, and then uses the **outward** road once more in place of the way back. Where does he arrive? Almost at home, but he sees everything **in the mirror**: $t$ has become $-t$.
 
-**Also remember:** this is the **duality** property: transforming twice gives $2\pi f(-t)$.
+![Transformed twice in the same direction, the signal comes back mirrored](fig:sol-apdcl-2023-58)
+
+```formula
+$$g(t) = \int F(u)\,e^{-jut}\,du = 2\pi\,f(-t)$$
+```
+
+### This question, step by step
+1. The true way back: $\int F(u)e^{+jut}du = 2\pi f(t)$.
+2. With the minus: put $-t$ in place of $t$ → $2\pi f(-t)$.
+3. When is $f(-t)$ the same as $f(t)$? When the signal looks alike in the mirror: an **even** function.
+
+Option **(B)**.
+
+### Why not the others
+- **(A) always** is the main trap: the minus sign was overlooked, and $g$ taken for the inverse transform.
+- **(C) sinusoidal**: $\sin(-t) = -\sin t$. Proportional with −1, so for a pure sine it would even be true. But a sine with any other starting angle does not do it. (B) is the sure general statement.
+- **(D) never**: an even signal is an example against it.
+
+```remember
+Twice **the same** transform = mirrored, times 2π. Look at the **sign** in the exponent before you decide.
+```
+
+**Asked before (APSC):** APDCL 2023 Q58.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -27006,6 +27111,16 @@ Even ↔ cosine ↔ **real**. Odd ↔ sine ↔ **imaginary**. Odd stays odd, eve
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$g(t)$ would be proportional to $f(t)$ if $f(t)$ is a sinusoidal function', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$g(t)$ would never be proportional to $f(t)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-58', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 130">
+<polyline points="25.0,95.0 55.0,95.0 135.0,35.0 135.0,95.0 185.0,95.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="105.0" y1="22.0" x2="105.0" y2="104.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="105.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">f(t)</text>
+<polyline points="235.0,95.0 285.0,95.0 285.0,35.0 365.0,95.0 395.0,95.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="315.0" y1="22.0" x2="315.0" y2="104.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="315.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">transformed twice: f(−t)</text>
+<text x="210.0" y="60.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">→</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg4-transform');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -28999,23 +29114,67 @@ Finite length: ROC is the whole plane, no poles. Right-sided: ROC to the right o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The impulse response $g(t)$ of a system G is a rectangular pulse of height 1 from $t = 0$ to $t = 1$. What is the maximum value attained by the impulse...', 'The impulse response $g(t)$ of a system G is a rectangular pulse of height 1 from $t = 0$ to $t = 1$. What is the maximum value attained by the impulse response of two cascaded blocks of G?
-', '**Idea:** Cascade → impulse responses convolve: $h = g * g$.
+', '**Answer: (D) 1.**
 
-**Steps:** Two unit rectangles of width 1 convolve to a **triangle** from 0 to 2, peak at $t = 1$ equal to the overlap area $1\times1 = $ **1**.
+### The idea
+Two blocks in a row: what comes out of the first is the input of the second. For impulse responses this means **convolution**: slide the one over the other and measure at each moment how large the **common area** is.
 
-**Trap:** Multiplying instead of convolving.
+Take two square cards of width 1 and height 1. Push one slowly over the other:
+- they do not touch: 0
+- half covered: 0.5
+- fully covered: **1**
+- then less again.
 
-**Also remember:** in $s$: $H = G^2$.
+![Two rectangles slid over each other give a triangle with the peak 1](fig:sol-gate-2015-s1-20)
+
+```formula
+$$h(t) = \int g(\tau)\,g(t - \tau)\,d\tau$$
+```
+
+### This question
+The largest common area: 1 × 1 = **1**, at $t = 1$. Option **(D)**. The whole answer is a triangle from 0 to 2.
+
+### Why not the others
+- **(B) ¾**, **(A) ⅔** and **(C) ⅘** are bait for those who guess. The maximum with **three** blocks would be ¾: this is the main trap for all who know the result by heart and count wrongly.
+- Whoever **multiplies** the two pulses also gets 1, but his curve would be a rectangle, not a triangle. In another question he would fail.
+
+**Check:** the total area of the result = area × area = 1 × 1 = 1. The triangle: ½ × 2 × 1 = 1 ✓
+
+```remember
+Rectangle * rectangle (equal width) = **triangle**, peak = width × both heights, length = sum of the widths.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The impulse response $g(t)$ of a system G is a rectangular pulse of height 1 from $t = 0$ to $t = 1$. What is the maximum value attained by the impulse...'), stem_md = 'The impulse response $g(t)$ of a system G is a rectangular pulse of height 1 from $t = 0$ to $t = 1$. What is the maximum value attained by the impulse response of two cascaded blocks of G?
-', solution_md = '**Idea:** Cascade → impulse responses convolve: $h = g * g$.
+', solution_md = '**Answer: (D) 1.**
 
-**Steps:** Two unit rectangles of width 1 convolve to a **triangle** from 0 to 2, peak at $t = 1$ equal to the overlap area $1\times1 = $ **1**.
+### The idea
+Two blocks in a row: what comes out of the first is the input of the second. For impulse responses this means **convolution**: slide the one over the other and measure at each moment how large the **common area** is.
 
-**Trap:** Multiplying instead of convolving.
+Take two square cards of width 1 and height 1. Push one slowly over the other:
+- they do not touch: 0
+- half covered: 0.5
+- fully covered: **1**
+- then less again.
 
-**Also remember:** in $s$: $H = G^2$.
+![Two rectangles slid over each other give a triangle with the peak 1](fig:sol-gate-2015-s1-20)
+
+```formula
+$$h(t) = \int g(\tau)\,g(t - \tau)\,d\tau$$
+```
+
+### This question
+The largest common area: 1 × 1 = **1**, at $t = 1$. Option **(D)**. The whole answer is a triangle from 0 to 2.
+
+### Why not the others
+- **(B) ¾**, **(A) ⅔** and **(C) ⅘** are bait for those who guess. The maximum with **three** blocks would be ¾: this is the main trap for all who know the result by heart and count wrongly.
+- Whoever **multiplies** the two pulses also gets 1, but his curve would be a rectangle, not a triangle. In another question he would fail.
+
+**Check:** the total area of the result = area × area = 1 × 1 = 1. The triangle: ½ × 2 × 1 = 1 ✓
+
+```remember
+Rectangle * rectangle (equal width) = **triangle**, peak = width × both heights, length = sum of the widths.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29026,6 +29185,23 @@ Finite length: ROC is the whole plane, no poles. Right-sided: ROC to the right o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac45$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2015-s1-20', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<rect x="30" y="50" width="50" height="50" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="55.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">width 1</text>
+<text x="100.0" y="80.0" font-size="24" text-anchor="middle" dominant-baseline="middle" fill="currentColor">*</text>
+<rect x="120" y="50" width="50" height="50" rx="2" fill="#e5484d" fill-opacity="0.3" stroke="#e5484d" stroke-width="1.8"/>
+<text x="145.0" y="115.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">width 1</text>
+<text x="195.0" y="75.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<polyline points="220.0,100.0 290.0,50.0 360.0,100.0" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="220.0,100.0 290.0,50.0 360.0,100.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.16"/>
+<line x1="290.0" y1="50.0" x2="290.0" y2="100.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="290.0" y="36.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1</text>
+<text x="220.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="290.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="360.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="290.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">full overlap at t = 1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg5-lti-response');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -29270,23 +29446,71 @@ s-plane: $j\omega$ axis. z-plane: unit circle. The left half of the s-plane beco
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A band-limited signal with a maximum frequency of 5 kHz is to be sampled. According to the sampling theorem, the sampling frequency in kHz which is not valid is', 'A band-limited signal with a maximum frequency of 5 kHz is to be sampled. According to the sampling theorem, the sampling frequency in kHz which is not valid is
-', '**Idea:** Sampling theorem: $f_s \ge 2f_{max}$.
+', '**Answer: (A) 5.**
 
-**Steps:** $2\times5 = 10$ kHz minimum. **5 kHz** is too low (aliasing).
+### The idea
+In old films the wheels of a coach seem to turn backwards. The camera takes too few pictures: between two pictures the wheel turns nearly a whole round, and the eye is deceived. This false slow turning is called **aliasing**.
 
-**Trap:** Thinking $f_s = f_{max}$ is enough.
+How many pictures are enough? At least **two** for each full swing: one for the "up" and one for the "down".
 
-**Also remember:** in practice sample a bit above Nyquist (guard band) because real filters are not ideal.
+```formula
+$$f_s \ge 2f_{max} \qquad\text{(sampling theorem)}$$
+```
+
+![Too few samples: the copies of the spectrum run into each other](fig:sol-gate-2013-18)
+
+### This question, step by step
+1. $f_{max} = 5$ kHz → at least $2 \times 5 = $ **10 kHz**.
+2. Which one is **not** valid? 5 < 10 ✗. 12, 15, 20 ✓
+3. Not valid: **5 kHz**. Option **(A)**.
+
+### Why not the others
+- 12, 15 and 20 kHz are all allowed. The more, the easier the filter afterwards.
+- The main trap is the word **not**. Whoever overlooks it, looks for the "right" one and takes 12 (just above 10).
+
+With just 5 kHz one would take **one** sample per swing, always at the same place. It would look like a constant value!
+
+### In life
+- Speech on the telephone up to 3.4 kHz → sampled with 8 kHz.
+- Music up to 20 kHz → CD with 44.1 kHz. A little more than double, as no filter is perfect.
+
+```remember
+At least **double**. $2f_{max}$ = Nyquist **rate**. Too slow → aliasing, and no filter can repair it afterwards.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A band-limited signal with a maximum frequency of 5 kHz is to be sampled. According to the sampling theorem, the sampling frequency in kHz which is not valid is'), stem_md = 'A band-limited signal with a maximum frequency of 5 kHz is to be sampled. According to the sampling theorem, the sampling frequency in kHz which is not valid is
-', solution_md = '**Idea:** Sampling theorem: $f_s \ge 2f_{max}$.
+', solution_md = '**Answer: (A) 5.**
 
-**Steps:** $2\times5 = 10$ kHz minimum. **5 kHz** is too low (aliasing).
+### The idea
+In old films the wheels of a coach seem to turn backwards. The camera takes too few pictures: between two pictures the wheel turns nearly a whole round, and the eye is deceived. This false slow turning is called **aliasing**.
 
-**Trap:** Thinking $f_s = f_{max}$ is enough.
+How many pictures are enough? At least **two** for each full swing: one for the "up" and one for the "down".
 
-**Also remember:** in practice sample a bit above Nyquist (guard band) because real filters are not ideal.
+```formula
+$$f_s \ge 2f_{max} \qquad\text{(sampling theorem)}$$
+```
+
+![Too few samples: the copies of the spectrum run into each other](fig:sol-gate-2013-18)
+
+### This question, step by step
+1. $f_{max} = 5$ kHz → at least $2 \times 5 = $ **10 kHz**.
+2. Which one is **not** valid? 5 < 10 ✗. 12, 15, 20 ✓
+3. Not valid: **5 kHz**. Option **(A)**.
+
+### Why not the others
+- 12, 15 and 20 kHz are all allowed. The more, the easier the filter afterwards.
+- The main trap is the word **not**. Whoever overlooks it, looks for the "right" one and takes 12 (just above 10).
+
+With just 5 kHz one would take **one** sample per swing, always at the same place. It would look like a constant value!
+
+### In life
+- Speech on the telephone up to 3.4 kHz → sampled with 8 kHz.
+- Music up to 20 kHz → CD with 44.1 kHz. A little more than double, as no filter is perfect.
+
+```remember
+At least **double**. $2f_{max}$ = Nyquist **rate**. Too slow → aliasing, and no filter can repair it afterwards.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29297,6 +29521,43 @@ s-plane: $j\omega$ axis. z-plane: unit circle. The left half of the s-plane beco
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '20', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2013-18', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 235">
+<line x1="163.2" y1="154.0" x2="300.5" y2="154.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="302.5,154.0 296.5,151.0 296.5,157.0" fill="currentColor"/>
+<line x1="163.2" y1="158.0" x2="163.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="163.2,36.0 160.2,42.0 166.2,42.0" fill="currentColor"/>
+<text x="308.5" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+<line x1="163.2" y1="151.0" x2="163.2" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="163.2" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="245.4" y1="151.0" x2="245.4" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="245.4" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fs</text>
+<line x1="81.1" y1="151.0" x2="81.1" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="81.1" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−fs</text>
+<polyline points="53.7,154.0 81.1,72.5 108.5,154.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="135.9,154.0 163.2,72.5 190.6,154.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="218.0,154.0 245.4,72.5 272.8,154.0" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="503.2" y1="154.0" x2="640.5" y2="154.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.5,154.0 636.5,151.0 636.5,157.0" fill="currentColor"/>
+<line x1="503.2" y1="158.0" x2="503.2" y2="38.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="503.2,36.0 500.2,42.0 506.2,42.0" fill="currentColor"/>
+<text x="648.5" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text>
+<line x1="503.2" y1="151.0" x2="503.2" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="503.2" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="547.1" y1="151.0" x2="547.1" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="547.1" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">fs</text>
+<line x1="459.4" y1="151.0" x2="459.4" y2="157.0" stroke="currentColor" stroke-width="1.2"/>
+<text x="459.4" y="167.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−fs</text>
+<polyline points="388.2,154.0 415.6,72.5 443.0,154.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="432.0,154.0 459.4,72.5 486.8,154.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="475.9,154.0 503.2,72.5 530.6,154.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="519.7,154.0 547.1,72.5 574.5,154.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="563.5,154.0 590.9,72.5 618.3,154.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="160.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">fs &gt; 2fm: copies stay apart</text>
+<text x="500.0" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">fs &lt; 2fm: copies overlap (aliasing)</text>
+<text x="330.0" y="205.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sampling repeats the spectrum at every multiple of fs; a low-pass filter</text>
+<text x="330.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gets the original back only if the copies don''t overlap. Nyquist rate = 2 fm</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-sampling');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -29701,23 +29962,75 @@ because $n$ is a whole number.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as', 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as
-', '**Idea:** $H(e^{j\omega}) = 1 + e^{-j\omega}$.
+', '**Answer: (A) cosine.**
 
-**Steps:** $= e^{-j\omega/2}\cdot2\cos(\omega/2)$ → $|H| = 2|\cos(\omega/2)|$: a **cosine** shape (low-pass).
+### The idea
+This system does one simple thing: it adds the present value and the one before: $y[n] = x[n] + x[n-1]$.
+- A **slow** signal: both values are almost equal. The sum is double. Passes well.
+- The **fastest** signal: +1, −1, +1, −1. Each value is cancelled by the one before. The sum is 0. Nothing passes.
 
-**Trap:** The phase is linear; the magnitude is the cosine.
+So from 2 at ω = 0 it goes down to 0 at ω = π. Which curve begins at the top and falls to zero? The **cosine**.
 
-**Also remember:** $\{1, -1\}$ gives $2|\sin(\omega/2)|$ (high-pass).
+![The sum of two neighbours is a low-pass with the shape of a cosine](fig:sol-apgcl-2023-13)
+
+### This question, step by step
+1. $H = 1 + e^{-j\omega}$.
+2. Take out half of the angle: $H = e^{-j\omega/2}\,(e^{j\omega/2} + e^{-j\omega/2})$.
+
+```formula
+$$|H| = 2\left|\cos\frac\omega2\right|$$
+```
+
+A **cosine**. Option **(A)**.
+
+### Why not the others
+- **(B) sine** is the main trap: this belongs to $\{1, -1\}$, the **difference** of two neighbours. It is 0 for slow signals (nothing changes) and 2 for fast ones: a high-pass.
+- **(C) exponential**: the $e^{-j\omega/2}$ is in it, but its size is always 1. It only makes a delay.
+- **(D) ramp**: that is the phase, $-\omega/2$, a straight line.
+
+**A quick test:** put ω = 0: $H = 2$. A sine would be 0 there. So (A).
+
+```remember
+{1, **1**} → sum → **cos**, low-pass. {1, **−1**} → difference → **sin**, high-pass. Test at ω = 0: just add up the numbers.
+```
+
+**Asked before (APSC):** APGCL 2023 Q13.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as'), stem_md = 'If $h[n] = \{1, 1\}$ (at $n = 0, 1$) is the impulse response of an LTI system, then the system''s magnitude response varies with $\omega$ as
-', solution_md = '**Idea:** $H(e^{j\omega}) = 1 + e^{-j\omega}$.
+', solution_md = '**Answer: (A) cosine.**
 
-**Steps:** $= e^{-j\omega/2}\cdot2\cos(\omega/2)$ → $|H| = 2|\cos(\omega/2)|$: a **cosine** shape (low-pass).
+### The idea
+This system does one simple thing: it adds the present value and the one before: $y[n] = x[n] + x[n-1]$.
+- A **slow** signal: both values are almost equal. The sum is double. Passes well.
+- The **fastest** signal: +1, −1, +1, −1. Each value is cancelled by the one before. The sum is 0. Nothing passes.
 
-**Trap:** The phase is linear; the magnitude is the cosine.
+So from 2 at ω = 0 it goes down to 0 at ω = π. Which curve begins at the top and falls to zero? The **cosine**.
 
-**Also remember:** $\{1, -1\}$ gives $2|\sin(\omega/2)|$ (high-pass).
+![The sum of two neighbours is a low-pass with the shape of a cosine](fig:sol-apgcl-2023-13)
+
+### This question, step by step
+1. $H = 1 + e^{-j\omega}$.
+2. Take out half of the angle: $H = e^{-j\omega/2}\,(e^{j\omega/2} + e^{-j\omega/2})$.
+
+```formula
+$$|H| = 2\left|\cos\frac\omega2\right|$$
+```
+
+A **cosine**. Option **(A)**.
+
+### Why not the others
+- **(B) sine** is the main trap: this belongs to $\{1, -1\}$, the **difference** of two neighbours. It is 0 for slow signals (nothing changes) and 2 for fast ones: a high-pass.
+- **(C) exponential**: the $e^{-j\omega/2}$ is in it, but its size is always 1. It only makes a delay.
+- **(D) ramp**: that is the phase, $-\omega/2$, a straight line.
+
+**A quick test:** put ω = 0: $H = 2$. A sine would be 0 there. So (A).
+
+```remember
+{1, **1**} → sum → **cos**, low-pass. {1, **−1**} → difference → **sin**, high-pass. Test at ω = 0: just add up the numbers.
+```
+
+**Asked before (APSC):** APGCL 2023 Q13.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '13', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -29728,6 +30041,25 @@ because $n$ is a whole number.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'exponential', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'ramp', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-13', '<svg xmlns="http://www.w3.org/2000/svg" width="620" viewBox="0 0 620 232">
+<line x1="60.0" y1="185.0" x2="530.0" y2="185.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="532.0,185.0 526.0,182.0 526.0,188.0" fill="currentColor"/>
+<line x1="60.0" y1="185.0" x2="60.0" y2="27.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="60.0,25.0 57.0,31.0 63.0,31.0" fill="currentColor"/>
+<text x="66.0" y="27.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">|H|</text>
+<text x="538.0" y="185.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">ω</text>
+<polyline points="60.0,62.6 61.5,62.6 63.1,62.6 64.6,62.6 66.1,62.6 67.7,62.6 69.2,62.6 70.7,62.6 72.3,62.7 73.8,62.7 75.3,62.7 76.9,62.8 78.4,62.8 79.9,62.8 81.5,62.9 83.0,62.9 84.5,63.0 86.1,63.0 87.6,63.1 89.1,63.2 90.7,63.2 92.2,63.3 93.7,63.4 95.3,63.4 96.8,63.5 98.3,63.6 99.9,63.7 101.4,63.8 102.9,63.9 104.5,64.0 106.0,64.1 107.5,64.2 109.1,64.3 110.6,64.4 112.1,64.5 113.7,64.6 115.2,64.7 116.7,64.8 118.3,65.0 119.8,65.1 121.3,65.2 122.9,65.4 124.4,65.5 125.9,65.6 127.5,65.8 129.0,65.9 130.5,66.1 132.1,66.2 133.6,66.4 135.1,66.6 136.7,66.7 138.2,66.9 139.7,67.1 141.3,67.2 142.8,67.4 144.3,67.6 145.9,67.8 147.4,68.0 148.9,68.2 150.5,68.3 152.0,68.5 153.5,68.7 155.1,68.9 156.6,69.2 158.1,69.4 159.7,69.6 161.2,69.8 162.7,70.0 164.3,70.2 165.8,70.5 167.3,70.7 168.9,70.9 170.4,71.1 171.9,71.4 173.5,71.6 175.0,71.9 176.5,72.1 178.1,72.4 179.6,72.6 181.1,72.9 182.7,73.1 184.2,73.4 185.7,73.7 187.3,73.9 188.8,74.2 190.3,74.5 191.9,74.8 193.4,75.0 194.9,75.3 196.5,75.6 198.0,75.9 199.5,76.2 201.1,76.5 202.6,76.8 204.1,77.1 205.7,77.4 207.2,77.7 208.7,78.0 210.3,78.3 211.8,78.6 213.3,79.0 214.9,79.3 216.4,79.6 217.9,79.9 219.5,80.3 221.0,80.6 222.5,80.9 224.1,81.3 225.6,81.6 227.1,82.0 228.7,82.3 230.2,82.7 231.7,83.0 233.3,83.4 234.8,83.7 236.3,84.1 237.9,84.5 239.4,84.8 240.9,85.2 242.5,85.6 244.0,85.9 245.5,86.3 247.1,86.7 248.6,87.1 250.1,87.5 251.7,87.9 253.2,88.2 254.7,88.6 256.3,89.0 257.8,89.4 259.3,89.8 260.9,90.2 262.4,90.7 263.9,91.1 265.5,91.5 267.0,91.9 268.5,92.3 270.1,92.7 271.6,93.1 273.1,93.6 274.7,94.0 276.2,94.4 277.7,94.9 279.3,95.3 280.8,95.7 282.3,96.2 283.9,96.6 285.4,97.1 286.9,97.5 288.5,98.0 290.0,98.4 291.5,98.9 293.1,99.3 294.6,99.8 296.1,100.2 297.7,100.7 299.2,101.2 300.7,101.6 302.3,102.1 303.8,102.6 305.3,103.1 306.9,103.5 308.4,104.0 309.9,104.5 311.5,105.0 313.0,105.5 314.5,106.0 316.1,106.5 317.6,106.9 319.1,107.4 320.7,107.9 322.2,108.4 323.7,108.9 325.3,109.4 326.8,110.0 328.3,110.5 329.9,111.0 331.4,111.5 332.9,112.0 334.5,112.5 336.0,113.0 337.5,113.5 339.1,114.1 340.6,114.6 342.1,115.1 343.7,115.6 345.2,116.2 346.7,116.7 348.3,117.2 349.8,117.8 351.3,118.3 352.9,118.8 354.4,119.4 355.9,119.9 357.5,120.5 359.0,121.0 360.5,121.6 362.1,122.1 363.6,122.7 365.1,123.2 366.7,123.8 368.2,124.3 369.7,124.9 371.3,125.4 372.8,126.0 374.3,126.6 375.9,127.1 377.4,127.7 378.9,128.3 380.5,128.8 382.0,129.4 383.5,130.0 385.1,130.6 386.6,131.1 388.1,131.7 389.7,132.3 391.2,132.9 392.7,133.4 394.3,134.0 395.8,134.6 397.3,135.2 398.9,135.8 400.4,136.4 401.9,137.0 403.5,137.5 405.0,138.1 406.5,138.7 408.1,139.3 409.6,139.9 411.1,140.5 412.7,141.1 414.2,141.7 415.7,142.3 417.3,142.9 418.8,143.5 420.3,144.1 421.9,144.7 423.4,145.3 424.9,145.9 426.5,146.6 428.0,147.2 429.5,147.8 431.1,148.4 432.6,149.0 434.1,149.6 435.7,150.2 437.2,150.8 438.7,151.5 440.3,152.1 441.8,152.7 443.3,153.3 444.9,153.9 446.4,154.5 447.9,155.2 449.5,155.8 451.0,156.4 452.5,157.0 454.1,157.7 455.6,158.3 457.1,158.9 458.7,159.5 460.2,160.2 461.7,160.8 463.3,161.4 464.8,162.1 466.3,162.7 467.9,163.3 469.4,163.9 470.9,164.6 472.5,165.2 474.0,165.8 475.5,166.5 477.1,167.1 478.6,167.7 480.1,168.4 481.7,169.0 483.2,169.7 484.7,170.3 486.3,170.9 487.8,171.6 489.3,172.2 490.9,172.8 492.4,173.5 493.9,174.1 495.5,174.8 497.0,175.4 498.5,176.0 500.1,176.7 501.6,177.3 503.1,178.0 504.7,178.6 506.2,179.2 507.7,179.9 509.3,180.5 510.8,181.2 512.3,181.8 513.9,182.4 515.4,183.1 516.9,183.7 518.5,184.4 520.0,185.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="60.0,185.0 61.5,184.4 63.1,183.7 64.6,183.1 66.1,182.4 67.7,181.8 69.2,181.2 70.7,180.5 72.3,179.9 73.8,179.2 75.3,178.6 76.9,178.0 78.4,177.3 79.9,176.7 81.5,176.0 83.0,175.4 84.5,174.8 86.1,174.1 87.6,173.5 89.1,172.8 90.7,172.2 92.2,171.6 93.7,170.9 95.3,170.3 96.8,169.7 98.3,169.0 99.9,168.4 101.4,167.7 102.9,167.1 104.5,166.5 106.0,165.8 107.5,165.2 109.1,164.6 110.6,163.9 112.1,163.3 113.7,162.7 115.2,162.1 116.7,161.4 118.3,160.8 119.8,160.2 121.3,159.5 122.9,158.9 124.4,158.3 125.9,157.7 127.5,157.0 129.0,156.4 130.5,155.8 132.1,155.2 133.6,154.5 135.1,153.9 136.7,153.3 138.2,152.7 139.7,152.1 141.3,151.5 142.8,150.8 144.3,150.2 145.9,149.6 147.4,149.0 148.9,148.4 150.5,147.8 152.0,147.2 153.5,146.6 155.1,145.9 156.6,145.3 158.1,144.7 159.7,144.1 161.2,143.5 162.7,142.9 164.3,142.3 165.8,141.7 167.3,141.1 168.9,140.5 170.4,139.9 171.9,139.3 173.5,138.7 175.0,138.1 176.5,137.5 178.1,137.0 179.6,136.4 181.1,135.8 182.7,135.2 184.2,134.6 185.7,134.0 187.3,133.4 188.8,132.9 190.3,132.3 191.9,131.7 193.4,131.1 194.9,130.6 196.5,130.0 198.0,129.4 199.5,128.8 201.1,128.3 202.6,127.7 204.1,127.1 205.7,126.6 207.2,126.0 208.7,125.4 210.3,124.9 211.8,124.3 213.3,123.8 214.9,123.2 216.4,122.7 217.9,122.1 219.5,121.6 221.0,121.0 222.5,120.5 224.1,119.9 225.6,119.4 227.1,118.8 228.7,118.3 230.2,117.8 231.7,117.2 233.3,116.7 234.8,116.2 236.3,115.6 237.9,115.1 239.4,114.6 240.9,114.1 242.5,113.5 244.0,113.0 245.5,112.5 247.1,112.0 248.6,111.5 250.1,111.0 251.7,110.5 253.2,110.0 254.7,109.4 256.3,108.9 257.8,108.4 259.3,107.9 260.9,107.4 262.4,106.9 263.9,106.5 265.5,106.0 267.0,105.5 268.5,105.0 270.1,104.5 271.6,104.0 273.1,103.5 274.7,103.1 276.2,102.6 277.7,102.1 279.3,101.6 280.8,101.2 282.3,100.7 283.9,100.2 285.4,99.8 286.9,99.3 288.5,98.9 290.0,98.4 291.5,98.0 293.1,97.5 294.6,97.1 296.1,96.6 297.7,96.2 299.2,95.7 300.7,95.3 302.3,94.9 303.8,94.4 305.3,94.0 306.9,93.6 308.4,93.1 309.9,92.7 311.5,92.3 313.0,91.9 314.5,91.5 316.1,91.1 317.6,90.7 319.1,90.2 320.7,89.8 322.2,89.4 323.7,89.0 325.3,88.6 326.8,88.2 328.3,87.9 329.9,87.5 331.4,87.1 332.9,86.7 334.5,86.3 336.0,85.9 337.5,85.6 339.1,85.2 340.6,84.8 342.1,84.5 343.7,84.1 345.2,83.7 346.7,83.4 348.3,83.0 349.8,82.7 351.3,82.3 352.9,82.0 354.4,81.6 355.9,81.3 357.5,80.9 359.0,80.6 360.5,80.3 362.1,79.9 363.6,79.6 365.1,79.3 366.7,79.0 368.2,78.6 369.7,78.3 371.3,78.0 372.8,77.7 374.3,77.4 375.9,77.1 377.4,76.8 378.9,76.5 380.5,76.2 382.0,75.9 383.5,75.6 385.1,75.3 386.6,75.0 388.1,74.8 389.7,74.5 391.2,74.2 392.7,73.9 394.3,73.7 395.8,73.4 397.3,73.1 398.9,72.9 400.4,72.6 401.9,72.4 403.5,72.1 405.0,71.9 406.5,71.6 408.1,71.4 409.6,71.1 411.1,70.9 412.7,70.7 414.2,70.5 415.7,70.2 417.3,70.0 418.8,69.8 420.3,69.6 421.9,69.4 423.4,69.2 424.9,68.9 426.5,68.7 428.0,68.5 429.5,68.3 431.1,68.2 432.6,68.0 434.1,67.8 435.7,67.6 437.2,67.4 438.7,67.2 440.3,67.1 441.8,66.9 443.3,66.7 444.9,66.6 446.4,66.4 447.9,66.2 449.5,66.1 451.0,65.9 452.5,65.8 454.1,65.6 455.6,65.5 457.1,65.4 458.7,65.2 460.2,65.1 461.7,65.0 463.3,64.8 464.8,64.7 466.3,64.6 467.9,64.5 469.4,64.4 470.9,64.3 472.5,64.2 474.0,64.1 475.5,64.0 477.1,63.9 478.6,63.8 480.1,63.7 481.7,63.6 483.2,63.5 484.7,63.4 486.3,63.4 487.8,63.3 489.3,63.2 490.9,63.2 492.4,63.1 493.9,63.0 495.5,63.0 497.0,62.9 498.5,62.9 500.1,62.8 501.6,62.8 503.1,62.8 504.7,62.7 506.2,62.7 507.7,62.7 509.3,62.6 510.8,62.6 512.3,62.6 513.9,62.6 515.4,62.6 516.9,62.6 518.5,62.6 520.0,62.6" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="290.0" y1="182.0" x2="290.0" y2="188.0" stroke="currentColor" stroke-width="1.2"/><text x="290.0" y="199.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π/2</text>
+<line x1="520.0" y1="182.0" x2="520.0" y2="188.0" stroke="currentColor" stroke-width="1.2"/><text x="520.0" y="199.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">π</text>
+<line x1="57.0" y1="62.6" x2="63.0" y2="62.6" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="62.6" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="57.0" y1="98.4" x2="63.0" y2="98.4" stroke="currentColor" stroke-width="1.2"/><text x="54.0" y="98.4" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">1.41</text>
+<line x1="290.0" y1="185.0" x2="290.0" y2="98.4" stroke="#8a8f98" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="82.0" y="52.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">{1, 1}: 2|cos(ω/2)|, low-pass</text>
+<text x="520.0" y="47.2" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">{1, −1}: 2|sin(ω/2)|, high-pass</text>
+<text x="310.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the two curves cross at ω = π/2, where both sizes are √2</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg6-dtft');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';
@@ -30233,23 +30565,85 @@ $z^{-n}$ is only an **address label**: "this value belongs to time n". Multiply 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?', 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?
-', '**Idea:** Anti-causal → ROC is the **inside** of a circle; stable → ROC contains the **unit circle**.
+', '**Answer: (B) $|z| < 3$.**
 
-**Steps:** Only **$|z| < 3$** is an inside region that includes $|z| = 1$.
+### The idea
+The ROC (region of convergence) is a piece of land in the z-plane. Two questions to the system decide which piece:
 
-**Trap:** $|z| < 0.5$ is anti-causal but misses the unit circle (unstable).
+**1. Which direction in time?**
+- causal (only past and present) → **outside** a circle
+- anti-causal (only the future) → **inside** a circle
 
-**Also remember:** causal + stable → all poles inside the unit circle.
+**2. Is it stable?** Then the **unit circle** $|z| = 1$ must lie in the piece.
+
+![Right-sided: outside. Left-sided: inside. Two-sided: a ring](fig:sol-apgcl-2023-18)
+
+```formula
+stable ⇔ the ROC contains $|z| = 1$
+```
+
+### This question, step by step
+1. Anti-causal → inside a circle → form $|z| < \dots$. Left are (B) and (D).
+2. Stable → does the piece contain 1?
+   - (B) $|z| < 3$: 1 < 3 ✓
+   - (D) $|z| < 0.5$: 1 is not < 0.5 ✗
+
+Option **(B)**.
+
+### Why not the others
+- **(D) $|z| < 0.5$** is the main trap: anti-causal, yes, but **unstable**.
+- **(C) $|z| > 1$**: outside a circle → causal. And the edge itself does not belong to it, so not stable either.
+- **(A) $2 < |z| < 3$**: a ring → two-sided. And 1 is not in it.
+
+### Where does the pole lie?
+At $|z| = 3$, so **outside** the unit circle. For an anti-causal system this is just right. For a causal one the poles must lie **inside**. The rule turns round!
+
+```remember
+Causal = **outside**, anti-causal = **inside**, two-sided = **ring**. Stable = the **1** is in it. Test the number 1.
+```
+
+**Asked before (APSC):** APGCL 2023 Q18.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?'), stem_md = 'Let $Z\{x[n]\} = X(z)$. Which of the following is a possible ROC of $X(z)$ if the system is anti-causal and stable?
-', solution_md = '**Idea:** Anti-causal → ROC is the **inside** of a circle; stable → ROC contains the **unit circle**.
+', solution_md = '**Answer: (B) $|z| < 3$.**
 
-**Steps:** Only **$|z| < 3$** is an inside region that includes $|z| = 1$.
+### The idea
+The ROC (region of convergence) is a piece of land in the z-plane. Two questions to the system decide which piece:
 
-**Trap:** $|z| < 0.5$ is anti-causal but misses the unit circle (unstable).
+**1. Which direction in time?**
+- causal (only past and present) → **outside** a circle
+- anti-causal (only the future) → **inside** a circle
 
-**Also remember:** causal + stable → all poles inside the unit circle.
+**2. Is it stable?** Then the **unit circle** $|z| = 1$ must lie in the piece.
+
+![Right-sided: outside. Left-sided: inside. Two-sided: a ring](fig:sol-apgcl-2023-18)
+
+```formula
+stable ⇔ the ROC contains $|z| = 1$
+```
+
+### This question, step by step
+1. Anti-causal → inside a circle → form $|z| < \dots$. Left are (B) and (D).
+2. Stable → does the piece contain 1?
+   - (B) $|z| < 3$: 1 < 3 ✓
+   - (D) $|z| < 0.5$: 1 is not < 0.5 ✗
+
+Option **(B)**.
+
+### Why not the others
+- **(D) $|z| < 0.5$** is the main trap: anti-causal, yes, but **unstable**.
+- **(C) $|z| > 1$**: outside a circle → causal. And the edge itself does not belong to it, so not stable either.
+- **(A) $2 < |z| < 3$**: a ring → two-sided. And 1 is not in it.
+
+### Where does the pole lie?
+At $|z| = 3$, so **outside** the unit circle. For an anti-causal system this is just right. For a causal one the poles must lie **inside**. The rule turns round!
+
+```remember
+Causal = **outside**, anti-causal = **inside**, two-sided = **ring**. Stable = the **1** is in it. Test the number 1.
+```
+
+**Asked before (APSC):** APGCL 2023 Q18.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '18', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30260,6 +30654,140 @@ $z^{-n}$ is only an **address label**: "this value belongs to time n". Multiply 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$|z| > 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$|z| < 0.5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-18', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 355">
+<line x1="14.0" y1="104.3" x2="169.0" y2="104.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="171.0,104.3 165.0,101.3 165.0,107.3" fill="currentColor"/>
+<line x1="85.9" y1="110.0" x2="85.9" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="85.9,32.0 82.9,38.0 88.9,38.0" fill="currentColor"/>
+<text x="175.0" y="104.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="85.9" y1="101.3" x2="85.9" y2="107.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="85.9" y="117.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<circle cx="52.7" cy="104.3" r="3.6" fill="#1f9d55"/>
+<circle cx="63.8" cy="104.3" r="3.6" fill="#1f9d55"/>
+<circle cx="74.9" cy="104.3" r="3.6" fill="#1f9d55"/>
+<line x1="85.9" y1="104.3" x2="85.9" y2="47.7" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="85.9" cy="47.7" r="3.6" fill="#1f9d55"/>
+<line x1="97.0" y1="104.3" x2="97.0" y2="61.8" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="97.0" cy="61.8" r="3.6" fill="#1f9d55"/>
+<line x1="108.1" y1="104.3" x2="108.1" y2="72.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="108.1" cy="72.5" r="3.6" fill="#1f9d55"/>
+<line x1="119.2" y1="104.3" x2="119.2" y2="80.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="119.2" cy="80.4" r="3.6" fill="#1f9d55"/>
+<line x1="130.2" y1="104.3" x2="130.2" y2="86.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="130.2" cy="86.4" r="3.6" fill="#1f9d55"/>
+<line x1="141.3" y1="104.3" x2="141.3" y2="90.9" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="141.3" cy="90.9" r="3.6" fill="#1f9d55"/>
+<line x1="152.4" y1="104.3" x2="152.4" y2="94.2" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="152.4" cy="94.2" r="3.6" fill="#1f9d55"/>
+<text x="95.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">right-sided</text>
+<path d="M15.0 150.0 h160.0 v160.0 h-160.0 Z M55.0 230.0 a40.0 40.0 0 1 0 80.0 0 a40.0 40.0 0 1 0 -80.0 0 Z" fill="#1f9d55" fill-rule="evenodd" opacity="0.16"/>
+<line x1="15.0" y1="230.0" x2="175.0" y2="230.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="177.0,230.0 171.0,227.0 171.0,233.0" fill="currentColor"/>
+<line x1="95.0" y1="310.0" x2="95.0" y2="150.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="95.0,148.0 92.0,154.0 98.0,154.0" fill="currentColor"/>
+<circle cx="95.0" cy="230.0" r="50.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="95.0" cy="230.0" r="40.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<line x1="130.0" y1="225.0" x2="140.0" y2="235.0" stroke="#1f9d55" stroke-width="2.4"/><line x1="130.0" y1="235.0" x2="140.0" y2="225.0" stroke="#1f9d55" stroke-width="2.4"/>
+<text x="95.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">ROC: outside a circle</text>
+<line x1="204.0" y1="104.3" x2="359.0" y2="104.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="361.0,104.3 355.0,101.3 355.0,107.3" fill="currentColor"/>
+<line x1="275.9" y1="110.0" x2="275.9" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="275.9,32.0 272.9,38.0 278.9,38.0" fill="currentColor"/>
+<text x="365.0" y="104.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="275.9" y1="101.3" x2="275.9" y2="107.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="275.9" y="117.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="209.5" y1="104.3" x2="209.5" y2="96.8" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="209.5" cy="96.8" r="3.6" fill="#8e4ec6"/>
+<line x1="220.6" y1="104.3" x2="220.6" y2="93.8" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="220.6" cy="93.8" r="3.6" fill="#8e4ec6"/>
+<line x1="231.7" y1="104.3" x2="231.7" y2="89.6" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="231.7" cy="89.6" r="3.6" fill="#8e4ec6"/>
+<line x1="242.7" y1="104.3" x2="242.7" y2="83.7" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="242.7" cy="83.7" r="3.6" fill="#8e4ec6"/>
+<line x1="253.8" y1="104.3" x2="253.8" y2="75.4" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="253.8" cy="75.4" r="3.6" fill="#8e4ec6"/>
+<line x1="264.9" y1="104.3" x2="264.9" y2="63.9" stroke="#8e4ec6" stroke-width="1.6"/>
+<circle cx="264.9" cy="63.9" r="3.6" fill="#8e4ec6"/>
+<circle cx="275.9" cy="104.3" r="3.6" fill="#8e4ec6"/>
+<circle cx="287.0" cy="104.3" r="3.6" fill="#8e4ec6"/>
+<circle cx="298.1" cy="104.3" r="3.6" fill="#8e4ec6"/>
+<circle cx="309.2" cy="104.3" r="3.6" fill="#8e4ec6"/>
+<text x="285.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">left-sided</text>
+<circle cx="285.0" cy="230.0" r="40.0" fill="#8e4ec6" opacity="0.16" stroke="none"/>
+<line x1="205.0" y1="230.0" x2="365.0" y2="230.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="367.0,230.0 361.0,227.0 361.0,233.0" fill="currentColor"/>
+<line x1="285.0" y1="310.0" x2="285.0" y2="150.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="285.0,148.0 282.0,154.0 288.0,154.0" fill="currentColor"/>
+<circle cx="285.0" cy="230.0" r="50.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="285.0" cy="230.0" r="40.0" stroke="#8e4ec6" stroke-width="1.6" fill="none"/>
+<line x1="320.0" y1="225.0" x2="330.0" y2="235.0" stroke="#8e4ec6" stroke-width="2.4"/><line x1="320.0" y1="235.0" x2="330.0" y2="225.0" stroke="#8e4ec6" stroke-width="2.4"/>
+<text x="285.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">ROC: inside a circle</text>
+<line x1="394.0" y1="104.3" x2="549.0" y2="104.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="551.0,104.3 545.0,101.3 545.0,107.3" fill="currentColor"/>
+<line x1="465.9" y1="110.0" x2="465.9" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="465.9,32.0 462.9,38.0 468.9,38.0" fill="currentColor"/>
+<text x="555.0" y="104.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="465.9" y1="101.3" x2="465.9" y2="107.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="465.9" y="117.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="410.6" y1="104.3" x2="410.6" y2="94.8" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="410.6" cy="94.8" r="3.6" fill="#d9822b"/>
+<line x1="421.7" y1="104.3" x2="421.7" y2="90.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="421.7" cy="90.7" r="3.6" fill="#d9822b"/>
+<line x1="432.7" y1="104.3" x2="432.7" y2="84.9" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="432.7" cy="84.9" r="3.6" fill="#d9822b"/>
+<line x1="443.8" y1="104.3" x2="443.8" y2="76.6" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="443.8" cy="76.6" r="3.6" fill="#d9822b"/>
+<line x1="454.9" y1="104.3" x2="454.9" y2="64.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="454.9" cy="64.7" r="3.6" fill="#d9822b"/>
+<line x1="465.9" y1="104.3" x2="465.9" y2="47.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="465.9" cy="47.7" r="3.6" fill="#d9822b"/>
+<line x1="477.0" y1="104.3" x2="477.0" y2="64.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="477.0" cy="64.7" r="3.6" fill="#d9822b"/>
+<line x1="488.1" y1="104.3" x2="488.1" y2="76.6" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="488.1" cy="76.6" r="3.6" fill="#d9822b"/>
+<line x1="499.2" y1="104.3" x2="499.2" y2="84.9" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="499.2" cy="84.9" r="3.6" fill="#d9822b"/>
+<line x1="510.2" y1="104.3" x2="510.2" y2="90.7" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="510.2" cy="90.7" r="3.6" fill="#d9822b"/>
+<line x1="521.3" y1="104.3" x2="521.3" y2="94.8" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="521.3" cy="94.8" r="3.6" fill="#d9822b"/>
+<text x="475.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">two-sided</text>
+<path d="M413.0 230.0 a62.0 62.0 0 1 0 124.0 0 a62.0 62.0 0 1 0 -124.0 0 Z M447.0 230.0 a28.0 28.0 0 1 0 56.0 0 a28.0 28.0 0 1 0 -56.0 0 Z" fill="#d9822b" fill-rule="evenodd" opacity="0.16"/>
+<line x1="395.0" y1="230.0" x2="555.0" y2="230.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="557.0,230.0 551.0,227.0 551.0,233.0" fill="currentColor"/>
+<line x1="475.0" y1="310.0" x2="475.0" y2="150.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="475.0,148.0 472.0,154.0 478.0,154.0" fill="currentColor"/>
+<circle cx="475.0" cy="230.0" r="50.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="475.0" cy="230.0" r="28.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<circle cx="475.0" cy="230.0" r="62.0" stroke="#d9822b" stroke-width="1.6" fill="none"/>
+<line x1="498.0" y1="225.0" x2="508.0" y2="235.0" stroke="#d9822b" stroke-width="2.4"/><line x1="498.0" y1="235.0" x2="508.0" y2="225.0" stroke="#d9822b" stroke-width="2.4"/>
+<line x1="532.0" y1="225.0" x2="542.0" y2="235.0" stroke="#d9822b" stroke-width="2.4"/><line x1="532.0" y1="235.0" x2="542.0" y2="225.0" stroke="#d9822b" stroke-width="2.4"/>
+<text x="475.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">ROC: a ring between</text>
+<line x1="584.0" y1="104.3" x2="739.0" y2="104.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="741.0,104.3 735.0,101.3 735.0,107.3" fill="currentColor"/>
+<line x1="655.9" y1="110.0" x2="655.9" y2="34.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="655.9,32.0 652.9,38.0 658.9,38.0" fill="currentColor"/>
+<text x="745.0" y="104.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">n</text>
+<line x1="655.9" y1="101.3" x2="655.9" y2="107.3" stroke="currentColor" stroke-width="1.2"/>
+<text x="655.9" y="117.3" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="655.9" y1="104.3" x2="655.9" y2="47.7" stroke="#0f9d9a" stroke-width="1.6"/>
+<circle cx="655.9" cy="47.7" r="3.6" fill="#0f9d9a"/>
+<line x1="667.0" y1="104.3" x2="667.0" y2="70.3" stroke="#0f9d9a" stroke-width="1.6"/>
+<circle cx="667.0" cy="70.3" r="3.6" fill="#0f9d9a"/>
+<line x1="678.1" y1="104.3" x2="678.1" y2="53.3" stroke="#0f9d9a" stroke-width="1.6"/>
+<circle cx="678.1" cy="53.3" r="3.6" fill="#0f9d9a"/>
+<text x="665.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a" font-weight="bold">finite length</text>
+<rect x="585" y="150" width="160" height="160" fill="#0f9d9a" opacity="0.16"/>
+<line x1="585.0" y1="230.0" x2="745.0" y2="230.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="747.0,230.0 741.0,227.0 741.0,233.0" fill="currentColor"/>
+<line x1="665.0" y1="310.0" x2="665.0" y2="150.0" stroke="currentColor" stroke-width="1.1"/>
+<polygon points="665.0,148.0 662.0,154.0 668.0,154.0" fill="currentColor"/>
+<circle cx="665.0" cy="230.0" r="50.0" stroke="currentColor" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/>
+<circle cx="665" cy="230" r="4.5" fill="white" stroke="#0f9d9a" stroke-width="2"/>
+<text x="665.0" y="326.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#0f9d9a">ROC: the whole plane*</text>
+<text x="380.0" y="345.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x = pole;  dashed circle = unit circle;  * except perhaps z = 0 and/or z = ∞</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-roc');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';

@@ -5,7 +5,7 @@ A long train rolls quickly, and suddenly the first wagon is stopped. All the oth
 
 The remedy: an open tank on the pipe, near the power house. The water that has nowhere to go **rises into the tank**. The blow becomes a gentle going up and down.
 
-![The surge tank stands between the tunnel and the penstock](fig:sol-jmapgcl-2023-39)
+![The surge tank is joined to the pipe just before the power house](fig:sol-jmapgcl-2023-39)
 
 ### This question
 Its function: to relieve the **water hammer**. Option **(B)**.

@@ -8170,23 +8170,67 @@ Flip-flop = see-saw: $Q$ and $\bar Q$ are always **opposite**. One flip-flop sto
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The frequency of the clock signal applied to a rising edge triggered D flip-flop is 10 kHz. The $\bar Q$ output is connected back to D. The frequency of the...', 'The frequency of the clock signal applied to a rising edge triggered D flip-flop is 10 kHz. The $\bar Q$ output is connected back to D. The frequency of the signal available at Q is
-', '**Idea:** $D = \bar Q$ → the flip-flop toggles on every rising edge (a T flip-flop with T = 1).
+', '**Answer: (D) 5 kHz.**
 
-**Steps:** Two clock edges give one full output cycle → $10/2 = $ **5 kHz**.
+### The idea
+A light switch with a push button: press once, light on. Press again, off. So for one full "on-off" you need **two** presses.
 
-**Trap:** 2.5 kHz needs two stages.
+A D flip-flop takes over at every clock edge what stands at D. But at D stands $\bar Q$, just the **opposite** of what it has now. So it turns over at every edge.
 
-**Also remember:** each toggling stage divides frequency by 2.
+![At each rising edge of the clock Q turns over; two clocks make one full wave](fig:sol-gate-2002-1-10)
+
+```formula
+$$D = \bar Q \;\Rightarrow\; f_Q = \frac{f_{clock}}{2}$$
+```
+
+### This question
+Two clock pulses for one wave of Q → $\dfrac{10}{2} = $ **5 kHz**. Option **(D)**.
+
+### Why not the others
+- **(A) 10 kHz** is the main trap: "it changes at every clock, so it is as fast as the clock". One *change* per clock, yes. But a wave needs two changes.
+- **(B) 2.5 kHz** needs **two** such flip-flops in a row (divide by 4).
+- **(C) 20 kHz**: a flip-flop can only divide, not multiply.
+
+### What is it good for?
+This is the simplest **counter**. A quartz watch swings 32 768 times in a second. That is $2^{15}$. Fifteen such flip-flops in a row, and just **one** pulse per second is left for the hand.
+
+And the output is always exactly half the time high, even if the clock is uneven.
+
+```remember
+$\bar Q$ to D = toggle = **÷ 2**. n stages = ÷ $2^n$. The same as a T flip-flop with T = 1 or a J-K with J = K = 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The frequency of the clock signal applied to a rising edge triggered D flip-flop is 10 kHz. The $\bar Q$ output is connected back to D. The frequency of the...'), stem_md = 'The frequency of the clock signal applied to a rising edge triggered D flip-flop is 10 kHz. The $\bar Q$ output is connected back to D. The frequency of the signal available at Q is
-', solution_md = '**Idea:** $D = \bar Q$ → the flip-flop toggles on every rising edge (a T flip-flop with T = 1).
+', solution_md = '**Answer: (D) 5 kHz.**
 
-**Steps:** Two clock edges give one full output cycle → $10/2 = $ **5 kHz**.
+### The idea
+A light switch with a push button: press once, light on. Press again, off. So for one full "on-off" you need **two** presses.
 
-**Trap:** 2.5 kHz needs two stages.
+A D flip-flop takes over at every clock edge what stands at D. But at D stands $\bar Q$, just the **opposite** of what it has now. So it turns over at every edge.
 
-**Also remember:** each toggling stage divides frequency by 2.
+![At each rising edge of the clock Q turns over; two clocks make one full wave](fig:sol-gate-2002-1-10)
+
+```formula
+$$D = \bar Q \;\Rightarrow\; f_Q = \frac{f_{clock}}{2}$$
+```
+
+### This question
+Two clock pulses for one wave of Q → $\dfrac{10}{2} = $ **5 kHz**. Option **(D)**.
+
+### Why not the others
+- **(A) 10 kHz** is the main trap: "it changes at every clock, so it is as fast as the clock". One *change* per clock, yes. But a wave needs two changes.
+- **(B) 2.5 kHz** needs **two** such flip-flops in a row (divide by 4).
+- **(C) 20 kHz**: a flip-flop can only divide, not multiply.
+
+### What is it good for?
+This is the simplest **counter**. A quartz watch swings 32 768 times in a second. That is $2^{15}$. Fifteen such flip-flops in a row, and just **one** pulse per second is left for the hand.
+
+And the output is always exactly half the time high, even if the clock is uneven.
+
+```remember
+$\bar Q$ to D = toggle = **÷ 2**. n stages = ÷ $2^n$. The same as a T flip-flop with T = 1 or a J-K with J = K = 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -8197,6 +8241,25 @@ Flip-flop = see-saw: $Q$ and $\bar Q$ are always **opposite**. One flip-flop sto
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '20 kHz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '5 kHz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2002-1-10', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<line x1="70.0" y1="150.0" x2="370.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="372.0,150.0 366.0,147.0 366.0,153.0" fill="currentColor"/>
+<line x1="70.0" y1="150.0" x2="70.0" y2="2.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,0.0 67.0,6.0 73.0,6.0" fill="currentColor"/>
+<polyline points="70.0,64.4 70.0,64.4 70.0,25.6 87.5,25.6 87.5,64.4 104.9,64.4 104.9,25.6 122.4,25.6 122.4,64.4 139.9,64.4 139.9,25.6 157.3,25.6 157.3,64.4 174.8,64.4 174.8,25.6 192.3,25.6 192.3,64.4 209.8,64.4 209.8,25.6 227.2,25.6 227.2,64.4 244.7,64.4 244.7,25.6 262.2,25.6 262.2,64.4 279.6,64.4 279.6,25.6 297.1,25.6 297.1,64.4 314.6,64.4 314.6,25.6 332.0,25.6 332.0,64.4" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="70.0,150.0 70.0,150.0 70.0,107.2 104.9,107.2 104.9,150.0 139.9,150.0 139.9,107.2 174.8,107.2 174.8,150.0 209.8,150.0 209.8,107.2 244.7,107.2 244.7,150.0 279.6,150.0 279.6,107.2 314.6,107.2 314.6,150.0 349.5,150.0" fill="none" stroke="#e5484d" stroke-width="3" stroke-linejoin="round"/>
+<line x1="70.0" y1="21.7" x2="70.0" y2="150.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="104.9" y1="21.7" x2="104.9" y2="150.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="139.9" y1="21.7" x2="139.9" y2="150.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="174.8" y1="21.7" x2="174.8" y2="150.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="209.8" y1="21.7" x2="209.8" y2="150.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="244.7" y1="21.7" x2="244.7" y2="150.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="279.6" y1="21.7" x2="279.6" y2="150.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="314.6" y1="21.7" x2="314.6" y2="150.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="62.0" y="45.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">clock 10</text>
+<text x="62.0" y="128.6" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Q: 5</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad3-flip-flops');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -11932,23 +11995,69 @@ Voltage: **20 log**. Power: **10 log**. × 2 is 6 dB, × 10 is 20 dB.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Given $V{GS}$ is the gate-source voltage, $V{DS}$ is the drain-source voltage, and $V{TH}$ is the threshold voltage of an enhancement type NMOS transistor,...', 'Given $V_{GS}$ is the gate-source voltage, $V_{DS}$ is the drain-source voltage, and $V_{TH}$ is the threshold voltage of an enhancement type NMOS transistor, the conditions for the transistor to be biased in saturation are
-', '**Idea:** The channel must exist, and be pinched off at the drain.
+', '**Answer: (B) $V_{GS} > V_{TH}$; $V_{DS} \ge V_{GS} - V_{TH}$.**
 
-**Steps:** **$V_{GS} > V_{TH}$** and **$V_{DS} \ge V_{GS} - V_{TH}$**.
+### The idea
+A MOSFET is a water tap with two conditions.
 
-**Trap:** (C) is the triode (linear) region.
+**1. Is the tap open?** The gate must be opened more than a certain minimum, the threshold: $V_{GS} > V_{TH}$.
 
-**Also remember:** in saturation $I_D = \frac12k(V_{GS} - V_{TH})^2$, independent of $V_{DS}$ (ideally).
+**2. Is the pressure large enough?** With little pressure the flow grows with the pressure. But from a certain point the opening itself is the limit: more pressure brings no more water. The current is **saturated**. That point is reached at $V_{DS} = V_{GS} - V_{TH}$.
+
+![From VDS = VGS − VTH on the current stays constant](fig:sol-gate-2019-16)
+
+### This question
+Open **and** enough pressure: $V_{GS} > V_{TH}$ and $V_{DS} \ge V_{GS} - V_{TH}$. Option **(B)**.
+
+### Why not the others
+- **(C) $V_{DS} \le V_{GS} - V_{TH}$** is the main trap: open, but too little pressure. This is the **triode** (linear) region. The MOSFET is then like a resistor.
+- **(A)** and **(D)** with $V_{GS} < V_{TH}$: the tap is shut. No current at all.
+
+### What are the regions used for?
+| Region | acts as | used in |
+|---|---|---|
+| cut-off | open switch | digital, "0" |
+| triode | closed switch | digital, power electronics |
+| **saturation** | current source | **amplifier** |
+
+Do not mix: in a BJT "saturation" means the **closed switch**. Just the reverse of the MOSFET.
+
+```remember
+Overdrive $V_{ov} = V_{GS} - V_{TH}$. $V_{DS}$ **larger** → saturation: $I_D = \frac k2V_{ov}^2$. **Smaller** → triode.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given $V{GS}$ is the gate-source voltage, $V{DS}$ is the drain-source voltage, and $V{TH}$ is the threshold voltage of an enhancement type NMOS transistor,...'), stem_md = 'Given $V_{GS}$ is the gate-source voltage, $V_{DS}$ is the drain-source voltage, and $V_{TH}$ is the threshold voltage of an enhancement type NMOS transistor, the conditions for the transistor to be biased in saturation are
-', solution_md = '**Idea:** The channel must exist, and be pinched off at the drain.
+', solution_md = '**Answer: (B) $V_{GS} > V_{TH}$; $V_{DS} \ge V_{GS} - V_{TH}$.**
 
-**Steps:** **$V_{GS} > V_{TH}$** and **$V_{DS} \ge V_{GS} - V_{TH}$**.
+### The idea
+A MOSFET is a water tap with two conditions.
 
-**Trap:** (C) is the triode (linear) region.
+**1. Is the tap open?** The gate must be opened more than a certain minimum, the threshold: $V_{GS} > V_{TH}$.
 
-**Also remember:** in saturation $I_D = \frac12k(V_{GS} - V_{TH})^2$, independent of $V_{DS}$ (ideally).
+**2. Is the pressure large enough?** With little pressure the flow grows with the pressure. But from a certain point the opening itself is the limit: more pressure brings no more water. The current is **saturated**. That point is reached at $V_{DS} = V_{GS} - V_{TH}$.
+
+![From VDS = VGS − VTH on the current stays constant](fig:sol-gate-2019-16)
+
+### This question
+Open **and** enough pressure: $V_{GS} > V_{TH}$ and $V_{DS} \ge V_{GS} - V_{TH}$. Option **(B)**.
+
+### Why not the others
+- **(C) $V_{DS} \le V_{GS} - V_{TH}$** is the main trap: open, but too little pressure. This is the **triode** (linear) region. The MOSFET is then like a resistor.
+- **(A)** and **(D)** with $V_{GS} < V_{TH}$: the tap is shut. No current at all.
+
+### What are the regions used for?
+| Region | acts as | used in |
+|---|---|---|
+| cut-off | open switch | digital, "0" |
+| triode | closed switch | digital, power electronics |
+| **saturation** | current source | **amplifier** |
+
+Do not mix: in a BJT "saturation" means the **closed switch**. Just the reverse of the MOSFET.
+
+```remember
+Overdrive $V_{ov} = V_{GS} - V_{TH}$. $V_{DS}$ **larger** → saturation: $I_D = \frac k2V_{ov}^2$. **Smaller** → triode.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -11959,6 +12068,21 @@ Voltage: **20 log**. Power: **10 log**. × 2 is 6 dB, × 10 is 20 dB.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$V_{GS} > V_{TH}$; $V_{DS} \le V_{GS} - V_{TH}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$V_{GS} < V_{TH}$; $V_{DS} \le V_{GS} - V_{TH}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2019-16', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="50.0" y1="150.0" x2="350.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,150.0 346.0,147.0 346.0,153.0" fill="currentColor"/>
+<line x1="50.0" y1="150.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<text x="56.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">current</text>
+<polyline points="50.0,150.0 50.0,150.0 52.4,146.3 54.8,142.6 57.2,139.0 59.7,135.4 62.1,131.9 64.5,128.5 66.9,125.2 69.3,121.9 71.8,118.6 74.2,115.5 76.6,112.4 79.0,109.3 81.4,106.3 83.8,103.4 86.2,100.5 88.7,97.7 91.1,95.0 93.5,92.3 95.9,89.7 98.3,87.2 100.8,84.7 103.2,82.3 105.6,79.9 108.0,77.7 110.4,75.4 112.8,73.3 115.2,71.2 117.7,69.1 120.1,67.1 122.5,65.2 124.9,63.4 127.3,61.6 129.8,59.8 132.2,58.2 134.6,56.6 137.0,55.0 139.4,53.6 141.8,52.2 144.2,50.8 146.7,49.5 149.1,48.3 151.5,47.1 153.9,46.0 156.3,45.0 158.8,44.0 161.2,43.1 163.6,42.3 166.0,41.5 168.4,40.8 170.8,40.1 173.2,39.5 175.7,39.0 178.1,38.5 180.5,38.1 182.9,37.7 185.3,37.5 187.8,37.2 190.2,37.1 192.6,37.0 195.0,37.0 340.0,37.0" fill="none" stroke="#2f6bff" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="195.0,150.0 195.0,25.7 340.0,25.7 340.0,150.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.16"/>
+<polyline points="195.0,150.0 195.0,25.7" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="132.2" y="116.1" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">tap still opening</text>
+<text x="267.5" y="82.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">saturation</text>
+<line x1="195.0" y1="147.0" x2="195.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="195.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">VGS − VTH</text>
+<text x="374.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">VDS</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -11974,23 +12098,77 @@ Voltage: **20 log**. Power: **10 log**. × 2 is 6 dB, × 10 is 20 dB.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A common-source amplifier with a drain resistance $RD = 4.7$ kΩ is powered using a 10 V power supply. Assuming that the transconductance $gm$ is 520 µA/V,...', 'A common-source amplifier with a drain resistance $R_D = 4.7$ kΩ is powered using a 10 V power supply. Assuming that the transconductance $g_m$ is 520 µA/V, the voltage gain of the amplifier is closest to
-', '**Idea:** CS gain $= -g_mR_D$ (ignoring $r_o$).
+', '**Answer: (A) −2.44.**
 
-**Steps:** $-520\times10^{-6}\times4700 = $ **−2.44**.
+### The idea
+The MOSFET is a tap. The gate voltage turns the handle. How many amperes come more for each volt on the gate? That is the **transconductance** $g_m$.
 
-**Trap:** The supply voltage is not needed; CS is inverting.
+These extra amperes flow through $R_D$ and make a voltage drop there: $g_m v_{in} \times R_D$. And the output lies **below** this resistor. More current → more drop → the output goes **down**. So the output moves against the input: a minus sign.
 
-**Also remember:** CE BJT: $A_v = -g_mR_C$, $g_m = I_C/V_T$.
+![The output is 2.44 times as large and upside down](fig:sol-gate-2020-14)
+
+```formula
+$$A_v = \frac{v_{out}}{v_{in}} = -g_mR_D$$
+```
+
+### This question, step by step
+1. $g_m = 520$ μA/V $= 0.52$ mA/V.
+2. $R_D = 4.7$ kΩ. Milli × kilo = 1.
+3. $0.52 \times 4.7 = 2.44$ → $A_v = $ **−2.44**. Option **(A)**.
+
+### Why not the others
+- **(D) +2.44** is the main trap: the minus forgotten. A common-source stage always **inverts**.
+- **(B) −1.22** and **(C) 1.22** are just the half. That would be so with a load of 4.7 kΩ in parallel.
+
+The 10 V supply is not needed for the gain. It only sets the limit: the output cannot swing further than between 0 and 10 V.
+
+### The three stages
+| Stage | Gain | Sign |
+|---|---|---|
+| common source / emitter | large | **−** |
+| common drain / collector (follower) | about 1 | + |
+| common gate / base | large | + |
+
+```remember
+mA/V × kΩ = plain number. Common source and common emitter: **inverted**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2020-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A common-source amplifier with a drain resistance $RD = 4.7$ kΩ is powered using a 10 V power supply. Assuming that the transconductance $gm$ is 520 µA/V,...'), stem_md = 'A common-source amplifier with a drain resistance $R_D = 4.7$ kΩ is powered using a 10 V power supply. Assuming that the transconductance $g_m$ is 520 µA/V, the voltage gain of the amplifier is closest to
-', solution_md = '**Idea:** CS gain $= -g_mR_D$ (ignoring $r_o$).
+', solution_md = '**Answer: (A) −2.44.**
 
-**Steps:** $-520\times10^{-6}\times4700 = $ **−2.44**.
+### The idea
+The MOSFET is a tap. The gate voltage turns the handle. How many amperes come more for each volt on the gate? That is the **transconductance** $g_m$.
 
-**Trap:** The supply voltage is not needed; CS is inverting.
+These extra amperes flow through $R_D$ and make a voltage drop there: $g_m v_{in} \times R_D$. And the output lies **below** this resistor. More current → more drop → the output goes **down**. So the output moves against the input: a minus sign.
 
-**Also remember:** CE BJT: $A_v = -g_mR_C$, $g_m = I_C/V_T$.
+![The output is 2.44 times as large and upside down](fig:sol-gate-2020-14)
+
+```formula
+$$A_v = \frac{v_{out}}{v_{in}} = -g_mR_D$$
+```
+
+### This question, step by step
+1. $g_m = 520$ μA/V $= 0.52$ mA/V.
+2. $R_D = 4.7$ kΩ. Milli × kilo = 1.
+3. $0.52 \times 4.7 = 2.44$ → $A_v = $ **−2.44**. Option **(A)**.
+
+### Why not the others
+- **(D) +2.44** is the main trap: the minus forgotten. A common-source stage always **inverts**.
+- **(B) −1.22** and **(C) 1.22** are just the half. That would be so with a load of 4.7 kΩ in parallel.
+
+The 10 V supply is not needed for the gain. It only sets the limit: the output cannot swing further than between 0 and 10 V.
+
+### The three stages
+| Stage | Gain | Sign |
+|---|---|---|
+| common source / emitter | large | **−** |
+| common drain / collector (follower) | about 1 | + |
+| common gate / base | large | + |
+
+```remember
+mA/V × kΩ = plain number. Common source and common emitter: **inverted**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12001,6 +12179,18 @@ Voltage: **20 log**. Power: **10 log**. × 2 is 6 dB, × 10 is 20 dB.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.22', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2.44', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2020-14', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<line x1="30.0" y1="85.0" x2="340.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="342.0,85.0 336.0,82.0 336.0,88.0" fill="currentColor"/>
+<line x1="30.0" y1="155.0" x2="30.0" y2="7.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,5.0 27.0,11.0 33.0,11.0" fill="currentColor"/>
+<polyline points="30.0,85.0 31.9,83.0 33.8,80.9 35.6,78.9 37.5,77.0 39.4,75.1 41.2,73.2 43.1,71.5 45.0,69.8 46.9,68.2 48.8,66.7 50.6,65.3 52.5,64.0 54.4,62.9 56.2,61.9 58.1,61.0 60.0,60.3 61.9,59.8 63.8,59.4 65.6,59.2 67.5,59.1 69.4,59.2 71.2,59.4 73.1,59.8 75.0,60.3 76.9,61.0 78.8,61.9 80.6,62.9 82.5,64.0 84.4,65.3 86.2,66.7 88.1,68.2 90.0,69.8 91.9,71.5 93.8,73.2 95.6,75.1 97.5,77.0 99.4,78.9 101.2,80.9 103.1,83.0 105.0,85.0 106.9,87.0 108.8,89.1 110.6,91.1 112.5,93.0 114.4,94.9 116.2,96.8 118.1,98.5 120.0,100.2 121.9,101.8 123.8,103.3 125.6,104.7 127.5,106.0 129.4,107.1 131.2,108.1 133.1,109.0 135.0,109.7 136.9,110.2 138.8,110.6 140.6,110.8 142.5,110.9 144.4,110.8 146.2,110.6 148.1,110.2 150.0,109.7 151.9,109.0 153.8,108.1 155.6,107.1 157.5,106.0 159.4,104.7 161.2,103.3 163.1,101.8 165.0,100.2 166.9,98.5 168.8,96.8 170.6,94.9 172.5,93.0 174.4,91.1 176.2,89.1 178.1,87.0 180.0,85.0 181.9,83.0 183.8,80.9 185.6,78.9 187.5,77.0 189.4,75.1 191.2,73.2 193.1,71.5 195.0,69.8 196.9,68.2 198.8,66.7 200.6,65.3 202.5,64.0 204.4,62.9 206.2,61.9 208.1,61.0 210.0,60.3 211.9,59.8 213.8,59.4 215.6,59.2 217.5,59.1 219.4,59.2 221.2,59.4 223.1,59.8 225.0,60.3 226.9,61.0 228.8,61.9 230.6,62.9 232.5,64.0 234.4,65.3 236.2,66.7 238.1,68.2 240.0,69.8 241.9,71.5 243.8,73.2 245.6,75.1 247.5,77.0 249.4,78.9 251.2,80.9 253.1,83.0 255.0,85.0 256.9,87.0 258.8,89.1 260.6,91.1 262.5,93.0 264.4,94.9 266.2,96.8 268.1,98.5 270.0,100.2 271.9,101.8 273.8,103.3 275.6,104.7 277.5,106.0 279.4,107.1 281.2,108.1 283.1,109.0 285.0,109.7 286.9,110.2 288.8,110.6 290.6,110.8 292.5,110.9 294.4,110.8 296.2,110.6 298.1,110.2 300.0,109.7 301.9,109.0 303.8,108.1 305.6,107.1 307.5,106.0 309.4,104.7 311.2,103.3 313.1,101.8 315.0,100.2 316.9,98.5 318.8,96.8 320.6,94.9 322.5,93.0 324.4,91.1 326.2,89.1 328.1,87.0 330.0,85.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="30.0,85.0 31.9,90.0 33.8,94.9 35.6,99.8 37.5,104.5 39.4,109.2 41.2,113.7 43.1,118.1 45.0,122.2 46.9,126.1 48.8,129.7 50.6,133.1 52.5,136.2 54.4,138.9 56.2,141.4 58.1,143.4 60.0,145.2 61.9,146.5 63.8,147.5 65.6,148.1 67.5,148.3 69.4,148.1 71.2,147.5 73.1,146.5 75.0,145.2 76.9,143.4 78.8,141.4 80.6,138.9 82.5,136.2 84.4,133.1 86.2,129.7 88.1,126.1 90.0,122.2 91.9,118.1 93.8,113.7 95.6,109.2 97.5,104.5 99.4,99.8 101.2,94.9 103.1,90.0 105.0,85.0 106.9,80.0 108.8,75.1 110.6,70.2 112.5,65.5 114.4,60.8 116.2,56.3 118.1,51.9 120.0,47.8 121.9,43.9 123.8,40.3 125.6,36.9 127.5,33.8 129.4,31.1 131.2,28.6 133.1,26.6 135.0,24.8 136.9,23.5 138.8,22.5 140.6,21.9 142.5,21.7 144.4,21.9 146.2,22.5 148.1,23.5 150.0,24.8 151.9,26.6 153.8,28.6 155.6,31.1 157.5,33.8 159.4,36.9 161.2,40.3 163.1,43.9 165.0,47.8 166.9,51.9 168.8,56.3 170.6,60.8 172.5,65.5 174.4,70.2 176.2,75.1 178.1,80.0 180.0,85.0 181.9,90.0 183.8,94.9 185.6,99.8 187.5,104.5 189.4,109.2 191.2,113.7 193.1,118.1 195.0,122.2 196.9,126.1 198.8,129.7 200.6,133.1 202.5,136.2 204.4,138.9 206.2,141.4 208.1,143.4 210.0,145.2 211.9,146.5 213.8,147.5 215.6,148.1 217.5,148.3 219.4,148.1 221.2,147.5 223.1,146.5 225.0,145.2 226.9,143.4 228.8,141.4 230.6,138.9 232.5,136.2 234.4,133.1 236.2,129.7 238.1,126.1 240.0,122.2 241.9,118.1 243.8,113.7 245.6,109.2 247.5,104.5 249.4,99.8 251.2,94.9 253.1,90.0 255.0,85.0 256.9,80.0 258.8,75.1 260.6,70.2 262.5,65.5 264.4,60.8 266.2,56.3 268.1,51.9 270.0,47.8 271.9,43.9 273.8,40.3 275.6,36.9 277.5,33.8 279.4,31.1 281.2,28.6 283.1,26.6 285.0,24.8 286.9,23.5 288.8,22.5 290.6,21.9 292.5,21.7 294.4,21.9 296.2,22.5 298.1,23.5 300.0,24.8 301.9,26.6 303.8,28.6 305.6,31.1 307.5,33.8 309.4,36.9 311.2,40.3 313.1,43.9 315.0,47.8 316.9,51.9 318.8,56.3 320.6,60.8 322.5,65.5 324.4,70.2 326.2,75.1 328.1,80.0 330.0,85.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="338.0" y="67.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">in: 1</text>
+<text x="338.0" y="116.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">out: 2.44,</text>
+<text x="338.0" y="131.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">upside down</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
@@ -12058,23 +12248,63 @@ Voltage: **20 log**. Power: **10 log**. × 2 is 6 dB, × 10 is 20 dB.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'For an ideal MOSFET biased in saturation, the magnitude of the small signal current gain for a common drain amplifier is', 'For an ideal MOSFET biased in saturation, the magnitude of the small signal current gain for a common drain amplifier is
-', '**Idea:** An ideal MOSFET gate draws **no current**.
+', '**Answer: (D) infinite.**
 
-**Steps:** Current gain $= i_{out}/i_{in}$ with $i_{in} = 0$ → **infinite**.
+### The idea
+The gate of a MOSFET is separated from everything else by a thin layer of glass (silicon oxide). No current can get through. The gate commands only by its **voltage**, as a policeman stops the cars only with his hand, without touching them.
 
-**Trap:** Voltage gain of a common drain is ≈ 1; current gain is not.
+![No current enters the gate, but a current flows at the output](fig:sol-gate-2022-12)
 
-**Also remember:** common drain = source follower: high input, low output impedance (buffer).
+```formula
+$$\text{current gain} = \frac{i_{out}}{i_{in}} = \frac{\text{something}}{0} = \infty$$
+```
+
+### This question
+Ideal MOSFET → $i_{in} = 0$ → current gain **infinite**. Option **(D)**. That holds for the common source, too.
+
+### Why not the others
+- **(B) 1** is the main trap: every one has learnt "common drain, gain about 1". But this is the **voltage** gain. Read again: "**current** gain".
+- **(A) 0** is the thing turned over.
+- **(C) 100** would be the β of a BJT. There a small base current does flow.
+
+### What is this circuit good for?
+The common drain (**source follower**) does not amplify the voltage. But it takes nothing from the source and can give much to the load: a **buffer**. Like a strong man who lifts exactly what a weak one shows him.
+
+In reality the gate is a small capacitor. At high frequencies it does take some current.
+
+```remember
+Follower: voltage gain ≈ 1, **current gain huge**, input resistance huge, output resistance small. Underline: voltage or current?
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For an ideal MOSFET biased in saturation, the magnitude of the small signal current gain for a common drain amplifier is'), stem_md = 'For an ideal MOSFET biased in saturation, the magnitude of the small signal current gain for a common drain amplifier is
-', solution_md = '**Idea:** An ideal MOSFET gate draws **no current**.
+', solution_md = '**Answer: (D) infinite.**
 
-**Steps:** Current gain $= i_{out}/i_{in}$ with $i_{in} = 0$ → **infinite**.
+### The idea
+The gate of a MOSFET is separated from everything else by a thin layer of glass (silicon oxide). No current can get through. The gate commands only by its **voltage**, as a policeman stops the cars only with his hand, without touching them.
 
-**Trap:** Voltage gain of a common drain is ≈ 1; current gain is not.
+![No current enters the gate, but a current flows at the output](fig:sol-gate-2022-12)
 
-**Also remember:** common drain = source follower: high input, low output impedance (buffer).
+```formula
+$$\text{current gain} = \frac{i_{out}}{i_{in}} = \frac{\text{something}}{0} = \infty$$
+```
+
+### This question
+Ideal MOSFET → $i_{in} = 0$ → current gain **infinite**. Option **(D)**. That holds for the common source, too.
+
+### Why not the others
+- **(B) 1** is the main trap: every one has learnt "common drain, gain about 1". But this is the **voltage** gain. Read again: "**current** gain".
+- **(A) 0** is the thing turned over.
+- **(C) 100** would be the β of a BJT. There a small base current does flow.
+
+### What is this circuit good for?
+The common drain (**source follower**) does not amplify the voltage. But it takes nothing from the source and can give much to the load: a **buffer**. Like a strong man who lifts exactly what a weak one shows him.
+
+In reality the gate is a small capacitor. At high frequencies it does take some current.
+
+```remember
+Follower: voltage gain ≈ 1, **current gain huge**, input resistance huge, output resistance small. Underline: voltage or current?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '12', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12085,6 +12315,21 @@ Voltage: **20 log**. Power: **10 log**. × 2 is 6 dB, × 10 is 20 dB.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '100', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'infinite', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2022-12', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 140">
+<text x="35.0" y="62.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">gate</text>
+<polyline points="80.0,62.0 132.0,62.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="132.0" y1="42.0" x2="132.0" y2="82.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="142.0" y1="38.0" x2="142.0" y2="86.0" stroke="currentColor" stroke-width="3"/>
+<polyline points="142.0,44.0 175.0,44.0 175.0,12.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="142.0,80.0 175.0,80.0 175.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="175.0,100.0 175.0,128.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="105.0" y="46.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0 A</text>
+<line x1="195.0" y1="40.0" x2="195.0" y2="86.0" stroke="#1f9d55" stroke-width="3.4"/><polygon points="195.0,95.0 190.9,86.0 199.1,86.0" fill="#1f9d55"/>
+<text x="206.0" y="68.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">output current</text>
+<text x="290.0" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">something ÷ 0 = ∞</text>
+<text x="136.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">gap</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad6-mosfet-feedback');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';

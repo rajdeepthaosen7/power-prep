@@ -16,7 +16,7 @@ $$P_{cu} \propto (\text{load})^2 \qquad P_{iron} = \text{constant}$$
 
 Option **(C)**.
 
-![The copper loss grows as a parabola, the iron loss is a flat line](fig:sol-jmaegcl-2023-40)
+![The copper loss grows as a parabola, the iron loss is a flat line (the best point in this drawing is another transformer's)](fig:sol-jmaegcl-2023-40)
 
 ### Why not the others
 - **(B) 3200 and 5000** is the main trap: the copper loss halved and not quartered.

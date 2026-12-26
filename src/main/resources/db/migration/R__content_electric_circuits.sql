@@ -30784,41 +30784,61 @@ A resistor in series with a **current source** does not matter for the rest of t
     VALUES (subj, tid, 'NUMERICAL', 'The value of the current $I$ shown in the figure below is', 'The value of the current $I$ shown in the figure below is
 
 ![Figure](fig:q-apdcl2023-42)
-', '**Idea used:** an ideal voltage source fixes a node voltage; KCL finds the current through it — see *Kirchhoff''s laws → Ideal sources and the two laws*.
+', '**Answer: (C) −4.4 A.**
 
-The 8 V source sits directly between the top wire and the bottom wire, so the top wire is at **8 V** (bottom = 0 V).
+### The idea
+An ideal voltage source is stubborn: between its ends there is always just its voltage, here 8 V, whatever current flows. The 8 V source sits directly between the upper and the lower wire. So the upper wire lies at **8 V**. With this everything else is easy.
 
-Middle branch (5 Ω in series with the 5 V source, + at the top): current downward $= \dfrac{8 - 5}{5} = 0.6$ A.
+![5 A come in, only 0.6 A go down in the middle, 4.4 A must go through the 8 V source](fig:sol-apdcl-2023-42)
 
-KCL at the top wire. In: 5 A (from the current source) and $I$ (up through the 8 V source, as marked). Out: 0.6 A (down the middle branch).
+### This question, step by step
+1. **Middle branch:** above 8 V, below the 5 V source. Left for the resistor: 8 − 5 = 3 V. Current down: $\dfrac35 = 0.6$ A.
+2. **At the upper joint:** 5 A come from the current source. Only 0.6 A go down in the middle. The rest, 5 − 0.6 = **4.4 A**, must go to the right and **down** through the 8 V source.
+3. But the arrow of $I$ points **up**. So $I = $ **−4.4 A**. Option **(C)**.
 
-$$5 + I = 0.6 \Rightarrow I = -4.4\ \text{A}$$
+### Why not the others
+- +4.4 is not offered, so the sign is no danger here. The usual trap is just this: right number, arrow not looked at.
+- **(B) −2.2** and **(A) 2.2** are the half.
+- **(D) 10 A** no.
 
-The minus sign means 4.4 A actually flows **down** into the 8 V source''s + terminal: the 8 V battery is being charged.
+### What does the minus mean?
+The current goes **into** the plus end of the 8 V source. It does not give energy, it takes it: like a battery that is being **charged**, with $8 \times 4.4 = 35$ W.
 
-**Without a calculator:** $(8-5)/5 = 0.6$; $0.6 - 5 = -4.4$.
+```remember
+1. Voltage source between two wires → voltage **known**. 2. Currents of the branches. 3. KCL at the joint. 4. Compare with the **arrow**.
+```
 
-**Answer: (C) −4.4 A.**
+**Asked before (APSC):** APDCL 2023 Q42.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apdcl-2023-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The value of the current $I$ shown in the figure below is'), stem_md = 'The value of the current $I$ shown in the figure below is
 
 ![Figure](fig:q-apdcl2023-42)
-', solution_md = '**Idea used:** an ideal voltage source fixes a node voltage; KCL finds the current through it — see *Kirchhoff''s laws → Ideal sources and the two laws*.
+', solution_md = '**Answer: (C) −4.4 A.**
 
-The 8 V source sits directly between the top wire and the bottom wire, so the top wire is at **8 V** (bottom = 0 V).
+### The idea
+An ideal voltage source is stubborn: between its ends there is always just its voltage, here 8 V, whatever current flows. The 8 V source sits directly between the upper and the lower wire. So the upper wire lies at **8 V**. With this everything else is easy.
 
-Middle branch (5 Ω in series with the 5 V source, + at the top): current downward $= \dfrac{8 - 5}{5} = 0.6$ A.
+![5 A come in, only 0.6 A go down in the middle, 4.4 A must go through the 8 V source](fig:sol-apdcl-2023-42)
 
-KCL at the top wire. In: 5 A (from the current source) and $I$ (up through the 8 V source, as marked). Out: 0.6 A (down the middle branch).
+### This question, step by step
+1. **Middle branch:** above 8 V, below the 5 V source. Left for the resistor: 8 − 5 = 3 V. Current down: $\dfrac35 = 0.6$ A.
+2. **At the upper joint:** 5 A come from the current source. Only 0.6 A go down in the middle. The rest, 5 − 0.6 = **4.4 A**, must go to the right and **down** through the 8 V source.
+3. But the arrow of $I$ points **up**. So $I = $ **−4.4 A**. Option **(C)**.
 
-$$5 + I = 0.6 \Rightarrow I = -4.4\ \text{A}$$
+### Why not the others
+- +4.4 is not offered, so the sign is no danger here. The usual trap is just this: right number, arrow not looked at.
+- **(B) −2.2** and **(A) 2.2** are the half.
+- **(D) 10 A** no.
 
-The minus sign means 4.4 A actually flows **down** into the 8 V source''s + terminal: the 8 V battery is being charged.
+### What does the minus mean?
+The current goes **into** the plus end of the 8 V source. It does not give energy, it takes it: like a battery that is being **charged**, with $8 \times 4.4 = 35$ W.
 
-**Without a calculator:** $(8-5)/5 = 0.6$; $0.6 - 5 = -4.4$.
+```remember
+1. Voltage source between two wires → voltage **known**. 2. Currents of the branches. 3. KCL at the joint. 4. Compare with the **arrow**.
+```
 
-**Answer: (C) −4.4 A.**
+**Asked before (APSC):** APDCL 2023 Q42.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '42', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30831,6 +30851,35 @@ The minus sign means 4.4 A actually flows **down** into the 8 V source''s + term
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-apdcl2023-42', '<svg width="260" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-22.6 -100.9 226.23200000000003 105.50000000000001"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="72" cy="-28.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="158.4" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 2.3145824503884976e-15,-37.800000000000004 L 0,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0 -53.8 L 2.7 -46.8 L -2.7 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 36,-93.6 L 72,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,-93.60000000000001 L 81,-90.6 L 63,-84.6 L 81,-78.6 L 63,-72.6 L 81,-66.6 L 63,-60.6 L 72,-57.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 71.99999999999999,-57.6 L 72,-46.8 L 72,-46.8 M 72,-10.8 L 72,-10.8 L 72,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 75.6,-19.8 L 68.4,-19.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 71.99999999999999,-41.4 L 72,-34.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 75.6,-37.800000000000004 L 68.4,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 71.99999999999999,-0.0 L 36,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 72.0,-93.60000000000001 L 115.2,-93.6 L 158.4,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,-93.60000000000001 L 158.4,-64.8 L 158.4,-64.8 M 158.4,-28.8 L 158.4,-28.8 L 158.4,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 162.0,-37.800000000000004 L 154.8,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.4,-59.4 L 158.4,-52.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 162.0,-55.800000000000004 L 154.8,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 158.39999999999998,-0.0 L 115.2,-0 L 72,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="21.6" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="21.6" dy="13">5 A</tspan></text><text x="84.6" y="-88.60000000000001" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="84.6" dy="13">5 Ω</tspan></text><text x="93.6" y="-41.8" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="93.6" dy="13">5 V</tspan></text><text x="180.0" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="180.0" dy="13">8 V</tspan></text><text x="190.8" y="-81.39999999999999" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="190.8" dy="13">I ↑</tspan></text><circle cx="72" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-42', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<polyline points="60.0,62.0 60.0,25.0 320.0,25.0 320.0,62.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="60.0,96.0 60.0,150.0 320.0,150.0 320.0,96.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="60.0" cy="79.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="60.0" y1="89.0" x2="60.0" y2="78.0" stroke="currentColor" stroke-width="2"/><polygon points="60.0,69.0 64.0,78.0 56.0,78.0" fill="currentColor"/>
+<text x="36.0" y="79.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">5 A</text>
+<circle cx="320.0" cy="79.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="320.0" y="71.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">+</text>
+<text x="320.0" y="87.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−</text>
+<text x="344.0" y="79.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">8 V</text>
+<polyline points="190.0,25.0 190.0,35.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="190.0,35.0 196.0,38.8 184.0,42.5 196.0,46.2 184.0,50.0 196.0,53.8 184.0,57.5 196.0,61.2 184.0,65.0 196.0,68.8 184.0,72.5 196.0,76.2 190.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="190.0" cy="103.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="190.0" y="95.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">+</text>
+<text x="190.0" y="111.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−</text>
+<polyline points="190.0,80.0 190.0,86.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="190.0,120.0 190.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="208.0" y="58.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">5 Ω</text>
+<text x="214.0" y="103.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">5 V</text>
+<circle cx="190.0" cy="25.0" r="5" fill="#1f9d55"/>
+<text x="190.0" y="11.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">8 V</text>
+<line x1="172.0" y1="40.0" x2="172.0" y2="69.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="172.0,78.0 167.9,69.0 176.1,69.0" fill="#1f9d55"/>
+<text x="164.0" y="58.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">0.6 A</text>
+<line x1="100.0" y1="14.0" x2="141.0" y2="14.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="150.0,14.0 141.0,18.1 141.0,9.9" fill="#2f6bff"/>
+<text x="92.0" y="14.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">5 A</text>
+<line x1="235.0" y1="38.0" x2="281.0" y2="38.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="290.0,38.0 281.0,42.0 281.0,34.0" fill="#e5484d"/>
+<text x="278.0" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">4.4 A left</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec2-kirchhoffs-laws');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -34723,21 +34772,75 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
     VALUES (subj, tid, 'THEORY', 'For the graph shown below, the probable set of links is', 'For the graph shown below, the probable set of links is
 
 ![Four nodes: left, middle and right on a horizontal line, and one node at the bottom. Branch b joins left to middle, c joins middle to right, f is an arc over the top from left to right, and a, d, e join the left, middle and right nodes to the bottom node.](fig:q-uto2025-5)
-', '**Idea:** a graph with $n$ nodes and $b$ branches has a tree of $n - 1$ branches, and the remaining $l = b - n + 1$ branches are the links. The tree must touch every node and have no closed loop.
+', '**Answer: (D) $c\ d\ f$.**
 
-**Steps:**
-1. Here $n = 4$ and $b = 6$, so every set of links has $6 - 4 + 1 = 3$ branches. Only (D) has three.
-2. Check (D): removing $c$, $d$, $f$ leaves $a$, $b$, $e$. These join left to bottom, left to middle and right to bottom: all four nodes, no loop. So $a$, $b$, $e$ is a tree and $c$, $d$, $f$ are its links **(D)**.
+### The idea
+Four villages (nodes) and six roads (branches). A **tree** is a choice of roads that joins all villages, but without any round trip. For 4 villages exactly **3** roads are needed: each new road brings one new village.
+
+The roads that are left over are the **links**. Put any one of them back, and a loop is closed.
+
+```formula
+$$\text{links} = b - (n - 1) = b - n + 1$$
+```
+
+![Blue: the tree a, b, e. Red: the links c, d, f](fig:sol-uto-2025-5)
+
+### This question, step by step
+1. $n = 4$, $b = 6$ → links $= 6 - 3 = $ **3**.
+2. Count the options: (A) has 2, (B) has 2, (C) has 4, (D) has **3**. Only (D) is possible!
+3. To be sure: take $c, d, f$ away. Left are $a, b, e$. $b$: left to middle. $a$: left to bottom. $e$: bottom to right. All four joined, no loop ✓
+
+Option **(D)**.
+
+### Why not the others
+- **(C) a d e f** is the main trap: four branches. Without them only $b$ and $c$ are left, and the lower node hangs in the air.
+- **(A)** and **(B)**: with only two taken away, four branches are left. Four branches on four nodes always make a loop.
+
+### What is it good for?
+Number of links = number of **loop equations** (KVL). Number of tree branches (*twigs*) = number of **node equations** (KCL). Here 3 and 3.
+
+```remember
+**Count first!** Twigs = n − 1, links = b − n + 1. Most graph questions fall by counting alone.
+```
+
+**Asked before (APSC):** UTO 2025 Q5.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the graph shown below, the probable set of links is'), stem_md = 'For the graph shown below, the probable set of links is
 
 ![Four nodes: left, middle and right on a horizontal line, and one node at the bottom. Branch b joins left to middle, c joins middle to right, f is an arc over the top from left to right, and a, d, e join the left, middle and right nodes to the bottom node.](fig:q-uto2025-5)
-', solution_md = '**Idea:** a graph with $n$ nodes and $b$ branches has a tree of $n - 1$ branches, and the remaining $l = b - n + 1$ branches are the links. The tree must touch every node and have no closed loop.
+', solution_md = '**Answer: (D) $c\ d\ f$.**
 
-**Steps:**
-1. Here $n = 4$ and $b = 6$, so every set of links has $6 - 4 + 1 = 3$ branches. Only (D) has three.
-2. Check (D): removing $c$, $d$, $f$ leaves $a$, $b$, $e$. These join left to bottom, left to middle and right to bottom: all four nodes, no loop. So $a$, $b$, $e$ is a tree and $c$, $d$, $f$ are its links **(D)**.
+### The idea
+Four villages (nodes) and six roads (branches). A **tree** is a choice of roads that joins all villages, but without any round trip. For 4 villages exactly **3** roads are needed: each new road brings one new village.
+
+The roads that are left over are the **links**. Put any one of them back, and a loop is closed.
+
+```formula
+$$\text{links} = b - (n - 1) = b - n + 1$$
+```
+
+![Blue: the tree a, b, e. Red: the links c, d, f](fig:sol-uto-2025-5)
+
+### This question, step by step
+1. $n = 4$, $b = 6$ → links $= 6 - 3 = $ **3**.
+2. Count the options: (A) has 2, (B) has 2, (C) has 4, (D) has **3**. Only (D) is possible!
+3. To be sure: take $c, d, f$ away. Left are $a, b, e$. $b$: left to middle. $a$: left to bottom. $e$: bottom to right. All four joined, no loop ✓
+
+Option **(D)**.
+
+### Why not the others
+- **(C) a d e f** is the main trap: four branches. Without them only $b$ and $c$ are left, and the lower node hangs in the air.
+- **(A)** and **(B)**: with only two taken away, four branches are left. Four branches on four nodes always make a loop.
+
+### What is it good for?
+Number of links = number of **loop equations** (KVL). Number of tree branches (*twigs*) = number of **node equations** (KCL). Here 3 and 3.
+
+```remember
+**Count first!** Twigs = n − 1, links = b − n + 1. Most graph questions fall by counting alone.
+```
+
+**Asked before (APSC):** UTO 2025 Q5.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'uto-2025-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'UTO-2025'), '5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34769,6 +34872,27 @@ The real input is 10 V (twice), so the last shunt carries 2 A.
 </g>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-5', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<line x1="90.0" y1="60.0" x2="200.0" y2="60.0" stroke="#2f6bff" stroke-width="3.2"/>
+<text x="145.0" y="48.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">b</text>
+<line x1="90.0" y1="60.0" x2="200.0" y2="150.0" stroke="#2f6bff" stroke-width="3.2"/>
+<text x="131.0" y="111.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">a</text>
+<line x1="310.0" y1="60.0" x2="200.0" y2="150.0" stroke="#2f6bff" stroke-width="3.2"/>
+<text x="269.0" y="111.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">e</text>
+<line x1="200.0" y1="60.0" x2="310.0" y2="60.0" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="255.0" y="48.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">c</text>
+<line x1="200.0" y1="60.0" x2="200.0" y2="150.0" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="212.0" y="105.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">d</text>
+<path d="M90 60 Q200 -20 310 60" fill="none" stroke="#e5484d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="200.0" y="10.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">f</text>
+<circle cx="90.0" cy="60.0" r="5" fill="currentColor"/>
+<circle cx="200.0" cy="60.0" r="5" fill="currentColor"/>
+<circle cx="310.0" cy="60.0" r="5" fill="currentColor"/>
+<circle cx="200.0" cy="150.0" r="5" fill="currentColor"/>
+<text x="20.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">tree: a, b, e</text>
+<text x="290.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">links: c, d, f</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-graph');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -35639,15 +35763,73 @@ The Thevenin''s equivalent voltage source and resistance across terminals A and 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'What percentage of the maximum power is delivered to a load if the load resistance is 10 times greater than the Thevenin resistance of the source to which...', 'What percentage of the maximum power is delivered to a load if the load resistance is 10 times greater than the Thevenin resistance of the source to which it is connected?
-', '**Idea:** $\dfrac{P}{P_{max}} = \dfrac{4R_LR_{th}}{(R_L + R_{th})^2}$.
+', '**Answer: (D) 33%.**
 
-**Steps:** with $R_L = 10R_{th}$: $\dfrac{4 \times 10}{11^2} = \dfrac{40}{121} = 0.33$, i.e. **33% (D)**.
+### The idea
+Most power reaches the load when its resistance is **equal** to that of the source. If it is larger, the voltage on it is higher, but the current falls. Power = voltage × current, and the product becomes smaller. But not so quickly as one might think.
+
+![At ten times the resistance a third of the maximum is still left](fig:sol-jephe-2025-18)
+
+### The formula, with its logic
+Source $V$, inner resistance 1 (take it as the unit), load $x$ times as large.
+- current $\dfrac{V}{1 + x}$, power $\dfrac{V^2x}{(1 + x)^2}$
+- maximum at $x = 1$: $\dfrac{V^2}{4}$
+
+```formula
+$$\frac{P}{P_{max}} = \frac{4x}{(1 + x)^2}$$
+```
+
+### This question, step by step
+1. $x = 10$: $\dfrac{4 \times 10}{11^2} = \dfrac{40}{121}$.
+2. $= 0.33$ → **33%**. Option **(D)**.
+
+### Why not the others
+- **(B) 40%** is the main trap: 40/100, when one takes $x^2$ in place of $(1 + x)^2$.
+- **(C) 35%** and **(A) 25%** lie near, so one must calculate properly: 40/120 = ⅓.
+
+### And the efficiency?
+It is $\dfrac{10}{11} = 91\%$! At the maximum of power it is only 50%. So in power supply one never aims at maximum power: the load is made much larger than the source resistance.
+
+```remember
+$\frac{4x}{(1+x)^2}$. The same result for $x = 10$ and $x = \frac1{10}$. x = 2 → 89%, x = 3 → 75%: a small mistake in matching costs little.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q18.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'jephe-2025-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What percentage of the maximum power is delivered to a load if the load resistance is 10 times greater than the Thevenin resistance of the source to which...'), stem_md = 'What percentage of the maximum power is delivered to a load if the load resistance is 10 times greater than the Thevenin resistance of the source to which it is connected?
-', solution_md = '**Idea:** $\dfrac{P}{P_{max}} = \dfrac{4R_LR_{th}}{(R_L + R_{th})^2}$.
+', solution_md = '**Answer: (D) 33%.**
 
-**Steps:** with $R_L = 10R_{th}$: $\dfrac{4 \times 10}{11^2} = \dfrac{40}{121} = 0.33$, i.e. **33% (D)**.
+### The idea
+Most power reaches the load when its resistance is **equal** to that of the source. If it is larger, the voltage on it is higher, but the current falls. Power = voltage × current, and the product becomes smaller. But not so quickly as one might think.
+
+![At ten times the resistance a third of the maximum is still left](fig:sol-jephe-2025-18)
+
+### The formula, with its logic
+Source $V$, inner resistance 1 (take it as the unit), load $x$ times as large.
+- current $\dfrac{V}{1 + x}$, power $\dfrac{V^2x}{(1 + x)^2}$
+- maximum at $x = 1$: $\dfrac{V^2}{4}$
+
+```formula
+$$\frac{P}{P_{max}} = \frac{4x}{(1 + x)^2}$$
+```
+
+### This question, step by step
+1. $x = 10$: $\dfrac{4 \times 10}{11^2} = \dfrac{40}{121}$.
+2. $= 0.33$ → **33%**. Option **(D)**.
+
+### Why not the others
+- **(B) 40%** is the main trap: 40/100, when one takes $x^2$ in place of $(1 + x)^2$.
+- **(C) 35%** and **(A) 25%** lie near, so one must calculate properly: 40/120 = ⅓.
+
+### And the efficiency?
+It is $\dfrac{10}{11} = 91\%$! At the maximum of power it is only 50%. So in power supply one never aims at maximum power: the load is made much larger than the source resistance.
+
+```remember
+$\frac{4x}{(1+x)^2}$. The same result for $x = 10$ and $x = \frac1{10}$. x = 2 → 89%, x = 3 → 75%: a small mistake in matching costs little.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q18.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35658,6 +35840,23 @@ The Thevenin''s equivalent voltage source and resistance across terminals A and 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '35%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '33%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jephe-2025-18', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<line x1="50.0" y1="145.0" x2="360.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="362.0,145.0 356.0,142.0 356.0,148.0" fill="currentColor"/>
+<line x1="50.0" y1="145.0" x2="50.0" y2="7.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,5.0 47.0,11.0 53.0,11.0" fill="currentColor"/>
+<text x="56.0" y="7.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">power %</text>
+<polyline points="50.0,145.0 51.9,117.1 53.8,95.7 55.6,79.2 57.5,66.5 59.4,56.6 61.2,49.0 63.1,43.2 65.0,38.7 66.9,35.4 68.8,32.9 70.6,31.2 72.5,30.0 74.4,29.3 76.2,29.0 78.1,29.0 80.0,29.2 81.9,29.6 83.8,30.2 85.6,31.0 87.5,31.8 89.4,32.8 91.2,33.8 93.1,34.8 95.0,35.9 96.9,37.0 98.8,38.2 100.6,39.4 102.5,40.5 104.4,41.7 106.2,42.9 108.1,44.1 110.0,45.3 111.9,46.4 113.8,47.6 115.6,48.7 117.5,49.8 119.4,51.0 121.2,52.1 123.1,53.1 125.0,54.2 126.9,55.3 128.8,56.3 130.6,57.3 132.5,58.3 134.4,59.3 136.2,60.3 138.1,61.2 140.0,62.1 141.9,63.1 143.8,64.0 145.6,64.8 147.5,65.7 149.4,66.5 151.2,67.4 153.1,68.2 155.0,69.0 156.9,69.8 158.8,70.6 160.6,71.3 162.5,72.1 164.4,72.8 166.2,73.5 168.1,74.2 170.0,74.9 171.9,75.6 173.8,76.3 175.6,77.0 177.5,77.6 179.4,78.2 181.2,78.9 183.1,79.5 185.0,80.1 186.9,80.7 188.8,81.3 190.6,81.8 192.5,82.4 194.4,83.0 196.2,83.5 198.1,84.0 200.0,84.6 201.9,85.1 203.8,85.6 205.6,86.1 207.5,86.6 209.4,87.1 211.2,87.6 213.1,88.0 215.0,88.5 216.9,88.9 218.8,89.4 220.6,89.8 222.5,90.3 224.4,90.7 226.2,91.1 228.1,91.5 230.0,91.9 231.9,92.4 233.7,92.8 235.6,93.1 237.5,93.5 239.4,93.9 241.3,94.3 243.1,94.7 245.0,95.0 246.9,95.4 248.8,95.7 250.6,96.1 252.5,96.4 254.4,96.8 256.2,97.1 258.1,97.4 260.0,97.8 261.9,98.1 263.8,98.4 265.6,98.7 267.5,99.0 269.4,99.3 271.2,99.6 273.1,99.9 275.0,100.2 276.9,100.5 278.8,100.8 280.6,101.1 282.5,101.4 284.4,101.6 286.2,101.9 288.1,102.2 290.0,102.5 291.9,102.7 293.8,103.0 295.6,103.2 297.5,103.5 299.4,103.7 301.2,104.0 303.1,104.2 305.0,104.5 306.9,104.7 308.8,105.0 310.6,105.2 312.5,105.4 314.4,105.6 316.2,105.9 318.1,106.1 320.0,106.3 321.9,106.5 323.8,106.7 325.6,107.0 327.5,107.2 329.4,107.4 331.2,107.6 333.1,107.8 335.0,108.0 336.9,108.2 338.8,108.4 340.6,108.6 342.5,108.8 344.4,109.0 346.2,109.2 348.1,109.3 350.0,109.5" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="77.3" cy="28.9" r="4.5" fill="#1f9d55"/>
+<text x="89.3" y="28.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">equal: 100%</text>
+<circle cx="322.7" cy="106.7" r="4.5" fill="#e5484d"/>
+<text x="330.7" y="78.7" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">10 times: 33%</text>
+<line x1="77.3" y1="142.0" x2="77.3" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="77.3" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="186.4" y1="142.0" x2="186.4" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="186.4" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="322.7" y1="142.0" x2="322.7" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="322.7" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+<text x="200.0" y="175.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">load ÷ source resistance</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-max-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
