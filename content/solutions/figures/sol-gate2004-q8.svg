@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<line x1="110.0" y1="30.0" x2="321.0" y2="30.0" stroke="currentColor" stroke-width="2.6"/><polygon points="330.0,30.0 321.0,34.0 321.0,25.9" fill="currentColor"/>
+<text x="340.0" y="30.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="110.0" y1="30.0" x2="222.8" y2="114.6" stroke="#2f6bff" stroke-width="2.8"/><polygon points="230.0,120.0 220.4,117.8 225.2,111.4" fill="#2f6bff"/>
+<text x="150.0" y="92.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">main winding</text>
+<line x1="230.0" y1="120.0" x2="257.8" y2="67.9" stroke="#1f9d55" stroke-width="2.8"/><polygon points="262.0,60.0 261.3,69.8 254.2,66.0" fill="#1f9d55"/>
+<text x="256.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">capacitor winding</text>
+<line x1="110.0" y1="30.0" x2="251.2" y2="57.3" stroke="#e5484d" stroke-width="3"/><polygon points="260.0,59.0 250.4,61.3 251.9,53.3" fill="#e5484d"/>
+<text x="230.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">total (red) comes close to V: high power factor</text>
+</svg>

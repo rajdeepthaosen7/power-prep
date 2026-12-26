@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<line x1="90.0" y1="40.0" x2="136.0" y2="40.0" stroke="#1f9d55" stroke-width="2.8"/><polygon points="145.0,40.0 136.0,44.0 136.0,36.0" fill="#1f9d55"/>
+<line x1="90.0" y1="40.0" x2="90.0" y2="99.0" stroke="#2f6bff" stroke-width="2.8"/><polygon points="90.0,108.0 86.0,99.0 94.0,99.0" fill="#2f6bff"/>
+<line x1="90.0" y1="40.0" x2="138.4" y2="101.0" stroke="#e5484d" stroke-width="3"/><polygon points="144.0,108.0 135.2,103.5 141.6,98.4" fill="#e5484d"/>
+<line x1="145.0" y1="40.0" x2="145.0" y2="108.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="90.0" y1="108.0" x2="145.0" y2="108.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="118.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">losses</text>
+<text x="82.0" y="78.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">makes flux</text>
+<text x="153.0" y="56.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">nearer to V</text>
+<text x="118.0" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B: small gap</text>
+<line x1="290.0" y1="40.0" x2="336.0" y2="40.0" stroke="#1f9d55" stroke-width="2.8"/><polygon points="345.0,40.0 336.0,44.0 336.0,36.0" fill="#1f9d55"/>
+<line x1="290.0" y1="40.0" x2="290.0" y2="135.0" stroke="#2f6bff" stroke-width="2.8"/><polygon points="290.0,144.0 285.9,135.0 294.1,135.0" fill="#2f6bff"/>
+<line x1="290.0" y1="40.0" x2="339.9" y2="136.0" stroke="#e5484d" stroke-width="3"/><polygon points="344.0,144.0 336.3,137.9 343.4,134.1" fill="#e5484d"/>
+<line x1="345.0" y1="40.0" x2="345.0" y2="144.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="290.0" y1="144.0" x2="345.0" y2="144.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="318.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">losses</text>
+<text x="282.0" y="96.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">makes flux</text>
+<text x="353.0" y="92.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">far from V</text>
+<text x="318.0" y="162.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A: big gap</text>
+</svg>
