@@ -1,0 +1,8 @@
+title: Subject filter on the mock result page
+lines:
+  - After a mock, a Subject list above the questions shows only one subject, for example Control Systems. It works together with Wrong, Left blank and Correct.
+  - The number beside each subject is how many of its questions you will see. In a Paper II mock you pick a part instead, such as English or GK.
+links:
+  - page: /tests
+    label: Mocks
+web_prs: [87]
