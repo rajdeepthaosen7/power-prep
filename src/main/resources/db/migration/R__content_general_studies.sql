@@ -19540,15 +19540,51 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Paul Ekman''s cross-cultural study of facial expressions identified how many basic emotions?', 'Paul Ekman''s cross-cultural study of facial expressions identified how many basic emotions?
-', '**Idea:** Ekman found **six** basic emotions recognised from faces everywhere: happiness, sadness, fear, anger, surprise, disgust.
+', '**Answer: (B) Six.**
 
-**Trap:** **Eight** is Plutchik''s wheel of primary emotions.
+### The idea, as a story
+A child in Delhi smiles when happy. Did the child **learn** the smile from the mother and from films, or was the smile there from birth?
+
+To find out, one must ask people who have never seen a film. So about 1967 **Paul Ekman** went to a far village of the Fore people in **Papua New Guinea**. He showed photos of faces and told small stories: *his child has died; which face is his?* They pointed to the same faces that Americans chose.
+
+So some faces belong to **all** humans, by birth. He counted **six**:
+
+**happiness, sadness, fear, anger, surprise, disgust.**
+
+### This question
+Ekman, faces → **six**. Option **(B)**.
+
+### Why not the others
+- **(C) Eight** is the trap. That is **Robert Plutchik''s wheel**. He added *trust* and *anticipation* (and says *joy* for happiness). His eight mix like colours: joy + trust = love.
+- **(A) Four** and **(D) Ten** belong to no famous list that the syllabus names.
+
+```remember
+**Ekman = face = 6.** **Plutchik = wheel = 8.** To hold the six: one good (happiness), one sudden (surprise), four bad (sadness, fear, anger, disgust).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Paul Ekman''s cross-cultural study of facial expressions identified how many basic emotions?'), stem_md = 'Paul Ekman''s cross-cultural study of facial expressions identified how many basic emotions?
-', solution_md = '**Idea:** Ekman found **six** basic emotions recognised from faces everywhere: happiness, sadness, fear, anger, surprise, disgust.
+', solution_md = '**Answer: (B) Six.**
 
-**Trap:** **Eight** is Plutchik''s wheel of primary emotions.
+### The idea, as a story
+A child in Delhi smiles when happy. Did the child **learn** the smile from the mother and from films, or was the smile there from birth?
+
+To find out, one must ask people who have never seen a film. So about 1967 **Paul Ekman** went to a far village of the Fore people in **Papua New Guinea**. He showed photos of faces and told small stories: *his child has died; which face is his?* They pointed to the same faces that Americans chose.
+
+So some faces belong to **all** humans, by birth. He counted **six**:
+
+**happiness, sadness, fear, anger, surprise, disgust.**
+
+### This question
+Ekman, faces → **six**. Option **(B)**.
+
+### Why not the others
+- **(C) Eight** is the trap. That is **Robert Plutchik''s wheel**. He added *trust* and *anticipation* (and says *joy* for happiness). His eight mix like colours: joy + trust = love.
+- **(A) Four** and **(D) Ten** belong to no famous list that the syllabus names.
+
+```remember
+**Ekman = face = 6.** **Plutchik = wheel = 8.** To hold the six: one good (happiness), one sudden (surprise), four bad (sadness, fear, anger, disgust).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19574,15 +19610,63 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '"We feel afraid because we tremble." This view belongs to the', '"We feel afraid because we tremble." This view belongs to the
-', '**Idea:** James–Lange: the **body reacts first**, and the feeling is our noticing of that body change.
+', '**Answer: (B) James–Lange theory.**
 
-**Also remember:** Cannon–Bard: body and feeling at the same time; Schachter–Singer: arousal plus a label.
+### The idea, as a story
+A dog barks behind you in the dark. You tremble, and you are afraid. **Which came first?**
+
+Everyone says: *I am afraid, so I tremble.* In the 1880s **William James** in America and **Carl Lange** in Denmark turned it round: *No. The body trembles first. Then the mind notices the trembling, and this noticing **is** the fear.* So: *we feel afraid **because** we tremble.*
+
+Try it: force a smile for a minute. You will feel a little better. The body leads, the feeling follows.
+
+### The four theories on the same dog
+
+| Theory | Order |
+|---|---|
+| **James–Lange** | bark → **body** → feeling |
+| Cannon–Bard | bark → body **and** feeling **together** |
+| Schachter–Singer | bark → body → *what is this?* → a **label** → feeling |
+| Lazarus | bark → **judgement** (*danger!*) → feeling |
+
+### This question
+*Because we tremble* = the body first. **James–Lange**, option **(B)**.
+
+### Why (C) tempts
+Schachter and Singer also put the body early. But for them a beating heart alone is not enough. It could be fear or love. The mind must look round and **name** it.
+
+```remember
+**J**ames–**L**ange: **the body Jumps first**. Cannon–Bard: both like one gunshot (cannon!). Schachter–**S**inger: body + **label**. Lazarus: **judgement**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"We feel afraid because we tremble." This view belongs to the'), stem_md = '"We feel afraid because we tremble." This view belongs to the
-', solution_md = '**Idea:** James–Lange: the **body reacts first**, and the feeling is our noticing of that body change.
+', solution_md = '**Answer: (B) James–Lange theory.**
 
-**Also remember:** Cannon–Bard: body and feeling at the same time; Schachter–Singer: arousal plus a label.
+### The idea, as a story
+A dog barks behind you in the dark. You tremble, and you are afraid. **Which came first?**
+
+Everyone says: *I am afraid, so I tremble.* In the 1880s **William James** in America and **Carl Lange** in Denmark turned it round: *No. The body trembles first. Then the mind notices the trembling, and this noticing **is** the fear.* So: *we feel afraid **because** we tremble.*
+
+Try it: force a smile for a minute. You will feel a little better. The body leads, the feeling follows.
+
+### The four theories on the same dog
+
+| Theory | Order |
+|---|---|
+| **James–Lange** | bark → **body** → feeling |
+| Cannon–Bard | bark → body **and** feeling **together** |
+| Schachter–Singer | bark → body → *what is this?* → a **label** → feeling |
+| Lazarus | bark → **judgement** (*danger!*) → feeling |
+
+### This question
+*Because we tremble* = the body first. **James–Lange**, option **(B)**.
+
+### Why (C) tempts
+Schachter and Singer also put the body early. But for them a beating heart alone is not enough. It could be fear or love. The mind must look round and **name** it.
+
+```remember
+**J**ames–**L**ange: **the body Jumps first**. Cannon–Bard: both like one gunshot (cannon!). Schachter–**S**inger: body + **label**. Lazarus: **judgement**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19608,11 +19692,49 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'According to the Cannon–Bard theory, which brain part sends signals to the body and the cortex at the same time?', 'According to the Cannon–Bard theory, which brain part sends signals to the body and the cortex at the same time?
-', '**Idea:** Cannon and Bard said the **thalamus** relays the signal to the body and to the cortex together, so body change and feeling happen at once.
+', '**Answer: (C) Thalamus.**
+
+### The idea, as a story
+**First** James and Lange said: the body reacts, then we feel.
+
+**The trouble** was seen by **Walter Cannon**. The heart runs fast in fear, in anger, and also in joy. If feeling were only *noticing the body*, how would we know which one it is? And the body is slow, while the feeling comes at once.
+
+**So Cannon and Bard said:** both come **together**. But then there must be one office in the brain that sends two letters at the same moment, one to the body and one to the thinking part (the **cortex**). That office is the **thalamus**. All news from the eyes, ears and skin comes there first and is sent on. It is the **post office** of the brain.
+
+### This question
+Sends signals to body and cortex at the same time → **thalamus**. Option **(C)**.
+
+### Why not the others
+- **(A) Amygdala** is the **alarm**. It is so famous in EI that everybody wants to mark it. But this theory is of the 1920s, long before LeDoux made the amygdala famous.
+- **(B) Hippocampus** is the **record keeper**: facts of a memory.
+- **(D) Cerebellum** keeps the **balance** of the body: walking, riding a cycle.
+
+```remember
+Thalamus = post office. Amygdala = alarm. Hippocampus = record room. Cerebellum = balance. Prefrontal cortex = manager. *Cannon–Bard: one post office, two letters.*
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to the Cannon–Bard theory, which brain part sends signals to the body and the cortex at the same time?'), stem_md = 'According to the Cannon–Bard theory, which brain part sends signals to the body and the cortex at the same time?
-', solution_md = '**Idea:** Cannon and Bard said the **thalamus** relays the signal to the body and to the cortex together, so body change and feeling happen at once.
+', solution_md = '**Answer: (C) Thalamus.**
+
+### The idea, as a story
+**First** James and Lange said: the body reacts, then we feel.
+
+**The trouble** was seen by **Walter Cannon**. The heart runs fast in fear, in anger, and also in joy. If feeling were only *noticing the body*, how would we know which one it is? And the body is slow, while the feeling comes at once.
+
+**So Cannon and Bard said:** both come **together**. But then there must be one office in the brain that sends two letters at the same moment, one to the body and one to the thinking part (the **cortex**). That office is the **thalamus**. All news from the eyes, ears and skin comes there first and is sent on. It is the **post office** of the brain.
+
+### This question
+Sends signals to body and cortex at the same time → **thalamus**. Option **(C)**.
+
+### Why not the others
+- **(A) Amygdala** is the **alarm**. It is so famous in EI that everybody wants to mark it. But this theory is of the 1920s, long before LeDoux made the amygdala famous.
+- **(B) Hippocampus** is the **record keeper**: facts of a memory.
+- **(D) Cerebellum** keeps the **balance** of the body: walking, riding a cycle.
+
+```remember
+Thalamus = post office. Amygdala = alarm. Hippocampus = record room. Cerebellum = balance. Prefrontal cortex = manager. *Cannon–Bard: one post office, two letters.*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19638,11 +19760,57 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In LeDoux''s account of the amygdala hijack, the "low road" is the direct path from the', 'In LeDoux''s account of the amygdala hijack, the "low road" is the direct path from the
-', '**Idea:** The low road goes **thalamus to amygdala** directly: fast but rough. The high road goes through the neocortex: slow but careful.
+', '**Answer: (A) thalamus to the amygdala.**
+
+### The idea, as a story
+You walk on a jungle path. There is a long thin thing on the ground. You **jump back**. Then you look: it is a rope. You laugh.
+
+Why did you jump **before** you knew? **Joseph LeDoux** found that the picture from the eye goes to the **thalamus**, and from there it takes **two roads**.
+
+![The low road and the high road: the amygdala can react before the thinking brain has looked properly](fig:sol-gsei-p-004)
+
+- **Low road:** thalamus → **amygdala**, straight. Fast, but rough: *snake!* You jump.
+- **High road:** thalamus → **neocortex** → amygdala. Slower, but careful: *only a rope*.
+
+Nature took the short road on purpose. If it is a rope, you have lost one jump. If it is a snake and you wait to think, you lose your life.
+
+### This question
+Low road = direct = **thalamus to the amygdala**. Option **(A)**.
+
+### Why not the others
+- **(B) neocortex to the amygdala** is the last part of the **high** road. This is the trap.
+- **(C)** and **(D)** go by the hippocampus, the store of memories. It is on neither road.
+
+```remember
+**Low = short, fast, no thinking.** High = through the thinking brain. When the low road wins in a meeting and you shout, it is Goleman''s **amygdala hijack**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In LeDoux''s account of the amygdala hijack, the "low road" is the direct path from the'), stem_md = 'In LeDoux''s account of the amygdala hijack, the "low road" is the direct path from the
-', solution_md = '**Idea:** The low road goes **thalamus to amygdala** directly: fast but rough. The high road goes through the neocortex: slow but careful.
+', solution_md = '**Answer: (A) thalamus to the amygdala.**
+
+### The idea, as a story
+You walk on a jungle path. There is a long thin thing on the ground. You **jump back**. Then you look: it is a rope. You laugh.
+
+Why did you jump **before** you knew? **Joseph LeDoux** found that the picture from the eye goes to the **thalamus**, and from there it takes **two roads**.
+
+![The low road and the high road: the amygdala can react before the thinking brain has looked properly](fig:sol-gsei-p-004)
+
+- **Low road:** thalamus → **amygdala**, straight. Fast, but rough: *snake!* You jump.
+- **High road:** thalamus → **neocortex** → amygdala. Slower, but careful: *only a rope*.
+
+Nature took the short road on purpose. If it is a rope, you have lost one jump. If it is a snake and you wait to think, you lose your life.
+
+### This question
+Low road = direct = **thalamus to the amygdala**. Option **(A)**.
+
+### Why not the others
+- **(B) neocortex to the amygdala** is the last part of the **high** road. This is the trap.
+- **(C)** and **(D)** go by the hippocampus, the store of memories. It is on neither road.
+
+```remember
+**Low = short, fast, no thinking.** High = through the thinking brain. When the low road wins in a meeting and you shout, it is Goleman''s **amygdala hijack**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19653,6 +19821,33 @@ Only **(A)** has all four.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'amygdala to the hippocampus', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'hippocampus to the neocortex', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsei-p-004', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 334">
+<rect x="20" y="130" width="120" height="56" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="80.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">Eyes / ears</text>
+<text x="80.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">snake? rope?</text>
+<rect x="200" y="130" width="120" height="56" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="260.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">Thalamus</text>
+<text x="260.0" y="168.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">relay station</text>
+<rect x="430" y="30" width="170" height="56" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="515.0" y="48.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">Neocortex</text>
+<text x="515.0" y="68.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">looks carefully</text>
+<rect x="430" y="230" width="170" height="56" rx="10" stroke="#e5484d" fill="#e5484d" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="515.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">Amygdala</text>
+<text x="515.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">alarm: fear, anger</text>
+<rect x="650" y="230" width="130" height="56" rx="10" stroke="#d9822b" fill="#d9822b" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="715.0" y="248.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="600">Body reacts</text>
+<text x="715.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">jump, shout</text>
+<line x1="140.0" y1="158.0" x2="189.0" y2="158.0" stroke="currentColor" stroke-width="2.2"/><polygon points="198.0,158.0 189.0,162.1 189.0,153.9" fill="currentColor"/>
+<line x1="320.0" y1="145.0" x2="420.9" y2="67.5" stroke="#1f9d55" stroke-width="2.2"/><polygon points="428.0,62.0 423.3,70.7 418.4,64.3" fill="#1f9d55"/>
+<text x="250.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">HIGH ROAD: slow, accurate</text>
+<line x1="320.0" y1="172.0" x2="420.8" y2="248.6" stroke="#e5484d" stroke-width="3"/><polygon points="428.0,254.0 418.4,251.8 423.3,245.3" fill="#e5484d"/>
+<text x="250.0" y="250.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">LOW ROAD: fast, rough</text>
+<line x1="515.0" y1="86.0" x2="515.0" y2="219.0" stroke="#1f9d55" stroke-width="2.2" stroke-dasharray="6 4"/><polygon points="515.0,228.0 510.9,219.0 519.0,219.0" fill="#1f9d55"/>
+<text x="525.0" y="158.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-style="italic">''it is only a rope'': calms it</text>
+<line x1="600.0" y1="258.0" x2="639.0" y2="258.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="648.0,258.0 639.0,262.1 639.0,253.9" fill="#e5484d"/>
+<text x="400.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Amygdala hijack: the low road fires the body before the high road has finished looking.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-brain');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -19668,11 +19863,47 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which part of the brain acts like a "manager" that can calm an emotional alarm before we act?', 'Which part of the brain acts like a "manager" that can calm an emotional alarm before we act?
-', '**Idea:** The **prefrontal cortex** (behind the forehead) can check and calm the amygdala''s alarm; self-regulation gives it time to act.
+', '**Answer: (B) Prefrontal cortex.**
+
+### The idea, as a story
+In an office the fire alarm rings at once when it smells smoke. It does not think. It may be only someone''s burnt toast. So there must be a **manager** who looks and says: *It is all right, sit down*.
+
+In your head the alarm is the **amygdala**. The manager sits just behind your forehead: the **prefrontal cortex** (*pre-frontal* = at the very front). It plans, weighs, and says **wait**.
+
+But the manager is slower than the alarm by a moment. That is why the old advice works: *count to ten before you answer*. You give the manager time to come out of his room. In children and teenagers this part is still growing, up to about 25 years. So they flare up more easily.
+
+### This question
+*Manager*, *calm the alarm before we act* → **prefrontal cortex**. Option **(B)**.
+
+### Why not the others
+- **(A) Brainstem** and **(D) Medulla** (a part of the brainstem) run the **breath and the heartbeat**. They work also in deep sleep, and they think of nothing.
+- **(C) Pineal gland** makes melatonin, for **sleep**. It is a gland, not a thinker.
+
+```remember
+**Alarm = amygdala** (deep inside). **Manager = prefrontal cortex** (behind the forehead). Self-regulation = give the manager a few seconds.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which part of the brain acts like a "manager" that can calm an emotional alarm before we act?'), stem_md = 'Which part of the brain acts like a "manager" that can calm an emotional alarm before we act?
-', solution_md = '**Idea:** The **prefrontal cortex** (behind the forehead) can check and calm the amygdala''s alarm; self-regulation gives it time to act.
+', solution_md = '**Answer: (B) Prefrontal cortex.**
+
+### The idea, as a story
+In an office the fire alarm rings at once when it smells smoke. It does not think. It may be only someone''s burnt toast. So there must be a **manager** who looks and says: *It is all right, sit down*.
+
+In your head the alarm is the **amygdala**. The manager sits just behind your forehead: the **prefrontal cortex** (*pre-frontal* = at the very front). It plans, weighs, and says **wait**.
+
+But the manager is slower than the alarm by a moment. That is why the old advice works: *count to ten before you answer*. You give the manager time to come out of his room. In children and teenagers this part is still growing, up to about 25 years. So they flare up more easily.
+
+### This question
+*Manager*, *calm the alarm before we act* → **prefrontal cortex**. Option **(B)**.
+
+### Why not the others
+- **(A) Brainstem** and **(D) Medulla** (a part of the brainstem) run the **breath and the heartbeat**. They work also in deep sleep, and they think of nothing.
+- **(C) Pineal gland** makes melatonin, for **sleep**. It is a gland, not a thinker.
+
+```remember
+**Alarm = amygdala** (deep inside). **Manager = prefrontal cortex** (behind the forehead). Self-regulation = give the manager a few seconds.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19698,15 +19929,53 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Hans Selye''s General Adaptation Syndrome has three stages in the order', 'Hans Selye''s General Adaptation Syndrome has three stages in the order
-', '**Idea:** Under long stress the body goes through **alarm** (fight-or-flight), **resistance** (coping on high alert) and **exhaustion** (reserves run out).
+', '**Answer: (B) alarm, resistance, exhaustion.**
 
-**Also remember:** Selye also coined eustress (good stress) and distress (bad stress).
+### The idea, as a story
+Think of one long week of night duty in a substation.
+
+- **Night 1, alarm.** A fault comes. Your heart races, you run, you are full of energy. This is fight or flight.
+- **Nights 2 to 5, resistance.** You get used to it. You look normal and go on working. But inside, the body is still running on high.
+- **Night 7, exhaustion.** The battery is empty. You catch fever and make mistakes.
+
+**Hans Selye** saw that the body goes through the same three steps with **any** long stress. As it is general, he called it the **General Adaptation Syndrome (GAS)**.
+
+### This question
+The order follows from life itself: first the shock, then holding on, then breaking down. **Alarm → resistance → exhaustion**. Option **(B)**.
+
+### Why not the others
+- **(A)** begins with resistance. But what would you resist before the alarm rings?
+- **(C)** puts exhaustion before resistance. A man who is finished cannot begin to resist after that. This is the trap for one who only half remembers the words.
+- **(D)** begins at the end.
+
+```remember
+**A-R-E**: **A**larm, **R**esistance, **E**xhaustion. Selye also gave us **eustress** (good stress: an exam you are ready for) and **distress** (bad stress).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Hans Selye''s General Adaptation Syndrome has three stages in the order'), stem_md = 'Hans Selye''s General Adaptation Syndrome has three stages in the order
-', solution_md = '**Idea:** Under long stress the body goes through **alarm** (fight-or-flight), **resistance** (coping on high alert) and **exhaustion** (reserves run out).
+', solution_md = '**Answer: (B) alarm, resistance, exhaustion.**
 
-**Also remember:** Selye also coined eustress (good stress) and distress (bad stress).
+### The idea, as a story
+Think of one long week of night duty in a substation.
+
+- **Night 1, alarm.** A fault comes. Your heart races, you run, you are full of energy. This is fight or flight.
+- **Nights 2 to 5, resistance.** You get used to it. You look normal and go on working. But inside, the body is still running on high.
+- **Night 7, exhaustion.** The battery is empty. You catch fever and make mistakes.
+
+**Hans Selye** saw that the body goes through the same three steps with **any** long stress. As it is general, he called it the **General Adaptation Syndrome (GAS)**.
+
+### This question
+The order follows from life itself: first the shock, then holding on, then breaking down. **Alarm → resistance → exhaustion**. Option **(B)**.
+
+### Why not the others
+- **(A)** begins with resistance. But what would you resist before the alarm rings?
+- **(C)** puts exhaustion before resistance. A man who is finished cannot begin to resist after that. This is the trap for one who only half remembers the words.
+- **(D)** begins at the end.
+
+```remember
+**A-R-E**: **A**larm, **R**esistance, **E**xhaustion. Selye also gave us **eustress** (good stress: an exam you are ready for) and **distress** (bad stress).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19732,11 +20001,73 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In Albert Ellis''s ABC model, what directly causes the emotional consequence (C)?', 'In Albert Ellis''s ABC model, what directly causes the emotional consequence (C)?
-', '**Idea:** Ellis: it is the **belief** (B) about the event, not the event itself, that causes the emotion. Change B and C changes; this is the basis of reframing.
+', '**Answer: (B) The belief about the event (B).**
+
+### The idea, as a story
+Two friends fail in the same mock test.
+
+- Amit thinks: *I am useless. I will never pass.* He is in **despair**.
+- Rita thinks: *Good that these gaps came out now and not in the real exam.* She is **hopeful**.
+
+The event is the same. The feelings are opposite. So the event **cannot** be the cause! The difference lies in the middle, in what each of them **believes** about it.
+
+**Albert Ellis** wrote it as ABC:
+
+- **A** = **A**ctivating event (the test)
+- **B** = **B**elief about it
+- **C** = **C**onsequence (the feeling)
+
+$$A \to \mathbf{B} \to C$$
+
+### This question
+What causes C *directly*? **B, the belief**. Option **(B)**.
+
+### Why not the others
+- **(A) The activating event** is the trap, and it is what nearly everyone says in daily life: *The test made me sad.* The word *directly* in the question is the help. A only pushes the first door.
+- **(C)** others'' behaviour is again an A, an event.
+- **(D)** the body''s arousal belongs to James and Lange.
+
+### Why it is useful
+You often cannot change A. But you can change B, and then C changes. This is **reframing**.
+
+```remember
+**A** happens, **B** decides, **C** is felt. Not *it made me sad*, but *what I told myself made me sad*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Albert Ellis''s ABC model, what directly causes the emotional consequence (C)?'), stem_md = 'In Albert Ellis''s ABC model, what directly causes the emotional consequence (C)?
-', solution_md = '**Idea:** Ellis: it is the **belief** (B) about the event, not the event itself, that causes the emotion. Change B and C changes; this is the basis of reframing.
+', solution_md = '**Answer: (B) The belief about the event (B).**
+
+### The idea, as a story
+Two friends fail in the same mock test.
+
+- Amit thinks: *I am useless. I will never pass.* He is in **despair**.
+- Rita thinks: *Good that these gaps came out now and not in the real exam.* She is **hopeful**.
+
+The event is the same. The feelings are opposite. So the event **cannot** be the cause! The difference lies in the middle, in what each of them **believes** about it.
+
+**Albert Ellis** wrote it as ABC:
+
+- **A** = **A**ctivating event (the test)
+- **B** = **B**elief about it
+- **C** = **C**onsequence (the feeling)
+
+$$A \to \mathbf{B} \to C$$
+
+### This question
+What causes C *directly*? **B, the belief**. Option **(B)**.
+
+### Why not the others
+- **(A) The activating event** is the trap, and it is what nearly everyone says in daily life: *The test made me sad.* The word *directly* in the question is the help. A only pushes the first door.
+- **(C)** others'' behaviour is again an A, an event.
+- **(D)** the body''s arousal belongs to James and Lange.
+
+### Why it is useful
+You often cannot change A. But you can change B, and then C changes. This is **reframing**.
+
+```remember
+**A** happens, **B** decides, **C** is felt. Not *it made me sad*, but *what I told myself made me sad*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19762,15 +20093,53 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A smoker who knows smoking causes cancer feels uneasy every time he lights a cigarette. This discomfort is called', 'A smoker who knows smoking causes cancer feels uneasy every time he lights a cigarette. This discomfort is called
-', '**Idea:** **Cognitive dissonance** (Festinger) is the discomfort of holding two clashing beliefs, or acting against what you believe.
+', '**Answer: (B) cognitive dissonance.**
 
-**Trap:** Reframing is choosing a new view of an event; it removes discomfort rather than describing it.
+### The idea, as a story
+*Dissonance* is a word of music: two notes that do not go together and hurt the ear. **Leon Festinger** saw that the same thing happens in the mind.
+
+The smoker has two notes in his head:
+1. *Smoking causes cancer.*
+2. *I am smoking.*
+
+They clash, and he feels **uneasy**. That unease is **cognitive dissonance** (*cognitive* = of thinking). Nobody can live long with this noise. So he must change one note: he gives up smoking, or he says, *My grandfather smoked till 90.*
+
+### This question
+Clash of knowledge and act, a **discomfort** → **cognitive dissonance**. Option **(B)**.
+
+### Why not the others
+- **(D) rationalisation** is the close trap. It is the **next step**: the nice excuse about the grandfather. The question asks for the name of the **discomfort**, and not of the medicine for it.
+- **(A) cognitive reframing** = to look at the same event in a new, more helpful way. It takes the pain away.
+- **(C) categorical thinking** = to see only black or white: *he is all good* or *he is all bad*.
+
+```remember
+**Dissonance = the pain** of two clashing notes. **Rationalisation = the excuse** that quiets it. **Reframing = a new, honest view.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A smoker who knows smoking causes cancer feels uneasy every time he lights a cigarette. This discomfort is called'), stem_md = 'A smoker who knows smoking causes cancer feels uneasy every time he lights a cigarette. This discomfort is called
-', solution_md = '**Idea:** **Cognitive dissonance** (Festinger) is the discomfort of holding two clashing beliefs, or acting against what you believe.
+', solution_md = '**Answer: (B) cognitive dissonance.**
 
-**Trap:** Reframing is choosing a new view of an event; it removes discomfort rather than describing it.
+### The idea, as a story
+*Dissonance* is a word of music: two notes that do not go together and hurt the ear. **Leon Festinger** saw that the same thing happens in the mind.
+
+The smoker has two notes in his head:
+1. *Smoking causes cancer.*
+2. *I am smoking.*
+
+They clash, and he feels **uneasy**. That unease is **cognitive dissonance** (*cognitive* = of thinking). Nobody can live long with this noise. So he must change one note: he gives up smoking, or he says, *My grandfather smoked till 90.*
+
+### This question
+Clash of knowledge and act, a **discomfort** → **cognitive dissonance**. Option **(B)**.
+
+### Why not the others
+- **(D) rationalisation** is the close trap. It is the **next step**: the nice excuse about the grandfather. The question asks for the name of the **discomfort**, and not of the medicine for it.
+- **(A) cognitive reframing** = to look at the same event in a new, more helpful way. It takes the pain away.
+- **(C) categorical thinking** = to see only black or white: *he is all good* or *he is all bad*.
+
+```remember
+**Dissonance = the pain** of two clashing notes. **Rationalisation = the excuse** that quiets it. **Reframing = a new, honest view.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -19796,15 +20165,57 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Paul Stoltz''s adversity quotient is built on four dimensions known by the letters', 'Paul Stoltz''s adversity quotient is built on four dimensions known by the letters
-', '**Idea:** Stoltz''s AQ: **C**ontrol, **O**wnership, **R**each, **E**ndurance.
+', '**Answer: (A) CORE.**
 
-**Also remember:** OCEAN = Big Five; STOP = a calming method; ABC = Ellis''s model.
+### The idea, as a story
+IQ tells how clever you are. EQ tells how you handle feelings. But two people with the same IQ and EQ fall into the same trouble. One stands up again and the other stays down. Why? **Paul Stoltz** (1997) called this power to stand up the **adversity quotient**, AQ (*adversity* = hard times).
+
+He asks four questions. Take a man who has lost a contract.
+
+| Letter | Question | A strong man says |
+|---|---|---|
+| **C**ontrol | Can I do something? | *Yes, I can call three new clients.* |
+| **O**wnership | Will I take it on myself to improve it? | *Yes, it is my job now.* |
+| **R**each | How far will I let it spread? | *It is only the office. My home is not touched.* |
+| **E**ndurance | How long will it last? | *A few months.* |
+
+**C-O-R-E.** Option **(A)**. The core is the hard inner part that does not break.
+
+### Why not the others
+- **(B) OCEAN** = the **Big Five** of personality: openness, conscientiousness, extraversion, agreeableness, neuroticism.
+- **(C) STOP** = a way to calm down: stop, take a breath, observe, proceed.
+- **(D) ABC** = Ellis''s model.
+
+```remember
+**AQ = CORE = Stoltz.** Personality = OCEAN. Feelings from beliefs = ABC. Calm down = STOP.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Paul Stoltz''s adversity quotient is built on four dimensions known by the letters'), stem_md = 'Paul Stoltz''s adversity quotient is built on four dimensions known by the letters
-', solution_md = '**Idea:** Stoltz''s AQ: **C**ontrol, **O**wnership, **R**each, **E**ndurance.
+', solution_md = '**Answer: (A) CORE.**
 
-**Also remember:** OCEAN = Big Five; STOP = a calming method; ABC = Ellis''s model.
+### The idea, as a story
+IQ tells how clever you are. EQ tells how you handle feelings. But two people with the same IQ and EQ fall into the same trouble. One stands up again and the other stays down. Why? **Paul Stoltz** (1997) called this power to stand up the **adversity quotient**, AQ (*adversity* = hard times).
+
+He asks four questions. Take a man who has lost a contract.
+
+| Letter | Question | A strong man says |
+|---|---|---|
+| **C**ontrol | Can I do something? | *Yes, I can call three new clients.* |
+| **O**wnership | Will I take it on myself to improve it? | *Yes, it is my job now.* |
+| **R**each | How far will I let it spread? | *It is only the office. My home is not touched.* |
+| **E**ndurance | How long will it last? | *A few months.* |
+
+**C-O-R-E.** Option **(A)**. The core is the hard inner part that does not break.
+
+### Why not the others
+- **(B) OCEAN** = the **Big Five** of personality: openness, conscientiousness, extraversion, agreeableness, neuroticism.
+- **(C) STOP** = a way to calm down: stop, take a breath, observe, proceed.
+- **(D) ABC** = Ellis''s model.
+
+```remember
+**AQ = CORE = Stoltz.** Personality = OCEAN. Feelings from beliefs = ABC. Calm down = STOP.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20052,11 +20463,43 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The trait model of emotional intelligence was proposed by', 'The trait model of emotional intelligence was proposed by
-', '**Idea:** **Petrides** proposed trait EI: emotional self-perceptions at the lower levels of personality, measured by the TEIQue.
+', '**Answer: (B) K. V. Petrides.**
+
+### The idea, as a story
+**First came the ability model.** In 1990 Mayer and Salovey said: emotional intelligence is a mental *ability*, like arithmetic. So test it like arithmetic, with right and wrong answers.
+
+**Its limitation.** A young man in London asked: who can mark such a paper? If I say *my fear is strong*, can an examiner write *wrong, 0 marks*? A feeling is private. Only the person inside knows it.
+
+**The new idea.** That man was **Konstantinos Vasily Petrides**, of University College London (about 2000 to 2001). He said: do not test what a person *can* do. Ask how he **sees himself** with his emotions. *Can I usually calm down? Do I notice when my friend is sad?* Such a self-picture is part of the **personality**, and a steady part of personality is called a **trait**. So: **trait model**.
+
+### Why not the others
+- **(A) John Mayer** made the **ability** model with Peter Salovey. He stands on the other side of the argument.
+- **(C) Daniel Goleman** made EI famous in 1995. His is the **performance** model, one of the **mixed** models.
+- **(D) Con Stough** made the **Genos** model with Ben Palmer, in Australia, for the workplace.
+
+```remember
+**P**etrides = **P**ersonality = trait. Mayer and Salovey = ability (a test with marks). Goleman and Bar-On = mixed. Palmer and Stough = Genos.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The trait model of emotional intelligence was proposed by'), stem_md = 'The trait model of emotional intelligence was proposed by
-', solution_md = '**Idea:** **Petrides** proposed trait EI: emotional self-perceptions at the lower levels of personality, measured by the TEIQue.
+', solution_md = '**Answer: (B) K. V. Petrides.**
+
+### The idea, as a story
+**First came the ability model.** In 1990 Mayer and Salovey said: emotional intelligence is a mental *ability*, like arithmetic. So test it like arithmetic, with right and wrong answers.
+
+**Its limitation.** A young man in London asked: who can mark such a paper? If I say *my fear is strong*, can an examiner write *wrong, 0 marks*? A feeling is private. Only the person inside knows it.
+
+**The new idea.** That man was **Konstantinos Vasily Petrides**, of University College London (about 2000 to 2001). He said: do not test what a person *can* do. Ask how he **sees himself** with his emotions. *Can I usually calm down? Do I notice when my friend is sad?* Such a self-picture is part of the **personality**, and a steady part of personality is called a **trait**. So: **trait model**.
+
+### Why not the others
+- **(A) John Mayer** made the **ability** model with Peter Salovey. He stands on the other side of the argument.
+- **(C) Daniel Goleman** made EI famous in 1995. His is the **performance** model, one of the **mixed** models.
+- **(D) Con Stough** made the **Genos** model with Ben Palmer, in Australia, for the workplace.
+
+```remember
+**P**etrides = **P**ersonality = trait. Mayer and Salovey = ability (a test with marks). Goleman and Bar-On = mixed. Palmer and Stough = Genos.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20082,15 +20525,43 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Trait EI is also called', 'Trait EI is also called
-', '**Idea:** Petrides called it **trait emotional self-efficacy**: your belief in your own emotional abilities.
+', '**Answer: (A) emotional self-efficacy.**
 
-**Also remember:** Literacy and alchemy are Cooper and Sawaf''s cornerstones; emotional labour is Hochschild''s idea.
+### The idea, as a story
+Two boys can swim equally well. The river is in front of them. One thinks *I can cross it*. The other thinks *I will drown*. Who jumps? The belief decides, not only the skill. The psychologist **Albert Bandura** called this belief ***self-efficacy***: my trust that **I can do it**.
+
+Petrides took this word to emotions. *I believe that I can calm myself. I believe that I can cheer up a friend.* That belief is the whole of trait EI. So its second name is **trait emotional self-efficacy**.
+
+### This question
+Trait EI = belief about one''s own emotional powers = **emotional self-efficacy**. Option **(A)**.
+
+### Why not the others
+- **(B) emotional alchemy** and **(D) emotional literacy** are two of the **four cornerstones** of Cooper and Sawaf (literacy, fitness, depth, alchemy). They come from a book for managers, *Executive EQ*.
+- **(C) emotional labour** is a term of **Arlie Hochschild**: the work of showing a feeling because the job wants it, like the smile of an air hostess at the end of a long day.
+
+```remember
+**Efficacy** = "I can". Self-efficacy = my **belief** that I can. Trait EI is a **belief** about yourself, so: emotional **self-efficacy**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Trait EI is also called'), stem_md = 'Trait EI is also called
-', solution_md = '**Idea:** Petrides called it **trait emotional self-efficacy**: your belief in your own emotional abilities.
+', solution_md = '**Answer: (A) emotional self-efficacy.**
 
-**Also remember:** Literacy and alchemy are Cooper and Sawaf''s cornerstones; emotional labour is Hochschild''s idea.
+### The idea, as a story
+Two boys can swim equally well. The river is in front of them. One thinks *I can cross it*. The other thinks *I will drown*. Who jumps? The belief decides, not only the skill. The psychologist **Albert Bandura** called this belief ***self-efficacy***: my trust that **I can do it**.
+
+Petrides took this word to emotions. *I believe that I can calm myself. I believe that I can cheer up a friend.* That belief is the whole of trait EI. So its second name is **trait emotional self-efficacy**.
+
+### This question
+Trait EI = belief about one''s own emotional powers = **emotional self-efficacy**. Option **(A)**.
+
+### Why not the others
+- **(B) emotional alchemy** and **(D) emotional literacy** are two of the **four cornerstones** of Cooper and Sawaf (literacy, fitness, depth, alchemy). They come from a book for managers, *Executive EQ*.
+- **(C) emotional labour** is a term of **Arlie Hochschild**: the work of showing a feeling because the job wants it, like the smile of an air hostess at the end of a long day.
+
+```remember
+**Efficacy** = "I can". Self-efficacy = my **belief** that I can. Trait EI is a **belief** about yourself, so: emotional **self-efficacy**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20116,11 +20587,55 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of these is the test of the trait model of EI?', 'Which of these is the test of the trait model of EI?
-', '**Idea:** The **Trait Emotional Intelligence Questionnaire (TEIQue)** is a self-report test with 15 facets and 4 factors.
+', '**Answer: (B) TEIQue.**
+
+### The idea
+Each model has its own test, and the test follows from what the model believes. If you know the belief, you can guess the kind of test.
+
+| Model | What EI is | So the test must be | Test |
+|---|---|---|---|
+| Ability (Mayer, Salovey) | a skill | an exam with right answers | **MSCEIT** |
+| **Trait (Petrides)** | **your picture of yourself** | **questions about yourself** | **TEIQue** |
+| Goleman | how you work with people | others give you marks | **ESCI** |
+| Bar-On | how well you cope with life | questions about yourself | **EQ-i** |
+
+### This question
+Look at the letters: **T**rait **E**motional **I**ntelligence **Que**stionnaire = **TEIQue**. The name of the model is the first word. Option **(B)**. It has 153 statements, 15 facets and 4 factors.
+
+### Why not the others
+- **(A) MSCEIT**: M = Mayer, S = Salovey, C = Caruso. Ability model.
+- **(C) ESCI**: Emotional and Social **Competency** Inventory, of Goleman and Boyatzis.
+- **(D) Rorschach test**: the famous **ink blots**. *What do you see in this spot?* It is a test of personality, not of EI.
+
+```remember
+Open the short forms: **T**EIQue = **T**rait. **M**SCEIT = **M**ayer. E**SC**I = **S**ocial **C**ompetency (Goleman). EQ-i = Bar-On, who gave the word **EQ**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these is the test of the trait model of EI?'), stem_md = 'Which of these is the test of the trait model of EI?
-', solution_md = '**Idea:** The **Trait Emotional Intelligence Questionnaire (TEIQue)** is a self-report test with 15 facets and 4 factors.
+', solution_md = '**Answer: (B) TEIQue.**
+
+### The idea
+Each model has its own test, and the test follows from what the model believes. If you know the belief, you can guess the kind of test.
+
+| Model | What EI is | So the test must be | Test |
+|---|---|---|---|
+| Ability (Mayer, Salovey) | a skill | an exam with right answers | **MSCEIT** |
+| **Trait (Petrides)** | **your picture of yourself** | **questions about yourself** | **TEIQue** |
+| Goleman | how you work with people | others give you marks | **ESCI** |
+| Bar-On | how well you cope with life | questions about yourself | **EQ-i** |
+
+### This question
+Look at the letters: **T**rait **E**motional **I**ntelligence **Que**stionnaire = **TEIQue**. The name of the model is the first word. Option **(B)**. It has 153 statements, 15 facets and 4 factors.
+
+### Why not the others
+- **(A) MSCEIT**: M = Mayer, S = Salovey, C = Caruso. Ability model.
+- **(C) ESCI**: Emotional and Social **Competency** Inventory, of Goleman and Boyatzis.
+- **(D) Rorschach test**: the famous **ink blots**. *What do you see in this spot?* It is a test of personality, not of EI.
+
+```remember
+Open the short forms: **T**EIQue = **T**rait. **M**SCEIT = **M**ayer. E**SC**I = **S**ocial **C**ompetency (Goleman). EQ-i = Bar-On, who gave the word **EQ**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20146,15 +20661,59 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The four factors of the TEIQue are', 'The four factors of the TEIQue are
-', '**Idea:** TEIQue factors: **well-being, self-control, emotionality, sociability**.
+', '**Answer: (A) well-being, self-control, emotionality, sociability.**
 
-**Trap:** Option B is the ability model, C is Cooper and Sawaf, D is Goleman''s four domains.
+### The idea
+Petrides asks: *how do you see yourself?* You can look at yourself from four sides, going from inside to outside.
+
+1. **Well-being:** Am I happy with myself and my life? (deep inside)
+2. **Self-control:** Can I hold my anger and my stress?
+3. **Emotionality:** Do I feel and show feelings, and see them in people close to me?
+4. **Sociability:** Can I speak up and move among people? (outside)
+
+All the four are **self-pictures**, and that is the sign of the trait model.
+
+### This question
+The set is option **(A)**.
+
+### Why not the others
+Every other option is a true set too, but from another man''s house. That is the whole trap.
+
+- **(B) perceiving, using, understanding, managing** = the four branches of the **ability** model (Mayer and Salovey). See: they are all **verbs**, things you *do*.
+- **(C) literacy, fitness, depth, alchemy** = the four cornerstones of **Cooper and Sawaf**.
+- **(D) self-awareness, self-management, social awareness, relationship management** = the four domains of **Goleman**.
+
+```remember
+Four sets of four. **Verbs** = ability. **Awareness and management** = Goleman. **Alchemy** = Cooper and Sawaf. **Well-being first** = TEIQue: *W-S-E-S* (Well-being, Self-control, Emotionality, Sociability).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The four factors of the TEIQue are'), stem_md = 'The four factors of the TEIQue are
-', solution_md = '**Idea:** TEIQue factors: **well-being, self-control, emotionality, sociability**.
+', solution_md = '**Answer: (A) well-being, self-control, emotionality, sociability.**
 
-**Trap:** Option B is the ability model, C is Cooper and Sawaf, D is Goleman''s four domains.
+### The idea
+Petrides asks: *how do you see yourself?* You can look at yourself from four sides, going from inside to outside.
+
+1. **Well-being:** Am I happy with myself and my life? (deep inside)
+2. **Self-control:** Can I hold my anger and my stress?
+3. **Emotionality:** Do I feel and show feelings, and see them in people close to me?
+4. **Sociability:** Can I speak up and move among people? (outside)
+
+All the four are **self-pictures**, and that is the sign of the trait model.
+
+### This question
+The set is option **(A)**.
+
+### Why not the others
+Every other option is a true set too, but from another man''s house. That is the whole trap.
+
+- **(B) perceiving, using, understanding, managing** = the four branches of the **ability** model (Mayer and Salovey). See: they are all **verbs**, things you *do*.
+- **(C) literacy, fitness, depth, alchemy** = the four cornerstones of **Cooper and Sawaf**.
+- **(D) self-awareness, self-management, social awareness, relationship management** = the four domains of **Goleman**.
+
+```remember
+Four sets of four. **Verbs** = ability. **Awareness and management** = Goleman. **Alchemy** = Cooper and Sawaf. **Well-being first** = TEIQue: *W-S-E-S* (Well-being, Self-control, Emotionality, Sociability).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20180,11 +20739,61 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which is NOT one of Goleman''s five components of emotional intelligence?', 'Which is NOT one of Goleman''s five components of emotional intelligence?
-', '**Idea:** Goleman''s five: self-awareness, self-regulation, motivation, empathy, social skills. **Stress tolerance** is a Bar-On subscale.
+', '**Answer: (D) Stress tolerance.**
+
+### The idea, as a story
+Goleman looked at leaders in companies and asked what the good ones have. Follow one leader through a bad morning. A big order is cancelled.
+
+1. He notices: *I am angry now.* → **self-awareness**
+2. He does not shout. He waits. → **self-regulation**
+3. He wants to win the order back, not only for money. → **motivation**
+4. He sees that his young salesman is frightened. → **empathy**
+5. He talks to him and to the customer, and mends it. → **social skills**
+
+The first three are about **himself**, the last two about **others**. These are the **five components**.
+
+![Goleman''s five components of emotional intelligence](fig:sol-gsei-p-021)
+
+### This question, step by step
+1. Self-awareness, motivation, empathy: all are in the list.
+2. **Stress tolerance** is not. It is a subscale of **Bar-On''s** EQ-i, under *stress management*.
+3. Option **(D)**.
+
+### Why (D) is a good trap
+A leader surely needs to bear stress. The word sounds right, and in Goleman''s model the same work is done by *self-regulation*. But the question asks for the **names in his list**.
+
+```remember
+Goleman''s five: **S**elf-awareness, **S**elf-regulation, **M**otivation, **E**mpathy, **S**ocial skills. Words with *stress, optimism, happiness, reality testing* → **Bar-On**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is NOT one of Goleman''s five components of emotional intelligence?'), stem_md = 'Which is NOT one of Goleman''s five components of emotional intelligence?
-', solution_md = '**Idea:** Goleman''s five: self-awareness, self-regulation, motivation, empathy, social skills. **Stress tolerance** is a Bar-On subscale.
+', solution_md = '**Answer: (D) Stress tolerance.**
+
+### The idea, as a story
+Goleman looked at leaders in companies and asked what the good ones have. Follow one leader through a bad morning. A big order is cancelled.
+
+1. He notices: *I am angry now.* → **self-awareness**
+2. He does not shout. He waits. → **self-regulation**
+3. He wants to win the order back, not only for money. → **motivation**
+4. He sees that his young salesman is frightened. → **empathy**
+5. He talks to him and to the customer, and mends it. → **social skills**
+
+The first three are about **himself**, the last two about **others**. These are the **five components**.
+
+![Goleman''s five components of emotional intelligence](fig:sol-gsei-p-021)
+
+### This question, step by step
+1. Self-awareness, motivation, empathy: all are in the list.
+2. **Stress tolerance** is not. It is a subscale of **Bar-On''s** EQ-i, under *stress management*.
+3. Option **(D)**.
+
+### Why (D) is a good trap
+A leader surely needs to bear stress. The word sounds right, and in Goleman''s model the same work is done by *self-regulation*. But the question asks for the **names in his list**.
+
+```remember
+Goleman''s five: **S**elf-awareness, **S**elf-regulation, **M**otivation, **E**mpathy, **S**ocial skills. Words with *stress, optimism, happiness, reality testing* → **Bar-On**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20195,6 +20804,28 @@ Only **(A)** has all four.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Empathy', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Stress tolerance', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsei-p-021', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 322">
+<text x="160.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">about YOURSELF</text>
+<text x="500.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">about OTHERS</text>
+<rect x="40" y="50" width="240" height="60" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="160.0" y="74.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">1. Self-awareness</text>
+<text x="160.0" y="94.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">know what you feel and why</text>
+<rect x="40" y="125" width="240" height="60" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="160.0" y="149.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">2. Self-regulation</text>
+<text x="160.0" y="169.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">manage those feelings</text>
+<rect x="40" y="200" width="240" height="60" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="160.0" y="224.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">3. Motivation</text>
+<text x="160.0" y="244.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">drive from inside</text>
+<rect x="380" y="80" width="240" height="60" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="500.0" y="104.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">4. Empathy</text>
+<text x="500.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sense what others feel</text>
+<rect x="380" y="170" width="240" height="60" rx="10" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="500.0" y="194.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="600">5. Social skills</text>
+<text x="500.0" y="214.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">handle relationships</text>
+<text x="330.0" y="292.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Goleman''s five components; later grouped as four domains: self-awareness, self-management,</text>
+<text x="330.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">social awareness and relationship management</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-trait-mixed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -20210,15 +20841,57 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In Bar-On''s EQ-i, "reality testing, flexibility and problem solving" are subscales of the composite scale', 'In Bar-On''s EQ-i, "reality testing, flexibility and problem solving" are subscales of the composite scale
-', '**Idea:** The **adaptability** composite has reality testing, flexibility and problem solving.
+', '**Answer: (B) adaptability.**
 
-**Also remember:** Stress management = stress tolerance, impulse control; general mood = optimism, happiness.
+### The idea, as a story
+Reuven Bar-On asked: why do some people cope with life so well, and others with the same IQ break down? He found five groups of strengths. Do not learn the table by heart. Ask what each group is **for**.
+
+Your train is cancelled at midnight.
+
+- *Is it really cancelled, or is it only a rumour?* → **reality testing**
+- *All right, then not by train.* → **flexibility**
+- *There is a bus at 5. Two of us can share a taxi to the stand.* → **problem solving**
+
+All three help you to **fit yourself to a new situation**. To fit = to **adapt**. So the group is **adaptability**.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) intrapersonal** = strengths **inside** me: self-regard, knowing my feelings, assertiveness, independence, self-actualization.
+- **(C) stress management** = **stress tolerance** and **impulse control**. It is the trap, because a cancelled train is also stress. But these two are about **bearing** and **holding back**, not about finding a new way.
+- **(D) general mood** = **optimism** and **happiness**.
+
+```remember
+**Adaptability = see it as it is, bend, solve it** (reality testing, flexibility, problem solving). The five groups: intrapersonal, interpersonal, stress management, adaptability, general mood.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Bar-On''s EQ-i, "reality testing, flexibility and problem solving" are subscales of the composite scale'), stem_md = 'In Bar-On''s EQ-i, "reality testing, flexibility and problem solving" are subscales of the composite scale
-', solution_md = '**Idea:** The **adaptability** composite has reality testing, flexibility and problem solving.
+', solution_md = '**Answer: (B) adaptability.**
 
-**Also remember:** Stress management = stress tolerance, impulse control; general mood = optimism, happiness.
+### The idea, as a story
+Reuven Bar-On asked: why do some people cope with life so well, and others with the same IQ break down? He found five groups of strengths. Do not learn the table by heart. Ask what each group is **for**.
+
+Your train is cancelled at midnight.
+
+- *Is it really cancelled, or is it only a rumour?* → **reality testing**
+- *All right, then not by train.* → **flexibility**
+- *There is a bus at 5. Two of us can share a taxi to the stand.* → **problem solving**
+
+All three help you to **fit yourself to a new situation**. To fit = to **adapt**. So the group is **adaptability**.
+
+### This question
+Option **(B)**.
+
+### Why not the others
+- **(A) intrapersonal** = strengths **inside** me: self-regard, knowing my feelings, assertiveness, independence, self-actualization.
+- **(C) stress management** = **stress tolerance** and **impulse control**. It is the trap, because a cancelled train is also stress. But these two are about **bearing** and **holding back**, not about finding a new way.
+- **(D) general mood** = **optimism** and **happiness**.
+
+```remember
+**Adaptability = see it as it is, bend, solve it** (reality testing, flexibility, problem solving). The five groups: intrapersonal, interpersonal, stress management, adaptability, general mood.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20244,11 +20917,63 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Optimism and happiness are the subscales of which Bar-On composite?', 'Optimism and happiness are the subscales of which Bar-On composite?
-', '**Idea:** **General mood** = optimism + happiness.
+', '**Answer: (A) General mood.**
+
+### The idea
+Bar-On''s five groups can be read as five questions about a person.
+
+| Question | Group | What is in it |
+|---|---|---|
+| Do I know myself? | Intrapersonal | self-regard, self-awareness, assertiveness, independence, self-actualization |
+| Do I get on with people? | Interpersonal | empathy, social responsibility, relationships |
+| Can I bear pressure? | Stress management | stress tolerance, impulse control |
+| Can I change when life changes? | Adaptability | reality testing, flexibility, problem solving |
+| **What is the weather inside me?** | **General mood** | **optimism, happiness** |
+
+**Happiness** is the weather today. **Optimism** is the forecast: I expect tomorrow to be good. Weather = **mood**. So both belong to **general mood**.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) Intrapersonal** is the trap: happiness is surely *inside* me. But that group is about **knowing and valuing myself**. A man can know himself very well and still be sad.
+- **(B) Interpersonal** is about others, **(C) Adaptability** about change.
+
+```remember
+Two groups have only **two** members each. *Stress* → tolerance + impulse control. *Mood* → **optimism + happiness**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q55 asked for Bar-On''s five groups.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Optimism and happiness are the subscales of which Bar-On composite?'), stem_md = 'Optimism and happiness are the subscales of which Bar-On composite?
-', solution_md = '**Idea:** **General mood** = optimism + happiness.
+', solution_md = '**Answer: (A) General mood.**
+
+### The idea
+Bar-On''s five groups can be read as five questions about a person.
+
+| Question | Group | What is in it |
+|---|---|---|
+| Do I know myself? | Intrapersonal | self-regard, self-awareness, assertiveness, independence, self-actualization |
+| Do I get on with people? | Interpersonal | empathy, social responsibility, relationships |
+| Can I bear pressure? | Stress management | stress tolerance, impulse control |
+| Can I change when life changes? | Adaptability | reality testing, flexibility, problem solving |
+| **What is the weather inside me?** | **General mood** | **optimism, happiness** |
+
+**Happiness** is the weather today. **Optimism** is the forecast: I expect tomorrow to be good. Weather = **mood**. So both belong to **general mood**.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(D) Intrapersonal** is the trap: happiness is surely *inside* me. But that group is about **knowing and valuing myself**. A man can know himself very well and still be sad.
+- **(B) Interpersonal** is about others, **(C) Adaptability** about change.
+
+```remember
+Two groups have only **two** members each. *Stress* → tolerance + impulse control. *Mood* → **optimism + happiness**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q55 asked for Bar-On''s five groups.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20274,15 +20999,57 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Genos model of emotional intelligence was developed at', 'The Genos model of emotional intelligence was developed at
-', '**Idea:** Ben Palmer and Con Stough developed Genos at **Swinburne University** in Australia, for the workplace.
+', '**Answer: (B) Swinburne University, Australia.**
 
-**Also remember:** Yale = Salovey; University College London = Petrides.
+### The idea, as a story
+By 2000 there were many EI tests. A company manager who opened them was lost. One asked him to name the feeling in a photo. Another asked if he was a happy man. *What has this to do with my office?*
+
+Two men in Melbourne, **Ben Palmer** and **Con Stough**, saw this gap. They took the many tests, looked for what they had in common, and kept only what one can **see at work**: does he notice how his team feels, does he speak honestly, does he stay calm in a meeting? This became the **Genos** model. It was built at **Swinburne University** in **Australia**.
+
+### Match the places
+
+| Place | Man | Model |
+|---|---|---|
+| (A) Yale | Peter Salovey | ability |
+| **(B) Swinburne** | **Palmer and Stough** | **Genos** |
+| (C) University College London | Petrides | trait |
+| (D) Harvard | Goleman studied there; Howard Gardner taught there | |
+
+Option **(B)**.
+
+### Where the trap is
+**(C)** and **(D)** are big names, and *Swinburne* is one that few of us have heard. In such a question the strange name is not wrong only because it is strange.
+
+```remember
+**Genos = Australia = work.** Palmer and Stough, Swinburne, Melbourne. Yale = Salovey. London = Petrides.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Genos model of emotional intelligence was developed at'), stem_md = 'The Genos model of emotional intelligence was developed at
-', solution_md = '**Idea:** Ben Palmer and Con Stough developed Genos at **Swinburne University** in Australia, for the workplace.
+', solution_md = '**Answer: (B) Swinburne University, Australia.**
 
-**Also remember:** Yale = Salovey; University College London = Petrides.
+### The idea, as a story
+By 2000 there were many EI tests. A company manager who opened them was lost. One asked him to name the feeling in a photo. Another asked if he was a happy man. *What has this to do with my office?*
+
+Two men in Melbourne, **Ben Palmer** and **Con Stough**, saw this gap. They took the many tests, looked for what they had in common, and kept only what one can **see at work**: does he notice how his team feels, does he speak honestly, does he stay calm in a meeting? This became the **Genos** model. It was built at **Swinburne University** in **Australia**.
+
+### Match the places
+
+| Place | Man | Model |
+|---|---|---|
+| (A) Yale | Peter Salovey | ability |
+| **(B) Swinburne** | **Palmer and Stough** | **Genos** |
+| (C) University College London | Petrides | trait |
+| (D) Harvard | Goleman studied there; Howard Gardner taught there | |
+
+Option **(B)**.
+
+### Where the trap is
+**(C)** and **(D)** are big names, and *Swinburne* is one that few of us have heard. In such a question the strange name is not wrong only because it is strange.
+
+```remember
+**Genos = Australia = work.** Palmer and Stough, Swinburne, Melbourne. Yale = Salovey. London = Petrides.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20308,11 +21075,55 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the leadership version of the Genos model, the competency "positive influence" is called', 'In the leadership version of the Genos model, the competency "positive influence" is called
-', '**Idea:** Genos''s **positive influence** appears as **inspiring performance** in the leadership version.
+', '**Answer: (A) inspiring performance.**
+
+### The idea
+In the Genos model there are six skills for the workplace. The last one is **positive influence**: you create good feeling in others, so that they work well.
+
+Now think of two people who have this skill.
+
+- An ordinary worker cheers up the man at the next desk. *Positive influence* is a good name.
+- A **leader** has it. What does his influence do? The whole team **performs** better. So in the version made for leaders, the same skill gets a name that suits a leader: **inspiring performance**.
+
+The skill is one. Only the name plate on the door changes.
+
+### This question
+Leadership version of *positive influence* = ***inspiring performance***. Option **(A)**.
+
+### Why not the others
+- **(B) emotional alchemy** belongs to **Cooper and Sawaf**: turning feelings into new chances, as the old alchemists wished to turn iron into gold.
+- **(C) self-actualization** belongs to **Maslow**, and it is also a subscale of **Bar-On**: to become all that I can be.
+- **(D) relationship management** is the trap. It is about others too, and it sounds like a leader''s work. But it is a domain of **Goleman**.
+
+```remember
+Genos, six skills: self-awareness, awareness of others, authenticity, emotional reasoning, self-management, **positive influence**. For leaders, the last = **inspiring performance**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsei-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the leadership version of the Genos model, the competency "positive influence" is called'), stem_md = 'In the leadership version of the Genos model, the competency "positive influence" is called
-', solution_md = '**Idea:** Genos''s **positive influence** appears as **inspiring performance** in the leadership version.
+', solution_md = '**Answer: (A) inspiring performance.**
+
+### The idea
+In the Genos model there are six skills for the workplace. The last one is **positive influence**: you create good feeling in others, so that they work well.
+
+Now think of two people who have this skill.
+
+- An ordinary worker cheers up the man at the next desk. *Positive influence* is a good name.
+- A **leader** has it. What does his influence do? The whole team **performs** better. So in the version made for leaders, the same skill gets a name that suits a leader: **inspiring performance**.
+
+The skill is one. Only the name plate on the door changes.
+
+### This question
+Leadership version of *positive influence* = ***inspiring performance***. Option **(A)**.
+
+### Why not the others
+- **(B) emotional alchemy** belongs to **Cooper and Sawaf**: turning feelings into new chances, as the old alchemists wished to turn iron into gold.
+- **(C) self-actualization** belongs to **Maslow**, and it is also a subscale of **Bar-On**: to become all that I can be.
+- **(D) relationship management** is the trap. It is about others too, and it sounds like a leader''s work. But it is a domain of **Goleman**.
+
+```remember
+Genos, six skills: self-awareness, awareness of others, authenticity, emotional reasoning, self-management, **positive influence**. For leaders, the last = **inspiring performance**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsei-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20338,11 +21149,49 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Goleman''s four domains of EI (with Boyatzis and McKee) are measured mainly by the', 'Goleman''s four domains of EI (with Boyatzis and McKee) are measured mainly by the
-', '**Idea:** Goleman and Boyatzis''s **Emotional and Social Competency Inventory (ESCI)** is a 360-degree tool with 12 competencies.
+', '**Answer: (B) ESCI, a 360-degree tool.**
+
+### The idea, as a story
+Ask a manager: *Do you listen to your staff?* He will say: *Of course!* Ask his staff, and they may laugh. So for Goleman''s kind of EI, **how you work with people**, a self-test is weak. You must ask the people **around** him.
+
+Stand the man in the middle and draw a circle round him: his boss above, his staff below, his colleagues at the sides, and he himself. All of them give marks. A full circle has **360 degrees**. So it is a **360-degree** tool.
+
+Goleman made it with **Richard Boyatzis**: the **Emotional and Social Competency Inventory**, **ESCI**. It has 12 competencies (skills you can see at work) under his four domains.
+
+### This question
+Goleman''s four domains → **ESCI**. Option **(B)**.
+
+### Why not the others
+- **(A) MSCEIT** is an exam with right answers, for the **ability** model.
+- **(C) TEIQue** is a self-report, for the **trait** model.
+- **(D) Thematic Apperception Test (TAT)** shows a picture, and you tell a story about it. It is a personality test, not one of EI.
+
+```remember
+**360 degrees = everybody around you gives marks.** Goleman + Boyatzis = **ESCI**. The letter **C** is for *Competency*, his favourite word.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Goleman''s four domains of EI (with Boyatzis and McKee) are measured mainly by the'), stem_md = 'Goleman''s four domains of EI (with Boyatzis and McKee) are measured mainly by the
-', solution_md = '**Idea:** Goleman and Boyatzis''s **Emotional and Social Competency Inventory (ESCI)** is a 360-degree tool with 12 competencies.
+', solution_md = '**Answer: (B) ESCI, a 360-degree tool.**
+
+### The idea, as a story
+Ask a manager: *Do you listen to your staff?* He will say: *Of course!* Ask his staff, and they may laugh. So for Goleman''s kind of EI, **how you work with people**, a self-test is weak. You must ask the people **around** him.
+
+Stand the man in the middle and draw a circle round him: his boss above, his staff below, his colleagues at the sides, and he himself. All of them give marks. A full circle has **360 degrees**. So it is a **360-degree** tool.
+
+Goleman made it with **Richard Boyatzis**: the **Emotional and Social Competency Inventory**, **ESCI**. It has 12 competencies (skills you can see at work) under his four domains.
+
+### This question
+Goleman''s four domains → **ESCI**. Option **(B)**.
+
+### Why not the others
+- **(A) MSCEIT** is an exam with right answers, for the **ability** model.
+- **(C) TEIQue** is a self-report, for the **trait** model.
+- **(D) Thematic Apperception Test (TAT)** shows a picture, and you tell a story about it. It is a personality test, not one of EI.
+
+```remember
+**360 degrees = everybody around you gives marks.** Goleman + Boyatzis = **ESCI**. The letter **C** is for *Competency*, his favourite word.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20736,15 +21585,57 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In which year was DSM-5, which merged Asperger''s syndrome into autism spectrum disorder, published?', 'In which year was DSM-5, which merged Asperger''s syndrome into autism spectrum disorder, published?
-', '**Idea:** **DSM-5 (2013)** merged autistic disorder, Asperger''s and PDD-NOS into one **autism spectrum disorder**.
+', '**Answer: (C) 2013.**
 
-**Trap:** 2022 is DSM-5-TR (text revision); 1994 is DSM-IV.
+### The idea, as a story
+Doctors everywhere must mean the same thing by the same name. So American psychiatrists keep one big book of names and signs, the **DSM**. From time to time they rewrite it.
+
+**In the 1994 book (DSM-IV)** the autism family had several names. A child who did not speak was *autistic*. A child who spoke well but had no friends and knew every train timetable had *Asperger''s syndrome*.
+
+**The trouble:** the same child went to three doctors and came back with three different names. The difference was only one of **degree**, as between light blue and dark blue.
+
+**The new idea (DSM-5, 2013):** put them all on one band of colours, a ***spectrum***. One name: **autism spectrum disorder**.
+
+### This question
+DSM-5 = **2013**. Option **(C)**.
+
+### Why not the others
+- **(D) 2022** is the trap. That is **DSM-5-TR**, a *text revision*: the same book with better wording. It is the **latest** edition, but the merging was done already in 2013.
+- **(A) 1994** is DSM-IV, where the names were still separate.
+- **(B) 2000** is the text revision of DSM-IV.
+
+```remember
+**1994** many names → **2013** one spectrum → **2022** text revision (latest). Asked *which book merged*? 2013. Asked *which is the latest*? 2022.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q57 asked for the latest edition.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In which year was DSM-5, which merged Asperger''s syndrome into autism spectrum disorder, published?'), stem_md = 'In which year was DSM-5, which merged Asperger''s syndrome into autism spectrum disorder, published?
-', solution_md = '**Idea:** **DSM-5 (2013)** merged autistic disorder, Asperger''s and PDD-NOS into one **autism spectrum disorder**.
+', solution_md = '**Answer: (C) 2013.**
 
-**Trap:** 2022 is DSM-5-TR (text revision); 1994 is DSM-IV.
+### The idea, as a story
+Doctors everywhere must mean the same thing by the same name. So American psychiatrists keep one big book of names and signs, the **DSM**. From time to time they rewrite it.
+
+**In the 1994 book (DSM-IV)** the autism family had several names. A child who did not speak was *autistic*. A child who spoke well but had no friends and knew every train timetable had *Asperger''s syndrome*.
+
+**The trouble:** the same child went to three doctors and came back with three different names. The difference was only one of **degree**, as between light blue and dark blue.
+
+**The new idea (DSM-5, 2013):** put them all on one band of colours, a ***spectrum***. One name: **autism spectrum disorder**.
+
+### This question
+DSM-5 = **2013**. Option **(C)**.
+
+### Why not the others
+- **(D) 2022** is the trap. That is **DSM-5-TR**, a *text revision*: the same book with better wording. It is the **latest** edition, but the merging was done already in 2013.
+- **(A) 1994** is DSM-IV, where the names were still separate.
+- **(B) 2000** is the text revision of DSM-IV.
+
+```remember
+**1994** many names → **2013** one spectrum → **2022** text revision (latest). Asked *which book merged*? 2013. Asked *which is the latest*? 2022.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q57 asked for the latest edition.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20770,11 +21661,55 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The World Health Organization''s classification that corresponds to the DSM is the', 'The World Health Organization''s classification that corresponds to the DSM is the
-', '**Idea:** The WHO publishes the **ICD** (International Classification of Diseases); the current one is **ICD-11**.
+', '**Answer: (A) ICD-11.**
+
+### The idea, as a story
+The **DSM** is made by the **American Psychiatric Association**. It has only **mental** disorders.
+
+But a hospital in Guwahati also treats malaria, broken bones and diabetes. When it reports to the world how many people were ill, all countries must use the same names. For that the **World Health Organization** keeps its own list of **all** diseases: the **I**nternational **C**lassification of **D**iseases, **ICD**. One chapter of it is on mental disorders. That chapter is the brother of the DSM.
+
+The present edition is the **11th**, in use from 2022. So: **ICD-11**.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+All three are **tests** given to a person, not lists of diseases.
+- **(B) MSCEIT** tests emotional intelligence (ability model).
+- **(C) WAIS** = Wechsler Adult Intelligence Scale. It gives the IQ of a grown-up.
+- **(D) EQ-i** = Bar-On''s test of EQ.
+
+```remember
+**DSM** = America, mental only. **ICD** = WHO, all diseases. Look at the letter **D** in both: *Disorders* and *Diseases*. Tests have *scale, inventory* or *test* in the name.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q37 asked who publishes the DSM.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The World Health Organization''s classification that corresponds to the DSM is the'), stem_md = 'The World Health Organization''s classification that corresponds to the DSM is the
-', solution_md = '**Idea:** The WHO publishes the **ICD** (International Classification of Diseases); the current one is **ICD-11**.
+', solution_md = '**Answer: (A) ICD-11.**
+
+### The idea, as a story
+The **DSM** is made by the **American Psychiatric Association**. It has only **mental** disorders.
+
+But a hospital in Guwahati also treats malaria, broken bones and diabetes. When it reports to the world how many people were ill, all countries must use the same names. For that the **World Health Organization** keeps its own list of **all** diseases: the **I**nternational **C**lassification of **D**iseases, **ICD**. One chapter of it is on mental disorders. That chapter is the brother of the DSM.
+
+The present edition is the **11th**, in use from 2022. So: **ICD-11**.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+All three are **tests** given to a person, not lists of diseases.
+- **(B) MSCEIT** tests emotional intelligence (ability model).
+- **(C) WAIS** = Wechsler Adult Intelligence Scale. It gives the IQ of a grown-up.
+- **(D) EQ-i** = Bar-On''s test of EQ.
+
+```remember
+**DSM** = America, mental only. **ICD** = WHO, all diseases. Look at the letter **D** in both: *Disorders* and *Diseases*. Tests have *scale, inventory* or *test* in the name.
+```
+
+**Asked before (APSC):** AEGCL Paper II 2023 Q37 asked who publishes the DSM.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20800,11 +21735,51 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Repeating words or phrases heard from others, a common sign in autism, is called', 'Repeating words or phrases heard from others, a common sign in autism, is called
-', '**Idea:** **Echolalia**: repeating others'' words, like an echo.
+', '**Answer: (A) echolalia.**
+
+### The idea, as a story
+Stand before a hill and shout *Hello!* The hill answers *Hello!* It has not understood you. It only gives your word back. That is an **echo**.
+
+A mother asks her little son: *Do you want water?* He answers: *Do you want water?* He may really be thirsty. But he gives her words back, like the hill. This is common in autism, and its name has the echo inside: ***echo* + *lalia*** (Greek: talk) = **echolalia**.
+
+For many such children it is not without sense. It can be their way to say *yes*, or to calm themselves.
+
+### This question
+Repeating words heard from others → **echolalia**. Option **(A)**.
+
+### Why not the others
+Open each word, and it tells you what it is.
+- **(B) alexithymia**: *a* (no) + *lexi* (word) + *thymia* (feeling) = **no words for feelings**. The person cannot say what he feels. It also begins with speech, so it is the trap.
+- **(C) dissociation**: *dis-* = apart. The mind goes away from what is happening, often after a shock.
+- **(D) catharsis**: *cleaning*. You cry it out and feel lighter.
+
+```remember
+**Echo**lalia = echo of others'' words. A**lexi**thymia = no **lex** (word) for feelings. Other signs of autism: lining up toys, flapping the hands, wanting the same routine each day.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Repeating words or phrases heard from others, a common sign in autism, is called'), stem_md = 'Repeating words or phrases heard from others, a common sign in autism, is called
-', solution_md = '**Idea:** **Echolalia**: repeating others'' words, like an echo.
+', solution_md = '**Answer: (A) echolalia.**
+
+### The idea, as a story
+Stand before a hill and shout *Hello!* The hill answers *Hello!* It has not understood you. It only gives your word back. That is an **echo**.
+
+A mother asks her little son: *Do you want water?* He answers: *Do you want water?* He may really be thirsty. But he gives her words back, like the hill. This is common in autism, and its name has the echo inside: ***echo* + *lalia*** (Greek: talk) = **echolalia**.
+
+For many such children it is not without sense. It can be their way to say *yes*, or to calm themselves.
+
+### This question
+Repeating words heard from others → **echolalia**. Option **(A)**.
+
+### Why not the others
+Open each word, and it tells you what it is.
+- **(B) alexithymia**: *a* (no) + *lexi* (word) + *thymia* (feeling) = **no words for feelings**. The person cannot say what he feels. It also begins with speech, so it is the trap.
+- **(C) dissociation**: *dis-* = apart. The mind goes away from what is happening, often after a shock.
+- **(D) catharsis**: *cleaning*. You cry it out and feel lighter.
+
+```remember
+**Echo**lalia = echo of others'' words. A**lexi**thymia = no **lex** (word) for feelings. Other signs of autism: lining up toys, flapping the hands, wanting the same routine each day.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20830,11 +21805,61 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Paranoid, schizoid and schizotypal personality disorders belong to', 'Paranoid, schizoid and schizotypal personality disorders belong to
-', '**Idea:** These three form **Cluster A**, described as odd and eccentric.
+', '**Answer: (A) Cluster A (odd, eccentric).**
+
+### The idea
+There are ten personality disorders in the DSM. The book puts them into three groups, by **how the person looks to others**. Think of three guests at a wedding.
+
+- **Guest A** sits far away in a corner. He is sure that the food is poisoned. People say: *strange man*. → **odd, eccentric**
+- **Guest B** cries, shouts, dances on the table. All eyes are on him. → **dramatic, erratic**
+- **Guest C** stands at the gate and is afraid to come in. *What if they laugh at me?* → **anxious, fearful**
+
+![The three clusters of personality disorders](fig:sol-gsei-p-042)
+
+### This question, step by step
+1. **Paranoid**: distrusts everybody. **Schizoid**: wants to be alone, shows little feeling. **Schizotypal**: strange beliefs and ways.
+2. All three are guest A.
+3. **Cluster A**. Option **(A)**.
+
+### Why not the others
+- **(B)** has antisocial, borderline, histrionic, narcissistic.
+- **(C)** has avoidant, dependent, obsessive-compulsive. Schizoid people also stay away from others, so (C) may tempt. But they stay away because they **do not care** for company, not from fear.
+- **(D)** is another chapter: autism, ADHD, intellectual disability. These begin in early childhood.
+
+```remember
+A, B, C = **weird, wild, worried**. The *para-* and *schizo-* words are all in **A**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q63 asked about Cluster C.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Paranoid, schizoid and schizotypal personality disorders belong to'), stem_md = 'Paranoid, schizoid and schizotypal personality disorders belong to
-', solution_md = '**Idea:** These three form **Cluster A**, described as odd and eccentric.
+', solution_md = '**Answer: (A) Cluster A (odd, eccentric).**
+
+### The idea
+There are ten personality disorders in the DSM. The book puts them into three groups, by **how the person looks to others**. Think of three guests at a wedding.
+
+- **Guest A** sits far away in a corner. He is sure that the food is poisoned. People say: *strange man*. → **odd, eccentric**
+- **Guest B** cries, shouts, dances on the table. All eyes are on him. → **dramatic, erratic**
+- **Guest C** stands at the gate and is afraid to come in. *What if they laugh at me?* → **anxious, fearful**
+
+![The three clusters of personality disorders](fig:sol-gsei-p-042)
+
+### This question, step by step
+1. **Paranoid**: distrusts everybody. **Schizoid**: wants to be alone, shows little feeling. **Schizotypal**: strange beliefs and ways.
+2. All three are guest A.
+3. **Cluster A**. Option **(A)**.
+
+### Why not the others
+- **(B)** has antisocial, borderline, histrionic, narcissistic.
+- **(C)** has avoidant, dependent, obsessive-compulsive. Schizoid people also stay away from others, so (C) may tempt. But they stay away because they **do not care** for company, not from fear.
+- **(D)** is another chapter: autism, ADHD, intellectual disability. These begin in early childhood.
+
+```remember
+A, B, C = **weird, wild, worried**. The *para-* and *schizo-* words are all in **A**.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q63 asked about Cluster C.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20845,6 +21870,32 @@ Only **(A)** has all four.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Cluster C (anxious, fearful)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'neurodevelopmental disorders', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsei-p-042', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 292">
+<rect x="30" y="20" width="220" height="230" rx="10" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="140.0" y="46.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="600">CLUSTER A</text>
+<text x="140.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">odd, eccentric</text>
+<line x1="50.0" y1="86.0" x2="230.0" y2="86.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="140.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">paranoid</text>
+<text x="140.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">schizoid</text>
+<text x="140.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">schizotypal</text>
+<rect x="290" y="20" width="220" height="230" rx="10" stroke="#e5484d" fill="#e5484d" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="400.0" y="46.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="600">CLUSTER B</text>
+<text x="400.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dramatic, emotional, erratic</text>
+<line x1="310.0" y1="86.0" x2="490.0" y2="86.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="400.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">antisocial</text>
+<text x="400.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">borderline</text>
+<text x="400.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">histrionic</text>
+<text x="400.0" y="202.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">narcissistic</text>
+<rect x="550" y="20" width="220" height="230" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
+<text x="660.0" y="46.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">CLUSTER C</text>
+<text x="660.0" y="70.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">anxious, fearful</text>
+<line x1="570.0" y1="86.0" x2="750.0" y2="86.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="660.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">avoidant</text>
+<text x="660.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dependent</text>
+<text x="660.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">obsessive-compulsive</text>
+<text x="400.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Not personality disorders: schizophrenia (psychotic), bipolar (mood), OCD, dissociative identity disorder</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-ei-disorders');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -20860,11 +21911,49 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Someone who avoids people for fear of criticism and rejection, and feels inadequate, most likely shows', 'Someone who avoids people for fear of criticism and rejection, and feels inadequate, most likely shows
-', '**Idea:** **Avoidant** personality disorder (Cluster C): avoids contact for fear of criticism; feels inadequate.
+', '**Answer: (B) avoidant personality disorder.**
+
+### The idea, as a story
+Bina is asked to the office picnic. She **wants** to go. All night she thinks: *I will say something foolish. They will laugh. I am not as good as they are.* In the morning she says that she is ill. It has been like this since school, with every invitation.
+
+She **avoids** people, not because she does not like them, but because she **fears** that they will not like her. So the name: **avoidant**.
+
+### This question, step by step
+1. *avoids people*: this could be schizoid or avoidant.
+2. *for **fear of criticism** and rejection, feels **inadequate*** (not good enough): that is fear. **Avoidant**, Cluster C.
+3. Option **(B)**.
+
+### Why not the others
+- **(C) antisocial** is the big trap. In daily talk we say *he is antisocial* for a man who does not come to parties. In medicine it means something quite different: a person who **harms others and their rights, lies, and feels no guilt**.
+- **(A) histrionic** wants everybody to look at him.
+- **(D) narcissistic** thinks he is greater than all others. Bina thinks she is less.
+
+```remember
+**Avoidant**: *I want to come, but I fear you.* **Schizoid**: *I do not need you.* **Antisocial**: *I do not care if I hurt you.*
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Someone who avoids people for fear of criticism and rejection, and feels inadequate, most likely shows'), stem_md = 'Someone who avoids people for fear of criticism and rejection, and feels inadequate, most likely shows
-', solution_md = '**Idea:** **Avoidant** personality disorder (Cluster C): avoids contact for fear of criticism; feels inadequate.
+', solution_md = '**Answer: (B) avoidant personality disorder.**
+
+### The idea, as a story
+Bina is asked to the office picnic. She **wants** to go. All night she thinks: *I will say something foolish. They will laugh. I am not as good as they are.* In the morning she says that she is ill. It has been like this since school, with every invitation.
+
+She **avoids** people, not because she does not like them, but because she **fears** that they will not like her. So the name: **avoidant**.
+
+### This question, step by step
+1. *avoids people*: this could be schizoid or avoidant.
+2. *for **fear of criticism** and rejection, feels **inadequate*** (not good enough): that is fear. **Avoidant**, Cluster C.
+3. Option **(B)**.
+
+### Why not the others
+- **(C) antisocial** is the big trap. In daily talk we say *he is antisocial* for a man who does not come to parties. In medicine it means something quite different: a person who **harms others and their rights, lies, and feels no guilt**.
+- **(A) histrionic** wants everybody to look at him.
+- **(D) narcissistic** thinks he is greater than all others. Bina thinks she is less.
+
+```remember
+**Avoidant**: *I want to come, but I fear you.* **Schizoid**: *I do not need you.* **Antisocial**: *I do not care if I hurt you.*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20890,15 +21979,67 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Hallucinations and delusions with loss of contact with reality are features of', 'Hallucinations and delusions with loss of contact with reality are features of
-', '**Idea:** **Schizophrenia** is a **psychotic** disorder, not a personality disorder.
+', '**Answer: (B) schizophrenia.**
 
-**Trap:** Schizoid personality disorder means detachment, not psychosis.
+### The idea
+There are two different kinds of trouble.
+
+- In a **personality disorder** the man lives in the **same world** as you. Only his way of dealing with people is stiff and difficult.
+- In a **psychotic** disorder he loses **contact with reality**. He is in another world.
+
+Two signs show the second kind:
+- **hallucination** = he **senses** what is not there. He hears a voice in an empty room.
+- **delusion** = he **believes** what is not true, and no proof can shake him. *The radio is speaking about me.*
+
+The best known psychotic illness is **schizophrenia**. It can be treated with medicine.
+
+### This question
+Both signs, and the loss of reality → **schizophrenia**. Option **(B)**.
+
+### Why not the others
+- **(A) schizoid personality disorder** is the trap, because the names are nearly the same. But the schizoid person is only cold and alone. He hears no voices.
+- **(C) obsessive-compulsive personality disorder**: all must be perfect and in order.
+- **(D) dependent personality disorder**: cannot decide anything alone.
+
+All the three are personality disorders. Only (B) is not.
+
+```remember
+Hallucination = false **sense** (hear, see). Delusion = false **belief**. Both = **psychosis**. Schizo**phrenia** = psychotic. Schizo**id**, schizo**typal** = personality.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q59 used the same point.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Hallucinations and delusions with loss of contact with reality are features of'), stem_md = 'Hallucinations and delusions with loss of contact with reality are features of
-', solution_md = '**Idea:** **Schizophrenia** is a **psychotic** disorder, not a personality disorder.
+', solution_md = '**Answer: (B) schizophrenia.**
 
-**Trap:** Schizoid personality disorder means detachment, not psychosis.
+### The idea
+There are two different kinds of trouble.
+
+- In a **personality disorder** the man lives in the **same world** as you. Only his way of dealing with people is stiff and difficult.
+- In a **psychotic** disorder he loses **contact with reality**. He is in another world.
+
+Two signs show the second kind:
+- **hallucination** = he **senses** what is not there. He hears a voice in an empty room.
+- **delusion** = he **believes** what is not true, and no proof can shake him. *The radio is speaking about me.*
+
+The best known psychotic illness is **schizophrenia**. It can be treated with medicine.
+
+### This question
+Both signs, and the loss of reality → **schizophrenia**. Option **(B)**.
+
+### Why not the others
+- **(A) schizoid personality disorder** is the trap, because the names are nearly the same. But the schizoid person is only cold and alone. He hears no voices.
+- **(C) obsessive-compulsive personality disorder**: all must be perfect and in order.
+- **(D) dependent personality disorder**: cannot decide anything alone.
+
+All the three are personality disorders. Only (B) is not.
+
+```remember
+Hallucination = false **sense** (hear, see). Delusion = false **belief**. Both = **psychosis**. Schizo**phrenia** = psychotic. Schizo**id**, schizo**typal** = personality.
+```
+
+**Asked before (APSC):** APGCL Paper II 2023 Q59 used the same point.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20924,11 +22065,59 @@ Only **(A)** has all four.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Under DSM-5, autism spectrum disorder is rated by the level of support needed. How many levels are there?', 'Under DSM-5, autism spectrum disorder is rated by the level of support needed. How many levels are there?
-', '**Idea:** Three levels: 1 requiring support, 2 substantial support, 3 very substantial support.
+', '**Answer: (B) Three.**
+
+### The idea
+After 2013 everybody on the spectrum has the same name, autism spectrum disorder. But one of them is an engineer who only finds parties hard, and another needs help to eat and dress. One name for both is not enough for a school or a doctor. They must know: ***how much help does this person need?***
+
+So DSM-5 adds a level.
+
+| Level | Help needed | A picture |
+|---|---|---|
+| **1** | **support** | speaks well, but finds friendship and change hard |
+| **2** | **substantial** support | short sentences; clear trouble even with help |
+| **3** | **very substantial** support | very little speech; help needed all day |
+
+### This question
+Levels 1, 2, 3 = **three**. Option **(B)**.
+
+### Mind the direction
+Level 3 is **not** the "best" one. The number goes up with the **need for help**.
+
+### Why the other numbers tempt
+*Four* is the number of levels once used for intellectual disability: mild, moderate, severe, profound. Two and five are only guesses.
+
+```remember
+Autism, DSM-5: **3 levels** = support, substantial, very substantial. More number = more help. And two core features: trouble in **social communication**, and **repeated** behaviour.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under DSM-5, autism spectrum disorder is rated by the level of support needed. How many levels are there?'), stem_md = 'Under DSM-5, autism spectrum disorder is rated by the level of support needed. How many levels are there?
-', solution_md = '**Idea:** Three levels: 1 requiring support, 2 substantial support, 3 very substantial support.
+', solution_md = '**Answer: (B) Three.**
+
+### The idea
+After 2013 everybody on the spectrum has the same name, autism spectrum disorder. But one of them is an engineer who only finds parties hard, and another needs help to eat and dress. One name for both is not enough for a school or a doctor. They must know: ***how much help does this person need?***
+
+So DSM-5 adds a level.
+
+| Level | Help needed | A picture |
+|---|---|---|
+| **1** | **support** | speaks well, but finds friendship and change hard |
+| **2** | **substantial** support | short sentences; clear trouble even with help |
+| **3** | **very substantial** support | very little speech; help needed all day |
+
+### This question
+Levels 1, 2, 3 = **three**. Option **(B)**.
+
+### Mind the direction
+Level 3 is **not** the "best" one. The number goes up with the **need for help**.
+
+### Why the other numbers tempt
+*Four* is the number of levels once used for intellectual disability: mild, moderate, severe, profound. Two and five are only guesses.
+
+```remember
+Autism, DSM-5: **3 levels** = support, substantial, very substantial. More number = more help. And two core features: trouble in **social communication**, and **repeated** behaviour.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28008,15 +29197,53 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct verb: The quality of the mangoes not good this year.', 'Choose the correct verb: The quality of the mangoes ___ not good this year.
-', '**Idea:** The real subject is *quality* (singular). *of the mangoes* is a phrase in between and does not change the verb.
+', '**Answer: (C) is.**
 
-**Trap:** *mangoes* is next to the blank, so *are* looks right.
+### The idea
+The verb obeys its **subject**, and not the word that happens to stand next to it. Between the two, the examiner likes to put a small crowd of words to hide the real master.
+
+A trick: put your finger on every phrase that begins with *of, in, with, for*, and cover it. What is left is the subject.
+
+### This question, step by step
+1. *The quality (of the mangoes) ___ not good.*
+2. Cover *of the mangoes*. We have: *The **quality** ___ not good.*
+3. *Quality* is one thing, singular. So ***is***. Option **(C)**.
+
+### Why not the others
+- **(A) are** is the trap. *Mangoes* is plural and stands just before the blank, so *mangoes are* sounds right to the ear. But are the **mangoes** the subject? No, we are talking about their **quality**.
+- **(B) were** is plural too. And *this year* speaks of now.
+- **(D) have been** is plural again.
+
+See it: three options are plural and one is singular. The moment you know that the subject is singular, the question is over.
+
+```remember
+Cover the *of* phrase: *The **list** (of items) **is** ready. The **colour** of her eyes **is** brown. **One** of the boys **is** absent.*
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct verb: The quality of the mangoes not good this year.'), stem_md = 'Choose the correct verb: The quality of the mangoes ___ not good this year.
-', solution_md = '**Idea:** The real subject is *quality* (singular). *of the mangoes* is a phrase in between and does not change the verb.
+', solution_md = '**Answer: (C) is.**
 
-**Trap:** *mangoes* is next to the blank, so *are* looks right.
+### The idea
+The verb obeys its **subject**, and not the word that happens to stand next to it. Between the two, the examiner likes to put a small crowd of words to hide the real master.
+
+A trick: put your finger on every phrase that begins with *of, in, with, for*, and cover it. What is left is the subject.
+
+### This question, step by step
+1. *The quality (of the mangoes) ___ not good.*
+2. Cover *of the mangoes*. We have: *The **quality** ___ not good.*
+3. *Quality* is one thing, singular. So ***is***. Option **(C)**.
+
+### Why not the others
+- **(A) are** is the trap. *Mangoes* is plural and stands just before the blank, so *mangoes are* sounds right to the ear. But are the **mangoes** the subject? No, we are talking about their **quality**.
+- **(B) were** is plural too. And *this year* speaks of now.
+- **(D) have been** is plural again.
+
+See it: three options are plural and one is singular. The moment you know that the subject is singular, the question is over.
+
+```remember
+Cover the *of* phrase: *The **list** (of items) **is** ready. The **colour** of her eyes **is** brown. **One** of the boys **is** absent.*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28042,15 +29269,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct verb: The captain, along with his players, been invited to the function.', 'Choose the correct verb: The captain, along with his players, ___ been invited to the function.
-', '**Idea:** *along with, as well as, with, together with* do not join subjects; the verb follows the first subject, *the captain* (singular).
+', '**Answer: (B) has.**
 
-**Trap:** Reading it as *captain and players*.
+### The idea
+There is only one word that truly **adds** two subjects: ***and***. *The captain **and** the players **have** been invited.*
+
+Phrases like *along with, together with, as well as, with, besides* do not add. They bring the second party like a guest at the side. Think of brackets:
+
+*The captain (along with his players) ___ been invited.*
+
+What is in brackets does not touch the verb.
+
+### This question, step by step
+1. Take out the bracket: *The captain ___ been invited.*
+2. *Captain* = one man. *been* needs *has / have*. Singular: ***has***.
+3. Option **(B)**.
+
+### Why not the others
+- **(A) have** is the trap. In real life many people are invited, so the mind wants a plural. But grammar looks only at the subject outside the bracket.
+- **(C) are been** and **(D) were been** are not possible at all: after *are / were* we never have *been*.
+
+```remember
+**and** = plus → plural. **along with, as well as, together with, with, besides** = brackets → the verb looks at the **first** subject only.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct verb: The captain, along with his players, been invited to the function.'), stem_md = 'Choose the correct verb: The captain, along with his players, ___ been invited to the function.
-', solution_md = '**Idea:** *along with, as well as, with, together with* do not join subjects; the verb follows the first subject, *the captain* (singular).
+', solution_md = '**Answer: (B) has.**
 
-**Trap:** Reading it as *captain and players*.
+### The idea
+There is only one word that truly **adds** two subjects: ***and***. *The captain **and** the players **have** been invited.*
+
+Phrases like *along with, together with, as well as, with, besides* do not add. They bring the second party like a guest at the side. Think of brackets:
+
+*The captain (along with his players) ___ been invited.*
+
+What is in brackets does not touch the verb.
+
+### This question, step by step
+1. Take out the bracket: *The captain ___ been invited.*
+2. *Captain* = one man. *been* needs *has / have*. Singular: ***has***.
+3. Option **(B)**.
+
+### Why not the others
+- **(A) have** is the trap. In real life many people are invited, so the mind wants a plural. But grammar looks only at the subject outside the bracket.
+- **(C) are been** and **(D) were been** are not possible at all: after *are / were* we never have *been*.
+
+```remember
+**and** = plus → plural. **along with, as well as, together with, with, besides** = brackets → the verb looks at the **first** subject only.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28076,11 +29343,49 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct verb: Either the manager or his assistants responsible for the loss.', 'Choose the correct verb: Either the manager or his assistants ___ responsible for the loss.
-', '**Idea:** With *either … or* the verb agrees with the **nearer** subject: *assistants* (plural).
+', '**Answer: (C) are.**
+
+### The idea
+With ***either ... or***, only **one** side is guilty, but we do not know which. So which one shall the verb obey? English found a simple way: the verb listens to the one that stands **nearer** to it. It is like a crowded bus: you hear the man next to you.
+
+### This question, step by step
+1. Two sides: *the manager* (one) and *his assistants* (many).
+2. Nearer to the blank: ***his assistants***, plural.
+3. ***are***. Option **(C)**.
+
+### Turn it round and see
+*Either his assistants or the **manager is** responsible.* Now the manager is nearer, so *is*. The same people, another verb. This shows that only the **place** matters.
+
+### Why not the others
+- **(A) is** is the trap, for the one who thinks: *either* means one, so singular. That is right only when both sides are singular: *Either Ram or Shyam **is** responsible.*
+- **(B) was** and **(D) has been** are singular too.
+
+```remember
+**either ... or, neither ... nor, not only ... but also**: the verb agrees with the **nearer** subject. But *either **of** them **is*** and *neither **of** them **is***: always singular.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct verb: Either the manager or his assistants responsible for the loss.'), stem_md = 'Choose the correct verb: Either the manager or his assistants ___ responsible for the loss.
-', solution_md = '**Idea:** With *either … or* the verb agrees with the **nearer** subject: *assistants* (plural).
+', solution_md = '**Answer: (C) are.**
+
+### The idea
+With ***either ... or***, only **one** side is guilty, but we do not know which. So which one shall the verb obey? English found a simple way: the verb listens to the one that stands **nearer** to it. It is like a crowded bus: you hear the man next to you.
+
+### This question, step by step
+1. Two sides: *the manager* (one) and *his assistants* (many).
+2. Nearer to the blank: ***his assistants***, plural.
+3. ***are***. Option **(C)**.
+
+### Turn it round and see
+*Either his assistants or the **manager is** responsible.* Now the manager is nearer, so *is*. The same people, another verb. This shows that only the **place** matters.
+
+### Why not the others
+- **(A) is** is the trap, for the one who thinks: *either* means one, so singular. That is right only when both sides are singular: *Either Ram or Shyam **is** responsible.*
+- **(B) was** and **(D) has been** are singular too.
+
+```remember
+**either ... or, neither ... nor, not only ... but also**: the verb agrees with the **nearer** subject. But *either **of** them **is*** and *neither **of** them **is***: always singular.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28106,11 +29411,53 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct verb: A number of students absent today.', 'Choose the correct verb: A number of students ___ absent today.
-', '**Idea:** *A number of* = many, so it takes a plural verb. (*The number of students **is** forty* is singular.)
+', '**Answer: (B) are.**
+
+### The idea
+Two phrases differ by one small word:
+
+- ***A** number of students* = **many** students. The talk is about the students. Plural.
+- ***The** number of students* = one **figure**, like 40. The talk is about the figure. Singular.
+
+### This question, step by step
+1. The sentence begins with ***A** number of*.
+2. Put *many* in its place: *Many students ___ absent today.*
+3. ***are***. Option **(B)**.
+
+### But we covered the "of" phrase before!
+In *the quality of the mangoes* we cover *of the mangoes*, and *quality* is left. If you do that here, *number* is left, and you will choose *is*. That is the trap. *A number of* is not a real noun here. It is one ready-made word that means *many*. *A lot of* works in the same way: *A lot of students **are** absent.*
+
+### Why not the others
+**(A) is**, **(C) was**, **(D) has been**: all are singular.
+
+```remember
+**A number of** = many → **are**. **The number of** = a figure → **is**: *The number of absent students **is** twelve.* Test: can I say *many*?
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct verb: A number of students absent today.'), stem_md = 'Choose the correct verb: A number of students ___ absent today.
-', solution_md = '**Idea:** *A number of* = many, so it takes a plural verb. (*The number of students **is** forty* is singular.)
+', solution_md = '**Answer: (B) are.**
+
+### The idea
+Two phrases differ by one small word:
+
+- ***A** number of students* = **many** students. The talk is about the students. Plural.
+- ***The** number of students* = one **figure**, like 40. The talk is about the figure. Singular.
+
+### This question, step by step
+1. The sentence begins with ***A** number of*.
+2. Put *many* in its place: *Many students ___ absent today.*
+3. ***are***. Option **(B)**.
+
+### But we covered the "of" phrase before!
+In *the quality of the mangoes* we cover *of the mangoes*, and *quality* is left. If you do that here, *number* is left, and you will choose *is*. That is the trap. *A number of* is not a real noun here. It is one ready-made word that means *many*. *A lot of* works in the same way: *A lot of students **are** absent.*
+
+### Why not the others
+**(A) is**, **(C) was**, **(D) has been**: all are singular.
+
+```remember
+**A number of** = many → **are**. **The number of** = a figure → **is**: *The number of absent students **is** twelve.* Test: can I say *many*?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28170,11 +29517,49 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct verb: The news of his victory spread quickly.', 'Choose the correct verb: The news of his victory ___ spread quickly.
-', '**Idea:** *News* looks plural but is an uncountable, singular noun.
+', '**Answer: (C) has.**
+
+### The idea
+Some words wear the plural dress, the *-s*, but they are **one** person inside. *News* is the best known. Once it meant *new things*. Today it is a mass, like water or information. You cannot say *one news, two news*. So the verb is **singular**.
+
+### This question, step by step
+1. Subject: *The news* (*of his victory* is only the cover).
+2. *News* → singular.
+3. *spread* here is the third form (spread, spread, **spread**), so we need *has*: *The news **has** spread quickly.* Option **(C)**.
+
+### Why not the others
+- **(A) have** is the trap for the eye that sees the *-s*.
+- **(B) were** and **(D) are** are plural too. And *are spread* would mean that somebody lays the news on a table.
+
+### Its family
+*Mathematics **is** easy. Physics **is** a subject. Measles **is** a disease. Politics **is** a game. The United States **is** a country.*
+
+```remember
+*-s* in dress, **one** in heart: **news, mathematics, physics, economics, politics, measles, billiards** → **is / has**. To count it, say *a **piece of** news*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct verb: The news of his victory spread quickly.'), stem_md = 'Choose the correct verb: The news of his victory ___ spread quickly.
-', solution_md = '**Idea:** *News* looks plural but is an uncountable, singular noun.
+', solution_md = '**Answer: (C) has.**
+
+### The idea
+Some words wear the plural dress, the *-s*, but they are **one** person inside. *News* is the best known. Once it meant *new things*. Today it is a mass, like water or information. You cannot say *one news, two news*. So the verb is **singular**.
+
+### This question, step by step
+1. Subject: *The news* (*of his victory* is only the cover).
+2. *News* → singular.
+3. *spread* here is the third form (spread, spread, **spread**), so we need *has*: *The news **has** spread quickly.* Option **(C)**.
+
+### Why not the others
+- **(A) have** is the trap for the eye that sees the *-s*.
+- **(B) were** and **(D) are** are plural too. And *are spread* would mean that somebody lays the news on a table.
+
+### Its family
+*Mathematics **is** easy. Physics **is** a subject. Measles **is** a disease. Politics **is** a game. The United States **is** a country.*
+
+```remember
+*-s* in dress, **one** in heart: **news, mathematics, physics, economics, politics, measles, billiards** → **is / has**. To count it, say *a **piece of** news*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28200,15 +29585,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: I have seen (A) / this film (B) / last Sunday (C) / No error (D).', 'Find the part with the error: I have seen (A) / this film (B) / last Sunday (C) / No error (D).
-', '**Idea:** *last Sunday* is a finished past time, so the simple past is needed: *I saw this film last Sunday*. The present perfect never takes a finished time.
+', '**Answer: (A) I have seen.**
 
-**Trap:** Marking (C) because the time word looks odd.
+### The idea
+*I have seen this film* and *I saw this film* are both about the past. What is the difference?
+
+- **Present perfect** (*have seen*) is a bridge from the past **to now**. When it happened is not told. The point is: now I know the film.
+- **Simple past** (*saw*) is a closed room. The time is **over**, and often we name it: *yesterday, last Sunday, in 2019*.
+
+So when a finished time is **named**, the bridge breaks. We must use the simple past.
+
+### This question, step by step
+1. Time word: ***last Sunday***. It is finished.
+2. So *I **saw** this film last Sunday.*
+3. The error is in *I have seen*, part **(A)**.
+
+### Why not the others
+- **(C) last Sunday** is the trap: you feel that something is wrong with the time, and you mark the time. But the phrase itself is good English. The **verb** does not match it, and the verb stands in (A).
+- **(B)** is correct.
+- **(D)** is chosen by those who speak like this every day, as very many of us do.
+
+```remember
+**Finished time named → simple past**: *yesterday, last week, ago, in 2020*. **No time, or time still open → have + V3**: *already, ever, never, just, since, so far, this week*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: I have seen (A) / this film (B) / last Sunday (C) / No error (D).'), stem_md = 'Find the part with the error: I have seen (A) / this film (B) / last Sunday (C) / No error (D).
-', solution_md = '**Idea:** *last Sunday* is a finished past time, so the simple past is needed: *I saw this film last Sunday*. The present perfect never takes a finished time.
+', solution_md = '**Answer: (A) I have seen.**
 
-**Trap:** Marking (C) because the time word looks odd.
+### The idea
+*I have seen this film* and *I saw this film* are both about the past. What is the difference?
+
+- **Present perfect** (*have seen*) is a bridge from the past **to now**. When it happened is not told. The point is: now I know the film.
+- **Simple past** (*saw*) is a closed room. The time is **over**, and often we name it: *yesterday, last Sunday, in 2019*.
+
+So when a finished time is **named**, the bridge breaks. We must use the simple past.
+
+### This question, step by step
+1. Time word: ***last Sunday***. It is finished.
+2. So *I **saw** this film last Sunday.*
+3. The error is in *I have seen*, part **(A)**.
+
+### Why not the others
+- **(C) last Sunday** is the trap: you feel that something is wrong with the time, and you mark the time. But the phrase itself is good English. The **verb** does not match it, and the verb stands in (A).
+- **(B)** is correct.
+- **(D)** is chosen by those who speak like this every day, as very many of us do.
+
+```remember
+**Finished time named → simple past**: *yesterday, last week, ago, in 2020*. **No time, or time still open → have + V3**: *already, ever, never, just, since, so far, this week*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28234,11 +29659,47 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: When I reached the station, the train .', 'Complete the sentence: When I reached the station, the train ___.
-', '**Idea:** Of two past actions, the earlier one takes the **past perfect**: the train left first, then I reached.
+', '**Answer: (C) had already left.**
+
+### The idea
+Two things happened in the past. How do we tell which came **first**? English gives the older one a special coat: ***had* + third form**. This is the **past perfect**. It is the *past of the past*.
+
+### This question, step by step
+1. Draw the time line: *train left* ← *I reached* ← now.
+2. The train left **first**. *Already* confirms it.
+3. The older action takes *had*: *the train **had already left***. The later one stays simple: *I **reached***.
+4. Option **(C)**.
+
+### Why not the others
+- **(B) has already left** is the trap. *Has* is a bridge to **now**, but the whole story is in the past (*reached*). When you stand on the platform and phone a friend, you say *The train **has** left*. When you tell the story next day, it becomes *had left*.
+- **(A) already left** does not show clearly which came first.
+- **(D) was already leaving** means it was just moving out. Then perhaps you could still jump on!
+
+```remember
+Two past actions: **the older one = had + V3**, the later one = simple past. *The patient **had died** before the doctor **came**.*
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: When I reached the station, the train .'), stem_md = 'Complete the sentence: When I reached the station, the train ___.
-', solution_md = '**Idea:** Of two past actions, the earlier one takes the **past perfect**: the train left first, then I reached.
+', solution_md = '**Answer: (C) had already left.**
+
+### The idea
+Two things happened in the past. How do we tell which came **first**? English gives the older one a special coat: ***had* + third form**. This is the **past perfect**. It is the *past of the past*.
+
+### This question, step by step
+1. Draw the time line: *train left* ← *I reached* ← now.
+2. The train left **first**. *Already* confirms it.
+3. The older action takes *had*: *the train **had already left***. The later one stays simple: *I **reached***.
+4. Option **(C)**.
+
+### Why not the others
+- **(B) has already left** is the trap. *Has* is a bridge to **now**, but the whole story is in the past (*reached*). When you stand on the platform and phone a friend, you say *The train **has** left*. When you tell the story next day, it becomes *had left*.
+- **(A) already left** does not show clearly which came first.
+- **(D) was already leaving** means it was just moving out. Then perhaps you could still jump on!
+
+```remember
+Two past actions: **the older one = had + V3**, the later one = simple past. *The patient **had died** before the doctor **came**.*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28264,11 +29725,51 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: She has been living in Guwahati 2019.', 'Complete the sentence: She has been living in Guwahati ___ 2019.
-', '**Idea:** *since* + a point of time (2019); *for* + a length of time (seven years).
+', '**Answer: (B) since.**
+
+### The idea
+*Since* and *for* answer two different questions.
+
+- **since** → *from **when**?* It needs a **starting point**: *since 2019, since Monday, since morning, since my childhood*. It is the nail in the wall.
+- **for** → ***how long**?* It needs a **length**: *for seven years, for two hours, for a long time*. It is the rope.
+
+### This question, step by step
+1. *has been living* tells: it started in the past and goes on.
+2. *2019* is a **point**, not a length.
+3. ***since** 2019*. Option **(B)**.
+
+### Why not the others
+- **(A) for 2019** would mean *for two thousand and nineteen years*!
+- **(C) from** is the trap, because in our languages one word does both (*2019 pora / se*). In English *from* gives a start too, but it wants an **end**: *from 2019 **to** 2023*, or a plain fact: *from Monday the office opens at 9*. It does not go with *has been living*.
+- **(D) by 2019** = not later than 2019.
+
+```remember
+**since + point** (the nail). **for + length** (the rope). *Since 2019 = for seven years.* The verb with both: **has / have been + -ing**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: She has been living in Guwahati 2019.'), stem_md = 'Complete the sentence: She has been living in Guwahati ___ 2019.
-', solution_md = '**Idea:** *since* + a point of time (2019); *for* + a length of time (seven years).
+', solution_md = '**Answer: (B) since.**
+
+### The idea
+*Since* and *for* answer two different questions.
+
+- **since** → *from **when**?* It needs a **starting point**: *since 2019, since Monday, since morning, since my childhood*. It is the nail in the wall.
+- **for** → ***how long**?* It needs a **length**: *for seven years, for two hours, for a long time*. It is the rope.
+
+### This question, step by step
+1. *has been living* tells: it started in the past and goes on.
+2. *2019* is a **point**, not a length.
+3. ***since** 2019*. Option **(B)**.
+
+### Why not the others
+- **(A) for 2019** would mean *for two thousand and nineteen years*!
+- **(C) from** is the trap, because in our languages one word does both (*2019 pora / se*). In English *from* gives a start too, but it wants an **end**: *from 2019 **to** 2023*, or a plain fact: *from Monday the office opens at 9*. It does not go with *has been living*.
+- **(D) by 2019** = not later than 2019.
+
+```remember
+**since + point** (the nail). **for + length** (the rope). *Since 2019 = for seven years.* The verb with both: **has / have been + -ing**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28294,11 +29795,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: By the time the doctor arrived, the patient for two hours.', 'Complete the sentence: By the time the doctor arrived, the patient ___ for two hours.
-', '**Idea:** An action that went on for a length of time **up to** a past moment takes the past perfect continuous.
+', '**Answer: (C) had been waiting.**
+
+### The idea
+Look at three facts in the sentence, one by one. Each adds one piece to the verb.
+
+1. The story is in the **past** (*arrived*), and the waiting began **before** that → ***had***.
+2. It went on for a **length** of time (*for two hours*) → ***been ... -ing***.
+
+Together: ***had been waiting***, the past perfect continuous. It is a rope that ends at a past nail.
+
+### This question, step by step
+1. Time line: waiting starts → two hours pass → doctor arrives (past).
+2. *By the time the doctor **arrived**, the patient **had been waiting** for two hours.*
+3. Option **(C)**.
+
+### Why not the others
+- **(B) has been waiting** is the trap. The shape is right, but *has* ties the rope to **now**: *He **has** been waiting for two hours* (and still sits there). Here the rope ends in the past.
+- **(D) was waiting** tells only that he was waiting at that moment. With *for two hours* before a past point, it is not enough.
+- **(A) waited** does not show that the waiting came first and went on till the arrival.
+
+```remember
+Rope till **now** → **has been + -ing**. Rope till a **past** moment → **had been + -ing**. The sign for it: *by the time ... **arrived***, with *for* or *since*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: By the time the doctor arrived, the patient for two hours.'), stem_md = 'Complete the sentence: By the time the doctor arrived, the patient ___ for two hours.
-', solution_md = '**Idea:** An action that went on for a length of time **up to** a past moment takes the past perfect continuous.
+', solution_md = '**Answer: (C) had been waiting.**
+
+### The idea
+Look at three facts in the sentence, one by one. Each adds one piece to the verb.
+
+1. The story is in the **past** (*arrived*), and the waiting began **before** that → ***had***.
+2. It went on for a **length** of time (*for two hours*) → ***been ... -ing***.
+
+Together: ***had been waiting***, the past perfect continuous. It is a rope that ends at a past nail.
+
+### This question, step by step
+1. Time line: waiting starts → two hours pass → doctor arrives (past).
+2. *By the time the doctor **arrived**, the patient **had been waiting** for two hours.*
+3. Option **(C)**.
+
+### Why not the others
+- **(B) has been waiting** is the trap. The shape is right, but *has* ties the rope to **now**: *He **has** been waiting for two hours* (and still sits there). Here the rope ends in the past.
+- **(D) was waiting** tells only that he was waiting at that moment. With *for two hours* before a past point, it is not enough.
+- **(A) waited** does not show that the waiting came first and went on till the arrival.
+
+```remember
+Rope till **now** → **has been + -ing**. Rope till a **past** moment → **had been + -ing**. The sign for it: *by the time ... **arrived***, with *for* or *since*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28324,11 +29869,53 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: I will call you (A) / when he will come (B) / back from office (C) / No error (D).', 'Find the part with the error: I will call you (A) / when he will come (B) / back from office (C) / No error (D).
-', '**Idea:** No *will* in a time clause after *when, if, before, as soon as*: *when he comes back*.
+', '**Answer: (B) when he will come.**
+
+### The idea
+*Will* is a costly word in English: it is used **once** in such a sentence. *I **will** call you* already tells that all this is in the future. So after *when, if, before, after, until, as soon as*, the verb goes back to the **simple present**, though the meaning is future.
+
+### This question, step by step
+1. Main part: *I **will** call you*. Good, the future is told.
+2. Time part: *when he **will come** back*. A second *will* after *when*: wrong.
+3. Correct: *I will call you **when he comes** back from office.*
+4. Part **(B)**.
+
+### Why not the others
+- **(A)** is correct: the *will* belongs here.
+- **(C) back from office** is good (*from the office* is also said).
+- **(D) No error** is the trap: in Hindi and Assamese we do put the future in both parts, so the sentence sounds natural to us.
+
+### One exception
+When *when* or *if* starts a **question inside** the sentence, *will* may stay: *I don''t know when he **will** come.* There it is not a time clause. It is the thing I don''t know.
+
+```remember
+**One will is enough.** *If it **rains**, we **will** stay. As soon as she **arrives**, we **will** begin.* No *will* after when, if, before, till, as soon as.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: I will call you (A) / when he will come (B) / back from office (C) / No error (D).'), stem_md = 'Find the part with the error: I will call you (A) / when he will come (B) / back from office (C) / No error (D).
-', solution_md = '**Idea:** No *will* in a time clause after *when, if, before, as soon as*: *when he comes back*.
+', solution_md = '**Answer: (B) when he will come.**
+
+### The idea
+*Will* is a costly word in English: it is used **once** in such a sentence. *I **will** call you* already tells that all this is in the future. So after *when, if, before, after, until, as soon as*, the verb goes back to the **simple present**, though the meaning is future.
+
+### This question, step by step
+1. Main part: *I **will** call you*. Good, the future is told.
+2. Time part: *when he **will come** back*. A second *will* after *when*: wrong.
+3. Correct: *I will call you **when he comes** back from office.*
+4. Part **(B)**.
+
+### Why not the others
+- **(A)** is correct: the *will* belongs here.
+- **(C) back from office** is good (*from the office* is also said).
+- **(D) No error** is the trap: in Hindi and Assamese we do put the future in both parts, so the sentence sounds natural to us.
+
+### One exception
+When *when* or *if* starts a **question inside** the sentence, *will* may stay: *I don''t know when he **will** come.* There it is not a time clause. It is the thing I don''t know.
+
+```remember
+**One will is enough.** *If it **rains**, we **will** stay. As soon as she **arrives**, we **will** begin.* No *will* after when, if, before, till, as soon as.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28354,11 +29941,51 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: He did not (A) / went to the market (B) / yesterday (C) / No error (D).', 'Find the part with the error: He did not (A) / went to the market (B) / yesterday (C) / No error (D).
-', '**Idea:** *did* already shows the past, so the main verb stays in V1: *did not go*.
+', '**Answer: (B) went to the market.**
+
+### The idea
+In *He did not go*, two verbs work together: the helper *did* and the main verb *go*. The past is shown **once**, and *did* carries it. The main verb is then free, and stays in its **first form**.
+
+It is like one man carrying the bag. The other need not carry the same bag too.
+
+### This question, step by step
+1. *did not* → the past is already shown.
+2. *went* shows the past a second time. Too much.
+3. Correct: *He did not **go** to the market yesterday.*
+4. The error is in *went to the market*, part **(B)**.
+
+### Why not the others
+- **(A) He did not** is correct. You could also mend the sentence by saying *He **went***, but then the *not* is lost, and the meaning changes.
+- **(C) yesterday** fits the past.
+- **(D)**: *did not went* is among the commonest mistakes in our spoken English, so *No error* tempts.
+
+```remember
+**did / does / do + first form**, always: *did not **go**, did you **see**?, she does not **know*** (not *knows*). The helper carries the tense and the *-s*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: He did not (A) / went to the market (B) / yesterday (C) / No error (D).'), stem_md = 'Find the part with the error: He did not (A) / went to the market (B) / yesterday (C) / No error (D).
-', solution_md = '**Idea:** *did* already shows the past, so the main verb stays in V1: *did not go*.
+', solution_md = '**Answer: (B) went to the market.**
+
+### The idea
+In *He did not go*, two verbs work together: the helper *did* and the main verb *go*. The past is shown **once**, and *did* carries it. The main verb is then free, and stays in its **first form**.
+
+It is like one man carrying the bag. The other need not carry the same bag too.
+
+### This question, step by step
+1. *did not* → the past is already shown.
+2. *went* shows the past a second time. Too much.
+3. Correct: *He did not **go** to the market yesterday.*
+4. The error is in *went to the market*, part **(B)**.
+
+### Why not the others
+- **(A) He did not** is correct. You could also mend the sentence by saying *He **went***, but then the *not* is lost, and the meaning changes.
+- **(C) yesterday** fits the past.
+- **(D)**: *did not went* is among the commonest mistakes in our spoken English, so *No error* tempts.
+
+```remember
+**did / does / do + first form**, always: *did not **go**, did you **see**?, she does not **know*** (not *knows*). The helper carries the tense and the *-s*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28384,11 +30011,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: I am knowing (A) / the answer to this question (B) / very well (C) / No error (D).', 'Find the part with the error: I am knowing (A) / the answer to this question (B) / very well (C) / No error (D).
-', '**Idea:** *know* is a stative verb (a state of mind, not an action), so it is not used in the -ing form: *I know*.
+', '**Answer: (A) I am knowing.**
+
+### The idea
+The *-ing* form is a **camera**: it shows an action that is going on now. *I am running, she is cooking.* You can film it.
+
+Can you film *knowing*? No. It has no movement, no beginning and end that one can see. It is a **state**. Such verbs are called **stative verbs**, and they do not take *-ing* in this sense.
+
+### This question, step by step
+1. Verb: *know*. State of the mind → no *-ing*.
+2. Correct: ***I know** the answer to this question very well.*
+3. The error is in part **(A)**.
+
+### Why not the others
+- **(B) the answer to this question** is correct. (*answer **to***, not *answer of*.)
+- **(C) very well** is correct.
+- **(D)** is the trap for our ear: *I am knowing him, I am having two brothers* is common Indian English.
+
+### The same verb, two meanings
+*I **think** he is right* (opinion, a state). *I **am thinking** about it* (work going on in the head). *I **have** a car* (own). *I **am having** lunch* (eating).
+
+```remember
+No *-ing* for: **know, believe, understand, like, love, hate, want, need, own, belong, seem, contain**. The camera test: can I film it?
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: I am knowing (A) / the answer to this question (B) / very well (C) / No error (D).'), stem_md = 'Find the part with the error: I am knowing (A) / the answer to this question (B) / very well (C) / No error (D).
-', solution_md = '**Idea:** *know* is a stative verb (a state of mind, not an action), so it is not used in the -ing form: *I know*.
+', solution_md = '**Answer: (A) I am knowing.**
+
+### The idea
+The *-ing* form is a **camera**: it shows an action that is going on now. *I am running, she is cooking.* You can film it.
+
+Can you film *knowing*? No. It has no movement, no beginning and end that one can see. It is a **state**. Such verbs are called **stative verbs**, and they do not take *-ing* in this sense.
+
+### This question, step by step
+1. Verb: *know*. State of the mind → no *-ing*.
+2. Correct: ***I know** the answer to this question very well.*
+3. The error is in part **(A)**.
+
+### Why not the others
+- **(B) the answer to this question** is correct. (*answer **to***, not *answer of*.)
+- **(C) very well** is correct.
+- **(D)** is the trap for our ear: *I am knowing him, I am having two brothers* is common Indian English.
+
+### The same verb, two meanings
+*I **think** he is right* (opinion, a state). *I **am thinking** about it* (work going on in the head). *I **have** a car* (own). *I **am having** lunch* (eating).
+
+```remember
+No *-ing* for: **know, believe, understand, like, love, hate, want, need, own, belong, seem, contain**. The camera test: can I film it?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28448,11 +30119,61 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct option: She on the bed because she was tired.', 'Choose the correct option: She ___ on the bed because she was tired.
-', '**Idea:** *lie* (rest) has the past **lay**; *lay* (put something down) has the past *laid*; *lied* is the past of *lie* = tell a lie.
+', '**Answer: (C) lay.**
+
+### The idea
+Three verbs have got mixed up here, and even English people fall into this hole. Set them in a table.
+
+| Verb | Meaning | Past | Third form |
+|---|---|---|---|
+| **lie** | to rest flat (**nobody** is put down) | **lay** | lain |
+| **lay** | to **put** something down (needs an object) | laid | laid |
+| **lie** | to tell what is not true | lied | lied |
+
+The trouble: the **past** of the first is the same word as the **present** of the second.
+
+### This question, step by step
+1. What did she do? She rested **herself**. No object after the verb, only a place: *on the bed*.
+2. So it is *lie* (rest).
+3. *she **was** tired* → past. The past of *lie* is ***lay***. Option **(C)**.
+
+### Why not the others
+- **(A) laid** is the trap. It needs an object: *She **laid the baby** on the bed. The hen **laid an egg**.*
+- **(B) lied** = told a lie. On the bed or anywhere else.
+- **(D) layed** does not exist.
+
+```remember
+**lie, lay, lain** = rest. **lay, laid, laid** = put (the hen and her egg). **lie, lied, lied** = false words. Ask: *is something put down?* If not → *lie*, past **lay**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct option: She on the bed because she was tired.'), stem_md = 'Choose the correct option: She ___ on the bed because she was tired.
-', solution_md = '**Idea:** *lie* (rest) has the past **lay**; *lay* (put something down) has the past *laid*; *lied* is the past of *lie* = tell a lie.
+', solution_md = '**Answer: (C) lay.**
+
+### The idea
+Three verbs have got mixed up here, and even English people fall into this hole. Set them in a table.
+
+| Verb | Meaning | Past | Third form |
+|---|---|---|---|
+| **lie** | to rest flat (**nobody** is put down) | **lay** | lain |
+| **lay** | to **put** something down (needs an object) | laid | laid |
+| **lie** | to tell what is not true | lied | lied |
+
+The trouble: the **past** of the first is the same word as the **present** of the second.
+
+### This question, step by step
+1. What did she do? She rested **herself**. No object after the verb, only a place: *on the bed*.
+2. So it is *lie* (rest).
+3. *she **was** tired* → past. The past of *lie* is ***lay***. Option **(C)**.
+
+### Why not the others
+- **(A) laid** is the trap. It needs an object: *She **laid the baby** on the bed. The hen **laid an egg**.*
+- **(B) lied** = told a lie. On the bed or anywhere else.
+- **(D) layed** does not exist.
+
+```remember
+**lie, lay, lain** = rest. **lay, laid, laid** = put (the hen and her egg). **lie, lied, lied** = false words. Ask: *is something put down?* If not → *lie*, past **lay**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28478,11 +30199,53 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct option: He is used to late at night.', 'Choose the correct option: He is used to ___ late at night.
-', '**Idea:** In *be used to*, *to* is a preposition, so the verb takes -ing. (*He used to work* = he worked in the past.)
+', '**Answer: (B) working.**
+
+### The idea
+*To* has two jobs in English, and they look the same.
+
+1. *to* as the sign of the verb: *I want **to work***.
+2. *to* as a **preposition**, like *at, in, on*. After a preposition we need a noun, or a verb turned into a noun with **-ing**: *I look forward to **meeting** you.*
+
+How to know which one? Put a noun after it. *He is used to **noise***. It works! So this *to* is a preposition.
+
+### This question, step by step
+1. *He **is** used to* = he is accustomed to it, it is no trouble for him now.
+2. *to* = preposition → *-ing*.
+3. *He is used to **working** late at night.* Option **(B)**.
+
+### Why not the others
+- **(A) work** is the trap, and it comes from a different phrase: *He **used to work** late* = he did it in the past, and does not now. There is no *is* there. One little *is* changes both the meaning and the form.
+- **(C) worked** and **(D) be working** cannot follow *to* here.
+
+```remember
+**is used to + -ing** = has the habit, does not mind. **used to + V1** = did it once, not now. More with *to + -ing*: *look forward to, object to, addicted to, with a view to*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct option: He is used to late at night.'), stem_md = 'Choose the correct option: He is used to ___ late at night.
-', solution_md = '**Idea:** In *be used to*, *to* is a preposition, so the verb takes -ing. (*He used to work* = he worked in the past.)
+', solution_md = '**Answer: (B) working.**
+
+### The idea
+*To* has two jobs in English, and they look the same.
+
+1. *to* as the sign of the verb: *I want **to work***.
+2. *to* as a **preposition**, like *at, in, on*. After a preposition we need a noun, or a verb turned into a noun with **-ing**: *I look forward to **meeting** you.*
+
+How to know which one? Put a noun after it. *He is used to **noise***. It works! So this *to* is a preposition.
+
+### This question, step by step
+1. *He **is** used to* = he is accustomed to it, it is no trouble for him now.
+2. *to* = preposition → *-ing*.
+3. *He is used to **working** late at night.* Option **(B)**.
+
+### Why not the others
+- **(A) work** is the trap, and it comes from a different phrase: *He **used to work** late* = he did it in the past, and does not now. There is no *is* there. One little *is* changes both the meaning and the form.
+- **(C) worked** and **(D) be working** cannot follow *to* here.
+
+```remember
+**is used to + -ing** = has the habit, does not mind. **used to + V1** = did it once, not now. More with *to + -ing*: *look forward to, object to, addicted to, with a view to*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28508,11 +30271,65 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct option: The new scheme aims jobs for young people.', 'Choose the correct option: The new scheme aims ___ jobs for young people.
-', '**Idea:** *aim at* + V-ing or *aim to* + V1. Only *at creating* follows one of the two patterns.
+', '**Answer: (C) at creating.**
+
+### The idea
+A verb like *aim* chooses its partner. It allows two patterns:
+
+1. **aim at + -ing** (*at* is a preposition, so an *-ing* follows, like a noun): *aims **at creating** jobs*.
+2. **aim to + first form**: *aims **to create** jobs*.
+
+Both are good English. What you may not do is **mix** the two.
+
+### This question, step by step
+Test each option against the two patterns.
+
+| Option | Pattern | Verdict |
+|---|---|---|
+| (A) at **to create** | *at* from one, *to create* from the other | mixed |
+| (B) to **creating** | *to* from one, *-ing* from the other | mixed |
+| **(C) at creating** | first pattern | **right** |
+| (D) for create | no such partner; and *for* also needs *-ing* | wrong |
+
+Option **(C)**.
+
+### Where the trap is
+**(B) to creating** tempts the student who has just learnt *used **to working***. There *to* is a preposition. After *aim*, *to* is the sign of the verb. So: *aim to create*, not *aim to creating*.
+
+```remember
+**Any preposition + verb → -ing**: *at creating, for helping, without asking, instead of going, good at singing*. *aim at -ing* or *aim to V1*, never half of each.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct option: The new scheme aims jobs for young people.'), stem_md = 'Choose the correct option: The new scheme aims ___ jobs for young people.
-', solution_md = '**Idea:** *aim at* + V-ing or *aim to* + V1. Only *at creating* follows one of the two patterns.
+', solution_md = '**Answer: (C) at creating.**
+
+### The idea
+A verb like *aim* chooses its partner. It allows two patterns:
+
+1. **aim at + -ing** (*at* is a preposition, so an *-ing* follows, like a noun): *aims **at creating** jobs*.
+2. **aim to + first form**: *aims **to create** jobs*.
+
+Both are good English. What you may not do is **mix** the two.
+
+### This question, step by step
+Test each option against the two patterns.
+
+| Option | Pattern | Verdict |
+|---|---|---|
+| (A) at **to create** | *at* from one, *to create* from the other | mixed |
+| (B) to **creating** | *to* from one, *-ing* from the other | mixed |
+| **(C) at creating** | first pattern | **right** |
+| (D) for create | no such partner; and *for* also needs *-ing* | wrong |
+
+Option **(C)**.
+
+### Where the trap is
+**(B) to creating** tempts the student who has just learnt *used **to working***. There *to* is a preposition. After *aim*, *to* is the sign of the verb. So: *aim to create*, not *aim to creating*.
+
+```remember
+**Any preposition + verb → -ing**: *at creating, for helping, without asking, instead of going, good at singing*. *aim at -ing* or *aim to V1*, never half of each.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29026,11 +30843,57 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: The meeting will start 10 a.m. Monday.', 'Fill in the blank: The meeting will start ___ 10 a.m. ___ Monday.
-', '**Idea:** *at* a clock time (a point); *on* a day.
+', '**Answer: (B) at, on.**
+
+### The idea
+Think of a target with three rings. The middle point is small, the outer ring is big.
+
+- ***at*** = a **point**: *at 10 a.m., at noon, at the gate*.
+- ***on*** = a **surface**, and the page of one day: *on Monday, on 3 January, on the table*.
+- ***in*** = a **box** that holds many days: *in January, in 2027, in the morning, in Assam*.
+
+The smaller the time, the smaller the word picture: point, page, box.
+
+### This question, step by step
+1. *10 a.m.* is one point on the clock → ***at***.
+2. *Monday* is one page of the calendar → ***on***.
+3. *The meeting will start **at** 10 a.m. **on** Monday.* Option **(B)**.
+
+### Why not the others
+- **(A) on, at** has the right two words in the wrong order. Read both blanks before you mark.
+- **(C) in, on**: *in 10 a.m.* would make a box out of a point.
+- **(D) at, in**: *in Monday* is wrong, though *in the morning* is right. This is the trap.
+
+```remember
+**at** the clock, **on** the day, **in** the month or year. One exception: *in the morning*, but ***on** Monday morning*, because now it is a day again. And *at night*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: The meeting will start 10 a.m. Monday.'), stem_md = 'Fill in the blank: The meeting will start ___ 10 a.m. ___ Monday.
-', solution_md = '**Idea:** *at* a clock time (a point); *on* a day.
+', solution_md = '**Answer: (B) at, on.**
+
+### The idea
+Think of a target with three rings. The middle point is small, the outer ring is big.
+
+- ***at*** = a **point**: *at 10 a.m., at noon, at the gate*.
+- ***on*** = a **surface**, and the page of one day: *on Monday, on 3 January, on the table*.
+- ***in*** = a **box** that holds many days: *in January, in 2027, in the morning, in Assam*.
+
+The smaller the time, the smaller the word picture: point, page, box.
+
+### This question, step by step
+1. *10 a.m.* is one point on the clock → ***at***.
+2. *Monday* is one page of the calendar → ***on***.
+3. *The meeting will start **at** 10 a.m. **on** Monday.* Option **(B)**.
+
+### Why not the others
+- **(A) on, at** has the right two words in the wrong order. Read both blanks before you mark.
+- **(C) in, on**: *in 10 a.m.* would make a box out of a point.
+- **(D) at, in**: *in Monday* is wrong, though *in the morning* is right. This is the trap.
+
+```remember
+**at** the clock, **on** the day, **in** the month or year. One exception: *in the morning*, but ***on** Monday morning*, because now it is a day again. And *at night*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29056,11 +30919,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: We reached (A) / at the station (B) / just in time (C) / No error (D).', 'Find the part with the error: We reached (A) / at the station (B) / just in time (C) / No error (D).
-', '**Idea:** *reach* takes its object directly: *reached the station*. (*arrived at the station* is right.)
+', '**Answer: (B) at the station.**
+
+### The idea
+Some verbs reach their object with their own hand. Others need a small helper, a preposition.
+
+- *reach* has its own hand: *reach **the station***. The sense of *to* or *at* is already inside it.
+- *arrive* needs a helper: *arrive **at** the station*, *arrive **in** Guwahati*.
+
+The two verbs mean the same, so our mind mixes them. The examiner knows it.
+
+### This question, step by step
+1. Verb: *reached*. Does it take a preposition before the place? No.
+2. So *at* is extra: *We reached **the station** just in time.*
+3. The *at* stands in part **(B)**.
+
+### Why not the others
+- **(A) We reached** is correct.
+- **(C) just in time** is a correct phrase (= at the last safe moment). *On time* = exactly at the fixed time. Both are good English.
+- **(D) No error** is the trap, because *reached at* is heard every day around us.
+
+```remember
+No helper after: **reach** the place, **enter** the room, **discuss** the plan, **marry** him, **order** tea, **resemble** her mother, **attack** the fort. Helper needed: **arrive at / in**, **listen to**, **wait for**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: We reached (A) / at the station (B) / just in time (C) / No error (D).'), stem_md = 'Find the part with the error: We reached (A) / at the station (B) / just in time (C) / No error (D).
-', solution_md = '**Idea:** *reach* takes its object directly: *reached the station*. (*arrived at the station* is right.)
+', solution_md = '**Answer: (B) at the station.**
+
+### The idea
+Some verbs reach their object with their own hand. Others need a small helper, a preposition.
+
+- *reach* has its own hand: *reach **the station***. The sense of *to* or *at* is already inside it.
+- *arrive* needs a helper: *arrive **at** the station*, *arrive **in** Guwahati*.
+
+The two verbs mean the same, so our mind mixes them. The examiner knows it.
+
+### This question, step by step
+1. Verb: *reached*. Does it take a preposition before the place? No.
+2. So *at* is extra: *We reached **the station** just in time.*
+3. The *at* stands in part **(B)**.
+
+### Why not the others
+- **(A) We reached** is correct.
+- **(C) just in time** is a correct phrase (= at the last safe moment). *On time* = exactly at the fixed time. Both are good English.
+- **(D) No error** is the trap, because *reached at* is heard every day around us.
+
+```remember
+No helper after: **reach** the place, **enter** the room, **discuss** the plan, **marry** him, **order** tea, **resemble** her mother, **attack** the fort. Helper needed: **arrive at / in**, **listen to**, **wait for**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29086,11 +30993,49 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: Divide the sweets the four children.', 'Fill in the blank: Divide the sweets ___ the four children.
-', '**Idea:** *between* two; *among* more than two.
+', '**Answer: (B) among.**
+
+### The idea
+*Between* has the old word for **two** hidden in it: *tw*, as in *twin, twice, twelve*. So it stands in the middle of **two**. *Among* means *in a crowd*. It is for **three or more**.
+
+Two children, one bar of chocolate: break it ***between*** them. A whole class, one box of sweets: share it ***among*** them.
+
+### This question, step by step
+1. How many children? **Four**.
+2. More than two → ***among***.
+3. *Divide the sweets **among** the four children.* Option **(B)**.
+
+### Why not the others
+- **(A) between** is the trap. It would be right for *the **two** children*.
+- **(C) with**: we *share* a thing *with* somebody, and keep a part ourselves. *Divide ... with* does not fit here.
+- **(D) in**: *divide in / into* tells the number of **parts**: *Divide it **into** four parts*.
+
+```remember
+be**tw**een = **tw**o. among = many. Note: for a treaty where each one deals with each other one, *between* is used even for more: *a treaty **between** India, Nepal and Bhutan*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: Divide the sweets the four children.'), stem_md = 'Fill in the blank: Divide the sweets ___ the four children.
-', solution_md = '**Idea:** *between* two; *among* more than two.
+', solution_md = '**Answer: (B) among.**
+
+### The idea
+*Between* has the old word for **two** hidden in it: *tw*, as in *twin, twice, twelve*. So it stands in the middle of **two**. *Among* means *in a crowd*. It is for **three or more**.
+
+Two children, one bar of chocolate: break it ***between*** them. A whole class, one box of sweets: share it ***among*** them.
+
+### This question, step by step
+1. How many children? **Four**.
+2. More than two → ***among***.
+3. *Divide the sweets **among** the four children.* Option **(B)**.
+
+### Why not the others
+- **(A) between** is the trap. It would be right for *the **two** children*.
+- **(C) with**: we *share* a thing *with* somebody, and keep a part ourselves. *Divide ... with* does not fit here.
+- **(D) in**: *divide in / into* tells the number of **parts**: *Divide it **into** four parts*.
+
+```remember
+be**tw**een = **tw**o. among = many. Note: for a treaty where each one deals with each other one, *between* is used even for more: *a treaty **between** India, Nepal and Bhutan*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29116,11 +31061,51 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: English, she speaks Hindi and Assamese.', 'Fill in the blank: ___ English, she speaks Hindi and Assamese.
-', '**Idea:** *besides* = in addition to; *beside* = next to.
+', '**Answer: (B) Besides.**
+
+### The idea
+One small ***s*** changes everything.
+
+- **beside** = by the **side** of. *Sit beside me.* It is about place.
+- **besides** = **in addition to**. The *s* is like a plus sign: one more thing is added. *Besides tea, we had cake.* There was tea **and** cake.
+
+### This question, step by step
+1. Does she speak English? Look at the sense: she speaks Hindi and Assamese **also**. So English is one, and two more are added.
+2. Addition → ***Besides***.
+3. Option **(B)**.
+
+### Why not the others
+- **(A) Beside English** would mean that Hindi sits next to English on a bench. The missing *s* is the trap.
+- **(C) Except** takes away: *She speaks every language **except** French* = not French. It is a minus sign.
+- **(D) Without English** leaves the sentence with a different sense: she has no English.
+
+```remember
+beside**s** = plus (+). except = minus (−). beside = by the side of. *Besides cricket he plays football* = both. *He plays every game except cricket* = not cricket.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: English, she speaks Hindi and Assamese.'), stem_md = 'Fill in the blank: ___ English, she speaks Hindi and Assamese.
-', solution_md = '**Idea:** *besides* = in addition to; *beside* = next to.
+', solution_md = '**Answer: (B) Besides.**
+
+### The idea
+One small ***s*** changes everything.
+
+- **beside** = by the **side** of. *Sit beside me.* It is about place.
+- **besides** = **in addition to**. The *s* is like a plus sign: one more thing is added. *Besides tea, we had cake.* There was tea **and** cake.
+
+### This question, step by step
+1. Does she speak English? Look at the sense: she speaks Hindi and Assamese **also**. So English is one, and two more are added.
+2. Addition → ***Besides***.
+3. Option **(B)**.
+
+### Why not the others
+- **(A) Beside English** would mean that Hindi sits next to English on a bench. The missing *s* is the trap.
+- **(C) Except** takes away: *She speaks every language **except** French* = not French. It is a minus sign.
+- **(D) Without English** leaves the sentence with a different sense: she has no English.
+
+```remember
+beside**s** = plus (+). except = minus (−). beside = by the side of. *Besides cricket he plays football* = both. *He plays every game except cricket* = not cricket.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29146,11 +31131,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: The teacher was angry the boy for his rude reply.', 'Fill in the blank: The teacher was angry ___ the boy for his rude reply.
-', '**Idea:** *angry with* a person; *angry at* a thing or an act.
+', '**Answer: (B) with.**
+
+### The idea
+When you are angry, there is a **person** and there is a **reason**. Exam English gives each its own word:
+
+- angry ***with*** a **person**: *angry with the boy*;
+- angry ***at*** a **thing, an act or a remark**: *angry at his reply*;
+- angry ***about*** a matter: *angry about the delay*.
+
+A way to feel it: *with* is for living company. You sit **with** people, not with a remark.
+
+### This question, step by step
+1. What comes straight after the blank? *the boy*, a **person**.
+2. So ***with***: *The teacher was angry **with** the boy **for** his rude reply.*
+3. Option **(B)**. Note the *for*: it brings the reason.
+
+### Why not the others
+- **(A) at** is the trap. In films and in newspapers you will meet *angry at him*, mostly in American English. But our exams follow the older rule: person → *with*.
+- **(C) on** and **(D) to** are never used with *angry*. They come from translating word by word from our own languages.
+
+```remember
+**with** a person, **at** a thing, **for** the reason. The same pattern: *annoyed with him at his behaviour*, *disappointed with her*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: The teacher was angry the boy for his rude reply.'), stem_md = 'Fill in the blank: The teacher was angry ___ the boy for his rude reply.
-', solution_md = '**Idea:** *angry with* a person; *angry at* a thing or an act.
+', solution_md = '**Answer: (B) with.**
+
+### The idea
+When you are angry, there is a **person** and there is a **reason**. Exam English gives each its own word:
+
+- angry ***with*** a **person**: *angry with the boy*;
+- angry ***at*** a **thing, an act or a remark**: *angry at his reply*;
+- angry ***about*** a matter: *angry about the delay*.
+
+A way to feel it: *with* is for living company. You sit **with** people, not with a remark.
+
+### This question, step by step
+1. What comes straight after the blank? *the boy*, a **person**.
+2. So ***with***: *The teacher was angry **with** the boy **for** his rude reply.*
+3. Option **(B)**. Note the *for*: it brings the reason.
+
+### Why not the others
+- **(A) at** is the trap. In films and in newspapers you will meet *angry at him*, mostly in American English. But our exams follow the older rule: person → *with*.
+- **(C) on** and **(D) to** are never used with *angry*. They come from translating word by word from our own languages.
+
+```remember
+**with** a person, **at** a thing, **for** the reason. The same pattern: *annoyed with him at his behaviour*, *disappointed with her*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29176,11 +31205,53 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: This road is familiar me, but I am not familiar the area beyond the river.', 'Fill in the blank: This road is familiar ___ me, but I am not familiar ___ the area beyond the river.
-', '**Idea:** A thing is *familiar to* a person; a person is *familiar with* a thing.
+', '**Answer: (B) to, with.**
+
+### The idea
+*Familiar* has two directions. Ask one question: **who is doing the knowing?**
+
+- The **thing** is known. It comes *to* my mind: *This road is familiar **to** me.*
+- The **person** knows. He goes along *with* the thing: *I am familiar **with** this road.*
+
+The same fact is told from the two ends.
+
+### This question, step by step
+1. First blank. Subject: *This road*, a thing. A thing is familiar ***to*** a person.
+2. Second blank. Subject: *I*, a person. A person is familiar ***with*** a thing (*the area beyond the river*).
+3. ***to, with***. Option **(B)**.
+
+### Why not the others
+- **(A) with, to** is the exact reverse, for the one who remembers both words but not the direction.
+- **(C) to, to** and **(D) with, with** use one word for two different directions. When the sentence changes its subject from *road* to *I*, the examiner is showing you that the word must change too.
+
+```remember
+**Thing → to → person.** **Person → with → thing.** *Your face is familiar **to** me* = *I am familiar **with** your face.*
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: This road is familiar me, but I am not familiar the area beyond the river.'), stem_md = 'Fill in the blank: This road is familiar ___ me, but I am not familiar ___ the area beyond the river.
-', solution_md = '**Idea:** A thing is *familiar to* a person; a person is *familiar with* a thing.
+', solution_md = '**Answer: (B) to, with.**
+
+### The idea
+*Familiar* has two directions. Ask one question: **who is doing the knowing?**
+
+- The **thing** is known. It comes *to* my mind: *This road is familiar **to** me.*
+- The **person** knows. He goes along *with* the thing: *I am familiar **with** this road.*
+
+The same fact is told from the two ends.
+
+### This question, step by step
+1. First blank. Subject: *This road*, a thing. A thing is familiar ***to*** a person.
+2. Second blank. Subject: *I*, a person. A person is familiar ***with*** a thing (*the area beyond the river*).
+3. ***to, with***. Option **(B)**.
+
+### Why not the others
+- **(A) with, to** is the exact reverse, for the one who remembers both words but not the direction.
+- **(C) to, to** and **(D) with, with** use one word for two different directions. When the sentence changes its subject from *road* to *I*, the examiner is showing you that the word must change too.
+
+```remember
+**Thing → to → person.** **Person → with → thing.** *Your face is familiar **to** me* = *I am familiar **with** your face.*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29206,11 +31277,57 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: Many people died malaria in the village last year.', 'Fill in the blank: Many people died ___ malaria in the village last year.
-', '**Idea:** *die of* a disease; *die from* a wound or an outside cause.
+', '**Answer: (C) of.**
+
+### The idea
+After *die*, the small word tells what kind of cause it was.
+
+| Word | Cause | Example |
+|---|---|---|
+| **of** | a **disease**, hunger, thirst, old age: something **inside** the body | *died of malaria* |
+| **from** | something from **outside**: a wound, an accident, overwork | *died from his wounds* |
+| **by** | a violent act or tool | *died by the sword* |
+| **for** | a cause you love | *died for the country* |
+
+### This question, step by step
+1. Cause: *malaria*, a disease.
+2. Disease → ***of***. Option **(C)**.
+
+### Why not the others
+- **(A) from** is the trap. Today many good writers do say *die from malaria*. But when both stand in the options, the exam takes *of* for a disease.
+- **(B) by malaria** makes malaria a man with a sword.
+- **(D) with malaria** says only that the person **had** malaria at the time. The cause of death may be something else.
+
+```remember
+Die **of** a disease (inside), **from** a wound (outside), **for** the country. But *suffer **from** malaria*, always *from*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: Many people died malaria in the village last year.'), stem_md = 'Fill in the blank: Many people died ___ malaria in the village last year.
-', solution_md = '**Idea:** *die of* a disease; *die from* a wound or an outside cause.
+', solution_md = '**Answer: (C) of.**
+
+### The idea
+After *die*, the small word tells what kind of cause it was.
+
+| Word | Cause | Example |
+|---|---|---|
+| **of** | a **disease**, hunger, thirst, old age: something **inside** the body | *died of malaria* |
+| **from** | something from **outside**: a wound, an accident, overwork | *died from his wounds* |
+| **by** | a violent act or tool | *died by the sword* |
+| **for** | a cause you love | *died for the country* |
+
+### This question, step by step
+1. Cause: *malaria*, a disease.
+2. Disease → ***of***. Option **(C)**.
+
+### Why not the others
+- **(A) from** is the trap. Today many good writers do say *die from malaria*. But when both stand in the options, the exam takes *of* for a disease.
+- **(B) by malaria** makes malaria a man with a sword.
+- **(D) with malaria** says only that the person **had** malaria at the time. The cause of death may be something else.
+
+```remember
+Die **of** a disease (inside), **from** a wound (outside), **for** the country. But *suffer **from** malaria*, always *from*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29236,11 +31353,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: She is senior me by three years.', 'Fill in the blank: She is senior ___ me by three years.
-', '**Idea:** *senior, junior, superior, inferior, prior* come from Latin and take *to*, never *than*.
+', '**Answer: (B) to.**
+
+### The idea, as a story
+English is full of guests. Words like *taller* and *older* are children of the house. They take ***than***: *older than me*.
+
+But *senior, junior, superior, inferior, prior* came from **Latin**. In Latin the *-ior* already means *more*. *Senior* = *more old*. These guests kept their own habit, and that habit is ***to***.
+
+### This question, step by step
+1. The word ends in ***-ior***: *senior*.
+2. So ***to***: *She is senior **to** me by three years.*
+3. Option **(B)**.
+
+### Why not the others
+- **(A) than** is the trap. The meaning is a comparison, so *than* comes to the tongue by itself. It is right with *older*: *She is older **than** me.*
+- **(C) from** has no use here.
+- **(D) over** tells of rank in some offices (*a boss over him*), but not with *senior*.
+
+### One more care
+*Senior* already means *more*. So never say *more senior to me* in the exam.
+
+```remember
+Words in **-ior** take **to**: *senior, junior, superior, inferior, prior* **to**. *Prefer* does the same: *I prefer tea **to** coffee*, not *than coffee*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: She is senior me by three years.'), stem_md = 'Fill in the blank: She is senior ___ me by three years.
-', solution_md = '**Idea:** *senior, junior, superior, inferior, prior* come from Latin and take *to*, never *than*.
+', solution_md = '**Answer: (B) to.**
+
+### The idea, as a story
+English is full of guests. Words like *taller* and *older* are children of the house. They take ***than***: *older than me*.
+
+But *senior, junior, superior, inferior, prior* came from **Latin**. In Latin the *-ior* already means *more*. *Senior* = *more old*. These guests kept their own habit, and that habit is ***to***.
+
+### This question, step by step
+1. The word ends in ***-ior***: *senior*.
+2. So ***to***: *She is senior **to** me by three years.*
+3. Option **(B)**.
+
+### Why not the others
+- **(A) than** is the trap. The meaning is a comparison, so *than* comes to the tongue by itself. It is right with *older*: *She is older **than** me.*
+- **(C) from** has no use here.
+- **(D) over** tells of rank in some offices (*a boss over him*), but not with *senior*.
+
+### One more care
+*Senior* already means *more*. So never say *more senior to me* in the exam.
+
+```remember
+Words in **-ior** take **to**: *senior, junior, superior, inferior, prior* **to**. *Prefer* does the same: *I prefer tea **to** coffee*, not *than coffee*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29266,11 +31427,47 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: We discussed about (A) / the new syllabus (B) / in the staff meeting (C) / No error (D).', 'Find the part with the error: We discussed about (A) / the new syllabus (B) / in the staff meeting (C) / No error (D).
-', '**Idea:** *discuss* takes its object directly: *We discussed the new syllabus*.
+', '**Answer: (A) We discussed about.**
+
+### The idea
+Open the word *discuss*. Its meaning is **talk about**. So the *about* is already inside. *Discuss about* = *talk about about*.
+
+The **noun** is different: *a discussion **about** the syllabus* is right, because the noun has no such hidden word.
+
+### This question, step by step
+1. Verb: *discussed*. It takes its object straight: *discussed **the new syllabus***.
+2. The extra *about* stands in part **(A)**.
+3. Correct: *We discussed the new syllabus in the staff meeting.*
+
+### Why not the others
+- **(B) the new syllabus** and **(C) in the staff meeting** are correct.
+- **(D) No error** is the trap. We say *talk about*, *speak about*, *tell about*, and so *discuss about* sounds right to the ear.
+
+```remember
+**discuss** the plan. **talk about** the plan. **a discussion about** the plan. The same with: *describe* the scene (not *about*), *mention* the point (not *about*), *emphasise* the need (not *on*).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: We discussed about (A) / the new syllabus (B) / in the staff meeting (C) / No error (D).'), stem_md = 'Find the part with the error: We discussed about (A) / the new syllabus (B) / in the staff meeting (C) / No error (D).
-', solution_md = '**Idea:** *discuss* takes its object directly: *We discussed the new syllabus*.
+', solution_md = '**Answer: (A) We discussed about.**
+
+### The idea
+Open the word *discuss*. Its meaning is **talk about**. So the *about* is already inside. *Discuss about* = *talk about about*.
+
+The **noun** is different: *a discussion **about** the syllabus* is right, because the noun has no such hidden word.
+
+### This question, step by step
+1. Verb: *discussed*. It takes its object straight: *discussed **the new syllabus***.
+2. The extra *about* stands in part **(A)**.
+3. Correct: *We discussed the new syllabus in the staff meeting.*
+
+### Why not the others
+- **(B) the new syllabus** and **(C) in the staff meeting** are correct.
+- **(D) No error** is the trap. We say *talk about*, *speak about*, *tell about*, and so *discuss about* sounds right to the ear.
+
+```remember
+**discuss** the plan. **talk about** the plan. **a discussion about** the plan. The same with: *describe* the scene (not *about*), *mention* the point (not *about*), *emphasise* the need (not *on*).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29296,11 +31493,53 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: The firemen fought against (A) / the fire (B) / for six hours (C) / No error (D).', 'Find the part with the error: The firemen fought against (A) / the fire (B) / for six hours (C) / No error (D).
-', '**Idea:** We *fight a fire* directly; *fight against* is for an evil or an enemy we oppose (*fight against corruption*).
+', '**Answer: (A) The firemen fought against.**
+
+### The idea
+We can *fight* a thing in two ways.
+
+- We ***fight*** a fire, a disease, an enemy, an election: direct, hand to hand. No preposition.
+- We ***fight against*** a wrong or an evil that we **oppose** over a long time: *fight against corruption, against child marriage*.
+
+A fire is not an evil idea that you oppose. You go and put it out. So: *fight the fire*. That is also why the man is called a *fire**fighter***.
+
+### This question, step by step
+1. Object: *the fire*. So *fought **the fire***, straight.
+2. *against* is extra. It stands in part **(A)**.
+3. Correct: *The firemen fought the fire for six hours.*
+
+### Why not the others
+- **(C) for six hours** is right: *for* + a length of time.
+- **(D) No error** is the trap. *Fight against* is a real phrase, so nothing looks wrong at first. The exam is testing whether it fits **this** object.
+
+```remember
+*fight a fire, fight a disease, fight an election* = direct. *fight **against** injustice* = oppose. *fight **for** freedom* = to win it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: The firemen fought against (A) / the fire (B) / for six hours (C) / No error (D).'), stem_md = 'Find the part with the error: The firemen fought against (A) / the fire (B) / for six hours (C) / No error (D).
-', solution_md = '**Idea:** We *fight a fire* directly; *fight against* is for an evil or an enemy we oppose (*fight against corruption*).
+', solution_md = '**Answer: (A) The firemen fought against.**
+
+### The idea
+We can *fight* a thing in two ways.
+
+- We ***fight*** a fire, a disease, an enemy, an election: direct, hand to hand. No preposition.
+- We ***fight against*** a wrong or an evil that we **oppose** over a long time: *fight against corruption, against child marriage*.
+
+A fire is not an evil idea that you oppose. You go and put it out. So: *fight the fire*. That is also why the man is called a *fire**fighter***.
+
+### This question, step by step
+1. Object: *the fire*. So *fought **the fire***, straight.
+2. *against* is extra. It stands in part **(A)**.
+3. Correct: *The firemen fought the fire for six hours.*
+
+### Why not the others
+- **(C) for six hours** is right: *for* + a length of time.
+- **(D) No error** is the trap. *Fight against* is a real phrase, so nothing looks wrong at first. The exam is testing whether it fits **this** object.
+
+```remember
+*fight a fire, fight a disease, fight an election* = direct. *fight **against** injustice* = oppose. *fight **for** freedom* = to win it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29326,11 +31565,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the phrasal verb meaning ''postpone'': The match was because of rain.', 'Choose the phrasal verb meaning ''postpone'': The match was ___ because of rain.
-', '**Idea:** *put off* = postpone; *put out* = extinguish; *put by* = save; *put up* = stay or raise.
+', '**Answer: (B) put off.**
+
+### The idea
+A phrasal verb is a small verb with a small word, and the pair gets a new meaning. The small word often keeps its picture. ***Off*** = **away**. To *put off* a match = to put it away from today, to a later day: **postpone**.
+
+### The four in the options, with a picture
+
+| Phrasal verb | Picture | Meaning |
+|---|---|---|
+| put **out** | the flame goes out | extinguish: *put out the fire* |
+| **put off** | pushed away to a later day | **postpone** |
+| put **by** | keep it at the side | save: *put by some money* |
+| put **up** | lift it, or stay for a night | *put up a tent, put up at a hotel* |
+
+### This question
+*The match was **put off** because of rain.* Option **(B)**.
+
+### Why the others tempt
+**(A) put out** is near, because in cricket a player is *out*. But a match is not put out. Only a fire or a lamp is.
+
+```remember
+put **off** = postpone (away to a later date). *call **off*** = cancel (gone for ever). Rain → the match is *put off*. Riot → the match may be *called off*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the phrasal verb meaning ''postpone'': The match was because of rain.'), stem_md = 'Choose the phrasal verb meaning ''postpone'': The match was ___ because of rain.
-', solution_md = '**Idea:** *put off* = postpone; *put out* = extinguish; *put by* = save; *put up* = stay or raise.
+', solution_md = '**Answer: (B) put off.**
+
+### The idea
+A phrasal verb is a small verb with a small word, and the pair gets a new meaning. The small word often keeps its picture. ***Off*** = **away**. To *put off* a match = to put it away from today, to a later day: **postpone**.
+
+### The four in the options, with a picture
+
+| Phrasal verb | Picture | Meaning |
+|---|---|---|
+| put **out** | the flame goes out | extinguish: *put out the fire* |
+| **put off** | pushed away to a later day | **postpone** |
+| put **by** | keep it at the side | save: *put by some money* |
+| put **up** | lift it, or stay for a night | *put up a tent, put up at a hotel* |
+
+### This question
+*The match was **put off** because of rain.* Option **(B)**.
+
+### Why the others tempt
+**(A) put out** is near, because in cricket a player is *out*. But a match is not put out. Only a fire or a lamp is.
+
+```remember
+put **off** = postpone (away to a later date). *call **off*** = cancel (gone for ever). Rain → the match is *put off*. Riot → the match may be *called off*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29356,11 +31639,49 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the phrasal verb: I cannot his rude behaviour any longer.', 'Choose the phrasal verb: I cannot ___ his rude behaviour any longer.
-', '**Idea:** *put up with* = tolerate.
+', '**Answer: (A) put up with.**
+
+### The idea
+A guest comes for two days and stays for two weeks. He plays loud songs at night. You say nothing. You ***put up with*** him: you **bear** it, you **tolerate** it.
+
+This phrasal verb has **three** words, and all three are needed. *Put up* alone means to raise something, or to stay for the night. Only with *with* does it become *tolerate*.
+
+### This question, step by step
+1. Clue: ***cannot ... any longer***. I have borne it for long, and now no more.
+2. What fits *rude behaviour*? **tolerate** = ***put up with***.
+3. Option **(A)**.
+
+### Why not the others
+- **(B) put off** = postpone. You cannot postpone somebody''s rudeness.
+- **(C) put by** = save for later. Who saves rudeness?
+- **(D) put in** = give time or effort: *put in long hours*.
+
+```remember
+**put up with** = tolerate = *bear* = *stand*: *I can''t stand it*. The clue is *cannot ... any longer / any more*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the phrasal verb: I cannot his rude behaviour any longer.'), stem_md = 'Choose the phrasal verb: I cannot ___ his rude behaviour any longer.
-', solution_md = '**Idea:** *put up with* = tolerate.
+', solution_md = '**Answer: (A) put up with.**
+
+### The idea
+A guest comes for two days and stays for two weeks. He plays loud songs at night. You say nothing. You ***put up with*** him: you **bear** it, you **tolerate** it.
+
+This phrasal verb has **three** words, and all three are needed. *Put up* alone means to raise something, or to stay for the night. Only with *with* does it become *tolerate*.
+
+### This question, step by step
+1. Clue: ***cannot ... any longer***. I have borne it for long, and now no more.
+2. What fits *rude behaviour*? **tolerate** = ***put up with***.
+3. Option **(A)**.
+
+### Why not the others
+- **(B) put off** = postpone. You cannot postpone somebody''s rudeness.
+- **(C) put by** = save for later. Who saves rudeness?
+- **(D) put in** = give time or effort: *put in long hours*.
+
+```remember
+**put up with** = tolerate = *bear* = *stand*: *I can''t stand it*. The clue is *cannot ... any longer / any more*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29386,11 +31707,55 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the phrasal verb: The enemy finally and the fort was captured.', 'Choose the phrasal verb: The enemy finally ___ and the fort was captured.
-', '**Idea:** *give in* = surrender; *give away* = give free or reveal; *give off* = send out a smell or heat.
+', '**Answer: (B) gave in.**
+
+### The idea
+*Give in* has the picture of a door. The enemy pushes from outside, the door holds, holds, and at last it bends **in**. To *give in* = to stop resisting, to **surrender**.
+
+### This question, step by step
+1. *The enemy **finally** ___ and the fort **was captured**.*
+2. Before a fort is captured, the enemy must stop fighting: **surrendered** = ***gave in***.
+3. Option **(B)**.
+
+### Why not the others
+
+| Phrasal verb | Meaning | Example |
+|---|---|---|
+| gave **away** | gave free; let out a secret | *gave away sweets, gave away the plan* |
+| gave **off** | sent out a smell, heat, gas | *The wire gave off smoke.* |
+| gave **up on** | lost hope in somebody | *Never give up on a friend.* |
+
+**(D)** is the trap. *Give up* alone can mean *stop trying*, and that would be near. But *give up **on*** needs a person or a thing after it. Here nothing follows the blank but *and*.
+
+```remember
+give **in** = surrender, yield (to somebody). give **up** = quit: *He gave up smoking*. give **away** = free or secret. give **off** = smell, smoke, heat.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the phrasal verb: The enemy finally and the fort was captured.'), stem_md = 'Choose the phrasal verb: The enemy finally ___ and the fort was captured.
-', solution_md = '**Idea:** *give in* = surrender; *give away* = give free or reveal; *give off* = send out a smell or heat.
+', solution_md = '**Answer: (B) gave in.**
+
+### The idea
+*Give in* has the picture of a door. The enemy pushes from outside, the door holds, holds, and at last it bends **in**. To *give in* = to stop resisting, to **surrender**.
+
+### This question, step by step
+1. *The enemy **finally** ___ and the fort **was captured**.*
+2. Before a fort is captured, the enemy must stop fighting: **surrendered** = ***gave in***.
+3. Option **(B)**.
+
+### Why not the others
+
+| Phrasal verb | Meaning | Example |
+|---|---|---|
+| gave **away** | gave free; let out a secret | *gave away sweets, gave away the plan* |
+| gave **off** | sent out a smell, heat, gas | *The wire gave off smoke.* |
+| gave **up on** | lost hope in somebody | *Never give up on a friend.* |
+
+**(D)** is the trap. *Give up* alone can mean *stop trying*, and that would be near. But *give up **on*** needs a person or a thing after it. Here nothing follows the blank but *and*.
+
+```remember
+give **in** = surrender, yield (to somebody). give **up** = quit: *He gave up smoking*. give **away** = free or secret. give **off** = smell, smoke, heat.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29416,11 +31781,59 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the phrasal verb: We have sugar; please buy some.', 'Choose the phrasal verb: We have ___ sugar; please buy some.
-', '**Idea:** *run out of* = have no more left.
+', '**Answer: (B) run out of.**
+
+### The idea
+Think of sand in an hourglass. It *runs out*, grain by grain, until the glass is empty. So ***run out of*** something = to have **no more left**.
+
+### This question, step by step
+1. Clue: ***please buy some***. Why buy? Because there is none.
+2. ***We have run out of sugar.*** Option **(B)**.
+
+### Why not the others
+
+| Phrasal verb | Meaning | Example |
+|---|---|---|
+| run **into** | meet by chance, or hit | *I ran into an old friend.* |
+| run **over** | go over with a vehicle | *The bus ran over a dog.* |
+| run **after** | chase | *The police ran after the thief.* |
+
+None of them can be done to sugar, except by a very unlucky lorry.
+
+### A small care in grammar
+A **person** runs out **of** a thing: *We have run out of sugar.* The **thing** itself just runs out: *The sugar has run out.* No *of* there.
+
+```remember
+**run out of** = nothing left. Look for the clue in the next part: *please buy some, we must fill the tank, we had to stop*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the phrasal verb: We have sugar; please buy some.'), stem_md = 'Choose the phrasal verb: We have ___ sugar; please buy some.
-', solution_md = '**Idea:** *run out of* = have no more left.
+', solution_md = '**Answer: (B) run out of.**
+
+### The idea
+Think of sand in an hourglass. It *runs out*, grain by grain, until the glass is empty. So ***run out of*** something = to have **no more left**.
+
+### This question, step by step
+1. Clue: ***please buy some***. Why buy? Because there is none.
+2. ***We have run out of sugar.*** Option **(B)**.
+
+### Why not the others
+
+| Phrasal verb | Meaning | Example |
+|---|---|---|
+| run **into** | meet by chance, or hit | *I ran into an old friend.* |
+| run **over** | go over with a vehicle | *The bus ran over a dog.* |
+| run **after** | chase | *The police ran after the thief.* |
+
+None of them can be done to sugar, except by a very unlucky lorry.
+
+### A small care in grammar
+A **person** runs out **of** a thing: *We have run out of sugar.* The **thing** itself just runs out: *The sugar has run out.* No *of* there.
+
+```remember
+**run out of** = nothing left. Look for the clue in the next part: *please buy some, we must fill the tank, we had to stop*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29476,11 +31889,51 @@ If only I **were** ... ! = I wish I **were** ...
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct option: The two leaders exchanged on trade and climate.', 'Choose the correct option: The two leaders exchanged ___ on trade and climate.
-', '**Idea:** The fixed pair is *exchange views* (APDCL 2023 used it).
+', '**Answer: (C) views.**
+
+### The idea
+In a school some children always sit together. In English some **words** always sit together. *Strong tea*, not *powerful tea*. *Heavy rain*, not *strong rain*. Such a pair is a **collocation**. There is no rule behind it, only habit.
+
+When two leaders meet and each tells how he sees a matter, the habit is: they ***exchange views***. You will see it in almost every news report of a meeting.
+
+### This question, step by step
+1. Verb: *exchanged*. Who? *leaders*. On what? *trade and climate*.
+2. The formal pair is ***exchanged views on***. Option **(C)**.
+
+### Why not the others
+- **(B) words**: *to exchange words* means **to quarrel**. Two leaders who exchanged words would be next day''s bad news.
+- **(A) opinions** has nearly the same meaning, and that is the trap. We *give, hold* or *form* an opinion.
+- **(D) thoughts** can be *shared*. For a meeting on trade the set phrase is still *views*.
+
+```remember
+exchange **views** = discuss. exchange **words** = quarrel. exchange **glances** = look at each other. exchange **gifts, greetings** = give both ways.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q56 asked the same pair.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct option: The two leaders exchanged on trade and climate.'), stem_md = 'Choose the correct option: The two leaders exchanged ___ on trade and climate.
-', solution_md = '**Idea:** The fixed pair is *exchange views* (APDCL 2023 used it).
+', solution_md = '**Answer: (C) views.**
+
+### The idea
+In a school some children always sit together. In English some **words** always sit together. *Strong tea*, not *powerful tea*. *Heavy rain*, not *strong rain*. Such a pair is a **collocation**. There is no rule behind it, only habit.
+
+When two leaders meet and each tells how he sees a matter, the habit is: they ***exchange views***. You will see it in almost every news report of a meeting.
+
+### This question, step by step
+1. Verb: *exchanged*. Who? *leaders*. On what? *trade and climate*.
+2. The formal pair is ***exchanged views on***. Option **(C)**.
+
+### Why not the others
+- **(B) words**: *to exchange words* means **to quarrel**. Two leaders who exchanged words would be next day''s bad news.
+- **(A) opinions** has nearly the same meaning, and that is the trap. We *give, hold* or *form* an opinion.
+- **(D) thoughts** can be *shared*. For a meeting on trade the set phrase is still *views*.
+
+```remember
+exchange **views** = discuss. exchange **words** = quarrel. exchange **glances** = look at each other. exchange **gifts, greetings** = give both ways.
+```
+
+**Asked before (APSC):** APDCL Paper II 2023 Q56 asked the same pair.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41142,19 +43595,73 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A car goes from A to B at 40 km/h and returns at 60 km/h. What is its average speed for the whole trip?', 'A car goes from A to B at 40 km/h and returns at 60 km/h. What is its average speed for the whole trip?
-', '**Idea:** Same distance both ways, so average speed $= \dfrac{2ab}{a + b}$, not the plain average.
+', '**Answer: (B) 48 km/h.**
 
-**Steps:** $\dfrac{2\times40\times60}{100} = 48$ km/h.
+### The idea
+Average speed is **not** the average of the speeds. It is
 
-**Trap:** 50 km/h is the plain average of the two speeds.
+$$\text{average speed} = \frac{\text{total distance}}{\text{total time}}$$
+
+The car is slow on the way out, so it spends **more time** at 40 than at 60. The slow part weighs more. So the average must be pulled **down**, below 50.
+
+### This question, step by step
+Take a distance that both 40 and 60 divide. Say 120 km each way.
+1. Going: $120\div40 = 3$ h. Coming back: $120\div60 = 2$ h.
+2. Total: 240 km in 5 h.
+3. $240\div5 = 48$ km/h. Option **(B)**.
+
+### Where the short formula comes from
+Take the distance as $d$ each way:
+
+```formula
+$$\frac{2d}{\frac{d}{a} + \frac{d}{b}} = \frac{2ab}{a+b} = \frac{2\times40\times60}{100} = 48$$
+```
+
+The $d$ cancels. So the distance does not matter, and we were free to take 120.
+
+### Why not the others
+- **(C) 50** is $(40+60)/2$. The great trap. It would be right only if he drove for **equal times**, not equal distances.
+- **(A) 52** is above 50, on the wrong side.
+- **(D) 45** is only a guess on the right side.
+
+```remember
+Equal **distances** → $\frac{2ab}{a+b}$, always a little **below** the middle. Equal **times** → plain average.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A car goes from A to B at 40 km/h and returns at 60 km/h. What is its average speed for the whole trip?'), stem_md = 'A car goes from A to B at 40 km/h and returns at 60 km/h. What is its average speed for the whole trip?
-', solution_md = '**Idea:** Same distance both ways, so average speed $= \dfrac{2ab}{a + b}$, not the plain average.
+', solution_md = '**Answer: (B) 48 km/h.**
 
-**Steps:** $\dfrac{2\times40\times60}{100} = 48$ km/h.
+### The idea
+Average speed is **not** the average of the speeds. It is
 
-**Trap:** 50 km/h is the plain average of the two speeds.
+$$\text{average speed} = \frac{\text{total distance}}{\text{total time}}$$
+
+The car is slow on the way out, so it spends **more time** at 40 than at 60. The slow part weighs more. So the average must be pulled **down**, below 50.
+
+### This question, step by step
+Take a distance that both 40 and 60 divide. Say 120 km each way.
+1. Going: $120\div40 = 3$ h. Coming back: $120\div60 = 2$ h.
+2. Total: 240 km in 5 h.
+3. $240\div5 = 48$ km/h. Option **(B)**.
+
+### Where the short formula comes from
+Take the distance as $d$ each way:
+
+```formula
+$$\frac{2d}{\frac{d}{a} + \frac{d}{b}} = \frac{2ab}{a+b} = \frac{2\times40\times60}{100} = 48$$
+```
+
+The $d$ cancels. So the distance does not matter, and we were free to take 120.
+
+### Why not the others
+- **(C) 50** is $(40+60)/2$. The great trap. It would be right only if he drove for **equal times**, not equal distances.
+- **(A) 52** is above 50, on the wrong side.
+- **(D) 45** is only a guess on the right side.
+
+```remember
+Equal **distances** → $\frac{2ab}{a+b}$, always a little **below** the middle. Equal **times** → plain average.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41180,11 +43687,63 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A speed of 72 km/h is the same as:', 'A speed of 72 km/h is the same as:
-', '**Steps:** km/h → m/s: multiply by $\frac5{18}$. $72\times\frac5{18} = 20$ m/s.
+', '**Answer: (A) 20 m/s.**
+
+### The idea
+km/h is the language of the road. m/s is the language of physics. To translate, do not learn a magic number. **Make** it.
+
+```formula
+$$1\ \text{km/h} = \frac{1000\ \text{m}}{3600\ \text{s}} = \frac{5}{18}\ \text{m/s}$$
+```
+
+A kilometre has 1000 metres, and an hour has 3600 seconds. Cancel 200 from above and below: 5 and 18.
+
+### This question, step by step
+1. $72\times\dfrac{5}{18}$
+2. $72\div18 = 4$
+3. $4\times5 = 20$ m/s. Option **(A)**.
+
+### Does it make sense?
+In m/s the number must become **smaller** than in km/h, because in one second you go only a little. $\frac{5}{18}$ is a bit more than a quarter. A quarter of 72 is 18, so *a bit more than 18* is right.
+
+### Why not the others
+- **(C) 18** is the plain quarter. It is a good guess, but not the exact value.
+- **(B) 25 m/s** is 90 km/h.
+- **(D) 72 m/s** is a small aeroplane.
+
+```remember
+km/h → m/s: **× 5/18** (smaller). m/s → km/h: **× 18/5** (bigger). Know by sight: **18 = 5, 36 = 10, 54 = 15, 72 = 20, 90 = 25**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A speed of 72 km/h is the same as:'), stem_md = 'A speed of 72 km/h is the same as:
-', solution_md = '**Steps:** km/h → m/s: multiply by $\frac5{18}$. $72\times\frac5{18} = 20$ m/s.
+', solution_md = '**Answer: (A) 20 m/s.**
+
+### The idea
+km/h is the language of the road. m/s is the language of physics. To translate, do not learn a magic number. **Make** it.
+
+```formula
+$$1\ \text{km/h} = \frac{1000\ \text{m}}{3600\ \text{s}} = \frac{5}{18}\ \text{m/s}$$
+```
+
+A kilometre has 1000 metres, and an hour has 3600 seconds. Cancel 200 from above and below: 5 and 18.
+
+### This question, step by step
+1. $72\times\dfrac{5}{18}$
+2. $72\div18 = 4$
+3. $4\times5 = 20$ m/s. Option **(A)**.
+
+### Does it make sense?
+In m/s the number must become **smaller** than in km/h, because in one second you go only a little. $\frac{5}{18}$ is a bit more than a quarter. A quarter of 72 is 18, so *a bit more than 18* is right.
+
+### Why not the others
+- **(C) 18** is the plain quarter. It is a good guess, but not the exact value.
+- **(B) 25 m/s** is 90 km/h.
+- **(D) 72 m/s** is a small aeroplane.
+
+```remember
+km/h → m/s: **× 5/18** (smaller). m/s → km/h: **× 18/5** (bigger). Know by sight: **18 = 5, 36 = 10, 54 = 15, 72 = 20, 90 = 25**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41210,15 +43769,55 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A train 180 m long runs at 54 km/h. How long does it take to pass a telegraph pole?', 'A train 180 m long runs at 54 km/h. How long does it take to pass a telegraph pole?
-', '**Idea:** Passing a pole, the train covers only its own length.
+', '**Answer: (D) 12 s.**
 
-**Steps:** $54\times\frac5{18} = 15$ m/s; $180/15 = 12$ s.
+### The idea
+When does a train "pass" a pole? It begins when the **engine** touches the pole. It ends when the **last coach** leaves it. The pole has no length. So in this time the train moves forward by exactly **its own length**.
+
+![The train has passed the pole when its last coach leaves it: it has moved by its own length, 180 m](fig:sol-gsa-p-003)
+
+### This question, step by step
+1. Units first. The length is in metres and the time in seconds, so change the speed: $54\times\dfrac{5}{18} = 15$ m/s.
+2. Distance to cover = 180 m.
+3. Time $= \dfrac{180}{15} = 12$ s. Option **(D)**.
+
+### Why not the others
+- **(A) 10 s** is $180/18$: here the 18 of the 5/18 was used as the speed.
+- **(B) 15 s** is the **speed**, 15 m/s, marked as the time. This is easy to do in a hurry.
+- **(C) 18 s** is 180/10.
+
+### If it were not a pole
+A platform or a bridge has a length. Then the train must cover **its own length + the platform''s**.
+
+```remember
+Pole, man standing, signal post: distance = **length of the train**. Platform, bridge, tunnel: **train + platform**. And always change km/h to m/s first.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A train 180 m long runs at 54 km/h. How long does it take to pass a telegraph pole?'), stem_md = 'A train 180 m long runs at 54 km/h. How long does it take to pass a telegraph pole?
-', solution_md = '**Idea:** Passing a pole, the train covers only its own length.
+', solution_md = '**Answer: (D) 12 s.**
 
-**Steps:** $54\times\frac5{18} = 15$ m/s; $180/15 = 12$ s.
+### The idea
+When does a train "pass" a pole? It begins when the **engine** touches the pole. It ends when the **last coach** leaves it. The pole has no length. So in this time the train moves forward by exactly **its own length**.
+
+![The train has passed the pole when its last coach leaves it: it has moved by its own length, 180 m](fig:sol-gsa-p-003)
+
+### This question, step by step
+1. Units first. The length is in metres and the time in seconds, so change the speed: $54\times\dfrac{5}{18} = 15$ m/s.
+2. Distance to cover = 180 m.
+3. Time $= \dfrac{180}{15} = 12$ s. Option **(D)**.
+
+### Why not the others
+- **(A) 10 s** is $180/18$: here the 18 of the 5/18 was used as the speed.
+- **(B) 15 s** is the **speed**, 15 m/s, marked as the time. This is easy to do in a hurry.
+- **(C) 18 s** is 180/10.
+
+### If it were not a pole
+A platform or a bridge has a length. Then the train must cover **its own length + the platform''s**.
+
+```remember
+Pole, man standing, signal post: distance = **length of the train**. Platform, bridge, tunnel: **train + platform**. And always change km/h to m/s first.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41229,6 +43828,41 @@ Option **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '18 s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12 s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsa-p-003', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<text x="20.0" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">begins</text>
+<rect x="80" y="18" width="34" height="22" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<circle cx="88.0" cy="44.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="106.0" cy="44.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<rect x="118" y="18" width="34" height="22" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<circle cx="126.0" cy="44.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="144.0" cy="44.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<rect x="156" y="18" width="34" height="22" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<circle cx="164.0" cy="44.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="182.0" cy="44.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<rect x="194" y="18" width="34" height="22" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<circle cx="202.0" cy="44.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="220.0" cy="44.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="20.0" y="108.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">ends</text>
+<rect x="236" y="98" width="34" height="22" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<circle cx="244.0" cy="124.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="262.0" cy="124.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<rect x="274" y="98" width="34" height="22" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<circle cx="282.0" cy="124.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="300.0" cy="124.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<rect x="312" y="98" width="34" height="22" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<circle cx="320.0" cy="124.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="338.0" cy="124.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<rect x="350" y="98" width="34" height="22" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<circle cx="358.0" cy="124.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="376.0" cy="124.0" r="4.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="232.0" y1="8.0" x2="232.0" y2="134.0" stroke="#e5484d" stroke-width="3"/>
+<text x="232.0" y="150.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">pole</text>
+<line x1="310.0" y1="74.0" x2="371.0" y2="74.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="380.0,74.0 371.0,78.0 371.0,70.0" fill="#1f9d55"/>
+<text x="300.0" y="74.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">15 m/s</text>
+<text x="80.0" y="66.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">engine at the pole</text>
+<text x="224.0" y="122.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">last coach leaves it</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-apt-speed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -41490,11 +44124,61 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A man covers 30 km in 2 h 30 min. His speed is:', 'A man covers 30 km in 2 h 30 min. His speed is:
-', '**Steps:** 2 h 30 min = 2.5 h; $30/2.5 = 12$ km/h.
+', '**Answer: (D) 12 km/h.**
+
+### The idea
+Speed = how many kilometres in **one** hour. So we share the kilometres among the hours:
+
+$$\text{speed} = \frac{\text{distance}}{\text{time}}$$
+
+The only place to slip is the time. An hour has **60** minutes, not 100. So 30 minutes is **half** an hour = 0.5 h, not 0.3 h.
+
+### This question, step by step
+1. 2 h 30 min = 2.5 h.
+2. $\dfrac{30}{2.5} = \dfrac{300}{25} = 12$ km/h. Option **(D)**.
+
+### Without any division
+2.5 hours are **5 half-hours**. In 5 half-hours he does 30 km, so in one half-hour 6 km. In a full hour **12 km**.
+
+### Why not the others
+- **(C) 13 km/h** is the trap: $30\div2.3 \approx 13$. It comes from writing 2 h 30 min as 2.3 h.
+- **(A) 15 km/h** is $30\div2$: the 30 minutes are forgotten.
+- **(B) 10 km/h** is $30\div3$: the time was rounded up.
+
+**Check back:** $12\times2.5 = 30$ ✓
+
+```remember
+Minutes to hours: **divide by 60**. 15 min = 0.25, 20 min = ⅓, 30 min = 0.5, 45 min = 0.75. Always check: speed × time = distance.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A man covers 30 km in 2 h 30 min. His speed is:'), stem_md = 'A man covers 30 km in 2 h 30 min. His speed is:
-', solution_md = '**Steps:** 2 h 30 min = 2.5 h; $30/2.5 = 12$ km/h.
+', solution_md = '**Answer: (D) 12 km/h.**
+
+### The idea
+Speed = how many kilometres in **one** hour. So we share the kilometres among the hours:
+
+$$\text{speed} = \frac{\text{distance}}{\text{time}}$$
+
+The only place to slip is the time. An hour has **60** minutes, not 100. So 30 minutes is **half** an hour = 0.5 h, not 0.3 h.
+
+### This question, step by step
+1. 2 h 30 min = 2.5 h.
+2. $\dfrac{30}{2.5} = \dfrac{300}{25} = 12$ km/h. Option **(D)**.
+
+### Without any division
+2.5 hours are **5 half-hours**. In 5 half-hours he does 30 km, so in one half-hour 6 km. In a full hour **12 km**.
+
+### Why not the others
+- **(C) 13 km/h** is the trap: $30\div2.3 \approx 13$. It comes from writing 2 h 30 min as 2.3 h.
+- **(A) 15 km/h** is $30\div2$: the 30 minutes are forgotten.
+- **(B) 10 km/h** is $30\div3$: the time was rounded up.
+
+**Check back:** $12\times2.5 = 30$ ✓
+
+```remember
+Minutes to hours: **divide by 60**. 15 min = 0.25, 20 min = ⅓, 30 min = 0.5, 45 min = 0.75. Always check: speed × time = distance.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41520,15 +44204,61 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two cars start at the same time from towns 300 km apart and drive towards each other at 40 km/h and 60 km/h. When do they meet?', 'Two cars start at the same time from towns 300 km apart and drive towards each other at 40 km/h and 60 km/h. When do they meet?
-', '**Idea:** Towards each other: speeds add.
+', '**Answer: (C) After 3 hours.**
 
-**Steps:** $300/(40 + 60) = 3$ h.
+### The idea
+Think of the **gap** between the two cars. It is 300 km now. They meet when the gap is **zero**. How much of the gap is eaten in one hour?
+
+![In each hour both cars eat a part of the gap: 40 km from the left and 60 km from the right](fig:sol-gsa-p-012)
+
+The first eats 40 km from one side, the second eats 60 km from the other side. Together **100 km in each hour**. So when two things come towards each other, the speeds **add**.
+
+### This question, step by step
+1. Gap closes at $40 + 60 = 100$ km/h.
+2. Time $= \dfrac{300}{100} = 3$ h. Option **(C)**.
+
+**Check:** in 3 h the first does 120 km, the second 180 km. $120 + 180 = 300$ ✓. So they meet 120 km from the first town.
+
+### Why not the others
+- **(A) 7.5 h** is $300/40$: only the slow car moves.
+- **(D) 5 h** is $300/60$: only the fast car moves.
+- **(B) 2.5 h** would need 120 km/h together.
+
+### The other case
+If one runs **after** the other in the same direction, the gap closes only at the **difference**, $60 - 40 = 20$ km/h.
+
+```remember
+**Towards** each other: **add** the speeds. **Same** direction: **subtract**. Then time = gap ÷ that speed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two cars start at the same time from towns 300 km apart and drive towards each other at 40 km/h and 60 km/h. When do they meet?'), stem_md = 'Two cars start at the same time from towns 300 km apart and drive towards each other at 40 km/h and 60 km/h. When do they meet?
-', solution_md = '**Idea:** Towards each other: speeds add.
+', solution_md = '**Answer: (C) After 3 hours.**
 
-**Steps:** $300/(40 + 60) = 3$ h.
+### The idea
+Think of the **gap** between the two cars. It is 300 km now. They meet when the gap is **zero**. How much of the gap is eaten in one hour?
+
+![In each hour both cars eat a part of the gap: 40 km from the left and 60 km from the right](fig:sol-gsa-p-012)
+
+The first eats 40 km from one side, the second eats 60 km from the other side. Together **100 km in each hour**. So when two things come towards each other, the speeds **add**.
+
+### This question, step by step
+1. Gap closes at $40 + 60 = 100$ km/h.
+2. Time $= \dfrac{300}{100} = 3$ h. Option **(C)**.
+
+**Check:** in 3 h the first does 120 km, the second 180 km. $120 + 180 = 300$ ✓. So they meet 120 km from the first town.
+
+### Why not the others
+- **(A) 7.5 h** is $300/40$: only the slow car moves.
+- **(D) 5 h** is $300/60$: only the fast car moves.
+- **(B) 2.5 h** would need 120 km/h together.
+
+### The other case
+If one runs **after** the other in the same direction, the gap closes only at the **difference**, $60 - 40 = 20$ km/h.
+
+```remember
+**Towards** each other: **add** the speeds. **Same** direction: **subtract**. Then time = gap ÷ that speed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41539,6 +44269,21 @@ Option **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'After 3 hours', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'After 5 hours', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsa-p-012', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<line x1="40.0" y1="70.0" x2="390.0" y2="70.0" stroke="currentColor" stroke-width="2"/>
+<circle cx="40.0" cy="70.0" r="5" fill="currentColor"/>
+<circle cx="390.0" cy="70.0" r="5" fill="currentColor"/>
+<line x1="40.0" y1="50.0" x2="171.0" y2="50.0" stroke="#2f6bff" stroke-width="4"/><polygon points="180.0,50.0 171.0,54.0 171.0,46.0" fill="#2f6bff"/>
+<text x="110.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">40 km/h: 120 km</text>
+<line x1="390.0" y1="50.0" x2="189.0" y2="50.0" stroke="#1f9d55" stroke-width="4"/><polygon points="180.0,50.0 189.0,46.0 189.0,54.0" fill="#1f9d55"/>
+<text x="285.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">60 km/h: 180 km</text>
+<circle cx="180.0" cy="70.0" r="6" fill="#e5484d"/>
+<text x="180.0" y="90.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">they meet after 3 h</text>
+<line x1="210.0" y1="125.0" x2="49.0" y2="125.0" stroke="currentColor" stroke-width="1.4"/><polygon points="40.0,125.0 49.0,121.0 49.0,129.1" fill="currentColor"/>
+<line x1="210.0" y1="125.0" x2="381.0" y2="125.0" stroke="currentColor" stroke-width="1.4"/><polygon points="390.0,125.0 381.0,129.1 381.0,121.0" fill="currentColor"/>
+<text x="215.0" y="112.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">300 km</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-apt-speed');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -41592,15 +44337,65 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Which of these is equal to 25% of 64?', 'Which of these is equal to 25% of 64?
-', '**Idea:** $x\%$ of $y = y\%$ of $x$, because both are $\dfrac{xy}{100}$.
+', '**Answer: (A) 64% of 25.**
 
-**Steps:** 25% of 64 = 16, and 64% of 25 = 16.
+### The idea
+*Per cent* = *for each hundred*. So 25% of 64 is
+
+$$\frac{25}{100}\times64 = \frac{25\times64}{100}$$
+
+Now look at the top: $25\times64$. In a multiplication you may change the places: $64\times25$. The answer stays. So
+
+```formula
+$$x\%\ \text{of}\ y = \frac{xy}{100} = y\%\ \text{of}\ x$$
+```
+
+### This question, step by step
+1. $25\%$ of $64$ = a quarter of 64 = **16**.
+2. $64\%$ of $25 = \dfrac{64\times25}{100} = 16$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B) 25% of 46** $= 11.5$. Here the **digits** of 64 were turned round, not the two numbers. This is the trap.
+- **(C) 46% of 25** $= 11.5$ too. The same trick again.
+- **(D) 40% of 64** $= 25.6$.
+
+### Use it to save time
+*What is 48% of 50?* It looks ugly. Turn it: 50% of 48 = **24**. *16% of 25?* → 25% of 16 = **4**. No pen is needed.
+
+```remember
+If the per cent is ugly and the number is nice, **change their places**. 25% = a quarter, 50% = a half, 20% = a fifth.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Which of these is equal to 25% of 64?'), stem_md = 'Which of these is equal to 25% of 64?
-', solution_md = '**Idea:** $x\%$ of $y = y\%$ of $x$, because both are $\dfrac{xy}{100}$.
+', solution_md = '**Answer: (A) 64% of 25.**
 
-**Steps:** 25% of 64 = 16, and 64% of 25 = 16.
+### The idea
+*Per cent* = *for each hundred*. So 25% of 64 is
+
+$$\frac{25}{100}\times64 = \frac{25\times64}{100}$$
+
+Now look at the top: $25\times64$. In a multiplication you may change the places: $64\times25$. The answer stays. So
+
+```formula
+$$x\%\ \text{of}\ y = \frac{xy}{100} = y\%\ \text{of}\ x$$
+```
+
+### This question, step by step
+1. $25\%$ of $64$ = a quarter of 64 = **16**.
+2. $64\%$ of $25 = \dfrac{64\times25}{100} = 16$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B) 25% of 46** $= 11.5$. Here the **digits** of 64 were turned round, not the two numbers. This is the trap.
+- **(C) 46% of 25** $= 11.5$ too. The same trick again.
+- **(D) 40% of 64** $= 25.6$.
+
+### Use it to save time
+*What is 48% of 50?* It looks ugly. Turn it: 50% of 48 = **24**. *16% of 25?* → 25% of 16 = **4**. No pen is needed.
+
+```remember
+If the per cent is ugly and the number is nice, **change their places**. 25% = a quarter, 50% = a half, 20% = a fifth.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41762,19 +44557,63 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An article bought for ₹400 is sold for ₹500. The profit per cent is:', 'An article bought for ₹400 is sold for ₹500. The profit per cent is:
-', '**Idea:** Profit % is on cost price.
+', '**Answer: (D) 25%.**
 
-**Steps:** $\frac{100}{400}\times100 = 25\%$.
+### The idea
+You put ₹400 of your own money into the thing. You got back ₹500. The gain is ₹100. *Per cent of what?* Of the money that **you put in**. A shopkeeper asks: *for each ₹100 I spend, how much do I gain?*
 
-**Trap:** $\frac{100}{500} = 20\%$ uses the selling price as the base.
+```formula
+$$\text{profit \%} = \frac{\text{SP} - \text{CP}}{\text{CP}}\times100$$
+```
+
+CP = cost price, SP = selling price. **CP is always below.**
+
+### This question, step by step
+1. Profit $= 500 - 400 = 100$
+2. $\dfrac{100}{400}\times100 = 25\%$. Option **(D)**.
+
+In the head: 100 is a **quarter** of 400. A quarter = 25%.
+
+**Check:** 25% of 400 is 100, and $400 + 100 = 500$ ✓
+
+### Why not the others
+- **(A) 20%** is the great trap: $\frac{100}{500}$. It takes the selling price as the base.
+- **(B) 100%** takes the ₹100 profit as 100 per cent. For 100% he must sell at ₹800.
+- **(C) 50%** would need ₹600.
+
+```remember
+Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selling price: 25% and 20% are the same gain seen from two sides.) Discount: on the **marked** price.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An article bought for ₹400 is sold for ₹500. The profit per cent is:'), stem_md = 'An article bought for ₹400 is sold for ₹500. The profit per cent is:
-', solution_md = '**Idea:** Profit % is on cost price.
+', solution_md = '**Answer: (D) 25%.**
 
-**Steps:** $\frac{100}{400}\times100 = 25\%$.
+### The idea
+You put ₹400 of your own money into the thing. You got back ₹500. The gain is ₹100. *Per cent of what?* Of the money that **you put in**. A shopkeeper asks: *for each ₹100 I spend, how much do I gain?*
 
-**Trap:** $\frac{100}{500} = 20\%$ uses the selling price as the base.
+```formula
+$$\text{profit \%} = \frac{\text{SP} - \text{CP}}{\text{CP}}\times100$$
+```
+
+CP = cost price, SP = selling price. **CP is always below.**
+
+### This question, step by step
+1. Profit $= 500 - 400 = 100$
+2. $\dfrac{100}{400}\times100 = 25\%$. Option **(D)**.
+
+In the head: 100 is a **quarter** of 400. A quarter = 25%.
+
+**Check:** 25% of 400 is 100, and $400 + 100 = 500$ ✓
+
+### Why not the others
+- **(A) 20%** is the great trap: $\frac{100}{500}$. It takes the selling price as the base.
+- **(B) 100%** takes the ₹100 profit as 100 per cent. For 100% he must sell at ₹800.
+- **(C) 50%** would need ₹600.
+
+```remember
+Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selling price: 25% and 20% are the same gain seen from two sides.) Discount: on the **marked** price.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -42256,15 +45095,63 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A can do a job in 10 days and B in 15 days. Working together they will finish it in:', 'A can do a job in 10 days and B in 15 days. Working together they will finish it in:
-', '**Idea:** Add the one-day rates.
+', '**Answer: (A) 6 days.**
 
-**Steps:** $\frac1{10} + \frac1{15} = \frac16$ → 6 days. (Or $\frac{ab}{a + b} = \frac{150}{25}$.)
+### The idea
+You cannot add **days**. If two men work together, the time must get **smaller**, not bigger. What you can add is the **work done in one day**.
+
+### This question, step by step
+Give the job a size that both 10 and 15 divide: **30** baskets of earth.
+1. A does it in 10 days → 3 baskets a day.
+2. B does it in 15 days → 2 baskets a day.
+3. Together 5 baskets a day.
+4. $30\div5 = 6$ days. Option **(A)**.
+
+![The job is 30 baskets. A carries 3 a day, B carries 2 a day, together 5 a day](fig:sol-gsa-p-034)
+
+### With fractions, the same thing
+$$\frac{1}{10}+\frac{1}{15} = \frac{3+2}{30} = \frac{1}{6}$$
+
+One sixth of the work a day → **6 days**. For two people the short form is $\dfrac{ab}{a+b} = \dfrac{150}{25} = 6$. You know this formula: it is **two resistors in parallel**! Two paths for the current, two men for the work.
+
+### Why not the others
+- **(D) 25** is $10+15$. Together they would be slower than alone?
+- **(B) 12.5** is the average. But it is **more** than A''s 10 days, and A alone needs only 10.
+- **(C) 5** is the baskets **per day**, or half of A''s time (right only if B were as fast as A).
+
+```remember
+Add the **rates**, never the days. The answer must be **less than the faster man''s time**, and more than half of it. Here: between 5 and 10.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A can do a job in 10 days and B in 15 days. Working together they will finish it in:'), stem_md = 'A can do a job in 10 days and B in 15 days. Working together they will finish it in:
-', solution_md = '**Idea:** Add the one-day rates.
+', solution_md = '**Answer: (A) 6 days.**
 
-**Steps:** $\frac1{10} + \frac1{15} = \frac16$ → 6 days. (Or $\frac{ab}{a + b} = \frac{150}{25}$.)
+### The idea
+You cannot add **days**. If two men work together, the time must get **smaller**, not bigger. What you can add is the **work done in one day**.
+
+### This question, step by step
+Give the job a size that both 10 and 15 divide: **30** baskets of earth.
+1. A does it in 10 days → 3 baskets a day.
+2. B does it in 15 days → 2 baskets a day.
+3. Together 5 baskets a day.
+4. $30\div5 = 6$ days. Option **(A)**.
+
+![The job is 30 baskets. A carries 3 a day, B carries 2 a day, together 5 a day](fig:sol-gsa-p-034)
+
+### With fractions, the same thing
+$$\frac{1}{10}+\frac{1}{15} = \frac{3+2}{30} = \frac{1}{6}$$
+
+One sixth of the work a day → **6 days**. For two people the short form is $\dfrac{ab}{a+b} = \dfrac{150}{25} = 6$. You know this formula: it is **two resistors in parallel**! Two paths for the current, two men for the work.
+
+### Why not the others
+- **(D) 25** is $10+15$. Together they would be slower than alone?
+- **(B) 12.5** is the average. But it is **more** than A''s 10 days, and A alone needs only 10.
+- **(C) 5** is the baskets **per day**, or half of A''s time (right only if B were as fast as A).
+
+```remember
+Add the **rates**, never the days. The answer must be **less than the faster man''s time**, and more than half of it. Here: between 5 and 10.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -42275,6 +45162,25 @@ Option **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 days', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '25 days', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsa-p-034', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<text x="92.0" y="30.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text>
+<rect x="104" y="18" width="22" height="24" rx="2" fill="#2f6bff" fill-opacity="0.4" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="130" y="18" width="22" height="24" rx="2" fill="#2f6bff" fill-opacity="0.4" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="156" y="18" width="22" height="24" rx="2" fill="#2f6bff" fill-opacity="0.4" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="190.0" y="30.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">a day: 30 ÷ 3 = 10 days</text>
+<text x="92.0" y="70.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text>
+<rect x="104" y="58" width="22" height="24" rx="2" fill="#d9822b" fill-opacity="0.4" stroke="#d9822b" stroke-width="1.8"/>
+<rect x="130" y="58" width="22" height="24" rx="2" fill="#d9822b" fill-opacity="0.4" stroke="#d9822b" stroke-width="1.8"/>
+<text x="164.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">a day: 30 ÷ 2 = 15 days</text>
+<text x="92.0" y="110.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="bold">together</text>
+<rect x="104" y="98" width="22" height="24" rx="2" fill="#2f6bff" fill-opacity="0.4" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="130" y="98" width="22" height="24" rx="2" fill="#2f6bff" fill-opacity="0.4" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="156" y="98" width="22" height="24" rx="2" fill="#2f6bff" fill-opacity="0.4" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="182" y="98" width="22" height="24" rx="2" fill="#d9822b" fill-opacity="0.4" stroke="#d9822b" stroke-width="1.8"/>
+<rect x="208" y="98" width="22" height="24" rx="2" fill="#d9822b" fill-opacity="0.4" stroke="#d9822b" stroke-width="1.8"/>
+<text x="242.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">a day: 30 ÷ 5 = 6 days</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-apt-work');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -42576,11 +45482,61 @@ Option **(D)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The simple interest on ₹5,000 at 8% per annum for 3 years is:', 'The simple interest on ₹5,000 at 8% per annum for 3 years is:
-', '**Steps:** $\frac{5000\times8\times3}{100} = ₹1,200$.
+', '**Answer: (C) ₹1,200.**
+
+### The idea
+Interest is the **rent of money**. You live in a man''s house and pay rent for each month. You use a man''s money and pay rent for each year. In **simple** interest the rent is the same every year, because it is always counted on the first sum only.
+
+### This question, step by step
+1. Rent for **one** year = 8% of ₹5,000 $= \dfrac{8}{100}\times5000 = ₹400$.
+2. For **3** years $= 3\times400 = ₹1{,}200$. Option **(C)**.
+
+This is all that the well-known formula says:
+
+```formula
+$$\text{SI} = \frac{P\times R\times T}{100} = \frac{5000\times8\times3}{100} = 1200$$
+```
+
+### Why not the others
+- **(B) ₹400** is the rent of one year. You stopped after step 1. The trap.
+- **(A) ₹1,500** is with 10%.
+- **(D) ₹1,000** is 20% of the money, but $8\times3 = 24\%$ is needed.
+
+### A quick check
+In 3 years at 8% the total is **24%**. A quarter (25%) of 5,000 is 1,250. So the answer must be a little less: 1,200 ✓.
+
+```remember
+Find **one year** first, then multiply. If it were **compound** interest, the rent of the second year is counted on 5,400, so the total is a little more (₹1,298.56).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The simple interest on ₹5,000 at 8% per annum for 3 years is:'), stem_md = 'The simple interest on ₹5,000 at 8% per annum for 3 years is:
-', solution_md = '**Steps:** $\frac{5000\times8\times3}{100} = ₹1,200$.
+', solution_md = '**Answer: (C) ₹1,200.**
+
+### The idea
+Interest is the **rent of money**. You live in a man''s house and pay rent for each month. You use a man''s money and pay rent for each year. In **simple** interest the rent is the same every year, because it is always counted on the first sum only.
+
+### This question, step by step
+1. Rent for **one** year = 8% of ₹5,000 $= \dfrac{8}{100}\times5000 = ₹400$.
+2. For **3** years $= 3\times400 = ₹1{,}200$. Option **(C)**.
+
+This is all that the well-known formula says:
+
+```formula
+$$\text{SI} = \frac{P\times R\times T}{100} = \frac{5000\times8\times3}{100} = 1200$$
+```
+
+### Why not the others
+- **(B) ₹400** is the rent of one year. You stopped after step 1. The trap.
+- **(A) ₹1,500** is with 10%.
+- **(D) ₹1,000** is 20% of the money, but $8\times3 = 24\%$ is needed.
+
+### A quick check
+In 3 years at 8% the total is **24%**. A quarter (25%) of 5,000 is 1,250. So the answer must be a little less: 1,200 ✓.
+
+```remember
+Find **one year** first, then multiply. If it were **compound** interest, the rent of the second year is counted on 5,400, so the total is a little more (₹1,298.56).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -46636,15 +49592,63 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the next number: 2, 6, 12, 20, 30, ?', 'Find the next number: 2, 6, 12, 20, 30, ?
-', '**Idea:** Differences 4, 6, 8, 10 rise by 2; the next difference is 12.
+', '**Answer: (B) 42.**
 
-**Steps:** 30 + 12 = 42. (Also $n(n + 1)$: 1×2, 2×3, … 6×7.)
+### The idea
+A number series is a staircase. Do not look at the stairs. Look at the **height of each step**: the difference between neighbours. If the steps are equal, or grow in a regular way, you have the rule.
+
+### This question, step by step
+Write the differences under the numbers.
+
+| 2 | 6 | 12 | 20 | 30 | ? |
+|---|---|---|---|---|---|
+| | +4 | +6 | +8 | +10 | **+12** |
+
+1. The steps are 4, 6, 8, 10. Each is 2 more than the last.
+2. The next step is $10 + 2 = 12$.
+3. $30 + 12 = 42$. Option **(B)**.
+
+### Another way to see it
+$2 = 1\times2$, $6 = 2\times3$, $12 = 3\times4$, $20 = 4\times5$, $30 = 5\times6$. So the next is $6\times7 = 42$. It is good to know this series by its face: **2, 6, 12, 20, 30, 42, 56** is $n(n+1)$.
+
+### Why not the others
+- **(C) 40** comes from adding 10 again. The steps are growing, so this is the trap.
+- **(A) 36** is $6^2$, from thinking of squares.
+- **(D) 44** needs a step of 14, which is one step too far.
+
+```remember
+First thing in any series: write the **differences** below. If they rise by a fixed amount, carry them on by the same amount.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the next number: 2, 6, 12, 20, 30, ?'), stem_md = 'Find the next number: 2, 6, 12, 20, 30, ?
-', solution_md = '**Idea:** Differences 4, 6, 8, 10 rise by 2; the next difference is 12.
+', solution_md = '**Answer: (B) 42.**
 
-**Steps:** 30 + 12 = 42. (Also $n(n + 1)$: 1×2, 2×3, … 6×7.)
+### The idea
+A number series is a staircase. Do not look at the stairs. Look at the **height of each step**: the difference between neighbours. If the steps are equal, or grow in a regular way, you have the rule.
+
+### This question, step by step
+Write the differences under the numbers.
+
+| 2 | 6 | 12 | 20 | 30 | ? |
+|---|---|---|---|---|---|
+| | +4 | +6 | +8 | +10 | **+12** |
+
+1. The steps are 4, 6, 8, 10. Each is 2 more than the last.
+2. The next step is $10 + 2 = 12$.
+3. $30 + 12 = 42$. Option **(B)**.
+
+### Another way to see it
+$2 = 1\times2$, $6 = 2\times3$, $12 = 3\times4$, $20 = 4\times5$, $30 = 5\times6$. So the next is $6\times7 = 42$. It is good to know this series by its face: **2, 6, 12, 20, 30, 42, 56** is $n(n+1)$.
+
+### Why not the others
+- **(C) 40** comes from adding 10 again. The steps are growing, so this is the trap.
+- **(A) 36** is $6^2$, from thinking of squares.
+- **(D) 44** needs a step of 14, which is one step too far.
+
+```remember
+First thing in any series: write the **differences** below. If they rise by a fixed amount, carry them on by the same amount.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -46670,15 +49674,51 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the next number: 4, 9, 19, 39, ?', 'Find the next number: 4, 9, 19, 39, ?
-', '**Idea:** Each term is ×2 + 1.
+', '**Answer: (A) 79.**
 
-**Steps:** $39\times2 + 1 = 79$.
+### The idea
+Look how fast the numbers grow. If they grow slowly, think of **adding**. If each is about **double** the last, think of **multiplying by 2**, with a small number added or taken away.
+
+### This question, step by step
+1. 4 → 9 → 19 → 39. Each is a bit more than double.
+2. $4\times2 = 8$, and we have 9. So **+1**.
+3. Test it: $9\times2 + 1 = 19$ ✓. $19\times2 + 1 = 39$ ✓.
+4. Next: $39\times2 + 1 = 79$. Option **(A)**.
+
+**Check by differences:** 5, 10, 20, then 40. They double. $39 + 40 = 79$. The same answer from a second road, so we are safe.
+
+### Why not the others
+- **(B) 78** is only $39\times2$: the +1 is forgotten.
+- **(C) 59** comes from $39 + 20$: the last step used again.
+- **(D) 81** comes from $39\times2 + 3$.
+
+```remember
+Differences that **double** (5, 10, 20, 40) → the rule is **×2 and a small number**. Test the rule on **two** pairs before you use it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the next number: 4, 9, 19, 39, ?'), stem_md = 'Find the next number: 4, 9, 19, 39, ?
-', solution_md = '**Idea:** Each term is ×2 + 1.
+', solution_md = '**Answer: (A) 79.**
 
-**Steps:** $39\times2 + 1 = 79$.
+### The idea
+Look how fast the numbers grow. If they grow slowly, think of **adding**. If each is about **double** the last, think of **multiplying by 2**, with a small number added or taken away.
+
+### This question, step by step
+1. 4 → 9 → 19 → 39. Each is a bit more than double.
+2. $4\times2 = 8$, and we have 9. So **+1**.
+3. Test it: $9\times2 + 1 = 19$ ✓. $19\times2 + 1 = 39$ ✓.
+4. Next: $39\times2 + 1 = 79$. Option **(A)**.
+
+**Check by differences:** 5, 10, 20, then 40. They double. $39 + 40 = 79$. The same answer from a second road, so we are safe.
+
+### Why not the others
+- **(B) 78** is only $39\times2$: the +1 is forgotten.
+- **(C) 59** comes from $39 + 20$: the last step used again.
+- **(D) 81** comes from $39\times2 + 3$.
+
+```remember
+Differences that **double** (5, 10, 20, 40) → the rule is **×2 and a small number**. Test the rule on **two** pairs before you use it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -46704,15 +49744,43 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the next number: 3, 4, 7, 11, 18, ?', 'Find the next number: 3, 4, 7, 11, 18, ?
-', '**Idea:** Each term is the sum of the two before it.
+', '**Answer: (D) 29.**
 
-**Steps:** 11 + 18 = 29.
+### The idea
+Sometimes each number is the child of the **two before it**: father + mother = child. This is the Fibonacci kind of series. How to smell it: write the differences, and the **series itself comes back**.
+
+### This question, step by step
+1. Differences: $4-3 = 1$, $7-4 = 3$, $11-7 = 4$, $18-11 = 7$. We get 1, **3, 4, 7**: the old series again!
+2. So each number = the sum of the two before it. Test: $3+4 = 7$ ✓, $4+7 = 11$ ✓, $7+11 = 18$ ✓.
+3. Next: $11 + 18 = 29$. Option **(D)**.
+
+### Why not the others
+- **(A) 25** is $18 + 7$: the last difference used once more. This is the trap.
+- **(B) 27** and **(C) 30** fit no rule that works for all the earlier pairs.
+
+```remember
+If the differences **repeat the series**, add the **last two terms**. The most famous one: 1, 1, 2, 3, 5, 8, 13, 21 ...
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the next number: 3, 4, 7, 11, 18, ?'), stem_md = 'Find the next number: 3, 4, 7, 11, 18, ?
-', solution_md = '**Idea:** Each term is the sum of the two before it.
+', solution_md = '**Answer: (D) 29.**
 
-**Steps:** 11 + 18 = 29.
+### The idea
+Sometimes each number is the child of the **two before it**: father + mother = child. This is the Fibonacci kind of series. How to smell it: write the differences, and the **series itself comes back**.
+
+### This question, step by step
+1. Differences: $4-3 = 1$, $7-4 = 3$, $11-7 = 4$, $18-11 = 7$. We get 1, **3, 4, 7**: the old series again!
+2. So each number = the sum of the two before it. Test: $3+4 = 7$ ✓, $4+7 = 11$ ✓, $7+11 = 18$ ✓.
+3. Next: $11 + 18 = 29$. Option **(D)**.
+
+### Why not the others
+- **(A) 25** is $18 + 7$: the last difference used once more. This is the trap.
+- **(B) 27** and **(C) 30** fit no rule that works for all the earlier pairs.
+
+```remember
+If the differences **repeat the series**, add the **last two terms**. The most famous one: 1, 1, 2, 3, 5, 8, 13, 21 ...
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -46738,15 +49806,67 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the missing number: 2, 5, 10, 17, ?, 37', 'Find the missing number: 2, 5, 10, 17, ?, 37
-', '**Idea:** $n^2 + 1$: 1+1, 4+1, 9+1, 16+1, **25+1**, 36+1.
+', '**Answer: (C) 26.**
 
-**Steps:** 26.
+### The idea
+Write the known squares over the series and look:
+
+| 1 | 4 | 9 | 16 | 25 | 36 |
+|---|---|---|---|---|---|
+| 2 | 5 | 10 | 17 | **?** | 37 |
+
+Each number is a **square plus 1**. The series is $n^2 + 1$.
+
+### This question, step by step
+1. $1+1 = 2$, $4+1 = 5$, $9+1 = 10$, $16+1 = 17$ ✓
+2. The missing one: $25 + 1 = 26$. Option **(C)**.
+3. Check the last: $36 + 1 = 37$ ✓
+
+### Another road, by differences
+$2 \to 5 \to 10 \to 17$: the steps are 3, 5, 7. The odd numbers! The next step is **9**: $17 + 9 = 26$. Then 11: $26 + 11 = 37$ ✓. The same answer.
+
+Why do squares have odd steps? From a 4 × 4 square of tiles to a 5 × 5 one you add one row and one column: $4 + 4 + 1 = 9$.
+
+### Why not the others
+- **(B) 25** is the bare square: the +1 is forgotten. The trap.
+- **(D) 24** is $25 - 1$.
+- **(A) 27** is the middle of 17 and 37. The series does not grow evenly, so the middle is of no use.
+
+```remember
+Steps 3, 5, 7, 9 (odd numbers) → **squares** with a small number added. When a gap is in the middle, **use the number after it** as your check.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the missing number: 2, 5, 10, 17, ?, 37'), stem_md = 'Find the missing number: 2, 5, 10, 17, ?, 37
-', solution_md = '**Idea:** $n^2 + 1$: 1+1, 4+1, 9+1, 16+1, **25+1**, 36+1.
+', solution_md = '**Answer: (C) 26.**
 
-**Steps:** 26.
+### The idea
+Write the known squares over the series and look:
+
+| 1 | 4 | 9 | 16 | 25 | 36 |
+|---|---|---|---|---|---|
+| 2 | 5 | 10 | 17 | **?** | 37 |
+
+Each number is a **square plus 1**. The series is $n^2 + 1$.
+
+### This question, step by step
+1. $1+1 = 2$, $4+1 = 5$, $9+1 = 10$, $16+1 = 17$ ✓
+2. The missing one: $25 + 1 = 26$. Option **(C)**.
+3. Check the last: $36 + 1 = 37$ ✓
+
+### Another road, by differences
+$2 \to 5 \to 10 \to 17$: the steps are 3, 5, 7. The odd numbers! The next step is **9**: $17 + 9 = 26$. Then 11: $26 + 11 = 37$ ✓. The same answer.
+
+Why do squares have odd steps? From a 4 × 4 square of tiles to a 5 × 5 one you add one row and one column: $4 + 4 + 1 = 9$.
+
+### Why not the others
+- **(B) 25** is the bare square: the +1 is forgotten. The trap.
+- **(D) 24** is $25 - 1$.
+- **(A) 27** is the middle of 17 and 37. The series does not grow evenly, so the middle is of no use.
+
+```remember
+Steps 3, 5, 7, 9 (odd numbers) → **squares** with a small number added. When a gap is in the middle, **use the number after it** as your check.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -46772,15 +49892,59 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the wrong number in the series: 1, 8, 27, 64, 124, 216', 'Find the wrong number in the series: 1, 8, 27, 64, 124, 216
-', '**Idea:** These are cubes: $1^3, 2^3, 3^3, 4^3, 5^3, 6^3$.
+', '**Answer: (B) 124.**
 
-**Steps:** $5^3 = 125$, not 124.
+### The idea
+In a *wrong number* question, one soldier in the row wears the wrong cap. First find the rule from **most** of the numbers. Then see who breaks it.
+
+### This question, step by step
+1. 1, 8, 27, 64: every student of tables sees the **cubes**.
+
+| $1^3$ | $2^3$ | $3^3$ | $4^3$ | $5^3$ | $6^3$ |
+|---|---|---|---|---|---|
+| 1 | 8 | 27 | 64 | **125** | 216 |
+
+2. The fifth should be $5\times5\times5 = 125$. The series has **124**.
+3. Wrong number: **124**. Option **(B)**.
+
+### Why not the others
+- **(A) 216** $= 6^3$ ✓. If you do not know it by sight, you may doubt it. $6\times6 = 36$, $36\times6 = 216$.
+- **(C) 27** and **(D) 64** are right too. (64 is also $8^2$, but here its place is $4^3$.)
+
+### A quick sign
+Cubes go **odd, even, odd, even**: 1, 8, 27, 64, **?**, 216. The fifth must be **odd**. 124 is even. You can catch it without any multiplying.
+
+```remember
+See 1, 8, 27 → **cubes**. See 1, 4, 9 → **squares**. The wrong one is mostly only **1 or 2 away** from the true value, so it looks right at first sight.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the wrong number in the series: 1, 8, 27, 64, 124, 216'), stem_md = 'Find the wrong number in the series: 1, 8, 27, 64, 124, 216
-', solution_md = '**Idea:** These are cubes: $1^3, 2^3, 3^3, 4^3, 5^3, 6^3$.
+', solution_md = '**Answer: (B) 124.**
 
-**Steps:** $5^3 = 125$, not 124.
+### The idea
+In a *wrong number* question, one soldier in the row wears the wrong cap. First find the rule from **most** of the numbers. Then see who breaks it.
+
+### This question, step by step
+1. 1, 8, 27, 64: every student of tables sees the **cubes**.
+
+| $1^3$ | $2^3$ | $3^3$ | $4^3$ | $5^3$ | $6^3$ |
+|---|---|---|---|---|---|
+| 1 | 8 | 27 | 64 | **125** | 216 |
+
+2. The fifth should be $5\times5\times5 = 125$. The series has **124**.
+3. Wrong number: **124**. Option **(B)**.
+
+### Why not the others
+- **(A) 216** $= 6^3$ ✓. If you do not know it by sight, you may doubt it. $6\times6 = 36$, $36\times6 = 216$.
+- **(C) 27** and **(D) 64** are right too. (64 is also $8^2$, but here its place is $4^3$.)
+
+### A quick sign
+Cubes go **odd, even, odd, even**: 1, 8, 27, 64, **?**, 216. The fifth must be **odd**. 124 is even. You can catch it without any multiplying.
+
+```remember
+See 1, 8, 27 → **cubes**. See 1, 4, 9 → **squares**. The wrong one is mostly only **1 or 2 away** from the true value, so it looks right at first sight.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -46874,15 +50038,53 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the next letter: A, D, G, J, ?', 'Find the next letter: A, D, G, J, ?
-', '**Idea:** +3 each time (A1, D4, G7, J10).
+', '**Answer: (C) M.**
 
-**Steps:** 10 + 3 = 13 = M.
+### The idea
+A letter series is a number series in a mask. Take off the mask: give each letter its place number, A = 1, B = 2 ... Z = 26. Then it is easy.
+
+To find a place number fast, remember the word **EJOTY**: E = 5, J = 10, O = 15, T = 20, Y = 25. From these five posts you can walk to any letter.
+
+### This question, step by step
+1. A, D, G, J = 1, 4, 7, 10.
+2. Each is **+3**.
+3. $10 + 3 = 13$. From O = 15 go two back: N = 14, **M = 13**. Option **(C)**.
+
+You can also count on fingers: between two terms **two** letters are left out. J, (K, L), **M**.
+
+### Why not the others
+- **(D) L** is the trap: it comes when you leave out only one letter. *Two left out* means *a jump of three*.
+- **(A) N** is a jump of 4.
+- **(B) K** is just the next letter.
+
+```remember
+**E J O T Y = 5, 10, 15, 20, 25.** Turn letters into numbers, find the rule, turn back. Letters left out = jump − 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the next letter: A, D, G, J, ?'), stem_md = 'Find the next letter: A, D, G, J, ?
-', solution_md = '**Idea:** +3 each time (A1, D4, G7, J10).
+', solution_md = '**Answer: (C) M.**
 
-**Steps:** 10 + 3 = 13 = M.
+### The idea
+A letter series is a number series in a mask. Take off the mask: give each letter its place number, A = 1, B = 2 ... Z = 26. Then it is easy.
+
+To find a place number fast, remember the word **EJOTY**: E = 5, J = 10, O = 15, T = 20, Y = 25. From these five posts you can walk to any letter.
+
+### This question, step by step
+1. A, D, G, J = 1, 4, 7, 10.
+2. Each is **+3**.
+3. $10 + 3 = 13$. From O = 15 go two back: N = 14, **M = 13**. Option **(C)**.
+
+You can also count on fingers: between two terms **two** letters are left out. J, (K, L), **M**.
+
+### Why not the others
+- **(D) L** is the trap: it comes when you leave out only one letter. *Two left out* means *a jump of three*.
+- **(A) N** is a jump of 4.
+- **(B) K** is just the next letter.
+
+```remember
+**E J O T Y = 5, 10, 15, 20, 25.** Turn letters into numbers, find the rule, turn back. Letters left out = jump − 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -46908,15 +50110,61 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the next term: AZ, BY, CX, DW, ?', 'Find the next term: AZ, BY, CX, DW, ?
-', '**Idea:** The first letter goes forward, the second backward; each pair adds to 27 (A + Z = 1 + 26).
+', '**Answer: (B) EV.**
 
-**Steps:** E (5) and 27 − 5 = 22 = V → EV.
+### The idea
+When a term has two letters, there are **two series** running side by side. Pull them apart and do one at a time.
+
+### This question, step by step
+1. First letters: A, B, C, D → next **E** (one step forward).
+2. Second letters: Z, Y, X, W → next **V** (one step back).
+3. Together: **EV**. Option **(B)**.
+
+### The hidden beauty
+A and Z, B and Y, C and X are **mirror pairs**. A is first from the left, Z is first from the right. Their numbers always add to **27**:
+$1+26$, $2+25$, $3+24$, $4+23$, so $5 + ? = 27$ gives **22 = V** ✓.
+
+This is useful in many codes. The mirror of any letter = 27 − its number.
+
+### Why not the others
+- **(A) EW** has the old W again: only the first letter moved.
+- **(C) EU** jumps two steps back.
+- **(D) FV** jumps two steps forward with the first letter.
+
+Each trap is wrong in only **one** of the two letters. So check both.
+
+```remember
+Two letters = two series. Mirror pairs add to **27**: A-Z, B-Y, C-X, D-W, **E-V**, ... M-N.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the next term: AZ, BY, CX, DW, ?'), stem_md = 'Find the next term: AZ, BY, CX, DW, ?
-', solution_md = '**Idea:** The first letter goes forward, the second backward; each pair adds to 27 (A + Z = 1 + 26).
+', solution_md = '**Answer: (B) EV.**
 
-**Steps:** E (5) and 27 − 5 = 22 = V → EV.
+### The idea
+When a term has two letters, there are **two series** running side by side. Pull them apart and do one at a time.
+
+### This question, step by step
+1. First letters: A, B, C, D → next **E** (one step forward).
+2. Second letters: Z, Y, X, W → next **V** (one step back).
+3. Together: **EV**. Option **(B)**.
+
+### The hidden beauty
+A and Z, B and Y, C and X are **mirror pairs**. A is first from the left, Z is first from the right. Their numbers always add to **27**:
+$1+26$, $2+25$, $3+24$, $4+23$, so $5 + ? = 27$ gives **22 = V** ✓.
+
+This is useful in many codes. The mirror of any letter = 27 − its number.
+
+### Why not the others
+- **(A) EW** has the old W again: only the first letter moved.
+- **(C) EU** jumps two steps back.
+- **(D) FV** jumps two steps forward with the first letter.
+
+Each trap is wrong in only **one** of the two letters. So check both.
+
+```remember
+Two letters = two series. Mirror pairs add to **27**: A-Z, B-Y, C-X, D-W, **E-V**, ... M-N.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -46976,15 +50224,57 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which letter is 7th to the left of the 18th letter from the left end of the English alphabet?', 'Which letter is 7th to the left of the 18th letter from the left end of the English alphabet?
-', '**Idea:** 7th to the left means subtract 7.
+', '**Answer: (D) K.**
 
-**Steps:** 18 − 7 = 11 = K.
+### The idea
+The letters stand in a line, A at the **left** end, Z at the right end. The question gives two moves. Do them one after the other, like directions to a house: *go to the 18th house, then come back 7*.
+
+- To the **left** = towards A = **minus**.
+- To the **right** = towards Z = **plus**.
+
+### This question, step by step
+1. 18th from the left = place number 18 (that is R).
+2. 7th to the **left** of it: $18 - 7 = 11$.
+3. The 11th letter: J = 10, so **K = 11**. Option **(D)**.
+
+### Why not the others
+- **(C) Y** is the trap: $18 + 7 = 25$. It comes from going to the right.
+- **(A) L** is 12: it comes when you count R itself as the first step.
+- **(B) J** is 10: one step too many.
+
+### If the question says "from the right end"
+Then first change it: place from the left $= 27 -$ place from the right. (26 letters, and the letter itself is counted from both sides, so 27.)
+
+```remember
+Left = minus, right = plus. From the right end: **27 − n**. Then use EJOTY.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which letter is 7th to the left of the 18th letter from the left end of the English alphabet?'), stem_md = 'Which letter is 7th to the left of the 18th letter from the left end of the English alphabet?
-', solution_md = '**Idea:** 7th to the left means subtract 7.
+', solution_md = '**Answer: (D) K.**
 
-**Steps:** 18 − 7 = 11 = K.
+### The idea
+The letters stand in a line, A at the **left** end, Z at the right end. The question gives two moves. Do them one after the other, like directions to a house: *go to the 18th house, then come back 7*.
+
+- To the **left** = towards A = **minus**.
+- To the **right** = towards Z = **plus**.
+
+### This question, step by step
+1. 18th from the left = place number 18 (that is R).
+2. 7th to the **left** of it: $18 - 7 = 11$.
+3. The 11th letter: J = 10, so **K = 11**. Option **(D)**.
+
+### Why not the others
+- **(C) Y** is the trap: $18 + 7 = 25$. It comes from going to the right.
+- **(A) L** is 12: it comes when you count R itself as the first step.
+- **(B) J** is 10: one step too many.
+
+### If the question says "from the right end"
+Then first change it: place from the left $= 27 -$ place from the right. (26 letters, and the letter itself is counted from both sides, so 27.)
+
+```remember
+Left = minus, right = plus. From the right end: **27 − n**. Then use EJOTY.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47010,15 +50300,49 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Doctor : Hospital :: Teacher : ?', 'Doctor : Hospital :: Teacher : ?
-', '**Idea:** The relation is "works at".
+', '**Answer: (C) School.**
 
-**Steps:** A doctor works in a hospital; a teacher works in a school.
+### The idea
+In an analogy, `A : B :: C : ?` says: *C has the same relation to the answer as A has to B*. So first make **one short sentence** with the first pair. Then put the second pair into the **same sentence**.
+
+### This question, step by step
+1. Sentence: *A **doctor works in a** hospital.*
+2. Same sentence: *A **teacher works in a** ___.*
+3. ***School***. Option **(C)**.
+
+### Why not the others
+- **(B) Class** is the close trap. A teacher does teach in a class. But look at the first pair again: a hospital is the **whole institution**, not one room of it. If the first pair were *Doctor : Ward*, the answer would be *class*.
+- **(D) Student** would match *Doctor : **Patient***: the person he serves.
+- **(A) Book** would match *Doctor : **Stethoscope***: the thing he uses.
+
+So each wrong option is right for some *other* first pair.
+
+```remember
+Say the relation as a sentence, as **exactly** as you can: works in, serves, uses, makes, measures. If two options fit, your sentence is too loose. Make it tighter.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Doctor : Hospital :: Teacher : ?'), stem_md = 'Doctor : Hospital :: Teacher : ?
-', solution_md = '**Idea:** The relation is "works at".
+', solution_md = '**Answer: (C) School.**
 
-**Steps:** A doctor works in a hospital; a teacher works in a school.
+### The idea
+In an analogy, `A : B :: C : ?` says: *C has the same relation to the answer as A has to B*. So first make **one short sentence** with the first pair. Then put the second pair into the **same sentence**.
+
+### This question, step by step
+1. Sentence: *A **doctor works in a** hospital.*
+2. Same sentence: *A **teacher works in a** ___.*
+3. ***School***. Option **(C)**.
+
+### Why not the others
+- **(B) Class** is the close trap. A teacher does teach in a class. But look at the first pair again: a hospital is the **whole institution**, not one room of it. If the first pair were *Doctor : Ward*, the answer would be *class*.
+- **(D) Student** would match *Doctor : **Patient***: the person he serves.
+- **(A) Book** would match *Doctor : **Stethoscope***: the thing he uses.
+
+So each wrong option is right for some *other* first pair.
+
+```remember
+Say the relation as a sentence, as **exactly** as you can: works in, serves, uses, makes, measures. If two options fit, your sentence is too loose. Make it tighter.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47044,15 +50368,45 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Thermometer : Temperature :: Barometer : ?', 'Thermometer : Temperature :: Barometer : ?
-', '**Idea:** Instrument : what it measures.
+', '**Answer: (B) Pressure.**
 
-**Steps:** A barometer measures atmospheric pressure. (Humidity is measured by a hygrometer.)
+### The idea
+Make the sentence first: *A **thermometer measures** temperature.* So we ask: *a **barometer measures** ... what?*
+
+The words help: *thermo* = heat, *baro* = weight (Greek *baros*), *meter* = measure. We all live at the bottom of a sea of air. The **weight** of this air presses on us. That is the **atmospheric pressure**. In 1643 Torricelli, a pupil of Galileo, balanced it with a column of mercury, 76 cm high. That was the first barometer.
+
+### This question
+Barometer → **pressure**. Option **(B)**.
+
+### Why not the others
+- **(A) Height**: an *altimeter*. In fact it is a barometer inside, because pressure falls as we go up. That is why it tempts. But what a barometer **measures** is pressure.
+- **(C) Humidity**: a *hygrometer*.
+- **(D) Rain**: a *rain gauge*. When the barometer falls fast, rain may come, so people join the two. But it only gives a hint of the weather.
+
+```remember
+**Baro** = pressure, **hygro** = moisture, **anemo** = wind, **lacto** = milk (density), **sphygmo** = pulse (blood pressure), **seismo** = earthquake.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thermometer : Temperature :: Barometer : ?'), stem_md = 'Thermometer : Temperature :: Barometer : ?
-', solution_md = '**Idea:** Instrument : what it measures.
+', solution_md = '**Answer: (B) Pressure.**
 
-**Steps:** A barometer measures atmospheric pressure. (Humidity is measured by a hygrometer.)
+### The idea
+Make the sentence first: *A **thermometer measures** temperature.* So we ask: *a **barometer measures** ... what?*
+
+The words help: *thermo* = heat, *baro* = weight (Greek *baros*), *meter* = measure. We all live at the bottom of a sea of air. The **weight** of this air presses on us. That is the **atmospheric pressure**. In 1643 Torricelli, a pupil of Galileo, balanced it with a column of mercury, 76 cm high. That was the first barometer.
+
+### This question
+Barometer → **pressure**. Option **(B)**.
+
+### Why not the others
+- **(A) Height**: an *altimeter*. In fact it is a barometer inside, because pressure falls as we go up. That is why it tempts. But what a barometer **measures** is pressure.
+- **(C) Humidity**: a *hygrometer*.
+- **(D) Rain**: a *rain gauge*. When the barometer falls fast, rain may come, so people join the two. But it only gives a hint of the weather.
+
+```remember
+**Baro** = pressure, **hygro** = moisture, **anemo** = wind, **lacto** = milk (density), **sphygmo** = pulse (blood pressure), **seismo** = earthquake.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47078,15 +50432,55 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '8 : 64 :: 11 : ?', '8 : 64 :: 11 : ?
-', '**Idea:** $8^2 = 64$, so the second number is the square.
+', '**Answer: (A) 121.**
 
-**Steps:** $11^2 = 121$.
+### The idea
+In a number analogy, ask: *what was done to the first number to make the second?* Try the easy things in this order: multiply, **square**, cube, then square ± 1.
+
+### This question, step by step
+1. $8 \to 64$. It could be $8\times8$, that is, $8^2$. Every student of the tables sees this at once.
+2. Do the same to 11: $11^2 = 121$. Option **(A)**.
+
+### Why (C) 88 is a clever trap
+$8\times8 = 64$ can be read in two ways:
+- *multiply by itself* → $11\times11 = 121$
+- *multiply by 8* → $11\times8 = \mathbf{88}$
+
+Both fit the first pair! Which one shall we take? In such questions the relation is a rule on **the number itself** (square), and not on an outside number that is given nowhere else. So square is the better rule, and 121 is the answer.
+
+### Why not the others
+- **(B) 111** only looks like 121.
+- **(D) 132** is $11\times12$.
+
+```remember
+Know the squares up to 25 by sight: $11^2 = 121$, $12^2 = 144$, $13^2 = 169$, $14^2 = 196$, $15^2 = 225$. If the second is a square of the first, take the **square** before you take "times 8".
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '8 : 64 :: 11 : ?'), stem_md = '8 : 64 :: 11 : ?
-', solution_md = '**Idea:** $8^2 = 64$, so the second number is the square.
+', solution_md = '**Answer: (A) 121.**
 
-**Steps:** $11^2 = 121$.
+### The idea
+In a number analogy, ask: *what was done to the first number to make the second?* Try the easy things in this order: multiply, **square**, cube, then square ± 1.
+
+### This question, step by step
+1. $8 \to 64$. It could be $8\times8$, that is, $8^2$. Every student of the tables sees this at once.
+2. Do the same to 11: $11^2 = 121$. Option **(A)**.
+
+### Why (C) 88 is a clever trap
+$8\times8 = 64$ can be read in two ways:
+- *multiply by itself* → $11\times11 = 121$
+- *multiply by 8* → $11\times8 = \mathbf{88}$
+
+Both fit the first pair! Which one shall we take? In such questions the relation is a rule on **the number itself** (square), and not on an outside number that is given nowhere else. So square is the better rule, and 121 is the answer.
+
+### Why not the others
+- **(B) 111** only looks like 121.
+- **(D) 132** is $11\times12$.
+
+```remember
+Know the squares up to 25 by sight: $11^2 = 121$, $12^2 = 144$, $13^2 = 169$, $14^2 = 196$, $15^2 = 225$. If the second is a square of the first, take the **square** before you take "times 8".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47112,15 +50506,57 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '3 : 27 :: 7 : ?', '3 : 27 :: 7 : ?
-', '**Idea:** $3^3 = 27$: the cube.
+', '**Answer: (D) 343.**
 
-**Steps:** $7^3 = 343$.
+### The idea
+3 and 27. Two rules can join them:
+- $3\times9 = 27$ (times 9)
+- $3\times3\times3 = 3^3 = 27$ (the **cube**)
+
+A rule on the number itself is the natural one. So: cube.
+
+### This question, step by step
+1. $3^3 = 27$ ✓
+2. $7^3 = 7\times7\times7 = 49\times7 = 343$. Option **(D)**.
+
+### Check with the options
+If the rule were "times 9", we would get $7\times9 = 63$. That is **not in the options**. So the options themselves tell us that the cube was meant. This is a good way to choose between two rules.
+
+### Why not the others
+- **(A) 49** is $7^2$: you stopped one step early. This is the trap.
+- **(B) 21** is $7\times3$.
+- **(C) 243** is $3^5$. It looks very much like 343, so read the figures with care.
+
+```remember
+Cubes to know by sight: 8, 27, 64, 125, 216, **343**, 512, 729, 1000 (from $2^3$ to $10^3$). Two rules possible? See **which result is in the options**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '3 : 27 :: 7 : ?'), stem_md = '3 : 27 :: 7 : ?
-', solution_md = '**Idea:** $3^3 = 27$: the cube.
+', solution_md = '**Answer: (D) 343.**
 
-**Steps:** $7^3 = 343$.
+### The idea
+3 and 27. Two rules can join them:
+- $3\times9 = 27$ (times 9)
+- $3\times3\times3 = 3^3 = 27$ (the **cube**)
+
+A rule on the number itself is the natural one. So: cube.
+
+### This question, step by step
+1. $3^3 = 27$ ✓
+2. $7^3 = 7\times7\times7 = 49\times7 = 343$. Option **(D)**.
+
+### Check with the options
+If the rule were "times 9", we would get $7\times9 = 63$. That is **not in the options**. So the options themselves tell us that the cube was meant. This is a good way to choose between two rules.
+
+### Why not the others
+- **(A) 49** is $7^2$: you stopped one step early. This is the trap.
+- **(B) 21** is $7\times3$.
+- **(C) 243** is $3^5$. It looks very much like 343, so read the figures with care.
+
+```remember
+Cubes to know by sight: 8, 27, 64, 125, 216, **343**, 512, 729, 1000 (from $2^3$ to $10^3$). Two rules possible? See **which result is in the options**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47146,15 +50582,67 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If ASSAM is written as BTTBN, how is DISPUR written in that code?', 'If ASSAM is written as BTTBN, how is DISPUR written in that code?
-', '**Idea:** Each letter moves one step forward (A→B, S→T, M→N).
+', '**Answer: (C) EJTQVS.**
 
-**Steps:** D→E, I→J, S→T, P→Q, U→V, R→S: EJTQVS.
+### The idea
+A code is a secret rule. The example (ASSAM → BTTBN) is the key to the lock. Put the word and its code one below the other, and look at **one letter at a time**.
+
+### This question, step by step
+
+| A | S | S | A | M |
+|---|---|---|---|---|
+| B | T | T | B | N |
+
+1. A → B, S → T, M → N. Each letter goes **one step forward** (+1).
+2. Now DISPUR:
+
+| D | I | S | P | U | R |
+|---|---|---|---|---|---|
+| E | J | T | Q | V | S |
+
+3. **EJTQVS**. Option **(C)**.
+
+### Save time: check only where the options differ
+All of (B), (C), (D) begin with *EJ*. Look at the third letter: S → **T**, so (B) *EJ**S**QVS* goes out. Look at the last: R → **S**, so (D) *EJTQV**T*** goes out. Two looks, and it is over.
+
+### Why (A)
+**(A) CHROTQ** is each letter one step **back** (D → C, I → H). It is for one who goes the wrong way.
+
+```remember
+Write word and code one under the other. Note the shift (+1, −1, +2 ...). Then test only the letters **where the options differ**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If ASSAM is written as BTTBN, how is DISPUR written in that code?'), stem_md = 'If ASSAM is written as BTTBN, how is DISPUR written in that code?
-', solution_md = '**Idea:** Each letter moves one step forward (A→B, S→T, M→N).
+', solution_md = '**Answer: (C) EJTQVS.**
 
-**Steps:** D→E, I→J, S→T, P→Q, U→V, R→S: EJTQVS.
+### The idea
+A code is a secret rule. The example (ASSAM → BTTBN) is the key to the lock. Put the word and its code one below the other, and look at **one letter at a time**.
+
+### This question, step by step
+
+| A | S | S | A | M |
+|---|---|---|---|---|
+| B | T | T | B | N |
+
+1. A → B, S → T, M → N. Each letter goes **one step forward** (+1).
+2. Now DISPUR:
+
+| D | I | S | P | U | R |
+|---|---|---|---|---|---|
+| E | J | T | Q | V | S |
+
+3. **EJTQVS**. Option **(C)**.
+
+### Save time: check only where the options differ
+All of (B), (C), (D) begin with *EJ*. Look at the third letter: S → **T**, so (B) *EJ**S**QVS* goes out. Look at the last: R → **S**, so (D) *EJTQV**T*** goes out. Two looks, and it is over.
+
+### Why (A)
+**(A) CHROTQ** is each letter one step **back** (D → C, I → H). It is for one who goes the wrong way.
+
+```remember
+Write word and code one under the other. Note the shift (+1, −1, +2 ...). Then test only the letters **where the options differ**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47214,15 +50702,51 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If TEACHER is written as REHCAET, which word is written as YTISREVINU?', 'If TEACHER is written as REHCAET, which word is written as YTISREVINU?
-', '**Idea:** The code writes the word backwards.
+', '**Answer: (A) UNIVERSITY.**
 
-**Steps:** YTISREVINU read backwards is UNIVERSITY.
+### The idea
+When the code has **the same letters** as the word, only in another order, nothing was shifted. The letters have only changed their places. The commonest such trick is the **mirror**: the word is written backwards.
+
+### This question, step by step
+1. TEACHER → REHCAET. The same letters. The first of one is the last of the other. So: **backwards**.
+2. Read YTISREVINU from the right: U, N, I, V, E, R, S, I, T, Y.
+3. **UNIVERSITY**. Option **(A)**.
+
+### The quick way
+A mirror puts the **first letter of the code at the end** of the word. The code begins with **Y**, so the word ends in **Y**. And the code ends with **U**, so the word begins with **U**.
+- (B) UNIVERSAL ends in L. Out.
+- (D) UNIVERSE ends in E. Out.
+- (C) DIVERSITY ends in Y, but begins with D. Out.
+
+Only (A) is left, and you have not even read the middle.
+
+```remember
+Same letters in the code? Think **backwards** first. Check the two **ends**: first of the code = last of the word.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If TEACHER is written as REHCAET, which word is written as YTISREVINU?'), stem_md = 'If TEACHER is written as REHCAET, which word is written as YTISREVINU?
-', solution_md = '**Idea:** The code writes the word backwards.
+', solution_md = '**Answer: (A) UNIVERSITY.**
 
-**Steps:** YTISREVINU read backwards is UNIVERSITY.
+### The idea
+When the code has **the same letters** as the word, only in another order, nothing was shifted. The letters have only changed their places. The commonest such trick is the **mirror**: the word is written backwards.
+
+### This question, step by step
+1. TEACHER → REHCAET. The same letters. The first of one is the last of the other. So: **backwards**.
+2. Read YTISREVINU from the right: U, N, I, V, E, R, S, I, T, Y.
+3. **UNIVERSITY**. Option **(A)**.
+
+### The quick way
+A mirror puts the **first letter of the code at the end** of the word. The code begins with **Y**, so the word ends in **Y**. And the code ends with **U**, so the word begins with **U**.
+- (B) UNIVERSAL ends in L. Out.
+- (D) UNIVERSE ends in E. Out.
+- (C) DIVERSITY ends in Y, but begins with D. Out.
+
+Only (A) is left, and you have not even read the middle.
+
+```remember
+Same letters in the code? Think **backwards** first. Check the two **ends**: first of the code = last of the word.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47248,15 +50772,53 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If CAT = 24 (adding letter positions), what is DOG?', 'If CAT = 24 (adding letter positions), what is DOG?
-', '**Idea:** C3 + A1 + T20 = 24: the code is the sum of positions.
+', '**Answer: (D) 26.**
 
-**Steps:** D4 + O15 + G7 = 26.
+### The idea
+When a **word** becomes a **number**, think of the place numbers of the letters: A = 1 ... Z = 26. Then see what was done with them: added, multiplied, or something put on top.
+
+### This question, step by step
+1. Test the rule on CAT: C = 3, A = 1, T = 20. $3 + 1 + 20 = 24$ ✓. So: just **add**.
+2. DOG: D = 4, O = 15, G = 7.
+3. $4 + 15 + 7 = 26$. Option **(D)**.
+
+For the place numbers use **EJOTY**: E = 5, J = 10, **O = 15**, **T = 20**, Y = 25. Here two of the posts come by themselves.
+
+### Why not the others
+- **(A) 24** is the value of CAT, copied.
+- **(C) 25** and **(B) 27** are one less and one more. They are for him who counts O as 14 or 16. So a small slip in counting has its own option ready!
+
+### If the sum does not fit
+Try next: sum × number of letters, or the numbers from the back (A = 26, Z = 1), or the product.
+
+```remember
+Word → number: first try the **sum of the places**. Always test it on the **given** word before you use it on the new one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If CAT = 24 (adding letter positions), what is DOG?'), stem_md = 'If CAT = 24 (adding letter positions), what is DOG?
-', solution_md = '**Idea:** C3 + A1 + T20 = 24: the code is the sum of positions.
+', solution_md = '**Answer: (D) 26.**
 
-**Steps:** D4 + O15 + G7 = 26.
+### The idea
+When a **word** becomes a **number**, think of the place numbers of the letters: A = 1 ... Z = 26. Then see what was done with them: added, multiplied, or something put on top.
+
+### This question, step by step
+1. Test the rule on CAT: C = 3, A = 1, T = 20. $3 + 1 + 20 = 24$ ✓. So: just **add**.
+2. DOG: D = 4, O = 15, G = 7.
+3. $4 + 15 + 7 = 26$. Option **(D)**.
+
+For the place numbers use **EJOTY**: E = 5, J = 10, **O = 15**, **T = 20**, Y = 25. Here two of the posts come by themselves.
+
+### Why not the others
+- **(A) 24** is the value of CAT, copied.
+- **(C) 25** and **(B) 27** are one less and one more. They are for him who counts O as 14 or 16. So a small slip in counting has its own option ready!
+
+### If the sum does not fit
+Try next: sum × number of letters, or the numbers from the back (A = 26, Z = 1), or the product.
+
+```remember
+Word → number: first try the **sum of the places**. Always test it on the **given** word before you use it on the new one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47320,15 +50882,59 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Arrange in a meaningful order: 1. Seed 2. Fruit 3. Plant 4. Flower', 'Arrange in a meaningful order: 1. Seed 2. Fruit 3. Plant 4. Flower
-', '**Idea:** Follow the natural life cycle.
+', '**Answer: (B) 1, 3, 4, 2.**
 
-**Steps:** A seed grows into a plant, which flowers and then gives fruit.
+### The idea
+*Meaningful order* means the order in which things **happen in life**. Make a small film in your head, and see which picture comes first.
+
+### This question, step by step
+Think of a mango tree.
+1. You put a **seed** (1) in the soil.
+2. It grows into a **plant** (3).
+3. The plant gives **flowers** (4). In Assam the mango blossom comes about February.
+4. The flower turns into a **fruit** (2).
+
+Order: **1, 3, 4, 2**. Option **(B)**.
+
+### Why does the flower come before the fruit?
+This is the one point that the question tests. The fruit is **made from the flower**: after pollination the ovary of the flower swells and becomes the fruit. No flower, no mango. That is why a storm in blossom time spoils the crop.
+
+### Why not the others
+- **(A) 1, 3, 2, 4** has the fruit before the flower. The trap.
+- **(C) 1, 4, 3, 2** has a flower before there is a plant to carry it.
+- **(D) 3, 1, 4, 2** begins with the plant. But then the seed in between has no place.
+
+```remember
+Find the sure **first** and the sure **last**, and strike out the options. Here: first = seed, last = fruit. Only (B) and (C) are left.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange in a meaningful order: 1. Seed 2. Fruit 3. Plant 4. Flower'), stem_md = 'Arrange in a meaningful order: 1. Seed 2. Fruit 3. Plant 4. Flower
-', solution_md = '**Idea:** Follow the natural life cycle.
+', solution_md = '**Answer: (B) 1, 3, 4, 2.**
 
-**Steps:** A seed grows into a plant, which flowers and then gives fruit.
+### The idea
+*Meaningful order* means the order in which things **happen in life**. Make a small film in your head, and see which picture comes first.
+
+### This question, step by step
+Think of a mango tree.
+1. You put a **seed** (1) in the soil.
+2. It grows into a **plant** (3).
+3. The plant gives **flowers** (4). In Assam the mango blossom comes about February.
+4. The flower turns into a **fruit** (2).
+
+Order: **1, 3, 4, 2**. Option **(B)**.
+
+### Why does the flower come before the fruit?
+This is the one point that the question tests. The fruit is **made from the flower**: after pollination the ovary of the flower swells and becomes the fruit. No flower, no mango. That is why a storm in blossom time spoils the crop.
+
+### Why not the others
+- **(A) 1, 3, 2, 4** has the fruit before the flower. The trap.
+- **(C) 1, 4, 3, 2** has a flower before there is a plant to carry it.
+- **(D) 3, 1, 4, 2** begins with the plant. But then the seed in between has no place.
+
+```remember
+Find the sure **first** and the sure **last**, and strike out the options. Here: first = seed, last = fruit. Only (B) and (C) are left.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47354,15 +50960,59 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Arrange in a meaningful order: 1. Key 2. Door 3. Lock 4. Room 5. Switch on', 'Arrange in a meaningful order: 1. Key 2. Door 3. Lock 4. Room 5. Switch on
-', '**Idea:** Think of what happens first when you come home.
+', '**Answer: (A) 1, 3, 2, 4, 5.**
 
-**Steps:** Take the key, open the lock, open the door, enter the room, switch on the light.
+### The idea
+Close your eyes. It is evening, the house is dark, and you come home. What do your hands do, one after the other? Reasoning of this kind is only a small **film**.
+
+### This question, step by step
+1. You take out the **key** (1).
+2. You put it into the **lock** (3).
+3. The **door** opens (2).
+4. You step into the **room** (4).
+5. You press the **switch** (5).
+
+**1, 3, 2, 4, 5.** Option **(A)**.
+
+### Why not the others
+- **(C) 1, 2, 3, 4, 5** is the trap: key, **door**, lock. The door cannot open before the lock. It also looks nice, as the numbers are in order. The examiner puts such a neat row there for the tired student.
+- **(B) 3, 1, 2, 4, 5** begins with the lock. One could say that you see the lock first. But the work begins when the key is in your hand.
+- **(D) 2, 1, 3, 4, 5** begins with the door.
+
+### The fast way
+The end is the same in all four: room, switch. So look only at the first three.
+
+```remember
+See **where the options differ**, and think only about that. Then ask: *can this step happen before that one?* The door cannot open before the lock.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange in a meaningful order: 1. Key 2. Door 3. Lock 4. Room 5. Switch on'), stem_md = 'Arrange in a meaningful order: 1. Key 2. Door 3. Lock 4. Room 5. Switch on
-', solution_md = '**Idea:** Think of what happens first when you come home.
+', solution_md = '**Answer: (A) 1, 3, 2, 4, 5.**
 
-**Steps:** Take the key, open the lock, open the door, enter the room, switch on the light.
+### The idea
+Close your eyes. It is evening, the house is dark, and you come home. What do your hands do, one after the other? Reasoning of this kind is only a small **film**.
+
+### This question, step by step
+1. You take out the **key** (1).
+2. You put it into the **lock** (3).
+3. The **door** opens (2).
+4. You step into the **room** (4).
+5. You press the **switch** (5).
+
+**1, 3, 2, 4, 5.** Option **(A)**.
+
+### Why not the others
+- **(C) 1, 2, 3, 4, 5** is the trap: key, **door**, lock. The door cannot open before the lock. It also looks nice, as the numbers are in order. The examiner puts such a neat row there for the tired student.
+- **(B) 3, 1, 2, 4, 5** begins with the lock. One could say that you see the lock first. But the work begins when the key is in your hand.
+- **(D) 2, 1, 3, 4, 5** begins with the door.
+
+### The fast way
+The end is the same in all four: room, switch. So look only at the first three.
+
+```remember
+See **where the options differ**, and think only about that. Then ask: *can this step happen before that one?* The door cannot open before the lock.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47388,15 +51038,47 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the odd one out: Mercury, Venus, Moon, Mars', 'Find the odd one out: Mercury, Venus, Moon, Mars
-', '**Idea:** Find the group three of them share.
+', '**Answer: (D) Moon.**
 
-**Steps:** Mercury, Venus and Mars are planets; the Moon is a satellite.
+### The idea
+Three of the four belong to one family. The fourth only sits near them. So do not ask *which one is strange?* Ask ***what do three of them share?***
+
+### This question, step by step
+1. Mercury, Venus, Mars: each goes round the **Sun**. They are **planets**.
+2. The Moon goes round the **Earth**. It is a **satellite**.
+3. Odd one: the **Moon**. Option **(D)**.
+
+### Are there other differences?
+Yes, and that is how one gets lost. *Mercury* is also a metal. *Venus* is the hottest. *Mars* is red. But such a thing is true for only one of them in a **small** way. The best answer is the **biggest and simplest** group: planet or not planet.
+
+### A useful fact on the way
+Going out from the Sun: **M**ercury, **V**enus, **E**arth, **M**ars, **J**upiter, **S**aturn, **U**ranus, **N**eptune. Mercury and Venus have no moon at all.
+
+```remember
+Odd one out: name the family of **three** first. The one that has no such name is the answer. Planet goes round a star, satellite goes round a planet.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the odd one out: Mercury, Venus, Moon, Mars'), stem_md = 'Find the odd one out: Mercury, Venus, Moon, Mars
-', solution_md = '**Idea:** Find the group three of them share.
+', solution_md = '**Answer: (D) Moon.**
 
-**Steps:** Mercury, Venus and Mars are planets; the Moon is a satellite.
+### The idea
+Three of the four belong to one family. The fourth only sits near them. So do not ask *which one is strange?* Ask ***what do three of them share?***
+
+### This question, step by step
+1. Mercury, Venus, Mars: each goes round the **Sun**. They are **planets**.
+2. The Moon goes round the **Earth**. It is a **satellite**.
+3. Odd one: the **Moon**. Option **(D)**.
+
+### Are there other differences?
+Yes, and that is how one gets lost. *Mercury* is also a metal. *Venus* is the hottest. *Mars* is red. But such a thing is true for only one of them in a **small** way. The best answer is the **biggest and simplest** group: planet or not planet.
+
+### A useful fact on the way
+Going out from the Sun: **M**ercury, **V**enus, **E**arth, **M**ars, **J**upiter, **S**aturn, **U**ranus, **N**eptune. Mercury and Venus have no moon at all.
+
+```remember
+Odd one out: name the family of **three** first. The one that has no such name is the answer. Planet goes round a star, satellite goes round a planet.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47422,15 +51104,49 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the odd one out: 21, 35, 49, 64', 'Find the odd one out: 21, 35, 49, 64
-', '**Idea:** 21, 35, 49 are all multiples of 7 (and odd).
+', '**Answer: (C) 64.**
 
-**Steps:** 64 is not a multiple of 7.
+### The idea
+For *odd one out* among numbers, go through a short list of questions: *All odd or even? All in one table? All squares? All primes?* Stop when **three** say yes and **one** says no.
+
+### This question, step by step
+1. In one table? $21 = 7\times3$, $35 = 7\times5$, $49 = 7\times7$. Three of them are in the **table of 7**.
+2. $64 = 7\times9 + 1$. Not in it.
+3. Odd one: **64**. Option **(C)**.
+
+A second reason says the same: 21, 35 and 49 are **odd** numbers, 64 is **even**. When two reasons point to one number, you can be sure.
+
+### Where the trap is
+**(B) 49.** One may say: *49 is a square, the others are not.* But 64 is a square too ($8^2$). So being a square does not single out one number. It gives two against two, and such a rule is of no use.
+
+- **(A) 35** and **(D) 21** have nothing special.
+
+```remember
+A good rule leaves **exactly one** outside. If it leaves two, throw the rule away and try the next. First try: odd or even, then the tables of 3, 7, 11, 13.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the odd one out: 21, 35, 49, 64'), stem_md = 'Find the odd one out: 21, 35, 49, 64
-', solution_md = '**Idea:** 21, 35, 49 are all multiples of 7 (and odd).
+', solution_md = '**Answer: (C) 64.**
 
-**Steps:** 64 is not a multiple of 7.
+### The idea
+For *odd one out* among numbers, go through a short list of questions: *All odd or even? All in one table? All squares? All primes?* Stop when **three** say yes and **one** says no.
+
+### This question, step by step
+1. In one table? $21 = 7\times3$, $35 = 7\times5$, $49 = 7\times7$. Three of them are in the **table of 7**.
+2. $64 = 7\times9 + 1$. Not in it.
+3. Odd one: **64**. Option **(C)**.
+
+A second reason says the same: 21, 35 and 49 are **odd** numbers, 64 is **even**. When two reasons point to one number, you can be sure.
+
+### Where the trap is
+**(B) 49.** One may say: *49 is a square, the others are not.* But 64 is a square too ($8^2$). So being a square does not single out one number. It gives two against two, and such a rule is of no use.
+
+- **(A) 35** and **(D) 21** have nothing special.
+
+```remember
+A good rule leaves **exactly one** outside. If it leaves two, throw the rule away and try the next. First try: odd or even, then the tables of 3, 7, 11, 13.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47456,15 +51172,61 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A man walks 6 km north, turns right and walks 8 km. How far is he from the start?', 'A man walks 6 km north, turns right and walks 8 km. How far is he from the start?
-', '**Idea:** The two walks are at right angles; use Pythagoras.
+', '**Answer: (B) 10 km.**
 
-**Steps:** $\sqrt{6^2 + 8^2} = 10$ km.
+### The idea
+*How far from the start?* asks for the **straight line**, as a crow flies. It does not ask how much he walked. Draw it, with north at the top.
+
+![6 km north, then 8 km east: the straight line back to the start is 10 km](fig:sol-gsr-p-025)
+
+### This question, step by step
+1. He goes 6 km **up** (north).
+2. He faces north. His right hand points **east**. So he goes 8 km to the right.
+3. North and east make a **right angle**. The straight line is the hypotenuse:
+
+$$\sqrt{6^2 + 8^2} = \sqrt{36+64} = \sqrt{100} = 10\ \text{km}$$
+
+Option **(B)**.
+
+### Why not the others
+- **(C) 14 km** is $6+8$, the distance **walked**. This is the trap.
+- **(A) 2 km** is $8-6$. It would be right if he had turned **back**.
+- **(D) 12 km** comes from nothing.
+
+A quick test: the straight line must be longer than the longer side (8) and shorter than the whole walk (14). Only 10 and 12 pass.
+
+```remember
+Right-angle sets to know by sight: **3-4-5**, **6-8-10**, **5-12-13**, **8-15-17**. See 6 and 8 with one turn? Say 10.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A man walks 6 km north, turns right and walks 8 km. How far is he from the start?'), stem_md = 'A man walks 6 km north, turns right and walks 8 km. How far is he from the start?
-', solution_md = '**Idea:** The two walks are at right angles; use Pythagoras.
+', solution_md = '**Answer: (B) 10 km.**
 
-**Steps:** $\sqrt{6^2 + 8^2} = 10$ km.
+### The idea
+*How far from the start?* asks for the **straight line**, as a crow flies. It does not ask how much he walked. Draw it, with north at the top.
+
+![6 km north, then 8 km east: the straight line back to the start is 10 km](fig:sol-gsr-p-025)
+
+### This question, step by step
+1. He goes 6 km **up** (north).
+2. He faces north. His right hand points **east**. So he goes 8 km to the right.
+3. North and east make a **right angle**. The straight line is the hypotenuse:
+
+$$\sqrt{6^2 + 8^2} = \sqrt{36+64} = \sqrt{100} = 10\ \text{km}$$
+
+Option **(B)**.
+
+### Why not the others
+- **(C) 14 km** is $6+8$, the distance **walked**. This is the trap.
+- **(A) 2 km** is $8-6$. It would be right if he had turned **back**.
+- **(D) 12 km** comes from nothing.
+
+A quick test: the straight line must be longer than the longer side (8) and shorter than the whole walk (14). Only 10 and 12 pass.
+
+```remember
+Right-angle sets to know by sight: **3-4-5**, **6-8-10**, **5-12-13**, **8-15-17**. See 6 and 8 with one turn? Say 10.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47475,6 +51237,22 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '14 km', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '12 km', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsr-p-025', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<line x1="90.0" y1="180.0" x2="90.0" y2="54.0" stroke="#2f6bff" stroke-width="3"/><polygon points="90.0,45.0 94.0,54.0 86.0,54.0" fill="#2f6bff"/>
+<text x="80.0" y="112.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">6 km</text>
+<line x1="90.0" y1="45.0" x2="261.0" y2="45.0" stroke="#1f9d55" stroke-width="3"/><polygon points="270.0,45.0 261.0,49.0 261.0,41.0" fill="#1f9d55"/>
+<text x="180.0" y="30.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">8 km</text>
+<line x1="90.0" y1="180.0" x2="270.0" y2="45.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="196.0" y="128.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">10 km</text>
+<polyline points="90.0,58.0 103.0,58.0 103.0,45.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="90.0" cy="180.0" r="5" fill="currentColor"/>
+<text x="90.0" y="199.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">start</text>
+<circle cx="270.0" cy="45.0" r="5" fill="currentColor"/>
+<text x="282.0" y="45.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">he is here</text>
+<line x1="355.0" y1="185.0" x2="355.0" y2="154.0" stroke="currentColor" stroke-width="2"/><polygon points="355.0,145.0 359.1,154.0 350.9,154.0" fill="currentColor"/>
+<text x="355.0" y="134.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-directions');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -47490,15 +51268,55 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?', 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?
-', '**Idea:** Draw it with north up. Left from east is north; left from north is west.
+', '**Answer: (A) 3 km north.**
 
-**Steps:** The 5 km east and 5 km west cancel; Rita is 3 km north of the start.
+### The idea
+Two rules, and no direction question can beat you.
+1. North is **up**, east is **right**.
+2. *Left* and *right* are the left and right of the **walker**, not of the page. Turn the paper, or turn yourself in the chair, so that you look the way she walks.
+
+![The 5 km to the east and the 5 km to the west cancel. Only the 3 km to the north is left](fig:sol-gsr-p-026)
+
+### This question, step by step
+1. She walks 5 km **east**.
+2. Facing east, her left hand points **north**. 3 km north.
+3. Facing north, her left hand points **west**. 5 km west.
+4. Now cancel: 5 east and 5 west are gone. Left: **3 km north**. Option **(A)**.
+
+### Why not the others
+- **(B) 3 km south** is for the one who took *left from east* as south. Facing east, the south is on the **right**.
+- **(C) 5 km west** looks only at the last walk.
+- **(D) 8 km north** adds things that do not lie in one line.
+
+```remember
+Turning **left** each time: E → N → W → S → E. Turning **right**: N → E → S → W (like the clock). Then cancel opposites.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?'), stem_md = 'Rita walks 5 km east, turns left and walks 3 km, then turns left again and walks 5 km. Where is Rita now from the starting point?
-', solution_md = '**Idea:** Draw it with north up. Left from east is north; left from north is west.
+', solution_md = '**Answer: (A) 3 km north.**
 
-**Steps:** The 5 km east and 5 km west cancel; Rita is 3 km north of the start.
+### The idea
+Two rules, and no direction question can beat you.
+1. North is **up**, east is **right**.
+2. *Left* and *right* are the left and right of the **walker**, not of the page. Turn the paper, or turn yourself in the chair, so that you look the way she walks.
+
+![The 5 km to the east and the 5 km to the west cancel. Only the 3 km to the north is left](fig:sol-gsr-p-026)
+
+### This question, step by step
+1. She walks 5 km **east**.
+2. Facing east, her left hand points **north**. 3 km north.
+3. Facing north, her left hand points **west**. 5 km west.
+4. Now cancel: 5 east and 5 west are gone. Left: **3 km north**. Option **(A)**.
+
+### Why not the others
+- **(B) 3 km south** is for the one who took *left from east* as south. Facing east, the south is on the **right**.
+- **(C) 5 km west** looks only at the last walk.
+- **(D) 8 km north** adds things that do not lie in one line.
+
+```remember
+Turning **left** each time: E → N → W → S → E. Turning **right**: N → E → S → W (like the clock). Then cancel opposites.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47509,6 +51327,23 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5 km west', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '8 km north', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsr-p-026', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 185">
+<line x1="90.0" y1="140.0" x2="281.0" y2="140.0" stroke="#2f6bff" stroke-width="3"/><polygon points="290.0,140.0 281.0,144.1 281.0,135.9" fill="#2f6bff"/>
+<text x="190.0" y="158.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">5 km east</text>
+<line x1="290.0" y1="140.0" x2="290.0" y2="54.0" stroke="#1f9d55" stroke-width="3"/><polygon points="290.0,45.0 294.1,54.0 285.9,54.0" fill="#1f9d55"/>
+<text x="300.0" y="92.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">3 km north</text>
+<line x1="290.0" y1="45.0" x2="105.0" y2="45.0" stroke="#d9822b" stroke-width="3"/><polygon points="96.0,45.0 105.0,41.0 105.0,49.0" fill="#d9822b"/>
+<text x="190.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">5 km west</text>
+<line x1="90.0" y1="140.0" x2="90.0" y2="45.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="80.0" y="92.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">3 km</text>
+<circle cx="90.0" cy="140.0" r="5" fill="currentColor"/>
+<text x="90.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">start</text>
+<circle cx="90.0" cy="45.0" r="5" fill="currentColor"/>
+<text x="80.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">she is here</text>
+<line x1="375.0" y1="175.0" x2="375.0" y2="149.0" stroke="currentColor" stroke-width="2"/><polygon points="375.0,140.0 379.1,149.0 370.9,149.0" fill="currentColor"/>
+<text x="375.0" y="129.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">N</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-directions');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -47660,15 +51495,55 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Pointing to a boy, Meena says, "He is the son of my mother''s only son." How is the boy related to Meena?', 'Pointing to a boy, Meena says, "He is the son of my mother''s only son." How is the boy related to Meena?
-', '**Idea:** Meena''s mother''s only son is Meena''s brother.
+', '**Answer: (D) Nephew.**
 
-**Steps:** The boy is Meena''s brother''s son: Meena''s **nephew**.
+### The idea
+A long relation is like an onion. Do not read it from the beginning. Start at the **end**, close to the speaker, and take one skin at a time.
+
+### This question, step by step
+Meena says: *He is the son of **[my mother''s only son]**.*
+1. *my mother* = Meena''s mother.
+2. *my mother''s only son* = the only boy among the children = Meena''s **brother**.
+3. *the son of* my brother = my **nephew**.
+
+![The boy is the son of Meena''s only brother](fig:sol-gsr-p-031)
+
+Option **(D)**.
+
+### Where the trap is
+- **(B) Son.** If the **speaker were a man**, *my mother''s only son* would be **himself**, and the boy would be his own son! This is a very well-known puzzle. But the speaker is Meena, a woman. So the *only son* cannot be she. Always look who is speaking.
+- **(A) Brother** is where you stop if you forget the first *the son of*.
+- **(C) Cousin** is the son of my uncle or aunt.
+
+```remember
+Read from the **end**, put a name for each piece. *My mother''s only son*: a man says it → **I**. A woman says it → **my brother**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pointing to a boy, Meena says, "He is the son of my mother''s only son." How is the boy related to Meena?'), stem_md = 'Pointing to a boy, Meena says, "He is the son of my mother''s only son." How is the boy related to Meena?
-', solution_md = '**Idea:** Meena''s mother''s only son is Meena''s brother.
+', solution_md = '**Answer: (D) Nephew.**
 
-**Steps:** The boy is Meena''s brother''s son: Meena''s **nephew**.
+### The idea
+A long relation is like an onion. Do not read it from the beginning. Start at the **end**, close to the speaker, and take one skin at a time.
+
+### This question, step by step
+Meena says: *He is the son of **[my mother''s only son]**.*
+1. *my mother* = Meena''s mother.
+2. *my mother''s only son* = the only boy among the children = Meena''s **brother**.
+3. *the son of* my brother = my **nephew**.
+
+![The boy is the son of Meena''s only brother](fig:sol-gsr-p-031)
+
+Option **(D)**.
+
+### Where the trap is
+- **(B) Son.** If the **speaker were a man**, *my mother''s only son* would be **himself**, and the boy would be his own son! This is a very well-known puzzle. But the speaker is Meena, a woman. So the *only son* cannot be she. Always look who is speaking.
+- **(A) Brother** is where you stop if you forget the first *the son of*.
+- **(C) Cousin** is the son of my uncle or aunt.
+
+```remember
+Read from the **end**, put a name for each piece. *My mother''s only son*: a man says it → **I**. A woman says it → **my brother**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47679,6 +51554,24 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Cousin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Nephew', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsr-p-031', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 205">
+<rect x="140.0" y="12.0" width="120.0" height="32.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="200.0" y="28.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mother</text>
+<line x1="200.0" y1="44.0" x2="200.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="105.0" y1="68.0" x2="295.0" y2="68.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="105.0" y1="68.0" x2="105.0" y2="86.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="295.0" y1="68.0" x2="295.0" y2="86.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="45.0" y="86.0" width="120.0" height="32.0" rx="6" stroke="#8e4ec6" stroke-width="1.6" fill="#8e4ec6" fill-opacity="0.15"/>
+<text x="105.0" y="102.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Meena speaks</text>
+<rect x="220.0" y="86.0" width="150.0" height="32.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="295.0" y="102.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only son = brother</text>
+<line x1="295.0" y1="118.0" x2="295.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/>
+<rect x="235.0" y="156.0" width="120.0" height="32.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="295.0" y="172.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the boy</text>
+<line x1="132.0" y1="120.0" x2="230.0" y2="170.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="165.0" y="160.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">nephew</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-directions');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -47864,15 +51757,55 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have no face painted?', 'A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have no face painted?
-', '**Idea:** $n^3 = 64$ → $n = 4$. Unpainted cubes are the inner ones: $(n - 2)^3$.
+', '**Answer: (B) 8.**
 
-**Steps:** $2^3 = 8$.
+### The idea
+Think of a big **loaf of bread**. Only the crust is brown. If you cut off the crust from all the sides, a smaller white loaf is left inside. The cubes with **no paint** are that inner loaf.
+
+![Take off one layer on each side: 4 becomes 2, and the inner cube has 2 × 2 × 2 = 8 small cubes](fig:sol-gsr-p-037)
+
+### This question, step by step
+1. How many cuts along one edge? $n^3 = 64$, so $n = 4$.
+2. Take off one layer on the left **and** one on the right: $4 - 2 = 2$. The same for front and back, and for top and bottom.
+3. Inner cube: $2\times2\times2 = 8$. Option **(B)**.
+
+### Why not the others
+- **(D) 24** is the number of cubes with **one** face painted, $6(n-2)^2$. For $n = 4$ it is also the number with **two** faces, $12(n-2)$. So it is a strong trap.
+- **(A) 0** would be right for 8 small cubes ($n = 2$): there every cube is a corner.
+- **(C) 16** comes from $4\times4$.
+
+### Check the whole
+$8$ (three faces) $+ 24$ (two) $+ 24$ (one) $+ 8$ (none) $= 64$ ✓
+
+```remember
+For $n$ cubes on an edge: 3 faces = **8** (corners), 2 faces = **12(n − 2)** (edges), 1 face = **6(n − 2)²** (faces), none = **(n − 2)³** (inside).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have no face painted?'), stem_md = 'A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have no face painted?
-', solution_md = '**Idea:** $n^3 = 64$ → $n = 4$. Unpainted cubes are the inner ones: $(n - 2)^3$.
+', solution_md = '**Answer: (B) 8.**
 
-**Steps:** $2^3 = 8$.
+### The idea
+Think of a big **loaf of bread**. Only the crust is brown. If you cut off the crust from all the sides, a smaller white loaf is left inside. The cubes with **no paint** are that inner loaf.
+
+![Take off one layer on each side: 4 becomes 2, and the inner cube has 2 × 2 × 2 = 8 small cubes](fig:sol-gsr-p-037)
+
+### This question, step by step
+1. How many cuts along one edge? $n^3 = 64$, so $n = 4$.
+2. Take off one layer on the left **and** one on the right: $4 - 2 = 2$. The same for front and back, and for top and bottom.
+3. Inner cube: $2\times2\times2 = 8$. Option **(B)**.
+
+### Why not the others
+- **(D) 24** is the number of cubes with **one** face painted, $6(n-2)^2$. For $n = 4$ it is also the number with **two** faces, $12(n-2)$. So it is a strong trap.
+- **(A) 0** would be right for 8 small cubes ($n = 2$): there every cube is a corner.
+- **(C) 16** comes from $4\times4$.
+
+### Check the whole
+$8$ (three faces) $+ 24$ (two) $+ 24$ (one) $+ 8$ (none) $= 64$ ✓
+
+```remember
+For $n$ cubes on an edge: 3 faces = **8** (corners), 2 faces = **12(n − 2)** (edges), 1 face = **6(n − 2)²** (faces), none = **(n − 2)³** (inside).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47883,6 +51816,74 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '16', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '24', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsr-p-037', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 205">
+<polygon points="40.0,75.0 65.0,75.0 65.0,100.0 40.0,100.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="40.0,100.0 65.0,100.0 65.0,125.0 40.0,125.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="40.0,125.0 65.0,125.0 65.0,150.0 40.0,150.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="40.0,150.0 65.0,150.0 65.0,175.0 40.0,175.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="65.0,75.0 90.0,75.0 90.0,100.0 65.0,100.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="65.0,100.0 90.0,100.0 90.0,125.0 65.0,125.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="65.0,125.0 90.0,125.0 90.0,150.0 65.0,150.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="65.0,150.0 90.0,150.0 90.0,175.0 65.0,175.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="90.0,75.0 115.0,75.0 115.0,100.0 90.0,100.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="90.0,100.0 115.0,100.0 115.0,125.0 90.0,125.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="90.0,125.0 115.0,125.0 115.0,150.0 90.0,150.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="90.0,150.0 115.0,150.0 115.0,175.0 90.0,175.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="115.0,75.0 140.0,75.0 140.0,100.0 115.0,100.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="115.0,100.0 140.0,100.0 140.0,125.0 115.0,125.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="115.0,125.0 140.0,125.0 140.0,150.0 115.0,150.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="115.0,150.0 140.0,150.0 140.0,175.0 115.0,175.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="85.0,30.0 110.0,30.0 98.8,41.2 73.8,41.2" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="73.8,41.2 98.8,41.2 87.5,52.5 62.5,52.5" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="62.5,52.5 87.5,52.5 76.2,63.8 51.2,63.8" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="51.2,63.8 76.2,63.8 65.0,75.0 40.0,75.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="110.0,30.0 135.0,30.0 123.8,41.2 98.8,41.2" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="98.8,41.2 123.8,41.2 112.5,52.5 87.5,52.5" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="87.5,52.5 112.5,52.5 101.2,63.8 76.2,63.8" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="76.2,63.8 101.2,63.8 90.0,75.0 65.0,75.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="135.0,30.0 160.0,30.0 148.8,41.2 123.8,41.2" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="123.8,41.2 148.8,41.2 137.5,52.5 112.5,52.5" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="112.5,52.5 137.5,52.5 126.2,63.8 101.2,63.8" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="101.2,63.8 126.2,63.8 115.0,75.0 90.0,75.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="160.0,30.0 185.0,30.0 173.8,41.2 148.8,41.2" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="148.8,41.2 173.8,41.2 162.5,52.5 137.5,52.5" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="137.5,52.5 162.5,52.5 151.2,63.8 126.2,63.8" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="126.2,63.8 151.2,63.8 140.0,75.0 115.0,75.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="140.0,75.0 151.2,63.8 151.2,88.8 140.0,100.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="140.0,100.0 151.2,88.8 151.2,113.8 140.0,125.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="140.0,125.0 151.2,113.8 151.2,138.8 140.0,150.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="140.0,150.0 151.2,138.8 151.2,163.8 140.0,175.0" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="151.2,63.8 162.5,52.5 162.5,77.5 151.2,88.8" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="151.2,88.8 162.5,77.5 162.5,102.5 151.2,113.8" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="151.2,113.8 162.5,102.5 162.5,127.5 151.2,138.8" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="151.2,138.8 162.5,127.5 162.5,152.5 151.2,163.8" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="162.5,52.5 173.8,41.2 173.8,66.2 162.5,77.5" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="162.5,77.5 173.8,66.2 173.8,91.2 162.5,102.5" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="162.5,102.5 173.8,91.2 173.8,116.2 162.5,127.5" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="162.5,127.5 173.8,116.2 173.8,141.2 162.5,152.5" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="173.8,41.2 185.0,30.0 185.0,55.0 173.8,66.2" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="173.8,66.2 185.0,55.0 185.0,80.0 173.8,91.2" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="173.8,91.2 185.0,80.0 185.0,105.0 173.8,116.2" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<polygon points="173.8,116.2 185.0,105.0 185.0,130.0 173.8,141.2" stroke="currentColor" stroke-width="1.2" fill="#2f6bff" fill-opacity="0.5"/>
+<text x="110.0" y="193.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 along each edge</text>
+<line x1="215.0" y1="110.0" x2="256.0" y2="110.0" stroke="#e5484d" stroke-width="3"/><polygon points="265.0,110.0 256.0,114.0 256.0,106.0" fill="#e5484d"/>
+<text x="240.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">peel</text>
+<polygon points="300.0,98.0 325.0,98.0 325.0,123.0 300.0,123.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="300.0,123.0 325.0,123.0 325.0,148.0 300.0,148.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="325.0,98.0 350.0,98.0 350.0,123.0 325.0,123.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="325.0,123.0 350.0,123.0 350.0,148.0 325.0,148.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="322.5,75.5 347.5,75.5 336.2,86.8 311.2,86.8" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="311.2,86.8 336.2,86.8 325.0,98.0 300.0,98.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="347.5,75.5 372.5,75.5 361.2,86.8 336.2,86.8" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="336.2,86.8 361.2,86.8 350.0,98.0 325.0,98.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="350.0,98.0 361.2,86.8 361.2,111.8 350.0,123.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="350.0,123.0 361.2,111.8 361.2,136.8 350.0,148.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="361.2,86.8 372.5,75.5 372.5,100.5 361.2,111.8" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="361.2,111.8 372.5,100.5 372.5,125.5 361.2,136.8" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<text x="335.0" y="182.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">2 × 2 × 2 = 8</text>
+<text x="335.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no paint inside</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-directions');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -47966,15 +51967,57 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A painted cube is cut into 27 equal cubes. How many small cubes have three faces painted?', 'A painted cube is cut into 27 equal cubes. How many small cubes have three faces painted?
-', '**Idea:** Three painted faces belong only to the corner cubes.
+', '**Answer: (C) 8.**
 
-**Steps:** A cube has 8 corners, whatever the size of the cut.
+### The idea
+Where on a cube do **three** painted faces come together? Only at a **corner**. Look at the corner of a room: two walls and the floor meet there. So the question *how many have three faces painted?* is only *how many corners has a cube?*
+
+![Only a corner cube touches three outer faces. A cube has 8 corners](fig:sol-gsr-p-040)
+
+### This question, step by step
+1. A corner small cube has paint on 3 sides.
+2. A cube has 4 corners on top and 4 at the bottom: **8**.
+3. Option **(C)**.
+
+The number 27 was not needed at all! For 27, 64 or 1000 small cubes the answer is always 8.
+
+### Why not the others
+- **(A) 12** is the number of **edges**. With 27 cubes ($n = 3$), 12 cubes have **two** faces painted. This is the trap.
+- **(D) 6** is the number of **faces**: 6 cubes have one face painted.
+- **(B) 1** is the one cube in the very middle, with **no** paint.
+
+**Check:** $8 + 12 + 6 + 1 = 27$ ✓. It is a beautiful fact: corners, edges, faces and the inside of a cube, all in one sum.
+
+```remember
+**3 faces = corner = 8, always.** For 27 cubes: 8, 12, 6, 1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A painted cube is cut into 27 equal cubes. How many small cubes have three faces painted?'), stem_md = 'A painted cube is cut into 27 equal cubes. How many small cubes have three faces painted?
-', solution_md = '**Idea:** Three painted faces belong only to the corner cubes.
+', solution_md = '**Answer: (C) 8.**
 
-**Steps:** A cube has 8 corners, whatever the size of the cut.
+### The idea
+Where on a cube do **three** painted faces come together? Only at a **corner**. Look at the corner of a room: two walls and the floor meet there. So the question *how many have three faces painted?* is only *how many corners has a cube?*
+
+![Only a corner cube touches three outer faces. A cube has 8 corners](fig:sol-gsr-p-040)
+
+### This question, step by step
+1. A corner small cube has paint on 3 sides.
+2. A cube has 4 corners on top and 4 at the bottom: **8**.
+3. Option **(C)**.
+
+The number 27 was not needed at all! For 27, 64 or 1000 small cubes the answer is always 8.
+
+### Why not the others
+- **(A) 12** is the number of **edges**. With 27 cubes ($n = 3$), 12 cubes have **two** faces painted. This is the trap.
+- **(D) 6** is the number of **faces**: 6 cubes have one face painted.
+- **(B) 1** is the one cube in the very middle, with **no** paint.
+
+**Check:** $8 + 12 + 6 + 1 = 27$ ✓. It is a beautiful fact: corners, edges, faces and the inside of a cube, all in one sum.
+
+```remember
+**3 faces = corner = 8, always.** For 27 cubes: 8, 12, 6, 1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -47985,6 +52028,39 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsr-p-040', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 185">
+<polygon points="120.0,62.0 152.0,62.0 152.0,94.0 120.0,94.0" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="120.0,94.0 152.0,94.0 152.0,126.0 120.0,126.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="120.0,126.0 152.0,126.0 152.0,158.0 120.0,158.0" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="152.0,62.0 184.0,62.0 184.0,94.0 152.0,94.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="152.0,94.0 184.0,94.0 184.0,126.0 152.0,126.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="152.0,126.0 184.0,126.0 184.0,158.0 152.0,158.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="184.0,62.0 216.0,62.0 216.0,94.0 184.0,94.0" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="184.0,94.0 216.0,94.0 216.0,126.0 184.0,126.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="184.0,126.0 216.0,126.0 216.0,158.0 184.0,158.0" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="163.2,18.8 195.2,18.8 180.8,33.2 148.8,33.2" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="148.8,33.2 180.8,33.2 166.4,47.6 134.4,47.6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="134.4,47.6 166.4,47.6 152.0,62.0 120.0,62.0" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="195.2,18.8 227.2,18.8 212.8,33.2 180.8,33.2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="180.8,33.2 212.8,33.2 198.4,47.6 166.4,47.6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="166.4,47.6 198.4,47.6 184.0,62.0 152.0,62.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="227.2,18.8 259.2,18.8 244.8,33.2 212.8,33.2" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="212.8,33.2 244.8,33.2 230.4,47.6 198.4,47.6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="198.4,47.6 230.4,47.6 216.0,62.0 184.0,62.0" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="216.0,62.0 230.4,47.6 230.4,79.6 216.0,94.0" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="216.0,94.0 230.4,79.6 230.4,111.6 216.0,126.0" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="216.0,126.0 230.4,111.6 230.4,143.6 216.0,158.0" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="230.4,47.6 244.8,33.2 244.8,65.2 230.4,79.6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="230.4,79.6 244.8,65.2 244.8,97.2 230.4,111.6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="230.4,111.6 244.8,97.2 244.8,129.2 230.4,143.6" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="244.8,33.2 259.2,18.8 259.2,50.8 244.8,65.2" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<polygon points="244.8,65.2 259.2,50.8 259.2,82.8 244.8,97.2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+<polygon points="244.8,97.2 259.2,82.8 259.2,114.8 244.8,129.2" stroke="currentColor" stroke-width="1.2" fill="#e5484d" fill-opacity="0.5"/>
+<text x="285.0" y="80.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">7 corners seen</text>
+<text x="285.0" y="102.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">+ 1 hidden behind</text>
+<text x="285.0" y="128.0" font-size="17" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">= 8</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-directions');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -48104,17 +52180,63 @@ Top and bottom touch **all four walls**. "**Necessarily**" → try every case; o
     VALUES (subj, tid, 'THEORY', 'Statement: "All students who passed the test will get a certificate. Raju passed the test." Conclusions: I. Raju will get a certificate. II. Only students...', 'Statement: "All students who passed the test will get a certificate. Raju passed the test."
 
 Conclusions: I. Raju will get a certificate. II. Only students who passed will get a certificate.
-', '**Idea:** A conclusion must follow from what is stated, nothing more.
+', '**Answer: (C) Only I follows.**
 
-**Steps:** I follows directly. II adds "only": the statement never says others cannot get one.
+### The idea
+In these questions you are a **judge**. You may use only what is written in the file. What you know from life, or what is *probably* true, does not count. A conclusion **follows** only if it **must** be true.
+
+### This question, step by step
+The file says: (1) all who passed will get a certificate; (2) Raju passed.
+
+**Conclusion I: Raju will get a certificate.** Raju is among those who passed, and **all** of them get one. It must be true. ✓
+
+**Conclusion II: Only students who passed will get a certificate.** Does the file say anything about those who **failed**? No. Perhaps the school gives them a *certificate of participation*. We do not know. So it need not be true. ✗
+
+Only I. Option **(C)**.
+
+### The word that changes everything: *only*
+- *All who passed get one* → passed → certificate.
+- *Only those who passed get one* → certificate → passed.
+
+The arrow is turned round. Compare: *All dogs are animals* is true. *Only dogs are animals* is false!
+
+### Why (A) tempts
+In a real school it is usually so. Our mind adds the *only* by itself. The examiner waits for exactly this.
+
+```remember
+**All A get B** does not mean **only A get B**. When a conclusion brings a new strong word (*only, all, never, always, must*), look for that word in the statement. If it is not there, it does not follow.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement: "All students who passed the test will get a certificate. Raju passed the test." Conclusions: I. Raju will get a certificate. II. Only students...'), stem_md = 'Statement: "All students who passed the test will get a certificate. Raju passed the test."
 
 Conclusions: I. Raju will get a certificate. II. Only students who passed will get a certificate.
-', solution_md = '**Idea:** A conclusion must follow from what is stated, nothing more.
+', solution_md = '**Answer: (C) Only I follows.**
 
-**Steps:** I follows directly. II adds "only": the statement never says others cannot get one.
+### The idea
+In these questions you are a **judge**. You may use only what is written in the file. What you know from life, or what is *probably* true, does not count. A conclusion **follows** only if it **must** be true.
+
+### This question, step by step
+The file says: (1) all who passed will get a certificate; (2) Raju passed.
+
+**Conclusion I: Raju will get a certificate.** Raju is among those who passed, and **all** of them get one. It must be true. ✓
+
+**Conclusion II: Only students who passed will get a certificate.** Does the file say anything about those who **failed**? No. Perhaps the school gives them a *certificate of participation*. We do not know. So it need not be true. ✗
+
+Only I. Option **(C)**.
+
+### The word that changes everything: *only*
+- *All who passed get one* → passed → certificate.
+- *Only those who passed get one* → certificate → passed.
+
+The arrow is turned round. Compare: *All dogs are animals* is true. *Only dogs are animals* is false!
+
+### Why (A) tempts
+In a real school it is usually so. Our mind adds the *only* by itself. The examiner waits for exactly this.
+
+```remember
+**All A get B** does not mean **only A get B**. When a conclusion brings a new strong word (*only, all, never, always, must*), look for that word in the statement. If it is not there, it does not follow.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -48404,17 +52526,57 @@ Which is true?
     VALUES (subj, tid, 'THEORY', 'Statements: All pens are books. All books are tables. Conclusions: I. All pens are tables. II. Some tables are pens.', 'Statements: All pens are books. All books are tables.
 
 Conclusions: I. All pens are tables. II. Some tables are pens.
-', '**Idea:** All A are B + all B are C → all A are C. And "all A are C" also gives "some C are A".
+', '**Answer: (C) Both I and II follow.**
 
-**Steps:** Pens ⊂ books ⊂ tables, so I follows; then some tables (those that are pens) are pens, so II follows too.
+### The idea
+Do not think of real pens and books. Draw **circles**. *All A are B* means: circle A lies fully **inside** circle B.
+
+![Pens inside books, and books inside tables](fig:sol-gsr-p-052)
+
+### This question, step by step
+1. All pens are books → the pen circle is inside the book circle.
+2. All books are tables → the book circle is inside the table circle.
+3. **Conclusion I: All pens are tables.** The small one is inside the middle one, and that is inside the big one. So yes ✓.
+4. **Conclusion II: Some tables are pens.** Look into the big circle. Is there a part of it that is pen? Yes, the small circle ✓.
+
+Both. Option **(C)**.
+
+### Where the trap is
+**(D) Only I follows.** Many students see that I is right and stop. They think that II is strange, because it goes backwards. But *some* means *at least one*, and in the picture some tables **are** pens.
+
+What does **not** follow is *All tables are pens*. The big circle does not lie inside the small one.
+
+```remember
+**All A are B** always gives **Some B are A** (turn it round, and *all* becomes *some*). **All + All = All.** Draw circles, and forget the real meaning.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statements: All pens are books. All books are tables. Conclusions: I. All pens are tables. II. Some tables are pens.'), stem_md = 'Statements: All pens are books. All books are tables.
 
 Conclusions: I. All pens are tables. II. Some tables are pens.
-', solution_md = '**Idea:** All A are B + all B are C → all A are C. And "all A are C" also gives "some C are A".
+', solution_md = '**Answer: (C) Both I and II follow.**
 
-**Steps:** Pens ⊂ books ⊂ tables, so I follows; then some tables (those that are pens) are pens, so II follows too.
+### The idea
+Do not think of real pens and books. Draw **circles**. *All A are B* means: circle A lies fully **inside** circle B.
+
+![Pens inside books, and books inside tables](fig:sol-gsr-p-052)
+
+### This question, step by step
+1. All pens are books → the pen circle is inside the book circle.
+2. All books are tables → the book circle is inside the table circle.
+3. **Conclusion I: All pens are tables.** The small one is inside the middle one, and that is inside the big one. So yes ✓.
+4. **Conclusion II: Some tables are pens.** Look into the big circle. Is there a part of it that is pen? Yes, the small circle ✓.
+
+Both. Option **(C)**.
+
+### Where the trap is
+**(D) Only I follows.** Many students see that I is right and stop. They think that II is strange, because it goes backwards. But *some* means *at least one*, and in the picture some tables **are** pens.
+
+What does **not** follow is *All tables are pens*. The big circle does not lie inside the small one.
+
+```remember
+**All A are B** always gives **Some B are A** (turn it round, and *all* becomes *some*). **All + All = All.** Draw circles, and forget the real meaning.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -48425,6 +52587,18 @@ Conclusions: I. All pens are tables. II. Some tables are pens.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Both I and II follow', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Only I follows', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsr-p-052', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 185">
+<circle cx="200.0" cy="92.0" r="84.0" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" fill-opacity="0.12"/>
+<circle cx="200.0" cy="106.0" r="58.0" stroke="#2f6bff" stroke-width="2" fill="#2f6bff" fill-opacity="0.16"/>
+<circle cx="200.0" cy="122.0" r="30.0" stroke="#e5484d" stroke-width="2" fill="#e5484d" fill-opacity="0.3"/>
+<text x="200.0" y="24.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">tables</text>
+<text x="200.0" y="66.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">books</text>
+<text x="200.0" y="122.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">pens</text>
+<line x1="330.0" y1="122.0" x2="245.0" y2="122.0" stroke="currentColor" stroke-width="1.6"/><polygon points="236.0,122.0 245.0,118.0 245.0,126.0" fill="currentColor"/>
+<text x="336.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">these tables</text>
+<text x="336.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">are pens</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-re-logic');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -48592,15 +52766,51 @@ Conclusion: ?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which statement is the exact opposite (contradiction) of "All birds can fly"?', 'Which statement is the exact opposite (contradiction) of "All birds can fly"?
-', '**Idea:** "All A are B" is false exactly when at least one A is not B.
+', '**Answer: (B) Some birds cannot fly.**
 
-**Steps:** So its opposite is "some A are not B". "No bird can fly" is too strong: both statements could be false together.
+### The idea
+A friend says: *All birds can fly.* How do you prove him wrong? You do not have to show that **no** bird can fly. You bring **one ostrich**, and he has lost.
+
+So the exact opposite of *all are* is: ***at least one is not***, that is, *some are not*.
+
+The test for an exact opposite (**contradiction**): the two can **never be true together**, and also **never be false together**. One of them is always true.
+
+### This question, step by step
+1. *All birds can fly* / *Some birds cannot fly*. If one is true, the other must be false. And the other way round. ✓ Option **(B)**.
+2. Test **(C) No bird can fly**. In our world crows fly and ostriches do not. So *All can fly* is **false**, and *No bird can fly* is **false** too. Both false together: so it is not the exact opposite. It goes too far.
+
+### Why not the others
+- **(C)** is the great trap. *All* and *none* feel like opposites, as black and white. But there is grey in between.
+- **(A) All birds cannot fly** is unclear English. Most people take it as *no bird can fly*, so it falls with (C).
+- **(D) Some birds can fly** agrees with the first statement and does not fight it.
+
+```remember
+Opposite of **All are** = **Some are not**. Opposite of **No ... is** = **Some are**. Think: *how little do I need to prove him wrong?*
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsr-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statement is the exact opposite (contradiction) of "All birds can fly"?'), stem_md = 'Which statement is the exact opposite (contradiction) of "All birds can fly"?
-', solution_md = '**Idea:** "All A are B" is false exactly when at least one A is not B.
+', solution_md = '**Answer: (B) Some birds cannot fly.**
 
-**Steps:** So its opposite is "some A are not B". "No bird can fly" is too strong: both statements could be false together.
+### The idea
+A friend says: *All birds can fly.* How do you prove him wrong? You do not have to show that **no** bird can fly. You bring **one ostrich**, and he has lost.
+
+So the exact opposite of *all are* is: ***at least one is not***, that is, *some are not*.
+
+The test for an exact opposite (**contradiction**): the two can **never be true together**, and also **never be false together**. One of them is always true.
+
+### This question, step by step
+1. *All birds can fly* / *Some birds cannot fly*. If one is true, the other must be false. And the other way round. ✓ Option **(B)**.
+2. Test **(C) No bird can fly**. In our world crows fly and ostriches do not. So *All can fly* is **false**, and *No bird can fly* is **false** too. Both false together: so it is not the exact opposite. It goes too far.
+
+### Why not the others
+- **(C)** is the great trap. *All* and *none* feel like opposites, as black and white. But there is grey in between.
+- **(A) All birds cannot fly** is unclear English. Most people take it as *no bird can fly*, so it falls with (C).
+- **(D) Some birds can fly** agrees with the first statement and does not fight it.
+
+```remember
+Opposite of **All are** = **Some are not**. Opposite of **No ... is** = **Some are**. Think: *how little do I need to prove him wrong?*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsr-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -48626,15 +52836,53 @@ Conclusion: ?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Ram is taller than Shyam. Shyam is taller than Mohan. Mohan is taller than Hari. Who is the shortest?', 'Ram is taller than Shyam. Shyam is taller than Mohan. Mohan is taller than Hari. Who is the shortest?
-', '**Idea:** Write them in one line, tallest first.
+', '**Answer: (A) Hari.**
 
-**Steps:** Ram > Shyam > Mohan > Hari: **Hari** is shortest.
+### The idea
+Do not carry four people in your head. Stand them **against a wall** on paper, the tallest at the left, and put > between them.
+
+### This question, step by step
+1. Ram is taller than Shyam: Ram > Shyam
+2. Shyam is taller than Mohan: Ram > Shyam > Mohan
+3. Mohan is taller than Hari: **Ram > Shyam > Mohan > Hari**
+4. At the short end stands **Hari**. Option **(A)**.
+
+### Why not the others
+- **(D) Cannot be decided** is the trap for a careful mind: *nobody has compared Ram with Hari!* True, but it is not needed. If Ram is above Shyam, and Shyam above Mohan, and Mohan above Hari, then Ram must be above Hari. The chain has no gap.
+- **(B) Mohan** is the shortest of the first three. He is marked when the last sentence is skipped.
+- **(C) Shyam** is in the middle.
+
+### When would (D) be right?
+If the last sentence were *Shyam is taller than Hari*. Then Mohan and Hari are both below Shyam, but nobody tells which of the two is lower.
+
+```remember
+One **unbroken chain** of > signs → everything is decided. Two people hanging under the same one, not compared → *cannot be decided*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Ram is taller than Shyam. Shyam is taller than Mohan. Mohan is taller than Hari. Who is the shortest?'), stem_md = 'Ram is taller than Shyam. Shyam is taller than Mohan. Mohan is taller than Hari. Who is the shortest?
-', solution_md = '**Idea:** Write them in one line, tallest first.
+', solution_md = '**Answer: (A) Hari.**
 
-**Steps:** Ram > Shyam > Mohan > Hari: **Hari** is shortest.
+### The idea
+Do not carry four people in your head. Stand them **against a wall** on paper, the tallest at the left, and put > between them.
+
+### This question, step by step
+1. Ram is taller than Shyam: Ram > Shyam
+2. Shyam is taller than Mohan: Ram > Shyam > Mohan
+3. Mohan is taller than Hari: **Ram > Shyam > Mohan > Hari**
+4. At the short end stands **Hari**. Option **(A)**.
+
+### Why not the others
+- **(D) Cannot be decided** is the trap for a careful mind: *nobody has compared Ram with Hari!* True, but it is not needed. If Ram is above Shyam, and Shyam above Mohan, and Mohan above Hari, then Ram must be above Hari. The chain has no gap.
+- **(B) Mohan** is the shortest of the first three. He is marked when the last sentence is skipped.
+- **(C) Shyam** is in the middle.
+
+### When would (D) be right?
+If the last sentence were *Shyam is taller than Hari*. Then Mohan and Hari are both below Shyam, but nobody tells which of the two is lower.
+
+```remember
+One **unbroken chain** of > signs → everything is decided. Two people hanging under the same one, not compared → *cannot be decided*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -66740,11 +70988,51 @@ Which of the statements given above is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Assamese was declared a Classical Language by the Government of India in:', 'Assamese was declared a Classical Language by the Government of India in:
-', '**Idea:** In **October 2024**, along with Marathi, Pali, Prakrit and Bengali (Ministry of Culture).
+', '**Answer: (C) 2024.**
+
+### The idea, as a story
+*Classical* is not a word of praise only. The government gives it to a language that can show **old and rich** writing of its own, more than a thousand years old. **Tamil** was the first, in **2004**. Then came Sanskrit (2005), Telugu and Kannada (2008), Malayalam (2013) and Odia (2014).
+
+The Assamese people said: *Our roots go back to the **Charyapadas**, the riddle songs of the Buddhist monks, of the 8th to the 12th century. And Madhav Kandali wrote the Ramayana here in the 14th century, long before Tulsidas.* In **October 2024** the Union Cabinet agreed. With Assamese came four others: **Marathi, Pali, Prakrit and Bengali**. Now there are **11**.
+
+### This question
+Assamese → **2024**. Option **(C)**.
+
+### Why not the others
+Two of the years are traps with a real event.
+- **(A) 2004** = **Tamil**, the first one.
+- **(B) 2014** = **Odia**, the last before the new five.
+- **(D) 2020** = nothing in this list. (It is the year of the National Education Policy.)
+
+```remember
+**2004** first (Tamil) → **2014** Odia → **2024** Assamese and four more. Every ten years, by chance! Given on the word of the Ministry of **Culture**.
+```
+
+**Asked before (APSC):** APSC CCE Prelims 2025, Q1.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c01-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assamese was declared a Classical Language by the Government of India in:'), stem_md = 'Assamese was declared a Classical Language by the Government of India in:
-', solution_md = '**Idea:** In **October 2024**, along with Marathi, Pali, Prakrit and Bengali (Ministry of Culture).
+', solution_md = '**Answer: (C) 2024.**
+
+### The idea, as a story
+*Classical* is not a word of praise only. The government gives it to a language that can show **old and rich** writing of its own, more than a thousand years old. **Tamil** was the first, in **2004**. Then came Sanskrit (2005), Telugu and Kannada (2008), Malayalam (2013) and Odia (2014).
+
+The Assamese people said: *Our roots go back to the **Charyapadas**, the riddle songs of the Buddhist monks, of the 8th to the 12th century. And Madhav Kandali wrote the Ramayana here in the 14th century, long before Tulsidas.* In **October 2024** the Union Cabinet agreed. With Assamese came four others: **Marathi, Pali, Prakrit and Bengali**. Now there are **11**.
+
+### This question
+Assamese → **2024**. Option **(C)**.
+
+### Why not the others
+Two of the years are traps with a real event.
+- **(A) 2004** = **Tamil**, the first one.
+- **(B) 2014** = **Odia**, the last before the new five.
+- **(D) 2020** = nothing in this list. (It is the year of the National Education Policy.)
+
+```remember
+**2004** first (Tamil) → **2014** Odia → **2024** Assamese and four more. Every ten years, by chance! Given on the word of the Ministry of **Culture**.
+```
+
+**Asked before (APSC):** APSC CCE Prelims 2025, Q1.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c01-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -67082,11 +71370,51 @@ List-II: 1. Kitabat Manjari  2. Prahlada Charita  3. Babruvahanar Yuddha  4. Dro
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following Ankia Nats was NOT composed by Sankardev?', 'Which of the following Ankia Nats was NOT composed by Sankardev?
-', '**Idea:** **Arjun Bhanjan** is by **Madhavdev**. (APSC CCE 2023.)
+', '**Answer: (B) Arjun Bhanjan.**
+
+### The idea, as a story
+Five hundred years ago most people in Assam could not read. How could **Sankardeva** bring the stories of Krishna to them? He made them into **plays**: one act, with songs, masks and drums, shown at night in the *Namghar*. Such a play is an **Ankia Nat** (*anka* = act). Six of his plays are still with us.
+
+His dear disciple **Madhavdeva** loved the **child** Krishna above all. So his plays are full of the pranks of a small boy. One day little Krishna broke a pot of curds. His mother **tied him to a wooden mortar**. He crawled away with it, and the mortar stuck between two *Arjun* trees. He pulled, and the trees **broke**. *Arjun Bhanjan* = the breaking of the Arjun trees. A naughty child: that is Madhavdeva''s mark.
+
+### This question
+Not by Sankardeva → **Arjun Bhanjan**, by Madhavdeva. Option **(B)**.
+
+### Why not the others
+All three are Sankardeva''s.
+- **(A) Kaliya Daman**: Krishna defeats the snake Kaliya.
+- **(C) Patni Prasad**: the wives of the Brahmins bring food to Krishna.
+- **(D) Keli Gopal**: the dance with the gopis. (These too are about Krishna, and that is why one gets confused.)
+
+```remember
+Sankardeva''s six: **P-K-K-R-P-R** = Patni Prasad, Kaliya Daman, Keli Gopal, Rukmini Harana, Parijat Harana, **Ram Vijay** (the last). **A broken pot, a tied child** → Madhavdeva.
+```
+
+**Asked before (APSC):** APSC CCE Prelims 2023, Q90.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c01-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following Ankia Nats was NOT composed by Sankardev?'), stem_md = 'Which of the following Ankia Nats was NOT composed by Sankardev?
-', solution_md = '**Idea:** **Arjun Bhanjan** is by **Madhavdev**. (APSC CCE 2023.)
+', solution_md = '**Answer: (B) Arjun Bhanjan.**
+
+### The idea, as a story
+Five hundred years ago most people in Assam could not read. How could **Sankardeva** bring the stories of Krishna to them? He made them into **plays**: one act, with songs, masks and drums, shown at night in the *Namghar*. Such a play is an **Ankia Nat** (*anka* = act). Six of his plays are still with us.
+
+His dear disciple **Madhavdeva** loved the **child** Krishna above all. So his plays are full of the pranks of a small boy. One day little Krishna broke a pot of curds. His mother **tied him to a wooden mortar**. He crawled away with it, and the mortar stuck between two *Arjun* trees. He pulled, and the trees **broke**. *Arjun Bhanjan* = the breaking of the Arjun trees. A naughty child: that is Madhavdeva''s mark.
+
+### This question
+Not by Sankardeva → **Arjun Bhanjan**, by Madhavdeva. Option **(B)**.
+
+### Why not the others
+All three are Sankardeva''s.
+- **(A) Kaliya Daman**: Krishna defeats the snake Kaliya.
+- **(C) Patni Prasad**: the wives of the Brahmins bring food to Krishna.
+- **(D) Keli Gopal**: the dance with the gopis. (These too are about Krishna, and that is why one gets confused.)
+
+```remember
+Sankardeva''s six: **P-K-K-R-P-R** = Patni Prasad, Kaliya Daman, Keli Gopal, Rukmini Harana, Parijat Harana, **Ram Vijay** (the last). **A broken pot, a tied child** → Madhavdeva.
+```
+
+**Asked before (APSC):** APSC CCE Prelims 2023, Q90.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c01-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -67112,11 +71440,49 @@ List-II: 1. Kitabat Manjari  2. Prahlada Charita  3. Babruvahanar Yuddha  4. Dro
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Kirtan Ghosa and Naam Ghosa were written respectively by:', 'Kirtan Ghosa and Naam Ghosa were written respectively by:
-', '**Idea:** Kirtan Ghosa – **Sankardeva**; Naam Ghosa (Hajari Ghosa) – **Madhavdeva**.
+', '**Answer: (C) Sankardeva and Madhavdeva.**
+
+### The idea, as a story
+The teacher and the disciple each left one great book of prayer.
+
+**Sankardeva**, the teacher, wrote the **Kirtan Ghosa**. *Kirtan* = singing together. *Ghosa* = the line that all repeat. It tells the stories of Krishna in simple songs, so that a whole village could sing with drum and cymbals. In many Assamese homes it still lies on the altar.
+
+**Madhavdeva**, the disciple, wrote the **Naam Ghosa** at the end of his long life. It is not so much story. It is the quiet talk of an old man with his God. It has about a thousand verses, so it is also called **Hajari Ghosa** (*hajar* = 1000).
+
+### This question
+*Respectively* = in the same order. Kirtan → Sankardeva, Naam → Madhavdeva. Option **(C)**.
+
+### Why not the others
+- **(B)** has the right two men in the **wrong order**. This is the trap. The two titles both end in *Ghosa*.
+- **(A) Damodardeva** was another disciple. He founded the Brahma Samhati, but did not write the Naam Ghosa.
+- **(D) Ananta Kandali** was a poet of the same time, who put parts of the Bhagavata and the Ramayana into Assamese.
+
+```remember
+Alphabet helps: **K** comes before **N**, and the teacher comes before the disciple. **K**irtan = Sankar, **N**aam = Madhav. Hajari Ghosa = Naam Ghosa.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c01-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Kirtan Ghosa and Naam Ghosa were written respectively by:'), stem_md = 'Kirtan Ghosa and Naam Ghosa were written respectively by:
-', solution_md = '**Idea:** Kirtan Ghosa – **Sankardeva**; Naam Ghosa (Hajari Ghosa) – **Madhavdeva**.
+', solution_md = '**Answer: (C) Sankardeva and Madhavdeva.**
+
+### The idea, as a story
+The teacher and the disciple each left one great book of prayer.
+
+**Sankardeva**, the teacher, wrote the **Kirtan Ghosa**. *Kirtan* = singing together. *Ghosa* = the line that all repeat. It tells the stories of Krishna in simple songs, so that a whole village could sing with drum and cymbals. In many Assamese homes it still lies on the altar.
+
+**Madhavdeva**, the disciple, wrote the **Naam Ghosa** at the end of his long life. It is not so much story. It is the quiet talk of an old man with his God. It has about a thousand verses, so it is also called **Hajari Ghosa** (*hajar* = 1000).
+
+### This question
+*Respectively* = in the same order. Kirtan → Sankardeva, Naam → Madhavdeva. Option **(C)**.
+
+### Why not the others
+- **(B)** has the right two men in the **wrong order**. This is the trap. The two titles both end in *Ghosa*.
+- **(A) Damodardeva** was another disciple. He founded the Brahma Samhati, but did not write the Naam Ghosa.
+- **(D) Ananta Kandali** was a poet of the same time, who put parts of the Bhagavata and the Ramayana into Assamese.
+
+```remember
+Alphabet helps: **K** comes before **N**, and the teacher comes before the disciple. **K**irtan = Sankar, **N**aam = Madhav. Hajari Ghosa = Naam Ghosa.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c01-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -67792,11 +72158,49 @@ a. First Assamese sonnet  b. First farce  c. First romantic poem  d. Pioneer nov
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first Assamese film ''Joymoti'' (1935) was based on a play by:', 'The first Assamese film ''Joymoti'' (1935) was based on a play by:
-', '**Idea:** Jyotiprasad made the film; the story came from **Bezbarua''s** *Joymoti Konwari*. (APSC CCE 2024 trap.)
+', '**Answer: (D) Lakshminath Bezbarua.**
+
+### The idea, as a story
+About 1680 a cruel time came to the Ahom kingdom. The young king, called *Lora Raja* (boy king), was afraid of every prince who could take his throne. One of them, **Gadapani**, ran away to the Naga hills. The king''s men caught his wife, **Joymoti**, tied her in the open field of **Jerenga Pathar**, and asked day after day: *Where is he?* She died, and did not tell. Gadapani came back and became king Gadadhar Singha.
+
+**Lakshminath Bezbarua** made a play from it: *Joymoti Konwari*. Then a young man of a tea-garden family, back from Europe, built a film studio in his own garden and turned the play into the first Assamese film. That was **Jyotiprasad Agarwala**. *Joymoti* was shown in **1935**.
+
+### This question
+It asks who wrote the **play**, not who made the film. **Bezbarua**. Option **(D)**.
+
+### Why not the others
+- **(C) Jyotiprasad Agarwala** is the trap. He **made** the film. A hurried reader marks him.
+- **(B) Padmanath Gohain Barua** also wrote a play with the name *Joymoti*! So he is the second trap.
+- **(A) Gunabhiram Barua** wrote *Ram Navami*, on widow marriage.
+
+```remember
+**Story: Bezbarua. Film: Jyotiprasad. Year: 1935.** Read twice: *based on a play by* or *directed by*?
+```
+
+**Asked before (APSC):** APSC CCE Prelims 2024, Q96 used this very trap.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c01-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Assamese film ''Joymoti'' (1935) was based on a play by:'), stem_md = 'The first Assamese film ''Joymoti'' (1935) was based on a play by:
-', solution_md = '**Idea:** Jyotiprasad made the film; the story came from **Bezbarua''s** *Joymoti Konwari*. (APSC CCE 2024 trap.)
+', solution_md = '**Answer: (D) Lakshminath Bezbarua.**
+
+### The idea, as a story
+About 1680 a cruel time came to the Ahom kingdom. The young king, called *Lora Raja* (boy king), was afraid of every prince who could take his throne. One of them, **Gadapani**, ran away to the Naga hills. The king''s men caught his wife, **Joymoti**, tied her in the open field of **Jerenga Pathar**, and asked day after day: *Where is he?* She died, and did not tell. Gadapani came back and became king Gadadhar Singha.
+
+**Lakshminath Bezbarua** made a play from it: *Joymoti Konwari*. Then a young man of a tea-garden family, back from Europe, built a film studio in his own garden and turned the play into the first Assamese film. That was **Jyotiprasad Agarwala**. *Joymoti* was shown in **1935**.
+
+### This question
+It asks who wrote the **play**, not who made the film. **Bezbarua**. Option **(D)**.
+
+### Why not the others
+- **(C) Jyotiprasad Agarwala** is the trap. He **made** the film. A hurried reader marks him.
+- **(B) Padmanath Gohain Barua** also wrote a play with the name *Joymoti*! So he is the second trap.
+- **(A) Gunabhiram Barua** wrote *Ram Navami*, on widow marriage.
+
+```remember
+**Story: Bezbarua. Film: Jyotiprasad. Year: 1935.** Read twice: *based on a play by* or *directed by*?
+```
+
+**Asked before (APSC):** APSC CCE Prelims 2024, Q96 used this very trap.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c01-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -67916,7 +72320,35 @@ a. First Assamese sonnet  b. First farce  c. First romantic poem  d. Pioneer nov
 2. Indira Goswami
 3. Nilmani Phookan
 4. Homen Borgohain
-', '**Idea:** 1979, 2000 and 2021. Homen Borgohain won the Sahitya Akademi (1978).
+', '**Answer: (D) 1, 2 and 3 only.**
+
+### The idea
+There are two big prizes for writers in India, and the question lives on mixing them.
+
+- **Sahitya Akademi Award:** each year, for **one book in each language**. So Assamese gets one nearly every year. Many winners.
+- **Jnanpith Award:** each year, for **one writer in all India** (sometimes two), mostly for the work of a whole life. So it is rare. From Assam only **three** have it.
+
+| Year | Writer | Known for |
+|---|---|---|
+| **1979** | Birendra Kumar Bhattacharya | *Mrityunjay* |
+| **2000** | Indira (Mamoni Raisom) Goswami | *Dontal Hatir Une Khowa Howda* |
+| **2021** | Nilmani Phookan | poetry |
+
+### This question, step by step
+1. Numbers 1, 2 and 3 are in the table ✓
+2. **Homen Borgohain**: a great novelist and editor. He won the **Sahitya Akademi** (1978, *Pita Putra*), but not the Jnanpith ✗
+3. So 1, 2 and 3 only. Option **(D)**.
+
+### Why not the others
+- **(A) all four** is the trap. Homen Borgohain is so famous that one believes it at once.
+- **(B) 1 and 2 only** is from an old book, printed before 2021.
+- **(C)** leaves out the first winner.
+
+```remember
+**B-I-N**: **B**irendra (1979), **I**ndira (2000), **N**ilmani (2021). About twenty years between each. Homen Borgohain = Sahitya Akademi only.
+```
+
+**Asked before (APSC):** APSC CCE Prelims 2022, Q69 asked about Nilmani Phookan''s award.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c01-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following Assamese writers has/have received the Jnanpith Award? 1. Birendra Kumar Bhattacharya 2. Indira Goswami 3. Nilmani Phookan 4. Homen...'), stem_md = 'Which of the following Assamese writers has/have received the Jnanpith Award?
@@ -67924,7 +72356,35 @@ a. First Assamese sonnet  b. First farce  c. First romantic poem  d. Pioneer nov
 2. Indira Goswami
 3. Nilmani Phookan
 4. Homen Borgohain
-', solution_md = '**Idea:** 1979, 2000 and 2021. Homen Borgohain won the Sahitya Akademi (1978).
+', solution_md = '**Answer: (D) 1, 2 and 3 only.**
+
+### The idea
+There are two big prizes for writers in India, and the question lives on mixing them.
+
+- **Sahitya Akademi Award:** each year, for **one book in each language**. So Assamese gets one nearly every year. Many winners.
+- **Jnanpith Award:** each year, for **one writer in all India** (sometimes two), mostly for the work of a whole life. So it is rare. From Assam only **three** have it.
+
+| Year | Writer | Known for |
+|---|---|---|
+| **1979** | Birendra Kumar Bhattacharya | *Mrityunjay* |
+| **2000** | Indira (Mamoni Raisom) Goswami | *Dontal Hatir Une Khowa Howda* |
+| **2021** | Nilmani Phookan | poetry |
+
+### This question, step by step
+1. Numbers 1, 2 and 3 are in the table ✓
+2. **Homen Borgohain**: a great novelist and editor. He won the **Sahitya Akademi** (1978, *Pita Putra*), but not the Jnanpith ✗
+3. So 1, 2 and 3 only. Option **(D)**.
+
+### Why not the others
+- **(A) all four** is the trap. Homen Borgohain is so famous that one believes it at once.
+- **(B) 1 and 2 only** is from an old book, printed before 2021.
+- **(C)** leaves out the first winner.
+
+```remember
+**B-I-N**: **B**irendra (1979), **I**ndira (2000), **N**ilmani (2021). About twenty years between each. Homen Borgohain = Sahitya Akademi only.
+```
+
+**Asked before (APSC):** APSC CCE Prelims 2022, Q69 asked about Nilmani Phookan''s award.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c01-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -67950,11 +72410,45 @@ a. First Assamese sonnet  b. First farce  c. First romantic poem  d. Pioneer nov
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '''Mrityunjay'', for which Birendra Kumar Bhattacharya won the Jnanpith in 1979, is a novel on:', '''Mrityunjay'', for which Birendra Kumar Bhattacharya won the Jnanpith in 1979, is a novel on:
-', '**Idea:** The Naga novel is **Iyaruingam** (Sahitya Akademi 1961).
+', '**Answer: (A) The 1942 Quit India movement in Assam.**
+
+### The idea, as a story
+*Mrityunjay* = *one who has conquered death*. In **1942** Gandhiji said *Do or Die*. In Assam too young people took to the road: Kanaklata fell at Gohpur with the flag in her hand. In the novel a group of villagers of Nagaon district, some of them pious Vaishnavas who would not hurt an ant, plan to **derail a military train**. All night they ask themselves: *may a good man kill for freedom?* That question is the heart of the book.
+
+**Birendra Kumar Bhattacharya** got the **Jnanpith** in **1979**, the first for Assamese.
+
+### This question
+*Mrityunjay* → the movement of **1942**. Option **(A)**.
+
+### Why not the others
+- **(B) The Naga villages after World War II** is the big trap, because it is **also his book**: ***Iyaruingam*** (*the people''s rule*). He had been a teacher in Ukhrul, among the Tangkhul Nagas. That book won the **Sahitya Akademi** in 1961.
+- **(C) The Moamoria rebellion** was in the 18th century, against the Ahom kings.
+- **(D) Tea garden workers**: other novels tell of them, not this one.
+
+```remember
+Same writer, two books, two prizes. ***Iyaruingam*** = Nagas = Sahitya Akademi **1961**. ***Mrityunjay*** = 1942 = Jnanpith **1979**. *Do or **die*** ↔ conqueror of **death**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c01-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Mrityunjay'', for which Birendra Kumar Bhattacharya won the Jnanpith in 1979, is a novel on:'), stem_md = '''Mrityunjay'', for which Birendra Kumar Bhattacharya won the Jnanpith in 1979, is a novel on:
-', solution_md = '**Idea:** The Naga novel is **Iyaruingam** (Sahitya Akademi 1961).
+', solution_md = '**Answer: (A) The 1942 Quit India movement in Assam.**
+
+### The idea, as a story
+*Mrityunjay* = *one who has conquered death*. In **1942** Gandhiji said *Do or Die*. In Assam too young people took to the road: Kanaklata fell at Gohpur with the flag in her hand. In the novel a group of villagers of Nagaon district, some of them pious Vaishnavas who would not hurt an ant, plan to **derail a military train**. All night they ask themselves: *may a good man kill for freedom?* That question is the heart of the book.
+
+**Birendra Kumar Bhattacharya** got the **Jnanpith** in **1979**, the first for Assamese.
+
+### This question
+*Mrityunjay* → the movement of **1942**. Option **(A)**.
+
+### Why not the others
+- **(B) The Naga villages after World War II** is the big trap, because it is **also his book**: ***Iyaruingam*** (*the people''s rule*). He had been a teacher in Ukhrul, among the Tangkhul Nagas. That book won the **Sahitya Akademi** in 1961.
+- **(C) The Moamoria rebellion** was in the 18th century, against the Ahom kings.
+- **(D) Tea garden workers**: other novels tell of them, not this one.
+
+```remember
+Same writer, two books, two prizes. ***Iyaruingam*** = Nagas = Sahitya Akademi **1961**. ***Mrityunjay*** = 1942 = Jnanpith **1979**. *Do or **die*** ↔ conqueror of **death**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c01-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -68076,13 +72570,55 @@ a. Pranab Jyoti Deka  b. Arup Kumar Dutta  c. Dr Joyanti Chutia  d. Dr Tiyathi Z
     VALUES (subj, tid, 'THEORY', 'Match: a. Bishnuram Medhi b. Parbati Prasad Baruva c. Ambikagiri Raichoudhury d. Raghunath Choudhary 1. Geetikavi 2. Lauha Manab 3. Bihagi Kavi 4. Asom Kesari', 'Match:
 a. Bishnuram Medhi  b. Parbati Prasad Baruva  c. Ambikagiri Raichoudhury  d. Raghunath Choudhary
 1. Geetikavi  2. Lauha Manab  3. Bihagi Kavi  4. Asom Kesari
-', '**Idea:** Medhi – Lauha Manab; Parbati Prasad – Geetikavi; Ambikagiri – Asom Kesari; Raghunath – Bihagi Kavi.
+', '**Answer: (A) a-2, b-1, c-4, d-3.**
+
+### The idea, as a story
+People give a loved man a second name, and the name tells **why** they loved him. So do not learn it as a list. Ask *why?*
+
+- **Bishnuram Medhi** was Chief Minister after Bordoloi. He was known for a will that did not bend: **Lauha Manab**, the *iron man*.
+- **Parbati Prasad Baruva** wrote songs of rivers and of autumn: **Geetikavi**, the *poet of songs*.
+- **Ambikagiri Raichoudhury** roared like a lion against the British, in poems and in speech: **Asom Kesari**, the *lion of Assam* (*kesari* = lion).
+- **Raghunath Choudhary** wrote *Keteki* and *Dahikatara*, both on birds: **Bihagi Kavi**, the *bird poet* (*bihag* = bird).
+
+### This question, step by step: the fast way
+You need not know all the four. Take the one you are surest of.
+1. *Bihagi* = bird = Raghunath: **d-3**. Out goes (C).
+2. *Lauha Manab* = Medhi: **a-2**. Out go (B) and (D).
+3. Only **(A)** is left.
+
+### Where the trap is
+**(C)** changes only the last two: c-3, d-4. It is for the one who knows that both are poets, but not which is which. A lion cannot be a bird poet.
+
+```remember
+Iron = **Medhi**. Song = **Parbati Prasad**. Lion = **Ambikagiri**. Bird = **Raghunath**. And fire, *Agnikavi* = Kamalakanta Bhattacharya.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c01-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match: a. Bishnuram Medhi b. Parbati Prasad Baruva c. Ambikagiri Raichoudhury d. Raghunath Choudhary 1. Geetikavi 2. Lauha Manab 3. Bihagi Kavi 4. Asom Kesari'), stem_md = 'Match:
 a. Bishnuram Medhi  b. Parbati Prasad Baruva  c. Ambikagiri Raichoudhury  d. Raghunath Choudhary
 1. Geetikavi  2. Lauha Manab  3. Bihagi Kavi  4. Asom Kesari
-', solution_md = '**Idea:** Medhi – Lauha Manab; Parbati Prasad – Geetikavi; Ambikagiri – Asom Kesari; Raghunath – Bihagi Kavi.
+', solution_md = '**Answer: (A) a-2, b-1, c-4, d-3.**
+
+### The idea, as a story
+People give a loved man a second name, and the name tells **why** they loved him. So do not learn it as a list. Ask *why?*
+
+- **Bishnuram Medhi** was Chief Minister after Bordoloi. He was known for a will that did not bend: **Lauha Manab**, the *iron man*.
+- **Parbati Prasad Baruva** wrote songs of rivers and of autumn: **Geetikavi**, the *poet of songs*.
+- **Ambikagiri Raichoudhury** roared like a lion against the British, in poems and in speech: **Asom Kesari**, the *lion of Assam* (*kesari* = lion).
+- **Raghunath Choudhary** wrote *Keteki* and *Dahikatara*, both on birds: **Bihagi Kavi**, the *bird poet* (*bihag* = bird).
+
+### This question, step by step: the fast way
+You need not know all the four. Take the one you are surest of.
+1. *Bihagi* = bird = Raghunath: **d-3**. Out goes (C).
+2. *Lauha Manab* = Medhi: **a-2**. Out go (B) and (D).
+3. Only **(A)** is left.
+
+### Where the trap is
+**(C)** changes only the last two: c-3, d-4. It is for the one who knows that both are poets, but not which is which. A lion cannot be a bird poet.
+
+```remember
+Iron = **Medhi**. Song = **Parbati Prasad**. Lion = **Ambikagiri**. Bird = **Raghunath**. And fire, *Agnikavi* = Kamalakanta Bhattacharya.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c01-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -68108,11 +72644,45 @@ a. Bishnuram Medhi  b. Parbati Prasad Baruva  c. Ambikagiri Raichoudhury  d. Rag
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who is known as ''Rupkonwar''?', 'Who is known as ''Rupkonwar''?
-', '**Idea:** Bishnu Rabha = Kalaguru; Bezbarua = Rasaraj; C. K. Agarwala = Pratimar Khanikar.
+', '**Answer: (B) Jyotiprasad Agarwala.**
+
+### The idea, as a story
+*Rup* = beauty, *Konwar* = prince. The **prince of beauty**. Who can carry such a name?
+
+He was born in 1903 at the **Tamulbari** tea garden, in Dibrugarh district, and grew up in Tezpur. The family was rich. His forefathers had come from Rajasthan. He wrote his first play, *Sonit Konwari*, when he was still a boy of about fourteen. He made songs in which folk tunes and western music sit together. He made the first Assamese film, **Joymoti** (1935). In 1942 he gave up his comfort and went underground for freedom. He died in 1951, on **17 January**. That day is **Silpi Divas**, the Day of Artists.
+
+### This question
+**Rupkonwar** = Jyotiprasad. Option **(B)**.
+
+### Why not the others
+- **(A) Bishnuprasad Rabha** is the trap. He was Jyotiprasad''s friend, and they worked together in art and in the freedom struggle. But his name is **Kalaguru**, the *teacher of art*.
+- **(C) Lakshminath Bezbarua** is **Rasaraj**, the *king of humour*.
+- **(D) Chandrakumar Agarwala** is **Pratimar Khanikar**. He was an uncle of Jyotiprasad and began the magazine *Jonaki* in 1889. The same surname can mislead you.
+
+```remember
+**Jyoti = Rupkonwar (prince)**, **Bishnu = Kalaguru (teacher)**. 17 January = Silpi Divas. Bezbarua = Rasaraj, and *O Mur Apunar Desh*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c01-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is known as ''Rupkonwar''?'), stem_md = 'Who is known as ''Rupkonwar''?
-', solution_md = '**Idea:** Bishnu Rabha = Kalaguru; Bezbarua = Rasaraj; C. K. Agarwala = Pratimar Khanikar.
+', solution_md = '**Answer: (B) Jyotiprasad Agarwala.**
+
+### The idea, as a story
+*Rup* = beauty, *Konwar* = prince. The **prince of beauty**. Who can carry such a name?
+
+He was born in 1903 at the **Tamulbari** tea garden, in Dibrugarh district, and grew up in Tezpur. The family was rich. His forefathers had come from Rajasthan. He wrote his first play, *Sonit Konwari*, when he was still a boy of about fourteen. He made songs in which folk tunes and western music sit together. He made the first Assamese film, **Joymoti** (1935). In 1942 he gave up his comfort and went underground for freedom. He died in 1951, on **17 January**. That day is **Silpi Divas**, the Day of Artists.
+
+### This question
+**Rupkonwar** = Jyotiprasad. Option **(B)**.
+
+### Why not the others
+- **(A) Bishnuprasad Rabha** is the trap. He was Jyotiprasad''s friend, and they worked together in art and in the freedom struggle. But his name is **Kalaguru**, the *teacher of art*.
+- **(C) Lakshminath Bezbarua** is **Rasaraj**, the *king of humour*.
+- **(D) Chandrakumar Agarwala** is **Pratimar Khanikar**. He was an uncle of Jyotiprasad and began the magazine *Jonaki* in 1889. The same surname can mislead you.
+
+```remember
+**Jyoti = Rupkonwar (prince)**, **Bishnu = Kalaguru (teacher)**. 17 January = Silpi Divas. Bezbarua = Rasaraj, and *O Mur Apunar Desh*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c01-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -69164,11 +73734,55 @@ a. Brahma Samhati  b. Purush Samhati  c. Nika Samhati  d. Kaal Samhati
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An Ankia Nat presents its story through:', 'An Ankia Nat presents its story through:
-', '**Idea:** Three forms at once.
+', '**Answer: (B) Narration/dialogue, songs and Sanskrit verses.**
+
+### The idea, as a story
+Come to a *Namghar* at night, five hundred years ago. Who is sitting there? A learned Brahmin, a farmer, a grandmother, and children half asleep. One play must reach them **all**. How?
+
+Sankardeva told the same story in **three ways** at once.
+1. A **Sanskrit verse** (*shloka*) for the learned. It also gives dignity to the play.
+2. The **Sutradhar**, the man who holds the thread, then **tells** it in a language that all can follow, and the actors **speak**.
+3. A **song** with *khol* and *tal* brings the feeling to the heart. For the grandmother this is enough.
+
+If you missed it once, you get it the second or the third time. It is very good teaching!
+
+### This question
+Narration and dialogue + songs + Sanskrit verses. Option **(B)**.
+
+### Why not the others
+- **(A) Only mime and masks**: masks (*mukha*) are used in the *Bhaona*, but an Ankia Nat is full of words. The word ***only*** is a warning.
+- **(C) Songs in Tai**: Tai was the language of the Ahom rulers. The plays are in **Brajavali**, a sweet mixed language of the Vaishnava poets.
+- **(D) English**: in the 16th century, in Assam? No.
+
+```remember
+**Shloka + story + song.** The leader on the stage = **Sutradhar**. The language = **Brajavali**. The *text* is the Ankia Nat, the *performance* is the **Bhaona**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c02-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An Ankia Nat presents its story through:'), stem_md = 'An Ankia Nat presents its story through:
-', solution_md = '**Idea:** Three forms at once.
+', solution_md = '**Answer: (B) Narration/dialogue, songs and Sanskrit verses.**
+
+### The idea, as a story
+Come to a *Namghar* at night, five hundred years ago. Who is sitting there? A learned Brahmin, a farmer, a grandmother, and children half asleep. One play must reach them **all**. How?
+
+Sankardeva told the same story in **three ways** at once.
+1. A **Sanskrit verse** (*shloka*) for the learned. It also gives dignity to the play.
+2. The **Sutradhar**, the man who holds the thread, then **tells** it in a language that all can follow, and the actors **speak**.
+3. A **song** with *khol* and *tal* brings the feeling to the heart. For the grandmother this is enough.
+
+If you missed it once, you get it the second or the third time. It is very good teaching!
+
+### This question
+Narration and dialogue + songs + Sanskrit verses. Option **(B)**.
+
+### Why not the others
+- **(A) Only mime and masks**: masks (*mukha*) are used in the *Bhaona*, but an Ankia Nat is full of words. The word ***only*** is a warning.
+- **(C) Songs in Tai**: Tai was the language of the Ahom rulers. The plays are in **Brajavali**, a sweet mixed language of the Vaishnava poets.
+- **(D) English**: in the 16th century, in Assam? No.
+
+```remember
+**Shloka + story + song.** The leader on the stage = **Sutradhar**. The language = **Brajavali**. The *text* is the Ankia Nat, the *performance* is the **Bhaona**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c02-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -69198,7 +73812,27 @@ a. Brahma Samhati  b. Purush Samhati  c. Nika Samhati  d. Kaal Samhati
 2. Its basic exercises are called Mati Akhora.
 3. It was recognised as a classical dance by the Sangeet Natak Akademi in 2000.
 Which is/are correct?
-', '**Idea:** All true.
+', '**Answer: (C) 1, 2 and 3.**
+
+### The idea, as a story
+In the *satras*, the monasteries of Sankardeva''s faith, the young monks (*bhakats*) danced before God as a part of the daily prayer. It was not for tickets and not for a stage. Small boys began their training on the ground, with bends, rolls and jumps, as one learns the alphabet before one writes. For about five hundred years it stayed inside those walls.
+
+Then teachers like **Maniram Dutta Muktiyar** brought it out to the stage, and women learnt it too. On **15 November 2000** the **Sangeet Natak Akademi** took it into the list of India''s **classical** dances: the **eighth**.
+
+### This question, one statement at a time
+1. *Male monks, in satras, a daily ritual* ✓ (today women dance it too, but the question says **originally**).
+2. *Basic exercises = **Mati Akhora*** ✓. *Mati* = ground, *akhora* = exercise.
+3. *Sangeet Natak Akademi, 2000* ✓
+
+All three. Option **(C)**.
+
+### Where one could go wrong
+- In statement 1 you may think: *But I have seen girls dance it.* Look at the word *originally*.
+- In statement 3 you may doubt the body or the year. The **Sahitya** Akademi is for books, the **Lalit Kala** Akademi for painting, and the **Sangeet Natak** Akademi for music, dance and drama.
+
+```remember
+**Satra → Sattriya.** Mati Akhora = the ABC of the dance. **2000 = the 8th classical dance.** Music with it: *Borgeet*, with khol, tal and flute.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c02-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about Sattriya dance: 1. It was originally performed by male monks in satras as a daily ritual. 2. Its basic exercises are called...'), stem_md = 'Consider the following about Sattriya dance:
@@ -69206,7 +73840,27 @@ Which is/are correct?
 2. Its basic exercises are called Mati Akhora.
 3. It was recognised as a classical dance by the Sangeet Natak Akademi in 2000.
 Which is/are correct?
-', solution_md = '**Idea:** All true.
+', solution_md = '**Answer: (C) 1, 2 and 3.**
+
+### The idea, as a story
+In the *satras*, the monasteries of Sankardeva''s faith, the young monks (*bhakats*) danced before God as a part of the daily prayer. It was not for tickets and not for a stage. Small boys began their training on the ground, with bends, rolls and jumps, as one learns the alphabet before one writes. For about five hundred years it stayed inside those walls.
+
+Then teachers like **Maniram Dutta Muktiyar** brought it out to the stage, and women learnt it too. On **15 November 2000** the **Sangeet Natak Akademi** took it into the list of India''s **classical** dances: the **eighth**.
+
+### This question, one statement at a time
+1. *Male monks, in satras, a daily ritual* ✓ (today women dance it too, but the question says **originally**).
+2. *Basic exercises = **Mati Akhora*** ✓. *Mati* = ground, *akhora* = exercise.
+3. *Sangeet Natak Akademi, 2000* ✓
+
+All three. Option **(C)**.
+
+### Where one could go wrong
+- In statement 1 you may think: *But I have seen girls dance it.* Look at the word *originally*.
+- In statement 3 you may doubt the body or the year. The **Sahitya** Akademi is for books, the **Lalit Kala** Akademi for painting, and the **Sangeet Natak** Akademi for music, dance and drama.
+
+```remember
+**Satra → Sattriya.** Mati Akhora = the ABC of the dance. **2000 = the 8th classical dance.** Music with it: *Borgeet*, with khol, tal and flute.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c02-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -69512,11 +74166,57 @@ a. Karbi  b. Dimasa  c. Bodo  d. Rabha
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Bihu is associated with lighting lamps in the paddy fields when granaries are empty?', 'Which Bihu is associated with lighting lamps in the paddy fields when granaries are empty?
-', '**Idea:** Kati Bihu in October.
+', '**Answer: (A) Kongali (Kati) Bihu.**
+
+### The idea
+Do not learn the three Bihus as dates. Walk with the **farmer** through his year.
+
+| When | In the field | In the granary | Bihu | Mood |
+|---|---|---|---|---|
+| mid **April** (Bohag) | he begins to plough and sow | still some rice | **Rongali** | *rong* = joy, dance, new year |
+| mid **October** (Kati) | the paddy stands green, not ripe | **empty** | **Kongali** | *kongal* = poor, quiet |
+| mid **January** (Magh) | the harvest is over | **full** | **Bhogali** | *bhog* = to feast |
+
+In October the old rice is finished and the new is not yet ready. There is nothing to cook a feast with. So he goes to the field in the evening, lights a small earthen lamp (*saki*), and **prays** that the green paddy may live. The lamp also draws away the insects.
+
+### This question
+*Lamps in the fields* and *empty granaries* → **Kongali**, or Kati, Bihu. Option **(A)**.
+
+### Why not the others
+- **(B) Rongali** has *husori*, dhol and pepa, not quiet lamps.
+- **(C) Bhogali** has fire too, and that is the trap: the big ***meji*** burns at dawn. But then the granary is **full**.
+- **(D) Bwisagu** is the spring festival of the **Bodos**, in April.
+
+```remember
+**Rong = joy (April), Kongal = poor (October), Bhog = feast (January).** Lamp = Kati. Bonfire (meji) = Magh. Dance = Bohag.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-c02-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Bihu is associated with lighting lamps in the paddy fields when granaries are empty?'), stem_md = 'Which Bihu is associated with lighting lamps in the paddy fields when granaries are empty?
-', solution_md = '**Idea:** Kati Bihu in October.
+', solution_md = '**Answer: (A) Kongali (Kati) Bihu.**
+
+### The idea
+Do not learn the three Bihus as dates. Walk with the **farmer** through his year.
+
+| When | In the field | In the granary | Bihu | Mood |
+|---|---|---|---|---|
+| mid **April** (Bohag) | he begins to plough and sow | still some rice | **Rongali** | *rong* = joy, dance, new year |
+| mid **October** (Kati) | the paddy stands green, not ripe | **empty** | **Kongali** | *kongal* = poor, quiet |
+| mid **January** (Magh) | the harvest is over | **full** | **Bhogali** | *bhog* = to feast |
+
+In October the old rice is finished and the new is not yet ready. There is nothing to cook a feast with. So he goes to the field in the evening, lights a small earthen lamp (*saki*), and **prays** that the green paddy may live. The lamp also draws away the insects.
+
+### This question
+*Lamps in the fields* and *empty granaries* → **Kongali**, or Kati, Bihu. Option **(A)**.
+
+### Why not the others
+- **(B) Rongali** has *husori*, dhol and pepa, not quiet lamps.
+- **(C) Bhogali** has fire too, and that is the trap: the big ***meji*** burns at dawn. But then the granary is **full**.
+- **(D) Bwisagu** is the spring festival of the **Bodos**, in April.
+
+```remember
+**Rong = joy (April), Kongal = poor (October), Bhog = feast (January).** Lamp = Kati. Bonfire (meji) = Magh. Dance = Bohag.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-c02-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -78855,11 +83555,47 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The part of the Sun that we see in daylight is the:', 'The part of the Sun that we see in daylight is the:
-', '**Idea:** we see the **photosphere**. The **corona** shows only in a **total solar eclipse**.
+', '**Answer: (A) Photosphere.**
+
+### The idea
+The Sun has no hard ground. It is a ball of hot gas, in layers, like an onion. From deep inside, light cannot come out straight. It is swallowed and sent out again, for thousands of years. At last it reaches a layer from which it can fly away freely. That layer is what our eye sees as the "surface". *Photo* = light, *sphere* = ball: the **photosphere**, the ball of light, at about 5500 °C.
+
+![The layers of the Sun, from inside to outside. The light that we see comes from the photosphere](fig:sol-gsst-p-014)
+
+### This question, step by step
+1. *Seen in **daylight*** = on any normal day.
+2. That is the **photosphere**. Option **(A)**.
+
+### Why not the others
+- **(B) Corona** (*crown*) is the thin white glow far outside. It is over a million degrees hot, but so thin that the bright photosphere hides it. We see it only in a **total solar eclipse**, when the Moon covers the bright disc. This is the trap: we have all seen photos of it.
+- **(C) Chromosphere** (*chromo* = colour) is a thin reddish ring, also seen only at an eclipse.
+- **(D) Core** is the furnace in the centre, about 1.5 crore °C. No light comes to us straight from there.
+
+```remember
+Inside to outside: **core → photosphere → chromosphere → corona**. **Photo** = light = what we see. **Corona** = crown = only in an eclipse. *Aditya-L1* studies the corona.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The part of the Sun that we see in daylight is the:'), stem_md = 'The part of the Sun that we see in daylight is the:
-', solution_md = '**Idea:** we see the **photosphere**. The **corona** shows only in a **total solar eclipse**.
+', solution_md = '**Answer: (A) Photosphere.**
+
+### The idea
+The Sun has no hard ground. It is a ball of hot gas, in layers, like an onion. From deep inside, light cannot come out straight. It is swallowed and sent out again, for thousands of years. At last it reaches a layer from which it can fly away freely. That layer is what our eye sees as the "surface". *Photo* = light, *sphere* = ball: the **photosphere**, the ball of light, at about 5500 °C.
+
+![The layers of the Sun, from inside to outside. The light that we see comes from the photosphere](fig:sol-gsst-p-014)
+
+### This question, step by step
+1. *Seen in **daylight*** = on any normal day.
+2. That is the **photosphere**. Option **(A)**.
+
+### Why not the others
+- **(B) Corona** (*crown*) is the thin white glow far outside. It is over a million degrees hot, but so thin that the bright photosphere hides it. We see it only in a **total solar eclipse**, when the Moon covers the bright disc. This is the trap: we have all seen photos of it.
+- **(C) Chromosphere** (*chromo* = colour) is a thin reddish ring, also seen only at an eclipse.
+- **(D) Core** is the furnace in the centre, about 1.5 crore °C. No light comes to us straight from there.
+
+```remember
+Inside to outside: **core → photosphere → chromosphere → corona**. **Photo** = light = what we see. **Corona** = crown = only in an eclipse. *Aditya-L1* studies the corona.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -78870,6 +83606,23 @@ Generative, Pre-trained, Transformer. Option **(B)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Chromosphere', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Core', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gsst-p-014', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 215">
+<circle cx="125.0" cy="108.0" r="98.0" stroke="#d9822b" stroke-width="1.2" fill="#d9822b" fill-opacity="0.1" stroke-dasharray="4 4"/>
+<circle cx="125.0" cy="108.0" r="70.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<circle cx="125.0" cy="108.0" r="62.0" stroke="#eab308" stroke-width="2.4" fill="#facc15" fill-opacity="0.55"/>
+<circle cx="125.0" cy="108.0" r="24.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<text x="125.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">core</text>
+<line x1="190.0" y1="36.0" x2="262.0" y2="28.0" stroke="currentColor" stroke-width="1"/>
+<text x="268.0" y="28.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">corona</text>
+<text x="268.0" y="45.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">only in a total eclipse</text>
+<line x1="191.0" y1="82.0" x2="262.0" y2="82.0" stroke="currentColor" stroke-width="1"/>
+<text x="268.0" y="82.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">chromosphere</text>
+<text x="268.0" y="99.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">thin red ring</text>
+<line x1="180.0" y1="125.0" x2="262.0" y2="136.0" stroke="currentColor" stroke-width="1"/>
+<text x="268.0" y="136.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#ca8a04" font-weight="bold">photosphere</text>
+<text x="268.0" y="153.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the light we see</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-st-science');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -78885,11 +83638,53 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which COVID-19 vaccine is an mRNA vaccine?', 'Which COVID-19 vaccine is an mRNA vaccine?
-', '**Idea:** mRNA vaccines: **Pfizer-BioNTech** and **Moderna**. Covishield and Sputnik V use a **viral vector**; Covaxin uses **inactivated virus**.
+', '**Answer: (D) Moderna.**
+
+### The idea
+A vaccine shows the body a **photo of the thief**, so that the guards know him when he comes. There are different ways to show the photo.
+
+| Kind | How it shows the thief | Vaccine |
+|---|---|---|
+| **Inactivated virus** | the real thief, but dead | **Covaxin** (Bharat Biotech, Hyderabad) |
+| **Viral vector** | another harmless virus carries the photo in | **Covishield** (Serum Institute, Pune), **Sputnik V** (Russia) |
+| **mRNA** | only a **written recipe**: *make this photo yourself* | **Moderna**, **Pfizer-BioNTech** |
+
+The *m* in mRNA is for **messenger**. The body''s own cells read the message and make a small piece of the virus, the spike. The guards learn it. Then the message is broken down and is gone.
+
+### This question
+mRNA → **Moderna**. Option **(D)**. The name of the company helps: the last three letters of *Moderna* are **rna**!
+
+### Why not the others
+**(A), (B), (C)** are all vaccines that were given in India. So they feel nearer to us, and one of them gets marked in a hurry.
+
+```remember
+Mode**RNA** = m**RNA**. Pfizer is its brother. Covax**in** = **in**activated. Covi**shield** and Sputnik = a carrier virus. **Karikó and Weissman** got the Nobel Prize in Medicine 2023 for the mRNA work.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which COVID-19 vaccine is an mRNA vaccine?'), stem_md = 'Which COVID-19 vaccine is an mRNA vaccine?
-', solution_md = '**Idea:** mRNA vaccines: **Pfizer-BioNTech** and **Moderna**. Covishield and Sputnik V use a **viral vector**; Covaxin uses **inactivated virus**.
+', solution_md = '**Answer: (D) Moderna.**
+
+### The idea
+A vaccine shows the body a **photo of the thief**, so that the guards know him when he comes. There are different ways to show the photo.
+
+| Kind | How it shows the thief | Vaccine |
+|---|---|---|
+| **Inactivated virus** | the real thief, but dead | **Covaxin** (Bharat Biotech, Hyderabad) |
+| **Viral vector** | another harmless virus carries the photo in | **Covishield** (Serum Institute, Pune), **Sputnik V** (Russia) |
+| **mRNA** | only a **written recipe**: *make this photo yourself* | **Moderna**, **Pfizer-BioNTech** |
+
+The *m* in mRNA is for **messenger**. The body''s own cells read the message and make a small piece of the virus, the spike. The guards learn it. Then the message is broken down and is gone.
+
+### This question
+mRNA → **Moderna**. Option **(D)**. The name of the company helps: the last three letters of *Moderna* are **rna**!
+
+### Why not the others
+**(A), (B), (C)** are all vaccines that were given in India. So they feel nearer to us, and one of them gets marked in a hurry.
+
+```remember
+Mode**RNA** = m**RNA**. Pfizer is its brother. Covax**in** = **in**activated. Covi**shield** and Sputnik = a carrier virus. **Karikó and Weissman** got the Nobel Prize in Medicine 2023 for the mRNA work.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -78915,11 +83710,45 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In 2023 the Geological Survey of India found lithium (inferred 5.9 million tonnes) at:', 'In 2023 the Geological Survey of India found lithium (inferred 5.9 million tonnes) at:
-', '**Idea:** GSI''s find is at **Reasi (J&K)**, February 2023. Degana (Rajasthan) was in the news, but GSI called those reports **baseless**.
+', '**Answer: (C) Salal-Haimana, Reasi, Jammu and Kashmir.**
+
+### The idea, as a story
+An electric car is, before everything, a big battery. And the battery needs **lithium**, the lightest metal. It is light and gives up its electron easily, so it stores much energy in little weight. India buys nearly all its lithium from other countries. That is why the news of **February 2023** made such noise: the Geological Survey of India (GSI) reported **5.9 million tonnes** at **Salal-Haimana**, in the **Reasi** district of J&K.
+
+The word ***inferred*** in the question matters. It is an early estimate, from few samples. It is not yet metal in the hand.
+
+### This question
+GSI, 2023, 5.9 million tonnes → **Reasi**. Option **(C)**.
+
+### Why not the others
+- **(D) Degana, Rajasthan** is the trap. In May 2023 many papers wrote of a bigger find there. The GSI itself called those reports **baseless**. (In its 2023 key APSC accepted both places in one question. Here the number 5.9 million and the GSI point only to Reasi.)
+- **(A) Kolar** is **gold** (the KGF of the films).
+- **(B) Singhbhum** is **copper, iron** and **uranium** (Jaduguda).
+
+```remember
+**Reasi = lithium** (and Reasi also has the Salal dam and the Chenab railway bridge). Kolar = gold. Singhbhum = copper, uranium. Biggest reserves of lithium in the world: **Chile**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 2023 the Geological Survey of India found lithium (inferred 5.9 million tonnes) at:'), stem_md = 'In 2023 the Geological Survey of India found lithium (inferred 5.9 million tonnes) at:
-', solution_md = '**Idea:** GSI''s find is at **Reasi (J&K)**, February 2023. Degana (Rajasthan) was in the news, but GSI called those reports **baseless**.
+', solution_md = '**Answer: (C) Salal-Haimana, Reasi, Jammu and Kashmir.**
+
+### The idea, as a story
+An electric car is, before everything, a big battery. And the battery needs **lithium**, the lightest metal. It is light and gives up its electron easily, so it stores much energy in little weight. India buys nearly all its lithium from other countries. That is why the news of **February 2023** made such noise: the Geological Survey of India (GSI) reported **5.9 million tonnes** at **Salal-Haimana**, in the **Reasi** district of J&K.
+
+The word ***inferred*** in the question matters. It is an early estimate, from few samples. It is not yet metal in the hand.
+
+### This question
+GSI, 2023, 5.9 million tonnes → **Reasi**. Option **(C)**.
+
+### Why not the others
+- **(D) Degana, Rajasthan** is the trap. In May 2023 many papers wrote of a bigger find there. The GSI itself called those reports **baseless**. (In its 2023 key APSC accepted both places in one question. Here the number 5.9 million and the GSI point only to Reasi.)
+- **(A) Kolar** is **gold** (the KGF of the films).
+- **(B) Singhbhum** is **copper, iron** and **uranium** (Jaduguda).
+
+```remember
+**Reasi = lithium** (and Reasi also has the Salal dam and the Chenab railway bridge). Kolar = gold. Singhbhum = copper, uranium. Biggest reserves of lithium in the world: **Chile**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -78945,11 +83774,45 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which was the first Indian city with 24×7 drink-from-tap water?', 'Which was the first Indian city with 24×7 drink-from-tap water?
-', '**Idea:** **Puri** (Odisha), under the **Drink from Tap** mission.
+', '**Answer: (B) Puri.**
+
+### The idea, as a story
+In most Indian towns water comes for one or two hours. We fill the tank, and then we filter or boil it. Why is water that comes only sometimes also **dirty**? When the pipe is empty, it has no pressure. Then dirty water from the ground is sucked in through every small crack. If the pipe is **always full and under pressure**, nothing can come in. So *24 hours* and *clean* go together.
+
+Odisha began the **Drink from Tap** mission. In **2021 Puri**, the town of Lord Jagannath, became the first Indian city where one can drink straight from the tap, day and night. Lakhs of pilgrims come there, so it also saves crores of plastic bottles.
+
+### This question
+First with 24×7 drink-from-tap → **Puri**. Option **(B)**.
+
+### Why not the others
+- **(A) Bhubaneswar** is the trap: it is the capital of the same state and bigger.
+- **(C) Indore** is famous as India''s **cleanest** city, again and again in *Swachh Survekshan*. But that is about waste.
+- **(D) Surat** is also at the top in cleanliness.
+
+```remember
+**Puri = pure water from the tap** (2021, Odisha). **Indore = cleanest city.** Both are "clean" records, but one is water and the other is garbage.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which was the first Indian city with 24×7 drink-from-tap water?'), stem_md = 'Which was the first Indian city with 24×7 drink-from-tap water?
-', solution_md = '**Idea:** **Puri** (Odisha), under the **Drink from Tap** mission.
+', solution_md = '**Answer: (B) Puri.**
+
+### The idea, as a story
+In most Indian towns water comes for one or two hours. We fill the tank, and then we filter or boil it. Why is water that comes only sometimes also **dirty**? When the pipe is empty, it has no pressure. Then dirty water from the ground is sucked in through every small crack. If the pipe is **always full and under pressure**, nothing can come in. So *24 hours* and *clean* go together.
+
+Odisha began the **Drink from Tap** mission. In **2021 Puri**, the town of Lord Jagannath, became the first Indian city where one can drink straight from the tap, day and night. Lakhs of pilgrims come there, so it also saves crores of plastic bottles.
+
+### This question
+First with 24×7 drink-from-tap → **Puri**. Option **(B)**.
+
+### Why not the others
+- **(A) Bhubaneswar** is the trap: it is the capital of the same state and bigger.
+- **(C) Indore** is famous as India''s **cleanest** city, again and again in *Swachh Survekshan*. But that is about waste.
+- **(D) Surat** is also at the top in cleanliness.
+
+```remember
+**Puri = pure water from the tap** (2021, Odisha). **Indore = cleanest city.** Both are "clean" records, but one is water and the other is garbage.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -78975,11 +83838,53 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '23 August is now National Space Day because on that day in 2023:', '23 August is now National Space Day because on that day in 2023:
-', '**Idea:** **Chandrayaan-3**''s Vikram lander touched down near the **lunar south pole** on **23 August 2023**.
+', '**Answer: (A) Chandrayaan-3 landed near the Moon''s south pole.**
+
+### The idea, as a story
+In September 2019 the lander of **Chandrayaan-2** came down too fast and was lost in the last minutes. ISRO''s chief cried on the shoulder of the Prime Minister. The team asked: *what went wrong?* They made the legs stronger, took more fuel, and made a bigger landing area.
+
+On **23 August 2023**, at 6:04 in the evening, the lander **Vikram** stood softly on the Moon. India became the **fourth** country to land there (after the USSR, the USA and China), and the **first near the south pole**. Why the south pole? In its deep dark holes there may be **ice**, and ice means water for the future.
+
+The day is now **National Space Day**.
+
+### Why not the others
+All are real, and that is the trap. Only the dates differ.
+
+| Event | Date |
+|---|---|
+| **(A) Chandrayaan-3 landing** | **23 August 2023** |
+| (B) Aditya-L1, to study the Sun, launched | 2 September 2023, only ten days later |
+| (C) Gaganyaan''s first test flight | 21 October 2023 |
+| (D) Mangalyaan reached Mars | 24 September 2014 |
+
+```remember
+Launch **14 July**, landing **23 August 2023**. Lander **Vikram** (after Vikram Sarabhai), rover **Pragyan**, landing place **Shiv Shakti** point.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '23 August is now National Space Day because on that day in 2023:'), stem_md = '23 August is now National Space Day because on that day in 2023:
-', solution_md = '**Idea:** **Chandrayaan-3**''s Vikram lander touched down near the **lunar south pole** on **23 August 2023**.
+', solution_md = '**Answer: (A) Chandrayaan-3 landed near the Moon''s south pole.**
+
+### The idea, as a story
+In September 2019 the lander of **Chandrayaan-2** came down too fast and was lost in the last minutes. ISRO''s chief cried on the shoulder of the Prime Minister. The team asked: *what went wrong?* They made the legs stronger, took more fuel, and made a bigger landing area.
+
+On **23 August 2023**, at 6:04 in the evening, the lander **Vikram** stood softly on the Moon. India became the **fourth** country to land there (after the USSR, the USA and China), and the **first near the south pole**. Why the south pole? In its deep dark holes there may be **ice**, and ice means water for the future.
+
+The day is now **National Space Day**.
+
+### Why not the others
+All are real, and that is the trap. Only the dates differ.
+
+| Event | Date |
+|---|---|
+| **(A) Chandrayaan-3 landing** | **23 August 2023** |
+| (B) Aditya-L1, to study the Sun, launched | 2 September 2023, only ten days later |
+| (C) Gaganyaan''s first test flight | 21 October 2023 |
+| (D) Mangalyaan reached Mars | 24 September 2014 |
+
+```remember
+Launch **14 July**, landing **23 August 2023**. Lander **Vikram** (after Vikram Sarabhai), rover **Pragyan**, landing place **Shiv Shakti** point.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -79005,11 +83910,59 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Operation Kaveri (2023) evacuated Indians from:', 'Operation Kaveri (2023) evacuated Indians from:
-', '**Idea:** **Kaveri** — Sudan (2023). **Ganga** — Ukraine (2022). **Ajay** — Israel (2023). **Dost** — help to Türkiye and Syria after earthquakes.
+', '**Answer: (D) Sudan.**
+
+### The idea, as a story
+In April 2023 two generals in **Sudan**, in Africa, began to fight for power in the middle of the capital, Khartoum. More than three thousand Indians were caught there. The airport was destroyed. So they were taken by bus to **Port Sudan** on the Red Sea, by ship or plane to Jeddah, and then home. The name of the work was **Operation Kaveri**.
+
+Why the name of a river? A river goes through every obstacle and at last reaches the **sea**. The Indians too had to reach the sea.
+
+### Learn the family together
+
+| Operation | Year | From where |
+|---|---|---|
+| **Raahat** | 2015 | Yemen |
+| **Ganga** | 2022 | Ukraine |
+| **Kaveri** | 2023 | **Sudan** |
+| **Ajay** | 2023 | Israel |
+
+### This question
+Kaveri → **Sudan**. Option **(D)**.
+
+### Why the others tempt
+**(A) Ukraine** is the main trap, because it too has a **river** name: Ganga. To keep them apart: Ganga is the **bigger** river, and Ukraine was the bigger work (over 20,000 students).
+
+```remember
+**Ganga = Ukraine, Kaveri = Sudan** (both rivers). **Ajay = Israel. Raahat = Yemen.** *Dost* was not a rescue of Indians: it was help to Türkiye and Syria after the earthquake.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Operation Kaveri (2023) evacuated Indians from:'), stem_md = 'Operation Kaveri (2023) evacuated Indians from:
-', solution_md = '**Idea:** **Kaveri** — Sudan (2023). **Ganga** — Ukraine (2022). **Ajay** — Israel (2023). **Dost** — help to Türkiye and Syria after earthquakes.
+', solution_md = '**Answer: (D) Sudan.**
+
+### The idea, as a story
+In April 2023 two generals in **Sudan**, in Africa, began to fight for power in the middle of the capital, Khartoum. More than three thousand Indians were caught there. The airport was destroyed. So they were taken by bus to **Port Sudan** on the Red Sea, by ship or plane to Jeddah, and then home. The name of the work was **Operation Kaveri**.
+
+Why the name of a river? A river goes through every obstacle and at last reaches the **sea**. The Indians too had to reach the sea.
+
+### Learn the family together
+
+| Operation | Year | From where |
+|---|---|---|
+| **Raahat** | 2015 | Yemen |
+| **Ganga** | 2022 | Ukraine |
+| **Kaveri** | 2023 | **Sudan** |
+| **Ajay** | 2023 | Israel |
+
+### This question
+Kaveri → **Sudan**. Option **(D)**.
+
+### Why the others tempt
+**(A) Ukraine** is the main trap, because it too has a **river** name: Ganga. To keep them apart: Ganga is the **bigger** river, and Ukraine was the bigger work (over 20,000 students).
+
+```remember
+**Ganga = Ukraine, Kaveri = Sudan** (both rivers). **Ajay = Israel. Raahat = Yemen.** *Dost* was not a rescue of Indians: it was help to Türkiye and Syria after the earthquake.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -79035,11 +83988,47 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Operation Sindoor (May 2025) was:', 'Operation Sindoor (May 2025) was:
-', '**Idea:** **Operation Sindoor**, May 2025, after the **Pahalgam** terror attack.
+', '**Answer: (C) India''s strikes on terror camps in Pakistan and PoK after the Pahalgam attack.**
+
+### The idea, as a story
+On **22 April 2025** terrorists came to the Baisaran meadow near **Pahalgam** in Kashmir. They killed 26 people, mostly tourists. Many women lost their husbands that day.
+
+***Sindoor*** is the red mark in the parting of the hair of a married Hindu woman. It is the sign of her living husband. So when India answered in the night of **6 to 7 May 2025** and struck **nine** terror camps in Pakistan and Pakistan-occupied Kashmir, the work was named **Operation Sindoor**. The name tells the reason. If you know the story, you cannot forget the answer.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+Each of them is another real or likely event.
+- **(B) Help to Myanmar** after the earthquake of March 2025 was **Operation Brahma**.
+- **(D) The evacuation from Iran** in June 2025 was **Operation Sindhu**. This is the trap: *Sindhu* and *Sindoor* look nearly the same!
+- **(A) Flood relief in Assam** comes every year, but not under this name.
+
+```remember
+**Sindoor** = Pahalgam, the strikes (May 2025). **Sindhu** = Iran, bringing Indians home (June 2025). **Brahma** = Myanmar, earthquake (March 2025).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Operation Sindoor (May 2025) was:'), stem_md = 'Operation Sindoor (May 2025) was:
-', solution_md = '**Idea:** **Operation Sindoor**, May 2025, after the **Pahalgam** terror attack.
+', solution_md = '**Answer: (C) India''s strikes on terror camps in Pakistan and PoK after the Pahalgam attack.**
+
+### The idea, as a story
+On **22 April 2025** terrorists came to the Baisaran meadow near **Pahalgam** in Kashmir. They killed 26 people, mostly tourists. Many women lost their husbands that day.
+
+***Sindoor*** is the red mark in the parting of the hair of a married Hindu woman. It is the sign of her living husband. So when India answered in the night of **6 to 7 May 2025** and struck **nine** terror camps in Pakistan and Pakistan-occupied Kashmir, the work was named **Operation Sindoor**. The name tells the reason. If you know the story, you cannot forget the answer.
+
+### This question
+Option **(C)**.
+
+### Why not the others
+Each of them is another real or likely event.
+- **(B) Help to Myanmar** after the earthquake of March 2025 was **Operation Brahma**.
+- **(D) The evacuation from Iran** in June 2025 was **Operation Sindhu**. This is the trap: *Sindhu* and *Sindoor* look nearly the same!
+- **(A) Flood relief in Assam** comes every year, but not under this name.
+
+```remember
+**Sindoor** = Pahalgam, the strikes (May 2025). **Sindhu** = Iran, bringing Indians home (June 2025). **Brahma** = Myanmar, earthquake (March 2025).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -79065,11 +84054,59 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What is the capital of Turkmenistan?', 'What is the capital of Turkmenistan?
-', '**Idea:** Kazakhstan — **Astana**; Uzbekistan — **Tashkent**; Turkmenistan — **Ashgabat**; Kyrgyzstan — **Bishkek**; Tajikistan — **Dushanbe**; Azerbaijan — **Baku**.
+', '**Answer: (B) Ashgabat.**
+
+### The idea
+Five countries of Central Asia end in ***-stan*** (Persian: *land of*). They were parts of the Soviet Union until 1991. The examiner likes them, because they sound alike. Give each capital a small hook.
+
+| Country | Capital | Hook |
+|---|---|---|
+| Kazakhstan | **Astana** | its letters *-stan-* sit inside *Astana* |
+| Uzbekistan | **Tashkent** | the 1966 agreement; Lal Bahadur Shastri died here |
+| **Turkmenistan** | **Ashgabat** | *-abad*, as in Hyderabad: a town; the city of white marble |
+| Kyrgyzstan | **Bishkek** | the **k** of *Kyrgyz* comes back in *Bish**k**ek* |
+| Tajikistan | **Dushanbe** | means *Monday*; the market day |
+
+### This question
+Turkmenistan → **Ashgabat**. Option **(B)**.
+
+### Why not the others
+All three are capitals of its neighbours: **(A) Dushanbe** = Tajikistan, **(C) Tashkent** = Uzbekistan, **(D) Bishkek** = Kyrgyzstan. **Tashkent** is the trap, because it is the one name that every Indian student has heard.
+
+### Turkmenistan and India
+The planned **TAPI** gas pipeline begins here: **T**urkmenistan, **A**fghanistan, **P**akistan, **I**ndia.
+
+```remember
+Turkmen**i**stan = **Ashgabat**, the T of TAPI. Tashkent = Shastri = Uzbekistan. Dushanbe = Monday = Tajikistan.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What is the capital of Turkmenistan?'), stem_md = 'What is the capital of Turkmenistan?
-', solution_md = '**Idea:** Kazakhstan — **Astana**; Uzbekistan — **Tashkent**; Turkmenistan — **Ashgabat**; Kyrgyzstan — **Bishkek**; Tajikistan — **Dushanbe**; Azerbaijan — **Baku**.
+', solution_md = '**Answer: (B) Ashgabat.**
+
+### The idea
+Five countries of Central Asia end in ***-stan*** (Persian: *land of*). They were parts of the Soviet Union until 1991. The examiner likes them, because they sound alike. Give each capital a small hook.
+
+| Country | Capital | Hook |
+|---|---|---|
+| Kazakhstan | **Astana** | its letters *-stan-* sit inside *Astana* |
+| Uzbekistan | **Tashkent** | the 1966 agreement; Lal Bahadur Shastri died here |
+| **Turkmenistan** | **Ashgabat** | *-abad*, as in Hyderabad: a town; the city of white marble |
+| Kyrgyzstan | **Bishkek** | the **k** of *Kyrgyz* comes back in *Bish**k**ek* |
+| Tajikistan | **Dushanbe** | means *Monday*; the market day |
+
+### This question
+Turkmenistan → **Ashgabat**. Option **(B)**.
+
+### Why not the others
+All three are capitals of its neighbours: **(A) Dushanbe** = Tajikistan, **(C) Tashkent** = Uzbekistan, **(D) Bishkek** = Kyrgyzstan. **Tashkent** is the trap, because it is the one name that every Indian student has heard.
+
+### Turkmenistan and India
+The planned **TAPI** gas pipeline begins here: **T**urkmenistan, **A**fghanistan, **P**akistan, **I**ndia.
+
+```remember
+Turkmen**i**stan = **Ashgabat**, the T of TAPI. Tashkent = Shastri = Uzbekistan. Dushanbe = Monday = Tajikistan.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -79095,11 +84132,51 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What is the capital of Myanmar?', 'What is the capital of Myanmar?
-', '**Idea:** **Naypyidaw** since 2006. **Yangon** (Rangoon) is the old capital. Thimphu is Bhutan''s capital.
+', '**Answer: (A) Naypyidaw.**
+
+### The idea, as a story
+For a hundred years the capital was **Rangoon** (now Yangon), a port that the British had built up. One morning in November **2005**, the people saw long lines of army trucks. The military rulers were moving all the offices to a new town in the forest, about 320 km to the north. In 2006 it got its name: **Naypyidaw**, the *seat of kings*.
+
+Why? The rulers did not say much. It lies in the middle of the country, far from the sea, and far from the crowds who might protest. It has roads with up to twenty lanes and hardly any cars.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) Yangon** is the trap. It is still the **biggest** city, and old books call it the capital.
+- **(C) Mandalay** was the last **royal** capital. Bal Gangadhar Tilak was in jail there and wrote *Gita Rahasya*.
+- **(D) Thimphu** is the capital of **Bhutan**.
+
+### Same trap in other countries
+The biggest city is often not the capital: Australia is **Canberra** (not Sydney), Canada **Ottawa** (not Toronto), Türkiye **Ankara** (not Istanbul).
+
+```remember
+Myanmar: **Yangon → Naypyidaw** (2005 to 2006). Assam link: Myanmar was *Burma*, and the Treaty of **Yandabo** (1826) was signed there.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What is the capital of Myanmar?'), stem_md = 'What is the capital of Myanmar?
-', solution_md = '**Idea:** **Naypyidaw** since 2006. **Yangon** (Rangoon) is the old capital. Thimphu is Bhutan''s capital.
+', solution_md = '**Answer: (A) Naypyidaw.**
+
+### The idea, as a story
+For a hundred years the capital was **Rangoon** (now Yangon), a port that the British had built up. One morning in November **2005**, the people saw long lines of army trucks. The military rulers were moving all the offices to a new town in the forest, about 320 km to the north. In 2006 it got its name: **Naypyidaw**, the *seat of kings*.
+
+Why? The rulers did not say much. It lies in the middle of the country, far from the sea, and far from the crowds who might protest. It has roads with up to twenty lanes and hardly any cars.
+
+### This question
+Option **(A)**.
+
+### Why not the others
+- **(B) Yangon** is the trap. It is still the **biggest** city, and old books call it the capital.
+- **(C) Mandalay** was the last **royal** capital. Bal Gangadhar Tilak was in jail there and wrote *Gita Rahasya*.
+- **(D) Thimphu** is the capital of **Bhutan**.
+
+### Same trap in other countries
+The biggest city is often not the capital: Australia is **Canberra** (not Sydney), Canada **Ottawa** (not Toronto), Türkiye **Ankara** (not Istanbul).
+
+```remember
+Myanmar: **Yangon → Naypyidaw** (2005 to 2006). Assam link: Myanmar was *Burma*, and the Treaty of **Yandabo** (1826) was signed there.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -79125,11 +84202,49 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who is known as ''the father of the atomic bomb'' and quoted the Bhagavad Gita after the first test?', 'Who is known as ''the father of the atomic bomb'' and quoted the Bhagavad Gita after the first test?
-', '**Idea:** **Oppenheimer** led the **Manhattan Project** and recalled the Gita: "Now I am become Death, the destroyer of worlds."
+', '**Answer: (D) J. Robert Oppenheimer.**
+
+### The idea, as a story
+In 1939 scientists feared that Hitler would make an atom bomb first. America began a secret work, the **Manhattan Project**. The man who led the scientists, in the desert of Los Alamos, was a thin, restless physicist: **J. Robert Oppenheimer**. He knew many languages, and he had learnt **Sanskrit** to read the Gita.
+
+On **16 July 1945**, before sunrise, the first bomb was tried in New Mexico (the **Trinity** test). The night became brighter than noon. Later he said that a line of the **Bhagavad Gita** had come to his mind, the one where Krishna shows his terrible form: *Now I am become Death, the destroyer of worlds.*
+
+Three weeks later the bombs fell on **Hiroshima** (6 August) and **Nagasaki** (9 August).
+
+### This question
+Two clues: *father of the atomic bomb* and *the Gita*. Both → **Oppenheimer**. Option **(D)**.
+
+### Why not the others
+- **(A) Einstein** is the trap. He gave $E = mc^2$, and in 1939 he signed a letter to President Roosevelt. But he did **not** work on the bomb.
+- **(B) Enrico Fermi** made the first **nuclear reactor** (Chicago, 1942).
+- **(C) Niels Bohr** gave the model of the **atom**.
+
+```remember
+Einstein = the formula. Fermi = the reactor. **Oppenheimer = the bomb and the Gita.** In India: **Homi Bhabha** = father of the nuclear programme.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is known as ''the father of the atomic bomb'' and quoted the Bhagavad Gita after the first test?'), stem_md = 'Who is known as ''the father of the atomic bomb'' and quoted the Bhagavad Gita after the first test?
-', solution_md = '**Idea:** **Oppenheimer** led the **Manhattan Project** and recalled the Gita: "Now I am become Death, the destroyer of worlds."
+', solution_md = '**Answer: (D) J. Robert Oppenheimer.**
+
+### The idea, as a story
+In 1939 scientists feared that Hitler would make an atom bomb first. America began a secret work, the **Manhattan Project**. The man who led the scientists, in the desert of Los Alamos, was a thin, restless physicist: **J. Robert Oppenheimer**. He knew many languages, and he had learnt **Sanskrit** to read the Gita.
+
+On **16 July 1945**, before sunrise, the first bomb was tried in New Mexico (the **Trinity** test). The night became brighter than noon. Later he said that a line of the **Bhagavad Gita** had come to his mind, the one where Krishna shows his terrible form: *Now I am become Death, the destroyer of worlds.*
+
+Three weeks later the bombs fell on **Hiroshima** (6 August) and **Nagasaki** (9 August).
+
+### This question
+Two clues: *father of the atomic bomb* and *the Gita*. Both → **Oppenheimer**. Option **(D)**.
+
+### Why not the others
+- **(A) Einstein** is the trap. He gave $E = mc^2$, and in 1939 he signed a letter to President Roosevelt. But he did **not** work on the bomb.
+- **(B) Enrico Fermi** made the first **nuclear reactor** (Chicago, 1942).
+- **(C) Niels Bohr** gave the model of the **atom**.
+
+```remember
+Einstein = the formula. Fermi = the reactor. **Oppenheimer = the bomb and the Gita.** In India: **Homi Bhabha** = father of the nuclear programme.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -79155,11 +84270,47 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Assamese boxer won an Olympic bronze medal (Tokyo 2020)?', 'Which Assamese boxer won an Olympic bronze medal (Tokyo 2020)?
-', '**Idea:** **Lovlina Borgohain** (welterweight bronze). **Hima Das** is the ''Dhing Express'' (athletics); Shiva Thapa is also a boxer; Ashmita Chaliha plays badminton.
+', '**Answer: (C) Lovlina Borgohain.**
+
+### The idea, as a story
+In the village of **Baromukhia**, in **Golaghat** district, there were three sisters. The two elder ones, twins, learnt kick-boxing. One day the father brought sweets wrapped in an old newspaper. In that paper the youngest read about **Muhammad Ali**. She took to boxing.
+
+At the **Tokyo** Olympics (the *2020* Games, held in **2021** because of Covid) **Lovlina Borgohain** won the **bronze** medal in the 69 kg class. She was the first from Assam to win an Olympic medal, and the third Indian boxer, after Vijender Singh and Mary Kom. A good road came to her village because of that medal.
+
+### This question
+Assamese + boxer + Olympic bronze → **Lovlina**. Option **(C)**.
+
+### Why not the others
+All four are stars of Assam, and one word in the question sorts them out.
+- **(A) Shiva Thapa** is also a **boxer**, from Guwahati, and went to the Olympics. But he has no Olympic medal. This is the trap.
+- **(D) Hima Das** is a **runner**, the *Dhing Express*.
+- **(B) Ashmita Chaliha** plays **badminton**.
+
+```remember
+**Lovlina = Golaghat = boxing bronze, Tokyo.** Hima = Dhing, Nagaon = 400 m. Jayanta Talukdar = archery. Bhogeswar Baruah = 800 m, Asian Games gold 1966.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Assamese boxer won an Olympic bronze medal (Tokyo 2020)?'), stem_md = 'Which Assamese boxer won an Olympic bronze medal (Tokyo 2020)?
-', solution_md = '**Idea:** **Lovlina Borgohain** (welterweight bronze). **Hima Das** is the ''Dhing Express'' (athletics); Shiva Thapa is also a boxer; Ashmita Chaliha plays badminton.
+', solution_md = '**Answer: (C) Lovlina Borgohain.**
+
+### The idea, as a story
+In the village of **Baromukhia**, in **Golaghat** district, there were three sisters. The two elder ones, twins, learnt kick-boxing. One day the father brought sweets wrapped in an old newspaper. In that paper the youngest read about **Muhammad Ali**. She took to boxing.
+
+At the **Tokyo** Olympics (the *2020* Games, held in **2021** because of Covid) **Lovlina Borgohain** won the **bronze** medal in the 69 kg class. She was the first from Assam to win an Olympic medal, and the third Indian boxer, after Vijender Singh and Mary Kom. A good road came to her village because of that medal.
+
+### This question
+Assamese + boxer + Olympic bronze → **Lovlina**. Option **(C)**.
+
+### Why not the others
+All four are stars of Assam, and one word in the question sorts them out.
+- **(A) Shiva Thapa** is also a **boxer**, from Guwahati, and went to the Olympics. But he has no Olympic medal. This is the trap.
+- **(D) Hima Das** is a **runner**, the *Dhing Express*.
+- **(B) Ashmita Chaliha** plays **badminton**.
+
+```remember
+**Lovlina = Golaghat = boxing bronze, Tokyo.** Hima = Dhing, Nagaon = 400 m. Jayanta Talukdar = archery. Bhogeswar Baruah = 800 m, Asian Games gold 1966.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -79185,11 +84336,51 @@ Generative, Pre-trained, Transformer. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'India''s annual cultural festival SARANG is held in:', 'India''s annual cultural festival SARANG is held in:
-', '**Idea:** **SARANG** (''love'' in Korean) — the Festival of India in **South Korea**.
+', '**Answer: (B) South Korea.**
+
+### The idea, as a story
+In Hindi *sarang* is a deer, a peacock, and also a raga. In **Korean**, ***sarang*** means **love**. One word, two languages, both beautiful. The Indian embassy in **Seoul** saw this and gave the name **SARANG** to its yearly festival of India: dance, music, films and food in the cities of **South Korea**.
+
+So the name itself is the answer, if you know one Korean word.
+
+### An old tie
+A Korean book tells of a princess from **Ayodhya**, *Suriratna* (Heo Hwang-ok), who crossed the sea about two thousand years ago and married King Suro. Many Koreans count her as their grandmother of old. There is a memorial for her in Ayodhya.
+
+### This question
+SARANG → **South Korea**. Option **(B)**.
+
+### Why not the others
+- **(A) Indonesia** has the Ramayana and Hindu temples, so one thinks of it first. This is the trap.
+- **(C) Japan** has its own *Namaste India* festival in Tokyo.
+- **(D) Russia** is an old friend, with other festivals of India.
+
+```remember
+**Sarang = love in Korean = Festival of India in South Korea.** Capital: Seoul. Money: won.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s annual cultural festival SARANG is held in:'), stem_md = 'India''s annual cultural festival SARANG is held in:
-', solution_md = '**Idea:** **SARANG** (''love'' in Korean) — the Festival of India in **South Korea**.
+', solution_md = '**Answer: (B) South Korea.**
+
+### The idea, as a story
+In Hindi *sarang* is a deer, a peacock, and also a raga. In **Korean**, ***sarang*** means **love**. One word, two languages, both beautiful. The Indian embassy in **Seoul** saw this and gave the name **SARANG** to its yearly festival of India: dance, music, films and food in the cities of **South Korea**.
+
+So the name itself is the answer, if you know one Korean word.
+
+### An old tie
+A Korean book tells of a princess from **Ayodhya**, *Suriratna* (Heo Hwang-ok), who crossed the sea about two thousand years ago and married King Suro. Many Koreans count her as their grandmother of old. There is a memorial for her in Ayodhya.
+
+### This question
+SARANG → **South Korea**. Option **(B)**.
+
+### Why not the others
+- **(A) Indonesia** has the Ramayana and Hindu temples, so one thinks of it first. This is the trap.
+- **(C) Japan** has its own *Namaste India* festival in Tokyo.
+- **(D) Russia** is an old friend, with other festivals of India.
+
+```remember
+**Sarang = love in Korean = Festival of India in South Korea.** Capital: Seoul. Money: won.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;

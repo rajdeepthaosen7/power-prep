@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 215">
+<circle cx="125.0" cy="108.0" r="98.0" stroke="#d9822b" stroke-width="1.2" fill="#d9822b" fill-opacity="0.1" stroke-dasharray="4 4"/>
+<circle cx="125.0" cy="108.0" r="70.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<circle cx="125.0" cy="108.0" r="62.0" stroke="#eab308" stroke-width="2.4" fill="#facc15" fill-opacity="0.55"/>
+<circle cx="125.0" cy="108.0" r="24.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.4"/>
+<text x="125.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">core</text>
+<line x1="190.0" y1="36.0" x2="262.0" y2="28.0" stroke="currentColor" stroke-width="1"/>
+<text x="268.0" y="28.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">corona</text>
+<text x="268.0" y="45.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">only in a total eclipse</text>
+<line x1="191.0" y1="82.0" x2="262.0" y2="82.0" stroke="currentColor" stroke-width="1"/>
+<text x="268.0" y="82.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">chromosphere</text>
+<text x="268.0" y="99.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">thin red ring</text>
+<line x1="180.0" y1="125.0" x2="262.0" y2="136.0" stroke="currentColor" stroke-width="1"/>
+<text x="268.0" y="136.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#ca8a04" font-weight="bold">photosphere</text>
+<text x="268.0" y="153.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">the light we see</text>
+</svg>
