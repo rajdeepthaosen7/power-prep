@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 260">
+<path d="M146.0,40 H250 V210 H30 V40 H134.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<path d="M146.0,70 H220 V180 H60 V70 H134.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="134.0" y1="40.0" x2="134.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="146.0" y1="40.0" x2="146.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="140.0" y="26.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">air gap</text>
+<ellipse cx="45.0" cy="80" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="94" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="108" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="122" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="136" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<ellipse cx="45.0" cy="150" rx="24" ry="5" stroke="#2f6bff" fill="none" stroke-width="1.8"/>
+<text x="28.0" y="228.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">coil: N turns, current I</text>
+<rect x="45.0" y="55.0" width="190.0" height="140.0" stroke="#1f9d55" fill="none" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="235.0" y1="130.0" x2="235.0" y2="141.0" stroke="#1f9d55" stroke-width="2"/><polygon points="235.0,150.0 230.9,141.0 239.1,141.0" fill="#1f9d55"/>
+<text x="227.0" y="140.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-style="italic">Φ</text>
+<line x1="360.0" y1="70.0" x2="360.0" y2="100.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="360.0" cy="118.0" r="18.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="360.0" y1="136.0" x2="360.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="360.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="360.0" y="125.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="334.0" y="118.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">NI</text>
+<line x1="360.0" y1="70.0" x2="430.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="430.0,70.0 440.0,76.0 450.0,64.0 460.0,76.0 470.0,64.0 480.0,76.0 490.0,64.0 500.0,76.0 510.0,64.0 520.0,76.0 530.0,70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="530.0" y1="70.0" x2="570.0" y2="70.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="570.0" y1="70.0" x2="570.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<polyline points="570.0,90.0 564.0,100.0 576.0,110.0 564.0,120.0 576.0,130.0 564.0,140.0 576.0,150.0 564.0,160.0 570.0,170.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="570.0" y1="170.0" x2="570.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="570.0" y1="190.0" x2="360.0" y2="190.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="480.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R iron = l/(μ0 μr A)</text>
+<text x="586.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">R gap = g/(μ0 A)</text>
+<line x1="390.0" y1="190.0" x2="441.0" y2="190.0" stroke="#1f9d55" stroke-width="2"/><polygon points="450.0,190.0 441.0,194.1 441.0,185.9" fill="#1f9d55"/>
+<text x="420.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">Φ = NI / (R iron + R gap)</text>
+<text x="470.0" y="240.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">MMF is like voltage, flux like current, reluctance like resistance</text>
+</svg>

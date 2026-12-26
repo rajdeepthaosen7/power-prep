@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<text x="150.0" y="25.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">flash</text>
+<rect x="160" y="14" width="6" height="22" rx="2" fill="#1f9d55" fill-opacity="0.35" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="174.0" y="25.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">1 step</text>
+<text x="150.0" y="61.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">successive approx.</text>
+<rect x="160" y="50" width="26" height="22" rx="2" fill="#2f6bff" fill-opacity="0.35" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="194.0" y="61.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">8 steps</text>
+<text x="150.0" y="97.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#d9822b" font-weight="bold">counting</text>
+<rect x="160" y="86" width="100" height="22" rx="2" fill="#d9822b" fill-opacity="0.35" stroke="#d9822b" stroke-width="1.8"/>
+<text x="268.0" y="97.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">up to 256 steps</text>
+<text x="150.0" y="133.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">integrating</text>
+<rect x="160" y="122" width="165" height="22" rx="2" fill="#e5484d" fill-opacity="0.35" stroke="#e5484d" stroke-width="1.8"/>
+<text x="333.0" y="133.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">up to 512</text>
+<text x="210.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">clock steps for 8 bits</text>
+</svg>

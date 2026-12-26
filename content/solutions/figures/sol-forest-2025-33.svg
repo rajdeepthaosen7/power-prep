@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 130">
+<line x1="30.0" y1="65.0" x2="400.0" y2="65.0" stroke="currentColor" stroke-width="2"/>
+<line x1="65.0" y1="58.0" x2="65.0" y2="72.0" stroke="#e5484d" stroke-width="3"/>
+<text x="65.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1320</text>
+<text x="65.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">12%</text>
+<line x1="205.0" y1="58.0" x2="205.0" y2="72.0" stroke="#e5484d" stroke-width="3"/>
+<text x="205.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1400</text>
+<text x="205.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">6.7%</text>
+<line x1="327.5" y1="58.0" x2="327.5" y2="72.0" stroke="#1f9d55" stroke-width="3"/>
+<text x="327.5" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1470</text>
+<text x="327.5" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">2%</text>
+<line x1="353.8" y1="58.0" x2="353.8" y2="72.0" stroke="#d9822b" stroke-width="3"/>
+<text x="353.8" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">1485</text>
+<text x="353.8" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">1%</text>
+<line x1="380.0" y1="58.0" x2="380.0" y2="72.0" stroke="#8a8f98" stroke-width="3"/>
+<text x="380.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">1500</text>
+<text x="380.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">0</text>
+<text x="130.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">slip: too much, hot and wasteful</text>
+<text x="330.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">good</text>
+</svg>

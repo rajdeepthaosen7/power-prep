@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 180">
+<line x1="150.0" y1="57.0" x2="150.0" y2="93.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="150.0" y1="68.0" x2="174.0" y2="49.0" stroke="#2f6bff" stroke-width="2.2"/>
+<line x1="150.0" y1="82.0" x2="166.9" y2="95.4" stroke="#2f6bff" stroke-width="2.2"/><polygon points="174.0,101.0 164.4,98.6 169.5,92.2" fill="#2f6bff"/>
+<polyline points="70.0,75.0 150.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="70.0" y1="75.0" x2="101.0" y2="75.0" stroke="currentColor" stroke-width="2.0"/><polygon points="110.0,75.0 101.0,79.0 101.0,71.0" fill="currentColor"/>
+<text x="60.0" y="75.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor">v in</text>
+<polyline points="174.0,49.0 174.0,15.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="174.0,101.0 174.0,108.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="174.0,108.0 180.0,111.9 168.0,115.8 180.0,119.8 168.0,123.7 180.0,127.6 168.0,131.5 180.0,135.4 168.0,139.3 180.0,143.2 168.0,147.2 180.0,151.1 174.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="174.0" y1="155.0" x2="174.0" y2="161.0" stroke="currentColor" stroke-width="1.6"/><line x1="164.0" y1="161.0" x2="184.0" y2="161.0" stroke="currentColor" stroke-width="1.6"/><line x1="168.0" y1="165.0" x2="180.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/><line x1="172.0" y1="169.0" x2="176.0" y2="169.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="190.0" y="132.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">RE</text>
+<line x1="205.0" y1="60.0" x2="205.0" y2="109.0" stroke="#e5484d" stroke-width="3"/><polygon points="205.0,118.0 200.9,109.0 209.1,109.0" fill="#e5484d"/>
+<text x="214.0" y="88.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">output current I</text>
+<text x="235.0" y="122.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">makes the voltage I × RE</text>
+<text x="235.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">in series against v in</text>
+</svg>
