@@ -22486,34 +22486,38 @@ Finite and non-zero: $K_p$ ↔ type **0**, $K_v$ ↔ type **1**, $K_a$ ↔ type 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
-', '**Idea:** sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis.
+', '**Idea:** a sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis. For $s^2 + bs + c = 0$ that means $b = 0$ and $c > 0$, and the frequency is $\sqrt c$.
 
 **Steps:**
 1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
-2. Roots on the $j\omega$ axis need the $s$ term to vanish: $16 + K = 0$, so $K = -16$.
-3. A loop gain $K > 0$ can never do that: every coefficient stays positive and the system is stable for all $K > 0$. So **no such $K$ exists (D)**.
+2. The $s$ term must vanish: $16 + K = 0$, so $K = -16$.
+3. Then $c = 64 + 3(-16) = 16$, so $s^2 + 16 = 0$ and $\omega = 4$ rad/s. **Answer: (B).**
 
-**Trap:** forcing $K = -16$ gives $s^2 + 16 = 0$, $\omega = 4$ rad/s (B), but that is positive feedback, not the system asked about.
+**Trap:** for every positive $K$ all the coefficients stay positive, so the loop is stable and never oscillates. That is why some books mark (D). But the question does not say that $K$ is positive, and $K = -16$ does give the oscillation.
+
+APSC took this question from GATE EE 2007 (Q38), word for word. We found no official key for either paper, so the answer is our own working.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...'), stem_md = 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
-', solution_md = '**Idea:** sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis.
+', solution_md = '**Idea:** a sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis. For $s^2 + bs + c = 0$ that means $b = 0$ and $c > 0$, and the frequency is $\sqrt c$.
 
 **Steps:**
 1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
-2. Roots on the $j\omega$ axis need the $s$ term to vanish: $16 + K = 0$, so $K = -16$.
-3. A loop gain $K > 0$ can never do that: every coefficient stays positive and the system is stable for all $K > 0$. So **no such $K$ exists (D)**.
+2. The $s$ term must vanish: $16 + K = 0$, so $K = -16$.
+3. Then $c = 64 + 3(-16) = 16$, so $s^2 + 16 = 0$ and $\omega = 4$ rad/s. **Answer: (B).**
 
-**Trap:** forcing $K = -16$ gives $s^2 + 16 = 0$, $\omega = 4$ rad/s (B), but that is positive feedback, not the system asked about.
+**Trap:** for every positive $K$ all the coefficients stay positive, so the loop is stable and never oscillates. That is why some books mark (D). But the question does not say that $K$ is positive, and $K = -16$ does give the oscillation.
+
+APSC took this question from GATE EE 2007 (Q38), word for word. We found no official key for either paper, so the answer is our own working.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('39');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the frequency of this oscillation must be $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the frequency of this oscillation must be 4 rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the frequency of this oscillation must be 4 rad/s', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the frequency of this oscillation must be 4 or $\dfrac{4}{\sqrt3}$ rad/s', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'such $K$ does not exist', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'such $K$ does not exist', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
@@ -22975,23 +22979,73 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following...', 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following conditions should be satisfied?
-', '**Idea:** Cubic rule: $K(K + 2) > 3$ with all coefficients positive.
+', '**Answer: (D) $K > 1$.**
 
-**Steps:** $K^2 + 2K - 3 > 0$ → $(K + 3)(K - 1) > 0$ → **$K > 1$**.
+### The idea
+A system is stable when every disturbance dies away. For that all roots of the characteristic equation must lie in the left half plane. Routh found a way to check this **without solving** the equation.
 
-**Trap:** Solving the equality and picking the wrong side.
+For a cubic, his long table comes down to one short rule. For $as^3 + bs^2 + cs + d$:
 
-**Also remember:** check $K > 0$ as well (coefficient of $s^2$).
+```formula
+All of $a, b, c, d$ positive **and** $b\,c > a\,d$
+(the two inner ones beat the two outer ones)
+```
+
+### Where it comes from
+In the Routh table the row $s^1$ has the entry $\dfrac{bc - ad}{b}$. The first column must not change its sign. So this entry must be positive.
+
+![K(K + 2) against 3: they meet at K = 1; to the right the system is stable](fig:sol-gate-2017-1-11)
+
+### This question, step by step
+1. $a = 1$, $b = K$, $c = K + 2$, $d = 3$.
+2. Inner: $K(K + 2)$. Outer: $1 \times 3 = 3$.
+3. Condition: $K^2 + 2K > 3$, so $(K + 3)(K - 1) > 0$.
+4. With $K > 0$ needed, this leaves $K > 1$. Option **(D)**.
+
+**Test with a number:** $K = 2$: $2 \times 4 = 8 > 3$ ✓ stable. $K = 0.5$: $0.5 \times 2.5 = 1.25 < 3$ ✗ unstable.
+
+### Why not the others
+- **(C)** $0 < K < 1$ is exactly the **unstable** part. It comes from turning the sign round. This is the main trap, because in most questions a **small** $K$ is the safe one.
+- **(A)** and **(B)** are parts of that same unstable range.
+
+```remember
+Cubic: inner product > outer product. In doubt, try one easy number like $K = 2$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following...'), stem_md = 'A closed loop system has the characteristic equation given by $s^3 + Ks^2 + (K + 2)s + 3 = 0$. For this system to be stable, which one of the following conditions should be satisfied?
-', solution_md = '**Idea:** Cubic rule: $K(K + 2) > 3$ with all coefficients positive.
+', solution_md = '**Answer: (D) $K > 1$.**
 
-**Steps:** $K^2 + 2K - 3 > 0$ → $(K + 3)(K - 1) > 0$ → **$K > 1$**.
+### The idea
+A system is stable when every disturbance dies away. For that all roots of the characteristic equation must lie in the left half plane. Routh found a way to check this **without solving** the equation.
 
-**Trap:** Solving the equality and picking the wrong side.
+For a cubic, his long table comes down to one short rule. For $as^3 + bs^2 + cs + d$:
 
-**Also remember:** check $K > 0$ as well (coefficient of $s^2$).
+```formula
+All of $a, b, c, d$ positive **and** $b\,c > a\,d$
+(the two inner ones beat the two outer ones)
+```
+
+### Where it comes from
+In the Routh table the row $s^1$ has the entry $\dfrac{bc - ad}{b}$. The first column must not change its sign. So this entry must be positive.
+
+![K(K + 2) against 3: they meet at K = 1; to the right the system is stable](fig:sol-gate-2017-1-11)
+
+### This question, step by step
+1. $a = 1$, $b = K$, $c = K + 2$, $d = 3$.
+2. Inner: $K(K + 2)$. Outer: $1 \times 3 = 3$.
+3. Condition: $K^2 + 2K > 3$, so $(K + 3)(K - 1) > 0$.
+4. With $K > 0$ needed, this leaves $K > 1$. Option **(D)**.
+
+**Test with a number:** $K = 2$: $2 \times 4 = 8 > 3$ ✓ stable. $K = 0.5$: $0.5 \times 2.5 = 1.25 < 3$ ✗ unstable.
+
+### Why not the others
+- **(C)** $0 < K < 1$ is exactly the **unstable** part. It comes from turning the sign round. This is the main trap, because in most questions a **small** $K$ is the safe one.
+- **(A)** and **(B)** are parts of that same unstable range.
+
+```remember
+Cubic: inner product > outer product. In doubt, try one easy number like $K = 2$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23002,6 +23056,24 @@ Shortcut for $\dfrac{K}{s(s+a)(s+b)}$: $K_{max} = ab(a+b)$. Here $2 \times 4 \ti
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$0 < K < 1$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$K > 1$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2017-1-11', '<svg xmlns="http://www.w3.org/2000/svg" width="410" viewBox="0 0 410 195">
+<line x1="45.0" y1="150.0" x2="345.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="347.0,150.0 341.0,147.0 341.0,153.0" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<text x="345.0" y="180.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">K</text>
+<polygon points="190.0,150.0 190.0,20.0 335.0,20.0 335.0,150.0" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.14"/>
+<polyline points="45.0,150.0 46.8,149.6 48.6,149.2 50.4,148.8 52.2,148.3 54.1,147.9 55.9,147.5 57.7,147.0 59.5,146.6 61.3,146.1 63.1,145.7 64.9,145.2 66.8,144.8 68.6,144.3 70.4,143.8 72.2,143.3 74.0,142.8 75.8,142.4 77.6,141.9 79.4,141.4 81.2,140.9 83.1,140.3 84.9,139.8 86.7,139.3 88.5,138.8 90.3,138.3 92.1,137.7 93.9,137.2 95.8,136.6 97.6,136.1 99.4,135.5 101.2,135.0 103.0,134.4 104.8,133.8 106.6,133.3 108.4,132.7 110.2,132.1 112.1,131.5 113.9,130.9 115.7,130.3 117.5,129.7 119.3,129.1 121.1,128.5 122.9,127.8 124.8,127.2 126.6,126.6 128.4,125.9 130.2,125.3 132.0,124.6 133.8,124.0 135.6,123.3 137.4,122.7 139.2,122.0 141.1,121.3 142.9,120.7 144.7,120.0 146.5,119.3 148.3,118.6 150.1,117.9 151.9,117.2 153.8,116.5 155.6,115.8 157.4,115.1 159.2,114.3 161.0,113.6 162.8,112.9 164.6,112.1 166.4,111.4 168.2,110.6 170.1,109.9 171.9,109.1 173.7,108.4 175.5,107.6 177.3,106.8 179.1,106.0 180.9,105.2 182.8,104.5 184.6,103.7 186.4,102.9 188.2,102.1 190.0,101.2 191.8,100.4 193.6,99.6 195.4,98.8 197.2,98.0 199.1,97.1 200.9,96.3 202.7,95.4 204.5,94.6 206.3,93.7 208.1,92.9 209.9,92.0 211.8,91.1 213.6,90.3 215.4,89.4 217.2,88.5 219.0,87.6 220.8,86.7 222.6,85.8 224.4,84.9 226.2,84.0 228.1,83.1 229.9,82.1 231.7,81.2 233.5,80.3 235.3,79.4 237.1,78.4 238.9,77.5 240.8,76.5 242.6,75.6 244.4,74.6 246.2,73.6 248.0,72.7 249.8,71.7 251.6,70.7 253.4,69.7 255.2,68.7 257.1,67.7 258.9,66.7 260.7,65.7 262.5,64.7 264.3,63.7 266.1,62.6 267.9,61.6 269.8,60.6 271.6,59.5 273.4,58.5 275.2,57.5 277.0,56.4 278.8,55.3 280.6,54.3 282.4,53.2 284.2,52.1 286.1,51.1 287.9,50.0 289.7,48.9 291.5,47.8 293.3,46.7 295.1,45.6 296.9,44.5 298.8,43.4 300.6,42.2 302.4,41.1 304.2,40.0 306.0,38.9 307.8,37.7 309.6,36.6 311.4,35.4 313.2,34.3 315.1,33.1 316.9,31.9 318.7,30.8 320.5,29.6 322.3,28.4 324.1,27.2 325.9,26.0 327.8,24.8 329.6,23.6 331.4,22.4 333.2,21.2 335.0,20.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,101.2 335.0,101.2" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="190.0" cy="101.2" r="4.5" fill="#d9822b"/>
+<line x1="190.0" y1="147.0" x2="190.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="190.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="335.0" y1="147.0" x2="335.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="335.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<text x="343.0" y="29.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">K(K + 2)</text>
+<text x="343.0" y="101.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">3</text>
+<text x="240.8" y="135.4" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">stable</text>
+<text x="117.5" y="62.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">unstable</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23165,23 +23237,75 @@ First column all of one sign = stable. The $s^1$ row usually gives the upper lim
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the...', 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the presence of
-', '**Idea:** A row of zeros means the polynomial has a factor (the auxiliary polynomial) whose roots are **symmetric about the origin**.
+', '**Answer: (B) imaginary roots.**
 
-**Steps:** Such pairs are $\pm j\omega$, $\pm\sigma$ or quadruplets. The standard answer: **imaginary roots** (the usual case, giving sustained oscillation).
+### The idea
+Routh''s table is made row by row out of the coefficients. Sometimes a whole row comes out as **zeros** and you cannot go on. That is not a mistake. The table is telling you something: the equation contains roots that are **mirror images of each other through the origin**.
 
-**Trap:** A single root at the origin shows up as a zero last coefficient, not a zero row.
+![Roots that are symmetric about the origin make a row of zeros](fig:sol-gate-2014-s1-17)
 
-**Also remember:** replace the zero row with the derivative of the auxiliary polynomial and continue.
+### Why?
+Take the simplest example: $(s + 2)(s^2 + 9) = s^3 + 2s^2 + 9s + 18$.
+
+| Row | | |
+|---|---|---|
+| $s^3$ | 1 | 9 |
+| $s^2$ | 2 | 18 |
+| $s^1$ | $\dfrac{2 \times 9 - 1 \times 18}{2} = 0$ | |
+
+The first two rows are in the same ratio (1 : 9 = 2 : 18). So their difference is zero. The row above says $2s^2 + 18 = 0$, so $s = \pm j3$: a pair on the **imaginary axis**.
+
+```formula
+Row of zeros → take the row **above** as the auxiliary equation → solve it → these are the mirrored roots.
+```
+
+So the best answer is imaginary roots, option **(B)**. It means steady swinging that neither grows nor dies.
+
+### Why not the others
+- **(A)** One root at the origin shows itself differently: the **last coefficient** of the equation is zero. No full row is zero. This is the main trap.
+- **(C)** and **(D)** "Only positive" or "only negative" roots have no mirror partner on the other side.
+
+**Fine point:** a mirrored pair could also be $+2$ and $-2$. But no option says that, and the usual case is $\pm j\omega$.
+
+```remember
+Zero **row** → symmetric roots, usually $\pm j\omega$. Zero only in the **first place** → write a small $\varepsilon$ and go on.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the...'), stem_md = 'In the formation of Routh-Hurwitz array for a polynomial, all the elements of a row have zero values. This premature termination of the array indicates the presence of
-', solution_md = '**Idea:** A row of zeros means the polynomial has a factor (the auxiliary polynomial) whose roots are **symmetric about the origin**.
+', solution_md = '**Answer: (B) imaginary roots.**
 
-**Steps:** Such pairs are $\pm j\omega$, $\pm\sigma$ or quadruplets. The standard answer: **imaginary roots** (the usual case, giving sustained oscillation).
+### The idea
+Routh''s table is made row by row out of the coefficients. Sometimes a whole row comes out as **zeros** and you cannot go on. That is not a mistake. The table is telling you something: the equation contains roots that are **mirror images of each other through the origin**.
 
-**Trap:** A single root at the origin shows up as a zero last coefficient, not a zero row.
+![Roots that are symmetric about the origin make a row of zeros](fig:sol-gate-2014-s1-17)
 
-**Also remember:** replace the zero row with the derivative of the auxiliary polynomial and continue.
+### Why?
+Take the simplest example: $(s + 2)(s^2 + 9) = s^3 + 2s^2 + 9s + 18$.
+
+| Row | | |
+|---|---|---|
+| $s^3$ | 1 | 9 |
+| $s^2$ | 2 | 18 |
+| $s^1$ | $\dfrac{2 \times 9 - 1 \times 18}{2} = 0$ | |
+
+The first two rows are in the same ratio (1 : 9 = 2 : 18). So their difference is zero. The row above says $2s^2 + 18 = 0$, so $s = \pm j3$: a pair on the **imaginary axis**.
+
+```formula
+Row of zeros → take the row **above** as the auxiliary equation → solve it → these are the mirrored roots.
+```
+
+So the best answer is imaginary roots, option **(B)**. It means steady swinging that neither grows nor dies.
+
+### Why not the others
+- **(A)** One root at the origin shows itself differently: the **last coefficient** of the equation is zero. No full row is zero. This is the main trap.
+- **(C)** and **(D)** "Only positive" or "only negative" roots have no mirror partner on the other side.
+
+**Fine point:** a mirrored pair could also be $+2$ and $-2$. But no option says that, and the usual case is $\pm j\omega$.
+
+```remember
+Zero **row** → symmetric roots, usually $\pm j\omega$. Zero only in the **first place** → write a small $\varepsilon$ and go on.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23192,6 +23316,43 @@ First column all of one sign = stable. The $s^1$ row usually gives the upper lim
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'only positive real roots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'only negative real roots', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s1-17', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 290">
+<text x="350.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A zero row means a factor A(s) whose roots are mirror images through the origin</text>
+<line x1="35.0" y1="125.0" x2="195.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="115.0" y1="45.0" x2="115.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="197.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="120.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="115.0" y1="65.0" x2="115.0" y2="185.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="108.5" y1="58.5" x2="121.5" y2="71.5" stroke="#d9822b" stroke-width="2.2"/><line x1="108.5" y1="71.5" x2="121.5" y2="58.5" stroke="#d9822b" stroke-width="2.2"/>
+<line x1="108.5" y1="178.5" x2="121.5" y2="191.5" stroke="#d9822b" stroke-width="2.2"/><line x1="108.5" y1="191.5" x2="121.5" y2="178.5" stroke="#d9822b" stroke-width="2.2"/>
+<circle cx="115.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="115.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">± jω pair (the usual case)</text>
+<text x="115.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">steady oscillation at ω</text>
+<line x1="270.0" y1="125.0" x2="430.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="350.0" y1="45.0" x2="350.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="432.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="355.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="410.0" y1="125.0" x2="290.0" y2="125.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="403.5" y1="118.5" x2="416.5" y2="131.5" stroke="#e5484d" stroke-width="2.2"/><line x1="403.5" y1="131.5" x2="416.5" y2="118.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="283.5" y1="118.5" x2="296.5" y2="131.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="283.5" y1="131.5" x2="296.5" y2="118.5" stroke="#1f9d55" stroke-width="2.2"/>
+<circle cx="350.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="350.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">± σ pair (real)</text>
+<text x="350.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one root on the right</text>
+<line x1="505.0" y1="125.0" x2="665.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="585.0" y1="45.0" x2="585.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="667.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="590.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="633.0" y1="77.0" x2="537.0" y2="173.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="626.5" y1="70.5" x2="639.5" y2="83.5" stroke="#e5484d" stroke-width="2.2"/><line x1="626.5" y1="83.5" x2="639.5" y2="70.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="626.5" y1="166.5" x2="639.5" y2="179.5" stroke="#e5484d" stroke-width="2.2"/><line x1="626.5" y1="179.5" x2="639.5" y2="166.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="530.5" y1="70.5" x2="543.5" y2="83.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="530.5" y1="83.5" x2="543.5" y2="70.5" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="530.5" y1="166.5" x2="543.5" y2="179.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="530.5" y1="179.5" x2="543.5" y2="166.5" stroke="#1f9d55" stroke-width="2.2"/>
+<circle cx="585.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="585.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">quadruplet ± σ ± jω</text>
+<text x="585.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">two roots on the right</text>
+<text x="350.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">If s₀ is a root of A(s), so is −s₀, because A(s) has only even powers of s.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23395,23 +23556,67 @@ For $s^3 + As^2 + Bs + C$ the border is $AB = C$, and there $\omega = \sqrt B$. 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system...', 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system is stable, is
-', '**Idea:** Closed loop: $s^2 + 4s + (k - 5) = 0$; second order is stable if all coefficients are positive.
+', '**Answer: (C) $k > 5$.**
 
-**Steps:** $k - 5 > 0$ → **$k > 5$**.
+### The idea
+Balance a broomstick on your hand. Alone it falls: it is unstable. But with your eyes and hand it stands. Feedback can make an unstable thing stable, if it is **strong enough**. That is this question.
 
-**Trap:** The open-loop system is unstable (pole at +1), but feedback can stabilise it.
+The plant has $s^2 + 4s - 5 = (s + 5)(s - 1)$. There is a pole at $+1$, in the right half. Alone it runs away.
 
-**Also remember:** at $k = 5$ a closed-loop pole sits at the origin.
+![The pole at +1 moves to the left as k grows; at k = 5 it passes the origin](fig:sol-gate-2022-19)
+
+### The rule
+```formula
+Closed loop: $s^2 + 4s - 5 + k = 0$
+A **second-order** equation is stable when all its coefficients have the same sign.
+```
+
+### This question, step by step
+1. $1 + G = 0$ gives $s^2 + 4s + (k - 5) = 0$.
+2. The first two coefficients, 1 and 4, are positive.
+3. The last must be positive too: $k - 5 > 0$, so $k > 5$. Option **(C)**.
+
+**Test:** $k = 9$: $s^2 + 4s + 4 = (s + 2)^2$: stable ✓. $k = 0$: pole at $+1$: unstable ✓.
+
+### Why not the others
+- **(D) $k < 5$** is the unstable side. Often a **small** gain is the safe one, so many tick this. Here the plant itself is unstable and needs a **minimum** gain. This is the main trap.
+- **(A)** and **(B)** have 3, which comes from a wrong constant.
+
+```remember
+Second order: all coefficients positive, that is enough. Third order: also inner > outer. Unstable plant → the gain needs a lower limit.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system...'), stem_md = 'The open loop transfer function of a unity gain negative feedback system is given by $G(s) = \dfrac{k}{s^2 + 4s - 5}$. The range of $k$ for which the system is stable, is
-', solution_md = '**Idea:** Closed loop: $s^2 + 4s + (k - 5) = 0$; second order is stable if all coefficients are positive.
+', solution_md = '**Answer: (C) $k > 5$.**
 
-**Steps:** $k - 5 > 0$ → **$k > 5$**.
+### The idea
+Balance a broomstick on your hand. Alone it falls: it is unstable. But with your eyes and hand it stands. Feedback can make an unstable thing stable, if it is **strong enough**. That is this question.
 
-**Trap:** The open-loop system is unstable (pole at +1), but feedback can stabilise it.
+The plant has $s^2 + 4s - 5 = (s + 5)(s - 1)$. There is a pole at $+1$, in the right half. Alone it runs away.
 
-**Also remember:** at $k = 5$ a closed-loop pole sits at the origin.
+![The pole at +1 moves to the left as k grows; at k = 5 it passes the origin](fig:sol-gate-2022-19)
+
+### The rule
+```formula
+Closed loop: $s^2 + 4s - 5 + k = 0$
+A **second-order** equation is stable when all its coefficients have the same sign.
+```
+
+### This question, step by step
+1. $1 + G = 0$ gives $s^2 + 4s + (k - 5) = 0$.
+2. The first two coefficients, 1 and 4, are positive.
+3. The last must be positive too: $k - 5 > 0$, so $k > 5$. Option **(C)**.
+
+**Test:** $k = 9$: $s^2 + 4s + 4 = (s + 2)^2$: stable ✓. $k = 0$: pole at $+1$: unstable ✓.
+
+### Why not the others
+- **(D) $k < 5$** is the unstable side. Often a **small** gain is the safe one, so many tick this. Here the plant itself is unstable and needs a **minimum** gain. This is the main trap.
+- **(A)** and **(B)** have 3, which comes from a wrong constant.
+
+```remember
+Second order: all coefficients positive, that is enough. Third order: also inner > outer. Unstable plant → the gain needs a lower limit.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23422,6 +23627,24 @@ For $s^3 + As^2 + Bs + C$ the border is $AB = C$, and there $\omega = \sqrt B$. 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$k > 5$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$k < 5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2022-19', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 130">
+<line x1="20.0" y1="65.0" x2="410.0" y2="65.0" stroke="#8a8f98" stroke-width="1.4"/>
+<line x1="320.0" y1="15.0" x2="320.0" y2="108.0" stroke="#8a8f98" stroke-width="1.4"/>
+<rect x="321" y="25" width="90" height="78" rx="2" fill="#e5484d" fill-opacity="0.14" stroke="none" stroke-width="1.8"/>
+<line x1="359.0" y1="59.0" x2="371.0" y2="71.0" stroke="#e5484d" stroke-width="2.4"/><line x1="359.0" y1="71.0" x2="371.0" y2="59.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="89.0" y1="59.0" x2="101.0" y2="71.0" stroke="#e5484d" stroke-width="2.4"/><line x1="89.0" y1="71.0" x2="101.0" y2="59.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="357.0" y1="52.0" x2="334.0" y2="52.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="325.0,52.0 334.0,48.0 334.0,56.0" fill="#2f6bff"/>
+<line x1="312.0" y1="52.0" x2="254.0" y2="52.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="245.0,52.0 254.0,48.0 254.0,56.0" fill="#1f9d55"/>
+<line x1="105.0" y1="52.0" x2="151.0" y2="52.0" stroke="#1f9d55" stroke-width="2.4"/><polygon points="160.0,52.0 151.0,56.0 151.0,48.0" fill="#1f9d55"/>
+<text x="365.0" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">+1</text>
+<text x="95.0" y="88.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">−5</text>
+<text x="230.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<circle cx="230.0" cy="65.0" r="3" fill="currentColor"/>
+<text x="320.0" y="120.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">k = 5 here</text>
+<text x="366.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">unstable</text>
+<text x="170.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">stable</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23522,17 +23745,35 @@ $s^3$ row: 2, 2
 $s^2$ row: 4, 4
 
 This means there are
-', '**Idea:** The first two rows give the four coefficients of the cubic directly.
+', '**Answer: (D) two roots at $s = \pm j$ and one root in the left half of the s-plane.**
 
-**Steps:**
+### The idea
+Routh''s table is built from the coefficients of the equation: the first row takes the 1st and 3rd, the second row the 2nd and 4th. So from the first two rows we can **write the equation back**.
+
+```formula
+Rows 2, 2 and 4, 4 → $2s^3 + 4s^2 + 2s + 4 = 0$
+```
+
+![A row of zeros means roots that are mirror images about the origin, such as a pair on the imaginary axis](fig:sol-gate-2009-18)
+
+### This question, step by step
 1. Equation: $2s^3 + 4s^2 + 2s + 4 = 0$.
-2. Group: $2s(s^2 + 1) + 4(s^2 + 1) = (2s + 4)(s^2 + 1)$.
-3. Roots: $s = -2$ (left half) and $s = \pm j$.
-4. Answer **(D)**.
+2. Group in pairs: $2s(s^2 + 1) + 4(s^2 + 1) = 0$.
+3. Take out the common part: $(2s + 4)(s^2 + 1) = 0$.
+4. First bracket: $s = -2$. It is in the **left** half.
+5. Second bracket: $s^2 = -1$, so $s = \pm j$.
 
-**Trap:** The $s^1$ row becomes all zero (rows 1 and 2 are in the same ratio); the auxiliary equation $4s^2 + 4 = 0$ gives $\pm j$, not $\pm j2$.
+Option **(D)**. The system swings for ever at 1 rad/s.
 
-**Also remember:** a zero row → roots symmetric about the origin, found from the auxiliary equation of the row above.
+**By Routh''s rule:** row $s^1$ is $\dfrac{4 \times 2 - 2 \times 4}{4} = 0$: a row of zeros. Take the row above as the auxiliary equation: $4s^2 + 4 = 0$, so $s = \pm j$ ✓. The first column shows no change of sign, so no root is on the right.
+
+### Why not the others
+- **(B)** and **(C)** say $\pm j2$. That comes from taking $s^2 + 4 = 0$, as if the row 4, 4 meant $s^2$ and 4. But the row gives $4s^2 + 4$. This is the main trap.
+- **(A)** puts the third root on the right. With all coefficients positive, a real root cannot be positive.
+
+```remember
+Two rows in the same ratio → the next row is zero → pair on the imaginary axis. Auxiliary equation = the row **above** the zero row.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first two rows of Routh''s tabulation of a third order equation are as follows. $s^3$ row: 2, 2 $s^2$ row: 4, 4 This means there are'), stem_md = 'The first two rows of Routh''s tabulation of a third order equation are as follows.
@@ -23542,17 +23783,35 @@ $s^3$ row: 2, 2
 $s^2$ row: 4, 4
 
 This means there are
-', solution_md = '**Idea:** The first two rows give the four coefficients of the cubic directly.
+', solution_md = '**Answer: (D) two roots at $s = \pm j$ and one root in the left half of the s-plane.**
 
-**Steps:**
+### The idea
+Routh''s table is built from the coefficients of the equation: the first row takes the 1st and 3rd, the second row the 2nd and 4th. So from the first two rows we can **write the equation back**.
+
+```formula
+Rows 2, 2 and 4, 4 → $2s^3 + 4s^2 + 2s + 4 = 0$
+```
+
+![A row of zeros means roots that are mirror images about the origin, such as a pair on the imaginary axis](fig:sol-gate-2009-18)
+
+### This question, step by step
 1. Equation: $2s^3 + 4s^2 + 2s + 4 = 0$.
-2. Group: $2s(s^2 + 1) + 4(s^2 + 1) = (2s + 4)(s^2 + 1)$.
-3. Roots: $s = -2$ (left half) and $s = \pm j$.
-4. Answer **(D)**.
+2. Group in pairs: $2s(s^2 + 1) + 4(s^2 + 1) = 0$.
+3. Take out the common part: $(2s + 4)(s^2 + 1) = 0$.
+4. First bracket: $s = -2$. It is in the **left** half.
+5. Second bracket: $s^2 = -1$, so $s = \pm j$.
 
-**Trap:** The $s^1$ row becomes all zero (rows 1 and 2 are in the same ratio); the auxiliary equation $4s^2 + 4 = 0$ gives $\pm j$, not $\pm j2$.
+Option **(D)**. The system swings for ever at 1 rad/s.
 
-**Also remember:** a zero row → roots symmetric about the origin, found from the auxiliary equation of the row above.
+**By Routh''s rule:** row $s^1$ is $\dfrac{4 \times 2 - 2 \times 4}{4} = 0$: a row of zeros. Take the row above as the auxiliary equation: $4s^2 + 4 = 0$, so $s = \pm j$ ✓. The first column shows no change of sign, so no root is on the right.
+
+### Why not the others
+- **(B)** and **(C)** say $\pm j2$. That comes from taking $s^2 + 4 = 0$, as if the row 4, 4 meant $s^2$ and 4. But the row gives $4s^2 + 4$. This is the main trap.
+- **(A)** puts the third root on the right. With all coefficients positive, a real root cannot be positive.
+
+```remember
+Two rows in the same ratio → the next row is zero → pair on the imaginary axis. Auxiliary equation = the row **above** the zero row.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2009'), '18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -23563,6 +23822,43 @@ This means there are
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'two roots at $s = \pm j2$ and one root in right half s-plane', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'two roots at $s = \pm j$ and one root in left half s-plane', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2009-18', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 290">
+<text x="350.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A zero row means a factor A(s) whose roots are mirror images through the origin</text>
+<line x1="35.0" y1="125.0" x2="195.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="115.0" y1="45.0" x2="115.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="197.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="120.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="115.0" y1="65.0" x2="115.0" y2="185.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="108.5" y1="58.5" x2="121.5" y2="71.5" stroke="#d9822b" stroke-width="2.2"/><line x1="108.5" y1="71.5" x2="121.5" y2="58.5" stroke="#d9822b" stroke-width="2.2"/>
+<line x1="108.5" y1="178.5" x2="121.5" y2="191.5" stroke="#d9822b" stroke-width="2.2"/><line x1="108.5" y1="191.5" x2="121.5" y2="178.5" stroke="#d9822b" stroke-width="2.2"/>
+<circle cx="115.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="115.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">± jω pair (the usual case)</text>
+<text x="115.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">steady oscillation at ω</text>
+<line x1="270.0" y1="125.0" x2="430.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="350.0" y1="45.0" x2="350.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="432.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="355.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="410.0" y1="125.0" x2="290.0" y2="125.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="403.5" y1="118.5" x2="416.5" y2="131.5" stroke="#e5484d" stroke-width="2.2"/><line x1="403.5" y1="131.5" x2="416.5" y2="118.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="283.5" y1="118.5" x2="296.5" y2="131.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="283.5" y1="131.5" x2="296.5" y2="118.5" stroke="#1f9d55" stroke-width="2.2"/>
+<circle cx="350.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="350.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">± σ pair (real)</text>
+<text x="350.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one root on the right</text>
+<line x1="505.0" y1="125.0" x2="665.0" y2="125.0" stroke="currentColor" stroke-width="1.1"/>
+<line x1="585.0" y1="45.0" x2="585.0" y2="205.0" stroke="currentColor" stroke-width="1.1"/>
+<text x="667.0" y="137.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">σ</text>
+<text x="590.0" y="49.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">jω</text>
+<line x1="633.0" y1="77.0" x2="537.0" y2="173.0" stroke="#8a8f98" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="626.5" y1="70.5" x2="639.5" y2="83.5" stroke="#e5484d" stroke-width="2.2"/><line x1="626.5" y1="83.5" x2="639.5" y2="70.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="626.5" y1="166.5" x2="639.5" y2="179.5" stroke="#e5484d" stroke-width="2.2"/><line x1="626.5" y1="179.5" x2="639.5" y2="166.5" stroke="#e5484d" stroke-width="2.2"/>
+<line x1="530.5" y1="70.5" x2="543.5" y2="83.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="530.5" y1="83.5" x2="543.5" y2="70.5" stroke="#1f9d55" stroke-width="2.2"/>
+<line x1="530.5" y1="166.5" x2="543.5" y2="179.5" stroke="#1f9d55" stroke-width="2.2"/><line x1="530.5" y1="179.5" x2="543.5" y2="166.5" stroke="#1f9d55" stroke-width="2.2"/>
+<circle cx="585.0" cy="125.0" r="3" fill="currentColor"/>
+<text x="585.0" y="225.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">quadruplet ± σ ± jω</text>
+<text x="585.0" y="243.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">two roots on the right</text>
+<text x="350.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">If s₀ is a root of A(s), so is −s₀, because A(s) has only even powers of s.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct3-routh');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23988,23 +24284,71 @@ Breakaway: $\dfrac{dK}{ds} = 0$, then keep the root that lies **between** two po
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K 0$, enters into the real axis at', 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K > 0$, enters into the real axis at
-', '**Idea:** Rewrite as $1 + K\dfrac{6s}{s^2 + 2s + 5} = 0$: poles $-1 \pm j2$, zero at 0. Break-in from $dK/ds = 0$.
+', '**Answer: (B) $s = -\sqrt5$.**
 
-**Steps:** $K = -\dfrac{s^2 + 2s + 5}{6s}$; $\dfrac{dK}{ds} = 0$ → $s^2 - 5 = 0$ → $s = \pm\sqrt5$. On the locus (left of the zero): **$-\sqrt5$**.
+### The idea
+When $K$ grows, two complex poles travel towards the real axis, meet there, and then part along the axis: one to the left, one to the right. The meeting point is the **break-in point**.
 
-**Trap:** $+\sqrt5$ is not on the locus.
+At the meeting point both roots are **equal**. That gives a quick way.
 
-**Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.
+```formula
+Two equal roots of $s^2 + bs + c = 0$: $(s + a)^2 = s^2 + 2as + a^2$, so $a = \sqrt c$.
+```
+
+![The poles start at −1 ± j2, run along a circle and meet the real axis at −√5](fig:sol-apgcl-2023-58)
+
+### This question, step by step
+1. Equation: $s^2 + (6K + 2)s + 5 = 0$.
+2. The last number is 5, for **every** $K$. So the product of the two roots is always 5.
+3. At the meeting point they are equal: $s \times s = 5$, so $s = \pm\sqrt5$.
+4. Their sum is $-(6K + 2)$: negative for $K > 0$. So $s = -\sqrt5 = -2.24$. Option **(B)**.
+
+**The usual way** gives the same: $K = -\dfrac{s^2 + 2s + 5}{6s}$, $\dfrac{dK}{ds} = 0$ → $s^2 = 5$ ✓
+
+### Why not the others
+- **(D) $+\sqrt5$** solves $s^2 = 5$ too, but needs a negative $K$. This is the main trap. After $\dfrac{dK}{ds} = 0$ always check which point is really on the locus.
+- **(A) −1** is the real part of the starting poles. They do not go straight to the axis.
+- **(C) −5** is the last coefficient without the root.
+
+```remember
+Constant term fixed at $c$: complex roots run on a **circle** of radius $\sqrt c$ about the origin, because $|s|^2 = c$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q58. The same question came in GATE 2017.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K 0$, enters into the real axis at'), stem_md = 'The root locus of the feedback control system having the characteristic equation $s^2 + 6Ks + 2s + 5 = 0$, where $K > 0$, enters into the real axis at
-', solution_md = '**Idea:** Rewrite as $1 + K\dfrac{6s}{s^2 + 2s + 5} = 0$: poles $-1 \pm j2$, zero at 0. Break-in from $dK/ds = 0$.
+', solution_md = '**Answer: (B) $s = -\sqrt5$.**
 
-**Steps:** $K = -\dfrac{s^2 + 2s + 5}{6s}$; $\dfrac{dK}{ds} = 0$ → $s^2 - 5 = 0$ → $s = \pm\sqrt5$. On the locus (left of the zero): **$-\sqrt5$**.
+### The idea
+When $K$ grows, two complex poles travel towards the real axis, meet there, and then part along the axis: one to the left, one to the right. The meeting point is the **break-in point**.
 
-**Trap:** $+\sqrt5$ is not on the locus.
+At the meeting point both roots are **equal**. That gives a quick way.
 
-**Also remember:** with complex poles and one zero, the locus is a circle centred at the zero, radius $\sqrt5$.
+```formula
+Two equal roots of $s^2 + bs + c = 0$: $(s + a)^2 = s^2 + 2as + a^2$, so $a = \sqrt c$.
+```
+
+![The poles start at −1 ± j2, run along a circle and meet the real axis at −√5](fig:sol-apgcl-2023-58)
+
+### This question, step by step
+1. Equation: $s^2 + (6K + 2)s + 5 = 0$.
+2. The last number is 5, for **every** $K$. So the product of the two roots is always 5.
+3. At the meeting point they are equal: $s \times s = 5$, so $s = \pm\sqrt5$.
+4. Their sum is $-(6K + 2)$: negative for $K > 0$. So $s = -\sqrt5 = -2.24$. Option **(B)**.
+
+**The usual way** gives the same: $K = -\dfrac{s^2 + 2s + 5}{6s}$, $\dfrac{dK}{ds} = 0$ → $s^2 = 5$ ✓
+
+### Why not the others
+- **(D) $+\sqrt5$** solves $s^2 = 5$ too, but needs a negative $K$. This is the main trap. After $\dfrac{dK}{ds} = 0$ always check which point is really on the locus.
+- **(A) −1** is the real part of the starting poles. They do not go straight to the axis.
+- **(C) −5** is the last coefficient without the root.
+
+```remember
+Constant term fixed at $c$: complex roots run on a **circle** of radius $\sqrt c$ about the origin, because $|s|^2 = c$.
+```
+
+**Asked before (APSC):** APGCL 2023 Q58. The same question came in GATE 2017.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '58', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24016,6 +24360,21 @@ Breakaway: $\dfrac{dK}{ds} = 0$, then keep the root that lies **between** two po
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$s = -5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$s = \sqrt5$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-58', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<line x1="40.0" y1="100.0" x2="321.0" y2="100.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="330.0,100.0 321.0,104.0 321.0,96.0" fill="#8a8f98"/>
+<line x1="270.0" y1="192.0" x2="270.0" y2="17.0" stroke="#8a8f98" stroke-width="1.3"/><polygon points="270.0,8.0 274.1,17.0 265.9,17.0" fill="#8a8f98"/>
+<polyline points="237.5,36.2 236.4,36.8 235.3,37.4 234.2,38.0 233.1,38.7 232.1,39.3 231.0,40.0 230.0,40.7 229.0,41.4 227.9,42.1 226.9,42.9 225.9,43.6 225.0,44.4 224.0,45.2 223.1,46.0 222.1,46.8 221.2,47.7 220.3,48.5 219.4,49.4 218.5,50.3 217.7,51.2 216.8,52.1 216.0,53.1 215.2,54.0 214.4,55.0 213.6,55.9 212.9,56.9 212.1,57.9 211.4,59.0 210.7,60.0 210.0,61.0 209.3,62.1 208.7,63.1 208.0,64.2 207.4,65.3 206.8,66.4 206.2,67.5 205.7,68.6 205.1,69.8 204.6,70.9 204.1,72.0 203.7,73.2 203.2,74.4 202.8,75.5 202.3,76.7 201.9,77.9 201.6,79.1 201.2,80.3 200.9,81.5 200.6,82.7 200.3,83.9 200.0,85.1 199.8,86.3 199.5,87.6 199.3,88.8 199.1,90.0 199.0,91.3 198.8,92.5 198.7,93.8 198.6,95.0 198.5,96.3 198.5,97.5 198.5,98.8 198.4,100.0 198.5,101.2 198.5,102.5 198.5,103.7 198.6,105.0 198.7,106.2 198.8,107.5 199.0,108.7 199.1,110.0 199.3,111.2 199.5,112.4 199.8,113.7 200.0,114.9 200.3,116.1 200.6,117.3 200.9,118.5 201.2,119.7 201.6,120.9 201.9,122.1 202.3,123.3 202.8,124.5 203.2,125.6 203.7,126.8 204.1,128.0 204.6,129.1 205.1,130.2 205.7,131.4 206.2,132.5 206.8,133.6 207.4,134.7 208.0,135.8 208.7,136.9 209.3,137.9 210.0,139.0 210.7,140.0 211.4,141.0 212.1,142.1 212.9,143.1 213.6,144.1 214.4,145.0 215.2,146.0 216.0,146.9 216.8,147.9 217.7,148.8 218.5,149.7 219.4,150.6 220.3,151.5 221.2,152.3 222.1,153.2 223.1,154.0 224.0,154.8 225.0,155.6 225.9,156.4 226.9,157.1 227.9,157.9 229.0,158.6 230.0,159.3 231.0,160.0 232.1,160.7 233.1,161.3 234.2,162.0 235.3,162.6 236.4,163.2 237.5,163.8" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<line x1="50.0" y1="100.0" x2="270.0" y2="100.0" stroke="#2f6bff" stroke-width="2.8"/>
+<line x1="232.0" y1="30.0" x2="244.0" y2="42.0" stroke="#e5484d" stroke-width="2.4"/><line x1="232.0" y1="42.0" x2="244.0" y2="30.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="232.0" y1="158.0" x2="244.0" y2="170.0" stroke="#e5484d" stroke-width="2.4"/><line x1="232.0" y1="170.0" x2="244.0" y2="158.0" stroke="#e5484d" stroke-width="2.4"/>
+<circle cx="270.0" cy="100.0" r="6.0" stroke="#1f9d55" stroke-width="1.6" fill="none"/>
+<circle cx="198.4" cy="100.0" r="6" fill="#e5484d"/>
+<text x="186.0" y="120.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−√5</text>
+<text x="228.0" y="24.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1 + j2</text>
+<text x="228.0" y="178.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">−1 − j2</text>
+<text x="284.0" y="86.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">zero</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -24077,19 +24436,44 @@ Breakaway: $\dfrac{dK}{ds} = 0$, then keep the root that lies **between** two po
 $$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$
 
 For $K \ge 0$, which of the following real axis points lie on the root locus? (GATE asked this as multiple-select; here it is one answer.)
-', '**Idea:** A real-axis point is on the root locus if the number of real poles + zeros **to its right** is **odd**.
+', '**Answer: (A) −1 and −6 only.**
 
-**Steps:**
-1. Poles: −5, −7. Zeros: 0, −2.
-2. Point −1: to its right only the zero at 0 → 1 (odd) → **on**.
-3. Point −4: to its right 0, −2 → 2 (even) → off.
-4. Point −6: to its right 0, −2, −5 → 3 (odd) → **on**.
-5. Point −10: all four → 4 (even) → off.
-6. Answer **(A)**: −1 and −6.
+### The idea
+When we raise the gain $K$ of a feedback loop, the closed loop poles walk about. The path they walk on is the **root locus**. A point can be on the path only if the **angle** of $G(s)$ there is 180°, because then $1 + G = 0$ can be true with some positive $K$.
 
-**Trap:** Counting only poles; zeros count too.
+### Why only the things to the right count
+Stand at a point on the real axis and look at each pole and zero.
+- If it lies to your **left**, the arrow from it to you points right: angle 0°. It adds nothing.
+- If it lies to your **right**, the arrow points left: angle 180°.
 
-**Also remember:** here the real-axis parts are $(-7, -5)$ and $(-2, 0)$: the two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.
+The total must be an **odd** number of 180°.
+
+```formula
+A real-axis point is on the locus if the number of poles **and** zeros to its **right** is **odd**.
+```
+
+![Real axis with zeros at 0 and −2 and poles at −5 and −7; the parts between 0 and −2 and between −5 and −7 are on the locus](fig:sol-gate-2025-29)
+
+### This question, step by step
+Zeros: 0 and −2. Poles: −5 and −7.
+
+| Point | To its right | Count | On the locus? |
+|---|---|---|---|
+| −1 | 0 | 1 | **yes** |
+| −4 | 0, −2 | 2 | no |
+| −6 | 0, −2, −5 | 3 | **yes** |
+| −10 | all four | 4 | no |
+
+So −1 and −6. Option **(A)**.
+
+### Why not the others
+- **(B)** is exactly the opposite: the even ones.
+- **(C)** forgets −6. That happens when only zeros are counted.
+- **(D)** adds −4, which lies in an empty gap.
+
+```remember
+Walk from the far right to the left. The locus is **on** after the 1st, **off** after the 2nd, on after the 3rd, off after the 4th. Zeros count like poles.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-29', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A unity negative feedback system has the open-loop transfer function $$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$ For $K \ge 0$, which of the following real...'), stem_md = 'A unity negative feedback system has the open-loop transfer function
@@ -24097,19 +24481,44 @@ For $K \ge 0$, which of the following real axis points lie on the root locus? (G
 $$G(s) = \frac{Ks(s + 2)}{(s + 5)(s + 7)}$$
 
 For $K \ge 0$, which of the following real axis points lie on the root locus? (GATE asked this as multiple-select; here it is one answer.)
-', solution_md = '**Idea:** A real-axis point is on the root locus if the number of real poles + zeros **to its right** is **odd**.
+', solution_md = '**Answer: (A) −1 and −6 only.**
 
-**Steps:**
-1. Poles: −5, −7. Zeros: 0, −2.
-2. Point −1: to its right only the zero at 0 → 1 (odd) → **on**.
-3. Point −4: to its right 0, −2 → 2 (even) → off.
-4. Point −6: to its right 0, −2, −5 → 3 (odd) → **on**.
-5. Point −10: all four → 4 (even) → off.
-6. Answer **(A)**: −1 and −6.
+### The idea
+When we raise the gain $K$ of a feedback loop, the closed loop poles walk about. The path they walk on is the **root locus**. A point can be on the path only if the **angle** of $G(s)$ there is 180°, because then $1 + G = 0$ can be true with some positive $K$.
 
-**Trap:** Counting only poles; zeros count too.
+### Why only the things to the right count
+Stand at a point on the real axis and look at each pole and zero.
+- If it lies to your **left**, the arrow from it to you points right: angle 0°. It adds nothing.
+- If it lies to your **right**, the arrow points left: angle 180°.
 
-**Also remember:** here the real-axis parts are $(-7, -5)$ and $(-2, 0)$: the two branches start at −5 and −7, break away as a complex pair, and come back to end at the zeros −2 and 0.
+The total must be an **odd** number of 180°.
+
+```formula
+A real-axis point is on the locus if the number of poles **and** zeros to its **right** is **odd**.
+```
+
+![Real axis with zeros at 0 and −2 and poles at −5 and −7; the parts between 0 and −2 and between −5 and −7 are on the locus](fig:sol-gate-2025-29)
+
+### This question, step by step
+Zeros: 0 and −2. Poles: −5 and −7.
+
+| Point | To its right | Count | On the locus? |
+|---|---|---|---|
+| −1 | 0 | 1 | **yes** |
+| −4 | 0, −2 | 2 | no |
+| −6 | 0, −2, −5 | 3 | **yes** |
+| −10 | all four | 4 | no |
+
+So −1 and −6. Option **(A)**.
+
+### Why not the others
+- **(B)** is exactly the opposite: the even ones.
+- **(C)** forgets −6. That happens when only zeros are counted.
+- **(D)** adds −4, which lies in an empty gap.
+
+```remember
+Walk from the far right to the left. The locus is **on** after the 1st, **off** after the 2nd, on after the 3rd, off after the 4th. Zeros count like poles.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '29', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24120,6 +24529,29 @@ For $K \ge 0$, which of the following real axis points lie on the root locus? (G
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−1 only', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−1, −4 and −6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2025-29', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 125">
+<line x1="20.0" y1="60.0" x2="415.0" y2="60.0" stroke="#8a8f98" stroke-width="1.4"/>
+<line x1="324.0" y1="60.0" x2="390.0" y2="60.0" stroke="#1f9d55" stroke-width="5"/>
+<line x1="159.0" y1="60.0" x2="225.0" y2="60.0" stroke="#1f9d55" stroke-width="5"/>
+<circle cx="390.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="324.0" cy="60.0" r="7.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="219.0" y1="54.0" x2="231.0" y2="66.0" stroke="#e5484d" stroke-width="2.4"/><line x1="219.0" y1="66.0" x2="231.0" y2="54.0" stroke="#e5484d" stroke-width="2.4"/>
+<line x1="153.0" y1="54.0" x2="165.0" y2="66.0" stroke="#e5484d" stroke-width="2.4"/><line x1="153.0" y1="66.0" x2="165.0" y2="54.0" stroke="#e5484d" stroke-width="2.4"/>
+<text x="390.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="324.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="225.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−5</text>
+<text x="159.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−7</text>
+<circle cx="357.0" cy="60.0" r="4.5" fill="#1f9d55"/>
+<text x="357.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">−1</text>
+<circle cx="258.0" cy="60.0" r="4.5" fill="#e5484d"/>
+<text x="258.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−4</text>
+<circle cx="192.0" cy="60.0" r="4.5" fill="#1f9d55"/>
+<text x="192.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">−6</text>
+<circle cx="60.0" cy="60.0" r="4.5" fill="#e5484d"/>
+<text x="60.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−10</text>
+<text x="215.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">green: on the locus (odd number to the right)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct4-rules');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -24691,23 +25123,63 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase...', 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase is negative for all $\omega$. Then $G(s)$ is
-', '**Idea:** Slope tells the order; value at $\omega = 1$ gives $K$.
+', '**Answer: (B) $\dfrac{39.8}{s^2}$.**
 
-**Steps:** Slope $= (-8 - 32)/1$ decade $= -40$ dB/dec → $K/s^2$. At $\omega = 1$: $20\log K = 32$ → $K = 10^{1.6} = 39.8$. **$39.8/s^2$**.
+### The idea
+A Bode plot shows the gain in dB against the frequency on a log scale. There, each integrator $\dfrac1s$ makes a straight line that falls by **20 dB for every ten times** in frequency. Two integrators: 40 dB. So the **slope** tells how many, and the height at $\omega = 1$ tells the $K$.
 
-**Trap:** Using 32 directly as $K$.
+![From 32 dB to −8 dB in one decade: a fall of 40 dB, so two integrators](fig:sol-gate-2013-15)
 
-**Also remember:** for $K/s^n$ the line crosses 0 dB at $\omega = K^{1/n}$.
+```formula
+$$G = \frac{K}{s^n}: \quad \text{slope} = -20n\ \text{dB/decade}, \qquad \text{at } \omega = 1: 20\log K$$
+```
+
+### This question, step by step
+1. From 1 to 10 rad/s is exactly one decade.
+2. Fall: $32 - (-8) = 40$ dB. So $n = 2$. Left: (B) and (D).
+3. At $\omega = 1$: $20\log K = 32$, $\log K = 1.6$, $K = 10^{1.6} = 39.8$. Option **(B)**.
+
+**Without a calculator:** 32 dB = 20 + 12 dB = 10 × 4 = 40 ✓ (20 dB is a factor 10, 6 dB a factor 2, so 12 dB a factor 4.)
+
+### Why not the others
+- **(D) $\dfrac{32}{s^2}$** takes the 32 dB directly as $K$. This is the main trap. dB is a logarithm.
+- **(A)** and **(C)** have only one integrator: a fall of 20 dB.
+
+The phase is −180° everywhere, so it is negative ✓. This excludes $\dfrac{-K}{s^2}$ or other forms.
+
+```remember
+6 dB = × 2, 12 dB = × 4, 20 dB = × 10, 40 dB = × 100. With these you can do every Bode question in your head.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase...'), stem_md = 'The Bode plot of a transfer function $G(s)$ is a straight line. The gain $20\log|G(s)|$ is 32 dB and −8 dB at 1 rad/s and 10 rad/s respectively. The phase is negative for all $\omega$. Then $G(s)$ is
-', solution_md = '**Idea:** Slope tells the order; value at $\omega = 1$ gives $K$.
+', solution_md = '**Answer: (B) $\dfrac{39.8}{s^2}$.**
 
-**Steps:** Slope $= (-8 - 32)/1$ decade $= -40$ dB/dec → $K/s^2$. At $\omega = 1$: $20\log K = 32$ → $K = 10^{1.6} = 39.8$. **$39.8/s^2$**.
+### The idea
+A Bode plot shows the gain in dB against the frequency on a log scale. There, each integrator $\dfrac1s$ makes a straight line that falls by **20 dB for every ten times** in frequency. Two integrators: 40 dB. So the **slope** tells how many, and the height at $\omega = 1$ tells the $K$.
 
-**Trap:** Using 32 directly as $K$.
+![From 32 dB to −8 dB in one decade: a fall of 40 dB, so two integrators](fig:sol-gate-2013-15)
 
-**Also remember:** for $K/s^n$ the line crosses 0 dB at $\omega = K^{1/n}$.
+```formula
+$$G = \frac{K}{s^n}: \quad \text{slope} = -20n\ \text{dB/decade}, \qquad \text{at } \omega = 1: 20\log K$$
+```
+
+### This question, step by step
+1. From 1 to 10 rad/s is exactly one decade.
+2. Fall: $32 - (-8) = 40$ dB. So $n = 2$. Left: (B) and (D).
+3. At $\omega = 1$: $20\log K = 32$, $\log K = 1.6$, $K = 10^{1.6} = 39.8$. Option **(B)**.
+
+**Without a calculator:** 32 dB = 20 + 12 dB = 10 × 4 = 40 ✓ (20 dB is a factor 10, 6 dB a factor 2, so 12 dB a factor 4.)
+
+### Why not the others
+- **(D) $\dfrac{32}{s^2}$** takes the 32 dB directly as $K$. This is the main trap. dB is a logarithm.
+- **(A)** and **(C)** have only one integrator: a fall of 20 dB.
+
+The phase is −180° everywhere, so it is negative ✓. This excludes $\dfrac{-K}{s^2}$ or other forms.
+
+```remember
+6 dB = × 2, 12 dB = × 4, 20 dB = × 10, 40 dB = × 100. With these you can do every Bode question in your head.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24718,6 +25190,24 @@ Only zeros **on the $j\omega$ axis** block a sine wave: a factor $(s^2 + a^2)$ o
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{32}{s}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{32}{s^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2013-15', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 190">
+<line x1="102.6" y1="116.9" x2="335.0" y2="116.9" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="337.0,116.9 331.0,113.9 331.0,119.9" fill="currentColor"/>
+<line x1="102.6" y1="160.0" x2="102.6" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="102.6,10.0 99.6,16.0 105.6,16.0" fill="currentColor"/>
+<text x="108.6" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">dB</text>
+<polyline points="55.0,22.2 309.1,160.0" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="102.6" cy="48.0" r="4.5" fill="#e5484d"/>
+<circle cx="261.5" cy="134.2" r="4.5" fill="#e5484d"/>
+<polyline points="102.6,48.0 261.5,48.0 261.5,134.2" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="269.5" y="86.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">−40 dB</text>
+<text x="92.6" y="56.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">32</text>
+<text x="251.5" y="140.2" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">−8</text>
+<text x="182.1" y="37.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one decade</text>
+<text x="93.6" y="129.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<text x="282.1" y="106.9" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-bode');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -25362,7 +25852,66 @@ Nyquist plot of the product of $G_1(s)$ and $G_2(s)$ is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A single point at the origin', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'The whole imaginary axis, from $-j\infty$ to $+j\infty$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2015-s2-35', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 675 621" width="675" height="621" class="scan"><image width="675" height="621" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA4QAAAM9CAAAAADh4OJaAAD760lEQVR42uz9Z3AlWZYmiJ1zrounBfCgtQ4tMiIyMyJ1ZmXpqq7qrlbT02PbI2hsLneMO0YjjTRb/iGNQy75YzmzHNG7O9PN7mlVXV2VJbpUZmVWqtBaIAAEAlpr4Gl3v4c/3P0J4EGERkQ8txKIh4f33O+9R3/nO2gCAlqADAwICAQggQEBgBAAGJChxMUACMCA9n8l2H9S8AaWlPsn5v8KLEaWCIyIhLnfMTACSEZyX2IG5xM59ymWJAIGZgmSpSAkBLT/ip27ZkQAQHZusfCb7f9HYJCSGYGZBSE5T+68CQEAJSMCAyPlHp4RJEsAZiQkAET3U9m9O8aNa5RfPWTg3E0ConPT9ndKBqTcUrFkooLbcT+NgQGE86PzVufGpQSQRAjI6P6RZABARue9zg0jMxADMyMiAkvE/Fph4fPkHxABmRGAGbHoIZlzK4zAlmQEQc4iO0+NwAAoAdleM/d3uVUv/BD735IJMf8Z+QPH9g8SJDABEyAiM9tHFfJ/wQBofz7ai2af1dzTYX5Td8GlAACwsBfcliQU+cfm/MnNLwM6D4XAzhHgydvZ0P4IuwvBgPYOF51/dJYQOLM2u5ip2uN1ZUU6kmf/CRadbWfVnL8lYACm7Ez/9WW9tbU17LVvjgvWkwEZckfRuWH3VwwgAQGzS71D86Jqb1tEB/fgOjduPzkyMDCz+ytEBhDJudsTR3v0wqPIkNdVnJMatk9swTmSiMD2aZHFhw7QWp6erN1LthSwsXZnrTvmLdZf7iqg+8n2yjubAWZiamqp7pieO33OulFOTB1NZ/8LeXl2tGaP7hxNI9W/3B3zkvPYebG3v5VdXZgTl3WKGRmYUaamhzPB7toiPe18M7vfa38AcsF9cYEsSEBr5ezsoZYouRrLFVRXLaSWbg9PK7E93Ft1qNrP6FgQ+87dv7CAIPdVsE4Tu5K4O2QQFAAGM54wmIQe0BRgTCdSWUD0eb0K27qC8/fP9gkn+8SyuzWL11O1bVF2npcBGKSZFXpuy9E518CAbC3cvjkOhzs8juwwSHs1DEsqmv0iFy6fK81oLzhnF66fPj2ttJ94V/cgAFsp8KiOYsPccWNHrgr3gG0lzTzbe/7aiFn/JuzzSnL1DecFOH9CABlAygx7BAtr8dr1yk7nfY46sv/HvdncgiHbRy6vmjKZVNYEEppHIAjNtlDIAOmlobtjh7rRUUrm2q3RRHerSrYdQy60S65OQiwQCubl4Yu3Zl86oDHldAAAmFkjmQRF0X0ESKoruMDZtaGhOwc6NQAmRrDSvXfj3c0+yps1KDq7RaqsULGis6LAIFODV84ZbZEa15vI3TZybqUKvIecaBcJA4MVv3InUBkWXLCaAMBky6451Xvx5h0r9rZ+rqc27EfMmQX3kxhzarPAIjsHsODNhT8+aUvIqZ+fm04r0Z63230EysinVyYZ9Bde3leZ92wApOud2j4GIjv+BSNxw9vSF5ESKbeg0pwZqupSGF19BBIQmJlQJi99bwD2YrGnK4HM2VUrVkMMaPsvpXxgAAaYvPkB/CNj5PLlfVVhYJDxPmt/2NbX7roiA5iYv2d3nxGAmI3s6Z/v/abZ238n2hxhRIJCn5TR2Uh0DwrL5J1UV0QFb+uXj7fp5PjdJpDzR1hiL/OeAAIAkzkzMtp3K+up3H/cy3q4SpUABMBgDV27w/u7BDCCRJBqqHnhp4PfigUYQUoqPK75QIAFAAMhMIDFVu+PrixGLdNEypkNRloYGe67lfRU9LwYZi1Yqbl+qhy9fjtzqFM4/wTV37r0y7tfbfRjgdJzl8wAkTvLVOBuOIaO7deIM9Pf+3SmoZ7d/cw7faZAArRtqivfmA8VCqMYYlAqv7baVEnFMu86Vmwsn/mw6xt87fpwx3fam/x5XxhRyvw+ON68mfPrAF2V5d7xrrkUAAaZjq9OLeDdkNqmgzSTy8PjaueaIQtcOOR1lh0BZU71Y0UFIkv3SQEAzIXhPquDnZAR0bFujm9izhsdyIUxDwODMbgY9El0Y7tC45RT4YDMMHF9dO87gduY9AsE4ORMv2iPcO7YOPFLkUNtx2euRs7O3bp66vVge4X0EhfqdiyIYgusAVtrN1drQgharJK52BfDvC9c6H2iayDsp7Syc2PDU8m5VSNLE94MdXmlq5+zq7cucvv+JidQA6RAe+LO8GdH21TF9ThlcdAEzIIds27rGGmsLIVRMrK91ATSWBgZn4zPrKazNHUTzZ426cRkbKzdOWs17W9UXDkTvvbU3bELZrtHuNuB4Dg8wAVSh7mwEjGnYHN6htPz4bz4Yi7+yHm4hVrXFcbCCNf+Y/+R/JfmQ3Ln4zJzvddefDPSFFLa366S+RgH8zvGAEjMjOjE3O6X4Pocxa4RQmTv195MX3r/7N0PtFpVWC2/9dbl70Z+ryvml8C2nyVZgG24kJnJlgSQth9ubzoDArGdvkBgSA72LTQxFEZr9lIhCO/J2J+dBpMZEIGRbUfDgvTV5RcQWDoRdcGqMTKCBACLBII5MRKp94T2N3DUC8DW9O2JiGkbWmIGYGZkBiCWrlvJIJlcTcKYGVvRg0HfC3uk7rcQmAviiVy6g3O5FcTsYu/KG2wRsuXEdQwA5OoPBgSwiF0F4MRWdiqDAIDTCx/9w1L1y6/VKVZ28OJVrTGEbGeTKN5/Y/rdV2OqHZYzMYhaT+Vnf2MGq1VXozMjogR01x6AQQIyMwMySfFCxPuZLt0nQASZXTz9F/HY66eqdGmOnbse/+dHhLsPqaHewW+9HvUQsgRCZIBqNXr656lwpRcQkCWSc3IlguD8MwGCBYILAhQ72yERpVr3z5r/o5pLCTi+NTOBAs5HuAIuHQ1LzoY4qwQAzGyfGHtXnCwSkK3xJVuJyWU1FKUjXaT7DSRwbtVZaAkWAnEuH2CrKiBkYInCzj7stksBZFSraqyFWN3MrUDtgTr26KHVyqquZi0X+0t7R9jOWDFK19UiBGRp51Rt60OIKAEgO39pMIBYEPuim3IEFOHGMJGzAeS4DkyLA5fNg3ZajFydicAMUgADgmKnwUiKtbmYX2hqBEEyW6m+T9MhErYvx2B7ypxLQSAQsO3eIgCCRABzJS10r8cfATAZ7O2zj46tGJw/R8cN5OzElbsCBAOgcH9nv9NJbyIyKpg3oa6ad1JyVmb4w7MzbccPd9YCZJS1sYzP4/j1Fk+cWW7vqlURAFAQIDLrMc/UhaErr3gscj0sRBC5MAYlAAtgkO5GRJuiqp1wtr0tTk/8+tx8+7HDndUEWc/yVNIfIJZ2QnbhzER7R4MkYGayPVqt0jtzc+Tycb90jJjjLZItLAjIQJJBQkEOy346AiAEFqw31HuFvQUs7RQXoOIkDxDJTSgxggRClK4vD8x2DO0uGTG7WThXdSJIAGQy4xlSNfRGKSevgATSyQiAkCgBEdBNz7ObfxWIYH+x7VjsGnOoICCQZZoZ7IpevBz1VAg0DBaC0ykpGcmnYDZjstB0Ni3TAiGQBactJtVDZjoLQvUK0zBRaAKMjMWkkkVi+e658X1rS0FFIWQAK2sygmlZJDSV0MqYKAQgS8OwLCkUVSFpDZ+9ri8sBwJkGCYKFUBT3ESlZZqWZERVE2BkUvNLvrV5oWqCQHJy+vJnda1LAWCDUXgpY1qsaBplsgZomgqWYZkW6orq1i6klZibi1vxBQ8xg9A80swYqOoKZ0xLE2xYrOiKAlKahiVZUTVj6cYnI/Wrq6oHrazUdAHSMjMWM6mqgmAZJpJqZU32egSiNLIWq2QpGoBdUeDs3JXvLh/55hteJYsAjb7kdKWGdgaXk8Nnm082KAAsTcNiyahqCgY7Xrxzem/IVXdsGqbFKFSNwDJNg3QrC0iKJpClmTUlrSQyiuN3SwI256//3eSJr7/tUaVkqDllXavxWGwqyChTE58Hv9mAwCiNjAkAUvUJCrQd6f2ssRZtPxMsK2tZwKDpyKYlAdGyVJ04a1gApCqKm87itGlIVIkFWgYjZ9cMiZqqCmTLzBoIIFSN06YJQlFFNgMSvLo0M5ZQVDBNe8FVXQEpBQIym6ZJqorSNAEEGqalelRhO0ZsppcWktbqnOJT2TSFrhBy1jCYWdWJIJ1hFh7NymYlaYpimQaoLC2hE5imwSwUoWDpmtuTtYS2/0LBdvQNfhDwdweZicG8cu7aomZV/eEhz/XPb6Zb3nxNzF4422s1n/QZndb7g/HKQ7+hDvz0mrr39YOxucFeWX2qxpi7+f6Q9+CBVKjl859dWRq//MMvv9TgZWBITN1aquTFCyORY++0hEkoZPsambEbn/dx49EXegJrfT/6hzH6d9Xd39k7efqjZN0XdXm4GVgSMkB27trFa4nIoeNHKjKjn73XtzBw5b09J061Acq1K98/NzI68Iv2mpEZrxr8/dof3V6x6k4eb7ny+RXo/MoLxtjV87etumPH93k0Wy+aU3/96/mZxL/5CwVACbWefG31+t/M+U+e7MHRc2MvBaZPD9adeKuOhFy7fubqgvfFV3tWPn7/7NLo//HQ0ZPhOzdnvnCC0FoeOt07bjV84UiT14gPXTMDzaM/X4p94Xijz0oN/OrW8ov13LPXb1sNZuPCGevotw55FQRCVL11Wkg4IbU5MTTdXhdAQis7cf7ybVN4X/5KY4Ci7WeGhkJBDRmBpRy/cKbfjO15+XCAsmP9F0Pvjpwb1o++eFgwpWc/vTRc1dBnom1MiBkge+PjRPe3DvgEATBrwdqVAACpCMjGRP/43tYgE3J26uKl2ylFHP/NphBWtF4afKk1qNmOnzF57cwNM9J18iW/NXdn2FK8Q31vvdmQuvvrawvhvS8fCKqAjGyJ7Pj5D5aiJ5pSe7pYmqo5Nvz+TPDtl1v8jPHB06eX9Nojr7Vm3j8/kK3Yd7D51z8XCN/8QvjKd8ciJ/cFbl5/o3Lk8kD06DstGgpEAOalsfOrJ/ZUZacvL2v1xq+G1JNvtkXsImt25Punp2aS//YH/i99ceXOpfqXG8OQXb56+XKy8gunmtTkh7+a0tq+dHDszC/Xal860b3af9p4cWZorfWLzcbAhY/nPS+f2B+VAnKp2V0TE9qOOHkaqlT46Jzf3yKAATgzf+t2MvzCquTU1MWkmkjP9F0ZnLQMTyaLVUs3e2vlO6Hk9LXZ6YZ6PHfhWmD/oarkwPm+udDi4kRVbTqZSqMyHzcZAKxE/4ULq60xmB3tT6ivd6lOBsOK9w0Mj0xlltbiqb2YSSYNXhGLa7MXL42a2qqZaHMcEWnc6R8cmojPJRPZ/dFsfGYty6AsxU1gAJldTWaNVSWojPfNBXpWKlaGB2abGvZZyekraiS1enfgzvBUdnktme2pJMEMwObKQjydWbYQsrNyT+ykGR+5mlTqgvEzH0yYLdnpgd5Us1+x5m9fvz0+l8kYqCXTaQMX5leGrXOXlruOqNnlWzfuTk/H5zB5rMG4ee68Vf3a0nSf6glUeNPD12+MGMvqUqhTkh3kpKbP34i+8GKl7VoheVoqg47TLLKjE1YgqjOyuTr4Qf8iZtcCr0uEQBNPjzV6VSkYwJi9/untqezEuAy10fDF85/XNq7MDSTm9fYwmHevXrs7k8nOJENuopZldvbqlcDhEzGBEhCZ9HoRdhxZNCbHrGBMZyJjbeiTq4sWzIgvmQz+WjE3ueDVJAKAOdN7+tp4Vgxb0dbkmUt3uLKt97OqLm3x2uD4wtSylPsr7dSzuXzt/GDKXPZMVHYzy7WZeTl7K6UFqr3WwvCNWxOrPBk3Xo2sTV2dCOtt6eXhsbT/sCHjQ/2RaoifvYI9q5N3UkuNwZgd/2SXe89+aFTUeYYuf7oYPB6Z7V8yIuGQ7f5ydml+NWOszqfnJ2+cPXO0LRbkhVuXro8nF0OZ5mBmYOiMPLB/v7k0eDOoVXuHPv4ArNTY4PRhbblvYGwWjaTSWengQQrySruiWA8ADIb/JEz3zjR6qiSoQj3e0vHBB1//3f0B2q8o/M22lR/fDH3nmOx7/3LmhZf+uO3PAmGIvBA7+Fc+WF34s/OZYzpml8/d+tbRqFhL+hq/3fHvhg6//VrEqwFQeuy9v16OZmvf+M7M96/+lScWQUsCkUyP//9W9v9x6/LnP/xB7391/Fi46z+o//R4nbjxi/r/R42Pbw+RE7pnl3948fBv/B9k39//6uZvfq2t6Rt/8avYS1+qUf0IIKIvNf2XHzed+kKTnLvw7xt+92Djv7ry/seew+3q0Wi0+kuRob9aPPxft66e+6v3bvyLozqBBUKt/5ffuvirwT9+XaXZ/3LaT3qjr/Z7P/alb178+5ng5eCX3hr8NxM3qoLZK38ZePF/y5/+6vvam99orLha/b/ba/30w8vxZrCM5dvfG/zHfxQa/PxHdyZehT/5xKDmY6e+9Itfj1w6GI1/OnDg9/b4xz9RiS0gYLZmrl2aOb7HJwAQBQDpB6SCwo6ssmOrdXVeAubMZP+1E78VHfhhe40HpKemQp9fbgAAkErqzJnBr76c/uy9C+Gw+Tef963h9Tde7//4o8svqcrCL7732h+1r14eW45IsjP5yIu3r41/5QUvIQIIIKDOThXITnaYs0s1dR4BDNZM743G/33t4l/U13kB1HDUszhTK6VAoHTv2YFX301f/rPz/jdn/8c7rB066Un6J+N3r778j8XV9z8Z80dJSoGUGP3Q+G/bgmJyHgCJxtW9r79x5ocTn70QTp65OLXnn4Ynf3Hu3yx+6ysHj/wk+8U39MZX//1Qx6Fq/cAfL1j6nb8Z1U6LL701/mfT12NRZgTGxO0fvzfbjdbUd78b50jriddvfn/msz3NjIAEWse//OaVT4b/6F1lqfdvz8q9jNK8/Z7R86+UO+/996Ze9/V/JoYDirc71P3nVz1LH3/0y2TsyvG3UhC/ctPq/G059Oc/yrz1ssq7zCNV8llg8kYPz6fGP6JTXkAkX93xxcvZJVZlxmoMNsmhKwsn97VQplZdzKqRCi+YoPhrahQL9Oib1llmtJKLy976Kl45rHt9MV0LVtfrjIAgQvtfPW1VNjRWhF9f+Wjg7l4fIkvJSyN3gl2djcnE+Llb16raojFNjdVXL63OV8eavelsqNJW6xAfuzvf0NWGYjgxdLVnT9RX4Q3EGiuceN9XHSB/rKHeDMdbtBXD42lq9iVXE3oqW99UvTJy19PS0ZhJ3zlz9VqkTQEEBL3GGvJpFU268FTqyKgFGypAqtX7xs4nG9pqQrJyYvBA08jthcYjHZC+O5uxQtGg11dXlz6wsjrKknn22lKktd3vz/SOnKvaeyx5PtDU3OrvHrw4slSTnZlpirUCHY/qduJB4nzvDDU1eISExNzFQQFkhQ765yeSxzpCmJ1ajUS9CjMTZ5JaQ21YqYwoAIruhfkly04/m3PLSt0eOR3KrpnRF1bj45HuthoeyMxOV8HZQb19f308UTusIDgyyAu3JqC5VSeG1PSNQQkSPAfD8xMLsbb9UWNuLhTVCICRzYza0Nr4m76wihI1j1ieN22lLBcWqbobk2G5Rs1f/vVNf227t7Za711s6t6rmaOf9A02VCuEwEZ8Ro80hk1xop4BMVTf2Bic7zg/mkyv3Ohr6uwIheLLfVeqvlq399xEOhuIpepnFlezHmMtVKf7RnGyvrOxUq2cHJk8oCExg1q9b+Jc1hKBo3O/Mppbm+oSHZNDsylVAAGQpzo76tUrG9VA6njiVsZia23k2p72Zr96xs9Nx18IRnSWoEfqwyQ9tS+snsfG7g4dKq4NHTjcI8Kfzl6r3+9RC6ADu6Fgr+RrNkLV296dTZxV6xotBmCta7Jl6eK+ep6fqar3Tg6M+060SAo2xeaZJamWiQhILMnX9o8D/SoSSJBzE+TzHiIy2JJgmYogANar36pdHWptjgj9xOBnE4MtAUS0LJ4fXqnbW2npHW/PfHqruYElgLRMyZQY91aJxia3zrp6dx5bG4hip5Zu3e1tiBgWgDSlDXZjaZkmgGWht6pn9Nohk0HHxNhMeG6yotKaGlmNtVdYWsu74/036+t9aKfCpcnSyApkUgmAQSBIf1d7MHlz376grlfMTK0kBoZE0z7d6jpq1mpsMYBpqi9WWJ8tI1hT10V3rc+q2PdKon//sW9XDVcf6YxlorWZ+ZU0y/Ti9JTP+wK5aX5YvJOsqq9ARkiN/fynZpaUjt+p7Ts988/CfpFdTlb5FGEyqr5QmJeiDQ1CAUQilVbWpEQBCKhVRsKAWgCY67/mMWXDsSYORdT0Qir7ycL+vfUi0NZYobtFdpaLg8uB+moCxtTkr362bKBW9a3Wu1fv1L0S9JhLy80hQYAAnnBYiWcqvkJ2blZT4quWneFHCnkqmbSwqfh7Gr3zVV2trYdp7KfWQXUNsVpMj05XqA4GJTkVk3rFyySBMdbTXmWFms8tppNL/TOvtXshcGz24tCnx1rqq6YmJsLCDODw+JJndaitoaLOZ/78wLGYVw+r84umjXfytmuhlUmpxr7cOBg/uqeOvHXK5HJasRPSDGyY0jIwckDzTLKUZnx+6oUm1Ko75uDFb8ZGNCEtaQEKAeHDrVUTmcN7O/elFpenXggtkayODA2vRlQogf154kKIaMN9ffWvyx+cjbxOlpRAnsZXLt5ezCgzY/sb1Jk+tSHsBUGCiAABkQCQUAIhKoKltJRwjfX9Syf3tcR0E4FcaBUACo+XLCBC4QsGErNZaTIh8uxwRtEUgYGaqIivMjMRoxKsCN/6/xw/2lUXRmmXldYGV4WukOKrjqmpZQsRAZGIc7l7p74Q6Fnon46ri+MZOTLelkzsrYX5SUPTNYHe+qhIxi0GAkZAQgBEIluPMBNKQEEagaIoBAhspWcXVb9HUPi1vZEKL4KUDKhoCiFxdu5uhV8hUALNVbcTGdWnKKpKTEJaEvTOiZ9fPnxiX6NqF5gZZHwRw2EvSqRQxx/seW9Ue/WNQ5EO782AgQgSBDITItbtPRT/UA0pAgEZSVOZSQFEhODrL4DSe/fzgRog1DRFkECJgmQms3ZHb41oLIXXT3Z9BoBlaoWDIS8CSX/7b7f/9LZ6/FRYP3xw9cL8NTVoWapCCAhY3bVv/td4QhXAIIEUYVkMQMzse3GPpIGRC32VAKQSePyKohurA0OnQ15OLI76lxP2yvmiVdf+tOfo3pYqykpJiiKIBWWt7MrsYkrVARV/Zf3wsqFXtU7PjHaZS6tr8ZnJIHtCEW9aFywEkSCULkIKSdUEIZLmUYiICBE4VztGQiQiZBKaphAiCSGEIFL8YmLGRLakcHQzCFURqAS8QkktTt6a+QfC7OhscilhAu+uar3iwh+AmUEJHjSuT33mrY5XISJVHLndP94SWkn4o7g4poQ1hZ0aEIB0nViU0u4OADXUM3HlTna0Y29LRQ4o4eAjpVNaEh6fzDgoYVidZQURQA34VCvrgNvIW39cDp+bvbOnq9Znl6SS06kgEYDi8wsrIx0IXB6qiWRDMrzdt2am5zwryShODJ1YXYuEYWXBIAGMatCvGVkJdjoEmZwODrYcSAXahe88fIdTGSEIFWhvZzJAMiMy230U2dWFgIrMoEWDLKWUxJIRbNiUvndpaDqzMr6ntcYjCsDbwACg11RGzyQb3vpixNMwn/SyRIHSlAyMTOHWU1f6WiK1NnSbFE04/iWozYsT83NTS1lwkGZOUQ1kNjFXHdKR0cbe5YCZ0lGBqFVX+G/O1b7ytUUjWmFl+ofrOoDtI88YbDl+6U5Nbb1fEiMJIWzYBUoWdZ7p2YW5pYwEkKYERRHAVmp+iciQHD5Q2xpSkAFBix1NDFxfHt2zr87v6nOWlplNriQtQQCoBGJjGdawZXhmKJ6d9sfmFu5GDX9QJ7tfh7kQC8fu5dT1yW4GKYTz2yVKyYAI5I1WZ2e7pJVOpAzpwKrYaXNhaUN0zXg8nVpDhKoa7PSJvBDyrqgX2qUlRrQhJmrtoW//6rxWO9cqENjfFk33VbQbut+bTa+YICUyI7K0CKS0AEBKYsNiTQEiIt/xmheuXbylvv7Gqx60u3GcR7WyoAgAQFJ0n49QQQks0ym7GYUUVUGQQhUIANT0mweuXjz30b433u6218dMm3aDiyIEEQABS2ZACcQgGUjYJUBfW7U1P+JPxQ5N3RiYX1hV9HQmaTCzRCRFsavsthSSXQRnR/IYiS2JSE6p2ZJAAg3TctEYlgWCiEGClMymYUoJIBlVAqGyxSyZBZuABHqnv+Fm3+nPOr70xWq7AkSB2J21tZQuQAJk4iu+Qy1+wWCZLCUTWlmDAUwArnzT/PSqeDPAAJKByMFTS8gsnP5xRWsXzgeEA4hBBEJmsNJGNm0BEJkZxQFnMZAehEQiJSQicTaxpvW0VVSwoiQ7UjNxIEhnJABIiypelh/2e98JMiASAQjF6W8wF86/Lzqb/Xd1QpBsV88Zcf83O6oAANRwSLGRbJVf6rx6tf9C3TtvHrKxESwlA1jZrERBBICKRwFBoq729t2lpan9+uLa7Qqv12sjKojYBjRhDoRLLgDGxuXJIvAvg7Ts0yolA1Cgcf/qlX2e1Yn5ivqgAgJZMgARMjNpZNnhn9b8m28KgQAyXG1/8S5KzSgOFsnuG2DSa15PTU5OQtpiRG9te/+oH6E6KEDzTy1lLMXeCgItmAQpJSCTptggJURRFYzVxK4OX9B6aoCQXcCj7TASMYKZjDfV6Chss+Bjw5I2OjJaIZilREQM+EOx6hs3Z37dXO9XkIGVoDAsts2qv0K10RdOjw04viUgoBKpqV64XeHtNL2XB87GPaqCugctBgQWCBVRJQcclJKBAcjrF8yAiILIxknZR5xIBNSFlaRftdFpjutqW0xUNJ0NiwFBguL1qYQobIgxIipeT7CupaJv8Hq3z2MDmaMtV+Lzq2FClpBYXI50VqskLRsVooa8qQwzW5OTnbG6vbM3rD0RlQDZTBt+nyOFKx9dMWv2NhkRW83bJ5MlIKLiyc6mGBCFEEKxPQOkcPONpdnFIDKiTCytKh2NuoaSRSia9ijBQDolmWF8rKm2unuy97O9FapgkEY6pfsEMgJz/PzFRHtP80REMgM7PVhIihbsaEcAkAm7owbB0+AP1zReWfywolVDZJDMwERAquCswQCIEKjwoKhrsubGVlOHQndmbnpaIkF0UWqIlGs1dCGLAJblQDWE01sp0YZtIdvmzhZMpf7I5+elPzPacPCQD8jrJad1UAgBlu2yoYIQbQ/pAGxYnEez7pJWJhuib5sWZkD27Dn1undyOW1KBj2y58DclRtWow840piZnF4zGQwTiNhTpRuGaaaTmUwqmcpaLA1pGRmsfeWf/sGpuetLaRRgmkbWcFJQJI1MVkpjYX61osnDkpkBKxuV9FraktmEoTc2qdK0pDQz2Uw6cPB3/8W3YrfG1iwEAAi2BK1EksFMpLXqZo+0JDpgbkBEFMggrawhhVrdvXRtiPbsbfJPfjhfrSHF6vVsPAPSTJl6S5NmuysI0rQsS0qJoShms9JKpK3UaiJjmIzIFgOipIrg6vhYQlqWmc5IoSJbmZQFwMygV9aJtWQWZHYVYrGgTkyqAMcIWIlsxZFv/NMvK1OjawBSAlFsb7U5NJa0JCOvTMf1pgja604ClbpIPG5KafX9eDAjG/as3p5KMgLK9Eq6IqogArC59LObPa+81OgF07CdMyklmxYyq8FaHppJWJYFYMSXMrauoso9TTTUHzdZSlibi2vNMWLJiBmtqUqviqXWLMsy+n7el8Ta/ZlrU3HJzGZqORmICiREliuf9zadfKlJJ8uwmKUEAkDFGzNujK4kM5nUyvyKtD1XI6F0f+2PvtPd27+SdRwLywIETySqr64aUmaTyZoevxCVDaHVm9NKbddhdeDCWDgEABaDadliJaUL4GWLkSVYWQkgpQ28t3K9ZRIALYl2ACWZLV+9f+GHf/Z98+QXDmssQkHDtKxMIp1NxpNp02KWIEVAN0f7l1IZI7GwlDQcrJ+UjhvEuyQxA2YyKwEBSWl9azUbB0FsAbbsOT+4+sXDftaqWj4e+Vzs8xlLCQAQwcrBqXgm03dtMf5eKt0sjazJxuKC1RpVK8JsKQJMI5tYkEqDzgBAhIk7PXuV+IVBvaHRIw2TDUttXz6b6A/5aW0g1bKnVTCCNKZXVZmsbhexCo+0/RKEqheu9t+u3Ktn7s7W7unyM2dSGSvfa8NsZhNLJKuCXLP3/X7ZGfEstCz2tTRroLQdurJ6M9Cuxm+lW/e16ggMFiKhYUfnGPCNTC+qy5cHVi8wNWaBhUCQ0siaemvTZ9d++bUwGavjap2UVjY5MbsHEinLQr391Yu3x2JV5uIt4+UDEdOwpERAI21appXoNU4ERE2ljR5HQpSxgyfOfJrV9lQqbC3NKNFKv+2GIyKI+ujwfEKD7PjVrtp6Yy0lCIFBJheWMlVRYgBmK720nCRlYXpRpE0gIyFJVU0pLdNUql767Eqr7wDNTo0xyy8fZ2BAqtx/d+VCwnugDoDX5jlUGUICycZMoqdWq6oanIkrlJ2+EWtolmsJQ6gIANnVVbOiSgBIQDMxM9sGtDy7xBkJyFICIomKL5w5HfR2h7NzyxwGZEZOLsz4OkJWxI9CBWkQCCHZMNnwtRyh0TtNGs+Njr74WhjIU9ly6RcHT/lCh67fmI5Hg8hsSRv5aaZFFhy0qQDDMA0WJkhGQWilDXY7epAAUmkbPWmZYGUkZgc/bjyqEtU11fpJalX60HzCO3NhZPFT0wgDS0Uh9tTsG7v7S+iugORAoAmRCZl3S1+9I4QytTxxY4jU5voqAqvi8IJxS7NzHdUdvviEVaGjiHV13TknE/WzCylmpmjLxZnLaX1iRcjZydGlO6nFsYFsdiTO83MDydbukK5WeJfGx70hSwIwA5Exe6dWW7iUPtBZCZPXp9NzI3frDx5ZvEszyvzd4PHuSkMLVKwNY9SfmVkV8Ykp/746rw3Ej/YcMaYvr/nW7sjDB2qs8buD8zRwsaPCrwEAkghVJsdHpSdKsrL7p7Os+4K1PVPjgSYdlLp9hyYHxay2dCd0sismAUFKzE733pmL99fVxrC6+urdzzt4KqWkpwfjc4uZ4UEtcWtmhYenonvaV87HlsiD84FaPUirQ2sJbXZ0MT14u7P+1HL/baPKnJ6pPNyRHRhILI+PKKm7I/Gl3opof6KRZ+Nzlc21Psdah5VXjNP9ZxarBVt9qy0dUQ8hONweSlOtsbLk09JLI+exbe5uqCaqEUhITBqh+piwW8XU6vjIVbaWzdT09OjqwGRipU8o/XcSynBP84mF0Wu0GppZzCpro6sOqUGg+cXEZ0NnVpoAzcHl2tZKnZAhuWT6Gyq5odFanvfq2ZWJi1pnok/vrvAgAKbnsqG6mGK3DYmwMnFDFYsyOTmijI+mlsbHAkEKv7J6+wYuVnFSVqg2jjs1P6gLmBzFPQ1ysH8tPTUWMYaG43yzsvUFHO/3VuLcTGTfYT+CGm7ru93dpOsdDWGvL+KT8bH+OXP8TmC2b2o5PX63IwoAYKyN3FmKD/XKtVtriZnxERy6u5gcHDioCACQqcmbAzNrA1eqguk7I+mF/mqFp66+3BjVWa7FQ1Veb1Nspfd87dysqa6O9YXm4ni3JuxTK/YvXLrqnakLZhZUASuThj8WlbuG4UL8XwAwO/qr//HHfVcv3YFOIUGo0eBM5RE/CUGqHFVbXtzvQfSEa5QzZ87ML85Pxo/tD3i1u71n+1KV0dWObxyTf/rzhfmZ6Ux4cXTyV//xTObLX2nxc3rhVrKirVVFBob0zPm5xtWPvv9rOvz1g96lX/5PF5bnZmcr9zQGht7/7k/6I0ffaFRBwMTELb07Yk5O9/3PfzvW8e2jFWR3C4nq2tnP/+b7F/T9r/aIiZ/9P0/PzvaejsfCXhsEmE71ToTqu0MEAJesrxyt0sx0KvPKS5qCoDX4Rz787o9vVxx7q05lJEA0J//T/3Lm7vLN63PBJm+6v+/spNmKq6+c0q//qD8xOBv64V/dml1aTrV1N2nDv/rBz2aD7W1+yNweSYT3fPiDMxOrA5ONDbGYduYnf/+L4Z6X93tu/U/vzcxPG2NXfv7x/FKfVj86n/nRn/x46qUvHI24tDFU09ac+fxn7733w18sVB5+qd0jEI3hicpYTKBvqT9UH9VWLn82cPoXF1Zf+MKeEDHQ+OWVpnebFAJCVlAufnqxL0JLE1P+8b99/8bSYt/K4l//dHZhSq3oqfH2f/rhGC55jrz9tb1BtIl3RKyjic6+//c//ME/jIcPn2z3IwAO91d11fuEP3tda6rwxa9+1nf2/dOLh762LwQgceLGQvWbXQoRASsCVy6c6/UF5mduJy7/5Zn5mQXT36BSMBDu++D9D3u1tqYoARNwcmF8avDv/rwv8M2DyT/5weT8bHL66ge/nE70qt0NNXjjb37w0UTVl49UKwhkrMbNl18PKsp4outQTyB58xd/eTU1PB388M8vzy6vrNS3ADIsXvrR3w/Gh++O/vi94aWJ5NzNX/9yZO3u6r6gQiCNkf/8Z+eGl25fWZke/NsPF+ZHpce/2Hv+vZ98//vv/eTD+VhA961dv31+Hhsz4q2j8vQPp+K3scbnAV/Emvrgp78aNDtagua1P/nh3UiTtGttXEBE9MQSM0BA3tqD9YI99TUCAVGrkyl/SAAiqMFmitRohKhXHfXggtrpNXyIiMG2d2OL1Z2d4PPsDS0drVINva6p2utnNa42n+rSKXBUNFe2VvpZAqOUUqq1NZllse/QgZDlqX9xL1nBpkp/j5f8k1x/ZH+LiuSpeadudn9zKAzJ7P7qumPHoirbcbXW4gdvLFl5+EBH0PDVHz+ogBQtQcVufFHb3wlk91QHFAmeui8vHq9VMbBP7TrgBQYR7NaV0DjXH9nXhuhgNz0tJ0xGI9IeVqsOf3Mw0d7WHalqq17xKFkl21rdYRyTGO2oqNH90burSldddQgq9n19pKq9oS3RlBVmc9Sr79G4Nq40HNsTy0T3exTLsydiWrUEakd0b32oI55tfm1fBblUG6LCFwiGZpKMamd3Y4PHzkIoghAo2Ho4frUi4D38O3ETQvUn9oQJwVwbul67v0qVjAxEwWMUzFa3evzd6R7PnsqjJLxtdUciivR2V1Z7yHfH6OhpzNQ1t/rRadhSIn5vxD8dlyxa97Q1BhAgtRj3NVZYSVWve2HuYiyi7f/2osGBuuOHomQhJ8ZuBvbXqTYrBfoPcXiloq1adE+1onKEZKQrTKhq7QLqs3pdW01Ql4yA6KnqXM2mtOiel4Mre4Vi6F01lgijMDv8sSCxnvC1HDxSoTEw+3pE98GwCt5D/kizjynY9tpRLdtQZx0/ICHYEmQGACXakzFIVjaEqoTkznrhCWQE9/gJGYB8rS9mmcxwSxUerxXs7arweaNeEojIAm4HOmqO/c4kdHXW+w52BReVoCDZHVBQhNrNQPWy1tlUH1E52FXRGLYBfrIkJ8JjvtBwSzNIYFN8MVgASMhAYM3/fKn6YLeKKFkCAtPYme/d/F/9blSXkgGJWaKTrnKKqWA57BTIDETEzATm0s3/4e7vvHNQZ7KBaCClxZog6ZDBSCQBlkRgFADSaTCziwi5IpIliUiglHYiXoDDS2RXvYgQJKK0kASwtIDsblqZb+C3C0SSkdlefQRky+6dY7sFjg3hsR/Njvxd9inLQgABLJmRQWABv5rdEYxu07nDJUDsfIH7BqeAxch2PpcTH1/u3LPHI3Hu+gejv/2aTkykgAVIxLA2+vMf/sGXqz3s1GJNBiSUJghEZgmAAi0pkZCIJTMi2c2rOfYUS6LzUMgAAlnOXPHVxeScXqmtDHxy/h+97SNp9y0QIXBq5hc/euPb9X6b/YGlkyRBCQQgmQABCVhadkKPEJmZEFjalSJABMnCkqpiZ0yIgO0eREQkm1FOSkLBLBnITvEyIBFYNu8JEjCQlBYQorBZ+QSCtJgIbOYUNGSOGUNKJJKZM++/dUpVEFILl6688jZJC0CQlCCAkaVkQQLADoosQfZtIjk7Jt2O/F2QmCFwOKsAAEHkWinJmsGOaqfRFgktJGkn58Du/UJGBkIJxAxsV5KZnF/btXFkBFIIgVTVofWxK7AIdvOuTXVoJ5KBAUEwC2RmZnIpn+zmUbTPuArI0mk3dU4ESSdVqggGRhSC3bwsOsXNAjobYdfsbfAMENuPwIzIKhKSRcJpdnGL4opzBhyKPbuLF1y+PaeN3m4hlcTkUA1xjm+DQAo7Je82d89d+4ePAy/+o44oBPas6ldXXqnzEBCjRERr9c7P4t85VilyVWXFZYRDQgYbgSyIiaRbr1nPEIgCyaF6kczAqbtnv5/wa97wG+9SsCdj3Vx+q14XOSxz/O7Plr94vFp10Qrk0JfZ1QFCYmm3+yrOCy6fIRLZvb/MrCJZTMQu+xoykeQc/RYh2XhfxcZ6EDoN9WjXCu07EaRagITAAiwgQBLoVBoAQSg5OkvBALTWO9dcF5IE4I1EfCqQsMuXhAQW2WxTwBKE0z0LDCAYUebJAnZDP6F0Of4ce+E2liOjTK0lI7VR4bINSIlm1mDL5DzrkJPklU4lx0mRS2Kb2IJylsA0HB4IlHZFLkf+AphvemcmG5jiaAGQwDY5DLN92iVIu7M8zybi0PwhMTDbDdlFZBVSuHSJzgFxO+JtlQIuWsZCx07b2sOpYznNwNK+IynRPnMSQLi2j2174ZA2sCt+Ds2CXXmT5FCe2HrJiEstvZLIMnj1w3RpoEZpZJAMwCTTE/2TLV+o90kW9gl2yVLs2qt0WMkYJeb5AjlHykHgYKBytVQAlsmVxOICB1oMoQj/Pvn5QKNocLjJJBgTfSP1r7UH7bYVZmcpc0w9kkHmyPRckien6I0FVD7SpfsAICC77uXYViAElkhMDj2Ro5QY0LG7Oe+dJdmLygjMlgAAlA6plcv4B8gMDGt9k95sWjBjalHWhd0CPyPYW+Q+D7ta0mV1dIwA867pokDkIpYjBImEIObHwrUhFVySEwSCrMHMKAo4VJ0dcbqDnUyEvUmO2kc2LTNrEeR2g1wiEeeE5bg40Qa12PbTRcYVMpohAdv0LOgS1toMe5injWKmHO2uw6RaQMJr37vNDej+gQQgRkKQSMBqwWflAAfoEJwKp3HWKTCjS5bCzjvQ/SHHm+KoX/fsSgBiqHrtSJK9MQ8SYIM3NHA2W2dXrYGN5UvDX+hp9qAARokOzh8BQEi7EO4+CSIQwnomWy4k1XQ4SUDf2/QlC4lExE8gK4/575zL1miMQMyUiV8ceKOnLYg5SrICFw1z1KPokkqijRxE+3VHJJDQ5TV1pd/ZOnK1Oyr2orusz+jyMDmhBZD9VcIRSTsQzFMYO8QxYBOuICOnxq5m/LF6jbPTn8q9Deg06wr7fc5aOFB6R1Vzjitkl3A+KXm4TPHtyOzipWnQfO0tPoePDBHQHDz/yeDCJ97XWoN5sc0TuuL6zbPNYXr28kcD8+d02FPFWED17J4VzDHKoFtNd9/D+eSVS7FHDDm63nVcylhAmub+UEA3m9t5CQXk3I4kEdii7SJ8nJvC9WY1pwzQIRwr/pqCNxaF/FjEwobIulblcBkBemJd3ooaO4glkMLbFDxQG3AJrgqXEwt+IsjRVGMxZfbG0B9ABEP1eVpuXevyBWqFK+BCa/IcqAuKHO+Zy/3ikLcVUBwWPg0Wk9Tl1gNzJN7OkbfZzhDXLUcRuykWKEXMc2azc0Ycki50ed4cLR/oSQ1fHInpVONVq5rDrvqD3K3IdScTc07fVgTzTyImzFP0OZy2LDOj37ssTr61r0F1DjgCY6b386vLyhWzLuoXwOs05jpy8Ry9PWUmz/xiEftVX6SaNynLIJTa5PyiFbdBY8kPKJCpkl+BAK6xghL8e3b4Slj0ERtuF0sd821hwOvIwG1jyTnCLClqYgcV4RxSwsjLUlVgw00WKLwd6HAslkjkHH0lIDBURvdSzuIr/pekKqjU4kMBz33RYuXAJgUatGiVEPKqeQNh9wZpLPHLApZzzCs6LuDpR4y9XnfxV+8L9r586kBzVN1iTXYdtUz+zsyCQ5kn6USQ2YWLM9jUVu9HypEXU2ZwZCZDHD1QFwSm/LrzBnkoYOPG9PzAXRMh0tBeXVLYOE9d6apidN0UXmcKitpQcLNKKxeZRMfvwY37L12vzeVkx4JlwELi6fzioGMksaTt2arsxHmSzfyQBptErIC0P8ftvd6lQOfN+ZXN0cwXz9zA7VrlELhYnTAUNZtz3npwnp7eCTPdJ+Tc9AEsWp6i7JDLHOsEz7keFfczNsgI8jrxc5+IXdJTiTlWcwSQxsrU4AxK0dRUG9QwBwvFgpkMrpl2WzAK0wW7wR1Fq0jbMeRGJTBIlpTD1to1A7AcdxDsuQqYH7CxXrkVbrEEaVPW5cOZDUK4LlHD6x0shHXTPLbqiF7H3ryBcJY3WopSCrqAQz1PQ49OFovW3Xte6Wyzr1w83UPm7AaW1tYFyifvIWPRXAXcjK58vU0p1CiF7Pp2FyHlpJOLRsjkXlhPkQxcyiQXaDR7/E6BK1IghOs2sDCQwPUU/AUzLwoMrZNjkzYysoCTGgu1DXPhZhXFN7tDCJXNfyWRqIiSCh26W6fZ4F5E3a2sPTbdstOO6fv1UbbdPN6Bg1rkyyJv+qHrBf1hLRKvv9uHA+HinWzPw7kYmBEFS6CCaQeMRRuAvDHw2VWXghsOlVvvspm1EYtjb7vHOTcGjR0m6k0Ol6u3CgdoScjbOsaiGQsFYxAwn4veRFpwCzuDUDgQaaNA5LaHcyo1dzdbiI8DcioYDFBgWjg/x43XeWbFH2nrb8RCVytv0LiEHsmbVyxcWtxKK3CBxwy8+aLlkh65mDEfhfGGlV13XHI4CGchsdgU5iwfbshaFXsbeV+cEQqOBhROWsrVJ9zxd0UOsLvaknMzFDjHL4KbGW3cPZSH6weu2OTvVhEvnPvI0h3NgSXjjJIXWW7VF3Lz8YoXZ33mg4sy3YUhD96HIcStlr3kBxak+TZkXdCOC0v//Wb2yp3kuGFaDDpSgFjSlHJpC8w7sTulDVtuLkTBMrkZoYLWAizpreUiM1gfwXHJtFVhZI4FIezWphkZ1udNGTaOy7MronYlhGldOL+RWZQ3BqK7iXe09LmkkngCKrV4uI3jQfwAzstOTtZ9uYw7+A7kkl/IW7rjyKWkm7fI6m57o4ibHt/NXW98AP8Rd+bJ4o7dXrzPXcNSgfs6D7NUIL4L3c5NF0huWCDHM8tBrgpiZS74BeZ1MpbcVSyKrdF1kGx/1J1SgVw01nVj/mVdKm2zLMTGxEeB2WIsKn+VGrNXMgIrThRudPWKk0ucL/NsdtBx3dhTXjfCqeBL8y4I4/qpnQVSziXFhkvnY4qLnlyQeHU87Xxhlrd4ACw5JFSurxNtiGRxnZDh5oE0b5x4vGFMoit2srhAwgyFRVsuzBwi7MqxTLSZXmSGTdR5wcPuGPTj7O7DQqzv5Fv5AQBJvI1FQKJHTqJeeA+IAJtNQXzoJ4Lu+yTRDtIoD74qG1U+lxwL+fRcSolY1c3HU15rbRg5vJU+29Qz4nXV5o3BGu7AMdredcvXrBykEm/71s2/Ajdxa4t8Tl5fddlZchDzZrWwVlrsAuN9+pq4c+cPN3hxGxcGN5b+i9JIvBFOw/dqdnDLHdo8T1TowCADwsakBe5uIbzn8Avh6XG37zdzj49g//BhRWRbRuHP5p64EY1EckehPzsroJR4FjcBLguSWbjDnMQmp5qL68o5KB/v1J7mRtft8BsLADBcIrDhrb4SH4l7XDoABS5+Kt7mLrA4usM8xmYneanN4nfG7Z+IN0HxFSWNt6WU32G6BNcvBDo9pMKdLFr4huIkABbPFd89RNvb1gnzyQIXiytdYBKuT8QVlEJxizXkwjwErxtEjfl6SOmNKemZ4NbSUzAPeKPnxAXVq4dCLrIx63E/IrvZqcQdOdA7naOAG5L72wvcpi9s4dwXlYRL/r64xLGFpuKCuoKjxWVmZVXxB6140lCDQVVxldj6+tV6NBE/OrTAo3BHC26O+OGjHZ5w2ljCs+1IP5BXvNs+vUh27JxtYvJHn8WOv77wycX5uje+UBWgwsz6U+2OFuqfgmgbSwvNPaVjGPNM+AV5C9xq2xi2xADgjswM43pkKnJhwnfnrQgP7fDhps8HpQAL238S8uZ/gDtJMKKbFMLSln1b07ctSqFkoRQ3z4ete9Uxq+7OsVzsS8bCyx/PDoqG6NrNIz4bOlMCSry+9eTpEMJtEngP6YjugsXgsil8Ws0wZxf69/+2deUHq22/dSB7/WZzHTPTUyVt9yKEuIXg4ENb/VKg/B3hzHZUJMzZu3y+3+ncfgiImod+JnGzvM2jQGs/JNnALdJG2xd++J6AUQjA0sRQdbMxZAT2drYYc1NgYmGDAe58O3F3CuFD96zxfo8U8oOsEhfVb3EdchkLuuawoPXocSp4fGgNHVgCV1IqSXVfnvPDSQhs6EjbJq5YB1pf3/GmBjXDYD3SoJvkCZClAm186qcwRCR4Rq+S1TdElhYzlK+n8aLUzHJ8YnxlaSZhZRcnkgAA8lnYTeVR2WncYcL9ofoKXMgABxs6R21+LuCNxUPcDQnBnRRg7hcTc4/7UmxmsURhA7dq2S+VUtgOULt9rV7xeoam5qbrK+SVfm0+7FWwqHUD4Sn1RvNC+Ajv7LE/tLRHyTicUTmKDEa0KWltPkbM9Tfuml15NDfiAu4Z7qUmWTr7um23ND5gfzSWyLDapBpCqdn73oeZ/d9qWPrujZrXv9yo2du5NcXVZrwPTw1s7an1WwAEyA3V+FxLWzk/+lSGFxjoeLteNr0QWvnqoWBPc4CQGfFZAUo+Sztlo6GNBHsUkedNtNvYXYtgMwlTgSXEZ+SYlg6M8eFF1Y8kcMctvjI3vRzA4euWEgWwtARt2pm2eSUWnzoA99N6STnyD3Cytbo4/+mSWBEDCAATACSLso15mvSMhRIQ2AIGwZKeGQA3PGNge0YASN6GPfWQI8QvYD9hYLR48UZVp0723GUsF8ifVMi6jrQCi8sqhZR4NjacMY+5gXXsR9tWYncvToOeySMnVEGIzJbF0rQsiy1LWjb1tBAIMnHxX/35SpaZyoZwVxu+wnQKYr7HXkpwRlvxs1eieFY6z6QEAE4OTS0YyenQ3lb17KBx8Hi1307EmYsf/2zw09p3unUC4GfZ4OGuLuMibKAyKaAT4Y3dXw4Hvk39gds0HuPTsxjKM5lHYwZkTg5c7NX4rn/4WOTzS0ujfNILCMDmXP/569bU6SpPvd8ekYZUxpQ+oQKKTX2QIwplzI1RsmXKnvxSRDWDbM+uL7lnWLaEu0XHElgAiLA89OaJ7M2Lkwdef+3G3R80VwuSKFdOf9T8hd6O165OfqtNxd0xtfy5vKQzDY9cim5wiCTZyoVJbGr51zfyNZUTM7tYZ9sTh5k8rS/56LMlPFBdOXN1zSRgc+ZGn9yXUhtPrs5eSHf6hD3eoCwSmwN4HqHHziDn18zKmCuBeeC9Q8QsVi/Mq52duQkULicx32NXXVkIH//RAWJmmfV3N0Q80braA0FRFfUSMJurN35c8Y1DfSLY8aVLv57z1/sot+Xl6/FvFRq3BlZPnFKZWRIiAzAxo02tIoF5/N+eDf6LOi/bg45NFi49/DO0Z8oziq4gBkbyx8K6oviiUYU8KgJInj/TV3lgX/UwKYEuc2Xxgxf3aIRQ7rjfsn34EaVkEEACJxaWVm2fFAkkI9m5T3v6qPXrH382Rt/HL7czS0TpZmbc8ZH30L9UFsInc36E5lFJIikKSJYWAySnLyS/vjemMkiM7PX96kKoNqK7+e/y9fiaW/ItZUIRKFMZA9gETVcTGUvRfZotYiL7k/9oEH48293hlAoJzYwpvarLh1RiiBOWhXDXVJgEsWlYkgmQCFlKQIC5me5Qd0zY9d5Ay4shGvV7LSqbwSenLC2LMTXSP57MTPKL+xp/eWl5/zvdMQdDQWaGEay06WIOmRcG5vCFZoOQWWDZHd29BV5mixCdUi5LO9pnycDeg9U1umFjRim8J7KIRFY5Iny84N4cHx4zMxKAMX3tClZOxePzB0Ynx9JBf0QhAMbkTJwsAOBEigAYUZqrt389pgktpG03baoshE9aEKUEZlQ0TbXxFUiEKCU115GiSjs7zpJCAYkaK2UhhCcH81U1KVmxFg7/gbfv342Of/P3bn32i6pOIolSnflkVAIzWDMzNcQESJnbH3x/MmpmX9eZEHbLlM+yEJZi8Wd7zpc0LGAp7cS3hQi6Tu60PEYElYCfkXaYp3SvCNlkBtRjjS2RbMisq2+2bt/ISGCAzN1bt5cAgSH+uf9UjR/Rysz0TVVpamK4nSIEACjLQrhrLzWCukDdkxYAetivAqiBiEcUixwCs+RyUuaJXmRZDAD+9qaA7q8NHotwIBxUkVnK5fNDayYAACRuBCLCI5ATiwv6yUxaNWfDESgX63cvIhEZoP73sDYgXujK1qp4IOKv8lHNt1/fq6HLAe0C8XdXY/3zYPqK0piMBCgEoQEejyAw2KMKwVkGRrh741rlt2ZuAJCMfKv+BzNfjvnQ3x6cXZjPdLcGw8V0zgxYhq3tLu0qw4eAERskAEJNDYBkZZ9L0W63hgICENqDgMvXYy4e5SYVkk1CiYyqSgCMqj3hmjm7MjDg6zxYhZIAvIcbLo+efbEedL2yqt8yuzpMAlmM+OWnNz3zTLKtoUAAQnuQOrAlGZFYOjk53AhxK19PFkOKiiAkBCIbbQgSlgcGE+++oTtle8++f+Z/bzgpEaRlSrakXdp9aAMvy5bwITf15qZLu0PLyR1Zh+yyrxUIYzkkfAKowrwAWpbtmSDm/oMIgGqwp6OjIu3smgh2L3qiRE6F3n7bMzOlT3mG59mtn1+NgMwOATDmIsOyDD7BhihmZiiouTOTQAIk8jU1KRojorQJm30v7gtqAsliEIDsFCjwPmmreVfFj8pzEX08nFlo5esRREOCUFpSWhYDgrQkgwRCBBUFsatLAYACXkIAEELYuFKGMoB792vbda0uvB2vV/mCxzh+x53UKiqbQlE10lgRU9C/LxDRSG88VC9QULHiZEHEAMhUOAJxZ5LIG87B46KTK1vCp31EwXOxK+reVsvn29cuPSrU/6ES0qnitReiXmTiUq6LBMs04Rlre1Ge2UoU5qCkuPnY2PL1qBXf1pUDBAqHgVkNAzP42oBZenxok+IxImExFErmZopsmPeI26le3rWj85RnOvDnnLRx2R7uOt8DITcA1AJkIDCAEFEWpj4LCfglACAJ1Spkcn4GPB+lzE5Uvp6sqDIBUH56ZMnaX0EUyGyZBXPqy+7o05oYL1vEXRKDozMxxDGKTgUXEBgk4rosCoMEABGIWLozxP4ZmeOglI9L+Xqy6rFgjnLevqG0BBaNkGBnrlZob5fU5TNFna48t1qZy3XDJ1miKOWjsAOjZAaHCNEZBONaPQJE0hAsxiLhLYEdxacoMixbwvL1JKUUi6I+dv/LhMRcTLfICMR2fuYZy2wrzxliiteXa/He9TiXijLLmaD7iQvX89ZjrhiBG9e0IFuKAKWGE26o3eO9W0O8B7aqshDu/ATwOggbw05HiZSoQvHWUohPd1fNI9gG3PbMc2HZNidqdpuEu9zoiCW7osvS4TvMq1bcfk7vdlN98V5O1sOaeVh2R8vXrsvR5FOkpRUdO6j8ZwU+qpQ1Nd4TX+ZD+rzytVl/Exaz8GNR9OjQjPL9xSFQyGfMD62ozA/6Gcrz1cx9Tx2EuMn8ZsZi/2fDyAYEKI95uid0IG7bZeT0gXLh3iByfqLTtm4vb/PCPfqiZUtYvp67SzJh4eReeyqzLNPgP8XIGVzn6Dx4Cs1VrSVs4HNoFhH4ASZF8IZCn/3PlYTi8REA88qq5vUR4r2lgMpCWL7K14NlbcwbN0Nt+wKSGK59Utd1IOxWKZ5u8JpSxmzc/+fhuq5h3BBQ5vPhG/T082Ad8YFLTEVRd2rx9vUDAhCZYXk0G84wFidUH/3NclkIH9IK3yfgAvOzuDdqXi5M2xXWiHnzzXweMqn4ECwgAwMz4Gr/4HJDh2ZYBOivVEzpriHm6vZbqbb12Zt1qZkntxtld3TnAy4IN/g9jJtgsMqp0Ycux0xL19Kt1drq+Wun9gXRWluznNn28NQz7ZSvHZ0BF1+DmyNtuEyn8WiH/Czd5q4YL53/fp8hrWwmK7mMHX16JAjvy2Hi3Hh01ymyiduBQdoMpjZ5NOTw/k4DAPJ28CjeuQvETxEgdfPS6b3FgYVNTOhwU4LMLk91N/rMpN5YE6BsMuQjBoZcrTDv5OcXHzdGALtwMZXntJs7l1PDbYYdIgCjlRmbra/VFQYrOzTW0uQRxM4fS2RkRzaREYglA239uXzPkchujB65ENCQExtGzt9vMRBG7hgmwVgAUbIXmlmmVpYoqiWm4x6PaiXWmmo0LB51XojMx82j7qKB3VwAptlBFIHlYv1jP2dSIDDIzPzH5999NSKYjNVf/ezrX4zoTkJAqMjIIKVlMSlsmSCAkICeD5ZT+4wz5pHteZT1Q9clMp1Kg4CVwVlCM7OaqG72wLMx1k55Htpo7nOjEJCAwZS0eGXcGw6qBMyYWVq42juXYSYQse7X6xAArOTlq7ONr2lTp8f0nqPtUbfbpnR4yLB5cudpsoXMGzHUjOsltLBmg9vE3ej+lXQHFyA6I3sQhD8UoOTa6KdDNcZa34RSVa3h5jT4fM/LuTNMOD6CcF959tvY8B7DQS6aFcMAkqcvxLsa9EQqG9VI04z53qGMBQBqg3ocABjSU3euTc5VWoOnJ/1JX8ivFtEVbcfUzk9nG6JLR4FFcpebLZ87rew6q7xRDEsEz8VRG7siSEjBmtbMjZmxFYYR63a8vS7kzOrF+yyQ3K9ew7IQPvazJmRy6lZDT8Va/63Rb+9hKamtmy0GQPBGahEYeOFm5DfV5eEbyyd7gksrk77q52NZcWPExIib9Sfs1D9nhIKe3jz4TVDdy5//eaT1i9mJnyVih19qVegZ4ShRHodJwl1Ks73pBhZ6JoiwurDmawysjN6dSaNlSlHV5S9I3QBDdqntYOj27SU49Lpv4JaxWrWu7Re3D+63bxDdhccNC5EtWOh6IltIUJBadt6w3s5t6LNlF52dN6T2YEkErDyeRG/nKR5U5tsOHwziDlzHksvujLjAkgeU701l7HIh5F0Rz+CDUaCwZQpjKe6riGjZWeoOcdaQCsUttkc8KRohAygeXwBBqw/W6BxpTxrM99+bhk9LWLi+DMDrXVO3yUjY05CREZld7cYu5aFbYOCCxCgXMxkAAjABB/c0/7bQdG5/wxK6h7AI+8QbJo3gNkdhcxvBjxddWHZHt8hGS5S43FsZno9rfi+v9nOTZqWlN7D86+ksAgBVdrxcA4AszeSif3FwJSgZ1mY1BZ8Hjv0ioyaB1w1KcuSR2BZHi9AWxBLthrJIwbA7xBxziVbb3wDh8wEAs4+AWT7ENX7C6k15PJ7hE8Nx4X0NrHMym8xG4s7pvT1pQwgZnxwIopWYsmprMueuphgZ1Ka1fTUAgEJdvOW/M6NrC0M0NNHmJ9wSirRlpuapCnLYrqTmQriC/qN8q5jtYkpCACAnp+o+KxYtPgMimEAZgxQNeYOxsqmCJTAy0FYjLu7lvNmyjuUSxS69KPP+teWucP2wmU5OXh2smklkP1p7oa35v11jYAnkiTYgAEDsyOc/veM/dCB89W8XW16srxPPQ5kQOY96ZMp54IyIICWTU2xAASABRMnPsBDtea02ClQSAACaw8vVlSrC+tgR7AmvZDdP8CMiX3x2hJB3hcnHB3BPmJlnBq/Md9b4qusCI79IrXQrUx/TRPPhhqrqgmMECOxrqq9cqD+5T5kdT1e3VvvkI8JH7aqokBmMtZnJLIlwfTSALsKIZXzSU62QHVKzTCXivhoqMIvsTjWn/FoDIMhcXCnTc6upTi03gQkQnS56J6DctoEJc0MMN9kHhk3LuGVLuIs4aU20rv5iqfM7daKyueGj7x15+b+5+4uf6l86dCBiORGjPW0dgMH39uuShEJ/8HtMirDwOcFUr934xY9m0HfsN1/y5iwdW6M/qn036pPAiMzZicHB5i97NjCnMQAzO8LCDIQMTCABADCoXFto0koQKD2b/oXyGEsFj34Fi7le8b4ouZx8OqCYunop8dLRap1F05faFxpam+tjb4o97WGV1jWgILKHEBhAA3uA17YoAX7qx0gxW7duTqrfEoqROBN/qTXsiFl27K7h8WvonCyuXFyGkbpwnl4bAdDxTjluSQsom86QXyMAqQcIANTY9GgqrqucN5OFM3sLYmrepAzEeQBOCVx5viDEG6j016d7sGwJn4wVRABgY23gk5W61/eZSFBdeRIBoe4AFoxqdgMZBGRmyYiA0h4m9DxYQjRWrn8e2vtqrbL86XcznlBEIgCwjPcNVdYHhWkmUybqHk+0Vlvs1cN5qWGWUkrLMqWRXGPFZMom0xjQFcEZ1adpHoVUn7E47YkUxIIPqw96V5pSZRdyfD62OBA33h0zC9uPWvrkysrB1xtBIAAKt2kJc429WHg8KPdPWkd68ciGNzzxRpSVviHjzX0VOoY7X+m/dAAYmZmN5Zvz73YAJMc/en/J3/3yyQpP++Cluja3ooCIYCwvr85MLi70r1U11JugeDxe87aJZKRG+2X1y83hmHEsft1TIUFK6Twx5sembd4Itg4AKAGQgZ2ULKBT6SiohuSsau5T5RPQoUp5PPy68c626yOnbl1b7Tqyh3I7X9SyU0TenmfZ5wfurn9qbKiUM+fXmrqaWbDS9HJo1e88f3JuNlNVyXL5zM01XZm44dsfaJq4ejyLAhjRyibXkvOTQpdrSUsElMrKSouFJxAwRAbBzCbnsx4Zz6xmJqaz0U5S7HVlWVTxyBPfY6kaPbtvZrelibGoX8ndQ+lKoAQqwBaUEzNPXAgJAYCt1NVPV9u+3Ih0bzyK8vlp8sqMf955LMjSkqC3N2LUVkG8Omd6PCrz0kee3zwgP5u7GDlQ5Z2aX/MhSoTk0vjI5K3z+16or2jx+3TBmhekJKGwJYEZjHQ2a6zOzfV/NBHZdzKkCOQHVOu8IQjnfIDIyIzIEhDtrePnITu6+6mNEICRJq5cXNt7rCkoebuONb6/fhcELjGfBJ+WNZNgpZZm9jf7UtPnb1moNnTv8woAwWZyTQ1rZJHiWR1sbj61htVq2C9XlxSN43Oj47PCGzzU2NQWDfl0j1dsMGbARmLZk8rMGi1RZmAgzrGXrl9VLNmqjcX4X5AI0hE0dsuRDjAAkJEQQMgny5pYtoQl0JDZRO/H8aZTe1WX4RmBN3Id4sYOHC6albBzLlrkbXg2docYFiCg2UonU0pYSc9f+MA0zL1vVPnmDQx4KbmihlRGCh68NlQBTd0BDXSPnl6pTC7Pj/aOrrUcaK2t1AgRLSntMn9xLxNLid5Yu+/dHp0At3ISGYrjN2ePinqoCi2p8ynEwPbryGyk4iazGvRqgE7GG8tC+KQzowwMK59cXzvwUqvGkui5CIbvyxiaWYulr/U7r8LY1Ypq89rfj+PLL3SvzqSJAbny3c7hhTOXD57UAIVGFg58lPHX7w1FwiG/BxiBhUA3peVOYWIEuXT51kRd957KlmqvAECy7kETrUtb5TLVmAOKYxErJWZmL38ymcLON/c33cOQkqdeCHeDVseSgPocjf10/+XVtqMH1M3ar/HhZ1jw6XPohQDJoFfVIFxZ8ceWRoYX1ctKLCMRgc3Rtep99Tdu9MouXbfv2Ewrld3NVUK6QFLMIzxdggxGBmMtAdH9zVGF3artZsXAkhkwV8oYimCsJNHlR+Scr8qYvHO9LwkZQ9GqhZIzvGVL+KTdUZm5cHp575cbFaDtJzkVERJtGQ/yMzDHt7DirXh9HjSYpbQykwOdntH4uy2h/9K/X1TPIkP8x/1v7mmojgzOzVXobGZZyO5axacpbAEjADnMA4hOahKRWTICYmR/jz/kV0HmnEgGwmIVtEmrEhMUNgMjAUhmIrYJ8lw4a65NTeLapZXXDjdMn/2w4kBIdazj4282KAvh+mv66tX44aPNXgllAt9NGegQhLdm79rp1xoVmRjrn++u9ljhGPtMrxYcW2HitYkr4XZdJBMms5HJ6mHyBUgAOON1C5IohfJFAKjXC58CLj0Gy3vImBAX/ozMmL69GqivQQBM9c5FGhpy/M02bYa5Nkjd+2urZiCx6PW6iPPnwRLuStCCezTM9MDPM83vdKDlZgx2OMTw+RFY24QJT+NLvZ9Xs9+auzWuRuq70VybDPpiVjBuZUGpjozc7chMGLpXtRJpDEVVh/LQ4WV1cNg2l6uDALTrQWoY2MoVYIEZaT3JL5esxOLGmq+59Nlkj1JJCErq7PWO41XZLCBZjJqqEAAb8alYtdfyVzcoS9VsV/Px8ZOTli1hgWqQIBIfXFk+9Wq1fT7KpnArWax7PXTp36+SjBzofGFfQGW+/HldT5BrtFQiLV4JfPrTvzWCHa82B9JTifqYHwnX87li6cIqbsuMtcMZTiznB25a36xmFQDQ4zEmT793VWGSTPveOdIEzEZy1ceISqCalgwAAAtFOSZ8svx9YMzdubTQdWS/hYi84zkHj1xUcdf1EQIAhLrYnJyTHK7e3xxTMktTQ+m2Tq+oqZ6fX6zsUOPZBTP60pGovjqS2lerWYRyXa0AC2BKnAdRY+F0ZbZt5YY4bdMpynZ3o2kYpJM1dTte3RBa64eGECgikzHiqwojA6UMCYBgZEHVCEjzQ9JC6cLaHrezVhZCN4ZAkGic/XRxz+9UWqJ4jGj5Kn12upq+YjEIXRWqMXfjZ52/3RJBEds/OBKshebvfFOyousKJ+9YpxpQ2GQDefasTZQMP2itR0ogyC6uUF3QmOit36vLqX9v/uFByUYqfPJwmhgAQfdqjCAsjlaFPSSZJUuJzIT8jNQJt+fZxF02TN2ZdjZx9Wrq2JFaDfDBzM+mc3zxfkhHcXdZxfy6KYo350Ukrn30697BQPepRk+P1Tu+z+f1oACQ0pifNKPtEUAu7P3K2SzM13xw8/PDW6+s68jY+6ZkFkaGpys6YjIzNfxah55dWxWqmkmbmi8Qzv2VxQAAViqZMQUAOenaHcEsypbw0dQsGQHMtVsfJZvf6irbv3vTtYwMaE6OpvqG5MttlYHW9J10ShcMFgAir6zF6qs8JQSs9KwevD8hcGMHyUZ2YezKwOLhdjBTCzORRrGy4g2FNTOVDXsS6QwiMJPmURUAJkrF44bG0tQUsnE0TyJtqDzHw5dlrgUJCRiXP76SOHqy9pE5ofjM5UjznZUceKN7yQSu6vCQaP6KN6Qi2RGdWqk3+3WQCMiUn9SyXtpKmXt0QgIu7Z9iYVo7V6WNj93sXWx5qaKh1m+m1pKKFxdGs7pG1lq6mq79+LrCJFnpef1AAyP6groiECE9WauSZCUHH8THM/f5iQrhk3dIef0gXbkyeH2l88heZnqmB98+IjoDvbsbABgkIkQizrpKQMJQUIDlDpfD+7d1m6dh0B3eZGVWFyanptf01n1NXuAUKQKM1N3L87Xm4sSqVl+xnE4KRmBKmwwAoAUq1LW0L7W8UFuhAKIbM5Td0Sdyojl962qy851GKpclHmTgHFKBcNjYTQK0LOXRryszJ2du3bwTPPZyXSSgA7AaisWMWe3aGdG+OH8tXd3QZDak7OZCX9gPyBJ9jam7Vfr0VCba7CWGUnPQn1oh3L7Q8+Qr9jlrzIyIiyPX57oPtHkf+6wtfHp7L3HDJEenZ1a6PIhoM/iScAbP22OuHvihMc/chjnLlVqZHB7Pql21B5or0Yba6C1dl25VJI9lUj+QZv2eSj9W5BMzkgDBf+j6p33RleXa5gqV0W35xce8WcqTT4o88YoXo2WMXpwIn+xUnhSE91mQWCyk/s0BYoCZUIE8Bf6DEw4UDvV0Ykw203MjtwYW9r/YEVOFRQhAjErH4t+NtrzzjdFLn+iHDh8LSpTITunJzocHDs+dPc/Q8U6Xx3kdy61MT0afY/LWjZG2gw3ak2MKf4Zcey5OWtqldhCAuJP5f/dmhR32bJZj13tXq16INtaGvQgsAQmQ1Aa1eiXYWtvYfkpUN0cFon0TaLcxspDehnfaEhKjrXWC8Yn1oimPGFaxe8dlI4Bku8FzZfzaTPDAIYUZy3bwvm4GS05YYdvVt7Bw8vUDtBPnhE8CATLbvbnSTK0uDfdPaY2HW3WwpHCm0RBDJLIXgK3qDodDP5/UtWWR1HD0SMHn45PBASuPuor0UMaNPCpJtFnXuf/qQNvbdQqBpF2MksFdXzS0eQgoh0BgIGAAgS7Zr7in5WUuZIbhDa0czAiIwKmbVz6vPPFqXdCvMAj7xRzpDzOSXf2zmYVzFF0MDEDABiGzzfNdOMb0cYK4lefYE538rO6Eh3Fx9NpU1/5mLzOXgWoP2Q/C3FBCZ/QE4UMq8oLNwMbx6YnxNHQ072+tKAadukJIgO6g0cJggzE3AviJ67fnWQgH//tXDngkj38+FHy3kfj5YqeAx0oL5UDWJD6cIiw5cyssmZ68dKH/2KnfrFDAxBItELIoD8glmBKI+UknCZXd6VdxMSUrPuxcjK1LDQsw2Xt16MCRmJKb07VLy+G7P8HF+WgLinp2bfgDwmajme6VkAQBSAIKzoz3X19uefnt+tqoVir8QbtNGJgROdcr6ObEGQrRA4yuO/348zPKo8cW3udZcma6biTFe2B6X7tDwl7+teFr05EDhyWCBMLHSJ0rUdnZkjw1HjIWzOpF3JBMAbiH0am8oSrBWMC4DIBsJlZmpscnIHaoyVNae5I7+YmB0M6YrhMxdAVcshvKYhk7uuHwyUdzWNhu1sbsnQt3W96psx5zXMBWJi2CVI5A70FtFU/ilpy4fvlS9fHDVRUBRdIO+lA2aADcNYwIyu50qbAIiMEA9DBlULrHf7FvaGnPgS71se4GSwRr+iPljRqvneB7NqqEro3i/Knn+6eU25AURcNYUSoFIzCiFZ8YnQSlp6m7MaIgl8qrFwDMeZ2hLKJyKpq4htsRMT+/iRl+VOBtGPtkwfNG4xIpQfE4GeQRee6nZuBoo4JlCo2dXunlYV9IAIOVNRPTty6PnDrSFPUq4t5coMeNSHvyQoh8/4+Yn7wi7XITPqQ7YtvtZwls3FhNq7fDkG35rxsZt25ZeQDKQi7COwISsFr37sW/nv56jdeCZww2w/elXHEb1YuA8cmRShMZOTs5eGu16fCJjvqISltCPQuK80W9G7jhe7fhtXEY5p5qS4j3bPYwR9HKzBJ551CLnXj6zm+Dh+8oOk9MijRnNjZz48Z0zpaO8/aHLQdilki1X8S/vRB9qUngo25We+y1wdIOzL2BZXJrkY8E5+/Eo1Jm4wsT8/MjSs2eep2cTkPcwmvaAQJq47rjBuCPk1TF58Ud5TwPAtoEsIItovxIqwdeCpZ2nanz/5RiCZIU6at1p5zjNoK0vUVm2OpYuE0GStUr+od/inqVVnY0d3aNXTtQR9nF26c/aX7721WxgP748pgMwFJ5WmNCfBgRoA38xYdTNAYESdnPf2rc+u7rLdEnMkaCLSIgX4u+uPRx/IvVHgYAAn7qo0OEHbXh36cYZAYvvOgbGh62UjUd3e0RdicXbDwY+BDjPS5MrT4yJJuya3MwbNMkEwAzFS027wjqu0mulUEaU//hR9lP7/7fK7Tc5F3CkmOWdqAkeIepJHdILDMzMzDrtV+u/o99dQfr7ZIyW6g8W90UCDtlTcLSQssFSTS5MnIrtXLzFwNvv/K7tSHFRIf4Yr2PiPcgfLg+LtwEky4lbokpfuBSx67eePGQuw7tTBr++q9PJ4Q1+T/P/k7dk5z/obYoS9f+9CtfjWo2zU05TbrFlRgStX/X1HT81L6OKp+QbqzIj54Tms3sii+Mj7KSrOzOKZ0MDGjMrVmwZR0WeQdqb/24rOxP/xOTRPNXy637TAfoTxt0Gm4IBnegwnmTDvCNPzMzQXrv1F9g/bHqh1wJ3VVeDd5Xow2uI1Hj1LiMnp1sfW2PX6AlZQFE+4GbcrjkHWFu3ra5ejvS6VWfn8SMo2+YAZjW/t8/vjc3HLd+ldmeELmENrHz7X+psZNhK1Ssj14I8yxha+mfjPy/aiSxBHqWGop5ZwwKO39eK3Hr/KmTPVVeFRiBnFIT4j22I5aadceFu7P+9wItnP2Lxm+3RTfPDOKzXKwXjQf4HjAMm4XOWBiWIYB1Z4kRANnbGWbMdXKuQ4s/BiG04rfpbU9D2EYZl6+tLl/rqdDB+vRp0dkSVu3+wMe0ZCh8rYmPsz1+5XlDzCAwyuAf/3MpCFhuMtmzBGfadox6DEyZf/d/zQIA8p5/fcBkJ1DcdsIPAGwyXX6rSuHm1WsJnBj6k/Tv723w5gfHloVtsyv80tH49NjdX45956v7dMlFnbuP2hY0/PN/+LHwNIce2Tcqu7XwiwDo8TChC+J+aJAFzS3NCZ/vCbqAMn7lTFvb4WofbEjMPlVeJ95XHzpvq6wQWObw+wi67vFUtDQvdlQrbisa7qwAz1tkMrkEd9SGZh614jjc/dE7PVGQ6DRt4UNFVyi7moKJQRb0xOCOOIZwK1eFgQum3XHeF+WtktsP2RJKJmBr6e7V0a8cq9fY3VN8mgcJ8D1Cfxk2xxUV/rbA+ijRCj6QYVKkg8F+8OHHvHl+qEA8heiO/vXd66LHR+tT2A8ne6/s5oGBvJ5tfZNDgDtyRTf8DjFP9rquFbUkjnWb6Sy4UxoyCQBW8uqPwt84XK88CwO076MLb+uKOrpDQzVksjmF7aiBCOz2edz5x2+fGMLtbtBX841rny0oHRF+rroomDcpuG8yshUeQt8UPJxE3vactci8fPma6Hyh2stPNQ2wSyBj3rhuAW1dueYdIr+xsBvJ6JXIDCs/nzFzcAty1G1JS4hbGdlSy8xbE1Q7uByZHToXWK1veblG4sPH+ZbnE8KTwCDw/EfJNw7WKc8ErQ2T8cmfGPgoKBl4DiQALP3NTxjWzxBFXo9twZwQbhoTbsGRWrKvwxnWzZxNyF71SGONFM9XP6FD+sKbtRJtDEgelNv50Q6goXwF21D2KAdrtaeYCJ8LaGRYOfpPLHxoPIEFQmj96CwAsu/dfaZzImSumowboshSHSm81bbzFl0froJxkHPGys3+/V+sfIamMu2Ux3LLsB4xN0WZn5Kz7CpplsFTnpjGWJQcwKeURI1BfeUUA0KO2HNnp35bIWTKyIXJpIgc+6NXrY1CWCh69+oF70QIbWpSRkBmc/52pO7dLwZY2HhVfJgqXHnquW6Rny5gMwIA6sIvtCfC7PUQn4jsPjv7Z3Z4f0smG/GeuBLyn4Dq79X/26v6b/xX+1w2Q5czER81gYMrpRIJAbIr/b/wfmdfQHGp/Z8PdxQLqCgQobhQgaUbJnYxXwvmWOHtw6V4GNc/wVPVzITFClAWIJY2+oL3JoQFY+uxS/5F7anfeDX/gjNXpmCO4DpzuP1XUSlgq1x3v3YNxEExpxcv9VqtL8TIMY5QAHV8lhEzm8TNG8LtAhLD++KheNxuIAObLiEgUn4e3tOJHEWno89ZfHL/l6Hg36XFYLv6IwMgWGwYJ/67blMAF/0Z7Ti5vT3MquATNygNe7owrwz+bOX3j4SBGZiAJPNDRRoqT92I9BKkMU9NdgMB5MLdj2cZQYLaeagrmh+SvruH0Ww/Lf6RSbm32iefaNSfXTv/acWLe2OKy/rg0AnjcyCEBR6D44RyoRPB6MwZsfH0Oc+Oi1nsdpdBROCFy/9pxE8Ilnp02eNTBEtwon+Eh0cu9fjcFeaHn3PmwoqftJzeXXzkQQeWIhTiRP/lW3/4rk8FmWNplyyeI8pDlLi+gFo8ipKZnzKcV3Dv618PC0jNnz1d6WlTBObRCU+jKSR+hIS/tjF8Qrk3Wyta6eH/FP3jvR5hM3kX54eeCyHMkVwV8K2xM3ZSUs44cl6FMT6hUWs7brATgfZTVQDm7MzdkcYmTM7NL1r+pmq/sB/pSdDe7MZBGVjMvk6Pq7CLBRlAuxihxjqPhTVmQCa7HxvEc0X+yw7HU44j2R5QIRGBLVzXKvhUGEWWlplJA4C3qWVtPJsZ+fz01VTLb7zZ6i83Fd4PnvCRmkEAQK31f+0JKwVcfPwcIWZc7lG02w6AyWEqA5BSOBnkAuXFBZzpW8f6+ITgJYCASEJVvR5GM7sw1xmVt8+OR79tJPvNrzVqRIxFdPLPqynEvCnCxy6EWOA1MTAqVEeCJeUw/ujk0B5aZkbZ5Xk3ksgAEpEBGNFyc3GSyAV5O1lyXqfAdliZwsesaiVham5glik9M2I0Nspbp2uOv4k3//7ygWAllUckbhwG+qS6s5AZmBkRUdh1UM6PteCHmkbbxf2E0p7bYqECwq6mMpAz9BikGywSSABCKGhJ2tXZRLYSw1euqoySa44fbcpOzb7xQkw3e8anqqMWU1nydk3UwASIlCshsgQEtsjhSKFnm4G7yIljc3V+Ig7ob6kMEoJD8SPT41TjVex4ETm1tqbVeJye522F8InkU+07s003oxDp+RVqP9bqn1+ZGfb36qsjy2NNeRxp2SA+SWuY0+dmcm44gcwAorY6tpHym58Dd1QgsLF29+JPR0A0f/VEh5fs+R8srYWPlVcaBLKdTlwa7Pe/Vbe7J87n3GTyNTf9bnT+3I2lnna/NDIzf+MTwopXxrIPOfFdvh4kKUPAnJn87K/GPAwgPadee6lWkYBoPQKCWGVXTxhha/zW+Gx3p25Y11LZ1gq7Ex5hZnCpUlckokIILL2BpfkJb0BheMzDPu81x2TXnH01nbE6r+fc9DVPyMLQ8UZVIEa7mgkBywnSUuDhJ9SqxZl4uv6YypBJL58LU5WKhASA8iGDhJRdPeHHjPd9Khu/2u5L3vpfLqueMAEDs5TDvb6GqG6kMikphOYN1genhnwdAnLztXfdqCN0y/FoWQimoXev9d9Zqu1BX9O3X4loVtLyeARSfqR6+do4ThIeJ/6AGRH9HUf+yMeQmPzTuzfDUWGmMyaIgKbgQ+0929V1QkzeGVg9frImKNSml/tutffYJ9mM9/W+1q6RNXH5gxlqPvJmjdoQv+NrVvEpCfkBkZTmN37SOxgL1MVG644qi79e2N/RWPZGd11EpAlSEKiqZW1hzoSJi1f7sPHrB6rpoWI/lN0KG2WQDIvXJsNdexkkVRz3jHoRJDJgdnF6KVarcLL3fF/Sm4IqiDbOXYymdYKt/fUniAvjDTFH7NDt0f7oiY7Zlcur6uI1brPwKW8wfFpB4pszrREimJJAsqKgzE5eu3xnzkifQy0ino8uCgbLmDlHb9ZLIgGhA11St2ELkJzKBAIezi6emfr9w7X/0Puz7DtNo4vTSY+KuGuDqjwEmaVEYhRVJ/n86sFDoU8/+f+uxt5++0iNwLII7pqtAmZGBin8GkBybmCypyZ5+lP97Tfit9+br1BDhPzQtmtXu6PZ1dnq2rAxd+u8SVDV2VNHRGBBdklEPIioeo2+itqjLYl2TfVxfMGvPw35hqoDarUPCNnbpdcFg5oGNQeT4YP7KsrjQnefNKZGpuYUFqnk2t791enR2bdO7DF953iqKvRcWEJkYDOVpJCemfr0T7Oc7H7HW4NZQyiqsUQRBVH42qb7RLBzv66gqavGcg08FUIYO2BPRRR1tS8ig6/6VWBGpDJ0dPflZ9Mzo9cs07T8v/Hy3sDIfLyqYl731KVm1yQ9HyUKZiObzjB4O3/3BC1+7O2JIg9+3nqgMj2xWgkoRPTNtoGZM6fbvlSFKDyqlIgg1zmkuN0I88edPkWbvZbZ5s+0mVpgF/vRTzSK5iel/x36HH/nyXf0hfOj5omDYSsd7/sf/rNC2ZE62CP5mU3MFLO0IgkCy1IqKvbT6AjX6GszZz8xOkybqsWamI+0Vgzeurh42O/LkfLQZvmXHaSzeOMUp4dJpgmwgd7WnRSMW83qe24krsRQAZc3AZ9AWReBpVp54IvB+aoLQ+ZapWUiCZRStDbX+zHfXIcPjJ9RdjFqgbyBkJrNWsAmr4yGPDj5yZnRAwSeWgMQ02c+33u4rbplcHGi0gtmOosIpvK0zLtdR9hfNoO7k5rLYmnJ4IuJkbOr34qAb98fHlYJpOoPiodZzlV2aw4RAIRe2ZG87AmpkJ68OeGtCCptUwtCslY5upxlTkxxYI93ObEsEcxsVgnrKAjvg6Wc4dHX97EUGXvOJPJm34vPmR3crFbwGEsU6PD9MAIhMhPpWs/Mp9eO+cKxOfC06mvnZL1eeq/4GRqX7fwfiarDN28HlBCs3R2gaEUoFLLGdWatUi6mJUarlgfuKsNJb9AD8QQFYz5Cwo29eFs7NJhvzcdNPKNH033HxdSBOcIq5LJ13A20KsCAhAwESM2nbo33V1S0zg+raX3hF9pL/gg9RDD37u6sr3g5cOPX7ymIHfXf6Ikq7NUBFfDV6alkVu1JX+n/11msONwaNmeWwrUhlal8cMvXw8vPWNKSAMDob3hJPYdf2E/DH/695alvbwmDRHyGZ9YXroK/XcHFEYnewJ6Waj8609LUWPXk4lx9s4rW9VT0+Es1npWJleZmr7gfriQuTpkywCOYmbtT68qETykl/qPswOQn8b0kgclXt6dRAIIWOaZfBbXNS8vD6aqew03+4p5/fpaxoyzqQkdTEpWAX7WRoWxaoPi7U1ODVYH68MmkVIJ+DxtT8QOdirAeRjjyJCWgLHq76vjpTbEjuo4EoLXXve6JoL/utRQrIb9HeYZHo60zhIzo8zkleMslO5QssC17eWyfz+t3ovbVqWW9pU4wSrsPYYvhnaVC/NxwkUckA7y9mBdPfy7L4i4YMULA7PVVSkYEoGAYAEALVOdnMzy8MefKrh76A8CQZZtkAAER1LBfCJINcCu5FvFZdp2bl2fUitrgPbqRWFS/503Zth6T1SsL3q7zhBmkO3ECJQO66TMXWIHPBeUhMwIKkEjuw3f9QbRKZVCqvgxVwp4OQiCj+xq0KDLAPSdmOMdJs54hqiwU5cuZRMSYOyWIbLHA56Wzngvn7bgDkkV9I7C0iP0HwGB08vkYDDeCZYNP1o9hvYfhyFRiiOujrVI81bNgHvmYkd0yPGRdn7Xdm11wOh7ccd7VltAe72NjLREBgFgySwRiZxgAI0sAtpgF8n3AmxAKVpQBmcsME+WrQDkgF/ieCACouMgKej7IfzE3cML+rzOP0kE7c47JV0pbXguGx5QyNaXH11GObh+L28nwMSj6UqMJ+bn2hxl3zRCA3PErGpmGLEsWUp6H0WhYgkAbGZjTrAEL2kJq2JlRITeaSmbTRKEQA4CZZVJE2Q6Wr01cpk14pZ/pSb0OOdk6oJfNK+oMzWLMLn5PfrtKJWYmkC5xOhakWBEY7T8SLi7fibIJAGjlYqKypx6Zaf5Mor6jHtGdcfkQqc6xaKYpbkm9wc99QWIXkXPl/sd2lPLoRnyY2W3l6ckXF9T0Cg53dmqhuafep7ArX26QV7gqxupaQvFIRUfF68ltOgLIzOQ5ecQAQIDE7YVEtO4R7f+9R++Mz3Fuhp80GX4JweLCmAafp6lM251UtfIrl3545O2mIEqJIMFuMZFcVMvB1I2rvZE6M9ig+js9OQJCBLCmBkab9lawRARQMWMWwE/Ljmn5ejzWedcPCc3NRNsA1mNAQNT28MLMh/u6qnR3fm9RO5RtGylYveLzpqZ7tabKPOZBMmSG76jVVWLyXHRfkMlKZtbXD/FxpeFx10BFnngaZNdAGHgDKIYfSelq149Gw/UbVZTFRImRfYEPL6ym9lTpCrrN6pirwDMLQPbsa3kxsbZ45TIkTnAuMrMkpAZHG9rVzOB/7olplrQyhsMd8iiYvHEL0cQyjnS3w2nzA9mfO0u4xW7YxXVBwZZXq1d7L3ccrwtKG+FA7I43kva7FEXVlvp7V48m/AoW0JdYqYn54w3q2ppUvYrMWqpaxsuUr625Sfg5E0LcwBGDxYPSGRBBDR1uu3FxMOlfrgh6dcWO93IBNDJLK5uKrw5NzYVPLGQ9BZ8pzdTCWmWMlxcDkYBqJTjqRwR+rMPV8CnCjzxvuBlbpRcDGfkR4OyVpx9VjwoED9cfHbnyD9pLe5pDHnBKFTaHGVssF8b7B0Za9r+O86mwKnMyhpxei2cUxZoaSiGhuSw6KssmsHw99uspdkfRKQlKIE0PVASFmZi/ejsSCXmUoE9KRkAzKzMrs1MWrym17Xs611Y8fjU3uxoYSWiamUhcv7BqpNaGU3WNEcQnO9hp1w6WeoJVKdzl4J7ntETBeePIwBJQYvjIwbmJO1ev+WvaK6LNMdNiQk6smKvD5842nzz4SktIEcuoeRTKH3LyhauX4zPmhfON6YWh66K2yv9wh5GXr93hnz54gYGLsf0I8BBnmyjw9FdwkAGQgGKeyvZXDBNk/JolAZjJzEYCDV9+tbopVhHUEM0l1kVBhgspdHDt7ynW9M+Whv81VJ94wVdGb5evsjt679A2ieQgar3+mh5ILMysrU4tAaHFRKRUxCqjfgKWwIiaJ6o70CO7P9F/YOX2onzzwK2Pb9TsP96jlz3B8lUWws19z01HwdstT4g2bk2rilgyazlOJWuqKoQEBALgqteErjvkQfaYR72t4hVLi3qrjv8LNRDRBHOuOvno+gnLLDP3TDuAT5hr6tEO21OeFmLYojgNcyRpmMPROLhaUrzrgmfXnWepxRBlwfxXBvL76wGYw67fz4ylvP/y9eQ623ejauMydhS24aax4dklyGO49CxmRC4QuLLYla+yO/rgSg7Z7cXfqjcX8y1TtsqVgGU5LCPVykL4IORkpaNHzPs2iMy8EZfKbgzIuM7lLUvjLphIsRtr1GVLuOU+YnGJCXdCo5EX03KJsHyVLeFDqNjiDn4ujPkZ8vVYLmcqn83czG72l5VnKUpA3PJPMP8eznFnMLDEPJ1UGTRWvu5hxh0+LFbBcizCAMDM5aUoX2V39HEny3J90kxuarRsBsvXYz+QZUvIACiIyrnQ8vXsWELe7SmNIhQMA4BcSxn+EOX5bMrXbppHUhbC5+GSE2MrLYf1ckxYvp4JIeSnccQJm5lkRpbNYLlWD09s5srz3jgqucjpKadJy9dTbQkZdm3/wSahqsUIzMDMBRN+y0axHBA+rULI8Ah6rR5LryKWO+rLDmrZHX1SZXoke9galH3Q8vX0W0J+KiqsWAAQzVk/KXMTeMqe6PZ0Bo/ZDjI/zGGRz7QQ8tOLWWNpSQkMjO4kw7II7o6Igvm58FDoeZ+0w+WkaPl6NiwhP5Uj9ux2eobynPrdl4Thcp3w+dl4NqU9zdBNzpS90fJVhq093uwoW1aWiS0zRR5hYRnQXr6eTyF8oig3GV9ezaTji7qukRTlVopiOoPH5BfwdiEM465K3ZYt4UNljERl4tcr6czY+NEepLIAlq/nWAgfeTKcN2JDbc5RRcGFeWCpaVim+t0lU342liqwRJcAloUQnl5y4NxPDICiM/S9KWh6t96DEsq2sHw9tUJYGvaFT45ZfFNVKyl/q4gAiN6aYz5zT7WPyvHgLh6bW5g3cH5+ZhwX5bnD5RcIu50KFZ5DremwnwjKANLyVRbCx8NjiQXsdcggMeTPKsQ2GX65TAjbzSffPf1Mz8hmKbtnzx5doYILhK6QWVQ6eFEdPYDAyMQPzpPz2Dh2+NkmKGaHEh2QN0c0PRse6XNdrJcSAFhaEhkRGbHMuFa+nmohfIBQ/nFkATA3WRukab9kIYJkc3JgfIGqWtpqFFFSCO/J4jw+H47v1xTs9HmwgDHo0ZJv8s6ncj6T8wmUR5dR261LheH62SyC8NV4yeTsWu/Pr05Q09F3PUEPO6N/8WmGAO2Migt3rLgeoyNYcnYBozNAsmTk8yw4pMrzl5dR31H/5CJJ9Z98u4YBkiPD8bfrcXTkln+PR1I5MVO+nnIhLNBRuOv6Ux29ibSnfmRlPHjkd96QFsrkyELwjVPw4ez0SHMUGEGKcor0CXIfIKwfbYf8rBM+KbuDph8fF9saI4NU/5v9f/zuf1dvAjNkp7mnkmT1gfnlLCIyoFyXjMPdOWUWH+zPdpjE5SeFDMjT/rAthFgWwmdI2zJota/+b47vAUsCQHoy3aoLCtVMzWcZy4MJy1dZCB+L/SDZ8H9jkxCAITvNAAB6ILmWLbuh5espFUK+Xwfp3trCHopHgnZYiIw2gA2ZSYvqEgGBLc75QI97YC8/5/YXtzgLKMpCeA/9mPeI2IaS7ZqP6CxicejPDGyj1IgIgCUTgf3aExCGMq8Glp4dycDABVUjZ7zyA2h+KHPM7KLLcmi3Mb2UJWYmRaFyPAi7CGkPwAzILJ91Ji7leenJwSLViS6KFLVwhgGFEQddkO2slrspdgAJxkfd4+3EBeHvhILr/SMuC+EzxXSBnpoV0wROzkNItWWzfO0iHWDF/kh4JJQZuHeQ67hv1Yg71q/4wOEGs+1+24qV7Mq9rz7R22MZ88P+Nj8Wzup9nNv+BI4Y3uP2rttkfBzpKQRkEQEr742uB5aWW5kecCnwCXLZMCDYFOue5ombl7LZG9PHOwKFVWN8yjGiD9sl5ceFSHfCBelugiyZscFnqaCrwHNLt4bMjOBrHT33vb9gT0NdoxeBZZllZtekSzmHnHnGGbiU5zAPnvewEEGL7V0amudYZ1dEhWdMwz4Le8WyZHLomfJBkB9Knfjp6PLm9Q06yAycNZmZUFXxngs2u+Io3McG8r0GBFycY8ZHy39QVKmwQCl6lQv2seyOPhOUDQyoaaLgmJWv3U3W/Jy5o+vqa1soXHanjOF94GzwvgpAvC5VhtuIMG9240wuAZuTGr0XPYCPxprdE56P+Z6tWqlFwfVmnYs7Lh61HXQruusLgliibPSs4eyVh+Bj8UNUWY85BGcCAEAC3pCFew4GkDGUu0Z2jxDyOi3MxQYwt01ckoKF8+Zjx8EGF7AXcE4PbiHOnP8C3Apisdk94ib6H4DRJvXa3M6vj1Pu0e7gTn7PBYu8c+A7b7CJuMVT5JZ33VIxbBgLxwDATJvAbx9j7XJDVgbLA2EeGT5pR2e2xLsfvBkh54s+2V2V+W6B+3Mq2G59Zdyhp8HbrXcZPfS4hJB3pMZ5i1CLN+4dA26T/kKb8hNLT/7gzcxd8Rfy1q4WFuPxN6ERytORlsSD3PMMYt5gpHaiGiQjcs4d2C7ELvIdcB1FLm9h0gtuhV37Z7sJG6WXeTPyCXiMwF+GjT7Ks8u2xlufss3PON9juyA70oZc+jCzg9DAzVxKtB0qZC7m5OL7wfdiKTwU30+QygD3O+yXC0Z2b/Cqi3JQm6PLkQEdvcabLjy7sraB5ZgdPwNz38K5Ijk+YQcQn6Ps6P1XvRhxk13HLSRU0sYy7JbFH8bHULfljXnKx5EwIdwp6+ZWGBNr254fV0Gw0y2CsL6fzZbjMg/yYxRCdJcbJRdk6d1sibshJUWsIMKnwuAq7yFhPpRDV0dzqdT09lnnguQKOh/NQNI5V7zeYGChecJSinW9veWNURLzJkUU3PBv3swJ4G2FnQEZ3VtnxmIfgUukTrDA/ue+zOUPL74Xzr+CEhwIGMqCnBiD/ZWchzFwPtP2hEdS4HNEb8HbuqNbhoR8bx5YbvRKLhuCxUmSko4gF97buioWb+c3ruex3SrIxQccs7FlXFs6VYJ5Zn7edGDw9p+49WAp6SwdFnZzM5IpReFXOhSDnKuclq9HL4S41WHDda9zUfYip3zRElTam2QoQQGKmM+K4Iagv5T2tXusGSmXv0EAYgYEZAQLCR3zJzeEn6Xt0fpvyUdc6/uZeGPtoOCldTEWM0giyBULeNuDbHMs5kM5ROSi6gAXkzsUJ+qBJRAjyNyibmZNnMo3I3NhsQeB7MUreATno3DzUn7ZFD5UIcQc5IXR2fr1Tk2RJHJhItHxWoVk3q41jGFDr3ve5cINUsAbjn6R0BDkQS6IDJIQS3mGJauGWGx+ON9vXyyBXNoHL1W6yttvZpBYUPWETYofmPeyCwQVmdDRORtytcy4mXfsWjjcMNEBC4XITQa7r7JtCt2nx6JtQihcl/L1uOqEtAOOA94gXMwSBd4DNwLeW9aDc2cE0DaCuL6yfG+s2bx1mvIBx7zZ6SOLcnqKcWs64sII05FIvAdSlZxASdwaAmgnPgv9kFzEiBuEm8qy8TjrhFiQI8ci5w3Xgy3Wl78cE8kAiDLXLYu5OhZuECa7u52ZAVG6R4034kW46OisuwPOpVUZgYFyBTbcEDghF0VdvK7u7z67HVgiAkhUbI92p9V715OUdtEEJSIxA7IEKpEfwfWFOzf55SoWZmRE3DBOCjcLkV3XsqhAyQXty+wW3PIOtES3DEFOH00+LcOAzMS40UsoX4+yWM+SAS10GigdqcpnSEuCDNmNq+y/kkD5Pj3GwuToujwFAkhLIhGDzTNYlGjdmIDMpVqlZLRJKaSbX0DgrFSQsDCliLlQDV1Hu7jsgEWTxfJtTVKwNNjJjDAD4QaLTiVaTNk9804OkiVKIGTXWXbRLDl3N78sdi0u728CM68Tf3bLdgXc8Hlnk0FKiSgkOOFynjyeEQCIi51+yU4y1M6KMzBY7Pgxudq9hcSYzyuXqxWP3h1lQKJc/gxyuwlbzqcr8lBp9HImejTGRalWQpCb4F4yS9PzmdqD2nrWUszFKRtLYMiZyUt3Fn2NL7SGVdcysJkaHxrceyKgFFW2kLdFb5UiPUWZXh6aWjlxqNgnXeed4pZYWJ6/c3HUbNizt07HvGnGTTA4SMszg/4jIVuhYWpqPttarcA2XnyRXjQWB0dijc2BDaMcitPC+VLT9JgMtThvF8mZhVRDIxV6Hub8D83X66P4HBF47IKYkK14xmJAza8SImRSWYOBPB5959THS9dSdT3raFwyhqKUzLaznO+7PioP92jrg6msRFI2qR5wZuLap5dG9A5TDagAwJaUQqyNXT539lv7fLw5aLKoFrj1iTLn+s/2zYcPYhEuYF0W1TJ485Uxk4Of/6p3re0E+SvJTZxK08hmLSZVU8HS1IIY0EyP9t+q6wm6AjXXP5/hSk/p4kCpPBFbyzc/vrL/pepA8QpbZjYtATRdY0vR8rkdmV0Z6FObaoMSUSKQudA3u6ZUekV+leTaZ5nOSATL+NHH6I4yrHz344mUVnX4m12agmLgF2dHCPSTb75QJdGuLgGLgtK3zNfCpRMWtv+h1CscKyalQJSWNXG7/oBbhZYMZDu5yGwkP/uLIe9BVdo5vXwN3pxatWI1yKIgjZk7HJmZ79986d3s+RuXvB3IyHJ1IeFtuPzehSldCDdkcsNOJz4rIA2SCCilXUkriJ44V+NkABn/6AcD3IKWQEnOQ7LzWWTfKYOVuJU5VCGRNpSzEQCW+j7p/+36sY/PNFcGNQYACQTmVO/p6zMpz4ETx2iop1MgOiUXmrtwZf7VwyFgAmZgT+fy6E97v9bsrGvO52e3IIRSEuY7kBmNlYv/ppfaNJDIOTAEgbVw59Nzcyk6cOKkOtbYobvhqMz2/XK56ti+gERgRJCelrWxj65/u8NEt3aLSuP/WdZ58n4ou1maslV8dIgZYApWyYnpsaUq0aUwq6GKybue/SEvuWtO0g55cgUmdmKKnO8ZCLqUyUyAjMzG4sigZhGLPNw4D+8M1gwtZtk+o2wn5QEtYdxZiPiZ1gWRtihyYrJv/OsnRLBSxEiCZHPsrl4r/VU+lJaUAqSbJ2Isqg7mYTvFZbYc1pNzsSOIaG1/xj367v9Lhw/Y8bITk3dkNwLLfPKfEd2nWOkdxe4jUxhoCjiBlrkyeWspseavsbTA8ufZRDU41U1mM3n3TKapq0FzizRquHn52tSVbKuaEyh2ajAAKJ3ldcARyMyM5K0dmsuwLGymWJ2+vZBa8QuTwskzRlJvd2M7NEZvT4Ram6K5TxehpsWb85ez3Yr9RBIIvXtt7cqAMr82Zfl7pDEh+7/6tnHpZ58P/8rTqKJsjb119b9U/mF70GPlzjUzITBLJnRRY2yfdwYGEJKZBQJLExTbOiQH7yynzXz1jkG69TnhfzmmfSaccyCdBCFLWLu+eJQZyD0y4GA3EKSk1YmE5vdprxwHRWeUVmrgwv5GOlgb+uwOG5YipSO9LKGYLIbdtAkBAYLkQuikU9Wz58GA562GVJ8iBDBIRDtrwiwVtFNXCMAwe2ssZLLblmffo5MUYsaVO5lGn1737a/7dNUWicydz/7S/9KLXZVea+XW3y10ZVXLre1lhm71vv31mJeAmCUgAHXGgtc/Xo1FMK9DmHLgFZaEbH+hrZkAAvv/ZfRv7ODbscmcHvns+8bxI79V5ZVrd/9ytv2Q4sTajOnLt6NHToWA2FGaqLZWRK9+stCi5rNX0kSyN1ZKAKKy/D16ISSJwZBVGWngm76aw42WEvHMhCK1MR1djxNtylwkURx4ABEAsAXo4qVIJ9uBNRfP3KlQVUU6LiWSmyuQEtFX6bUbaRlRsV8EFIsDF83DGpEtrAXT45mRFM5IxedTyA8AwCI+euNms6p6Mz6VQagKCMnIKAFUN5lqVzIY88VQZonkIC6lm4ISLvBOEHqjOiGzQNuBJXDeaEs1M1iZ/k+y+wQ6XrkjzbYBYiA0FjNen6YE2XWl5/p+erXq4OudtQFhho0D09V+khIIgSXET/f3dFXrBICu3lCi++I3+4fao2yjORnBzZoxshAFhXsGFqAC14YLsT1MiwM/v+w5/FpXbUjhiDg4XuFHtJgEA8QnLy2+1R1SEQAEOTnUQEfy0sCd1kp2M1qk2JrFDUGELEp2l69HgJhBkMxSal2hK72/1EIeRaJQFbk2lzERRJUP4/GE1ENhMBKJJGtBZK9cSVuqP4yZ1QR6A141lU2zEtJlJhnPoNdjKfrsjdMTe8fuVAV0AgBpGilLQyuRRn9IV5iltANLI5NOZUB4fR6FU32fXvOMRrNVQQf1xelMKpkBLehXMbVwZ2zFGKlSoxGBAFZ6/NzlO3dbZA2bpmVl59JZNRDwEstsei3LQg95BNu6XmbSWfKaq4bw+X1kZdNJ1ZPOWsGQYqYSSUnCH9AFMhvpRMpQJ5NSysxsyhC+iJpZXWMt5NfBSCdSpiR/WFkbOn82UtnHIa8iAYjZzKZSGRP9Qa9gM7XYP52Z7te1kN9JyWSHPvos8TuvHvISmuxpfGkGQ4zOjaXnLq78XpuCzGAkkimL2RPzYuOsZ+ZGKOp06DKbyWTaIi0QVNBIp5g0c9kUkYAODGY6npCGlbIVASMDM1tjn3yy+tW3DgcBTfbWvthohQlZggDm+YERT3sDAbCVXk1ZAMIT1bG6LbB4QY8iMgBKmc2uYVhXOJOMpzVdV4Wu5HA25TzNo4kJAQilBPbsOxDq/yTg2xdhyUKY18/cmFdk7T85qt/67Eqm7e1XafrCuRtm2ytqag+8P7Bad/gbysBPryg9rx2qmhnslzWv11nzN395Vz98OB7u+PgnN5YX+j766st1XgCEtcnbyxW4en7Ie+xLbVGQbBs/GR+5dX7Aqjv6wp5IvP/HPx1R/vzn3d85oRGwBDTn71zqm7Rq3jzaJkb/4sr0jPwPVRXf+LJHWJga/vi9G/EfX6n52hsgOD3ef30ydvxUF5NcvP3hnWT9gZNtfhUAmMzk1J3h9L6VnywFTr6wP5SeuHW1snNoMn7qC4H44Oen1/SqI681RxisxPDp6zNNkRlpwcIPr85FDnylbvCDj62Wdw63K/Gxs2dnoerkW97hv/v8jjp+7tSXO2MACGCuTV25MrzmfeHU/phcuPneuSlr6Hz70VeP2YY+M3/14+BL73R4CBgBRAWxbpJdi5ezt8d9zZWEwNbi+fM345rZ9fvdYRFsH7jc1umCc83ZGxeuJPytx1+P0erAjWSgaenns95vvtisS4gPfnYmGTo6BgjSxXtmVq99oL76+r6AXXYQwSoMEaNAZhAjF5SWKj8KkImpn19cyagVB7/eDnq469YndR2KAgDImZm7H+pfbKvg6Sun++vbmmMVrVEARgepW74eiSV0lpZq6/z0q4t6QNEBAEjh2VvztQGTmVMjmQaZHunvnSOxcmMlqTXw9NV67Z0wmrNDC43N9PGlwcihE1ay79wcq5QZrWxVPQKFUAUBMGVXr5+5mW6q96IxZWngVcAuIxqrF0bmE2hNn15eOaqD7hGg6iqSnWZNLVzoWzLF2sgHS6/Wk6YSoKLrCtrlZkVXSdV0gWil56czxvTYWlW9x1q81RtnYzRtJg8qghl45fr13jHh9YjM8icJvXL5wpmbjavJ6WsVx2en+sekagynE68c8Mnla7fG0yIzv5SqQKSFiz5+pQGNxVtjHe1G4u7ZgTikbhnyiNSFqSqaSiABAY3VvqtTaZLzF9ey+6oJNY2koumqsEc+yeWbVyfefK0jajEiIGvVQQgxko1nmBs2QzE/APPa8JnLBhoD2aRE9LcM3R5Pa4IBgKzZm2cGM+bSxGp0n3Lh3I1szcsqzs9Xeio0a2nw4h1DWGNz0gG0MwAkb10ZPvlKTwyZERGVmF9E2Pb5TTl2s7I5qFnAcu7K5YFKubIWThOgt23kylTaS8gEmanzn39Sf6jOXBq8NqVocgm4ftPB8uXrIQkhA0gEYFBiFXLyzkqztxHAlN7D1dXvf3Dqt7r80G6k8OtNyz+/HXv3MA9+eCNx4sXfiy56ACL7gw1/ipCZ+tm55BEB2YXzN985GlUSc3rFF2JrI4ffeLXSrwJwevaz704FMo0vvzvzDzd+GK6KCSISCifH/j71wu/UJS789JcD2okerfpPlH98tLFCsYOghRs/jn9tv2fkwv+/vf8KjizN0gPBc85/73XtDji0VhEILTMjUlaKypJd2d1VTXZz2N3kzLBJ2tjamO2+7NuazbzsPuzLzsxyyTUuh7tNDslpslVVd1V1VVZlZqWIzMjIDJWhtYDW2tW9/9mHe10BDgQAdyAA+PmsLCsTiADcr//nP/r7fvIk9a3+f3778w/sPznri/lQA/p7zajv63ff6WzQlFkcn3/lzOcfXL97rGnyxrn09xvnP7743ly7H5EcZ+yXHw/aXXDq7ccX//qjSOP4zy8mncYXOu47M1/dXjryR9HhDy/8x3Swx3n0kwdv/1bz2IVPZrqh9neDM/Omiuw3Wv9Fxm+kH332q55/1Dry53ce1r7yj6yptte/0xe0tAKG5NNz75/5B/Vzl3/1d0tL34yfOfzxf8wc/t4RM0SIAI4z9umtwP7DPgbWjnYAQgHyo21rwwTi6eFIa9hE4szk3Zvqv+lO/ZnTHkEMNptDw9N1bkZm3/viZsef+B78y6vNvtCPP52xEqdOvvrhz+5FX6hJ3Pz86v4/qJv8MG3r7BoG6tlPrqu+gxEGgIwNwJEwmTYwA5GTGXna2WwBau0MnE+88Efq/v1IjeWgagqOTS1aJiPAwr0PfzFV40Dq0c3Rl9+JLD2xfSLbuNVGqLPq0ZqtyInpxKOPzFAYgDnYemb6KiwCcZp7It3Ow6uzb57oB75lLmZ8scYQIhihlpaAMszwN5KfOQyZhcmZYFsjz52wgtTkM2OtnT4mADCjh175IN3Y2VlTl1r4xZ0DwTAwO5pnn96r7TnQknKGzt36uqm/rslv1HW0Kbf6r0avztb2HfDF4caj99s6GxYbI5mWboOYAVAF481BjLV1BKeBAg3dHbBw8+b0dN3EDerqb1uaGjx/62m4HoA4enJ6IVHT1F4fty4OXj3TdWrperDnUFS18a0H/T37o/HU1O2L4dq5SxPR/iN18ZnGFKHZ2BjJIGOodTo45TgLX10L7T/WWDewcC1pNcZ9kcaOJrfGios3Hhqt+xoS1vDIZd/BrmhNSzAd72zT7r3mZCZvTja2NRkAOH3j/mAGwQi+1nv3/tCR4/VBe3I42GCRZkB2EmZbPyRTTRaBGTYzC/MxPwMz2jNT2Hg4EqofW3TiZ+e/CHZ098ZG7vzm3mTN5OfX4oePxsbHb95EZmQCRJ2evjFe397kA8CFr+8+sQlU4Hj3yOOnwc5T8dm5RCRuaAZEneZgR21jD8URWYX96dmZsA+RwddybPKjJIIzP5sMd4QTVtoIePu/KLa4hQPcbqPWcczud0bnv/J3dDqKdJp6j/XOXjrWymND8Q7/41sj0bNdmkIdDaMMDCZ7PQtl+Tv+MHDTZGYmGH6QjpjHFKYdx3HstFIAyL6mtxrGHvR1xcg6c/tXg/e7IwjacXhyYL6ttxb83d8Y/PROT5edAU6nbGKNxKyHb1i9LUEn3v/a4vmXXzAymiGT9JnecJt2MnYqnbEBzXDXgUiqqU4l5zNj13ric5jEcHJsoL2eEVXTDwJTE62ttXZ0//HEgxdONvuHm473NR+efzA409WGmeCxwSsP1VuDF4wD+2qdaE/bHAAwmAY5Gsggduz5rx6/dDiuQmcX01Ft28Q647ZbHFy4PtXZGWGr69TE314dqPU5Gdtx0trxWhepueFUYzzAzLRw66MvR9K+mrb6ulu//vIHdWG/PTfdGjGQGTEQr01NzDa+SQYCks+v7JRb9tFsxYOtbHM44fN3/IPgcODQ/sZUpD0xMTc9cmnsG0dDGDzcaZKn/I12cnYgub8+aABT4u7758bSvlhrWt/58orvcODQQkoHQwoYUMXa55fGo22drBwNaPkoMWe7LdwD/vgtmwEUpIfvNIXqiUzI9qTEBresMAMASKYBjIHmN5z/fD7yTZNJGQBNZ7+4PZPB8eFDDTR6x2iK+IDckRON6GQ0oDLAyTARARJb8abMX33x6uGeVr/jbuNgdtMOFeqUjWToYHRpwkYAMAwcu5+xLIUYao7puZm0djNFBgJg2x55UGciAQTaG51EQpMBDipvrAMYlKkMIk67Y9ao0Ekl0sMXLvgjhr0wMVazmHZbhIQOAyKQ2RAemEujUoapCJPjk0uWj9CINjTNzi4MPezr9AORaSpHMymwM4CaHSC0l6aWgkGiUPe7ZzsDCQBmRQ4DACcm7022BUwFVkObkVrKIJKpEUl7CZqTSlsNfgAgbPxW99G/uX3o5bcO1b3pC3cQaAeUIkACxrq+I7c+gu+4C+4q4DO8SR6EwIt9tn766PIVM8NMir1+paNpaWJWNcUVkUE6P9bmZBaxxh13ib7ZefYvLxw6+0bY7mh799q967rVvR0YgTpev3//krXPZNC2Ip9lZJsfZKAmZDZbIvevXnjzTEetxQ66s/2y3rRlRsieJ0RgFT6avvT0XLh5oQERoe7U9dtPO2PzC6EanBqkGstw3D4fux3j3A3p5uxW7ODTiw95YN/x7jh45uqNsrnTNBoI/BFIZ/fX5sZsMgjAjISMTBLYnQ5jIADUydnJmEmAZNZGUDsuqyZ6uwnuElBuQcH9fzudWZwIGUmlfZ19h1sCWQpbb3qGoiHHdhhQGch6aXbRMQwAtMI1Rjo5O9EXUgxIym2HawBArTUD6XTaUQRgmrF9kEixdjf+GJjtxalFImSkcFw5TvYbAMVbCQwIoX1R/nLk9LfetuzahaFaBARk22ZEDRhsPZ25eb23o0YDMSqFoAEZkQDrrMHRiZHZjMnA7D531oyEybkU+UxEJPdJY5bFULtKRuzvqQ2fv37inbdmhoPxWHh6zNfITibDiIBQe/DgwiWrts5iBkRFiIRZyhpmZm009PTdvK8muw71B01kYkApzGzxUi87DgOgajjxxz/9gNqGOrRWWHu08eK1mv0ZMxpOJmbQ+6QAidDbU7MzSAQMSMCK/K/23vrs/U+t73/3TV/RbyEEUD4FwGj6QgECQHJsTiW83SNlWoCmKtgrRsiktSJyvSgDEqRZuQ1yJgYEbTsMTIa7BYKA4Nho1v/u211hIHQMv8XZX+6xivr8yjCQURkK2U5585ma/Aan05lkwsnxMxEyGZ5IBTMQaUZkRyNrg7K7sEwOA+mM1gpYWYREAKx1waIhKXNuNIEMAFrPTS4Gj/VlENhOZzQoAzJLCc3AoCD8SmD04Xs/iNsICLbOn3dn4vKfTx853DcyT64TU4qAHYPSZtqmpRQDomGizv4FZVrzEwl3xo7nh2bN4wegqYHBbjxxc1SDk0w6gEBshH7Y8i8TXb44uJVTd9SCGQHIcGxkir7SdffSe7/0/e4/7Y0X09IItsITejxcCECq7qWZ4elJnWIE9NftvztwxcCWCFGk9unYYkYBKGQwlBVKGgigDADTUG5OAmbMF4i1X33wdfBgIyIAKkTNAKgZ2R151ouz7c0WuCt7oZiTtrU7wtXQqJCZNSjlbgua/gDYDACQAV8sphgR0C285/lpiMgLepEZkEwzlYnHAQDSSUfluTmIHNITiaa4iR6PixU0bdsBBMWZaE0sEpgdtUkjKgLDZBWeJyIig5D8wejo0wlmIEJWLimLm5ei4fMpWysAZDZCcX8hbxUioxXvWByaTCkAZlgcp6bWBpPYnZ0GI1afXtTMOHq/oSfc8eKXnx7qMCwGO5lMW0FyvXji4nl15OWedDhhZL2ra+Xk81NyehGYFTJlo0n0xbpSo5MJ0wIASg5xc3uDzwJmtEL1gVDQl0kyOom50VhH+9yxzPlQRBGgXlxMm0GVXdAGRkORafii9fWXrwx9GKwF2WvaSpC306u11trRyL59L78ZGp7LMAKQv//Y5NUbujOEFO9MPh2asR1HMyOqYK1pZzJ2OpVJzs4nbGatHSeT5KbX/skfvz52dToNANqxMxkGDawB2E4kMzozMT5X2+734qq6dis5t6R1ZjHj7+oyNIB2UqkMMwCQv74V5xfTWqfndEtzrWLQmnXBxgIRZ5Jpx2FgR2vNWoMRqR+5NjyXyKSX5mbSlI1XnUza5vTCw7meZgOAta0BQnX1gfn5jHZSi4vNhxsamuYfTSYcJ5PJpGanU1atL5W2ndSitmcSqs569Gg6pcFJpW038cqkNAKSFWmJJBZTWjsL87HmhiCw1uw4OcIdf8PhhsmnA0sZ7Wg9M6g6GoJE2Yib4q32bEZrGHzv4nwmesR/fXBBA3B6dpFCMQUIrPXi5Yvxl17bF2BHazeod5iBtUZ/TUQPjiYdJ5myF+YWU1ozA/rix1tnnwzMZ5i1s/gYOutDihkAbN3aF4vGMosOOHMPz920/Y0n/NeHMwyIzsw8BcLKSxK0Dcis0xmz9ew//m9fdC5O6nLoUAXrqI4iAiCapG02DI3Ind+ZTS2B45gI0Hngs/tTv/NCiKm+78PHH+GJQGZikcDmUOO9Rwup1KVzo9Op6Xf6KJPJGPb4iH0gbgV9pmmwo53UzLBjdfgINBKpxVv7T6jFD28E29sCrDPpNAT2z59bvBqJGxPX5ruO9CnGjLJH5hrjYYOZrMPf/Oj6qbomvfR1+nsHwxalE6x8hjvdjYzopJzpmdZQIq2NoJUGZpv9B7/1/nt10G2mni74g+jyvbCeeTo6Xzv29ef6G91+djQbCinWd/ra7abuaGbo3tN33q7tPPP+Fy3G0YUnj+/4/t3D/ypYmxmZXMzc+vXY4J9Nn2lqvfxp29kWmBlKG3Vsp+ZHdaq5HhCw8Z0P79w80OlbvP/1yZP1AXLYyThedsWsqOkb83/33uzf6/cDZKbuUVfMcpAZCDUi1TZdHp4NG5mJm7p/P0zOseUjYJUaSrW0xgwAZLBT0+PTKZp+MLe0YJMiG0yf8qGjQUc69k/9xmjoSt94Ov/+2OjrRwKagbjmnczox8nfOeYDgLlbuidmufNvk09P7q9talkaz4Az9/RK5iUr/XQy5DMJAe3RpZbGiImavdeNaXTuJpvrQmYEzIhPMQNqDUr84Bb1CRHRWRh/eP7G7FxPT4diqDnwSuqW5VY/Gnprh+apxmKqP3j65oXEcNf0ZAIYMN53aeSD0cioE7Qte2T4y4XhW1/18dN5CAw9mDrcH/P7W0eH7zXV+jgbQ+nZOx8YU9eMlw7EMwMX7s8PXO/q6X91/DHcNeYG63v7Yk4g1jR52+mIoUst0fnS2PDV6ThML3W+0D5/79LVYfiMm1vq3GvZjDaEn3xdP5e58WT27mc9iYs3Fx993Rt5+eHdLyY7a3yZYNQAdDsJbM/fsXjqib/9cODx5ZtzQ18FrECg/mX/0zt2FOdneo4d9LWdHbz5Vepx8OmiVWtkINZ97fG5VHzI9keCyn/EmJj49WiXX6HpM+taE/e7OOyOpcdOzs2PvF/nSz8KnT4WTk7c/WQwE/hgtrsm4I7MxA5Nz4/e/9XNGOnMTV9LfwRBawWsmYHqu62FiVgkPTc0b/bRfTjd6iNkXnjoHGr1uwE3GvWxwfMqMmvYD677xi9Mpe7d4OSVawvGObPldOLmVV+XNZJSylCEiAyIoQMzk8NPPnwYNRzngdF5NEYaNCTG0jWtLVbHoSdPF2xnYfj2dCwyM1HbW28Cg7P0IHGiPaCAAXhp/OpXc8YXgb6nydSYM/eYO/trXKIemRvdKqj/CxNlBj/51+89uH3rqbXf1EgUC081nY4QgjadR6rzhYM+Al+4wfzy0uXF+fHBhRePhi3j8YNLD9MN9Yne753Gf/fBwuz0tBOfGxr96P93Bb/zrY4QL07d1c29XYoQQSdGPx/tmvv4lxdDJ79zKDj3wZ/eSMxNTzQeaA0//egnv3jUcvKlFh8Sj0088B9ojxMyIJjROrz0q198MnT0pUPRR//qp9fH5+7eT9a2ukaocHbiydy+gfe+fJKafMwP/tOl5ORMtGFfDV769NzF4YbutjABa4DMo8tLpr7x55eX3vxO/9QXP/5scXqorilicH2dvv7jX3w50/qtY/UqWBtybnx2fsEab3ztu291Bq3B29fvJWs6J5t++PbJ7sbo+Llzn35t97S3+JOJB6M1bftiBAhIgVhs4IP33r9c+41TXcbYV3/68+GZoatPm2IRN1FVvsb99Yu/+OUH7/36N8lTLxxs8rHWauB2sKE+wBbezHTEQqnb5+7d+PziaM+7x+OIjn74Hr16qM5LfYmXbly6aTZOjt9JD/z43PTslD127aNPEon70QPd9an7H33xpGtx8tvvvtnjcyMEUvG+xsXf/Pz9X7///viLZ482+RC0M37bONgaJFKXFo/GMyO3Pr955dc36l94o9sPzJnhn6beOt5MwIQ8/tVPfzqTfAz+lDN3/YMfX2o681azj3L1NTHELSrMaIr0vn2CwN/UbQA56GsBFYkpBiCKtlNjswGAZu3xYHTa7Ffp0AQgRXrf3T8T7+uEOqsnNv/OYdPxNfW2xup1XdBqO9PpV7EXwsfiB+t9jruwhOhvbqeksW9fXxiC+7+/QBBqagntC4baR3XT0d5mH0Kg+dt9Mz1dUXcuE8zoAX90cEk1vdATh/grHQ4D1+2Pe7VJI342PBY5PBM8mlBG7CCnZw2n9mB99EggPqZDLX31QZW9vDHQcDTW7m8+3R22+791TEHwQJjAqFFGuCMZaOs/UKO0VXci2DZu7G9uU20djX7u/HbTbKSnI+qzDzfXmqaK9S+Zsf0tNX7sfLsxdaAtpNzV5mC76W+ddUJHjjaFdKjjG32KAVpaA9ojRjXrw9HG+hkEpK4jLbV+RgJSyjAUaV/Di3e+CDWah/5oQqMveuB4HWmEgYepziP1AMQASL5+apkMHOsOHB1oDTfNK/b31GbqDhrAJ2tjAWvfEDac7Dh4eF+LP0sXa8ZD0brmSUbklpNtcT8AOhPTwbo2XvTF+rqm7kXb2l6xpo1MZN+BnjAyOWMPE/XHGwA1MEKw8xtNhHCwxwQ7XtdB+w+0+112KgKxwa0B2u4ap62BCZUP2UbFjoOmuyo3/pP5nsPuorfWjmY1eO7HN//ZH9T5nbRmUgg2GsBpJkBQ5BZhiAgQHMdBQ3mFn7mb/497P3z7hAlEBgHbGUBmZZpaO45DZBABoNa2zWSq7L4tgONoYDIVgU47DMBEhsruAGccQIMdRgY0wGZmsggd29ZIaBjKrSU4yff/3VT/H5/MKGUoZCelicEyCZFZ21qDUu4vdNI2KIUaFRIy245GMigDhETs2A4CKNMASKcASSn0JiodJ6MZkJSJoB2bkRnJRFYuFyOgZjvDbh9FKVTAtj730/jx4y3IC/cu/vq17zQFbCZAVqZCdqa/uDp66gcxwyNWY8dxNJvE2lboMAEoAsdhAKUMth1gMFkrQiKvYswMjuNkF0AJkTOT16Zr6mNzqi2w8Mu71tGzMZVxowlTATvzl6882f/7EY9CnR1bA4ChkDWzA0op5VW2ZYR0Sxm4yecHZHcxwABENDxdEnZmoLVWIQKDMgFYG4YiBK3Rjwis2URgsPLyWogAmhEADdI5yjzWDGQF/F7r2ufPahEpE7IrsYrQyMrRMTMRgMrTvHikJ/kuHPkKJqkc8LF2ty+UL/tF7+wgasfw+xQwIBmWx7aBgKiMbHedAcnnQ/KU+jSin1HbZJruMIChQKEGBGTDwBxRPAATmdmOCSvD5w6kQI6GhwFJ+RjcXWdAYErd/OQ3mWvJl5rMYI9emP3lm/tClJ13oIFrFzNvHg4b6NF1oGFgdrvetQHHHRECzQgKKPuICwnODQMLxAPSQxd/ds/vDwSP/EE48mrtV7f0iU6LUHv9/bFbFydfORwxgREQmcgqYGD0RGOkQ7jF4ah7frxNU+82ZE/ZiBPTqUh9OMeXxJq147Bjs8tgxC6LL+u85FKBAp7j0S+hRrYdJ+Owdj9W9LbSEYGZs0wT3i8mwBzTrddDzElMFNIHImh2u4MMoBnYUYjoml5uwooRkLWdtrUrY4HM4JLyMgCy1siE6LLoMIOmLF08aEatMf/iHO+FMKID+Xm83GEll+/XlVXynHWWc1dnH4v7hhNG0xzYDqJZ28tfDd4xu4Ls8qnai4/v645T7Yh57lTWAEDamwtCzg0pIYBGnZfo4AJBAe89unllxiZMpxLERKqXJocfx/xxH2hWyJBZHHyQbDzZCwROVhKDvWkk1IzovRvB1k/MeMogOWoX5VGkjTyNtNb4CgQXwFlMZpYSQEyFGl3ep4fo0rMRuIxE3swJsJ1Kp5Jp142p7LgN5RgJNYBLpoAELi2FYmZk1x7db2hv7DF/JApCJHI5ONyh0hxbMAFox04n0pmMJoUeMY5CdyyNAAjz5grk6jJkFeIQVHbUhgCYGCmvg+b+q85xU2ticF95jjLbtVEqmCzweKP8R3t+ZPtqIwYgxg5bd++n6gKErJGNpXtP+fV9DUQ5ZizXMZPLf0CQn+sDb4jPNcISGo/Zl4FWV92ZFAGqYFwpbvrWnQdDeDKg3XB96fFA5mR/C7nPcJkmL8rexLYOcBfRnSMCcGb8/AAFI/s6QopzVO3J+19+en/6XPBbvUEEzPkrKqScz/6sHKU+JscvvP9w+oKfDzd7YVrWh2DW/r2KfI7VG7KShl48SoWiTe4drwsUFFx/63pgwgKCNXvkwq8fz/HPEq/E3Pg6S1Wos0xNWQ44yqkEutMuHosTQbEwCoInBJXryOscaz0CMLsXUJZ/GPPKMl6Yiqom7rp2RrB83f5Q2I/eMzdi3a19TQqLRCI8oRbvbXOW1YZZ5SjyCyS0i7Qk3L8dCDR4rxQRAhaHMhErS1VhRtrq2trMLJs+ZWdxtS4ieMIcCSOsS01OsFFP6OofFGgxITA7iSd/dl598/uHmy2P+x1QQ+rrj7+aUpfSnbV+YDOnKp4Ntlyyz9z0ssdbSYmBT366ALfYrGnTy0WPMKtlAZo81bSc/gvnpS10/pgXMBriMjFOLiTBR2bQmZGffz6bGfm7zPGo675yDH4FlG7ZGBQLUiuP3hGLJB9w+YlDLwJ3WUnJfRZuVJyNpYELVdqYAFm7fhgRWMeiB/MMMcHeXvbE6wvpv7PPKGvTyEUC3aiyUfBqdMV5mwTAltZs2gGIwe6uAvUZKmDxQi5QuigkgUSWEk2Fq6O6QEo3N/iPzJyZuT0JzW1xr2rgHo700MhEGjm6vy6YW73gAoFKLth3Yc8iGdMzT546gJGmtrrs0oUXaXltYMrrQmCxbFie8h0LSz+cc95YirCfveBPs569PcGMquloCLLCfFkflT3aBec7Z5BZcywKyBiLiRRd160Zs0qLLvNGVm3Oc+A5fQ4ssGBXKMLbV+LC96hxGeF9oUkhMHIRaX2O1bVQUicbVHhGpLPjiZ4j5bySsMbsxCgx5mo8mGeRQ1guYLzcCMUTVswIC0lx2eVxUYXP3mMSKqqc5RwBeHokXmHF+9iYAalY/lOTRyKWO7c5hmcuLWdN7LmjPLNmgQujZYLaUCC26XElFn+fgHVueavAdDGnMMq5u2G5HlGBwE2BnrSnSQUICBqZPYoc9t5YsRFiNkblfMCOXGTgpaakuUgHEQukHLGUEXBefdujbAPKCaMVmU2B9lKRSDhhsS4Pl3hduFIaXFABfcLCJ0xsu8l/YU2SOSfZtB5h1VylnFkDYX4nDZeJ1q/5GWKRDBkXVJKeKaeI4HgnjLBA7hSLMtMSit3wbL3EUlo5y6UNC2qoWceCq8iPYqGUC1dY3hZLqkXiauxpYlHb7Ak5T0hdGPIX3PxY5FkKj/nK2XrOGwrnqv0FCmWMxecPi8MZLpTcY689wes+I1wQoWGRmnVhYpcVqSjQHi70dlDiW1ioT12kVV2gWIawLDXLVjcLRR6xpGwnrHgFJT6jEtrCzxrnLIgMVgg05iPZYp0oXsGtlldmK/K64gm32hMWPl1e+eDxmVcwl/QeuC4ZXVomgsnrvKOzHe61vdeaP2RdxH68ujA8LL9iCuw43zhYazlvI0t7uFlFYsGO4x2FNUTVi0Ryl9kYrq3eV3QG8/V6QFjjb3AJmT1c7+FcbupYSmIRl1VcClXqiwVAVzPcYseIuRfKpWwQV/4sLvUTl1lrKY+40XgRuaRq+crHU8rNl4iKebO3we7Hlu4zGyWfdvEHUZSVc5GkEa51AJCLlGyLAxhc4/NkXC2v2bB3wMLzXNqjFqrfQkGpcll0vIoTxBWxdPGpL6q3cAml7ZzKL+fFt7kwuyyjJYClHsnKGBUL3yOv7lBLF4yqIBLl5TqXa4eOFQxHS55YhpLim2uXR9ZQ7dzGh7hpzUssM3pd5aZZ89Vu7TOS1cAdmBOup9RZdCx0qYOIy77Eq9rhGjfo+ouU6zUXfqah4JoR14q4EZ/1KwsL/8VZYOFP4SKt8DUujuWtknIuI68MVyrQxOzcQol7lEvZbrWknAxbnHobq4W7BdqQOSHNbGGhVIOi5Fdy5bTCv8Hb390tbDPjRp46FrTvcDU/UrJIXNwdWP79nKAw5OdjsNhSsIysi0uFsF5WgJhLJJCLxw9W5KIIhdF50TsRXwoVJHpiqGyEtrewpW+UuXRoiEJ1LS2K5Wl8Ni8tLj5icX1w9UOMywbPtjUxYSjaKaiIAfLKImg5Nrxs6gVLxCa4FRkgrjO3zQbTRc39FQ9TptfKozyUUYkqxWY/b9by7CreJ+TCpnzRjVzYJiyRl6/Lm/EqH/12csnmCOrX3V9bNoJWybLqyuJTQTJWCbb54il44FWjllVbj7xyMp4LB3hYBri3KRwt6NJz5doN212T4Y3/clxhGhWzQFzZ6ildcyzPGJeH/suamrjeChWvHJb1ikpYOifZgyzduI7OdgXD0YJ6gUAg3cXt9YSYXdDFgqlnznW0Ss2vbNhUS8xIbd/nyrBBeb0yXhmua+gJV0YTDCUHpCvykIpYN9Znclw8YkNZdoACpULeEcMYzz13xgp7QhZPKCh5VFAUKbZwdpSz7V3O6fK4lkhrDU+vWdZe+7rF7fwsNzRaVmL8Z7V7D1f1Us/277z+qxUreJljfvN5w/U0xIJJmzwtSH5MXTSbygtHGYFRF26cstbLwzdJCaC6Oxm5nUk5CpU3wixTE7scW+6MGbncF9mNCQ3L+AYrW+fkndOnxC34s7hBH4gVXtzebF0Vs7k051o2Oru1zOgekCzlDW/FS6+qwozLWMus87EbudFHlktmo5cfPuPM4V6eBC4dmfHaYTJy6dWj8u8T3Gw1NNdgxPw/Ocv4xgUGm+WmE4MqxwjB5YA2XEYyTbmdPvbmleSWq9pYVGvC7NA5ur165CyNlStZkKWwEmxSJDS73ZKeGzWbQqbLa4vkrSthYm6eG6Kuo8RNFsb3FgcDVmSzEEsMEmzX8MkzmwjuDg0XECoycHJuwtkfzNJWsXb3MRZmFnxNFknZoBxPyB7JfGrywcWal1otAkC2HZsMBRoJlx4+SJ/u8bu6JMibGPAve/xrR61DYKUXfCtfCa3kO81NNDqp0Yc3dG1DCpjcwIgMhcgT9x5FX2gKIJMUSMts1vPC0LmHDZ6yLmQmrn/d90J9QBOAv+7Jkw+fno0jyj1XVTR8BZOhzIyzd24PxBu/GLvP7KpfxNr6exqCOhzL3Jk+ddyS41GeETJoe/Tq50snDzUoZmRKPP71374WDQY1MQdaRgfvTDZQlAg3ObGLzznqLGcMcyOzpxvfeN3B59ajrvT6xzozfOE+nOr68LMLo6mQ30JwYj1PTp5stmranwxfUXWNoYrQrVQl1P8AAAh24vP3mt9+odlwhR8mL124rWq6467sQbwRZu9SNyF5KkPlPF98TmcSt/PH4I63vw29QkROD399rvaHR5o6j784DT/4w//2H/7uN3vmr5y3ArWm1VyTGXzQ2uTgchUnMcJ1F2YAGBOPHs69+EJz0KV0z8w+mQpMXn+9iwkATL+ZWvwsdrguyLgVqRTv8v34CnDC7eT6k0tWmbxx3eo5VKtCjY2/GO06cdIHc6149+u22u6ArwmTo18faQwrMTvY9OwoM85dGm3d12ppACTkpclB3cN3xlPaVdQ2+velH9+clbHBqksM0YtL9cIXt46d9rOTSWeYU4vzyYTR885BunU7YWs7erRl7tYdW9REN2+EzDoxcH6yu9FCBmAN+snD2IkzdVOPBjKakZCUWdu9+Omw42S5iSrKgbLTCVUKXl95L7Xgue2S08pZXaiJu4+XmpoMAlKKkFEpZQbjjbU65SCSGWxuvv/VogPMWSYURCHK2ZARgjM3eGOpo0YDM2ut7YdPGk+/2G7fuZvW2pXHi+yzL4ykNWveumOOu8gayzLEnfBGeWO2OHF/yqirIXZ11ZiBtU7NOcF41ABAUE2dA1cXbL1ejknBCrY1zkyOzlmNQU+50k4MjDYdPtgVvHk1xeA4DpMKNuqBySV5tlUJBpgdtprjQUWoNRCZPp9l0vj5KxP7D/oJACnesjAwm9RyQDZZmAEAnpvDUMzy6NSWhqehqYO72wbuzYb97pKKFTUWZpfC+YHBXVs5geomeGRY9+ZtnrFY65kRqymotCvbtniD7/ocPXB1vO3FQz4AAAjVZFJzqaCsG27KPgxgAFxKBiIBAzQCM07fS9fXxxJtfQ+GhqM+RGQNRsgPyaVtqWQKdt7J0vOT/rgPgVEh48zHn/sJdDrVevJou8EAQKZPZRbSkgSWIwiTTmtEYEIGgIk78e5GH3Ud/GzyYrTebRMpyzK0s/OLKIIKDpDmN5qUk/QZBKAZkCDY3dHst5PTw5O3P84cCRMDKtPKpB1Pfjm3/IvyXNdnhMQaNDuOrd1+hE4N39hnDM3pSU2T53sPKwAgIMMgXEPbVbD3jgvmB7gJ2bG1SwFGUPPyWyfCmcWBq3/z1d/OxzojAEjKUFwgxMZFsnCCZ/KOIoNSyI7r5jJj97/86hc+A9Kzj/jO0GJYAQASARNJ1atKjdVmyiSc7AaTYRqGoQwVShjXLvZYEWAkBVrJthtsujrKDP4Ap9MaNDMu3R6vq/WD7Rg1+xpHBsdTbucnndamxWKE1VlrYF9EL9msXV4wDew4bMQ6DvQmBwfmmYHtlI0+k1mag5usjjJQLGIvLWYYtNbzn/F/fagDAXDu61//54EnUT8TcnJ6AfwBNz6R9U3Y/csRGyqnklHT+HgxozUhImXSDgBoBDuT0WQQAOiFyQSFfQhcjqRpde8TqmiNmV5IAyCM373dcWJfDQBAnTkYfvRpNBgCgMSoXRcPyeZmlfpCrm27PzqXJgSlkw6QMk2Ns08ufpXo7apBBJ6b9Mdq/DK4XcYqE0UbanlyCdBZuvvl41rDSREwpI1QdODjjmBbxNQLQ9jXEGLcaw+Zq+7Y4AbeM7Ine841nTQ5vRhBJzn5dAkWpyaWNAxdvnAnsu9APSHrmbHarpglGxSbe+cGIAFEu86O3e7u0gMX/vqjqfs3/vH3aiyVfvxv37ufGhs4+/2z3Txz2/9qG2l3tUlQXRK1yFi3r2V4ciaME786d+He4shPowQ6lWp699ixriACOE/v7nsxrMQDbtITIhAgNb34xdOhuQAZ9f0+J2ACIAD5u7psdiKmykwNzu07WUd7KxZluanXMS7DAIwUajrIjxsbDEBffRw0M4L2+06eOdwcMpAXh0YzfUf9roQzCkXrpsJRhMjJwTuPn3a3xb+RZqJQQBFYvf+nFACjGQgu3n4U6e4No5JLq+rqom43kUJn6KJ5yIy/+y07pxuHlmUaClhPfD3d2t9hSBN509UyBgBwkpc/m6p7vb+GOC9U7t1q9tjdC3Pdx48YhMC0d6J9lgzmGQ/HE0RABJ2evf1Ret+J/T6jcGCDGYAST76+Guh/sZ2RSVYKyyB6Iv8h389u1wf9JgCSp8XEzIDgJB9dH2t5vd0E9li4907kIAnuOp4PAiAY9ZC8etUKtSmHtULSgIzIAJyZuXN38fA3ItklfBEO3TDU/+g+cLKC0fBkqsbyIXlXnbv5puaf3Jvbf7I9SOjt/KGE8lWxCYAAiLn/kRkLmeOjXWFAQgREJgRg0EN3H/tPH2m0gLD4dMgz3UB11H3squZo7dcBwMLZNARmYIj5D7T6CHf9k+Vidn6Uw7LaU+LCf/EoLvxNVvhWOkd8icAeF7dqjB2sMbFQXxtlHnfjExTMjGCnkhQyVaERsmaykzb7TMrXn3HvGKGQ1a5ihAU6TAwaFDACpNNJrjEKWSwZENJpmyxTFT1IZNmh2IQRehsSyJwlY2cABA1ucKoL1ERxw4UP3GFGyM/QF6xyI+SiZj2AqzWB7iFg7zFmZUoAAVh7yk1bKC2104tY5WTDRoGCJGdIMQMX6PcSILLDhHs5chOm2mfNjmb18RzEHDFwTrRSMxJDFd5oRW+YYfM6xkbhhKDyJOeWPUuZjBcAMDJmFStL3l5ySsrVovCI6jirhFz4RIn3RmcC3bgblmudSlRaYrw0uxzPBVEqunlLNmHMpS1uDIaFtDR77YGuPCKc839eJO4tMm9qdrTABAGAgYBzLfnsP5B5L/XoEdYlNL9BcXfcO8tOuLzIgNqT7KUCI8yT5PNy9nuskrHaVSLQfN1vXU+CSgmBYCkpPYFAsNXh6LKUe29fXyCD3JsaYyi4j2WhZouMELOk3MuePsLG93lxpx1vzhscl2oelohENxKF75WIHVesWSIwrSwh4woZtarqSnDhdALkpxvcygMD0saNEIuf+s4SGKxkjW+loWHJDJDXe+XwGmnlrt/8XSsnwSoekOHCsY/s2eFlN9l6zwNB9UVXq0SletkXhNRdBmzX0iVZs263IcYrYys/gi3kgN3MT8bsgAeXuMy8pS4s6z3vpY26Zf1AZGRYLonNe+1Nr+v0M+ZnhgqicGTI7QGCpg0cIKNk/FGpxhlucXVl4/EfO6klK+yNgHC2LwoagIg5P6gFuM4V5ip2lwzVu+kMnFpSPtPzh56meEFiwoy87gNqVJemAtoLtz/v/abfdJ+mRtAFZQjN+WxaOOUEq8MBfPBx/bHWsPaGiXKDtFwcB+r1JHxGKc/FOzbI4HLrDfbiow+XXrXYHQQqDJo5SzaNijTgJqOBvVMi5Wc1r7g6M8bsfMzIpz0tdWFA9h6MK1iWWwLTqYRlGQTiCUuQebDWzKAZkdkhg5m9TVRmQmR7Pm0GfTYa4ggFz1w+crQNzEQIDDqrT8wAjDoz/KipKeJb191kVNVFhgDAmvXi1FVfZCAR2tc19nQ40Nnd6K6JoLM0eG6m7vgBRRKOrrcXX5WMFshaAzt65IphDC9QXw+P3bZrDrcbptfvmr9z+evmg2eaLVxHQGpUFZE0MyBq7cxe+Z9r+s6PNX/vjdvnvoi+9m7MMgAAdGLgs//n8IE/qGlQGques2h5RIoy514QhmvN2uHHf+qPXh203/mOefMv53v/KBwzGRhAJ5/+6v1L9WciVq3pcVWgGKHXCEQGBiKA5LDV+I+mr14cOPTO0Ztf9nY1mgzAiYGf/OS+L/Dl7O/2miSnTbBmnxBQQXp+Bt+FhyP/+4mOf3b33p2aV0IMAJC6+NnFJwutqZ9MvxMnLCcn3Gv9Hy99ZgIGdCL9b8zZvxk69Tb99bnh6ToGdBJPL5y/lWg/ef9ch2oNGiicYesf4uc9XVLOzwVxoXojMaOq/W7DpT/9vOvtExf/fOLeWQBgZ/HpF19xGPd1XzFbDtQ/m4+1mi58QgZg7TAwxToPWtR58oXu2lBdV5QRmTKjP/+f9D+oa/9v3gn957+Y0GJ3gmdS8RB1vxCiutbuo30Y2h8BBEDCW3/+ifNH79Jbf3jyyb/6dNEprzq68zzBsmoBbrh9QEoROFr5IrWWEYwFIz4y3ZbrwoNffRk/0/1rX/vZ5Me3f3Wm36+qZh5kU7UZXEactdeHEoomtRmYtdaM0Qa/GQ76IhFlBkgj2Tx975Ob9UdOT1Bt/+vq5hfqhRaF6Nbj3bV5rOackAGBDFNpjagsUzGTQaAdDaA5PfTFn5u/+02MaudYLHnpb9OxppDc94K1zFIzoOkjj3GVtWYEXrr3i6v2q99uMskOvxXiW6PBUIwAQCvQqwyUGs9qiO/gMB83cbFr23aQlMmOOyrKoEwLNSwO/efzradf7xomNKym79V8emH+B4cUSSK4Dqb8aqU2dCkFFCIqRQgApDQkfv7x49bXTtX5EJFCR0jd+cnkb0cZgQBWq9EYu3cacMM2iKyBtc1AgMyMyMwASIRAqfEHc2+8eSAyzEAQPK6WLt562RaKKxkcXd6ywSwbKxIRgmZ2QyxA1ogMzpPB0Im36ixkAqCm4IJ+Mmhny6nSogAAYDdy0NowEVmjUsDaZoU2nj31el8g6/o6vxcd9aUN0GKHglWrxaTQ0cycYYXMjqORwDoWb+mO+5C1BkAMnW25U+97Rr/B2DQx0vPtIOOmQwjQjOxoBxjYQQCtmRn8jWfMnqjO7hWGe53xZpM2XpxCcYN7fmrBq0k5DiOwBgRtOwyIrG0Ac39nXdhH2eDLaArHTOsZCh3GBvnjd/VqKSIg+GpCSpthP5DyB1gBWzVBhZGADT4NAMyaGdHq7zMNzCrH7eSC8U6yQNzjuXEhEZ0ZCigwayI+RCMQsgywwiEfAraxyk89MkKwC1ROv6N0icWosvOjoscCTWF96E86wxA+0o7taBz4B80tJpomMmvU3hQu+LMuV8JRQan7vOdHkdZAxx80doSw8e2jBxU0nTkQCGhlAAOwRmYATcDoW6a9UPWzo0Ch/oMMENkHoMP9TABGT0+BLg4AuqSrjku+WsoGVy8Yi8FWTdGYOjq0Q4HfImT0vcQIXF+P2dXCvOdkLmBFBinMAAMyMJNL0oAIqDOKMM/dS8UMYgLB6nZIAMjsBp5uHx5Aa+XVUBUpZCDQiMDIWq11nqiK3CCCJy/rsvAQoSt/mSPlYSpOoDUDC92TYCV9EwIyEGGObQY8hVQGndVYJQJEJHRjJ16DmM6opqIfMhCC9jRo3Xfv0f8DI2v3TsMs+6p+9oMQC63CMb58eEl5znpXjoMgr8rBrr9E99SxRvGE6xCZWi6EIzUZwbP9EhYXzVfjOlyLA5FkFkuINgXlnCZcXzcHpTADXmheklzc/ZY7CsiYL4nuRSEc3rILpprYR7FYPD5fEUUk8OhZ2T1wXCBwtj62Nd7TTxef9S0uCkFxbwt64RaTz1STTXKxkgSWp8okEAi2OQowVvlhvFv8AVfSZyNUQDllt8ybVXhdGaueEQtLcDmU5QlxdwxKckWHzbHM6V7crdJCYoJb8O7X/0iEVEwggJ2l1FtF11ul/Dzy7ovbK8mbII2cLTVCwfojUpRQTLDJaSoJRwUC8YTiDeSdVzfEEwoE4gmrkSaFS8yLC8QTCgQC8YSVIMLaXdoiLHnVLg+kUDyhQCCecGf5QtypXg/2Kg+npLVihJs/5dvTYcdnfEVOsEDCUYFAPOFe7jOv7m33kAdk8eZihDtYQIOzh1SKoHtfn0LCUYFAPOEOFBTfKa6H93jcJgXSHWKELNHWylE4XHuBUZIpgYSjAoGEo3t8IJzzInXF7o93e/iwkyckduH8vxhhVdZtBeIJq2W2l4v0Q7DYEQoEkhMKBGKEWyZFuDOyhVzqx8ubJ64msEAg4Wj1bfQLxAjF/hgAiKVNKKMKYoSwfUPiXMAOvOwTEzMUiBE+h2zVlVUW+xOIEa5iI5u0DQ2ADKiRQYPKceOz6wO1KxoJGpNDjx4mKNx9KGoBrZOIn4Xoc1uzddy1RrijjgY+p8+QkZk9NWCvJIrsfgMQmFnPXPzoswUj9gr11xHj9r5UFNLfnfr+xRNW8CNhUKwBGFCzAs2U69IjMAOnRi8s/HZc3U19SLUKtASlAjHCitZfEMBJTmJtAIDBSYxwQ9BAzxkiMDPohbEn8R/t5/fPXe0/ZSJLfVQY/QFAJmYqsTrPAMyAwPbAf/j39xY0sE4N/6t/cS9JhqEMZRiKWDuAzvRUuLnBhN6mxGJGAxFKGCgQT7hKcrfus66xgMFCP/16KG6YiAxsP0pOP5gdnQFERL3/aNjU6MzPsC9oOA2RdCIVUNnOhUCMUFABq9WAwPaNLyMHWoO2BkOZfid1+9zH9wmAFf7+f99taeDEQpqZKeTnVFKLXxOIEa6yVMQbnVBFBHteU0DP3771Wq8xfO924HtB0ulMX+fbs4gAqHtaLCTWbDXGEQhBOzYLLYRAjLBc22VABAawU4tjT8KNrTw1OtvYjmM3L9e9FXCYsaXVe7qamYAcRjIUIjOw1owbnlwTmxUjFKy0CdYIicGLn50//b1aNQF1jRFYWGxu9+mkrSylgTHfDiSC1Eit1oxEAAigtZK6mEDIf9f3Zc5bXd59IQByanLo1r3Jua6+Fv/CeCYctDLjj+M1RiZlmdGp20OzAMik+09ETCSy/I6DyKmkY1jA6DrSdTo4cYNihIIS64LaWRq9ffncUM+pV/ub/NOLjknO4sDdo4oXp8OR+NSnnzxEACb8nQ6TFKpw1GKbnZkFCgRIK0BmFOMSiBGW8DmrWgZnXRdrJLRnH1z7YsLX+0p/X0etH30Nvnk9e/PqvebF5J1z8X3xGuydQWZA6K/zKwKK1SYnJqP4cLY57iNmXNewqlipGKEEqIU0MfkNskx6ceTRnds3gsdfPtEW0MQQbI2P3Jl+uFSXenThzpNTRyKRNreGigyEyBrDdaHpc0P0+VRvs4Wy3ysQI9wsNAGAnhu49sWFSOfv9Xc3xCwiQPA3d9z+s0DfC2/cPP+zlqPH9/sgW5Nxh7WZfQ1HP/+XZCaOnmn3SjLi5gRihBv1kgiMqFPTg7fujY9H+k+e7qpVoAEBwIweSXxNh4/V10Ye953tqzVyvk4DoGYgqnuRrKQRPHa4zh1ZExsU7Eoj5OUuhCuWP+VTtMJyaMHPRWAAziyN3/zik6FDp17a30TKyX6XrOMH02Aa1PodhyyT0BuAQ3aX61Fx5PTxP2YA01LeiqFYoUA84Zq2jqUcYmb6yY2vJtS+V472dcb9zAVKhD6fG3UCgmYEQEbNyt2kZ2RENMjr3ov9CXatETIUza1wsTY8l+MPuYiCYvmQjMvSZGeSE49vXvoyePb1051+jYwIGoDcbSXtri1pJu/luTPaiG4YCwigvblvzI9vLzNIFge5J6RTubCnLJ5wczlgIVkoEwAwEDiPz390Odz3Tw731QSURiwk1oZsawNdqyv8EoBndZjb8kWhXBPseiPk4oyQCxbc1+VKVvtjnB+OyZsYA7CeGr5+d2iqft/JF3trXQLDEhQV6DUxcHmemrPCLAVGfoR7uS2KN9wjEx3rG9IXT/hsRkl0GbPt1O2P/nr42Euv9NcT2QwKV5MrwtVKRWJYAjHCjQT0WCjtQkuPrn86bZz8zpGetngAtJflrfCrWBzKIpfybShbTIJdbIRYylvlsi0sZz4Gi2iZtLbR8naWtL00M3z38kfRF1491u5jZCCH0CVq4lKvCrPrhli65LIWBTCy+My90FTGteYfxROuC/bilGr1uaTZztjNDy+E2/9RX2886lMAAKCEnkcg4eiKHAwr42YRAQH11NMH0Tq/VuDMDN8ZmBwK9Jw42Vn77ATP7eevo/24qsPzfoL4QmlRVDn04Fe3us6wrdMLty/8YrLv2In+RsOHORYojbguLWmBaG/tcSPkyurjMCMAa9BI+sFVX73SSyM3z48nag8ePdRb77MLfk+xDW5qAIZXKsTk0kKWYPf5nCKskJ4CAwO7TJi7xAg3N+jC6x012/iPY516eO+t7sXpgfsXPwwfeO1UT1RRbkgUGJBKbjmtKLEUlozW+S6FmHv7t7OxvOu0xCnkNU42L8+BJBwtaT6pqcHxiHnp8/NG3e8c3N9UEzE3cU1sKiplDYTL+x+CLSTtYinMAG/4EuK8l8EtcLUIAEuDc6n7zsidhe6jr/e3ACNoV88MgVd0+XB9NofrezlJ8AGWG+oK1svyzFs8nlRiMnjFHzB2TQbLa4Z+5b8Mr54FwAA0e5/VX5itL/zBsRafzyH0uvMb+LQYANfjzZYbpF7KRC2XIZ/BGzGVUumWFjFXjl2UvDVxoyTupS7svVGY4YL92gqOWTIjFKxPTF29Nx/pOfXSyaZAzkILFHfXURXdnPAZY/KjR22HDhKTNzculdatbKkjeBvZldaC9Xa5d344WsI14zME3zFfnoTChhwWTVsXSz7yOn56MeUSQ2p6wXfo9Mm+qE6Z7o9A5AKnhevkqOGS9ykWbmQt+2vpa583LMTrrPJXswTPBHmCklsBvf64z9ilUUTpeigXdcI3dCsiMuaY7aH/n771aOTLv4ofefn4Pt/yzaYtvZyDP2r+1fsL3z6qxUS2A7rE+uga1+cGDymvr19v7IqGZuHubi5TAgRXmjrv8XIbRLjB1o+3AYjeMqCuOdH+9MF1nRybmHOQ2X2im+gk4YbjGLXfHrl9MWa1BjXml54Ela8BADAhudswuPYnRxv9zBkAUYGiYmPGPeAJGdxUSWNBsFYYiLtd9GWpGa/DTJiZEJgxw5BxWJOvKX7om/P3n9b7KBsBb4cxOIBW3+//8lcfzP5OFyPYpKQos2UegB1GACrtrrCsoqujQaOjHXbN8RlOx9gZfjB7X6x65Dhb6GBWd//LEuWvs8IOARa4xNxXGNZyYljMljE+NPt/+72XHCBlBaPxYJs/ZmaV590GxXIujRU/dnkcg+vw/5i7YxAw3PGyvvxF6OwRBCIxwa07e+T8+MJaaQZu1sWiBlZXUn/5QCMwFRKkFJcm+DkbIa/4j2cEz5y9UNJzv/lfZojXQ0uxIcVi17y0jf+zvyXuZwRmamxUhNorpfAy78vrfWdr/AUuHlZjAgQKHoksXvhE19UF2CXFEEPcAoVqBsSvf0yVN0L33qdp+8qT3PQTFkrprbi9n5dcLK/WK8PV7xcAzURD/+LnN9KVs74SP6b/rf/j4edL/7Jw68L7/rPfPOQgsZulCird5tIa+NqTteaOyzFCpl/+m3/6PbuwlL56DGTsFBNcs4+AOTkk5vkPLhtYQj8iWxPGleUsXv9eFDKoOzO9jx0NSLkxQFylWcDLrg5ekZ6v8iEwApSIktlbztDJucHZ8f2Hc18QQMU3wxng5Kmt+yXjxul3YY9tUXgL56zZorXsGgs39tATlV//1aABtJn4NwFd6FnXyABXnVwrqghhKbrG1Vr9DKCd5KwzO43AmpRwsm3NgVIMGjTQ6p8obkK/2ftLWmnQoLGgZs8rfhTuuuoosjvbUPNH0V/aa43EF7/fjQep/I0ztkeavY1GWNhbcmavzTZ1Hu8F8jyhzI9uRUSKGxhq2XiUh4gFjH2w1ok0dsp2/Dr+nGZEgPg/abs3o7gggixFh7+OeBSLLIvdbmF6muJ//084P5yTn9/cGiNc0RRm7czc//HXXd94N+wgUtGYkGAL3OEW2CEDAmHJk8fL/32XrTIRayYg49T/PUVFpztLKZFzXstzOH7GYJnXikfAgf8p+n9+yXqOBKAMmdT198YOfPd4jPKrv2KBW/OwVxFp3fzTxhL/ufbkyHMzQly+zszrWzVgYEC75be37pU9+PcNv284RS4U8Rk5wap9whLtSV6jmusW7eype598ue/smRYHC8IXSQu3U5Oy/N49uy0JXEFBW8o/GjsjCMV13VrsVl0cjaDBDSSQsrQvXET+6RVTSwwr4FqxASW0sxSBbGO+OD3fsLg8PuO7nOsquf1Al13jwX+45n/tByEHc8+I84NT0jassNJdKaMo9wFjNjTjvcjA7V0mBIhA7mAlFXAvebsOCJqJ3CO+MSNkIkDC5yJ44b4IWvrso3t1r5yMi52AUB7uvPAdNGZV3pHdievCQ6yB2XbYUgjANmvHsjZ0pT2XsYVcLyX3y5OfnTPP/rBdwk8xwufiBlZPBxHYIQUADgEBsGaNhK4EoOv6gBAgOXTj/rcOa0JYenjn6WsvIT0jvsBlCjDFOxXbYoLLp80DRyOt+1v8lC+lkpzSrU4IsVT3bvsaAsbzfQS83iUm7UyMLxjNgdTIlBFtqglqRJ3Pe5GBUTuT5+8vLDFrQmfq7qWOs+ur6/Myiqwc28FG96E2zzPH7P4DEaxDXa01fpVjItaereJ6XoqUUStboCl7cR/X9euM3cFKhzpz/Wc3Ir/XPfjrc3D0d073KHBy4zHsCnDqpSc/q/lOIzMwot+wHeDdtuLGwNiuLYOX3cviDve0ZRs7R4qzBLuOS+0CoCl5d6rZh2NPHiRPh+ITQ9Ha9MSSao0U6PyxPTEw3nygdvZ2praVyFnM8OYcM8L2Mn+yx9yhtUHA4API7vhnE2DPOT9rv5ulqS85YUXHZbJxqKtwhKlb6pt1sx989fi7v9c48cXMEExfTdRaps7RyrDKDA+HmpqCDz5IHwjU6UzKZtroRYDb3QAobAXq9GyaNRCw8vl84NZ3iTdBdypmuLuo8I1d846CzTU6EGvv6QrR/sz40N0LLSfvjVnsoHZMw2ZVF5yY7u70QWIgFAs4KdsydpewDeu5v/oqYyMw1u8/c9BPuVEgsSnxhNsZkWKpiWZEBCDkTGIRG2OKyc/zg1e/OnVwbManNbBjmLa2lBqfam/A1OxEIB7ILFFTBDfhjtzOB27zfYkAAHrxkw9aLBM0jE4bZq/JgG61hlE69KLKtBNcRWZ2OD5592HL/HTD/M14JOzHdDqkbABUprZBEafGx7t9enZ0NG5RZsF/qHG3rOJhbi6m95/3REE7Ny/dSMSjDjIjMq6PRFggnrAyaSGuYMxxCyUEVsfghcWZRF/f0ntpG9paIzZH/c21DiIQagaiKIaCyWT67pXRzsT8yK3M6WZa5030HIuo2VUXbwA9vO9oDYBtTH6V+JZtTw7cmzfbu9rC6I6tbYDGXyBGWJlKLrK3qcQIgePzH1zkd77R+/nPrrX/YXM3tR0cw772AiELnu+emR8Zv/J1JjVoD9xsOdCIm6hTMmyn5BYXDfwi6uSSHxzb33pxMpFavP7J3w0GX/7ma10WrkurSaxvB5Yydv3saAGTvxE+Ef0+d7ZErK7JcH+jiXGrDeKF5U9t9c789NJP2l88Pv4fuWbfC82hXXUqGUGDEQz6AeyFh9wQnLrxwcAPaujp9SD3+rT0CcUTPqcgtWBMxOzsBADgmgPuDWPV1S3zKVb7XP3w5LFXas49mI+9eCZmrOEbeKXz4EJ3uMYyUpnSicvJanJjQ8zMi/edMGn7+nB9X2Tq6sPAd46kf/zlzVCHT0qke1iodyd7wmVTbRoYkb3dCMaVC5lG+HhHiqNB6vwtbcWCxq5bMNV053/UhGQ0H379ZO2jJwcP7atNvoCXH7wux1o84XN3h64fodwK2MrZEQQGFYoCAHCkyVMZoE2qCGzh/bjmS3HCx8NqZniwrX9/q7k4Mj4xGLLHBx6HErZClF1CMcKdNY+HJTVu2e0qanAXC3G3vS/d8c8P+R598ev2vrjC9PSTWUuhQxE7rZWcVDHCHVA4xRL/Ccs5aIgwu4WOWPYQF2952REL1x9QmaFQxKfnHv5t6tUY0ZmOjqAm099Rg2KFYoS7YRodAVm7Up/0zL9TYmQVV+Mkxq1Z0sqTpGKWpApRO1jTOzt+sb0nEG7uPP5KI8wvZoIBFLHQXRbV8EbOjgF7pR/DAKhwF39siKw1oI4cGhydvtNSd+zplc6Qde/6dO83Y9KhEE+4Czwju+QzboGDsIggf30/jVeln9kOxVMGVKwBgK2GwxMPPu+KnXYGfvapfy4ZDUgzXoxwx08dMDAC5bXQ3ALNekQFuSjLrORi+gYoa7wKMJk1GQtRsdlnP733tOaITr0/6jtw5qU+H+dFqQS7yFUgVFM4WgzahecVSUV+mOwKE4KKHvjh9OH64OFwz6xq7OiqNcT+xBPuHD2rZ1dCsmraa3M18ToYKbdgXRnXUkag0DvEiMDga/wWoIbW1teBHYdQMkIxQsG2QLkO3FXcAHangoBISzIoRrjLeLDWoWL0LBX7CqVf+Ozx00J3iZin6GJAcOmLSYtkthjhbimWrtSgwh2xP4gb+TPI4I36ZHkOGRlXWLIMsO0x7W5BFXFhCsQIBc/QEcmy3RAVhNYyLCPh6C5xC1i+tA4+h7dRUoVr2TqjWKEY4V6L45B3bLzH+aZ8nvwtO1KAEqfuvUa9hKOwI6XUEVcrsQrEE+6uBv7GHeVzXkHM81Tm5L6xWKJG9F/ECKWWWFFy2JUD46vqQJWiHmWxQ5DqqEAgEE9YLS1C8XZihNIcfw6/iosFteXjkXBU8Hy4K6UuKp5QsH0BJ5cyQlGDESMUSMVXIEZYhWeUYR0LH7ijmI0FkhMKBOIJBRX27uubcBU/KJ5QIBBUkyfkPe4BcKP7/+IGxQifp+Yb7/lTiNIhlHBUIBCIJwSp0AjEEwqeI9uMQIxQIBBIOAo7XuF6C2NRKcyIEe5Y4UXJCQUSjgoEAjHCrSlfsESAggqcotwqKIsnFAjEE0rOJKjaih6vP7YSTygQiCfcua5PckRBud6Q13GIxBMKBCB9wh3iFhmE3ExQ2W2f9VFV0i7tSaCEn4Id3KXYkCy0hKMCgYSjG950xa2+xYTvWlABfcLVxLR2fU6I8FxVdAWCdY3eb4iyWcJRgUDC0edYxBJXJ9gOLUoxwk1OHImBCso7QuvWrZdwVCDYYmpAMUKBQHLCnSz+JzGn4PkXHSQnLHhoMjEjgMr1ulhyQoFgl7SzjWp3f3n+KHGDgi2gykPxhAIBSGFmNxaThQFbILOj22p3LIOigkrX+HCv7hNu68SMQCDh6HYPM4grFDyHwdHqM0JejV2fAaVPKKh0MCXhaBk5tUBQFgf3hvpehswUFVxf3pelOCooX8yLeL20RTK2loeWiowAKsXnm1nMiCfc0IhRdnCUNaMwzAjKdYQEvP8fHwAEQjHCDT8+TSjuUFD+NKTz8ukAIyjxhOsYsOVsBqg1IiGnUgDMUpwRlJEQIgD5gsDrLI+KJ8wWaZgRgAMH4wjCeSgoj6QaAdGty+B6iTylUw8ADpBmTN42DxksbQpBpc4YihGuxwpdUh4NqAGRQLvPTaywxEMS2rp1N+tRNuthUy0KYi2cFwIQfcLnonPvBu/MXLyRKXiGYI73JXliIAPclWgUYkHQJc5wC5j9qmu1ntd/isQIix6eQjlYAvGEz+/uxlxRVByhoBL6YWKE6yezACjgexIDlGC0QtMgKIUZgQCkOioQCKRZv474SeLPDTw7XPVxymMEKczsMNVfSQkFEo4KBGKEe2CyViCQcHTrYicxQYF4QoFAUAWeUIh+BeIJBQLB8/WE/Fx9jtTQYSu7OsKItdONkJ+7HcoR2erGKhY8ZYnvJRwVCMQTig+CKq1wyactnlAgEE8oblBWACQlFE8oEIgnlPUJqZnulQUtMULBDtc52Zv1pufbz5ZwVCCQnFDiJ4HkhAKB3F7iCQUC8YRVwxwllzlsevoe9xxfAe6M0VcJRwW7YydGKA83PzSDwiqzm8v3mP8PxuLNCVz2hOXpCu/o+k6TYBN9bM77wULhuAKDZNHwACnMCAQghRmpxezVzSVeY1YGi+SyJWsUTyiQ20w8oWCP1gwQALOJX16MtuhfvO+ymKp4QsFz8opifBXxhFzqWUqYX4X5IAMyPitPrJZVi+00Qi7xDGVNvtpLM1zQf+CcYa4dc7I4RglHBUImKYUZQRUt8xb6THF/ZU7MsJv+YYlEUML8avNzXDSwVlB7KTlhxQVF1AqYYtWNOEk4KhDr2BmecPn1h8u4zuXBV2PWVzAYyshYcAqyBwQ5G4dypTwhV1/TwygVcTKjtIAEm8pr5Kxs3giRgbnwiTIWBvpSdd67Rc4SHysWlVu8rzAiMgMDgWZEBkQA0G6m6LlJLLuvzNIndGNSbxKJXf/I2UhV6l9V1WRY3p13SOVKeJytxnhBE26FDVVNFmSseHjLV8MYGBFkLrDq400j+/lrDegFoAgIWop7UJnqKHvpNTMDMAN6hscAzKzdOV2WNm01U1sQsHtiNBf0sliORaU8ITEAITvsWiIiAjACayRmBkYAh0nqpNUQi/LyfgSCZo3KvYgBGNhhAmYkYAYCQnaj03J5Grg6A1Ijv5iSmRtQLUEfAiAhMgIzkDM+l4jHTXQzRcEetMBlJ724PYHsll0AARIz486BEBMRABI43l9YGkhHayPZboWckjIKM5yefvh57HUryJq1trVGZSDppcEHw33HaixS0tiv7s0lnRq7e8Ouacwgg1e8U8pApoVr4439fRa6PFBSN9iEEWZ3MRcGPn9Q2xzzAdnzQ/eujALUvLi/ZWisIZy4OPJSD2bH6SUgrZ6+H7qfuUYAhtl7N580NJ4bfcTAmhEgUHewvzFisK99/sro/P641M7L84TM9tClrxLH+2ssJzNy78ntL8dNjAed0Xuz73aOX78a9bUYzHLJVVvsiu5EMYN2UgOfPzLOdv7m6ldDqZqwX7G2YoOD3Z0dwcC+pYePHZ8VNKRHuEkjdJ+as3Ttk/jrJ5sRUiMf/DzY9sOGGsuZf/g3S82ZHjN04+LsbwdZIo3qtUZOD9+5UfedfdHvHjj1n568+WJfUCfGH177LPbyj/qiwUOx8/dCcMhwbVBOySY8IQNT4uGDqeMvtgQzieEPPn744tHjHVGVup+4vZDkcIBT7ydO+ELydKsk/eMVRRrmpRvXVc/RGPbWx88t7Dt7MqxTozcyk7fS9eqw0RCbGrmR6rRI5qo2mRMCg8aZL0daelsthpmb/2Hm4Le/ETY1Y3e056MRpbl18fOxr/0HlNxz1cMfk5uVQgAAnZn94v4rxwOgMxSNBimTTgE1nG09/P8Z/llNWw1C38J/Gnkr6JfzsUlPyAw6/fRC+lSTRZwZvPW45nB3rQGMhoobj7XBSsXaZr6M7UNQ8ryqNBydefR4vrXFUA6QYRADAijD6MGXPnt0d8gXsera1cTXZi8wiRHC5iZm9NzAtURXrdZO8vHtRP3huqyFxtp7AoAY6Ilcu5u0tZbZiGrhDkVEL8NDBIDJ+9NGfZy8uSmt3bJNpO2lfYuPHs0TBeP1fGXAq5xvcoSmeg8XASA4MxNLVtzPbCfufI2N7VEEJHbAMA+/0aQAfY3RyeHJJDhajLA6TXfqsWqtDxIgMLLDzISACn37u9XgzVmHVbCz7umElmB0k+EoMsDcrA7W+BGczOQohGp8mJ1XqmMGQDMaTM/NRuVp7bG6y7M6hehu0rDmuTFfY1DZbp+ekIAZkTXFa9TsaFIjmXXBBxM2yZD/ZsNR1IsJKxSxkJEzaVQG5eZ17YxmQPIFDCep5WlVZ3sCwJmf9deidgtzyjAImQFA20gGZzRopiCNTKUceVybM0IGgExGmQga2cmk2Z3iBkREQAIADZYFdtpBb89Cnlo1pIXsMn8xAIDSaa0MAkBk7TAgIgEAouM4VlgBAAYCVPk9myqZVzY8Wldg21EMZPntdNIp7kUwGwawluncqjVbZMfRlF1f0rnTwbOzmWiDHwDQ8JkGoQSjm/KEjMyM4KSSDoERauvIzC+mNKK7WIiKEBABEYE1s6xS7Amb2lAwyuxkGJy0DcgagQFBawYAjc6TIbu+K4yE7uQ20uYPCD//uJuf024kAQOD32cnM4yo/L2HafT2lPdaNEw9mc0wcDqNVtDIE41ISLqHzHCF3bifLyJmGU2QAlGdsDUzul/2FsATIxcf+Nu7Q4TESdtnKdcGcRVLlHOzVp8QIxE7mdHAbOw7ERv59GEy4zCzdhIPr4wlHLAX5iFU40Pxg9UJZdY241xGawBk7e31spMZuvbpk7a+1hAi6NnFmpifxMg2mxMi1cTN1HyGWKu2k6/e+DKOXU0x5SwO308FfSbozPhssKbWh8gkUgR7pjrD6yqMIoLDWNN0e2Q+gwyGvbCYYsOyIDP16OPPBju+fbrGIs4sDMx0NSBWdNGtenhHkYGppqmRxhbqCKF2//fML26o/d1NlpMeuNrXEQ9oTg7ONreFDNC0O02QhT91I2ccl2tMIMTaaHp6MQSZucHrI/MTQ7GQkxi69uHNjjd+u9NPwImpwcWXm+V+3nSzHoDCnS9N3O/pUEAYe7359JOnF+yAih3rPtXV7GPQi48WXzxoIiBoiUih+hiegOsPtI2MTwaN6d98fvH24i8uRZV20Go8ffBAR1Ax8NLUtDrWKk9r0+EoglJNL51/PNAXthB8nQ19ly+nJpIQUHWH6gIOw9zIhO9kD+GO5d5Zu3ki13OZ4zWITrDlMD+qb7TA5sAJ1JxmhkjrC6c7akiBZnv0UaClL86Ia6kz4d4Yq90aegsECB97dO1e5z4LgR2z6a1X0prB8FumoYEyA7e5fX8TLRMn32kyQrhpKxWszm/BjMCMKvyi/oKO+ePvvpNEcqca0TBNkwgYneSdS/uP1fs15hijBRtv1vvqTixOf2TvjyMw+vwFiTnNPLr4pP9QowUgXcLqzR59PemZpfeP7Y/UFH5DMwBwavjmo+jxY36PBF8OySb2CREAlO94zZ9fqQlFTAZmzQ4zKgREdkYv38LTp3yuO2EUVYoqikVdvQlkRLPR4C8/hpomnyZ2QFFeQNuevfc5HT7axS4XGFZXulwJqP/BW6RWVm3NeDJmWG6vlRSBw0SpR7cHel7vDblVVPSW63H3hfTCCrB5QQgNgGDEosHJoc4wEhIhUq5rP/P5o/qTpxstdE8GVlOLAitJ9ISIkUPRK0FXkAkAgdjjOA+27ztoKgR0ubdwly3ncOUUZKuvLsq5hiKi1WAEbqaREZCYXbptRGbNKt7Z08oMiLoMTkzkqnWImF1QYoczSQoYeXErBAbgtK1NgxCzRJS4A4/zWiEyi8xiWUaY3acgYCed4ohBOcNkRGBmO6EtywBEAO2uxlVoeBR3h/VVwggxq3bljQpqd5zQfcKe7g7mR7dxdx1m6dOX6wndeMgbJGX0hAnd8X6XlxSZkBkQUJcT9VevERYp9XqPgTBf9kfQXJ2icYI8SLuGx0CYjxvJDSJd6SAEZG87VbC5nDA7TkjZkW7GArtEXVh4lqYbVNNkG7r2hnkipuKMBIHd8CknWlhlc3+4nqxovXLZ3r2GxTQjOrfXuRvqeDs6Pd397ft8gSt3HPLnQqpf5ctl7/aIUwKhrV8AX30gTZ5+GfePsfwU6yIzREYGBAL0pHy33T7X41q4dA2Gly8FYH4SSOY61n+sGJgBIcfry0VVieyQDOvKTstgtXrCopgTPZsrIg7ZXjPk9f4hXml7BcJC2UOTI6fdYne/N5hWcMV7KunwsCp9IRftZGKljBB38Y3EukDBlLPXBq9SSpLQadMFmtLHIivlW0XWl4upKuH8jdwpXfGQMescizJu3HlpHgMAa/TqucjuYA/nB/oZhJS2PBPMuUFcNSXEvagrjiVdH2NBcFUc+mwqwDKWRRXuZlPhM8WSV8DOqrIwgkbljha4M+acizrdN+M1WRgBgFi6LJVKz/B5cIM//9qfd80DErAGpPKSG2OvHBOV7RuvTHBZhrcFWzAt4/mt8jlfjD3SwXIyYCpvfDE7g46FRd6iYEEsUlAWNKPjaFaEtsNESlH5RojrDjJwB/b7kJkf/CZwqj2mgYC1GyoUhggMLi8A8la/iT1eJcQqKn6WUE7lghLVyOXzwy8f7/r0g8nYkbOHQqqMjM3YQea3+cIl64nzNR31Ea10zhY0uASNDAgaE0uWX5FrheIHd3Jq+HzNndfReWAA0Mnxh48nBswHl24m62LNtS0RrkizfjdfXIhIxNrx+PoVEOtcSx6Zncnb9R0hE5hJ2vSC8qPR1Nh0zR/Wj178Sf+PDoem52/5I9uRE+5oH8IAwA7PfGUHRma4u9+cuLkUP9hjmV6vZenOlS/rDr3abpAuaLoIJdQeix+3/JPLk8k5S9DS16KuDp06fdA3fnsqU07/2dg7n0GGJ/9mtuH2UPrFb0Uf/3y0491InUIgACcx8NH7F6Inwr46n5J9LEEljNE2wr40BeqamxXVhmbL4gM1dntOzrmA1KD09Ij9SujJ6F8f7v7dJ3fv1bwaZGTg5PXzlx7PRuHvJr7TbGZJ5HAN9sSy3ivKQE75jw43eQjKDqeK++MMRXu7nB/SIyM1F7DuD9TARJynZ1O6HBsxdgNfDK5njYkIAIyat/df/4tfN71x9MFfLd49DYwaZge+uMB1D3qOfZmpP9ZmEgDwM4Lrsj5NcbLb/OgYoEIDJex+9LnpGM4HoYU2CQwUpuHF4OXZ4+GHi2p+MWKWc/0ae4cpWgNyy9kGq6GxvrsrGOkcBmRmnXnw4eXE9yavHPl76Xv/Zfa7ceV2ECUiFayotwCudQMzsc6eGqt+5saHD2uOfX/m9n+yj549Uc97qVlfPPSyAV11YGaMtASVPxSqrTXNkMkMwAv3zl8xXjxz36g78A11+Uvfi50myQLcHu7pbaZEwwyAmaW7U4ea3La7O5aGwB63KrAGzI1/aGblbzg4F+g4fmLMHrf7upt95UxlGbtYVL1wwBW1AwBAJmpGpQjZYdYAztiHFxe+/YOWp0qb34g5N/7SjMStnDCjYA+21Z+R16/yLabU2N9c/2e1PmRiLyhlBo/KCpnBAVv7lLstQIhNja87pIxI9/fAMAjLSWEM2FuJvcpxRwMgob574Yr53ZcaAwRAwf3f9339q/kfNMpGhWAFcwdrJ7GkEVXOKgFAA2sCl1UgPfLe+B/3OACIBBqJ3NjV8IPHdFXdRsjZoSIAQNA6a4aIMD4I+77dYRIDA9e/kkrevf0t754TS9yjbvCZS0UrvuWt3pCpODW94IM55atRiaW0GYoYHp0cp0a++rOhF1uIAJE0o0cloDW6Q9yyReFSz2oE26NtB0THZqKmM680NlmgNQKw5tMt1wNhMT9BySOETnpp4ZcfdmU+CB7+xzUffvL45NtvNBEiMFN68NOfPTAuNh01HPQkNxCAGQmYsWq3KBDysiUuFy2w9uJ3RI+Ytj4QDAWIPf5wrA34tD9LnYLSZdizfvAZH/DKxNBT1rAXH1622o5OPvpFi27LPD3fGQgRI8DCkwu/uTwevtoUbQ5lxSAQKiSBY+yNO4zJ7zfICAZMIvKHLELlD1pKc10dZ5coAFmz1QVKCqOCVQ4SYSbF9W8e+/Qvft7zJ98Z+19vPGwKIGtID1/+u6+eJulmTS11acyV9VyniNVthB5bKlPnj/wdYeO/8nVFrPo39vX6qf6FA6qGkdAjivPWL4myohqCqlCUWnUeZMU3mZlJKV9tz/54S99SU1ub0ZBEDQxqYeD931waSkPqKaVsX9zPmC1AQJbOqHo3670aMgA11pPS/jcQCaLHjiJjLMqAiIx53jhGlSW2EL3TPR2Ncp6tEdczWMhuQ4I1I/qizfUUbJlvjYUCNbMmsNbOk8uPJicWEezZqfk7wRONpqvFQZxlyy4vK9wbhRkFiIiKtGtuxMhI7HYDWWvylIQ0Vh1VuwA2NPDhaCBlIFIwRAxAzMzJ0c8/eqX9yTQD8r4/vvyXBjZa3sgVV6TIvjdyQm/gyN0mxDzJGnkDgFwwScGMYoWC5a7Q1bRBN2vRGkghANsMbI9/9Ljl2FIIkAHix9NzlxJn6nyADIweaRiLJ/TsjQGogG+bNYBGBFDMzEWE0hKKClaCkFApUoTArLUDqG2HQdtTH3f/fv/XbhOf/G81/28LHUEfATBrnUYyy670GXuBlRYZC8hFc9I2QO7YO5J2nR9TrqMvrQmo3m2M3OQw5+eryOUlYgZCT/hbAyFrpPg7zT1hb/eNfLX937JqDC+aGvq8obcxiOU5wl1thAWD3pTfNclpd3nqwiuY+xHF2vbW9mF5Vpqna0fUmtGFQQigFAKqpt82fbm/aFDdbznkA2bUqbmv/6L7leOtllHeFqqx9+jasWj7UiBYz+YOgwbHBkTtONoAZiREh4HQMHyFU2mo/O74v06Pf/bBha/v/f2XWhVWe2FmuWblKoWvPL+4mKbEpYXOlBk1Axiho9EmK3rIbCGq7Y3V+ylwsKE9pBARuSDKQk86Qs88fjyOPH81FLFUdRdmSno8LKmcg6WlTQS7eZW7vJ04LxLVAAC+pt9zTCPc4pgGdLZqtLD2dxxTqaLMp0DY2hm6A53c3nhNHawhKGcnwJDPUiDmzAiAFEQNZAFoME1kDRR0x5KxdD2+6VT6ie490N9QR1wpkVCBoLr9qgbyBGS9XrzDavW/oFpaqPZW04HmIFdxdRQ3vu4kkWgVFUhx/ROmyACoCvZy3GI7ZTXhChlX0NU6AQQHHAawM4iA5QxCGtUjsCeQgswzq3u83DsilqKtcSs1pJlyjO552xQjFAgqYr2Mz1rdxxVyolwZQZg990C5IBYVd1gNBVLcpAxMXg03O2qMvHbUy95QCIG3Q77lDNyw5zavBXvRDLGMxJIBSkoyFYrU5zwgMRAygjtjU5Q4ihEKBJu1aJ1Vl13X6jcCaIdzDUJpUQgEmzQEXL6Hj4WC2FjMaMjAbv+CAYG9BR0q+M2baFeIEQoEUMg1uqGmF4Eue7F+jxkhlyTTF8g2xfq0FwpcoV49wuQs6btHsIIFf4+r3gh5PcyvgqqbId1QHMuFm6qr7ODnrN+MhizMcgeLJxQIttf7IiA3vRuOm248KloUAkFllbRXJ18oaOJz+BBzTtJQjFAgeA4GngYgErY1UaoWYOHsWJnzGs9uEHp/ghHchQvtzWJtep9JPKFAsDmeUgRiRAZd7n6AscdvR5T5tW2qSe/scvQGyia4lidF9CZqgLUmBGDUgAC6UJ5CjFAIDJ/PdC4/10eOWzE8zKt9CdldH9QetRhmXSPLALdAsH2elYAdj6OUy5sO2XOUhyxO8DluqVTHkITjMU6TO0fKiOgwuY5RCjMCQaVHaVZOzAAwILO9lAqbiMiaF5IBv4XAm1xZFSMUCDZDVmTPnrv9en/EALDnPrj1+im0gDYZBpA8UoGsOK2qYu9iZfDNztyDq1emNINmZ+nG+w+WdBHPtHhCgWBrodkZ+Gy+v72WHa2U5bPSSd789KhR1YquAskKN3yaNDKATg1ejp2uSw0MLp6OIzrptLP5IW7xhAIxw2fe4sUEMszkLAzfP9sfmb56brqxFrSjHd58cViMUCDYODLjc+HmZv/keLA2rNMpx/Ah4N7SouDK9fp4175ywbbXZJaR93LpQ8QIaM8shWqjtPCUWv06Cf5w0PBmukGqowLBdty1dsI2yE5N3piylJMwG+sjam+xrXHZ0xe4a6aFBTvw9OFa8RQDAqAR9Dk6M3TrNiXs0UvJfc0BJbyjAsF2NuvNulqcG3hwL700/mTuUuRYswW8aU0YY4/sn0g3RFDpc8cljyEiAqDV0F770ecN8X8+ev2SVXfgeC0TAm/yyJKMRgg27xCq1kyNaPeJ+ELw4A9fbcoYh4+2B0UaTSDYZpjdNW+nA+FIzfGkGY0Gy1rfMfbewB9s+ST9szrD4o33rryl2w5kxHAEADSHmgmAXa1e3EMcM7v5KIv97fZchp8ZgrspHGsADciMBNnVXglHBYJtAzGQx4CPeQa2PTW2hrDDVzsFVTBgg/kBmkKF2QIGMU+2qVDWkIXoSSCA7WhFuUv0xADEDMxYjvMQIxQINhCQIaDHMc35iW0sj9lIZkcFgucM8YQCwWZI/bJFmHwlHyUclb6BPOltFj0p1Kpn8YQCwfO+bWRsTbBXiD1hBy5T5xWxmbMNCi54BLxsrAakMCMQ7KrlGfGEAkkJyxxwQ5ZwVLATAlKsQvN3J2a4WLFJjFAg2HWGb1SLqKpAQtAyDlCuDuNNzBSPapfZpDD2fsaMhQIBLG1DqMaSCe5kThOpjgoEIGNr28KfiChMhIKdGZjveU+IWjOCFgMUiCd8jvR1yIyAXILkfBstk/O9JbkPdhBfxU6oTNGej0YRWWvcnHqjQCCesGIXFTIAMm9+3aQS14HExLu0h4Jbe2yManj+iADabffgc2lwMQBrB5QSkxBUaYsCyeum0nN8u3ppMsESFQuqslkPgDqxxIl58qltr8fkX0rqzpXG/o6wlpBUUIWa9TqzMDnkjN2sqY2Yz80V6vSlP21887d6JSIV7FwjLFG8582m3kU/KzN19fLw9cTF/3eg/7XuOD5TlnVrskby9Zy8/nPjtcN+kBm653+0ypkixT1ohFt4FBGAnbErf/P+6JJz7SYfW3z7aEA9Bw0zBKbgaf+/P/deKtQackW0xPqePYyJO5JytOIH1tgR72sLg0Rn6ct/+/V4gkFruPdnmWB39HkdrNiBH9b++m/4mydAQlLBzjPC0nKMz7puVncnCLn7KvX00iczHqH5/NXGlnAUgDXgtsrrMTCQWfeSf/TRl9FAewSfX4EIpFO4436esYMGW3iDJ5NX/2JWH4Bp4eJNQHJcC1dfB/t7NXKGDYRlDom3dh8NNGD0VNPHf/XB1N8PkPjCdX2qXJnzzhU2Hd6D4Wj2CVElLiRc9v/2/Ucp1ll/NPloxjGgZDyIW38VG74I8MXLdS8eCkq7cNd6VdyT4ai7ZMScSFTAGAo8IQJrY/j+sJO/Xe3pgSdBhSUjUd46s8wS5THXvHX/Ylr3Bbmq1aa3dki+6N+5sqyI7mY9V/aQ7KA+If3v/18uP0wvCkeBaWlgJpP7UxpG/5f/YLLGUk+w4kaYp0ByPzVkBOCnU/ea/p4YjGBHGSG6TKqMZOl1H30uGYDyivsOoZ6nnJz4rwqFQ6h5lVuRV7NAXB+lAa7+JzzH7EwOWE11nUbF0h3h8CzeW+Py15dKZJB5jpnSLxP3iidE/t23sBwjLBV0sDH6wa8+Xcg529Dh//51vUpoUsqCKwYNiKzT85/+l+Dh3z4cERMU7DgjRAbG2tot+Mmx+UefMXiicrr3jaPtz+9d2oNfPGo49cqJuHddiyFWHhrIfbq4JSVv5nxHLZ+ClvlJGjuNVQ43Ea/gGqIERs+BNjvtaAJGI3r6zQZ2P6pSZS7eisIMZ38hZ8av/t3M4ddetsRUtrjp7CnIb0wqA4sOQM7CuFRTm9cVPuNuM0Jkm1Re+22t/GpD9HZG3UuLH1yc1hqAG95451gM3Q0uXpE68PIfseFy2ho9EwWcHPrgfPLYu/v8KLHo1rWCSDOAAwAOoK5EQuo1nLnomDDszT4hbk3TnAL7zEjd0MDj+g7jwDsvNKpCUbltY4pH0On75z6bOPHqiaDYCmzxgix6/HobnsnH1Yj+800tQkJeUbzBvVKYMXBrhonC++pfHvrw377495tbG2K0+l9ZxolYYSt1Fj/708CZ7x32yebElkajace1GAYgLuoTPetTxdI1TwYNoK0MextpGYe02/VFfMY0Du4+I1zJPLEGPRnDsx+u+1dZhUINXeOq661YyIANtVkrtf7iNkWivb2vHqjT6LlGkDbFGiK4m2Vbn/z5I5MRAdhj9FmHXg0+O8lk6+EIMDDc+n8FHc8TUlEzBMuYCDB2rs4PrvjP0haEz3q4jKo2jvE2Jkbcxh2ZgsxWI/qOx9u7TIfy94oWKe8K3YL5BYDpv/406D5X1LhGM4/X91vyd31yCgAA7v9bXK5AgUV10r1hhFvhY4kIST2/lgASg9VWG/IRaplW28p7r/G/+5HhlqQJ1jLCddb92CPoY/P2//oQAODEPw05LmsfMRYMSBZ5Dt4DRoir/SeW55c0PsMAkLdkPwQYkEFFIxo4GyZpt2wg+0wVUDx0q+luWT367S16WZd//BAZufcf+kE4Zjan47jODxS34jJhIG9DRAFoZEAEh5Xbb0JglNSw7E/Bi/ARWGsEcFx+vTUKABtcmNNqye13ZBYtWy2v3OydsbU9W2jAxNTN6zYDM0b2dbeZ2bEOyQi3xIAJgamiRsiAkNsAVURQXFkQI9xs/XU7kXr8k/9NmwgAzW98MxZVwA658ainNymoMK9QRT9pzhZbEJARAZkJJRzd7DgAPieVUqw58ephQr00cu1c4/5GhwxyuRjFFW5B5OEAknfp6lJr3mXIjGJ2KpUxb+goRgg7nS2OETjc8cZbCvXCtfsjd+sbeGF2ak4H62rDbtSE0jIs1/d5/2OX0gSzCull1/QYOFvy8WbXGBCBV45WihHudMVzdmwbkP0NfUOPD7Iz8tX7l+2eN189Yki/ovLFaMMNICvdkPKSTL0FZXQxwm05GmRaipy0PZcMWqmnl85nDiu6Fw20RTk/PyMouw7NhZKEFZPgwjw5Ql7kiyuosSVGuKWDVl4rV6emhk1IL9wbtvriiRuXH735RujWr277QjHODhvLc6wILS/mPhHkwlUmLMu+C3YoaOW/iRHuBtDMtam/IeSMihzrr118lDp8dJ+PRx/cPApayA+36F6scHyx4qoVT7h7mssIAGDPwbxOzCfa/uGLbYGZ0engyGWaSoynFpZJJgoq0IfKjpFVNroo+Gmuo63gVqgY4TZA15z8rRfsexcfxk72WpiZv/Gpz8+ZpO5K2A6JDW4JKSgKx8yOp6XcHl3ErBFadYfO6vbaTycG6/chZPzdkTAgBdoa8zuogooEJOi18SpkiriacHZF2RHEE25Lj8JJJajxhaHHP5ts9ivz4CsnuxVoBwNEUpLZgrwAKz9rhVs4ZUzy0W09FDAQWbGTL0zeHE36+/y3RjCSvPizn40qmVkTyOzodpRqlLuBZu5b+Hz6Rjh+OHX3uhEbuzIRPSnEhwIJR7cFTiblAIKK9H7n4n/k7x8L+z76107zsZdeaBMLFIgRbkctyGp+oaFTAaBZdzZ2r80XQtb1mYYjRzsDlZy7EGyjDjlLYWZ3wdfVqk0CAAgd7tempetrT9kAhjLEAAVihNszUkw+Ag2skZQPGIhMdDlkN05PK9gyNZl1E8VjpX21GCFsPWEKu7P3nBt9YmYGIJTitECMcNtsUQMROKDyXWTNLA9fIEa4XWwL7kQjuUuhgB5viRfYSGlmh7BFbaRtX9FRHDHC7SiQIihGZvImi12ukqw9Cna65S0XCcUt0M8QbBMHg0u/iDnaIHkqAvGE21ghXckAnWMNEoAoSQkEAvGEe98XIgjdr2AvGiGv72DzeguQvAVmUrL2wmKQu3tsraLnVsJRgUByQoFAwtFdPym4w8mSJOp8Hqdix6rOMSw/t1KYEbvc252hHT1i7hYrJBwVCCQcrbLKmGC383xn1bGFd1R4GAXbyU6ERSFkoTLFhj7BZUTeKNVRgUDC0Z1W5sC9twpezfo8uKWfG29KL7twdgP3jhHiriqeS+y5F84DI6BmypvjhswQpFkvEJRt5BqAQHNl+GyN3U7ggmuOSwsEla+O5o8fV0RcUjyhQLABG9TaYQAkACBynGIJ0aoszCDspqwRZXJmL4j7AGYjLZTqqEDwHG5SlafoAoXAunyFSTFCwd6h/MWt79oTIDNQIWNJ2fMWkhMKBBsbCWcAzueBKPuEAjGM7aXMAwBA7bD2qvNUlDBuqkgj4ahAsJ7GhCfEzR5NntuXYHeqVANwGRSyYoQCwSZ8okavPcg2u5kiSGFGINjqUdF8FYbm7y9EmxsBNC1dXKhvbSKpjspItGA7D5e2x85N7/c1IAAsfTbcf6bOYs8XohihQLANExc8fv+O1RwHANBMkEg5upzZNTFCwd7ZXdpKy0P3FzEwoDN4Z6GrNTTzBLqC7FeJpGZA3nTD0KiOUSOsrp5yNSqxbulzzQmiocMMnLl/r+FATebOv8H/Q5eDqakF7dZpNsksJX1CgWBDMzPMdmJgqKHTl5qfmjMUp2zTyH4Pq5V3FHdFqYZhR1Px7RFfuIX6hAwMyKgAOLM4Pl3TCIlUTSTum1vQdTFV1kS3eEKBYIMmn1mYT5PB008TikjP6bZ6wnIyU9oDVMtcODa0/EYq8d2dQPoqR7nSUSIibhc5HqJpcGbxwdVZ0NMD8/72uCJyVWAlJxQItjoqdViDL95YCwuTl98fTKfvnE/VtUSVx37I1ZUT8ga4O5dJju+ECQJJC3cj7yi7H5sZ3D96/no89Wom8a+T9r5jcYsBGGV2VCCA7ZExQ/IfnPjbkc43vjtw8W/jJ184HgLgcmJKY48teq1K9MSShgkq0jAkBKPL6lqMtjV0H3zV39AZN8GlvGDcHMWYUQ0joij9cUG5yWDeFyJQLLofSWvqfUkDU26mZpP0hxKOCgQbJf4FZgKg/IxM1garKRxl2FB0KosdggoPsAFibo+XcV3TAqsvWRjVsq2ECCgxqaBSY1ruqChpt0uP653bKlnIl3BUINhwEZC4qHmBQnm4gdx6x/hCccqw2zsVm635rSygGnsmGGUs2CzD4vPOrmxApTaaNrRCLRnhHotGmQo/fPS4L7AMLelqGlvTcoYElQlicoZXkXlkyQkFgs3lN6wZFFa5FsXKqBBXzQcrHxCvM7ZlSQn3aFyqx8YWw/3+dQ0D85ohqbHHKMpXV5RDINwhCSyu9cfEPnfH7c96bmCqoc/rSOMmu/6yyiQQbH7TXiOxwyKN9jwEenmL2xMsznCXVEmZc8tN5cVu4gkFgk1cowygdXauG7Gsi9PYU/Q+xV4Et5Zq8Nkui5+jwxZsXQSEjICMrBkQmNGlgKomI8S1rWp5yZQLqqM7NNKTdv7ODz3zjEZZYYqcNlr5x8qohiTa2wITCConlcaMJhEwi1z26pEiF/RiULf+6GjpkaGd1EyRHsVuutcZNWvtYI6MHzcb6hh7nuoVARD4yP/Vz1gR3YLKE82i9Al327wyIjNp23YAdE6rd9OFUqM6Zv3Q55fUS1BBLnwAAFaGp0BRXlpo7GEBq8J6sobdsdMrfnDHfyauwWntaCR0HEAA7S1WbNIWqWr2MEGLKxRU7EDZqRT6SUNqiVGXOZxs7FkBkGVU+Mhb0SoUx1Wl/lA7U4/GpqZngq1xh4DyUdZmjoRRTWKSYjKCCu0TMoyeG0ok/SOvN2gwsLwLmfZGnO7ud3FJL8jsqXjgzskKeVU2KsFO5ljzDhKAUi1nGmdm/ad7AsYzP7Znfd/Yg5J0WPxH3Gx5F5xvscBd5AKMpvDsaLr3pXqDkV03uOketGzWCwSbCGQIA0fCqbqogehtUmy+OPP/B/qzQ51U8HKcAAAAAElFTkSuQmCC"/></svg>
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2015-s2-35', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 436">
+<line x1="58.0" y1="70.0" x2="192.0" y2="70.0" stroke="currentColor" stroke-width="1.3"/><polygon points="192.0,70.0 186.5,72.4 186.5,67.6" fill="currentColor"/>
+<line x1="120.0" y1="128.0" x2="120.0" y2="12.0" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,12.0 122.4,17.5 117.6,17.5" fill="currentColor"/>
+<text x="190.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="106.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<line x1="120.0" y1="70.0" x2="120.0" y2="120.0" stroke="currentColor" stroke-width="5"/>
+<text x="134.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="146.0" y1="92.0" x2="146.0" y2="110.0" stroke="currentColor" stroke-width="1.3"/><polygon points="146.0,110.0 144.0,105.4 148.0,105.4" fill="currentColor"/>
+<text x="134.0" y="116.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="108.0" y="98.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">G<tspan baseline-shift="sub" font-size="10">1</tspan>(s)</text>
+<text x="166.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω = ∞</text>
+<line x1="148.0" y1="48.0" x2="125.0" y2="66.0" stroke="currentColor" stroke-width="1.3"/><polygon points="125.0,66.0 127.3,61.6 129.9,64.8" fill="currentColor"/>
+<line x1="288.0" y1="70.0" x2="422.0" y2="70.0" stroke="currentColor" stroke-width="1.3"/><polygon points="422.0,70.0 416.5,72.4 416.5,67.6" fill="currentColor"/>
+<line x1="350.0" y1="128.0" x2="350.0" y2="12.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,12.0 352.4,17.5 347.6,17.5" fill="currentColor"/>
+<text x="420.0" y="84.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="336.0" y="16.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<line x1="350.0" y1="70.0" x2="350.0" y2="20.0" stroke="currentColor" stroke-width="5"/>
+<text x="364.0" y="42.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="376.0" y1="48.0" x2="376.0" y2="30.0" stroke="currentColor" stroke-width="1.3"/><polygon points="376.0,30.0 378.0,34.6 374.0,34.6" fill="currentColor"/>
+<text x="364.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">∞</text>
+<text x="338.0" y="44.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">G<tspan baseline-shift="sub" font-size="10">2</tspan>(s)</text>
+<text x="400.0" y="98.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω = 0</text>
+<line x1="378.0" y1="92.0" x2="355.0" y2="75.0" stroke="currentColor" stroke-width="1.3"/><polygon points="355.0,75.0 359.9,76.1 357.5,79.4" fill="currentColor"/>
+<line x1="58.0" y1="220.0" x2="192.0" y2="220.0" stroke="currentColor" stroke-width="1.3"/><polygon points="192.0,220.0 186.5,222.4 186.5,217.6" fill="currentColor"/>
+<line x1="120.0" y1="278.0" x2="120.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,162.0 122.4,167.5 117.6,167.5" fill="currentColor"/>
+<text x="190.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="106.0" y="166.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<text x="24.0" y="168.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(A)</text>
+<line x1="64.0" y1="220.0" x2="120.0" y2="220.0" stroke="currentColor" stroke-width="5"/>
+<text x="166.0" y="192.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω = 0</text>
+<line x1="148.0" y1="198.0" x2="125.0" y2="215.0" stroke="currentColor" stroke-width="1.3"/><polygon points="125.0,215.0 127.5,210.6 129.9,213.9" fill="currentColor"/>
+<text x="66.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">∞</text>
+<line x1="92.0" y1="236.0" x2="76.0" y2="236.0" stroke="currentColor" stroke-width="1.3"/><polygon points="76.0,236.0 80.6,234.0 80.6,238.0" fill="currentColor"/>
+<text x="102.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="288.0" y1="220.0" x2="422.0" y2="220.0" stroke="currentColor" stroke-width="1.3"/><polygon points="422.0,220.0 416.5,222.4 416.5,217.6" fill="currentColor"/>
+<line x1="350.0" y1="278.0" x2="350.0" y2="162.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,162.0 352.4,167.5 347.6,167.5" fill="currentColor"/>
+<text x="420.0" y="234.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="336.0" y="166.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<text x="254.0" y="168.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(B)</text>
+<circle cx="386.0" cy="220.0" r="4.5" fill="currentColor"/>
+<text x="386.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="58.0" y1="370.0" x2="192.0" y2="370.0" stroke="currentColor" stroke-width="1.3"/><polygon points="192.0,370.0 186.5,372.4 186.5,367.6" fill="currentColor"/>
+<line x1="120.0" y1="428.0" x2="120.0" y2="312.0" stroke="currentColor" stroke-width="1.3"/><polygon points="120.0,312.0 122.4,317.5 117.6,317.5" fill="currentColor"/>
+<text x="190.0" y="384.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="106.0" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<text x="24.0" y="318.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(C)</text>
+<circle cx="120.0" cy="370.0" r="4.5" fill="currentColor"/>
+<line x1="288.0" y1="370.0" x2="422.0" y2="370.0" stroke="currentColor" stroke-width="1.3"/><polygon points="422.0,370.0 416.5,372.4 416.5,367.6" fill="currentColor"/>
+<line x1="350.0" y1="428.0" x2="350.0" y2="312.0" stroke="currentColor" stroke-width="1.3"/><polygon points="350.0,312.0 352.4,317.5 347.6,317.5" fill="currentColor"/>
+<text x="420.0" y="384.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Re</text>
+<text x="336.0" y="316.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Im</text>
+<text x="254.0" y="318.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(D)</text>
+<line x1="350.0" y1="320.0" x2="350.0" y2="420.0" stroke="currentColor" stroke-width="5"/>
+<text x="364.0" y="342.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="376.0" y1="348.0" x2="376.0" y2="330.0" stroke="currentColor" stroke-width="1.3"/><polygon points="376.0,330.0 378.0,334.6 374.0,334.6" fill="currentColor"/>
+<text x="364.0" y="324.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">∞</text>
+<text x="364.0" y="398.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ω</text>
+<line x1="376.0" y1="392.0" x2="376.0" y2="410.0" stroke="currentColor" stroke-width="1.3"/><polygon points="376.0,410.0 374.0,405.4 378.0,405.4" fill="currentColor"/>
+<text x="364.0" y="416.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+</svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct5-nyquist');
@@ -26504,23 +27053,75 @@ Write the equations and follow the arrows from $u$. A state that no arrow reache
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is', 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is
-', '**Idea:** $\Phi(t) = \mathcal L^{-1}[(sI - A)^{-1}]$.
+', '**Answer: (C) $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$.**
 
-**Steps:** $(sI - A)^{-1} = \begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$ → **$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$**.
+### The idea
+The state transition matrix $\Phi(t)$ carries the state from the start to time $t$: $x(t) = \Phi(t)x(0)$. Before you calculate anything, use two cheap tests that every such matrix must pass.
 
-**Trap:** (D) is the transpose (for $A^T$).
+```formula
+**Test 1:** $\Phi(0) = I$ (after no time nothing has changed)
+**Test 2:** $\dot\Phi(0) = A$ (the first push is given by $A$)
+```
 
-**Also remember:** check $\Phi(0) = I$.
+![Phi carries the state from the start to any later time](fig:sol-gate-2014-s2-18)
+
+### This question by the two tests
+$A = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$
+
+1. At $t = 0$, option **(A)** gives $\begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$. Not $I$. Out.
+2. The zero of $A$ stands at the **top right**: the second state does not push the first. So $\Phi$ has a zero there too. **(D)** is out.
+3. Between (B) and (C): the slope of the lower left entry at 0 must be 1. For $te^t$: slope 1 ✓. For $t^2e^t$: slope 0 ✗.
+
+So **(C)**. No inverse was needed.
+
+### The full way
+1. $sI - A = \begin{bmatrix}s - 1 & 0\\ -1 & s - 1\end{bmatrix}$.
+2. Its inverse: $\begin{bmatrix}\frac{1}{s - 1} & 0\\ \frac{1}{(s - 1)^2} & \frac{1}{s - 1}\end{bmatrix}$.
+3. Back to time: $\dfrac{1}{s - 1} \to e^t$ and $\dfrac{1}{(s - 1)^2} \to te^t$ ✓
+
+### Why not the others
+- **(D)** is the main trap: it belongs to $A$ with rows and columns exchanged.
+- **(B)** would need $\dfrac{2}{(s - 1)^3}$.
+
+```remember
+Repeated root → a $t$ appears. The input matrix $B$ and $u$ play **no** role in $\Phi$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-18', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is'), stem_md = 'The state transition matrix for the system $\dot x = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}x + \begin{bmatrix}1\\1\end{bmatrix}u$ is
-', solution_md = '**Idea:** $\Phi(t) = \mathcal L^{-1}[(sI - A)^{-1}]$.
+', solution_md = '**Answer: (C) $\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$.**
 
-**Steps:** $(sI - A)^{-1} = \begin{bmatrix}\frac1{s-1} & 0\\ \frac1{(s-1)^2} & \frac1{s-1}\end{bmatrix}$ → **$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$**.
+### The idea
+The state transition matrix $\Phi(t)$ carries the state from the start to time $t$: $x(t) = \Phi(t)x(0)$. Before you calculate anything, use two cheap tests that every such matrix must pass.
 
-**Trap:** (D) is the transpose (for $A^T$).
+```formula
+**Test 1:** $\Phi(0) = I$ (after no time nothing has changed)
+**Test 2:** $\dot\Phi(0) = A$ (the first push is given by $A$)
+```
 
-**Also remember:** check $\Phi(0) = I$.
+![Phi carries the state from the start to any later time](fig:sol-gate-2014-s2-18)
+
+### This question by the two tests
+$A = \begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$
+
+1. At $t = 0$, option **(A)** gives $\begin{bmatrix}1 & 0\\ 1 & 1\end{bmatrix}$. Not $I$. Out.
+2. The zero of $A$ stands at the **top right**: the second state does not push the first. So $\Phi$ has a zero there too. **(D)** is out.
+3. Between (B) and (C): the slope of the lower left entry at 0 must be 1. For $te^t$: slope 1 ✓. For $t^2e^t$: slope 0 ✗.
+
+So **(C)**. No inverse was needed.
+
+### The full way
+1. $sI - A = \begin{bmatrix}s - 1 & 0\\ -1 & s - 1\end{bmatrix}$.
+2. Its inverse: $\begin{bmatrix}\frac{1}{s - 1} & 0\\ \frac{1}{(s - 1)^2} & \frac{1}{s - 1}\end{bmatrix}$.
+3. Back to time: $\dfrac{1}{s - 1} \to e^t$ and $\dfrac{1}{(s - 1)^2} \to te^t$ ✓
+
+### Why not the others
+- **(D)** is the main trap: it belongs to $A$ with rows and columns exchanged.
+- **(B)** would need $\dfrac{2}{(s - 1)^3}$.
+
+```remember
+Repeated root → a $t$ appears. The input matrix $B$ and $u$ play **no** role in $\Phi$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-Q18', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26531,6 +27132,29 @@ Write the equations and follow the arrows from $u$. A state that no arrow reache
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\begin{bmatrix}e^t & 0\\ te^t & e^t\end{bmatrix}$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\begin{bmatrix}e^t & te^t\\ 0 & e^t\end{bmatrix}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s2-18', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 260">
+<polyline points="515.7,75.3 511.0,73.2 506.3,71.2 501.5,69.3 496.7,67.5 491.9,65.8 487.1,64.1 482.3,62.6 477.5,61.1 472.6,59.8 467.8,58.5 462.9,57.3 458.1,56.2 453.3,55.2 448.5,54.3 443.7,53.4 438.9,52.7 434.1,52.0 429.3,51.4 424.6,50.8 419.9,50.4 415.2,50.0 410.6,49.7 406.0,49.5 401.4,49.4 396.9,49.3 392.4,49.3 387.9,49.4 383.5,49.5 379.1,49.7 374.8,50.0 370.6,50.3 366.4,50.7 362.2,51.2 358.1,51.7 354.0,52.3 350.0,52.9 346.1,53.6 342.2,54.4 338.4,55.2 334.7,56.0 331.0,56.9 327.4,57.9 323.9,58.9 320.4,59.9 317.0,61.0 313.6,62.1 310.4,63.3 307.2,64.5 304.0,65.8 301.0,67.0 298.0,68.4 295.1,69.7 292.3,71.1 289.5,72.5 286.9,74.0 284.3,75.5 281.7,77.0 279.3,78.5 276.9,80.0 274.6,81.6 272.4,83.2 270.2,84.8 268.2,86.5 266.2,88.1 264.3,89.8 262.4,91.5 260.7,93.1 259.0,94.8 257.4,96.6 255.8,98.3 254.4,100.0 253.0,101.8 251.7,103.5 250.4,105.2 249.3,107.0 248.2,108.7 247.1,110.5 246.2,112.2 245.3,114.0 244.5,115.7 243.8,117.5 243.1,119.2 242.5,121.0 241.9,122.7 241.4,124.4 241.0,126.1 240.7,127.8 240.4,129.5 240.2,131.2 240.0,132.8 239.9,134.5 239.8,136.1 239.9,137.8 239.9,139.4 240.1,141.0 240.2,142.5 240.5,144.1 240.7,145.6 241.1,147.2 241.5,148.7 241.9,150.1 242.4,151.6 242.9,153.0 243.5,154.5 244.1,155.9 244.8,157.2 245.5,158.6 246.2,159.9 247.0,161.2 247.8,162.5 248.7,163.7 249.6,165.0 250.5,166.2 251.4,167.3 252.4,168.5 253.5,169.6 254.5,170.7 255.6,171.8 256.7,172.8 257.9,173.9 259.0,174.8 260.2,175.8 261.4,176.7 262.6,177.7 263.9,178.5 265.1,179.4 266.4,180.2 267.7,181.0 269.1,181.8 270.4,182.5 271.7,183.2 273.1,183.9 274.5,184.6 275.8,185.2 277.2,185.8 278.6,186.4 280.0,187.0 281.4,187.5 282.9,188.0 284.3,188.4 285.7,188.9 287.1,189.3 288.6,189.7 290.0,190.1 291.4,190.4 292.8,190.7 294.3,191.0 295.7,191.3 297.1,191.5 298.5,191.7 299.9,191.9 301.3,192.1 302.7,192.2 304.1,192.4 305.4,192.5 306.8,192.5 308.2,192.6 309.5,192.6 310.8,192.6 312.2,192.6 313.5,192.6 314.8,192.5 316.0,192.5 317.3,192.4 318.6,192.3 319.8,192.2 321.0,192.0 322.2,191.9 323.4,191.7 324.6,191.5 325.7,191.3 326.9,191.0 328.0,190.8 329.1,190.5 330.1,190.3 331.2,190.0 332.2,189.7 333.3,189.4 334.3,189.0 335.2,188.7 336.2,188.4 337.1,188.0 338.0,187.6 338.9,187.2 339.8,186.8 340.6,186.4 341.5,186.0 342.3,185.6 343.0,185.2 343.8,184.7 344.5,184.3 345.2,183.8 345.9,183.4 346.6,182.9 347.2,182.4 347.9,182.0 348.5,181.5 349.0,181.0 349.6,180.5" fill="none" stroke="#8a8f98" stroke-width="1.4" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="515.7" cy="75.3" r="5" fill="currentColor"/>
+<circle cx="290.7" cy="71.9" r="5" fill="currentColor"/>
+<circle cx="270.5" cy="182.6" r="5" fill="currentColor"/>
+<text x="527.7" y="79.3" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(0)</text>
+<text x="294.7" y="55.9" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t₁)</text>
+<text x="258.5" y="184.6" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">x(t₁ + t₂)</text>
+<polyline points="515.7,75.3 510.2,73.3 504.7,71.4 499.2,69.6 493.7,67.9 488.1,66.3 482.6,64.7 477.1,63.3 471.6,62.0 466.1,60.8 460.5,59.6 455.0,58.6 449.5,57.7 444.0,56.8 438.4,56.1 432.9,55.4 427.4,54.9 421.8,54.4 416.3,54.1 410.8,53.8 405.2,53.6 399.7,53.6 394.1,53.6 388.6,53.7 383.1,54.0 377.5,54.3 372.0,54.7 366.4,55.2 360.9,55.8 355.3,56.6 349.8,57.4 344.2,58.3 338.7,59.3 333.1,60.4 327.5,61.6 322.0,62.8 316.4,64.2 310.9,65.7 305.3,67.3 299.7,69.0" fill="none" stroke="#2f6bff" stroke-width="2.0" stroke-linejoin="round"/>
+<polygon points="299.7,69.0 307.1,62.2 309.6,70.5" fill="#2f6bff"/>
+<text x="413.6" y="43.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Φ(t₁)</text>
+<polyline points="290.7,71.9 288.3,74.3 286.0,76.7 283.8,79.1 281.7,81.5 279.7,84.0 277.8,86.5 276.0,89.0 274.3,91.5 272.7,94.0 271.1,96.5 269.7,99.1 268.4,101.6 267.1,104.2 266.0,106.8 264.9,109.5 264.0,112.1 263.1,114.8 262.3,117.4 261.7,120.1 261.1,122.8 260.6,125.6 260.2,128.3 260.0,131.1 259.8,133.9 259.7,136.6 259.7,139.5 259.8,142.3 259.9,145.1 260.2,148.0 260.6,150.9 261.1,153.8 261.7,156.7 262.3,159.7 263.1,162.6 263.9,165.6 264.9,168.6 265.9,171.6 267.1,174.6 268.3,177.6" fill="none" stroke="#d9822b" stroke-width="2.0" stroke-linejoin="round"/>
+<polygon points="268.3,177.6 260.9,170.9 269.0,167.7" fill="#d9822b"/>
+<text x="243.0" y="123.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Φ(t₂)</text>
+<polyline points="515.7,75.3 510.7,80.4 505.7,85.3 500.6,90.1 495.5,94.8 490.3,99.4 485.0,103.8 479.7,108.2 474.4,112.4 469.0,116.5 463.5,120.4 458.0,124.3 452.5,128.0 446.8,131.6 441.2,135.0 435.5,138.4 429.7,141.6 423.8,144.7 418.0,147.7 412.0,150.6 406.0,153.3 400.0,155.9 393.9,158.4 387.7,160.8 381.5,163.1 375.3,165.2 369.0,167.2 362.6,169.1 356.2,170.8 349.7,172.5 343.2,174.0 336.6,175.4 330.0,176.7 323.3,177.8 316.5,178.9 309.8,179.8 302.9,180.6 296.0,181.2 289.1,181.8 282.0,182.2" fill="none" stroke="#8e4ec6" stroke-width="2.0" stroke-linejoin="round"/>
+<polygon points="282.0,182.2 290.8,177.3 291.3,186.0" fill="#8e4ec6"/>
+<text x="436.4" y="181.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">Φ(t₁ + t₂) = Φ(t₂)Φ(t₁)</text>
+<polyline points="290.7,71.9 296.2,73.0 301.7,74.0 307.3,74.9 312.8,75.8 318.3,76.7 323.8,77.5 329.4,78.2 334.9,78.9 340.4,79.6 346.0,80.2 351.5,80.7 357.0,81.2 362.6,81.7 368.1,82.1 373.6,82.5 379.2,82.8 384.7,83.1 390.2,83.3 395.8,83.5 401.3,83.6 406.9,83.7 412.4,83.7 417.9,83.7 423.5,83.6 429.0,83.5 434.6,83.3 440.1,83.1 445.6,82.8 451.2,82.5 456.7,82.1 462.3,81.7 467.8,81.3 473.4,80.8 478.9,80.2 484.5,79.6 490.0,79.0 495.6,78.3 501.1,77.5 506.7,76.7" fill="none" stroke="#1f9d55" stroke-width="2.0" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<polygon points="506.7,76.7 498.4,82.3 497.1,73.7" fill="#1f9d55"/>
+<text x="463.0" y="95.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Φ(−t₁) runs back</text>
+<text x="330.0" y="245.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Φ(t) is a ''move the state forward by time t'' machine. Two moves in a row = one longer move.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct7-solution');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';

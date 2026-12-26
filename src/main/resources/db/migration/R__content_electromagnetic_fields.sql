@@ -1787,19 +1787,83 @@ $\vec a_z - \vec a_z = 0$, correct
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Given a vector field $\vec F$, the divergence theorem states that', 'Given a vector field $\vec F$, the divergence theorem states that
-', '**Idea used:** total outflow through a closed surface = volume integral of the divergence (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', '**Answer: (A) $\oint_S \vec F\cdot d\vec S = \int_V \nabla\cdot\vec F\,dV$.**
 
-Both sides must be scalars: $\vec F \cdot d\vec S$ (flux) on the left and $\nabla \cdot \vec F$ (a scalar) on the right. Only (A) fits.
+### The idea
+Take a hall with many taps on the floor. How much water comes out of the hall every minute? You can find it in two ways:
 
-**Answer: (A).** *(Our solution; GATE 2002 key not in the dump.)*
+1. Stand at the **doors** and measure what flows out through the whole surface.
+2. Go **inside** and add up what every tap gives.
+
+Both must give the same. That is the **divergence theorem**.
+
+![What the taps inside give (divergence) is what flows out through the skin (flux)](fig:sol-gate-2002-1-5)
+
+```formula
+$$\underbrace{\oint_S \vec F\cdot d\vec S}_{\text{out through the skin}} = \underbrace{\int_V \nabla\cdot\vec F\,dV}_{\text{all taps inside}}$$
+```
+
+### How to find it without memory
+Ask: is each side a **number** or an **arrow**?
+- $\vec F\cdot d\vec S$: dot product, a number.
+- $\nabla\cdot\vec F$: divergence, a number.
+- $\nabla\times\vec F$: curl, an arrow.
+- $\vec F\times d\vec S$: cross product, an arrow.
+
+Left and right must be of the same kind:
+- (A): number = number ✓
+- (B): number = arrow ✗
+- (C): arrow = number ✗
+- (D): arrow = arrow, but it is not about outflow. Its true form has a minus sign.
+
+And "divergence" must appear in the divergence theorem. So **(A)**.
+
+### Why not the others
+- **(B)** mixes in the curl. It belongs to **Stokes''** theorem: $\oint_C \vec F\cdot d\vec l = \int_S (\nabla\times\vec F)\cdot d\vec S$: closed **line** and open surface. This is the main trap.
+
+```remember
+Divergence theorem: closed **surface** ↔ volume. Stokes: closed **line** ↔ surface. Each goes one dimension up.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Given a vector field $\vec F$, the divergence theorem states that'), stem_md = 'Given a vector field $\vec F$, the divergence theorem states that
-', solution_md = '**Idea used:** total outflow through a closed surface = volume integral of the divergence (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', solution_md = '**Answer: (A) $\oint_S \vec F\cdot d\vec S = \int_V \nabla\cdot\vec F\,dV$.**
 
-Both sides must be scalars: $\vec F \cdot d\vec S$ (flux) on the left and $\nabla \cdot \vec F$ (a scalar) on the right. Only (A) fits.
+### The idea
+Take a hall with many taps on the floor. How much water comes out of the hall every minute? You can find it in two ways:
 
-**Answer: (A).** *(Our solution; GATE 2002 key not in the dump.)*
+1. Stand at the **doors** and measure what flows out through the whole surface.
+2. Go **inside** and add up what every tap gives.
+
+Both must give the same. That is the **divergence theorem**.
+
+![What the taps inside give (divergence) is what flows out through the skin (flux)](fig:sol-gate-2002-1-5)
+
+```formula
+$$\underbrace{\oint_S \vec F\cdot d\vec S}_{\text{out through the skin}} = \underbrace{\int_V \nabla\cdot\vec F\,dV}_{\text{all taps inside}}$$
+```
+
+### How to find it without memory
+Ask: is each side a **number** or an **arrow**?
+- $\vec F\cdot d\vec S$: dot product, a number.
+- $\nabla\cdot\vec F$: divergence, a number.
+- $\nabla\times\vec F$: curl, an arrow.
+- $\vec F\times d\vec S$: cross product, an arrow.
+
+Left and right must be of the same kind:
+- (A): number = number ✓
+- (B): number = arrow ✗
+- (C): arrow = number ✗
+- (D): arrow = arrow, but it is not about outflow. Its true form has a minus sign.
+
+And "divergence" must appear in the divergence theorem. So **(A)**.
+
+### Why not the others
+- **(B)** mixes in the curl. It belongs to **Stokes''** theorem: $\oint_C \vec F\cdot d\vec l = \int_S (\nabla\times\vec F)\cdot d\vec S$: closed **line** and open surface. This is the main trap.
+
+```remember
+Divergence theorem: closed **surface** ↔ volume. Stokes: closed **line** ↔ surface. Each goes one dimension up.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.5', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -1810,6 +1874,28 @@ Both sides must be scalars: $\vec F \cdot d\vec S$ (flux) on the left and $\nabl
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\oint_S \vec F \times d\vec S = \int_V \nabla \cdot \vec F\,dV$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\oint_S \vec F \times d\vec S = \int_V \nabla \times \vec F\,dV$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2002-1-5', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<circle cx="200.0" cy="88.0" r="66.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="175.0" cy="70.0" r="5" fill="#e5484d"/>
+<line x1="175.0" y1="70.0" x2="166.9" y2="62.6" stroke="#e5484d" stroke-width="2"/><polygon points="160.3,56.5 169.6,59.6 164.2,65.6" fill="#e5484d"/>
+<circle cx="222.0" cy="74.0" r="5" fill="#e5484d"/>
+<line x1="222.0" y1="74.0" x2="231.1" y2="67.8" stroke="#e5484d" stroke-width="2"/><polygon points="238.5,62.7 233.4,71.1 228.8,64.4" fill="#e5484d"/>
+<circle cx="205.0" cy="112.0" r="5" fill="#e5484d"/>
+<line x1="205.0" y1="112.0" x2="206.9" y2="122.8" stroke="#e5484d" stroke-width="2"/><polygon points="208.4,131.7 202.9,123.5 210.9,122.2" fill="#e5484d"/>
+<circle cx="178.0" cy="105.0" r="5" fill="#e5484d"/>
+<line x1="178.0" y1="105.0" x2="168.1" y2="109.7" stroke="#e5484d" stroke-width="2"/><polygon points="159.9,113.5 166.3,106.0 169.8,113.4" fill="#e5484d"/>
+<line x1="264.7" y1="114.8" x2="280.4" y2="121.3" stroke="#1f9d55" stroke-width="2.6"/><polygon points="288.7,124.7 278.8,125.0 281.9,117.6" fill="#1f9d55"/>
+<line x1="226.8" y1="152.7" x2="233.3" y2="168.4" stroke="#1f9d55" stroke-width="2.6"/><polygon points="236.7,176.7 229.6,169.9 237.0,166.8" fill="#1f9d55"/>
+<line x1="173.2" y1="152.7" x2="166.7" y2="168.4" stroke="#1f9d55" stroke-width="2.6"/><polygon points="163.3,176.7 163.0,166.8 170.4,169.9" fill="#1f9d55"/>
+<line x1="135.3" y1="114.8" x2="119.6" y2="121.3" stroke="#1f9d55" stroke-width="2.6"/><polygon points="111.3,124.7 118.1,117.6 121.2,125.0" fill="#1f9d55"/>
+<line x1="135.3" y1="61.2" x2="119.6" y2="54.7" stroke="#1f9d55" stroke-width="2.6"/><polygon points="111.3,51.3 121.2,51.0 118.1,58.4" fill="#1f9d55"/>
+<line x1="173.2" y1="23.3" x2="166.7" y2="7.6" stroke="#1f9d55" stroke-width="2.6"/><polygon points="163.3,-0.7 170.4,6.1 163.0,9.2" fill="#1f9d55"/>
+<line x1="226.8" y1="23.3" x2="233.3" y2="7.6" stroke="#1f9d55" stroke-width="2.6"/><polygon points="236.7,-0.7 237.0,9.2 229.6,6.1" fill="#1f9d55"/>
+<line x1="264.7" y1="61.2" x2="280.4" y2="54.7" stroke="#1f9d55" stroke-width="2.6"/><polygon points="288.7,51.3 281.9,58.4 278.8,51.0" fill="#1f9d55"/>
+<text x="305.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">out: the flux</text>
+<text x="100.0" y="88.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">taps inside</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-del-operator');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -1929,23 +2015,69 @@ No working is needed. (C) is only the gradient itself, $\nabla V$.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If $\vec E$ is the electric field intensity, $\nabla \cdot (\nabla \times \vec E)$ is equal to', 'If $\vec E$ is the electric field intensity, $\nabla \cdot (\nabla \times \vec E)$ is equal to
-', '**Idea used:** the divergence of a curl is always zero, and a divergence is a **scalar** (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', '**Answer: (D) zero.**
 
-So the answer is the scalar zero, not a "null vector".
+### The idea
+Two words first.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q19, the same question.
+- **Curl** ($\nabla\times$): puts a tiny paddle wheel into the flow and asks: does it **turn**? The answer is a new vector field, made of closed whirls.
+- **Divergence** ($\nabla\cdot$): asks at each point: does something **start or end** here, like at a tap or a drain?
 
-**Answer: (D).** *(Our solution; GATE 2005 key not in the dump.)*
+Now take the divergence **of** a curl. A whirl is a closed ring. It has no start and no end. So the divergence must be zero, always and everywhere.
+
+![A tap: lines start, so the divergence is not zero. A whirl: lines close on themselves, divergence zero](fig:sol-gate-2005-5)
+
+```formula
+$$\nabla\cdot(\nabla\times\vec A) = 0 \quad\text{for every } \vec A$$
+```
+
+**In numbers:** the terms come in pairs like $\dfrac{\partial^2E_z}{\partial x\,\partial y} - \dfrac{\partial^2E_z}{\partial y\,\partial x}$. The order of taking derivatives does not matter, so every pair cancels.
+
+### Zero or null vector?
+The divergence gives a plain **number**, not an arrow. So the result is the number **zero**. Option **(D)**.
+
+### Why not the others
+- **(C) null vector** is the main trap. A null vector is an arrow of length 0. It is the right answer for the other identity, $\nabla\times(\nabla\phi)$, because a curl gives a vector.
+- **(A)** is a vector, impossible for a divergence. **(B)** is not true for any general field.
+
+```remember
+**div curl = 0** (number). **curl grad = 0** (vector). This is also why $\nabla\cdot\vec B = 0$ lets us write $\vec B = \nabla\times\vec A$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q19. The same question came in GATE 2005.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2005-5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If $\vec E$ is the electric field intensity, $\nabla \cdot (\nabla \times \vec E)$ is equal to'), stem_md = 'If $\vec E$ is the electric field intensity, $\nabla \cdot (\nabla \times \vec E)$ is equal to
-', solution_md = '**Idea used:** the divergence of a curl is always zero, and a divergence is a **scalar** (see *Gradient, divergence and curl → Curl and Stokes'' theorem*).
+', solution_md = '**Answer: (D) zero.**
 
-So the answer is the scalar zero, not a "null vector".
+### The idea
+Two words first.
 
-**Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q19, the same question.
+- **Curl** ($\nabla\times$): puts a tiny paddle wheel into the flow and asks: does it **turn**? The answer is a new vector field, made of closed whirls.
+- **Divergence** ($\nabla\cdot$): asks at each point: does something **start or end** here, like at a tap or a drain?
 
-**Answer: (D).** *(Our solution; GATE 2005 key not in the dump.)*
+Now take the divergence **of** a curl. A whirl is a closed ring. It has no start and no end. So the divergence must be zero, always and everywhere.
+
+![A tap: lines start, so the divergence is not zero. A whirl: lines close on themselves, divergence zero](fig:sol-gate-2005-5)
+
+```formula
+$$\nabla\cdot(\nabla\times\vec A) = 0 \quad\text{for every } \vec A$$
+```
+
+**In numbers:** the terms come in pairs like $\dfrac{\partial^2E_z}{\partial x\,\partial y} - \dfrac{\partial^2E_z}{\partial y\,\partial x}$. The order of taking derivatives does not matter, so every pair cancels.
+
+### Zero or null vector?
+The divergence gives a plain **number**, not an arrow. So the result is the number **zero**. Option **(D)**.
+
+### Why not the others
+- **(C) null vector** is the main trap. A null vector is an arrow of length 0. It is the right answer for the other identity, $\nabla\times(\nabla\phi)$, because a curl gives a vector.
+- **(A)** is a vector, impossible for a divergence. **(B)** is not true for any general field.
+
+```remember
+**div curl = 0** (number). **curl grad = 0** (vector). This is also why $\nabla\cdot\vec B = 0$ lets us write $\vec B = \nabla\times\vec A$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q19. The same question came in GATE 2005.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2005-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2005'), '5', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -1957,6 +2089,29 @@ So the answer is the scalar zero, not a "null vector".
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'null vector', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'zero', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2005-5', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<circle cx="110.0" cy="78.0" r="7" fill="#e5484d"/>
+<line x1="124.0" y1="78.0" x2="156.0" y2="78.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="165.0,78.0 156.0,82.0 156.0,74.0" fill="#e5484d"/>
+<line x1="119.9" y1="87.9" x2="142.5" y2="110.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="148.9,116.9 139.7,113.4 145.4,107.7" fill="#e5484d"/>
+<line x1="110.0" y1="92.0" x2="110.0" y2="124.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="110.0,133.0 106.0,124.0 114.0,124.0" fill="#e5484d"/>
+<line x1="100.1" y1="87.9" x2="77.5" y2="110.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="71.1,116.9 74.6,107.7 80.3,113.4" fill="#e5484d"/>
+<line x1="96.0" y1="78.0" x2="64.0" y2="78.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="55.0,78.0 64.0,74.0 64.0,82.0" fill="#e5484d"/>
+<line x1="100.1" y1="68.1" x2="77.5" y2="45.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="71.1,39.1 80.3,42.6 74.6,48.3" fill="#e5484d"/>
+<line x1="110.0" y1="64.0" x2="110.0" y2="32.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="110.0,23.0 114.0,32.0 105.9,32.0" fill="#e5484d"/>
+<line x1="119.9" y1="68.1" x2="142.5" y2="45.5" stroke="#e5484d" stroke-width="2.4"/><polygon points="148.9,39.1 145.4,48.3 139.7,42.6" fill="#e5484d"/>
+<text x="110.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">tap: lines start here</text>
+<circle cx="310.0" cy="78.0" r="20.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="312.0" y1="58.0" x2="309.0" y2="58.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="318.0,58.0 309.0,62.0 309.0,54.0" fill="#2f6bff"/>
+<line x1="308.0" y1="98.0" x2="311.0" y2="98.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="302.0,98.0 311.0,94.0 311.0,102.0" fill="#2f6bff"/>
+<circle cx="310.0" cy="78.0" r="38.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="312.0" y1="40.0" x2="309.0" y2="40.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="318.0,40.0 309.0,44.0 309.0,36.0" fill="#2f6bff"/>
+<line x1="308.0" y1="116.0" x2="311.0" y2="116.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="302.0,116.0 311.0,112.0 311.0,120.0" fill="#2f6bff"/>
+<circle cx="310.0" cy="78.0" r="56.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<line x1="312.0" y1="22.0" x2="309.0" y2="22.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="318.0,22.0 309.0,26.1 309.0,17.9" fill="#2f6bff"/>
+<line x1="308.0" y1="134.0" x2="311.0" y2="134.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="302.0,134.0 311.0,129.9 311.0,138.1" fill="#2f6bff"/>
+<text x="310.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">whirl: no start, no end</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-del-operator');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -2335,39 +2490,67 @@ In a sphere, area $\propto r^2$, so a source-free field $\propto 1/r^2$. For a l
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider a function $\vec f = \dfrac{1}{r^2}\hat r$, where $r$ is the distance from the origin and $\hat r$ is the unit vector in the radial direction. The...', 'Consider a function $\vec f = \dfrac{1}{r^2}\hat r$, where $r$ is the distance from the origin and $\hat r$ is the unit vector in the radial direction. The divergence of this function over a sphere of radius R, which includes the origin, is
-', '**Idea used:** divergence theorem: the volume integral of the divergence equals the outflow through the surface (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', '**Answer: (C) $4\pi$.**
 
-```example Working
-:::given $\given{\vec f = \hat r/r^2}$; sphere of radius $\given{R}$ around the origin
-:::find $\int \nabla \cdot \vec f\,dv$
-:::step Divergence theorem.
-$\int \nabla \cdot \vec f\,dv = \oint \vec f \cdot d\vec S$
-:::step On the sphere $\vec f = \hat r/R^2$ points straight out; area $= 4\pi R^2$.
-$\dfrac{1}{R^2} \times 4\pi R^2$
-:::answer $\ans{4\pi}$
+### The idea
+**Divergence** asks: how much starts here? The **divergence theorem** says: if you add up all that starts inside a volume, you get all that flows out through its surface. Like a hall: people who came into being inside = people who go out through the doors.
+
+```formula
+$$\int_V \nabla\cdot\vec f\,dV = \oint_S \vec f\cdot d\vec S$$
 ```
 
-Trap: away from the origin $\nabla \cdot \vec f = 0$, so (A) is tempting. But the sphere **includes the origin**, where all the "source" sits.
+![A source at the centre: every sphere around it is crossed by the same total outflow](fig:sol-gate-2015-s1-q14)
 
-**Answer: (C).** *(Official GATE 2015 key.)*
+### This question, step by step
+1. Adding up the divergence inside is awkward: at the origin the function is infinite. So go to the **surface**.
+2. On the sphere of radius $R$ the function has everywhere the size $\dfrac{1}{R^2}$ and points straight out.
+3. Area of the sphere: $4\pi R^2$.
+4. Outflow: $\dfrac{1}{R^2} \times 4\pi R^2 = 4\pi$. Option **(C)**.
+
+$R$ drops out. Every sphere gives the same.
+
+### Why not the others
+- **(A) 0** is the main trap. Everywhere **except** at the origin the divergence of $\dfrac{\hat r}{r^2}$ is really zero. But the whole source sits at the origin, and the question says that the sphere includes it.
+- **(B) $2\pi$** is half: a half sphere.
+- **(D) $R\pi$** depends on $R$, which cannot be.
+
+**You know this already:** the field of a point charge is $\dfrac{Q}{4\pi\varepsilon_0} \times \dfrac{\hat r}{r^2}$. Its outflow is $\dfrac{Q}{4\pi\varepsilon_0} \times 4\pi = \dfrac{Q}{\varepsilon_0}$: Gauss''s law ✓
+
+```remember
+$\nabla\cdot\dfrac{\hat r}{r^2} = 4\pi\,\delta(\vec r)$: nothing anywhere, everything at the centre.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-q14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a function $\vec f = \dfrac{1}{r^2}\hat r$, where $r$ is the distance from the origin and $\hat r$ is the unit vector in the radial direction. The...'), stem_md = 'Consider a function $\vec f = \dfrac{1}{r^2}\hat r$, where $r$ is the distance from the origin and $\hat r$ is the unit vector in the radial direction. The divergence of this function over a sphere of radius R, which includes the origin, is
-', solution_md = '**Idea used:** divergence theorem: the volume integral of the divergence equals the outflow through the surface (see *Gradient, divergence and curl → Divergence and the divergence theorem*).
+', solution_md = '**Answer: (C) $4\pi$.**
 
-```example Working
-:::given $\given{\vec f = \hat r/r^2}$; sphere of radius $\given{R}$ around the origin
-:::find $\int \nabla \cdot \vec f\,dv$
-:::step Divergence theorem.
-$\int \nabla \cdot \vec f\,dv = \oint \vec f \cdot d\vec S$
-:::step On the sphere $\vec f = \hat r/R^2$ points straight out; area $= 4\pi R^2$.
-$\dfrac{1}{R^2} \times 4\pi R^2$
-:::answer $\ans{4\pi}$
+### The idea
+**Divergence** asks: how much starts here? The **divergence theorem** says: if you add up all that starts inside a volume, you get all that flows out through its surface. Like a hall: people who came into being inside = people who go out through the doors.
+
+```formula
+$$\int_V \nabla\cdot\vec f\,dV = \oint_S \vec f\cdot d\vec S$$
 ```
 
-Trap: away from the origin $\nabla \cdot \vec f = 0$, so (A) is tempting. But the sphere **includes the origin**, where all the "source" sits.
+![A source at the centre: every sphere around it is crossed by the same total outflow](fig:sol-gate-2015-s1-q14)
 
-**Answer: (C).** *(Official GATE 2015 key.)*
+### This question, step by step
+1. Adding up the divergence inside is awkward: at the origin the function is infinite. So go to the **surface**.
+2. On the sphere of radius $R$ the function has everywhere the size $\dfrac{1}{R^2}$ and points straight out.
+3. Area of the sphere: $4\pi R^2$.
+4. Outflow: $\dfrac{1}{R^2} \times 4\pi R^2 = 4\pi$. Option **(C)**.
+
+$R$ drops out. Every sphere gives the same.
+
+### Why not the others
+- **(A) 0** is the main trap. Everywhere **except** at the origin the divergence of $\dfrac{\hat r}{r^2}$ is really zero. But the whole source sits at the origin, and the question says that the sphere includes it.
+- **(B) $2\pi$** is half: a half sphere.
+- **(D) $R\pi$** depends on $R$, which cannot be.
+
+**You know this already:** the field of a point charge is $\dfrac{Q}{4\pi\varepsilon_0} \times \dfrac{\hat r}{r^2}$. Its outflow is $\dfrac{Q}{4\pi\varepsilon_0} \times 4\pi = \dfrac{Q}{\varepsilon_0}$: Gauss''s law ✓
+
+```remember
+$\nabla\cdot\dfrac{\hat r}{r^2} = 4\pi\,\delta(\vec r)$: nothing anywhere, everything at the centre.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-q14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2378,6 +2561,22 @@ Trap: away from the origin $\nabla \cdot \vec f = 0$, so (A) is tempting. But th
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$4\pi$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$R\pi$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2015-s1-q14', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<circle cx="200" cy="105" r="88" fill="none" stroke="#8a8f98" stroke-width="1.8" stroke-dasharray="6 4"/>
+<circle cx="200.0" cy="105.0" r="8.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="200.0" y="105.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold"></text>
+<line x1="209.2" y1="108.8" x2="284.1" y2="139.8" stroke="#e5484d" stroke-width="2"/><polygon points="292.4,143.3 282.5,143.6 285.6,136.1" fill="#e5484d"/>
+<line x1="203.8" y1="114.2" x2="234.8" y2="189.1" stroke="#e5484d" stroke-width="2"/><polygon points="238.3,197.4 231.1,190.6 238.6,187.5" fill="#e5484d"/>
+<line x1="196.2" y1="114.2" x2="165.2" y2="189.1" stroke="#e5484d" stroke-width="2"/><polygon points="161.7,197.4 161.4,187.5 168.9,190.6" fill="#e5484d"/>
+<line x1="190.8" y1="108.8" x2="115.9" y2="139.8" stroke="#e5484d" stroke-width="2"/><polygon points="107.6,143.3 114.4,136.1 117.5,143.6" fill="#e5484d"/>
+<line x1="190.8" y1="101.2" x2="115.9" y2="70.2" stroke="#e5484d" stroke-width="2"/><polygon points="107.6,66.7 117.5,66.4 114.4,73.9" fill="#e5484d"/>
+<line x1="196.2" y1="95.8" x2="165.2" y2="20.9" stroke="#e5484d" stroke-width="2"/><polygon points="161.7,12.6 168.9,19.4 161.4,22.5" fill="#e5484d"/>
+<line x1="203.8" y1="95.8" x2="234.8" y2="20.9" stroke="#e5484d" stroke-width="2"/><polygon points="238.3,12.6 238.6,22.5 231.1,19.4" fill="#e5484d"/>
+<line x1="209.2" y1="101.2" x2="284.1" y2="70.2" stroke="#e5484d" stroke-width="2"/><polygon points="292.4,66.7 285.6,73.9 282.5,66.4" fill="#e5484d"/>
+<text x="305.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">sphere R</text>
+<text x="305.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">same outflow</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-del-operator');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -3533,47 +3732,77 @@ $\rho_v = 2.25 \times 4\,\varepsilon_0$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A solid sphere made of insulating material has a radius $R$ and has a total charge $Q$ distributed uniformly in its volume. What is the magnitude of the...', 'A solid sphere made of insulating material has a radius $R$ and has a total charge $Q$ distributed uniformly in its volume. What is the magnitude of the electric field intensity, $E$, at a distance $r$ $(0 < r < R)$ inside the sphere?
-', '**Idea used:** Gauss''s law with a sphere of radius $r$; only the charge inside it counts (see *Electric flux and Gauss''s law → Using Gauss''s law: sphere, line and sheet*).
+', '**Answer: (A) $\dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}$.**
 
-```example Working
-:::given $\given{Q}$ spread uniformly in radius $\given{R}$; point at $\given{r < R}$
-:::find $E$
-:::step Charge inside radius $r$ (volume ratio).
-$Q_{\text{enc}} = Q\dfrac{r^3}{R^3}$
-:::step Gauss: $\varepsilon_0 E \cdot 4\pi r^2 = Q_{\text{enc}}$.
-$E = \dfrac{Qr^3/R^3}{4\pi\varepsilon_0 r^2}$
-:::answer $\ans{E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}}$
+### The idea
+Imagine that you are digging down into the earth. The deeper you go, the less earth is below you, so its pull gets weaker. At the centre it is zero, because you are pulled equally from all sides. The electric field in a charged ball behaves in the same way.
+
+**Gauss''s law:** the field on a closed surface depends only on the charge **inside** it. The charge outside cancels itself.
+
+![Inside the ball the field grows in a straight line; outside it falls as 1/r²](fig:sol-gate-2007-25)
+
+### Where the formula comes from
+1. Draw a sphere of radius $r$ inside the ball.
+2. Charge inside: the charge is spread evenly, so it goes with the **volume**: $Q \times \dfrac{r^3}{R^3}$.
+3. Gauss: $E \times 4\pi r^2 = \dfrac{1}{\varepsilon_0} \times Q\dfrac{r^3}{R^3}$.
+4. Divide: $r^3 \div r^2 = r$.
+
+```formula
+$$E = \frac{1}{4\pi\varepsilon_0}\,\frac{Q\,r}{R^3} \quad (r < R)$$
 ```
 
-(C) is the field **outside** the sphere.
+Option **(A)**.
 
-APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
+### Test the options at two points
+- At the **centre** ($r = 0$) the field must be zero. (C) and (D) become infinite. Out.
+- At the **surface** ($r = R$) it must join the outside field $\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{R^2}$. (A) gives this ✓. (B) gives 3 times too much. Out.
 
-**Asked before (APSC):** APSC EI/PED 2024 Q64, the same question.
+### Why not the others
+- **(C)** is the field **outside** the ball. This is the main trap. Read "$0 < r < R$".
+- **(B)** has a 3 that comes from the volume formula $\frac43\pi r^3$, used once and not cancelled.
 
-**Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
+```remember
+Insulating ball, charge in the volume: inside $E \propto r$, outside $E \propto \dfrac{1}{r^2}$. **Metal** ball: inside $E = 0$, because the charge sits on the skin.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q91 and Electrical Inspector 2024 Q64. The same question came in GATE 2007.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2007-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A solid sphere made of insulating material has a radius $R$ and has a total charge $Q$ distributed uniformly in its volume. What is the magnitude of the...'), stem_md = 'A solid sphere made of insulating material has a radius $R$ and has a total charge $Q$ distributed uniformly in its volume. What is the magnitude of the electric field intensity, $E$, at a distance $r$ $(0 < r < R)$ inside the sphere?
-', solution_md = '**Idea used:** Gauss''s law with a sphere of radius $r$; only the charge inside it counts (see *Electric flux and Gauss''s law → Using Gauss''s law: sphere, line and sheet*).
+', solution_md = '**Answer: (A) $\dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}$.**
 
-```example Working
-:::given $\given{Q}$ spread uniformly in radius $\given{R}$; point at $\given{r < R}$
-:::find $E$
-:::step Charge inside radius $r$ (volume ratio).
-$Q_{\text{enc}} = Q\dfrac{r^3}{R^3}$
-:::step Gauss: $\varepsilon_0 E \cdot 4\pi r^2 = Q_{\text{enc}}$.
-$E = \dfrac{Qr^3/R^3}{4\pi\varepsilon_0 r^2}$
-:::answer $\ans{E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}}$
+### The idea
+Imagine that you are digging down into the earth. The deeper you go, the less earth is below you, so its pull gets weaker. At the centre it is zero, because you are pulled equally from all sides. The electric field in a charged ball behaves in the same way.
+
+**Gauss''s law:** the field on a closed surface depends only on the charge **inside** it. The charge outside cancels itself.
+
+![Inside the ball the field grows in a straight line; outside it falls as 1/r²](fig:sol-gate-2007-25)
+
+### Where the formula comes from
+1. Draw a sphere of radius $r$ inside the ball.
+2. Charge inside: the charge is spread evenly, so it goes with the **volume**: $Q \times \dfrac{r^3}{R^3}$.
+3. Gauss: $E \times 4\pi r^2 = \dfrac{1}{\varepsilon_0} \times Q\dfrac{r^3}{R^3}$.
+4. Divide: $r^3 \div r^2 = r$.
+
+```formula
+$$E = \frac{1}{4\pi\varepsilon_0}\,\frac{Q\,r}{R^3} \quad (r < R)$$
 ```
 
-(C) is the field **outside** the sphere.
+Option **(A)**.
 
-APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
+### Test the options at two points
+- At the **centre** ($r = 0$) the field must be zero. (C) and (D) become infinite. Out.
+- At the **surface** ($r = R$) it must join the outside field $\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{R^2}$. (A) gives this ✓. (B) gives 3 times too much. Out.
 
-**Asked before (APSC):** APSC EI/PED 2024 Q64, the same question.
+### Why not the others
+- **(C)** is the field **outside** the ball. This is the main trap. Read "$0 < r < R$".
+- **(B)** has a 3 that comes from the volume formula $\frac43\pi r^3$, used once and not cancelled.
 
-**Answer: (A).** *(Our solution; GATE 2007 key not in the dump.)*
+```remember
+Insulating ball, charge in the volume: inside $E \propto r$, outside $E \propto \dfrac{1}{r^2}$. **Metal** ball: inside $E = 0$, because the charge sits on the skin.
+```
+
+**Asked before (APSC):** AEGCL 2023 Q91 and Electrical Inspector 2024 Q64. The same question came in GATE 2007.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2007-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '25', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3586,6 +3815,23 @@ APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r^2}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\dfrac{1}{4\pi\varepsilon_0}\dfrac{QR}{r^3}$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2007-25', '<svg xmlns="http://www.w3.org/2000/svg" width="410" viewBox="0 0 410 195">
+<line x1="45.0" y1="150.0" x2="355.0" y2="150.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,150.0 351.0,147.0 351.0,153.0" fill="currentColor"/>
+<line x1="45.0" y1="150.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<text x="355.0" y="180.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">r</text>
+<text x="51.0" y="17.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">E</text>
+<polyline points="45.0,150.0 120.0,45.8" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="120.0,45.8 121.4,49.6 122.8,53.2 124.2,56.6 125.6,59.9 127.0,62.9 128.4,65.8 129.8,68.6 131.2,71.2 132.7,73.7 134.1,76.1 135.5,78.4 136.9,80.6 138.3,82.7 139.7,84.6 141.1,86.5 142.5,88.4 143.9,90.1 145.3,91.8 146.7,93.4 148.1,94.9 149.5,96.4 150.9,97.8 152.3,99.1 153.8,100.5 155.2,101.7 156.6,102.9 158.0,104.1 159.4,105.2 160.8,106.3 162.2,107.3 163.6,108.3 165.0,109.3 166.4,110.2 167.8,111.2 169.2,112.0 170.6,112.9 172.0,113.7 173.4,114.5 174.8,115.2 176.2,116.0 177.7,116.7 179.1,117.4 180.5,118.1 181.9,118.7 183.3,119.4 184.7,120.0 186.1,120.6 187.5,121.1 188.9,121.7 190.3,122.3 191.7,122.8 193.1,123.3 194.5,123.8 195.9,124.3 197.3,124.8 198.8,125.2 200.2,125.7 201.6,126.1 203.0,126.5 204.4,126.9 205.8,127.3 207.2,127.7 208.6,128.1 210.0,128.5 211.4,128.8 212.8,129.2 214.2,129.5 215.6,129.9 217.0,130.2 218.4,130.5 219.8,130.8 221.2,131.1 222.7,131.4 224.1,131.7 225.5,132.0 226.9,132.3 228.3,132.6 229.7,132.8 231.1,133.1 232.5,133.3 233.9,133.6 235.3,133.8 236.7,134.1 238.1,134.3 239.5,134.5 240.9,134.7 242.3,135.0 243.8,135.2 245.2,135.4 246.6,135.6 248.0,135.8 249.4,136.0 250.8,136.2 252.2,136.4 253.6,136.5 255.0,136.7 256.4,136.9 257.8,137.1 259.2,137.2 260.6,137.4 262.0,137.6 263.4,137.7 264.8,137.9 266.2,138.0 267.7,138.2 269.1,138.3 270.5,138.5 271.9,138.6 273.3,138.8 274.7,138.9 276.1,139.0 277.5,139.2 278.9,139.3 280.3,139.4 281.7,139.5 283.1,139.7 284.5,139.8 285.9,139.9 287.3,140.0 288.8,140.1 290.2,140.3 291.6,140.4 293.0,140.5 294.4,140.6 295.8,140.7 297.2,140.8 298.6,140.9 300.0,141.0 301.4,141.1 302.8,141.2 304.2,141.3 305.6,141.4 307.0,141.5 308.4,141.6 309.8,141.6 311.2,141.7 312.7,141.8 314.1,141.9 315.5,142.0 316.9,142.1 318.3,142.2 319.7,142.2 321.1,142.3 322.5,142.4 323.9,142.5 325.3,142.5 326.7,142.6 328.1,142.7 329.5,142.8 330.9,142.8 332.3,142.9 333.8,143.0 335.2,143.0 336.6,143.1 338.0,143.2 339.4,143.2 340.8,143.3 342.2,143.4 343.6,143.4 345.0,143.5" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="120.0,150.0 120.0,45.8" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<polygon points="45.0,150.0 120.0,150.0 120.0,33.3 45.0,33.3" stroke="none" stroke-width="0" fill="#d9822b" fill-opacity="0.14"/>
+<line x1="120.0" y1="147.0" x2="120.0" y2="153.0" stroke="currentColor" stroke-width="1.2"/><text x="120.0" y="165.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">R</text>
+<text x="82.5" y="27.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">inside</text>
+<text x="187.5" y="92.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">outside: 1/r²</text>
+<text x="76.5" y="85.4" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">like r</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-gauss');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -3601,19 +3847,69 @@ APSC AEGCL 2023 Q91 copied this GATE 2007 question word for word.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Consider a solid sphere of radius 5 cm made of a perfect electric conductor. If one million electrons are added to this sphere, these electrons will be...', 'Consider a solid sphere of radius 5 cm made of a perfect electric conductor. If one million electrons are added to this sphere, these electrons will be distributed
-', '**Idea used:** inside a conductor $E = 0$, so by Gauss''s law there is no charge inside; extra charge sits on the outer surface (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', '**Answer: (B) uniformly over the outer surface of the sphere.**
 
-The electrons repel one another and move as far apart as they can: to the outer surface. On a sphere, by symmetry, they spread uniformly.
+### The idea
+Electrons do not like each other. Each one pushes the others away. In a metal they can move freely. So what will a million extra electrons do? They run away from each other as far as they can. The farthest place they can reach is the **skin** of the ball.
 
-**Answer: (B).** *(Our solution; GATE 2017 key not in the dump.)*
+Think of people in a hall who cannot stand each other: all of them end up along the walls.
+
+![The extra electrons sit on the skin, evenly spread; inside there is no field](fig:sol-gate-2017-2-2)
+
+### In the language of physics
+1. As long as there is a field inside the metal, electrons move. They stop only when the field inside is **zero**.
+2. Gauss''s law: field zero everywhere inside → no net charge inside.
+3. So all of the extra charge is on the surface.
+
+```formula
+Conductor at rest: $E_\text{inside} = 0$, extra charge only on the outer surface.
+```
+
+**Why evenly?** A ball looks the same from every side. No point is special. So option **(B)**.
+
+### Why not the others
+- **(A)** is right for an **insulating** ball, where the charge cannot move. This is the main trap. Look for the word "conductor".
+- **(C)** The centre is the most crowded place, the worst for them.
+- **(D)** would make one direction special for no reason.
+
+The 5 cm and the one million do not matter.
+
+```remember
+On a metal body with a **point** the charge is not even: it crowds at the sharp end. That is how a lightning rod works.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017_2-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider a solid sphere of radius 5 cm made of a perfect electric conductor. If one million electrons are added to this sphere, these electrons will be...'), stem_md = 'Consider a solid sphere of radius 5 cm made of a perfect electric conductor. If one million electrons are added to this sphere, these electrons will be distributed
-', solution_md = '**Idea used:** inside a conductor $E = 0$, so by Gauss''s law there is no charge inside; extra charge sits on the outer surface (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', solution_md = '**Answer: (B) uniformly over the outer surface of the sphere.**
 
-The electrons repel one another and move as far apart as they can: to the outer surface. On a sphere, by symmetry, they spread uniformly.
+### The idea
+Electrons do not like each other. Each one pushes the others away. In a metal they can move freely. So what will a million extra electrons do? They run away from each other as far as they can. The farthest place they can reach is the **skin** of the ball.
 
-**Answer: (B).** *(Our solution; GATE 2017 key not in the dump.)*
+Think of people in a hall who cannot stand each other: all of them end up along the walls.
+
+![The extra electrons sit on the skin, evenly spread; inside there is no field](fig:sol-gate-2017-2-2)
+
+### In the language of physics
+1. As long as there is a field inside the metal, electrons move. They stop only when the field inside is **zero**.
+2. Gauss''s law: field zero everywhere inside → no net charge inside.
+3. So all of the extra charge is on the surface.
+
+```formula
+Conductor at rest: $E_\text{inside} = 0$, extra charge only on the outer surface.
+```
+
+**Why evenly?** A ball looks the same from every side. No point is special. So option **(B)**.
+
+### Why not the others
+- **(A)** is right for an **insulating** ball, where the charge cannot move. This is the main trap. Look for the word "conductor".
+- **(C)** The centre is the most crowded place, the worst for them.
+- **(D)** would make one direction special for no reason.
+
+The 5 cm and the one million do not matter.
+
+```remember
+On a metal body with a **point** the charge is not even: it crowds at the sharp end. That is how a lightning rod works.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017_2-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3624,6 +3920,26 @@ The electrons repel one another and move as far apart as they can: to the outer 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'concentrated around the centre of the sphere', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'along a straight line passing through the centre of the sphere', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2017-2-2', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 185">
+<circle cx="200.0" cy="92.0" r="62.0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.18"/>
+<text x="272.0" y="92.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="264.9" y="123.2" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="244.9" y="148.3" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="216.0" y="162.2" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="184.0" y="162.2" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="155.1" y="148.3" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="135.1" y="123.2" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="128.0" y="92.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="135.1" y="60.8" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="155.1" y="35.7" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="184.0" y="21.8" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="216.0" y="21.8" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="244.9" y="35.7" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="264.9" y="60.8" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">−</text>
+<text x="200.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">inside:</text>
+<text x="200.0" y="102.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no field</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-gauss');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -3867,39 +4183,63 @@ Inside a hollow conductor: field zero, potential constant. This is **electrostat
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A hollow metallic sphere of radius $r$ is kept at potential of 1 Volt. The total electric flux coming out of the concentric spherical surface of radius $R\...', 'A hollow metallic sphere of radius $r$ is kept at potential of 1 Volt. The total electric flux coming out of the concentric spherical surface of radius $R\ (> r)$ is
-', '**Idea used:** potential of a charged sphere $V = \dfrac{Q}{4\pi\varepsilon_0 r}$; flux out of any closed surface around it = $Q$ (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', '**Answer: (A) $4\pi\varepsilon_0r$.**
 
-```example Working
-:::given $\given{V = 1\ \text{V}}$ on a sphere of radius $\given{r}$
-:::find flux through radius $R > r$
-:::step Charge on the sphere.
-$Q = 4\pi\varepsilon_0 rV = 4\pi\varepsilon_0 r$
-:::step Gauss: the flux through any enclosing sphere is the charge enclosed, whatever its radius $R$.
-$\psi = Q$
-:::answer $\ans{\psi = 4\pi\varepsilon_0 r}$
+### The idea
+Two steps: first find the **charge** on the sphere from its voltage. Then use **Gauss''s law**: the flux that comes out of any closed surface is just the charge inside it. The size of the surface does not matter.
+
+Think of a lamp in a glass globe. All its light passes through a small globe, and the same light passes through a big one around it.
+
+![The same lines pass through every larger sphere: the flux is Q, whatever R is](fig:sol-gate-2014-s3-q7)
+
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r} \qquad\text{and}\qquad \text{flux} = Q$$
 ```
 
-(C) and (D) depend on $R$, but the flux does not.
+### This question, step by step
+1. The sphere of radius $r$ is at 1 V: $1 = \dfrac{Q}{4\pi\varepsilon_0r}$.
+2. So $Q = 4\pi\varepsilon_0r$. (This is just $Q = CV$, with the capacitance $C = 4\pi\varepsilon_0r$ of a sphere.)
+3. The flux through the big sphere is $Q = 4\pi\varepsilon_0r$. Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2014 key.)*
+### Why not the others
+- **(C) $4\pi\varepsilon_0R$** puts the radius of the outer surface in. This is the main trap. But the outer surface is only a thought. It does not hold any charge.
+- **(B)** and **(D)** have a square. That comes from the area $4\pi r^2$, which is needed for the field, not for the flux.
+
+**A word:** here "flux" is the flux of $\vec D$, in coulomb. The flux of $\vec E$ would be $\dfrac{Q}{\varepsilon_0} = 4\pi r$.
+
+```remember
+Flux depends only on the charge inside. If $R$ appears in the answer, be suspicious.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s3-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A hollow metallic sphere of radius $r$ is kept at potential of 1 Volt. The total electric flux coming out of the concentric spherical surface of radius $R\...'), stem_md = 'A hollow metallic sphere of radius $r$ is kept at potential of 1 Volt. The total electric flux coming out of the concentric spherical surface of radius $R\ (> r)$ is
-', solution_md = '**Idea used:** potential of a charged sphere $V = \dfrac{Q}{4\pi\varepsilon_0 r}$; flux out of any closed surface around it = $Q$ (see *Electric flux and Gauss''s law → Conductors in electrostatics*).
+', solution_md = '**Answer: (A) $4\pi\varepsilon_0r$.**
 
-```example Working
-:::given $\given{V = 1\ \text{V}}$ on a sphere of radius $\given{r}$
-:::find flux through radius $R > r$
-:::step Charge on the sphere.
-$Q = 4\pi\varepsilon_0 rV = 4\pi\varepsilon_0 r$
-:::step Gauss: the flux through any enclosing sphere is the charge enclosed, whatever its radius $R$.
-$\psi = Q$
-:::answer $\ans{\psi = 4\pi\varepsilon_0 r}$
+### The idea
+Two steps: first find the **charge** on the sphere from its voltage. Then use **Gauss''s law**: the flux that comes out of any closed surface is just the charge inside it. The size of the surface does not matter.
+
+Think of a lamp in a glass globe. All its light passes through a small globe, and the same light passes through a big one around it.
+
+![The same lines pass through every larger sphere: the flux is Q, whatever R is](fig:sol-gate-2014-s3-q7)
+
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r} \qquad\text{and}\qquad \text{flux} = Q$$
 ```
 
-(C) and (D) depend on $R$, but the flux does not.
+### This question, step by step
+1. The sphere of radius $r$ is at 1 V: $1 = \dfrac{Q}{4\pi\varepsilon_0r}$.
+2. So $Q = 4\pi\varepsilon_0r$. (This is just $Q = CV$, with the capacitance $C = 4\pi\varepsilon_0r$ of a sphere.)
+3. The flux through the big sphere is $Q = 4\pi\varepsilon_0r$. Option **(A)**.
 
-**Answer: (A).** *(Official GATE 2014 key.)*
+### Why not the others
+- **(C) $4\pi\varepsilon_0R$** puts the radius of the outer surface in. This is the main trap. But the outer surface is only a thought. It does not hold any charge.
+- **(B)** and **(D)** have a square. That comes from the area $4\pi r^2$, which is needed for the field, not for the flux.
+
+**A word:** here "flux" is the flux of $\vec D$, in coulomb. The flux of $\vec E$ would be $\dfrac{Q}{\varepsilon_0} = 4\pi r$.
+
+```remember
+Flux depends only on the charge inside. If $R$ appears in the answer, be suspicious.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-Q7', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -3910,6 +4250,22 @@ $\psi = Q$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$4\pi\varepsilon_0 R$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$4\pi\varepsilon_0 R^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s3-q7', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 215">
+<circle cx="200" cy="105" r="88" fill="none" stroke="#8a8f98" stroke-width="1.8" stroke-dasharray="6 4"/>
+<circle cx="200.0" cy="105.0" r="24.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<text x="200.0" y="105.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">Q</text>
+<line x1="224.0" y1="114.9" x2="284.1" y2="139.8" stroke="#e5484d" stroke-width="2"/><polygon points="292.4,143.3 282.5,143.6 285.6,136.1" fill="#e5484d"/>
+<line x1="209.9" y1="129.0" x2="234.8" y2="189.1" stroke="#e5484d" stroke-width="2"/><polygon points="238.3,197.4 231.1,190.6 238.6,187.5" fill="#e5484d"/>
+<line x1="190.1" y1="129.0" x2="165.2" y2="189.1" stroke="#e5484d" stroke-width="2"/><polygon points="161.7,197.4 161.4,187.5 168.9,190.6" fill="#e5484d"/>
+<line x1="176.0" y1="114.9" x2="115.9" y2="139.8" stroke="#e5484d" stroke-width="2"/><polygon points="107.6,143.3 114.4,136.1 117.5,143.6" fill="#e5484d"/>
+<line x1="176.0" y1="95.1" x2="115.9" y2="70.2" stroke="#e5484d" stroke-width="2"/><polygon points="107.6,66.7 117.5,66.4 114.4,73.9" fill="#e5484d"/>
+<line x1="190.1" y1="81.0" x2="165.2" y2="20.9" stroke="#e5484d" stroke-width="2"/><polygon points="161.7,12.6 168.9,19.4 161.4,22.5" fill="#e5484d"/>
+<line x1="209.9" y1="81.0" x2="234.8" y2="20.9" stroke="#e5484d" stroke-width="2"/><polygon points="238.3,12.6 238.6,22.5 231.1,19.4" fill="#e5484d"/>
+<line x1="224.0" y1="95.1" x2="284.1" y2="70.2" stroke="#e5484d" stroke-width="2"/><polygon points="292.4,66.7 285.6,73.9 282.5,66.4" fill="#e5484d"/>
+<text x="305.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">sphere R</text>
+<text x="305.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">8 lines, always</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef1-gauss');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -4661,7 +5017,9 @@ $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
 1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
 2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
 3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
-4. Sum: $2z\cos z^2$. The paper prints option (A) as "$22\cos z^2$", a misprint of $2z\cos z^2$, so **(A)**.
+4. Sum: $2z\cos z^2$. That is **(A)**.
+
+The printed paper has "$22\cos z^2$" in option (A). It is a misprint of $2z\cos z^2$, so it is corrected here.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is'), stem_md = 'The divergence of the vector field $\mathbf V(x, y, z) = -(x\cos xy + y)\mathbf i + (y\cos xy)\mathbf j + (\sin z^2 + x^2 + y^2)\mathbf k$ is
@@ -4671,13 +5029,15 @@ $\dfrac{1}{4} - \dfrac{1}{5} = 0.05$
 1. $\dfrac{\partial}{\partial x}[-(x\cos xy + y)] = -\cos xy + xy\sin xy$.
 2. $\dfrac{\partial}{\partial y}(y\cos xy) = \cos xy - xy\sin xy$.
 3. $\dfrac{\partial}{\partial z}(\sin z^2) = 2z\cos z^2$.
-4. Sum: $2z\cos z^2$. The paper prints option (A) as "$22\cos z^2$", a misprint of $2z\cos z^2$, so **(A)**.
+4. Sum: $2z\cos z^2$. That is **(A)**.
+
+The printed paper has "$22\cos z^2$" in option (A). It is a misprint of $2z\cos z^2$, so it is corrected here.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
   DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('63');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$22\cos z^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '$2z\cos z^2$', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '$\sin xy + 2z\cos z^2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$x\sin xy - \cos z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$\sin xy$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -6677,27 +7037,71 @@ All three **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The undesirable property of an electrical insulating material is', 'The undesirable property of an electrical insulating material is
-', '**Idea:** An insulator should block current, withstand voltage and get rid of heat.
+', '**Answer: (B) high relative permittivity.**
 
-**Steps:** High permittivity raises **capacitance** and charging current, and dielectric loss. → **high relative permittivity** is undesirable (for cable/line insulation).
+### The idea
+What do we want from an insulator, say in a cable? It should
 
-**Trap:** High thermal conductivity is good: it carries heat away.
+- stand a high voltage without breaking (**high dielectric strength**),
+- let no current leak (**high resistivity**),
+- carry away the heat (**high thermal conductivity**).
 
-**Also remember:** capacitor dielectrics are the exception — there high $\varepsilon_r$ is wanted.
+And what do we **not** want? The conductor and the earth with the insulation between them form a **capacitor**. We do not want this capacitor. It takes a charging current all day, even without any load.
 
-**Asked before (APSC):** JM APGCL 2023 Q91 (moisture in insulation increases dielectric loss)
+```formula
+$$C \propto \varepsilon_r, \qquad I_\text{charging} = \omega CV, \qquad \text{dielectric loss} = \omega CV^2\tan\delta$$
+```
+
+![A cable is a capacitor: a high permittivity means more charging current and more heat](fig:sol-gate-2014-s1-14)
+
+### This question
+High $\varepsilon_r$ → big $C$ → more charging current and more dielectric loss. So it is **undesirable**. Option **(B)**.
+
+### Why not the others
+- **(C)** is the main trap. "Conductivity" sounds bad for an insulator. But it is **thermal**, for heat. An insulator that keeps the heat inside gets hot and ages quickly.
+- **(A)** and **(D)** are the two main virtues of an insulator.
+
+**The other side:** if we **want** a capacitor, a high $\varepsilon_r$ is just what we look for. The question says "insulating material", so it is about insulation.
+
+```remember
+Air: $\varepsilon_r = 1$. XLPE: 2.3. Paper with oil: about 3.5. This is one reason why XLPE has replaced paper in cables.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q76. The same question came in GATE 2014.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The undesirable property of an electrical insulating material is'), stem_md = 'The undesirable property of an electrical insulating material is
-', solution_md = '**Idea:** An insulator should block current, withstand voltage and get rid of heat.
+', solution_md = '**Answer: (B) high relative permittivity.**
 
-**Steps:** High permittivity raises **capacitance** and charging current, and dielectric loss. → **high relative permittivity** is undesirable (for cable/line insulation).
+### The idea
+What do we want from an insulator, say in a cable? It should
 
-**Trap:** High thermal conductivity is good: it carries heat away.
+- stand a high voltage without breaking (**high dielectric strength**),
+- let no current leak (**high resistivity**),
+- carry away the heat (**high thermal conductivity**).
 
-**Also remember:** capacitor dielectrics are the exception — there high $\varepsilon_r$ is wanted.
+And what do we **not** want? The conductor and the earth with the insulation between them form a **capacitor**. We do not want this capacitor. It takes a charging current all day, even without any load.
 
-**Asked before (APSC):** JM APGCL 2023 Q91 (moisture in insulation increases dielectric loss)
+```formula
+$$C \propto \varepsilon_r, \qquad I_\text{charging} = \omega CV, \qquad \text{dielectric loss} = \omega CV^2\tan\delta$$
+```
+
+![A cable is a capacitor: a high permittivity means more charging current and more heat](fig:sol-gate-2014-s1-14)
+
+### This question
+High $\varepsilon_r$ → big $C$ → more charging current and more dielectric loss. So it is **undesirable**. Option **(B)**.
+
+### Why not the others
+- **(C)** is the main trap. "Conductivity" sounds bad for an insulator. But it is **thermal**, for heat. An insulator that keeps the heat inside gets hot and ages quickly.
+- **(A)** and **(D)** are the two main virtues of an insulator.
+
+**The other side:** if we **want** a capacitor, a high $\varepsilon_r$ is just what we look for. The question says "insulating material", so it is about insulation.
+
+```remember
+Air: $\varepsilon_r = 1$. XLPE: 2.3. Paper with oil: about 3.5. This is one reason why XLPE has replaced paper in cables.
+```
+
+**Asked before (APSC):** JE PHE 2025 Q76. The same question came in GATE 2014.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-Q14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -6709,6 +7113,25 @@ All three **(A)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'high thermal conductivity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'high insulation resistivity', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2014-s1-14', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<circle cx="95.0" cy="82.0" r="68.0" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.18"/>
+<circle cx="95.0" cy="82.0" r="26.0" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.18"/>
+<text x="95.0" y="82.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+</text>
+<text x="95.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">insulation</text>
+<text x="169.0" y="82.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−</text>
+<text x="147.3" y="134.3" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−</text>
+<text x="95.0" y="156.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−</text>
+<text x="42.7" y="134.3" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−</text>
+<text x="21.0" y="82.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−</text>
+<text x="42.7" y="29.7" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−</text>
+<text x="95.0" y="8.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−</text>
+<text x="147.3" y="29.7" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">−</text>
+<text x="200.0" y="45.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">high εr</text>
+<text x="200.0" y="75.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">bigger capacitance</text>
+<text x="200.0" y="100.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">more charging current</text>
+<text x="200.0" y="125.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">more heat in the insulation</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-dielectrics');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -7541,23 +7964,63 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two parallel wires separated by a distance d are carrying a current I in the same direction. The magnetic field along a line running parallel to these wires...', 'Two parallel wires separated by a distance d are carrying a current I in the same direction. The magnetic field along a line running parallel to these wires and midway between them
-', '**Idea:** Each wire gives $\mu I/(2\pi\cdot d/2)$ at the midpoint, circling its own wire.
+', '**Answer: (B) is zero.**
 
-**Steps:** Same current direction: at the midpoint the two fields point in **opposite** directions and cancel: **zero**.
+### The idea
+Round every wire with current the magnetic field goes in circles. Take the right hand: thumb along the current, the fingers show the direction of the circles.
 
-**Trap:** For opposite currents they add.
+Two wires side by side, both currents coming **towards** you. Both have circles in the same sense, anticlockwise. Now stand in the middle:
 
-**Also remember:** wires with currents in the same direction attract.
+- the **left** wire''s circle passes you going **up**,
+- the **right** wire''s circle passes you going **down**.
+
+![In the middle the two circles run against each other: one up, one down](fig:sol-gate-1999-1-2)
+
+```formula
+$$B = \frac{\mu I}{2\pi r}$$
+Same current, same distance ($\frac d2$): the same size. Opposite directions: the sum is **zero**.
+```
+
+So option **(B)**, for every $I$, every $d$ and every material.
+
+### Why not the others
+- **(A), (C), (D)**: each field alone does depend on $I$, $d$ and $\mu$. But two equal things that oppose each other give zero, however big they are. This is the trap.
+
+**What if the currents are opposite?** Then both fields in the middle point the same way and **add**: $B = 2 \times \dfrac{\mu I}{2\pi(d/2)} = \dfrac{2\mu I}{\pi d}$. Then (A), (C) and (D) would all be true.
+
+```remember
+Same direction: zero in the middle, and the wires **attract**. Opposite direction: strong field in the middle, and the wires **repel**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two parallel wires separated by a distance d are carrying a current I in the same direction. The magnetic field along a line running parallel to these wires...'), stem_md = 'Two parallel wires separated by a distance d are carrying a current I in the same direction. The magnetic field along a line running parallel to these wires and midway between them
-', solution_md = '**Idea:** Each wire gives $\mu I/(2\pi\cdot d/2)$ at the midpoint, circling its own wire.
+', solution_md = '**Answer: (B) is zero.**
 
-**Steps:** Same current direction: at the midpoint the two fields point in **opposite** directions and cancel: **zero**.
+### The idea
+Round every wire with current the magnetic field goes in circles. Take the right hand: thumb along the current, the fingers show the direction of the circles.
 
-**Trap:** For opposite currents they add.
+Two wires side by side, both currents coming **towards** you. Both have circles in the same sense, anticlockwise. Now stand in the middle:
 
-**Also remember:** wires with currents in the same direction attract.
+- the **left** wire''s circle passes you going **up**,
+- the **right** wire''s circle passes you going **down**.
+
+![In the middle the two circles run against each other: one up, one down](fig:sol-gate-1999-1-2)
+
+```formula
+$$B = \frac{\mu I}{2\pi r}$$
+Same current, same distance ($\frac d2$): the same size. Opposite directions: the sum is **zero**.
+```
+
+So option **(B)**, for every $I$, every $d$ and every material.
+
+### Why not the others
+- **(A), (C), (D)**: each field alone does depend on $I$, $d$ and $\mu$. But two equal things that oppose each other give zero, however big they are. This is the trap.
+
+**What if the currents are opposite?** Then both fields in the middle point the same way and **add**: $B = 2 \times \dfrac{\mu I}{2\pi(d/2)} = \dfrac{2\mu I}{\pi d}$. Then (A), (C) and (D) would all be true.
+
+```remember
+Same direction: zero in the middle, and the wires **attract**. Opposite direction: strong field in the middle, and the wires **repel**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7568,6 +8031,23 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'depends upon d', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'depends upon the permeability of the medium between the wires', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1999-1-2', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<circle cx="130.0" cy="85.0" r="28.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="130.0" cy="85.0" r="50.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<circle cx="290.0" cy="85.0" r="28.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="290.0" cy="85.0" r="50.0" stroke="#e5484d" stroke-width="1.6" fill="none"/>
+<circle cx="130.0" cy="85.0" r="9.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="130.0" cy="85.0" r="3" fill="#2f6bff"/>
+<circle cx="290.0" cy="85.0" r="9.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<circle cx="290.0" cy="85.0" r="3" fill="#e5484d"/>
+<line x1="203.0" y1="85.0" x2="203.0" y2="44.0" stroke="#2f6bff" stroke-width="3"/><polygon points="203.0,35.0 207.1,44.0 198.9,44.0" fill="#2f6bff"/>
+<line x1="217.0" y1="85.0" x2="217.0" y2="126.0" stroke="#e5484d" stroke-width="3"/><polygon points="217.0,135.0 212.9,126.0 221.1,126.0" fill="#e5484d"/>
+<text x="210.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">up</text>
+<text x="210.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">down</text>
+<text x="60.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I</text>
+<text x="360.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-savart');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -7667,31 +8147,67 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A steady current $I$ is flowing in the $-x$ direction through each of two infinitely long wires at $y = \pm\dfrac{L}{2}$ (both wires lie in the $z = 0$...', 'A steady current $I$ is flowing in the $-x$ direction through each of two infinitely long wires at $y = \pm\dfrac{L}{2}$ (both wires lie in the $z = 0$ plane, parallel to the x-axis). The permeability of the medium is $\mu_0$. The $\vec B$-field at $(0, L, 0)$ is
-', '**Idea:** Long wire: $B = \dfrac{\mu_0 I}{2\pi r}$, direction by the right-hand rule ($\hat{dl}\times\hat r$).
+', '**Answer: (A) $-\dfrac{4\mu_0I}{3\pi L}\hat z$.**
 
-**Steps:**
-1. Distances from the point $(0, L, 0)$: wire at $y = L/2$ is $L/2$ away; wire at $y = -L/2$ is $3L/2$ away.
-2. Direction: current along $-\hat x$, point on the $+\hat y$ side of both wires: $(-\hat x)\times\hat y = -\hat z$ for both.
-3. Magnitudes: $\dfrac{\mu_0 I}{2\pi}\cdot\dfrac{2}{L}$ and $\dfrac{\mu_0 I}{2\pi}\cdot\dfrac{2}{3L}$.
-4. Sum: $\dfrac{\mu_0 I}{2\pi}\cdot\dfrac{8}{3L} = \dfrac{4\mu_0 I}{3\pi L}$, along $-\hat z$: **(A)**.
+### The idea
+A long wire with current is surrounded by magnetic circles, like rings round a finger. The field gets weaker with distance.
 
-**Trap:** Same-direction currents: between the wires the fields cancel, but outside them they **add**; 0 is the field midway.
+**Right hand rule:** thumb along the current, the fingers curl in the direction of the field.
 
-**Also remember:** $\hat x\times\hat y = \hat z$, $\hat y\times\hat z = \hat x$, $\hat z\times\hat x = \hat y$.
+```formula
+$$B = \frac{\mu_0I}{2\pi r}$$
+```
+
+It comes from Ampere''s law: the field times the length of the circle, $B \times 2\pi r$, equals $\mu_0I$.
+
+![Two wires at L/2 and −L/2 with current to the left; the point at L lies L/2 and 3L/2 away](fig:sol-gate-2015-s1-22)
+
+### This question, step by step
+1. The point is at $y = L$. Distance to the upper wire: $L - \dfrac L2 = \dfrac L2$. To the lower wire: $L + \dfrac L2 = \dfrac{3L}{2}$.
+2. **Direction:** thumb to the left ($-x$). Above the wire the fingers go **into** the page: $-z$. The point is above **both** wires, so both fields go the same way. They **add**.
+3. $B = \dfrac{\mu_0I}{2\pi}\left(\dfrac2L + \dfrac{2}{3L}\right) = \dfrac{\mu_0I}{2\pi} \times \dfrac{8}{3L} = \dfrac{4\mu_0I}{3\pi L}$.
+4. With the direction: $-\hat z$. Option **(A)**.
+
+### Why not the others
+- **(B)** has the right size but the wrong direction. It comes from taking the current along $+x$.
+- **(C) 0** is true for the point in the **middle** between the wires. There the two fields are opposite. This is the main trap.
+- **(D)** has the fraction upside down.
+
+```remember
+Same current direction: **between** the wires the fields fight, **outside** they help each other. Opposite currents: just the other way round.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-22', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A steady current $I$ is flowing in the $-x$ direction through each of two infinitely long wires at $y = \pm\dfrac{L}{2}$ (both wires lie in the $z = 0$...'), stem_md = 'A steady current $I$ is flowing in the $-x$ direction through each of two infinitely long wires at $y = \pm\dfrac{L}{2}$ (both wires lie in the $z = 0$ plane, parallel to the x-axis). The permeability of the medium is $\mu_0$. The $\vec B$-field at $(0, L, 0)$ is
-', solution_md = '**Idea:** Long wire: $B = \dfrac{\mu_0 I}{2\pi r}$, direction by the right-hand rule ($\hat{dl}\times\hat r$).
+', solution_md = '**Answer: (A) $-\dfrac{4\mu_0I}{3\pi L}\hat z$.**
 
-**Steps:**
-1. Distances from the point $(0, L, 0)$: wire at $y = L/2$ is $L/2$ away; wire at $y = -L/2$ is $3L/2$ away.
-2. Direction: current along $-\hat x$, point on the $+\hat y$ side of both wires: $(-\hat x)\times\hat y = -\hat z$ for both.
-3. Magnitudes: $\dfrac{\mu_0 I}{2\pi}\cdot\dfrac{2}{L}$ and $\dfrac{\mu_0 I}{2\pi}\cdot\dfrac{2}{3L}$.
-4. Sum: $\dfrac{\mu_0 I}{2\pi}\cdot\dfrac{8}{3L} = \dfrac{4\mu_0 I}{3\pi L}$, along $-\hat z$: **(A)**.
+### The idea
+A long wire with current is surrounded by magnetic circles, like rings round a finger. The field gets weaker with distance.
 
-**Trap:** Same-direction currents: between the wires the fields cancel, but outside them they **add**; 0 is the field midway.
+**Right hand rule:** thumb along the current, the fingers curl in the direction of the field.
 
-**Also remember:** $\hat x\times\hat y = \hat z$, $\hat y\times\hat z = \hat x$, $\hat z\times\hat x = \hat y$.
+```formula
+$$B = \frac{\mu_0I}{2\pi r}$$
+```
+
+It comes from Ampere''s law: the field times the length of the circle, $B \times 2\pi r$, equals $\mu_0I$.
+
+![Two wires at L/2 and −L/2 with current to the left; the point at L lies L/2 and 3L/2 away](fig:sol-gate-2015-s1-22)
+
+### This question, step by step
+1. The point is at $y = L$. Distance to the upper wire: $L - \dfrac L2 = \dfrac L2$. To the lower wire: $L + \dfrac L2 = \dfrac{3L}{2}$.
+2. **Direction:** thumb to the left ($-x$). Above the wire the fingers go **into** the page: $-z$. The point is above **both** wires, so both fields go the same way. They **add**.
+3. $B = \dfrac{\mu_0I}{2\pi}\left(\dfrac2L + \dfrac{2}{3L}\right) = \dfrac{\mu_0I}{2\pi} \times \dfrac{8}{3L} = \dfrac{4\mu_0I}{3\pi L}$.
+4. With the direction: $-\hat z$. Option **(A)**.
+
+### Why not the others
+- **(B)** has the right size but the wrong direction. It comes from taking the current along $+x$.
+- **(C) 0** is true for the point in the **middle** between the wires. There the two fields are opposite. This is the main trap.
+- **(D)** has the fraction upside down.
+
+```remember
+Same current direction: **between** the wires the fields fight, **outside** they help each other. Opposite currents: just the other way round.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q22', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7702,6 +8218,24 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$-\dfrac{3\mu_0 I}{4\pi L}\hat z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2015-s1-22', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 205">
+<line x1="60.0" y1="95.0" x2="330.0" y2="95.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="260.0" y1="95.0" x2="224.0" y2="95.0" stroke="#2f6bff" stroke-width="3"/><polygon points="215.0,95.0 224.0,91.0 224.0,99.0" fill="#2f6bff"/>
+<line x1="60.0" y1="165.0" x2="330.0" y2="165.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="260.0" y1="165.0" x2="224.0" y2="165.0" stroke="#2f6bff" stroke-width="3"/><polygon points="215.0,165.0 224.0,160.9 224.0,169.1" fill="#2f6bff"/>
+<text x="290.0" y="82.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I</text>
+<text x="290.0" y="152.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I</text>
+<circle cx="140.0" cy="60.0" r="5" fill="#e5484d"/>
+<line x1="140.0" y1="60.0" x2="140.0" y2="95.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="132.0" y="78.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">L/2</text>
+<line x1="165.0" y1="60.0" x2="165.0" y2="165.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="173.0" y="130.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">3L/2</text>
+<line x1="140.0" y1="60.0" x2="165.0" y2="60.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="140.0" y="36.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">both fields go into the page</text>
+<text x="340.0" y="95.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">y = L/2</text>
+<text x="340.0" y="165.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">y = −L/2</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef3-biot-savart');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';

@@ -11,6 +11,7 @@
   nature: THEORY
   difficulty: 1
   status: UNVERIFIED
+  news: {year: 2024, over: false}
   stem: |
     Consider the following statements regarding the Vigyan Dhara Scheme of the Government of India:
 
@@ -45,6 +46,7 @@
   nature: THEORY
   difficulty: 1
   status: UNVERIFIED
+  news: {year: 2024, over: true}
   stem: |
     Consider the following statements in connection with India's participation and achievements in the Paris Summer Olympics held in 2024:
 
@@ -85,6 +87,7 @@
   nature: THEORY
   difficulty: 1
   status: UNVERIFIED
+  news: {year: 2024, over: false}
   stem: |
     Which one of the following statements is correct regarding RHUMI-1?
   options:
@@ -112,6 +115,7 @@
   nature: THEORY
   difficulty: 1
   status: UNVERIFIED
+  news: {year: 2022, over: false}
   stem: |
     Consider the following statements regarding the 'Action Plan for Introduction of Cheetah' in India:
 
@@ -385,6 +389,7 @@
   nature: THEORY
   difficulty: 1
   status: UNVERIFIED
+  news: {year: 2024, over: false}
   stem: |
     Consider the following statements regarding Andaman and Nicobar Islands:
 
@@ -491,6 +496,7 @@
   nature: THEORY
   difficulty: 1
   status: UNVERIFIED
+  news: {year: 2024, over: false}
   stem: |
     Consider the following statements regarding the RESET programme of the Government of India:
 

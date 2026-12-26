@@ -1213,23 +1213,69 @@ PC: next instruction. SP: top of the stack. HL: address of data. After RESET the
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When a program is being executed in an 8085 microprocessor, its Program Counter contains', 'When a program is being executed in an 8085 microprocessor, its Program Counter contains
-', '**Idea:** PC holds an address, not a count, and it is already moved on to the next instruction.
+', '**Answer: (D) the memory address of the instruction that is to be executed next.**
 
-**Steps:** While the current instruction runs, PC has already been increased past all its bytes, so it points to the **next** instruction: **(D)**.
+### The idea
+The program counter (PC) is a bookmark. A good reader moves the bookmark **as soon as** he has read a line, not after he has finished thinking about it.
 
-**Trap:** (C) is the common slip: by the time an instruction executes, PC no longer points at it.
+![A 3-byte instruction at 2000H: while it runs, the program counter already shows 2003H](fig:sol-gate-2003-20)
 
-**Also remember:** a 3-byte instruction at 2000H leaves PC = 2003H.
+### Step by step inside the 8085
+Say a 3-byte instruction (like LDA 5000H) lies at 2000H, 2001H and 2002H.
+
+1. PC = 2000H. The first byte is read. PC becomes 2001H.
+2. The second byte is read. PC becomes 2002H.
+3. The third byte is read. PC becomes **2003H**.
+4. **Now** the instruction is carried out. The PC already points to 2003H, the **next** instruction.
+
+```formula
+After every byte that is read: PC = PC + 1, by itself.
+```
+
+So during the work itself the PC shows what comes next. Option **(D)**.
+
+**Why is this useful?** When a subroutine is called, the PC is saved on the stack. As it already holds the next address, the program comes back to the right place.
+
+### Why not the others
+- **(C)** is the main trap. "Currently" sounds natural, but the bookmark has already moved on.
+- **(A)** and **(B)** say that the PC **counts** instructions. The name "counter" misleads. It holds an **address**. It is only called a counter because it goes up step by step.
+
+```remember
+PC = address of the **next** instruction. SP = address of the top of the stack. Both are 16-bit.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-20', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a program is being executed in an 8085 microprocessor, its Program Counter contains'), stem_md = 'When a program is being executed in an 8085 microprocessor, its Program Counter contains
-', solution_md = '**Idea:** PC holds an address, not a count, and it is already moved on to the next instruction.
+', solution_md = '**Answer: (D) the memory address of the instruction that is to be executed next.**
 
-**Steps:** While the current instruction runs, PC has already been increased past all its bytes, so it points to the **next** instruction: **(D)**.
+### The idea
+The program counter (PC) is a bookmark. A good reader moves the bookmark **as soon as** he has read a line, not after he has finished thinking about it.
 
-**Trap:** (C) is the common slip: by the time an instruction executes, PC no longer points at it.
+![A 3-byte instruction at 2000H: while it runs, the program counter already shows 2003H](fig:sol-gate-2003-20)
 
-**Also remember:** a 3-byte instruction at 2000H leaves PC = 2003H.
+### Step by step inside the 8085
+Say a 3-byte instruction (like LDA 5000H) lies at 2000H, 2001H and 2002H.
+
+1. PC = 2000H. The first byte is read. PC becomes 2001H.
+2. The second byte is read. PC becomes 2002H.
+3. The third byte is read. PC becomes **2003H**.
+4. **Now** the instruction is carried out. The PC already points to 2003H, the **next** instruction.
+
+```formula
+After every byte that is read: PC = PC + 1, by itself.
+```
+
+So during the work itself the PC shows what comes next. Option **(D)**.
+
+**Why is this useful?** When a subroutine is called, the PC is saved on the stack. As it already holds the next address, the program comes back to the right place.
+
+### Why not the others
+- **(C)** is the main trap. "Currently" sounds natural, but the bookmark has already moved on.
+- **(A)** and **(B)** say that the PC **counts** instructions. The name "counter" misleads. It holds an **address**. It is only called a counter because it goes up step by step.
+
+```remember
+PC = address of the **next** instruction. SP = address of the top of the stack. Both are 16-bit.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2003'), '20', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -1240,6 +1286,24 @@ PC: next instruction. SP: top of the stack. HL: address of data. After RESET the
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the memory address of the instruction that is being currently executed', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the memory address of the instruction that is to be executed next', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2003-20', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 170">
+<rect x="150.0" y="15.0" width="90.0" height="35.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="195.0" y="32.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">LDA</text>
+<text x="140.0" y="32.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2000H</text>
+<rect x="150.0" y="50.0" width="90.0" height="35.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="195.0" y="67.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">00</text>
+<text x="140.0" y="67.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2001H</text>
+<rect x="150.0" y="85.0" width="90.0" height="35.0" rx="0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="195.0" y="102.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">50</text>
+<text x="140.0" y="102.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2002H</text>
+<rect x="150.0" y="120.0" width="90.0" height="35.0" rx="0" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="195.0" y="137.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">next</text>
+<text x="140.0" y="137.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">2003H</text>
+<line x1="310.0" y1="137.0" x2="255.0" y2="137.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="246.0,137.0 255.0,132.9 255.0,141.1" fill="#e5484d"/>
+<text x="316.0" y="137.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">PC</text>
+<text x="255.0" y="66.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">being executed</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-architecture');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2648,23 +2712,71 @@ At the end of this program, the memory location 2003H contains the number in dec
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Three devices A, B and C have to be connected to a 8085 microprocessor. Device A has highest priority and device C has the lowest priority. In this context...', 'Three devices A, B and C have to be connected to a 8085 microprocessor. Device A has highest priority and device C has the lowest priority. In this context which of the following is correct assignment of interrupt inputs?
-', '**Idea:** 8085 priority, highest first: TRAP, RST 7.5, RST 6.5, RST 5.5, INTR.
+', '**Answer: (B) A uses RST 7.5, B uses RST 6.5 and C uses RST 5.5.**
 
-**Steps:** A must be above B, and B above C. Only (B) keeps that order: 7.5 > 6.5 > 5.5. **(B)**
+### The idea
+You are reading a book, and three people call at the same time: the fire alarm, the boss, a friend. Whom do you answer first? You have an order in your mind. The 8085 has such an order too. It is fixed in the chip.
 
-**Trap:** (A) has C (RST 6.5) above B (RST 5.5); (C) and (D) are upside down.
+![The five interrupt inputs of the 8085 as a ladder: TRAP on top, INTR at the bottom](fig:sol-gate-1993-6-9)
 
-**Also remember:** TRAP is non-maskable and is kept for emergencies such as power failure.
+```formula
+TRAP > RST 7.5 > RST 6.5 > RST 5.5 > INTR
+(among the RSTs: the bigger number wins)
+```
+
+### This question, step by step
+We need: A highest, B in the middle, C lowest. Check each option on the ladder:
+
+| Option | A | B | C | Falling? |
+|---|---|---|---|---|
+| (A) | TRAP | 5.5 | 6.5 | no, C is above B |
+| **(B)** | **7.5** | **6.5** | **5.5** | **yes** |
+| (C) | 5.5 | 6.5 | 7.5 | no, upside down |
+| (D) | 5.5 | 6.5 | TRAP | no, upside down |
+
+Option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap. It begins well with TRAP for A, and many stop reading there. But then B and C are in the wrong order.
+- **(C)** and **(D)** give the least important device the best place.
+
+```remember
+TRAP cannot be switched off (non-maskable). It is kept for emergencies like a power failure. Addresses: RST $n$ × 8: TRAP (4.5) → 0024H, 5.5 → 002CH, 6.5 → 0034H, 7.5 → 003CH. INTR has no fixed address.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1993-6-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Three devices A, B and C have to be connected to a 8085 microprocessor. Device A has highest priority and device C has the lowest priority. In this context...'), stem_md = 'Three devices A, B and C have to be connected to a 8085 microprocessor. Device A has highest priority and device C has the lowest priority. In this context which of the following is correct assignment of interrupt inputs?
-', solution_md = '**Idea:** 8085 priority, highest first: TRAP, RST 7.5, RST 6.5, RST 5.5, INTR.
+', solution_md = '**Answer: (B) A uses RST 7.5, B uses RST 6.5 and C uses RST 5.5.**
 
-**Steps:** A must be above B, and B above C. Only (B) keeps that order: 7.5 > 6.5 > 5.5. **(B)**
+### The idea
+You are reading a book, and three people call at the same time: the fire alarm, the boss, a friend. Whom do you answer first? You have an order in your mind. The 8085 has such an order too. It is fixed in the chip.
 
-**Trap:** (A) has C (RST 6.5) above B (RST 5.5); (C) and (D) are upside down.
+![The five interrupt inputs of the 8085 as a ladder: TRAP on top, INTR at the bottom](fig:sol-gate-1993-6-9)
 
-**Also remember:** TRAP is non-maskable and is kept for emergencies such as power failure.
+```formula
+TRAP > RST 7.5 > RST 6.5 > RST 5.5 > INTR
+(among the RSTs: the bigger number wins)
+```
+
+### This question, step by step
+We need: A highest, B in the middle, C lowest. Check each option on the ladder:
+
+| Option | A | B | C | Falling? |
+|---|---|---|---|---|
+| (A) | TRAP | 5.5 | 6.5 | no, C is above B |
+| **(B)** | **7.5** | **6.5** | **5.5** | **yes** |
+| (C) | 5.5 | 6.5 | 7.5 | no, upside down |
+| (D) | 5.5 | 6.5 | TRAP | no, upside down |
+
+Option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap. It begins well with TRAP for A, and many stop reading there. But then B and C are in the wrong order.
+- **(C)** and **(D)** give the least important device the best place.
+
+```remember
+TRAP cannot be switched off (non-maskable). It is kept for emergencies like a power failure. Addresses: RST $n$ × 8: TRAP (4.5) → 0024H, 5.5 → 002CH, 6.5 → 0034H, 7.5 → 003CH. INTR has no fixed address.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1993-6-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1993'), '6.9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2675,6 +2787,26 @@ At the end of this program, the memory location 2003H contains the number in dec
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'A uses RST 5.5, B uses RST 6.5 and C uses RST 7.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'A uses RST 5.5, B uses RST 6.5 and C uses TRAP', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1993-6-9', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 190">
+<rect x="110.0" y="8.0" width="100.0" height="30.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="160.0" y="23.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">TRAP</text>
+<text x="222.0" y="23.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">cannot be switched off</text>
+<rect x="110.0" y="43.0" width="100.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="160.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RST 7.5</text>
+<text x="222.0" y="58.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">A</text>
+<rect x="110.0" y="78.0" width="100.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="160.0" y="93.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RST 6.5</text>
+<text x="222.0" y="93.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">B</text>
+<rect x="110.0" y="113.0" width="100.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="160.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RST 5.5</text>
+<text x="222.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C</text>
+<rect x="110.0" y="148.0" width="100.0" height="30.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="160.0" y="163.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">INTR</text>
+<text x="222.0" y="163.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">last</text>
+<line x1="80.0" y1="178.0" x2="80.0" y2="21.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="80.0,12.0 84.0,21.0 76.0,21.0" fill="#1f9d55"/>
+<text x="70.0" y="95.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">priority</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-interfacing');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2690,23 +2822,67 @@ At the end of this program, the memory location 2003H contains the number in dec
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is not a vectored interrupt?', 'Which one of the following is not a vectored interrupt?
-', '**Idea:** a vectored interrupt goes to a fixed address by itself.
+', '**Answer: (B) INTR.**
 
-**Steps:** TRAP (0024H), RST 7.5 (003CH) and the software RST 3 (0018H) all have fixed addresses. INTR needs the device to supply an instruction (RST n or CALL) on the data bus. **(B)**
+### The idea
+An interrupt is a doorbell for the processor. It stops its work and runs a small programme for the visitor. But **where** in the memory is that programme? There are two ways:
 
-**Trap:** confusing "not vectored" (INTR) with "not maskable" (TRAP).
+- **Vectored:** the address is fixed in the chip. Each bell has its own door. The processor jumps there by itself.
+- **Not vectored:** the bell only says "somebody is here". The visitor must himself tell the address.
 
-**Also remember:** INTR is answered with INTA-bar.
+```formula
+Fixed address of RST $n$ = $8 \times n$ (then write it in hex)
+```
+
+![TRAP, RST 7.5 and RST 3 have fixed addresses; INTR has to be told where to go](fig:sol-gate-2000-1-4)
+
+### This question, step by step
+- **TRAP** = "RST 4.5": $8 \times 4.5 = 36$ = 0024H. Fixed ✓
+- **RST 7.5**: $8 \times 7.5 = 60$ = 003CH. Fixed ✓
+- **RST 3**: $8 \times 3 = 24$ = 0018H. Fixed ✓
+- **INTR**: nothing fixed. The 8085 answers with $\overline{\text{INTA}}$, and the device then puts an instruction on the data bus.
+
+So **(B)**.
+
+### Why not the others
+- **(A) TRAP** is the main trap. It is special in another way: it is **non-maskable**, it cannot be switched off. That is a different property.
+- **(D) RST 3** is a software interrupt, an instruction in the programme. But its address is fixed too.
+
+```remember
+INTR is last in everything: lowest priority, not vectored, can be switched off.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is not a vectored interrupt?'), stem_md = 'Which one of the following is not a vectored interrupt?
-', solution_md = '**Idea:** a vectored interrupt goes to a fixed address by itself.
+', solution_md = '**Answer: (B) INTR.**
 
-**Steps:** TRAP (0024H), RST 7.5 (003CH) and the software RST 3 (0018H) all have fixed addresses. INTR needs the device to supply an instruction (RST n or CALL) on the data bus. **(B)**
+### The idea
+An interrupt is a doorbell for the processor. It stops its work and runs a small programme for the visitor. But **where** in the memory is that programme? There are two ways:
 
-**Trap:** confusing "not vectored" (INTR) with "not maskable" (TRAP).
+- **Vectored:** the address is fixed in the chip. Each bell has its own door. The processor jumps there by itself.
+- **Not vectored:** the bell only says "somebody is here". The visitor must himself tell the address.
 
-**Also remember:** INTR is answered with INTA-bar.
+```formula
+Fixed address of RST $n$ = $8 \times n$ (then write it in hex)
+```
+
+![TRAP, RST 7.5 and RST 3 have fixed addresses; INTR has to be told where to go](fig:sol-gate-2000-1-4)
+
+### This question, step by step
+- **TRAP** = "RST 4.5": $8 \times 4.5 = 36$ = 0024H. Fixed ✓
+- **RST 7.5**: $8 \times 7.5 = 60$ = 003CH. Fixed ✓
+- **RST 3**: $8 \times 3 = 24$ = 0018H. Fixed ✓
+- **INTR**: nothing fixed. The 8085 answers with $\overline{\text{INTA}}$, and the device then puts an instruction on the data bus.
+
+So **(B)**.
+
+### Why not the others
+- **(A) TRAP** is the main trap. It is special in another way: it is **non-maskable**, it cannot be switched off. That is a different property.
+- **(D) RST 3** is a software interrupt, an instruction in the programme. But its address is fixed too.
+
+```remember
+INTR is last in everything: lowest priority, not vectored, can be switched off.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.4', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2717,6 +2893,25 @@ At the end of this program, the memory location 2003H contains the number in dec
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'RST7.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'RST3', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2000-1-4', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 165">
+<rect x="30.0" y="8.0" width="95.0" height="30.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="77.5" y="23.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">TRAP</text>
+<line x1="130.0" y1="23.0" x2="186.0" y2="23.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="195.0,23.0 186.0,27.1 186.0,18.9" fill="#e5484d"/>
+<text x="205.0" y="23.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0024H</text>
+<rect x="30.0" y="46.0" width="95.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="77.5" y="61.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RST 7.5</text>
+<line x1="130.0" y1="61.0" x2="186.0" y2="61.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="195.0,61.0 186.0,65.0 186.0,57.0" fill="#2f6bff"/>
+<text x="205.0" y="61.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">003CH</text>
+<rect x="30.0" y="84.0" width="95.0" height="30.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="77.5" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">RST 3</text>
+<line x1="130.0" y1="99.0" x2="186.0" y2="99.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="195.0,99.0 186.0,103.0 186.0,95.0" fill="#2f6bff"/>
+<text x="205.0" y="99.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">0018H</text>
+<rect x="30.0" y="122.0" width="95.0" height="30.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="77.5" y="137.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">INTR</text>
+<line x1="130.0" y1="137.0" x2="186.0" y2="137.0" stroke="#d9822b" stroke-width="2.4"/><polygon points="195.0,137.0 186.0,141.1 186.0,132.9" fill="#d9822b"/>
+<text x="205.0" y="137.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">?  the device must tell</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-interfacing');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';
@@ -2734,25 +2929,67 @@ At the end of this program, the memory location 2003H contains the number in dec
     VALUES (subj, tid, 'NUMERICAL', 'The logic circuit used to generate the active low chip select (CS) by an 8085 microprocessor to address a peripheral is shown in Fig.1.14. The peripheral...', 'The logic circuit used to generate the active low chip select (CS) by an 8085 microprocessor to address a peripheral is shown in Fig.1.14. The peripheral will respond to addresses in the range.
 
 ![Fig.1.14](fig:q-gate2002-1-14)
-', '**Idea:** a NAND output is 0 only when all its inputs are 1; a bubbled input is 1 when its line is 0.
+', '**Answer: (A) E000-EFFF.**
 
-**Steps:** CS-bar = 0 needs A15 = A14 = A13 = 1 and A12 = 0: top hex digit 1110 = E. A11 to A0 are free (000 to FFF). Range **E000H to EFFFH**. **(A)**
+### The idea
+A processor calls a chip by its address, 16 bits: A15 to A0. The gate looks only at the **top four** bits, A15 to A12, like a postman who looks only at the street. The other 12 bits are the house number inside the chip. They may be anything.
 
-**Trap:** forgetting the bubble on A12 gives F000 to FFFF, which is not an option.
+![Four address lines into a NAND gate; one of them goes through an inverting bubble](fig:sol-gate-2002-1-14)
 
-**Also remember:** 12 free lines give 4 KB.
+A **NAND** gate gives 0 only if **all** its inputs are 1. The chip wakes up when $\overline{\text{CS}} = 0$. So we ask: when are all inputs of the NAND 1?
+
+```formula
+Plain line: must be **1**. Line with a bubble: must be **0** (the bubble turns it into 1).
+```
+
+### This question, step by step
+1. A15, A14, A13 are plain: 1, 1, 1.
+2. A12 has the bubble: 0.
+3. Top digit: 1110 = **E**.
+4. The other three hex digits are free: from 000 to FFF.
+5. Range: E000 to EFFF. Option **(A)**.
+
+### Why not the others
+- Without the bubble we would get 1111 = F: F000 to FFFF. It is not in the list, but forgetting the bubble is the usual slip.
+- **(B)** and **(D)** have the E or 1 at the **end** of the address. But the gate looks at the top bits. This is the trap for those who read the number from the wrong side.
+- **(C) 1000-FFFF** is almost the whole memory.
+
+```remember
+12 free lines = $2^{12} = 4096$ = 4 kB. One hex digit fixed = 4 kB block. Two hex digits fixed = 256 bytes.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2002-1-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The logic circuit used to generate the active low chip select (CS) by an 8085 microprocessor to address a peripheral is shown in Fig.1.14. The peripheral...'), stem_md = 'The logic circuit used to generate the active low chip select (CS) by an 8085 microprocessor to address a peripheral is shown in Fig.1.14. The peripheral will respond to addresses in the range.
 
 ![Fig.1.14](fig:q-gate2002-1-14)
-', solution_md = '**Idea:** a NAND output is 0 only when all its inputs are 1; a bubbled input is 1 when its line is 0.
+', solution_md = '**Answer: (A) E000-EFFF.**
 
-**Steps:** CS-bar = 0 needs A15 = A14 = A13 = 1 and A12 = 0: top hex digit 1110 = E. A11 to A0 are free (000 to FFF). Range **E000H to EFFFH**. **(A)**
+### The idea
+A processor calls a chip by its address, 16 bits: A15 to A0. The gate looks only at the **top four** bits, A15 to A12, like a postman who looks only at the street. The other 12 bits are the house number inside the chip. They may be anything.
 
-**Trap:** forgetting the bubble on A12 gives F000 to FFFF, which is not an option.
+![Four address lines into a NAND gate; one of them goes through an inverting bubble](fig:sol-gate-2002-1-14)
 
-**Also remember:** 12 free lines give 4 KB.
+A **NAND** gate gives 0 only if **all** its inputs are 1. The chip wakes up when $\overline{\text{CS}} = 0$. So we ask: when are all inputs of the NAND 1?
+
+```formula
+Plain line: must be **1**. Line with a bubble: must be **0** (the bubble turns it into 1).
+```
+
+### This question, step by step
+1. A15, A14, A13 are plain: 1, 1, 1.
+2. A12 has the bubble: 0.
+3. Top digit: 1110 = **E**.
+4. The other three hex digits are free: from 000 to FFF.
+5. Range: E000 to EFFF. Option **(A)**.
+
+### Why not the others
+- Without the bubble we would get 1111 = F: F000 to FFFF. It is not in the list, but forgetting the bubble is the usual slip.
+- **(B)** and **(D)** have the E or 1 at the **end** of the address. But the gate looks at the top bits. This is the trap for those who read the number from the wrong side.
+- **(C) 1000-FFFF** is almost the whole memory.
+
+```remember
+12 free lines = $2^{12} = 4096$ = 4 kB. One hex digit fixed = 4 kB block. Two hex digits fixed = 256 bytes.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2002-1-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2002'), '1.14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -2779,6 +3016,23 @@ At the end of this program, the memory location 2003H contains the number in dec
 <text x="335.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CS</text><line x1="326.9" y1="70.2" x2="343.1" y2="70.2" stroke="currentColor" fill="none" stroke-width="1.1"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2002-1-14', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 150">
+<text x="200.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Chip select from a NAND gate</text>
+<path d="M 150 30 L 205.0 30 A 50.0 50.0 0 0 1 205.0 130 L 150 130 Z" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="260.0" cy="80.0" r="5" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="40.0" y="48.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A<tspan font-size="9.4" dy="4">15</tspan></text>
+<line x1="70.0" y1="48.0" x2="140.0" y2="48.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<circle cx="145.0" cy="48.0" r="5" stroke="currentColor" fill="none" stroke-width="1.4"/>
+<text x="40.0" y="69.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A<tspan font-size="9.4" dy="4">14</tspan></text>
+<line x1="70.0" y1="69.0" x2="150.0" y2="69.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A<tspan font-size="9.4" dy="4">13</tspan></text>
+<line x1="70.0" y1="90.0" x2="150.0" y2="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="40.0" y="111.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">A<tspan font-size="9.4" dy="4">12</tspan></text>
+<line x1="70.0" y1="111.0" x2="150.0" y2="111.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<line x1="265.0" y1="80.0" x2="315.0" y2="80.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
+<text x="335.0" y="80.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">CS</text><line x1="326.9" y1="70.2" x2="343.1" y2="70.2" stroke="currentColor" fill="none" stroke-width="1.1"/>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('mp1-interfacing');
   SELECT id INTO subj FROM subject WHERE slug = '8085-microprocessor';

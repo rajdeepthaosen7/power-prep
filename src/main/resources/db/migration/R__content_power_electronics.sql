@@ -16531,15 +16531,51 @@ $8/0.01 = 800\ \Omega$
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The main reason for connecting a pulse transformer at the output stage of a thyristor triggering circuit is to', 'The main reason for connecting a pulse transformer at the output stage of a thyristor triggering circuit is to
-', '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Gate circuit*.
+', '**Answer: (B) provide electrical isolation.**
 
-**Answer: (B).** *(Our solution; GATE 2001 key not in the dump.)*
+### The idea
+A thyristor stands in the **power** circuit: 400 V, 11 kV or more. The pulse that fires it comes from a small **control** circuit with 5 or 15 V, touched by delicate chips and sometimes by people. If the two were joined by a wire, the high voltage could come over and destroy everything.
+
+We need a bridge that lets the **pulse** pass, but not the voltage. A transformer is just that: two coils without any metallic connection. Only the magnetic field goes across.
+
+![The pulse crosses by the magnetic field; there is no wire between the 5 V side and the 400 V side](fig:sol-gate-2001-1-23)
+
+So the main reason is **isolation**. Option **(B)**.
+
+### Why not the others
+- **(A)** A transformer cannot **amplify** power. What comes out is never more than what goes in. It can change volts for amperes, no more. This is the main trap.
+- **(C)** The turn-on time depends on how strong and steep the gate current is.
+- **(D)** Noise is kept away by a resistor and a capacitor at the gate, and by twisted or shielded wires.
+
+**A second advantage:** with several secondary windings one pulse can fire several thyristors at the same moment, each at its own voltage.
+
+```remember
+Two ways of isolation: **pulse transformer** (magnetic) and **optocoupler** (light). A pulse transformer cannot carry a long dc signal, so the gate gets a train of short pulses.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2001-1-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main reason for connecting a pulse transformer at the output stage of a thyristor triggering circuit is to'), stem_md = 'The main reason for connecting a pulse transformer at the output stage of a thyristor triggering circuit is to
-', solution_md = '**Idea used:** see *The thyristor (SCR): characteristics and triggering → Gate circuit*.
+', solution_md = '**Answer: (B) provide electrical isolation.**
 
-**Answer: (B).** *(Our solution; GATE 2001 key not in the dump.)*
+### The idea
+A thyristor stands in the **power** circuit: 400 V, 11 kV or more. The pulse that fires it comes from a small **control** circuit with 5 or 15 V, touched by delicate chips and sometimes by people. If the two were joined by a wire, the high voltage could come over and destroy everything.
+
+We need a bridge that lets the **pulse** pass, but not the voltage. A transformer is just that: two coils without any metallic connection. Only the magnetic field goes across.
+
+![The pulse crosses by the magnetic field; there is no wire between the 5 V side and the 400 V side](fig:sol-gate-2001-1-23)
+
+So the main reason is **isolation**. Option **(B)**.
+
+### Why not the others
+- **(A)** A transformer cannot **amplify** power. What comes out is never more than what goes in. It can change volts for amperes, no more. This is the main trap.
+- **(C)** The turn-on time depends on how strong and steep the gate current is.
+- **(D)** Noise is kept away by a resistor and a capacitor at the gate, and by twisted or shielded wires.
+
+**A second advantage:** with several secondary windings one pulse can fire several thyristors at the same moment, each at its own voltage.
+
+```remember
+Two ways of isolation: **pulse transformer** (magnetic) and **optocoupler** (light). A pulse transformer cannot carry a long dc signal, so the gate gets a train of short pulses.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2001-1-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2001'), '1.23', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16550,6 +16586,22 @@ $8/0.01 = 800\ \Omega$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'reduce the turn on time of the thyristor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'avoid spurious triggering of the thyristor due to noise', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2001-1-23', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<rect x="10" y="30" width="130" height="85" rx="2" fill="#2f6bff" fill-opacity="0.14" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="75.0" y="62.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">control</text>
+<text x="75.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">5 V, chips</text>
+<polyline points="145.0,72.0 152.0,72.0 152.0,52.0 166.0,52.0 166.0,72.0 173.0,72.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="190.0,52.0 193.5,54.7 196.3,62.0 198.0,72.0 198.3,82.0 197.5,89.3 196.0,92.0 194.5,89.3 193.7,82.0 194.0,72.0 195.7,62.0 198.5,54.7 202.0,52.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="208.0" y1="40.0" x2="208.0" y2="105.0" stroke="#8a8f98" stroke-width="2"/>
+<line x1="214.0" y1="40.0" x2="214.0" y2="105.0" stroke="#8a8f98" stroke-width="2"/>
+<polyline points="224.0,52.0 227.5,54.7 230.3,62.0 232.0,72.0 232.3,82.0 231.5,89.3 230.0,92.0 228.5,89.3 227.7,82.0 228.0,72.0 229.7,62.0 232.5,54.7 236.0,52.0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+<polyline points="243.0,72.0 250.0,72.0 250.0,52.0 264.0,52.0 264.0,72.0 271.0,72.0" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linejoin="round"/>
+<rect x="280" y="30" width="130" height="85" rx="2" fill="#d9822b" fill-opacity="0.14" stroke="#d9822b" stroke-width="1.8"/>
+<text x="345.0" y="62.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">thyristor</text>
+<text x="345.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">400 V or more</text>
+<text x="210.0" y="132.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">no wire across, only the field</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -16867,15 +16919,61 @@ It is like a patient and a nurse. The patient **needs** ten minutes of rest. The
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a commutation circuit employed to turn off an SCR, satisfactory turn-off is obtained when', 'In a commutation circuit employed to turn off an SCR, satisfactory turn-off is obtained when
-', '**Idea used:** the circuit must keep the SCR reverse biased longer than the SCR needs to recover (see *Turning a thyristor off: commutation → Why commutation is needed*).
+', '**Answer: (B) circuit turn-off time > device turn-off time.**
 
-**Answer: (B).** *(Our solution; GATE 1998 key not in the dump.)*
+### The idea
+A thyristor that has been conducting is full of charge carriers. If the current is stopped and forward voltage comes back at once, it conducts again, though nobody has fired it. It needs a short **rest** with the voltage reversed, to clean itself.
+
+- **Device turn-off time $t_q$:** how long the thyristor **needs**. It is given by the maker (10 to 100 μs).
+- **Circuit turn-off time $t_c$:** how long the circuit really **gives** the reverse voltage.
+
+![The circuit gives a rest of tc; the thyristor needs only tq. The part left over is the safety margin](fig:sol-gate-1998-1-25)
+
+```formula
+$$t_c > t_q$$
+Given must be more than needed. Usual: $t_c \approx 1.5$ to 2 times $t_q$.
+```
+
+So option **(B)**.
+
+**Compare with a wet floor:** it needs 10 minutes to dry. If you keep people away for 15 minutes, all is well. If they come after 5, there is trouble.
+
+### Why not the others
+- **(A)** is just the case that goes wrong: commutation failure.
+- **(C)** and **(D)** speak of the "time constant". It describes how fast the circuit charges or discharges. The rest time depends on it, but it is not the same thing. This is the trap.
+
+```remember
+Converter grade thyristor: slow, $t_q$ 50 to 100 μs, for 50 Hz. Inverter grade: fast, $t_q$ 3 to 50 μs, because there the rest is short.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1998-1-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a commutation circuit employed to turn off an SCR, satisfactory turn-off is obtained when'), stem_md = 'In a commutation circuit employed to turn off an SCR, satisfactory turn-off is obtained when
-', solution_md = '**Idea used:** the circuit must keep the SCR reverse biased longer than the SCR needs to recover (see *Turning a thyristor off: commutation → Why commutation is needed*).
+', solution_md = '**Answer: (B) circuit turn-off time > device turn-off time.**
 
-**Answer: (B).** *(Our solution; GATE 1998 key not in the dump.)*
+### The idea
+A thyristor that has been conducting is full of charge carriers. If the current is stopped and forward voltage comes back at once, it conducts again, though nobody has fired it. It needs a short **rest** with the voltage reversed, to clean itself.
+
+- **Device turn-off time $t_q$:** how long the thyristor **needs**. It is given by the maker (10 to 100 μs).
+- **Circuit turn-off time $t_c$:** how long the circuit really **gives** the reverse voltage.
+
+![The circuit gives a rest of tc; the thyristor needs only tq. The part left over is the safety margin](fig:sol-gate-1998-1-25)
+
+```formula
+$$t_c > t_q$$
+Given must be more than needed. Usual: $t_c \approx 1.5$ to 2 times $t_q$.
+```
+
+So option **(B)**.
+
+**Compare with a wet floor:** it needs 10 minutes to dry. If you keep people away for 15 minutes, all is well. If they come after 5, there is trouble.
+
+### Why not the others
+- **(A)** is just the case that goes wrong: commutation failure.
+- **(C)** and **(D)** speak of the "time constant". It describes how fast the circuit charges or discharges. The rest time depends on it, but it is not the same thing. This is the trap.
+
+```remember
+Converter grade thyristor: slow, $t_q$ 50 to 100 μs, for 50 Hz. Inverter grade: fast, $t_q$ 3 to 50 μs, because there the rest is short.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1998-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1998'), '1.25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16886,6 +16984,17 @@ It is like a patient and a nurse. The patient **needs** ten minutes of rest. The
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'circuit time constant > device turn-off time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'circuit time constant < device turn-off time', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1998-1-25', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 130">
+<rect x="40" y="25" width="330" height="28" rx="2" fill="#1f9d55" fill-opacity="0.14" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="205.0" y="39.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">tc: reverse voltage given by the circuit</text>
+<rect x="40" y="65" width="200" height="28" rx="2" fill="#e5484d" fill-opacity="0.14" stroke="#e5484d" stroke-width="1.8"/>
+<text x="140.0" y="79.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">tq: needed by the SCR</text>
+<rect x="240" y="65" width="130" height="28" rx="2" fill="none" fill-opacity="0.14" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="305.0" y="79.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">safety margin</text>
+<line x1="40.0" y1="112.0" x2="376.0" y2="112.0" stroke="#8a8f98" stroke-width="1.4"/><polygon points="385.0,112.0 376.0,116.0 376.0,108.0" fill="#8a8f98"/>
+<text x="395.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">t</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-commutation');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -20713,25 +20822,71 @@ Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'An ideal sinusoidal voltage source v(t) = 230√2 sin(2π×50t) V feeds an ideal inductor L through an ideal SCR with firing angle α = 0°. If L = 100 mH, then...', 'An ideal sinusoidal voltage source v(t) = 230√2 sin(2π×50t) V feeds an ideal inductor L through an ideal SCR with firing angle α = 0°. If L = 100 mH, then the peak of the inductor current, in ampere, is closest to
-', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 3, which is this question. An SCR fired at α = 0 acts like a diode.
+', '**Answer: (A) 20.71.**
 
-1. $\omega L = 314.16\times0.1 = 31.42$ Ω; $V_m = 325.27$ V.
-2. Peak current $= 2V_m/\omega L = 2\times325.27/31.42 = 20.71$ A.
+### The idea
+Pull a child on a swing out to one side and let it go. It does not stop in the middle. It swings to the other side too. A diode (or an SCR fired at 0°) feeding a pure inductor behaves in a similar way.
 
-**Trap:** 10.35 A is $V_m/\omega L$, the peak of the steady ac current; the diode circuit starts from zero and doubles it.
+An inductor''s current grows as long as the voltage across it is **positive**. The voltage is positive for the whole first half cycle. So the current grows and grows till $\omega t = 180°$. Only then it begins to fall.
 
-**Answer: (A) 20.71.** *(Our solution.)*
+![The current starts at zero, rises during the whole positive half and reaches its peak at 180°](fig:sol-gate-2025-47)
+
+### Where the formula comes from
+1. $L\dfrac{di}{dt} = V_m\sin\omega t$, starting from $i = 0$.
+2. Add up (integrate): $i = \dfrac{V_m}{\omega L}(1 - \cos\omega t)$.
+3. The bracket is largest at $\omega t = 180°$: $1 - (-1) = 2$.
+
+```formula
+$$I_\text{peak} = \frac{2V_m}{\omega L}$$
+```
+
+### This question, step by step
+1. $V_m = 230\sqrt2 = 325.3$ V.
+2. $\omega L = 314.16 \times 0.1 = 31.4$ Ω.
+3. $I_\text{peak} = \dfrac{2 \times 325.3}{31.4} = 20.7$ A. Option **(A)**.
+
+### Why not the others
+- **(C) 10.35 A** is $\dfrac{V_m}{\omega L}$. It is the peak for an inductor directly on ac, **without** the SCR. This is the main trap.
+- **(D) 7.32 A** is $\dfrac{230}{31.4}$, the r.m.s. value of that ac current.
+- **(B) 0** is the current at the start and at 360°.
+
+```remember
+Diode + pure L: the current flows for the full 360° and its peak is **double**. Its average is $\dfrac{V_m}{\omega L}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-47', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An ideal sinusoidal voltage source v(t) = 230√2 sin(2π×50t) V feeds an ideal inductor L through an ideal SCR with firing angle α = 0°. If L = 100 mH, then...'), stem_md = 'An ideal sinusoidal voltage source v(t) = 230√2 sin(2π×50t) V feeds an ideal inductor L through an ideal SCR with firing angle α = 0°. If L = 100 mH, then the peak of the inductor current, in ampere, is closest to
-', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → A diode feeding a pure inductor*, Worked example 3, which is this question. An SCR fired at α = 0 acts like a diode.
+', solution_md = '**Answer: (A) 20.71.**
 
-1. $\omega L = 314.16\times0.1 = 31.42$ Ω; $V_m = 325.27$ V.
-2. Peak current $= 2V_m/\omega L = 2\times325.27/31.42 = 20.71$ A.
+### The idea
+Pull a child on a swing out to one side and let it go. It does not stop in the middle. It swings to the other side too. A diode (or an SCR fired at 0°) feeding a pure inductor behaves in a similar way.
 
-**Trap:** 10.35 A is $V_m/\omega L$, the peak of the steady ac current; the diode circuit starts from zero and doubles it.
+An inductor''s current grows as long as the voltage across it is **positive**. The voltage is positive for the whole first half cycle. So the current grows and grows till $\omega t = 180°$. Only then it begins to fall.
 
-**Answer: (A) 20.71.** *(Our solution.)*
+![The current starts at zero, rises during the whole positive half and reaches its peak at 180°](fig:sol-gate-2025-47)
+
+### Where the formula comes from
+1. $L\dfrac{di}{dt} = V_m\sin\omega t$, starting from $i = 0$.
+2. Add up (integrate): $i = \dfrac{V_m}{\omega L}(1 - \cos\omega t)$.
+3. The bracket is largest at $\omega t = 180°$: $1 - (-1) = 2$.
+
+```formula
+$$I_\text{peak} = \frac{2V_m}{\omega L}$$
+```
+
+### This question, step by step
+1. $V_m = 230\sqrt2 = 325.3$ V.
+2. $\omega L = 314.16 \times 0.1 = 31.4$ Ω.
+3. $I_\text{peak} = \dfrac{2 \times 325.3}{31.4} = 20.7$ A. Option **(A)**.
+
+### Why not the others
+- **(C) 10.35 A** is $\dfrac{V_m}{\omega L}$. It is the peak for an inductor directly on ac, **without** the SCR. This is the main trap.
+- **(D) 7.32 A** is $\dfrac{230}{31.4}$, the r.m.s. value of that ac current.
+- **(B) 0** is the current at the start and at 360°.
+
+```remember
+Diode + pure L: the current flows for the full 360° and its peak is **double**. Its average is $\dfrac{V_m}{\omega L}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '47', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20742,6 +20897,23 @@ Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10.35', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '7.32', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2025-47', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<line x1="45.0" y1="114.7" x2="375.0" y2="114.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="377.0,114.7 371.0,111.7 371.0,117.7" fill="currentColor"/>
+<line x1="45.0" y1="160.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polygon points="45.0,114.7 49.0,111.5 53.0,108.3 57.0,105.1 61.0,102.0 65.0,98.9 69.0,96.0 73.0,93.2 77.0,90.5 81.0,88.0 85.0,85.6 89.0,83.4 93.0,81.4 97.0,79.6 101.0,78.0 105.0,76.7 109.0,75.5 113.0,74.7 117.0,74.0 121.0,73.7 125.0,73.5 129.0,73.7 133.0,74.0 137.0,74.7 141.0,75.5 145.0,76.7 149.0,78.0 153.0,79.6 157.0,81.4 161.0,83.4 165.0,85.6 169.0,88.0 173.0,90.5 177.0,93.2 181.0,96.0 185.0,98.9 189.0,102.0 193.0,105.1 197.0,108.3 201.0,111.5 205.0,114.7" stroke="none" stroke-width="0" fill="#d9822b" fill-opacity="0.16"/>
+<polyline points="45.0,114.7 47.0,113.1 49.0,111.5 51.0,109.9 53.0,108.3 55.0,106.7 57.0,105.1 59.0,103.5 61.0,102.0 63.0,100.5 65.0,98.9 67.0,97.5 69.0,96.0 71.0,94.6 73.0,93.2 75.0,91.8 77.0,90.5 79.0,89.2 81.0,88.0 83.0,86.8 85.0,85.6 87.0,84.5 89.0,83.4 91.0,82.4 93.0,81.4 95.0,80.5 97.0,79.6 99.0,78.8 101.0,78.0 103.0,77.3 105.0,76.7 107.0,76.1 109.0,75.5 111.0,75.1 113.0,74.7 115.0,74.3 117.0,74.0 119.0,73.8 121.0,73.7 123.0,73.6 125.0,73.5 127.0,73.6 129.0,73.7 131.0,73.8 133.0,74.0 135.0,74.3 137.0,74.7 139.0,75.1 141.0,75.5 143.0,76.1 145.0,76.7 147.0,77.3 149.0,78.0 151.0,78.8 153.0,79.6 155.0,80.5 157.0,81.4 159.0,82.4 161.0,83.4 163.0,84.5 165.0,85.6 167.0,86.8 169.0,88.0 171.0,89.2 173.0,90.5 175.0,91.8 177.0,93.2 179.0,94.6 181.0,96.0 183.0,97.5 185.0,98.9 187.0,100.5 189.0,102.0 191.0,103.5 193.0,105.1 195.0,106.7 197.0,108.3 199.0,109.9 201.0,111.5 203.0,113.1 205.0,114.7 207.0,116.3 209.0,117.9 211.0,119.5 213.0,121.1 215.0,122.7 217.0,124.3 219.0,125.9 221.0,127.4 223.0,129.0 225.0,130.5 227.0,131.9 229.0,133.4 231.0,134.8 233.0,136.2 235.0,137.6 237.0,138.9 239.0,140.2 241.0,141.4 243.0,142.7 245.0,143.8 247.0,144.9 249.0,146.0 251.0,147.0 253.0,148.0 255.0,148.9 257.0,149.8 259.0,150.6 261.0,151.4 263.0,152.1 265.0,152.7 267.0,153.3 269.0,153.9 271.0,154.3 273.0,154.7 275.0,155.1 277.0,155.4 279.0,155.6 281.0,155.8 283.0,155.9 285.0,155.9 287.0,155.9 289.0,155.8 291.0,155.6 293.0,155.4 295.0,155.1 297.0,154.7 299.0,154.3 301.0,153.9 303.0,153.3 305.0,152.7 307.0,152.1 309.0,151.4 311.0,150.6 313.0,149.8 315.0,148.9 317.0,148.0 319.0,147.0 321.0,146.0 323.0,144.9 325.0,143.8 327.0,142.7 329.0,141.4 331.0,140.2 333.0,138.9 335.0,137.6 337.0,136.2 339.0,134.8 341.0,133.4 343.0,131.9 345.0,130.5 347.0,129.0 349.0,127.4 351.0,125.9 353.0,124.3 355.0,122.7 357.0,121.1 359.0,119.5 361.0,117.9 363.0,116.3 365.0,114.7" fill="none" stroke="#d9822b" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,114.7 47.0,114.7 49.0,114.6 51.0,114.4 53.0,114.2 55.0,113.9 57.0,113.6 59.0,113.2 61.0,112.7 63.0,112.2 65.0,111.6 67.0,110.9 69.0,110.2 71.0,109.5 73.0,108.6 75.0,107.8 77.0,106.8 79.0,105.9 81.0,104.8 83.0,103.8 85.0,102.6 87.0,101.5 89.0,100.3 91.0,99.0 93.0,97.7 95.0,96.4 97.0,95.0 99.0,93.6 101.0,92.2 103.0,90.8 105.0,89.3 107.0,87.8 109.0,86.3 111.0,84.7 113.0,83.1 115.0,81.6 117.0,80.0 119.0,78.4 121.0,76.8 123.0,75.1 125.0,73.5 127.0,71.9 129.0,70.3 131.0,68.7 133.0,67.1 135.0,65.5 137.0,63.9 139.0,62.4 141.0,60.8 143.0,59.3 145.0,57.8 147.0,56.3 149.0,54.8 151.0,53.4 153.0,52.0 155.0,50.7 157.0,49.3 159.0,48.0 161.0,46.8 163.0,45.6 165.0,44.4 167.0,43.3 169.0,42.2 171.0,41.2 173.0,40.2 175.0,39.3 177.0,38.4 179.0,37.6 181.0,36.8 183.0,36.1 185.0,35.5 187.0,34.9 189.0,34.4 191.0,33.9 193.0,33.5 195.0,33.1 197.0,32.9 199.0,32.6 201.0,32.5 203.0,32.4 205.0,32.4 207.0,32.4 209.0,32.5 211.0,32.6 213.0,32.9 215.0,33.1 217.0,33.5 219.0,33.9 221.0,34.4 223.0,34.9 225.0,35.5 227.0,36.1 229.0,36.8 231.0,37.6 233.0,38.4 235.0,39.3 237.0,40.2 239.0,41.2 241.0,42.2 243.0,43.3 245.0,44.4 247.0,45.6 249.0,46.8 251.0,48.0 253.0,49.3 255.0,50.7 257.0,52.0 259.0,53.4 261.0,54.8 263.0,56.3 265.0,57.8 267.0,59.3 269.0,60.8 271.0,62.4 273.0,63.9 275.0,65.5 277.0,67.1 279.0,68.7 281.0,70.3 283.0,71.9 285.0,73.5 287.0,75.1 289.0,76.8 291.0,78.4 293.0,80.0 295.0,81.6 297.0,83.1 299.0,84.7 301.0,86.3 303.0,87.8 305.0,89.3 307.0,90.8 309.0,92.2 311.0,93.6 313.0,95.0 315.0,96.4 317.0,97.7 319.0,99.0 321.0,100.3 323.0,101.5 325.0,102.6 327.0,103.8 329.0,104.8 331.0,105.9 333.0,106.8 335.0,107.8 337.0,108.6 339.0,109.5 341.0,110.2 343.0,110.9 345.0,111.6 347.0,112.2 349.0,112.7 351.0,113.2 353.0,113.6 355.0,113.9 357.0,114.2 359.0,114.4 361.0,114.6 363.0,114.7 365.0,114.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="205.0" cy="32.4" r="4.5" fill="#e5484d"/>
+<polyline points="205.0,114.7 205.0,32.4" fill="none" stroke="#8a8f98" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="185.0" y="128.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<text x="365.0" y="128.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360°</text>
+<text x="215.0" y="26.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">peak = 2Vm/ωL</text>
+<text x="125.0" y="96.2" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">voltage +</text>
+<text x="304.7" y="61.2" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">current</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -20835,21 +21007,67 @@ Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase, 230V, 50 Hz ac mains fed step down transformer (4:1) is supplying power to a half-wave uncontrolled ac-dc converter used for charging a...', 'A single-phase, 230V, 50 Hz ac mains fed step down transformer (4:1) is supplying power to a half-wave uncontrolled ac-dc converter used for charging a battery (12 V dc) with the series current limiting resistor being 19.04 Ω. The charging current is
-', '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 5, which is this question.
+', '**Answer: (D) 1.0 A.**
 
-1. $V_m = (230/4)\sqrt2 = 81.32$ V; the diode turns on at $\theta_1 = \sin^{-1}(12/81.32) = 8.49°$.
-2. $I_{avg} = \dfrac{2V_m\cos\theta_1 - E(\pi - 2\theta_1)}{2\pi R} = \dfrac{126.71}{119.63} = 1.06$ A.
+### The idea
+A diode is a one-way valve. To push current into a 12 V battery, the supply must be **higher** than 12 V. So the diode does not open at 0°, but a little later, when the sine wave has climbed to 12 V. It closes when the wave falls below 12 V again. In between, the current is $\dfrac{v - 12}{R}$.
 
-**Answer: (D) 1.0 A** (nearest to 1.06 A). *(Our solution.)*
+![Current flows only while the sine wave stands above the 12 V of the battery](fig:sol-gate-2007-44)
+
+### Where the formula comes from
+Average = area of ($V_m\sin\theta - E$) between the two crossing points, divided by the whole period $2\pi$ and by $R$.
+
+```formula
+$$I_\text{avg} = \frac{2V_m\cos\theta_1 - E(\pi - 2\theta_1)}{2\pi R}, \qquad \sin\theta_1 = \frac{E}{V_m}$$
+```
+
+### This question, step by step
+1. Secondary: $\dfrac{230}{4} = 57.5$ V r.m.s. Peak: $57.5 \times \sqrt2 = 81.3$ V.
+2. $\sin\theta_1 = \dfrac{12}{81.3} = 0.148$, so $\theta_1 = 8.5° = 0.148$ rad.
+3. Top: $2 \times 81.3 \times 0.989 - 12 \times (3.14 - 0.30) = 160.9 - 34.1 = 126.7$.
+4. Bottom: $2\pi \times 19.04 = 119.6$.
+5. $I = \dfrac{126.7}{119.6} = 1.06$ A. The nearest option is **(D) 1.0 A**.
+
+**Quick estimate:** half-wave average of the supply is $\dfrac{81.3}{\pi} = 25.9$ V. The battery takes away 12 V for about half of the time, that is 6 V less. $\dfrac{25.9 - 6}{19} \approx 1.05$ A ✓
+
+### Why not the others
+- **(C) 1.22 A** is far from the exact 1.06. **(B)** and **(A)** are higher still. $\dfrac{57.5 - 12}{19.04} = 2.39$ A comes from using the r.m.s. value as if it were dc. This is the main trap.
+
+```remember
+Battery on a diode: opens at $\sin\theta_1 = E/V_m$, closes at $180° - \theta_1$. Transformer first: divide by the turns ratio **before** taking the peak.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-44', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase, 230V, 50 Hz ac mains fed step down transformer (4:1) is supplying power to a half-wave uncontrolled ac-dc converter used for charging a...'), stem_md = 'A single-phase, 230V, 50 Hz ac mains fed step down transformer (4:1) is supplying power to a half-wave uncontrolled ac-dc converter used for charging a battery (12 V dc) with the series current limiting resistor being 19.04 Ω. The charging current is
-', solution_md = '**Idea used:** see *Diode with an inductor or a battery; which diodes conduct → Charging a battery through a diode*, Worked example 5, which is this question.
+', solution_md = '**Answer: (D) 1.0 A.**
 
-1. $V_m = (230/4)\sqrt2 = 81.32$ V; the diode turns on at $\theta_1 = \sin^{-1}(12/81.32) = 8.49°$.
-2. $I_{avg} = \dfrac{2V_m\cos\theta_1 - E(\pi - 2\theta_1)}{2\pi R} = \dfrac{126.71}{119.63} = 1.06$ A.
+### The idea
+A diode is a one-way valve. To push current into a 12 V battery, the supply must be **higher** than 12 V. So the diode does not open at 0°, but a little later, when the sine wave has climbed to 12 V. It closes when the wave falls below 12 V again. In between, the current is $\dfrac{v - 12}{R}$.
 
-**Answer: (D) 1.0 A** (nearest to 1.06 A). *(Our solution.)*
+![Current flows only while the sine wave stands above the 12 V of the battery](fig:sol-gate-2007-44)
+
+### Where the formula comes from
+Average = area of ($V_m\sin\theta - E$) between the two crossing points, divided by the whole period $2\pi$ and by $R$.
+
+```formula
+$$I_\text{avg} = \frac{2V_m\cos\theta_1 - E(\pi - 2\theta_1)}{2\pi R}, \qquad \sin\theta_1 = \frac{E}{V_m}$$
+```
+
+### This question, step by step
+1. Secondary: $\dfrac{230}{4} = 57.5$ V r.m.s. Peak: $57.5 \times \sqrt2 = 81.3$ V.
+2. $\sin\theta_1 = \dfrac{12}{81.3} = 0.148$, so $\theta_1 = 8.5° = 0.148$ rad.
+3. Top: $2 \times 81.3 \times 0.989 - 12 \times (3.14 - 0.30) = 160.9 - 34.1 = 126.7$.
+4. Bottom: $2\pi \times 19.04 = 119.6$.
+5. $I = \dfrac{126.7}{119.6} = 1.06$ A. The nearest option is **(D) 1.0 A**.
+
+**Quick estimate:** half-wave average of the supply is $\dfrac{81.3}{\pi} = 25.9$ V. The battery takes away 12 V for about half of the time, that is 6 V less. $\dfrac{25.9 - 6}{19} \approx 1.05$ A ✓
+
+### Why not the others
+- **(C) 1.22 A** is far from the exact 1.06. **(B)** and **(A)** are higher still. $\dfrac{57.5 - 12}{19.04} = 2.39$ A comes from using the r.m.s. value as if it were dc. This is the main trap.
+
+```remember
+Battery on a diode: opens at $\sin\theta_1 = E/V_m$, closes at $180° - \theta_1$. Transformer first: divide by the turns ratio **before** taking the peak.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2007'), '44', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20860,6 +21078,20 @@ Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.22 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.0 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2007-44', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 195">
+<line x1="45.0" y1="90.7" x2="375.0" y2="90.7" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="377.0,90.7 371.0,87.7 371.0,93.7" fill="currentColor"/>
+<line x1="45.0" y1="155.0" x2="45.0" y2="17.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,15.0 42.0,21.0 48.0,21.0" fill="currentColor"/>
+<polygon points="52.5,82.2 56.2,78.1 59.8,74.1 63.4,70.2 67.0,66.4 70.7,62.7 74.3,59.1 77.9,55.8 81.5,52.5 85.1,49.5 88.8,46.7 92.4,44.1 96.0,41.8 99.6,39.7 103.3,37.9 106.9,36.3 110.5,35.0 114.1,34.0 117.8,33.2 121.4,32.8 125.0,32.6 128.6,32.8 132.2,33.2 135.9,34.0 139.5,35.0 143.1,36.3 146.7,37.9 150.4,39.7 154.0,41.8 157.6,44.1 161.2,46.7 164.9,49.5 168.5,52.5 172.1,55.8 175.7,59.1 179.3,62.7 183.0,66.4 186.6,70.2 190.2,74.1 193.8,78.1 197.5,82.2" stroke="none" stroke-width="0" fill="#1f9d55" fill-opacity="0.16"/>
+<polyline points="45.0,90.7 47.0,88.4 49.0,86.2 51.0,83.9 53.0,81.6 55.0,79.4 57.0,77.2 59.0,75.0 61.0,72.8 63.0,70.6 65.0,68.5 67.0,66.4 69.0,64.4 71.0,62.3 73.0,60.4 75.0,58.5 77.0,56.6 79.0,54.8 81.0,53.0 83.0,51.3 85.0,49.7 87.0,48.1 89.0,46.6 91.0,45.1 93.0,43.7 95.0,42.4 97.0,41.2 99.0,40.0 101.0,39.0 103.0,38.0 105.0,37.1 107.0,36.2 109.0,35.5 111.0,34.8 113.0,34.2 115.0,33.8 117.0,33.4 119.0,33.0 121.0,32.8 123.0,32.7 125.0,32.6 127.0,32.7 129.0,32.8 131.0,33.0 133.0,33.4 135.0,33.8 137.0,34.2 139.0,34.8 141.0,35.5 143.0,36.2 145.0,37.1 147.0,38.0 149.0,39.0 151.0,40.0 153.0,41.2 155.0,42.4 157.0,43.7 159.0,45.1 161.0,46.6 163.0,48.1 165.0,49.7 167.0,51.3 169.0,53.0 171.0,54.8 173.0,56.6 175.0,58.5 177.0,60.4 179.0,62.3 181.0,64.4 183.0,66.4 185.0,68.5 187.0,70.6 189.0,72.8 191.0,75.0 193.0,77.2 195.0,79.4 197.0,81.6 199.0,83.9 201.0,86.2 203.0,88.4 205.0,90.7 207.0,93.0 209.0,95.3 211.0,97.5 213.0,99.8 215.0,102.0 217.0,104.3 219.0,106.5 221.0,108.7 223.0,110.8 225.0,112.9 227.0,115.0 229.0,117.1 231.0,119.1 233.0,121.1 235.0,123.0 237.0,124.8 239.0,126.7 241.0,128.4 243.0,130.1 245.0,131.8 247.0,133.4 249.0,134.9 251.0,136.3 253.0,137.7 255.0,139.0 257.0,140.2 259.0,141.4 261.0,142.5 263.0,143.5 265.0,144.4 267.0,145.2 269.0,145.9 271.0,146.6 273.0,147.2 275.0,147.7 277.0,148.1 279.0,148.4 281.0,148.6 283.0,148.7 285.0,148.8 287.0,148.7 289.0,148.6 291.0,148.4 293.0,148.1 295.0,147.7 297.0,147.2 299.0,146.6 301.0,145.9 303.0,145.2 305.0,144.4 307.0,143.5 309.0,142.5 311.0,141.4 313.0,140.2 315.0,139.0 317.0,137.7 319.0,136.3 321.0,134.9 323.0,133.4 325.0,131.8 327.0,130.1 329.0,128.4 331.0,126.7 333.0,124.8 335.0,123.0 337.0,121.1 339.0,119.1 341.0,117.1 343.0,115.0 345.0,112.9 347.0,110.8 349.0,108.7 351.0,106.5 353.0,104.3 355.0,102.0 357.0,99.8 359.0,97.5 361.0,95.3 363.0,93.0 365.0,90.7" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,82.1 365.0,82.1" fill="none" stroke="#e5484d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="371.0" y="82.1" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">12 V</text>
+<text x="125.0" y="58.6" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">charging</text>
+<text x="125.0" y="22.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">81 V</text>
+<text x="185.0" y="104.7" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-l-battery');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -21053,23 +21285,79 @@ Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is', 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
-', '**Idea used:** see *Three-phase diode rectifiers → Pulse number*. A 3-phase full (bridge) converter is a 6-pulse converter, so its output ripple is $6\times50 = 300$ Hz.
+', '**Answer: (D) 300 Hz.**
 
-**Trap:** 150 Hz is the 3-pulse (half-wave) value.
+### The idea
+A rectifier makes dc out of ac, but the dc is not smooth. It has small humps. Count the humps in one cycle of the mains: this is the **pulse number**.
 
-**Asked before (APSC):** Assistant Engineer (PHE) 2024 Q33 asks the same: "A 3-phase full converter operates in 50 Hz. The ripple frequency in the output voltage is", with options 50, 100, 150 and 300 Hz.
+A 3-phase supply has three line voltages: RY, YB, BR. A **full** converter (6 thyristors) uses each of them twice, once as it is and once turned round. So there are 6 humps in each cycle.
 
-**Answer: (D) 300 Hz.** *(Our solution.)* The same question was also asked in ISRO VSSC TA 2016.
+![A full converter gives 6 humps in one cycle of 20 ms](fig:sol-jmapgcl-2023-87)
+
+```formula
+$$f_\text{ripple} = p \times f \qquad p = \text{pulse number}$$
+```
+
+### This question, step by step
+1. 3-phase full converter: $p = 6$.
+2. $6 \times 50 = 300$ Hz. Option **(D)**.
+
+### Why not the others
+
+| Converter | $p$ | Ripple at 50 Hz |
+|---|---|---|
+| single-phase half-wave | 1 | 50 Hz (A) |
+| single-phase full | 2 | 100 Hz (B) |
+| 3-phase half-wave | 3 | 150 Hz (C) |
+| **3-phase full** | **6** | **300 Hz (D)** |
+
+**(C)** is the main trap: "3-phase, so 3 × 50." That is true only for the half-wave circuit with 3 thyristors.
+
+**Why it is good:** many small, quick humps are easier to smooth than few big ones. In HVDC, 12 pulses are used: 600 Hz.
+
+```remember
+Number of thyristors that take turns = pulse number (for the usual circuits: 1, 3, 6). Single-phase bridge: 4 devices, but 2 work together: $p = 2$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q33 and JM APGCL 2023.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'jmapgcl-2023-87', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is'), stem_md = 'In a 3-phase, 50 Hz, full converter, the ripple frequency in output is
-', solution_md = '**Idea used:** see *Three-phase diode rectifiers → Pulse number*. A 3-phase full (bridge) converter is a 6-pulse converter, so its output ripple is $6\times50 = 300$ Hz.
+', solution_md = '**Answer: (D) 300 Hz.**
 
-**Trap:** 150 Hz is the 3-pulse (half-wave) value.
+### The idea
+A rectifier makes dc out of ac, but the dc is not smooth. It has small humps. Count the humps in one cycle of the mains: this is the **pulse number**.
 
-**Asked before (APSC):** Assistant Engineer (PHE) 2024 Q33 asks the same: "A 3-phase full converter operates in 50 Hz. The ripple frequency in the output voltage is", with options 50, 100, 150 and 300 Hz.
+A 3-phase supply has three line voltages: RY, YB, BR. A **full** converter (6 thyristors) uses each of them twice, once as it is and once turned round. So there are 6 humps in each cycle.
 
-**Answer: (D) 300 Hz.** *(Our solution.)* The same question was also asked in ISRO VSSC TA 2016.
+![A full converter gives 6 humps in one cycle of 20 ms](fig:sol-jmapgcl-2023-87)
+
+```formula
+$$f_\text{ripple} = p \times f \qquad p = \text{pulse number}$$
+```
+
+### This question, step by step
+1. 3-phase full converter: $p = 6$.
+2. $6 \times 50 = 300$ Hz. Option **(D)**.
+
+### Why not the others
+
+| Converter | $p$ | Ripple at 50 Hz |
+|---|---|---|
+| single-phase half-wave | 1 | 50 Hz (A) |
+| single-phase full | 2 | 100 Hz (B) |
+| 3-phase half-wave | 3 | 150 Hz (C) |
+| **3-phase full** | **6** | **300 Hz (D)** |
+
+**(C)** is the main trap: "3-phase, so 3 × 50." That is true only for the half-wave circuit with 3 thyristors.
+
+**Why it is good:** many small, quick humps are easier to smooth than few big ones. In HVDC, 12 pulses are used: 600 Hz.
+
+```remember
+Number of thyristors that take turns = pulse number (for the usual circuits: 1, 3, 6). Single-phase bridge: 4 devices, but 2 work together: $p = 2$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q33 and JM APGCL 2023.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'jmapgcl-2023-87', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JMAPGCL-2023'), '88', qid, NULL, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21081,6 +21369,19 @@ Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '150 Hz', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '300 Hz', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-jmapgcl-2023-87', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<line x1="45.0" y1="125.0" x2="385.0" y2="125.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="387.0,125.0 381.0,122.0 381.0,128.0" fill="currentColor"/>
+<line x1="45.0" y1="125.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<text x="51.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">output</text>
+<polyline points="45.0,33.7 45.9,33.7 46.8,33.8 47.7,33.8 48.7,33.9 49.6,34.0 50.5,34.2 51.4,34.4 52.3,34.6 53.2,34.8 54.1,35.1 55.1,35.4 56.0,35.7 56.9,36.0 57.8,36.4 58.7,36.8 59.6,37.2 60.5,37.7 61.5,38.1 62.4,38.6 63.3,39.2 64.2,39.7 65.1,40.3 66.0,40.9 66.9,41.5 67.9,42.2 68.8,42.9 69.7,43.6 70.6,44.3 71.5,45.1 72.4,45.9 73.3,45.2 74.3,44.4 75.2,43.7 76.1,43.0 77.0,42.3 77.9,41.7 78.8,41.0 79.7,40.4 80.7,39.8 81.6,39.3 82.5,38.7 83.4,38.2 84.3,37.7 85.2,37.3 86.1,36.9 87.0,36.5 88.0,36.1 88.9,35.7 89.8,35.4 90.7,35.1 91.6,34.9 92.5,34.6 93.4,34.4 94.4,34.2 95.3,34.1 96.2,33.9 97.1,33.8 98.0,33.8 98.9,33.7 99.8,33.7 100.8,33.7 101.7,33.7 102.6,33.8 103.5,33.9 104.4,34.0 105.3,34.2 106.2,34.3 107.2,34.5 108.1,34.8 109.0,35.0 109.9,35.3 110.8,35.6 111.7,36.0 112.6,36.3 113.6,36.7 114.5,37.1 115.4,37.6 116.3,38.1 117.2,38.6 118.1,39.1 119.0,39.6 120.0,40.2 120.9,40.8 121.8,41.4 122.7,42.1 123.6,42.8 124.5,43.5 125.4,44.2 126.4,45.0 127.3,45.7 128.2,45.3 129.1,44.6 130.0,43.8 130.9,43.1 131.8,42.4 132.8,41.8 133.7,41.1 134.6,40.5 135.5,39.9 136.4,39.4 137.3,38.8 138.2,38.3 139.2,37.8 140.1,37.4 141.0,36.9 141.9,36.5 142.8,36.1 143.7,35.8 144.6,35.5 145.6,35.2 146.5,34.9 147.4,34.7 148.3,34.4 149.2,34.2 150.1,34.1 151.0,34.0 152.0,33.8 152.9,33.8 153.8,33.7 154.7,33.7 155.6,33.7 156.5,33.7 157.4,33.8 158.4,33.9 159.3,34.0 160.2,34.1 161.1,34.3 162.0,34.5 162.9,34.7 163.8,35.0 164.8,35.3 165.7,35.6 166.6,35.9 167.5,36.3 168.4,36.7 169.3,37.1 170.2,37.5 171.1,38.0 172.1,38.5 173.0,39.0 173.9,39.5 174.8,40.1 175.7,40.7 176.6,41.3 177.5,42.0 178.5,42.7 179.4,43.4 180.3,44.1 181.2,44.8 182.1,45.6 183.0,45.5 183.9,44.7 184.9,44.0 185.8,43.2 186.7,42.5 187.6,41.9 188.5,41.2 189.4,40.6 190.3,40.0 191.3,39.4 192.2,38.9 193.1,38.4 194.0,37.9 194.9,37.4 195.8,37.0 196.7,36.6 197.7,36.2 198.6,35.8 199.5,35.5 200.4,35.2 201.3,34.9 202.2,34.7 203.1,34.5 204.1,34.3 205.0,34.1 205.9,34.0 206.8,33.9 207.7,33.8 208.6,33.7 209.5,33.7 210.5,33.7 211.4,33.7 212.3,33.8 213.2,33.9 214.1,34.0 215.0,34.1 215.9,34.3 216.9,34.5 217.8,34.7 218.7,34.9 219.6,35.2 220.5,35.5 221.4,35.8 222.3,36.2 223.3,36.6 224.2,37.0 225.1,37.4 226.0,37.9 226.9,38.4 227.8,38.9 228.7,39.4 229.7,40.0 230.6,40.6 231.5,41.2 232.4,41.9 233.3,42.5 234.2,43.2 235.1,44.0 236.1,44.7 237.0,45.5 237.9,45.6 238.8,44.8 239.7,44.1 240.6,43.4 241.5,42.7 242.5,42.0 243.4,41.3 244.3,40.7 245.2,40.1 246.1,39.5 247.0,39.0 247.9,38.5 248.9,38.0 249.8,37.5 250.7,37.1 251.6,36.7 252.5,36.3 253.4,35.9 254.3,35.6 255.2,35.3 256.2,35.0 257.1,34.7 258.0,34.5 258.9,34.3 259.8,34.1 260.7,34.0 261.6,33.9 262.6,33.8 263.5,33.7 264.4,33.7 265.3,33.7 266.2,33.7 267.1,33.8 268.0,33.8 269.0,34.0 269.9,34.1 270.8,34.2 271.7,34.4 272.6,34.7 273.5,34.9 274.4,35.2 275.4,35.5 276.3,35.8 277.2,36.1 278.1,36.5 279.0,36.9 279.9,37.4 280.8,37.8 281.8,38.3 282.7,38.8 283.6,39.4 284.5,39.9 285.4,40.5 286.3,41.1 287.2,41.8 288.2,42.4 289.1,43.1 290.0,43.8 290.9,44.6 291.8,45.3 292.7,45.7 293.6,45.0 294.6,44.2 295.5,43.5 296.4,42.8 297.3,42.1 298.2,41.4 299.1,40.8 300.0,40.2 301.0,39.6 301.9,39.1 302.8,38.6 303.7,38.1 304.6,37.6 305.5,37.1 306.4,36.7 307.4,36.3 308.3,36.0 309.2,35.6 310.1,35.3 311.0,35.0 311.9,34.8 312.8,34.5 313.8,34.3 314.7,34.2 315.6,34.0 316.5,33.9 317.4,33.8 318.3,33.7 319.2,33.7 320.2,33.7 321.1,33.7 322.0,33.8 322.9,33.8 323.8,33.9 324.7,34.1 325.6,34.2 326.6,34.4 327.5,34.6 328.4,34.9 329.3,35.1 330.2,35.4 331.1,35.7 332.0,36.1 333.0,36.5 333.9,36.9 334.8,37.3 335.7,37.7 336.6,38.2 337.5,38.7 338.4,39.3 339.3,39.8 340.3,40.4 341.2,41.0 342.1,41.7 343.0,42.3 343.9,43.0 344.8,43.7 345.7,44.4 346.7,45.2 347.6,45.9 348.5,45.1 349.4,44.3 350.3,43.6 351.2,42.9 352.1,42.2 353.1,41.5 354.0,40.9 354.9,40.3 355.8,39.7 356.7,39.2 357.6,38.6 358.5,38.1 359.5,37.7 360.4,37.2 361.3,36.8 362.2,36.4 363.1,36.0 364.0,35.7 364.9,35.4 365.9,35.1 366.8,34.8 367.7,34.6 368.6,34.4 369.5,34.2 370.4,34.0 371.3,33.9 372.3,33.8 373.2,33.8 374.1,33.7 375.0,33.7" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="210.0" y="79.3" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1   2   3   4   5   6</text>
+<line x1="45.0" y1="122.0" x2="45.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="45.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="375.0" y1="122.0" x2="375.0" y2="128.0" stroke="currentColor" stroke-width="1.2"/><text x="375.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">20 ms</text>
+<text x="210.0" y="104.9" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6 × 50 = 300 Hz</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -24125,25 +24426,63 @@ where, $\omega = 2\pi\times50$ rad/s. The input power factor of the converter is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A single-phase voltage source $vs = 325\sin(2\pi50t)$ V delivers a current $i = 12\sin(2\pi50t) + 9\sin(2\pi150t)$ A to a load. The load power factor,...', 'A single-phase voltage source $v_s = 325\sin(2\pi50t)$ V delivers a current $i = 12\sin(2\pi50t) + 9\sin(2\pi150t)$ A to a load. The load power factor, correct up to two decimal places, is
-', '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 3, which is this question.
+', '**Answer: (B) 0.80.**
 
-1. The fundamental is in phase: displacement factor 1.
-2. pf $= 12/\sqrt{12^2 + 9^2} = 12/15 = 0.80$.
+### The idea
+**Power factor** = real power ÷ (rms voltage × rms current). It tells how much of the current is doing useful work.
 
-**Trap:** "in phase" does not mean unity power factor when harmonics flow.
+With pure sine waves it is $\cos\phi$. But here the current has a second part, a **3rd harmonic** (150 Hz). The voltage has only 50 Hz. A 150 Hz current against a 50 Hz voltage gives as much power as it takes back: on average **zero**. It does no work, but it still heats the wires. So it lowers the power factor.
 
-**Answer: (B) 0.80.** *(Our solution.)*
+![The rms currents 12 and 9 add like the sides of a right triangle: 15; only the 12 does work](fig:sol-gate-2026-26)
+
+```formula
+$$\text{pf} = \frac{I_1}{I_\text{rms}}\cos\phi_1, \qquad I_\text{rms} = \sqrt{I_1^2 + I_3^2}$$
+```
+
+### This question, step by step
+1. The 50 Hz part is in phase with the voltage: $\phi_1 = 0$, $\cos\phi_1 = 1$.
+2. Peak values 12 and 9. All are divided by $\sqrt2$, so in the ratio it cancels.
+3. Total: $\sqrt{12^2 + 9^2} = \sqrt{225} = 15$.
+4. pf $= \dfrac{12}{15} = 0.80$. Option **(B)**.
+
+### Why not the others
+- **(A) 1.00** is the main trap. "Current in phase, so pf = 1." That is only the **displacement** factor. The harmonic is forgotten.
+- **(D) 0.57** is $\dfrac{12}{21}$: it adds 12 + 9 directly. Different frequencies add as squares.
+- **(C) 0.65** is about $\left(\frac{12}{15}\right)^2 = 0.64$: the square root was forgotten.
+
+```remember
+Power factor = displacement factor × distortion factor. 9-12-15 is the 3-4-5 triangle.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2026-26', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase voltage source $vs = 325\sin(2\pi50t)$ V delivers a current $i = 12\sin(2\pi50t) + 9\sin(2\pi150t)$ A to a load. The load power factor,...'), stem_md = 'A single-phase voltage source $v_s = 325\sin(2\pi50t)$ V delivers a current $i = 12\sin(2\pi50t) + 9\sin(2\pi150t)$ A to a load. The load power factor, correct up to two decimal places, is
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 3, which is this question.
+', solution_md = '**Answer: (B) 0.80.**
 
-1. The fundamental is in phase: displacement factor 1.
-2. pf $= 12/\sqrt{12^2 + 9^2} = 12/15 = 0.80$.
+### The idea
+**Power factor** = real power ÷ (rms voltage × rms current). It tells how much of the current is doing useful work.
 
-**Trap:** "in phase" does not mean unity power factor when harmonics flow.
+With pure sine waves it is $\cos\phi$. But here the current has a second part, a **3rd harmonic** (150 Hz). The voltage has only 50 Hz. A 150 Hz current against a 50 Hz voltage gives as much power as it takes back: on average **zero**. It does no work, but it still heats the wires. So it lowers the power factor.
 
-**Answer: (B) 0.80.** *(Our solution.)*
+![The rms currents 12 and 9 add like the sides of a right triangle: 15; only the 12 does work](fig:sol-gate-2026-26)
+
+```formula
+$$\text{pf} = \frac{I_1}{I_\text{rms}}\cos\phi_1, \qquad I_\text{rms} = \sqrt{I_1^2 + I_3^2}$$
+```
+
+### This question, step by step
+1. The 50 Hz part is in phase with the voltage: $\phi_1 = 0$, $\cos\phi_1 = 1$.
+2. Peak values 12 and 9. All are divided by $\sqrt2$, so in the ratio it cancels.
+3. Total: $\sqrt{12^2 + 9^2} = \sqrt{225} = 15$.
+4. pf $= \dfrac{12}{15} = 0.80$. Option **(B)**.
+
+### Why not the others
+- **(A) 1.00** is the main trap. "Current in phase, so pf = 1." That is only the **displacement** factor. The harmonic is forgotten.
+- **(D) 0.57** is $\dfrac{12}{21}$: it adds 12 + 9 directly. Different frequencies add as squares.
+- **(C) 0.65** is about $\left(\frac{12}{15}\right)^2 = 0.64$: the square root was forgotten.
+
+```remember
+Power factor = displacement factor × distortion factor. 9-12-15 is the 3-4-5 triangle.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '26', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24154,6 +24493,16 @@ where, $\omega = 2\pi\times50$ rad/s. The input power factor of the converter is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.65', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.57', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2026-26', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 185">
+<line x1="60.0" y1="150.0" x2="267.0" y2="150.0" stroke="#2f6bff" stroke-width="3"/><polygon points="276.0,150.0 267.0,154.1 267.0,145.9" fill="#2f6bff"/>
+<line x1="276.0" y1="150.0" x2="276.0" y2="24.0" stroke="#e5484d" stroke-width="3"/><polygon points="276.0,15.0 280.1,24.0 271.9,24.0" fill="#e5484d"/>
+<line x1="60.0" y1="150.0" x2="266.4" y2="21.8" stroke="#8e4ec6" stroke-width="2.6"/><polygon points="274.0,17.0 268.5,25.2 264.2,18.3" fill="#8e4ec6"/>
+<text x="168.0" y="168.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">12 at 50 Hz: works</text>
+<text x="286.0" y="74.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">9 at 150 Hz:</text>
+<text x="286.0" y="92.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">only heats</text>
+<text x="150.0" y="72.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">total 15</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-input-pf');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -24577,7 +24926,30 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '18.01', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '19.32', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2018-23', '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 252" width="700" height="252" class="scan"><image width="700" height="252" href="data:image/png;base64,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" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAArwAAAD8CAAAAACwFijaAAA+Z0lEQVR42u1dZ2BURRc9r2xL7ySBJCSUkEDovfcmvaogggiKFVGRzwZYUAQVbCiooEiV3pt0CCAtCSSEEtJ7smmb3X1tvh8J1SRsSdnAOz9g88rMvDvnzbtz5869FIEMGbUTtCwCGTJ5ZciQyStDhkxeGTJ5ZciQyStDhkxeGTJk8sqQyStDhkxeGTJk8sqQyStDhg2DNf3S1NNapl0zqlKrLzqdSAf0kbtBRhWT13BzafqnoUylVi9mf3Wjn0xeGVWtNgTNGQU1ABRfr7TqnZ99Dg5yL8ioep3XruS/fd9UYgNk6sqoFvKWOK7ffCOzEhsgO8PLqDydN+Y2CNOoAa7E0Q7dGCDzTIxbu+b3SH716ZTsw2Jrd+D8v7lNungDAHT7bnp1alSiDxujwknHNvfpxvqD1+kOrTUAkf7NHZywXT+wOQUAwonTjgPlLpBReSNvna0jxx3xADx+m15Eg1s+/Ear6/3GJN49f9ITWcfO5aFw3Jzgpzb1DAeA8wMj2v3TpsnIZw4AcTNXMgd6vlxw94ZTnU4NrD/1dS2EL1r13Hho2Ly5nXcAQMaUb0Lqz9og94EMiz/b/4HWT/kFIYRMXWAk4jeuWwghP6oaZhNC3sYigUg/YRwhhLxBrSbkhOaZPEK0ob0ISRuMiWtukKThywghPfH2neJ4P9c8Qj7GRonkT4XfR4nkf2xzIyEZTw1MJaSwGUYSGTIsQRk6r8tr3G4OyE7tp8St+W1HAnil7c1599he8r/Wwwlwq3s9HdgZGwx492DE4Q2lHVd6pqWlt8X32tLr8xh/AHVwhYdjB4R84odJvpFFEHftf8YHcBgljx8yKtHO+/yCayf6YEvzBpD25AcBAJ49vWmR+sGr5o0chvRzxSoOiJG0AEJds432RX8Iuw1g8lpICa4l13n8ZueMa9egE5SgYAfAXYkst8zV9ZsCgIvcBzIqkbxeE3/a0Md4tp8rpEgoAQCtGP5aywevCgqKPyXF6F0J4E+uG1VwIMEa8LGNunNAzxlU/TsX9sap62wKpLvGBQogyI9q6CRbG2RUNnmpqctOpaZpWgIkHxkAAF+aGB++7I8DHfq13SECGP7rpT+m45TTaDX4fHW7h65L+yG7x1DDloeOFuc0EGTxy6j05eEm/Y/ukOoGAXQDZIsMAELYJg9dtHDBglcRITIAfFZ9/GGsY94PXSkw6syrTQEA8aVDb/60iN3NYfiPmUORkyOLX0alL1KoXzH8crGtEmA6I+kiACRTTZ3vLStIAG78rHsRJToA4By4esSgdwazgDIwvmSMvXyw9PL1uzs1L6MOe7+kCNmtTUalk5dq3TpC6goAXfrE7QOA7exnJWcIKCcYAFwvJFlATjIIkD5x0IBuHeoBgP3z3PJNAE6/e2f54QKyACSDUCAleq9IANQbxa25DuDmfwdlGTJMAjOvrKP2hQdfbw8AdsF7LoUEkrOfvDcepHhTRMsuCsrwq8HjXEqDTdqLym1bDXFuOfX3Ljm4a8feQ5cUPjTtf/T67n9Of/f74halZd0+mJadufp8WoGC89531PdZGtdWF471V3qeuPwva1y5I1ur9fWUO0JGZZGXpounlli66g2/vfLyvs1fTaBwde4/bFxOkJtT+qUDdSf6qS8kne84NzcqbkyTuhfj0m5evXx8ldiVcR6YfjvlWtCyTnfKanEtPjL95ZGXbkjP/7YSupRmNz5KUsd4NfbpmXTxwLbmXW5PnhBCyR0hw3xQZZuqDDr3u7+5W6rAB9glxqvrAsjPaAxI6U4OuPHddCZDp9NFrbvsDaAopc4D1ttE1hcoLPT+j4qSl12fzXOStV4ZlUpes5A44vUpJb8mzQ+URSoDtreTolz8GllqsT3tU8fasrirYguF3C0yqou8Qfgwvakjl5abO9XOyqLyNm8VB0xxlvtFRjWpDboV6/+19/X1aT/S38qSMn47IDD6vhND5Y6RUT3kBW4kFSjd/H2tLSZ+8RVCA4bgyT2r6nklPUUDPG0PQNAzNDhHy0wdep1bOTPNHNpV5lUtIm/lIOLzVBagRFrwfm54FdWh2/JnNkUG9O4PIGvv+nTF+FdVFSvhFzUtyjh8bd2zjcth/ZX148NkYqHG7Lw1gr+XZLJKH0nXNQNFl4vbVI3tlw3AxgTlomZKAKr6OWtenfKIkff0yEvt/7uGEv7TkJblBQFwYdZ6+8jMwhMUMUdcujyfwagVw2fPe1dBG/78sqhqntf1xZFIYR0AgHXlQl/wfMRLos6nNf85GPVJj15l2US0+0VA2avjD7dlZj1BaoP2+2Oi5DapZF/FxUXJDN/mjYZVU9X+F5PnfE4DgNC79wePtMtpidvDh/Jfwa+aMi7lXwycSwHA+IBP1DU+GuDOp0GgGMimsqpD0oIrjNDolVJX4NYLP77NXpw/q1WV1NW/dcpvb3kBwOGMYeVyt7BA7UZoAK56gQXACXbIhRsASDsPrLjD3WzRVVlY5OAIAEXL/361kNHQwLgZffvV2JI3X1SUY6Rwk/L0dFGwBn3BdcbLUWJcnBw18shb+eAuf5OoElu8FQSgWE0DyFkabkCdaX2q5N1a/3L+oncAkJeKfizHMCCcjSAK2rc/m5UUmTe2Lncj/WzAwA17FEOetgeyRho3BQAAEo9n1O3tdelsUdOujhDWz8zpP9BxlBuQ2tt3p32NiLIwMS3p6pVcGmAgiQ5uTokFNEMIAVE1aBXgG+AlT9gqGdcWJiiFIW/7AihYf6UJC9h1oGON+lPtq0TWgfuSb7+gBG4tndSh7Cukfz7o+ZzjF7eGUQe/Xpw33K1o72s7kXJWfXJtUHMakfP6lCyHR71xYtpAe/iEXX8vq5W9seBafLNWTg3VgOPeg+PrVL8cSdKpXSt2XkwVKIBIElhSnCvQlCQRiqKp3Khj+5K1RncWstpQiYiNVahGTVUAwJG1OtVYBrB7zm1VqnSrmalFCBm3Uw0UAMcAL7UxK6GAAETpE+hThl5gP/HCzU2TgT12HUt1WGcutT7AJ9cpXSEs/hNjmZClvwjKFqP2qCk4Tz+2LunZD/DtB6tGugmnURJpRfvStePNcPDA294v0lM1n2h6bTraenJJAQ2p/WHVrjdcDI++SFQqXu/W1M5JA1KUlZijq+fj4q4El6+PTyas4tQxn07NejjK5K08hE7gW5X6rscX2J0byQBgh3ufIE1Nuz/r5K2i7JRMIwXA3tdNxeemFhGAKLzqetqHtvmP3eqZpdeXTWRzD3TxB8Dv+Dus7eEI7+9P7r/lOadxidqYf3PTeLTow9JBuSVbRP0QOhpoVyfaCGMESnp/W/ioZsDaVb0HYaj/2jEtIICXSsw3rswFqZpnSRGH/k2glRzXurmHZwO1gwoozk3LL/b2dHRhIRQZUtKz4o6LKu2Wg0cH9ZHJaybOhZU3YWgSyN+Jt8fQuDNWdgiDKa4S4vl9KYlammYYDSAyYlICoWioRJoCpc2WRE9f734dlQ/c4vrcx1f3DDuf+qYSAO0RfiHwqSZvFkwYljDLbz4AwLH/rnciZ3oOUQKlPkcSpQagUhZLEDPYEvKuU7YFhDxkEkrdafOR+9cynBTp1duPeeuOJtMKzq1blwDvO31qZ1fvbje7wBvIHR77T4RGOHlz95Qwmbzm4NjypeXOdlV3V7lUjKShHgxKWSEKdp5IzyasWpKoIA/RPuhq1nWaAh9Up3l8EZV/Q2SVRTHRkXU6Dne//66Xl+YsH3bAvwMAMGFN83v5dF94a4BD1s/RAgsA7LNXln+1Z/YzZUYEJEa65P26ofABGCWcKbB1hJQHNBO6sFpnwvv/zDAouEajWnpUNE90c2vZO27HSVVuZlKH19QyeU1G+sf5piyITEi4/bzpLpHFW7fn6SkWdJv2jXxVDGiFUdTncwonO1bFS5CM6TcunOOhzY3bM+Dp+zQ9j+e/vvLzhVFOJUM3ZacBlE4aSE46fclV7t+2nnd5+sXPlWXNcV35YgBALqUEKFf4AZQKuvuv0Yku1ajy6paeKGRo10m9HunYz3h7t4hdGaXM2B39eqsnibxiwonbmkGhbOppXtXWP/vfAuI6ACIfH9MneV2z0VLR4RZ1VxZO9obh2qnskP4uIJzxqHPXa1uMA7rQSHz1RP0dzs0aPaoSu/eJyTYm/tJ3qSJhWZfRvdyY0m5TwNn7zi8Ans2G5p/YmMNzWWv/mdHpHhVf+T7tw5B+uD+C1b1/AD7Pc/rAj9d+031oWQSoQwoBAA55BgCt+7gDkhEPjGRawafayCtFz88ijLL7tDomVWnfOmz7X1rp5kfjnmWfGPIWLTs0ss+S92d95s5Pw+/+9l5LDrQcwJ34aXt3Mjfaze7iryl/LVqr089PX5rRNWdaw5XNdT//Gjv71tKCjG+/m4oEhVp/zcHX5ADWJtiFMr4/SUmUQ/MRbSt4CErhMXLEpe3ndWL6R+1f97szMvlN/D23VZNy78r+9W27gD/UK8KH3OPD3V+qLr/kAwBaHkgGENDKHhCT6SCAgkDfIW+X6iKvYccqHVB/ci+T71CM6fb5NX3hbwnT6zwh5OUXbt0cDMfwxcO79mp3BtC0mXiAguDrhdR/fl+dGJBLKde+1WlVG93HDr8Dqq9fOOkwPTF225R/PBa/+/1zym7aEz4fVKaJRnfy5xxacGw5tvUjL6Vat45edzGf/ffV6T2dSvvvpT+9nrozklIly6fs3V9gEveOBvqvCaUAiBQAHgIASZQUoNvY3eaUAJ7bc1pkpHN7x3lCGx7cDXClrhcbi/wA6bayezWRN2/lbl507DzTLNnW+W7d1jRmT9proU8GeSOWzg4GWo4/qwFhyZ3vsl1Iz/VZ79ZvB3hs2DukD6Zg/75Ft4Aw5YXDg51C0O1NDV6ao40NgwDCm1LPCbajKd2eun6nSIQWg4aYaIz79ODuS2LhoqiJAaUH+uq7l351Y28gpnlSelp0g+txiqutWQB03Nd1/IoO9xrER+9G9L7hrjdOSKcvNyraFS/u71/H7+njsWEARk/c+223GMWb63NcV+n+1wLo+ssWf7cQPyDp2sAG1dN/qd8fU3ANR400975nWv8Uqbi8YHr3J4G8wgZlFwBYpPV8cPpNpOYOACARBAEw7iy6HCdSuo5cDkDgzAAKDa813Z62SP9ht0fP7KKWRSgEj74T3E0uuF/H9XvTlXtuzSjxn7D/ILrU9iFq+yu0xvgJ+mS/gkGKHIEFoBobH56W4/2eu/6acYaYm2EX2649c61etvQinZBdx3HqsbNhABTLFh9PdJwUvH6/IfG75wEM+N+p+LZjABzgZlbPZP7mN+ccuTavhph/Z/DHf+wrjv8qb9gTQF7xrNoRAFjPMqJT35k5AOCjXXp5gdCTKNdSSoOY43Z5Klmzt6PqUY3ZvyrevqjX0G7mPKnjtOa7DmiiP50ySA2A6tr+jgY4eDCA/v0BDLwT5cfxZSCHdQY048cDAMaOBQCPz0tOt3nh6AgPAA7zMovrA08PSfcu8bF89xV7AEjfMKVLtfRe+O8RDsVDXrTIe9h9hveavMLvsqY+/uQl+bxJcfHENDYg2Ir2KFnmkQZSw5/b8jXc8+PMdXzo0KjuWlXOssQpTgCgfFTnln9K9fLnG2bQAFDSBIe7zpsllpLlDd5UVkfnHf8+WcNOnGThflXNON/vMrCafxmPuzM6VS/3fKlttWJDYp208JJf8ZIl7eFFPCryKbdkQxHtMHu6+U47bi+870obtn1dYK3U3N5O+osr76Tx1+J57tXRd0e/S1OyT0+zeK8123OOm4gNPz725GVaCHtTAODm2lJtoGySsSFFu40AkP7zw0VLpqw5jWwhjat41DJ+tV8QG308zJKxTTnwo4aSdPRLnbVi831HH13e40TRs6tlF9CR7zIZxbiJ1ijX7X8IINLmHx938rIT7MNfi5ekSzMHQOXNJxDwB6GXAAoPjLCqp7HtcwORrk8aARCAAigBAOyV2SIebW8I+Ghl2wqtDQWv/0PERm92sNAS1WZOmECd/tTqyJQek0PLa0HziW7V0XPJv2TTilEvWDcxDPimLiVuWvG472FrPF+5LaR95+Fv+cGtO/PVnG+HByHli7jixKKbmcUAl5aO20UiqDavUp+GjR3Y/fmOpCgRCWkSH1esS+QQ6Jn687YPH11PYKMKvbHy3o4lfLuvW1j8wMEL+3I4M6/YWsGpyh35ldWi7yZ9kEIpRrxsbXShOku8ibh9t4TH2hmd6djoFor9lnUDECTFRqZ92jR8+IC6azeqVDeLWpOzXye438hs4AJlD8fE4lS3pcOg/32HpiCn7dXPefsk/0D3wptnsz6zdplC9340LbT92BqVUtU2NY5OjuimQm1G9rxrrHLY69avhNg3PGXgonwCH/ttQBnsHdbkct4wKsobtpMdysrxk8nXNaGOBLaCq/J/PCTx7eZaGdSj6IujLNVllnst5m7+oqOs+PSrlVLWhfm5CJ7VFI/5NiCHu44HGgeALfe1dypTEbN3MqGK+M+OBbuXV3DBir3E2OljawPSKDuk3mQSM1rU3v2Iup/3qMRe71VOYb7e54SMxJZO8h42a7FmfybpUI7Wa9iwReJ6/M/66ZCyXdYNOoFrpqyl3OV3rGOKe35QWdE0fZXRUrKuIysHHbEShFJpy9FkxEN/c1yLWZUxlXec2YKXdu2Vail5o9YIhrav21VWcaqRQxn1od/liDnWQpRQHqUu/VJIms6snP3EzrNaS/qVJ2ond9MXZ5GgGb6VV6BmQjuB3rRfJq+VaFW3qEPZn8PEb3MYl6lNKqmehi950Hnfx9RG7hoWxynsn63UCZbrqw14cUW8rPNaqX/Zdx1YphGr6KsrCuWrPR/9siWscDMluZCX7xlSmNTOvtZxl/yxVyGNGVu5GqpL3cs63dXBtExeq9rTKKRM7oo//8Maxk149Hby3HnHMpuaMHOmAjT/UhkFbWtdDoEr30hclzcr21Liq7tGcrO6ULLaYBV7y27R0e00RAcTWlscwaRkmlIRNWSIQO89WNu4W7SQFxtMqfQPBvVCU0JOHZZ1XqtQUKbbwe0vCSp7VFA/205gF0fXrv7if0gl9iNCKr9g6gNv5KxNl8lrBXKX/JJXBqMX8FDUqWzLlu84L4H+rKBW9dfhoyJ6ja6Kkj3fZBQxvxbL5LUcew7+sU38z9G/bhG6n3elm2U7T1BKaStJLequtI3FqF9Fex86DTEqTp2QyWs5tAaHqP84Ch/bJaDHJK7yaxs1gJZ27KlFSsOaW7RyukfVFE5NC5Hy/k6QyVupTUr8q4B2naGoghGSesGX4v+6WWt66+QRURhWZdvjHF5k1VH7jDJ5LYWHndHn4TbtjGW5WV5ilVT3OuiUjbVFcUjeqqUbT6iy4qm2Y4vUW6/J5LUUTw3pNe4h+/vhXRAmdKui+jqNJTi8rZZ01okLSsOLVbhNQzm0lZi/SiuT10I4vfJhvQdtYmm78ymvMVVmPX/Wly4+klIr+ipyI81PaFOVNdQbRqv+PU1k8loIe4cH/yZHTyn5mY8MqiWkJf13V6U2PueRFgrX2ZLy3I7a0F+6A+mU1+Aq3QBCde/NMT9ny+StJFzfrDSObfvIy7Lmjvok46Fjl18au6zwkXc2ncQp9563/Z4iMbtVwnNVHEXKaWg9KX8LkclrWRf9e/oBS5lxdwrx6m+C6ypRHVmlx4PZYNNp6dHqhnJAXZK1t9Dme6poHc+1al/VzgdtOoH+67ZMXosQsXDWkfs+9SRyqwrPmrAaateEsdu14X7eX/o8A5r6Jnxl/abSqv0XbH20IeePM6qn6lV5PSMbCcx3RCavJThyW7n3vugOxb9RhtY9TGik86R2RmbFrnsH/v0iHeyY4aaoiB26FtPr8m28owqW23PdOld9PfV725Go8zJ5LYGSwf1OigcvUy4DvU250XNGsF6x4u7qZviidIoZZVoYL9enPKmL+0Tb7qjDCaL3QJdqqGiYrySulslrCThRvM9nt2i1WmhXauIlPF9hwJ0GbwbwhT/Fltx9YkkaRY2eZOKO2Fa9Bfu/bHuOrVurlJq3qY6anEZqpJhtMnktwMCGrmPvDb1rsiSfoaW2M5durXtWTMEJTkj+JpMCNOE/pjLkuedN3c2tGRgk5Nl2f23PlOoMrJ44KYP8KcOuIsg7KcyGZ5Onmt2dUad8a6S7jKPv7LHo4V/xvYGIkXIuGomnfkcSi4+Gmr691iM1lo7reHftStip9bMxU8OXOrrT09Uz0jCex0iRurk88pqPsMb3fq8oJHXu7fyxe9RKherZHjSVTjE5BxNpaW4fM8YpekwDQbfs7p9nl6xMsy2p/J1LPJ+rrsAKHQOp4rP5MnmtQnykyITVN+MGxbvBIgNKV0Qwt5dZFlGfFkpcveuSkmcssq3PZv4BnmlWbeHEqBlQRO+RyWs+0u/5GfyRS3nMMM9WsaiOCEBgP+xlZrXP+hD9irvmTapc5hcINSGUv7Mpx2oMvx/WlOhiOJm85iLry9eiSjkUGy1RI8yMhue4wE2geM27fc1difLoxEo3Ih55mf6rdTXQqdpTeqp1veqrTzGNKC+ekMlrLjadzlxfQg+yJY32MjtFU6M3nPLsZw40v+KJblTeuke68cTHLs2sfqHsS2XYZ6qzwkYtSNYZvUxeMyGCKf0wX4kk0hjz43H1fn/ivMEWVOwyjkXshdKZX/niYtR8tctEG15AdQquzhrtnyaq8Bg5cbb5scq4O0tKKnWfB0/eOCI8+mVTOF6LsKTmIjDan0vYG0eVr/SavgP/TPaQypHJmRtK4/37J6TLKc5V631A5flkZm3XsiBuzWXymowQj/x+CgCIu0JxDyV30P6xl6YqOV72fYOqBnRsVIlQWGOe1U8S/rWOHlwZIik6n6foWP9+x7vFhXZV7DpDcZTm5CUGxK006aJMXhPQPd+hLw0A4dGsw8AHqJoeV99eMGX7u4Vug3pWoWB4CQBDWKvjh5Jj6fzZSiHv1QsK4/j7wnVLtxKVuVXt90UrFaLWSNSF0TJ5TYZ6RMnicMZliR/5wKpE/i+XlPS8CjM93/3YWxThQdr3J9XwxQCAbNsgWp0uCEZWqJQJhRSZrmze+MEXI3hGledr3/qX2v1jrykUJasNZphpSv67fELNdHmgcY6dY6gCtwoNRmfDOQogFDM6wJKqB28xXEvpAkCkjNbvQqysXk++yHADXB5yvK/rXdX90OGQNhP1KHnCZg44SQ2g8CJlHPmgfwHdr86XUsV+i35pi8IBxfgXLNth695vMyL6uIOId7KC2wDI1QuaOq0fGsNJ1ftvhnXYwR4MpYhsKjMdup8+TyPArb0qppODuW31HbGIJqTZ+z0ty5ilGUCrjkXamEDyjisMfX2rv15NsB27PQeQyWs6dm0/sEEAf57nOlsSBN2dAlQWx//07coJETZmm088oVA3V9dAxe2DOfawKJPXDGQWqVIlaA8oSCvPaq/crReUR1NtSh5ClMB1DqmJmv2a0PQmQSYvzFxkky7Hk8ataqDqJqEk+aoIYjs6b/4uldi0ZtIddvGV8iCT1wy4qIpCFdzfGn1YoxqovW77YrttBZQ9YWwlwWBcHAmsoeSUrTx4Wl4eNgcDbjiMoOOvk3rtmJqQRnO/3GtJrr5EZeFgV5iqCCqLggZPy5Qgbo/a2KyGyMt0jTPI5DUHXjPVduQEEYJa10j1YS32s8dClKAtzLMSs1Ts8vp/jm7YbHj6WYvK052gnEJqKlFn7x2ptKw2mDVpsoN+G61q7Git2b+M2GWPhn0Qy27XwWKdV5+SvOXHh3X4T39PS7ZwV801TmjQsaa6ok4dyoYM3rWBvITgSrFY57/hNci1jazp9M0buXzmRxYYejo3FoyXyl9dtlMqKjRbhfky0t+/PHC/8NkRIwnrapEwpFW05FW3prqC6qcmUpFMXtNNDUf2GbaA+P7XE69ox+lsk/VgfsrJ+VM++9r8+hv5i8yW8snr99LSCvPHui3xI1i78j6fX/2Co5IYNDPMImnk3iIuNeiT2MMeQpZMXpNx5vuPdkZKDmW4Mjk+P8bD5KF03xE/2oveZkHc3VAncrWClDhdmlcsMa+vAgVq1dq77C345ggRA2daaPc7S0TvHjXXGY5NKSFdkslrKi4kOWzjJKe+ZalgPQSTFbC9hfag7a5ZsA9rQD2Bum6FP4rvZ014ZsVaoaQI7Y8HJSHoLUtnn/tFytOzBntjMEsVJsjkNbk9NJUpUl5l9phg2uNQFHBLYkEp8y3IiefsQ0sXrHGm8vugKceuWC1RgKrol30QGr5l6XpLQZzk2K0me6M5Q2cel8lr+oRN4ommn6V33yCANhcoCbcrWRJ1t6eLZJ0/ZOCcMI5d+asENn31XnDBs1paWtJhjjj0rMnOsAddeEWSyVshco4cKk1EOTDMniWK3pYVc+zNV0QgZuo7KSUjN+1gQSFd7CUrhRI0pxlPr7lGKaK3gQt9y/IZ1yED7eFYoyMJwGqTIC9SlI/ipVf7GJcMmw4ADefPv0EFWdhjgYP7qADC2TnVowQQzsnHgkI0DdJhpXkz8MN5N5g0Chy40JnNLC5Gm01UPWq6c5iUyACZvOWiaP7OBX2J/ey82QDgIIqqERaW5H83Et/gNcWQdB0syrfX96IeonWhRfw/ez+OASiuqRXcRYyeUnav8U+z9qasNpSPI0sHjHRynhC28DIAnM5m6A4ob2ONqTOpAR0SJC0ZZlGsx7ZKgLEymqjvVwEE4IOt4S4O59HuPhXs1KseUBk1H3OP7MmzzZE37xeHnhRAjz3y6w8AOZetqkfKXtk1UJRex6gBSAYCyg4AjAKgYgGIBoBRA4BeAuzWTP00c+arupJzkh5gVQBQTECp6dL7lIrSc4yKKrmPUjGAY0AkSHE5i8sSXVrUvSYYxJL7wHOl50Qjcfh8djbX+M2GutLmCcbS5hGDdF/T1Uxp01kVAFIMQEMD4HgA6YKybRnNEI2UKOJOmXebrmRL71MoS5pwTxz3HvnuubtNL2nC3abffSxiFAEVAZTnj/Z9+JEfaLpCCYDoCWg1VVrm3UdmldTDUr937sEeMYilRQkcAa3BfT1SsPDU4BmqB84Rg2RxkINKxPXg5mubArgSVv+8OyIXJrLlbP4VvZXJtNhkTgMIR5bm0Xaz+tK4tShSwY+Y4Qjdqk2i5D+/ISWGL02j6Tl92aysNUcUhmemOMO46XsV3/K1YIZc+EBPVFNHqZC14Dxt6DvLHdymnymh/qzWFCLm5RDNhLF2yHv7FlXR/mMp9HMPGPYvL4DTJ60p6dZnN1lmwtP2KPz6EE21mlkf/Jbfi2mXqdrUKQULYxTSyFfUyF++E6TxZz7gDv2cS6s/7sSQ299cVBinTHCA/rfVaqHlrCBKPLxABPXOIJYkfXuOBSgKhJT5BRL7vu4GbsVGCEFvt6BwanEOUU94VonkpeeI1PV9JxRv+cMo+X0cTJOouVmU/QtDNdDOu0gxXV7zhnH92mLK7pP2kKIW3WapCZMV0C79h0KLee4w7Pi9iHb+uC1Fri6+rhBfWC855FGEiK0+9gR2/qijlJ93AG4ujlQYZozXoHDt72q+4xsBlHjiU17yfL2bAgkfxdHU8KnOKF7xN8OHvNOEIscWFUqOMwazSPzyCqShrzhC9+cGwoe815BG+FyD5PLCUyqkv3cbdPdZLtAv38FL3p+EQry8IINWTx2pxN4fC2h0ftsdxX/9baC854VCOrMklal5tYFcgmtdAGigKDgFHI1liYErCzyTkywY+Vt/Afnh2QJfuLIYUuQViZOO3AISdxl4IfGUgPy1GQJv2JoN1/NnJQ57L0pI20g46eqBYogbCnlevzcJOH2F53AyAkjZznNi3Dke0q9ZPF9w6BpwME0CUGYbOIGief7mPuD2vlyez93IQb/tlsjpD0YA587zPBe9Dcg4p+W5nJ3P/8/9RIzE8ceTgagDHM/HhQMpm3IEXveTDlx4pMSRnbFA8k5wYvRRHkXbOI7jd2ohHY8UedAUZzCW1QijUTh+Hkg/auTEWyc5YF0WzxecTwF2RnI8H3EcuLq/iBcSNxVD3Jwu8Pn7rwOHY3jecGEvEH86n+eLNgLGQ3EiZziaBRw9xvN87D7g1t58gdeuECBcuC5xwq7uinoSKFpx+Zfo6AM/6FmG/+JC9IVlkSra7rdEkKgd4KRLhzjkb9bxQta6bEinEgSe23cLiD8kcFLMJRHcynxeyD2TA6yN5Xn+2DngymEDJ14/yAEbCngh+0gysCOR4w0XjgHXLuh4IWUnoNuWKvAF/6Qg51AOwxsubgWunSzk+dTfAe5MksBxNT7y8vMWDNpFAxB9ixe/hB//sGfblanLGGNyQvx50mAyBdz+u4DSvOANFG27quAH9AQQsUUivs/bA7o/cwRM9QOknWcUxuGdAcT8oeSbjnAACr43EOeRDQFsjKSN3Z6igOh1lOA/2hOQlmiJZkgLABvXFIheTcsUTGGMvp2m4fMAbm4uhOMrjgC/6jbLDG0NYM9pimo6HkD03mLacbITULjpukLq3x1A+G6KBE6hgZS1+ZTqdWdAvzVKwY1tA+DcZpXQdLQayFhVCPuJfgC/9TK5kUVauJbnvNS3J4DwvRDqj3EDcldpiXpgWwCbIwhpMxJA1DZO8n1RBRT/kgO7kSEA1kWDbjMMwMV9xZTXJGcgf10iSw9pC2DfSQohzwKI2VpMOb6lALSbbymkcSlfkhJ/Ep4r1QokPaBiIcH9/dY0LmxU8a1HKICMX3jiNqEOwK1Moqgh7QGc2sPwjUc5AzkrdMRhZDCAv2JBevcGcHYP4UMmMID2JwNxGh4MYHkS6HZDAPy7j5PqTNMA+SuzKfWIpvlL9qlJmFvr4QDOHjBSnq+wQOrmdKbm1Qbj6yuGbQcAsUnC7M/w7V92TVaUbVB778RsE5xipSP5dTtY2aZlG4y9FpR5Jum9xK2PXq9Ny7RnJIPIkQaWZ7nWfnJOXNWkpr+LS1bTShURjA+zRHJhdD3mVk+OjEsL0ln9pnq2OGEjxjuqi0LIAzocMjxT9iKBTqRMsV+t/03rMmSydanR+6xhk6+WuX+hWILOBPLuOZJHgQoc4Gl5O65cY2xgNj2jDrl4hmraSfUf8m6PrK6VN5qB1NjZJq0NtOOdyRHP2AOdZzE9rDEFrf6LdxZ2JM32saZNvq4F8Ret2HzT1CPvWwlO8zo6W15GSq4qwLnGyat6Bh6H7cWh/30Jj0vVZbHTF1NCb41N2nnpeuBL2Fug8ALQp6c1Qln1l4EBg3PvXLGqy3pIxgQrlilU/v1cAc+n3C0fGgpuUmIDNWwAdetTV/67TiFVn8eDrpDmm7M2SV62FfQFAMDl2lntd/37OgMNECjjP9xvRTGK9iKbmmadc5yVT5JwQSn5KGyBvP5teVKjCSoKdVKgj42usAVrcpIB4Ibg3B6A0fIgLWTlBgNFQ/QLVShyv/3D8rEh7UelIvqqlR4t1iElhYHCJsLcOTYQlMcLaq5+/W2a6+9uo+R1HxN/DQBO0YOdAeOCzyx1SBRWrzcQ77lGwk2f4QjD6i8sX9ZknIg+riajxRjjbMdXNcgP0ck1V33iKaVYzgbqmpeR41TxoAjwa3xfA7D64P51lmV94DesMYjeCxtKgDTyrXqCuP8DS7/8Pr++VKy4WpNxn9IPq2yGvCEtOPZYjekNJD6BgdJmHXM6fhL+e1L8kqyFwQAMAhtv0ffeuPkPA+//RUDJzb3/18zAXHgvwsLsJ3aNHJmIuDJOSNVkFk9LsJ2R16EeRR8x1lTt+UeVtuxVpnr7w8vbt19d/iwAiBIs+lwb9/xmNDac3+DO32Gf9eKVNz86aaEG7d2LF2O5Mo3N5tLXkqgzxjNKYjsBE1rVl7Jja6ry7HMK295JMe7HQSNWlbhd+zkYW1kS6Em7t9jQ5MP74pt5fDJORaefsjBgqWMLUXm6jF3fjLlzKLJhx0rzkxMVHGQ1Gpthb/NAjv27huoWrxZRtr6HrcEdb/3e46eOtsQ6KhZrQ+c8kLmBfe2VuoWpFk6TqeAgxJax/8WeIebR95f5TrGvmMteEpUjNWhkM+FF2RAncjGjZuou3q4q/xtka7HKXCbaWRRhz/1tbVD9h97LESGpzi4WtsO/9W36bEu1tSaw818FdPFZ+JmZ4xa/Q2XwU9nOtt0+/9zkT42qkarjr7P2dFFt2T3saFl0SHWr3vX/czC4V2tLU1JpgmjlLq3VT7M33lNyxSkzh96cSLiHKm2nT3x9KLK5RrQYcR8tObqItSe4dAVRzKoRLcOEoihra5RuExWlpHRR5t12VBQCO9lS1vUBLiQ7oiYqLjpIa+qqakvcBmnlnnJ0PbtAb/9qbEhQMK/cYbQ8pxFAJBSUjN2ceTZ+YSfFBHrYUjqI7m6E21wTFf9jFOp342pNQpUNnx4se7yzf+Hr3tX1Bt1OBxXmhUgLVzl0yTtygMz1GZxFOtCVTMmrp031Ct1LJV5Lq/56pQ0UqRci1BbyJuYojpTzpnlUW4TwWy9+YUC7QJ7aatn9ByeEN2/ePOjL/yV7ASBQ1TPr9jWi5NnKtrplgIbSbq/+as/nSp4Da4+1wSaMmzH6zIRgl0YR1JGXLEqLNeJu4Alf2kgMxM6sgE/pMZJdjSQ1qAA+YeH6cxOqO3oPWceTOq2ja02sMjvWaF/jzlQMRdPA0Hqi7iisy8k6NCCdzkM3s6I3bDMQ+5G2NlueIrHph6q70vgbkqY7Q2oNeXu0bzjIRr4G9X0gPZyIzGCm30WL9zKPru/2kVlzvXNGpqWrrZG3QXMq/3x1Ozj8XUy5Dq1FUSIbzvyovVVtInxpSI5KUPScpNSHdmRkGWnzUl1MX8K0/8WsgXdfGqV4phITb1fSlG0yz8Scv++ASKp8BTDlX57t4QRJEqRakjg70Mr7HTuebFlJkeF6rC00/PWguspLKDCao5dTAwvtKDN8cyjDwUJFIz8DxdtYGqmQJjfTT3e4Sxcq6GzXqvba3J1LKycDjQMV3rWEvNbC+c3m3b0qpyjlkJ8Nt28HPkheaqmZO8vMdEOT0lkkvEJActQ2lYhHM24+c6rb3cxEVFOP9buquMpUkeZmEiCph2stIe95T+vGTapxYKVt/Rq8istZ/7/7j6gYpJKqni2iKB8ATbxtaIUYVMs6uWmX71lBlGwiXeVR8iHFAODKywJla+SNWJLzdWjZp/R6F5PEVXnbFjVD1wqxSfeHmvS3075iYpIIWiKM2W71bNyubGpoSwCQ3ENtSu31nLRQeapX8J0/O66pao13URTpNZsFQFi2dpD3RKxm5WdlKlPCml2fVHdapxFbDAm7X37AVEY6m/hlyI7RtzLbaCBdSbZzfdEFNgi6dUBa7PlGd8YPuqo13vArLCbY16qcFAqacy57wOEpt2qfw3gOFrlLKRYto0S+PefDmTHmqhjXzykNw+1hk/Abw6l3JlZXbcnhItffv3YlVGnXpMHIslU9zcTF7atd0RvOKqIPWnLn0f/dVtrfmHvYPKudFHmTce+rsE3y0m0aS3HHq8lfSDpzQakZqa5d5G392ifluTCo3Kq/Ob69eDHc/NEmf8MnBQygSlmy0SzPxtSDtG68F2wUgf1FzfpqSsuWfpDRD6xQQUs4mWJz/rztGtiUFjNOqYw6be5dqct+EigCiHTeb0uLTb9PPB9J1++qtFXyUp1DhbyN1TL0ShciGNd+FewkSJ77a45Yi5zRa2a0GWykDpg52txasgeiTygR/ZrwwraPTI//kLFFqXvKz3aFEdSRVh6slvwqWZsUxX2DK5gbTDvQc7i/TN6Koepvp4i+aNa86/L8szTXda4v+EZzW+qVpz+6YOKN3IEbCOmksGFpPBXC8T9VQz3C/htoPEBT7vmCH/a90Qd5MnlR1oajez6kwUP0ik3m7IQ4+v5tyjDi3VAJhK63oBeviv1yj2l35vylMnRtZMuC8e3jREVVw8bQhL+Uxk6h5Z+PXtOqNXDW9slLqj+wZudWHe5q3ur+DXD7iMlOKPyvnxfRzLTXPAgAArd5o1km48ffTLlf3KkXQnswNt0ZQwJE6Ycq98gR1+r5sAEVSOJ6bognkG7jvg1i0vEk/64BJa9YwdWrxlYt7AFAyMrw9qyyfnZbQt0ru2mvXzVre5moiRq/PCpRqumj75qq1W/6/llYtDrj7Ufb9OPWKY2tQ2y7P+yf+bogZ8WMKq7l/GGG7lTRJygTjhrA1bZHXm75gP8tmdR+swAA15+b79fgvcmpAPSLW/cP+b7qRgDF/e90p0a8brXwX4WiLIQfFUm998fct8xCj3/XSxBOnXj0e7qScM3G2fp3sGcz8Ifiq7YO/WIihFaUBZXXgaGBRrZN3j+2Lzm3c0LR7DgAaTPifxowcE341GJgz4Ip/wydfaV6GtGsJ83sLq3LjlJWaMlSODq2+rjnQ/39ZRNHPvOR1Zw4Q9QdfWydvJjiRGX/WrWKw/pcYtfHo4ILWBcYOCDEpskbf27ToLodF3eMTwDErYfHBAH+Yw9sBW6oJoS9qLpUTc0Y1IxX/FwSb9J/8KQK1xACp7025z8WnoZLp7/8yF1sulWSFDTG9iezjZ+SSMTRqqwhdqOA9hVKgmrAJhfYetCRgg8dAHgHAkDh9z4dAGAws1yEb9H2qL/RrJqaUXeAoxSzs+T3pCkVmrJ8hw4qY/B0GDkq9FGVrE0k6jFOtcAU80IQlb0mqerKNywvhusLFV/Tukf4NeCATZO3eQAAFCW0bQokXPNqCACtqIhI9Jv00/hd77eprnb0awysrVqXlCs7ear9gFrAXShfplS3tlSdj9TeKwTDgyq+xveToPd+Wbi5Fth5d3su8wE5C4c6AODhIETAZ8HvH//5brW13f5FR5K1vCprkDbmMU7TUSvQfjhHDl6uqtKjt+ioZuMfdVXnNSNTXV6z/W1Aqz7s4E9Bug1lyVK3W2Ia4N6/ej8BfXcK/+4aUnUVbA0HGRdQO8jLjLsUn7fKt2pibxVvuc2qZz46PGLTkAIn2sZHXnF711dT9gy+AZJzJ7Czhq+B7B4vedHF26uu3uideqrJKNQS+E6n2ci9VaM4bNvHCC+YsspIu9C2HiWSGbj98GTpwnfFNHNnLziFyo2fKAn3WW7L2zVv9yrDXN9aVbvX+L3XWDLLrraQl2o72qj8s0oUh8tbKKndQFOvtnWdV+Xe4fcP2HV5tBtKeWVgrPfrzd9xJ9C37uL679ddKc27knPot59O60pzSV1Ivt+a2aWfhD17q+YZyf4dan5yEGoN1MNb8+yiKvDszd6QRjnNcHpcyAuAmt42R4dG4EoCtuSx9awrj0/ZOHBM6aJByhtzqOZRoxYVA8DFZ35oUv+tV9MBFMxv/1Sb+23x9Mv+UsGuqrEQ3fpb4oKfUtQe8sJ/jIOU+ZOusouVth9m8bLprkm1wavM2x9AGxRnAkBBnqqzdcWl7Fh2li7RQYyzTm99ps8XM+fuBJA8IX9196HL9r1tANn3zTv/dH371n13ucxQKM6tNyM/Cw/JtERahi3XKOdX66A2oddYmj61vrJLPbxKIw01I/d0rXCJFHyd4dckMw4AokhAmHWlOc9Y7VGqvUYc7q4B0NbjhAFYcmOSI9B6wNqzECLqP9t0dPEDEWnbjDA67jq49W9TA3aFcBrTVlF279CQiS1QuzCqk8T+frByy7zyA60PGW9GKMraQN60+JkucHgp+TwA7OWnW7lPxvVeUt/bwjUaAJE4CTl/ePQFgG5234FpmLDxwnbPB6IMqSe2KSbr/thv4ro+NXrS1LGmXBjxG8N17FfbIhe5TaorKr49X6kK7w85ovdkcyxwNk3eMy8uSgOKF7SbpgQ7psOGNCBtdd+Jleci3EgZ/ieA81nd7XAq2z4IAJo67kmjB4//+unILx+cQ7lNC5CSmNdM3ZiuenmCKT6bmUsL+aCpXqhtCH1DLel+vF15Beq/jqLtJpilEtr0G5/7G9Z1cTWGDncBUO/XT6ZPlpZ3n+tceRWEDV8x2zjtyI/vDAVOwkMBAHVVhls+db65VOTX4iHyNRvzi6Dd38JkncwU7opLYxnXZ5qg9qHzyz9Iccvfca+s8n46oUD3p/DYkLfnyTNFzRqpA0ocuZv9cCONfr9FZW6AV3yRuX3OJvtPBzgA8Sgp2ZlFIuDWpwwyDr21m9rnMbUyH3HpaQXTtx9qI4Ynb6FOusyspMg53+9mpeBX7R8f8tp16UDuC7Lm5cWhkveFu696bc2BoFkOALJREuJCTaE8HxzN9MRIxUbvpyqv/o37JYROU9ZK8rLTrl+ld7i8VCmFbd4tUvU/MzM8lo1P2FjFAx9pZaV3c0H6EE3c038TgC1dwqMolGvicn8jQNL/eqvSaj++zkDqvO+A2gm7T5tK7PpNlbDuKG1bqYf9PHPNhU/47uGo/gN2bmmQMusQgTuMdyL3l+/FH/KcE5X9YWU5Odz6PYtyec+n1krP7a06Evlhu9W7YsXdKwqI00Kz1xifbPJqJ9u9hYFbOyX/lIlGKMn4VyBUFJ190BglnfJVdqXUnvBVLMPOaFOL5dfw07oCvt1lJXulfT8XEs2n5u8teLLJu/XaYBoIW1j3YDy6IEsEgDRO0baCWyYPJdSFz9IrofKMxZdVitGDarUAQz7056mvd1hXyL4fCyWHaRYsPT3Z5M0V1ADQprtOREcPXSIAxBT1qND888pQSXn2K+vTQWp/vqgxjniplkuw2ZxAnlrylzX+kbt+KJKcp45kZPKaipLJWWP1RRoAA09nOL+Q9Q8AHC96qwJLbrLIvjmwSB2+2Nqxt2DJPgU3aHKtl3/z2QE8vv/J8ixX65cViY4vjLAkCMcTSd4sASWLvN067TsFIOL4pPrAq41/0wEROyZUkOI46/u5BuXL/YrU4V9mWdeEhYdUxkFvOtR+YTb/wE/QbFkUb9ndhu9WFIne7wy1yGTLzHviqHt95xfXxJsC7Q1o2qX/kKPd8Uuf2a6Ac+eLmzXhC3p/VkFUffpwUBvarnlmrCYptpPG8jYkf3SR5Qa96fw4yNMrLDqXuX6jriVWk5SFByXB+/0ulgU/osgTR97ifC0B7eLoAADamBS9p0+jkpWdrFvpUr2QCt2ach2UALK+PqoRQj+y2LH45vw4hdjrXcfHRKKZn0ZSktsk8/cxHV11iyEB71u6Ov4EkvchiIKCvs8J1zSf8OzvjxG4z7fQOfPwsgxG6vqR+rGRYf4fmymJHjjdvKV748qteppqOtcTMnmrFdJX+0Acpw22YP8Dt/pvPVENe4V5jMQh7FkqAIEzQ01fAhVjfrjKSOo+VjhHPIE6b+VYK7oUxvH8vzmhZg+fud9sFSXnoa89VlNlOrhNTD7J35UTYGfiO5m9+cssiri8+bwV3jUyeS1lbwckFVDR1+p5mpXqT7i4+LiK83/5mcdNHl6dilL1itgDlJsps9D08O/20px9q4/aWdUHstpgMcJXRzKc17j+Zuhs6bs2FbJ88zdDHkd57Nl+lSi4BiMaNajYs5G/EbfnggpSwLCR1jlayeS1AhkrD+lZrnv/7iZqvsXHDx6z5+17TfN8POWRuvvoTSU43w7BbfzK/R5lREWeSWBZo0f//tb64MvktQaGA5uiHYzO3bp1N+XqM/tP6pTGxqMHqB5bgVw5889NFW1UtPBzDPWvYwdQBdnJt+hAZz8XCkBybGJeSlSehvAOfbt2tV51k8lrFW5u22dgjD5NO/V9BCON+y7EpCgE1dChDR9rgcRcORxJFIIo+bo7KwHoi7QZlJfGzY4CkJueIzCsZGzSM6xpJSSplclrHs55BD74QSyOWh6jlESXemFDKwiUF7vraoaWoflmM4LtHncRpSUfPljEMkSSABCaoikQIhEAoGlKEuzb92/gXSkhVmTymqfVzc389WGFNffsynRaklQuLsEdQktO6jPTtW71HB0BQEq/EnnBmGdkKSngxeauT4KUirVJN/+9TEq8nwgaGhPo0p9Mw1bN/Dwqa2VRJq9ZiP04aW39hw8S3b9/JIsioVgFS1NE4VmcSySJZoizOosGkQSepygGDZ9tZ//ECErkuWySk0URL29nBRH0Sek03Dxpd4WiEndNsjIhzXvZy1hboBx69YjffJQYOR4UgBwQAkKB0qEkGxtUCnW3UU9UtlGGUTvhXhpppyqJZiWTt1JAB7376pXwqzpjEQAQtVrBCkajkQJAazT2LcNaOshCkslrs7Br3x5FiVEEgBhQ38WhODUlhQaIXVAjtSwdmbw2D4fQe1l/7Bo2lAVSxd87WQQyZPLKkCGTV4YMmbwyZPLKkCGTV4YMmbwyZMjklSGT98mBVOrbJ0Mmb62DK+OgkaUAeXm4NsJ7EjxlKdgKZH9eGbLaIEOGTF4ZMmTyypDJK0OGTF4ZMmTyVgP0ufr7/pK4uz8LkrWydCDbeW0Xebv/zfDv0Nep9M/r2zt1pktP5IlG/0FOAMi5f6k2HWVZyeS1LSS9e0iZKSpe+tQFAB9zaP2/y7oAAFLnXp3Z7uJH4XNdgY1z3Ix5S0fL0pLJa0sQ32VWuqZt2/hD8HQlYMhBdmm6bv1PKzeOQiA12v0jaL9utIwb89VIWe2SyWtLOMT85Az04jZtHO8JaLr2On+75ETUii4dAPQOWjchSKvt1wANr8jSkidsNoUdc5wBeAx1ijYAYBViqYzIycyO3gBUPW9uQ93glcu/O95fFp888toUPihJKFbXiS1Jr0BK3T9yL8CfAaAI488IqsVzPlRP+ESWlkxem4JvyX/a/BEPRjPMuQpnAGC9kZvr1WRdMWWvkqUlk9cWEaV/5kHyFmcxJXGbnFGQ4wWN7Ngr67w2iqSDEzo/eIQvVJToESoUyisVMnltF8JazH4oJxOjJCVB0QkoSpaQTF6bxbHTX4Q+dEjlxvMl+gPsnGQJyeS1VcT+9UKPh4+5BEk6ACBauNeVRSST10aR+u2w4f856NkS2QDAxyPQRZaRTF7bhHb+wJEAEJl+/1FlO/p6EQDuvEtvWUYyeW0Thnd7DeE5vvjMYub+RQp06nkwAUDeodZDZCHJ5LVNQ8O0VW8HBTUIajzE3wUAMjKRJwGAz1sFm3mIXzl9bidLCfLWd1vE7J+F0pR358IA7Y6dB0SfZ9qMACCdntOi8/HoJW1kIcnktU2QB424BBRK8+EBuHWjfiNGlpFMXhkyZJ1XhkxeGTJk8sqQIZNXhgyZvDJk8sqQIZNXhgyZvDJk8sqQIZNXhgyZvDJkyOSVIZNXhgyZvDJkyOSVIZNXhgyZvDJkVC/+Dy4CWDCKuLmFAAAAAElFTkSuQmCC"/></svg>', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2018-23', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 196">
+<line x1="90.0" y1="160.0" x2="90.0" y2="18.0" stroke="currentColor" stroke-width="1.3"/><polygon points="90.0,18.0 92.4,23.5 87.6,23.5" fill="currentColor"/>
+<line x1="90.0" y1="100.0" x2="504.0" y2="100.0" stroke="currentColor" stroke-width="1.3"/><polygon points="504.0,100.0 498.5,102.4 498.5,97.6" fill="currentColor"/>
+<text x="496.0" y="116.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">ωt</text>
+<text x="82.0" y="109.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<text x="82.0" y="22.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor">voltage and</text>
+<text x="82.0" y="36.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="currentColor">current</text>
+<polyline points="90.0,100.0 93.2,93.1 96.3,86.3 99.5,79.6 102.7,73.2 105.8,67.0 109.0,61.2 112.2,55.8 115.3,51.0 118.5,46.6 121.7,42.8 124.8,39.7 128.0,37.2 131.2,35.4 134.3,34.4 137.5,34.0 140.7,34.4 143.8,35.4 147.0,37.2 150.2,39.7 153.3,42.8 156.5,46.6 159.7,51.0 162.8,55.8 166.0,61.2 169.2,67.0 172.3,73.2 175.5,79.6 178.7,86.3 181.8,93.1 185.0,100.0 188.2,106.9 191.3,113.7 194.5,120.4 197.7,126.8 200.8,133.0 204.0,138.8 207.2,144.2 210.3,149.0 213.5,153.4 216.7,157.2 219.8,160.3 223.0,162.8 226.2,164.6 229.3,165.6 232.5,166.0 235.7,165.6 238.8,164.6 242.0,162.8 245.2,160.3 248.3,157.2 251.5,153.4 254.7,149.0 257.8,144.2 261.0,138.8 264.2,133.0 267.3,126.8 270.5,120.4 273.7,113.7 276.8,106.9 280.0,100.0 283.2,93.1 286.3,86.3 289.5,79.6 292.7,73.2 295.8,67.0 299.0,61.2 302.2,55.8 305.3,51.0 308.5,46.6 311.7,42.8 314.8,39.7 318.0,37.2 321.2,35.4 324.3,34.4 327.5,34.0 330.7,34.4 333.8,35.4 337.0,37.2 340.2,39.7 343.3,42.8 346.5,46.6 349.7,51.0 352.8,55.8 356.0,61.2 359.2,67.0 362.3,73.2 365.5,79.6 368.7,86.3 371.8,93.1 375.0,100.0 378.2,106.9 381.3,113.7 384.5,120.4 387.7,126.8 390.8,133.0 394.0,138.8 397.2,144.2 400.3,149.0 403.5,153.4 406.7,157.2 409.8,160.3 413.0,162.8 416.2,164.6 419.3,165.6 422.5,166.0 425.7,165.6 428.8,164.6 432.0,162.8 435.2,160.3 438.3,157.2 441.5,153.4 444.7,149.0 447.8,144.2 451.0,138.8 454.2,133.0 457.3,126.8 460.5,120.4 463.7,113.7 466.8,106.9 470.0,100.0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="90.0,100.0 105.8,100.0 105.8,74.0 185.0,74.0 185.0,100.0 200.8,100.0 200.8,126.0 280.0,126.0 280.0,100.0 295.8,100.0 295.8,74.0 375.0,74.0 375.0,100.0 390.8,100.0 390.8,126.0 470.0,126.0 470.0,100.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="165.2" y="26.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan baseline-shift="sub" font-size="12">m</tspan> sin(ωt)</text>
+<line x1="105.8" y1="70.0" x2="105.8" y2="130.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="107.8" y="140.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">30°</text>
+<line x1="185.0" y1="100.0" x2="185.0" y2="144.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="179.0" y="154.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">180°</text>
+<line x1="200.8" y1="100.0" x2="200.8" y2="178.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="200.8" y="188.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">210°</text>
+<text x="145.4" y="87.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="12">0</tspan></text>
+<line x1="125.4" y1="100.0" x2="125.4" y2="74.0" stroke="currentColor" stroke-width="1.3"/><polygon points="125.4,74.0 127.5,78.6 123.4,78.6" fill="currentColor"/>
+<line x1="125.4" y1="74.0" x2="125.4" y2="100.0" stroke="currentColor" stroke-width="1.3"/><polygon points="125.4,100.0 123.4,95.4 127.5,95.4" fill="currentColor"/>
+<text x="243.1" y="113.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I<tspan baseline-shift="sub" font-size="12">0</tspan></text>
+<line x1="223.1" y1="100.0" x2="223.1" y2="126.0" stroke="currentColor" stroke-width="1.3"/><polygon points="223.1,126.0 221.0,121.4 225.1,121.4" fill="currentColor"/>
+<line x1="223.1" y1="126.0" x2="223.1" y2="100.0" stroke="currentColor" stroke-width="1.3"/><polygon points="223.1,100.0 225.1,104.6 221.0,104.6" fill="currentColor"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-input-pf');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -31218,23 +31590,63 @@ The rms value of load phase voltage is
     VALUES (subj, tid, 'NUMERICAL', '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.) If the dc bus voltage...', '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.)
 
 If the dc bus voltage $V_d$ = 300 V, the power consumed by 3-phase load is
-', '**Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 5, which is this question.
+', '**Answer: (D) 3.0 kW.**
 
-1. At every instant one resistor is in series with the other two in parallel: $1.5R = 30\ \Omega$ across 300 V.
-2. $P = 300^2/30 = 3000$ W.
+### The idea
+In a 3-phase inverter with 180° conduction, **three** switches are on at any moment. So the three load ends are joined either to + or to −. There are always two ends on one side and one on the other.
 
-**Answer: (D) 3.0 kW.** *(Official GATE 2012 key.)*
+![At any moment two resistors stand side by side, and the third is in series with them, across the dc supply](fig:sol-gate-2012-49)
+
+So the three star resistors form a very simple circuit: **two in parallel, in series with one**. After 60° another one stands alone. But the picture stays the same. So the power is constant!
+
+```formula
+$$R_\text{total} = R + \frac{R}{2} = 1.5R, \qquad P = \frac{V_d^2}{1.5R}$$
+```
+
+### This question, step by step
+1. $1.5R = 1.5 \times 20 = 30$ Ω.
+2. $P = \dfrac{300^2}{30} = \dfrac{90000}{30} = 3000$ W = 3 kW. Option **(D)**.
+
+**Check with the phase voltage:** the two parallel ones get $\frac13$ of 300 = 100 V, the single one gets $\frac23$ = 200 V. Power: $\dfrac{100^2}{20} + \dfrac{100^2}{20} + \dfrac{200^2}{20} = 500 + 500 + 2000 = 3000$ W ✓
+
+### Why not the others
+- **(A) 1.5 kW** puts all three resistors in series (60 Ω). This is the trap.
+- **(B) 2.0 kW** would need 45 Ω, and **(C) 2.5 kW** 36 Ω. No switch position gives these.
+
+```remember
+180° mode: $1.5R$ across the dc, $P = V_d^2/1.5R$. 120° mode: only two resistors work, $2R$ across the dc, $P = V_d^2/2R$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.) If the dc bus voltage...'), stem_md = '(Common data with the previous question: 3-phase inverter in 180° conduction mode, balanced star load of $R = 20\ \Omega$ per phase.)
 
 If the dc bus voltage $V_d$ = 300 V, the power consumed by 3-phase load is
-', solution_md = '**Idea used:** see *Three-phase inverters → Rms values and power with a resistive load*, Worked example 5, which is this question.
+', solution_md = '**Answer: (D) 3.0 kW.**
 
-1. At every instant one resistor is in series with the other two in parallel: $1.5R = 30\ \Omega$ across 300 V.
-2. $P = 300^2/30 = 3000$ W.
+### The idea
+In a 3-phase inverter with 180° conduction, **three** switches are on at any moment. So the three load ends are joined either to + or to −. There are always two ends on one side and one on the other.
 
-**Answer: (D) 3.0 kW.** *(Official GATE 2012 key.)*
+![At any moment two resistors stand side by side, and the third is in series with them, across the dc supply](fig:sol-gate-2012-49)
+
+So the three star resistors form a very simple circuit: **two in parallel, in series with one**. After 60° another one stands alone. But the picture stays the same. So the power is constant!
+
+```formula
+$$R_\text{total} = R + \frac{R}{2} = 1.5R, \qquad P = \frac{V_d^2}{1.5R}$$
+```
+
+### This question, step by step
+1. $1.5R = 1.5 \times 20 = 30$ Ω.
+2. $P = \dfrac{300^2}{30} = \dfrac{90000}{30} = 3000$ W = 3 kW. Option **(D)**.
+
+**Check with the phase voltage:** the two parallel ones get $\frac13$ of 300 = 100 V, the single one gets $\frac23$ = 200 V. Power: $\dfrac{100^2}{20} + \dfrac{100^2}{20} + \dfrac{200^2}{20} = 500 + 500 + 2000 = 3000$ W ✓
+
+### Why not the others
+- **(A) 1.5 kW** puts all three resistors in series (60 Ω). This is the trap.
+- **(B) 2.0 kW** would need 45 Ω, and **(C) 2.5 kW** 36 Ω. No switch position gives these.
+
+```remember
+180° mode: $1.5R$ across the dc, $P = V_d^2/1.5R$. 120° mode: only two resistors work, $2R$ across the dc, $P = V_d^2/2R$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '49', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -31245,6 +31657,29 @@ If the dc bus voltage $V_d$ = 300 V, the power consumed by 3-phase load is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.5 kW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3.0 kW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-49', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="40.0" y1="30.0" x2="300.0" y2="30.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="155.0" x2="300.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="28.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">300 V</text>
+<line x1="40.0" y1="30.0" x2="40.0" y2="78.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="106.0" x2="40.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="170.0,30.0 170.0,38.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="230.0,30.0 230.0,38.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,38.0 176.0,42.2 164.0,46.3 176.0,50.5 164.0,54.7 176.0,58.8 164.0,63.0 176.0,67.2 164.0,71.3 176.0,75.5 164.0,79.7 176.0,83.8 170.0,88.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="230.0,38.0 236.0,42.2 224.0,46.3 236.0,50.5 224.0,54.7 236.0,58.8 224.0,63.0 236.0,67.2 224.0,71.3 236.0,75.5 224.0,79.7 236.0,83.8 230.0,88.0" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,88.0 170.0,95.0 230.0,95.0 230.0,88.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,95.0 200.0,102.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,102.0 206.0,106.0 194.0,110.0 206.0,114.0 194.0,118.0 206.0,122.0 194.0,126.0 206.0,130.0 194.0,134.0 206.0,138.0 194.0,142.0 206.0,146.0 200.0,150.0" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="200.0,150.0 200.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="152.0" y="62.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R</text>
+<text x="248.0" y="62.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R</text>
+<text x="220.0" y="127.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">R</text>
+<text x="310.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">100 V</text>
+<text x="310.0" y="127.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">200 V</text>
+<text x="360.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="210.0" y="176.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">total: R/2 + R = 1.5R = 30 Ω</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe5-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';

@@ -1,5 +1,6 @@
 package com.rajdeep.powerprep.studiedmock;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -14,8 +15,13 @@ import java.util.Set;
 /**
  * Sets one APGCL-pattern mock the way an APSC examiner would (owner, 25 Dec 2026: "think like an examiner ... don't fill
  * it because you need to fill it"). Only {@link MockCandidate#likely() likely} questions are used, in the subject, source
- * and level mix of {@link ApgclMix}. For each place the untried ones of the right level come first, then the ones wrong
- * last time. Among equals, topics that come back in the APSC papers, most of all in APGCL 2023, tend to come first: a
+ * and level mix of {@link ApgclMix}.
+ *
+ * <p>Of 100 questions 80 are new, 10 come back because they were wrong, guessed or left blank, and 10 were right before, the
+ * oldest first, to see if they are still known (owner, 25 Dec 2026: "unseen question in mock make sense but i think it should
+ * also have atemplted questions", then yes to 80, 10 and 10). They come back after a day at the earliest, and take places of
+ * their own subject and source. Too few of them: new ones fill the places. Among the new ones, those an APSC paper used or
+ * GATE gave 1 mark come first. Among equals, topics that come back in the APSC papers, most of all in APGCL 2023, tend to come first: a
  * weighted draw, so every likely question still gets its turn over several mocks. A place with no likely question left
  * stays empty, so a mock can be shorter than planned.
  */
@@ -27,31 +33,41 @@ final class ApgclMockPicker {
     static final int MAX_FROM_APGCL_2023 = 5;
     /** Questions with a figure in one full mock, at most: APGCL 2023 had 6 in 100. */
     static final int MAX_WITH_FIGURE = 6;
+    /** Of a full mock: questions that went wrong before, and questions that were right before. */
+    static final int WEAK = 10, KNOWN = 10;
+    /** At most this share of a subject's places goes to earlier questions, as long as other subjects have some. */
+    private static final double MOST_OF_A_SUBJECT = 0.35;
     private static final double REUSED_BY_APSC = 2.0;
-    private static final int EASY = 1, MEDIUM = 2, HARD = 3, LAST_USEFUL_RANK = 3, ANY_RANK = 6;
+    private static final int EASY = 1, MEDIUM = 2, HARD = 3, NEW = 3, ANY_RANK = 9;
 
     private ApgclMockPicker() {}
 
     /** The question ids, subjects in the order of the paper; inside a subject the sources are shuffled. {@code half}: about 50. */
-    static List<Integer> pick(List<MockCandidate> all, SameQuestions same, boolean half, Random random) {
-        List<MockCandidate> pool = MockCandidate.onePerQuestion(all.stream().filter(MockCandidate::likely).toList(), same);
+    static List<Integer> pick(List<MockCandidate> all, SameQuestions same, boolean half, Instant now, Random random) {
+        List<MockCandidate> pool = MockCandidate.onePerQuestion(all, same).stream().filter(MockCandidate::likely).toList();
         Map<Integer, Double> draw = drawKeys(pool, random);
         Picked picked = new Picked(half ? 2 : 1, same);
         List<ApgclMix.Cell> cells = new ArrayList<>(half ? ApgclMix.half(random.nextBoolean()) : ApgclMix.CELLS);
         Collections.shuffle(cells, random);   // so the limits do not always bite in the same subjects
+        Places places = new Places(cells);
+        int part = half ? 2 : 1;
+        Comparator<MockCandidate> byDraw = Comparator.comparing(c -> draw.get(c.id()));
+        Comparator<MockCandidate> oldestFirst = Comparator.comparing(MockCandidate::lastAt, Comparator.nullsFirst(Comparator.naturalOrder()));
+        again(picked, places, pool.stream().filter(c -> c.weak(now)).sorted(byDraw).toList(), WEAK / part);
+        again(picked, places, pool.stream().filter(c -> c.known(now)).sorted(oldestFirst.thenComparing(byDraw)).toList(), KNOWN / part);
+
         Map<String, Integer> missing = new LinkedHashMap<>();
         for (ApgclMix.Cell cell : cells) {
             List<MockCandidate> here = pool.stream()
                 .filter(c -> c.subject().equals(cell.subject()) && c.origin() == cell.origin()).toList();
-            int left = fill(picked, here, draw, HARD, cell.hard(), LAST_USEFUL_RANK)
-                + fill(picked, here, draw, MEDIUM, cell.medium(), LAST_USEFUL_RANK)
-                + fill(picked, here, draw, EASY, cell.easy(), LAST_USEFUL_RANK);
+            int left = 0;
+            for (int level = HARD; level >= EASY; level--) left += fill(picked, here, draw, level, places.free(cell, level), NEW);
             if (left > 0) missing.merge(cell.subject(), left, Integer::sum);
         }
-        // a source with nothing likely left: the same subject's other sources, then the likely ones already answered right
+        // a source with nothing new left: the same subject's other sources, then its earlier questions, the weak ones first
         missing.forEach((subject, n) -> {
             List<MockCandidate> here = pool.stream().filter(c -> c.subject().equals(subject)).toList();
-            fill(picked, here, draw, EASY, fill(picked, here, draw, EASY, n, LAST_USEFUL_RANK), ANY_RANK);
+            fill(picked, here, draw, EASY, fill(picked, here, draw, EASY, n, NEW), ANY_RANK);
         });
 
         Map<String, List<Integer>> bySubject = new LinkedHashMap<>();
@@ -79,16 +95,26 @@ final class ApgclMockPicker {
         return left;
     }
 
+    /** Gives up to {@code n} places to questions seen before, in this order, but not too many of one subject at first. */
+    private static void again(Picked picked, Places places, List<MockCandidate> order, int n) {
+        int left = n;
+        for (boolean spread : new boolean[] {true, false})
+            for (MockCandidate c : order) {
+                if (left == 0) return;
+                if (places.has(c) && (!spread || places.roomForAgain(c.subject())) && picked.add(c)) {
+                    places.take(c);
+                    left--;
+                }
+            }
+    }
+
     /** Lower = asked sooner for a place of this level. A hard question only takes an easy or medium place as the last resort. */
     static int rank(MockCandidate c, int level) {
         boolean right = c.difficulty() == level;
-        if (right && c.untried()) return 0;
-        if (right && c.wrongLastTime()) return 1;
         boolean tooHard = c.difficulty() == HARD && level != HARD;
-        if (!tooHard && c.untried()) return 2;
-        if (!tooHard && c.wrongLastTime()) return 3;
-        if (right) return 4;
-        return tooHard ? 6 : 5;
+        if (c.unseen() && !tooHard) return (right ? 0 : 2) + (c.oneMark() ? 0 : 1);
+        if (tooHard) return c.unseen() ? 8 : 9;
+        return (Boolean.FALSE.equals(c.lastCorrect()) ? 4 : 6) + (right ? 0 : 1);
     }
 
     /**
@@ -110,6 +136,33 @@ final class ApgclMockPicker {
     }
 
     private static String groupKey(MockCandidate c) { return c.topicId() + "/" + c.origin() + "/" + c.difficulty(); }
+
+    /** The places of the paper still free, by subject, source and level. */
+    private static final class Places {
+        private final Map<String, Integer> free = new HashMap<>(), again = new HashMap<>(), of = new HashMap<>();
+
+        Places(List<ApgclMix.Cell> cells) {
+            for (ApgclMix.Cell c : cells) {
+                free.put(key(c.subject(), c.origin(), EASY), c.easy());
+                free.put(key(c.subject(), c.origin(), MEDIUM), c.medium());
+                free.put(key(c.subject(), c.origin(), HARD), c.hard());
+                of.merge(c.subject(), c.total(), Integer::sum);
+            }
+        }
+
+        private static String key(String subject, ApgclMix.Origin origin, int level) { return subject + "/" + origin + "/" + level; }
+
+        int free(ApgclMix.Cell c, int level) { return free.get(key(c.subject(), c.origin(), level)); }
+
+        boolean has(MockCandidate c) { return free.getOrDefault(key(c.subject(), c.origin(), c.difficulty()), 0) > 0; }
+
+        boolean roomForAgain(String subject) { return again.getOrDefault(subject, 0) < Math.ceil(of.get(subject) * MOST_OF_A_SUBJECT); }
+
+        void take(MockCandidate c) {
+            free.merge(key(c.subject(), c.origin(), c.difficulty()), -1, Integer::sum);
+            again.merge(c.subject(), 1, Integer::sum);
+        }
+    }
 
     /** The questions taken so far, with the limits an APSC paper keeps. */
     private static final class Picked {

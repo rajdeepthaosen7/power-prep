@@ -90,6 +90,7 @@ public class BankService {
         for (BankSource s : sources) if (s.marks() != null) tags.add(marks(s.marks()));
         if (r.answerType() != null) tags.add(r.answerType());
         tags.add("PYQ".equals(r.origin()) ? "Past question" : "Our own");
+        if (r.newsYear() != null) tags.add("Old current affairs " + r.newsYear());
         if (r.hasFigure()) tags.add("Figure");
         return List.copyOf(tags);
     }
