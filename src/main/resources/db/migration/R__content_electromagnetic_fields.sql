@@ -6995,23 +6995,71 @@ All three **(A)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two semi-infinite dielectric regions are separated by a plane boundary at $y = 0$. The dielectric constants of region 1 ($y < 0$) and region 2 ($y 0$) are 2...', 'Two semi-infinite dielectric regions are separated by a plane boundary at $y = 0$. The dielectric constants of region 1 ($y < 0$) and region 2 ($y > 0$) are 2 and 5, respectively. Region 1 has uniform electric field $\vec E = 3\hat a_x + 4\hat a_y + 2\hat a_z$. The electric field in region 2 is
-', '**Idea:** Tangential $E$ is continuous; normal $D$ is continuous (no surface charge).
+', '**Answer: (A) $3\hat a_x + 1.6\hat a_y + 2\hat a_z$.**
 
-**Steps:** Normal is $y$. $E_x = 3$, $E_z = 2$ unchanged. $2\times4 = 5E_{y2}$ → $E_{y2} = 1.6$. **$3\hat a_x + 1.6\hat a_y + 2\hat a_z$**.
+### The idea
+At the border of two materials split the field into two parts:
 
-**Trap:** Scaling the tangential parts.
+- **along** the border (tangential): it does not notice anything. It stays **the same**. (If not, one could go round a small loop and gain energy for nothing.)
+- **across** the border (normal): the flux $D = \varepsilon E$ passes through unchanged, as there is no charge on the wall. So where ε is larger, E must be **smaller**.
 
-**Also remember:** the field bends **away** from the normal entering the higher-ε region.
+![The part along the wall stays, the part across it shrinks from 4 to 1.6](fig:sol-gate-2015-s2-19)
+
+```formula
+$$E_{t1} = E_{t2} \qquad\qquad \varepsilon_1E_{n1} = \varepsilon_2E_{n2}$$
+```
+
+### This question, step by step
+1. The border is $y = 0$, a wall. The direction **across** it is **y**. x and z lie **along** it.
+2. x: 3 stays 3. z: 2 stays 2.
+3. y: $2 \times 4 = 5 \times E_{y2}$ → $E_{y2} = \dfrac85 = $ **1.6**.
+
+$3\hat a_x + 1.6\hat a_y + 2\hat a_z$. Option **(A)**.
+
+### Why not the others
+- **(C)** is the main trap: exactly the wrong parts were changed (3 → 1.2 and 2 → 0.8), and y was left. That would be right for a border that is not at $y = 0$.
+- **(B)** has changed only x.
+- **(D)** has 4 × 5/2 = 10: the ratio is turned over. In the material with the **larger** ε the field must be smaller.
+
+**Without calculation:** x = 3 and z = 2 must stay. Only (A) has both!
+
+```remember
+"$y = 0$" means: **y is the normal**. Along: E the same. Across: εE the same. Look first at what must **not** change.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s2-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two semi-infinite dielectric regions are separated by a plane boundary at $y = 0$. The dielectric constants of region 1 ($y < 0$) and region 2 ($y 0$) are 2...'), stem_md = 'Two semi-infinite dielectric regions are separated by a plane boundary at $y = 0$. The dielectric constants of region 1 ($y < 0$) and region 2 ($y > 0$) are 2 and 5, respectively. Region 1 has uniform electric field $\vec E = 3\hat a_x + 4\hat a_y + 2\hat a_z$. The electric field in region 2 is
-', solution_md = '**Idea:** Tangential $E$ is continuous; normal $D$ is continuous (no surface charge).
+', solution_md = '**Answer: (A) $3\hat a_x + 1.6\hat a_y + 2\hat a_z$.**
 
-**Steps:** Normal is $y$. $E_x = 3$, $E_z = 2$ unchanged. $2\times4 = 5E_{y2}$ → $E_{y2} = 1.6$. **$3\hat a_x + 1.6\hat a_y + 2\hat a_z$**.
+### The idea
+At the border of two materials split the field into two parts:
 
-**Trap:** Scaling the tangential parts.
+- **along** the border (tangential): it does not notice anything. It stays **the same**. (If not, one could go round a small loop and gain energy for nothing.)
+- **across** the border (normal): the flux $D = \varepsilon E$ passes through unchanged, as there is no charge on the wall. So where ε is larger, E must be **smaller**.
 
-**Also remember:** the field bends **away** from the normal entering the higher-ε region.
+![The part along the wall stays, the part across it shrinks from 4 to 1.6](fig:sol-gate-2015-s2-19)
+
+```formula
+$$E_{t1} = E_{t2} \qquad\qquad \varepsilon_1E_{n1} = \varepsilon_2E_{n2}$$
+```
+
+### This question, step by step
+1. The border is $y = 0$, a wall. The direction **across** it is **y**. x and z lie **along** it.
+2. x: 3 stays 3. z: 2 stays 2.
+3. y: $2 \times 4 = 5 \times E_{y2}$ → $E_{y2} = \dfrac85 = $ **1.6**.
+
+$3\hat a_x + 1.6\hat a_y + 2\hat a_z$. Option **(A)**.
+
+### Why not the others
+- **(C)** is the main trap: exactly the wrong parts were changed (3 → 1.2 and 2 → 0.8), and y was left. That would be right for a border that is not at $y = 0$.
+- **(B)** has changed only x.
+- **(D)** has 4 × 5/2 = 10: the ratio is turned over. In the material with the **larger** ε the field must be smaller.
+
+**Without calculation:** x = 3 and z = 2 must stay. Only (A) has both!
+
+```remember
+"$y = 0$" means: **y is the normal**. Along: E the same. Across: εE the same. Look first at what must **not** change.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s2-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q19', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7022,6 +7070,24 @@ All three **(A)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1.2\hat a_x + 4\hat a_y + 0.8\hat a_z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$3\hat a_x + 10\hat a_y + 0.8\hat a_z$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2015-s2-19', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 190">
+<rect x="30" y="95" width="330" height="80" rx="2" fill="#2f6bff" fill-opacity="0.14" stroke="none" stroke-width="1.8"/>
+<rect x="30" y="12" width="330" height="83" rx="2" fill="#d9822b" fill-opacity="0.16" stroke="none" stroke-width="1.8"/>
+<line x1="30.0" y1="95.0" x2="360.0" y2="95.0" stroke="currentColor" stroke-width="2"/>
+<text x="370.0" y="135.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">ε = 2</text>
+<text x="370.0" y="55.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#d9822b">ε = 5</text>
+<line x1="120.0" y1="170.0" x2="174.4" y2="102.0" stroke="#2f6bff" stroke-width="3"/><polygon points="180.0,95.0 177.5,104.6 171.2,99.5" fill="#2f6bff"/>
+<line x1="180.0" y1="95.0" x2="232.0" y2="69.0" stroke="#d9822b" stroke-width="3"/><polygon points="240.0,65.0 233.8,72.6 230.1,65.4" fill="#d9822b"/>
+<line x1="180.0" y1="172.0" x2="180.0" y2="20.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="60.0" y1="170.0" x2="60.0" y2="109.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="60.0,100.0 64.0,109.0 56.0,109.0" fill="#e5484d"/>
+<text x="70.0" y="140.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">4</text>
+<line x1="60.0" y1="90.0" x2="60.0" y2="71.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="60.0,62.0 64.0,71.0 56.0,71.0" fill="#e5484d"/>
+<text x="70.0" y="76.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1.6</text>
+<text x="150.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="278.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">along the wall: the same</text>
+<text x="290.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">across: 2 × 4 = 5 × 1.6</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-dielectrics');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -7189,23 +7255,63 @@ Air: $\varepsilon_r = 1$. XLPE: 2.3. Paper with oil: about 3.5. This is one reas
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A positive charge of 1 nC is placed at (0, 0, 0.2) where all dimensions are in metres. Consider the x–y plane to be a conducting ground plane. Take...', 'A positive charge of 1 nC is placed at (0, 0, 0.2) where all dimensions are in metres. Consider the x–y plane to be a conducting ground plane. Take $\varepsilon_0 = 8.85\times10^{-12}$ F/m. The z component of the E field at (0, 0, 0.1) is closest to
-', '**Idea:** Method of images: replace the plane with −1 nC at (0, 0, −0.2).
+', '**Answer: (C) −999.09 V/m.**
 
-**Steps:** $k = 1/4\pi\varepsilon_0 = 8.99\times10^9$. Real charge (0.1 m above the point) pushes down: $-k\times10^{-9}/0.01 = -899.2$. Image (0.3 m below) pulls down: $-k\times10^{-9}/0.09 = -99.9$. $E_z = $ **−999.09 V/m**.
+### The idea
+Hold a candle before a mirror. You see a second candle behind it, as far behind as the first is in front. A metal plate does the same with a charge. The positive charge pulls negative charge in the metal to the surface, and for us above the plate it looks exactly as if one **negative** charge sat behind the mirror.
 
-**Trap:** Forgetting the image (−899.18).
+So take the plate away and put **−1 nC at −0.2 m**. Now it is only two point charges.
 
-**Also remember:** the image makes the plane''s potential zero.
+![The plate is replaced by an image charge; both charges give a field downwards](fig:sol-gate-2018-10)
+
+```formula
+$$E = \frac{q}{4\pi\varepsilon_0 r^2} \qquad \frac{1}{4\pi\varepsilon_0} = 8.99 \times 10^9$$
+```
+
+### This question, step by step
+1. **Real charge**, 0.1 m **above** the point: pushes away → **down**. $\dfrac{8.99}{0.01} = 899.2$ V/m.
+2. **Image**, at −0.2, so 0.3 m below the point: negative, pulls → **down** as well. $\dfrac{8.99}{0.09} = 99.9$ V/m.
+3. Both down: 899.2 + 99.9 = 999.1, with minus, as z points up: **−999.09 V/m**. Option **(C)**.
+
+### Why not the others
+- **(A) −899.18** is the main trap: the image was forgotten.
+- **(D)** and **(B)** have the wrong sign. The field goes from + to the plate, so down.
+
+**Easy numbers:** the second distance is 3 times the first, so its share is $\frac19$. 899 + 100 = 999.
+
+```remember
+Metal plate = **mirror**: same distance behind, opposite sign. The two fields help each other above the plate.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2018-10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A positive charge of 1 nC is placed at (0, 0, 0.2) where all dimensions are in metres. Consider the x–y plane to be a conducting ground plane. Take...'), stem_md = 'A positive charge of 1 nC is placed at (0, 0, 0.2) where all dimensions are in metres. Consider the x–y plane to be a conducting ground plane. Take $\varepsilon_0 = 8.85\times10^{-12}$ F/m. The z component of the E field at (0, 0, 0.1) is closest to
-', solution_md = '**Idea:** Method of images: replace the plane with −1 nC at (0, 0, −0.2).
+', solution_md = '**Answer: (C) −999.09 V/m.**
 
-**Steps:** $k = 1/4\pi\varepsilon_0 = 8.99\times10^9$. Real charge (0.1 m above the point) pushes down: $-k\times10^{-9}/0.01 = -899.2$. Image (0.3 m below) pulls down: $-k\times10^{-9}/0.09 = -99.9$. $E_z = $ **−999.09 V/m**.
+### The idea
+Hold a candle before a mirror. You see a second candle behind it, as far behind as the first is in front. A metal plate does the same with a charge. The positive charge pulls negative charge in the metal to the surface, and for us above the plate it looks exactly as if one **negative** charge sat behind the mirror.
 
-**Trap:** Forgetting the image (−899.18).
+So take the plate away and put **−1 nC at −0.2 m**. Now it is only two point charges.
 
-**Also remember:** the image makes the plane''s potential zero.
+![The plate is replaced by an image charge; both charges give a field downwards](fig:sol-gate-2018-10)
+
+```formula
+$$E = \frac{q}{4\pi\varepsilon_0 r^2} \qquad \frac{1}{4\pi\varepsilon_0} = 8.99 \times 10^9$$
+```
+
+### This question, step by step
+1. **Real charge**, 0.1 m **above** the point: pushes away → **down**. $\dfrac{8.99}{0.01} = 899.2$ V/m.
+2. **Image**, at −0.2, so 0.3 m below the point: negative, pulls → **down** as well. $\dfrac{8.99}{0.09} = 99.9$ V/m.
+3. Both down: 899.2 + 99.9 = 999.1, with minus, as z points up: **−999.09 V/m**. Option **(C)**.
+
+### Why not the others
+- **(A) −899.18** is the main trap: the image was forgotten.
+- **(D)** and **(B)** have the wrong sign. The field goes from + to the plate, so down.
+
+**Easy numbers:** the second distance is 3 times the first, so its share is $\frac19$. 899 + 100 = 999.
+
+```remember
+Metal plate = **mirror**: same distance behind, opposite sign. The two fields help each other above the plate.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2018-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), '10', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7216,6 +7322,22 @@ Air: $\varepsilon_r = 1$. XLPE: 2.3. Paper with oil: about 3.5. This is one reas
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−999.09 V/m', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '999.09 V/m', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2018-10', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 220">
+<line x1="40.0" y1="120.0" x2="330.0" y2="120.0" stroke="currentColor" stroke-width="3"/>
+<text x="338.0" y="120.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">z = 0</text>
+<circle cx="180.0" cy="40.0" r="12.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<text x="180.0" y="40.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="200.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">+1 nC at 0.2</text>
+<circle cx="180.0" cy="200.0" r="12.0" stroke="#2f6bff" stroke-width="1.6" fill="none"/>
+<text x="180.0" y="200.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="200.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">image −1 nC at −0.2</text>
+<circle cx="180.0" cy="80.0" r="5" fill="#1f9d55"/>
+<text x="196.0" y="74.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">point at 0.1</text>
+<line x1="164.0" y1="82.0" x2="164.0" y2="107.0" stroke="#e5484d" stroke-width="3"/><polygon points="164.0,116.0 159.9,107.0 168.1,107.0" fill="#e5484d"/>
+<line x1="150.0" y1="82.0" x2="150.0" y2="89.0" stroke="#2f6bff" stroke-width="3"/><polygon points="150.0,98.0 145.9,89.0 154.1,89.0" fill="#2f6bff"/>
+<text x="142.0" y="90.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">both down</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-conductors');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -7315,23 +7437,67 @@ Air: $\varepsilon_r = 1$. XLPE: 2.3. Paper with oil: about 3.5. This is one reas
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a...', 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a permittivity of $8.85\times10^{-12}$ F/m. The voltage on the capacitor is 100 V. The stored energy in the capacitor is
-', '**Idea:** $C = \varepsilon A/d$, $W = \frac12CV^2$.
+', '**Answer: (D) 44.3 nJ.**
 
-**Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ ≈ 44.3 nJ (D)**.
+### The idea
+To charge a capacitor one has to carry charge from one plate to the other. The first bit is easy, there is no voltage yet. The last bit has to be carried against the full $V$. On average it is against **half** of the voltage. That is where the $\frac12$ comes from:
 
-**Trap:** Unit slips: 100 mm² $= 10^{-4}$ m², 0.1 mm $= 10^{-4}$ m.
+```formula
+$$W = \tfrac12 QV = \tfrac12 CV^2 \qquad\qquad C = \frac{\varepsilon A}{d}$$
+```
 
-**Also remember:** energy density $= \frac12\varepsilon E^2$.
+![First the capacitance, then half C times V squared](fig:sol-apgcl-2023-93)
+
+### This question, step by step
+1. **Units first:** 100 mm² = $100 \times 10^{-6} = 10^{-4}$ m². 0.1 mm = $10^{-4}$ m.
+2. $C = 8.85 \times 10^{-12} \times \dfrac{10^{-4}}{10^{-4}} = $ **8.85 pF**. (The numbers cancel nicely.)
+3. $V^2 = 100^2 = 10^4$.
+4. $W = \frac12 \times 8.85 \times 10^{-12} \times 10^4 = 4.425 \times 10^{-8}$ J = **44.3 nJ**. Option **(D)**.
+
+### Why not the others
+- **(A) 8.85 pJ** has the number of the capacitance, with joule behind it. Bait for tired eyes.
+- **(B) 440 pJ** is a hundred times too small: main trap, only **one** V instead of $V^2$ (½ × 8.85 p × 100 = 442 pJ).
+- **(C) 22.1 nJ** has the half twice.
+
+The most frequent slip: 100 mm² = 0.1 m². No! 1 mm² = $10^{-6}$ m², because both sides become a thousand times smaller.
+
+```remember
+mm → $10^{-3}$, mm² → **$10^{-6}$**. Then $\frac12CV^2$, and do not forget the square.
+```
+
+**Asked before (APSC):** APGCL 2023 Q93.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-93', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a...'), stem_md = 'A parallel-plate capacitor has an electrode area of 100 mm², with spacing of 0.1 mm between the electrodes. The dielectric between the plates is air with a permittivity of $8.85\times10^{-12}$ F/m. The voltage on the capacitor is 100 V. The stored energy in the capacitor is
-', solution_md = '**Idea:** $C = \varepsilon A/d$, $W = \frac12CV^2$.
+', solution_md = '**Answer: (D) 44.3 nJ.**
 
-**Steps:** $C = 8.85\times10^{-12}\times10^{-4}/10^{-4} = 8.85$ pF. $W = \frac12\times8.85\times10^{-12}\times10^4 = $ **44.25 nJ ≈ 44.3 nJ (D)**.
+### The idea
+To charge a capacitor one has to carry charge from one plate to the other. The first bit is easy, there is no voltage yet. The last bit has to be carried against the full $V$. On average it is against **half** of the voltage. That is where the $\frac12$ comes from:
 
-**Trap:** Unit slips: 100 mm² $= 10^{-4}$ m², 0.1 mm $= 10^{-4}$ m.
+```formula
+$$W = \tfrac12 QV = \tfrac12 CV^2 \qquad\qquad C = \frac{\varepsilon A}{d}$$
+```
 
-**Also remember:** energy density $= \frac12\varepsilon E^2$.
+![First the capacitance, then half C times V squared](fig:sol-apgcl-2023-93)
+
+### This question, step by step
+1. **Units first:** 100 mm² = $100 \times 10^{-6} = 10^{-4}$ m². 0.1 mm = $10^{-4}$ m.
+2. $C = 8.85 \times 10^{-12} \times \dfrac{10^{-4}}{10^{-4}} = $ **8.85 pF**. (The numbers cancel nicely.)
+3. $V^2 = 100^2 = 10^4$.
+4. $W = \frac12 \times 8.85 \times 10^{-12} \times 10^4 = 4.425 \times 10^{-8}$ J = **44.3 nJ**. Option **(D)**.
+
+### Why not the others
+- **(A) 8.85 pJ** has the number of the capacitance, with joule behind it. Bait for tired eyes.
+- **(B) 440 pJ** is a hundred times too small: main trap, only **one** V instead of $V^2$ (½ × 8.85 p × 100 = 442 pJ).
+- **(C) 22.1 nJ** has the half twice.
+
+The most frequent slip: 100 mm² = 0.1 m². No! 1 mm² = $10^{-6}$ m², because both sides become a thousand times smaller.
+
+```remember
+mm → $10^{-3}$, mm² → **$10^{-6}$**. Then $\frac12CV^2$, and do not forget the square.
+```
+
+**Asked before (APSC):** APGCL 2023 Q93.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '93', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7343,6 +7509,18 @@ Air: $\varepsilon_r = 1$. XLPE: 2.3. Paper with oil: about 3.5. This is one reas
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '22.1 nJ', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '44.3 nJ', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-93', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 145">
+<rect x="40" y="40" width="130" height="8" rx="2" fill="#e5484d" fill-opacity="0.8" stroke="none" stroke-width="1.8"/>
+<rect x="40" y="80" width="130" height="8" rx="2" fill="#2f6bff" fill-opacity="0.8" stroke="none" stroke-width="1.8"/>
+<text x="105.0" y="64.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.1 mm of air</text>
+<text x="105.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">100 mm²</text>
+<text x="105.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">100 V</text>
+<line x1="185.0" y1="64.0" x2="216.0" y2="64.0" stroke="currentColor" stroke-width="2.0"/><polygon points="225.0,64.0 216.0,68.0 216.0,60.0" fill="currentColor"/>
+<text x="240.0" y="40.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C = 8.85 pF</text>
+<text x="240.0" y="64.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">½ × 8.85 p × 10 000</text>
+<text x="240.0" y="88.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">= 44.25 nJ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';
@@ -7424,35 +7602,73 @@ other half stays air.)
     VALUES (subj, tid, 'NUMERICAL', 'A capacitor is made with a polymeric dielectric having an $\epsilonr$ of 2.26 and a dielectric breakdown strength of 50 kV/cm. The permittivity of free...', 'A capacitor is made with a polymeric dielectric having an $\epsilon_r$ of 2.26 and a dielectric breakdown strength of
 50 kV/cm. The permittivity of free space is 8.85 pF/m. If the rectangular plates of the capacitor have a width of 20 cm
 and a length of 40 cm, then the maximum electric charge in the capacitor is
-', '**Idea:** The charge is largest when the field just reaches the breakdown strength. On a plate, surface charge density $\rho_s = D = \epsilon E$, so $Q = \epsilon E A$. The plate gap is not needed.
+', '**Answer: (C) 8 μC.**
 
-**Steps:**
-1. $E_{max} = 50$ kV/cm $= 50\,000 \times 100 = 5 \times 10^6$ V/m.
-2. $\epsilon = 2.26 \times 8.85 \times 10^{-12} \approx 20 \times 10^{-12}$ F/m (since $2.26 \times 8.85 \approx 20.0$).
-3. $D = \epsilon E = 20 \times 10^{-12} \times 5 \times 10^6 = 100 \times 10^{-6} = 10^{-4}$ C/m².
-4. $A = 0.2 \times 0.4 = 0.08$ m².
-5. $Q = D A = 10^{-4} \times 0.08 = 8 \times 10^{-6}$ C $=$ **8 μC**.
+### The idea
+How much charge can a capacitor hold? As much as its plastic can bear. More charge → more field. At 50 kV/cm the plastic breaks through, and a spark goes. So the **field** is the limit.
 
-**Trap:** Forgetting the cm → m change of the field strength (×100), or looking for the plate gap: it cancels out.
+And what has the charge to do with the field? On a plate the charge per area is just $D = \varepsilon E$:
 
-**Also remember:** $Q = CV = \dfrac{\epsilon A}{d} \times (E d) = \epsilon E A$. The number $2.26 \times 8.85 \approx 20$ is chosen for hand work.
+```formula
+$$Q = \varepsilon E A$$
+```
+
+From where? $Q = CV = \dfrac{\varepsilon A}{d} \times Ed$. The distance $d$ **cancels**. That is why it is not given!
+
+![The charge sits on the plates, the field in the plastic is the limit](fig:sol-apgcl-2023-95)
+
+### This question, step by step
+1. Field: 50 kV/cm = 50 000 V per 0.01 m = $5 \times 10^6$ V/m.
+2. $\varepsilon = 2.26 \times 8.85 = 20$ pF/m (made to be easy).
+3. $D = 20 \times 10^{-12} \times 5 \times 10^6 = 10^{-4}$ C/m².
+4. Area: $0.2 \times 0.4 = 0.08$ m².
+5. $Q = 10^{-4} \times 0.08 = 8 \times 10^{-6}$ C = **8 μC**. Option **(C)**.
+
+### Why not the others
+- **(B) 4** and **(A) 2** are a half and a quarter: for example, an area of 0.2 × 0.2. The main trap is in the units, kV/cm and cm². Take all in metres first.
+- **(D) 10** comes from 0.1 m² as a rough area.
+
+```remember
+Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
+```
+
+**Asked before (APSC):** APGCL 2023 Q95.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'apgcl-2023-95', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A capacitor is made with a polymeric dielectric having an $\epsilonr$ of 2.26 and a dielectric breakdown strength of 50 kV/cm. The permittivity of free...'), stem_md = 'A capacitor is made with a polymeric dielectric having an $\epsilon_r$ of 2.26 and a dielectric breakdown strength of
 50 kV/cm. The permittivity of free space is 8.85 pF/m. If the rectangular plates of the capacitor have a width of 20 cm
 and a length of 40 cm, then the maximum electric charge in the capacitor is
-', solution_md = '**Idea:** The charge is largest when the field just reaches the breakdown strength. On a plate, surface charge density $\rho_s = D = \epsilon E$, so $Q = \epsilon E A$. The plate gap is not needed.
+', solution_md = '**Answer: (C) 8 μC.**
 
-**Steps:**
-1. $E_{max} = 50$ kV/cm $= 50\,000 \times 100 = 5 \times 10^6$ V/m.
-2. $\epsilon = 2.26 \times 8.85 \times 10^{-12} \approx 20 \times 10^{-12}$ F/m (since $2.26 \times 8.85 \approx 20.0$).
-3. $D = \epsilon E = 20 \times 10^{-12} \times 5 \times 10^6 = 100 \times 10^{-6} = 10^{-4}$ C/m².
-4. $A = 0.2 \times 0.4 = 0.08$ m².
-5. $Q = D A = 10^{-4} \times 0.08 = 8 \times 10^{-6}$ C $=$ **8 μC**.
+### The idea
+How much charge can a capacitor hold? As much as its plastic can bear. More charge → more field. At 50 kV/cm the plastic breaks through, and a spark goes. So the **field** is the limit.
 
-**Trap:** Forgetting the cm → m change of the field strength (×100), or looking for the plate gap: it cancels out.
+And what has the charge to do with the field? On a plate the charge per area is just $D = \varepsilon E$:
 
-**Also remember:** $Q = CV = \dfrac{\epsilon A}{d} \times (E d) = \epsilon E A$. The number $2.26 \times 8.85 \approx 20$ is chosen for hand work.
+```formula
+$$Q = \varepsilon E A$$
+```
+
+From where? $Q = CV = \dfrac{\varepsilon A}{d} \times Ed$. The distance $d$ **cancels**. That is why it is not given!
+
+![The charge sits on the plates, the field in the plastic is the limit](fig:sol-apgcl-2023-95)
+
+### This question, step by step
+1. Field: 50 kV/cm = 50 000 V per 0.01 m = $5 \times 10^6$ V/m.
+2. $\varepsilon = 2.26 \times 8.85 = 20$ pF/m (made to be easy).
+3. $D = 20 \times 10^{-12} \times 5 \times 10^6 = 10^{-4}$ C/m².
+4. Area: $0.2 \times 0.4 = 0.08$ m².
+5. $Q = 10^{-4} \times 0.08 = 8 \times 10^{-6}$ C = **8 μC**. Option **(C)**.
+
+### Why not the others
+- **(B) 4** and **(A) 2** are a half and a quarter: for example, an area of 0.2 × 0.2. The main trap is in the units, kV/cm and cm². Take all in metres first.
+- **(D) 10** comes from 0.1 m² as a rough area.
+
+```remember
+Maximum charge: **Q = εEA**, no distance needed. 1 kV/cm = $10^5$ V/m.
+```
+
+**Asked before (APSC):** APGCL 2023 Q95.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-95', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '95', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7464,6 +7680,22 @@ and a length of 40 cm, then the maximum electric charge in the capacitor is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '8 μC', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 μC', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-95', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 160">
+<rect x="60" y="40" width="230" height="12" rx="2" fill="#e5484d" fill-opacity="0.7" stroke="none" stroke-width="1.8"/>
+<rect x="60" y="100" width="230" height="12" rx="2" fill="#2f6bff" fill-opacity="0.7" stroke="none" stroke-width="1.8"/>
+<rect x="60" y="52" width="230" height="48" rx="2" fill="#d9822b" fill-opacity="0.18" stroke="none" stroke-width="1.8"/>
+<line x1="85.0" y1="54.0" x2="85.0" y2="89.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="85.0,98.0 81.0,89.0 89.0,89.0" fill="#8a8f98"/>
+<line x1="121.0" y1="54.0" x2="121.0" y2="89.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="121.0,98.0 117.0,89.0 125.0,89.0" fill="#8a8f98"/>
+<line x1="157.0" y1="54.0" x2="157.0" y2="89.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="157.0,98.0 152.9,89.0 161.1,89.0" fill="#8a8f98"/>
+<line x1="193.0" y1="54.0" x2="193.0" y2="89.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="193.0,98.0 188.9,89.0 197.1,89.0" fill="#8a8f98"/>
+<line x1="229.0" y1="54.0" x2="229.0" y2="89.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="229.0,98.0 224.9,89.0 233.1,89.0" fill="#8a8f98"/>
+<line x1="265.0" y1="54.0" x2="265.0" y2="89.0" stroke="#8a8f98" stroke-width="1.8"/><polygon points="265.0,98.0 260.9,89.0 269.1,89.0" fill="#8a8f98"/>
+<text x="175.0" y="26.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+ + + + + + + +</text>
+<text x="175.0" y="128.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">− − − − − − − −</text>
+<text x="175.0" y="148.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E can go up to 50 kV/cm, then the plastic breaks</text>
+<text x="302.0" y="46.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Q = εEA</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ef2-capacitance');
   SELECT id INTO subj FROM subject WHERE slug = 'electromagnetic-fields';

@@ -18542,21 +18542,75 @@ Negative feedback loops make **plus** signs below the line. First find the loops
     VALUES (subj, tid, 'NUMERICAL', 'The roots of the closed-loop characteristic equation of the system shown in Fig. 6 are (Figure in words: $u(t)$ enters a summing point (+ for the input, −...', 'The roots of the closed-loop characteristic equation of the system shown in Fig. 6 are
 
 *(Figure in words: $u(t)$ enters a summing point (+ for the input, − for the feedback), then goes through $\dfrac{3}{s + 15}$ and $\dfrac{15}{s + 1}$ in cascade to give $y(t)$, which is fed back with unity gain.)*
-', '**Idea:** with unity negative feedback the characteristic equation is $1 + G(s) = 0$.
+', '**Answer: (D) −6 and −10.**
 
-**Steps:**
-1. $G(s) = \dfrac{45}{(s + 15)(s + 1)}$.
-2. $(s + 15)(s + 1) + 45 = s^2 + 16s + 60 = (s + 6)(s + 10) = 0$: roots $-6$ and $-10$ **(D)**.
+### The idea
+The poles of the open loop (−15 and −1) are where the system sits by itself. When we close the loop, the feedback pulls them to new places. The new places are the roots of
+
+```formula
+$$1 + G(s)H(s) = 0$$
+```
+
+Where does it come from? $T = \dfrac{G}{1 + GH}$: the poles are where the bottom becomes zero.
+
+![The whole output comes back, so H = 1](fig:sol-eiped-2024-54)
+
+### This question, step by step
+1. $G = \dfrac{3}{s + 15} \times \dfrac{15}{s + 1} = \dfrac{45}{(s + 15)(s + 1)}$.
+2. $1 + G = 0$ → $(s + 15)(s + 1) + 45 = 0$.
+3. $s^2 + 16s + 15 + 45 = s^2 + 16s + 60 = 0$.
+4. Two numbers with the sum 16 and the product 60: **6 and 10**. $(s + 6)(s + 10) = 0$.
+5. Roots: **−6 and −10**. Option **(D)**.
+
+### Why not the others
+- **(B) 6 and 10** is the main trap: the last step is missing. $(s + 6) = 0$ gives $s = $ **−6**. With + the system would be unstable.
+- **(C) −4 and −15**: product 60 ✓, but sum 19.
+- **(A) −1 and −5**: far from it.
+
+**Check in five seconds:** the sum of the roots must be −16 (the sum does not change with the gain: −15 − 1 = −16). Only (D): −6 − 10 = −16 ✓
+
+```remember
+Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then change the sign!
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q54.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The roots of the closed-loop characteristic equation of the system shown in Fig. 6 are (Figure in words: $u(t)$ enters a summing point (+ for the input, −...'), stem_md = 'The roots of the closed-loop characteristic equation of the system shown in Fig. 6 are
 
 *(Figure in words: $u(t)$ enters a summing point (+ for the input, − for the feedback), then goes through $\dfrac{3}{s + 15}$ and $\dfrac{15}{s + 1}$ in cascade to give $y(t)$, which is fed back with unity gain.)*
-', solution_md = '**Idea:** with unity negative feedback the characteristic equation is $1 + G(s) = 0$.
+', solution_md = '**Answer: (D) −6 and −10.**
 
-**Steps:**
-1. $G(s) = \dfrac{45}{(s + 15)(s + 1)}$.
-2. $(s + 15)(s + 1) + 45 = s^2 + 16s + 60 = (s + 6)(s + 10) = 0$: roots $-6$ and $-10$ **(D)**.
+### The idea
+The poles of the open loop (−15 and −1) are where the system sits by itself. When we close the loop, the feedback pulls them to new places. The new places are the roots of
+
+```formula
+$$1 + G(s)H(s) = 0$$
+```
+
+Where does it come from? $T = \dfrac{G}{1 + GH}$: the poles are where the bottom becomes zero.
+
+![The whole output comes back, so H = 1](fig:sol-eiped-2024-54)
+
+### This question, step by step
+1. $G = \dfrac{3}{s + 15} \times \dfrac{15}{s + 1} = \dfrac{45}{(s + 15)(s + 1)}$.
+2. $1 + G = 0$ → $(s + 15)(s + 1) + 45 = 0$.
+3. $s^2 + 16s + 15 + 45 = s^2 + 16s + 60 = 0$.
+4. Two numbers with the sum 16 and the product 60: **6 and 10**. $(s + 6)(s + 10) = 0$.
+5. Roots: **−6 and −10**. Option **(D)**.
+
+### Why not the others
+- **(B) 6 and 10** is the main trap: the last step is missing. $(s + 6) = 0$ gives $s = $ **−6**. With + the system would be unstable.
+- **(C) −4 and −15**: product 60 ✓, but sum 19.
+- **(A) −1 and −5**: far from it.
+
+**Check in five seconds:** the sum of the roots must be −16 (the sum does not change with the gain: −15 − 1 = −16). Only (D): −6 − 10 = −16 ✓
+
+```remember
+Open loop bottom + open loop top = 0. Sum of roots = − (number before s). Then change the sign!
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q54.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '54', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18567,6 +18621,24 @@ Negative feedback loops make **plus** signs below the line. First find the loops
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '−4 and −15', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−6 and −10', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-54', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 130">
+<text x="20.0" y="45.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">u</text>
+<line x1="30.0" y1="45.0" x2="53.0" y2="45.0" stroke="currentColor" stroke-width="2.0"/><polygon points="62.0,45.0 53.0,49.0 53.0,41.0" fill="currentColor"/>
+<circle cx="73.0" cy="45.0" r="10.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="73.0" y="45.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−</text>
+<line x1="83.0" y1="45.0" x2="109.0" y2="45.0" stroke="currentColor" stroke-width="2.0"/><polygon points="118.0,45.0 109.0,49.0 109.0,41.0" fill="currentColor"/>
+<rect x="118.0" y="24.0" width="84.0" height="42.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="160.0" y="45.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3/(s + 15)</text>
+<line x1="202.0" y1="45.0" x2="223.0" y2="45.0" stroke="currentColor" stroke-width="2.0"/><polygon points="232.0,45.0 223.0,49.0 223.0,41.0" fill="currentColor"/>
+<rect x="232.0" y="24.0" width="80.0" height="42.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="272.0" y="45.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">15/(s + 1)</text>
+<line x1="312.0" y1="45.0" x2="381.0" y2="45.0" stroke="currentColor" stroke-width="2.0"/><polygon points="390.0,45.0 381.0,49.0 381.0,41.0" fill="currentColor"/>
+<text x="404.0" y="45.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">y</text>
+<polyline points="345.0,45.0 345.0,108.0 73.0,108.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="73.0" y1="108.0" x2="73.0" y2="65.0" stroke="#e5484d" stroke-width="2.0"/><polygon points="73.0,56.0 77.0,65.0 69.0,65.0" fill="#e5484d"/>
+<text x="210.0" y="96.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">all of y comes back: H = 1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-block-diagrams');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -20400,18 +20472,40 @@ $\dfrac{4/(s + 2)}{1 + 4/(s + 2)} = \dfrac{4}{s + 6}$
 $$\frac{100}{s^2 + 20s + 100}$$
 
 The system is
-', '**Idea:** compare with the standard form $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$ and read off ζ.
+', '**Answer: (C) a critically damped system.**
 
-**Steps:**
-1. $\omega_n^2 = 100$, so $\omega_n = 10$ rad/s.
-2. $2\zeta\omega_n = 20$, so $\zeta = 20/20 = 1$.
-3. ζ = 1 means critically damped **(C)**.
+### The idea
+Close a door. There are three cases:
+- It swings to and fro before it stops: **underdamped**, ζ < 1.
+- It closes as fast as possible, without swinging: **critically damped**, ζ = 1.
+- It creeps, because the closer is too tight: **overdamped**, ζ > 1.
 
-**Quick check:** $s^2 + 20s + 100 = (s + 10)^2$: two equal real poles, which is exactly critical damping.
+![ζ = 1 is the quickest way without going beyond](fig:sol-apgcl-2023-54)
 
-**Trap:** a large middle coefficient (20) looks like "overdamped", but what matters is ζ, not the number itself.
+Compare the bottom with the standard form:
 
-**Also remember:** ζ < 1 underdamped (complex poles), ζ = 1 critical (equal real poles), ζ > 1 overdamped (two different real poles).
+```formula
+$$s^2 + 2\zeta\omega_n s + \omega_n^2$$
+```
+
+### This question, step by step
+1. $\omega_n^2 = 100$ → $\omega_n = 10$.
+2. $2\zeta\omega_n = 20$ → $\zeta = \dfrac{20}{2 \times 10} = 1$.
+3. ζ = 1 → **critically damped**. Option **(C)**.
+
+### The quicker way
+Is the bottom a perfect square? $s^2 + 20s + 100 = (s + 10)^2$. Yes: two **equal** poles at −10. Two equal real poles = critically damped.
+
+### Why not the others
+- **(A) overdamped** is the main trap, because 20 looks large. But what counts is 20 against $2\omega_n = 20$. With $s^2 + 30s + 100$ it would be overdamped.
+- **(B) underdamped** needs complex poles, for example $s^2 + 10s + 100$.
+- **(D) unstable** needs a pole on the right. All signs are + in a second-order system, so it is stable.
+
+```remember
+Look at $b^2 - 4ac$ of the bottom: **< 0** under, **= 0** critical, **> 0** over. Here 400 − 400 = 0.
+```
+
+**Asked before (APSC):** APGCL 2023 Q54.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-54', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of a system is given as $$\frac{100}{s^2 + 20s + 100}$$ The system is'), stem_md = 'The transfer function of a system is given as
@@ -20419,18 +20513,40 @@ The system is
 $$\frac{100}{s^2 + 20s + 100}$$
 
 The system is
-', solution_md = '**Idea:** compare with the standard form $\dfrac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$ and read off ζ.
+', solution_md = '**Answer: (C) a critically damped system.**
 
-**Steps:**
-1. $\omega_n^2 = 100$, so $\omega_n = 10$ rad/s.
-2. $2\zeta\omega_n = 20$, so $\zeta = 20/20 = 1$.
-3. ζ = 1 means critically damped **(C)**.
+### The idea
+Close a door. There are three cases:
+- It swings to and fro before it stops: **underdamped**, ζ < 1.
+- It closes as fast as possible, without swinging: **critically damped**, ζ = 1.
+- It creeps, because the closer is too tight: **overdamped**, ζ > 1.
 
-**Quick check:** $s^2 + 20s + 100 = (s + 10)^2$: two equal real poles, which is exactly critical damping.
+![ζ = 1 is the quickest way without going beyond](fig:sol-apgcl-2023-54)
 
-**Trap:** a large middle coefficient (20) looks like "overdamped", but what matters is ζ, not the number itself.
+Compare the bottom with the standard form:
 
-**Also remember:** ζ < 1 underdamped (complex poles), ζ = 1 critical (equal real poles), ζ > 1 overdamped (two different real poles).
+```formula
+$$s^2 + 2\zeta\omega_n s + \omega_n^2$$
+```
+
+### This question, step by step
+1. $\omega_n^2 = 100$ → $\omega_n = 10$.
+2. $2\zeta\omega_n = 20$ → $\zeta = \dfrac{20}{2 \times 10} = 1$.
+3. ζ = 1 → **critically damped**. Option **(C)**.
+
+### The quicker way
+Is the bottom a perfect square? $s^2 + 20s + 100 = (s + 10)^2$. Yes: two **equal** poles at −10. Two equal real poles = critically damped.
+
+### Why not the others
+- **(A) overdamped** is the main trap, because 20 looks large. But what counts is 20 against $2\omega_n = 20$. With $s^2 + 30s + 100$ it would be overdamped.
+- **(B) underdamped** needs complex poles, for example $s^2 + 10s + 100$.
+- **(D) unstable** needs a pole on the right. All signs are + in a second-order system, so it is stable.
+
+```remember
+Look at $b^2 - 4ac$ of the bottom: **< 0** under, **= 0** critical, **> 0** over. Here 400 − 400 = 0.
+```
+
+**Asked before (APSC):** APGCL 2023 Q54.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2008'), '68', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20442,6 +20558,21 @@ The system is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a critically damped system', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'an unstable system', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-54', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<line x1="45.0" y1="145.0" x2="355.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="357.0,145.0 351.0,142.0 351.0,148.0" fill="currentColor"/>
+<line x1="45.0" y1="145.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<polyline points="45.0,145.0 46.9,144.8 48.8,144.1 50.6,143.1 52.5,141.7 54.4,140.0 56.2,137.9 58.1,135.5 60.0,132.8 61.9,129.9 63.8,126.8 65.6,123.5 67.5,120.0 69.4,116.4 71.2,112.7 73.1,108.9 75.0,105.0 76.9,101.1 78.8,97.2 80.6,93.2 82.5,89.3 84.4,85.5 86.2,81.7 88.1,78.0 90.0,74.4 91.9,70.9 93.8,67.6 95.6,64.4 97.5,61.3 99.4,58.4 101.2,55.7 103.1,53.2 105.0,50.8 106.9,48.7 108.8,46.7 110.6,45.0 112.5,43.4 114.4,42.0 116.3,40.9 118.1,39.9 120.0,39.1 121.9,38.5 123.8,38.1 125.6,37.9 127.5,37.8 129.4,37.9 131.2,38.1 133.1,38.5 135.0,39.1 136.9,39.7 138.8,40.5 140.6,41.4 142.5,42.4 144.4,43.5 146.2,44.7 148.1,45.9 150.0,47.2 151.9,48.5 153.8,49.9 155.6,51.4 157.5,52.8 159.4,54.3 161.2,55.7 163.1,57.2 165.0,58.6 166.9,60.1 168.8,61.5 170.6,62.9 172.5,64.2 174.4,65.5 176.3,66.7 178.1,67.9 180.0,69.0 181.9,70.1 183.8,71.1 185.6,72.1 187.5,72.9 189.4,73.7 191.2,74.4 193.1,75.1 195.0,75.7 196.9,76.2 198.8,76.6 200.6,77.0 202.5,77.2 204.4,77.5 206.3,77.6 208.1,77.7 210.0,77.7 211.9,77.7 213.8,77.6 215.6,77.4 217.5,77.2 219.4,77.0 221.2,76.7 223.1,76.3 225.0,75.9 226.9,75.5 228.8,75.1 230.6,74.6 232.5,74.2 234.4,73.7 236.2,73.1 238.1,72.6 240.0,72.1 241.9,71.5 243.8,71.0 245.6,70.4 247.5,69.9 249.4,69.4 251.2,68.8 253.1,68.3 255.0,67.8 256.9,67.3 258.8,66.9 260.6,66.4 262.5,66.0 264.4,65.6 266.2,65.3 268.1,64.9 270.0,64.6 271.9,64.3 273.8,64.0 275.6,63.8 277.5,63.6 279.4,63.4 281.2,63.2 283.1,63.1 285.0,63.0 286.9,62.9 288.8,62.9 290.6,62.8 292.5,62.8 294.4,62.9 296.2,62.9 298.1,63.0 300.0,63.0 301.9,63.1 303.8,63.2 305.6,63.4 307.5,63.5 309.4,63.7 311.2,63.8 313.1,64.0 315.0,64.2 316.9,64.4 318.8,64.6 320.6,64.8 322.5,65.0 324.4,65.2 326.2,65.4 328.1,65.6 330.0,65.8 331.9,66.0 333.8,66.2 335.6,66.4 337.5,66.5 339.4,66.7 341.2,66.9 343.1,67.0 345.0,67.2" fill="none" stroke="#8a8f98" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="45.0,145.0 46.9,144.8 48.8,144.2 50.6,143.3 52.5,142.1 54.4,140.7 56.2,139.1 58.1,137.4 60.0,135.5 61.9,133.5 63.8,131.5 65.6,129.4 67.5,127.2 69.4,125.1 71.2,122.9 73.1,120.8 75.0,118.6 76.9,116.5 78.8,114.5 80.6,112.4 82.5,110.5 84.4,108.5 86.2,106.6 88.1,104.8 90.0,103.0 91.9,101.3 93.8,99.7 95.6,98.1 97.5,96.5 99.4,95.1 101.2,93.6 103.1,92.3 105.0,91.0 106.9,89.7 108.8,88.5 110.6,87.4 112.5,86.3 114.4,85.3 116.3,84.3 118.1,83.3 120.0,82.4 121.9,81.6 123.8,80.8 125.6,80.0 127.5,79.3 129.4,78.6 131.2,77.9 133.1,77.3 135.0,76.7 136.9,76.1 138.8,75.6 140.6,75.1 142.5,74.6 144.4,74.2 146.2,73.7 148.1,73.3 150.0,73.0 151.9,72.6 153.8,72.3 155.6,72.0 157.5,71.6 159.4,71.4 161.2,71.1 163.1,70.8 165.0,70.6 166.9,70.4 168.8,70.2 170.6,70.0 172.5,69.8 174.4,69.6 176.3,69.4 178.1,69.3 180.0,69.1 181.9,69.0 183.8,68.9 185.6,68.7 187.5,68.6 189.4,68.5 191.2,68.4 193.1,68.3 195.0,68.2 196.9,68.1 198.8,68.1 200.6,68.0 202.5,67.9 204.4,67.9 206.3,67.8 208.1,67.7 210.0,67.7 211.9,67.6 213.8,67.6 215.6,67.5 217.5,67.5 219.4,67.5 221.2,67.4 223.1,67.4 225.0,67.4 226.9,67.3 228.8,67.3 230.6,67.3 232.5,67.2 234.4,67.2 236.2,67.2 238.1,67.2 240.0,67.2 241.9,67.1 243.8,67.1 245.6,67.1 247.5,67.1 249.4,67.1 251.2,67.1 253.1,67.1 255.0,67.0 256.9,67.0 258.8,67.0 260.6,67.0 262.5,67.0 264.4,67.0 266.2,67.0 268.1,67.0 270.0,67.0 271.9,67.0 273.8,67.0 275.6,67.0 277.5,66.9 279.4,66.9 281.2,66.9 283.1,66.9 285.0,66.9 286.9,66.9 288.8,66.9 290.6,66.9 292.5,66.9 294.4,66.9 296.2,66.9 298.1,66.9 300.0,66.9 301.9,66.9 303.8,66.9 305.6,66.9 307.5,66.9 309.4,66.9 311.2,66.9 313.1,66.9 315.0,66.9 316.9,66.9 318.8,66.9 320.6,66.9 322.5,66.9 324.4,66.9 326.2,66.9 328.1,66.9 330.0,66.9 331.9,66.9 333.8,66.9 335.6,66.9 337.5,66.9 339.4,66.9 341.2,66.9 343.1,66.9 345.0,66.9" fill="none" stroke="#1f9d55" stroke-width="3.2" stroke-linejoin="round"/>
+<polyline points="45.0,145.0 46.9,144.8 48.8,144.3 50.6,143.5 52.5,142.6 54.4,141.5 56.2,140.4 58.1,139.1 60.0,137.9 61.9,136.6 63.8,135.4 65.6,134.1 67.5,132.8 69.4,131.5 71.2,130.3 73.1,129.0 75.0,127.8 76.9,126.6 78.8,125.5 80.6,124.3 82.5,123.2 84.4,122.0 86.2,121.0 88.1,119.9 90.0,118.8 91.9,117.8 93.8,116.8 95.6,115.8 97.5,114.8 99.4,113.9 101.2,112.9 103.1,112.0 105.0,111.1 106.9,110.2 108.8,109.4 110.6,108.5 112.5,107.7 114.4,106.9 116.3,106.1 118.1,105.3 120.0,104.5 121.9,103.8 123.8,103.1 125.6,102.3 127.5,101.6 129.4,100.9 131.2,100.3 133.1,99.6 135.0,98.9 136.9,98.3 138.8,97.7 140.6,97.1 142.5,96.5 144.4,95.9 146.2,95.3 148.1,94.7 150.0,94.2 151.9,93.6 153.8,93.1 155.6,92.6 157.5,92.1 159.4,91.6 161.2,91.1 163.1,90.6 165.0,90.1 166.9,89.7 168.8,89.2 170.6,88.8 172.5,88.3 174.4,87.9 176.3,87.5 178.1,87.1 180.0,86.7 181.9,86.3 183.8,85.9 185.6,85.5 187.5,85.1 189.4,84.8 191.2,84.4 193.1,84.1 195.0,83.7 196.9,83.4 198.8,83.1 200.6,82.7 202.5,82.4 204.4,82.1 206.3,81.8 208.1,81.5 210.0,81.2 211.9,80.9 213.8,80.7 215.6,80.4 217.5,80.1 219.4,79.9 221.2,79.6 223.1,79.3 225.0,79.1 226.9,78.9 228.8,78.6 230.6,78.4 232.5,78.2 234.4,77.9 236.2,77.7 238.1,77.5 240.0,77.3 241.9,77.1 243.8,76.9 245.6,76.7 247.5,76.5 249.4,76.3 251.2,76.1 253.1,75.9 255.0,75.7 256.9,75.6 258.8,75.4 260.6,75.2 262.5,75.1 264.4,74.9 266.2,74.7 268.1,74.6 270.0,74.4 271.9,74.3 273.8,74.1 275.6,74.0 277.5,73.8 279.4,73.7 281.2,73.6 283.1,73.4 285.0,73.3 286.9,73.2 288.8,73.0 290.6,72.9 292.5,72.8 294.4,72.7 296.2,72.6 298.1,72.5 300.0,72.3 301.9,72.2 303.8,72.1 305.6,72.0 307.5,71.9 309.4,71.8 311.2,71.7 313.1,71.6 315.0,71.5 316.9,71.4 318.8,71.3 320.6,71.3 322.5,71.2 324.4,71.1 326.2,71.0 328.1,70.9 330.0,70.8 331.9,70.8 333.8,70.7 335.6,70.6 337.5,70.5 339.4,70.5 341.2,70.4 343.1,70.3 345.0,70.3" fill="none" stroke="#d9822b" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="135.0" y="31.7" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">ζ = 0.3 swings</text>
+<text x="351.0" y="66.9" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">ζ = 1</text>
+<text x="200.0" y="101.4" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b">ζ = 2 slow</text>
+<line x1="170.0" y1="142.0" x2="170.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="170.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.5 s</text>
+<line x1="295.0" y1="142.0" x2="295.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="295.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 s</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -23368,23 +23499,79 @@ Zero **row** → symmetric roots, usually $\pm j\omega$. Zero only in the **firs
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The characteristic equation of a system is given by $3s^4 + 10s^3 + 5s^2 + 2 = 0$. This system is', 'The characteristic equation of a system is given by $3s^4 + 10s^3 + 5s^2 + 2 = 0$. This system is
-', '**Idea:** Necessary condition: every coefficient present and of the same sign.
+', '**Answer: (A) unstable.**
 
-**Steps:** The $s^1$ term is **missing**, so not all roots can be in the left half: **unstable** (a Routh array would show 2 sign changes).
+### The idea
+If all roots lie on the left, the polynomial is made of factors like $(s + 2)$ and $(s^2 + 3s + 5)$. All numbers in them are **positive**. Multiply them out: only plus signs, and nothing can cancel. So **every** power of $s$ must be there, with a plus.
 
-**Trap:** All present coefficients are positive, but that is not enough.
+Turn it round: if a power is **missing** or has a minus, then not all roots can lie on the left.
 
-**Also remember:** a missing term or a sign change is enough to say "not stable" without the array.
+```formula
+stable ⇒ all coefficients present and of the same sign
+```
+
+### This question, step by step
+1. $3s^4 + 10s^3 + 5s^2 + \mathbf{0}\,s + 2$: the $s$ term is missing. So it is **not stable**.
+2. Unstable, or only marginal? Make the Routh table:
+
+| | | | |
+|---|---|---|---|
+| $s^4$ | 3 | 5 | 2 |
+| $s^3$ | 10 | 0 | |
+| $s^2$ | 5 | 2 | |
+| $s^1$ | (5 × 0 − 10 × 2)/5 = **−4** | | |
+| $s^0$ | 2 | | |
+
+3. First column: 3, 10, 5, −4, 2. The sign changes twice → two roots on the right → **unstable**. Option **(A)**.
+
+### Why not the others
+- **(C) stable** is the main trap: "all numbers are plus". Yes, but one is absent.
+- **(B) marginally stable** would need a whole row of zeros. Then the $s^1$ row would be 0, not −4.
+- **(D) conditionally stable** speaks of a gain $K$ that may be changed. There is none.
+
+```remember
+First look: **is a power missing?** Then never "stable". Only for *unstable or marginal* do you need the table.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q35.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-35', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The characteristic equation of a system is given by $3s^4 + 10s^3 + 5s^2 + 2 = 0$. This system is'), stem_md = 'The characteristic equation of a system is given by $3s^4 + 10s^3 + 5s^2 + 2 = 0$. This system is
-', solution_md = '**Idea:** Necessary condition: every coefficient present and of the same sign.
+', solution_md = '**Answer: (A) unstable.**
 
-**Steps:** The $s^1$ term is **missing**, so not all roots can be in the left half: **unstable** (a Routh array would show 2 sign changes).
+### The idea
+If all roots lie on the left, the polynomial is made of factors like $(s + 2)$ and $(s^2 + 3s + 5)$. All numbers in them are **positive**. Multiply them out: only plus signs, and nothing can cancel. So **every** power of $s$ must be there, with a plus.
 
-**Trap:** All present coefficients are positive, but that is not enough.
+Turn it round: if a power is **missing** or has a minus, then not all roots can lie on the left.
 
-**Also remember:** a missing term or a sign change is enough to say "not stable" without the array.
+```formula
+stable ⇒ all coefficients present and of the same sign
+```
+
+### This question, step by step
+1. $3s^4 + 10s^3 + 5s^2 + \mathbf{0}\,s + 2$: the $s$ term is missing. So it is **not stable**.
+2. Unstable, or only marginal? Make the Routh table:
+
+| | | | |
+|---|---|---|---|
+| $s^4$ | 3 | 5 | 2 |
+| $s^3$ | 10 | 0 | |
+| $s^2$ | 5 | 2 | |
+| $s^1$ | (5 × 0 − 10 × 2)/5 = **−4** | | |
+| $s^0$ | 2 | | |
+
+3. First column: 3, 10, 5, −4, 2. The sign changes twice → two roots on the right → **unstable**. Option **(A)**.
+
+### Why not the others
+- **(C) stable** is the main trap: "all numbers are plus". Yes, but one is absent.
+- **(B) marginally stable** would need a whole row of zeros. Then the $s^1$ row would be 0, not −4.
+- **(D) conditionally stable** speaks of a gain $K$ that may be changed. There is none.
+
+```remember
+First look: **is a power missing?** Then never "stable". Only for *unstable or marginal* do you need the table.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q35.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '35', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
