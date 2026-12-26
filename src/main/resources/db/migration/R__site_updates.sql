@@ -795,7 +795,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-26-full-solutions-likely-2', 1, 'page', 'Week plan', '', '/plan'),
   ('2026-12-26-full-solutions-likely-2', 2, 'pr', 'Content PR #155', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/155'),
   ('2026-12-26-full-solutions-likely-3', 1, 'page', 'Week plan', '', '/plan'),
-  ('2026-12-26-full-solutions-likely-3', 2, 'pr', 'Content PR #156', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/156'),
+  ('2026-12-26-full-solutions-likely-3', 2, 'pr', 'Content PR #157', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/157'),
   ('2026-12-26-old-current-affairs', 1, 'chapter', 'Ch 7. General knowledge', 'Paper II: General Studies', '/study/general-studies/c/static-gk'),
   ('2026-12-26-old-current-affairs', 2, 'chapter', 'Ch 6. Assam GK', 'Paper II: General Studies', '/study/general-studies/c/assam-gk'),
   ('2026-12-26-old-current-affairs', 3, 'pr', 'Content PR #150', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/150'),
