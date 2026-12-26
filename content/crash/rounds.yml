@@ -1547,3 +1547,267 @@
     questions:
     - apdcl-gs-2023-94
     - apdcl-gs-2023-71
+  # Paper II topics of the week plan (owner, 26 Dec 2026: "mixed learning, solving question to the topics we studied in chapters and also PYQs
+  # as special mention to get the idea"): the lesson, then -learn (our own questions on it), then -asked (how APSC asked it). The -asked sets take
+  # past questions already met first, and few of the others, so that the GS mocks keep new ones.
+  - code: crash-week-gs-sentence-learn
+    title: "Sentence skills: practice on the lesson"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - gse-p-050
+    - gse-p-051
+    - gse-p-052
+    - gse-p-053
+    - gse-p-054
+    - gse-p-055
+    - gse-p-056
+    - gse-p-057
+    - gse-p-058
+    - gse-p-059
+    - gse-p-060
+    - gse-p-061
+    - gse-p-062
+    - gse-p-063
+    - gse-p-064
+  - code: crash-week-gs-sentence-asked
+    title: "How APSC asks sentence skills"
+    description: "Past questions, to see the style."
+    questions:
+    - apdcl-gs-2023-56
+    - apdcl-gs-2023-57
+    - apdcl-gs-2023-58
+    - apdcl-gs-2023-60
+    - apdcl-gs-2023-5
+    - apdcl-gs-2023-6
+    - apdcl-gs-2023-92
+  - code: crash-week-gs-sayings-learn
+    title: "Sayings: practice on the lesson"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - gsv-p-093
+    - gsv-p-095
+    - gsv-p-096
+    - gsv-p-099
+    - gsv-p-101
+    - gsv-p-102
+    - gsv-p-105
+    - gsv-p-107
+    - gsv-p-108
+    - gsv-p-111
+    - gsv-p-112
+    - gsv-p-113
+    - gsv-p-114
+    - gsv-p-117
+    - gsv-p-118
+  - code: crash-week-gs-sayings-asked
+    title: "How APSC asks sayings"
+    description: "Past questions, to see the style."
+    questions:
+    - aegcl-gs-2023-84
+    - aegcl-gs-2023-85
+    - aegcl-gs-2023-86
+    - aegcl-gs-2023-87
+    - apdcl-gs-2023-97
+  - code: crash-week-gs-days-learn
+    title: "Days, awards and abbreviations: practice on the lesson"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - gsst-p-001
+    - gsst-p-002
+    - gsst-p-003
+    - gsst-p-004
+    - gsst-p-005
+    - gsst-p-006
+    - gsst-p-007
+    - gsst-p-008
+    - gsst-p-009
+    - gsst-p-010
+    - gsst-p-011
+    - gsst-p-012
+    - gsst-p-013
+  - code: crash-week-gs-days-asked
+    title: "How APSC asks days, awards and the Constitution"
+    description: "Past questions, to see the style."
+    questions:
+    - aegcl-gs-2023-60
+    - aegcl-gs-2023-64
+    - aegcl-gs-2023-67
+    - eiped-2024-8
+    - eiped-2024-19
+    - eiped-2024-21
+  - code: crash-week-gs-prepositions-learn
+    title: "Prepositions and phrasal verbs: practice on the lesson"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - gse-p-034
+    - gse-p-035
+    - gse-p-036
+    - gse-p-037
+    - gse-p-038
+    - gse-p-039
+    - gse-p-040
+    - gse-p-041
+    - gse-p-042
+    - gse-p-043
+    - gse-p-044
+    - gse-p-045
+    - gse-p-046
+    - gse-p-047
+    - gse-p-049
+  - code: crash-week-gs-prepositions-asked
+    title: "How APSC asks prepositions"
+    description: "Past questions, to see the style."
+    questions:
+    - apgcl-gs-2023-7
+    - apgcl-gs-2023-14
+    - aegcl-gs-2023-93
+    - aegcl-gs-2023-97
+    - aegcl-gs-2023-98
+    - apdcl-gs-2023-13
+    - apdcl-gs-2023-50
+  - code: crash-week-gs-tense-learn
+    title: "Agreement and tenses: practice on the lesson"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - gse-p-001
+    - gse-p-002
+    - gse-p-003
+    - gse-p-004
+    - gse-p-006
+    - gse-p-007
+    - gse-p-008
+    - gse-p-009
+    - gse-p-010
+    - gse-p-011
+    - gse-p-012
+    - gse-p-013
+    - gse-p-015
+    - gse-p-016
+    - gse-p-017
+  - code: crash-week-gs-tense-asked
+    title: "How APSC asks agreement and tenses"
+    description: "Past questions, to see the style."
+    questions:
+    - apgcl-gs-2023-2
+    - apgcl-gs-2023-5
+    - apgcl-gs-2023-8
+    - apdcl-gs-2023-3
+    - apdcl-gs-2023-12
+    - apdcl-gs-2023-16
+  - code: crash-week-gs-ei-models-learn
+    title: "Trait and mixed EI models: practice on the lesson"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - gsei-p-017
+    - gsei-p-018
+    - gsei-p-019
+    - gsei-p-020
+    - gsei-p-021
+    - gsei-p-022
+    - gsei-p-023
+    - gsei-p-024
+    - gsei-p-025
+    - gsei-p-026
+  - code: crash-week-gs-ei-models-asked
+    title: "How APSC asks the EI models"
+    description: "Past questions, to see the style."
+    questions:
+    - apgcl-gs-2023-52
+    - apgcl-gs-2023-53
+    - apgcl-gs-2023-55
+    - apgcl-gs-2023-67
+    - aegcl-gs-2023-35
+    - aegcl-gs-2023-49
+  - code: crash-week-gs-ei-disorders-learn
+    title: "DSM, autism and personality disorders: practice on the lesson"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - gsei-p-039
+    - gsei-p-040
+    - gsei-p-041
+    - gsei-p-042
+    - gsei-p-043
+    - gsei-p-044
+    - gsei-p-045
+  - code: crash-week-gs-ei-disorders-asked
+    title: "How APSC asks DSM, autism and personality disorders"
+    description: "Past questions, to see the style."
+    questions:
+    - apgcl-gs-2023-57
+    - apgcl-gs-2023-59
+    - apgcl-gs-2023-60
+    - apgcl-gs-2023-63
+    - apgcl-gs-2023-75
+    - aegcl-gs-2023-37
+    - aegcl-gs-2023-38
+    - aegcl-gs-2023-42
+  - code: crash-week-gs-ei-brain-learn
+    title: "The emotional brain: practice on the lesson"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - gsei-p-001
+    - gsei-p-002
+    - gsei-p-003
+    - gsei-p-004
+    - gsei-p-005
+    - gsei-p-006
+    - gsei-p-007
+    - gsei-p-008
+    - gsei-p-009
+  - code: crash-week-gs-ei-brain-asked
+    title: "How APSC asks the emotional brain"
+    description: "Past questions, to see the style."
+    questions:
+    - apgcl-gs-2023-51
+    - apgcl-gs-2023-54
+    - aegcl-gs-2023-26
+    - aegcl-gs-2023-27
+    - aegcl-gs-2023-44
+  - code: crash-week-gs-science-learn
+    title: "Science, world and sports: practice on the lesson"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - gsst-p-014
+    - gsst-p-015
+    - gsst-p-016
+    - gsst-p-017
+    - gsst-p-018
+    - gsst-p-019
+    - gsst-p-020
+    - gsst-p-021
+    - gsst-p-022
+    - gsst-p-023
+    - gsst-p-024
+    - gsst-p-025
+  - code: crash-week-gs-science-asked
+    title: "How APSC asks science and the world"
+    description: "Past questions, to see the style."
+    questions:
+    - aegcl-gs-2023-51
+    - aegcl-gs-2023-52
+    - aegcl-gs-2023-54
+    - aegcl-gs-2023-57
+    - aegcl-gs-2023-75
+  - code: crash-week-gs-assam-learn
+    title: "Assam writers and culture: practice on the page"
+    description: "Our own questions, right after the lesson."
+    questions:
+    - asst-c01-014
+    - asst-c01-015
+    - asst-c01-036
+    - asst-c01-040
+    - asst-c01-041
+    - asst-c01-045
+    - asst-c01-046
+    - asst-c01-003
+    - asst-c02-030
+    - asst-c02-031
+    - asst-c02-041
+  - code: crash-week-gs-assam-asked
+    title: "How APSC asks Assam writers and culture"
+    description: "Past questions, to see the style."
+    questions:
+    - aegcl-gs-2023-66
+    - aegcl-gs-2023-73
+    - aegcl-gs-2023-74
+    - eiped-2024-10
