@@ -1811,3 +1811,57 @@
     - aegcl-gs-2023-73
     - aegcl-gs-2023-74
     - eiped-2024-10
+  # A quarter of Paper II is reasoning and aptitude, so each office day has a few easy ones of our own that were not solved before.
+  - code: crash-week-gs-reason-1-learn
+    title: "Reasoning: series and coding, with three speed sums"
+    description: "Our own questions, short and easy."
+    questions:
+    - gsr-p-001
+    - gsr-p-002
+    - gsr-p-003
+    - gsr-p-008
+    - gsr-p-011
+    - gsr-p-012
+    - gsr-p-013
+    - gsr-p-016
+    - gsr-p-018
+    - gsr-p-021
+    - gsr-p-023
+    - gsr-p-014
+    - gsr-p-015
+    - gsa-p-002
+    - gsa-p-001
+    - gsa-p-003
+  - code: crash-week-gs-reason-2-learn
+    title: "Reasoning: directions and relations, with two speed sums"
+    description: "Our own questions, short and easy."
+    questions:
+    - gsr-p-025
+    - gsr-p-026
+    - gsr-p-031
+    - gsa-p-011
+    - gsa-p-012
+  - code: crash-week-gs-reason-3-learn
+    title: "Reasoning: cubes and logic, with two sums"
+    description: "Our own questions, short and easy."
+    questions:
+    - gsr-p-037
+    - gsr-p-040
+    - gsr-p-044
+    - gsr-p-052
+    - gsr-p-057
+    - gsr-p-004
+    - gsa-p-014
+    - gsa-p-034
+  - code: crash-week-gs-reason-4-learn
+    title: "Reasoning: a mix, with two sums"
+    description: "Our own questions, short and easy."
+    questions:
+    - gsr-p-005
+    - gsr-p-009
+    - gsr-p-024
+    - gsr-p-022
+    - gsr-p-019
+    - gsr-p-058
+    - gsa-p-019
+    - gsa-p-044
