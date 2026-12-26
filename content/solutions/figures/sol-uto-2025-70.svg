@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 306">
+<line x1="70.0" y1="210.0" x2="640.0" y2="210.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="642.0,210.0 636.0,207.0 636.0,213.0" fill="currentColor"/>
+<line x1="70.0" y1="210.0" x2="70.0" y2="32.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="70.0,30.0 67.0,36.0 73.0,36.0" fill="currentColor"/>
+<text x="640.0" y="240.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">hour of the day</text>
+<text x="76.0" y="32.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">load</text>
+<text x="140.0" y="167.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">no load</text>
+<rect x="210.0" y="139.2" width="140.0" height="70.8" rx="0" stroke="#d9822b" stroke-width="1.2" fill="#d9822b" fill-opacity="0.35"/>
+<text x="280.0" y="129.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">half load</text>
+<text x="373.3" y="167.5" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">no load</text>
+<rect x="396.7" y="139.2" width="93.3" height="70.8" rx="0" stroke="#d9822b" stroke-width="1.2" fill="#d9822b" fill-opacity="0.35"/>
+<text x="443.3" y="129.2" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">half load</text>
+<rect x="490.0" y="68.3" width="140.0" height="141.7" rx="0" stroke="#d9822b" stroke-width="1.2" fill="#d9822b" fill-opacity="0.35"/>
+<text x="560.0" y="58.3" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">full load</text>
+<line x1="70.0" y1="207.0" x2="70.0" y2="213.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="70.0" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="210.0" y1="207.0" x2="210.0" y2="213.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="210.0" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<line x1="350.0" y1="207.0" x2="350.0" y2="213.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="350.0" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">12</text>
+<line x1="490.0" y1="207.0" x2="490.0" y2="213.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="490.0" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">18</text>
+<line x1="630.0" y1="207.0" x2="630.0" y2="213.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="630.0" y="224.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">24</text>
+<line x1="70.0" y1="198.7" x2="630.0" y2="198.7" stroke="#2f6bff" stroke-width="3"/>
+<text x="350.0" y="272.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Blue strip: the iron loss runs all 24 hours, even when the load is zero.</text>
+<text x="350.0" y="290.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">Copper loss (orange blocks) comes only with load, and goes as load².</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 140">
+<text x="35.0" y="62.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">gate</text>
+<polyline points="80.0,62.0 132.0,62.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="132.0" y1="42.0" x2="132.0" y2="82.0" stroke="#2f6bff" stroke-width="3"/>
+<line x1="142.0" y1="38.0" x2="142.0" y2="86.0" stroke="currentColor" stroke-width="3"/>
+<polyline points="142.0,44.0 175.0,44.0 175.0,12.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="142.0,80.0 175.0,80.0 175.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="175.0,100.0 175.0,128.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="105.0" y="46.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0 A</text>
+<line x1="195.0" y1="40.0" x2="195.0" y2="86.0" stroke="#1f9d55" stroke-width="3.4"/><polygon points="195.0,95.0 190.9,86.0 199.1,86.0" fill="#1f9d55"/>
+<text x="206.0" y="68.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">output current</text>
+<text x="290.0" y="100.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">something ÷ 0 = ∞</text>
+<text x="136.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">gap</text>
+</svg>
