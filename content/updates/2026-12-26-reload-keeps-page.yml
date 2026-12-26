@@ -1,0 +1,12 @@
+title: A reload keeps your filters and your place
+lines:
+  - When you reload a page, your filters, tab, page number and opened questions stay, and it opens at the same place you were reading. Back and Forward do the same.
+  - There is a small reload button at the top, beside the Back and Forward arrows. On a very small phone it is in the More menu.
+  - Pages with filters now have a "Clear filters" button.
+links:
+  - page: /mistakes
+    label: Mistakes
+  - page: /attempted
+    label: Attempted questions
+prs: []
+web_prs: [93]
