@@ -16144,21 +16144,63 @@ Since (A) and (B) are exact and (C) is broadly true, the question-bank answer is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An open loop system represented by the transfer function $G(s) = \dfrac{(s - 1)}{(s + 2)(s + 3)}$ is', 'An open loop system represented by the transfer function $G(s) = \dfrac{(s - 1)}{(s + 2)(s + 3)}$ is
-', '**Idea used:** stability depends on the **poles**; minimum phase needs no right-half **poles or zeros** (see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*).
+', '**Answer: (B) stable and of the non-minimum phase type.**
 
-- Poles $-2$, $-3$: both in the left half: **stable**.
-- Zero $+1$: in the right half: **non-minimum phase**.
+### The idea
+Two different questions are asked about one transfer function. Each looks at a different part of it.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+**1. Stable or not?** Look at the **poles** (below). A pole at $s = -a$ gives a part $e^{-at}$, which dies away. A pole in the right half gives $e^{+at}$, which grows. The zeros have no say here.
+
+**2. Minimum phase or not?** Now look at the **zeros** also. A zero at $+1$ and a zero at $-1$ give the **same magnitude**, $\sqrt{\omega^2+1}$, at all frequencies. But their phase is different. The one on the right brings more phase lag. So a system with nothing in the right half has the **least possible lag** for its magnitude: minimum phase.
+
+![Both poles are on the safe side. Only the zero is on the right](fig:sol-gate-2011-21)
+
+### This question, step by step
+1. Poles: $s = -2$ and $s = -3$. Both in the left half → **stable**.
+2. Zero: $s - 1 = 0$, so $s = +1$. In the right half → **non-minimum phase**.
+3. Option **(B)**.
+
+### Why not the others
+- **(D) unstable, non-minimum phase** is the trap: it sees the $(s-1)$ and at once thinks of instability. That is true only when $(s-1)$ is **below**.
+- **(A)** overlooks the sign of the zero.
+- **(C)** has both wrong.
+
+### How it feels
+A system with a right-half zero first goes the **wrong way**. When you turn a boat, its back swings out to the other side first.
+
+```remember
+**Poles decide stability. A zero on the right only spoils the phase.** Minimum phase = no pole and no zero in the right half.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2011-21', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An open loop system represented by the transfer function $G(s) = \dfrac{(s - 1)}{(s + 2)(s + 3)}$ is'), stem_md = 'An open loop system represented by the transfer function $G(s) = \dfrac{(s - 1)}{(s + 2)(s + 3)}$ is
-', solution_md = '**Idea used:** stability depends on the **poles**; minimum phase needs no right-half **poles or zeros** (see *Transfer function, poles, zeros, order and type → Minimum-phase and non-minimum-phase systems*).
+', solution_md = '**Answer: (B) stable and of the non-minimum phase type.**
 
-- Poles $-2$, $-3$: both in the left half: **stable**.
-- Zero $+1$: in the right half: **non-minimum phase**.
+### The idea
+Two different questions are asked about one transfer function. Each looks at a different part of it.
 
-**Answer: (B).** *(Our solution; the official key is not in the dump yet.)*
+**1. Stable or not?** Look at the **poles** (below). A pole at $s = -a$ gives a part $e^{-at}$, which dies away. A pole in the right half gives $e^{+at}$, which grows. The zeros have no say here.
+
+**2. Minimum phase or not?** Now look at the **zeros** also. A zero at $+1$ and a zero at $-1$ give the **same magnitude**, $\sqrt{\omega^2+1}$, at all frequencies. But their phase is different. The one on the right brings more phase lag. So a system with nothing in the right half has the **least possible lag** for its magnitude: minimum phase.
+
+![Both poles are on the safe side. Only the zero is on the right](fig:sol-gate-2011-21)
+
+### This question, step by step
+1. Poles: $s = -2$ and $s = -3$. Both in the left half → **stable**.
+2. Zero: $s - 1 = 0$, so $s = +1$. In the right half → **non-minimum phase**.
+3. Option **(B)**.
+
+### Why not the others
+- **(D) unstable, non-minimum phase** is the trap: it sees the $(s-1)$ and at once thinks of instability. That is true only when $(s-1)$ is **below**.
+- **(A)** overlooks the sign of the zero.
+- **(C)** has both wrong.
+
+### How it feels
+A system with a right-half zero first goes the **wrong way**. When you turn a boat, its back swings out to the other side first.
+
+```remember
+**Poles decide stability. A zero on the right only spoils the phase.** Minimum phase = no pole and no zero in the right half.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2011-21', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '21', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16169,6 +16211,23 @@ Since (A) and (B) are exact and (C) is broadly true, the question-bank answer is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'unstable and of the minimum phase type', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'unstable and of the non-minimum phase type', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-21', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 185">
+<rect x="30" y="20" width="190" height="130" rx="2" fill="#1f9d55" fill-opacity="0.12" stroke="none" stroke-width="1.8"/>
+<rect x="220" y="20" width="140" height="130" rx="2" fill="#e5484d" fill-opacity="0.1" stroke="none" stroke-width="1.8"/>
+<line x1="30.0" y1="85.0" x2="370.0" y2="85.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="220.0" y1="15.0" x2="220.0" y2="158.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="112.0" y1="77.0" x2="128.0" y2="93.0" stroke="#2f6bff" stroke-width="2.4"/><line x1="112.0" y1="93.0" x2="128.0" y2="77.0" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="62.0" y1="77.0" x2="78.0" y2="93.0" stroke="#2f6bff" stroke-width="2.4"/><line x1="62.0" y1="93.0" x2="78.0" y2="77.0" stroke="#2f6bff" stroke-width="2.4"/>
+<circle cx="270.0" cy="85.0" r="8.0" stroke="#e5484d" stroke-width="2.6" fill="none"/>
+<text x="120.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−2</text>
+<text x="70.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−3</text>
+<text x="270.0" y="108.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+1</text>
+<text x="95.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">poles: safe</text>
+<text x="290.0" y="60.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">zero: right side</text>
+<text x="120.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">dies away</text>
+<text x="290.0" y="170.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">would grow, if a pole</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-transfer-function');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -16461,25 +16520,73 @@ First look: is any power of $s$ missing, or any sign different? Then it is not s
     VALUES (subj, tid, 'THEORY', 'For the closed-loop system shown, the transfer function $\dfrac{E(s)}{R(s)}$ is', 'For the closed-loop system shown, the transfer function $\dfrac{E(s)}{R(s)}$ is
 
 ![Negative feedback loop: R(s) into a summing point (+), its output E(s) through G to C(s); C(s) fed back through H to the summing point (−)](fig:q-gate2021-11)
-', '**Idea used:** $E = R - HC$ and $C = GE$ (see *Block diagram reduction → Worked example 1*, which derives exactly this).
+', '**Answer: (C) $\dfrac{1}{1+GH}$.**
 
-$E = R - HGE \Rightarrow E(1 + GH) = R \Rightarrow \dfrac{E}{R} = \dfrac{1}{1 + GH}$.
+### The idea
+We all know $\dfrac{C}{R} = \dfrac{G}{1+GH}$. But this question does not ask for $C$. It asks for **$E$**, the signal just after the summing point, the **error**. So do not write the known formula. Walk once round the loop with $E$.
 
-(A) is $C/R$; (D) would need $H = 1$.
+![Start at E, go through G and H, and come back to the summing point](fig:sol-gate-2021-11)
 
-**Answer: (C).** *(Our solution; the official key is not in the dump yet.)*
+```formula
+Go round the loop, starting from $E$:
+$$C = G\,E \qquad \text{feedback} = H\,C = GH\,E$$
+At the summing point:
+$$E = R - GH\,E \;\Rightarrow\; E(1+GH) = R \;\Rightarrow\; \frac{E}{R} = \frac{1}{1+GH}$$
+```
+
+### This question, step by step
+1. $E$ goes through $G$ and $H$ and comes back as $GHE$, with a minus sign.
+2. $E + GHE = R$.
+3. $\dfrac{E}{R} = \dfrac{1}{1+GH}$. Option **(C)**.
+
+**A quick check:** multiply by $G$. $\dfrac{C}{R} = G\cdot\dfrac{E}{R} = \dfrac{G}{1+GH}$ ✓ It is the formula that we know.
+
+### Why not the others
+- **(A)** $\dfrac{G}{1+GH}$ is $\dfrac{C}{R}$. The great trap for one who does not read which signal is asked.
+- **(B)** $\dfrac{GH}{1+GH}$ is the **feedback** signal divided by $R$.
+- **(D)** $\dfrac{1}{1+G}$ is for unity feedback only, $H = 1$.
+
+See: $E$ and the feedback signal must add up to $R$. $\dfrac{1}{1+GH} + \dfrac{GH}{1+GH} = 1$ ✓
+
+```remember
+**Below: always $1 + $ loop gain. On top: only what lies between the input and the asked signal.** From $R$ to $E$ there is nothing, so 1. From $R$ to $C$ there is $G$. A big loop gain makes the error small.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'For the closed-loop system shown, the transfer function $\dfrac{E(s)}{R(s)}$ is'), stem_md = 'For the closed-loop system shown, the transfer function $\dfrac{E(s)}{R(s)}$ is
 
 ![Negative feedback loop: R(s) into a summing point (+), its output E(s) through G to C(s); C(s) fed back through H to the summing point (−)](fig:q-gate2021-11)
-', solution_md = '**Idea used:** $E = R - HC$ and $C = GE$ (see *Block diagram reduction → Worked example 1*, which derives exactly this).
+', solution_md = '**Answer: (C) $\dfrac{1}{1+GH}$.**
 
-$E = R - HGE \Rightarrow E(1 + GH) = R \Rightarrow \dfrac{E}{R} = \dfrac{1}{1 + GH}$.
+### The idea
+We all know $\dfrac{C}{R} = \dfrac{G}{1+GH}$. But this question does not ask for $C$. It asks for **$E$**, the signal just after the summing point, the **error**. So do not write the known formula. Walk once round the loop with $E$.
 
-(A) is $C/R$; (D) would need $H = 1$.
+![Start at E, go through G and H, and come back to the summing point](fig:sol-gate-2021-11)
 
-**Answer: (C).** *(Our solution; the official key is not in the dump yet.)*
+```formula
+Go round the loop, starting from $E$:
+$$C = G\,E \qquad \text{feedback} = H\,C = GH\,E$$
+At the summing point:
+$$E = R - GH\,E \;\Rightarrow\; E(1+GH) = R \;\Rightarrow\; \frac{E}{R} = \frac{1}{1+GH}$$
+```
+
+### This question, step by step
+1. $E$ goes through $G$ and $H$ and comes back as $GHE$, with a minus sign.
+2. $E + GHE = R$.
+3. $\dfrac{E}{R} = \dfrac{1}{1+GH}$. Option **(C)**.
+
+**A quick check:** multiply by $G$. $\dfrac{C}{R} = G\cdot\dfrac{E}{R} = \dfrac{G}{1+GH}$ ✓ It is the formula that we know.
+
+### Why not the others
+- **(A)** $\dfrac{G}{1+GH}$ is $\dfrac{C}{R}$. The great trap for one who does not read which signal is asked.
+- **(B)** $\dfrac{GH}{1+GH}$ is the **feedback** signal divided by $R$.
+- **(D)** $\dfrac{1}{1+G}$ is for unity feedback only, $H = 1$.
+
+See: $E$ and the feedback signal must add up to $R$. $\dfrac{1}{1+GH} + \dfrac{GH}{1+GH} = 1$ ✓
+
+```remember
+**Below: always $1 + $ loop gain. On top: only what lies between the input and the asked signal.** From $R$ to $E$ there is nothing, so 1. From $R$ to $C$ there is $G$. A big loop gain makes the error small.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -16514,6 +16621,26 @@ $E = R - HGE \Rightarrow E(1 + GH) = R \Rightarrow \dfrac{E}{R} = \dfrac{1}{1 + 
 <polygon points="130.0,71.0 132.9,77.4 127.1,77.4" fill="currentColor"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2021-11', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 165">
+<line x1="20.0" y1="50.0" x2="69.0" y2="50.0" stroke="currentColor" stroke-width="2.2"/><polygon points="78.0,50.0 69.0,54.0 69.0,46.0" fill="currentColor"/>
+<text x="30.0" y="34.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">R</text>
+<circle cx="90.0" cy="50.0" r="10.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="76.0" y="38.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="104.0" y="72.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−</text>
+<line x1="101.0" y1="50.0" x2="176.0" y2="50.0" stroke="#e5484d" stroke-width="3"/><polygon points="185.0,50.0 176.0,54.0 176.0,46.0" fill="#e5484d"/>
+<text x="140.0" y="32.0" font-size="17" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">E</text>
+<rect x="186.0" y="33.0" width="58.0" height="34.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="215.0" y="50.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">G</text>
+<line x1="245.0" y1="50.0" x2="381.0" y2="50.0" stroke="currentColor" stroke-width="2.2"/><polygon points="390.0,50.0 381.0,54.0 381.0,46.0" fill="currentColor"/>
+<text x="345.0" y="32.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">C = G E</text>
+<polyline points="345.0,50.0 345.0,125.0 246.0,125.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="186.0" y="108.0" width="58.0" height="34.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="215.0" y="125.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">H</text>
+<polyline points="185.0,125.0 90.0,125.0 90.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="90.0" y1="90.0" x2="90.0" y2="70.0" stroke="currentColor" stroke-width="2.2"/><polygon points="90.0,61.0 94.0,70.0 86.0,70.0" fill="currentColor"/>
+<text x="130.0" y="143.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">G H E</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct1-block-diagrams');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -18172,15 +18299,67 @@ The inflow is the current source. Tank 1 stores liquid: A (to ground). The conne
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Signal flow graph is used to obtain', 'Signal flow graph is used to obtain
-', '**Idea:** a signal flow graph is a picture of the system''s equations; Mason''s gain formula turns it into the **transfer function (D)**. Stability and controllability need other tests (Routh, rank of a matrix).
+', '**Answer: (D) the transfer function of a system.**
 
-**Note:** GATE 1993 Q6.6 asked the same thing with other options.
+### The idea
+First engineers drew a system as **blocks**, and made it small step by step: join these two, move that point. In a big system with many loops this takes a page, and one slip spoils all.
+
+So **S. J. Mason** gave a shorter picture, the **signal flow graph**. Only points and arrows. A point is a signal, an arrow is a gain. And he gave **one formula** that reads the answer straight from the picture, with no redrawing.
+
+```formula
+$$\frac{C}{R} = \frac{\sum P_k\,\Delta_k}{\Delta},\qquad \Delta = 1 - (\text{sum of loop gains}) + (\text{products of two loops that do not touch}) - \dots$$
+$P_k$ = gain of the forward path number $k$. $\Delta_k$ = $\Delta$ with the loops that touch this path taken out.
+```
+
+The left side is output ÷ input. This is just what we call the **transfer function**.
+
+### This question
+Signal flow graph → Mason''s formula → **transfer function**. Option **(D)**.
+
+**A small test:** one path $G$, one loop $-GH$: $\dfrac{G}{1-(-GH)} = \dfrac{G}{1+GH}$, the well-known closed loop ✓
+
+### Why not the others
+- **(A) stability** is the trap. $\Delta = 0$ is in fact the characteristic equation, so the graph helps on the way. But to judge stability you still need another tool: **Routh**, root locus, Bode or Nyquist.
+- **(B) controllability** comes from the rank of the matrix $[B\;\;AB\;\;A^2B\dots]$, in state space.
+- **(C)** falls with both of them.
+
+```remember
+Block diagram and signal flow graph: two pictures, one aim, the **transfer function**. Routh, Nyquist, Bode, root locus → stability. Kalman''s rank test → controllability.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q36.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Signal flow graph is used to obtain'), stem_md = 'Signal flow graph is used to obtain
-', solution_md = '**Idea:** a signal flow graph is a picture of the system''s equations; Mason''s gain formula turns it into the **transfer function (D)**. Stability and controllability need other tests (Routh, rank of a matrix).
+', solution_md = '**Answer: (D) the transfer function of a system.**
 
-**Note:** GATE 1993 Q6.6 asked the same thing with other options.
+### The idea
+First engineers drew a system as **blocks**, and made it small step by step: join these two, move that point. In a big system with many loops this takes a page, and one slip spoils all.
+
+So **S. J. Mason** gave a shorter picture, the **signal flow graph**. Only points and arrows. A point is a signal, an arrow is a gain. And he gave **one formula** that reads the answer straight from the picture, with no redrawing.
+
+```formula
+$$\frac{C}{R} = \frac{\sum P_k\,\Delta_k}{\Delta},\qquad \Delta = 1 - (\text{sum of loop gains}) + (\text{products of two loops that do not touch}) - \dots$$
+$P_k$ = gain of the forward path number $k$. $\Delta_k$ = $\Delta$ with the loops that touch this path taken out.
+```
+
+The left side is output ÷ input. This is just what we call the **transfer function**.
+
+### This question
+Signal flow graph → Mason''s formula → **transfer function**. Option **(D)**.
+
+**A small test:** one path $G$, one loop $-GH$: $\dfrac{G}{1-(-GH)} = \dfrac{G}{1+GH}$, the well-known closed loop ✓
+
+### Why not the others
+- **(A) stability** is the trap. $\Delta = 0$ is in fact the characteristic equation, so the graph helps on the way. But to judge stability you still need another tool: **Routh**, root locus, Bode or Nyquist.
+- **(B) controllability** comes from the rank of the matrix $[B\;\;AB\;\;A^2B\dots]$, in state space.
+- **(C)** falls with both of them.
+
+```remember
+Block diagram and signal flow graph: two pictures, one aim, the **transfer function**. Routh, Nyquist, Bode, root locus → stability. Kalman''s rank test → controllability.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q36.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '36', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -18564,15 +18743,69 @@ Why the bottom and not the top? The bottom, set to zero, is the characteristic e
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is', 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is
-', '**Idea:** take Laplace transforms with zero initial conditions.
+', '**Answer: (A) $\dfrac{s + 2}{s^2 + s}$.**
 
-**Steps:** $(s^2 + s)Y = (s + 2)U$, so $\dfrac{Y}{U} = \dfrac{s + 2}{s^2 + s}$ **(A)**.
+### The idea
+The Laplace transform changes calculus into school algebra. If nothing was stored at the start, then
+
+$$\frac{d}{dt} \to s,\qquad \frac{d^2}{dt^2} \to s^2$$
+
+So read the equation aloud and write $s$ wherever you say *derivative*. The transfer function is **output ÷ input**, here $\dfrac{Y}{U}$.
+
+### This question, step by step
+1. Left side: $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} \to (s^2 + s)\,Y$
+2. Right side: $\dfrac{du}{dt} + 2u \to (s + 2)\,U$
+3. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
+
+### The shortest way
+The numbers beside **$y$** go **below**, the numbers beside **$u$** go **on top**. All the options have $s^2 + s$ below. So you need only the top: $1\cdot s + 2$.
+
+### Why not the others
+- **(B)** $s + 1$: the 2 is forgotten.
+- **(C)** $2$ leaves out the term $\dfrac{du}{dt}$.
+- **(D)** $2s$ multiplies the two in place of adding.
+
+### What this system does
+$s^2 + s = s(s+1)$: there is a pole at $s = 0$, an **integrator**. If you give a steady input, the output goes on climbing.
+
+```remember
+**Output''s side below, input''s side above.** Each derivative is one $s$. A transfer function is defined with **zero initial conditions**.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q51.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is'), stem_md = 'The transfer function of the system described by $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} = \dfrac{du}{dt} + 2u$, with $u$ as input and $y$ as output is
-', solution_md = '**Idea:** take Laplace transforms with zero initial conditions.
+', solution_md = '**Answer: (A) $\dfrac{s + 2}{s^2 + s}$.**
 
-**Steps:** $(s^2 + s)Y = (s + 2)U$, so $\dfrac{Y}{U} = \dfrac{s + 2}{s^2 + s}$ **(A)**.
+### The idea
+The Laplace transform changes calculus into school algebra. If nothing was stored at the start, then
+
+$$\frac{d}{dt} \to s,\qquad \frac{d^2}{dt^2} \to s^2$$
+
+So read the equation aloud and write $s$ wherever you say *derivative*. The transfer function is **output ÷ input**, here $\dfrac{Y}{U}$.
+
+### This question, step by step
+1. Left side: $\dfrac{d^2y}{dt^2} + \dfrac{dy}{dt} \to (s^2 + s)\,Y$
+2. Right side: $\dfrac{du}{dt} + 2u \to (s + 2)\,U$
+3. $\dfrac{Y}{U} = \dfrac{s+2}{s^2+s}$. Option **(A)**.
+
+### The shortest way
+The numbers beside **$y$** go **below**, the numbers beside **$u$** go **on top**. All the options have $s^2 + s$ below. So you need only the top: $1\cdot s + 2$.
+
+### Why not the others
+- **(B)** $s + 1$: the 2 is forgotten.
+- **(C)** $2$ leaves out the term $\dfrac{du}{dt}$.
+- **(D)** $2s$ multiplies the two in place of adding.
+
+### What this system does
+$s^2 + s = s(s+1)$: there is a pole at $s = 0$, an **integrator**. If you give a steady input, the output goes on climbing.
+
+```remember
+**Output''s side below, input''s side above.** Each derivative is one $s$. A transfer function is defined with **zero initial conditions**.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q51.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '51', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21017,15 +21250,55 @@ First make the $s^2$ coefficient **1**. Then: last term → $\omega_n$ (take the
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A control system is defined by the following mathematical relationship: $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the...', 'A control system is defined by the following mathematical relationship: $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system at $t \to \infty$ is
-', '**Idea:** the system is stable (roots −1 and −5), so at $t \to \infty$ all derivatives are zero and the input has settled to 12.
+', '**Answer: (C) $x = 2.4$.**
 
-**Steps:** $5x = 12$, $x = 2.4$ **(C)**.
+### The idea
+You need not solve this equation. The question asks only: *where is $x$ after a very long time?* If the system is stable, everything has come to rest by then. At rest nothing changes, so $\dfrac{dx}{dt} = 0$ and $\dfrac{d^2x}{dt^2} = 0$. The long equation becomes a very short one.
+
+### This question, step by step
+1. Is it stable? $s^2 + 6s + 5 = (s+1)(s+5)$. Roots −1 and −5, both on the left ✓. So it does come to rest.
+2. The right side: $12(1 - e^{-2t}) \to 12$, since $e^{-2t}$ dies away.
+3. What is left: $0 + 0 + 5x = 12$.
+4. $x = \dfrac{12}{5} = 2.4$. Option **(C)**.
+
+**Check by the final value theorem:** the input''s end value is 12, and the DC gain is $\dfrac15$. $12\times\dfrac15 = 2.4$ ✓
+
+### Why not the others
+- **(B) 2** is $\dfrac{12}{6}$: it takes the 6 of the $\dfrac{dx}{dt}$ term. The trap.
+- **(A) 6** is $\dfrac{12}{2}$, with the 2 of the $e^{-2t}$.
+- **(D) −2** is one of the exponents.
+
+```remember
+**$t\to\infty$ in a stable system: all derivatives are zero.** Output = input ÷ (number at $x$). Look at the roots first: if one is on the right side, it never comes to rest.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q53.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-53', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A control system is defined by the following mathematical relationship: $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the...'), stem_md = 'A control system is defined by the following mathematical relationship: $\dfrac{d^2x}{dt^2} + 6\dfrac{dx}{dt} + 5x = 12(1 - e^{-2t})$. The response of the system at $t \to \infty$ is
-', solution_md = '**Idea:** the system is stable (roots −1 and −5), so at $t \to \infty$ all derivatives are zero and the input has settled to 12.
+', solution_md = '**Answer: (C) $x = 2.4$.**
 
-**Steps:** $5x = 12$, $x = 2.4$ **(C)**.
+### The idea
+You need not solve this equation. The question asks only: *where is $x$ after a very long time?* If the system is stable, everything has come to rest by then. At rest nothing changes, so $\dfrac{dx}{dt} = 0$ and $\dfrac{d^2x}{dt^2} = 0$. The long equation becomes a very short one.
+
+### This question, step by step
+1. Is it stable? $s^2 + 6s + 5 = (s+1)(s+5)$. Roots −1 and −5, both on the left ✓. So it does come to rest.
+2. The right side: $12(1 - e^{-2t}) \to 12$, since $e^{-2t}$ dies away.
+3. What is left: $0 + 0 + 5x = 12$.
+4. $x = \dfrac{12}{5} = 2.4$. Option **(C)**.
+
+**Check by the final value theorem:** the input''s end value is 12, and the DC gain is $\dfrac15$. $12\times\dfrac15 = 2.4$ ✓
+
+### Why not the others
+- **(B) 2** is $\dfrac{12}{6}$: it takes the 6 of the $\dfrac{dx}{dt}$ term. The trap.
+- **(A) 6** is $\dfrac{12}{2}$, with the 2 of the $e^{-2t}$.
+- **(D) −2** is one of the exponents.
+
+```remember
+**$t\to\infty$ in a stable system: all derivatives are zero.** Output = input ÷ (number at $x$). Look at the roots first: if one is on the right side, it never comes to rest.
+```
+
+**Asked before (APSC):** EI / PED 2024 Q53.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '53', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21225,23 +21498,69 @@ So $t = 4\tau = 4 \times 1 = 4$ s.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The steady state error of a unity feedback linear system for a unit step input is 0.1. The steady state error of the same system, for a pulse input $r(t)$...', 'The steady state error of a unity feedback linear system for a unit step input is 0.1. The steady state error of the same system, for a pulse input $r(t)$ having a magnitude of 10 and a duration of one second, is
-', '**Idea:** Steady state means $t \to \infty$.
+', '**Answer: (A) 0.**
 
-**Steps:** The pulse is $10u(t) - 10u(t-1)$; after 1 s the input is zero and the stable system settles to zero output. Error $\to$ **0**.
+### The idea
+**Steady state** means: wait for a very long time, and then look. It does not matter what the input did at the beginning. It matters only what the input **is doing now**.
 
-**Trap:** Multiplying 0.1 by 10 gives 1, the error a step of 10 would leave.
+A pulse of one second is like a knock on the door. After it, the input is **zero for ever**. If the system is stable, everything dies down to zero, and then the error $e = r - y = 0 - 0$ is zero too.
 
-**Also remember:** steady-state error depends on what the input does at $t\to\infty$.
+![After one second the input is gone. The output dies away, and nothing is left to be wrong](fig:sol-gate-2011-9)
+
+```formula
+Write the pulse as two steps:
+$$r(t) = 10\,u(t) - 10\,u(t-1)$$
+The error of a unit step is 0.1, and the system is linear, so the errors add:
+$$e_{ss} = 10(0.1) - 10(0.1) = 0$$
+```
+
+### This question, step by step
+1. A unit step leaves an error of 0.1. This is a **finite** error, so the system is stable (type 0, $\dfrac{1}{1+K_p} = 0.1$, $K_p = 9$).
+2. The first step of +10 would leave $+1$.
+3. The second step of $-10$, one second later, leaves $-1$.
+4. Sum = **0**. Option **(A)**.
+
+### Why not the others
+- **(C) 1** is the great trap: $10\times0.1$. That is right for a **step** of 10 that stays for ever. Here it is taken away after one second.
+- **(B) 0.1** forgets both the size and the end of the pulse.
+- **(D) 10** is the size of the pulse.
+
+```remember
+Steady-state error asks: *what is the input at $t\to\infty$?* **Any pulse that ends → 0**, for every stable system. Read the word *pulse* or *step* before you multiply.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The steady state error of a unity feedback linear system for a unit step input is 0.1. The steady state error of the same system, for a pulse input $r(t)$...'), stem_md = 'The steady state error of a unity feedback linear system for a unit step input is 0.1. The steady state error of the same system, for a pulse input $r(t)$ having a magnitude of 10 and a duration of one second, is
-', solution_md = '**Idea:** Steady state means $t \to \infty$.
+', solution_md = '**Answer: (A) 0.**
 
-**Steps:** The pulse is $10u(t) - 10u(t-1)$; after 1 s the input is zero and the stable system settles to zero output. Error $\to$ **0**.
+### The idea
+**Steady state** means: wait for a very long time, and then look. It does not matter what the input did at the beginning. It matters only what the input **is doing now**.
 
-**Trap:** Multiplying 0.1 by 10 gives 1, the error a step of 10 would leave.
+A pulse of one second is like a knock on the door. After it, the input is **zero for ever**. If the system is stable, everything dies down to zero, and then the error $e = r - y = 0 - 0$ is zero too.
 
-**Also remember:** steady-state error depends on what the input does at $t\to\infty$.
+![After one second the input is gone. The output dies away, and nothing is left to be wrong](fig:sol-gate-2011-9)
+
+```formula
+Write the pulse as two steps:
+$$r(t) = 10\,u(t) - 10\,u(t-1)$$
+The error of a unit step is 0.1, and the system is linear, so the errors add:
+$$e_{ss} = 10(0.1) - 10(0.1) = 0$$
+```
+
+### This question, step by step
+1. A unit step leaves an error of 0.1. This is a **finite** error, so the system is stable (type 0, $\dfrac{1}{1+K_p} = 0.1$, $K_p = 9$).
+2. The first step of +10 would leave $+1$.
+3. The second step of $-10$, one second later, leaves $-1$.
+4. Sum = **0**. Option **(A)**.
+
+### Why not the others
+- **(C) 1** is the great trap: $10\times0.1$. That is right for a **step** of 10 that stays for ever. Here it is taken away after one second.
+- **(B) 0.1** forgets both the size and the end of the pulse.
+- **(D) 10** is the size of the pulse.
+
+```remember
+Steady-state error asks: *what is the input at $t\to\infty$?* **Any pulse that ends → 0**, for every stable system. Read the word *pulse* or *step* before you multiply.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '9', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21252,6 +21571,19 @@ So $t = 4\tau = 4 \times 1 = 4$ s.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-9', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 185">
+<line x1="50.0" y1="145.0" x2="350.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,145.0 346.0,142.0 346.0,148.0" fill="currentColor"/>
+<line x1="50.0" y1="145.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<polyline points="50.0,145.0 50.0,36.3 108.0,36.3 108.0,145.0 340.0,145.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="50.0,145.0 51.8,136.2 53.6,128.3 55.4,121.0 57.2,114.4 59.1,108.4 60.9,102.9 62.7,97.9 64.5,93.4 66.3,89.2 68.1,85.5 69.9,82.1 71.8,78.9 73.6,76.1 75.4,73.5 77.2,71.1 79.0,69.0 80.8,67.0 82.6,65.3 84.4,63.7 86.2,62.2 88.1,60.8 89.9,59.6 91.7,58.5 93.5,57.5 95.3,56.6 97.1,55.7 98.9,55.0 100.8,54.3 102.6,53.6 104.4,53.0 106.2,52.5 108.0,52.0 109.8,60.4 111.6,67.9 113.4,74.8 115.2,81.1 117.1,86.8 118.9,92.0 120.7,96.8 122.5,101.1 124.3,105.0 126.1,108.6 127.9,111.9 129.8,114.8 131.6,117.5 133.4,120.0 135.2,122.2 137.0,124.3 138.8,126.1 140.6,127.8 142.4,129.3 144.2,130.7 146.1,132.0 147.9,133.2 149.7,134.2 151.5,135.2 153.3,136.1 155.1,136.9 156.9,137.6 158.8,138.3 160.6,138.9 162.4,139.4 164.2,139.9 166.0,140.4 167.8,140.8 169.6,141.2 171.4,141.5 173.2,141.8 175.1,142.1 176.9,142.4 178.7,142.6 180.5,142.8 182.3,143.0 184.1,143.2 185.9,143.3 187.8,143.5 189.6,143.6 191.4,143.8 193.2,143.9 195.0,144.0 196.8,144.1 198.6,144.1 200.4,144.2 202.2,144.3 204.1,144.4 205.9,144.4 207.7,144.5 209.5,144.5 211.3,144.6 213.1,144.6 214.9,144.6 216.8,144.7 218.6,144.7 220.4,144.7 222.2,144.7 224.0,144.8 225.8,144.8 227.6,144.8 229.4,144.8 231.2,144.8 233.1,144.9 234.9,144.9 236.7,144.9 238.5,144.9 240.3,144.9 242.1,144.9 243.9,144.9 245.8,144.9 247.6,144.9 249.4,144.9 251.2,144.9 253.0,144.9 254.8,145.0 256.6,145.0 258.4,145.0 260.2,145.0 262.1,145.0 263.9,145.0 265.7,145.0 267.5,145.0 269.3,145.0 271.1,145.0 272.9,145.0 274.8,145.0 276.6,145.0 278.4,145.0 280.2,145.0 282.0,145.0 283.8,145.0 285.6,145.0 287.4,145.0 289.2,145.0 291.1,145.0 292.9,145.0 294.7,145.0 296.5,145.0 298.3,145.0 300.1,145.0 301.9,145.0 303.8,145.0 305.6,145.0 307.4,145.0 309.2,145.0 311.0,145.0 312.8,145.0 314.6,145.0 316.4,145.0 318.2,145.0 320.1,145.0 321.9,145.0 323.7,145.0 325.5,145.0 327.3,145.0 329.1,145.0 330.9,145.0 332.8,145.0 334.6,145.0 336.4,145.0 338.2,145.0 340.0,145.0" fill="none" stroke="#e5484d" stroke-width="2.8" stroke-linejoin="round"/>
+<text x="118.0" y="36.3" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">input: a pulse</text>
+<text x="136.3" y="101.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">output dies away</text>
+<line x1="108.0" y1="142.0" x2="108.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><text x="108.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 s</text>
+<text x="293.6" y="131.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">both zero: error 0</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ct2-steady-state-error');
   SELECT id INTO subj FROM subject WHERE slug = 'control-systems';
@@ -22675,29 +23007,57 @@ Finite and non-zero: $K_p$ ↔ type **0**, $K_v$ ↔ type **1**, $K_a$ ↔ type 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...', 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
-', '**Idea:** a sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis. For $s^2 + bs + c = 0$ that means $b = 0$ and $c > 0$, and the frequency is $\sqrt c$.
+', '**Answer: (B) the frequency of this oscillation must be 4 rad/s.**
 
-**Steps:**
-1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
-2. The $s$ term must vanish: $16 + K = 0$, so $K = -16$.
-3. Then $c = 64 + 3(-16) = 16$, so $s^2 + 16 = 0$ and $\omega = 4$ rad/s. **Answer: (B).**
+### The idea
+A swing that goes on for ever, neither growing nor dying: that is a **sustained oscillation**. For this the poles must sit exactly **on** the imaginary axis. In a second-order equation $s^2 + bs + c = 0$ the middle term $b$ is the brake. No brake → $b = 0$, and then $s^2 = -c$, $\omega = \sqrt c$.
 
-**Trap:** for every positive $K$ all the coefficients stay positive, so the loop is stable and never oscillates. That is why some books mark (D). But the question does not say that $K$ is positive, and $K = -16$ does give the oscillation.
+### This question, step by step
+1. Characteristic equation, $1 + GH = 0$:
+$$(s+8)^2 + K(s+3) = s^2 + (16+K)s + (64+3K) = 0$$
+2. No brake: $16 + K = 0$, so $K = -16$.
+3. Then $c = 64 + 3(-16) = 16$, which is positive. Good.
+4. $\omega = \sqrt{16} = 4$ rad/s. Option **(B)**.
 
-APSC took this question from GATE EE 2007 (Q38), word for word. We found no official key for either paper, so the answer is our own working.
+```watchout
+Some books mark (D), *such K does not exist*. They think only of **positive** K. For every positive K all the terms are positive, so the loop is always stable and never oscillates. But the question does not say that K is positive, and $K = -16$ works. APSC gave no key that we have, so know both views.
+```
+
+### Why not the others
+- **(A)** and **(C)** have $\dfrac{4}{\sqrt3}$. It comes from no value of $K$ here.
+
+```remember
+Sustained oscillation in second order: **middle term = 0**, $\omega = \sqrt{\text{last term}}$. In third order $s^3 + as^2 + bs + c$: **$ab = c$**, $\omega = \sqrt b$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q39.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'aephe-2024-39', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained...'), stem_md = 'If the loop gain $K$ of a negative feedback system having a loop transfer function $\dfrac{K(s + 3)}{(s + 8)^2}$ is to be adjusted to induce a sustained oscillation, then
-', solution_md = '**Idea:** a sustained oscillation needs a pair of closed-loop poles on the $j\omega$ axis. For $s^2 + bs + c = 0$ that means $b = 0$ and $c > 0$, and the frequency is $\sqrt c$.
+', solution_md = '**Answer: (B) the frequency of this oscillation must be 4 rad/s.**
 
-**Steps:**
-1. Characteristic equation: $(s + 8)^2 + K(s + 3) = s^2 + (16 + K)s + (64 + 3K) = 0$.
-2. The $s$ term must vanish: $16 + K = 0$, so $K = -16$.
-3. Then $c = 64 + 3(-16) = 16$, so $s^2 + 16 = 0$ and $\omega = 4$ rad/s. **Answer: (B).**
+### The idea
+A swing that goes on for ever, neither growing nor dying: that is a **sustained oscillation**. For this the poles must sit exactly **on** the imaginary axis. In a second-order equation $s^2 + bs + c = 0$ the middle term $b$ is the brake. No brake → $b = 0$, and then $s^2 = -c$, $\omega = \sqrt c$.
 
-**Trap:** for every positive $K$ all the coefficients stay positive, so the loop is stable and never oscillates. That is why some books mark (D). But the question does not say that $K$ is positive, and $K = -16$ does give the oscillation.
+### This question, step by step
+1. Characteristic equation, $1 + GH = 0$:
+$$(s+8)^2 + K(s+3) = s^2 + (16+K)s + (64+3K) = 0$$
+2. No brake: $16 + K = 0$, so $K = -16$.
+3. Then $c = 64 + 3(-16) = 16$, which is positive. Good.
+4. $\omega = \sqrt{16} = 4$ rad/s. Option **(B)**.
 
-APSC took this question from GATE EE 2007 (Q38), word for word. We found no official key for either paper, so the answer is our own working.
+```watchout
+Some books mark (D), *such K does not exist*. They think only of **positive** K. For every positive K all the terms are positive, so the loop is always stable and never oscillates. But the question does not say that K is positive, and $K = -16$ works. APSC gave no key that we have, so know both views.
+```
+
+### Why not the others
+- **(A)** and **(C)** have $\dfrac{4}{\sqrt3}$. It comes from no value of $K$ here.
+
+```remember
+Sustained oscillation in second order: **middle term = 0**, $\omega = \sqrt{\text{last term}}$. In third order $s^3 + as^2 + bs + c$: **$ab = c$**, $\omega = \sqrt b$.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q39.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '39', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

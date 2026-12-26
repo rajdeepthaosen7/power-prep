@@ -8532,23 +8532,71 @@ Same direction: zero in the middle, and the wires **attract**. Opposite directio
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An electron with velocity $\vec u$ is placed in an electric field $\vec E$ and magnetic field $\vec B$. The force experienced by the electron is given by', 'An electron with velocity $\vec u$ is placed in an electric field $\vec E$ and magnetic field $\vec B$. The force experienced by the electron is given by
-', '**Idea:** Lorentz force $\vec F = q(\vec E + \vec u\times\vec B)$ with $q = -e$.
+', '**Answer: (D) $-e(\vec E + \vec u\times\vec B)$.**
 
-**Steps:** **$-e(\vec E + \vec u\times\vec B)$**.
+### The idea
+A charge can feel two kinds of push.
 
-**Trap:** Options A and B are only the electric or only the magnetic part.
+1. The **electric** push, $q\vec E$. It acts always, also on a charge that stands still. It is along the field.
+2. The **magnetic** push, $q\,\vec u\times\vec B$. It acts only on a **moving** charge, and always **sideways**, at a right angle to both the motion and the field.
 
-**Also remember:** a charge at rest feels no magnetic force.
+When both fields are there, the two pushes simply add. This sum is the **Lorentz force**.
+
+```formula
+$$\vec F = q\,(\vec E + \vec u\times\vec B)$$
+Why can they be added? Look at the units. $\vec u\times\vec B$ is $\frac{\text{m}}{\text{s}}\times\frac{\text{V s}}{\text{m}^2} = \frac{\text{V}}{\text{m}}$, the same as $\vec E$.
+```
+
+### This question, step by step
+1. Both fields are present, and the electron moves. So both parts are needed.
+2. The charge of an electron is $q = -e$.
+3. $\vec F = -e(\vec E + \vec u\times\vec B)$. Option **(D)**.
+
+### Why not the others
+- **(A)** has only the electric part. It is right when $\vec u = 0$ or $\vec B = 0$.
+- **(B)** has only the magnetic part.
+- **(C)** $-e(\vec u\times\vec E + \vec B)$ is the trap for a quick eye: the cross stands with the wrong field. The units also fail: $\vec u\times\vec E$ is not the same thing as $\vec B$. You cannot add metres to kilograms.
+
+### Where we meet it
+The part $\vec u\times\vec B$ is the $Blv$ of the **generator**. Summed over a wire it is the $BIl$ of the **motor**.
+
+```remember
+**$\vec E$ pushes everybody, $\vec B$ pushes only those who move, and sideways.** The magnetic force does no work: it turns the electron, but does not make it faster. Always pair **velocity with B**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An electron with velocity $\vec u$ is placed in an electric field $\vec E$ and magnetic field $\vec B$. The force experienced by the electron is given by'), stem_md = 'An electron with velocity $\vec u$ is placed in an electric field $\vec E$ and magnetic field $\vec B$. The force experienced by the electron is given by
-', solution_md = '**Idea:** Lorentz force $\vec F = q(\vec E + \vec u\times\vec B)$ with $q = -e$.
+', solution_md = '**Answer: (D) $-e(\vec E + \vec u\times\vec B)$.**
 
-**Steps:** **$-e(\vec E + \vec u\times\vec B)$**.
+### The idea
+A charge can feel two kinds of push.
 
-**Trap:** Options A and B are only the electric or only the magnetic part.
+1. The **electric** push, $q\vec E$. It acts always, also on a charge that stands still. It is along the field.
+2. The **magnetic** push, $q\,\vec u\times\vec B$. It acts only on a **moving** charge, and always **sideways**, at a right angle to both the motion and the field.
 
-**Also remember:** a charge at rest feels no magnetic force.
+When both fields are there, the two pushes simply add. This sum is the **Lorentz force**.
+
+```formula
+$$\vec F = q\,(\vec E + \vec u\times\vec B)$$
+Why can they be added? Look at the units. $\vec u\times\vec B$ is $\frac{\text{m}}{\text{s}}\times\frac{\text{V s}}{\text{m}^2} = \frac{\text{V}}{\text{m}}$, the same as $\vec E$.
+```
+
+### This question, step by step
+1. Both fields are present, and the electron moves. So both parts are needed.
+2. The charge of an electron is $q = -e$.
+3. $\vec F = -e(\vec E + \vec u\times\vec B)$. Option **(D)**.
+
+### Why not the others
+- **(A)** has only the electric part. It is right when $\vec u = 0$ or $\vec B = 0$.
+- **(B)** has only the magnetic part.
+- **(C)** $-e(\vec u\times\vec E + \vec B)$ is the trap for a quick eye: the cross stands with the wrong field. The units also fail: $\vec u\times\vec E$ is not the same thing as $\vec B$. You cannot add metres to kilograms.
+
+### Where we meet it
+The part $\vec u\times\vec B$ is the $Blv$ of the **generator**. Summed over a wire it is the $BIl$ of the **motor**.
+
+```remember
+**$\vec E$ pushes everybody, $\vec B$ pushes only those who move, and sideways.** The magnetic force does no work: it turns the electron, but does not make it faster. Always pair **velocity with B**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2000'), '1.1', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

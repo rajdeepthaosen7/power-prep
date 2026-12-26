@@ -33775,23 +33775,73 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A DC machine is connected to 220 V supply mains. Its armature resistance is 0.2 Ω. The magnitude of e.m.f. generated so that it may feed 100 A to the supply is', 'A DC machine is connected to 220 V supply mains. Its armature resistance is 0.2 Ω. The magnitude of e.m.f. generated so that it may feed 100 A to the supply is
-', '**Idea:** As a generator feeding the mains, $E = V + I_aR_a$.
+', '**Answer: (C) 240 V.**
 
-**Steps:** $220 + 100\times0.2 = $ **240 V**.
+### The idea
+A DC machine on fixed mains can work both ways. Think of two water tanks joined by a pipe. Water flows from the **higher** to the lower. The mains are at 220 V. The machine makes its own emf $E$ inside.
 
-**Trap:** 200 V would be the motor case.
+- If $E < 220$, current comes **in**: it is a **motor**.
+- If $E > 220$, current goes **out**: it is a **generator**.
 
-**Also remember:** a machine on fixed mains becomes a generator when $E > V$.
+The question says *it may **feed** 100 A **to** the supply*. So the machine gives. It must stand higher.
+
+![To push 100 A out, the machine must be higher than the mains, by the drop in its own resistance](fig:sol-aephe-2024-63)
+
+```formula
+Going out, the current loses $I_aR_a$ inside the machine. What is left at the terminals is $V$:
+$$V = E - I_aR_a \quad\Rightarrow\quad E = V + I_aR_a$$
+```
+
+### This question, step by step
+1. Drop inside: $100\times0.2 = 20$ V.
+2. Generator: $E = 220 + 20 = 240$ V.
+3. Option **(C)**.
+
+### Why not the others
+- **(A) 200 V** is $220 - 20$, the **motor** taking 100 A. It is the great trap. The only word that saves you is *feed ... to the supply*.
+- **(B) 220 V**: then $E = V$, and no current flows at all (*floating*).
+- **(D) 260 V** counts the drop two times.
+
+```remember
+**Generator: $E$ is above $V$. Motor: $E$ is below $V$.** First ask *who gives the current?* Raise the field or the speed, and a motor on the mains quietly becomes a generator. This is regenerative braking.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q63.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A DC machine is connected to 220 V supply mains. Its armature resistance is 0.2 Ω. The magnitude of e.m.f. generated so that it may feed 100 A to the supply is'), stem_md = 'A DC machine is connected to 220 V supply mains. Its armature resistance is 0.2 Ω. The magnitude of e.m.f. generated so that it may feed 100 A to the supply is
-', solution_md = '**Idea:** As a generator feeding the mains, $E = V + I_aR_a$.
+', solution_md = '**Answer: (C) 240 V.**
 
-**Steps:** $220 + 100\times0.2 = $ **240 V**.
+### The idea
+A DC machine on fixed mains can work both ways. Think of two water tanks joined by a pipe. Water flows from the **higher** to the lower. The mains are at 220 V. The machine makes its own emf $E$ inside.
 
-**Trap:** 200 V would be the motor case.
+- If $E < 220$, current comes **in**: it is a **motor**.
+- If $E > 220$, current goes **out**: it is a **generator**.
 
-**Also remember:** a machine on fixed mains becomes a generator when $E > V$.
+The question says *it may **feed** 100 A **to** the supply*. So the machine gives. It must stand higher.
+
+![To push 100 A out, the machine must be higher than the mains, by the drop in its own resistance](fig:sol-aephe-2024-63)
+
+```formula
+Going out, the current loses $I_aR_a$ inside the machine. What is left at the terminals is $V$:
+$$V = E - I_aR_a \quad\Rightarrow\quad E = V + I_aR_a$$
+```
+
+### This question, step by step
+1. Drop inside: $100\times0.2 = 20$ V.
+2. Generator: $E = 220 + 20 = 240$ V.
+3. Option **(C)**.
+
+### Why not the others
+- **(A) 200 V** is $220 - 20$, the **motor** taking 100 A. It is the great trap. The only word that saves you is *feed ... to the supply*.
+- **(B) 220 V**: then $E = V$, and no current flows at all (*floating*).
+- **(D) 260 V** counts the drop two times.
+
+```remember
+**Generator: $E$ is above $V$. Motor: $E$ is below $V$.** First ask *who gives the current?* Raise the field or the speed, and a motor on the mains quietly becomes a generator. This is regenerative braking.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q63.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '63', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -33802,6 +33852,20 @@ Group II: 1. Below base speed; 2. Above base speed; 3. Above base torque; 4. Bel
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '240 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '260 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-63', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<rect x="30.0" y="25.0" width="130.0" height="40.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="95.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">machine: E = 240 V</text>
+<rect x="265.0" y="75.0" width="130.0" height="40.0" rx="6" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="330.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">mains: 220 V</text>
+<polyline points="160.0,45.0 185.0,45.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="185.0,45.0 190.0,51.0 195.0,39.0 200.0,51.0 205.0,39.0 210.0,51.0 215.0,39.0 220.0,51.0 225.0,39.0 230.0,51.0 235.0,39.0 240.0,51.0 245.0,45.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="215.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.2 Ω</text>
+<line x1="245.0" y1="45.0" x2="291.9" y2="68.0" stroke="#e5484d" stroke-width="3.2"/><polygon points="300.0,72.0 290.1,71.7 293.7,64.4" fill="#e5484d"/>
+<text x="290.0" y="45.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">100 A</text>
+<text x="215.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">falls by 20 V</text>
+<text x="210.0" y="145.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">higher gives, lower takes</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em2-generators');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';
@@ -41617,23 +41681,77 @@ Star-delta: **current ⅓, torque ⅓**. Autotransformer with tap x: both x². W
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The following starting method for an induction motor is inferior in view of the poor starting torque per ampere of the line current drawn:', 'The following starting method for an induction motor is inferior in view of the poor starting torque per ampere of the line current drawn:
-', '**Idea:** Compare how torque and line current fall.
+', '**Answer: (C) Series inductor method of starting.**
 
-**Steps:** Autotransformer and star–delta: both torque and line current fall by the **same** factor ($x^2$). Series reactor: torque falls as $x^2$ but line current only as $x$ → **worst torque per ampere**.
+### The idea
+At the start an induction motor draws 5 to 7 times its full current. To calm it, we give it **less voltage**. But the starting torque goes as the **square** of the motor voltage, so torque is lost too. A good method gives back the most torque for each ampere taken **from the line**.
 
-**Trap:** DOL has the best ratio (just a high current).
+```formula
+Give the motor a fraction $x$ of the full voltage. Then in the motor:
+$$I_{motor} = x\,I_{sc}\qquad T = x^2\,T_{sc}$$
+But what does the **line** carry?
+**Autotransformer:** it is a transformer, so the line current is again $x$ times smaller: $I_{line} = x^2 I_{sc}$.
+**Series inductor:** it is only in series, so the line carries the motor current itself: $I_{line} = x\,I_{sc}$.
+```
 
-**Also remember:** that is why series reactors are rarely used.
+![At half voltage both methods give a quarter of the torque, but the series inductor takes twice the line current](fig:sol-gate-1999-1-25)
+
+### This question, step by step
+Compare torque per line ampere (full voltage = 1).
+
+| Method | Torque | Line current | Torque per ampere |
+|---|---|---|---|
+| Direct on line | 1 | 1 | 1 |
+| Autotransformer | $x^2$ | $x^2$ | 1 |
+| Star-delta | 1/3 | 1/3 | 1 |
+| **Series inductor** | $x^2$ | $x$ | **$x$, less than 1** |
+
+The series inductor is the poorest. Option **(C)**.
+
+### Why not the others
+- **(A) Direct line** has a very **high** current, so many mark it. But its torque is also the full one. The question asks for the **ratio**, not for the current.
+- **(B)** and **(D)** lose torque and line current in the **same** proportion. (Star-delta works like an autotransformer with $x = 1/\sqrt3$, so $x^2 = 1/3$.)
+
+```remember
+A transformer changes the current too: $x^2$ and $x^2$. A series coil or resistor only drops voltage: $x^2$ torque for $x$ current. **Series = worst torque per ampere.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-25', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The following starting method for an induction motor is inferior in view of the poor starting torque per ampere of the line current drawn:'), stem_md = 'The following starting method for an induction motor is inferior in view of the poor starting torque per ampere of the line current drawn:
-', solution_md = '**Idea:** Compare how torque and line current fall.
+', solution_md = '**Answer: (C) Series inductor method of starting.**
 
-**Steps:** Autotransformer and star–delta: both torque and line current fall by the **same** factor ($x^2$). Series reactor: torque falls as $x^2$ but line current only as $x$ → **worst torque per ampere**.
+### The idea
+At the start an induction motor draws 5 to 7 times its full current. To calm it, we give it **less voltage**. But the starting torque goes as the **square** of the motor voltage, so torque is lost too. A good method gives back the most torque for each ampere taken **from the line**.
 
-**Trap:** DOL has the best ratio (just a high current).
+```formula
+Give the motor a fraction $x$ of the full voltage. Then in the motor:
+$$I_{motor} = x\,I_{sc}\qquad T = x^2\,T_{sc}$$
+But what does the **line** carry?
+**Autotransformer:** it is a transformer, so the line current is again $x$ times smaller: $I_{line} = x^2 I_{sc}$.
+**Series inductor:** it is only in series, so the line carries the motor current itself: $I_{line} = x\,I_{sc}$.
+```
 
-**Also remember:** that is why series reactors are rarely used.
+![At half voltage both methods give a quarter of the torque, but the series inductor takes twice the line current](fig:sol-gate-1999-1-25)
+
+### This question, step by step
+Compare torque per line ampere (full voltage = 1).
+
+| Method | Torque | Line current | Torque per ampere |
+|---|---|---|---|
+| Direct on line | 1 | 1 | 1 |
+| Autotransformer | $x^2$ | $x^2$ | 1 |
+| Star-delta | 1/3 | 1/3 | 1 |
+| **Series inductor** | $x^2$ | $x$ | **$x$, less than 1** |
+
+The series inductor is the poorest. Option **(C)**.
+
+### Why not the others
+- **(A) Direct line** has a very **high** current, so many mark it. But its torque is also the full one. The question asks for the **ratio**, not for the current.
+- **(B)** and **(D)** lose torque and line current in the **same** proportion. (Star-delta works like an autotransformer with $x = 1/\sqrt3$, so $x^2 = 1/3$.)
+
+```remember
+A transformer changes the current too: $x^2$ and $x^2$. A series coil or resistor only drops voltage: $x^2$ torque for $x$ current. **Series = worst torque per ampere.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.25', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41644,6 +41762,19 @@ Star-delta: **current ⅓, torque ⅓**. Autotransformer with tap x: both x². W
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Series inductor method of starting', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Star-Delta method of starting', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-1999-1-25', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<text x="120.0" y="28.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">both: torque</text>
+<rect x="130" y="17" width="45" height="22" rx="2" fill="#2f6bff" fill-opacity="0.35" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="185.0" y="28.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">a quarter</text>
+<text x="120.0" y="62.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">auto: line</text>
+<rect x="130" y="51" width="45" height="22" rx="2" fill="#1f9d55" fill-opacity="0.35" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="185.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">a quarter</text>
+<text x="120.0" y="96.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">series: line</text>
+<rect x="130" y="85" width="90" height="22" rx="2" fill="#e5484d" fill-opacity="0.35" stroke="#e5484d" stroke-width="1.8"/>
+<text x="230.0" y="96.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">a half</text>
+<text x="210.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">at half voltage: the same torque, but not the same line current</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('em7-starting');
   SELECT id INTO subj FROM subject WHERE slug = 'electrical-machines';

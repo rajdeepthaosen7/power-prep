@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<text x="20.0" y="40.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">P</text>
+<line x1="45.0" y1="40.0" x2="395.0" y2="40.0" stroke="#8a8f98" stroke-width="1.2"/>
+<text x="20.0" y="100.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Q</text>
+<line x1="45.0" y1="100.0" x2="395.0" y2="100.0" stroke="#8a8f98" stroke-width="1.2"/>
+<rect x="45" y="31" width="98" height="18" rx="2" fill="#8a8f98" fill-opacity="0.35" stroke="none" stroke-width="1.8"/>
+<text x="94.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">140 before</text>
+<rect x="143" y="31" width="252" height="18" rx="2" fill="#2f6bff" fill-opacity="0.4" stroke="none" stroke-width="1.8"/>
+<text x="270.0" y="20.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">360 m</text>
+<rect x="45" y="91" width="336" height="18" rx="2" fill="#e5484d" fill-opacity="0.4" stroke="none" stroke-width="1.8"/>
+<text x="213.0" y="124.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">480 m in the same time</text>
+<line x1="395.0" y1="20.0" x2="395.0" y2="118.0" stroke="currentColor" stroke-width="2.4"/>
+<text x="395.0" y="136.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">500 m</text>
+<text x="368.0" y="76.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">20 m</text>
+</svg>
