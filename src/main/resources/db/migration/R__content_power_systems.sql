@@ -34068,23 +34068,73 @@ Earth is to voltage what sea level is to height: the agreed zero.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The parameters of a transposed overhead transmission line are given as: self-reactance $Xs = 0.4\ \Omega$/km and mutual reactance $Xm = 0.1\ \Omega$/km. The...', 'The parameters of a transposed overhead transmission line are given as: self-reactance $X_s = 0.4\ \Omega$/km and mutual reactance $X_m = 0.1\ \Omega$/km. The positive sequence reactance $X_1$ and zero sequence reactance $X_0$ respectively, in Ω/km, are
-', '**Idea:** For a transposed line $X_1 = X_2 = X_s - X_m$ and $X_0 = X_s + 2X_m$.
+', '**Answer: (D) 0.3, 0.6.**
 
-**Steps:** $X_1 = 0.4 - 0.1 = 0.3$; $X_0 = 0.4 + 0.2 = 0.6$. **(0.3, 0.6)**.
+### The idea
+Three wires run side by side. Each one has its **own** reactance (0.4) and feels its **neighbours** (0.1 from each).
 
-**Trap:** Adding $X_m$ once for $X_0$ gives 0.5.
+**Positive sequence:** the three currents are like a balanced team, their sum is zero. If phase A carries +1, B and C together carry −1. So the neighbours push **against**: −0.1 in all.
 
-**Also remember:** $X_0$ is about 2–3.5 times $X_1$ for an overhead line, because zero-sequence currents return through earth and ground wires.
+**Zero sequence:** all three currents are equal and flow at the same time in the same direction. If A carries 1, B carries 1 and C carries 1. Both neighbours **help**: +0.1 and +0.1.
+
+![Positive: the neighbours work against. Zero: both neighbours add](fig:sol-apgcl-2023-36)
+
+```formula
+$$X_1 = X_2 = X_s - X_m \qquad\qquad X_0 = X_s + 2X_m$$
+```
+
+### This question, step by step
+1. $X_1 = 0.4 - 0.1 = $ **0.3**
+2. $X_0 = 0.4 + 2 \times 0.1 = $ **0.6**
+
+Option **(D)**.
+
+### Why not the others
+- **(B) 0.5, 0.2** and **(C) 0.5, 0.6** begin with 0.4 + 0.1: the sign for the positive sequence is wrong. (C) is the main trap, as its second number is right.
+- **(A) 0.3, 0.2** has the first right, but takes $X_s - 2X_m$ for the second.
+
+**Sense check:** for a line $X_0$ is always **larger** than $X_1$, about 2 to 3.5 times. So (A) and (B) are out at once.
+
+```remember
+Positive: **− one** $X_m$. Zero: **+ two** $X_m$. An unbalanced fault to earth sees $X_0$, so it is needed for earth fault calculations.
+```
+
+**Asked before (APSC):** APGCL 2023 Q36 (also GATE 2005).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-36', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The parameters of a transposed overhead transmission line are given as: self-reactance $Xs = 0.4\ \Omega$/km and mutual reactance $Xm = 0.1\ \Omega$/km. The...'), stem_md = 'The parameters of a transposed overhead transmission line are given as: self-reactance $X_s = 0.4\ \Omega$/km and mutual reactance $X_m = 0.1\ \Omega$/km. The positive sequence reactance $X_1$ and zero sequence reactance $X_0$ respectively, in Ω/km, are
-', solution_md = '**Idea:** For a transposed line $X_1 = X_2 = X_s - X_m$ and $X_0 = X_s + 2X_m$.
+', solution_md = '**Answer: (D) 0.3, 0.6.**
 
-**Steps:** $X_1 = 0.4 - 0.1 = 0.3$; $X_0 = 0.4 + 0.2 = 0.6$. **(0.3, 0.6)**.
+### The idea
+Three wires run side by side. Each one has its **own** reactance (0.4) and feels its **neighbours** (0.1 from each).
 
-**Trap:** Adding $X_m$ once for $X_0$ gives 0.5.
+**Positive sequence:** the three currents are like a balanced team, their sum is zero. If phase A carries +1, B and C together carry −1. So the neighbours push **against**: −0.1 in all.
 
-**Also remember:** $X_0$ is about 2–3.5 times $X_1$ for an overhead line, because zero-sequence currents return through earth and ground wires.
+**Zero sequence:** all three currents are equal and flow at the same time in the same direction. If A carries 1, B carries 1 and C carries 1. Both neighbours **help**: +0.1 and +0.1.
+
+![Positive: the neighbours work against. Zero: both neighbours add](fig:sol-apgcl-2023-36)
+
+```formula
+$$X_1 = X_2 = X_s - X_m \qquad\qquad X_0 = X_s + 2X_m$$
+```
+
+### This question, step by step
+1. $X_1 = 0.4 - 0.1 = $ **0.3**
+2. $X_0 = 0.4 + 2 \times 0.1 = $ **0.6**
+
+Option **(D)**.
+
+### Why not the others
+- **(B) 0.5, 0.2** and **(C) 0.5, 0.6** begin with 0.4 + 0.1: the sign for the positive sequence is wrong. (C) is the main trap, as its second number is right.
+- **(A) 0.3, 0.2** has the first right, but takes $X_s - 2X_m$ for the second.
+
+**Sense check:** for a line $X_0$ is always **larger** than $X_1$, about 2 to 3.5 times. So (A) and (B) are out at once.
+
+```remember
+Positive: **− one** $X_m$. Zero: **+ two** $X_m$. An unbalanced fault to earth sees $X_0$, so it is needed for earth fault calculations.
+```
+
+**Asked before (APSC):** APGCL 2023 Q36 (also GATE 2005).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-36', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '36', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -34096,6 +34146,19 @@ Earth is to voltage what sea level is to height: the agreed zero.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5, 0.6', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.3, 0.6', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-36', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 165">
+<line x1="60.0" y1="40.0" x2="146.0" y2="40.0" stroke="#2f6bff" stroke-width="3"/><polygon points="155.0,40.0 146.0,44.0 146.0,36.0" fill="#2f6bff"/>
+<line x1="60.0" y1="76.0" x2="155.0" y2="76.0" stroke="#2f6bff" stroke-width="1.8" stroke-dasharray="5 3"/>
+<line x1="60.0" y1="112.0" x2="155.0" y2="112.0" stroke="#2f6bff" stroke-width="1.8" stroke-dasharray="5 3"/>
+<text x="108.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">positive: one against two</text>
+<text x="108.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">neighbours against: 0.4 − 0.1</text>
+<line x1="275.0" y1="40.0" x2="361.0" y2="40.0" stroke="#e5484d" stroke-width="3"/><polygon points="370.0,40.0 361.0,44.0 361.0,36.0" fill="#e5484d"/>
+<line x1="275.0" y1="76.0" x2="361.0" y2="76.0" stroke="#e5484d" stroke-width="3"/><polygon points="370.0,76.0 361.0,80.0 361.0,72.0" fill="#e5484d"/>
+<line x1="275.0" y1="112.0" x2="361.0" y2="112.0" stroke="#e5484d" stroke-width="3"/><polygon points="370.0,112.0 361.0,116.0 361.0,108.0" fill="#e5484d"/>
+<text x="323.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">zero: all three together</text>
+<text x="323.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">neighbours help: 0.4 + 0.1 + 0.1</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ps14-sequence-impedances');
   SELECT id INTO subj FROM subject WHERE slug = 'power-systems';

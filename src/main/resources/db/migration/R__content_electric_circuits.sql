@@ -30657,37 +30657,71 @@ The current source pushes 2 A up into M (out of its + terminal, which is at 1.5 
     VALUES (subj, tid, 'NUMERICAL', 'In Fig., the value of the source voltage is', 'In Fig., the value of the source voltage is
 
 ![Figure](fig:q-gate2004-32)
-', '**Idea used:** KCL at a node, then KVL along a branch — see *Kirchhoff''s laws*.
+', '**Answer: (C) 30 V.**
 
-Step 1 (KCL at the middle node $V_a$, between 10 Ω, 6 Ω shunt and 6 Ω series): current coming in = 1 A (from the current source through 10 Ω) + 2 A (coming from P towards the node). Both must leave through the 6 Ω shunt:
+### The idea
+Two rules are enough for such a circuit:
+- **At a joint:** what flows in must flow out. (Current is never lost.)
+- **Along a branch:** each resistor on the way costs $IR$ volts, going down in the direction of the current.
 
-$$\frac{V_a}{6} = 1 + 2 = 3 \Rightarrow V_a = 18\ \text{V}$$
+Begin where you know the currents: at the middle joint.
 
-Step 2 (KVL from the node to the source): the 2 A flows from P to the node through the series 6 Ω, so P is higher by $2\times6 = 12$ V. $E = V_P = 18 + 12 = 30$ V.
+![2 A and 1 A meet at the joint; 3 A go down through the 6 Ω](fig:sol-gate-2004-32)
 
-**Note on APGCL 2023 Q4.** APGCL printed the same question with **8 Ω** in place of the series 6 Ω, but kept GATE''s options. With 8 Ω the answer would be $18 + 16 = 34$ V, which is not among the options, so the APGCL version is a misprint of GATE 2004; 30 V is the intended answer.
+### This question, step by step
+1. **At the joint:** 2 A come from the left, 1 A comes from the current source on the right. So 2 + 1 = **3 A** go down.
+2. **Voltage of the joint:** 3 A × 6 Ω = **18 V**.
+3. **Go left to P:** the 2 A come from P through 6 Ω. So P lies **higher**, by 2 × 6 = 12 V.
+4. $E = 18 + 12 = $ **30 V**. Option **(C)**.
 
-**Without a calculator:** $3\times6 = 18$, $2\times6 = 12$, $18 + 12 = 30$.
+### Why not the others
+- **(B) 24 V** = 12 + 12: the main trap. Here only the 2 A were sent through the lower resistor, and the 1 A was forgotten.
+- **(A) 12 V** is only the drop of the first resistor.
+- **(D) 44 V** brings in the 10 Ω. But it is in series with a **current source**: this pushes 1 A in any case. The 10 Ω changes nothing for us.
 
-**Answer: (C) 30 V.**
+### A note on APGCL 2023
+There the same question was printed with **8 Ω** instead of the first 6 Ω. Then $E = 18 + 16 = 34$ V, which is not among the options. It is a misprint, and 30 V was meant.
+
+```remember
+A resistor in series with a **current source** does not matter for the rest of the circuit. Start at the joint.
+```
+
+**Asked before (APSC):** APGCL 2023 Q4 (with the misprint).
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2004-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In Fig., the value of the source voltage is'), stem_md = 'In Fig., the value of the source voltage is
 
 ![Figure](fig:q-gate2004-32)
-', solution_md = '**Idea used:** KCL at a node, then KVL along a branch — see *Kirchhoff''s laws*.
+', solution_md = '**Answer: (C) 30 V.**
 
-Step 1 (KCL at the middle node $V_a$, between 10 Ω, 6 Ω shunt and 6 Ω series): current coming in = 1 A (from the current source through 10 Ω) + 2 A (coming from P towards the node). Both must leave through the 6 Ω shunt:
+### The idea
+Two rules are enough for such a circuit:
+- **At a joint:** what flows in must flow out. (Current is never lost.)
+- **Along a branch:** each resistor on the way costs $IR$ volts, going down in the direction of the current.
 
-$$\frac{V_a}{6} = 1 + 2 = 3 \Rightarrow V_a = 18\ \text{V}$$
+Begin where you know the currents: at the middle joint.
 
-Step 2 (KVL from the node to the source): the 2 A flows from P to the node through the series 6 Ω, so P is higher by $2\times6 = 12$ V. $E = V_P = 18 + 12 = 30$ V.
+![2 A and 1 A meet at the joint; 3 A go down through the 6 Ω](fig:sol-gate-2004-32)
 
-**Note on APGCL 2023 Q4.** APGCL printed the same question with **8 Ω** in place of the series 6 Ω, but kept GATE''s options. With 8 Ω the answer would be $18 + 16 = 34$ V, which is not among the options, so the APGCL version is a misprint of GATE 2004; 30 V is the intended answer.
+### This question, step by step
+1. **At the joint:** 2 A come from the left, 1 A comes from the current source on the right. So 2 + 1 = **3 A** go down.
+2. **Voltage of the joint:** 3 A × 6 Ω = **18 V**.
+3. **Go left to P:** the 2 A come from P through 6 Ω. So P lies **higher**, by 2 × 6 = 12 V.
+4. $E = 18 + 12 = $ **30 V**. Option **(C)**.
 
-**Without a calculator:** $3\times6 = 18$, $2\times6 = 12$, $18 + 12 = 30$.
+### Why not the others
+- **(B) 24 V** = 12 + 12: the main trap. Here only the 2 A were sent through the lower resistor, and the 1 A was forgotten.
+- **(A) 12 V** is only the drop of the first resistor.
+- **(D) 44 V** brings in the 10 Ω. But it is in series with a **current source**: this pushes 1 A in any case. The 10 Ω changes nothing for us.
 
-**Answer: (C) 30 V.**
+### A note on APGCL 2023
+There the same question was printed with **8 Ω** instead of the first 6 Ω. Then $E = 18 + 16 = 34$ V, which is not among the options. It is a misprint, and 30 V was meant.
+
+```remember
+A resistor in series with a **current source** does not matter for the rest of the circuit. Start at the joint.
+```
+
+**Asked before (APSC):** APGCL 2023 Q4 (with the misprint).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2004-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '32', qid, 2, TRUE, 'https://questions.examside.com/past-years/year-wise/gate/gate-ee/gate-ee-2004/NqnTOSxoQQqFkBRQ') ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30701,6 +30735,38 @@ Step 2 (KVL from the node to the source): the 2 A flows from P to the node throu
   DELETE FROM question_mcq_option WHERE question_id = qid;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2004-32', '<svg width="339" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-22.6 -123.80000000000001 295.136 128.4"><circle cx="0" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="237.6" cy="-46.8" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 0,-28.8 L 0,-28.8 M 0,-64.8 L 0,-64.8 L 0,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 2.3145824503884976e-15,-37.800000000000004 L 0,-46.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 0 -53.8 L 2.7 -46.8 L -2.7 -46.8 Z" style="stroke:currentColor;fill:currentColor;stroke-linecap:butt;stroke-linejoin:miter;" /><path d="M 5.731347020009614e-15,-93.60000000000001 L 28.8,-93.6 L 31.8,-102.6 L 37.8,-84.6 L 43.8,-102.6 L 49.8,-84.6 L 55.8,-102.6 L 61.8,-84.6 L 64.8,-93.6 L 93.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 93.6,-64.8 L 102.6,-61.8 L 84.6,-55.8 L 102.6,-49.8 L 84.6,-43.8 L 102.6,-37.8 L 84.6,-31.8 L 93.6,-28.8 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.6,-0.0 L 46.8,-0 L 0,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-93.60000000000001 L 122.4,-93.6 L 125.4,-102.6 L 131.4,-84.6 L 137.4,-102.6 L 143.4,-84.6 L 149.4,-102.6 L 155.4,-84.6 L 158.4,-93.6 L 187.2,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 187.20000000000002,-93.60000000000001 L 212.4,-93.6 L 237.6,-93.6" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 237.6,-93.60000000000001 L 237.6,-64.8 L 237.6,-64.8 M 237.6,-28.8 L 237.6,-28.8 L 237.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 241.2,-37.800000000000004 L 234,-37.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 237.6,-59.4 L 237.6,-52.2" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 241.2,-55.800000000000004 L 234,-55.8" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 237.59999999999997,-0.0 L 165.6,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="21.6" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="21.6" dy="13">1 A</tspan></text><text x="46.80000000000001" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.80000000000001" dy="13">10 Ω</tspan></text><text x="106.19999999999999" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="106.19999999999999" dy="13">6 Ω</tspan></text><text x="140.4" y="-119.2" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">6 Ω</tspan></text><text x="259.2" y="-59.800000000000004" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="259.2" dy="13">E</tspan></text><text x="208.8" y="-119.2" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="208.8" dy="13">← 2 A</tspan></text><circle cx="93.6" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><circle cx="187.2" cy="-93.6" r="2.7" style="stroke:currentColor;fill:currentColor;stroke-width:1.5;stroke-dasharray:-;" /><text x="187.20000000000002" y="-112.89999999999999" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="187.20000000000002" dy="13">P</tspan></text></svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2004-32', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 185">
+<polyline points="60.0,70.0 60.0,30.0 120.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="60.0,104.0 60.0,160.0 360.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="60.0" cy="87.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<text x="60.0" y="79.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">+</text>
+<text x="60.0" y="95.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">−</text>
+<text x="35.0" y="87.0" font-size="16" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">E</text>
+<circle cx="120.0" cy="30.0" r="4" fill="currentColor"/>
+<text x="120.0" y="14.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">P</text>
+<polyline points="130.0,30.0 135.8,36.0 141.7,24.0 147.5,36.0 153.3,24.0 159.2,36.0 165.0,24.0 170.8,36.0 176.7,24.0 182.5,36.0 188.3,24.0 194.2,36.0 200.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="120.0,30.0 130.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="165.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6 Ω</text>
+<line x1="140.0" y1="12.0" x2="181.0" y2="12.0" stroke="#2f6bff" stroke-width="2.4"/><polygon points="190.0,12.0 181.0,16.1 181.0,8.0" fill="#2f6bff"/>
+<text x="202.0" y="12.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">2 A</text>
+<polyline points="200.0,30.0 290.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="240.0" cy="30.0" r="5" fill="#1f9d55"/>
+<text x="252.0" y="16.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">18 V</text>
+<polyline points="240.0,30.0 240.0,50.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="240.0,50.0 246.0,55.8 234.0,61.7 246.0,67.5 234.0,73.3 246.0,79.2 234.0,85.0 246.0,90.8 234.0,96.7 246.0,102.5 234.0,108.3 246.0,114.2 240.0,120.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="240.0,120.0 240.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="224.0" y="85.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">6 Ω</text>
+<line x1="258.0" y1="60.0" x2="258.0" y2="103.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="258.0,112.0 253.9,103.0 262.1,103.0" fill="#e5484d"/>
+<text x="266.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">3 A</text>
+<polyline points="290.0,30.0 295.0,36.0 300.0,24.0 305.0,36.0 310.0,24.0 315.0,36.0 320.0,24.0 325.0,36.0 330.0,24.0 335.0,36.0 340.0,24.0 345.0,36.0 350.0,30.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="320.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">10 Ω</text>
+<polyline points="350.0,30.0 360.0,30.0 360.0,70.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="360.0" cy="87.0" r="17.0" stroke="currentColor" stroke-width="1.6" fill="none"/>
+<line x1="360.0" y1="97.0" x2="360.0" y2="86.0" stroke="currentColor" stroke-width="2"/><polygon points="360.0,77.0 364.1,86.0 355.9,86.0" fill="currentColor"/>
+<polyline points="360.0,104.0 360.0,160.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="385.0" y="87.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">1 A</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec2-kirchhoffs-laws');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -39642,23 +39708,75 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The average power delivered to an impedance $(4 - j3)$ Ω by a current $5\cos(100\pi t + 100)$ A is', 'The average power delivered to an impedance $(4 - j3)$ Ω by a current $5\cos(100\pi t + 100)$ A is
-', '**Idea:** Only the resistance absorbs average power: $P = I_{rms}^2R$.
+', '**Answer: (B) 50 W.**
 
-**Steps:** $I_{rms} = 5/\sqrt2$ → $P = \dfrac{25}{2}\times4 = $ **50 W**.
+### The idea
+In $Z = 4 - j3$ there are two different guests. The **4 Ω** is a resistor: it eats power and makes heat. The **−j3** is a capacitor: it borrows energy for a quarter of the cycle and gives it back in the next. On average it takes nothing.
 
-**Trap:** Using $|Z| = 5$ Ω (62.5 W) or the peak current (100 W).
+So the average power is only the matter of the 4 Ω:
 
-**Also remember:** the phase 100 of the current does not matter.
+```formula
+$$P = I_{rms}^2\,R$$
+```
+
+![Only the resistor uses up power](fig:sol-gate-2012-16)
+
+### This question, step by step
+1. Peak 5 A → $I_{rms} = \dfrac{5}{\sqrt2}$ → $I_{rms}^2 = \dfrac{25}{2} = 12.5$.
+2. $P = 12.5 \times 4 = $ **50 W**. Option **(B)**.
+
+### Why not the others
+- **(C) 62.5 W** = 12.5 × 5 is the main trap: here $|Z| = 5$ was taken instead of $R$. That is the **apparent** power, 62.5 VA.
+- **(D) 125 W** = 25 × 5: peak value and $|Z|$, two mistakes.
+- **(A) 44.2 W**: 12.5 × 5 × cos 45°. The wrong angle.
+
+(25 × 4 = 100 W, the peak without the ½, is not even offered.)
+
+The 100 in $\cos(100\pi t + 100)$ is only the starting angle. It has no influence on the power.
+
+**Check:** $\cos\phi = \dfrac45 = 0.8$. $62.5 \times 0.8 = 50$ ✓
+
+```remember
+Power → only **R**. Peak² ÷ 2 = rms². Here also Q = 12.5 × 3 = 37.5 VAR, and 50, 37.5, 62.5 are a 4-3-5 triangle.
+```
+
+**Asked before (APSC):** APGCL 2023 Q7.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2012-16', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average power delivered to an impedance $(4 - j3)$ Ω by a current $5\cos(100\pi t + 100)$ A is'), stem_md = 'The average power delivered to an impedance $(4 - j3)$ Ω by a current $5\cos(100\pi t + 100)$ A is
-', solution_md = '**Idea:** Only the resistance absorbs average power: $P = I_{rms}^2R$.
+', solution_md = '**Answer: (B) 50 W.**
 
-**Steps:** $I_{rms} = 5/\sqrt2$ → $P = \dfrac{25}{2}\times4 = $ **50 W**.
+### The idea
+In $Z = 4 - j3$ there are two different guests. The **4 Ω** is a resistor: it eats power and makes heat. The **−j3** is a capacitor: it borrows energy for a quarter of the cycle and gives it back in the next. On average it takes nothing.
 
-**Trap:** Using $|Z| = 5$ Ω (62.5 W) or the peak current (100 W).
+So the average power is only the matter of the 4 Ω:
 
-**Also remember:** the phase 100 of the current does not matter.
+```formula
+$$P = I_{rms}^2\,R$$
+```
+
+![Only the resistor uses up power](fig:sol-gate-2012-16)
+
+### This question, step by step
+1. Peak 5 A → $I_{rms} = \dfrac{5}{\sqrt2}$ → $I_{rms}^2 = \dfrac{25}{2} = 12.5$.
+2. $P = 12.5 \times 4 = $ **50 W**. Option **(B)**.
+
+### Why not the others
+- **(C) 62.5 W** = 12.5 × 5 is the main trap: here $|Z| = 5$ was taken instead of $R$. That is the **apparent** power, 62.5 VA.
+- **(D) 125 W** = 25 × 5: peak value and $|Z|$, two mistakes.
+- **(A) 44.2 W**: 12.5 × 5 × cos 45°. The wrong angle.
+
+(25 × 4 = 100 W, the peak without the ½, is not even offered.)
+
+The 100 in $\cos(100\pi t + 100)$ is only the starting angle. It has no influence on the power.
+
+**Check:** $\cos\phi = \dfrac45 = 0.8$. $62.5 \times 0.8 = 50$ ✓
+
+```remember
+Power → only **R**. Peak² ÷ 2 = rms². Here also Q = 12.5 × 3 = 37.5 VAR, and 50, 37.5, 62.5 are a 4-3-5 triangle.
+```
+
+**Asked before (APSC):** APGCL 2023 Q7.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2012-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '16', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39670,6 +39788,20 @@ Before comparing angles: same function, positive peaks. Then $P = \tfrac12V_mI_m
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '62.5 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '125 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-16', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 140">
+<text x="20.0" y="40.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">R = 4</text>
+<polyline points="90.0,40.0 96.7,46.0 103.3,34.0 110.0,46.0 116.7,34.0 123.3,46.0 130.0,34.0 136.7,46.0 143.3,34.0 150.0,46.0 156.7,34.0 163.3,46.0 170.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="130.0" y1="26.0" x2="130.0" y2="15.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="130.0,6.0 134.1,15.0 126.0,15.0" fill="#e5484d"/>
+<line x1="150.0" y1="26.0" x2="150.0" y2="15.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="150.0,6.0 154.1,15.0 145.9,15.0" fill="#e5484d"/>
+<text x="195.0" y="40.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">power becomes heat: 50 W</text>
+<text x="20.0" y="100.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">X = −3</text>
+<polyline points="90.0,100.0 125.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="125.0" y1="88.0" x2="125.0" y2="112.0" stroke="#2f6bff" stroke-width="2"/><line x1="135.0" y1="88.0" x2="135.0" y2="112.0" stroke="#2f6bff" stroke-width="2"/>
+<polyline points="135.0,100.0 170.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="195.0" y="92.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">takes and gives back,</text>
+<text x="195.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">on average 0 W</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec8-power');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -41528,30 +41660,68 @@ lines. The ammeter is in line R.)
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A two-phase load draws the following phase currents: $i1(t) = Im\sin(\omega t - \phi1)$, $i2(t) = Im\cos(\omega t - \phi2)$. These currents are balanced if...', 'A two-phase load draws the following phase currents: $i_1(t) = I_m\sin(\omega t - \phi_1)$,
 $i_2(t) = I_m\cos(\omega t - \phi_2)$. These currents are balanced if $\phi_1$ is equal to
-', '**Idea:** A balanced **two-phase** system has two equal currents **90° apart**.
+', '**Answer: (B) $\phi_2$.**
 
-**Steps:**
-1. Write both as sines: $i_2 = I_m\cos(\omega t - \phi_2) = I_m\sin(\omega t - \phi_2 + 90°)$.
-2. Phase difference $i_2 - i_1$: $(-\phi_2 + 90°) - (-\phi_1) = 90° + \phi_1 - \phi_2$.
-3. For exactly $90°$: $\phi_1 = \phi_2$. Option **B**.
+### The idea
+*Balanced* means: equal in size, and spread **evenly**. Three phases: 120° apart. And two phases? There the usual system has the two currents **90° apart**, like the two windings of a two-phase motor that stand at a right angle. Only so do they make a smoothly turning field.
 
-**Trap:** Thinking "balanced" means 120° apart; that is for three-phase.
+And how far apart are sine and cosine by nature? Just **90°**.
 
-**Also remember:** $\cos\theta = \sin(\theta + 90°)$: a cosine leads the sine of the same angle by $90°$.
+![A cosine is a sine that comes 90° earlier](fig:sol-gate-2012-11)
+
+```formula
+$$\cos\theta = \sin(\theta + 90°)$$
+```
+
+### This question, step by step
+1. $i_1$: sine, delayed by $\phi_1$. $i_2$: cosine, delayed by $\phi_2$.
+2. Without any delay they are 90° apart. This is just what we want.
+3. If both are delayed by the **same** angle, they stay 90° apart. So $\phi_1 = \phi_2$. Option **(B)**.
+
+By calculation: the angle between them is $(90° - \phi_2) - (-\phi_1) = 90° + \phi_1 - \phi_2$. It must be 90° → $\phi_1 = \phi_2$ ✓
+
+### Why not the others
+- **(D) $\pi/2 + \phi_2$** and **(C) $\pi/2 - \phi_2$** are the main traps. The 90° is already in the change from sine to cosine. Here it would be put in a second time.
+- **(A) $-\phi_2$**: one is delayed, the other one early. Then the angle is no longer 90°.
+
+```remember
+2-phase = 90°, 3-phase = 120°, 6-phase = 60°. If one is written with sin and the other with cos, the 90° are already there.
+```
+
+**Asked before (APSC):** APGCL 2023 Q3.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A two-phase load draws the following phase currents: $i1(t) = Im\sin(\omega t - \phi1)$, $i2(t) = Im\cos(\omega t - \phi2)$. These currents are balanced if...'), stem_md = 'A two-phase load draws the following phase currents: $i_1(t) = I_m\sin(\omega t - \phi_1)$,
 $i_2(t) = I_m\cos(\omega t - \phi_2)$. These currents are balanced if $\phi_1$ is equal to
-', solution_md = '**Idea:** A balanced **two-phase** system has two equal currents **90° apart**.
+', solution_md = '**Answer: (B) $\phi_2$.**
 
-**Steps:**
-1. Write both as sines: $i_2 = I_m\cos(\omega t - \phi_2) = I_m\sin(\omega t - \phi_2 + 90°)$.
-2. Phase difference $i_2 - i_1$: $(-\phi_2 + 90°) - (-\phi_1) = 90° + \phi_1 - \phi_2$.
-3. For exactly $90°$: $\phi_1 = \phi_2$. Option **B**.
+### The idea
+*Balanced* means: equal in size, and spread **evenly**. Three phases: 120° apart. And two phases? There the usual system has the two currents **90° apart**, like the two windings of a two-phase motor that stand at a right angle. Only so do they make a smoothly turning field.
 
-**Trap:** Thinking "balanced" means 120° apart; that is for three-phase.
+And how far apart are sine and cosine by nature? Just **90°**.
 
-**Also remember:** $\cos\theta = \sin(\theta + 90°)$: a cosine leads the sine of the same angle by $90°$.
+![A cosine is a sine that comes 90° earlier](fig:sol-gate-2012-11)
+
+```formula
+$$\cos\theta = \sin(\theta + 90°)$$
+```
+
+### This question, step by step
+1. $i_1$: sine, delayed by $\phi_1$. $i_2$: cosine, delayed by $\phi_2$.
+2. Without any delay they are 90° apart. This is just what we want.
+3. If both are delayed by the **same** angle, they stay 90° apart. So $\phi_1 = \phi_2$. Option **(B)**.
+
+By calculation: the angle between them is $(90° - \phi_2) - (-\phi_1) = 90° + \phi_1 - \phi_2$. It must be 90° → $\phi_1 = \phi_2$ ✓
+
+### Why not the others
+- **(D) $\pi/2 + \phi_2$** and **(C) $\pi/2 - \phi_2$** are the main traps. The 90° is already in the change from sine to cosine. Here it would be put in a second time.
+- **(A) $-\phi_2$**: one is delayed, the other one early. Then the angle is no longer 90°.
+
+```remember
+2-phase = 90°, 3-phase = 120°, 6-phase = 60°. If one is written with sin and the other with cos, the 90° are already there.
+```
+
+**Asked before (APSC):** APGCL 2023 Q3.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -41563,6 +41733,19 @@ $i_2(t) = I_m\cos(\omega t - \phi_2)$. These currents are balanced if $\phi_1$ i
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$(\pi/2 - \phi_2)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$(\pi/2 + \phi_2)$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2012-11', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<line x1="30.0" y1="75.0" x2="370.0" y2="75.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="372.0,75.0 366.0,72.0 366.0,78.0" fill="currentColor"/>
+<line x1="30.0" y1="130.0" x2="30.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,10.0 27.0,16.0 33.0,16.0" fill="currentColor"/>
+<polyline points="30.0,75.0 32.1,72.7 34.1,70.3 36.2,68.0 38.2,65.7 40.3,63.4 42.4,61.1 44.4,58.9 46.5,56.7 48.6,54.6 50.6,52.5 52.7,50.4 54.8,48.4 56.8,46.5 58.9,44.7 60.9,42.9 63.0,41.2 65.1,39.6 67.1,38.0 69.2,36.6 71.2,35.2 73.3,34.0 75.4,32.8 77.4,31.8 79.5,30.8 81.6,30.0 83.6,29.2 85.7,28.6 87.8,28.1 89.8,27.7 91.9,27.4 93.9,27.2 96.0,27.2 98.1,27.2 100.1,27.4 102.2,27.7 104.2,28.1 106.3,28.6 108.4,29.2 110.4,30.0 112.5,30.8 114.6,31.8 116.6,32.8 118.7,34.0 120.8,35.2 122.8,36.6 124.9,38.0 126.9,39.6 129.0,41.2 131.1,42.9 133.1,44.7 135.2,46.5 137.2,48.4 139.3,50.4 141.4,52.5 143.4,54.6 145.5,56.7 147.6,58.9 149.6,61.1 151.7,63.4 153.8,65.7 155.8,68.0 157.9,70.3 159.9,72.7 162.0,75.0 164.1,77.3 166.1,79.7 168.2,82.0 170.2,84.3 172.3,86.6 174.4,88.9 176.4,91.1 178.5,93.3 180.6,95.4 182.6,97.5 184.7,99.6 186.8,101.6 188.8,103.5 190.9,105.3 192.9,107.1 195.0,108.8 197.1,110.4 199.1,112.0 201.2,113.4 203.2,114.8 205.3,116.0 207.4,117.2 209.4,118.2 211.5,119.2 213.6,120.0 215.6,120.8 217.7,121.4 219.7,121.9 221.8,122.3 223.9,122.6 225.9,122.8 228.0,122.8 230.1,122.8 232.1,122.6 234.2,122.3 236.2,121.9 238.3,121.4 240.4,120.8 242.4,120.0 244.5,119.2 246.6,118.2 248.6,117.2 250.7,116.0 252.8,114.8 254.8,113.4 256.9,112.0 258.9,110.4 261.0,108.8 263.1,107.1 265.1,105.3 267.2,103.5 269.2,101.6 271.3,99.6 273.4,97.5 275.4,95.4 277.5,93.3 279.6,91.1 281.6,88.9 283.7,86.6 285.8,84.3 287.8,82.0 289.9,79.7 291.9,77.3 294.0,75.0 296.1,72.7 298.1,70.3 300.2,68.0 302.2,65.7 304.3,63.4 306.4,61.1 308.4,58.9 310.5,56.7 312.6,54.6 314.6,52.5 316.7,50.4 318.8,48.4 320.8,46.5 322.9,44.7 324.9,42.9 327.0,41.2 329.1,39.6 331.1,38.0 333.2,36.6 335.2,35.2 337.3,34.0 339.4,32.8 341.4,31.8 343.5,30.8 345.6,30.0 347.6,29.2 349.7,28.6 351.8,28.1 353.8,27.7 355.9,27.4 357.9,27.2 360.0,27.2" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="30.0,27.2 32.1,27.2 34.1,27.4 36.2,27.7 38.2,28.1 40.3,28.6 42.4,29.2 44.4,30.0 46.5,30.8 48.6,31.8 50.6,32.8 52.7,34.0 54.8,35.2 56.8,36.6 58.9,38.0 60.9,39.6 63.0,41.2 65.1,42.9 67.1,44.7 69.2,46.5 71.2,48.4 73.3,50.4 75.4,52.5 77.4,54.6 79.5,56.7 81.6,58.9 83.6,61.1 85.7,63.4 87.8,65.7 89.8,68.0 91.9,70.3 93.9,72.7 96.0,75.0 98.1,77.3 100.1,79.7 102.2,82.0 104.2,84.3 106.3,86.6 108.4,88.9 110.4,91.1 112.5,93.3 114.6,95.4 116.6,97.5 118.7,99.6 120.8,101.6 122.8,103.5 124.9,105.3 126.9,107.1 129.0,108.8 131.1,110.4 133.1,112.0 135.2,113.4 137.2,114.8 139.3,116.0 141.4,117.2 143.4,118.2 145.5,119.2 147.6,120.0 149.6,120.8 151.7,121.4 153.8,121.9 155.8,122.3 157.9,122.6 159.9,122.8 162.0,122.8 164.1,122.8 166.1,122.6 168.2,122.3 170.2,121.9 172.3,121.4 174.4,120.8 176.4,120.0 178.5,119.2 180.6,118.2 182.6,117.2 184.7,116.0 186.8,114.8 188.8,113.4 190.9,112.0 192.9,110.4 195.0,108.8 197.1,107.1 199.1,105.3 201.2,103.5 203.2,101.6 205.3,99.6 207.4,97.5 209.4,95.4 211.5,93.3 213.6,91.1 215.6,88.9 217.7,86.6 219.7,84.3 221.8,82.0 223.9,79.7 225.9,77.3 228.0,75.0 230.1,72.7 232.1,70.3 234.2,68.0 236.2,65.7 238.3,63.4 240.4,61.1 242.4,58.9 244.5,56.7 246.6,54.6 248.6,52.5 250.7,50.4 252.8,48.4 254.8,46.5 256.9,44.7 258.9,42.9 261.0,41.2 263.1,39.6 265.1,38.0 267.2,36.6 269.2,35.2 271.3,34.0 273.4,32.8 275.4,31.8 277.5,30.8 279.6,30.0 281.6,29.2 283.7,28.6 285.8,28.1 287.8,27.7 289.9,27.4 291.9,27.2 294.0,27.2 296.1,27.2 298.1,27.4 300.2,27.7 302.2,28.1 304.3,28.6 306.4,29.2 308.4,30.0 310.5,30.8 312.6,31.8 314.6,32.8 316.7,34.0 318.8,35.2 320.8,36.6 322.9,38.0 324.9,39.6 327.0,41.2 329.1,42.9 331.1,44.7 333.2,46.5 335.2,48.4 337.3,50.4 339.4,52.5 341.4,54.6 343.5,56.7 345.6,58.9 347.6,61.1 349.7,63.4 351.8,65.7 353.8,68.0 355.9,70.3 357.9,72.7 360.0,75.0" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="30.0,27.2 30.0,21.4 96.0,21.4 96.0,27.2" fill="none" stroke="#1f9d55" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="63.0" y="12.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">90°</text>
+<text x="140.0" y="42.5" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">sine</text>
+<text x="266.0" y="31.5" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">cosine</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec11-balanced');
 -- mock tests

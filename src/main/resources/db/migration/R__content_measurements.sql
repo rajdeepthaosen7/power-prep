@@ -7669,39 +7669,73 @@ $50/9 \approx 5.55$ mΩ
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A moving coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series...', 'A moving coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series resistance, so that it can be used as a voltmeter for measuring potential difference up to 100 V?
-', '**Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*, Worked example 5, which is this question).
+', '**Answer: (D) 9990 Ω.**
 
-```example Working
-:::given $\given{R_m = 10\ \Omega}$, $\given{I_m = 0.01}$ A, $\given{V = 100}$ V
-:::find $R_{se}$
-:::step Total.
-$100/0.01 = 10\,000\ \Omega$
-:::step Minus coil.
-$10\,000 - 10 = 9990\ \Omega$
-:::answer $\ans{9990\ \Omega}$
+### The idea
+A moving coil meter is a very delicate thing. At 10 mA its needle is already at the end. Its own voltage then is just 0.01 × 10 = 0.1 V. If we want to measure **100 V** with it, something else must take over the remaining 99.9 V. This is the **series resistance** (multiplier), like a dam before a small mill.
+
+![The series resistance takes nearly all of the voltage](fig:sol-gate-2019-32)
+
+```formula
+$$R_{series} = \frac{V}{I_m} - R_m$$
 ```
 
-**Asked before (APSC):** APSC Range Forest Officer (Electrical Engineering) paper RF/ELCENG-26 Q14, word for word.
+Where from? The whole chain must let just 10 mA pass at 100 V: total $= V/I_m$. The meter itself brings $R_m$.
 
-**Answer: (D).** *(Our solution; GATE 2019 key not in the dump.)*
+### This question, step by step
+1. Total resistance: $\dfrac{100}{0.01} = 10\,000$ Ω.
+2. The coil has 10 Ω of it.
+3. Series: 10 000 − 10 = **9990 Ω**. Option **(D)**.
+
+### Why not the others
+- **(C) 990** comes from 10 V in place of 100 V, or 10 mA = 0.1 A. The main trap is the milli: 10 mA = **0.01** A.
+- **(B) 99** and **(A) 9**: again wrong powers of ten.
+
+All options end in 9 (or 90). So the "minus 10" does not help, only the size counts.
+
+### And for an ammeter?
+There it is the other way round: a **small** resistance **parallel** (shunt), which leads the large current past the meter.
+
+```remember
+Volt → **series, large**. Ampere → **parallel, small**. Here 100 Ω per volt (1/0.01): a poor voltmeter; a good one has 20 000 Ω per volt.
+```
+
+**Asked before (APSC):** Range Forest Officer (Electrical) paper Q14.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-32', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A moving coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series...'), stem_md = 'A moving coil instrument having a resistance of 10 Ω, gives a full-scale deflection when the current is 10 mA. What should be the value of the series resistance, so that it can be used as a voltmeter for measuring potential difference up to 100 V?
-', solution_md = '**Idea used:** $R_{se} = V/I_m - R_m$ (see *Shunts, multipliers, ohms per volt and loading → Voltmeter: the multiplier*, Worked example 5, which is this question).
+', solution_md = '**Answer: (D) 9990 Ω.**
 
-```example Working
-:::given $\given{R_m = 10\ \Omega}$, $\given{I_m = 0.01}$ A, $\given{V = 100}$ V
-:::find $R_{se}$
-:::step Total.
-$100/0.01 = 10\,000\ \Omega$
-:::step Minus coil.
-$10\,000 - 10 = 9990\ \Omega$
-:::answer $\ans{9990\ \Omega}$
+### The idea
+A moving coil meter is a very delicate thing. At 10 mA its needle is already at the end. Its own voltage then is just 0.01 × 10 = 0.1 V. If we want to measure **100 V** with it, something else must take over the remaining 99.9 V. This is the **series resistance** (multiplier), like a dam before a small mill.
+
+![The series resistance takes nearly all of the voltage](fig:sol-gate-2019-32)
+
+```formula
+$$R_{series} = \frac{V}{I_m} - R_m$$
 ```
 
-**Asked before (APSC):** APSC Range Forest Officer (Electrical Engineering) paper RF/ELCENG-26 Q14, word for word.
+Where from? The whole chain must let just 10 mA pass at 100 V: total $= V/I_m$. The meter itself brings $R_m$.
 
-**Answer: (D).** *(Our solution; GATE 2019 key not in the dump.)*
+### This question, step by step
+1. Total resistance: $\dfrac{100}{0.01} = 10\,000$ Ω.
+2. The coil has 10 Ω of it.
+3. Series: 10 000 − 10 = **9990 Ω**. Option **(D)**.
+
+### Why not the others
+- **(C) 990** comes from 10 V in place of 100 V, or 10 mA = 0.1 A. The main trap is the milli: 10 mA = **0.01** A.
+- **(B) 99** and **(A) 9**: again wrong powers of ten.
+
+All options end in 9 (or 90). So the "minus 10" does not help, only the size counts.
+
+### And for an ammeter?
+There it is the other way round: a **small** resistance **parallel** (shunt), which leads the large current past the meter.
+
+```remember
+Volt → **series, large**. Ampere → **parallel, small**. Here 100 Ω per volt (1/0.01): a poor voltmeter; a good one has 20 000 Ω per volt.
+```
+
+**Asked before (APSC):** Range Forest Officer (Electrical) paper Q14.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), '32', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7712,6 +7746,8 @@ $10\,000 - 10 = 9990\ \Omega$
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '990 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '9990 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2019-32', '<svg width="256" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:lang="en" viewBox="-18.310000000000002 -39.199999999999996 222.26000000000002 61.8"><circle cx="140.4" cy="-0" r="18" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;" /><path d="M 0.0,-0.0 L 28.8,-0 L 31.8,-9 L 37.8,9 L 43.8,-9 L 49.8,9 L 55.8,-9 L 61.8,9 L 64.8,-0 L 93.6,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><path d="M 93.60000000000001,-0.0 L 122.4,-0 L 122.4,-0 M 158.4,-0 L 158.4,-0 L 187.2,-0" style="stroke:currentColor;fill:none;stroke-width:1.5;stroke-dasharray:-;stroke-linecap:round;stroke-linejoin:round;" /><text x="46.800000000000004" y="-25.6" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="46.800000000000004" dy="13">multiplier Rse</tspan></text><text x="140.4" y="-14.0" dominant-baseline="central" fill="currentColor" font-size="14" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="14">A</tspan></text><text x="140.4" y="-34.599999999999994" dominant-baseline="ideographic" fill="currentColor" font-size="13" font-family="sans" text-anchor="middle"><tspan x="140.4" dy="13">meter: Rm, Ifs</tspan></text><circle cx="0" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="-6.3" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="end"><tspan x="-6.3" dy="13">+</tspan></text><circle cx="187.2" cy="-0" r="2.7" style="stroke:currentColor;fill:white;stroke-width:1.5;stroke-dasharray:-;" /><text x="193.5" y="-13.0" dominant-baseline="central" fill="currentColor" font-size="13" font-family="sans" text-anchor="start"><tspan x="193.5" dy="13">−</tspan></text></svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me1-range-extension');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';

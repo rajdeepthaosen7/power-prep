@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 130">
+<rect x="30" y="45" width="80" height="40" rx="2" fill="#e5484d" fill-opacity="0.4" stroke="#e5484d" stroke-width="1.8"/>
+<text x="70.0" y="65.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">90 °C</text>
+<text x="70.0" y="104.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">body</text>
+<polyline points="110.0,65.0 170.0,65.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="170.0,65.0 176.7,71.0 183.3,59.0 190.0,71.0 196.7,59.0 203.3,71.0 210.0,59.0 216.7,71.0 223.3,59.0 230.0,71.0 236.7,59.0 243.3,71.0 250.0,65.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="250.0,65.0 310.0,65.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="210.0" y="42.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">thermal resistance</text>
+<rect x="310" y="45" width="80" height="40" rx="2" fill="#2f6bff" fill-opacity="0.3" stroke="#2f6bff" stroke-width="1.8"/>
+<text x="350.0" y="65.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">40 °C</text>
+<text x="350.0" y="104.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">air</text>
+<line x1="185.0" y1="92.0" x2="231.0" y2="92.0" stroke="#e5484d" stroke-width="3"/><polygon points="240.0,92.0 231.0,96.0 231.0,88.0" fill="#e5484d"/>
+<text x="212.0" y="112.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">heat 25 W</text>
+</svg>

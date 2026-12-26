@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 160">
+<rect x="110" y="14" width="230.76923076923077" height="20" rx="2" fill="#8a8f98" fill-opacity="0.35" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="100.0" y="24.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">2 poles</text>
+<text x="348.8" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">3000</text>
+<rect x="110" y="48" width="115.38461538461539" height="20" rx="2" fill="#1f9d55" fill-opacity="0.35" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="100.0" y="58.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">4 poles</text>
+<text x="233.4" y="58.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">1500</text>
+<rect x="110" y="82" width="76.92307692307692" height="20" rx="2" fill="#8a8f98" fill-opacity="0.35" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="100.0" y="92.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">6 poles</text>
+<text x="194.9" y="92.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">1000</text>
+<rect x="110" y="116" width="57.69230769230769" height="20" rx="2" fill="#8a8f98" fill-opacity="0.35" stroke="#8a8f98" stroke-width="1.8"/>
+<text x="100.0" y="126.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">8 poles</text>
+<text x="175.7" y="126.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">750</text>
+<line x1="220.8" y1="8.0" x2="220.8" y2="142.0" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="220.8" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1440</text>
+</svg>

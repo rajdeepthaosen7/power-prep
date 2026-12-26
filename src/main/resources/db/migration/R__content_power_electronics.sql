@@ -24038,25 +24038,63 @@ Motor current zero → terminal voltage = **back emf**. A dead resistor shows 0 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A converter which can operate both in 3-pulse and 6-pulse mode is a', 'A converter which can operate both in 3-pulse and 6-pulse mode is a
-', '**Idea used:** see *Three-phase converters → Three-phase semi-converter*, Worked example 10, which is this question.
+', '**Answer: (C) 3-phase semi-converter.**
 
-1. A 3-phase semi-converter has three SCRs and three diodes.
-2. Below $\alpha = 60°$ its output has six pieces per cycle; above $60°$ the load free-wheels and only three humps remain.
+### The idea
+*Pulse number* = how many pieces of voltage the load gets in one cycle of the mains.
 
-**Trap:** a full converter is always 6-pulse, a half-wave converter always 3-pulse.
+The semi-converter is a mixed bridge: **three thyristors** above and **three diodes** below. The diodes change over at the natural moment, the thyristors **later**, by the angle α. So the two groups do not change at the same time:
 
-**Answer: (C) 3-phase semi-converter.** *(Our solution.)*
+- **Small α (below 60°):** 3 changes of the thyristors + 3 of the diodes = **6** pieces, though of unequal shape.
+- **Large α (above 60°):** the voltage falls to zero before the next thyristor fires. In the gaps the load current runs on by itself (free-wheeling). Only **3** humps remain.
+
+![The same bridge: six pieces at a small angle, three humps at a large one](fig:sol-eiped-2024-70)
+
+### This question
+3-pulse **and** 6-pulse → **3-phase semi-converter**. Option **(C)**.
+
+### Why not the others
+- **(D) 3-phase full converter** is the main trap: six thyristors, always **6** pulses, whatever α is.
+- **(B) 3-phase half-wave**: three thyristors, always **3** pulses.
+- **(A) 1-phase full converter**: always **2** pulses.
+
+Only a mixture of thyristors and diodes can change its number.
+
+```remember
+Half-wave 3, full 6, semi **3 or 6** (limit: α = 60°). More pulses = smoother dc, smaller filter.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q70.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-70', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A converter which can operate both in 3-pulse and 6-pulse mode is a'), stem_md = 'A converter which can operate both in 3-pulse and 6-pulse mode is a
-', solution_md = '**Idea used:** see *Three-phase converters → Three-phase semi-converter*, Worked example 10, which is this question.
+', solution_md = '**Answer: (C) 3-phase semi-converter.**
 
-1. A 3-phase semi-converter has three SCRs and three diodes.
-2. Below $\alpha = 60°$ its output has six pieces per cycle; above $60°$ the load free-wheels and only three humps remain.
+### The idea
+*Pulse number* = how many pieces of voltage the load gets in one cycle of the mains.
 
-**Trap:** a full converter is always 6-pulse, a half-wave converter always 3-pulse.
+The semi-converter is a mixed bridge: **three thyristors** above and **three diodes** below. The diodes change over at the natural moment, the thyristors **later**, by the angle α. So the two groups do not change at the same time:
 
-**Answer: (C) 3-phase semi-converter.** *(Our solution.)*
+- **Small α (below 60°):** 3 changes of the thyristors + 3 of the diodes = **6** pieces, though of unequal shape.
+- **Large α (above 60°):** the voltage falls to zero before the next thyristor fires. In the gaps the load current runs on by itself (free-wheeling). Only **3** humps remain.
+
+![The same bridge: six pieces at a small angle, three humps at a large one](fig:sol-eiped-2024-70)
+
+### This question
+3-pulse **and** 6-pulse → **3-phase semi-converter**. Option **(C)**.
+
+### Why not the others
+- **(D) 3-phase full converter** is the main trap: six thyristors, always **6** pulses, whatever α is.
+- **(B) 3-phase half-wave**: three thyristors, always **3** pulses.
+- **(A) 1-phase full converter**: always **2** pulses.
+
+Only a mixture of thyristors and diodes can change its number.
+
+```remember
+Half-wave 3, full 6, semi **3 or 6** (limit: α = 60°). More pulses = smoother dc, smaller filter.
+```
+
+**Asked before (APSC):** Electrical Inspector 2024 Q70.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '70', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24067,6 +24105,15 @@ Motor current zero → terminal voltage = **back emf**. A dead resistor shows 0 
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3-phase semi-converter', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3-phase full-converter', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-eiped-2024-70', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 185">
+<text x="30.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">α = 30°: six pieces in a cycle</text>
+<line x1="30.0" y1="84.0" x2="400.0" y2="84.0" stroke="#8a8f98" stroke-width="1.2"/>
+<polyline points="30.0,37.2 32.1,37.3 34.1,37.3 36.2,37.5 38.2,37.7 40.3,37.9 42.3,38.3 44.4,38.6 46.4,39.0 48.5,39.5 50.6,40.1 52.6,40.6 54.7,41.3 56.7,42.0 58.8,42.7 60.8,43.5 62.9,44.3 64.9,45.2 67.0,46.2 69.1,47.1 71.1,48.2 73.2,49.2 75.2,50.4 77.3,51.5 79.3,52.7 81.4,53.9 83.4,55.2 85.5,56.5 87.6,57.8 89.6,59.2 91.7,37.2 93.7,37.3 95.8,37.3 97.8,37.5 99.9,37.7 101.9,37.9 104.0,38.3 106.1,38.6 108.1,39.0 110.2,39.5 112.2,40.1 114.3,40.6 116.3,41.3 118.4,42.0 120.4,42.7 122.5,43.5 124.6,42.7 126.6,42.0 128.7,41.3 130.7,40.6 132.8,40.1 134.8,39.5 136.9,39.0 138.9,38.6 141.0,38.3 143.1,37.9 145.1,37.7 147.2,37.5 149.2,37.3 151.3,37.3 153.3,37.2 155.4,37.3 157.4,37.3 159.5,37.5 161.6,37.7 163.6,37.9 165.7,38.3 167.7,38.6 169.8,39.0 171.8,39.5 173.9,40.1 175.9,40.6 178.0,41.3 180.1,42.0 182.1,42.7 184.2,43.5 186.2,44.3 188.3,45.2 190.3,46.2 192.4,47.1 194.4,48.2 196.5,49.2 198.6,50.4 200.6,51.5 202.7,52.7 204.7,53.9 206.8,55.2 208.8,56.5 210.9,57.8 212.9,59.2 215.0,37.2 217.1,37.3 219.1,37.3 221.2,37.5 223.2,37.7 225.3,37.9 227.3,38.3 229.4,38.6 231.4,39.0 233.5,39.5 235.6,40.1 237.6,40.6 239.7,41.3 241.7,42.0 243.8,42.7 245.8,43.5 247.9,42.7 249.9,42.0 252.0,41.3 254.1,40.6 256.1,40.1 258.2,39.5 260.2,39.0 262.3,38.6 264.3,38.3 266.4,37.9 268.4,37.7 270.5,37.5 272.6,37.3 274.6,37.3 276.7,37.2 278.7,37.3 280.8,37.3 282.8,37.5 284.9,37.7 286.9,37.9 289.0,38.3 291.1,38.6 293.1,39.0 295.2,39.5 297.2,40.1 299.3,40.6 301.3,41.3 303.4,42.0 305.4,42.7 307.5,43.5 309.6,44.3 311.6,45.2 313.7,46.2 315.7,47.1 317.8,48.2 319.8,49.2 321.9,50.4 323.9,51.5 326.0,52.7 328.1,53.9 330.1,55.2 332.2,56.5 334.2,57.8 336.3,59.2 338.3,37.2 340.4,37.3 342.4,37.3 344.5,37.5 346.6,37.7 348.6,37.9 350.7,38.3 352.7,38.6 354.8,39.0 356.8,39.5 358.9,40.1 360.9,40.6 363.0,41.3 365.1,42.0 367.1,42.7 369.2,43.5 371.2,42.7 373.3,42.0 375.3,41.3 377.4,40.6 379.4,40.1 381.5,39.5 383.6,39.0 385.6,38.6 387.7,38.3 389.7,37.9 391.8,37.7 393.8,37.5 395.9,37.3 397.9,37.3 400.0,37.2" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="30.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">α = 90°: three humps, with gaps</text>
+<line x1="30.0" y1="172.0" x2="400.0" y2="172.0" stroke="#8a8f98" stroke-width="1.2"/>
+<polyline points="30.0,125.2 32.1,125.3 34.1,125.3 36.2,125.5 38.2,125.7 40.3,125.9 42.3,126.3 44.4,126.6 46.4,127.0 48.5,127.5 50.6,128.1 52.6,128.6 54.7,129.3 56.7,130.0 58.8,130.7 60.8,131.5 62.9,132.3 64.9,133.2 67.0,134.2 69.1,135.1 71.1,136.2 73.2,137.2 75.2,138.4 77.3,139.5 79.3,140.7 81.4,141.9 83.4,143.2 85.5,144.5 87.6,145.8 89.6,147.2 91.7,148.6 93.7,150.0 95.8,151.5 97.8,153.0 99.9,154.5 101.9,156.0 104.0,157.5 106.1,159.1 108.1,160.7 110.2,162.3 112.2,163.9 114.3,165.5 116.3,167.1 118.4,168.7 120.4,170.4 122.5,172.0 124.6,172.0 126.6,172.0 128.7,172.0 130.7,172.0 132.8,172.0 134.8,172.0 136.9,172.0 138.9,172.0 141.0,172.0 143.1,172.0 145.1,172.0 147.2,172.0 149.2,172.0 151.3,172.0 153.3,125.2 155.4,125.3 157.4,125.3 159.5,125.5 161.6,125.7 163.6,125.9 165.7,126.3 167.7,126.6 169.8,127.0 171.8,127.5 173.9,128.1 175.9,128.6 178.0,129.3 180.1,130.0 182.1,130.7 184.2,131.5 186.2,132.3 188.3,133.2 190.3,134.2 192.4,135.1 194.4,136.2 196.5,137.2 198.6,138.4 200.6,139.5 202.7,140.7 204.7,141.9 206.8,143.2 208.8,144.5 210.9,145.8 212.9,147.2 215.0,148.6 217.1,150.0 219.1,151.5 221.2,153.0 223.2,154.5 225.3,156.0 227.3,157.5 229.4,159.1 231.4,160.7 233.5,162.3 235.6,163.9 237.6,165.5 239.7,167.1 241.7,168.7 243.8,170.4 245.8,172.0 247.9,172.0 249.9,172.0 252.0,172.0 254.1,172.0 256.1,172.0 258.2,172.0 260.2,172.0 262.3,172.0 264.3,172.0 266.4,172.0 268.4,172.0 270.5,172.0 272.6,172.0 274.6,172.0 276.7,125.2 278.7,125.3 280.8,125.3 282.8,125.5 284.9,125.7 286.9,125.9 289.0,126.3 291.1,126.6 293.1,127.0 295.2,127.5 297.2,128.1 299.3,128.6 301.3,129.3 303.4,130.0 305.4,130.7 307.5,131.5 309.6,132.3 311.6,133.2 313.7,134.2 315.7,135.1 317.8,136.2 319.8,137.2 321.9,138.4 323.9,139.5 326.0,140.7 328.1,141.9 330.1,143.2 332.2,144.5 334.2,145.8 336.3,147.2 338.3,148.6 340.4,150.0 342.4,151.5 344.5,153.0 346.6,154.5 348.6,156.0 350.7,157.5 352.7,159.1 354.8,160.7 356.8,162.3 358.9,163.9 360.9,165.5 363.0,167.1 365.1,168.7 367.1,170.4 369.2,172.0 371.2,172.0 373.3,172.0 375.3,172.0 377.4,172.0 379.4,172.0 381.5,172.0 383.6,172.0 385.6,172.0 387.7,172.0 389.7,172.0 391.8,172.0 393.8,172.0 395.9,172.0 397.9,172.0 400.0,125.2" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-three-phase');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -24239,29 +24286,71 @@ Overlap makes the current later by **half** of $\mu$. And: displacement factor �
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a 3-phase full converter, the output voltage during overlap is equal to', 'In a 3-phase full converter, the output voltage during overlap is equal to
-', '**Idea used:** see *Source inductance (overlap) and dual converter → Output voltage during overlap*, Worked example 3, which is this question.
+', '**Answer: (D) average value of the conducting-phase voltages.**
 
-1. During overlap two phases conduct together through equal source inductances.
-2. The output terminal sits half way between them: the average of the two conducting phase voltages.
+### The idea
+The current of phase R has to go over to phase Y. But in each phase there is a small inductance $L_s$ of the source, and a current through an inductance cannot jump. So for a short time **both** phases conduct together: R falls, Y rises. This is the **overlap**.
 
-**Trap:** zero is the single-phase bridge, where the whole supply is shorted during overlap.
+Now both ends R and Y are joined at the output. It is like two men who pull at one rope from two sides with equal strength: the knot stands **half way** between them.
 
-**Official key:** APSC''s provisional key gives (B) source voltage. Standard books (P.S. Bimbhra, M.H. Rashid) say the output during overlap is the average of the two conducting phase voltages, so we keep (D).
+### The logic of the half
+In R the current falls, so its inductance helps: output $= v_R + v_L$. In Y the current rises just as fast, so its inductance holds back: output $= v_Y - v_L$. Add both:
 
-**Answer: (D).** *(Our solution.)*
+```formula
+$$2v_o = v_R + v_Y \;\Rightarrow\; v_o = \frac{v_R + v_Y}{2}$$
+```
+
+![During the overlap the output (green) runs half way between the two phases](fig:sol-apdcl-2023-19)
+
+### This question
+During the overlap the output is the **average** of the two conducting phases. Option **(D)**.
+
+### Please note about the key
+APSC''s **provisional** key gives **(B) source voltage**. The usual books (Bimbhra, Rashid) show the average, and the logic above gives it too. So the portal keeps (D).
+
+### Why not the others
+- **(A) zero** is the main trap. It is right for the **single-phase** bridge: there the two conducting thyristors short the whole supply.
+- **(C)** is true for one phase alone, but it does not tell the value.
+
+```remember
+Overlap: single-phase bridge → **zero**, three-phase → **half way**. In both the average output falls a little.
+```
+
+**Asked before (APSC):** APDCL 2023 Q19.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'apdcl-2023-19', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a 3-phase full converter, the output voltage during overlap is equal to'), stem_md = 'In a 3-phase full converter, the output voltage during overlap is equal to
-', solution_md = '**Idea used:** see *Source inductance (overlap) and dual converter → Output voltage during overlap*, Worked example 3, which is this question.
+', solution_md = '**Answer: (D) average value of the conducting-phase voltages.**
 
-1. During overlap two phases conduct together through equal source inductances.
-2. The output terminal sits half way between them: the average of the two conducting phase voltages.
+### The idea
+The current of phase R has to go over to phase Y. But in each phase there is a small inductance $L_s$ of the source, and a current through an inductance cannot jump. So for a short time **both** phases conduct together: R falls, Y rises. This is the **overlap**.
 
-**Trap:** zero is the single-phase bridge, where the whole supply is shorted during overlap.
+Now both ends R and Y are joined at the output. It is like two men who pull at one rope from two sides with equal strength: the knot stands **half way** between them.
 
-**Official key:** APSC''s provisional key gives (B) source voltage. Standard books (P.S. Bimbhra, M.H. Rashid) say the output during overlap is the average of the two conducting phase voltages, so we keep (D).
+### The logic of the half
+In R the current falls, so its inductance helps: output $= v_R + v_L$. In Y the current rises just as fast, so its inductance holds back: output $= v_Y - v_L$. Add both:
 
-**Answer: (D).** *(Our solution.)*
+```formula
+$$2v_o = v_R + v_Y \;\Rightarrow\; v_o = \frac{v_R + v_Y}{2}$$
+```
+
+![During the overlap the output (green) runs half way between the two phases](fig:sol-apdcl-2023-19)
+
+### This question
+During the overlap the output is the **average** of the two conducting phases. Option **(D)**.
+
+### Please note about the key
+APSC''s **provisional** key gives **(B) source voltage**. The usual books (Bimbhra, Rashid) show the average, and the logic above gives it too. So the portal keeps (D).
+
+### Why not the others
+- **(A) zero** is the main trap. It is right for the **single-phase** bridge: there the two conducting thyristors short the whole supply.
+- **(C)** is true for one phase alone, but it does not tell the value.
+
+```remember
+Overlap: single-phase bridge → **zero**, three-phase → **half way**. In both the average output falls a little.
+```
+
+**Asked before (APSC):** APDCL 2023 Q19.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'apdcl-2023-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '19', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24272,6 +24361,21 @@ Overlap makes the current later by **half** of $\mu$. And: displacement factor �
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'source voltage minus the inductance drop', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'average value of the conducting-phase voltages', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-19', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 190">
+<line x1="30.0" y1="148.3" x2="370.0" y2="148.3" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="372.0,148.3 366.0,145.3 366.0,151.3" fill="currentColor"/>
+<line x1="30.0" y1="165.0" x2="30.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="30.0,10.0 27.0,16.0 33.0,16.0" fill="currentColor"/>
+<polyline points="30.0,62.8 31.6,61.8 33.2,60.8 34.7,59.9 36.3,58.9 37.9,58.0 39.5,57.0 41.0,56.1 42.6,55.3 44.2,54.4 45.8,53.6 47.3,52.7 48.9,51.9 50.5,51.1 52.1,50.4 53.7,49.6 55.2,48.9 56.8,48.2 58.4,47.5 60.0,46.8 61.5,46.2 63.1,45.6 64.7,44.9 66.3,44.4 67.9,43.8 69.4,43.3 71.0,42.7 72.6,42.2 74.2,41.7 75.7,41.3 77.3,40.9 78.9,40.4 80.5,40.0 82.0,39.7 83.6,39.3 85.2,39.0 86.8,38.7 88.4,38.4 89.9,38.1 91.5,37.9 93.1,37.7 94.7,37.5 96.2,37.3 97.8,37.2 99.4,37.0 101.0,36.9 102.6,36.8 104.1,36.8 105.7,36.7 107.3,36.7 108.9,36.7 110.4,36.8 112.0,36.8 113.6,36.9 115.2,37.0 116.7,37.1 118.3,37.2 119.9,37.4 121.5,37.6 123.1,37.8 124.6,38.0 126.2,38.3 127.8,38.6 129.4,38.9 130.9,39.2 132.5,39.5 134.1,39.9 135.7,40.3 137.2,40.7 138.8,41.1 140.4,41.5 142.0,42.0 143.6,42.5 145.1,43.0 146.7,43.5 148.3,44.1 149.9,44.7 151.4,45.3 153.0,45.9 154.6,46.5 156.2,47.2 157.8,47.9 159.3,48.6 160.9,49.3 162.5,50.0 164.1,50.8 165.6,51.6 167.2,52.4 168.8,53.2 170.4,54.0 171.9,54.9 173.5,55.7 175.1,56.6 176.7,57.5 178.3,58.5 179.8,59.4 181.4,60.4 183.0,61.4 184.6,62.4 186.1,63.4 187.7,64.4 189.3,65.5 190.9,66.5 192.5,67.6 194.0,68.7 195.6,69.8 197.2,71.0 198.8,72.1 200.3,73.3 201.9,74.5 203.5,75.6 205.1,76.9 206.6,78.1 208.2,79.3 209.8,80.6 211.4,81.8 213.0,83.1 214.5,84.4 216.1,85.7 217.7,87.0 219.3,88.3 220.8,89.7 222.4,91.0 224.0,92.4 225.6,93.8 227.2,95.2 228.7,96.6 230.3,98.0 231.9,99.4 233.5,100.8 235.0,102.2 236.6,103.7 238.2,105.1 239.8,106.6 241.3,108.1 242.9,109.5 244.5,111.0 246.1,112.5 247.7,114.0 249.2,115.5 250.8,117.1 252.4,118.6 254.0,120.1 255.5,121.6 257.1,123.2 258.7,124.7 260.3,126.3 261.8,127.8 263.4,129.4 265.0,130.9 266.6,132.5 268.2,134.1 269.7,135.6 271.3,137.2 272.9,138.8 274.5,140.4 276.0,141.9 277.6,143.5 279.2,145.1 280.8,146.7 282.4,148.3" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="107.6,148.3 109.2,146.7 110.8,145.1 112.4,143.5 114.0,141.9 115.5,140.4 117.1,138.8 118.7,137.2 120.3,135.6 121.8,134.1 123.4,132.5 125.0,130.9 126.6,129.4 128.2,127.8 129.7,126.3 131.3,124.7 132.9,123.2 134.5,121.6 136.0,120.1 137.6,118.6 139.2,117.1 140.8,115.5 142.3,114.0 143.9,112.5 145.5,111.0 147.1,109.5 148.7,108.1 150.2,106.6 151.8,105.1 153.4,103.7 155.0,102.2 156.5,100.8 158.1,99.4 159.7,98.0 161.3,96.6 162.8,95.2 164.4,93.8 166.0,92.4 167.6,91.0 169.2,89.7 170.7,88.3 172.3,87.0 173.9,85.7 175.5,84.4 177.0,83.1 178.6,81.8 180.2,80.6 181.8,79.3 183.4,78.1 184.9,76.9 186.5,75.6 188.1,74.5 189.7,73.3 191.2,72.1 192.8,71.0 194.4,69.8 196.0,68.7 197.5,67.6 199.1,66.5 200.7,65.5 202.3,64.4 203.9,63.4 205.4,62.4 207.0,61.4 208.6,60.4 210.2,59.4 211.7,58.5 213.3,57.5 214.9,56.6 216.5,55.7 218.1,54.9 219.6,54.0 221.2,53.2 222.8,52.4 224.4,51.6 225.9,50.8 227.5,50.0 229.1,49.3 230.7,48.6 232.2,47.9 233.8,47.2 235.4,46.5 237.0,45.9 238.6,45.3 240.1,44.7 241.7,44.1 243.3,43.5 244.9,43.0 246.4,42.5 248.0,42.0 249.6,41.5 251.2,41.1 252.8,40.7 254.3,40.3 255.9,39.9 257.5,39.5 259.1,39.2 260.6,38.9 262.2,38.6 263.8,38.3 265.4,38.0 266.9,37.8 268.5,37.6 270.1,37.4 271.7,37.2 273.3,37.1 274.8,37.0 276.4,36.9 278.0,36.8 279.6,36.8 281.1,36.7 282.7,36.7 284.3,36.7 285.9,36.8 287.4,36.8 289.0,36.9 290.6,37.0 292.2,37.2 293.8,37.3 295.3,37.5 296.9,37.7 298.5,37.9 300.1,38.1 301.6,38.4 303.2,38.7 304.8,39.0 306.4,39.3 308.0,39.7 309.5,40.0 311.1,40.4 312.7,40.9 314.3,41.3 315.8,41.7 317.4,42.2 319.0,42.7 320.6,43.3 322.1,43.8 323.7,44.4 325.3,44.9 326.9,45.6 328.5,46.2 330.0,46.8 331.6,47.5 333.2,48.2 334.8,48.9 336.3,49.6 337.9,50.4 339.5,51.1 341.1,51.9 342.7,52.7 344.2,53.6 345.8,54.4 347.4,55.3 349.0,56.1 350.5,57.0 352.1,58.0 353.7,58.9 355.3,59.9 356.8,60.8 358.4,61.8 360.0,62.8" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="30.0,62.8 30.0,62.8 37.8,58.0 45.5,53.7 53.3,49.8 61.1,46.4 68.8,43.5 76.6,41.1 84.4,39.2 92.1,37.8 99.9,37.0 107.6,36.7 115.4,37.0 123.2,37.8 130.9,39.2 138.7,41.1 146.5,43.5 154.2,46.4 162.0,49.8 169.8,53.7 177.5,58.0 185.3,62.8 193.1,68.0 200.8,73.6 208.6,79.6 216.4,85.9 224.1,92.5 224.1,72.1 228.0,72.8 231.9,73.7 235.8,74.6 239.6,75.7 243.5,76.8 247.4,78.0 251.3,79.3 255.2,80.7 259.1,82.1 262.9,83.7 266.8,85.3 270.7,87.0 274.6,37.0 282.4,36.7 290.1,37.0 297.9,37.8 305.6,39.2 313.4,41.1 321.2,43.5 328.9,46.4 336.7,49.8 344.5,53.7 352.2,58.0 360.0,62.8" fill="none" stroke="#1f9d55" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="224.1,159.4 224.1,25.6 272.6,25.6 272.6,159.4" stroke="none" stroke-width="0" fill="#d9822b" fill-opacity="0.16"/>
+<text x="247.4" y="15.3" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">overlap</text>
+<text x="88.2" y="64.6" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">phase R</text>
+<text x="348.4" y="79.1" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">phase Y</text>
+<text x="282.4" y="104.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">half way between</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-converters');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -24760,14 +24864,31 @@ The current drawn by the converter is
 $$i_i = 10\sqrt2\sin(100\pi t - \pi/3) + 5\sqrt2\sin(300\pi t + \pi/4) + 2\sqrt2\sin(500\pi t - \pi/6)\ \text{A}$$
 
 The active power drawn by the converter is
-', '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 4, which is this question.
+', '**Answer: (B) 500 W.**
 
-1. Only the fundamental carries power (the voltage has no harmonics).
-2. $P = 100\times10\times\cos60° = 500$ W.
+### The idea
+Two people push a swing. If one pushes in the rhythm of the swing, he gives it energy. If the other pushes three times as fast, he helps once, brakes once, and in the end he has given nothing.
 
-**Trap:** the 3rd and 5th harmonic currents add no power, however large they are.
+So with electricity: voltage and current give average power only if they have the **same frequency**. The voltage here is a pure 50 Hz sine. The 150 Hz and 250 Hz currents run through the wires and heat them, but they bring no power into the load.
 
-**Answer: (B) 500 W.** *(Our solution.)*
+![Only the 50 Hz current meets a voltage of its own frequency](fig:sol-gate-2011-49)
+
+```formula
+$$P = V_1 I_1\cos\phi_1 \qquad\text{(sine voltage, any current)}$$
+```
+
+### This question, step by step
+1. Which current has $100\pi t$, as the voltage has? The first one: rms $\dfrac{10\sqrt2}{\sqrt2} = 10$ A.
+2. Voltage: rms 100 V. Angle between them: $\pi/3 = 60°$.
+3. $P = 100 \times 10 \times \cos60° = $ **500 W**. Option **(B)**.
+
+### Why not the others
+- **(C) 707** uses cos 45°.
+- **(D) 887** and **(A) 181** come when the harmonic currents are mixed in. This is the main trap: one is tempted to add $100 \times 5 \times \cos45°$. But the voltage has no 150 Hz part, so nothing is added.
+
+```remember
+Different frequencies → average power **zero**. The harmonics make the rms current larger (here $\sqrt{129} = 11.36$ A), so they spoil the power factor.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-49', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The input voltage given to a converter is $$vi = 100\sqrt2\sin(100\pi t)\ \text{V}$$ The current drawn by the converter is $$ii = 10\sqrt2\sin(100\pi t -...'), stem_md = 'The input voltage given to a converter is
@@ -24779,14 +24900,31 @@ The current drawn by the converter is
 $$i_i = 10\sqrt2\sin(100\pi t - \pi/3) + 5\sqrt2\sin(300\pi t + \pi/4) + 2\sqrt2\sin(500\pi t - \pi/6)\ \text{A}$$
 
 The active power drawn by the converter is
-', solution_md = '**Idea used:** see *Input current, harmonics and power factor → Power factor when the current is not a sine*, Worked example 4, which is this question.
+', solution_md = '**Answer: (B) 500 W.**
 
-1. Only the fundamental carries power (the voltage has no harmonics).
-2. $P = 100\times10\times\cos60° = 500$ W.
+### The idea
+Two people push a swing. If one pushes in the rhythm of the swing, he gives it energy. If the other pushes three times as fast, he helps once, brakes once, and in the end he has given nothing.
 
-**Trap:** the 3rd and 5th harmonic currents add no power, however large they are.
+So with electricity: voltage and current give average power only if they have the **same frequency**. The voltage here is a pure 50 Hz sine. The 150 Hz and 250 Hz currents run through the wires and heat them, but they bring no power into the load.
 
-**Answer: (B) 500 W.** *(Our solution.)*
+![Only the 50 Hz current meets a voltage of its own frequency](fig:sol-gate-2011-49)
+
+```formula
+$$P = V_1 I_1\cos\phi_1 \qquad\text{(sine voltage, any current)}$$
+```
+
+### This question, step by step
+1. Which current has $100\pi t$, as the voltage has? The first one: rms $\dfrac{10\sqrt2}{\sqrt2} = 10$ A.
+2. Voltage: rms 100 V. Angle between them: $\pi/3 = 60°$.
+3. $P = 100 \times 10 \times \cos60° = $ **500 W**. Option **(B)**.
+
+### Why not the others
+- **(C) 707** uses cos 45°.
+- **(D) 887** and **(A) 181** come when the harmonic currents are mixed in. This is the main trap: one is tempted to add $100 \times 5 \times \cos45°$. But the voltage has no 150 Hz part, so nothing is added.
+
+```remember
+Different frequencies → average power **zero**. The harmonics make the rms current larger (here $\sqrt{129} = 11.36$ A), so they spoil the power factor.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '49', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -24797,6 +24935,19 @@ The active power drawn by the converter is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '707 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '887 W', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-gate-2011-49', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<text x="110.0" y="30.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">50 Hz: 10 A</text>
+<rect x="125" y="18" width="130" height="24" rx="2" fill="#1f9d55" fill-opacity="0.3" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="265.0" y="30.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">voltage is here: 500 W</text>
+<text x="110.0" y="64.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">150 Hz: 5 A</text>
+<rect x="125" y="52" width="65" height="24" rx="2" fill="#e5484d" fill-opacity="0.3" stroke="#e5484d" stroke-width="1.8"/>
+<text x="200.0" y="64.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">no voltage: 0 W</text>
+<text x="110.0" y="98.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">250 Hz: 2 A</text>
+<rect x="125" y="86" width="26" height="24" rx="2" fill="#e5484d" fill-opacity="0.3" stroke="#e5484d" stroke-width="1.8"/>
+<text x="161.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">no voltage: 0 W</text>
+<text x="210.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">power needs voltage and current of the same frequency</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe3-input-pf');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -25787,25 +25938,69 @@ Buck $D$, boost $\dfrac{1}{1 - D}$, buck-boost $\dfrac{D}{1 - D}$. Buck-boost is
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A DC chopper has a resistive load of 10 Ω and an input voltage of 220 V. When the chopper is ON, its voltage drop is 2 V and the chopping frequency is 1...', 'A DC chopper has a resistive load of 10 Ω and an input voltage of 220 V. When the chopper is ON, its voltage drop is 2 V and the chopping frequency is 1 kHz. If the duty cycle is 50%, the average output voltage will be
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The step-down chopper with a resistive load*, Worked example 2, which is this question.
+', '**Answer: (D) 109 V.**
 
-1. While the chopper is on, the load gets $220 - 2 = 218$ V.
-2. $V_o = D \times 218 = 0.5 \times 218 = 109$ V.
+### The idea
+A chopper is a tap that is opened and closed 1000 times in a second. Open: the load gets the full voltage. Closed: nothing. The load feels the **average**.
 
-**Trap:** the 10 Ω and the 1 kHz do not change the average; they are there to distract.
+If it is open half of the time, it gets half of the voltage. This part of the time is the **duty cycle** $D$.
 
-**Answer: (D) 109 V.** *(Our solution.)*
+![218 V for half of each millisecond, 0 for the other half: average 109 V](fig:sol-aephe-2024-51)
+
+```formula
+$$V_o = D\,(V_s - V_{drop})$$
+```
+
+Where does it come from? Area of one pulse: height $(V_s - V_{drop})$ × width $DT$. Spread it over the whole time $T$, and $T$ cancels.
+
+### This question, step by step
+1. While it is ON, the switch keeps 2 V for itself. The load gets 220 − 2 = **218 V**.
+2. ON for 50% of the time: 0.5 × 218 = **109 V**. Option **(D)**.
+
+### Why not the others
+- 0.5 × 220 = **110 V** would forget the 2 V. It is not even offered, so you are warned.
+- **(C) 106**, **(B) 103**, **(A) 100**: too much taken away. The main trap is to subtract the drop more than once, or after the halving (110 − 2 = 108).
+
+The 10 Ω and the 1 kHz are not needed. The 10 Ω would be needed for the current: 109/10 = 10.9 A (average).
+
+```remember
+First take off the drop, **then** multiply by D. The frequency does not change the average, only the ripple.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q51.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A DC chopper has a resistive load of 10 Ω and an input voltage of 220 V. When the chopper is ON, its voltage drop is 2 V and the chopping frequency is 1...'), stem_md = 'A DC chopper has a resistive load of 10 Ω and an input voltage of 220 V. When the chopper is ON, its voltage drop is 2 V and the chopping frequency is 1 kHz. If the duty cycle is 50%, the average output voltage will be
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → The step-down chopper with a resistive load*, Worked example 2, which is this question.
+', solution_md = '**Answer: (D) 109 V.**
 
-1. While the chopper is on, the load gets $220 - 2 = 218$ V.
-2. $V_o = D \times 218 = 0.5 \times 218 = 109$ V.
+### The idea
+A chopper is a tap that is opened and closed 1000 times in a second. Open: the load gets the full voltage. Closed: nothing. The load feels the **average**.
 
-**Trap:** the 10 Ω and the 1 kHz do not change the average; they are there to distract.
+If it is open half of the time, it gets half of the voltage. This part of the time is the **duty cycle** $D$.
 
-**Answer: (D) 109 V.** *(Our solution.)*
+![218 V for half of each millisecond, 0 for the other half: average 109 V](fig:sol-aephe-2024-51)
+
+```formula
+$$V_o = D\,(V_s - V_{drop})$$
+```
+
+Where does it come from? Area of one pulse: height $(V_s - V_{drop})$ × width $DT$. Spread it over the whole time $T$, and $T$ cancels.
+
+### This question, step by step
+1. While it is ON, the switch keeps 2 V for itself. The load gets 220 − 2 = **218 V**.
+2. ON for 50% of the time: 0.5 × 218 = **109 V**. Option **(D)**.
+
+### Why not the others
+- 0.5 × 220 = **110 V** would forget the 2 V. It is not even offered, so you are warned.
+- **(C) 106**, **(B) 103**, **(A) 100**: too much taken away. The main trap is to subtract the drop more than once, or after the halving (110 − 2 = 108).
+
+The 10 Ω and the 1 kHz are not needed. The 10 Ω would be needed for the current: 109/10 = 10.9 A (average).
+
+```remember
+First take off the drop, **then** multiply by D. The frequency does not change the average, only the ripple.
+```
+
+**Asked before (APSC):** AE PHE 2024 Q51.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '51', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -25816,6 +26011,20 @@ Buck $D$, boost $\dfrac{1}{1 - D}$, buck-boost $\dfrac{D}{1 - D}$. Buck-boost is
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '106 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '109 V', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-aephe-2024-51', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<line x1="50.0" y1="140.0" x2="350.0" y2="140.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="352.0,140.0 346.0,137.0 346.0,143.0" fill="currentColor"/>
+<line x1="50.0" y1="140.0" x2="50.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="50.0,10.0 47.0,16.0 53.0,16.0" fill="currentColor"/>
+<text x="56.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="50.0,31.0 98.3,31.0 98.3,140.0 146.7,140.0 146.7,31.0 195.0,31.0 195.0,140.0 243.3,140.0 243.3,31.0 291.7,31.0 291.7,140.0 340.0,140.0" fill="none" stroke="#2f6bff" stroke-width="2.8" stroke-linejoin="round"/>
+<polyline points="50.0,85.5 340.0,85.5" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="346.0" y="85.5" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">109</text>
+<text x="44.0" y="31.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">218</text>
+<line x1="146.7" y1="137.0" x2="146.7" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="146.7" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 ms</text>
+<line x1="243.3" y1="137.0" x2="243.3" y2="143.0" stroke="currentColor" stroke-width="1.2"/><text x="243.3" y="155.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 ms</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
@@ -26875,23 +27084,75 @@ With a filter: average the **voltage** first, then square ($D^2V_s^2/R$). Withou
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When a buck converter is used in an application like regulated d.c. power supply, then', 'When a buck converter is used in an application like regulated d.c. power supply, then
-', '**Idea used:** see *Chopper basics and the step-down (buck) chopper → A regulated supply (SMPS)*, Worked example 17, which is this question.
+', '**Answer: (B) input voltage may fluctuate but output voltage is kept constant by adjusting the duty ratio.**
 
-A regulated supply must hold $V_o$ fixed whatever the input does. The controller measures $V_o$ and changes $D = V_o/V_s$ as $V_s$ moves.
+### The idea
+Think of your phone charger or the power supply of a computer. The mains may be 180 V in the evening and 240 V at night. But the chip inside wants exactly 12 V, always. So something has to watch and correct. This is the word **regulated**: kept at a fixed value.
 
-**Trap:** (A) describes a variable-voltage dc drive, not a regulated supply.
+The buck converter has one handle, the **duty ratio** $D$ (the part of the time that the switch is ON):
 
-**Answer: (B).** *(APDCL 2023 key.)*
+```formula
+$$V_o = D\,V_s$$
+```
+
+If $V_s$ goes up, a small controller makes $D$ smaller. If $V_s$ sinks, it makes $D$ larger. The product stays the same.
+
+![The input moves up and down, D moves against it, and the output stays at 12 V](fig:sol-apdcl-2023-24)
+
+### This question, with numbers
+Output wanted: 12 V.
+- $V_s = 24$ V → $D = 0.5$
+- $V_s = 30$ V → $D = 0.4$
+- $V_s = 20$ V → $D = 0.6$
+
+Input moves, output fixed, $D$ does the work. Option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap: input fixed, output changed. The same converter can do it, but this is a **speed control** of a dc motor, not a regulated supply.
+- **(D)** nobody can hold the input constant from here. It is what comes from outside.
+- **(C)** output varied: the opposite of regulated.
+
+```remember
+**Regulated supply** → output fixed. **Drive** → output varied. In both the handle is D.
+```
+
+**Asked before (APSC):** APDCL 2023 Q24.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a buck converter is used in an application like regulated d.c. power supply, then'), stem_md = 'When a buck converter is used in an application like regulated d.c. power supply, then
-', solution_md = '**Idea used:** see *Chopper basics and the step-down (buck) chopper → A regulated supply (SMPS)*, Worked example 17, which is this question.
+', solution_md = '**Answer: (B) input voltage may fluctuate but output voltage is kept constant by adjusting the duty ratio.**
 
-A regulated supply must hold $V_o$ fixed whatever the input does. The controller measures $V_o$ and changes $D = V_o/V_s$ as $V_s$ moves.
+### The idea
+Think of your phone charger or the power supply of a computer. The mains may be 180 V in the evening and 240 V at night. But the chip inside wants exactly 12 V, always. So something has to watch and correct. This is the word **regulated**: kept at a fixed value.
 
-**Trap:** (A) describes a variable-voltage dc drive, not a regulated supply.
+The buck converter has one handle, the **duty ratio** $D$ (the part of the time that the switch is ON):
 
-**Answer: (B).** *(APDCL 2023 key.)*
+```formula
+$$V_o = D\,V_s$$
+```
+
+If $V_s$ goes up, a small controller makes $D$ smaller. If $V_s$ sinks, it makes $D$ larger. The product stays the same.
+
+![The input moves up and down, D moves against it, and the output stays at 12 V](fig:sol-apdcl-2023-24)
+
+### This question, with numbers
+Output wanted: 12 V.
+- $V_s = 24$ V → $D = 0.5$
+- $V_s = 30$ V → $D = 0.4$
+- $V_s = 20$ V → $D = 0.6$
+
+Input moves, output fixed, $D$ does the work. Option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap: input fixed, output changed. The same converter can do it, but this is a **speed control** of a dc motor, not a regulated supply.
+- **(D)** nobody can hold the input constant from here. It is what comes from outside.
+- **(C)** output varied: the opposite of regulated.
+
+```remember
+**Regulated supply** → output fixed. **Drive** → output varied. In both the handle is D.
+```
+
+**Asked before (APSC):** APDCL 2023 Q24.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '24', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26902,6 +27163,19 @@ A regulated supply must hold $V_o$ fixed whatever the input does. The controller
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'both input voltage and output voltage are varied by adjusting the converter duty ratio', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'both input voltage and output voltage are maintained constant by adjusting the converter duty ratio', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apdcl-2023-24', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<line x1="45.0" y1="145.0" x2="335.0" y2="145.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="337.0,145.0 331.0,142.0 331.0,148.0" fill="currentColor"/>
+<line x1="45.0" y1="145.0" x2="45.0" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="45.0,10.0 42.0,16.0 48.0,16.0" fill="currentColor"/>
+<text x="51.0" y="12.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">V</text>
+<polyline points="45.0,56.8 46.8,54.2 48.5,51.7 50.2,49.3 52.0,47.0 53.8,45.0 55.5,43.1 57.2,41.5 59.0,40.1 60.8,39.1 62.5,38.3 64.2,37.8 66.0,37.5 67.8,37.5 69.5,37.8 71.2,38.2 73.0,38.8 74.8,39.5 76.5,40.4 78.2,41.2 80.0,42.1 81.8,43.0 83.5,43.8 85.2,44.5 87.0,45.2 88.8,45.8 90.5,46.2 92.2,46.6 94.0,46.9 95.8,47.2 97.5,47.4 99.2,47.5 101.0,47.7 102.8,48.0 104.5,48.3 106.2,48.7 108.0,49.3 109.8,50.0 111.5,50.9 113.2,52.0 115.0,53.3 116.8,54.7 118.5,56.4 120.2,58.2 122.0,60.2 123.8,62.2 125.5,64.4 127.2,66.6 129.0,68.7 130.8,70.8 132.5,72.8 134.2,74.7 136.0,76.3 137.8,77.8 139.5,78.9 141.2,79.8 143.0,80.4 144.8,80.6 146.5,80.5 148.2,80.1 150.0,79.4 151.8,78.4 153.5,77.1 155.2,75.6 157.0,73.9 158.8,72.1 160.5,70.2 162.2,68.2 164.0,66.3 165.8,64.3 167.5,62.4 169.2,60.7 171.0,59.1 172.8,57.6 174.5,56.3 176.2,55.1 178.0,54.2 179.8,53.3 181.5,52.7 183.2,52.1 185.0,51.7 186.8,51.3 188.5,50.9 190.2,50.6 192.0,50.2 193.8,49.8 195.5,49.4 197.2,48.8 199.0,48.1 200.8,47.3 202.5,46.5 204.2,45.5 206.0,44.4 207.8,43.3 209.5,42.1 211.2,40.9 213.0,39.8 214.8,38.7 216.5,37.7 218.2,36.9 220.0,36.3 221.8,35.9 223.5,35.7 225.2,35.8 227.0,36.2 228.8,36.9 230.5,37.9 232.2,39.2 234.0,40.8 235.8,42.6 237.5,44.7 239.2,46.9 241.0,49.3 242.8,51.8 244.5,54.3 246.2,56.9 248.0,59.3 249.8,61.7 251.5,64.0 253.2,66.0 255.0,67.9 256.8,69.5 258.5,70.9 260.2,72.0 262.0,72.8 263.8,73.4 265.5,73.8 267.2,73.9 269.0,73.8 270.8,73.5 272.5,73.1 274.2,72.7 276.0,72.1 277.8,71.5 279.5,71.0 281.2,70.4 283.0,69.9 284.8,69.5 286.5,69.2 288.2,69.0 290.0,68.8 291.8,68.7 293.5,68.7 295.2,68.7 297.0,68.8 298.8,68.8 300.5,68.7 302.2,68.6 304.0,68.4 305.8,68.0 307.5,67.5 309.2,66.7 311.0,65.8 312.8,64.6 314.5,63.3 316.2,61.7 318.0,59.9 319.8,57.9 321.5,55.8 323.2,53.6 325.0,51.3" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="45.0,100.9 325.0,100.9" fill="none" stroke="#1f9d55" stroke-width="3.2" stroke-linejoin="round"/>
+<text x="333.0" y="56.8" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">input: moves</text>
+<text x="333.0" y="100.9" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">output: 12 V</text>
+<text x="185.0" y="131.8" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D follows: input up, D down</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe4-buck');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';

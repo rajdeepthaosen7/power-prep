@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 185">
+<polyline points="130.0,25.0 130.0,95.0 205.0,60.0 130.0,25.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="143.0" y="42.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="143.0" y="80.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<polyline points="40.0,42.0 130.0,42.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="28.0" y="42.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">v</text>
+<polyline points="205.0,60.0 330.0,60.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="342.0" y="60.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="currentColor">v₀</text>
+<circle cx="280.0" cy="60.0" r="4" fill="currentColor"/>
+<polyline points="280.0,60.0 286.0,64.3 274.0,68.7 286.0,73.0 274.0,77.3 286.0,81.7 274.0,86.0 286.0,90.3 274.0,94.7 286.0,99.0 274.0,103.3 286.0,107.7 280.0,112.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="280.0,112.0 286.0,116.4 274.0,120.8 286.0,125.2 274.0,129.7 286.0,134.1 274.0,138.5 286.0,142.9 274.0,147.3 286.0,151.8 274.0,156.2 286.0,160.6 280.0,165.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="280.0" y1="165.0" x2="280.0" y2="171.0" stroke="currentColor" stroke-width="1.6"/><line x1="270.0" y1="171.0" x2="290.0" y2="171.0" stroke="currentColor" stroke-width="1.6"/><line x1="274.0" y1="175.0" x2="286.0" y2="175.0" stroke="currentColor" stroke-width="1.6"/><line x1="278.0" y1="179.0" x2="282.0" y2="179.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="296.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 k</text>
+<text x="296.0" y="140.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 k</text>
+<circle cx="280.0" cy="112.0" r="4" fill="currentColor"/>
+<polyline points="280.0,112.0 100.0,112.0 100.0,80.0 130.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="190.0" y="127.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">returns a voltage</text>
+<text x="335.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">taps the</text>
+<text x="335.0" y="122.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">voltage</text>
+</svg>

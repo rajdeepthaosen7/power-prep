@@ -1,0 +1,8 @@
+title: "Full solutions for 80 more electrical past questions that the mocks can ask"
+lines:
+  - "Machines, power electronics, control, circuits, protection and more: each starts from an everyday picture, shows where the formula comes from, solves it step by step and says why the other options are wrong."
+  - "Every formula question also has a quick check, so that a wrong answer shows itself."
+links:
+  - page: /plan
+    label: Week plan
+prs: [157]

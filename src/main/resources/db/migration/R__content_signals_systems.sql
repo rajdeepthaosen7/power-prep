@@ -30115,23 +30115,69 @@ $a^nu[n] \to \dfrac{z}{z - a}$. Put $a = 1$: the unit step. $\delta[n] \to 1$. I
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is', 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is
-', '**Idea:** $\delta[n - 4]$ simply delays the signal by 4.
+', '**Answer: (B) 0.**
 
-**Steps:** $x = \{1, 2, 1\}$ at $n = 0, 1, 2$ → $y = \{1, 2, 1\}$ at $n = 4, 5, 6$. At $n = 3$: **0**.
+### The idea
+A letter is posted on day 0, and the post needs four days. What arrives on day 3? Nothing yet.
 
-**Trap:** Delaying by 3 instead of 4.
+The system here is such a post office. $h[n] = \delta[n - 4]$ means: whatever comes in, goes out the same, but **4 steps later**.
 
-**Also remember:** $z^{-k}$ ↔ delay by $k$ samples.
+```formula
+$$x[n] * \delta[n - k] = x[n - k] \qquad\qquad z^{-k} \leftrightarrow \text{delay by } k$$
+```
+
+![The three values come out at n = 4, 5, 6; at n = 3 there is nothing](fig:sol-apgcl-2023-17)
+
+### This question, step by step
+1. Read $x[n]$ from the z-transform: the number before $z^{-n}$ is the value at $n$. $1 + 2z^{-1} + z^{-2}$ → $x[0] = 1,\ x[1] = 2,\ x[2] = 1$.
+2. Move by 4: $y[4] = 1,\ y[5] = 2,\ y[6] = 1$.
+3. $y[3] = x[3 - 4] = x[-1] = $ **0**. Option **(B)**.
+
+### Why not the others
+- **(C) 1** is the main trap: delayed by 3 instead of 4. It would be $y[4]$.
+- **(A) 2** would be $y[5]$.
+- **(D) −1**: no value of the signal is negative.
+
+By z-transform: $Y(z) = z^{-4}(1 + 2z^{-1} + z^{-2}) = z^{-4} + 2z^{-5} + z^{-6}$. There is no $z^{-3}$ → 0 ✓
+
+```remember
+$z^{-n}$ is only an **address label**: "this value belongs to time n". Multiply by $z^{-4}$ = push all four places to the right.
+```
+
+**Asked before (APSC):** APGCL 2023 Q17.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apgcl-2023-17', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is'), stem_md = 'A signal $x[n]$ with z-transform $X(z) = 1 + 2z^{-1} + z^{-2}$ is passed through a system of impulse response $h[n] = \delta[n - 4]$. Then $y[n]$ at $n = 3$ is
-', solution_md = '**Idea:** $\delta[n - 4]$ simply delays the signal by 4.
+', solution_md = '**Answer: (B) 0.**
 
-**Steps:** $x = \{1, 2, 1\}$ at $n = 0, 1, 2$ → $y = \{1, 2, 1\}$ at $n = 4, 5, 6$. At $n = 3$: **0**.
+### The idea
+A letter is posted on day 0, and the post needs four days. What arrives on day 3? Nothing yet.
 
-**Trap:** Delaying by 3 instead of 4.
+The system here is such a post office. $h[n] = \delta[n - 4]$ means: whatever comes in, goes out the same, but **4 steps later**.
 
-**Also remember:** $z^{-k}$ ↔ delay by $k$ samples.
+```formula
+$$x[n] * \delta[n - k] = x[n - k] \qquad\qquad z^{-k} \leftrightarrow \text{delay by } k$$
+```
+
+![The three values come out at n = 4, 5, 6; at n = 3 there is nothing](fig:sol-apgcl-2023-17)
+
+### This question, step by step
+1. Read $x[n]$ from the z-transform: the number before $z^{-n}$ is the value at $n$. $1 + 2z^{-1} + z^{-2}$ → $x[0] = 1,\ x[1] = 2,\ x[2] = 1$.
+2. Move by 4: $y[4] = 1,\ y[5] = 2,\ y[6] = 1$.
+3. $y[3] = x[3 - 4] = x[-1] = $ **0**. Option **(B)**.
+
+### Why not the others
+- **(C) 1** is the main trap: delayed by 3 instead of 4. It would be $y[4]$.
+- **(A) 2** would be $y[5]$.
+- **(D) −1**: no value of the signal is negative.
+
+By z-transform: $Y(z) = z^{-4}(1 + 2z^{-1} + z^{-2}) = z^{-4} + 2z^{-5} + z^{-6}$. There is no $z^{-3}$ → 0 ✓
+
+```remember
+$z^{-n}$ is only an **address label**: "this value belongs to time n". Multiply by $z^{-4}$ = push all four places to the right.
+```
+
+**Asked before (APSC):** APGCL 2023 Q17.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apgcl-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APGCL-2023'), '17', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -30142,6 +30188,36 @@ $a^nu[n] \to \dfrac{z}{z - a}$. Put $a = 1$: the unit step. $\delta[n] \to 1$. I
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '−1', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-apgcl-2023-17', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<line x1="57.3" y1="130.0" x2="370.0" y2="130.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="372.0,130.0 366.0,127.0 366.0,133.0" fill="currentColor"/>
+<line x1="57.3" y1="130.0" x2="57.3" y2="12.0" stroke="currentColor" stroke-width="1.2"/>
+<polygon points="57.3,10.0 54.3,16.0 60.3,16.0" fill="currentColor"/>
+<line x1="57.3" y1="130.0" x2="57.3" y2="95.0" stroke="#2f6bff" stroke-width="3.2"/><polygon points="57.3,86.0 61.3,95.0 53.2,95.0" fill="#2f6bff"/>
+<text x="57.3" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<line x1="100.5" y1="130.0" x2="100.5" y2="51.0" stroke="#2f6bff" stroke-width="3.2"/><polygon points="100.5,42.0 104.6,51.0 96.5,51.0" fill="#2f6bff"/>
+<text x="100.5" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">2</text>
+<line x1="143.8" y1="130.0" x2="143.8" y2="95.0" stroke="#2f6bff" stroke-width="3.2"/><polygon points="143.8,86.0 147.8,95.0 139.7,95.0" fill="#2f6bff"/>
+<text x="143.8" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">1</text>
+<line x1="230.3" y1="130.0" x2="230.3" y2="95.0" stroke="#e5484d" stroke-width="3.2"/><polygon points="230.3,86.0 234.3,95.0 226.2,95.0" fill="#e5484d"/>
+<text x="230.3" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<line x1="273.5" y1="130.0" x2="273.5" y2="51.0" stroke="#e5484d" stroke-width="3.2"/><polygon points="273.5,42.0 277.6,51.0 269.5,51.0" fill="#e5484d"/>
+<text x="273.5" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">2</text>
+<line x1="316.8" y1="130.0" x2="316.8" y2="95.0" stroke="#e5484d" stroke-width="3.2"/><polygon points="316.8,86.0 320.8,95.0 312.7,95.0" fill="#e5484d"/>
+<text x="316.8" y="75.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<line x1="57.3" y1="127.0" x2="57.3" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="57.3" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
+<line x1="100.5" y1="127.0" x2="100.5" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="100.5" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<line x1="143.8" y1="127.0" x2="143.8" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="143.8" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
+<line x1="187.0" y1="127.0" x2="187.0" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="187.0" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
+<line x1="230.3" y1="127.0" x2="230.3" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="230.3" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
+<line x1="273.5" y1="127.0" x2="273.5" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="273.5" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
+<line x1="316.8" y1="127.0" x2="316.8" y2="133.0" stroke="currentColor" stroke-width="1.2"/><text x="316.8" y="145.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
+<circle cx="187.0" cy="130.0" r="4.5" fill="#1f9d55"/>
+<text x="187.0" y="110.2" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">0</text>
+<text x="122.5" y="20.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">x</text>
+<text x="303.5" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">y: 4 steps later</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('sg7-transform');
   SELECT id INTO subj FROM subject WHERE slug = 'signals-systems';

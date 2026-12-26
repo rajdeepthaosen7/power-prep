@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<polyline points="40.0,25.0 160.0,25.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,145.0 160.0,145.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="100.0,25.0 106.0,29.2 94.0,33.3 106.0,37.5 94.0,41.7 106.0,45.8 94.0,50.0 106.0,54.2 94.0,58.3 106.0,62.5 94.0,66.7 106.0,70.8 100.0,75.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="84.0" y="50.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="currentColor">R</text>
+<polyline points="100.0,75.0 100.0,96.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="100.0,124.0 100.0,145.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="76.0,97.0 79.5,98.7 82.3,103.5 84.0,110.0 84.3,116.5 83.5,121.3 82.0,123.0 80.5,121.3 79.7,116.5 80.0,110.0 81.7,103.5 84.5,98.7 88.0,97.0 91.5,98.7 94.3,103.5 96.0,110.0 96.3,116.5 95.5,121.3 94.0,123.0 92.5,121.3 91.7,116.5 92.0,110.0 93.7,103.5 96.5,98.7 100.0,97.0 103.5,98.7 106.3,103.5 108.0,110.0 108.3,116.5 107.5,121.3 106.0,123.0 104.5,121.3 103.7,116.5 104.0,110.0 105.7,103.5 108.5,98.7 112.0,97.0 115.5,98.7 118.3,103.5 120.0,110.0 120.3,116.5 119.5,121.3 118.0,123.0 116.5,121.3 115.7,116.5 116.0,110.0 117.7,103.5 120.5,98.7 124.0,97.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="66.0" y="110.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">L</text>
+<polyline points="160.0,25.0 160.0,80.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="148.0" y1="80.0" x2="172.0" y2="80.0" stroke="#2f6bff" stroke-width="2"/><line x1="148.0" y1="90.0" x2="172.0" y2="90.0" stroke="#2f6bff" stroke-width="2"/>
+<polyline points="160.0,90.0 160.0,145.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="178.0" y="85.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">C</text>
+<line x1="130.0" y1="45.0" x2="130.0" y2="119.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="130.0,128.0 126.0,119.0 134.1,119.0" fill="#e5484d"/>
+<text x="210.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the current goes round inside,</text>
+<text x="210.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the source gives very little</text>
+<text x="210.0" y="105.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R of the coil: 10 Ω</text>
+<text x="210.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">seen from outside: 1000 Ω</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 185">
+<rect x="150" y="15" width="80" height="155" rx="2" fill="#2f6bff" fill-opacity="0.12" stroke="#2f6bff" stroke-width="1.8"/>
+<polyline points="110.0,35.0 150.0,35.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="35.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">A</text>
+<text x="166.0" y="35.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I₀ (00)</text>
+<text x="250.0" y="35.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">only A = 1: 100 = 4</text>
+<polyline points="110.0,67.0 150.0,67.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="67.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">NOT A</text>
+<text x="166.0" y="67.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I₁ (01)</text>
+<text x="250.0" y="67.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">only A = 0: 001 = 1</text>
+<polyline points="110.0,99.0 150.0,99.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="99.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">1</text>
+<text x="166.0" y="99.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I₂ (10)</text>
+<text x="250.0" y="99.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">always: 010, 110 = 2, 6</text>
+<polyline points="110.0,131.0 150.0,131.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="100.0" y="131.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">0</text>
+<text x="166.0" y="131.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">I₃ (11)</text>
+<text x="250.0" y="131.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">never</text>
+<text x="190.0" y="158.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">select: B C</text>
+</svg>

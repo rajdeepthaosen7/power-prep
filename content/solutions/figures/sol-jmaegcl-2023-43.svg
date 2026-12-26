@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 175">
+<line x1="110.0" y1="80.0" x2="110.0" y2="25.0" stroke="#2f6bff" stroke-width="4"/>
+<line x1="110.0" y1="80.0" x2="62.4" y2="107.5" stroke="#2f6bff" stroke-width="4"/>
+<line x1="110.0" y1="80.0" x2="157.6" y2="107.5" stroke="#2f6bff" stroke-width="4"/>
+<circle cx="110.0" cy="80.0" r="5" fill="currentColor"/>
+<line x1="110.0" y1="25.0" x2="250.0" y2="25.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="157.6" y1="107.5" x2="250.0" y2="100.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="62.4" y1="107.5" x2="250.0" y2="140.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="250" y="16" width="30" height="18" rx="2" fill="#d9822b" fill-opacity="0.35" stroke="#d9822b" stroke-width="1.8"/>
+<rect x="250" y="91" width="30" height="18" rx="2" fill="#d9822b" fill-opacity="0.35" stroke="#d9822b" stroke-width="1.8"/>
+<rect x="250" y="131" width="30" height="18" rx="2" fill="#d9822b" fill-opacity="0.35" stroke="#d9822b" stroke-width="1.8"/>
+<polyline points="280.0,25.0 310.0,25.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.0,25.0 315.0,31.0 320.0,19.0 325.0,31.0 330.0,19.0 335.0,31.0 340.0,19.0 345.0,31.0 350.0,19.0 355.0,31.0 360.0,19.0 365.0,31.0 370.0,25.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="280.0,100.0 310.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.0,100.0 315.0,106.0 320.0,94.0 325.0,106.0 330.0,94.0 335.0,106.0 340.0,94.0 345.0,106.0 350.0,94.0 355.0,106.0 360.0,94.0 365.0,106.0 370.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="280.0,140.0 310.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="310.0,140.0 315.0,146.0 320.0,134.0 325.0,146.0 330.0,134.0 335.0,146.0 340.0,134.0 345.0,146.0 350.0,134.0 355.0,146.0 360.0,134.0 365.0,146.0 370.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="370.0,25.0 390.0,25.0 390.0,140.0 370.0,140.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="370.0,100.0 390.0,100.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="265.0" y="62.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">slip rings</text>
+<text x="340.0" y="162.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">extra resistance</text>
+<text x="110.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">rotor winding in star</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 165">
+<text x="110.0" y="30.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">50 Hz: 10 A</text>
+<rect x="125" y="18" width="130" height="24" rx="2" fill="#1f9d55" fill-opacity="0.3" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="265.0" y="30.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">voltage is here: 500 W</text>
+<text x="110.0" y="64.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">150 Hz: 5 A</text>
+<rect x="125" y="52" width="65" height="24" rx="2" fill="#e5484d" fill-opacity="0.3" stroke="#e5484d" stroke-width="1.8"/>
+<text x="200.0" y="64.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">no voltage: 0 W</text>
+<text x="110.0" y="98.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="bold">250 Hz: 2 A</text>
+<rect x="125" y="86" width="26" height="24" rx="2" fill="#e5484d" fill-opacity="0.3" stroke="#e5484d" stroke-width="1.8"/>
+<text x="161.0" y="98.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">no voltage: 0 W</text>
+<text x="210.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">power needs voltage and current of the same frequency</text>
+</svg>
