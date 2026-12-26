@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 145">
+<polyline points="30.0,120.0 44.0,120.0 44.0,112.0 58.0,112.0 58.0,104.0 72.0,104.0 72.0,96.0 86.0,96.0 86.0,88.0 100.0,88.0 100.0,80.0 114.0,80.0 114.0,72.0 128.0,72.0 128.0,64.0 142.0,64.0 142.0,56.0 156.0,56.0 156.0,48.0 170.0,48.0 170.0,40.0 184.0,40.0 184.0,32.0 198.0,32.0 198.0,24.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="118.0" y="132.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one step: 14 mV</text>
+<line x1="30.0" y1="24.0" x2="210.0" y2="24.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="218.0" y="24.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">3.5 V</text>
+<text x="300.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3500 ÷ 14 = 250 steps</text>
+<text x="300.0" y="98.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">8 bits = 256 steps</text>
+</svg>

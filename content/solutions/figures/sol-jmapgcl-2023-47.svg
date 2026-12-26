@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 130">
+<rect x="20" y="42" width="90" height="34" rx="2" fill="#e5484d" fill-opacity="0.14" stroke="#e5484d" stroke-width="1.8"/>
+<text x="42.0" y="59.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">S</text>
+<text x="92.0" y="59.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">N</text>
+<line x1="118.0" y1="59.0" x2="163.0" y2="59.0" stroke="#1f9d55" stroke-width="3.4"/><polygon points="172.0,59.0 163.0,63.0 163.0,55.0" fill="#1f9d55"/>
+<polyline points="190.0,28.0 193.5,32.2 196.3,43.5 198.0,59.0 198.3,74.5 197.5,85.8 196.0,90.0 194.5,85.8 193.7,74.5 194.0,59.0 195.7,43.5 198.5,32.2 202.0,28.0 205.5,32.2 208.3,43.5 210.0,59.0 210.3,74.5 209.5,85.8 208.0,90.0 206.5,85.8 205.7,74.5 206.0,59.0 207.7,43.5 210.5,32.2 214.0,28.0 217.5,32.2 220.3,43.5 222.0,59.0 222.3,74.5 221.5,85.8 220.0,90.0 218.5,85.8 217.7,74.5 218.0,59.0 219.7,43.5 222.5,32.2 226.0,28.0 229.5,32.2 232.3,43.5 234.0,59.0 234.3,74.5 233.5,85.8 232.0,90.0 230.5,85.8 229.7,74.5 230.0,59.0 231.7,43.5 234.5,32.2 238.0,28.0 241.5,32.2 244.3,43.5 246.0,59.0 246.3,74.5 245.5,85.8 244.0,90.0 242.5,85.8 241.7,74.5 242.0,59.0 243.7,43.5 246.5,32.2 250.0,28.0 253.5,32.2 256.3,43.5 258.0,59.0 258.3,74.5 257.5,85.8 256.0,90.0 254.5,85.8 253.7,74.5 254.0,59.0 255.7,43.5 258.5,32.2 262.0,28.0" fill="none" stroke="#2f6bff" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="146.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">faster</text>
+<text x="226.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">more turns</text>
+<text x="65.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">stronger</text>
+<text x="345.0" y="59.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">more volts</text>
+</svg>

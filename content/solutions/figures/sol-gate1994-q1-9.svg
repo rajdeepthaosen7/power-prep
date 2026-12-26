@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<text x="20.0" y="40.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">ac</text>
+<circle cx="75.0" cy="40.0" r="20.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<circle cx="365.0" cy="40.0" r="20.0" stroke="#2f6bff" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.18"/>
+<line x1="95.0" y1="40.0" x2="345.0" y2="40.0" stroke="#2f6bff" stroke-width="2.4"/>
+<text x="220.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">must turn in step, angle δ, reactance X</text>
+<text x="20.0" y="108.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">dc</text>
+<circle cx="75.0" cy="108.0" r="20.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<circle cx="365.0" cy="108.0" r="20.0" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.18"/>
+<rect x="106.0" y="91.0" width="44.0" height="34.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="128.0" y="108.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">~/=</text>
+<rect x="290.0" y="91.0" width="44.0" height="34.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="312.0" y="108.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=/~</text>
+<line x1="95.0" y1="108.0" x2="106.0" y2="108.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="334.0" y1="108.0" x2="345.0" y2="108.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="108.0" x2="290.0" y2="108.0" stroke="#e5484d" stroke-width="3"/>
+<text x="220.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">free, set by control</text>
+</svg>

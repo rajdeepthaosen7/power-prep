@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 150">
+<text x="105.0" y="16.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">shunt</text>
+<rect x="45.0" y="40.0" width="120.0" height="40.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="105.0" y="52.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field across</text>
+<text x="105.0" y="67.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the battery</text>
+<text x="105.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current turns back:</text>
+<text x="105.0" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">field keeps its way, safe</text>
+<text x="315.0" y="16.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">series</text>
+<rect x="255.0" y="40.0" width="120.0" height="40.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="315.0" y="52.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field in the</text>
+<text x="315.0" y="67.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">main current</text>
+<text x="315.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current turns back:</text>
+<text x="315.0" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">field turns too: danger</text>
+</svg>

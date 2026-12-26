@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 130">
+<rect x="40" y="25" width="160" height="26" rx="2" fill="#2f6bff" fill-opacity="0.25" stroke="#2f6bff" stroke-width="1.8"/>
+<rect x="200" y="25" width="160" height="26" rx="2" fill="#e5484d" fill-opacity="0.25" stroke="#e5484d" stroke-width="1.8"/>
+<text x="120.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">σ₁, length l</text>
+<text x="280.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">σ₂, length l</text>
+<text x="200.0" y="68.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="currentColor">=</text>
+<rect x="40" y="85" width="320" height="26" rx="2" fill="#1f9d55" fill-opacity="0.25" stroke="#1f9d55" stroke-width="1.8"/>
+<text x="200.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">σ, length 2l</text>
+</svg>

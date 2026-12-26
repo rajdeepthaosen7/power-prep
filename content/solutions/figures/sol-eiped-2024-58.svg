@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 150">
+<line x1="20.0" y1="100.0" x2="240.0" y2="100.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="240.0" y1="100.0" x2="415.0" y2="100.0" stroke="#d9822b" stroke-width="8"/>
+<text x="110.0" y="122.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">line 400 Ω</text>
+<text x="325.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">cable 40 Ω</text>
+<rect x="30" y="30" width="80" height="70" rx="2" fill="#2f6bff" fill-opacity="0.14" stroke="#2f6bff" stroke-width="1.8"/>
+<line x1="114.0" y1="45.0" x2="151.0" y2="45.0" stroke="#2f6bff" stroke-width="2.6"/><polygon points="160.0,45.0 151.0,49.0 151.0,41.0" fill="#2f6bff"/>
+<text x="70.0" y="18.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">100 kV comes</text>
+<rect x="270" y="87" width="70" height="13" rx="2" fill="#1f9d55" fill-opacity="0.4" stroke="#1f9d55" stroke-width="1.8"/>
+<line x1="345.0" y1="86.0" x2="381.0" y2="86.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="390.0,86.0 381.0,90.0 381.0,82.0" fill="#1f9d55"/>
+<text x="325.0" y="68.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">18.18 kV goes in</text>
+<circle cx="240.0" cy="100.0" r="5" fill="#e5484d"/>
+<text x="210.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">81.8 kV is thrown back</text>
+</svg>
